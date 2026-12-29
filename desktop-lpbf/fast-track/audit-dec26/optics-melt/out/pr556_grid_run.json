@@ -1,0 +1,81 @@
+{
+ "lens_axis_mm": [
+  0.0,
+  -30.0
+ ],
+ "keepout_mm": 15.0,
+ "grid_points": 113,
+ "marks": 228,
+ "power_W": [
+  40.0
+ ],
+ "speed_mm_s": [
+  500.0
+ ],
+ "marks_inside_keepout": 25,
+ "nearest_mm": 0.0,
+ "nearest_marks": [
+  {
+   "mark_mm": [
+    -0.6,
+    -30.0,
+    0.6,
+    -30.0
+   ],
+   "nearest_mm": 0.0
+  },
+  {
+   "mark_mm": [
+    0.0,
+    -30.6,
+    0.0,
+    -29.4
+   ],
+   "nearest_mm": 0.0
+  },
+  {
+   "mark_mm": [
+    1.5,
+    -25.5,
+    1.5,
+    -28.5
+   ],
+   "nearest_mm": 2.12
+  },
+  {
+   "mark_mm": [
+    1.5,
+    -28.5,
+    3.0,
+    -28.5
+   ],
+   "nearest_mm": 2.12
+  },
+  {
+   "mark_mm": [
+    0.0,
+    -25.6,
+    0.0,
+    -24.4
+   ],
+   "nearest_mm": 4.4
+  },
+  {
+   "mark_mm": [
+    -0.6,
+    -25.0,
+    0.6,
+    -25.0
+   ],
+   "nearest_mm": 5.0
+  }
+ ],
+ "supervisor_check_errors": [
+  "layer 0: 25 of 228 vectors within 15 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-0.60, -30.00) -> (0.60, -30.00) mm"
+ ],
+ "controller": {
+  "accepted": true,
+  "marks_loaded": 228,
+  "list_time_s": 0.867
+ }
+}

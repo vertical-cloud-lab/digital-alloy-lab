@@ -189,6 +189,13 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     option; I withdrew it after reading that study.
   - A way to recognize it: on the density cubes the seam crosses a cube on roughly one layer in eight. Pores lying
     along lines that point at the lens axis are this seam, not the parameter set.
+  - A second mark of the same cause, at the skin. With the hatch turned, every vector in a part that the seam
+    misses ends on the side facing the lens axis, 0.06 mm inside the contour's path (measured on the committed
+    builds). If this head stops short as the first- or second-order models do, a band 0.08 to 0.14 mm wide is left
+    between the hatch ends and the contour's melt on that side (my arithmetic from the table above and the
+    contour's 134 µm pool). As committed, with alternating directions, the neighboring vectors' starts cover it.
+    Pores in a line just under the skin on the lens-axis side of a coupon point at the delays, not at the
+    parameter set.
 - **Who, when:** the commissioning owner for the pads, before check 15 (the first melt on powder); the recipe
   owner for the angles and the `ftctl` owner for the ends, before the first tensile build. The list-size effect
   matters to the scan controller now.
@@ -703,7 +710,12 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   been sent (F10). The laser is the hardest part of FT-1 to replace.
 - **How I know:** counted on the file's own definition (my code, not the repo's; the 113 agrees with the repo's
   test, PR 508's eight and four agree with mine, and PR 505's "12 of its 113" is the same count made by someone
-  else). The size of the return is confirmed two ways: the design's
+  else). Then run on PR 556's own code (`pr556_grid_run.py`, on an extracted copy of 6b4855a): the layer that
+  `calibration.md` step 2 builds has 228 marks at 40 W and 500 mm/s, 25 of them with a point inside the keep-out,
+  two through the axis itself. PR 556's own supervisor rule (`backref.check_layer`) refuses that layer: "25 of
+  228 vectors within 15 mm of the lens axis". Its simulated controller, on the calibration bed, accepts all 228,
+  which is also what its test `test_grid_layer_burns_through_the_controller` asserts. So the rule that would stop
+  it exists and is bypassed. The size of the return is confirmed two ways: the design's
   own study and my overlap model. That the surface is smooth enough is suspected, not shown.
 - **Smallest fix:**
   - In `fieldcal.grid_points`, drop every cross whose arms come within `BackReflection.r_min_mm` of the lens axis,
@@ -978,11 +990,13 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `backreflect.py` | overlap of a returned beam with the fiber's mode for a flat and a curved reflecting surface; where a mirror-like return lands | numeric overlap equals the closed form (0.01246) |
 | `contour_return.py` | walks the contours of the committed T3 build in 1 mm pieces and applies the design's own table of return against scan direction, scaled to each vector's power | the turned hatch comes out at 90° or more from outward everywhere, and at the study's own 4.1 W scaled to 255 W |
 | `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
+| `pr556_grid_run.py` | runs PR 556's own grid (its code, not mine, from an extracted copy of the branch) through its own supervisor rule and its own simulated controller | the supervisor's rule refuses 25 of 228 marks; the controller accepts all 228, as PR 556's own test asserts |
 | `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
 | `short_marks.py` | marks short enough to be refused as still exposures, per layer, before and after the inward rule | 72 and 236 layers against the 84 and 242 that PR 653's review reports with its fuller rule |
 | `seam_angles.py` | the hatch angles at which the inward rule's seam misses each gauge section, for the flat and the upright bars | the rule itself on generated hatches: 180, 69, 0 and 0 end pairs a layer at 0°, 30°, 53° and 127° |
 
 Run each with Python 3, numpy and scipy (matplotlib for the figure): `python <script>`; outputs go to `out/`.
+`pr556_grid_run.py` also needs a copy of PR 556's `control/` folder; its header says how to make one.
 
 **An independent recount.** A helper that was given only the inputs (the build file, the rule's text, the beam and
 dump geometry) and told not to open this folder wrote its own code and returned the same numbers: 666,456 and
