@@ -20,6 +20,8 @@ import pathlib
 
 from scipy.stats import ncx2
 
+import red_scale                 # for the glasses' published index formulas
+
 OUT = pathlib.Path(__file__).resolve().parent / "out"
 F = 254.4                      # f-theta focal length, mm
 LAM = 1.07e-3                  # mm
@@ -182,6 +184,9 @@ def main():
                 d = beam_d(h_lens, F_LENS, to_tip)
                 row.update({"beam_at_tip_mm": round(d, 1), "peak_at_tip_W_cm2": round(peak(P, d / 2)),
                             "times_the_limit": round(peak(P, d / 2) / LIMIT, 1),
+                            # the other reading of a maker's limit: power over the 1/e2 circle, half a Gaussian's peak
+                            "power_over_1e2_circle_W_cm2": round(peak(P, d / 2) / 2),
+                            "times_the_limit_by_that_reading": round(peak(P, d / 2) / 2 / LIMIT, 2),
                             "power_at_the_limit_W": round(P * LIMIT / peak(P, d / 2)),
                             "focal_length_for_the_limit_mm": round(f_for(h_lens, to_tip, d_limit), 1),
                             "beam_on_lens_mm": round(2 * w_at(h_lens), 2),
@@ -190,6 +195,33 @@ def main():
                             "beam_at_tip_with_f_minus_6_mm": round(beam_d(h_lens, -6.0, to_tip), 1),
                             "peak_with_f_minus_6_W_cm2": round(peak(P, beam_d(h_lens, -6.0, to_tip) / 2))})
             fit["cases"].append(row)
+    # stock lenses from Edmund's two family lists (focal length as listed, at 587.6 nm), carried to 1,070 nm with the
+    # glass's index; clear aperture 90 % of the diameter, as listed for #21-027 (5.4 mm) and #21-029 (8.1 mm)
+    stock = (("#21-027 (A35, on the Jan 4 list)", 6.0, -12.0, "fused silica", "1064 nm V-coat"),
+             ("#21-026", 6.0, -9.0, "fused silica", "1064 nm V-coat"),
+             ("#21-029 (the list's alternate)", 9.0, -13.5, "fused silica", "1064 nm V-coat"),
+             ("#21-301", 6.0, -6.0, "N-SF11 (dense flint)", "YAG-BBAR"),
+             ("#21-302", 6.0, -9.0, "N-SF11 (dense flint)", "YAG-BBAR"),
+             ("#21-306", 9.0, -9.0, "N-SF11 (dense flint)", "YAG-BBAR"))
+    mouth = DECK_TOP + 28.0 + BODY_LEN
+    fit["stock_lenses_elbows_under_the_dump"] = []
+    for name, dia, f_d, glass, coating in stock:
+        f_ir = f_d * (red_scale.index(glass, 0.5876) - 1.0) / (red_scale.index(glass, red_scale.IR_UM) - 1.0)
+        if name.startswith("#21-027"):
+            assert abs(f_ir - F_LENS) < 0.01, f_ir
+        row = {"lens": name, "diameter_mm": dia, "listed_focal_length_mm": f_d, "glass": glass, "coating": coating,
+               "focal_length_at_1070nm_mm": round(f_ir, 2), "by_lens_height": {}}
+        for h_lens in (H_LENS, 140.0, 155.0):
+            d = beam_d(h_lens, f_ir, h_lens - mouth + TIP_DEPTH)
+            w_l = w_at(h_lens)
+            row["by_lens_height"][f"h {h_lens:.0f}"] = {
+                "beam_at_tip_mm": round(d, 1), "peak_at_tip_W_cm2": round(peak(P, d / 2)),
+                "times_the_limit": round(peak(P, d / 2) / LIMIT, 2),
+                "power_at_the_limit_W": min(round(P * LIMIT / peak(P, d / 2)), 1000),
+                "beam_at_mouth_mm": round(beam_d(h_lens, f_ir, h_lens - mouth), 1),
+                "on_the_lens_rim_W": {"centered": round(P * (1 - through(0.0, 0.45 * dia, w_l)), 2),
+                                      "0.5 mm off": round(P * (1 - through(0.5, 0.45 * dia, w_l)), 2)}}
+        fit["stock_lenses_elbows_under_the_dump"].append(row)
     res["fit_in_the_box"] = fit
 
     # 7. what the dump's calorimeter resolves (F6): the water's rise, and the error of a ratio of two readings when
@@ -240,13 +272,19 @@ def main():
                 f"{r['lens_to_mouth_mm']} mm under the lens")
         if "beam_at_tip_mm" in r:
             line += (f"; cone tip {r['lens_to_cone_tip_mm']} mm under the lens: beam {r['beam_at_tip_mm']} mm, {r['peak_at_tip_W_cm2']} W/cm2 "
-                     f"({r['times_the_limit']} x the limit; the limit is reached at {r['power_at_the_limit_W']} W); a lens of "
+                     f"({r['times_the_limit']} x the limit; the limit is reached at {r['power_at_the_limit_W']} W; as power over the "
+                     f"1/e2 circle {r['power_over_1e2_circle_W_cm2']} W/cm2, {r['times_the_limit_by_that_reading']} x); a lens of "
                      f"{r['focal_length_for_the_limit_mm']} mm would meet it; f -6 mm gives {r['beam_at_tip_with_f_minus_6_mm']} mm, "
                      f"{r['peak_with_f_minus_6_W_cm2']} W/cm2; the beam on the lens is {r['beam_on_lens_mm']} mm, "
                      f"{r['on_the_6mm_lens_rim_W']} W on the Ø6 lens's rim")
         else:
             line += ": no room for the lens above the mouth"
         print(line)
+    print("   stock lenses, elbows under the dump (beam at the cone's tip, peak, times the limit; W on the lens's rim centered and 0.5 mm off):")
+    for r in ft["stock_lenses_elbows_under_the_dump"]:
+        cells = "; ".join(f"{h}: {v['beam_at_tip_mm']} mm, {v['peak_at_tip_W_cm2']} W/cm2, {v['times_the_limit']} x, rim "
+                          f"{v['on_the_lens_rim_W']['centered']}/{v['on_the_lens_rim_W']['0.5 mm off']} W" for h, v in r["by_lens_height"].items())
+        print(f"     {r['lens']}, Ø{r['diameter_mm']:.0f}, {r['glass']}, {r['coating']}, f {r['focal_length_at_1070nm_mm']} mm at 1,070 nm: {cells}")
 
     print("7. the calorimeter: rise, and the error of a ratio of two readings (probes good to 0.03 K / 0.05 K)")
     for r in res["calorimeter"]:
