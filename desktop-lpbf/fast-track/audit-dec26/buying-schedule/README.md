@@ -1155,6 +1155,27 @@ parts (B1), the safety contactors (B2: 5 working days past their float) and the 
 | the laser's seller: the guarantee counted from first power-up, or extended | the power check | not in the plan | - | not asked on record (B7) |
 | the 117 EB shop lead: a blast cabinet with glass beads; thread, bore and roughness gauges | the substrate discs before FT-0; the shop's gates | not in the plan (the Dec 19 review asked for Dec 23) | - | no answer on record (B21) |
 
+**Work on the path that no schedule counts (last pass).** The Dec 19 review gave dates to several pieces of work
+that full power and first tracks need. Since Dec 19 the branch's files have changed only for the scan controller,
+the ledger and one photo, so none of this work has a record of being done or started, and neither the shop's
+62 hours, the list's dates nor my network contains it:
+
+| work | needed for | the review's date | state at `499a3a4` |
+|---|---|---|---|
+| a stand for the Kentek beam dump (and a lens holder if the parked beam is picked): to draw, then to make | S2 full power | drawn by Jan 6 | no Kentek part in `cad/`; in no route, hours table or list |
+| which S2 setup stands (circling or parked beam), and S2's procedure revised for it and sent to the Laser Safety Officer | S2 full power; the review allows 2 to 3 weeks for the officer's reading | Dec 30 | no record; `day0/README.md`: nothing sent (B17) |
+| the control program's S2 mode for that setup | S2 full power | Jan 11 | `control/ftctl/config.py` still has the replaced EKSMA dump's field; no `dump_fitted` flag anywhere in `control/` |
+| port plate S: an owner and a drawing | FT-0 in the box | Dec 28 | no drawing (B5) |
+| the head's tilted mount (1.5°), or a written rule that keeps tracks 30 mm from the lens axis until it is fitted | FT-0's first track | by FT-0 in the box | "not drawn" and "not written" by the review; MK-02d and MK-02e are on the list as drawn |
+| a blasted disc | FT-0's first melt pool | Dec 23, for the question to the shop | B21 |
+| IPG's answer on back-reflection protection for this laser's serial number | FT-0's first melt pool | sent the day the label is read | "not sent" by the review; the laser was due Dec 28 |
+
+Read in the review's tables and "What to do" lists (`shop/rubber-duck-dec18.md`, sections 2 to 4) and checked
+against the branch's files and its commit log since Dec 19. Not checked: whether PRs 505 and 508 carry any of it.
+The substance belongs to the laser, optics and controls audits (section 8). The point for the schedule is that S2
+and first tracks have predecessors with dates before Jan 11 that nobody's hours include; with four people already
+full from Jan 12 (B20), a stand or a mount that still has to be drawn and made is a day or more each.
+
 **Return and guarantee windows against the first real test of each used part:**
 
 | window | closes | first real test | base | high case | with this week's card orders | Facilities on Jan 25 |
@@ -1476,6 +1497,10 @@ nearly free choice that protects the returns, and the count of people is not.
   fiber's core at 400 W (22 W in 1 % of spots) against 0.05 W blasted. Is an unblasted disc a must-fix for the
   used laser, at the 50 W of the first shot as well as at 400 W? And is Xometry's standard bead blast the
   "evenly matte" face the study assumed?
+- **Laser, optics and controls (from section 6):** the Dec 19 review's dated work for S2 and first tracks has no
+  record of being done: the Kentek dump's stand is not drawn, the control program's S2 field is still the
+  replaced EKSMA dump's, the choice between the circling and the parked beam was due Dec 30, the head's tilted
+  mount is not drawn, and the question to IPG about back-reflection protection had not been sent.
 - **Gas and powder:** line 243 buys two cylinders and lines 322, 329-333 the header, with no hold; FT-1's first
   cylinder is a third in the booth (B14). MSC's O-ring for the gland's face seal (line 97) is backordered with no
   date. The percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has
