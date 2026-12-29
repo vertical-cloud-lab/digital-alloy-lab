@@ -25,7 +25,9 @@ the corrected finding.
 **A fourth correction, made in the fourth pass.** F1's fix first said to run the no-emission stop-time test on the
 bench, the first day the laser has power. That would close the interlock loops with the collimator outside any
 enclosure, against the design's own rule for that stage. Withdrawn: the test stays where the design has it, as the
-first step at S2 in the closed box, and the half-shells' fastening is decided before machining instead.
+first step at S2 in the closed box, and the half-shells' fastening is decided before machining instead. My first
+rewrite then said screws that take a tool would cover the stop time; they don't (they delay only what happens before
+the switch opens), and F1's fix now gives the three real choices.
 
 **Two more corrections, made in the third pass.** (1) F2 first gave the lid's burn-through time for a deck that
 reflects like a mirror, without saying that this is the worst case. The deck is a faced plate, whose reflection is a
@@ -60,7 +62,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 
 | # | Rating | Finding | Who, by when | Against the earlier reviews |
 |---|---|---|---|---|
-| F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run decides the half-shells' fastening (screws that take a tool, or toggle clamps and a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
+| F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run and PR 500's owner decide the half-shells' fastening (tool screws, a slow-release knob, or a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
 | F2 | **must-fix** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid. My check: the direct beam stays on the aluminum deck. If the deck reflects like a mirror, up to 360 W lands on the stainless lid, which a sooted 14 gauge sheet holds for 6 to 30 s; if the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 20 places (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
 | F4 | should-fix; **must-fix before the first argon** if the enclosure's air turns out to be recirculated, or nobody can say | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; and the maker's manual doesn't say what the room monitor's relay does when the monitor loses power | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
@@ -122,11 +124,20 @@ one-loop-failed case.
    first emission. Then time the light itself on the dump's photodiode by pressing the E-stop with the box closed.
    Give the test two pass marks: both loops, and one loop alone. The safety relay's own share can be timed on the
    bench at any time, with no laser.
-3. Decide the half-shells before they are machined on Jan 4-6, because the measurement comes after: hold them with
-   screws that take a tool in place of the two toggle clamps, and keep their switches. Then the shell takes tens of
-   seconds to remove, whatever the laser's stop time turns out to be. If the toggle clamps stay, the shells need a
-   guard-locking switch unless the measured time is under about 100 ms (what a hand needs to slide a shell clear and
-   reach the beam, 150 mm or so at ISO 13855's 1.6 m/s).
+3. Decide the half-shells' fastening before they are machined on Jan 4-6, because the measurement comes after,
+   and decide it together with PR 500's fix, whose three routes change the same parts. What matters is the time
+   between a switch opening and a hand reaching the beam; about 100 ms as drawn (150 mm or so at ISO 13855's
+   1.6 m/s). Three choices, cheapest first:
+   - **Screws that take a tool, switches kept.** This does not shorten the exposure once a switch opens. It makes
+     opening during emission a deliberate act with a tool, which is how the design already treats every other
+     joint of the beam path (labels and lockout, P-06e and P-06f). Its weakness: these shells come off for every
+     build, and screws on such a cover tend to get left out.
+   - **A slow-release fastener:** a threaded knob that pulls the switch's key out first and frees the shell only
+     several turns later (the interlock standards' "manually operated delay device"; from memory of ISO 14119, not
+     read here). Shop-made, no electronics, and it covers a stop time of a second by itself.
+   - **A guard-locking switch** in place of each tube switch (about $200 each, my estimate, plus an unlock signal).
+
+   If the measured time comes out under about 100 ms, the toggle clamps were fine.
 
 **A correction to this fix, made in the fourth pass.** I first wrote that the no-emission timing could be brought
 forward to the first day the laser has power, on the bench, and that it "needs no LSO sign-off because there is no
@@ -391,8 +402,10 @@ line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-
    `wiring/cores.py` line 162), the alarm relay is used up by K4, and nothing shows the alarm outside the enclosure's
    door, where the next person to walk in would need it. The procedure's first step on this alarm is "Leave the
    room" (P-06a §9.2). The monitor's second relay (5 A, changeover, set point selectable from 18 to 20.5 %) is not
-   used and could drive a horn and light at the door. Whether one is wanted is EHS's call; the question isn't on
-   the list put to them.
+   used and could drive a horn and light at the door. Partly known: PR 505's attendance draft lists "An alarm that
+   reaches a person outside the room" as "not designed (*gap*)" (P-07i line 68), and question EHS-O1 asks where the
+   sensor should sit. What is new is the maker's figure for the buzzer, that the stack light has none, and that a
+   relay is free to drive a signal at the door. Whether one is wanted is EHS's call.
 
 **Second confirmation.** The published formulas (item 4) bracket my figure for one cylinder: 14.6 % if the argon
 displaces air, 16.0 % if nothing leaves the enclosure, 15.4 % well mixed. The assumptions audit's own recompute
@@ -575,7 +588,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | A handheld oxygen meter, unless EHS lends one. The procedure's lid-opening step already depends on one "borrowed from EHS" | F11, F4 | $100 to $300 |
 | An air mover and a flow indicator for the after-build vent (the argon line's flowmeter starts at 17.7 L/min, above the vent's 10) | F11 | under $150 |
 | Opaque metal blanks with gaskets for any port bore that gets cut before its window and block exist | F3 and the enclosure section | stock on hand |
-| For the beam tube's half-shells: screws that take a tool cost nothing. A guard-locking switch is the alternative if the toggle clamps stay | F1 | none, or about $200 for the switch |
+| For the beam tube's half-shells: nothing for tool screws or a shop-made slow-release knob; a guard-locking switch for each shell otherwise | F1 | none, or about $200 a switch |
 | A normally closed 24 V valve for the regulator's outlet, held by K4, so the room monitor shuts off the hose too | F4, faults 15 and 32 | about $150 |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
 | A second relief for the box (a 1/2 in. check valve cracking at 1/3 to 1/2 psi), only if the clamped lid proves tight at 60 mbar | F5 | under $60 |
@@ -588,7 +601,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | The deck (MK-01) | Put the build plates' bead-blast note on the exposed top face. Mask the seal lands and the seats of the bed blocks | F2 |
 | The box: the three port bores | Don't cut them until their windows and blocks, or blanks, exist | F3 and the enclosure section |
 | The box's door: the relief's hole and the vent's bulkhead | Lay both out on the real door, clear of its ground stud and its clamps. If the lid proves tight at 60 mbar, add the port for a second relief (a low-pressure check valve) while the door is on the mill | F5 |
-| The beam tube's half-shells | Decide before the toggle clamps' holes are drilled: screws that take a tool (my suggestion), or toggle clamps and a guard lock | F1 |
+| The beam tube's half-shells | Decide the fastening before the toggle clamps' holes are drilled, with PR 500's fix: tool screws, a slow-release knob that opens the switch first, or a guard lock | F1 |
 | The gas panel plate | Leave room for the vent's air mover and its flow indicator | F11 |
 | The deck's stud holes | No change expected: the Wiegmann's stud pattern matches the Saginaw's. Confirm with a ruler | (for the mechanical audit) |
 
