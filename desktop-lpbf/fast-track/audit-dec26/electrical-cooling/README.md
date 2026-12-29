@@ -125,7 +125,7 @@ ground studs). The wire list has to be regenerated before the cabinet is wired f
 | The scan controller's reset button, with its optocoupler and cable if it goes at the station | S4 |
 | A second relief valve (set to about 42 psi), a spare ball valve, a push button, a 3/8 in. spring check valve and a compound gauge for the booster's suction: about $120 | C1, C2, C9 |
 | Four low-ESR capacitors of about 2,200 µF at 25 V or more, for the head's end of the ±15 V cable (about $10), two a rail in parallel (about 4,400 µF a rail; each rail's pair carries about 2 A rms on the hardest pulses; more than about 5,400 µF a rail could make the supplies start in their current limit), and a small box for them by the head. On the −15 V rail the plus lead goes to GND: mark the box and check with a meter before the head is plugged in. With the cable and panel wires PR 506 draws, the set point alone no longer keeps the head inside 15.0 to 16.5 V on 6 A pulses (E3, added Dec 29). Not a catalog LC filter: see E3 | E3 |
-| Optional hedge: two FAZ-D6 breakers ($58) in case the head's supplies trip their FAZ-C6 breakers on inrush | inrush |
+| Optional hedge: two FAZ-D6 breakers ($58) in case Q2 (both head supplies) or Q3 (the 24 V and 5 V supplies) trips its FAZ-C6 on inrush | inrush |
 | Before the order: the loop R page (C4), so that row A41 is bought as named parts. Joint by joint that is about two dozen joining parts and as many clamps (`cooling-joints.md`), with R 1/2 (BSP) adapters at the chiller, an elbow between the flow switch and the meter, and tees for the two gauges. A41's $150 is probably $200 to $250 short (estimate) | C4 |
 
 **Before the cabinet is wired from PR 506's list (Jan 5 to 7 in the break plan):** regenerate the list with
@@ -332,6 +332,10 @@ Electrical (details in `electrical-cold.md`):
   list (the table under "The terminal check" in `electrical-cold.md`).
 - The door is bonded, and the door's controllers clear what is behind them by 53 mm or more.
 - The cabinet's cord, plug and gland fit each other; the gland is at the top of its range.
+- The loads (retry run): PR 500's 15 A main has room, since PR 500 puts the cabinet's real peak at 8.5 A (the
+  supplies' nameplates sum to 17.4 A), and PR 506's 24 V row is 140 W against the supply's 240 W. Both head
+  supplies are on one breaker (Q2), so a trip can't leave the head with one rail; one supply in hiccup still
+  can, which is what the two reverse diodes are for.
 
 Cooling (details in `cooling-cold.md`):
 

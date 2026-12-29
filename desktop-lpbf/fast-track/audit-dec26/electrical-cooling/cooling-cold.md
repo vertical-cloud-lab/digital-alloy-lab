@@ -555,7 +555,8 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
 - **TEYU's flow-alarm threshold and delay, the CW-6000's own F-parameter defaults, and which pins of the alarm
   port are closed when healthy.** The CW-6000 manual's tables came through scrambled and the port's diagram is a
   picture. The F-parameters in C6 are the CW-5200's.
-- **The chiller seller's shop pages** (HTTP 429, twice) and **the motor's real nameplate** (a seller's table only).
+- **The chiller seller's product pages** (HTTP 429, twice; the retry run read the store's own search data instead,
+  C7) and **the motor's real nameplate** (a seller's table only).
 - **The strainer's flow coefficient.** I did not read its seller's sheet; table F sweeps the strainer. (The
   flowmeter's rating, which the first pass couldn't read, came through in the retry run: 150 psi at 70 °F.)
 - **The laser's water ports and the head's push-ins** (thread and size, or push-in). Neither is in the files.
