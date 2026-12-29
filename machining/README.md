@@ -87,6 +87,10 @@ holders and stick-outs before trusting a holder finding.
 | [`jobs/MK-22b`](jobs/MK-22b/) | the bandsaw blank, PR 504's three DM-1 posts (O12221-O12223), and the slot cut with the route's slitting saw (`O12224`, written for this test). Checks: [`out/checks.md`](jobs/MK-22b/out/checks.md) |
 | [`jobs/MK-04-lathe`](jobs/MK-04-lathe/) | PR 504's ST-25Y op 1 for MK-04 (O20401): facing, turning, drilling and boring on the axis, live axial and radial holes |
 
+The test video (unlisted, rendered from this branch at `a40cddf4`) is https://youtu.be/P_K25n3zDbM, and
+[`jobs/MK-22b/out/stills.jpg`](jobs/MK-22b/out/stills.jpg) has two frames from each MK-22b clip. Re-render both
+after any change to a job or to the renderer.
+
 Inputs are copies, so the test doesn't depend on the branches they came from. They are MK-22b's STEP from
 `fab/out/xometry/step/MK-22b-pr364.step` on `claude/desktop-lpbf-fast-track` at `499a3a40`, and the
 programs from PR 504's `shop/programs/` at `cf54bf05`. `EVERY-STEP-CLIPS.md` lists the every-step video's clips to replace.
