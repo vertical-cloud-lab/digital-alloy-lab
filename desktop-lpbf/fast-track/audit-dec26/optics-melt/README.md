@@ -1473,3 +1473,53 @@ report's figures. Every conclusion of F5 stands.
 
 - **Not re-checked by the retry** (no time left in the job): F2's seam counts, F4's thermal lens, F7's clipped
   watts, F10's counts against the 30 mm rule, F13's mirror warm-up, and the makers' documents.
+
+### 9.1 Makers' documents, read a second time
+
+- **F13:** SCANLAB's hurrySCAN series sheet and product page (found by a fresh search) give, for the 20, 25 and 30,
+  "air cooling of the deflection mirrors", clean, filtered air at 20 l/min and Δp < 2 bar, and the 25's 1,500 W
+  rating "with air cooling". Water: 5 l/min, Δp < 0.1 bar, p < 4 bar. As the report says.
+- **F4:** DigiKey lists the LINOS 4401-288-000-20 as "Optical Glass 1064nm 254mm 20mm", and Excelitas's catalog
+  puts it in the 1064 nm table headed "Optical Glass", a family apart from the fused-silica lenses. As the report says.
+- **F5:** Laser Components' drawing of the LC-ABD-2C (12/23, V6, read directly): body Ø2.75 in. [69.8 mm], 4.50 in.
+  long and 5.43 in. with the fittings (114.3 and 137.9 mm), a Ø2.00 in. aperture, "Maximum damage threshold: 150
+  watts/cm²", fittings on 1/4 in. BSPP, 50 psi at most, and 0.94, 2.83 and 5.67 L/min for up to 200, 500 and
+  1,000 W. As the report says.
+
+### 9.2 New: the Wiegmann's lid is probably about 20 to 24 mm lower than the CAD's (F7, and with it F5)
+
+- **Place:** `cad/out/checks.md` and `cad/ft_model.py` at 499a3a4 (the lid's inner face 226.5 mm above the box's
+  floor, from the Saginaw's 8 in. body on a 25 mm formed collar); the box that was bought is the Wiegmann SSN4161208.
+- **What the maker's drawing shows:** Wiegmann's sales drawing HWDSSN4161208-S
+  (<https://hubbellcdn.com/salesdrawings/HWDSSN4161208-S.pdf>; Hubbell's server refuses the runner, so it was read
+  through a lab Pi; not committed, it is marked proprietary) gives an 8.00 in. tub depth and a 9.03 in. overall depth
+  with the lid and its four clamps. The lid is drawn as a flat cover on the tub's rim with a foam-in-place gasket and
+  no collar, so its inner face is about 8.00 in. above the tub's outer bottom: about 203 mm, plus the gasket, less the
+  floor's thickness. Neither of those is dimensioned. That puts the lid's inner face about 20 to 24 mm below the
+  CAD's 226.5 mm. **Suspected, from the drawing; the box (due about Dec 30) settles it.**
+- **What follows, from F7's own sweep** (section 2, F7) and the retry's script:
+  - **MK-02e at 26.6 mm, as on the Jan 4 list, would not work in this box.** At 20 mm below the CAD's lid the
+    holder's lip takes 73 to 200 W of 255 W at bar 3's far corners. By F7's rule (1 mm less cover for each
+    millimeter the lid is lower) the cover that keeps the slide at z 130 is about 3 to 7 mm tall, if the holder's
+    design allows a cover that short. Holding MK-02e on Jan 4 (F7's fix) is now the expected case, not a precaution.
+  - **The window flange's Ø88 bore (MK-02b) clips there too:** up to 8 W at 20 mm below by F7's sweep. That is the
+    branch of F7 where the Dec 18 review's answer (trim the blanks, or open the bore) applies. Release the held
+    ring and flange order only after the beam cone is run at the measured lid height, or accept trimmed blanks.
+  - **The beam tube (MK-10a) gets about 20 to 24 mm longer.**
+  - **F5's dump lens:** with the window's seat 20 to 24 mm lower and the dump where it was, a −12 mm lens in the
+    seat is 1.8 to 2.1 times Kentek's limit at 400 W and a −9 mm lens 1.04 to 1.22 times; a −6 mm lens is 0.48 to
+    0.56 (`out/retry_checks.json`, section 5, by the retry's thin-lens model). This is F5's own statement that the
+    lens follows the lid's height ("10 mm lower [than the optics note] only −6 mm does"), now with a likely height.
+- **Second check:** F7's "15 mm below" and "20 mm below" rows, recounted by a helper in the first run, bracket this
+  case; the retry did not run the cone again at 20 to 24 mm.
+- **Smallest fix:** unchanged from F7: read the lid's inner face off the box the day it arrives, put it in the CAD and
+  run the cone again before MK-02e is ordered and MK-10a is made. Expect a cover of a few millimeters and the −6 mm
+  dump lens.
+- **Rating:** F7 stays should-fix. The drawing makes its costly branch the likely one.
+
+### 9.3 For the other audits, from the Wiegmann's drawing
+
+- **Frame and box:** the lid is 14.19 × 10.38 in. on a 16.00 × 12.00 in. tub, so the opening is smaller than the
+  tub: check that the deck, the build module and anything else put in through the top fits the opening. The lid
+  hangs on a 13 in. continuous hinge with four hold-down clamps and a hasp, and the tub has four external mounting
+  feet. The wall thickness is not on the drawing; the listed 24 lb suggests sheet about 2 mm thick (an estimate).

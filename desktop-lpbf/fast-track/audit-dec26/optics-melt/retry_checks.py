@@ -93,6 +93,12 @@ out["4_lack_of_fusion"] = {f"layer_{t:g}um": round((h / W) ** 2 + (t / D) ** 2, 
 out["4_lack_of_fusion"]["energy_J_per_mm3"] = round(255.0 / (1250.0 * 0.10 * 0.030), 1)
 out["4_lack_of_fusion"]["energy_J_per_m"] = round(255.0 / 1.25, 1)
 
+# 5. F5 again, for a lid 20 to 24 mm lower than the CAD's (the Wiegmann's sales drawing: an 8.00 in tub and a flat lid
+#    on its rim, against the Saginaw's 8 in body and 25 mm collar that the CAD's 226.5 mm comes from). The window's
+#    seat moves down with the lid; the deck and the dump do not.
+out["5_F5_seat_for_a_lower_lid"] = {f"lid_{dz:g}mm_lower_f{f:g}": at_absorber(167.7 - dz, f)["peak_over_limit"]
+                                    for dz in (20.0, 22.0, 24.0) for f in (-12.0, -9.0, -6.0)}
+
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     (here / "out").mkdir(exist_ok=True)

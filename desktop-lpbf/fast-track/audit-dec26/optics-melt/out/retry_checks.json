@@ -93,5 +93,16 @@
   "layer_60um": 0.842,
   "energy_J_per_mm3": 68.0,
   "energy_J_per_m": 204.0
+ },
+ "5_F5_seat_for_a_lower_lid": {
+  "lid_20mm_lower_f-12": 1.79,
+  "lid_20mm_lower_f-9": 1.04,
+  "lid_20mm_lower_f-6": 0.48,
+  "lid_22mm_lower_f-12": 1.93,
+  "lid_22mm_lower_f-9": 1.13,
+  "lid_22mm_lower_f-6": 0.52,
+  "lid_24mm_lower_f-12": 2.08,
+  "lid_24mm_lower_f-9": 1.22,
+  "lid_24mm_lower_f-6": 0.56
  }
 }
