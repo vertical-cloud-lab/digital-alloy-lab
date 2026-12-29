@@ -35,7 +35,9 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    correction 18), with a second check after the rewrite ([`final-check2.md`](final-check2.md): 16 more, most of
    them small). And one run the three lid models had left open, the lid in air with an absorptance that rises
    as it heats, with an independent check of it ([`rising-check.md`](rising-check.md)). I also read the eyewear
-   maker's page at first hand, which a helper had not been able to open (F7).
+   maker's page at first hand, which a helper had not been able to open (F7). Last, a helper checked two things
+   I found late ([`key-check.md`](key-check.md)): F1's credit to PR 500 (correction 19) and one more single
+   fault (row 38).
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -121,6 +123,15 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     (correction 2). The report was rewritten before it was posted. A second check of the rewrite
     ([`final-check2.md`](final-check2.md)) found 16 more, among them the same fault a third time: the lid's times
     in air given without "under a mirror-like deck".
+19. **F1's label gave PR 500 too little credit.** I had labeled "the half-shells, the measurement and the lock"
+    as new, and cited PR 500 §7 only for asking for the lid's opening time. That section already has the 515 and
+    1,015 ms, the rule from ISO 14119, the opening time as a thing to measure, and both a guard-locking switch
+    and a slow latch, all for the lid. I found this myself at 4:20, looking for something else, and a helper
+    then checked it against PR 500 line by line ([`key-check.md`](key-check.md)). What is new in F1 is narrower:
+    the half-shells open before the lid, so PR 500's check and fixes are aimed at the second guard; the reach
+    and exposure figures; the tool-screw option; and the decision before the Jan 4-6 machining. The rating and
+    the fix do not change. The same helper checked one single fault I had not listed, now row 38, and corrected
+    my first wording of it in two places (I had the daily proof test finding it; as coded it may not).
 
 ## What was read, and at which commits
 
@@ -150,7 +161,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 
 | # | Rating | Finding | Who, by when | Against the earlier reviews |
 |---|---|---|---|---|
-| F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run and PR 500's owner decide the half-shells' fastening (tool screws, a slow-release knob, or a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
+| F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run and PR 500's owner decide the half-shells' fastening (tool screws, a slow-release knob, or a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The 515 and 1,015 ms, the rule that a guard with no lock must take longer to open than the beam takes to stop, the opening time still to be measured, and a guard-locking switch or a slow latch as the fix: **known, still open, for the lid only** (the design's own PR 500, its §7). That the half-shells open first, so that the check and the fixes belong on them; the reach and exposure figures; the decision before the Jan 4-6 machining: **new** |
 | F2 | **must-fix for the documents; for the deck, should-fix for builds and must-fix before S2's first power step** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid or its gasket. My check, confirmed by an independent one: with the cover-slide holder fitted the direct beam cannot reach the floor, a wall or the lid: it stays on the aluminum deck and the parts standing on it. If the deck reflects like a mirror, up to 360 W goes on to the stainless lid and the door gasket; an oxidized or sooted 14 gauge lid holds that for 6 to 36 s by three models (3 to 13 s if the melt is blown clear as it forms), a clean one for five minutes or more in argon; in air, as at S2, a new 14 gauge lid goes in 11 to 29 s at the 400 W step and holds at the 200 W step. If the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified. In a build it takes two faults to stand the beam there; at S2, where the beam is parked on purpose, one | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 23 places, with 13 more where the documents disagree with each other (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent, and soon: PR 505's question list says three of the LSO's answers block S2's first emission, so the packet is on the path to first light | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
 | F4 | should-fix for the figures and the hardening; **must-fix before the first argon:** knowing whether the enclosure's air is fresh, and deciding where the cylinder and its line relief stand | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; the maker's manual doesn't say what the room monitor's relay does when the monitor loses power; and three single faults release argon upstream of every valve the monitor closes (a hose off, a failed regulator, a broken high-pressure side) | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). A failed regulator's flow: **known, deferred** (PR 506 gives the 950 std L/min and leaves the calculation to a later run); what it does to the room's oxygen is **new**. The duct, the orifice's place and the relay: **new** |
@@ -193,7 +204,13 @@ comes back is the bed's own scatter through the window, from about 0.45 m: about
   "two half-shells with 2 toggle clamps" (`fab/README.md`), they "slide out sideways" (`README.md` line 388), and PR
   500 notes "The lid can't open until the tube's half-shells slide off", on every build. A tongue switch opens after
   6 ± 3 mm of travel (10 mm and 60 N if it has to force a welded contact open; *data sheet*, Omron D4NS), and then
-  the shell is free. PR 500 §7 asks for the lid's opening time only. The Wiegmann's door closes with four screw
+  the shell is free. PR 500 §7 ("Reaction time and the lid") already has most of the rest, for the lid: the 515 and
+  1,015 ms; the rule ("ISO 14119 asks for guard locking when the overall stopping time is longer than the time to
+  reach the hazard"); the lid's opening time as a thing to measure "at the arrival checks"; and two fixes, "a
+  guard-locking switch that holds the lid" and "a lid latch that takes longer than that to release". It asks none
+  of this of the half-shells, though its own text says they come off before the lid. That is what this finding
+  adds: the same check and the same two fixes belong on the half-shells, before they are machined (correction
+  19). The Wiegmann's door closes with four screw
   clamps (one at each end, two on the opening side) and has a padlock hasp (*data sheet:* the maker's drawing, read
   at first hand). The clamps do not make the lid a slow guard, as I first wrote: they are undone before the lid's
   switch opens, as any screw is. The lid is second only because the tube has to come off first.
@@ -202,7 +219,8 @@ comes back is the bed's own scatter through the window, from about 0.45 m: about
   but not locked, "The access time shall be longer than the
   overall system stopping performance." The half-shells are such a guard. By the makers' figures the stopping
   performance is up to 515 ms; the access time is about 75 ms (fix 3 below). As drawn, the clause is not met unless
-  this laser stops far faster than its maker's bound.
+  this laser stops far faster than its maker's bound. PR 500 §7 states the same rule, from secondary sources; the
+  first-hand reading adds the clause and its wording, not the rule.
 - The other two rows are not safety paths. The 1 ms row is the gate line, which is driven by firmware (F6). The day-0
   README still tells the LSO "A relay on its auxiliary output pulls the scan card's /STOP input, so the list stops in
   hardware"; that relay is a "later" fallback for the RTC4 (PR 506 `wiring/README.md`).
@@ -210,7 +228,7 @@ comes back is the bed's own scatter through the window, from about 0.45 m: about
 **Second confirmation.** A helper that was given the documents and the design, but not this finding, reached it on
 its own ([`claims-lso.md`](claims-lso.md), item 1). The makers' figures were read from the makers' documents, not from
 the repo's summary. Two earlier reviews, read afterwards, have the same 515 ms and 206 J (PR 561's row EHS-10 and
-PR 653's S7). One caution from PR 561 (its row CTL-02) belongs here: the day-0 pass mark for the chain test is "drop < 500 ms", which
+PR 653's S7), and so does the design itself (PR 500 §7: 515 and 1,015 ms). One caution from PR 561 (its row CTL-02) belongs here: the day-0 pass mark for the chain test is "drop < 500 ms", which
 is the maker's bound for a healthy laser, so a unit at its limit would fail, and there is no pass mark for the
 one-loop-failed case.
 
@@ -225,10 +243,12 @@ one-loop-failed case.
    Give the test two pass marks: both loops, and one loop alone. The safety relay's own share can be timed on the
    bench at any time, with no laser.
 3. Decide the half-shells' fastening before they are machined on Jan 4-6, because the measurement comes after,
-   and decide it together with PR 500's fix, whose three routes change the same parts. What matters is the time
+   and decide it together with PR 500's routes to its required performance level (a different matter from its §7),
+   which change the same parts. What matters is the time
    between a switch opening and a hand reaching the beam; about 75 ms as drawn (150 mm, my estimate of the reach,
    at the 2.0 m/s that ISO 13855 gives for a hand within 500 mm, by a published summary of the standard). Three choices,
-   cheapest first:
+   cheapest first. The second and third are PR 500 §7's two fixes for the lid, moved to the half-shells; the first
+   is mine:
    - **Screws that take a tool, switches kept.** This does not shorten the exposure once a switch opens. It makes
      opening during emission a deliberate act with a tool, which is how the design already treats every other
      joint of the beam path (labels and lockout, P-06e and P-06f). Its weakness: these shells come off for every
@@ -238,6 +258,7 @@ one-loop-failed case.
      stop time of a second by itself. (That the interlock standards name such a fastener is from memory; it was not
      in the pages of ISO 14119 I could read.)
    - **A guard-locking switch** in place of each tube switch (about $200 each, my estimate, plus an unlock signal).
+     PR 500 names Omron's D4NL and D4SL-N as switches of this kind, "neither is chosen or priced".
 
    If the measured time comes out under about 75 ms, the toggle clamps were fine.
 
@@ -948,6 +969,10 @@ door's holes are cut.
   channels to each switch should run in separate cables or shielded pairs. PR 500 already asks for separate cables
   (for its common-cause score) and already rates the thermostats PL b; the maker's conditions are a second reason
   for both, not a new finding.
+  Added in the seventh pass: a switch's key that comes off its guard and stays in the head closes both channels
+  at once (fault row 38). PR 500 lists "ISO 14119's PL d cap with one actuator" among the values it took from
+  secondary sources and does nothing more with it; neither it nor the four reviews names a loose key as a
+  fault (the reviews were searched by keyword, not re-read).
 - **F10.** PR 505's README: the "now" build defers the exhaust oxygen transmitter that the supervisor needs to finish
   a purge, the extra thermocouples (the supervisor then faults on an open thermocouple), the port windows (open
   bores unless blanked with metal), and the reset and start buttons the board and the laser need.
@@ -1099,12 +1124,18 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 35 | The collimator's clamp left loose after service | nothing; the guide-beam check after beam-path service (P-06d, A16) | emits normally | | | | no while it sits in its sleeve, where gravity holds it (my reading); an open collimated beam if it is ever out with the loops closed |
 | 36 | The argon runs out or stops mid-build (in the $35,000 build) | the operator, at the dial gauge. The cylinder and box pressure transmitters are deferred (PR 517's G2d and G6b), and the trace analyzer's sample is pushed only by the box's own pressure (io-list G-05: "no pump as standard"), so the sample stalls when the argon does and the reading stays low (my reading) | keeps firing | none | on | continues | not directly: a fire stays in the closed box. But the one reading that should stop the laser is stale just when it is needed |
 | 37 | The delivery fiber is damaged outside the box: bent under its minimum radius, crushed, or hurt in freight (added in the sixth pass; my reading) | not known for this unit. Nothing in the repo says its cable carries a break-detection loop, and the I/O list has no such signal. The laser's own back-reflection trip may or may not act (*suspected*) | emits from the damaged spot until it trips or someone stops it | | | | **yes: the 2 m of fiber from the laser to the head is outside every enclosure** (a bare fiber end is a 23 m hazard distance on the LSO sheet). The guards are the receiving draft's rule (no bend under 200 mm) and the weekly check. The route as drawn has four bends at R 145 (`fast-track/README.md` lines 669-670): above the maker's minimum for an unstressed fiber (100 mm), below its 200 mm for a stressed one, and below the receiving draft's 200 mm if that is a radius (the draft says it does not know whether it is a radius or a diameter) |
+| 38 | A guard switch's key comes off its guard and stays in the switch's head: its two M4 screws back out, the tube key arm's two M3 screws and epoxy let go of the shell, or the key breaks (added in the seventh pass and checked by a helper, [`key-check.md`](key-check.md)). As drawn the key's screws have a spring washer and the maker's torque, with no thread-lock or captive screw (PR 506 `wiring/drawings/README.md`). Whether a freed key stays in the head is not known: the files give only the maker's extraction force, 30 N at most | no device: both channels and the monitor contact follow the key, so the relay sees no mismatch. A person may see the key left in the head. The daily proof test finds it only if that half-shell is taken off alone, and as coded (`commission.chain_proof_test`, unchanged on PR 510) and as written in PR 505's operating procedure it opens "the beam tube" as one device, so the other half-shell's switch can hide it. PR 500 asks for each half-shell alone; not yet written | emits normally. With that half-shell slid off it keeps emitting until the other shell's switch opens, then off within 515 ms | | | | not by itself. **If that half-shell is then slid off during emission (row 2's act), the tube is open to view and to a hand with no stop at all until the other shell moves.** A key left in the lid's switch is hidden and harmless by itself: both shells are off before the lid lifts |
 
 Seven rows end with a person at risk after one fault: row 2, where the stop comes but up to 515 ms late; rows
 15, 24, 29, 32 and 37, where no automatic stop is known to reach the cause; and row 16, where the only stop is in
 software and works only if the monitor's 4-20 mA output is on. Nothing detects rows 9, 12, 19, 26, 32, 34 and 35
 when they happen (row 32 is in both lists, so thirteen rows in all); row 36 is left to the operator's eye on a
-dial, and rows 3 and 4 wait for the next proof test. Row 19 is the worst of the undetected ones (the laser fired
+dial, and rows 3, 4 and 38 are faults that lie hidden until a guard is next opened. Rows 3 and 4 wait for the next
+proof test. Row 38 is not reliably found even then, because the test opens the tube as one device, and it leaves
+more undone: a welded contact leaves the switch's other channel working, a key left in the head closes both. It
+is not among the seven because it needs row 2's act as well. Its fix is small: a paint mark across each key
+screw at assembly, looked at when the shells come off, and the proof test opening each half-shell on its own,
+which PR 500 already asks for. Row 19 is the worst of the undetected ones (the laser fired
 into air: a fire or deflagration in the closed box). It is not among the seven because, by my reading, it needs
 more than the one fault: the box left un-purged as well as the analyzer reading low, and for a deflagration powder raised and lit.
 If it does happen, the dust analysis's own consequence is a "door or window could fail toward the operator", and
@@ -1167,7 +1198,8 @@ here.
 | Item | Label | Where the earlier review has it, and what differs |
 |---|---|---|
 | F1: 20 ms on the LSO sheet against 515 ms | known, still open | PR 561 row EHS-10 (Dec 18): "400 W x 0.5 s = 200 J (400 J at 1 s), not 8 J". PR 653 S7 (Dec 25): must-fix for the documents, its change D1. Same numbers as mine. Both stop at correcting the sheet |
-| F1: the half-shells as the fastest guard; hand travel and exposure at each stop time; the half-shells' fastening decided before machining; a lock if the toggle clamps stay | new | PR 653 has the lid's opening time as unmeasured (from PR 500) and nothing on the tube. PR 561 asks for a photodiode timing "when the lid opens" |
+| F1: the half-shells as the guard that opens first, so that the timing check and a lock or slow fastener belong on them; hand travel and exposure at each stop time; the tool-screw option; the fastening decided before machining | new | PR 500 says the half-shells come off before the lid (its lines 21-22 and 92-93), but its §7 measures, locks or slows only the lid. PR 653 has the lid's opening time as unmeasured (from PR 500) and nothing on the tube. PR 561 asks for a photodiode timing "when the lid opens" |
+| F1: the 515 and 1,015 ms path; guard locking where the stop takes longer than the access; a guard-locking switch or a slow latch; the opening time to be measured | known, still open | Not from the four reviews: the design's own PR 500 §7, for the lid. I had labeled the lock and the measurement as new until the seventh pass (correction 19) |
 | F2: the beam-catch strip is in no build document; the full-field check was never written | new | in none of the four |
 | F2: where a stalled beam lands and what it does there | new, and **an earlier conclusion I think is wrong** | PR 561's top risk 2, from its recompute R11: "A focused, stationary 400 W beam goes through 1.9 mm stainless in about 5 ms (0.2-110, C44)", on the premise that "The wall at the plate edge is at nearly focus". In FT-1 no wall or floor is within 50 mm of the focus, the direct beam cannot reach a wall at all, and with the holder fitted it cannot leave the 10 mm deck. (Thin stainless parts inside the box are nearer the focus and in reach, by the independent check: the hopper, the stage shield, a pin. For those PR 561's figure is the right order, and the harm is to the part.) R11's own figures for a defocused beam (0.1 to 0.6 s at 50 to 100 mm) sit beside my lower bounds (0.05 to 0.19 s) for the one place the direct beam can meet the box itself, the floor in front of the deck with the holder out. Its call for a thicker plate in the scan's view and for a burn test is right, and is F2's fix |
 | F2: does the closed box hold a standing beam? | **an earlier conclusion I think is wrong** (not shown, at least) | PR 653, on a gate stuck on: "Nothing for people. The housing is closed whenever the laser's interlock loops are", and "The enclosure must hold it passively. Rule LAS-13 ... already require that". It takes the rule as met. Nobody had tested it. My check says it is met if the deck is matte, and not otherwise |
@@ -1291,7 +1323,12 @@ are its own, on Dec 25):
   Ø62.1 itself is known from the Dec 18 review, and the README says it "still has to be redone". The repo also
   carries two head limits, ±0.26 / ±0.40 rad in `process/optics.py` and ±0.35 rad in `control/ftctl/config.py`
   line 254; the stage shield is in the beam's reach under the first and not the second. PosAck is out of the status mask (F6). The "now" build can't make permit P1
-  without the trace analyzer's relay wired, and has no PERMIT RESET or LASER START button.
+  without the trace analyzer's relay wired, and has no PERMIT RESET or LASER START button. **The daily proof
+  test** (`commission.chain_proof_test`, the same on PR 510) opens "the beam tube" as one device; with a switch on
+  each half-shell it has to open each on its own, as PR 500 already asks, or one shell's switch hides the other's
+  fault (row 38). Its "lid alone" step may not be possible as drawn: by PR 500 the lid can't lift until the
+  half-shells are off, which opens the chain first, so the lid's own switch is never shown to open a made chain
+  (*suspected:* the checking helper's inference, not checked on the CAD).
 - **Laser bring-up:** the G9SE's output contacts need at least 4 mA at 24 V (*data sheet*). The io-list gives the
   laser's interlock loops only an upper bound ("24 VDC from the laser, < 1 A", row L-02), not the real current. If it
   is under 4 mA, the contacts may fail to make (safe, but the laser won't arm). Measure it when the loops are mapped.
@@ -1342,7 +1379,7 @@ are its own, on Dec 25):
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
-Helpers. Thirteen helper agents, never more than two started by me at once: makers' data sheets
+Helpers. Fourteen helper agents, never more than two started by me at once: makers' data sheets
 ([`datasheets.md`](datasheets.md)), the literature ([`literature.md`](literature.md)), the LSO documents claim by
 claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`claims-ehs.md`](claims-ehs.md)), the
 comparison with the system review, after my findings were pushed
@@ -1352,8 +1389,9 @@ after its corrections ([`reread2.md`](reread2.md)), an independent model of the 
 ([`lid-independent.md`](lid-independent.md)), a third re-read of the text added since the first
 ([`reread3.md`](reread3.md)), a check of my final report against this file
 ([`final-check.md`](final-check.md)), an independent check of the rising-absorptance lid run
-([`rising-check.md`](rising-check.md)) and a second check of the final report after its rewrite
-([`final-check2.md`](final-check2.md)). Each file says
+([`rising-check.md`](rising-check.md)), a second check of the final report after its rewrite
+([`final-check2.md`](final-check2.md)) and a check of one late fault row and of F1's credit to PR 500
+([`key-check.md`](key-check.md)). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
