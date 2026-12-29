@@ -193,6 +193,12 @@ Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own dr
   asks for it to be checked against the CAD before cutting. No review or branch ran that check. Run on the
   repo's Saginaw model and on the Wiegmann's STEP, the hole lands on the door's gasket on both, and on the
   Saginaw it removes the door's ground stud ([`checks/relief_hole_on_door.py`](checks/relief_hole_on_door.py)).
+- **The head's return window (C-16): an earlier review was right and this audit's first pass was not**
+  (retry run). The system review (PR 653) gave the head's eBay window as Jan 21-25. The first pass set that
+  aside because the head was delivered Dec 28 ([`reviews/notes-system-ablation.md`](reviews/notes-system-ablation.md)
+  lines 52-53). But eBay counts a late package's 30 days from its estimated delivery date (its Money Back
+  Guarantee policy; PR 563's `shop/returns.md` item 6 says the same), so by `bought.csv`'s Dec 24 estimate the
+  head's window closes about Jan 23. PR 620's storyboard has Jan 21-25 too.
 - **PR 506's own drawings against the model (C-38 to C-43, new; found Dec 29 by the retry run, from the first
   attempt's last helper, each re-checked).** The reviews count the beam-tube switches (L08) and list the window
   ring's 67L075 switches as a part (the assumptions audit's CTL-18); none places them. The switch bracket that

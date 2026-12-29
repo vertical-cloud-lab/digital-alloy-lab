@@ -108,7 +108,9 @@ OWN = {
              "review's and predate the Dec 28 delivery. Added Dec 29 by the retry run: PR 563, which targets PR 294 and "
              "was not read before, already says eBay counts a late package's 30 days from the estimated delivery date; "
              "that makes the eBay windows (head, analyzer, stage, lens) close about Jan 22-23, not Jan 27 as this "
-             "report first said."),
+             "report first said. The system review (PR 653) gave the head's window as Jan 21-25 from the shop review's "
+             "dates; the first pass set that aside because the head was delivered Dec 28 "
+             "(reviews/notes-system-ablation.md), which was wrong: the review's dates stand."),
     "C-38": ("new", "study-rev-a1/review/system/evidence/other_ends.md line 327 (the switch count only, which is L08)",
              "No review places the beam-tube switches or checks the door's swing against anything PR 506 hangs under "
              "the collar. Found by PR 506's drawings against the model (checks/pr506_drawings.py)."),
