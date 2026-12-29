@@ -339,6 +339,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
   analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop.
+  The design's own detection is planned and `later`: cylinder transducers with an "Enough argon" check before a
+  build and a "Low cylinder" warning, and a box-pressure transmitter with a "Box under room" warning (PR 517
+  4395741 `gas-monitoring/README.md:36-41, 244-253`; they are proposals, "`ftctl` isn't changed here"). Until then
+  the stand-in is that "the operator reads the 25GX regulator's inlet gauge before each build" (`:39`), which
+  covers a build that fits in one cylinder and not one that needs two swaps.
   Two smaller things in the same budget: the Jan 4 list orders two cylinders (`shop/out/jan4.csv:243`) and a
   two-cylinder header (`:332`, Harris 9103310, needed "by first tracks"; the second cylinder and the header are
   about $650 together), while
