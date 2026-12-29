@@ -48,7 +48,8 @@ board's edge, and PR 556's pin list against round 6's.
 
 ## Findings, in rank order
 
-None is rated must-fix. Five are should-fix; the rest are later.
+None was rated must-fix in this pass; five are should-fix and the rest later. The final report raises S5 to
+must-fix, as an arrival rule (see the second look and README section 4).
 
 ### S1. The oxygen instruments' 0 V and the Pi's ground have no wire to the control 0 V; a USB ground is the only return (should-fix)
 
@@ -146,7 +147,7 @@ None is rated must-fix. Five are should-fix; the rest are later.
 - **Who, when.** The enclosure's owner; before the 1590D is machined and on the Jan 4 list.
 - **Second confirmation.** Walk PR 556's `arm()` prompt on the assembled box at the bench gate.
 
-### S5. The laser's real interface is unknown, and two things at the board's edge depend on it (should-fix)
+### S5. The laser's real interface is unknown, and two things at the board's edge depend on it (should-fix in the cold pass; must-fix in the final report, as an arrival rule)
 
 - **Place.** Round 6 `design.py`: J3 (GATE_OUT from U27 on the unregulated +12V_L through R34 100 Ω; AOUT through
   R29 49.9 Ω). PR #506: `laser_status` cores 1-8, `interlock`, `laser_serial`. `parts.csv` L1 (PR #294): an
@@ -203,6 +204,8 @@ Three 20 AWG cores a rail over 2.53 m, plus 1.1 m of 14 AWG in the panel, is 37.
 the head sees 14.55 V from a 15.00 V supply (calculated; the change list's own figure is 0.3 V for the cable
 alone). The repo quotes SCANLAB's requirement as ±(15 + 1.5) V. `cad/out/electrical.md` already tells the
 builder to raise the HDR-150-15s, so this is known: set each to about 15.8 V and measure at the head's plug.
+(Superseded by E3 in the final report: 15.90 V, and on these lengths capacitors at the head's end as well, once
+the supply's own dip on a load step is counted.)
 
 ### L6. The trace analyzer's "O2 OK" contact: the manual's answer to PR 506's open item (later)
 
@@ -331,7 +334,7 @@ and the board agree with each other, so nothing is wrong today; the list is just
   in place, the fault current takes that wire instead.
 - **S2, confirmed by hand.** A 24 V, 10 W coil carries 0.417 A (57.6 Ω). If the contact gap holds about 300 V, the
   node sits at 24 - 300 = -276 V while the current decays: t = (L / R) ln(1 + 24 / 276), which is 0.43 ms for
-  0.3 H and 1.45 ms for 1 H, with 276 V across R42 (16 W). If the gap held off altogether, 0.417 A through 4.7 kΩ
+  0.3 H and 1.45 ms for 1 H, with about 275 V across R42 (16 W). If the gap held off altogether, 0.417 A through 4.7 kΩ
   would be 1.96 kV. These are the script's figures.
 - **S3, confirmed, with one addition.** PR 556 (6b4855a) does carry three Pico 2 H boards (`control/xy2-100/bom.csv`
   row X01, `bom-full/order-rows.csv`), but that row is marked "not on the order list". Moving it onto the Jan 4

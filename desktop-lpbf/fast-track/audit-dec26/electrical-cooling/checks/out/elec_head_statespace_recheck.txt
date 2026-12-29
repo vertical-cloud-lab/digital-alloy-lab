@@ -1,0 +1,7 @@
+tuned supply: Ls 30.64 uH, Rp 88.4 mohm, dip 250 mV
+change list 2.4 m  nothing at head  loop  53.3 mohm: lowest  -619 mV, highest +272 mV; 15.90 V -> 15.12 to 16.33 V; set point window 15.78 to 16.07 V
+change list 2.4 m  2200 uF at head  loop  53.3 mohm: lowest  -513 mV, highest +164 mV; 15.90 V -> 15.23 to 16.22 V; set point window 15.67 to 16.17 V
+PR 506 as routed   nothing at head  loop  74.9 mohm: lowest  -883 mV, highest +378 mV; 15.90 V -> 14.86 to 16.44 V; set point window 16.04 to 15.96 V
+PR 506 as routed   2200 uF at head  loop  74.9 mohm: lowest  -623 mV, highest +129 mV; 15.90 V -> 15.12 to 16.19 V; set point window 15.78 to 16.21 V
+PR 506 3.0 m cut   nothing at head  loop  85.3 mohm: lowest  -982 mV, highest +409 mV; 15.90 V -> 14.76 to 16.47 V; set point window 16.14 to 15.93 V
+PR 506 3.0 m cut   2200 uF at head  loop  85.3 mohm: lowest  -675 mV, highest +110 mV; 15.90 V -> 15.07 to 16.17 V; set point window 15.83 to 16.23 V

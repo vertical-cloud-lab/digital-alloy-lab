@@ -20,10 +20,11 @@ switch, the scan head on a needle-valved branch, and the beam dump on tap water 
 | PR 510 (bda5bdc) | `control/ftctl/supervisor.py`, `config.py`, `cooling/README.md` 2.5 | WATER_OK in software; the hardware string (K6) only with the later building loop |
 | PR 505 (59cf1d8) | `procedures/01-receiving.md`, `06a`, `06d`, `06f` | receiving, start order, hazards |
 
-All six branch heads match the commits listed in the task.
+All five branch heads match the commits listed in the task.
 
 **How.** I read the files above, wrote two checks of my own (`checks/cooling_hydraulics.py` and
-`checks/cooling_thermal_circuit.py`, results in `checks/out/`), and read makers' documents where the runner was let
+`checks/cooling_thermal_circuit.py`, results in `checks/out/`; the second look at the end added
+`checks/cooling_second_look.py`), and read makers' documents where the runner was let
 in. Each number is labeled: *sheet* (a maker's document I read), *repo* (the design's own value, not re-derived),
 *calculated* (my scripts), *estimate*, or *suspected*.
 
@@ -42,6 +43,7 @@ in. Each number is labeled: *sheet* (a maker's document I read), *repo* (the des
 | C9 | later | The booster takes 9 L/min through the chiller's own pump. The CW-6000's small pump leaves 0.06 to 0.44 bar at the booster's inlet; the CW-5200's smallest leaves -0.21 to +0.01 bar, at Procon's limit. |
 | C10 | later | Water chemistry is undecided: the inhibitor is on hold, the head's wetted metal is unread, and the vane pump's carbon fines go straight to the flow switch and the laser. |
 | C11 | later | Small corrections to the parts' data: the power relay's control range and missing motor rating, the motor's self-resetting protector, one receptacle for two plugs. |
+| C12 | later | (Added in the retry run.) The head gets about 1 L/min, a fifth of SCANLAB's typical 5 L/min, and must stay under its 4 bar; under 1 K of warming at FT-1's power. |
 
 ### C1 (must-fix). The booster can put 1.5 to 4 times the laser's rated water pressure on it after one mistake or one stuck part
 
@@ -58,7 +60,8 @@ set right. If it is not:
 - **As delivered.** Aquatrol's part number ends in the set pressure, so a 55B-50 arrives set to 50 psig (*sheet*,
   the maker's page; its catalog says to "specify series, size ID, & set pressure" when ordering). At 50 psi the
   laser's inlet runs at 2.4 to 3.1 bar, inside the window, but reads 3.7 bar if its line is blocked (*calculated*,
-  table I). With the flow switch and meter moved to the return, as C5 suggests, it runs at 3.3 to 3.5 bar. So the
+  table I). With the flow switch and meter moved to the return, as C5 suggests, it runs at 3.3 to 3.7 bar, over the
+  3.5 bar limit at the top (table H). So the
   valve has to be set, and it is set by hand under a hex cap, on a spring that sellers give as 0 to 100 psi and
   the maker's catalog as good to 200 psi. Turned the wrong way, it goes to the next row.
 - **Not opening** (set to its stop, stuck, or its return hose kinked or valved off), with the laser's line clear: the
@@ -111,7 +114,7 @@ with the design's own figures, and the valve is big enough: it works at a tenth 
    dead-head pressure. Connect the laser only if that reading is under 3.3 bar. Then cap and tag the relief.
 2. Add a second relief of the same kind (about $50, same seller) teed in beside the first and set to about 42 psi,
    so that no single valve can fail the laser. With the first stuck shut, the second holds the laser's inlet at 2.1
-   to 2.9 bar, and a blocked line at 3.1 bar (table I). Ask whether the seller can supply them set by the maker to
+   to 2.6 bar, and a blocked line at 3.1 bar (table I). Ask whether the seller can supply them set by the maker to
    35 and 42 psi, so that neither rests on a hand setting alone. Give the second valve its own return hose, with
    no valve in either return, so that one kinked or closed return cannot shut both. A pressure switch at the
    laser's inlet that drops the booster's power relay does the same job, and does not share the returns at all.
@@ -140,7 +143,7 @@ outlet. The input comes from the WATER_OK loop after the chiller's closed-when-O
 (E2 to E4), the laser last" (59cf1d8).
 
 **What goes wrong.** The booster gets power only while the chiller's alarm contact is closed. TEYU's manual lists a
-blocked water loop, a water shortage and a failed pump (all E6), the temperature alarms and a power failure as
+blocked water loop, a water shortage and a failed pump (all alarm code E6), the temperature alarms and a power failure as
 causes that open that contact (*sheet*, the table's cells partly garbled in my copy). With the booster stopped, the
 only path for the chiller's water is through a stationary vane pump and then the laser's line. Procon's catalog
 says which pumps pass water when stopped: those with its "by-pass" relief valve, which "permits fluid flow from the
@@ -522,8 +525,8 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
 - **Firmware and supervisor:** WATER_OK is checked only while armed; the fault text and `now_set()` describe the
   old loop.
 - **Orders:** A41's fittings have no part numbers. The Jan 4 list needs a second relief valve, a spare ball valve,
-  a push button, a check valve, a compound gauge for the booster's suction and possibly a second strainer: about
-  $120 in all. If the CW-5200 is bought, the chiller-side adapters change (C7).
+  a push button, a check valve and a compound gauge for the booster's suction: about $120 in all, plus about $20
+  for a second strainer after the pump if C10's fines are a worry. If the CW-5200 is bought, the chiller-side adapters change (C7).
 
 ## Sources read for this pass
 
@@ -561,7 +564,7 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
   3. Scaling: a line that drops 0.6 to 2.0 bar at 3.5 L/min drops 3.8 to 12.6 bar at 8.8 L/min. With the head's
      branch taking its share, the script's 3.0 to 8.0 bar follow.
 
-  I keep it must-fix, the only item at that level in this audit: the part at risk is the laser, and the fix is one
+  I keep it must-fix, the only cooling item at that level: the part at risk is the laser, and the fix is one
   written step and a $50 valve. What nobody could confirm is this laser's own pressure limit: 3.5 bar is IPG's
   figure for sibling models and the repo's reading of the label.
 - **C2, the logic confirmed; the outcome still rests on a bench test.** The change list's row does take the power
@@ -573,4 +576,4 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
   in no design file; they are only on PR 294's head (`cooling/layouts.py`, `cooling/series.md`, the change list).
 - **C5, confirmed.** PR 510 `control/ftctl/faults.py` line 71 gives COOLING_FAULT as the "flow switch open (Pi
   input WATER_OK) while the laser is armed", and `supervisor.py` line 400 raises it only inside that test.
-- Both scripts were rerun and give the saved outputs.
+- Both scripts were rerun and give the saved outputs; the hand checks of C1 are in `checks/cooling_second_look.py`.

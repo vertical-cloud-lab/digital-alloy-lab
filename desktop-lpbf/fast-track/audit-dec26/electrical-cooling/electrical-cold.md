@@ -7,14 +7,14 @@ or the machine can't work), should-fix (a week or about $500), later.
 
 Branches read: PR 294 `499a3a4`, PR 500 `7fdcf98`, PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 556 `6b4855a`,
 PR 653 `43c39a4`, and later PR 508 `c7437d4` (the commissioning marks). Every listed head matched the commit in
-the task.
+the task (the task named none for PR 653).
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
 `elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`, `elec_head_filter_sim.py`,
 `elec_conductor_protection.py`. Makers' sheets read for this pass are listed at the end.
-E12, E13, E14 and several lines under "Checked and found right" were added after the comparison with the earlier
-reviews.
+E12 to E18 and several lines under "Checked and found right" were added after the comparison with the earlier
+reviews; the retry run's additions (Dec 29) say so where they are.
 
 **Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
 cabinet's parts in hand about Jan 7 and the wiring step's late date at Jan 19, so the wire list's changes have a
@@ -141,7 +141,9 @@ findings; its report is summarized at the end.
 - **Smallest fix:** buy the two HDR-150-15 as planned. Set each to 15.90 V at its terminals with a meter, with the
   head's plug off (added later: the trimmer's range is 13.5 to 18 V, 1.5 V over the head's limit, and the
   supply's own over-voltage cut is at 18.8 to 22.5 V, so nothing but the setting protects the head). Add one
-  14 AWG wire from X2:12 to X1 PE. At S1, scope each rail at the head's plug while it scans the hardest jump pattern:
+  14 AWG wire from X2:12 to X1 PE. Fit four low-ESR capacitors at the head's end of the cable (added in the retry
+  run: on PR 506's lengths the set point alone no longer holds the window; see below). At stage S1, scope each rail
+  at the head's plug while it scans the hardest jump pattern:
   the minimum must stay at or above 15.0 V and PWROK at 1. Only if the first marks show dither, fit two linear 15 V
   supplies (about $400, a week). The whole-machine review of the scan controller rated the ripple should-fix and
   asked for an LC filter a rail, measured at the head's plug before it is plugged in. I keep it at "later",
@@ -165,8 +167,10 @@ findings; its report is summarized at the end.
   That takes the supply's switching ripple to about 2 to 5 mVp-p at the head (the same cable and capacitor in the
   frequency domain, taking the switching frequency as 65 kHz or more; Mean Well does not publish it) and narrows
   the swing on a pulse. Four capacitors on the Jan 4 order cost about
-  $10. Fit them only if the scope shows more than 10 mVp-p at the head's plug with the head connected: the head's
-  own input capacitors may already do this (470 µF inside it gives 6 to 9 mV in the same model). The same run
+  $10. The first run's advice was to fit them only if the scope showed more than 10 mVp-p at the head's plug
+  with the head connected, since the head's own input capacitors may already do this (470 µF inside it gives 6
+  to 9 mV in the same model). On PR 506's lengths they are part of the fix (below), and the scope check then
+  confirms both the window and the ripple. The same run
   is a second, separate confirmation of the set point: from 15.31 V the head's lowest is 14.54 V; from 16.1 V
   its highest is 16.53 V.
 - **With the lengths PR 506 draws, the set point alone no longer holds the window (added in the retry run, Dec 29).**
@@ -182,7 +186,13 @@ findings; its report is summarized at the end.
   | PR 506 as routed: 2.53 m and 2.26 m of panel wire | 75 mΩ | 15.96 to 15.99 V | none (15.90 V gives 14.86 to 16.44 V) | 15.78 to 16.21 V |
   | PR 506's 3.0 m cut used whole, and the panel wire | 85 mΩ | none | none (14.76 to 16.47 V) | 15.83 to 16.23 V |
 
-  Contacts and terminal screws are not counted; they add a few mΩ more. The static sum (`elec_head_supply.py`)
+  Contacts and terminal screws are not counted; they add a few mΩ more. (L5 in the scan controller pass had
+  already used these lengths, in a static sum without the supply's dip.) The independent re-check
+  `elec_head_statespace_recheck.py` (a state-space model with Runge-Kutta steps and its own tuning loop, written in
+  the retry run) gives the same windows within 0.01 V. It also shows the other side: with nothing at the head, the
+  cable's inductance kicks the head's voltage up by 0.38 V when a 6 A pulse ends on a 50 µs edge (0.41 V on the
+  3.0 m cut), and a faster edge kicks harder; 2,200 µF at the head's end cuts that to 0.13 V. That is the side
+  that protects the head. The static sum (`elec_head_supply.py`)
   takes the supply's dip on a 6 A step as 0.35 V, scaled from Mean Well's worst figure; the time-domain model
   (`elec_head_filter_sim.py`) tunes the supply to the middle of Mean Well's figures, and adds the cable's
   inductance. So two separate models agree that with PR 506's lengths the window for the set point is 30 mV wide
@@ -202,7 +212,8 @@ findings; its report is summarized at the end.
   Jan 4 cable and its nine cores by pin. The scope check at S1 stays the test that settles it.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
   on Jan 4; a backorder would end S1.
-- **Who and when:** the order goes as planned on Jan 4; the set point and bond at cabinet wiring; the scope check at S1.
+- **Who and when:** the supplies and the four capacitors on the Jan 4 order; the set point and bond at cabinet
+  wiring; the scope check at stage S1.
 - **Blind check:** agrees on the set point and the floating midpoint. With its own resistances (76.9 mΩ a loop,
   plus 10 mΩ a leg for contacts) the head sees 14.4 to 14.5 V from 15.00 V and 14.7 to 14.85 V from 15.31 V at
   6 A; it puts the window for the set point at 15.8 to 16.2 V. It could not get a SCANLAB manual, so the ripple
@@ -249,8 +260,8 @@ findings; its report is summarized at the end.
 - **It is not a fire risk on the 24 V side** (added later; `elec_conductor_protection.py`, every wire and cable
   core against what its supply can hold). Mean Well's sheet: the supply "works within 110 ~ 150% rated output
   power for more than 3 seconds and then shut down", and limits and shuts down within 2 s above that. At the 11 A
-  it can hold for good, an 18 AWG wire runs at 65 °C alone and 80 °C bundled in the duct, and a 20 AWG cable core
-  at 59 to 67 °C. The 2 to 3 s bursts use a tenth to a quarter of what those wires survive (I²t against k²S²). If
+  it can hold for good, an 18 AWG wire runs at 65 °C alone and 80 °C bundled in the duct, and the cable cores at
+  59 to 67 °C (the 20 AWG cores 59 to 64; the fan's 0.5 mm² pair 67). The 2 to 3 s bursts use a tenth to a quarter of what those wires survive (I²t against k²S²). If
   the supply retries every few seconds into a dead short, the wires still stay near 100 °C. My first model, with a
   fixed and harsher cooling figure, gave 100 °C at 11 A and 160 °C at 15 A; the supply does not hold 15 A.
 - **One 5 V branch can run over its rating.** The LED drivers' trigger leaves the cabinet on the Pi's own 5 V: wires
@@ -282,7 +293,7 @@ findings; its report is summarized at the end.
   208 V circuit and this cord. The cord is the cheapest part on that path and isn't bought. If it misses the Jan 4
   order, the next ordering day is Jan 11 and the cord lands in the last week of the window.
 - **How I know:** measured on the two files; calculated in `elec_laser_circuit.py`:
-  - *Short circuit:* a 14 AWG cord withstands 57,000 A²s (IEC 60364-5-54, k = 115). A 20 A breaker lets through
+  - *Short circuit:* a 14 AWG cord withstands 57,200 A²s (IEC 60364-5-54, k = 115). A 20 A breaker lets through
     about 2,300 A²s at the 375 A that PR 500 gives as the least fault current at the laser, and no more than
     33,000 A²s at 2 kA. The breaker protects the cord.
   - *Overload:* the cord is rated 18 A with two loaded conductors (NEC Table 400.5(A)(1)). At 22.6 A, the most a
@@ -593,12 +604,12 @@ Found by the terminal check, after the comparison. No design file and no earlier
   contact for 10 s at every power-up (its "Power Up Test"), which is harmless here.
 - **Who and when:** whoever regenerates the wire list; the commissioner, before the first argon (about Jan 12).
 - **Second confirmation:** the terminal check's reader found it in the manual; I then read the same pages and
-  the rear-view drawing myself. The pull-the-plug test is the real one. *A third read, in the retry run (Dec 29),
-  from a separate copy of Macurco's user instructions:* "There are two terminals for the dry alarm relay contacts,
+  the rear-view drawing myself. The pull-the-plug test is the real one. *A third read, in the retry run (Dec 29):
+  the same copy of Macurco's user instructions, fetched and read again without the first run's notes:* "There are two terminals for the dry alarm relay contacts,
   again with no polarity preference", "configured to normally open (default) (N.O.) or normally closed (N.C.)";
   "The dry contact, SPDT fan relay has three terminals. The common (COM.), normally open (N.O.) and the normally
   closed (N.C.)"; only the fan relay has a delay setting (default 3 minutes); and "any internal detector problem
-  will cause the fan & alarm relay to activate". Neither copy says what the alarm contact does with no power.
+  will cause the fan & alarm relay to activate". It does not say what the alarm contact does with no power.
 - **Why must-fix:** the core map's own note asks for a fail-safe setting and says to check the manual, so a
   careful installer gets this right. But the names point at the one contact that is not fail-safe, what it
   defeats is the room's oxygen protection, and the fix is two names and a two-minute test. Someone weighing it
@@ -872,3 +883,5 @@ maker's equivalent circuit); which screw on the Weidmüller module carries which
 | Raspberry Pi documentation, frequency management and thermal control (its source file) | https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc | throttling from 80 °C, the Pi 5's fan options |
 | Sensata (Crydom) 1-DC series data sheet, a distributor's copy; Crydom's older 1-DC sheet, a distributor's copy | https://www.farnell.com/datasheets/4427472.pdf, https://www.aptecelectronics.com/manuals/crydom_1dc.pdf | the wiring diagrams (output 1 -, 2 +; input 3 +, 4 -), "Mosfet Output", input current, surge current |
 | Mean Well SDR-240 and HDR-60 specs (again, for the overload text) | as above | what each supply does into a fault |
+| Wiegmann SSN4161208 product sheet (retry run) | https://hubbellcdn.com/specsheet/SSN4161208.pdf | clamps, welded seams, external feet, 24 lb; no gauge or ground stud given |
+| SCANLAB hurrySCAN series data sheet, a distributor's copy (retry run) | Laser 2000's copy of SCANLAB's "06_hurrySCAN" | power requirements (max. 6 A for the 20 to 30 mm heads), water and air requirements |
