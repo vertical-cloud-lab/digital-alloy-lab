@@ -112,6 +112,25 @@ for name in ("rung1_bare_plate", "rung2_single_tracks"):
                  "nearest_mm": round(min(r for _, r in rows), 2)}
 out["5_F10_rungs_inside_30mm"] = f10
 
+# 6. F10 again: the committed builds' parts against the same 30 mm line. Here the delta coding runs over the whole file
+#    (decoding per layer puts T3 vectors 104 mm out, past the field, and cube C's past its own edges).
+def seg_dist(S):
+    a, b = S[:, :2], S[:, 2:]
+    ab = b - a
+    L2 = (ab ** 2).sum(1)
+    t = np.where(L2 > 0, ((axis - a) * ab).sum(1) / np.where(L2 > 0, L2, 1.0), 0.0).clip(0, 1)
+    return np.hypot(*(a + t[:, None] * ab - axis).T)
+f10b = {}
+for name in ("build_first_coupons_15mm", "build_t3_three_bars_11mm"):
+    d = np.load(PROG / f"{name}.npz", allow_pickle=False)
+    S = np.cumsum(d["seg_delta_um"].astype(np.int64), axis=0) / 1000.0
+    r = seg_dist(S)
+    meta = json.loads(str(d["meta"]))
+    f10b[name] = {q["name"]: {"nearest_mm": round(float(r[d["part"] == i].min()), 1),
+                              "vectors_inside_30mm_pct": round(100 * float((r[d["part"] == i] < 30.0).mean()))}
+                  for i, q in enumerate(meta["parts"]) if (d["part"] == i).any()}
+out["6_F10_builds_inside_30mm"] = f10b
+
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     (here / "out").mkdir(exist_ok=True)

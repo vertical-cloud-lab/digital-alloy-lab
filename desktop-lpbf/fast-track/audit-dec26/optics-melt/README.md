@@ -1467,6 +1467,8 @@ sections 1 to 8 changes. 9.2 adds the Wiegmann's drawing, which makes F7 likely 
 | F5: in the seat at the optics note's height (z 152.0) | −9 mm needed (0.93) | −12 mm: 1.53; −9 mm: 0.89 |
 | Lack-of-fusion sum at 30 and at 60 µm | 0.45 and 0.84 | 0.45 and 0.84 |
 | F10: committed rung lines above 50 W nearer than 30 mm to the lens axis | 9 of 18; 12 of 25 | 9 of 18 (the 200 to 400 W lines); 12 of 25 (the 255 to 355 W lines) |
+| F10: first-coupons cubes A, B; C; d, e (nearest; share of vectors inside 30 mm) | 30.2 mm; 18.2 mm, all; 24.2 mm, 98 % | 30.2 mm, 0 %; 18.2 mm, 100 %; 24.2 mm, 98 % |
+| F10: T3 bar 1 (nearest; share inside 30 mm); bars 2 and 3 | 16 mm, 48 %; outside | 16.1 mm, 48 %; 32.1 and 48.1 mm, 0 % |
 | Energy at 255 W, 1.25 m/s, 0.10 mm, 30 µm | 204 J/m | 204 J/m, 68 J/mm³ |
 
 The retry's dump model treats the lens as thin and the beam as a geometric cone, and runs about 4 % under the
@@ -1476,8 +1478,7 @@ report's figures. Every conclusion of F5 stands.
   programs step the power up toward the lens axis (rung 1's 200 to 400 W lines, rung 2's 255 to 355 W). Under a
   level head the interim rule therefore cuts the top of both power ladders, not a sample of them.
 - **Not re-checked by the retry** (no time left in the job): F2's seam counts, F4's thermal lens, F7's clipped
-  watts, F10's other counts (the first-coupons cubes, bar 1) and F13's mirror warm-up. The makers' documents are
-  in 9.1.
+  watts and F13's mirror warm-up. The makers' documents are in 9.1.
 
 ### 9.1 Makers' documents, read a second time
 
