@@ -40,11 +40,11 @@ The five that matter most:
    its two valves shut (the Dec 19 review's "read room air" step is wrong for a trace cell)** and **power it from
    its own AC cord until someone has checked it for a battery pack** (the wiring feeds 24 V to its battery
    terminals, which the maker forbids on a unit that has one) (O-1 must-fix; H-2; O-2).
-4. **The T3 bed is not ready on three counts, and the Jan 4 list still buys for it.** A three-bar build takes
-   2.5-2.9 cylinders as the machine will run, not 1.6, and is an 8-10 hour run; the exhaust as listed sits at
-   20-22 mbar against an 18.5 mbar relief before the filter has loaded at all; and one hopper fill does not last
-   the build while the overflow cannot be emptied. The list orders a second cylinder and a two-cylinder header
-   that EHS's rule does not allow yet (G-3, G-4, P-2, T-1).
+4. **The T3 bed is not ready on three counts, and the Jan 4 list still buys for it.** A three-bar build takes 2.5-2.9
+   cylinders as the machine will run, not 1.6, and is an 8-10 hour run (6-13 at the edges of my model); the exhaust as
+   listed sits at 20-22 mbar against an 18.5 mbar relief before the filter has loaded at all; and one hopper fill does
+   not last the build while the overflow cannot be emptied. The list orders a second cylinder and a two-cylinder
+   header that EHS's rule does not allow yet (G-3, G-4, P-2, T-1).
 5. **Nothing checks that the hopper is clear before the laser fires.** The bought stage has no encoder. In the
    design's own simulator a stall lets three to five scans fire with the hopper over the bed. The blade, set cold,
    is squeezed 0.17 mm when the bed is at 200 °C, which makes a stall on the first hot stroke likely enough to
@@ -95,7 +95,9 @@ The same findings, sorted by when they bite. Each line names its finding below.
   (P-2); everything for the tall module (M-1).
 - **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
   air the enclosure gets (G-1); EHS, how many cylinders a T3 build may bring in (G-3) and where 10 kg of aluminum
-  powder may be kept, which is what its order waits on (L-14); medical clearance and respirator fit tests (D-1).
+  powder may be kept, which is what its order waits on (L-14); medical clearance and respirator fit tests, and PR
+  505's questions on the vacuum, drying, oil, the vent and the filter change, which the procedures' own rules wait
+  on (D-1).
 - **The cap:** most of the adds are tens of dollars each. The larger ones, by the design's own estimates, are G-9
   (about $270), H-2 (about $290), the span gas (about $530) and D-1's kit ($400-700, my estimate). The base budget has
   under $800 of room, and three open PRs have each counted that room for themselves ("For the other audits", Orders),
@@ -910,13 +912,25 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      `parts.csv` P5, "already in the lab"), which last sieved bronze and has not been checked, and until it is
      the procedure's rule is "No sieve, no reuse" (`07f-powder-reuse.md:35-44`). So first builds run on powder
      straight from the sealed container, and recovered powder is kept and not re-used.
+  6. **The answers these steps wait on (the design's own rule; added in the last pass).** PR 505 59cf1d8 holds 81
+     questions for EHS and the laser safety officer, to be sent "with the drafts, in one message per office"
+     (`procedures/questions-ehs-lso.md:4`); the repo does not record whether they have gone. In this topic the ones
+     that gate a step are the vacuum (EHS-P5), drying (EHS-P7), oil as the way to passivate (EHS-W1), the timed vent's
+     length (EHS-O4), and four on the filter change: the glove bag itself, whose film isn't static-dissipative
+     while "filter fines ignite below 3 mJ, condensate below 1 mJ" (EHS-H2), whether EHS wants to be at the first
+     change (H1), any route before the valves are fitted (H3), and where the bag's argon comes from while FT-1's
+     one cylinder is locked out (H5). The procedure's own rule is "Until EHS-H1, H2, H3 and H5 are answered, no
+     HEPA change after an aluminum build", and builds stop when the element reaches its change point
+     (`08a-hepa-change.md:268-269`), first set at ten builds (G-4). So those four answers are needed within the
+     first weeks of building, and an office's turnaround is nobody's to set here.
 - **How I know:** read on the procedures (quoted lines checked by me). The scoop's size is on the parts list's own
   row (PR 517 4395741 `parts.csv` S18, "scoop 3 x 8 in."); the dustpan's is from sellers' listings for the listed
   model (S19), found by the depowdering helper and again by my own search. The vacuum's rating is the helper's
   reading of its maker's sheet, not re-read by me.
 - **Smallest fix:** add a narrow pan and scoop, the tray, gland cap, hose, oil, a spare element and two or three more
   glove bags to the Jan 4 order (about $400-700; the cap has well under $1,000 of headroom, so it is Sterling's call);
-  book medical clearance and fit tests this week; read the vacuum's nameplate and write to its maker now.
+  book medical clearance and fit tests this week; read the vacuum's nameplate and write to its maker now; send
+  PR 505's questions to EHS with the drafts, marking the eight above as the ones the first weeks wait on.
 - **Who, when:** Sterling and the procedures thread; Jan 4 for the order, before the first powder is handled for
   the rest.
 
@@ -1219,7 +1233,7 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 
 ### New (in none of the four)
 
-G-1 as the normal running state, G-2, G-5, G-6, G-8, P-3, P-4, H-1, M-1, most of D-1, and L-1, L-4, L-6, L-9 to L-12.
+G-1 as the normal running state, G-2, G-5, G-6, G-8, P-3, P-4, H-1, M-1, most of D-1, and L-1, L-4, L-6, L-9 to L-13.
 Several of these are known inside the design's own files, though not in the reviews: PR 505's procedures say the
 exhaust has no duct and that the filter's valves are "not in the design" (G-1, G-2); `cad/README.md:790-792` says the
 plate "needs a second hole and probe" (H-1); PR 562's README lists its own undrawn parts (M-1); PR 506 leaves "the
