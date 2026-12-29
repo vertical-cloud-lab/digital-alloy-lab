@@ -346,7 +346,13 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
   reviews, not checked by me: 0 V on the laser's analog line may be 10 % power, and the hardware
   emission-enable input is not wired.
 - **Powder safety and the process box.** Until each heater has its fuse, the heater leads inside the box are
-  behind a 20 A breaker and a 36 A source (E4). The dump's tap-water hoses run into the box (C8).
+  behind a 20 A breaker and a 36 A source (E4). The dump's tap-water hoses run into the box (C8). The well
+  block's eight heater leads are spliced inside the box, about 215 mm from the cartridges, under polyolefin
+  heat-shrink (rows B0146, B0205; `cad/vendor/motion-powder/FIDELITY.md`). The wire on both sides of each
+  splice is a 200 °C type; polyolefin sleeving is usually a 125 or 135 °C material (the row gives no rating).
+  By my estimate the copper is within about 10 K of the air around it at that distance, so it turns on the
+  air's temperature beside the block: measure it in the first heat, or use PTFE sleeves. A sleeve that
+  softens there bares a splice next to earthed metal, which is E1's fault.
 - **Gas and oxygen.** The trace analyzer is a used unit with a 30-day return: power it on its own AC cord and
   check its cell this week, after E13's look inside. Its alarm relay is not fail-safe as shipped, and its
   instrument-fault relay is not wired (L6). The three valves on the Jan 4 list take DIN plugs where PR 506 draws conduit (S2).

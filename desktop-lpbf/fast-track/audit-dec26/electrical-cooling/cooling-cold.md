@@ -261,7 +261,7 @@ chiller OUT (Rp 1/2)
    +-- relief 1, set to 35 psi -------------> chiller IN
    +-- relief 2, set to about 42 psi -------> chiller IN        [add: C1]
    |
-   +-- needle valve -- spinner -- scan head -> chiller IN       (about 1 L/min)
+   +-- needle valve -- spinner -- scan head -> chiller IN       (about 1 L/min; the valve before the head)
    |
  gauge at the laser's INPUT (0-60 psi)
    |
@@ -443,8 +443,11 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
 - **Condensation.** A 22 °C set point is far above any dew point CB 154 will see in winter. The supervisor's
   warning when no room sensor is fitted is the right level for now.
 - **The head.** With the relief working, its branch never sees more than the relief's pressure, under SCANLAB's
-  4 bar (*repo*). Losing the
-  head's flow costs drift, not damage, at 400 W (*estimate*).
+  4 bar (*repo*). In C1's stuck-relief cases the tee is at 4 to 9 bar. Where the needle valve sits then decides
+  what the head sees: on the head's inlet side it takes nearly all of that drop and the head stays near its
+  return's pressure; on the outlet side the head sees all of it. Row A41 does not say which side. Put it on the
+  inlet side, as the sketch under C4 has it, with no valve in the head's return, and say so on C4's page.
+  Losing the head's flow costs drift, not damage, at 400 W (*estimate*).
 - **IPG's numbers.** The YLR-1000-K sheet I read has the same form as the sheet the repo cites: tap or DI water,
   21/22/25 °C "always above dew point", 1.5 to 3.5 bar, a minimum flow.
 
