@@ -1,0 +1,359 @@
+{
+ "what": "every made piece built by fab/parts.py on four heads (box_sensitivity.py ... one '{}'), compared pair by pair",
+ "pieces_built": {
+  "294": 79,
+  "504": 79,
+  "511": 79,
+  "517": 80
+ },
+ "pairs": {
+  "PR 294 vs PR 504": [
+   {
+    "piece": "MK-02e",
+    "name": "Cover-slide holder cover Ø120 (box, 26.6 tall)",
+    "stock": [
+     "1/2 in. 6061 plate faced to 26.6, 126 x 126",
+     "1-1/4 in. 6061-T651 plate (31.75), 126 x 126, faced both sides to 26.6"
+    ]
+   },
+   {
+    "piece": "MK-02j",
+    "name": "Cover-slide holder cover Ø70 (cube, 26.7 tall)",
+    "size_mm": [
+     [
+      70.0,
+      70.0,
+      26.72
+     ],
+     [
+      70.0,
+      70.0,
+      10.9
+     ]
+    ],
+    "vol_cm3": [
+     60.927,
+     24.854
+    ],
+    "stock": [
+     "1/2 in. 6061 plate faced to 26.7, 76 x 76",
+     "1/2 in. 6061 plate faced to 10.9, 76 x 76"
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-09d",
+    "name": "Head-plate top flange on both cross-beams",
+    "vol_cm3": [
+     400.705,
+     359.354
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-09g",
+    "name": "Head-plate gussets over the input stack, trapezoids (2)",
+    "vol_cm3": [
+     8.437,
+     8.57
+    ],
+    "holes_moved": true
+   }
+  ],
+  "PR 294 vs PR 511": [
+   {
+    "piece": "MK-08a",
+    "name": "Hopper wall A (with both end walls)",
+    "size_mm": [
+     [
+      20.0,
+      47.58,
+      34.0
+     ],
+     [
+      20.0,
+      47.58,
+      59.0
+     ]
+    ],
+    "vol_cm3": [
+     2.412,
+     4.111
+    ]
+   },
+   {
+    "piece": "MK-08b",
+    "name": "Hopper wall B (with rivet flanges)",
+    "size_mm": [
+     [
+      9.25,
+      46.0,
+      34.0
+     ],
+     [
+      9.25,
+      46.0,
+      59.0
+     ]
+    ],
+    "vol_cm3": [
+     1.591,
+     2.665
+    ]
+   }
+  ],
+  "PR 294 vs PR 517": [
+   {
+    "piece": "MK-10a",
+    "name": "Beam tube center section, long (box), Ø95 (108.9 long), split in two half-shells",
+    "stock": [
+     "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)",
+     "6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 (neither Speedy nor McMaster stocks a 3-3/4 x 1/8 in. 6061 tube)"
+    ]
+   },
+   {
+    "piece": "MK-15c",
+    "name": "Rod-end block: rod clamp, lead pocket, AE face",
+    "stock": [
+     "6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long",
+     "6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (neither Speedy nor McMaster stocks 1-3/4 x 2-3/4 in. bar)"
+    ]
+   },
+   {
+    "piece": "MK-31",
+    "change": "only in the second",
+    "name": "Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump)"
+   }
+  ],
+  "PR 504 vs PR 511": [
+   {
+    "piece": "MK-02e",
+    "name": "Cover-slide holder cover Ø120 (box, 26.6 tall)",
+    "stock": [
+     "1-1/4 in. 6061-T651 plate (31.75), 126 x 126, faced both sides to 26.6",
+     "1/2 in. 6061 plate faced to 26.6, 126 x 126"
+    ]
+   },
+   {
+    "piece": "MK-02j",
+    "name": "Cover-slide holder cover Ø70 (cube, 10.9 tall)",
+    "size_mm": [
+     [
+      70.0,
+      70.0,
+      10.9
+     ],
+     [
+      70.0,
+      70.0,
+      26.72
+     ]
+    ],
+    "vol_cm3": [
+     24.854,
+     60.927
+    ],
+    "stock": [
+     "1/2 in. 6061 plate faced to 10.9, 76 x 76",
+     "1/2 in. 6061 plate faced to 26.7, 76 x 76"
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-08a",
+    "name": "Hopper wall A (with both end walls)",
+    "size_mm": [
+     [
+      20.0,
+      47.58,
+      34.0
+     ],
+     [
+      20.0,
+      47.58,
+      59.0
+     ]
+    ],
+    "vol_cm3": [
+     2.412,
+     4.111
+    ]
+   },
+   {
+    "piece": "MK-08b",
+    "name": "Hopper wall B (with rivet flanges)",
+    "size_mm": [
+     [
+      9.25,
+      46.0,
+      34.0
+     ],
+     [
+      9.25,
+      46.0,
+      59.0
+     ]
+    ],
+    "vol_cm3": [
+     1.591,
+     2.665
+    ]
+   },
+   {
+    "piece": "MK-09d",
+    "name": "Head-plate top flange on both cross-beams",
+    "vol_cm3": [
+     359.354,
+     400.705
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-09g",
+    "name": "Head-plate gussets over the input stack, trapezoids (2)",
+    "vol_cm3": [
+     8.57,
+     8.437
+    ],
+    "holes_moved": true
+   }
+  ],
+  "PR 504 vs PR 517": [
+   {
+    "piece": "MK-02e",
+    "name": "Cover-slide holder cover Ø120 (box, 26.6 tall)",
+    "stock": [
+     "1-1/4 in. 6061-T651 plate (31.75), 126 x 126, faced both sides to 26.6",
+     "1/2 in. 6061 plate faced to 26.6, 126 x 126"
+    ]
+   },
+   {
+    "piece": "MK-02j",
+    "name": "Cover-slide holder cover Ø70 (cube, 10.9 tall)",
+    "size_mm": [
+     [
+      70.0,
+      70.0,
+      10.9
+     ],
+     [
+      70.0,
+      70.0,
+      26.72
+     ]
+    ],
+    "vol_cm3": [
+     24.854,
+     60.927
+    ],
+    "stock": [
+     "1/2 in. 6061 plate faced to 10.9, 76 x 76",
+     "1/2 in. 6061 plate faced to 26.7, 76 x 76"
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-09d",
+    "name": "Head-plate top flange on both cross-beams",
+    "vol_cm3": [
+     359.354,
+     400.705
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-09g",
+    "name": "Head-plate gussets over the input stack, trapezoids (2)",
+    "vol_cm3": [
+     8.57,
+     8.437
+    ],
+    "holes_moved": true
+   },
+   {
+    "piece": "MK-10a",
+    "name": "Beam tube center section, long (box), Ø95 (108.9 long), split in two half-shells",
+    "stock": [
+     "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)",
+     "6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 (neither Speedy nor McMaster stocks a 3-3/4 x 1/8 in. 6061 tube)"
+    ]
+   },
+   {
+    "piece": "MK-15c",
+    "name": "Rod-end block: rod clamp, lead pocket, AE face",
+    "stock": [
+     "6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long",
+     "6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (neither Speedy nor McMaster stocks 1-3/4 x 2-3/4 in. bar)"
+    ]
+   },
+   {
+    "piece": "MK-31",
+    "change": "only in the second",
+    "name": "Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump)"
+   }
+  ],
+  "PR 511 vs PR 517": [
+   {
+    "piece": "MK-08a",
+    "name": "Hopper wall A (with both end walls)",
+    "size_mm": [
+     [
+      20.0,
+      47.58,
+      59.0
+     ],
+     [
+      20.0,
+      47.58,
+      34.0
+     ]
+    ],
+    "vol_cm3": [
+     4.111,
+     2.412
+    ]
+   },
+   {
+    "piece": "MK-08b",
+    "name": "Hopper wall B (with rivet flanges)",
+    "size_mm": [
+     [
+      9.25,
+      46.0,
+      59.0
+     ],
+     [
+      9.25,
+      46.0,
+      34.0
+     ]
+    ],
+    "vol_cm3": [
+     2.665,
+     1.591
+    ]
+   },
+   {
+    "piece": "MK-10a",
+    "name": "Beam tube center section, long (box), Ø95 (108.9 long), split in two half-shells",
+    "stock": [
+     "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)",
+     "6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 (neither Speedy nor McMaster stocks a 3-3/4 x 1/8 in. 6061 tube)"
+    ]
+   },
+   {
+    "piece": "MK-15c",
+    "name": "Rod-end block: rod clamp, lead pocket, AE face",
+    "stock": [
+     "6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long",
+     "6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (neither Speedy nor McMaster stocks 1-3/4 x 2-3/4 in. bar)"
+    ]
+   },
+   {
+    "piece": "MK-31",
+    "change": "only in the second",
+    "name": "Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump)"
+   }
+  ]
+ }
+}

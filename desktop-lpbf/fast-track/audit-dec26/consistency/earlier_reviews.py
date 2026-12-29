@@ -67,6 +67,13 @@ OWN = {
     "C-30b": ("known, still open", "system review", "The sentence is the same on all 14 heads."),
     "C-30c": ("known, still open", "shop/rubber-duck-dec18.md and assumptions-audit (the 300 W kit sheet)",
               "Unchanged since Dec 13."),
+    "C-32": ("known, still open", "shop/rubber-duck-dec18.md lines 1164, 1266 (What to do 7) and 1299 ('By Jan 6 (CAD run)')",
+             "The Dec 19 review asked for the Kentek's stand and the lens holder drawn by Jan 6 and made by Jan 11. "
+             "No head has either; PR 517's MK-31 (Dec 18) is for the EKSMA dump. Found by building every piece on four heads."),
+    "C-33": ("new", "", "The Dec 19 review lists the 4 in. tube only as a row to buy (line 2085). No review compares it "
+             "with PR 504's lathe programs. Found by building every piece on four heads."),
+    "C-34": ("new", "", "From my own import of the 67 committed STEP files (checks/committed_geometry.py). The Dec 19 "
+             "review names step/current/ only for MK-05."),
 }
 
 

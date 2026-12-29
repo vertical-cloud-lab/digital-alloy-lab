@@ -21,10 +21,10 @@ still open" and the note says which part is new.
 | Rating | Rows | New | Known, still open | Known, partly fixed | Known and fixed |
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
-| Should-fix | 37 | 18 | 18 | 1 | 0 |
-| Later | 41 | 20 | 15 | 6 | 0 |
+| Should-fix | 38 | 18 | 19 | 1 | 0 |
+| Later | 43 | 22 | 15 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 93 | 44 | 41 | 8 | 0 |
+| All | 96 | 46 | 42 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -121,6 +121,7 @@ Each was checked on today's heads before it went into the report.
 | C-28 | system review; PR 556's README | PERMIT RESET: a station button that is on no list | should-fix, Jan 4 | the station's holes on PR 506 and on the Jan 4 list; PR 505's rule 14 |
 | C-29 | system review S10 | the heartbeat's Pico, lead and hub on no list | later | the wire list and the purchase lists |
 | C-30a to c | system review; `../pareto/safety/` | three more wrong statements in the safety package | later, with E-01 | recomputed the hazard distance two ways |
+| C-32 | Dec 19 review, section 6 (lines 1164, 1266, 1299) | the Kentek dump's stand and its lens holder are not drawn; the review asked for them drawn by Jan 6 and made by Jan 11 | should-fix, by Jan 6 | built every piece on four heads: the only stand (PR 517's MK-31) is for the EKSMA dump; no file under `cad/` or `fab/` on 14 heads names the Kentek; Kentek's page |
 
 Lesser items the reviews have that I did not carry into the tables (one line each, not re-checked unless it says
 so): `budget-35k/adds.csv` A12 still buys two normally open switches where the Jan 4 list splits them into one
@@ -152,7 +153,7 @@ One more correction was my own, before the comparison: C-01b (the Wiegmann's stu
 
 ## What this audit found after the comparison that no review has
 
-Two checks I wrote on Dec 29 while the helpers worked, both runs of the repo's own code with my comparison on top:
+Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own drawing code with my comparison on top:
 
 - **Which made parts follow the box (C-01f).** `fab/parts.py` built 79 pieces with the door's height and the
   wall's gauge changed ([`checks/box_sensitivity.py`](checks/box_sensitivity.py)). Two pieces follow the door's
@@ -160,6 +161,19 @@ Two checks I wrote on Dec 29 while the helpers worked, both runs of the repo's o
   review asks which parts a different box changes.
 - **MK-02e is drawn two ways (C-31).** The same run on PR 294's head and on PR 504's shows PR 294 still carrying
   the "NOT RESOLVED" note that PR 504 settled on Dec 17.
+- **The frame's cuts and the gantry (C-01c).** The same script with the support rails moved under the Wiegmann's
+  feet (9.50 in. apart in place of 10.50): `fab/parts.py` refuses to build, because the gantry's head flange
+  plate takes its length from the rails' spacing. A 3 mm foot under the box changes three of the frame's cut
+  lengths by 2 to 3 mm. No earlier review ran the drawings against another box.
+- **Every made piece on the four heads whose drawing source differs**
+  ([`checks/pieces_by_head.json`](checks/pieces_by_head.json)): PRs 504, 511 and 517 change ten pieces between
+  them. That run is how the dump stand turned up (C-32: PR 517's MK-31 is for the EKSMA dump; the Dec 19 review
+  had already asked for the Kentek's stand and lens holder, so that row is "known, still open"), and the beam
+  tube's stock (C-33, new: PR 504's lathe programs are for a tube that is not stocked, and the list buys a
+  thicker one).
+- **The committed STEP files against their source (C-34, new)**
+  ([`checks/committed_geometry.py`](checks/committed_geometry.py)): of the 28 cut-outside rows on the Jan 4
+  list, one piece's only committed file is not the piece the source draws (MK-09d, 72 mm wide against 95 mm).
 
 ## Not checked
 
