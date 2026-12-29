@@ -56,8 +56,8 @@ If the box turns out to be 16 ga (1.5 mm) rather than 14 ga (1.9 mm), measured w
 |---|---|---|---|
 | Every level measured from the inside floor (deck, bed, rod, port plate) | as modeled | 0.4 mm shift of the floor against the outside, inside heights unchanged because the deck sits on the inside floor | none; the head's height is set at assembly |
 | Screw and gland grip through a wall (window ring's 8 x M3, bulkheads, glands, sealing washers) | as modeled (the Saginaw's wall was the same) | 0.4 mm less grip: inside the washers' and gaskets' range | none |
-| Floor and lid stiffness under the +20 to 50 mbar purge (plate stiffness goes with thickness cubed) | reference | about twice the bulge (1.9³/1.5³ = 2.0) | check the lid's bulge at the window stack and the floor's at the rod gland after the wall is measured (stack section, to come) |
-| Window stack on the lid: the lid skin carries the Ø120 rings and the beam tube's lower half | reference | half the stiffness; a tilted window moves the beam little, but the clamp load on the gasket changes | same check |
+| Floor and lid stiffness under the purge pressure (plate stiffness goes with thickness cubed) | lid center 0.08 to 0.27 mm at +10 mbar, 0.4 to 1.3 mm at +50 mbar; floor 0.14 to 0.47 and 0.7 to 2.3 mm | about twice that (1.9³/1.5³ = 2.0): lid 0.75 to 2.5 mm at +50 mbar | none at the working +10 mbar. Give the beam tube 1 to 1.5 mm of end gap either way (O-9), and 2 mm if the box is 16 ga (`stacks/stacks.py`) |
+| Window stack on the lid: the lid skin carries the Ø120 rings and the beam tube's lower half | reference | half the stiffness; a tilted window moves the beam little | none: the rings stiffen the skin where they sit |
 | Stalled-beam burn-through margin of the walls and lid | reference | thinner wall, shorter time | **for the safety audit** (not rated here) |
 | Tapping into the wall (if any thread is cut straight into sheet) | 1.9 mm gives under two M4 threads | less | none found drawn; use nuts or rivet nuts |
 | Hole-saw and mill feeds in the box programs | as posted | lighter | set at the machine |
@@ -143,6 +143,9 @@ sheet or drawing, S = suspected.
   through the floor locate the deck, as PR 562 has them, and the studs only clamp it. Cut the back two studs
   about 8 mm above the floor, under the deck's top, with slots there too, and nothing has to be ground flush.
 - **Who, by when.** The fab pack's author (Claude run on PR 294) with Sterling's decision, before the Jan 4 order.
+- **One redraw, four changes.** MK-01's order row already holds it for PR 562's Ø57 port (with four tapped and
+  two dowel holes) and PR 484's ten M5 holes; at 499a3a4 neither is in the drawing or the order's file (M-18).
+  The stud slots here and the T3 cup's cut-out (M-20) belong in the same redraw.
 
 ### M-04 The lid interlock switch lands on a lid clamp, and its key bracket has to change (should-fix)
 
@@ -408,8 +411,10 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   clearance over its range of mirror sizes and angles). Suspected, not measured: neither sheet gives the
   mirror's size or the plate's real height.
 - **Smallest fix.** Before the lens goes near the head: with the head unpowered and the bore facing up, measure
-  from the objective's seat to the lowest edge of the mirror at both ends of its free travel (move it by its
-  mount, never by its face). More than about 22 mm: fit the lens. Less: put a ring between the lens and the
+  from the objective's seat down to the mirror's nearest edge with a depth gauge beside the mirror, not on it,
+  read the mirror's length off a photo with a scale in it, and add its swing (don't turn the mirror by hand).
+  Or print a dummy of the lens's nose (Ø70, 20.5 mm above an M85 flange) and offer that up first. More than
+  about 22 mm from seat to mirror edge at the worst angle: fit the lens. Less: put a ring between the lens and the
   head, and raise the cross-beams by its thickness. The lens's M85 x 1 thread is only 6.7 mm long (the sheet's
   detail Y), so a plain 4.4 mm ring would leave about 2 turns: make it a threaded extension ring (M85 x 1 inside
   and outside), which the ST-25Y can cut.
@@ -460,12 +465,12 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   | MK-09f, far-side plate | head holes at x 35.95 and 145.95; 9.53 mm | x 40.97 and 150.97 | 0 of 8 agree (both are estimates, M-05) |
   | MK-02e, cover-slide holder cover | a 9.53 mm ring for the "10.8 tall" design | 26.6 mm tall, "NOT RESOLVED (#363)" | the old part; `bom-full.csv`'s own note says "re-quote" |
   | MK-08d and MK-28d, hopper arms | 69.0 and 55.0 mm long | 68.21 and 54.21 | 0.8 mm; later |
-  | MK-01, deck | all 27 holes agree, so it has the Saginaw's stud holes, with two hand counterbores for the Saginaw stud's base; rolled 9.53 ±0.43 mm plate, not faced | 10.00 ±0.05, faced | holes current, studs wrong for the Wiegmann (M-03) |
+  | MK-01, deck | all 27 holes agree, so it has the Saginaw's stud holes, with two hand counterbores for the Saginaw stud's base; rolled 9.53 ±0.43 mm plate, not faced | 10.00 ±0.05, faced | holes as the fab pack's, studs wrong for the Wiegmann (M-03). The order row's own note says "CHANGE before ordering: add PR 562's Ø57 port with its 4 tapped and 2 dowel holes, and PR 484's ten M5 holes, to MK-01's DXF": the file has none of them (a Ø20 rod hole, four M5 taps) |
   | MK-02c, MK-15a | 12 of 12 and 8 of 8 agree | | fine (MK-15a leaves the list with M-07) |
 
   The screws follow neither version. The flat deck's record asks for eight M3 x 35 flat heads from below, the
   flat MK-09a for four DIN 557 M5 square nuts, the flat MK-09d for M6 x 25 and M5 x 25 flat heads. None of those
-  is on the Jan 4 list, which buys the machined versions' socket heads (B0183, B0038). Both versions' standoff
+  is on the Jan 4 list, which buys the machined versions' socket heads (B0183, B0037). Both versions' standoff
   screws bottom (F-03b), and on the 9.53 mm deck a countersunk M3 has no stock length that works: x 25 leaves
   2.8 mm in the thread and x 30 bottoms by 1.8 mm in the 6 mm thread of well blocks that are already bought. The
   flat MK-09d's M6 x 25 bottoms by 3.1 mm in the 9.17 mm slot (M6 x 20 flat heads fit). The order documents
@@ -577,12 +582,13 @@ proof, 180 screws ray-cast for tool access. Ratings here are the lead run's.
 |---|---|---|---|---|
 | F-01 | deck on the studs | the same as M-03 | should-fix (M-03) | drawing and `pieces.json` read by the lead run |
 | F-02 | scan-head plates | the same as M-05 | should-fix (M-05) | fab notes read by the lead run |
-| F-03a | MK-09d's flange to the cross-beams, 4 x M6 x 20 into T-nuts (B0038) | 5.4 mm under the head leaves 14.6 mm for a slot 9.17 mm deep: the screw bottoms, the torque driver still clicks, and the plate that carries the scan head is not clamped | should-fix: buy M6 x 12 on Jan 4 for the machined, counterbored flange; for the laser-cut one (12.7 mm, countersunk) M6 x 20 flat heads (M-18) | the lead run measured the slot on the model's profile (`box/slot30.py`, 9.17 mm) and did the sum from the drawing |
-| F-03b | well blocks on their Macor standoffs, 8 x M3 x 35 (B0183, B0188) | 6.6 mm of deck and 12.7 mm of Macor leave 15.7 mm for holes tapped 6 deep, drilled 8: the block is not clamped | should-fix: buy M3 x 25 on Jan 4 (5.7 mm in the thread with the machined deck's counterbore; the laser-cut deck needs the same counterbore, M-18) | MK-03's hole C read by the lead run: "M3 x 6 deep thread, tap drill 2.50 x 8.0" |
+| F-03a | MK-09d's flange to the cross-beams, 4 x M6 x 20 into T-nuts (Bolt Depot 6419: row B0037 on the Jan 4 list) | 5.4 mm under the head leaves 14.6 mm for a slot 9.17 mm deep: the screw bottoms, the torque driver still clicks, and the plate that carries the scan head is not clamped | should-fix: buy M6 x 12 on Jan 4 for the machined, counterbored flange; for the laser-cut one (12.7 mm, countersunk) M6 x 20 flat heads (M-18) | the lead run measured the slot on the model's profile (`box/slot30.py`, 9.17 mm) and did the sum from the drawing |
+| F-03b | well blocks on their Macor standoffs, 8 x M3 x 35 (Bolt Depot 22476: row B0183 on the Jan 4 list) | 6.6 mm of deck and 12.7 mm of Macor leave 15.7 mm for holes tapped 6 deep, drilled 8: the block is not clamped | should-fix: buy M3 x 25 on Jan 4 (5.7 mm in the thread with the machined deck's counterbore; the laser-cut deck needs the same counterbore, M-18) | MK-03's hole C read by the lead run: "M3 x 6 deep thread, tap drill 2.50 x 8.0" |
 | F-03c | X-VSR20A base, M6 x 30 | bottoms in the riser | drop with the stage (M-07) | |
 | F-05 | beam-tube switch on the lens collar | MK-10c and MK-10d have two M3 x 4 holes 12 mm apart, marked "(est.)"; Omron's sheet for the D4NS gives two M4 at 20 or 22 mm, a body 31 x 30 x 55 mm plus its head, and a key that must enter within ±1 mm. The model draws the switch as a 24 x 20 x 18 mm block and draws no key or key bracket on the tube's half-shell, and one switch on the +x side sees only the +x half | should-fix: leave holes A out of MK-10c's program (Jan 6) and draw the switch's mount and the key's bracket before S2 (Jan 22); two switches and two keys are on the Jan 4 list | Omron's data sheet read by the lead run; the repo's own lid-switch holes for the same part are Ø4.5 at 20 mm (PR 504, O51003) |
 | F-06, F-07 | thread condition and heated joints | the schedule assumes clean, dry threads while the list buys anti-seize and Loctite 243 (rated 180 °C, under the 200 °C bed); the Macor standoff joint loses preload hot | later; state the condition per joint | |
 | F-08 to F-11 | other lengths, short threads in bought units, access, missing part numbers | in `fasteners/findings.md` | later | |
+| F-12 | the schedule's BOM row numbers | PR 498's `schedule.csv` names each screw's order row by number (`bom_lines`), from its own base commit. The rows have since been renumbered: of its 182 references, 99 now point at a different part on the Jan 4 list (its B0038 is the M6 x 20 socket head, the list's B0038 is an M6 x 16 button head; its B0188 is the M3 x 35, the list's is an M2 x 8 flat head). Its vendor part numbers (`bom_parts`) are still right | later: kit by vendor part number, and regenerate the schedule on the order list's commit before the assembly video's steps quote row numbers | counted by the lead run (`fasteners/row_numbers.py`) |
 
 ### Optics hardware (helper's audit in `optics-fit/findings.md`; makers' sheets for the lens, head, window and dump)
 

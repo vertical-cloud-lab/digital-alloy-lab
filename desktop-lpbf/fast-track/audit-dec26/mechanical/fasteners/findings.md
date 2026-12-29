@@ -8,6 +8,10 @@ Correction by the lead run: the helper took `shop/order-now.md` (Dec 17) at its 
 MK-09f were ordered outside and due Dec 28. They were not ordered: `shop/out/jan4.csv` (499a3a4) has all four on
 the Jan 4 list at OSH Cut, so their drawings can still change before they are bought.
 
+Second correction by the lead run: the `B0...` row numbers in this file are PR 498's (`schedule.csv` at fe653cc).
+The order list has been renumbered since (`row_numbers.py`), so on `shop/out/jan4.csv` (499a3a4) the M6 x 20 socket
+heads are row B0037 and the M3 x 35 are row B0183. Go by the vendor part numbers.
+
 ---
 
 **FT-1 fastener audit (PR 498 fe653cc against PR 294 499a3a4 and PR 504 cf54bf0): 2 MUST-FIX, 2 SHOULD-FIX, 7 LATER**

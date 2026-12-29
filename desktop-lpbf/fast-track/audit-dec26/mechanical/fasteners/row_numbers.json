@@ -1,0 +1,93 @@
+{
+ "references": 182,
+ "same_part": 53,
+ "different_part": 99,
+ "jan4_row_has_no_part_number": 8,
+ "row_not_on_jan4_list": 22,
+ "examples": [
+  {
+   "joint": "E4-TNUT",
+   "row": "B0042",
+   "schedule_part": "80/20 Inc. 13129",
+   "jan4_part": "1133165",
+   "jan4_item": "M6 bonded sealing washer, \u00d818 x 1.5 mm, stainless with EPDM (under the"
+  },
+  {
+   "joint": "E4-BRK",
+   "row": "B0039",
+   "schedule_part": "Bolt Depot 6645",
+   "jan4_part": "6676",
+   "jan4_item": "Flat head socket cap screw M5 x 0.8 x 20 mm, 18-8 stainless"
+  },
+  {
+   "joint": "E4-PIVOT-TNUT",
+   "row": "B0042",
+   "schedule_part": "80/20 Inc. 13129",
+   "jan4_part": "1133165",
+   "jan4_item": "M6 bonded sealing washer, \u00d818 x 1.5 mm, stainless with EPDM (under the"
+  },
+  {
+   "joint": "E4-PIVOT-TNUT",
+   "row": "B0035",
+   "schedule_part": "80/20 Inc. 75-3595",
+   "jan4_part": "6407",
+   "jan4_item": "Socket cap screw M5 x 0.8 x 10 mm, 18-8 stainless"
+  },
+  {
+   "joint": "E4-KNEE-TNUT",
+   "row": "B0041",
+   "schedule_part": "80/20 Inc. 13049",
+   "jan4_part": "13129",
+   "jan4_item": "80/20 13129 M6 standard drop-in T-nut, 45 series"
+  },
+  {
+   "joint": "E4-PIVOT-M8",
+   "row": "B0034",
+   "schedule_part": "80/20 Inc. 11-8525",
+   "jan4_part": "75-3595",
+   "jan4_item": "80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-i"
+  },
+  {
+   "joint": "E4-PIVOT-M8",
+   "row": "B0023",
+   "schedule_part": "80/20 Inc. 14014",
+   "jan4_part": "45-4545",
+   "jan4_item": "80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20 (gant"
+  },
+  {
+   "joint": "E4-PIVOT-M6",
+   "row": "B0033",
+   "schedule_part": "80/20 Inc. 11-6518",
+   "jan4_part": "11-8525",
+   "jan4_item": "M8 x 25 socket head cap screw (80/20 11-8525), the pivots into the bra"
+  },
+  {
+   "joint": "E4-PIVOT-M6",
+   "row": "B0035",
+   "schedule_part": "80/20 Inc. 75-3595",
+   "jan4_part": "6407",
+   "jan4_item": "Socket cap screw M5 x 0.8 x 10 mm, 18-8 stainless"
+  },
+  {
+   "joint": "B2-TNUT",
+   "row": "B0042",
+   "schedule_part": "80/20 Inc. 13129",
+   "jan4_part": "1133165",
+   "jan4_item": "M6 bonded sealing washer, \u00d818 x 1.5 mm, stainless with EPDM (under the"
+  },
+  {
+   "joint": "B2-BRK-POST",
+   "row": "B0039",
+   "schedule_part": "Bolt Depot 6645",
+   "jan4_part": "6676",
+   "jan4_item": "Flat head socket cap screw M5 x 0.8 x 20 mm, 18-8 stainless"
+  },
+  {
+   "joint": "B3",
+   "row": "B0020",
+   "schedule_part": "Bolt Depot 2966",
+   "jan4_part": "2978",
+   "jan4_item": "3/8 in. SAE flat washer, zinc plated steel (0.406 ID x 0.734 OD x 0.06"
+  }
+ ]
+}
