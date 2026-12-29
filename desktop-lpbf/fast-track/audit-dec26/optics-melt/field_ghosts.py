@@ -281,6 +281,46 @@ def main():
             row[klabel] = {"W": worst["worst_W"], "opening": worst["opening"]}
         res["clip_as_ordered_on_a_lower_lid"][f"{d:.0f} mm lower"] = row
         print(f"     {d:4.0f} mm lower: " + "; ".join(f"{k_}: {v['W']:.2f} W at the {v['opening']}" for k_, v in row.items()))
+    # the same lid sweep with the slide holder's cover as its programs still are (10.9 mm; fab/README.md at 499a3a4
+    # calls the 26.6 mm cover "not resolved": it is more than its 1/2 in. plate). The holder is then 15.7 mm shorter,
+    # so on the CAD's lid its lip and the slide sit 15.7 mm higher, and the whole stack is the optics note's moved
+    # rigidly by 15.7 - d
+    res["clip_with_the_short_cover_on_a_lower_lid"] = {}
+    print("   the stack with the 10.9 mm cover, on a lid lower than the CAD's by d: worst clip at 255 W")
+    for d in (0.0, 5.0, 10.0, LID_UP, 20.0, 25.0):
+        up = LID_UP - d
+        ops = [(name, z0_, z1_, D, c) if name.startswith("lens collar") else
+               ((name, z0_ + up, z1_, D, c) if name == "beam tube" else (name, z0_ + up, z1_ + up, D, c))
+               for name, z0_, z1_, D, c in OPENINGS]
+        row = {}
+        for klabel, kx, ky in (("model high, 0.60 / 0.48", 0.48, 0.60), ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
+                               ("model low, 0.575 / 0.457", 0.457, 0.575)):
+            worst = max(clip(pts, kx, ky, openings=ops), key=lambda r: r["worst_fraction"])
+            row[klabel] = {"W": worst["worst_W"], "opening": worst["opening"]}
+        res["clip_with_the_short_cover_on_a_lower_lid"][f"{d:.1f} mm lower"] = row
+        print(f"     {d:4.1f} mm lower (lip at z {125.5 + up:.1f}): "
+              + "; ".join(f"{k_}: {v['W']:.2f} W at the {v['opening']}" for k_, v in row.items()))
+    assert abs(res["clip_with_the_short_cover_on_a_lower_lid"]["15.7 mm lower"]["model low, 0.575 / 0.457"]["W"]
+               - res["by_stack"]["the optics note's stack (window 152.0-157.0)"]["clip_worst_W_at_255W"]["model low, 0.575 / 0.457"]["W"]) < 1e-9
+    # where the uncoated slide's own ghosts focus, by the slide's height: as drawn (z 130.0 to 131.0), and 15.7 mm
+    # higher (the 10.9 mm cover on the CAD's lid). Each face reflects 3.4 %; the beam's radius at the lens's last
+    # surface is the Gaussian's at that distance from the ghost's focus
+    res["slide_ghost_by_slide_height"] = {}
+    print("   the uncoated slide's ghosts by the slide's height (3.4 % a face, at 255 W):")
+    base = ghosts()
+    for label, up in (("slide as drawn, z 130.0 to 131.0", 0.0), ("slide 15.7 mm higher (the 10.9 mm cover on the CAD's lid)", LID_UP),
+                      ("slide 19.0 mm higher", 19.0)):
+        row = {}
+        for face in ("slide, lower face", "slide, upper face"):
+            zf = base[face] + 2 * up
+            gap = last_surface - zf                 # focus below the last surface when positive
+            w_at = w0 * math.sqrt(1 + (gap / zr) ** 2)
+            row[face] = {"focus_z": zf, "below_last_surface_mm": gap, "beam_radius_at_last_surface_um": w_at * 1e3,
+                         "kW_cm2_on_last_surface_at_255W": 0.034 * 255.0 * 2 / (math.pi * (w_at / 10) ** 2) / 1e3}
+        res["slide_ghost_by_slide_height"][label] = row
+        print(f"     {label}: " + "; ".join(
+            f"{f_.split(', ')[1]} focus at z {v['focus_z']:.1f} ({v['below_last_surface_mm']:+.1f} mm under the last surface), "
+            f"{v['kW_cm2_on_last_surface_at_255W']:.0f} kW/cm2 there" for f_, v in row.items()))
     # the ghost under a small circle (F5's dump exposure): it traces the same circle as the spot on the bed, so its
     # time average on the track's center line is P sqrt(2/pi) / (w0 x circumference), against 2 P / (pi w0^2) parked
     circle_d = 0.5

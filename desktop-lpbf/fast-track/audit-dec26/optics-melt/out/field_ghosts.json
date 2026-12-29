@@ -1208,6 +1208,136 @@
    }
   }
  },
+ "clip_with_the_short_cover_on_a_lower_lid": {
+  "0.0 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 1.579868332773717e-08,
+    "opening": "window flange (MK-02b)"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 9.464465922279083e-06,
+    "opening": "window flange (MK-02b)"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 5.623212693125177e-05,
+    "opening": "window flange (MK-02b)"
+   }
+  },
+  "5.0 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 1.3589885262451158e-06,
+    "opening": "window flange (MK-02b)"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 0.00040379338524454704,
+    "opening": "window flange (MK-02b)"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 0.001916469812588511,
+    "opening": "window flange (MK-02b)"
+   }
+  },
+  "10.0 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 9.203490325836362e-05,
+    "opening": "window flange (MK-02b)"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 0.012825655317398,
+    "opening": "window flange (MK-02b)"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 0.047896927966866246,
+    "opening": "window flange (MK-02b)"
+   }
+  },
+  "15.7 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 0.00750533801152932,
+    "opening": "window flange (MK-02b)"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 0.41227491344466655,
+    "opening": "window flange (MK-02b)"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 1.1513096737597985,
+    "opening": "window flange (MK-02b)"
+   }
+  },
+  "20.0 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 0.14284278727393862,
+    "opening": "window flange (MK-02b)"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 3.7197456220341563,
+    "opening": "window flange (MK-02b)"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 8.262552338706147,
+    "opening": "window flange (MK-02b)"
+   }
+  },
+  "25.0 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 2.6260385490473013,
+    "opening": "window flange (MK-02b)"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 27.745072459959434,
+    "opening": "window flange (MK-02b)"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 47.10494790435268,
+    "opening": "window flange (MK-02b)"
+   }
+  }
+ },
+ "slide_ghost_by_slide_height": {
+  "slide as drawn, z 130.0 to 131.0": {
+   "slide, lower face": {
+    "focus_z": 261.8609271523179,
+    "below_last_surface_mm": 39.099999999999966,
+    "beam_radius_at_last_surface_um": 386.12416443148953,
+    "kW_cm2_on_last_surface_at_255W": 3.702075380217989
+   },
+   "slide, upper face": {
+    "focus_z": 263.24061810154524,
+    "below_last_surface_mm": 37.72030905077264,
+    "beam_radius_at_last_surface_um": 372.6345360817629,
+    "kW_cm2_on_last_surface_at_255W": 3.9749623003326255
+   }
+  },
+  "slide 15.7 mm higher (the 10.9 mm cover on the CAD's lid)": {
+   "slide, lower face": {
+    "focus_z": 293.2609271523179,
+    "below_last_surface_mm": 7.699999999999989,
+    "beam_radius_at_last_surface_um": 84.72990474897654,
+    "kW_cm2_on_last_surface_at_255W": 76.88219678005878
+   },
+   "slide, upper face": {
+    "focus_z": 294.6406181015452,
+    "below_last_surface_mm": 6.320309050772664,
+    "beam_radius_at_last_surface_um": 72.877437613101,
+    "kW_cm2_on_last_surface_at_255W": 103.92332460109226
+   }
+  },
+  "slide 19.0 mm higher": {
+   "slide, lower face": {
+    "focus_z": 299.8609271523179,
+    "below_last_surface_mm": 1.099999999999966,
+    "beam_radius_at_last_surface_um": 39.62732677624,
+    "kW_cm2_on_last_surface_at_255W": 351.4873245990969
+   },
+   "slide, upper face": {
+    "focus_z": 301.24061810154524,
+    "below_last_surface_mm": -0.2796909492273585,
+    "beam_radius_at_last_surface_um": 38.22340660511553,
+    "kW_cm2_on_last_surface_at_255W": 377.78128529734045
+   }
+  }
+ },
  "ghost_under_0p5mm_circle": {
   "kW_cm2_per_W_time_average": 1.3323443850472385,
   "times_less_than_parked": 32.8742800160723,
