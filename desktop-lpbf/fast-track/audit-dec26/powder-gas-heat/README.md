@@ -18,7 +18,9 @@ The five that matter most:
 
 1. **The argon has nowhere to go.** The exhaust ends at the filter's open port, in the room. A T3 build would take the
    powder enclosure to 19.5 % oxygen in about half an hour if its air isn't fresh, and the room monitor is the only
-   thing that stops it. Draw the duct, or get EHS's written OK, before the first run at build flow (G-1).
+   thing that stops it. One short Ø40 run is not the danger (about 20.5 % at worst); the T3, a faulted build left
+   flowing and the atomizer's own argon are. Prove the monitor's shut-off before the first argon, and draw the
+   duct, or get EHS's written OK, before the first aluminum build (G-1).
 2. **Nothing lets air in gently after a build, and the filter sits open to the room.** The vent valve opens onto a
    breather with no pump or air line behind it, so the box never reaches 19.5 % and the lid opens on argon and fresh
    soot. The filter's two shut-off valves are not bought. Fix both before the first aluminum build (G-2).
@@ -39,6 +41,60 @@ One more, which the Dec 19 review found and I did not find cold: **port plate S,
 around the Ø40 bed's rod, is still not drawn.** Its own date for the drawing was Dec 28, and without it the box has
 a Ø57 hole in its floor and cannot purge (E-1).
 
+## What to do, by date
+
+The same findings, sorted by when they bite. Each line names its finding below.
+
+**As each part arrives**
+
+- **Oxygen analyzer (due Dec 28):** both valves stay shut, no room air through it, first power-up on its own AC
+  cord. Read the model code, the ranges, the cell's date, the options (a battery pack above all), the SW6 switches
+  and the stored alarm settings (O-2).
+- **Used stage (due Dec 28):** its firmware version (7.25 or later is needed) and its stall force at the current
+  cap (P-1, L-3).
+- **Limit controller (bought Dec 18):** its label: °C or °F, and the 24 V model (H-1).
+- **Wiegmann box (about Dec 30):** measure the wall, the clear opening and the studs; proof-test the door before
+  anything is drilled; lay out the vent, the relief, the window ring and the floor port on this box, not the
+  Saginaw (G-8, E-1).
+
+**Before the Jan 4 order is approved**
+
+- **Add:** the exhaust duct's tube and fittings, once Facilities says where it goes (G-1); an air source for the
+  vent, two ball valves and a thermocouple for the filter housing (G-2); for the analyzer a sample pump, a
+  0.1-1 L/min rotameter, an in-line filter and its own port fitting (O-2); a pressure switch for the regulator's
+  outlet (G-3); a switch or inductive sensor for the hopper's park (P-1); a second plate thermocouple for each bed
+  (H-1); the narrow tools, tray, gland cap, hose, oil and a spare filter element (D-1).
+- **Change:** the Ø40 hopper's walls to 60 mm (P-5); the screw and rails, if the piston is to take the tall module
+  (M-1); for the T3, a low-crack check valve or a housing with 3/4 in. ports (G-4).
+- **Hold:** the second argon cylinder and the two-cylinder header until EHS answers (G-3); MK-28 and MK-30 as drawn
+  (P-2); everything for the tall module (M-1).
+- **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
+  air the enclosure gets (G-1); EHS, how many cylinders a T3 build may bring in (G-3); medical clearance and
+  respirator fit tests (D-1).
+
+**Before machining starts (Jan 4-6)**
+
+- Port plate S drawn (E-1).
+- A second Ø2 thermocouple hole in MK-25 before its program runs, and in the bought MK-04 by hand (H-1).
+- Slots in the cord clamp (P-4).
+- MK-28's walls and MK-30's cup resized, or the T3 planned as one bar a build (P-2).
+- Two tapped holes in the T3 block's end face for a shelf under the lasing park (P-3).
+- No door or wall drawing released from the Saginaw's layout (G-8).
+
+**Before the first purge**
+
+- One supervisor branch that runs the bought set end to end (O-1), with the analyzer's range locked and its scale
+  set (O-2), a safe stop that drops to the idle flow and a hold when the supply is lost (G-3).
+- The two hand valves in the operating procedure (G-5).
+- The limit controller's settings proven by a trip test (H-1).
+- The room monitor spanned in clean air, its relay set, and its shut-off proven by pulling its plug (G-1, L-2).
+
+**Before the first powder layer under the laser:** the park switch read before every scan (P-1); the cord set with
+the bed at 200 °C (P-4); the cold test of the cross-flow over a spread layer (G-7).
+
+**Before the first aluminum build:** the duct, or EHS's written OK (G-1); air for the vent and the filter's two
+valves (G-2); the between-build kit and the fit tests (D-1).
+
 ## Findings
 
 Ratings follow the issue: **must-fix** could hurt someone, damage the laser or head, or the machine can't work;
@@ -50,7 +106,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 
 | ID | Rating | What | Who | By | Earlier reviews |
 |---|---|---|---|---|---|
-| G-1 | must-fix | The exhaust ends in the room; no duct is drawn or bought | gas thread, Facilities, EHS | before the first run at build flow (about Jan 12) | new; they assumed a duct (differs) |
+| G-1 | must-fix | The exhaust ends in the room; no duct is drawn or bought; the room monitor, the one barrier, is not proven before the first argon | gas thread, Facilities, EHS | monitor proven before the first argon (about Jan 12); duct before the first aluminum build and any T3 flow | new; they assumed a duct (differs) |
 | G-2 | must-fix | End of build: the vent has no air source; the filter is open to the room and has no shut-off valves | gas thread | Jan 4 order; before the first aluminum build | new |
 | O-1 | must-fix | No supervisor branch can run a purge or a vent on the machine as bought | supervisor thread | before the first purge | known, open |
 | O-2 | should-fix (its power: must-fix if a battery pack is fitted) | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, a cell opened above its range at every start, and 24 V on its battery terminals | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
@@ -85,7 +141,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   outside air to hold 19.5 % at 86 L/min. The files don't say whether the dehumidifier's air is outside air (a
   dehumidifier normally returns the room's own air). The atomizer vents its argon into the same room, 15 L/min on
   average and up to 100 L/min while purging, "with no exhaust hookup" (`day0/cb154-facility.md`, "Argon"), so the
-  two together need about 50 CFM on average and 90 CFM during an atomizer purge. The
+  two together need about 50 CFM on average and 90 CFM during an atomizer purge. One short Ø40 run is not the
+  danger: the supervisor's simulated short run on the Ø40 (30 layers) uses about 0.7 m³ of argon in 83 min, which
+  takes the enclosure to about 20.5 % even with no fresh air at all. The T3, runs back to back, a faulted build left flowing
+  (G-3) and the atomizer's argon are. The
   room O₂ monitor (G-07, through K4) shuts both argon valves, so the likely result is a build that stops, but it is
   the only barrier. The questions drafted for EHS ask about one cylinder released at once (PR 505
   `procedures/questions-ehs-lso.md`, EHS-O6: "about 17 %"); a T3 build with no duct puts two and a half cylinders'
@@ -108,15 +167,16 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   drop is in the numbers the relief was set on. The monitor's defaults are from its maker's user instructions
   (Macurco OX-6, read today from a distributor's copy).
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
-  pressure budget (G-4). Until then, no build flow with a person in the enclosure unless EHS confirms the fresh-air
-  rate in writing. The dust hazard analysis has a caution that belongs with the duct: past a torn element it would
+  pressure budget (G-4). Until then: no T3 flow, no runs back to back and no build left unattended, unless EHS confirms
+  the enclosure's outside-air rate in writing. The dust hazard analysis has a caution that belongs with the duct: past a torn element it would
   carry fines to "where nobody cleans or watches" (`08b-dust-hazard-analysis.md:215`), so the duct needs the
   filter's pressure-drop gauge (PR 517's G4b) and an owner. On the monitor's first day: span it in clean air (the
   maker's "SPn" step, under three minutes; L-2), set "Arc" to nC, and prove the chain before any argon flows: pull
   the monitor's plug and see K4 drop and both valves shut, then lower the reading at its sensor (EHS's test gas, or
   a hose of argon held at it) and see the same.
 - **Who, when:** the gas thread draws it; Sterling asks Facilities and EHS. The tube and fittings go on the Jan 4
-  order. Before the first purge at build flow.
+  order. The monitor's proof before the first argon; the duct, or EHS's written OK, before the first aluminum build
+  and before any T3 flow.
 
 ### G-2. After a build nothing brings air in, and the filter is open to the room (must-fix before the first aluminum build)
 

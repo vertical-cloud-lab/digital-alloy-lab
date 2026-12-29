@@ -4,8 +4,8 @@
 An estimate, not a measurement: PR 517 4395741 gas-monitoring/README.md section 3.3 sets the point to change the
 element (a rise of 1.5 mbar on the T3 with the CB75 and bigger bores, 7.5 mbar on the Ø40) and leaves any cap on
 the condensate an element may hold to the dust hazard analysis. This script brackets the rise per gram of fume with the
-Kozeny-Carman law for a cake of fine spheres, corrected for slip, which is how the filtration literature treats
-cakes of nanoparticle agglomerates (for example Thomas et al., 2014, Aerosol Science and Technology 48, 1100).
+Kozeny-Carman law for a packed bed of fine spheres with the Cunningham slip correction, the usual first model for
+a filter cake. It is a bracket, not a prediction: the cake's particle size and porosity are assumed.
 
 Imports nothing from the repo. Inputs:
   flows                 86 L/min (T3), 27 L/min (Ø40)             PR 294 499a3a4 fast_track.py gas_line()
