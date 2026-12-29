@@ -362,7 +362,9 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
   wires the cabinet on Jan 5; the Jan 4 list's own notes put the
   cabinet's parts in hand about Jan 7 and the Pi about Jan 12 to 13. `io-list.csv` T-01 names one cartridge
   heater and `parts.csv` H1 buys another: check the lead gauge of the one bought before choosing the fuses.
-  The cooling fittings (row A41) have no part numbers.
+  The cooling fittings (row A41) have no part numbers. The two temperature controllers were three in stock on
+  Dec 19 and can't be backordered; the row's fallback is an AC model, which would put mains on the cabinet's
+  door (E9). The list buys one thermocouple for the plate where the wiring needs two (E9).
 
 ## 9. Files in this folder
 

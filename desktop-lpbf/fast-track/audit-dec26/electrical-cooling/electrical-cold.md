@@ -348,6 +348,12 @@ findings; its report is summarized at the end.
     by two instruments, and then the limit hangs on the same sensor as the control it backs up. Buy two plate
     probes, ungrounded as the I/O list says (about $45 more). Counted two ways: the rows of `shop/out/jan4.csv`
     (499a3a4) and of `bom-full/bom-full.csv` on PR 506.
+  - **The fallback for the two temperature controllers would change the door's wiring** (added later). The list's
+    row for the SOLO SL4848-VR-D (B0365) says three were in stock on Dec 19, two are needed, and "If gone, the
+    SL4848-VR (AC supply)" is the substitute. The wire list feeds both controllers 24 V on the door loop (wires
+    `200-15`, `201-12`, `200-16`, `201-13`), and nothing on the door is at mains voltage. The AC model would need
+    120 V taken to the door through a fuse, on other wires. If the fallback is bought, the wire list has to change
+    with it; the row should say so.
 
   Each one missed on Jan 4 waits for Jan 11.
 - **How I know:** measured on the files, two ways. `elec_orders_vs_design.py` looks every "now" part number of
