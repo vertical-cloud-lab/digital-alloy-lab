@@ -1,0 +1,1849 @@
+1
+00:00:00,350 --> 00:00:02,436
+Chapter 4 is wiring and gas.
+
+2
+00:00:02,656 --> 00:00:08,808
+It follows every cable and every gas line
+on FT-1 in the order they go in: the
+
+3
+00:00:08,808 --> 00:00:15,196
+cabinet at S1, the safety chain at S2,
+heaters, the I/O node and the gas at FT-0,
+
+4
+00:00:15,196 --> 00:00:17,246
+then the changes for FT-1.
+
+5
+00:00:18,117 --> 00:00:19,360
+First, where this stands.
+
+6
+00:00:19,580 --> 00:00:22,019
+None of this has been bought, wired or
+powered.
+
+7
+00:00:22,239 --> 00:00:27,262
+No electrician, laser safety officer or
+EHS reviewer has looked at it yet.
+
+8
+00:00:27,482 --> 00:00:30,813
+So every check here is a plan, and the
+gaps are shown in red.
+
+9
+00:00:31,683 --> 00:00:33,374
+The work follows the build states.
+
+10
+00:00:33,594 --> 00:00:36,611
+The cabinet and the scan head's cables go
+in at S1.
+
+11
+00:00:36,831 --> 00:00:40,094
+The interlock station and the safety relay
+come at S2.
+
+12
+00:00:40,314 --> 00:00:44,124
+FT-0 adds the heaters, the I/O node and
+the gas.
+
+13
+00:00:44,344 --> 00:00:49,395
+FT-1 swaps the heater supply, adds a
+second cylinder and a bigger flowmeter,
+
+14
+00:00:49,395 --> 00:00:50,857
+and plumbs the T3 bed.
+
+15
+00:00:51,717 --> 00:00:52,743
+These are the tools.
+
+16
+00:00:52,963 --> 00:00:55,036
+Most are a panel builder's usual kit.
+
+17
+00:00:55,256 --> 00:01:00,184
+The crowfoot wrench, the leak detector and
+the oxygen calibration gas are named in
+
+18
+00:01:00,184 --> 00:01:02,768
+the repo; the rest are this chapter's
+pick.
+
+19
+00:01:03,650 --> 00:01:04,305
+S1.
+
+20
+00:01:04,525 --> 00:01:09,188
+The control cabinet goes on its own stand
+at the bench's right end, over the PC.
+
+21
+00:01:10,050 --> 00:01:15,121
+The cabinet hangs on two 30 millimeter
+extrusion uprights joined by two tie bars
+
+22
+00:01:15,121 --> 00:01:16,706
+and four corner brackets.
+
+23
+00:01:16,926 --> 00:01:22,045
+Its four keyhole feet drop onto M6 button
+heads with fender washers, in T-nuts on
+
+24
+00:01:22,045 --> 00:01:23,689
+the uprights' front slots.
+
+25
+00:01:26,350 --> 00:01:30,313
+Eleven cable glands go through the
+cabinet's bottom, punched in the lab.
+
+26
+00:01:30,533 --> 00:01:36,160
+Five are M16, five are M20, and one M25
+takes the heater harness.
+
+27
+00:01:36,380 --> 00:01:41,443
+Nine sit in three rows behind the PC; the
+two thermocouple glands sit at the front.
+
+28
+00:01:42,317 --> 00:01:47,660
+The back panel is a steel pan, drilled and
+tapped in the lab: twenty-two M6 taps for
+
+29
+00:01:47,660 --> 00:01:51,476
+the DIN rail screws and sixteen M4 taps
+for the wiring duct.
+
+30
+00:01:51,696 --> 00:01:57,245
+Later, the FT-1 heater supply hangs from
+four more M4 screws put in from behind.
+
+31
+00:01:58,117 --> 00:01:59,769
+Four DIN rails go on next.
+
+32
+00:01:59,989 --> 00:02:04,959
+Rail A is the deep rail, because the 24
+volt control supply weighs a kilogram.
+
+33
+00:02:05,179 --> 00:02:10,529
+Rails B and C are 480 millimeters long and
+rail D is 212.
+
+34
+00:02:10,749 --> 00:02:13,498
+Each screw gets a flat washer across the
+rail's slot.
+
+35
+00:02:14,350 --> 00:02:19,417
+Slotted wiring duct runs along the top,
+between rails A and B, between B and C,
+
+36
+00:02:19,417 --> 00:02:22,303
+and down the right side for the field
+cables.
+
+37
+00:02:22,523 --> 00:02:25,683
+Sixteen M4 pan heads with washers hold it
+down.
+
+38
+00:02:26,550 --> 00:02:28,848
+Rail A carries the breakers and the
+supplies.
+
+39
+00:02:29,068 --> 00:02:35,015
+A 20 amp two pole main breaker feeds three
+branches: 6 amps for the plus and minus 15
+
+40
+00:02:35,015 --> 00:02:40,123
+volt pair, 6 amps for 24 volt control, and
+10 amps for the heater supply.
+
+41
+00:02:40,343 --> 00:02:46,319
+Then come the 24 volt control supply, the
+two 15 volt supplies, and the Pi's 5 volt
+
+42
+00:02:46,319 --> 00:02:46,823
+supply.
+
+43
+00:02:47,683 --> 00:02:53,111
+Rail B is the logic rail: the safety
+relay, the relay modules K3 and K4, eight
+
+44
+00:02:53,111 --> 00:02:58,399
+output relays with their eight logic
+modules, the sixteen channel opto input
+
+45
+00:02:58,399 --> 00:03:03,897
+board, the Pi node, and the USB serial
+adapter for the temperature controllers.
+
+46
+00:03:04,750 --> 00:03:09,136
+Rail C switches the heaters: the two
+safety contactors, the two solid state
+
+47
+00:03:09,136 --> 00:03:13,287
+relays on their heat sinks, and
+forty-eight field terminals where every
+
+48
+00:03:13,287 --> 00:03:14,983
+cable from the machine lands.
+
+49
+00:03:15,203 --> 00:03:20,341
+Rail D holds the mains terminals with four
+earth blocks, sixteen DC distribution
+
+50
+00:03:20,341 --> 00:03:25,479
+blocks joined by cut jumpers, and the 12
+volt converter for the hopper vibrator.
+
+51
+00:03:26,350 --> 00:03:28,784
+Inside, the wire size follows the circuit.
+
+52
+00:03:29,004 --> 00:03:30,880
+Mains and earth are 14 gauge.
+
+53
+00:03:31,100 --> 00:03:36,820
+The heater circuit is 12 gauge, because it
+carries up to 16.7 amps on the T3 bed.
+
+54
+00:03:37,040 --> 00:03:42,075
+24 volt control is 18 gauge, and the Pi's
+logic is 22 gauge.
+
+55
+00:03:42,295 --> 00:03:45,986
+That's about 150 wires, each end in a
+ferrule and marked.
+
+56
+00:03:46,850 --> 00:03:49,126
+Protective earth goes in before anything
+else.
+
+57
+00:03:49,346 --> 00:03:54,329
+Green and yellow wires run from the earth
+blocks to the cord, the back panel, the
+
+58
+00:03:54,329 --> 00:03:59,251
+door, the cabinet body, the rails, all
+five supplies and the stand, on ring lugs
+
+59
+00:03:59,251 --> 00:04:00,051
+at the studs.
+
+60
+00:04:00,271 --> 00:04:02,884
+Check each bond with a four wire milliohm
+meter.
+
+61
+00:04:03,750 --> 00:04:09,186
+The mains cord is about a meter of 14
+gauge oil resistant cord, through an M20
+
+62
+00:04:09,186 --> 00:04:10,999
+gland, with a 15 amp plug.
+
+63
+00:04:11,219 --> 00:04:14,845
+Line and neutral land on the mains
+terminals, then the main breaker.
+
+64
+00:04:15,065 --> 00:04:19,768
+The emergency stop does not cut mains; it
+opens the laser's loops and the heater
+
+65
+00:04:19,768 --> 00:04:20,356
+contactor.
+
+66
+00:04:21,217 --> 00:04:26,300
+Before mains goes on, ring the cord end to
+end: line, neutral and earth each reach
+
+67
+00:04:26,300 --> 00:04:30,640
+their own terminal, and line and neutral
+aren't swapped at any supply.
+
+68
+00:04:30,860 --> 00:04:35,354
+Then test insulation from line and neutral
+to earth, with the supplies unplugged.
+
+69
+00:04:35,574 --> 00:04:37,221
+Powering up is chapter 6.
+
+70
+00:04:38,083 --> 00:04:43,892
+The scan head runs on plus and minus 15
+volts from two 15 volt supplies in series,
+
+71
+00:04:43,892 --> 00:04:45,522
+the center tap as zero.
+
+72
+00:04:45,742 --> 00:04:50,190
+The cable is three 16 gauge cores with a
+foil shield, 2.2 meters.
+
+73
+00:04:50,410 --> 00:04:57,386
+At 6 amps it drops 0.31 volts each way, so
+set each supply to about 15.3 volts.
+
+74
+00:04:58,250 --> 00:05:04,385
+Solder the head's 9-pin power plug: three
+pins each for minus 15, zero, and plus 15.
+
+75
+00:05:04,605 --> 00:05:08,625
+Before it goes near the head, read every
+pin with a meter on the live cable.
+
+76
+00:05:08,845 --> 00:05:12,746
+The first time, power the head from a
+bench supply limited to half an amp.
+
+77
+00:05:13,617 --> 00:05:18,105
+The scan head's digital cable runs from
+the scan card in the PC to the head.
+
+78
+00:05:18,325 --> 00:05:24,201
+It's six shielded twisted pairs, 2.45
+meters, with 25-pin plugs and metal hoods
+
+79
+00:05:24,201 --> 00:05:27,920
+at both ends, bent no tighter than 64
+millimeters.
+
+80
+00:05:28,783 --> 00:05:34,009
+The laser control cable joins the scan
+card's 9-pin laser port to the laser's
+
+81
+00:05:34,009 --> 00:05:38,895
+25-pin control socket: four shielded
+pairs, about one and a half meters.
+
+82
+00:05:39,115 --> 00:05:43,616
+Its pin map waits for the laser's manual,
+so it's soldered after the laser arrives.
+
+83
+00:05:44,483 --> 00:05:47,224
+The scan card goes in the PC's full height
+slot.
+
+84
+00:05:47,444 --> 00:05:52,791
+The PC's own mains cord, and a 2 meter
+shielded Ethernet cable to the Pi node,
+
+85
+00:05:52,791 --> 00:05:54,094
+finish the PC side.
+
+86
+00:05:54,950 --> 00:05:59,975
+Three 6 millimeter hoses also run to the
+head: cooling water in and out, and purge
+
+87
+00:05:59,975 --> 00:06:01,201
+air for its mirrors.
+
+88
+00:06:01,421 --> 00:06:03,784
+Where the water and air come from is
+chapter 5.
+
+89
+00:06:08,717 --> 00:06:13,825
+Before S1 closes, ring out every cable:
+each conductor end to end, none touching
+
+90
+00:06:13,825 --> 00:06:15,230
+another or the shield.
+
+91
+00:06:15,450 --> 00:06:20,168
+Every shield is earthed at one end only,
+and signal cables run in their own duct,
+
+92
+00:06:20,168 --> 00:06:22,149
+apart from mains and heater wires.
+
+93
+00:06:23,017 --> 00:06:27,217
+S2 closes the box around the beam, so the
+safety chain goes in now.
+
+94
+00:06:28,083 --> 00:06:29,909
+The safety chain has two channels.
+
+95
+00:06:30,129 --> 00:06:34,461
+Each runs through a contact on the
+emergency stop, the lid switch, the beam
+
+96
+00:06:34,461 --> 00:06:38,620
+tube switch, the key switch and two
+temperature switches, all in series.
+
+97
+00:06:38,840 --> 00:06:44,063
+If either channel opens, the safety relay
+opens both of the laser's interlock loops.
+
+98
+00:06:44,917 --> 00:06:49,911
+The interlock station is a three-hole
+control box on the bench: a 40 millimeter
+
+99
+00:06:49,911 --> 00:06:54,842
+mushroom emergency stop with three closed
+contacts, a key switch, a blue reset
+
+100
+00:06:54,842 --> 00:06:56,991
+button, and the red emission lamp.
+
+101
+00:06:57,850 --> 00:06:59,807
+Three things on the station are open.
+
+102
+00:07:00,027 --> 00:07:05,162
+The key switch as listed has one normally
+open and one normally closed contact, but
+
+103
+00:07:05,162 --> 00:07:07,513
+the pin map wants three normally open.
+
+104
+00:07:07,733 --> 00:07:11,573
+The white laser start button is in the pin
+map but not in the parts list.
+
+105
+00:07:11,793 --> 00:07:14,101
+And nothing fixes the station to the bench
+yet.
+
+106
+00:07:14,983 --> 00:07:20,476
+The station cable is twelve half square
+millimeter cores, oil resistant, 1.7
+
+107
+00:07:20,476 --> 00:07:23,367
+meters, through M20 glands at both ends.
+
+108
+00:07:23,587 --> 00:07:28,493
+It carries the stop and key contacts, the
+stop's third contact to K1, the reset
+
+109
+00:07:28,493 --> 00:07:29,734
+button and the lamp.
+
+110
+00:07:30,617 --> 00:07:36,019
+The three tier stack light, red, amber and
+green, sits on a small aluminum plate on a
+
+111
+00:07:36,019 --> 00:07:36,718
+frame post.
+
+112
+00:07:36,938 --> 00:07:41,098
+Its five core cable carries the three
+lamps, a buzzer and zero volts.
+
+113
+00:07:41,318 --> 00:07:46,102
+Amber and red follow the laser's own
+outputs; green is the Pi's safe to open
+
+114
+00:07:46,102 --> 00:07:46,417
+lamp.
+
+115
+00:07:47,283 --> 00:07:52,154
+The lid switch is a safety door switch
+with two closed contacts and one open, on
+
+116
+00:07:52,154 --> 00:07:55,199
+the box's front wall, its key actuator on
+the lid.
+
+117
+00:07:55,419 --> 00:08:00,475
+One closed contact goes in each channel;
+the open one tells the Pi the lid is shut.
+
+118
+00:08:00,695 --> 00:08:03,816
+A second switch of the same family watches
+the beam tube.
+
+119
+00:08:04,683 --> 00:08:10,045
+Four bimetal switches open at 75 degrees
+Celsius: two on the beam tube and two on
+
+120
+00:08:10,045 --> 00:08:13,024
+the window ring, one of each in each
+channel.
+
+121
+00:08:13,244 --> 00:08:17,163
+A hot tube or window opens the chain even
+if software misses it.
+
+122
+00:08:17,383 --> 00:08:21,124
+How they mount, and how each is proven
+before fitting, isn't written yet.
+
+123
+00:08:21,983 --> 00:08:24,435
+Two patch thermocouples go on the same
+spots.
+
+124
+00:08:24,655 --> 00:08:30,413
+Green in-line sockets join them to type K
+extension cables, 1.3 meters each, down to
+
+125
+00:08:30,413 --> 00:08:32,538
+the cabinet's two front glands.
+
+126
+00:08:32,758 --> 00:08:36,139
+To check polarity, warm the patch: the
+reading must rise.
+
+127
+00:08:37,017 --> 00:08:38,949
+Here is the safety relay's wiring.
+
+128
+00:08:39,169 --> 00:08:46,968
+Channel one goes to T11 and T12, channel
+two to T21 and T22, and the reset button
+
+129
+00:08:46,968 --> 00:08:48,412
+to T31 and T32.
+
+130
+00:08:48,632 --> 00:08:55,208
+Output 13 to 14 closes the laser's first
+interlock loop, and 23 to 24 the second.
+
+131
+00:08:55,428 --> 00:08:58,568
+Its status output tells the Pi, and holds
+K3.
+
+132
+00:08:59,450 --> 00:09:05,227
+The interlock cable carries the two safety
+outputs to the laser's interlock plug:
+
+133
+00:09:05,227 --> 00:09:09,363
+four cores and a shield, 1.5 meters,
+through an M16 gland.
+
+134
+00:09:10,217 --> 00:09:13,502
+K3 is held on by the safety relay's status
+output.
+
+135
+00:09:13,722 --> 00:09:19,046
+When the chain opens, K3 drops, and its
+closed contact pulls the scan card's stop
+
+136
+00:09:19,046 --> 00:09:22,267
+line to ground, so marking stops in
+hardware too.
+
+137
+00:09:23,150 --> 00:09:24,756
+K4 is the gas relay.
+
+138
+00:09:24,976 --> 00:09:30,820
+Its coil runs through the room oxygen
+monitor's alarm relay, which opens if room
+
+139
+00:09:30,820 --> 00:09:32,720
+air falls to 19.5 percent.
+
+140
+00:09:32,940 --> 00:09:38,506
+K4's contacts sit in series with both
+argon valves, so low room oxygen shuts the
+
+141
+00:09:38,506 --> 00:09:40,385
+argon whatever the Pi asks.
+
+142
+00:09:41,250 --> 00:09:43,054
+The laser also reports back.
+
+143
+00:09:43,274 --> 00:09:47,953
+Its ready, supply active and emission
+outputs reach the Pi through the opto
+
+144
+00:09:47,953 --> 00:09:52,506
+board, and supply active and emission also
+light the amber and red lamps.
+
+145
+00:09:52,726 --> 00:09:57,206
+The remote key, the start button and the
+serial line have no cable in the list yet.
+
+146
+00:09:58,083 --> 00:10:02,201
+Here is every interlock in one table: what
+opens it, and what it cuts.
+
+147
+00:10:02,421 --> 00:10:04,931
+Chapter 6 proves each one, one at a time.
+
+148
+00:10:10,083 --> 00:10:14,569
+The control model already ran every
+contact state, over a million, and found
+
+149
+00:10:14,569 --> 00:10:18,997
+none where the laser can fire with a
+contact open, and no single fault that
+
+150
+00:10:18,997 --> 00:10:20,118
+leaves the beam on.
+
+151
+00:10:20,338 --> 00:10:24,683
+It doesn't replace a proof on real
+hardware, and there's no performance level
+
+152
+00:10:24,683 --> 00:10:25,586
+calculation yet.
+
+153
+00:10:26,450 --> 00:10:32,095
+S2 ends at a hold point: earth continuity
+on frame, box, door and cabinet, then the
+
+154
+00:10:32,095 --> 00:10:37,332
+interlock chain proven with the laser's
+emission inhibited, guide laser only.
+
+155
+00:10:37,552 --> 00:10:41,122
+The laser safety officer signs off before
+any process emission.
+
+156
+00:10:41,342 --> 00:10:42,614
+Chapter 6 runs it.
+
+157
+00:10:43,483 --> 00:10:46,522
+FT-0 lays the first tracks on a heated
+plate.
+
+158
+00:10:46,742 --> 00:10:49,880
+The heater circuit, its limit and the Pi
+node go in now.
+
+159
+00:10:50,750 --> 00:10:53,644
+The heaters run from their own 24 volt
+supply.
+
+160
+00:10:53,864 --> 00:10:58,649
+Current passes K1, then K2, then a solid
+state relay for each zone.
+
+161
+00:10:58,869 --> 00:11:03,740
+K1 drops if the emergency stop is pressed
+or the Pi stops enabling heat.
+
+162
+00:11:03,960 --> 00:11:06,407
+K2 drops if the limit controller trips.
+
+163
+00:11:07,283 --> 00:11:14,101
+At FT-0 the heater supply is a 350 watt
+unit on a bent aluminum shelf under rail
+
+164
+00:11:14,101 --> 00:11:14,272
+C.
+
+165
+00:11:14,492 --> 00:11:19,642
+Four M4 screws go up into the supply, and
+four more hold the shelf and supply to the
+
+166
+00:11:19,642 --> 00:11:20,010
+panel.
+
+167
+00:11:20,230 --> 00:11:22,800
+The relays and the opto board go in next
+to it.
+
+168
+00:11:23,650 --> 00:11:28,898
+K1 and K2 are 12 amp safety contactors
+with 24 volt coils.
+
+169
+00:11:29,118 --> 00:11:33,200
+Their main contacts are in series in the
+heater supply's positive line.
+
+170
+00:11:33,420 --> 00:11:38,938
+K1's mirror contact tells the Pi it's on;
+K2's tells the Pi the limit is healthy.
+
+171
+00:11:39,158 --> 00:11:42,547
+Each zone's solid state relay sits on its
+own heat sink.
+
+172
+00:11:43,417 --> 00:11:47,589
+Two square cutouts in the door take the
+zone controllers, and a wider one takes
+
+173
+00:11:47,589 --> 00:11:48,698
+the limit controller.
+
+174
+00:11:48,918 --> 00:11:53,571
+The limit trips at 240 degrees and
+latches, and drops if its thermocouple
+
+175
+00:11:53,571 --> 00:11:54,017
+breaks.
+
+176
+00:11:54,237 --> 00:11:57,150
+Their wires cross the hinge in a spiral
+wrap bundle.
+
+177
+00:11:58,017 --> 00:12:03,744
+The bed's harness carries four heater
+pairs in 16 gauge red and black wire and
+
+178
+00:12:03,744 --> 00:12:09,325
+two shielded type K pairs, in a braided
+sleeve, 1.55 meters, through the M25
+
+179
+00:12:09,325 --> 00:12:09,765
+gland.
+
+180
+00:12:09,985 --> 00:12:14,885
+On the T3 bed it ends at a 10-way
+pluggable terminal block on the rod-end
+
+181
+00:12:14,885 --> 00:12:15,288
+block.
+
+182
+00:12:16,150 --> 00:12:16,958
+Here's a gap.
+
+183
+00:12:17,178 --> 00:12:21,619
+The pin map wants two thermocouples in the
+plate, one for the controller and one for
+
+184
+00:12:21,619 --> 00:12:22,148
+the limit.
+
+185
+00:12:22,368 --> 00:12:27,163
+The harness has two pairs, but the T3
+bed's 10-way plug passes eight heater
+
+186
+00:12:27,163 --> 00:12:29,210
+wires and only one thermocouple.
+
+187
+00:12:29,430 --> 00:12:32,380
+Which one the limit reads on T3 has to be
+settled.
+
+188
+00:12:33,250 --> 00:12:38,716
+The well block's four heaters get eight 18
+gauge PTFE extensions, butt spliced under
+
+189
+00:12:38,716 --> 00:12:42,881
+heat shrink, laced, and held by a
+cushioned clamp on a standoff.
+
+190
+00:12:43,101 --> 00:12:47,891
+They leave through an M20 gland in the
+box's back wall, and a 1 meter cable takes
+
+191
+00:12:47,891 --> 00:12:49,074
+them to the cabinet.
+
+192
+00:12:49,950 --> 00:12:53,990
+Before any heat, read each heater cold:
+about 11.5 ohms.
+
+193
+00:12:54,210 --> 00:12:57,022
+Test the heater leads to the frame for
+insulation.
+
+194
+00:12:57,242 --> 00:13:02,035
+Warm each thermocouple and watch its
+reading rise, then unplug it and check the
+
+195
+00:13:02,035 --> 00:13:03,613
+limit controller drops K2.
+
+196
+00:13:04,483 --> 00:13:09,748
+The Pi node is a Raspberry Pi 5 on a DIN
+plate, with a thermocouple board and an
+
+197
+00:13:09,748 --> 00:13:13,367
+analog board stacked on top, and its own 5
+volt supply.
+
+198
+00:13:13,587 --> 00:13:18,694
+It talks to the PC over Ethernet, and to
+the two zone controllers over the USB
+
+199
+00:13:18,694 --> 00:13:19,676
+serial adapter.
+
+200
+00:13:23,750 --> 00:13:29,047
+The Pi drives eight outputs, each through
+a logic module and a 24 volt relay: four
+
+201
+00:13:29,047 --> 00:13:34,022
+gas valves, the hopper vibrator, the
+heater enable, the raking lights and the
+
+202
+00:13:34,022 --> 00:13:35,572
+green safe to open lamp.
+
+203
+00:13:35,792 --> 00:13:39,798
+With every relay off, the machine is safe:
+valves closed, heaters off.
+
+204
+00:13:40,650 --> 00:13:45,499
+Ten inputs come back through the opto
+board: the safety relay's status, the
+
+205
+00:13:45,499 --> 00:13:50,541
+laser's three outputs, the limit and K1
+contacts, room oxygen, water flow, the
+
+206
+00:13:50,541 --> 00:13:52,610
+lid, and the optional door sign.
+
+207
+00:13:53,483 --> 00:13:56,833
+The two boards read four thermocouples and
+three current loops.
+
+208
+00:13:57,053 --> 00:14:02,093
+Two of the thermocouples, box air and the
+stage body, have no cable or gland in the
+
+209
+00:14:02,093 --> 00:14:05,373
+list yet, and the stage body thermocouple
+has no part.
+
+210
+00:14:06,250 --> 00:14:10,972
+If the PC loses the Pi for 2 seconds, the
+control program stops the job.
+
+211
+00:14:11,192 --> 00:14:16,090
+If the Pi itself hangs, its watchdog drops
+the heater enable, the vibrator, the
+
+212
+00:14:16,090 --> 00:14:18,445
+lights and the blower after 5 seconds.
+
+213
+00:14:18,665 --> 00:14:20,643
+The safety chain depends on neither.
+
+214
+00:14:21,517 --> 00:14:22,378
+Now the gas.
+
+215
+00:14:22,598 --> 00:14:27,196
+Argon comes in from a cylinder, crosses
+the bed, and leaves through a check valve
+
+216
+00:14:27,196 --> 00:14:28,218
+and a HEPA filter.
+
+217
+00:14:29,083 --> 00:14:30,346
+This is the whole path.
+
+218
+00:14:30,566 --> 00:14:34,311
+Cylinders, regulator and flowmeter feed
+the gas panel's valves.
+
+219
+00:14:34,531 --> 00:14:38,151
+One line enters the box through the left
+wall and feeds the nozzle.
+
+220
+00:14:38,371 --> 00:14:42,953
+The collector sends the gas out through
+the right and back walls, into a tee, a
+
+221
+00:14:42,953 --> 00:14:46,434
+check valve, the HEPA filter and the
+exhaust oxygen monitor.
+
+222
+00:14:46,654 --> 00:14:50,169
+A tap on the check valve feeds the trace
+oxygen analyzer.
+
+223
+00:14:51,050 --> 00:14:55,723
+The argon cylinders stand in a welded two
+cylinder stand, each in its own strap.
+
+224
+00:14:55,943 --> 00:15:00,549
+Each is also strapped to the wall twice,
+at a third and two thirds of its height,
+
+225
+00:15:00,549 --> 00:15:03,791
+so every cylinder is held on its own and
+double fastened.
+
+226
+00:15:04,011 --> 00:15:06,649
+Anchoring the stand to the floor is
+chapter 5.
+
+227
+00:15:07,517 --> 00:15:12,844
+FT-0 starts with one cylinder and a
+flowmeter regulator that reads up to 70
+
+228
+00:15:12,844 --> 00:15:18,455
+standard cubic feet an hour: enough for 27
+liters a minute, not for the T3 bed.
+
+229
+00:15:18,675 --> 00:15:22,305
+Its 10 foot hose reaches an adapter on the
+panel's valve bracket.
+
+230
+00:15:22,525 --> 00:15:26,100
+The cylinder nut seals metal to metal, so
+it gets no sealant.
+
+231
+00:15:26,983 --> 00:15:32,523
+Only the tapered pipe threads get sealant:
+an anaerobic paste with PTFE, or PTFE
+
+232
+00:15:32,523 --> 00:15:37,024
+tape, leaving the first thread bare so
+nothing gets into the gas.
+
+233
+00:15:37,244 --> 00:15:40,804
+Tube fittings and cylinder nuts seal on
+their own metal and get none.
+
+234
+00:15:41,683 --> 00:15:46,385
+The gas panel is a quarter inch aluminum
+plate on two angle feet, screwed into the
+
+235
+00:15:46,385 --> 00:15:47,073
+maple bench.
+
+236
+00:15:47,293 --> 00:15:51,492
+The valve brackets and the two oxygen
+monitors' boxes bolt to its face.
+
+237
+00:15:52,683 --> 00:15:56,139
+Four normally closed 24 volt valves sit on
+the panel.
+
+238
+00:15:56,359 --> 00:15:58,425
+The main valve carries the process flow.
+
+239
+00:15:58,645 --> 00:16:02,124
+The low-flow valve, set by a needle valve,
+keeps a trickle going.
+
+240
+00:16:02,344 --> 00:16:06,952
+The vent valve lets air in after a build,
+once the plate is below 60 degrees.
+
+241
+00:16:07,172 --> 00:16:11,386
+The trace cell valve opens only below 1.5
+percent oxygen.
+
+242
+00:16:12,250 --> 00:16:16,760
+Seal the male connectors into the valve
+ports on the bench, mount the valves on
+
+243
+00:16:16,760 --> 00:16:21,385
+their brackets, then join the main and
+low-flow branches with union tees, and the
+
+244
+00:16:21,385 --> 00:16:22,641
+vent valve after them.
+
+245
+00:16:34,717 --> 00:16:39,332
+Cut each tube square with a tube cutter,
+deburr it inside and out, and bend it on a
+
+246
+00:16:39,332 --> 00:16:40,834
+bender of the right radius.
+
+247
+00:16:41,054 --> 00:16:45,121
+The stainless must be soft enough for
+compression fittings: check that when it
+
+248
+00:16:45,121 --> 00:16:45,539
+arrives.
+
+249
+00:16:46,417 --> 00:16:48,586
+Every tube fitting is made the same way.
+
+250
+00:16:48,806 --> 00:16:53,588
+Push the tube to the shoulder, run the nut
+finger tight, mark it, then hold the body
+
+251
+00:16:53,588 --> 00:16:55,922
+and turn the nut one and a quarter turns.
+
+252
+00:16:56,142 --> 00:16:57,632
+A gap gauge confirms it.
+
+253
+00:16:57,852 --> 00:17:02,236
+That rule is Swagelok's; check Brennan's
+own instructions for the Brennan fittings.
+
+254
+00:17:03,117 --> 00:17:08,493
+The feed line runs in 3/8 inch tube from
+the panel to a bulkhead union in the box's
+
+255
+00:17:08,493 --> 00:17:09,140
+left wall.
+
+256
+00:17:09,360 --> 00:17:13,283
+Inside, a reducer steps down to the
+quarter inch feed tube for the nozzle.
+
+257
+00:17:14,150 --> 00:17:18,466
+The exhaust leaves through two bulkhead
+unions, one in the right wall and one in
+
+258
+00:17:18,466 --> 00:17:19,221
+the back wall.
+
+259
+00:17:19,441 --> 00:17:23,641
+They join at a three-quarter inch union
+tee, which drops into the check valve.
+
+260
+00:17:24,517 --> 00:17:25,541
+Order matters here.
+
+261
+00:17:25,761 --> 00:17:30,731
+Bulkhead union 1's inside nut is made up
+on the bench, on the right exhaust line's
+
+262
+00:17:30,731 --> 00:17:31,640
+half inch tube.
+
+263
+00:17:31,860 --> 00:17:35,082
+The union then goes in from inside the box
+with the bed out.
+
+264
+00:17:35,302 --> 00:17:39,938
+Only its locknut, with the body hex held
+by a stubby wrench, and the outer nut are
+
+265
+00:17:39,938 --> 00:17:40,843
+turned in place.
+
+266
+00:17:41,717 --> 00:17:46,237
+The exhaust tee and its stubs are made up
+before any cable is routed past them.
+
+267
+00:17:46,457 --> 00:17:48,737
+Afterwards there's no room to swing a
+wrench.
+
+268
+00:17:49,617 --> 00:17:52,700
+Bulkhead union 2 in the back wall is tight
+to reach.
+
+269
+00:17:52,920 --> 00:17:59,046
+Its nut takes a 7/8 inch crowfoot on a 3/8
+inch drive ratchet, no extension, handle
+
+270
+00:17:59,046 --> 00:18:00,079
+at 90 degrees.
+
+271
+00:18:00,299 --> 00:18:04,080
+That's a what-if from the model, so try
+the tool before the box is closed.
+
+272
+00:18:04,300 --> 00:18:07,508
+On the Ø40 bed its inside end is capped.
+
+273
+00:18:08,383 --> 00:18:12,786
+Below the tee, a male connector threads
+into the check valve, which cracks at a
+
+274
+00:18:12,786 --> 00:18:13,622
+tenth of a psi.
+
+275
+00:18:13,842 --> 00:18:19,260
+A hex nipple joins it to the HEPA housing
+and its 99.97 percent element.
+
+276
+00:18:19,480 --> 00:18:23,506
+Treat a used element as a fire hazard;
+changing it is chapter 8.
+
+277
+00:18:24,383 --> 00:18:29,305
+After the HEPA, the exhaust oxygen monitor
+reads the gas, and the line has to reach
+
+278
+00:18:29,305 --> 00:18:30,669
+the building's exhaust.
+
+279
+00:18:30,889 --> 00:18:34,880
+That connection isn't drawn; it's set up
+with Facilities in chapter 5.
+
+280
+00:18:35,750 --> 00:18:40,948
+The flow model puts the box at about 21
+millibar while lasing at the T3 flow,
+
+281
+00:18:40,948 --> 00:18:42,838
+close to the door seal's 22.
+
+282
+00:18:43,058 --> 00:18:46,280
+A relief as drawn would open too late,
+near 25.
+
+283
+00:18:46,500 --> 00:18:50,513
+A low-crack check valve and a bigger HEPA
+housing bring it to about 11.
+
+284
+00:18:50,733 --> 00:18:55,658
+If the exhaust blocks, pressure climbs 52
+millibar a second, so the box needs a
+
+285
+00:18:55,658 --> 00:18:56,593
+passive relief.
+
+286
+00:18:57,450 --> 00:19:02,623
+A quarter inch PTFE line runs from the tap
+on the check valve, through the trace cell
+
+287
+00:19:02,623 --> 00:19:04,388
+valve, to the trace analyzer.
+
+288
+00:19:04,608 --> 00:19:09,466
+The analyzer wants 0.1 to 1.5 psi at its
+inlet.
+
+289
+00:19:09,686 --> 00:19:14,332
+The box gives about 15 millibar while
+lasing and 7 while dwelling, which is
+
+290
+00:19:14,332 --> 00:19:16,871
+marginal, so a sample pump may be needed.
+
+291
+00:19:17,750 --> 00:19:23,920
+Each oxygen instrument takes 24 volts and
+returns a 4 to 20 milliamp signal to the
+
+292
+00:19:23,920 --> 00:19:28,886
+analog board; the trace analyzer's loop
+passes a 250 ohm resistor.
+
+293
+00:19:29,106 --> 00:19:32,257
+The room monitor's alarm relay also holds
+K4.
+
+294
+00:19:32,477 --> 00:19:34,928
+None of these cables is in the cable list
+yet.
+
+295
+00:19:35,783 --> 00:19:40,620
+Each valve coil is wired from its Pi
+relay, and the main and low-flow valves
+
+296
+00:19:40,620 --> 00:19:41,956
+also pass through K4.
+
+297
+00:19:42,176 --> 00:19:46,611
+The cable list has no valve cables yet,
+and the main valve's coil power isn't
+
+298
+00:19:46,611 --> 00:19:47,187
+published.
+
+299
+00:19:48,050 --> 00:19:54,191
+Purging at 20 liters a minute through the
+nozzle alone, the box reaches 1000 parts
+
+300
+00:19:54,191 --> 00:19:58,161
+per million in 13 to 31 minutes, and 100
+in 18 to 45.
+
+301
+00:19:58,381 --> 00:20:02,910
+The flow model says a low diffuser and a
+high vent would cut that to about 3
+
+302
+00:20:02,910 --> 00:20:05,114
+minutes, but neither is designed yet.
+
+303
+00:20:05,983 --> 00:20:11,534
+In operation, argon runs at about 27
+liters a minute on the Ø40 bed.
+
+304
+00:20:11,754 --> 00:20:17,266
+The trace cell valve opens below 1.5
+percent oxygen, heaters are allowed below
+
+305
+00:20:17,266 --> 00:20:22,848
+1 percent, and the purge is done below
+1000 parts per million after a 90 second
+
+306
+00:20:22,848 --> 00:20:23,342
+settle.
+
+307
+00:20:23,562 --> 00:20:24,928
+Chapter 7 runs it.
+
+308
+00:20:25,783 --> 00:20:27,646
+Leak check each group as it's finished.
+
+309
+00:20:27,866 --> 00:20:32,268
+Pressurize the supply side to the
+regulator's setting with the panel valves
+
+310
+00:20:32,268 --> 00:20:34,910
+shut, and wet every joint with leak
+detector.
+
+311
+00:20:35,130 --> 00:20:40,075
+The box itself only sees millibars, so its
+test is the exhaust oxygen reading.
+
+312
+00:20:40,295 --> 00:20:42,791
+A box pressure decay test isn't written
+yet.
+
+313
+00:20:43,650 --> 00:20:49,180
+FT-0 ends at a hold point: gas leak check,
+oxygen monitors calibrated, the heater
+
+314
+00:20:49,180 --> 00:20:52,048
+cutout proven, and a powder-free hot test.
+
+315
+00:20:52,268 --> 00:20:56,833
+EHS approves the exhaust and the powder
+handling before the first tracks.
+
+316
+00:20:57,053 --> 00:20:58,325
+Chapter 6 runs it.
+
+317
+00:20:59,183 --> 00:21:04,855
+FT-1 adds the piston, the recoater and the
+T3 bed, so it needs more heat and more
+
+318
+00:21:04,855 --> 00:21:05,135
+gas.
+
+319
+00:21:06,017 --> 00:21:10,790
+First, FT-0's heater supply and its shelf
+come out, and so do the flowmeter
+
+320
+00:21:10,790 --> 00:21:12,826
+regulator and its panel adapter.
+
+321
+00:21:19,183 --> 00:21:24,956
+The new heater supply gives 27 amps at 24
+volts with power factor correction, held
+
+322
+00:21:24,956 --> 00:21:27,772
+by four M4 screws from behind the panel.
+
+323
+00:21:27,992 --> 00:21:31,146
+On the T3 bed it carries 16.7 amps.
+
+324
+00:21:31,366 --> 00:21:35,733
+A second solid state relay and a second
+controller add the well block zone.
+
+325
+00:21:36,583 --> 00:21:42,381
+With the bigger supply, the cabinet model
+says FT-1 peaks at 14 amps during warm-up
+
+326
+00:21:42,381 --> 00:21:46,013
+and holds about 11, inside a 15 amp
+outlet's limits.
+
+327
+00:21:46,233 --> 00:21:51,171
+The control budget, which adds up rated
+inputs, asks for a 20 amp circuit instead.
+
+328
+00:21:51,391 --> 00:21:53,586
+Chapter 5 settles it with Facilities.
+
+329
+00:21:54,450 --> 00:22:00,099
+A T3 build uses about 15 cubic meters of
+argon, more than one cylinder, so FT-1
+
+330
+00:22:00,099 --> 00:22:03,603
+adds a second cylinder and a two cylinder
+header.
+
+331
+00:22:03,823 --> 00:22:08,336
+Each cylinder joins it by a 24 inch
+braided pigtail with a check valve.
+
+332
+00:22:08,556 --> 00:22:12,317
+A union bushing, a coupling and a station
+valve take the regulator.
+
+333
+00:22:13,183 --> 00:22:16,696
+The regulator delivers up to 145 psi.
+
+334
+00:22:16,916 --> 00:22:22,886
+The flow model sets it to 30 psi, and the
+cylinders are changed over at 200 psi.
+
+335
+00:22:23,106 --> 00:22:27,662
+Its capacity isn't published, so check it
+holds pressure at the full T3 flow.
+
+336
+00:22:28,517 --> 00:22:32,501
+A twelve and a half foot welding hose runs
+from the regulator to the panel.
+
+337
+00:22:32,721 --> 00:22:36,819
+The flowmeter's inlet bushing and hose
+adapter are sealed and made up on the
+
+338
+00:22:36,819 --> 00:22:39,084
+bench, before the meter goes on the panel.
+
+339
+00:22:41,850 --> 00:22:46,365
+The flowmeter is scaled for air at sea
+level, so with argon in Provo it reads
+
+340
+00:22:46,365 --> 00:22:46,658
+high.
+
+341
+00:22:46,878 --> 00:22:53,347
+86 liters a minute in the box, the T3
+process flow, shows as 184 on the scale;
+
+342
+00:22:53,347 --> 00:22:55,918
+the 20 liter purge shows as 45.
+
+343
+00:22:56,783 --> 00:22:58,415
+The model found a plumbing fix.
+
+344
+00:22:58,635 --> 00:23:03,386
+As drawn, the main valve sits after the
+flowmeter, so the meter runs pressurized
+
+345
+00:23:03,386 --> 00:23:05,227
+and reads about 10 percent off.
+
+346
+00:23:05,447 --> 00:23:08,235
+Move the main valve between the regulator
+and the meter.
+
+347
+00:23:08,455 --> 00:23:12,072
+The needle valve on the main line isn't
+drawn on the panel either.
+
+348
+00:23:12,950 --> 00:23:18,410
+The T3 bed's slot nozzle takes the feed,
+and its collector has two 3/8 inch ports.
+
+349
+00:23:18,630 --> 00:23:23,913
+Each port gets a reducing union to half
+inch tube: one line to the right bulkhead,
+
+350
+00:23:23,913 --> 00:23:27,649
+one to the back bulkhead, which was capped
+on the Ø40 bed.
+
+351
+00:23:28,517 --> 00:23:33,555
+The T3 bed's heater and thermocouple
+pigtail lands on its 10-way plug on the
+
+352
+00:23:33,555 --> 00:23:34,484
+rod-end block.
+
+353
+00:23:34,704 --> 00:23:38,475
+Check each heater pair and the
+thermocouple through the plug before the
+
+354
+00:23:38,475 --> 00:23:39,113
+bed goes in.
+
+355
+00:23:39,983 --> 00:23:45,149
+Then the motion and powder wiring: the
+stage supply's 48 volt and mains cords,
+
+356
+00:23:45,149 --> 00:23:50,249
+the USB adapter for the stages, the
+acoustic sensor's cable, the box fan, the
+
+357
+00:23:50,249 --> 00:23:55,547
+hopper vibrator, and the recoater's M8
+cordset, cut to length with a field-wired
+
+358
+00:23:55,547 --> 00:23:56,871
+plug at the far end.
+
+359
+00:23:57,750 --> 00:24:02,820
+FT-1's hold point is a powder-free motion
+check of both stages, then a dry run of
+
+360
+00:24:02,820 --> 00:24:07,138
+the dose and stroke, watching that no
+cable snags through the travel.
+
+361
+00:24:07,358 --> 00:24:08,630
+Chapter 6 runs it.
+
+362
+00:24:09,483 --> 00:24:14,801
+FT-1 keeps the camera, two raking lights,
+a coaxial photodiode, an acoustic sensor,
+
+363
+00:24:14,801 --> 00:24:18,132
+the thermocouples and an eight channel
+oscilloscope.
+
+364
+00:24:18,352 --> 00:24:22,507
+The recirculating gas loop, the
+closed-loop box and the lit door sign are
+
+365
+00:24:22,507 --> 00:24:23,475
+options left out.
+
+366
+00:24:24,350 --> 00:24:29,257
+The oscilloscope records six signals on
+one clock: the photodiode, the acoustic
+
+367
+00:24:29,257 --> 00:24:34,350
+sensor, the scan card's laser-on gate, the
+layer marker, the laser's power monitor
+
+368
+00:24:34,350 --> 00:24:36,213
+and the scan card's busy line.
+
+369
+00:24:37,083 --> 00:24:39,613
+The camera's ribbon goes to the Pi's
+camera port.
+
+370
+00:24:39,833 --> 00:24:43,180
+It has no external trigger, so frames are
+timed in software.
+
+371
+00:24:43,400 --> 00:24:48,512
+The raking lights run at 24 volts from the
+Pi's light relay, on only while the camera
+
+372
+00:24:48,512 --> 00:24:49,054
+captures.
+
+373
+00:24:49,274 --> 00:24:50,996
+The capture code isn't written yet.
+
+374
+00:24:51,850 --> 00:24:52,869
+Here's the audit.
+
+375
+00:24:53,089 --> 00:24:58,269
+These signals are in the pin map, but the
+cable list has no cable for them yet: the
+
+376
+00:24:58,269 --> 00:25:03,137
+valve coils, the oxygen instruments and
+the room alarm, the lid, beam tube and
+
+377
+00:25:03,137 --> 00:25:08,006
+temperature switches, the laser's status
+and serial lines, and K3's stop line.
+
+378
+00:25:08,883 --> 00:25:13,434
+And these: the scope's signals and the
+photodiode's supply, the camera ribbon,
+
+379
+00:25:13,434 --> 00:25:18,043
+the light bars, the vibrator, the water
+flow switch, two thermocouples, and the
+
+380
+00:25:18,043 --> 00:25:20,144
+controllers' serial bus to the door.
+
+381
+00:25:20,364 --> 00:25:23,402
+Each needs a route, a length and a gland
+before ordering.
+
+382
+00:25:24,283 --> 00:25:25,580
+Here's the power budget.
+
+383
+00:25:25,800 --> 00:25:29,959
+The laser has its own 208 to 240 volt
+circuit.
+
+384
+00:25:30,179 --> 00:25:35,867
+The cabinet and the PC draw about 560
+watts typical on 120 volts.
+
+385
+00:25:36,087 --> 00:25:38,635
+The scan head's chiller needs its own
+circuit too.
+
+386
+00:25:39,517 --> 00:25:44,361
+So before anything is powered, these
+checks pass: earth bonds, insulation and
+
+387
+00:25:44,361 --> 00:25:49,519
+polarity; the 15 volt supplies set with
+the head unplugged; the chain opening with
+
+388
+00:25:49,519 --> 00:25:54,678
+each device; the heaters and the limit;
+the gas supply leak tight; and every valve
+
+389
+00:25:54,678 --> 00:25:56,314
+closed with its relay off.
+
+390
+00:25:57,183 --> 00:25:59,392
+That's every cable and every gas line.
+
+391
+00:25:59,612 --> 00:26:05,085
+Chapter 5 installs FT-1 in CB 154: the
+bench, the cylinder stand's anchors,
+
+392
+00:26:05,085 --> 00:26:09,171
+chilled water, the circuits, and the
+exhaust connection.
+
+393
+00:26:09,391 --> 00:26:12,601
+Chapter 6 then proves the interlocks and
+powers it up.
+

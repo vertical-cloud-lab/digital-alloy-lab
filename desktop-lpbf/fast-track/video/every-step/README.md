@@ -5,22 +5,23 @@ build team's in-depth feedback reviews. Each reviewer can work through it chapte
 YouTube comments.
 
 <!-- results -->
-**The video:** https://youtu.be/fHOmK-BAYaE (unlisted, 3:18:52).
+**The video:** https://youtu.be/fHOmK-BAYaE (unlisted, 3:18:52). **Each chapter on its own:** 5 of 8 chapters are also up as their own unlisted videos (column *On its own*), with their sections as YouTube chapters.
 
-| Starts at | Chapter (storyboard) | Beats | Length | Gap banners |
-|---|---|---|---|---|
-| [0:00:00](https://youtu.be/fHOmK-BAYaE?t=0) | [How to review this video](ch0/STORYBOARD.md) | 7 | 1.7 min | 1 |
-| [0:01:40](https://youtu.be/fHOmK-BAYaE?t=100) | [1. Ordering](ch1/STORYBOARD.md) | 123 | 23.2 min | 31 |
-| [0:24:50](https://youtu.be/fHOmK-BAYaE?t=1490) | [2. Making parts](ch2/STORYBOARD.md) | 134 | 28.8 min | 26 |
-| [0:53:39](https://youtu.be/fHOmK-BAYaE?t=3219) | [3. Assembly, step by step](ch3/STORYBOARD.md) | 193 | 38.0 min | 51 |
-| [1:31:40](https://youtu.be/fHOmK-BAYaE?t=5500) | [4. Wiring and gas](ch4/STORYBOARD.md) | 101 | 26.2 min | 33 |
-| [1:57:53](https://youtu.be/fHOmK-BAYaE?t=7073) | [5. Installation in CB 154](ch5/STORYBOARD.md) | 71 | 13.2 min | 40 |
-| [2:11:04](https://youtu.be/fHOmK-BAYaE?t=7864) | [6. Testing and commissioning](ch6/STORYBOARD.md) | 84 | 27.5 min | 37 |
-| [2:38:34](https://youtu.be/fHOmK-BAYaE?t=9514) | [7. Operation](ch7/STORYBOARD.md) | 83 | 21.6 min | 28 |
-| [3:00:11](https://youtu.be/fHOmK-BAYaE?t=10811) | [8. Maintenance and failure recovery](ch8/STORYBOARD.md) | 90 | 18.7 min | 29 |
-| | **Total** | **886** | **3.31 h** | **276** |
+| Starts at | Chapter (storyboard) | On its own | Beats | Length | Gap banners |
+|---|---|---|---|---|---|
+| [0:00:00](https://youtu.be/fHOmK-BAYaE?t=0) | [How to review this video](ch0/STORYBOARD.md) |  | 7 | 1.7 min | 1 |
+| [0:01:40](https://youtu.be/fHOmK-BAYaE?t=100) | [1. Ordering](ch1/STORYBOARD.md) | [youtu.be/FB8Au08WB_A](https://youtu.be/FB8Au08WB_A) | 123 | 23.2 min | 31 |
+| [0:24:50](https://youtu.be/fHOmK-BAYaE?t=1490) | [2. Making parts](ch2/STORYBOARD.md) | [youtu.be/KRh8RKszbUo](https://youtu.be/KRh8RKszbUo) | 134 | 28.8 min | 26 |
+| [0:53:39](https://youtu.be/fHOmK-BAYaE?t=3219) | [3. Assembly, step by step](ch3/STORYBOARD.md) | [youtu.be/GeLlwi_VQ54](https://youtu.be/GeLlwi_VQ54) | 193 | 38.0 min | 51 |
+| [1:31:40](https://youtu.be/fHOmK-BAYaE?t=5500) | [4. Wiring and gas](ch4/STORYBOARD.md) | [youtu.be/YZkfC2Dk3hQ](https://youtu.be/YZkfC2Dk3hQ) | 101 | 26.2 min | 33 |
+| [1:57:53](https://youtu.be/fHOmK-BAYaE?t=7073) | [5. Installation in CB 154](ch5/STORYBOARD.md) | [youtu.be/DMCBY7Cisfc](https://youtu.be/DMCBY7Cisfc) | 71 | 13.2 min | 40 |
+| [2:11:04](https://youtu.be/fHOmK-BAYaE?t=7864) | [6. Testing and commissioning](ch6/STORYBOARD.md) | not yet | 84 | 27.5 min | 37 |
+| [2:38:34](https://youtu.be/fHOmK-BAYaE?t=9514) | [7. Operation](ch7/STORYBOARD.md) | not yet | 83 | 21.6 min | 28 |
+| [3:00:11](https://youtu.be/fHOmK-BAYaE?t=10811) | [8. Maintenance and failure recovery](ch8/STORYBOARD.md) | not yet | 90 | 18.7 min | 29 |
+| | **Total** | | **886** | **3.31 h** | **276** |
 
 Captions: [`out/every-step.srt`](out/every-step.srt) (one caption per sentence, timed from the narration). Chapter list: [`out/every-step-chapters.txt`](out/every-step-chapters.txt).
+Captions for each chapter's own video: [`out/chapters/`](out/chapters/) (not on YouTube yet: the upload token can't add captions).
 <!-- /results -->
 
 ## How to review
@@ -71,6 +72,48 @@ python $V/publish.py collect && python $V/publish.py describe && python $V/make_
 
 Some clips need scratch files that the chapter scripts regenerate (chapter 2's G-code animations:
 `ch2/gcode_anim.py`; chapter 1's PR 473 extract). The MP4s are not committed; the video is on YouTube.
+
+## Each chapter on its own (issue 496)
+
+Chapters 1-8 also go up as their own unlisted videos, so a reviewer can open just the chapter they review. Each is
+the chapter MP4 that `es.py render` writes, re-rendered from the storyboards as committed at
+[`4582bad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/4582bad38f8d4946c6c43651b4e2181570aef328/desktop-lpbf/fast-track/video/every-step)
+(after PR 477), and `publish.py check-chapters` confirms that its beats start and end on the same frames as in the
+full video. A time in a chapter's video plus the chapter's start in the full video (the table above) is the time in
+[`out/every-step-beats.csv`](out/every-step-beats.csv); `out/chN.json` has the same beats timed from the chapter's
+own start. Each description lists the chapter's sections as YouTube chapters and links the full video at the
+chapter's start.
+
+```bash
+V=desktop-lpbf/fast-track/video/every-step
+python $V/ch2/gcode_anim.py --all             # chapter 2's G-code clips, to /tmp/es/ch2/
+# chapter 7's PR 474 clip: ch7/build_storyboard.py's media_474() (sequence_t3_piston.gif played twice)
+python $V/es.py tts 1 2 3 4 5 6 7 8 && python $V/es.py render 1 2 3 4 5 6 7 8   # /tmp/es/out/chN.mp4
+python $V/publish.py check-chapters           # same timing as the full video's chapters?
+python $V/publish.py describe-chapters        # out/youtube_chapters.json: titles and descriptions
+python $V/publish.py upload-chapter 1         # unlisted, via youtube/yt_service.py; recorded in out/youtube_upload.json
+python $V/publish.py collect-chapters && python $V/publish.py readme
+```
+
+Each upload costs 1,600 units of the lab's shared YouTube API quota (10,000 a day, reset at 08:00 UTC), so at most
+five chapters go up a day. Captions aren't on YouTube for the chapter videos yet (the upload token can't add them):
+`out/chapters/chN.srt` has each chapter's captions, timed to its own video, for a run with the full-control token.
+
+**Still to upload: chapters 6, 7 and 8** (chapters 1-5 went up on Dec 17, 08:01 UTC). Their MP4s were only on that
+run's runner, so a follow-up run renders them again from the storyboards at `4582bad`, not from later commits: issue
+493's fixes (PR 509) changed chapters 3-8's storyboards after the full video was made, and the chapter videos must keep
+its timing. Then it uploads after 08:00 UTC:
+
+```bash
+git worktree add /tmp/es-src 4582bad38f8d4946c6c43651b4e2181570aef328 && W=/tmp/es-src/$V
+# chapter 7's PR 474 clip: the GIF (sha256 bf923bc5...) played twice
+mkdir -p /tmp/es/ch7 && git show HEAD:desktop-lpbf/fast-track/feed-piston/out/mujoco/sequence_t3_piston.gif > /tmp/es/ch7/sequence_t3_piston.gif
+ffmpeg -v error -y -stream_loop 1 -i /tmp/es/ch7/sequence_t3_piston.gif -movflags faststart -pix_fmt yuv420p \
+  -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" /tmp/es/ch7/feed_piston_t3_x2.mp4
+python $W/es.py tts 6 7 8 && python $W/es.py render 6 7 8   # renders from the worktree: /tmp/es/out/ch6.mp4 ...
+python $V/publish.py check-chapters 6 7 8     # must print "same timing" for each
+python $V/publish.py upload-chapter 6         # then 7 and 8; then collect-chapters 6 7 8 and readme
+```
 
 ## Folders
 
