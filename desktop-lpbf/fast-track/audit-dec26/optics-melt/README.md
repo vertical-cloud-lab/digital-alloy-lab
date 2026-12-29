@@ -484,7 +484,9 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     meets it from the window's seat, and #21-301 from h = 140 mm. Edmund's list showed no stock count for
     either when I read it (Dec 29), so ask for the lead time; #21-302 was in stock. On an Ø6 mm lens the beam
     leaves 0.2 to 0.7 W on the rim at h = 140 mm and 0.8 to 2 W at h = 155 mm (centered, and 0.5 mm off).
-    N-SF11 is a dense flint glass and absorbs more than fused silica at 1,070 nm; I did not check by how much.
+    N-SF11 absorbs more than fused silica, but little: SCHOTT's sheet gives 0.999 through 10 mm at 1,060 nm, so
+    a lens 1.5 mm thick takes about 0.06 W of 400 W, under 10 K from its center to its edge by my estimate.
+    Neither coating has a published limit for continuous light (Edmund gives pulsed ones only).
     Until the layout is settled, #21-027 holds the dump to 64 W (h = 120), 160 W (h = 140) or 280 W (h = 155) at
     Kentek's limit.
   - Put elbows on the dump's 1/4 in. BSPP ports in place of the straight fittings, and keep the stand under it as
@@ -1267,6 +1269,9 @@ Makers' documents, each read directly in the maker's own file (or an archived co
 - Edmund Optics family lists, read directly: "1064nm Laser Line Coated UV Fused Silica Plano-Concave (PCV)
   Lenses" (<https://www.edmundoptics.com/f/PdfExport/39856>) and "YAG-BBAR Coated Plano-Concave (PCV) Lenses"
   (<https://www.edmundoptics.com/f/PdfExport/39896>): diameters, focal lengths, glasses and stock on Dec 29.
+- SCHOTT data sheet "N-SF11", read directly (internal transmittance at 1,060 nm 0.999 through 10 mm and 0.998
+  through 25 mm; thermal conductivity 0.950 W/(m·K)):
+  <https://media.schott.com/api/public/content/78e83df5ca2c4da4ad4490a52c80a146>.
 - Kentek "TRAP-IT Laser Beam Dumps Operation Manual", rev. 04/23 (archived copy).
 - Laser Components (Kentek's distributor), drawing "LC-ABD-2C" (12/23, V6) and data sheet "Laser beam dumps"
   (12/23, V6), read directly:
