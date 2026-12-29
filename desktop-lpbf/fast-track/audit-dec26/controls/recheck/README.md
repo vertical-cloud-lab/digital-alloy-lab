@@ -101,3 +101,22 @@ the other audits.
   transistor on a line the HAT drives.
 - The rating stays must-fix ("the machine cannot work" if the HAT is held in reset). The fix stays a table change
   before the input board is built.
+
+## What a commissioning routine leaves on when it raises (the first run could not check this)
+
+Read in PR 508's `control/ftctl/commission.py` (c7437d4), with `Supervisor.wait_until` and `poll` in PR 556's
+`supervisor.py:159-173`, `:368-381` (6b4855a). This adds to C-33 and stays later.
+
+- **The two routines that fire the laser leave the stop to their caller.** `focus_ladder` (`:39-60`) starts each
+  list with no `try`. On an overrun it calls `m.scan.stop()` and raises. On any other exception it neither stops the
+  list nor sends EMOFF. `power_ladder` (`:614-700`) wraps each list in `try ... finally`, but its `finally` waits up
+  to the list's length plus 2 s (its lists are 5 s circles into the dump) for the list to end, instead of stopping
+  it.
+- **The supervisor's checks still run during those waits.** `wait_until` calls `poll`, which calls `_check`, so a
+  lid, cooling, back-reflection or stray-beam fault still raises within one poll. Only an exception that is not a
+  fault, such as a calorimeter read that fails, lets a dump list run on to its end, and that beam is into the dump.
+- **The heater routines clean up after themselves.** `heater_cutout_test` (`:876-940`) switches `HEAT_EN` off and
+  restores the CN708's set point in a `finally`. `thermostat_proof_test` (`:438-494`) sends EMOFF first.
+- So the command that C-04 asks for has to run each routine inside the supervisor's own safe stop (the scan
+  stopped, EMOFF, the stages stopped), as `run()` does for a build. The routines cannot be called bare from a
+  Python prompt with the laser armed.
