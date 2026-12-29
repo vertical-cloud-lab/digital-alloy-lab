@@ -1,5 +1,5 @@
 {
- "netlist": "/tmp/pr653/desktop-lpbf/fast-track/control/scan-controller/study-rev-a1/round6/out/scan-controller.net",
+ "netlist": "desktop-lpbf/fast-track/control/scan-controller/study-rev-a1/round6/out/scan-controller.net",
  "J1": {
   "1": "+24V_IN",
   "2": "GND"
