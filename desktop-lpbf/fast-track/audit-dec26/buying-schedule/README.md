@@ -34,6 +34,11 @@ approvals whose worst case is weeks (B17) and one correction of a cut I had coun
 thing went wrong in running it: that helper started seven sub-agents of its own, over this run's limit of two
 helpers at once. I stopped them about five minutes later and narrowed its task; one unfinished batch of theirs
 (fifteen rows on the laser's area) is in its table, marked, and I re-checked the two rows of it used here.
+**Retry (Dec 29, from 02:20 UTC).** The first run stopped at 02:10 UTC when its allowance ran out. A retry, run by
+a different model, reran every script, which gave the stored outputs byte for byte, and checked the list's total
+and the cap by hand. It also read Sterling's two Dec 28 comments on PR 294, which came after the cold pass, and
+read Edmund's other Ø100 mm windows. That found an in-stock window whose coat covers 1070 nm (B16). Its changes
+are marked "retry" and summed up in section 12. It changed no rating and not the readiness line.
 
 **In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
 are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
@@ -562,8 +567,23 @@ as a vendor's own stock status can be confirmed.
   list's own note on line 227 says S2's parked power steps "don't need it: run them with the window and slide
   out", so the window is first needed a step later, when FT-0 goes into the box. That changes no base date; a late
   window would cost one working day more than the 11 shown here.
+- **Retry (Dec 29, 02:29 to 02:31 UTC): Edmund has been asked, and a window in stock has a coat at 1064 nm.**
+  Sterling's comment on PR 294 of Dec 28 (23:52 UTC) says Edmund was asked for #29-606's lead time and for
+  in-stock alternatives ("20-159, or a 100 mm window with a YAG-BBAR or 1064 nm V-coat"), and has sent only an
+  auto-reply. So the ask is done, and what remains is the choice. Edmund's pages, read from the runner, show:
+  - **#29-608** is the same Ø100 x 5 mm λ/10 fused-silica window as #29-606, with the YAG-BBAR coat. It shows
+    **"5 In Stock" at $920.00**.
+  - Its coat is specified R_abs < 0.25 % at 1064 nm and R_avg < 1.0 % over 500 to 1100 nm. The laser's 1070 nm is
+    inside that band, where #29-605's NIR I band ends at 1050 nm.
+  - #29-606 and #20-159 (2 mm, uncoated) both show "Contact Us" where the count goes. #29-605 still shows 1 and
+    #17-561 shows 11.
+
+  The reads, with each page's specification rows, are in `out/retry-dec29.md`.
 - **Smallest fix:** this week, ask Edmund for #29-606's ship date. With no date in hand, buy #29-605 on a card
-  while it shows stock, and settle its coat first (see section 8: its band ends at 1050 nm). **Who:** Sterling,
+  while it shows stock, and settle its coat first (see section 8: its band ends at 1050 nm). **Retry:** the ask is
+  done. With no date by Dec 30, buy **#29-608** in place of #29-606 rather than the last #29-605. It has five in
+  stock, costs $15 more than line 227, and has a coat specified at 1064 nm. The one check first: the optics audit
+  confirms the coat at 1070 nm under CW power, since Edmund's damage figure is for 10 ns pulses. **Who:** Sterling,
   with the optics audit on the coat. **By:** Dec 30.
 
 ### B17. The requests to the Laser Safety Officer and EHS have not gone out (should-fix; added after the cold pass)
@@ -643,6 +663,12 @@ as a vendor's own stock status can be confirmed.
   (the gas audit's choice: the maker's at 6 to 8 weeks, or a small diaphragm pump from stock) and not at the first
   purge. **Who:** a student, with Sterling. **By:** Jan 8. The manual's lines and the seller's are in
   `out/sample-pump.md`.
+- **Retry (Dec 29): the pump question is with the maker.** Sterling's comment on PR 294 of Dec 28 (23:52 UTC)
+  says the analyzer's maker answered about the replacement sensor, the PMP-24 pump and a factory calibration. The
+  lab's answers (target O2, sample pressure) are drafted and not sent. The maker's answer is not summarized
+  there, because of a confidentiality notice, and is not here. Sending the drafted answers this week, with the
+  look at the unpacked analyzer, is the cheapest way to learn before Jan 4 whether a pump is needed and how long
+  the maker's takes. **Who:** Sterling. **By:** Dec 30.
 
 ### B19. The power check's thermocouples are made to order (should-fix; added in the third pass)
 
@@ -1247,7 +1273,7 @@ parts (B1), the safety contactors (B2: 5 working days past their float) and the 
 | industrial hygienist: a third cylinder in the booth | the purge; the O2 analyzer's test | not in the plan | 6 | not asked on record (B14) |
 | industrial hygienist: a fourth cylinder, manifolded | three-bar builds | by Jan 25 | - | not asked on record (B14) |
 | the vacuum's nameplate and its maker's written OK | powder work; $3,190 | passes | - | no record (B9) |
-| Edmund: ship date for #29-606 | the window choice | by Jan 4 | 8 | not asked on record (B16) |
+| Edmund: ship date for #29-606 | the window choice | by Jan 4 | 8 | not asked on record (B16). Retry: asked by Dec 28, auto-reply only (Sterling's Dec 28 comment on PR 294); #29-608, in stock, removes the wait |
 | Boss Laser: which CW-6000 it ships | the chiller choice | before ordering | 6 | no answer on record (B5) |
 | Xometry: the question on MK-05's countersinks | the window stack and Ø40 bed | off hold Jan 4 | 5 | on hold since Dec 20 in the ledger |
 | the board's bench gate | S1 checks | Jan 20 | 0 to 1 | round 6 not ordered (B8) |
@@ -1399,7 +1425,8 @@ and the people's hours take the place that freed.)
    the IDEC parts if nobody chases them. Every substitute named with a stock figure in section 2 was in stock
    on Dec 28 or 29. Three still need a check: the station box at RS rests on an aggregator's figure, the
    in-stock window's coat is not settled, and the key switch's and E-stop's substitutes change the contact
-   count (section 8).
+   count (section 8). (Retry: the in-stock window is now #29-608, with five in stock and a coat specified at
+   1064 nm. What is left for it is the coat at 1070 nm under CW power, B16.)
 2. **Add the powder, and ask EHS where it may be kept** (B4). About 6 working days (5 to 7) in every case if it
    is missed.
 3. **Ask the four offices this week, and get dates back** (B7, B17, B14): Facilities for the day and type of
@@ -1559,7 +1586,10 @@ nearly free choice that protects the returns, and the count of people is not.
 - **Optics:** the fallback window #29-605 has Edmund's NIR I coat, specified for 600 to 1050 nm (average
   reflectance 0.5 % or less); the laser is at 1070 nm, outside it. #29-606's NIR II is specified for 750 to
   1550 nm. The list already says to ask Edmund for NIR I's reflectance at 1070 nm; that answer now decides a
-  purchase this week (B16). The ablation study's 2° wedge window and tilt shim are not on the list. The f-theta
+  purchase this week (B16). **Retry:** Edmund's #29-608 (Ø100 x 5 mm λ/10 fused silica with the YAG-BBAR coat,
+  R_abs < 0.25 % at 1064 nm, R_avg < 1.0 % at 500 to 1100 nm) shows 5 in stock at $920. Is that coat good at
+  1070 nm under the CW beam where the window sits? Edmund's damage figure is for 10 ns pulses. If it is, the
+  NIR I question no longer decides anything. The ablation study's 2° wedge window and tilt shim are not on the list. The f-theta
   lens's return window (about Jan 22) closes before its planned test in most sampled cases: is there a bench
   check of the lens that needs no frame and no laser?
 - **Optics and laser safety:** the plan fits the camera and light port blocks (MK-19b, MK-21a) bare for first
@@ -1815,7 +1845,9 @@ hygrometer).
    order in four weeks, which is a week after the laser's guarantee ends; the chamber window has no ship date. An
    in-stock substitute is named for each of them (B1, B2, B16, B19). Three need a short check before the swap: the
    station box's stock at RS, the coat of the window that is in stock, and the contact count of the substitutes for
-   the key switch and the E-stop. Swap them before the list is approved.
+   the key switch and the E-stop. Swap them before the list is approved. (Retry: for the window, Edmund's #29-608
+   has five in stock and a coat specified at 1064 nm. The last #29-605's coat ends at 1050 nm, so #29-608 is the
+   better swap if the optics audit confirms its coat at 1070 nm.)
 2. **The list is missing the powder and 39 other lines.** Four open PRs added parts the machine needs, and none
    of them reached the list; the oxygen sensor the control program needs is on no list either. Merge them, or add
    those lines by hand. The list also lacks two things the shop's own plan says are still needed: a way to
@@ -1854,7 +1886,8 @@ last working day before the list is due):
 | Wed Dec 30 | Sterling, on a card | the two type T thermocouples for the power check, from Digi-Key while it shows three | B19 |
 | Wed Dec 30 | Sterling | ask Facilities for the receptacle's day and type; ask the laser's seller to count the guarantee from first power-up | B7 |
 | Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time, with the Class 1 question, PR 505's questions and a request for a day to witness S2; send EHS the drafted request, which holds the field-evaluation, hot-work and dust-analysis questions, and ask about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
-| Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat | B16 |
+| Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat. **Retry:** Edmund was asked by Dec 28 and has sent only an auto-reply; with no date by Dec 30, buy #29-608 (5 in stock, its coat covers 1070 nm) once the optics audit confirms it under CW power | B16 |
+| Wed Dec 30 | Sterling | send the analyzer's maker the drafted answers (target O2, sample pressure) on the PMP-24 pump (retry) | B18 |
 | Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
 | Wed Dec 30 | Sterling | answer Xometry's hold on the five bought pieces (the Dec 19 review has the reply and a corrected model ready); released after Jan 11, each day moves first tracks a day | section 6 |
 | the day the carrier asks | Sterling | pay the import fee on the used stage and on its supply and cable, and write each delivery into the ledger | section 6 |
@@ -1917,3 +1950,21 @@ when everything else is on time).
 | `out/coverage-dec19-review.md` | a helper's table of the Dec 19 review's 98 items against this report (last pass); the ten gaps it found are in section 9 |
 | `out/coverage-other-reviews.md` | the same for the assumptions audit, the system review and the ablation study (92 rows; partial, as its own header says) |
 | `out/jlcpcb-notices.md` | the board factory's notices that bear on round 6's order and on a re-spin: titles, dates and the lines quoted |
+| `out/retry-dec29.md` | the retry's reads and checks: branch heads, every script rerun, the hand sums, B15 again, Sterling's Dec 28 comments, Edmund's Ø100 mm windows, and the last stock read (section 12) |
+
+## 12. The retry's checks (Dec 29, from 02:20 UTC)
+
+The first run stopped at 02:10 UTC with its last commit pushed (`93a4b383`). The retry was run by a different
+model. It did not redo the first run's reads or reviews. It checked what the first run had left to check, and
+read the few things that came in after the cold pass. Its evidence is in `out/retry-dec29.md`.
+
+| check | result |
+|---|---|
+| Have the branch heads moved past the commits the task names? | No. All thirteen were as named at 02:25 UTC, and PR 653 was at `43c39a4`, as the report says. |
+| Do the scripts give the stored outputs? | Yes, byte for byte, for all 20 outputs, the two 2,000-draw runs included (02:22 to 02:27 UTC). This shows the files are what the scripts give, not that the scripts are right. |
+| Does the list add up as the report says, counted by hand? | Yes. 384 lines to buy, $25,571.41. As the list stands, with the box, the 15 V pair and round 6, the plan is about $577 over the cap (B9). |
+| Does `scripts/vendor_api.py digikey` still fail (B15)? | Yes: HTTP 401 at 02:30 UTC. Mouser's half works. The stored values carry a character that is not a letter or a digit, so they need storing again. |
+| Has anything come in since the cold pass that the report missed? | Sterling's two comments on PR 294 of Dec 28. They say Edmund has been asked about the window and has sent only an auto-reply (B16), and that the analyzer's maker answered about the sample pump while the lab's reply is still a draft (B18). Cloudray's CW-6000DN is ruled out, which the list's line 156 already allows for. Nothing else in them bears on FT-1's list. |
+| Is there a better in-stock window than the last #29-605? | Yes. Edmund's #29-608 is the same size, flatness and material, with the YAG-BBAR coat (R < 0.25 % at 1064 nm, band 500 to 1100 nm). It shows 5 in stock at $920. B16's swap is now #29-608, once the optics audit confirms the coat at 1070 nm under CW power. |
+
+No rating changed, and the readiness line stands.

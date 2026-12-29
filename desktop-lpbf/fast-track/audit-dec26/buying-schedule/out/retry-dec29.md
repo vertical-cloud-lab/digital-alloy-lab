@@ -1,0 +1,106 @@
+## The retry's reads and checks (Dec 29, from 02:20 UTC)
+
+The first run of this audit stopped at 02:10 UTC on Dec 29, when its allowance ran out. A retry, run by a
+different model, picked up from its last commit (`93a4b383`). It changed none of the first run's findings. This
+file stores what the retry read and checked. Section 12 of the README says what follows from it.
+
+### 1. Branch heads, read 02:25 UTC
+
+Each PR's head was the commit the task names: 294 `499a3a4`, 506 `2837a3a`, 500 `7fdcf98`, 556 `6b4855a`,
+510 `bda5bdc`, 505 `59cf1d8`, 504 `cf54bf0`, 562 `85ab455`, 517 `4395741`, 498 `fe653cc`, 508 `c7437d4`, 511
+`cc3a034`, 649 `24ce205`. PR 653 (`study/scan-controller-rev-a1`) was at `43c39a4`, the commit the report already
+names.
+
+### 2. Every script rerun, 02:22 to 02:27 UTC
+
+Each script in `checks/` was run again into a scratch copy of this folder outside the checkout. The order and
+arguments were those in each script's header. Every output was then compared with the stored file.
+
+| output | script | same bytes as stored |
+|---|---|---|
+| `open-pr-lines.csv` | `open_pr_lines.py` | yes |
+| `merge-estimate.md`, `merge-estimate.json` | `merge_estimate.py` | yes |
+| `line-check.md`, `line-check.csv` | `line_check.py` | yes |
+| `no-vendor-sellers.md` | `no_vendor_sellers.py` | yes |
+| `budget.md` | `budget_check.py` | yes |
+| `list-vs-bom.md` | `list_vs_bom.py` | yes |
+| `lead-check.md` | `lead_check.py` | yes |
+| `orderable.md` | `orderable.py` | yes |
+| `path-lines.md` | `path_lines.py` | yes |
+| `shipping-estimate.md` | `shipping_estimate.py` | yes |
+| `schedule.md`, `schedule.json` | `schedule_model.py` | yes |
+| `sample-line.md` | `sample_line.py` | yes |
+| `jan4-changes-audit8.csv` (154 rows) | `proposed_changes.py`, with the two optional inputs | yes |
+| `schedule-mc.md` (2,000 draws, seed 667, 39 s) | `schedule_mc.py` | yes |
+| `people-check.md` | `people_check.py` | yes |
+| `people-mc.md` (2,000 draws, 3 min) | `people_mc.py` | yes |
+| `merge-test.md` | `merge_test.py` | yes, once its first argument is a checkout of PR 294's head. Given a checkout of `main`, which has no `fast-track/` folder, it stops with a file-not-found error. |
+
+That shows only that the stored files are what the scripts give. It does not show that the scripts are right.
+Two hand checks of the scripts follow.
+
+### 3. Two figures computed by hand, not by the scripts
+
+- **The list's total.** Read straight from `shop/out/jan4.csv` at `499a3a4`: 384 lines with priority 1 to 4,
+  $25,571.41. The list's own summary gives $25,571.46. The 39 lines with no vendor carry the text "(vendor to
+  choose)", not an empty cell.
+- **The cap as the list has it.** The ledger's rows marked bought, rounded to $100: $8,500. Add the Wiegmann box
+  (estimate) $850, the list $25,571, the two HDR-150-15 $75 and round 6 $580. That gives $35,576, about $577 over
+  the cap, which matches `budget.md` to the dollar. The ledger's three rows not marked bought (the canceled board,
+  the backordered Saginaw box and the pending pair of 15 V supplies) are left out, as `budget.md` leaves them out.
+
+### 4. B15 checked again, 02:30 UTC
+
+`python3 scripts/vendor_api.py digikey TC-T-NPT-U-72`, run from `main`, raised `HTTP Error 401: Unauthorized` at
+the token request. `scripts/vendor_api.py mouser HDR-150-15` answered normally: 38 in stock, $37.60, "132 Days".
+The two stored Digi-Key values have no leading or trailing space and no line break. Each does contain a
+character that is not a letter or a digit, so `.strip()` alone would not fix them. Store them again. No value
+was printed.
+
+### 5. Sterling's two comments on PR 294 of Dec 28 (23:28 and 23:52 UTC)
+
+Both were posted after this audit's cold pass began. The report had not read them. Only the parts that bear on
+FT-1's buying:
+
+- **Chamber window (L8b):** Edmund has been asked for #29-606's lead time and for in-stock alternatives ("20-159,
+  or a 100 mm window with a YAG-BBAR or 1064 nm V-coat"). It has sent only an auto-reply. This is B16's "ask
+  Edmund", done before this audit's table said it was not.
+- **O2 analyzer (G5) and its sample pump (G8):** the maker answered about the replacement sensor, the PMP-24 pump
+  and a factory calibration. The lab's answers (target O2, sample pressure) are drafted and not sent. The
+  comment does not summarize the maker's answer because of a confidentiality notice, and neither does this file.
+  This is B18's pump question, now with the maker.
+- **Chiller (L10):** Cloudray's CW-6000DN is ruled out (16.3 A, not in stock). The list's line 156 already allows
+  the CW-6000 only as a DH or DI of 10.2 A or less ("a DN draws 17.4 A"), so nothing on the list changes. Boss's
+  answer on which CW-6000 SKU 400019 is still has no record.
+- **Beam dump (L9):** the two fallbacks to the Kentek are being declined. The Kentek is in the ledger as shipped,
+  so nothing changes.
+- The rest is for later machines (the laser backups, SCANLAB, the argon loop, FT-1V's chamber, PR 266's
+  feedthroughs, and buying a machine instead). The comment itself says "None of this changes FT-1's order list".
+
+### 6. Edmund's Ø100 mm windows, read from the runner 02:29 to 02:31 UTC
+
+Each page's own inventory label ("N In Stock", or "Contact Us" where the count goes) and its list price at
+quantity 1 to 5:
+
+| stock number | window | coat and its specification (the page's own) | stock text | price |
+|---|---|---|---|---|
+| #29-606 (line 227) | Ø100 x 5 mm fused silica, λ/10 | NIR II: R_abs ≤1.0 % at 800-1550 nm, R_avg ≤0.7 % at 750-1550 nm | "Contact Us" | $905.00 |
+| #29-605 (line 20) | Ø100 x 5 mm fused silica, λ/10 | NIR I: R_avg ≤0.5 % at 600-1050 nm | "1 In Stock" | $905.00 |
+| #17-561 (line 21) | Ø100 x 5 mm fused silica, λ/10 | uncoated | "11 In Stock" | $595.00 |
+| **#29-608** (not on the list) | Ø100 x 5.00 ±0.10 mm fused silica, λ/10, parallelism <10 arcsec, clear aperture 90 mm | **YAG-BBAR: R_abs <0.25 % at 532 nm and at 1064 nm, R_avg <1.0 % at 500-1100 nm**; damage threshold by design 5 J/cm² at 532 nm, 10 ns | **"5 In Stock"** | **$920.00** |
+| #29-631 (not on the list) | Ø100 x 8 mm fused silica, λ/1 | YAG-BBAR | "1 In Stock" | $635.00 |
+| #29-591 (not on the list) | Ø100 x 6 mm N-BK7, λ/4 | YAG-BBAR | "Contact Us" | $625.00 |
+| #20-159 (Sterling's alternative) | Ø100 x 2 mm fused silica, λ/4 | uncoated | "Contact Us" | $455.00 |
+
+#29-608 has the same diameter, thickness, flatness, clear aperture and parallelism as #29-606 (the specification
+rows of both pages). Of the coats in stock, its band is the only one that contains the laser's 1070 nm: it is
+6 nm from its 1064 nm point and inside its 500-1100 nm band. NIR I ends at 1050 nm. The damage figure on all
+three coated pages is for 10 ns pulses, which says little about a CW beam. The optics audit should confirm the
+coat at 1070 nm under CW power before it is bought.
+
+URLs (all `https://www.edmundoptics.com/p/...`): `100mm-dia-5mm-thick-yag-bbar-10-fused-silica-window/55528/`,
+`100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/`, `100mm-dia-5mm-thick-nir-i-10-fused-silica-window/55526/`,
+`100mm-dia-5mm-thick-uncoated-lambda10-fused-silica-window/45482/`,
+`100mm-dia-8mm-thick-yag-bbar-1-fused-silica-window/55523/`,
+`100mm-dia-6mm-thick-yag-bbar-coated-4-n-bk7-window/55507/`,
+`100mm-dia-2mm-thick-uncoatedlambda4-fused-silica-window/47746/`.
