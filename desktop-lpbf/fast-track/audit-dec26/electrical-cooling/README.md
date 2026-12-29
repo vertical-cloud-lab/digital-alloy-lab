@@ -488,6 +488,10 @@ does not list the 15SQ045 diode that the reverse-diode row (qty 2) names: choose
 
 The scripts that read design files take the paths as arguments (CSV and JSON tables, and round 6's netlist);
 the others hold their inputs, with each source named beside the number. Each one's header says how to run it.
+At the end of the retry run (Dec 29, about 02:45 UTC) all sixteen were run again on fresh copies of their inputs
+(`git archive` of 499a3a4, 7fdcf98, 2837a3a and round 6's netlist at 43c39a4), and each reproduced its saved
+output, except that `scanio_pinmap.json` records the path its netlist was read from, and
+`elec_node_pieces.py` printed the same pieces in another order; it now sorts them.
 
 **Where the pass was not fully cold.** The design files themselves cite the Dec 19 review in places (the change
 lists' notes, the header of `cooling/series.md`), and the helpers read those files. The scan controller pass

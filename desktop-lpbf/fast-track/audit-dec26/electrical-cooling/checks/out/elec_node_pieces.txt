@@ -1,14 +1,14 @@
 bridges: [('X2', 1, 4), ('X2', 5, 8), ('X2', 9, 10), ('X2', 11, 12), ('X2', 13, 14), ('X3', 1, 4), ('X3', 5, 8), ('X3', 9, 12), ('X3', 13, 16), ('X3', 25, 30), ('X3', 33, 38), ('X3', 39, 41)]
 node 206: 2 pieces
-     ['U1:5V', 'X2:15'] 
      ['A2:MCC128 AGND', 'A2:USB-C -', 'G4:-V', 'X2:16', 'X3:32'] 
+     ['U1:5V', 'X2:15'] 
 node GND: 2 pieces
      ['U10.1:E', 'X5:9'] 
      ['U1:IN-', 'X5:6'] 
 node PE: 3 pieces
      ['G1:FG', 'X1:6'] 
-     ['G5:FG', 'X1:12', 'shield bar'] 
      ['X1:3', 'body PE stud', 'door PE stud', 'panel PE stud'] 
+     ['G5:FG', 'X1:12', 'shield bar'] 
 components holding more than one node number:
     ['201', '219', '406']
     ['205', '206', '528']

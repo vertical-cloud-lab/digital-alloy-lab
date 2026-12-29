@@ -40,7 +40,7 @@ print("bridges:", sorted(set(bridges)))
 for node, comps in sorted(by_node.items()):
     if len(comps) > 1:
         print(f"node {node}: {len(comps)} pieces")
-        for c in comps:
+        for c in sorted(comps):   # sorted so that the output does not depend on hash order
             members = sorted({e for w in wires if w["node"] == node for e in (w["from"].strip(), w["to"].strip()) if find(e) == c})
             print("    ", members[:10], "..." if len(members) > 10 else "")
 # the reverse: two different node numbers joined by a wire or bridge

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Time-domain check of the scan head's 15 V rail: what a filter does to the voltage at the head on a current step.
 
-Run:  python3 -I elec_head_filter_sim.py [out.json]
+Run:  python3 elec_head_filter_sim.py [out.json]   (needs numpy)
 
 Why: an earlier review asks for "an LC filter per rail" against the HDR-150-15's ripple (84 to 120 mVp-p against
 SCANLAB's 10 mVp-p). SCANLAB's window at the head is 15.0 to 16.5 V, and the head draws up to 6 A in pulses. A filter
