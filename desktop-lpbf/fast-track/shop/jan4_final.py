@@ -239,6 +239,7 @@ for o in ops:
 live = []
 for p in sorted((IN / "reads").glob("*.csv")):
     live += [dict(r, _file=p.name) for r in read_csv(p) if r.get("how", "") != "not read"]
+stale = []
 for r in live:
     t = r["id"].strip()
     if re.fullmatch(r"L\d+", t):
@@ -248,7 +249,8 @@ for r in live:
         raise SystemExit(f"{r['_file']}: no line {t}")
     if r.get("part_number", "").strip() and r["part_number"].strip() != (x["part_number"] or "").strip():
         # the read is of another part than the line now names: it must not be shown as this line's read
-        raise SystemExit(f"{r['_file']} {t}: read of {r['part_number']!r}, the line names {x['part_number']!r}")
+        stale.append(f"{r['_file']} {t}: read of {r['part_number']!r}, the line now names {x['part_number']!r}")
+        continue
     for k in ("url", "stock", "lead"):
         if r.get(k, "").strip():
             x[k] = r[k].strip()
