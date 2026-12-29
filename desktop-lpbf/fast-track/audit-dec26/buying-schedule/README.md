@@ -58,6 +58,12 @@ What could not be checked:
   shows a count only after a login to its portal.
 - **RS Americas, Master Electronics, Onlinecomponents and Zoro** refuse both the runner and the lab's rig (third
   pass). The station box's stock at RS (B1) therefore rests on an aggregator's figure.
+- **The people (fourth pass).** How many hours each of the four students can give from Jan 6 to Feb 12; whether
+  any of the CAM the break plan puts before Jan 6 has been done (the leveling gains nothing from it either
+  way); and how 117 EB's machines are booked in the first weeks of the term (the leveling gives the lab each
+  machine 7 h a day, and loses nothing at half that).
+- **Ship dates of the two marketplace items** (the by-the-foot cable of line 26 and the PTFE wire of line 292):
+  Digi-Key's API gives the maker's lead, not the day a marketplace seller ships.
 
 ## 2. Findings
 
@@ -1108,14 +1114,14 @@ So read the base as **first tracks Jan 26 or 27 with four people who each give 4
 needs the work ordered so that the box, FT-0 and the purge go ahead of the scanner checks when both are ready,
 and that order tests the used parts later: the scan field is checked on Fri Jan 22 in place of Wed Jan 20 (the
 lens's window closes about Jan 22), and the laser's power is measured on Mon Jan 25 in place of Fri Jan 22 (its
-guarantee ends about Jan 27). Taking the checks first keeps those two days and gives first tracks on Jan 27.
-Unless the sellers extend the windows (B7), the checks should go first: a day of first tracks is cheaper than
-a lens or a laser that can no longer be sent back. With fewer people the tests slip as well: with three the
-scan field is checked on Jan 21 at the earliest and the power measured on Jan 25; with two, Jan 25 and Jan 28,
-both after the windows close (the table of orders in `out/people-check.md`). The machines are not the limit (half days cost nothing); the
-people are. After first tracks the check gives FT-1's upgrade half the pool (assumed) and the shop the rest.
-The bars come a day sooner than the base in the first row because the leveled shop finishes T3's pieces sooner
-than the base's fixed nine days.
+guarantee ends about Jan 27). Taking the checks first keeps them on Jan 20 and Jan 22 and gives first tracks on Jan 27.
+Unless the sellers extend the windows (B7), the checks should go first: a day of first tracks is cheaper than a
+lens or a laser that can no longer be sent back. With fewer people the tests slip as well: with three the scan
+field is checked on Jan 21 at the earliest and the power measured on Jan 25; with two, Jan 25 and Jan 28, both
+after the windows close (the table of orders in `out/people-check.md`). The machines are not the limit (half
+days cost nothing); the people are. After first tracks the check gives FT-1's upgrade half the pool (assumed)
+and the shop the rest. The bars come a day sooner than the base in the first row because the leveled shop
+finishes T3's pieces sooner than the base's fixed nine days.
 
 Card orders this week help only as a set. With the stock, the flat pieces and round 6 on a card the model
 alone says Jan 22, but with four people it is still Jan 26, because the frame and the cabinet still land in the
@@ -1320,6 +1326,21 @@ is marked to drop.
 
 One more thing to do this week that costs nothing: ask the laser's seller to count the 30-day guarantee from the
 first power-up. On these dates the laser's power is first measured within days of the guarantee's end at best.
+
+Who does what, by which day (from the findings' own lines; BYU is closed Dec 31 and Jan 1, so Wed Dec 30 is the
+last working day before the list is due):
+
+| by | who | what | finding |
+|---|---|---|---|
+| Wed Dec 30 | Sterling, on a card | order round 6; choose and order the head's ±15 V supply; with them the board's three plugs, the DB-25 connectors, two Pico 2 boards and the laser's USB to RS-232 cable | B8 |
+| Wed Dec 30 | Sterling, on a card | the two type T thermocouples for the power check, from Digi-Key while it shows three | B19 |
+| Wed Dec 30 | Sterling | ask Facilities for the receptacle's day and type; ask the laser's seller to count the guarantee from first power-up | B7 |
+| Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time; ask EHS about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
+| Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat | B16 |
+| about Dec 30 | whoever unpacks it | measure the Wiegmann box (studs, holes, door edge, wall) | B6 |
+| Sun Jan 3 | Sterling | decide: which open PRs' picks stand, the cuts for the cap, the chiller, the O2 sensor, the bench and the vacuum's nameplate | B3, B9, B5, B18 |
+| Sun Jan 3 | the list's maintainer (a `@claude` run can do it) | rebuild the list with the PRs' adds and cuts, the powder, the in-stock swaps for the station and the nine AutomationDirect lines, sellers on the no-vendor lines, the held lines marked, the Wiegmann's lines, and round 6 in place of the rev A board the rebuild brings back | B1, B2, B3, B4, B5, B6, B10, B11, section 3.6 |
+| Mon Jan 4 | Sterling and the four students | each student's hours for Jan 6 to Feb 12; with them, which of T3's pieces to buy rather than make | B20 |
 
 **Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2,
 B16 and B19, (b) the powder, the open PRs' lines and a decision on the oxygen sensor, (c) its held lines marked so
