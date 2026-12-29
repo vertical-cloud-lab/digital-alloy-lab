@@ -423,6 +423,11 @@ paper, before first light. Nothing else in this topic touches an order or machin
 - **Published layer depths** say the same and more: 49.5 µm calculated for a 30 µm step (Spierings 2009), and 4
   to 5.5 times the step measured ([Wischeropp et al. 2019](https://doi.org/10.1016/j.addma.2019.04.019),
   abstract).
+- **If the collimator turns out to be the 7.5 mm one** (it is affixed, so "use the 5 mm beam" in
+  `process/README.md` is not a choice): the spot is 51 µm and the hatch is at 4,350 to 4,670 W per mm of spot,
+  near the top of the published window, where the design's own notes call the window "a thin band". Running
+  1.9 mm out of focus gives back the 76 µm spot and every number above, at the price of a focus tolerance set by
+  a 1.72 mm Rayleigh range. Worth writing down before the beam is measured (F1's check gives the diameter).
 - **Overhangs:** none. The blanks are rectangles on a solid base, flat (T3) or upright (PR 562), with no supports.
 - **Build time:**
   - Flat bars: my count of the committed T3 file is 34.2 s a layer as planned (the design says 34.3) and 41.0 s
@@ -574,7 +579,9 @@ paper, before first light. Nothing else in this topic touches an order or machin
   put the other end of the hose on the Jan 4 list: a coalescing, oil-removing filter, a regulator set under
   2 bar, a small flowmeter and the fitting to the room's line (roughly $100 to $200, my estimate). Argon from the
   cylinder is not a substitute: 20 L/min is more than a cylinder per long build. Add a flow check to the S1 or S2
-  checks, and when the head is open for F1, note each mirror's coating.
+  checks. When the head is open for F1, note each mirror's coating, and read the wavelength on the head's type
+  plate: the listing says 1,064 nm, and a mirror set made for another wavelength absorbs watts, not tenths of a
+  watt.
 - **Who, when:** Sterling for the Jan 4 list; the cooling and commissioning owners before S2.
 
 ### F14. The calibration grid on PR 556 burns a cross on the lens axis (must-fix)
