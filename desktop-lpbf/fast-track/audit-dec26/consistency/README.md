@@ -1037,6 +1037,11 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   Ø33, lifts at 18.46 mbar and 130 g at 14.91, as the drawing says (8.7 g a mbar). Taken on the bore's Ø32 alone
   it would be 19.6 mbar, so the relief's real lift point is worth setting on the bench, as C-01d asks
   ([`checks/pr506_drawings.py`](checks/pr506_drawings.py)).
+- **What PR 506 wires into the board's J4, against round 6** (retry run): the same five terminals in the same
+  order: IN1 the trace analyzer's alarm contact, IN2 TRACE_SAMPLE's coil, IN3 SAFETY_OK, IN4 the heartbeat, then
+  0V_F (PR 506 `wiring/cores.py` lines 296-304; PR 653 `round6/design.py` lines 403-408 and
+  `design/spec.md` lines 202-203). Round 6 is built with `RESET_INPUT = False`, so the station's PERMIT RESET
+  button belongs on J9, which no list wires (C-28).
 - **PR 506's last three drawings** (retry run, about 03:00 UTC). The cabinet's right side has 19 new M16 and M20
   gland holes on 35 to 45 mm pitches (`make_wiring.py` `NEW_GLANDS`; its note says 40 to 45, and the M16 rows are
   35), and every one of them, with the camera's M32 in the bottom, has a cable in the wire list. With typical
