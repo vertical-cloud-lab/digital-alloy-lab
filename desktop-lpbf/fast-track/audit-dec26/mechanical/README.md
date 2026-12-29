@@ -324,7 +324,8 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   the order list or the procedures (searched for stay, stop, prop, strut and lanyard).
 - **What goes wrong.** On the Wiegmann's hinge the first contact comes at 23.5°: the layer camera on the lid
   meets the head's input mirror block; at 25.3° the window flange meets the lens collar
-  (`optics-fit/lid_swing.json`; the lead run's own check without the camera gave 24.7° at the collar). The
+  (`optics-fit/lid_swing.json`; the lead run's own check without the camera gave 24.7° at the collar; the
+  camera is deferred in the $35,000 plan, so 24.7 to 25.3° is the limit until it is fitted, M-21). The
   dressed lid weighs about 2.7 kg and takes 16 N at its front edge to hold (`box/` volumes, this run). It is
   opened for every plate change, by hand, toward the used scan head, with nothing to stop it and nothing to hold
   it while both hands work through a slot under 100 mm tall.
@@ -520,6 +521,29 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **Who, by when.** The CAD's owner, in the same redraw as M-03, before MK-01 is ordered on Jan 4. Afterwards it
   is a mill job on a deck that has to come out of the box first.
 
+### M-21 The box programs cut three Ø28 ports, and nothing on the lists closes them (must-fix before the laser is fired into the box; decide before the box is machined)
+
+- **Place.** PR 504 (cf54bf0), `shop/programs/out/box.md`: O51001 bores the camera port in the lid, O51003 and
+  O51005 a light port in the front and left walls, each Ø28.00 with four Ø3.4 holes. `budget-35k/README.md`
+  (499a3a4) rows 4 and 11 defer the raking lights and "the layer camera and its port windows (MON1, MK-19,
+  MK-20)" until after the first coupons: "the camera and light port windows and seals (the port places stay
+  clear)". `shop/out/cnc-compare.md` still has the port blocks MK-19b and MK-21a made in the shop from Jan 6.
+- **What goes wrong.** If the box is machined as programmed and the blocks are made, FT-1 has three open Ø28
+  bores, one of them in the lid looking down at the bed at 33.9°: the Jan 4 list (414 rows) has no window, seal
+  or blank for them. They are holes in the enclosure that keeps a 400 W beam's scatter in, and in the argon box.
+  If the bores are left out instead, the ports are cut later in a box that has held aluminum powder.
+- **How known.** M (the programs' hole table; the order list searched for window, seal, blank, MK-19, MK-20,
+  MK-21, camera and light). Second way: the procedures' own list of open items says the same (PR 505, 59cf1d8,
+  `procedures/README.md` section 4, item 14: "each needs a metal blank with a seal until then: an open bore is
+  a hole in the Class 1 enclosure and in the argon").
+- **Smallest fix.** Cut the three bores now, with the rest of the box, and close each with a blank: a 46 mm
+  square or Ø50 disc of 3 mm aluminum on the port's own four M3 holes, with a gasket knife-cut from the 0.8 mm
+  FKM sheet already on the list (B0100), screwed from outside into nuts or a backing ring inside. Three blanks
+  are an hour at the bandsaw and drill press. Then take MK-19b and MK-21a off the Jan 6 queue until their
+  windows are bought. The laser-safety audit should say whether 3 mm aluminum is enough there.
+- **Who, by when.** Sterling for the choice, before the box programs are re-posted (M-02); whoever fits the box
+  for the blanks, before S2 (Jan 22).
+
 ### Shop programs (PR 504, cf54bf0)
 
 `programs/findings.md` holds the helper's cold audit of all 195 programs (34 items). The lead run re-read the raw
@@ -615,6 +639,8 @@ FT-1's parts Jan 28.
 | Plate leveling shims, or jack screws for the T3 bed | M-10 | not drawn | FT-1 |
 | S1 target stand MK-18a (printed) and FT-0's lead bracket MK-17b, moved to new holes | MK-18a screws into the deck's four M5 gland taps at (±12.5, ±12.5); PR 562's Ø57 port removes them. MK-17b screws into MK-07, which is no longer made. MK-18a also has to be 3.2 mm taller for the Wiegmann's feet (M-15) | drawn for holes that will not exist; redraw on the port's four M5 and two dowels, and on port plate S | S1 checks (Jan 21); FT-0 |
 | Something that holds the deck on the support rails in S1 | in S1 the 2 kg deck lies across the two rails on 4.2 mm of ledge a side (deck 245 mm, rails 236.7 mm apart inside), with no screw or clamp in the model: a 4 mm nudge drops one side | not drawn; two T-slot clamps or a cross-bar | S1 checks (Jan 21) |
+| Three blanks with gaskets for the camera port (lid) and the two light ports (walls) | the port windows, seals, camera and lights are deferred, and the box programs cut the bores (M-21) | not drawn, not on a list | S2 |
+| A longer cut-out in the deck for the T3 overflow cup | the cup can't come out without lifting the well block (M-20) | drawn too short | before MK-01 is ordered |
 | Holding fixtures FX-2 and FX-3's details (clamping the tube halves at the second seam) | programs P-03 | drawn, incomplete | shop |
 | A mechanical assembly procedure | no file gives the order or the alignment steps (below) | not written | S1 |
 
@@ -630,8 +656,8 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | MK-10c lens collar | no | the box doesn't change it, but three other things do: the tilt decision moves its spigot 5.0 or 7.5 mm (M-17), its switch holes are wrong (F-05: leave them out), and its two set screws are on one side (O-10). Hold it until the tilt is decided |
 | MK-22b collimator adapter | no | unchanged by the box. Measure the collimator first and put its diameter in the program (O-8); program P-04 |
 | MK-03s Macor standoffs | no | unchanged |
-| MK-19b camera port block (on the lid) | by its place, not its shape | unchanged shape. Its place on the smaller lid: the screws are 3.8 mm from the gasket's edge, and the camera on it is the first thing to meet the head when the lid opens (M-13). Program P-01 must be fixed first |
-| MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps |
+| MK-19b camera port block (on the lid) | by its place, not its shape | unchanged shape. Its place on the smaller lid: the screws are 3.8 mm from the gasket's edge, and the camera on it is the first thing to meet the head when the lid opens (M-13). Program P-01 must be fixed first Its window and seal are deferred and not on the Jan 4 list: the block can wait, and its bore needs a blank (M-21) |
+| MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps. Their windows and lights are deferred too: the blocks can wait, and the two bores need blanks (M-21) |
 | MK-06a piston rod | no | not the box: the drive decides its length (M-07) and M-10 its end's squareness |
 | MK-15c rod-end block | no | for the Zaber stage: take it off the queue (M-07) |
 
@@ -651,7 +677,7 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 |---|---|---|
 | Lid on the tub | the maker's foam-in-place gasket, four screw clamps | fine: 2.3 mm of squeeze, 0.02 mm of sag between clamps at +50 mbar |
 | Window Ø94 in the lid | MK-02a ring with FKM gaskets, 8 x M3 through flange, ring and lid into MK-02c | fine if the lid is flat under the Ø120 rings: check the delivered lid with a straightedge before boring (a pan lid has a crown) |
-| Camera port Ø28 in the lid, light ports Ø28 in two walls | MK-19b and MK-21a blocks, sealed faces, 4 x M3 each | fine; the blocks have no hole table in the fab pack (F-11) |
+| Camera port Ø28 in the lid, light ports Ø28 in two walls | MK-19b and MK-21a blocks, sealed faces, 4 x M3 each | **the blocks' windows and seals are deferred and not on the Jan 4 list: three open bores unless blanks are made (M-21)**; the blocks have no hole table in the fab pack (F-11) |
 | Rod through the floor | port plate S (not drawn); as MK-07 it was two AS568-112 rod seals, an AS568-031 face seal and bonded seals under 4 x M5 | open until port plate S is drawn. MK-07's counterbore (9.5 mm) is smaller than an M5 bonded seal (9.8 mm; fasteners F-08, not re-checked): carry that into the new plate |
 | Hold-down, 4 x M6 through the floor (new) | bonded sealing washers under the heads, inside (E4, B0042) | fine; the pad under the floor must be flat to the floor (deburr after drilling) |
 | Feed and exhaust bulkhead unions, three (Brennan N2700) | a shoulder and a locknut on bare sheet | no sealing washer or O-ring on the list: for the gas audit |
