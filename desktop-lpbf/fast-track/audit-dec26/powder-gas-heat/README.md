@@ -104,8 +104,10 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - **Hold:** the second argon cylinder and the two-cylinder header until EHS answers (G-3); MK-28 and MK-30 as drawn
   (P-2); everything for the tall module (M-1).
 - **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
-  air the enclosure gets, and whether the cylinder may stand in the enclosure, with EHS-O6's "about 17 %" corrected
-  to about 15.5-16 % first (G-1); EHS, how many cylinders a T3 build may bring in (G-3) and where 10 kg of aluminum
+  air the enclosure gets (G-1); EHS, whether FT-1's own cylinder may stand in the booth at all, since it would be a
+  third where the Oct 8 rule allows two "or ask first" (PR 517 4395741 `budget-35k/decisions.csv:43`, "pending EHS"
+  since Dec 17), with EHS-O6's "about 17 %" corrected to about 15.5-16 % before it goes (G-1, retry); how many
+  cylinders a T3 build may bring in (G-3); and where 10 kg of aluminum
   powder may be kept, which is what its order waits on (L-14); medical clearance and respirator fit tests, and PR
   505's questions on the vacuum, drying, oil, the vent and the filter change, which the procedures' own rules wait
   on (D-1).
@@ -1205,7 +1207,9 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   base branch's shop queue or routes (`shop/out/queue.md`, `routes.csv`) or in PR 504's programs, which say the
   feet and the door vent are not programmed (`shop/programs/README.md:53-54`). See G-8.
 - **Optics:** P-1's reflection off a stalled hopper toward the window and lens; silicone cord and RTV at 200 °C in a
-  sealed box as a source of film on the cover slide.
+  sealed box as a source of film on the cover slide. And (retry) an empty cylinder leaves the laser scanning for 5-15
+  min with no cross-flow (G-3), so the plume rises to the cover slide, while the window ring's thermocouple, which
+  the design names as the backstop, is one of H-2's four deferred probes.
 - **Mechanical and shop:** port plate S (E-1); the Wiegmann's collar studs and clear opening against the 306 × 245 mm
   deck; its continuous hinge, where the Saginaw's door hung on two concealed hinges with L-pins
   (`cad/out/progression.md:55`); the place of the floor port and the window ring on the new box; the T3 block lift
