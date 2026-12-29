@@ -181,7 +181,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop | new |
 | E-1 | should-fix | Port plate S (the floor seal round the Ø40 rod) is not drawn; first tracks need it | CAD thread, then 117 EB | drawing now; made Jan 6-8 | from the Dec 19 review; known, open; **not found cold** |
 | T-1 | later | T3 build time: 4.7 h without dwell on the bought stage, about 8-10 h of layers as the supervisor is set, a 10-12 hour day | - | - | known, open; one earlier number differs |
-| L-1 to L-14 | later | See "Later" | - | - | four known, open (L-14, the build powder, is the design's own gap and AA's POW-15); rest new (L-13 is the design's own deferral) |
+| L-1 to L-15 | later | See "Later" | - | - | four known, open (L-14, the build powder, is the design's own gap and AA's POW-15); rest new (L-13 is the design's own deferral) |
 
 ### G-1. The exhaust ends in the room (must-fix)
 
@@ -1135,6 +1135,13 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   response agency and a written emergency plan are due (`:109-110`). Rated later for that reason. Smallest fix:
   send EHS the storage question with the others (Sterling; this audit contacted no one), and put the powder on the
   list as a held row so that it is not forgotten.
+- **L-15. A 10 A relay contact switching 5 mA (retry; suspected).** The scan controller's oxygen permit is a 24 V
+  input through 4.7 kΩ, about 5 mA (PR 653 43c39a4e `review/system/1-interfaces.md:93`), switched by one of the
+  analyzer's alarm relays, which its maker rates "10 amps at 115/230 VAC and 30 VDC" (manual §1.1) and gives no
+  minimum load for. Contacts built for amperes often need tens of milliamperes to stay clean; with less, an oxide
+  film can make the contact read open now and then. That fails safe (the permit drops and the build stops), so it
+  costs builds, not safety. A resistor across the input (about 1.2 kΩ, 1 W, for 20 mA) or a small signal relay
+  closes it; decide when the permit is wired. None of the four reviews has it.
 
 ## Checked and found sound
 
@@ -1226,8 +1233,8 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   needed to empty the cup.
 - **Wiring and power:** the heater block has no limit thermocouple of its own (the plate's covers it, with the block
   overshooting to about 270 °C); a spare input is needed for the park sensor and the argon pressure switch; the
-  analyzer's alarm contact and fail-safe switch (O-2 point 6) and its supply (O-2 point 8: 24 V on the battery
-  terminals); whether its 4-20 mA return (terminal 13, "AGND") is isolated from its supply's 0 V; the assumptions
+  analyzer's alarm contact and fail-safe switch (O-2 point 6), the 5 mA its 10 A contact would switch into the scan
+  controller's permit (L-15), and its supply (O-2 point 8: 24 V on the battery terminals); whether its 4-20 mA return (terminal 13, "AGND") is isolated from its supply's 0 V; the assumptions
   audit's THM-18 (the heater fuse at 111 % and 12 AWG wire, fixed only on PR 500).
 - **Procedures and safety:** the operating procedure doesn't name the two hand valves (G-5); the timed vent it
   falls back on has no air (G-2); the first 10 kg lot crosses the 5 lb notice threshold P-08b cites; T3 unloading
@@ -1321,7 +1328,7 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 
 ### New (in none of the four)
 
-G-1 as the normal running state, G-2, G-5, G-6, G-8, P-3, P-4, H-1, M-1, most of D-1, and L-1, L-4, L-6, L-9 to L-13.
+G-1 as the normal running state, G-2, G-5, G-6, G-8, P-3, P-4, H-1, M-1, most of D-1, and L-1, L-4, L-6, L-9 to L-13 and L-15 (the retry's).
 Several of these are known inside the design's own files, though not in the reviews: PR 505's procedures say the
 exhaust has no duct and that the filter's valves are "not in the design" (G-1, G-2); `cad/README.md:790-792` says the
 plate "needs a second hole and probe" (H-1); PR 562's README lists its own undrawn parts (M-1); PR 506 leaves "the
