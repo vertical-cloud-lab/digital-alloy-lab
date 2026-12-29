@@ -130,24 +130,33 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   - It reaches commissioning first. PR 508's check 15 (c7437d4, `commission.pad_layer`) melts six 5 × 5 mm pads
     hatched along X and turned inward. Pads B and E sit at x = 0, straight in front of the lens axis, so all 50
     hatch vectors in each are cut at mid-pad (`pads_seam.py`). Pad B is the nominal set. Check 15 then sections
-    pad B "across the hatch at mid-pad", which is the plane of the seam, and asks for 95 % of its area continuous;
-    the seam alone leaves 6 % bare. The check's rule "if B fails and A passes" would then carry the wrong hatch
-    spacing to the coupons. Hatched 22° or more from X, no pad is cut.
+    pad B "across the hatch at mid-pad", which is the plane of the seam, and asks for 95 % of its area continuous.
+    Depending on how the head settles at a vector's end (the table below), the seam leaves from nothing to 6 % of
+    the pad bare, and its end craters lie in the cut either way. The check's rule "if B fails and A passes" would
+    then carry the wrong hatch spacing to the coupons. Hatched 22° or more from X, no pad is cut.
   - This scan path has RTC-style delays and no sky writing (PR 653's `firmware-requirements.md` FW-14: 250 µs on,
     500 µs off). I simulated the melt at a vector's end with the mirror lagging the command by the head's 0.5 ms
-    tracking error (`seam_melt.py`: a transient Gaussian source on a half-space, conduction only):
+    tracking error (`seam_melt.py`: a transient Gaussian source on a half-space, conduction only). How this head
+    settles when the command stops is not published, so the committed case is run with three servo models that
+    all lag 0.5 ms at constant speed:
 
     | Case | Melting stops short of the cut | Unmelted between the two halves | Deepest melt near the end |
     |---|---:|---:|---:|
-    | as committed (off delay 0.5 ms), 255 W on the powder | 0.15 mm | 0.30 mm | 100 µm (steady: 80) |
-    | the same at 221 W | 0.16 mm | 0.32 mm | 92 µm (72) |
-    | a 0.7 ms lag (worn galvos), delays scaled with it | 0.24 mm | 0.48 mm | 104 µm |
-    | a 0.7 ms lag, delays left as committed | 0.35 mm | 0.70 mm | 96 µm |
-    | off delay 1.0 ms | passes it by 0.02 mm | none | 120 µm |
-    | off delay 1.5 ms | passes it by 0.09 mm | none | 132 µm |
+    | as committed (off delay 0.5 ms), first-order lag, 255 W on the powder | 0.15 mm | 0.30 mm | 100 µm (steady: 80) |
+    | as committed, second-order servo (critically damped) | 0.09 mm | 0.18 mm | 96 µm |
+    | as committed, pure delay (the ideal servo) | passes it by 0.06 mm | none | 80 µm |
+    | first-order, the same at 221 W | 0.16 mm | 0.32 mm | 92 µm (72) |
+    | first-order, a 0.7 ms lag (worn galvos), delays scaled with it | 0.24 mm | 0.48 mm | 104 µm |
+    | first-order, a 0.7 ms lag, delays left as committed | 0.35 mm | 0.70 mm | 96 µm |
+    | first-order, off delay 1.0 ms | passes it by 0.02 mm | none | 120 µm |
+    | second-order, off delay 1.0 ms | passes it by 0.07 mm | none | 120 µm |
+    | first-order, off delay 1.5 ms | passes it by 0.09 mm | none | 132 µm |
 
-    So with the delays as committed, each seam leaves a strip of unmelted powder 0.3 to 0.7 mm wide across the gauge
-    in that layer, which the next layer has to melt through at twice the powder depth. Lengthen the off delay to
+    So with the delays as committed, the seam is anything from closed (an ideal servo, for which an off delay
+    equal to the lag is exactly right) to a strip of unmelted powder 0.2 to 0.3 mm wide across the gauge in that
+    layer (0.5 to 0.7 mm with worn galvos), which the next layer has to melt through at twice the powder depth.
+    Which it is on this 2003 head is not known until the delay pattern is burned (PR 505's task A13, which has no
+    numeric mark yet). Lengthen the off delay to
     close it and the pool is 1.5 to 1.65 times deeper where the two ends meet. The model's own surface temperature is
     above boiling even in the steady track, so the real pool has a vapor depression and a dwell deepens it; the
     design's own track map puts 255 W at 0.62 m/s in the keyhole corner (`process/README.md` line 599). Either way
@@ -155,8 +164,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   - It also makes hatching one-directional: jumps go from 222 m to 14,600 m a build, the scan time from 34.2 to
     41.0 s a layer (+20 %), and the vectors from 666,456 to 811,753 (+22 %).
 - **How I know:** counted on the build file with my own code (the vector count equals the 811,753 in the repo's own
-  `control/custom-control/out/program_limits.csv`); simulated for the gap, with a first-order lag that is a model
-  and not a measurement of this head. Confirmed a second way from measurements in the literature:
+  `control/custom-control/out/program_limits.csv`); simulated for the gap, with three servo models, none of them
+  a measurement of this head. The count of ends does not depend on the model; the gap does. Confirmed a second way from measurements in the literature:
   - AlSi10Mg printed without sky writing had over 0.8 % porosity in the thin slabs where hatch tracks start or
     end, against 0.1 % overall, as round keyhole-collapse pores; at higher speed the same place showed lack of
     fusion instead ([Englert et al. 2022](https://doi.org/10.1016/j.jmatprotec.2021.117331)).
@@ -798,8 +807,9 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - The head's angle per bit (its XY2-100 scale): not in any SCANLAB sheet I could open (F12). S1's guide-beam
   square measures it.
 - Residual stress and bow of the 104 mm flat bars on the plate.
-- The seam model (`seam_melt.py`) is conduction only, with a first-order galvo lag. It gives the size of the gap,
-  not the defect; only a sectioned coupon does that.
+- The seam model (`seam_melt.py`) is conduction only, with assumed servo models (first-order, second-order, pure
+  delay). It brackets the gap between none and 0.3 mm, and says nothing about pores; only the delay pattern and a
+  sectioned coupon do that.
 
 ## 5. For the other audits
 
@@ -826,8 +836,10 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     supervisor's checks like any other layer.
   - The head's scale may differ between x and y (F12). `fieldcal` fits one scale and leaves the rest to the
     65 × 65 table; check that the table's correction bound has room for a difference of several percent.
-  - The committed off delay (0.5 ms) equals the head's tracking error; with no sky writing the gate drops 0.23 mm
-    before a vector's end at 0.46 m/s of mirror speed (`inward_seam.py`, `seam_melt.py`).
+  - The committed off delay (0.5 ms) equals the head's tracking error. That is exactly right for a servo that
+    behaves as a pure delay; for a first-order lag the gate drops with the beam 0.23 mm short of a vector's end,
+    for a critically damped second-order servo 0.17 mm short (`inward_seam.py`, `seam_melt.py`). PR 505's delay
+    pattern (A13) decides which, and has no numeric pass mark yet.
 - **Electrical:** SCANLAB's sheet asks for ±(15 + 1.5) V DC at up to 6 A each. Set the two supplies (not bought
   yet) so the head's connector sees 15 to 16.5 V under load, not 15.0 V at the supply's terminals.
 - **Cooling:**
@@ -951,7 +963,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `melt.py` | Eagar-Tsai melt pool, Tang and King criteria, sensitivity to power, focus, plate temperature | point source: 1,445.7 K against 1,446.9 K |
 | `inward_seam.py` | applies the inward rule to the committed T3 build and counts vector ends in the gauge sections; scan time; galvo lag at a vector end | vector count equals the repo's 811,753 |
 | `field_ghosts.py` | k from the data sheet, clipped watts at each opening, ghost focus heights | ghost heights equal the design's |
-| `seam_melt.py` | melts the two halves of one turned hatch vector with the committed gate delays and a lagging mirror; reports the unmelted gap at the cut | steady track: 80 µm deep against `melt.py`'s 83 |
+| `seam_melt.py` | melts the two halves of one turned hatch vector with the committed gate delays and a lagging mirror (three servo models); reports the unmelted gap at the cut | steady track: 80 µm deep against `melt.py`'s 83; the first-order rows are unchanged by the rewrite that added the other two models |
 | `seam_figure.py` | draws `img/inward-seam-t3.png` from `inward_seam.py`'s counts | none |
 | `published_sets.py` | energy per length, per volume and per spot diameter for the plan and for published AlSi10Mg sets; defocus at which the plan leaves the published window | none needed: arithmetic |
 | `backreflect.py` | overlap of a returned beam with the fiber's mode for a flat and a curved reflecting surface; where a mirror-like return lands | numeric overlap equals the closed form (0.01246) |

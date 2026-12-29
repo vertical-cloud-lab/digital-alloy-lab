@@ -6,7 +6,9 @@
   "deepest_um": 99.99999999999999,
   "deepest_at_um_before_end": 299.9999999999778,
   "peak_surface_T_over_steady": 1.1056087314533878,
-  "steady_surface_rise_K": 4001.5265996186254
+  "steady_surface_rise_K": 4001.5265996186254,
+  "beam_short_of_end_at_gate_off_um": 229.54261775644508,
+  "servo_model": "first"
  },
  "221 W on the powder, off delay 0.5 ms, lag 0.5 ms": {
   "steady_depth_um": 72.0,
@@ -14,8 +16,10 @@
   "layer_depth_melt_stops_short_um": 163.9999999999745,
   "deepest_um": 92.0,
   "deepest_at_um_before_end": 275.9999999999772,
-  "peak_surface_T_over_steady": 1.1056087314533904,
-  "steady_surface_rise_K": 3467.9897196694733
+  "peak_surface_T_over_steady": 1.10560873145339,
+  "steady_surface_rise_K": 3467.9897196694733,
+  "beam_short_of_end_at_gate_off_um": 229.54261775644508,
+  "servo_model": "first"
  },
  "worn galvos: lag 0.7 ms, delays x 1.4 (off 0.7 ms)": {
   "steady_depth_um": 80.0,
@@ -23,8 +27,10 @@
   "layer_depth_melt_stops_short_um": 243.99999999997644,
   "deepest_um": 104.0,
   "deepest_at_um_before_end": 379.99999999997976,
-  "peak_surface_T_over_steady": 1.1064396030534502,
-  "steady_surface_rise_K": 4022.4489578152743
+  "peak_surface_T_over_steady": 1.1064396030534505,
+  "steady_surface_rise_K": 4022.4489578152743,
+  "beam_short_of_end_at_gate_off_um": 318.5651003464393,
+  "servo_model": "first"
  },
  "lag 0.7 ms but the committed 0.5 ms off delay": {
   "steady_depth_um": 80.0,
@@ -32,8 +38,10 @@
   "layer_depth_melt_stops_short_um": 355.99999999997914,
   "deepest_um": 96.0,
   "deepest_at_um_before_end": 515.9999999999831,
-  "peak_surface_T_over_steady": 1.08417067829145,
-  "steady_surface_rise_K": 4022.4489578152743
+  "peak_surface_T_over_steady": 1.0841706782914506,
+  "steady_surface_rise_K": 4022.4489578152743,
+  "beam_short_of_end_at_gate_off_um": 423.9184647120459,
+  "servo_model": "first"
  },
  "off delay 1.0 ms, lag 0.5 ms": {
   "steady_depth_um": 80.0,
@@ -42,7 +50,9 @@
   "deepest_um": 119.99999999999999,
   "deepest_at_um_before_end": 115.99999999997333,
   "peak_surface_T_over_steady": 1.148872010425973,
-  "steady_surface_rise_K": 4001.5265996186254
+  "steady_surface_rise_K": 4001.5265996186254,
+  "beam_short_of_end_at_gate_off_um": 84.44400994527066,
+  "servo_model": "first"
  },
  "off delay 1.5 ms, lag 0.5 ms (ends meet)": {
   "steady_depth_um": 80.0,
@@ -51,6 +61,52 @@
   "deepest_um": 131.99999999999997,
   "deepest_at_um_before_end": 47.99999999997168,
   "peak_surface_T_over_steady": 1.1674585910335742,
-  "steady_surface_rise_K": 4001.5265996186254
+  "steady_surface_rise_K": 4001.5265996186254,
+  "beam_short_of_end_at_gate_off_um": 31.06521518894158,
+  "servo_model": "first"
+ },
+ "as committed, second-order servo (critically damped)": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": 91.99999999997232,
+  "layer_depth_melt_stops_short_um": 99.99999999997294,
+  "deepest_um": 96.0,
+  "deepest_at_um_before_end": 243.99999999997644,
+  "peak_surface_T_over_steady": 1.093024909021362,
+  "steady_surface_rise_K": 4009.8328019040546,
+  "beam_short_of_end_at_gate_off_um": 169.16714248859125,
+  "servo_model": "second"
+ },
+ "as committed, pure delay (the ideal servo)": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": -56.00000000003085,
+  "layer_depth_melt_stops_short_um": -48.00000000003066,
+  "deepest_um": 80.0,
+  "deepest_at_um_before_end": 1199.9999999999998,
+  "peak_surface_T_over_steady": 1.01679224425014,
+  "steady_surface_rise_K": 4009.9898858097345,
+  "beam_short_of_end_at_gate_off_um": 0.0,
+  "servo_model": "delay"
+ },
+ "second-order servo, off delay 1.0 ms": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": -72.00000000003124,
+  "layer_depth_melt_stops_short_um": -68.00000000003158,
+  "deepest_um": 119.99999999999999,
+  "deepest_at_um_before_end": 55.99999999997187,
+  "peak_surface_T_over_steady": 1.1478516501531815,
+  "steady_surface_rise_K": 4009.8328019040546,
+  "beam_short_of_end_at_gate_off_um": 34.341525845160184,
+  "servo_model": "second"
+ },
+ "pure delay, off delay 1.0 ms": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": -120.0000000000324,
+  "layer_depth_melt_stops_short_um": -116.00000000003274,
+  "deepest_um": 119.99999999999999,
+  "deepest_at_um_before_end": 23.99999999997109,
+  "peak_surface_T_over_steady": 1.154369718583243,
+  "steady_surface_rise_K": 4009.9898858097345,
+  "beam_short_of_end_at_gate_off_um": 0.0,
+  "servo_model": "delay"
  }
 }
