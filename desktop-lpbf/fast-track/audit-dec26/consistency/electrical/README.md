@@ -296,7 +296,8 @@ Commits are `git log -1` on the file on its branch ([`out/cited-commits.txt`](ou
 - The eletechsup board's product page (429); a search found no page or manual for a "24DIA16".
 - The pin functions of the Zaber stage's M8 plug and the chain's current limit: Zaber's page for the X-LSM150A
   does not give them, so "48 V on pin 1" in io-list M-28 is unchecked.
-- The chiller's alarm contact (TEYU's page says only "integrated alarm functions") and the CW-5200's current.
+- The chiller's alarm contact (TEYU's page says only "integrated alarm functions") and the CW-5200's current
+  (read later by the retry run on TEYU's CW-5200 page: 0.5 to 5.5 A for the 110 V DHTY, 0.6 to 6.7 A for the DITY).
 - The K1 and K2 contactors' pole ratings, and the drawings in `control/diagrams/` (PNG and SVG, not read).
 
 ## Cold rule

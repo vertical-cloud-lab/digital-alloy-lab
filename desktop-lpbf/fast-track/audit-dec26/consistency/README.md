@@ -571,7 +571,9 @@ named in its entry.
   that the chiller and its freight; `budget.py` reads `adds.csv`, which has none of those lines. The Dec 19 review
   said "about $400 over". The cold report gave only the $40.) TEYU's page gives 0.4 to 10.1 A for the DH and DI and 7.5 to
   17.4 A for the DN: with the booster's 5.0 A, a DH or DI is 15.1 A on the 20 A circuit and a DN is 22.4 A. The
-  booster's motor has a row in the power budget, but not on circuit C: row F puts its 5.0 A on "a 120 V receptacle
+  fallback draws less: TEYU's CW-5200 page (read by the retry run, "for reference only") gives its two 110 V
+  models 0.5 to 5.5 A (DHTY) and 0.6 to 6.7 A (DITY), so 11.7 A at most with the booster. The booster's motor
+  has a row in the power budget, but not on circuit C: row F puts its 5.0 A on "a 120 V receptacle
   with 5 A to spare, not B", and the Dec 19 change line A37 allows circuit C or that receptacle. No file chooses,
   and the booster's dry-run relay is on no electrical list. (Corrected Dec 29: I first wrote that the booster is
   on no electrical list.) At 45 psi a blocked laser line reaches about 3.4 to
@@ -1113,6 +1115,9 @@ Things outside "does the design agree with itself" that turned up on the way. No
   gives the gender of the laser's own RS-232 port. Read it at the unboxing and tag both leads. Where the ±15 V
   midpoint is bonded to earth is also undecided (PR 506 `wiring/out/terminals.csv` line 24).
 - **Power and cooling:** chiller suffix and circuit C (E-14); the booster's relay on no list; relief at 35 psi;
+  TEYU lists the CW-5200 with three pumps (1.2, 2.5 or 4 bar at most) without saying which model has which, and I
+  did not check which pump the Dec 19 blocked-line figures (C-02) assume: read the pump's rating on the unit that
+  is bought;
   the dump on tap water at 3/4 gpm, 50 psi at most (Kentek's manual), with no flow switch chosen for that line;
   heater bus sizes (E-09); the flow switch's place (C-24).
 - **Optics and bring-up:** the ±15 V step (E-04). **Ripple:** Mean Well's sheet gives the HDR-150-15 120 mV
@@ -1293,6 +1298,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | Zaber X-LSM150A product page | fetched | C-03 |
 | SCANLAB hurrySCAN 20-30 pin-out sheet | fetched (helper) | E-03 |
 | TEYU CW-6000 product page | fetched (helper) | E-14 |
+| TEYU CW-5200 product page (`teyuchiller.com`, two pages with the same table) | fetched on Dec 29 (retry run) | E-14: the 110 V models' current; the pump options, for the cooling audit |
 | Omron G9SE and D4NS, Thorlabs LG1 | search results only | E-01, L08, C-09 |
 | IPG YLR-Series user guide, P21-010106 rev. B (a reseller's copy, 190 pages, sha256 `02b754ee…e92d863b`) | fetched (helper); I read its 24-pin table myself on Dec 29 | C-27: the gate figures are the 24-pin interface's; E-01: the interlock's "Typical Response Time < 500 ms"; the analog input's scale |
 | Alpha Omega Instruments Series 3000 trace oxygen analyzer manual, Rev 4.0619 (`core.instrumart.com/assets/Alpha-Omega-Series-3000-Manual.pdf`, the address PR 517 cites; 71 pages, sha256 `81be100d…9940de43`) | downloaded on Dec 29 | C-36: sections 1.2, 1.5, 2.2.4, 5.2.6 and 5.2.6.1 |
