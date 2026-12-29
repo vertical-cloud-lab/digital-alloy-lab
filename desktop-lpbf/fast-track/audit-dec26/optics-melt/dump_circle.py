@@ -32,6 +32,7 @@ CA_R = 2.7                     # clear-aperture radius of the lens, mm
 TARGET_R = 25.4                # Kentek's 2 in. target, radius, mm
 K_RANGE = (0.457, 0.48, 0.575, 0.60)       # X mirror low, high; Y mirror low, high (field_ghosts.py)
 LIMIT = 150.0                  # W/cm2, Kentek
+PARK_R = 30.0                  # the park point (0, 0) is 30 mm from the lens axis (0, -30), mm
 
 
 def w0_zr():
@@ -105,6 +106,40 @@ def main():
                            "lens_0.5mm_off_W": round(P * (1 - through(r + 0.5, CA_R, w_l)), 3)}
     res["circle_0p5mm"] = small
 
+    # 5. the stand: the parked beam is 30 mm off the lens axis, so it leans; and a lens off center steers the spot
+    stand = {"park_point_from_lens_axis_mm": PARK_R}
+    for L in (140.0, 155.0):
+        w_t, src = after_lens(H_LENS, L)
+
+        def outside(off):
+            return P * (1 - through(off, TARGET_R, w_t))
+
+        assert abs(outside(0.0) - P * math.exp(-2 * TARGET_R**2 / w_t**2)) < 1e-9             # closed form, centered
+        steer = L / abs(F_LENS)                        # mm on the target per mm of lens decenter (central ray turns by d/|f|)
+        # the same factor another way: the virtual source is the image of the focus through the off-center lens, and
+        # the beam's central ray runs from it through the point where the beam meets the lens
+        d = 1.0                                        # lens center d mm off the beam
+        m = src / H_LENS                               # size of the image of the focus (upright, virtual)
+        x_src = d + m * d                              # the image lies beyond the lens's center, seen from the focus
+        x_target = x_src + (0.0 - x_src) / src * (src + L)
+        assert abs(-x_target - steer * d) < 1e-9
+        rows = []
+        for k in (K_RANGE[2], K_RANGE[3], 0.80):       # the Y mirror's k from the data sheet, and the Dec 18 review's upper value
+            tan = PARK_R * k / F
+            lean = L * tan
+            rows.append({"k": k, "lean_deg": round(math.degrees(math.atan(tan)), 2), "lens_center_y_mm": round(-PARK_R * H_LENS * k / F, 2),
+                         "spot_center_y_at_target_mm": round(PARK_R * (L - H_LENS) * k / F, 2),
+                         "spot_center_from_point_under_lens_mm": round(lean, 2),
+                         "outside_target_if_coaxial_W": round(outside(lean), 1),
+                         "outside_if_coaxial_and_lens_0p5_off_W": round(outside(lean + 0.5 * steer), 1)})
+        stand[f"target {L:.0f} mm below the lens"] = {
+            "spot_shift_on_target_per_mm_of_lens_decenter": round(steer, 2),
+            "outside_target_W": {"centered": round(outside(0.0), 2), "lens 0.5 mm off": round(outside(0.5 * steer), 2),
+                                 "lens 1.0 mm off": round(outside(1.0 * steer), 2)},
+            "target_on_the_beam_within_mm_for_under_2W_outside": round(next(o / 10 for o in range(0, 300) if outside((o + 1) / 10) > 2.0), 1),
+            "by_k": rows}
+    res["stand_and_slant"] = stand
+
     OUT.mkdir(exist_ok=True)
     (OUT / "dump_circle.json").write_text(json.dumps(res, indent=1) + "\n")
 
@@ -123,6 +158,16 @@ def main():
     print("4. outside the lens's clear aperture:", res["outside_clear_aperture_W"])
     for k, v in res["circle_0p5mm"].items():
         print(f"   0.5 mm circle, {k}: {v['lens_centered_W']} W with the lens centered, {v['lens_0.5mm_off_W']} W with it 0.5 mm off")
+    print(f"5. the stand (park point {PARK_R:.0f} mm from the lens axis):")
+    for name, st in res["stand_and_slant"].items():
+        if not isinstance(st, dict):
+            continue
+        print(f"   {name}: the spot moves {st['spot_shift_on_target_per_mm_of_lens_decenter']} mm per mm of lens decenter; outside the target: "
+              f"{st['outside_target_W']}; under 2 W outside while the target is within {st['target_on_the_beam_within_mm_for_under_2W_outside']} mm of the beam")
+        for r in st["by_k"]:
+            print(f"     k {r['k']}: beam leans {r['lean_deg']} deg; lens at y {r['lens_center_y_mm']}, spot center at y {r['spot_center_y_at_target_mm']}, "
+                  f"{r['spot_center_from_point_under_lens_mm']} mm from the point under the lens; target straight under the lens: "
+                  f"{r['outside_target_if_coaxial_W']} W outside, {r['outside_if_coaxial_and_lens_0p5_off_W']} W with the lens also 0.5 mm off")
 
 
 if __name__ == "__main__":
