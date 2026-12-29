@@ -220,7 +220,11 @@ findings; its report is summarized at the end.
   hosts). Each one runs at about 40 % of its rating. Mouser showed 2,720 in stock on Dec 29, under $2 each.
   **Mind the polarity on the −15 V rail:** there the capacitor's plus lead goes to GND and its minus lead to
   −15 V. An electrolytic fitted the other way round fails at the first power-up, and can vent, beside the head.
-  Mark the box, and check each capacitor's polarity with a meter before the head is plugged in. *Start-up:* in
+  Mark the box, and check each capacitor's polarity with a meter before the head is plugged in. Fit the two
+  reverse diodes with them: if one supply is off or in hiccup while the other runs, its diode holds that rail
+  within about 0.5 V of GND the wrong way, which an electrolytic survives; without it the head's load between the
+  rails could pull the dead rail further the wrong way and reverse its capacitors (*inferred*; the head's input
+  circuit is not published). *Start-up:* in
   Mean Well's own test report the HDR-150-15 rises in 10.7 ms at 115 VAC at full load (taken here as the 8.55 A it
   gives at 115 VAC). Charging 4,400 µF to 15.9 V in the same time takes about 6.5 A, plus the head's 0.5 A at
   rest: 7.0 A, less than the load it was tested starting into. Up to about 5,400 µF a rail stays under 8.55 A.
