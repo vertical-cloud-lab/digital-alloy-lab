@@ -1,0 +1,17 @@
+{
+ "part": "MK-04",
+ "res_mm": 0.2,
+ "ops": {
+  "OP1": {
+   "title": "op 1: face, turn, drill and bore; live holes",
+   "machine": "ST-25Y",
+   "program": "inputs/O20401_MK-04_OP1.nc",
+   "findings": [],
+   "removed_mm3": 13025.0,
+   "cycle_min": 1.73
+  }
+ },
+ "leftover": {},
+ "part_volume_mm3": null,
+ "final_volume_mm3": 39750.0
+}
