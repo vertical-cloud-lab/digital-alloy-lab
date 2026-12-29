@@ -11,8 +11,8 @@ What that path doesn't cover is not animated as if it worked:
 - the run solved its three segments on different arm configurations (the elbow flips between the lever and the pot,
   and again between the lift and the carry), and not the moves between them: shown as a cross-fade between the two
   poses, badged "NOT WORKED OUT YET";
-- capping the full pot (no cap the arm can fit is designed) and putting the clean pot where the full one was set down
-  (the run's refit is its frames backward, from that nest): a person's steps, badged "BY HAND".
+- capping the full pot (the README's second cap, gasket and toggle; no arm path for it) and putting the clean pot where
+  the full one was set down (the run's refit is its frames backward, from that nest): a person's steps, "BY HAND".
 """
 
 import math
@@ -339,7 +339,7 @@ def build():
                                   ((kp["tip"][0], kp["tip"][1], zc + 7), (-40, -120), "its lever"),
                                   ((-200.0, 40.0, K.Z_LOWEST - K.DROP), (-30, -70), "support plate"),
                                   ((-27.0, -27.0, -175.0), (-110, 90), "the pot"),
-                                  ((c["r_out"] + 5.0, -9.0, -150.0), (-20, 190), "bracket (not designed)")]
+                                  ((60.0, 60.0, -160.0), (20, 150), "bracket")]
     sb.text("The pot hangs under the cone on a Dixon toggle clamp",
             "The fingers already straddle the clamp's lever")
     sb.hold(5.0)
@@ -359,7 +359,7 @@ def build():
     def drop(t, st, par):
         st["clamp"] = par
         st["pot"] = Tr(0, 0, -K.DROP * ease(min(1.0, t * 1.6)))
-    sb.state["contacts"] = [("full pot", "support: slide top (UHMW)"), ("full pot", "upper clamp")] + rest_clean
+    sb.state["contacts"] = [("full pot", "support: slide plate (UHMW)"), ("full pot", "upper clamp")] + rest_clean
     sb.track(T_lever, states[8:12], 2.4, q_end=ql[11], extra=drop)
     sb.state["callouts_close"] = [((-60.0, 0.0, K.Z_LOWEST - K.DROP), (-40, 70), "pot rests on the plate")]
     sb.hold(1.4)
@@ -367,9 +367,9 @@ def build():
     sb.text("Swing the clamp's free half out of the way", "Its other half stays on a bracket, so the clamp can't fall",
             badge="arm", step=(2, N))
     sb.track(T_lever, states[11:21], 4.0, q_end=ql[20], focus=(-60.0, 10.0, zc - 25.0),
-             extra=lambda t, st, par: st.update(clamp=par, contacts=[("full pot", "support: slide top (UHMW)")]
+             extra=lambda t, st, par: st.update(clamp=par, contacts=[("full pot", "support: slide plate (UHMW)")]
                                                 + ([("full pot", "upper clamp")] if par[2] < 30 else []) + rest_clean))
-    sb.state["contacts"] = [("full pot", "support: slide top (UHMW)")] + rest_clean
+    sb.state["contacts"] = [("full pot", "support: slide plate (UHMW)")] + rest_clean
     sb.move(0.6, gap=30.0)
 
     # ---- 3. take it out
@@ -385,7 +385,7 @@ def build():
     sb.text("Slide it 160 mm out to the left, then lift it", "It slides on the support's UHMW top (about 7 N)",
             badge="arm", step=(3, N))
     sb.track(T_pot, pts_pot[0:7], 3.6, q_end=qp[6], by_length=True, follow="tool",
-             extra=lambda t, st, par: st.update(contacts=[("full pot", "support: slide top (UHMW)")] + rest_clean))
+             extra=lambda t, st, par: st.update(contacts=[("full pot", "support: slide plate (UHMW)")] + rest_clean))
     sb.state["contacts"] = list(rest_clean)
     sb.track(T_pot, pts_pot[6:11], 2.2, q_end=qp[10], by_length=True, follow="tool")
     sb.text("Change configuration again, holding the pot", "Not solved: it may have to set the pot down and regrip",
@@ -395,10 +395,11 @@ def build():
     sb.track(T_pot, pts_carry[0:5], 2.4, q_end=qc[4], by_length=True, follow="tool")
 
     # ---- 4. cap it (a person)
-    sb.text("Cap it: a person fits an end cap and clamp", "No cap the arm can fit has been designed yet",
+    sb.text("Cap it: a person fits a cap and a toggle", "A second cap, gasket and toggle; no arm path for this yet",
             badge="person", step=(4, N))
     sb.state.update(cap_on="pot", cap_rel=Tr(0, 0, 110.0))
-    side = approach(pts_carry[4])
+    a4 = approach(pts_carry[4])
+    side = np.array([-a4[1], a4[0], 0.0])        # a person's hands from the side, clear of the gripper and the lever
     top_cap = K.Z_FA + 24.0
     sb.state["cap"] = sb.state["pot"] @ sb.state["cap_rel"]
     sb.state["hand_spec"] = hands_on(sb.state, "cap", side, top_cap, K.Z_UPPER_JOINT + 4.0, 55.0)
@@ -464,7 +465,7 @@ def build():
             badge="arm", step=(6, N), close_title="Close-up: the pot")
     sb.track(T_pot, pts_pot[10:5:-1], 2.2, q_end=qp[6], by_length=True, follow="tool")
     sb.state["contacts"] = [("cap", "full pot"), ("full pot", "stand 2"), ("full pot", "stand 0"),
-                            ("clean pot", "support: slide top (UHMW)")]
+                            ("clean pot", "support: slide plate (UHMW)")]
     sb.track(T_pot, pts_pot[6::-1], 3.6, q_end=qp[0], by_length=True, follow="tool")
     sb.release("clean")
     sb.move(0.8, gap=GAP_OPEN)
@@ -480,7 +481,7 @@ def build():
     sb.track(T_lever, states[20:10:-1], 4.0, q_end=ql[11],
              extra=lambda t, st, par: st.update(clamp=par, contacts=[("cap", "full pot"), ("full pot", "stand 2"),
                                                                      ("full pot", "stand 0"),
-                                                                     ("clean pot", "support: slide top (UHMW)")]
+                                                                     ("clean pot", "support: slide plate (UHMW)")]
                                                 + ([("clean pot", "upper clamp")] if par[2] < 30 else [])))
     sb.text("Hook the latch and push the lever over", "The band's taper lifts the pot 3 mm and seals the joint",
             badge="arm", step=(7, N))
@@ -494,7 +495,7 @@ def build():
                               ("clean pot", "upper clamp"), ("clean pot", "adapter")]
     sb.track(T_lever, states[8::-1], 4.0, q_end=ql[0], extra=close)
     sb.state["clean"] = I4.copy()
-    sb.text("Check that it's closed", "Proposed: a sensor sees the lever, the wrist feels it snap, then a leak-up test",
+    sb.text("Check that it's closed", "Proposed: the arm's pose, its wrist feeling the snap, a sensor, a leak-up test",
             badge="proposed", step=(7, N))
     sb.hold(3.5)
 
@@ -503,9 +504,9 @@ def build():
                          ["Solved (robot/catalog/clamp_ur.py): opening and closing",
                           "the clamp, reaching in, sliding and lifting the pot,",
                           "and the carry to the stand.",
-                          "Not yet: the arm's 4 changes of configuration, a cap",
-                          "it can fit, the clamp's bracket, and taking a clean",
-                          "pot from its own nest. Clamp sizes are estimates."])
+                          "Not yet: the arm's 4 changes of configuration,",
+                          "capping, and taking a clean pot from its own nest.",
+                          "Clamp sizes are estimates until a bench test."])
     sb.text("Simulation of the catalog cup's change", "Please leave timestamped comments on YouTube")
     sb.emit(int(7.0 * FPS), lambda t, st: st.update(panel_a=min(1.0, t / 0.12)))
     return finish(sb.frames)

@@ -25,6 +25,11 @@ import scene_v as S  # noqa: E402
 
 OUT = HERE / "out"
 HELD = {"pot": "full pot", "clean": "clean pot", "cap": "cap"}
+LEAF = "support: alarm thermocouple's leaf (spring steel)"
+# contacts that are part of the design: the bracket's tab holds the clamp's fixed half; the alarm's spring leaf is
+# drawn in one pose (seated, as cad_k draws it), and a pot on the plate or sliding over it presses it into its groove
+ALWAYS = {tuple(sorted(p)) for p in (("support: clamp bracket (6061)", "upper clamp"), ("full pot", LEAF),
+                                     ("clean pot", LEAF))}
 
 
 def tri(m):
@@ -45,7 +50,6 @@ def statics():
     out["pedestal"] = tri(pv.merge(ped))
     for k, m in enumerate(S.stand_meshes(c)):
         out[f"stand {k}"] = tri(m)
-    out["bracket"] = tri(S.bracket_mesh())
     return out
 
 
@@ -57,7 +61,8 @@ def moving_meshes(M, st):
     out["clean pot"] = tri(pot.transform(st["clean"], inplace=False))
     out["upper clamp"] = tri(pv.merge(list(S.dixon_meshes(st["clamp"]).values())))
     if st.get("cap") is not None:
-        out["cap"] = tri(pv.merge([m for n, m, c in M["cap"]]).transform(st["cap"], inplace=False))
+        out["cap"] = tri(pv.merge([m for n, m, c in M["cap"]] + [S.cap_toggle_mesh()]).transform(st["cap"],
+                                                                                              inplace=False))
     q = np.asarray(st["q"])
     links, joints = S.arm_mesh(q)
     out["arm"] = tri(pv.merge([links, joints]))
@@ -85,7 +90,7 @@ def main(every=3):
         st = seq[i]
         mv = moving_meshes(M, st)
         ok_pairs = set(tuple(sorted(p)) for p in st.get("contacts", []))
-        ok_pairs.add(("bracket", "upper clamp"))           # the bracket holds the fixed half
+        ok_pairs |= ALWAYS
         held = [HELD[k] for k in st.get("held", [])]
         found = []
         names = list(mv)
@@ -123,7 +128,11 @@ def main(every=3):
     (OUT / "check.json").write_text(json.dumps(res, indent=1))
     L = ["# Overlap check of the video's frames", "",
          f"Written by `check_v.py`: {res['checked']} of {res['frames']} frames (every {every}th), each moving thing "
-         "against the static scene and each other, with VTK's triangle-triangle collision test.", ""]
+         "against the static scene and each other, with VTK's triangle-triangle collision test.", "",
+         "Not counted, as they're meant to touch: a pot and what it rests on where the storyboard says so (the "
+         "adapter when seated, the support's plate, a nest, the cap on the full pot); the fingers and what they hold; "
+         "the bracket's tab and the clamp's fixed half; and the alarm's spring leaf, which is drawn in one pose "
+         "(seated, as cad_k draws it) while a pot on the plate presses it into its groove.", ""]
     if not worst:
         L.append("No contacts.")
     else:

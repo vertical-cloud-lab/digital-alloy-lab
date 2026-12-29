@@ -86,9 +86,9 @@ class View:
         # the upper clamp: its fixed half (and the bracket that would hold it) don't move; the free half, the lever and
         # the latch's link are drawn per frame
         pl.add_mesh(S.dixon_meshes((0.0, 0.0, 0.0))["fixed"], color=S.HIGHLIGHT, specular=0.4)
-        pl.add_mesh(S.bracket_mesh(), color=(0.55, 0.35, 0.75), opacity=0.5)
         for n, m, col in M.get("cap", []):
             self.groups["cap"].append(pl.add_mesh(m, color=col, smooth_shading=True, specular=0.35))
+        self.groups["cap"].append(pl.add_mesh(S.cap_toggle_mesh(), color=S.CLAMP_C, specular=0.4))
         self.arm_op = 0.2 if close else 1.0
 
     def set_T(self, key, T):

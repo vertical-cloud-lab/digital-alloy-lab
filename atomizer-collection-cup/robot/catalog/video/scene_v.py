@@ -5,7 +5,8 @@ Everything is taken from the folder's own models, nothing is re-derived here:
 - the machine near the cone: robot/cad_r.py's machine() (the cone with its measured KF flange and side port, the KF
   joint, the estimated water couplings, the base rails, the cabinet and the chamber);
 - the cup and the support: robot/catalog/cad_k.py (the P109688 adapter, the gaskets, the 3 in clamps, the spool, the
-  end cap, the support plate, slide top and V stop), sizes from params_k.py;
+  end cap, and the support: its plate, the post and V stop, the clamp bracket and the alarm's leaf), sizes from
+  params_k.py;
 - the arm: robot/ur_reach_r.py's kinematics and link capsules on the base robot/fixed_base_r.py picked
   (params_r.PEDESTAL: 450 mm left of the cone's axis, 1.05 m in front, its base 400 mm above the floor);
 - the pedestal and the stand's place: robot/out/ur_path.json (the fixed cell's).
@@ -91,13 +92,12 @@ def _shapes():
     adapter = [(n, s, c) for n, s, c, _ in cup if n.startswith("P109688")]
     upper_gasket = [(n, s, c) for n, s, c, _ in cup if n.startswith("upper gasket")]
     pot = [(n, s, c) for n, s, c, _ in CK.pot_parts()]
-    # the support, turned for layout L2 (the pot slides out to the left, -x): cad_k draws it for an exit toward
-    # the operator (-y), with the post and V stop behind the pot at +y
-    support = [(n, s.rotate((0, 0, 0), (0, 0, 1), -90.0), c) for n, s, c, _ in CK.support()]
+    # the support as cad_k draws it for layout L2 (the pot slides out to the left, -x): the UHMW plate, the post with
+    # its V stop, the bracket that holds the clamp's fixed half, and the alarm thermocouple's leaf (drawn seated)
+    support = [(n, s, c) for n, s, c, _ in CK.support()]
     import parts as PT
     flip = [(r, 2 * K.Z_FA - z) for r, z in CK.cap_profile(K.Z_FA)]
-    cap = [("cap for the full pot: a second end cap 4322K224 (face down)", PT.revolve(flip), STEEL),
-           ("its clamp (3 in)", CK.clamp3(K.Z_UPPER_JOINT, 180.0), CLAMP_C)]
+    cap = [("cap for the full pot: a second end cap 4322K224 (face down)", PT.revolve(flip), STEEL)]
     return dict(world=world, adapter=adapter, upper_gasket=upper_gasket, pot=pot, support=support, cap=cap)
 
 
@@ -293,12 +293,12 @@ def dixon_meshes(state):
     return dict(fixed=pv.merge(fixed), free=free, lever=lever, link=link)
 
 
-def bracket_mesh():
-    """The bracket that holds the clamp's fixed half (clamp_ur.md: without it the opened clamp falls): a tab from the
-    support's post up to the fixed half's outside. Not designed yet; drawn so it's clear where it would go."""
-    CU, c, lay = dixon_setup()
-    zt = K.Z_LOWEST - K.DROP + 70.0                   # the post's top (cad_k.support)
-    return _plan_box((c["r_out"] + 5.0, 0.0), 0.0, 10.0, 18.0, zt, c["z"] + 8.0)
+def cap_toggle_mesh():
+    """The toggle that closes the cap on the full pot (the README: "a second cap, gasket and toggle"), drawn as the
+    upper clamp closed, in the pot's frame, turned half a turn so its lever points away from the gripper (which holds
+    the pot from the arm's side while the cap goes on)."""
+    import pyvista as pv
+    return pv.merge(list(dixon_meshes((0.0, 0.0, 0.0)).values())).rotate_z(180.0, point=(0, 0, 0), inplace=False)
 
 
 # ------------------------------------------------------------------------------------------------ the arm

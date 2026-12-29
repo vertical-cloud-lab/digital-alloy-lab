@@ -4,7 +4,8 @@ A 103 s simulation of the UR10e, bolted down at the base the folder chose in CB 
 all-catalog cup (`robot/catalog/`), with the Dixon toggle clamp on the upper joint. It replaces the twist-collar
 cup's clip ([RFvjUSDNbbk](https://www.youtube.com/watch?v=RFvjUSDNbbk)). The YouTube link is in `out/youtube.json`.
 
-This folder only draws. The cup, the support and their fit come from `robot/catalog/` (`cad_k.py`, `params_k.py`).
+This folder only draws. The cup and the support come from `robot/catalog/` (`cad_k.py`, `params_k.py`). The support
+includes the bracket that holds the clamp's fixed half and the alarm thermocouple's leaf.
 The clamp, its layout and the arm's path come from `clamp_ur.py` and `out/clamp_ur_path.json`, for the option that
 study chose: `dixon_L2`, with the hinge at the back and the pot sliding out to the left. The machine, the arm's
 kinematics and its base come from `robot/` (`cad_r.py`, `ur_reach_r.py`, `fixed_base_r.py`, `out/ur_path.json`).
@@ -22,14 +23,22 @@ segment ends on the run's joint angles, to 0.5° (they agree to 0.01°).
 | On screen | What | Why |
 |---|---|---|
 | **NOT WORKED OUT YET** (cross-fade) | the arm changes configuration 4 times: lever → pot, lift → carry, and both again on the way back | the run solved the lever, pot and carry segments on different branches (the elbow flips), and not the moves between them. Lift → carry happens while it holds the pot, so it may need a regrip |
-| **BY HAND** | capping the full pot | no cap the arm can fit has been designed |
+| **BY HAND** | capping the full pot: a second cap, gasket and toggle (the catalog README) | no arm path for it |
 | **BY HAND** | swapping the pots in the stand | the refit runs the carry backward from the nest the full pot was set in, so the clean pot has to be there; picking it from its own nest isn't solved |
-| **PROPOSED, NOT BUILT** | checking the clamp is closed | `clamp_ur.md`'s proposal: an inductive sensor on the bracket, the wrist's force sensor, the leak-up rate |
-| purple tab | the bracket that holds the clamp's fixed half | needed (`clamp_ur.md`) but not designed; drawn from the support's post |
+| **PROPOSED, NOT BUILT** | checking the clamp is closed | `clamp_ur.md`'s proposal: the arm's pose, its wrist force sensor feeling the snap, an inductive sensor at the front of the plate, the leak-up rate |
 
 The reach-in's two approach frames (80 and 40 mm out) were solved by `clamp_ur.py`, but their joint angles weren't
 saved, so they're re-solved here from the grip's pose. The clamp's sizes (lever, link, hinge lug) are
 `clamp_ur.CLAMPS`' estimates until a bench test.
+
+**Drawn for the video, not designed:**
+- the stand's two nests: the twist-collar cell's stand plate (`ur_path.json`, 170 mm pitch) with a 3 mm ring per
+  nest, open where the lower clamp's hinge lug reaches the band's bottom;
+- the person's hands;
+- the cap's toggle, drawn as the upper clamp closed.
+
+Every pot in the stand is turned the same way, by the carry's yaw (`scene_v.nest_yaw`). So the clean pot waits
+turned as the full one is set down, and it reaches the cone as the full one left.
 
 ## Files
 
