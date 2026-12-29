@@ -1,0 +1,286 @@
+{
+ "cap_usd": 35000,
+ "committed": [
+  {
+   "what": "the Wiegmann box, ordered Dec 23",
+   "usd": 850,
+   "basis": "public listings, estimate (audit 8)"
+  }
+ ],
+ "hold_out": {
+  "L019": "the alternative to line 267: one dump lens is bought, not both",
+  "E6-CORD-L615": "the alternative to line 22: one laser cord, unless both are bought on purpose"
+ },
+ "only_if_in": {
+  "L014": "the chiller: the plan takes the CW-5200, the cheaper of the two",
+  "L157": "the chiller's freight, at the CW-5200's estimate",
+  "L020": "the chamber window: one of the three must be bought; this is the coated one in stock"
+ },
+ "price_override": {
+  "L157": 100
+ },
+ "ship": {
+  "free": [
+   "automationdirect",
+   "amazon",
+   "osh cut",
+   "sendcutsend",
+   "117 eb",
+   "xometry",
+   "no seller named yet",
+   "local gas supplier",
+   "target",
+   "staples",
+   "additive plus",
+   "boss laser",
+   "jlcpcb"
+  ],
+  "freight": [
+   "global industrial"
+  ],
+  "heavy": [
+   "80/20",
+   "speedy metals",
+   "mcmaster",
+   "msc industrial",
+   "uline",
+   "unistrut",
+   "alcobra",
+   "denios",
+   "sigma-aldrich",
+   "harris products",
+   "electric motor warehouse",
+   "safety emporium"
+  ],
+  "rate": {
+   "small": [
+    9,
+    15
+   ],
+   "heavy": [
+    25,
+    60
+   ],
+   "freight": [
+    150,
+    300
+   ],
+   "free": [
+    0,
+    0
+   ]
+  },
+  "note": "Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate."
+ },
+ "tax": {
+  "rate": 0.0745,
+  "carts": [
+   "amazon",
+   "target",
+   "staples",
+   "no seller named yet",
+   "local gas supplier"
+  ],
+  "note": "Orders the department office places are tax-exempt; a card or local purchase pays 7.45 %. Low case: none of these carts is taxed; high case: all are."
+ },
+ "tariff": {
+  "rate": [
+   0.1,
+   0.25
+  ],
+  "extra_carts": [
+   "jlcpcb",
+   "stepperonline"
+  ],
+  "note": "Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; JLCPCB and StepperOnline ship from China and add duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote."
+ },
+ "supplies": {
+  "title": "powder, gas and safety supplies (not machine hardware)",
+  "ids": [
+   "A8-P2-powder",
+   "P2-FREIGHT",
+   "L243",
+   "L371",
+   "L342",
+   "L341",
+   "L339",
+   "L212",
+   "L395",
+   "L399",
+   "L369",
+   "L360",
+   "L397",
+   "L396",
+   "L398",
+   "L273",
+   "L274",
+   "L271",
+   "L394",
+   "L095",
+   "L169",
+   "L170",
+   "L171",
+   "L335",
+   "L155"
+  ]
+ },
+ "cuts": [
+  {
+   "key": "bench",
+   "title": "Use the bench already in CB 154",
+   "ids": [
+    "L102"
+   ],
+   "ship": [
+    150,
+    300
+   ],
+   "recommend": true,
+   "costs": "Nothing if it passes PR 562's checks (flat, stiff, 72 x 36 in. clear). Check it before Jan 4: if it fails, the bench is a freight item and S1 slips by its lead time."
+  },
+  {
+   "key": "header",
+   "title": "Two-cylinder header later",
+   "ids": [
+    "L322",
+    "L331",
+    "L332",
+    "L333"
+   ],
+   "recommend": true,
+   "costs": "A three-bar T3 build uses about 1.6 cylinders, so it needs a cylinder change mid-build until the header is bought; the first builds on the Ø40 bed do not. It needs the industrial hygienist's OK in any case. The sellers' pages today show the header and station valve about $320 above the list's prices, so buying it later costs about $720, not $400."
+  },
+  {
+   "key": "tall",
+   "title": "Tall Ø40 module's own parts later",
+   "ids": [
+    "M-TALL-HEATERS",
+    "A8-A50-PR-562",
+    "A8-A51-PR-562",
+    "A8-A52-PR-562",
+    "A8-A53-PR-562"
+   ],
+   "recommend": true,
+   "costs": "Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway)."
+  },
+  {
+   "key": "mon6",
+   "title": "First builds without the monitoring thermocouples",
+   "ids": [
+    "MON6-TC"
+   ],
+   "recommend": true,
+   "costs": "No box-air or patch temperatures in the first builds' logs, and a software switch so the supervisor does not stop on the missing channels (fixes list). Buy them with the first coupons' results."
+  },
+  {
+   "key": "lab-has",
+   "title": "Ask EHS and the atomizer lab before buying the Class D agent, the flame-resistant coats and the non-sparking scoop and dustpan",
+   "ids": [
+    "L342",
+    "L339",
+    "L369",
+    "L360"
+   ],
+   "recommend": true,
+   "costs": "Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not, except the dustpan, which its seller shows out of stock today. The ask is in the EHS message."
+  },
+  {
+   "key": "sager",
+   "title": "Door switches from Sager instead of Digi-Key",
+   "ids": [],
+   "saving": 81,
+   "recommend": true,
+   "costs": "One more vendor order (about $10 of shipping, already taken off the saving's worth); Sager showed 4 in stock on Dec 28, not re-read."
+  },
+  {
+   "key": "generic",
+   "title": "Plain polyimide tape, vacuum grease and thread sealant in place of the named brands",
+   "ids": [],
+   "saving": 200,
+   "recommend": false,
+   "costs": "Lines 172, 95 and 335 name 3M, Molykote and Swagelok products at about $290; plain equals cost about $90. Each has to be picked and checked against its use (the grease is on the rod gland's O-rings at temperature)."
+  },
+  {
+   "key": "lockout",
+   "title": "Three padlocks, a hasp and tags in place of the boxed lockout kit",
+   "ids": [],
+   "saving": 150,
+   "recommend": false,
+   "costs": "Someone has to pick the loose parts; the kit is one line. Small."
+  },
+  {
+   "key": "glasses",
+   "title": "Two pairs of laser glasses, not three",
+   "ids": [],
+   "saving": 217,
+   "recommend": false,
+   "costs": "Two people at most in the room whenever a cover is open. The Laser Safety Officer's call, not a budget one."
+  },
+  {
+   "key": "bags",
+   "title": "One glove bag now, more when the first is used",
+   "ids": [],
+   "saving": 260,
+   "recommend": false,
+   "costs": "The bag is single use and five procedures need one (audit 4 D-1); a late bag stops powder handling."
+  },
+  {
+   "key": "supports",
+   "title": "Eight of the ten 45 degree frame supports (PR 564's ablation study)",
+   "ids": [],
+   "saving": 218,
+   "recommend": false,
+   "costs": "A softer frame, where audit 2 M-14 already finds the portal's first mode low and asks for more bracing, not less."
+  },
+  {
+   "key": "window",
+   "title": "Uncoated chamber window (#17-561) in place of the coated one",
+   "ids": [],
+   "saving": 310,
+   "recommend": false,
+   "costs": "About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Eleven in stock."
+  }
+ ],
+ "adds": [
+  {
+   "title": "CW-6000 chiller in place of the CW-5200",
+   "usd": 800,
+   "note": "Only on the seller's written word that it is the 110 V unit. Audit 6 C9: with the CW-5200's smallest pump the booster's suction sits at its limit."
+  },
+  {
+   "title": "Percent-range oxygen transmitter for the box (a second OX-6)",
+   "usd": 554,
+   "note": "Decision sheet: the oxygen sensor."
+  },
+  {
+   "title": "Sample pump for the trace analyzer",
+   "usd": 791,
+   "note": "Only if the analyzer's flow at the box's pressure is too low when measured (measuring sheet, row O2)."
+  },
+  {
+   "title": "Shop gauges and a bead-blast cabinet",
+   "usd": 1285,
+   "note": "Only what 117 EB turns out not to have."
+  },
+  {
+   "title": "Balance, 0.001 g",
+   "usd": 784,
+   "note": "Only if none can be borrowed."
+  },
+  {
+   "title": "Guard-locking switches for the two half-shells",
+   "usd": 206,
+   "note": "Net of the two plain switches they replace. Decision sheet: the half-shell covers."
+  },
+  {
+   "title": "Second laser cord (both plug types now)",
+   "usd": 32,
+   "note": "Decision sheet: the laser's cord."
+  },
+  {
+   "title": "Facilities' 208 V circuit",
+   "usd": 1000,
+   "note": "About $1,000 by the Dec 19 review; whether it counts toward the cap is Sterling's call."
+  }
+ ]
+}

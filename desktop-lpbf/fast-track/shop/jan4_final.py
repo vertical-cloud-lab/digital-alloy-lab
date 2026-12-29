@@ -227,7 +227,7 @@ for o in ops:
         x.update(url="", stock="", lead="", read_utc="", read_by="")
     for k in OPS_FIELDS:
         if o[k].strip():
-            x[k] = o[k].strip()
+            x[k] = "" if o[k].strip() == "-" else o[k].strip()      # a lone "-" clears the cell
     if st:
         x["status"] = st
         x["waits_on"] = o["waits_on"].strip() if st in ("HOLD", "ONLY IF", "PICK") else ""

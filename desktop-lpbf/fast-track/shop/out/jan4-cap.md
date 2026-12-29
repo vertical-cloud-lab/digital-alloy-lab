@@ -1,0 +1,67 @@
+# FT-1: the Jan 4 list against the $35,000 cap
+
+Written by `shop/jan4_cap.py` from `shop/out/jan4-final.csv` and `shop/jan4-final/cap.json`. Prices are rounded. Nothing here has been ordered, and the cuts are for Sterling to choose.
+
+## Where the plan stands
+
+| | amount | running total |
+|---|---:|---|
+| paid, or due on delivery, through Dec 22 (`budget-35k/bought.csv`) | $8,498 | $8,498 (under by $26,502) |
+| the Wiegmann box, ordered Dec 23 (public listings, estimate (audit 8)) | $850 | $9,348 (under by $25,652) |
+| to buy now: 358 lines in the carts (`jan4-carts.md`) | $19,670 | $29,018 (under by $5,982) |
+| on hold, bought when each hold clears: 57 lines | $6,108 | $35,126 (over by $126) |
+| needed, no part named yet: 20 lines at their estimates | $1,432 | $36,559 (over by $1,559) |
+| one chiller (CW-5200) with its freight, and one chamber window | $1,752 | $38,311 (over by $3,311) |
+| **the plan, before shipping, tax and tariffs** | | **$38,311 (over by $3,311)** |
+| shipping on 55 vendor orders | $828 to $1,650 | |
+| sales tax on local and card purchases (7.45 %) | $0 to $125 | |
+| tariffs: an allowance on $3,089 of flagged goods | $309 to $772 | |
+| **the plan, all in** | | **$39,447 to $40,858 (over by $4,447 to $5,858)** |
+
+- Shipping: Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate.
+- Tax: Orders the department office places are tax-exempt; a card or local purchase pays 7.45 %. Low case: none of these carts is taxed; high case: all are.
+- Tariffs: Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; JLCPCB and StepperOnline ship from China and add duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote.
+- Held lines left out because each is the alternative to another line: `L019` (the alternative to line 267: one dump lens is bought, not both); `E6-CORD-L615` (the alternative to line 22: one laser cord, unless both are bought on purpose).
+- Of the plan, $4,226 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $35,221 to $36,632.
+
+## A menu of cuts
+
+Each saving is the goods' price; where a cut removes a whole vendor order its shipping is shown with it. **Recommended** marks the set I would take; none is applied to the list.
+
+| cut | saves | what it costs us | recommended |
+|---|---:|---|---|
+| Use the bench already in CB 154 (`L102`) | $769 and $150 to $300 of freight | Nothing if it passes PR 562's checks (flat, stiff, 72 x 36 in. clear). Check it before Jan 4: if it fails, the bench is a freight item and S1 slips by its lead time. | **yes** |
+| Two-cylinder header later (`L322`, `L331`, `L332`, `L333`) | $415 | A three-bar T3 build uses about 1.6 cylinders, so it needs a cylinder change mid-build until the header is bought; the first builds on the Ø40 bed do not. It needs the industrial hygienist's OK in any case. The sellers' pages today show the header and station valve about $320 above the list's prices, so buying it later costs about $720, not $400. | **yes** |
+| Tall Ø40 module's own parts later (`M-TALL-HEATERS`, `A8-A50-PR-562`, `A8-A51-PR-562`, `A8-A52-PR-562`, `A8-A53-PR-562`) | $277 | Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway). | **yes** |
+| First builds without the monitoring thermocouples (`MON6-TC`) | $290 | No box-air or patch temperatures in the first builds' logs, and a software switch so the supervisor does not stop on the missing channels (fixes list). Buy them with the first coupons' results. | **yes** |
+| Ask EHS and the atomizer lab before buying the Class D agent, the flame-resistant coats and the non-sparking scoop and dustpan (`L342`, `L339`, `L369`, `L360`) | $1,249 | Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not, except the dustpan, which its seller shows out of stock today. The ask is in the EHS message. | **yes** |
+| Door switches from Sager instead of Digi-Key | $81 | One more vendor order (about $10 of shipping, already taken off the saving's worth); Sager showed 4 in stock on Dec 28, not re-read. | **yes** |
+| Plain polyimide tape, vacuum grease and thread sealant in place of the named brands | $200 | Lines 172, 95 and 335 name 3M, Molykote and Swagelok products at about $290; plain equals cost about $90. Each has to be picked and checked against its use (the grease is on the rod gland's O-rings at temperature). | no |
+| Three padlocks, a hasp and tags in place of the boxed lockout kit | $150 | Someone has to pick the loose parts; the kit is one line. Small. | no |
+| Two pairs of laser glasses, not three | $217 | Two people at most in the room whenever a cover is open. The Laser Safety Officer's call, not a budget one. | no |
+| One glove bag now, more when the first is used | $260 | The bag is single use and five procedures need one (audit 4 D-1); a late bag stops powder handling. | no |
+| Eight of the ten 45 degree frame supports (PR 564's ablation study) | $218 | A softer frame, where audit 2 M-14 already finds the portal's first mode low and asks for more bracing, not less. | no |
+| Uncoated chamber window (#17-561) in place of the coated one | $310 | About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Eleven in stock. | no |
+
+**With the recommended set** ($3,230 to $3,380): $36,067 to $37,628 all in, over by $1,067 to $2,628. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
+
+Two ways to close the rest, both Sterling's call:
+
+1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $33,090 to $34,650 (under by $1,910 to under by $350); the supplies in the recommended cuts are counted once.
+2. **Take the cuts marked no as well** (about $1,355 more): $34,712 to $36,273 (under by $288 to over by $1,273). I would not: each of them gives up something the audits asked for, as its row says.
+
+The decision sheet (`audit-dec26/fixes/decisions.md`) carries the cuts as one decision with a date.
+
+## Outside the plan: each needs its own yes
+
+| buy | about | note |
+|---|---:|---|
+| CW-6000 chiller in place of the CW-5200 | $800 | Only on the seller's written word that it is the 110 V unit. Audit 6 C9: with the CW-5200's smallest pump the booster's suction sits at its limit. |
+| Percent-range oxygen transmitter for the box (a second OX-6) | $554 | Decision sheet: the oxygen sensor. |
+| Sample pump for the trace analyzer | $791 | Only if the analyzer's flow at the box's pressure is too low when measured (measuring sheet, row O2). |
+| Shop gauges and a bead-blast cabinet | $1,285 | Only what 117 EB turns out not to have. |
+| Balance, 0.001 g | $784 | Only if none can be borrowed. |
+| Guard-locking switches for the two half-shells | $206 | Net of the two plain switches they replace. Decision sheet: the half-shell covers. |
+| Second laser cord (both plug types now) | $32 | Decision sheet: the laser's cord. |
+| Facilities' 208 V circuit | $1,000 | About $1,000 by the Dec 19 review; whether it counts toward the cap is Sterling's call. |
+
