@@ -250,6 +250,8 @@ sheet or drawing, S = suspected.
 | F1 (B0177) | four 3/8-16 nuts for the deck's clamp cups | keep; the cups themselves are on no list (M-03) |
 | outside pieces (B0150) MK-01 | deck plate | change holes F first (M-03); its row already asks for PR 562's Ø57 port |
 | G9 (B0299) | vent valve through the top of the door | its hole is in no program; place it on the smaller lid |
+| outside pieces (B0154) MK-15d | the acoustic-emission sensor's hold-down | not the box: drop it. The sensor is deferred (`budget-35k/README.md`, row 6) and the block it screws to belongs to the stage that was dropped (M-07) |
+| outside pieces: MK-09a, MK-09d, MK-09f, MK-02e | head plates and the cover-slide holder's cover | not the box: hold until redrawn (M-18) |
 
 ### M-09 The floor program cuts the old gland's holes (later)
 
@@ -531,7 +533,9 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **What goes wrong.** If the box is machined as programmed and the blocks are made, FT-1 has three open Ø28
   bores, one of them in the lid looking down at the bed at 33.9°: the Jan 4 list (414 rows) has no window, seal
   or blank for them. They are holes in the enclosure that keeps a 400 W beam's scatter in, and in the argon box.
-  If the bores are left out instead, the ports are cut later in a box that has held aluminum powder.
+  If the bores are left out instead, the ports are cut later in a box that has held aluminum powder. A fourth,
+  smaller one: O51004 drills Ø5.16 in the back wall for the box-air thermocouple's union, and that union is not
+  on the list either (the extra thermocouples are deferred, row 18).
 - **How known.** M (the programs' hole table; the order list searched for window, seal, blank, MK-19, MK-20,
   MK-21, camera and light). Second way: the procedures' own list of open items says the same (PR 505, 59cf1d8,
   `procedures/README.md` section 4, item 14: "each needs a metal blank with a seal until then: an open bore is
@@ -540,7 +544,8 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   square or Ø50 disc of 3 mm aluminum on the port's own four M3 holes, with a gasket knife-cut from the 0.8 mm
   FKM sheet already on the list (B0100), screwed from outside into nuts or a backing ring inside. Three blanks
   are an hour at the bandsaw and drill press. Then take MK-19b and MK-21a off the Jan 6 queue until their
-  windows are bought. The laser-safety audit should say whether 3 mm aluminum is enough there.
+  windows are bought. Leave the Ø5.16 hole out of the re-post, or close it with an M5 screw, nut and bonded
+  washer. The laser-safety audit should say whether 3 mm aluminum is enough at the ports.
 - **Who, by when.** Sterling for the choice, before the box programs are re-posted (M-02); whoever fits the box
   for the blanks, before S2 (Jan 22).
 
