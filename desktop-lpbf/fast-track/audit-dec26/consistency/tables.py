@@ -518,13 +518,24 @@ PATCH = [
      "PR 505 procedures/01-receiving.md lists the guarantee question as open. For the eBay windows: eBay's Money Back "
      "Guarantee policy (read Dec 29), whose table gives 'When tracking shows the item was delivered/collected after the "
      "estimated delivery date' -> 'Estimated delivery date'; and PR 563 (de42c333, Dec 18) shop/returns.md item 6, "
-     "'eBay counts from the estimated delivery date when a package comes late'"),
+     "'eBay counts from the estimated delivery date when a package comes late'; and PR 620 (05e4f50d, Dec 22) "
+     "video/every-step/ch6/STORYBOARD.md line 25, which gives the head's eBay window as 'January 21-25'"),
     ("C-16", "fix", "one schedule; test the laser and head on the bench inside their windows",
      "one schedule; today, read the date each eBay order page gives for its return window; test the head, the "
      "analyzer and the stage on the bench by about Jan 20 and the laser by about Jan 25, apart from the machine's build"),
     ("E-14b", "fix", "change circuit C row to the chiller plus the booster; correct 16.3 A to 17.4 A",
      "say in both files whether the booster is on circuit C or on row F's receptacle, and name the relay that switches it; correct 16.3 A to 17.4 A"),
 ]
+
+
+# Design-of-record commit ids corrected Dec 29 by the retry run (checks/dor_integrity.py): the ledger slice's rows
+# cited a commit that is not the last one to change the file named. topic -> (as written, corrected)
+DOR_FIX = {
+    "What waits for a later budget": ("c1cb8fcd", "b3a2edb6 (Dec 19; corrected Dec 29, was c1cb8fcd)"),
+    "Chiller pick": ("1cef963d and a308c8c4 (Dec 19)",
+                     "57e3c952 (the header) and af4cc85c (cooling.csv), both Dec 19; corrected Dec 29, was 1cef963d and a308c8c4"),
+    "Cooling loop parts": ("ac926b63, c1cb8fcd", "b56758f4 (parts-loop.csv, Dec 17), c1cb8fcd (adds.csv); corrected Dec 29, was ac926b63, c1cb8fcd"),
+}
 
 
 def norm_rating(r):
@@ -554,7 +565,11 @@ def main():
     # design of record
     dor = [dict(topic=t, file=f, branch=b, commit=c, note=n, slice="mechanical, optical, gas") for t, f, b, c, n in DOR_C]
     for r in read_csv(HERE / "ledger" / "dor.csv"):
-        dor.append(dict(topic=r["topic"], file=r["file"], branch=r["branch"], commit=r["commit"], note=r["note"], slice="ledger"))
+        c = r["commit"]
+        if r["topic"] in DOR_FIX:
+            assert c == DOR_FIX[r["topic"]][0], (r["topic"], c)
+            c = DOR_FIX[r["topic"]][1]
+        dor.append(dict(topic=r["topic"], file=r["file"], branch=r["branch"], commit=c, note=r["note"], slice="ledger"))
     for r in read_csv(HERE / "electrical" / "dor.csv"):
         br = f"PR {r['pr']} {r['branch']}" if r.get("pr") else r["branch"]
         dor.append(dict(topic=r["topic"], file=r["file"], branch=br, commit=r["commit"], note=r["note"], slice="electrical"))

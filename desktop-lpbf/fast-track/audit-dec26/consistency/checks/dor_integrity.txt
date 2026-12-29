@@ -1,0 +1,28 @@
+# Run by the retry run on Dec 29 after correcting three ledger rows (tables.py DOR_FIX). Before the fix the same
+# script gave 22 notes: the 19 below plus three real ones, a commit that is not the last to change its file:
+# 'What waits for a later budget' (c1cb8fcd, decisions.csv's is b3a2edb6), 'Chiller pick' (1cef963d and a308c8c4;
+# 57e3c952 and af4cc85c) and 'Cooling loop parts' (ac926b63; parts-loop.csv's is b56758f4). The 19 left are the
+# parser's limits, not errors: 12 rows cite a branch head as 'as of' (rows 17, 45, 46, 48, 49, 50, 51, 52, 53),
+# 6 give a path relative to another folder or in brace notation (rows 3, 40, 41, 48, 55), and row 42 cites
+# order-now.md's commit for a pair of files.
+75 rows; 199 commit and file references checked
+19 notes:
+  row 3 (Process box: the Wiegmann fitted into FT-1's model): file out/fit_checks.md not found on PR 294's heads
+  row 3 (Process box: the Wiegmann fitted into FT-1's model): file out/fit_checks.json not found on PR 294's heads
+  row 17 (Process settings (power, speed, hatch, layer)): none of 499a3a4 touches process/ (may be a commit for another file in the same row)
+  row 40 (The $35,000 cap check): file out/summary.json not found on PR 294's heads
+  row 41 (The Jan 4 order list): file power}.csv not found on PR 294's heads
+  row 42 (The earlier order list (order now, soon, wait)): none of 154942fd touches shop/out/order-now.csv (may be a commit for another file in the same row)
+  row 45 (Scan controller board order): none of 43c39a4 touches control/scan-controller/study-rev-a1/round6/order/ (may be a commit for another file in the same row)
+  row 46 (Wiring parts (cables, glands, terminals, station)): none of 2837a3a touches budget-35k/adds.csv (may be a commit for another file in the same row)
+  row 46 (Wiring parts (cables, glands, terminals, station)): none of 2837a3a touches parts.csv (may be a commit for another file in the same row)
+  row 48 (Gas monitoring, powder and consumables): none of 4395741 touches parts.csv (may be a commit for another file in the same row)
+  row 48 (Gas monitoring, powder and consumables): none of 4395741 touches bom-full/lines/gas-water.csv (may be a commit for another file in the same row)
+  row 48 (Gas monitoring, powder and consumables): file monitoring-safety.csv not found on PR 517's heads
+  row 49 (Build-module interface and tall module parts): none of 85ab455 touches budget-35k/adds.csv (may be a commit for another file in the same row)
+  row 50 (Fastener lines): none of fe653cc touches fasteners/ (may be a commit for another file in the same row)
+  row 51 (Controller bench kit and RTC4 fallback price): none of 6b4855a touches parts.csv (may be a commit for another file in the same row)
+  row 51 (Controller bench kit and RTC4 fallback price): none of 6b4855a touches bom-full/lines/electrical.csv (may be a commit for another file in the same row)
+  row 52 (Lockout kit): none of 59cf1d8 touches parts.csv (may be a commit for another file in the same row)
+  row 53 (Balances for dose calibration and density): none of c7437d4 touches bom-full/lines/monitoring-safety.csv (may be a commit for another file in the same row)
+  row 55 (Scan controller board: off-board connectors, pins,): file out/scan-controller.net not found on PR 653's heads

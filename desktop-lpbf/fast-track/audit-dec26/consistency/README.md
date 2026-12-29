@@ -3,7 +3,9 @@
 Issue 660. Audited 2026-12-28 and 29 (UTC) on PR 294 (`499a3a4`) and thirteen open branches, by merging them in a scratch
 worktree under `/tmp` (nothing merged or pushed) and comparing every part, dimension, connector, wire, setpoint and
 price that two places state differently. Nothing here was measured on hardware. No design file, order or other PR
-was edited.
+was edited. The first run stopped at 02:27 UTC on Dec 29 when its allowance ran out; a retry run carried on from
+its last push, and what it added or corrected is marked "retry run" (C-16, C-38 to C-43, the nine PRs outside the
+list, three design-of-record commits).
 
 **Is this part of FT-1 ready for the Jan 4 orders and machining? Ready after named changes.** No finding stops
 the orders outright. Of the 79 made pieces, the deck plate has to be redrawn first (its stud holes fit neither box as
@@ -13,7 +15,8 @@ machined as planned. The named changes:
 - **Before ordering on Jan 4:** regenerate the list from a corrected ledger; decide whether the Wiegmann's feet
   stay or come off before the frame is ordered (eight of the frame's cuts change by 2 to 3 mm if they stay), and check five things
   on the box when it lands (about Dec 30); choose the piston's layout before the bench, screw and rails are ordered; read the
-  laser's inlet and its collimator's label before the cord and the dump lens are ordered; add the PERMIT RESET
+  laser's inlet and its collimator's label before the cord and the dump lens are ordered; order board round 6 as
+  soon as it is final, since only it can test the scan head inside its return window; add the PERMIT RESET
   button and the heartbeat's parts; decide whether to buy the percent-oxygen transmitter or carry the software
   change that runs without it.
 - **Before machining (Jan 4-6):** cut no box hole from today's programs (the door program would land 15 to 23 mm
@@ -70,14 +73,18 @@ machined as planned. The named changes:
    the software change that runs without it. With everything merged, my estimate is that the $35,000 cap just
    holds with the larger chiller and is about $750 over if the bench is bought as well (L01 to L08, C-26, C-28,
    C-29, M1 to M4).
-5. **Three fixes that protect people, the used laser and the used scan head cost nothing.** The scan controller
+5. **Four fixes that protect people, the used laser and the used scan head cost nothing.** The scan controller
    board drives the laser's gate at 12 V, and nobody has measured what this laser's gate input accepts; the rule
    "measure it before plugging in" is written only inside the board's review folders, and one bench list drives
    that input at 12 V two steps before it measures it (C-27). The Laser Safety Officer sheet gives a 20 ms stop
    time where the design's own safety path takes up to 515 ms, and 1,015 ms with one loop failed (known, on hold;
    E-01). And the step that sets and meters the head's ±15 V supplies before the head is plugged in is written
    only in a video storyboard, not in the bring-up list or the procedures: the supplies trim up to 18 V, the
-   head's limit is 16.5 V, and the supply's own over-voltage trip starts at 18.8 V (E-04).
+   head's limit is 16.5 V, and the supply's own over-voltage trip starts at 18.8 V (E-04). And the head's eBay
+   return window probably closes about Jan 23, not Jan 27 as this report first said: eBay counts a late
+   package's 30 days from its estimated delivery date (Dec 24 for the head). Only the scan controller board can
+   move the head, and round 6 is not ordered, so read the date on the order now and order round 6 as soon as it
+   is final (C-16, corrected Dec 29).
 
 ## What to do, by date
 
@@ -645,7 +652,10 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
   estimates the head's window closes about Jan 23, the analyzer's and the lens's about Jan 22 and the stage's
   about Jan 23; row M1d still says Jan 29, from the estimate eBay replaced. **Corrected Dec 29 by the retry run:**
   this entry first said the head's window closes about Jan 27 as well. PR 563 (`de42c333`, Dec 18), which
-  targets PR 294 and had not been read, had the rule (`shop/returns.md` item 6).
+  targets PR 294 and had not been read, had the rule (`shop/returns.md` item 6), and PR 620's every-step
+  storyboard (`05e4f50d`, Dec 22, `video/every-step/ch6/STORYBOARD.md` line 25) gives the head's eBay window as
+  "January 21–25", with the head driven from the board "by Friday January 15", a plan that assumed the board
+  ordered on Dec 18.
 - **What goes wrong:** by the list's dates the first full-power run falls in the last two days of the guarantee,
   before the box change and the board re-order are counted. **Second check:** PR 505 (`59cf1d8`)
   `procedures/01-receiving.md` (`7a0f8973`) already lists "Whether the laser's 30-day guarantee can cover a
@@ -666,7 +676,9 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
   PR 506's bench tests, PR 649's bring-up, PR 505's procedures, PR 508's marks or `control/README.md` sets or
   meters the rails with the head's plug out (two searches by the helper). PR 563 (`de42c333`, outside the audit's
   list; read by the retry run) `shop/returns.md` test T-L3 step 4 says "Power the head from L6 (±15 V)", also
-  with no step that sets and meters the rails first.
+  with no step that sets and meters the rails first. PR 620's storyboard (`05e4f50d`, ch6 lines 25 and 31) has a
+  third version: pins checked by continuity, then the head powered from a bench supply limited to 0.5 A, with
+  its own open question whether the lab has one. Any of the three protects the head; none is in a step list.
 - **Corrected Dec 29.** This entry first said nothing sets or checks the rails. The every-step video storyboard
   does, on every head: `video/every-step/ch4/STORYBOARD.md` lines 24-25 and 106 (`6b365f70`, Dec 17): "set each
   supply to about 15.3 volts", then "read every pin with a meter on the live cable", head unplugged.
@@ -1216,6 +1228,7 @@ wrong. I checked each "partly" myself before changing the text.
 |---|---|---|
 | The laser's guarantee and the head's returns both close about Jan 27 | The laser's, under OCO's own terms, about Jan 27. The head, analyzer, stage and lens were bought on eBay and came late; eBay counts a late package's 30 days from the estimated delivery date, so by `bought.csv`'s estimates they close about Jan 22-23. Found in PR 563, then read in eBay's Money Back Guarantee policy | C-16 |
 | PR 506's twenty drawings were not checked one by one | Six disagree with the model or the list (C-38 to C-43); the rest are still unchecked | C-38 to C-43 |
+| Three design-of-record rows' commits | `decisions.csv` b3a2edb6 (was c1cb8fcd); the chiller pick 57e3c952 and af4cc85c (was 1cef963d and a308c8c4); `cooling/parts-loop.csv` b56758f4 (was ac926b63). Found by checking all 199 commit and file references in the table against git ([`checks/dor_integrity.py`](checks/dor_integrity.py)); the other 19 notes are the parser's limits | design of record |
 
 ## Cold rule
 
@@ -1262,7 +1275,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent); `analyzer_autorange` (C-36: what the supervisor reads from a three-range analyzer left on Auto); `relief_hole_on_door` (C-37: PR 506's relief and vent holes against both boxes' gasket, collar and studs); `pr506_drawings` (C-38 to C-41: PR 506's switch bracket against the collar and the door's swing, the window ring's taps, the relief cap, the earth stud), with `pr506_drawings_helper.csv`, the first attempt's helper's own table that it re-checks |
+| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent); `analyzer_autorange` (C-36: what the supervisor reads from a three-range analyzer left on Auto); `relief_hole_on_door` (C-37: PR 506's relief and vent holes against both boxes' gasket, collar and studs); `pr506_drawings` (C-38 to C-41: PR 506's switch bracket against the collar and the door's swing, the window ring's taps, the relief cap, the earth stud), with `pr506_drawings_helper.csv`, the first attempt's helper's own table that it re-checks; `dor_integrity` (every commit and file the design-of-record table cites, checked against git) |
 | [`earlier-reviews.md`](earlier-reviews.md), `.csv`, [`earlier_reviews.py`](earlier_reviews.py) | each finding against the four earlier reviews |
 | [`reviews/`](reviews/) | the two helpers' label tables and notes behind that comparison |
 | [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |
