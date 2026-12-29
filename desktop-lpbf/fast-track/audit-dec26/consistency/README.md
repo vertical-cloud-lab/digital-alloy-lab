@@ -1033,6 +1033,18 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   Ø33, lifts at 18.46 mbar and 130 g at 14.91, as the drawing says (8.7 g a mbar). Taken on the bore's Ø32 alone
   it would be 19.6 mbar, so the relief's real lift point is worth setting on the bench, as C-01d asks
   ([`checks/pr506_drawings.py`](checks/pr506_drawings.py)).
+- **PR 506's last three drawings** (retry run, about 03:00 UTC). The cabinet's right side has 19 new M16 and M20
+  gland holes on 35 to 45 mm pitches (`make_wiring.py` `NEW_GLANDS`; its note says 40 to 45, and the M16 rows are
+  35), and every one of them, with the camera's M32 in the bottom, has a cable in the wire list. With typical
+  locknuts (19 and 24 mm across flats; no gland is chosen) that leaves 10 mm or more between nuts, and the lowest
+  row clears the bottom's glands in the corner. One of those cables (`k3_stop`) runs to the RTC4's breakout box,
+  the deferred fallback (E-08). The gas panel plate follows `GAS.md` section 1's re-plumbed line (the orifice,
+  G-01 and the main needle valve ahead of the meter). The CAD model's panel (`cad/vendor/gas-vacuum/gv_model.py`
+  `gas_panel()`) still has the meter first, and `GAS.md` says so. The plate's holes and brackets do not
+  overlap; J2's outline on the back sits on the right foot's leg (z 50, against a 50.8 mm angle). The saddle is
+  bored Ø95 for the beam tube's 95.25 mm OD (MK-10a, on the 3-3/4 in. tube or the 4 in. one turned down), and
+  the "M3 x 8 into the wall" option stops about 1 mm short of the bore in the 3.18 mm wall; the drawing has no
+  hole for that screw.
 - **Five later rows re-read at source** (retry run; the at-source recheck had covered only the must-fix and
   should-fix rows): C-03 (`config.py` lines 153-154: 40 and 104 mm/s), C-09 (`parts.csv` S2: three pairs,
   ">950-1080 nm"; `execution-plan.md` line 232: two pairs, "950 - 1070 nm"), C-11 (PR 510 `control/README.md`
@@ -1068,8 +1080,9 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   (575, 100) lands over the cabinet table's side rail (the helper's estimate: 11 mm of the hole over it; the
   gland is not chosen), and where the beam-tube key arm's base sits against the +y toggle clamp on the
   half-shell (not drawn). The five gas-panel brackets are fine if they are cut from the 2 x 2 in. angle on the
-  list (B0540), which PR 506's drawings do not name. Not checked at all: the cabinet's right side, the gas panel
-  plate and the tube's 67L075 saddles.
+  list (B0540), which PR 506's drawings do not name. The last three (the cabinet's right side, the gas panel
+  plate and the beam tube's 67L075 saddles) were checked at the end of the retry run and agree; see "Checked
+  and found consistent".
 - PRs outside the list that also target PR 294. The retry run surveyed nine of them (561 and 564 were read as
   reviews): heads fetched at 02:41 UTC, files listed against each one's merge base with PR 294, and a trial merge
   of each into PR 294's head with `git merge-tree`.
