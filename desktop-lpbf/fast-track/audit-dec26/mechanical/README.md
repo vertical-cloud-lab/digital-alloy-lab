@@ -13,11 +13,11 @@ branch.
 ## Summary
 
 **Ready after named changes; not ready as it stands.** Before the Jan 4 orders: hold the scan head's six support
-plates and MK-02e until they are redrawn from the measured head with the tilt decided, redraw the deck plate,
-drop the Saginaw, Zaber-stage and MK-15d rows, change four screw rows, buy classed piston rails, and put the 80/20
-cut list on the cart. Before machining: fix the two lathe programs, and re-post the six box programs from the
-measured Wiegmann before the box goes on the mill. Of the cuts planned from Jan 6, only MK-22b (once its collimator is measured) and
-the Macor standoffs can go ahead now.
+plates and MK-02e until they are redrawn from the measured head with the tilt decided, redraw the deck plate (or
+settle PR 562's route: order it as drawn and rework it at BYU), drop the Saginaw, Zaber-stage and MK-15d rows,
+change four screw rows, buy classed piston rails, and put the 80/20 cut list on the cart. Before machining: fix the
+two lathe programs, and re-post the six box programs from the measured Wiegmann before the box goes on the mill. Of
+the cuts planned from Jan 6, only MK-22b (once its collimator is measured) and the Macor standoffs can go ahead now.
 
 **The five findings that matter most**
 
@@ -25,16 +25,17 @@ the Macor standoffs can go ahead now.
    holes miss all three of SCANLAB's threaded holes by 16 to 76 mm, and the plate covers the head's power socket.
    The brackets miss their tapped holes by 4.8 mm. Four of the six pieces would be laser-cut on Jan 4 from files of
    Dec 11, and three of those files no longer match the drawings: in one, the beam's opening is 13.5 mm too high.
-   And one drawing tells the shop to "tap the housing" of the used head. Strike that note today. The head arrived Dec 28: measure its face,
-   decide the 0°, 1° or 1.5° tilt (it moves the hole pattern, not a shim), and redraw the six as one set before
-   ordering any.
+   And one drawing tells the shop to "tap the housing" of the used head. Strike that note today. When the head is
+   in hand (due Dec 28), measure its face, decide the 0°, 1° or 1.5° tilt (it moves the hole pattern, not a shim),
+   and redraw the six as one set before ordering any.
 2. **The box programs, the deck and the hold-down are for the old box** (M-01, M-02, M-03, M-20, M-22). Run as
    posted, the lid program bores the window 15 to 23 mm off the beam and cuts latch holes the new lid doesn't need.
    The deck's 5.5 mm stud holes can't pass the box's 3/8 in. studs. The Wiegmann has no holes in its back, and
    its back feet run into the frame's corner brackets. The pressure relief, which is now the box's only vent (the
    old box's door lifted at +22 mbar; this lid doesn't), doesn't fit the new lid where PR 506 draws it. With the
    exhaust blocked and no relief, the floor would start to yield in 2 to 3 seconds. Redraw the deck before Jan 4,
-   with the T3 overflow cup's way out. Re-post the box programs from the delivered box, with the hold-down holes
+   with the T3 overflow cup's way out (or order it as drawn, as PR 562 plans, and have BYU's January port job cut
+   the stud slots and the cup's way out as well). Re-post the box programs from the delivered box, with the hold-down holes
    and the relief and vent holes, before the box goes on the mill.
 3. **The f-theta lens may hit the used head's second mirror** (M-16, must-fix, ten minutes). The lens is designed
    for a 20 mm-beam head and asks for 18.5 mm from the mirror's axis to its rim. This 25 mm head, as modeled, gives
@@ -47,7 +48,7 @@ the Macor standoffs can go ahead now.
    and leave the two port-block jobs off the Jan 6 queue.
 5. **The piston drive has no mechanical design, and the order still buys pieces for the stage it replaced** (M-07,
    should-fix). FT-1 can't move its bed without the BYU-built drive, which has parts on the Jan 4 list but no
-   model, drawing or program. Meanwhile MK-15a, MK-15b and two screw rows for the dropped Zaber stage would be
+   drawing or program and no place in FT-1's model (PR 562 has it only in a fit study). Meanwhile MK-15a, MK-15b and two screw rows for the dropped Zaber stage would be
    bought on Jan 4, and MK-15c and the 84.6 mm rod cut from Jan 6, where PR 562's layout needs a rod about 160 mm
    long. Drop those rows, decide the drive's layout before the rod is cut, and buy a classed pair of rails: the
    unclassed pair on the list can tilt the T3 plate by several layers over a build.
@@ -302,8 +303,8 @@ comparison.
 - **How known.** D (SCANLAB's sheet, read by the lead run and by the helper independently), M (`pieces.json`), C.
   The brackets: M (hole tables of MK-09c, MK-09a and MK-09f in `pieces.json`), and the flat route's own note.
 - **Smallest fix.** Strike "tap the housing or use its cover screws" and holes A from MK-09f today: make it a
-  plain steady, or pick up the two M6 the maker provides in the bottom face 18 mm from the far side. The head
-  arrived Dec 28: measure the entrance face (the three M6, their depth, the two pin holes, the sockets, what the
+  plain steady, or pick up the two M6 the maker provides in the bottom face 18 mm from the far side. When the head
+  is in hand (due Dec 28), measure the entrance face (the three M6, their depth, the two pin holes, the sockets, what the
   input stack's base plate covers) and redraw MK-09a, MK-09c, MK-09d, MK-09e, MK-09f and MK-09g as one set, in
   one version, before any of them is ordered.
 - **Who, by when.** Whoever unpacks the head (measure, Dec 28 to 30); the fab pack's author (redraw) before Jan 4.
@@ -855,7 +856,7 @@ sheets and redid the sums behind the top items (`optics-fit/lead_recheck.py`). R
 | O-5 | The tilt | not drawn, can't be shimmed, changes eight pieces | should-fix: decide (M-17) | rotation redone by the lead run |
 | O-6 | Cover-slide holder MK-02d and MK-02e | its Ø92 opening is the tightest aperture over the T3 plate: 1.5 to 2.5 mm of margin if the lens's pivot is 394 mm above the bed (the repo's value) and 1 to 2 mm short if it is 460 mm; LINOS's sheet gives no pivot. MK-02e is on the Jan 4 list as a flat piece 26.6 mm tall, from "1/2 in. plate", with screws its own note says "no longer reach" | should-fix for MK-02e (settle stock and screws before it is ordered); later for the bore (a cheap remake; measure the pivot with the guide beam first, or open it to about Ø96) | margin redone by hand by the lead run; MK-02e's note read. Added after the comparison: the Dec 18 review traces the two mirrors separately, and its x mirror pivots about 527 mm above the bed, beyond this audit's 460 mm. Its rule at the model's heights (`optics-fit/levels_check.py`) leaves the holder's lower lip the tightest opening over the T3 blanks: +0.3 mm by its own trace at k2 0.60 (+0.8 mm paraxial), −0.4 mm at k2 0.58. Size the new bore with two pivots: its Ø94 at (0, −5) gives +0.5 mm level and +1.3 mm at 1.5° |
 | O-7 | Kentek dump's stand and lens holder | not drawn, and the README's spacing can't be built: a 26 mm beam needs the target 136 mm under a lens at z 120, which is 36 mm above the deck, and the dump is 114 mm long. Standing on the deck on elbow fittings its face is at about z 90: with the cover-slide holder in, the beam is 11 mm at the absorber's tip (about 820 W/cm² on axis against the maker's 150 W/cm²; about 130 W/cm² on the cone's 9° surface). With the window and slide out and the lens in the window's seat it is 27 mm and 138 W/cm². The maker's drawing gives the body one 8-32 thread in its side and four 4-40 on a 57.1 mm circle in its front face, and nothing on its back but the two water fittings | should-fix: draw the stand (a clamp round the Ø69.8 body or on the 8-32, aperture up, 28 mm or more under the back for elbows) and a lens plate for the window seat before S2 full power (Jan 25). Added after the sweep: PR 517 (4395741) queues MK-31 for Jan 7, the stand for the EKSMA that wasn't bought: take it off ("What the box change does to the cuts") | thin-lens sums redone by the lead run, equal to the helper's within 3 %. Added after the comparison: 138 W/cm² is the on-axis peak where the beam meets the cone's tip. At the plane of the aperture's face the same beam is 23.1 mm across and peaks at about 190 W/cm² (95 W/cm² averaged over the 1/e² circle), so this layout passes the maker's 150 W/cm² only if that figure is meant at the absorber or as an average. The maker's sheet doesn't say which: the optics audit should settle it before the stand's height is fixed |
-| O-8 | MK-22b's bore | 27.10 mm in the program; the collimator's diameter is from a photo (27.4 +2.1/-1.8). The drawing and the shop plan both say "measure before boring", the program has no stop for it | should-fix: measure the collimator (it arrived Dec 28) and put the number in the program before Jan 6 | MK-22b's tolerance note and `cnc-compare.md` read by the lead run |
+| O-8 | MK-22b's bore | 27.10 mm in the program; the collimator's diameter is from a photo (27.4 +2.1/-1.8). The drawing and the shop plan both say "measure before boring", the program has no stop for it | should-fix: measure the collimator (it comes with the laser, due Dec 28) and put the number in the program before Jan 6 | MK-22b's tolerance note and `cnc-compare.md` read by the lead run |
 | O-9 | MK-10a's length | 108.9 mm butts on the flange and the collar with no gap; the head can come down only 4 mm (4.85 on the Wiegmann) before the lens lands on the collar's floor, and a lid that bulges pushes the collar up the lens | later, but free now: cut it about 105 mm, or leave its last facing cut until the real lid and a focus test | level table redone from the model's levels |
 | O-10 | Collar's two set screws | both on one side, on a body 1.8 mm smaller than the bore: the collar can cock | later: three screws at 120° while MK-10c is on the mill | |
 | O-11 | MK-22a's pattern | "PATTERN EST. (the block was drawn from listing photos)" | later: measure the mirror block first | callout read |
@@ -920,7 +921,7 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps. Their windows and lights are deferred too: the blocks can wait, and the two bores need blanks (M-21) |
 | MK-06a piston rod | no | not the box: the drive decides its length (M-07) and M-10 its end's squareness |
 | MK-15c rod-end block | no | for the Zaber stage: take it off the queue (M-07) |
-| MK-31 dump stand (added to the queue by PR 517, 4395741: "the shop finishes it Thu Jan 7"; added after the sweep) | no | **don't make it.** It is the stand for the EKSMA 990-0820 (`fab/parts.py`: "The EKSMA 990-0820 beam dump stands aperture up on three legs, its banjo bolts' heads over two holes, its M6"), and the EKSMA wasn't bought: the dump in hand is the Kentek TRAP-IT ABD-2CNP, bought Dec 18, with the EKSMA-only parts dropped on Dec 19 (`budget-35k/decisions.csv` rows for B0318, 499a3a4). The Kentek's stand and lens holder are still not drawn (O-7). PR 505 (59cf1d8, `procedures/06d-alignment.md` row A7) fires S2's first emission into "the water-cooled dump (L9) on its stand (MK-31)", and PR 508 (c7437d4, `commissioning/README.md` line 172) still names the EKSMA for the power check: for the procedures and optics audits |
+| MK-31 dump stand (added to the queue by PR 517, 4395741: "the shop finishes it Thu Jan 7"; added after the sweep) | no | **don't make it.** It is the stand for the EKSMA 990-0820 (`fab/parts.py`: "The EKSMA 990-0820 beam dump stands aperture up on three legs, its banjo bolts' heads over two holes, its M6"), and the EKSMA wasn't bought: the dump bought is the Kentek TRAP-IT ABD-2CNP (Dec 18), with the EKSMA-only parts dropped on Dec 19 (`budget-35k/decisions.csv` rows for B0318, 499a3a4). The Kentek's stand and lens holder are still not drawn (O-7). PR 505 (59cf1d8, `procedures/06d-alignment.md` row A7) fires S2's first emission into "the water-cooled dump (L9) on its stand (MK-31)", and PR 508 (c7437d4, `commissioning/README.md` line 172) still names the EKSMA for the power check: for the procedures and optics audits |
 
 Not the box, but the same order: four of the plates bought outside would be cut from files of Dec 11 that no
 longer match the drawings (M-18).
@@ -1068,6 +1069,9 @@ since Dec 26. Every earlier ask in the mechanical scope that this audit touches 
 still open at 499a3a4 and the listed PR heads. The fixes that did go in are earlier reviews' own items: R3's
 program fixes (`fab/README.md` lines 467 to 475, except ramp entries and per-plate work-holding, which it marks
 not done), and the two 80/20 end-tap rows, which the Jan 4 list drops as RD asked (L1954).
+The sweep of the other PRs found two of this audit's own asks already done on newer branches, though not on PR
+294's lists: PR 562 (85ab455) defers rows B0151, B0152 and B0154 (M-07, M-08), and PR 517 (4395741) puts MK-19b
+and MK-21a off (M-21).
 
 **The three parts open on Dec 19 are still open.** Port plate S (RD L745: "Port plate S isn't drawn"; RD asked
 for a drawing by Dec 28), the Kentek dump's stand and lens holder (RD L1164: "the stand (MK-31) and the lens holder
@@ -1284,7 +1288,7 @@ Things seen on the way that belong to another of the eight audits. None is rated
   quarter-turn latches ... It swings free to 25°", 07a step 3, 07e step 1, 06a step 7): the Wiegmann has four
   screw clamps and its first contact is at 23.5° (M-13). PR 505's row A7 (`06d-alignment.md`) fires S2's first
   emission into the dump "on its stand (MK-31)", which is the EKSMA's stand, and PR 508's power check
-  (`commissioning/README.md` line 172) still names the EKSMA. The dump in hand is the Kentek, whose stand and
+  (`commissioning/README.md` line 172) still names the EKSMA. The dump bought is the Kentek, whose stand and
   lens holder are not drawn (O-7).
 
 **The repo itself**
