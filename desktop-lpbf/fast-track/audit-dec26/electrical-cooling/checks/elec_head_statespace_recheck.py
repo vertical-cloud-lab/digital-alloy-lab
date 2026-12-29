@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Independent re-check of E3's time-domain result, written in the retry run (Dec 29).
 
-Run:  python3 elec_head_statespace_recheck.py > out/elec_head_statespace_recheck.txt   (pure Python, about 20 s)
+Run:  python3 elec_head_statespace_recheck.py > out/elec_head_statespace_recheck.txt   (pure Python, about 25 s)
+
+The last section (added later the same night) prints what the head-end capacitor itself carries, for choosing
+its ripple-current rating.
 
 The same circuit as elec_head_filter_sim.py (an ideal source behind Ls || Rp with a 2,000 uF, 15 mohm output
 capacitor; the cable's R and L; a 0.5 A rest load with 6 A pulses on 50 us edges, one 1 ms pulse and a burst of
@@ -103,3 +106,34 @@ for name, rc, lc in cases:
         v_lo = (15.0 - low) / 0.99; v_hi = (16.5 - high) / 1.01
         print(f"{name:18s} {hname:16s} loop {rc*1e3:5.1f} mohm: lowest {1e3*low:+5.0f} mV, highest {1e3*high:+4.0f} mV;"
               f" 15.90 V -> {15.9*0.99+low:.2f} to {15.9*1.01+high:.2f} V; set point window {v_lo:.2f} to {v_hi:.2f} V")
+
+# ---- added later in the retry run: what the head-end capacitor itself carries (for choosing its ripple rating) ----
+def cap_current(ls, rp, rc, lc, head, t0=3e-3, n=10, period=1e-3, dt=0.05e-6):
+    """RMS and peak current in the head-end capacitor over a burst of n pulses (6 A, half the period each)."""
+    ch, esrh = head
+    g = 1 / rp + 1 / ESR_OUT
+    x = [I_REST, 0.0, I_REST, -rc * I_REST]
+    loadf = lambda t: burst(t, t0, n, period)
+    def deriv(t, x):
+        I, _ = loadf(t)
+        iL, vc, ilc, vch = x
+        vA = (iL + vc / ESR_OUT - ilc) / g
+        vH = vch + esrh * (ilc - I)
+        return [(-vA) / ls, (vA - vc) / (ESR_OUT * C_OUT), (vA - vH - rc * ilc) / lc, (ilc - I) / ch], ilc - I
+    t, s2, cnt, pk = 0.0, 0.0, 0, 0.0
+    for _ in range(int((t0 + n * period) / dt)):
+        k1, ic = deriv(t, x)
+        if t >= t0:
+            s2 += ic * ic; cnt += 1; pk = max(pk, abs(ic))
+        k2, _ = deriv(t + dt / 2, [a + dt / 2 * b for a, b in zip(x, k1)])
+        k3, _ = deriv(t + dt / 2, [a + dt / 2 * b for a, b in zip(x, k2)])
+        k4, _ = deriv(t + dt, [a + dt * b for a, b in zip(x, k3)])
+        x = [a + dt / 6 * (b + 2 * c + 2 * d + e) for a, b, c, d, e in zip(x, k1, k2, k3, k4)]
+        t += dt
+    return math.sqrt(s2 / cnt), pk
+
+print("\nThe head-end capacitor's own current during the 1 kHz burst of 6 A pulses (the hardest case above):")
+for name, rc, lc in cases:
+    for cap in ((2200e-6, 0.030), (4700e-6, 0.020)):
+        rms, pk = cap_current(ls, rp, rc, lc, cap)
+        print(f"   {name:18s} {cap[0]*1e6:5.0f} uF, {cap[1]*1e3:2.0f} mohm: {rms:.2f} A rms, {pk:.2f} A peak")

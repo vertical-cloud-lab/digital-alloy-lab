@@ -204,8 +204,15 @@ findings; its report is summarized at the end.
   capacitors already do is unknown (470 µF inside the head takes back only about 25 mV of the dip in the same
   model, on the 2.4 m cable). The low side is position error on the hardest jumps, not harm to the head; the high side, 16.5 V, is
   the one that protects it, which is why the fix is not "set it higher". So: **the four capacitors move from a
-  hedge to part of E3's fix** (2,200 to 4,700 µF, 25 V or more, low ESR, one from each rail to GND at the head's
-  end of the cable, in a small box or on the gantry beside the head; about $10 on the Jan 4 order), and PR 506's
+  hedge to part of E3's fix** (2,200 to 4,700 µF, 25 V or more, low ESR, from each rail to GND at the head's
+  end of the cable, in a small box or on the gantry beside the head; about $10 on the Jan 4 order). Fit them two a
+  rail, in parallel. In the model's hardest case, a 1 kHz burst of 6 A pulses at half duty, the capacitor on each
+  rail carries 2.0 to 2.3 A rms and 4.5 to 4.9 A at its peak (the last section of
+  `elec_head_statespace_recheck.py`). That is about what one typical 2,200 µF, 25 V part is rated for at 100 kHz,
+  and less is allowed at 1 kHz (*estimate*; read the chosen part's sheet), so two a rail halve each one's share.
+  **Mind the polarity on the −15 V rail:** there the capacitor's plus lead goes to GND and its minus lead to
+  −15 V. An electrolytic fitted the other way round fails at the first power-up, and can vent, beside the head.
+  Mark the box, and check each capacitor's polarity with a meter before the head is plugged in. PR 506's
   next pass should shorten `900-1`, `901-1`, `901-2` and `902-1` if the panel allows (each 0.5 m saved is about
   4 mΩ). PR 506's row `pm15` also still names "3 × 1.5 mm² + shield", has no core map, and a 1.5 mm² core does
   not fit a D-sub's solder cup (the change list's own reason for its change); the regenerated list should name the

@@ -216,7 +216,10 @@ tell the seller inside the window. Parts: two fittings for the laser's ports (re
 **Who and when.** Whoever unboxes the laser, Dec 29 to Jan 5.
 
 **A second confirmation.** Ask the seller whether the circuit was blown out (Sterling's call; these runs don't
-contact vendors); or look for water when the port caps come off.
+contact vendors); or look for water when the port caps come off. *(Retry run, a second search:)* across PRs 294, 500, 505, 506, 508 and 510 the only
+water pressure test is the building skid's (`cooling/README.md` §2.7, step 1), with the laser and the head valved
+off; the Jan 4 list's planning note ("the cooling loop filled, leak-tested and run in", `shop/jan4_list.py`) is
+a test with water, after the chiller arrives.
 
 ### C4 (should-fix). Loop R is not drawn, wired or given commissioning steps anywhere I could read; four branches describe four loops
 
@@ -364,7 +367,11 @@ at this loop's real flow; the flowmeter on the list is what makes that possible.
 
 **Who and when.** The person bringing up the laser, at stage S2 (about Jan 13 to 15).
 
-**A second confirmation.** The S2 test in (3); and the manual's alarm table.
+**A second confirmation.** The stage S2 test in (3); and the manual's alarm table. *(Retry run:)* I re-read
+Gems' FS-380 page first-hand: 168433 is the 0.50 gpm brass part, "Set Point Accuracy ±20% Maximum", "Set Point
+Differential 20% Maximum", calibrated "on increasing flow with units in horizontal position". By hand, 1.89 L/min
+±20 % closes at 1.51 to 2.27 L/min and opens up to 20 % lower, from 1.21 L/min: the same 1.2 to 2.3 L/min. It
+also has to be mounted level, which the joint table (`cooling-joints.md`) carries.
 
 ### C6 (later). The chiller's own alarms as shipped
 
