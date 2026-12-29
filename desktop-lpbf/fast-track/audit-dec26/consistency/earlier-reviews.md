@@ -22,9 +22,9 @@ still open" and the note says which part is new.
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 38 | 18 | 19 | 1 | 0 |
-| Later | 43 | 22 | 15 | 6 | 0 |
+| Later | 44 | 23 | 15 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 96 | 46 | 42 | 8 | 0 |
+| All | 97 | 47 | 42 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -174,6 +174,10 @@ Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own dr
 - **The committed STEP files against their source (C-34, new)**
   ([`checks/committed_geometry.py`](checks/committed_geometry.py)): of the 28 cut-outside rows on the Jan 4
   list, one piece's only committed file is not the piece the source draws (MK-09d, 72 mm wide against 95 mm).
+- **The vent before the lid opens (C-35, new).** Following C-26 into the gas design: the timed vent that replaces
+  the transmitter's reading is 28 min in PR 562's supervisor and "at least" 19 min in PR 505's procedure, and
+  both rest on 10 L/min of air that nothing in PR 506's gas design moves or meters. PR 505 asks EHS how long
+  (question EHS-O4); nobody asks what pushes the air.
 
 ## Not checked
 

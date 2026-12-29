@@ -74,6 +74,8 @@ OWN = {
              "with PR 504's lathe programs. Found by building every piece on four heads."),
     "C-34": ("new", "", "From my own import of the 67 committed STEP files (checks/committed_geometry.py). The Dec 19 "
              "review names step/current/ only for MK-05."),
+    "C-35": ("new", "", "PR 505 asks EHS how long the timed vent should be (question EHS-O4). No review or branch asks "
+             "what moves or meters the air, or notes that PR 562's supervisor uses another time."),
 }
 
 

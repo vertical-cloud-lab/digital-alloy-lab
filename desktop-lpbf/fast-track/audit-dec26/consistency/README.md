@@ -80,7 +80,7 @@ piston wait on the piston's layout; the rest can be machined as planned. The nam
 | About Dec 30, when the box lands | Measure it (list under C-01) before the frame is ordered or any hole is cut | Sterling or a student | C-01 |
 | By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord; a six-hole station with a PERMIT RESET button; the heartbeat's Pico, lead and a USB hub; drop the old piston's bracket pieces), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-14, C-28, C-29 |
-| By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change | Sterling | C-26 |
+| By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change. Without it, a timer alone says the box is back at air before the lid opens, and nothing in the gas design moves or meters that air (C-35) | Sterling | C-26, C-35 |
 | Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made. Hold the cut-outside rows for the deck plate MK-01 and the cover MK-02e until the box's numbers are in their files (both can wait until Jan 7). Put the larger-bore exhaust parts back on the list if the T3 bed is to run | Sterling | C-01, C-13, C-07 |
 | Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs, MK-01's hole pattern, MK-02e and MK-10a from the measured box, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-12 |
 | Jan 4-7, the day the cut-outside rows are ordered | Export the cut files from the merged drawing source that day. The only committed file of the head-plate top flange MK-09d is 72 mm wide where the source draws 95 mm with a slot over the head's power plug | whoever places the rows | C-34 |
@@ -640,6 +640,15 @@ sheet (the vendor's page refused the runner and a search found none).
 - **Smallest fix:** at merge, carry PR 562's change onto the branch that has `hw/xy2.py` and set it off in
   `now_set()`. Or put G6 back on the Jan 4 list. **Who, when:** whoever merges PRs 556, 510 and 562; Sterling by
   Jan 4 if the transmitter is bought instead.
+- **Before choosing the software route (C-35, found Dec 29):** without the transmitter, the only thing that says
+  the box is back at air before the lid opens is a timer: 28 min in PR 562's supervisor
+  (`config.py` `timed_vent_s()`, `fbe84319`), "at least" 19 min by hand in PR 505's procedure. Both assume
+  10 L/min of air through the vent. PR 506's gas design (`wiring/GAS.md` line 32, `beb60dba`) gives the vent one
+  normally closed valve on a tee after the argon flowmeter; the exhaust leaves through a check valve; and no pump,
+  air supply, inlet filter or vent flowmeter is on any list. With the transmitter fitted, a vent that moves no
+  air shows itself (the supervisor waits, then stops on `O2_TIMEOUT`); with the timer it does not. I rated this
+  later and passed it to the gas and safety audits, because the hand procedure also has a portable oxygen meter
+  read at the lid; it still belongs in this decision.
 
 ### C-28, C-29. A button and a beat the software needs are on no list (found in the comparison)
 
@@ -733,6 +742,7 @@ sheet (the vendor's page refused the runner and a search found none).
 | C-31 | MK-02e: PR 294's drawing source says "NOT RESOLVED", with a program for a 10.9 mm cover; PR 504 settled 26.6 mm from 1-1/4 in. plate with M4 x 40 | PR 504, for the Saginaw | merge PR 504 first; then C-01f |
 | C-33 | Beam tube MK-10a: PR 504's two lathe programs (`7e6c9989`) are for a 3-3/4 x 1/8 in. tube held in jaws bored 95.25; PR 517 (`31896bd4`) and the Jan 4 list (row B0564) say that tube is not stocked and buy a 4 x 1/4 in. one, "the OD turned to 95.25". On the tube that is bought, the program's first rapid (X97.25 Z1.0) ends 1.0 mm inside the sawn face, and no program turns the outside. Regenerating is not enough: the generator (`shop/programs/st25y.py` `mk10()`) fixes the outside at 3.75 in. for its moves and takes only the header's stock text from the drawing source | the 4 in. tube | add an OD-turning step to `mk10()`, then regenerate; for the shop audit |
 | C-34 | The committed cut files are records of quotes, not release files. Of the Jan 4 list's 28 cut-outside rows, 27 have a committed file that matches the drawing source or only a flat pattern; MK-09d's only file (Dec 11) is 72 mm wide where the source draws 95 mm, and PR 504 adds a slot over the head's power plug. Five more pieces have two committed files of different shape ([`checks/committed_geometry.py`](checks/committed_geometry.py)) | PR 504's source | export from the merged source the day the rows are ordered; for the shop audit |
+| C-35 | The air vent before the lid opens, once the percent-oxygen transmitter is deferred: PR 562's supervisor waits 28 min and reports SAFE TO OPEN; PR 505's procedure says "at least" 19 min by hand, and leaves the time to EHS. Both assume 10 L/min of air "through the inlet filter". I found nothing that moves or meters that air: PR 506's gas design gives the vent one normally closed valve, the exhaust leaves through a check valve, and no pump, air supply, inlet filter or vent flowmeter is on any list. With the transmitter the supervisor would wait and stop on a time-out; with the timer it says safe whatever the box holds | neither | name what moves the air and meter it, or buy the transmitter (C-26); for the gas and safety audits |
 | E-06 | The as-bought piston's two 24 V switches have no feed in PR 506's wire list, which has one spare terminal (the helper rated this should-fix; I lowered it: the consequence is suspected and is a day's work at most) | | two terminals in PR 506's wire list |
 | E-07 to E-13 | one analog channel claimed twice after merge; RTC rows in the I/O list; heater bus sized two ways; heartbeat 10 or 20 Hz; a 5 V input between 24 V terminals; stale power-budget rows and no USB hub; three ground schemes for the head's link | see [`electrical/`](electrical/README.md) | |
 | L09 to L19, M3, M6 | breakers, balance, cylinder deferral worded twice, fallback card price, lockouts, frame hardware | see [`ledger/`](ledger/README.md) | |
@@ -766,11 +776,11 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-89 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
-C-08, E-01, C-22 and C-27), 38 should-fix, 43 later. Each row gives both places, both values, which is current and
-why, and how it stands against the earlier reviews. Twelve rows were added on Dec 29: nine from the comparison
-(C-01f, C-26 to C-31) and three from building every made piece on four branches and importing the committed STEP
-files (C-32 to C-34).
+90 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
+C-08, E-01, C-22 and C-27), 38 should-fix, 44 later. Each row gives both places, both values, which is current and
+why, and how it stands against the earlier reviews. Thirteen rows were added on Dec 29: nine from the comparison
+(C-01f, C-26 to C-31), three from building every made piece on four branches and importing the committed STEP
+files (C-32 to C-34), and one from following the transmitter's deferral into the gas design (C-35).
 
 ## A safe merge order, and what each step raises
 
@@ -880,7 +890,13 @@ Things outside "does the design agree with itself" that turned up on the way. No
   as-bought machine drives the head from the board; Kentek's STEP model is on its product page, while the repo
   still waits for a drawing and has no stand or lens holder for it (C-32); the board's gate timer has not been tried on a train of gates (C-08), and the bench
   tools for the board's bring-up (a second Pico at least) are on no list.
-- **Gas:** C-07, C-11, C-14, C-26; the door-lift pressure is unknown for the Wiegmann.
+- **Gas:** C-07, C-11, C-14, C-26; the door-lift pressure is unknown for the Wiegmann. **The vent before the lid
+  opens (C-35):** the control README, the I/O list, `config.py` and the procedures all let "air in through the
+  inlet filter at ~10 L/min" after a build. PR 506's gas design has the vent valve (G-03, on a tee after the
+  argon flowmeter) and nothing that pushes or meters air through it, and the exhaust's check valve stays shut
+  without pressure behind it. With the percent-oxygen transmitter deferred, a timer (19 min by hand in PR 505,
+  28 min in PR 562's supervisor) is all that says the box is back at air. Please check this before the
+  transmitter's deferral is relied on.
 - **Shop and machining:** C-01 (with the list of which made parts wait on the box and which do not), C-04, C-12,
   C-13, C-15, C-31, and three from building every piece on four branches: the dump's stand and lens holder
   (C-32), the beam tube's programs against the tube that is bought (C-33), and the committed cut files against
@@ -911,9 +927,9 @@ and where the earlier review has it, is in [`earlier-reviews.md`](earlier-review
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 38 | 18 | 19 | 1 | 0 |
-| Later | 43 | 22 | 15 | 6 | 0 |
+| Later | 44 | 23 | 15 | 6 | 0 |
 | Merge items M1 to M7 | 7 | 5 | 2 | 0 | 0 |
-| All | 96 | 46 | 42 | 8 | 0 |
+| All | 97 | 47 | 42 | 8 | 0 |
 
 - **Seven of the eight must-fix rows were already in an earlier review:** the power check (Dec 19 review), the
   Laser Safety Officer sheet (assumptions audit, Dec 18), the keep-out round the lens axis (Dec 19 review) and
@@ -997,7 +1013,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | File | What |
 |---|---|
 | [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table (74 rows) |
-| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (89 rows), with which value is current, why, and how it stands against the earlier reviews |
+| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (90 rows), with which value is current, why, and how it stands against the earlier reviews |
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
