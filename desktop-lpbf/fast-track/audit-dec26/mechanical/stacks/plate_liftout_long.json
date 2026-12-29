@@ -1,0 +1,26 @@
+{
+ "rod 152.0 below the plate, lid 23.5 deg, cover-slide holder on": {
+  "start_free": true,
+  "out": true,
+  "states": 405405,
+  "highest_reference_mm": 463.88,
+  "max_tilt_deg": 88.5,
+  "steps": 228
+ },
+ "rod 120.0 below the plate, lid 23.5 deg, cover-slide holder on": {
+  "start_free": true,
+  "out": true,
+  "states": 819244,
+  "highest_reference_mm": 465.88,
+  "max_tilt_deg": 88.5,
+  "steps": 243
+ },
+ "rod 100.0 below the plate, lid 23.5 deg, cover-slide holder on": {
+  "start_free": true,
+  "out": true,
+  "states": 1152928,
+  "highest_reference_mm": 465.88,
+  "max_tilt_deg": 24.0,
+  "steps": 253
+ }
+}

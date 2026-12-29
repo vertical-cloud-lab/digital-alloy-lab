@@ -1,0 +1,62 @@
+{
+ "rod 76.6 below the plate, lid 23.5 deg, cover-slide holder on": {
+  "lift_mm": 108.6,
+  "straight_lift_clear": true,
+  "gap_above_mm": 68.2,
+  "out": true,
+  "max_tilt_deg": 27.0,
+  "steps": 112
+ },
+ "rod 76.6 below the plate, lid 23.5 deg, cover-slide holder off": {
+  "lift_mm": 108.6,
+  "straight_lift_clear": true,
+  "gap_above_mm": 97.9,
+  "out": true,
+  "max_tilt_deg": 27.0,
+  "steps": 112
+ },
+ "rod 76.6 below the plate, lid 20.0 deg, cover-slide holder on": {
+  "lift_mm": 108.6,
+  "straight_lift_clear": true,
+  "gap_above_mm": 59.8,
+  "out": true,
+  "max_tilt_deg": 63.0,
+  "steps": 117
+ },
+ "rod 76.6 below the plate, lid 20.0 deg, cover-slide holder off": {
+  "lift_mm": 108.6,
+  "straight_lift_clear": true,
+  "gap_above_mm": 89.5,
+  "out": true,
+  "max_tilt_deg": 39.0,
+  "steps": 115
+ },
+ "rod 152.0 below the plate, lid 23.5 deg, cover-slide holder on": {
+  "lift_mm": 184.0,
+  "straight_lift_clear": false,
+  "gap_above_mm": 0.0,
+  "out": false
+ },
+ "rod 152.0 below the plate, lid 23.5 deg, cover-slide holder off": {
+  "lift_mm": 184.0,
+  "straight_lift_clear": true,
+  "gap_above_mm": 28.7,
+  "out": true,
+  "max_tilt_deg": 87.0,
+  "steps": 99
+ },
+ "rod 152.0 below the plate, lid 20.0 deg, cover-slide holder on": {
+  "lift_mm": 184.0,
+  "straight_lift_clear": false,
+  "gap_above_mm": 0.0,
+  "out": false
+ },
+ "rod 152.0 below the plate, lid 20.0 deg, cover-slide holder off": {
+  "lift_mm": 184.0,
+  "straight_lift_clear": true,
+  "gap_above_mm": 18.6,
+  "out": true,
+  "max_tilt_deg": 87.0,
+  "steps": 99
+ }
+}

@@ -226,6 +226,12 @@ sheet or drawing, S = suspected.
 - **How known.** M (the pieces list, the model's part heights, the order rows). Second way: the repo's own
   BYU-built study says "The piston brackets (MK-15a/b) are drawn for the KMTS50E" and need a redraw "before
   ordering" (`pareto/byu-built/details.md`, line 285), and PR 562 says "MK-15a/b ... wait".
+- **One more consequence, for whoever draws the drive.** After every T3 build the plate comes out with its
+  bars and its rod (README section 3.3). As drawn (84.6 mm rod) that is a straight lift of 109 mm with 68 mm to
+  spare under the cover-slide holder at the lid's 23.5° limit, then out through the front slot tilted 27°
+  (`stacks/plate_liftout.py`). A 160 mm rod needs a 184 mm straight lift, which meets the cover-slide holder;
+  it still comes out if it is tilted as it rises (laid almost flat, `stacks/plate_liftout_long.py`) or if the
+  holder is taken off first. Keep the rod short, or put a joint in it under the floor, and say which in P-07e.
 - **Smallest fix.** Take MK-15a, MK-15b, B0186 and B0187 off the Jan 4 order and MK-15c off the shop queue.
   Decide the drive's layout (issue 435's stage or PR 562's interface) before MK-06a is cut, and cut the rod to
   that length: FT-0's bought collar works on a longer rod, with 90 mm to the bench top. Then draw the plates and
@@ -491,6 +497,29 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   feeler on the block at assembly.
 - **Who, by when.** The hopper's author (PR 511), before the hopper walls are ordered (needed Jan 28).
 
+### M-20 The T3 bed's overflow cup can't come out, and the fix is in the deck plate that is ordered on Jan 4 (should-fix before MK-01 is ordered)
+
+- **Place.** `cad/ft_model.py` and `fab/out/pieces.json` (499a3a4): MK-30, the T3 overflow cup, and MK-01's
+  cut-out; the order's file `flat/out/dxf/MK-01.dxf`. Procedure P-07c, section 1 (PR 505, 59cf1d8).
+- **What goes wrong.** The cup (10.4 x 61 mm outside, 21.7 tall) stands on the box floor in the deck's cut-out,
+  at x 55.3 to 65.7, wholly under the T3 well block (which ends at x 68), with 1.0 mm between its top and the
+  block's underside. The cut-out there is a finger 11 mm wide (x 55 to 66 for y 26 to 39.5), so the cup can
+  neither lift nor slide: it comes out only when the block is lifted, which is the whole bed swap (cover-slide
+  holder off the lid, hopper off, gas lines undone, leads unplugged). The cup and the slot above it hold about
+  29 g; the procedure's own balance puts a T3 build's overflow between 7 and 76 g, and it says "a T3 build
+  isn't started until a way to empty its cup exists". The T3 is FT-1's default bed.
+- **How known.** M (the cup's and block's boxes in the rebuilt model; the cut-out's outline read from the order's
+  DXF: one closed outline, x 20 to 66, with the finger at y 26 to 39.5). Second way: P-07c's author reached the
+  same conclusion from `ft_model.py` on Dec 17 ("it can't slide, so it can't come out without lifting the T3
+  block").
+- **Smallest fix.** Move the cut-out's +x edge from x 66 to x 82 over the cup's whole length (y -26 to 39.5),
+  so the cup slides 13 mm out past the block's end and lifts, as the Ø40's cup already does. The deck
+  has no hole there (nearest: the standoff holes at x 48), and nothing stands on it there; the hopper has to be
+  at its left park, and the two block heaters' leads at the +x end (y -27 and 44) have to be dressed clear of
+  the cup's way. MK-01 is being redrawn for its stud holes anyway (M-03).
+- **Who, by when.** The CAD's owner, in the same redraw as M-03, before MK-01 is ordered on Jan 4. Afterwards it
+  is a mill job on a deck that has to come out of the box first.
+
 ### Shop programs (PR 504, cf54bf0)
 
 `programs/findings.md` holds the helper's cold audit of all 195 programs (34 items). The lead run re-read the raw
@@ -649,6 +678,11 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 - The Wiegmann's clamps, hasp and hinge clear the camera post, the window stack and the frame (nearest: a
   thermocouple cable at 3.8 mm).
 - Screw torques, preloads and thread strip (27 joints) agree with PR 498's table within about 3 %.
+
+- The T3 plate with its bars and rod, as drawn, comes out under the Wiegmann's lid with the head in place
+  (`stacks/plate_liftout.json`): 68 mm to spare above it at the lid's 23.5° limit.
+- The process fiber has a drawn route with supports on the Jan 4 list, bent at 145 mm against the 100 mm
+  (unstressed) and 200 mm (stressed) the README cites from IPG's user guide; the guide itself was not read here.
 
 ## Stacks, sealing and access (lead run's own arithmetic, `stacks/`)
 
