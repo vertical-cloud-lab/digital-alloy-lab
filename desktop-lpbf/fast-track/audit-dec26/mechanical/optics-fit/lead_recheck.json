@@ -1,0 +1,222 @@
+{
+ "head_pattern": {
+  "beam_axis_yz": [
+   -59.88,
+   381.29
+  ],
+  "scanlab_m6": [
+   [
+    -2.73,
+    416.22
+   ],
+   [
+    -97.98,
+    416.22
+   ],
+   [
+    -97.98,
+    501.22
+   ]
+  ],
+  "scanlab_pins": [
+   [
+    -2.73,
+    381.29
+   ],
+   [
+    -97.98,
+    381.29
+   ]
+  ],
+  "mk09a_holes_A": [
+   [
+    -95.85,
+    366.3
+   ],
+   [
+    -23.85,
+    366.3
+   ],
+   [
+    -85.85,
+    426.3
+   ],
+   [
+    -35.85,
+    426.3
+   ]
+  ],
+  "nearest_mk09a_hole_to_each_m6_mm": [
+   34.6,
+   15.8,
+   75.9
+  ],
+  "plate_top_z": 456.3,
+  "third_m6_above_plate_top_mm": 44.9
+ },
+ "mirror_to_lens": {
+  "axis_to_rim_plane_as_modeled": 14.1,
+  "linos_recommends": 18.5,
+  "short_by": 4.4,
+  "if_seat_is_the_bottom_face": 9.5,
+  "glass_vertex_below_rim": 4.5,
+  "thread_length": 6.7,
+  "thread_left_with_a_plain_ring_of": {
+   "ring": 4.4,
+   "left": 2.3
+  },
+  "cases": [
+   {
+    "mirror_half_length": 22.6,
+    "mirror_angle_deg": 45.0,
+    "lower_edge_below_axis": 16.0,
+    "edge_offset_from_lens_axis": 16.0,
+    "clearance_to_rim_plane": -1.9,
+    "with_linos_spacing": 2.5
+   },
+   {
+    "mirror_half_length": 22.6,
+    "mirror_angle_deg": 56.5,
+    "lower_edge_below_axis": 18.9,
+    "edge_offset_from_lens_axis": 12.5,
+    "clearance_to_rim_plane": -4.8,
+    "with_linos_spacing": -0.4
+   },
+   {
+    "mirror_half_length": 22.6,
+    "mirror_angle_deg": 65.0,
+    "lower_edge_below_axis": 20.5,
+    "edge_offset_from_lens_axis": 9.6,
+    "clearance_to_rim_plane": -6.4,
+    "with_linos_spacing": -2.0
+   },
+   {
+    "mirror_half_length": 24.6,
+    "mirror_angle_deg": 45.0,
+    "lower_edge_below_axis": 17.4,
+    "edge_offset_from_lens_axis": 17.4,
+    "clearance_to_rim_plane": -3.3,
+    "with_linos_spacing": 1.1
+   },
+   {
+    "mirror_half_length": 24.6,
+    "mirror_angle_deg": 56.5,
+    "lower_edge_below_axis": 20.5,
+    "edge_offset_from_lens_axis": 13.6,
+    "clearance_to_rim_plane": -6.4,
+    "with_linos_spacing": -2.0
+   },
+   {
+    "mirror_half_length": 24.6,
+    "mirror_angle_deg": 65.0,
+    "lower_edge_below_axis": 22.3,
+    "edge_offset_from_lens_axis": 10.4,
+    "clearance_to_rim_plane": -8.2,
+    "with_linos_spacing": -3.8
+   }
+  ]
+ },
+ "tilt": {
+  "1.0 deg": {
+   "lens_exit_z298": 5.2,
+   "collar_spigot_z288": 5.03,
+   "lid_top_z165": 2.89,
+   "wedge_across_tube_95": 1.66,
+   "back_beam_rise_over_329": 5.75
+  },
+  "1.5 deg": {
+   "lens_exit_z298": 7.81,
+   "collar_spigot_z288": 7.54,
+   "lid_top_z165": 4.34,
+   "wedge_across_tube_95": 2.49,
+   "back_beam_rise_over_329": 8.62
+  },
+  "radial_play_tube_on_spigot": 0.95
+ },
+ "dump": {
+  "face_z": 89.6,
+  "rows": [
+   {
+    "layout": "holder in",
+    "lens_z": 122.0,
+    "beam_on_lens": 2.4,
+    "at_face": 8.1,
+    "at_tip_17_in": 11.1,
+    "peak_at_tip_W_cm2": 823,
+    "on_a_9deg_cone": 129
+   },
+   {
+    "layout": "holder out",
+    "lens_z": 155.0,
+    "beam_on_lens": 3.05,
+    "at_face": 18.1,
+    "at_tip_17_in": 22.0,
+    "peak_at_tip_W_cm2": 211,
+    "on_a_9deg_cone": 33
+   },
+   {
+    "layout": "lens in the window seat",
+    "lens_z": 168.0,
+    "beam_on_lens": 3.31,
+    "at_face": 22.9,
+    "at_tip_17_in": 27.2,
+    "peak_at_tip_W_cm2": 138,
+    "on_a_9deg_cone": 22
+   }
+  ],
+  "readme_plan": {
+   "lens_z": 120,
+   "target_below_lens_for_26mm": 136.4,
+   "target_z": -16.4,
+   "deck_top_z": -52.7,
+   "floor_z": -62.7,
+   "room_under_target_to_deck": 36.3,
+   "kentek_body_len": 114.3
+  },
+  "lens_clip_W_at_168_ca_5p4": 1.93
+ },
+ "holder_bore_92": [
+  {
+   "pivot": 394.3,
+   "lip_z": 120.0,
+   "margin_mm": 1.5
+  },
+  {
+   "pivot": 394.3,
+   "lip_z": 125.5,
+   "margin_mm": 2.5
+  },
+  {
+   "pivot": 460.0,
+   "lip_z": 120.0,
+   "margin_mm": -1.9
+  },
+  {
+   "pivot": 460.0,
+   "lip_z": 125.5,
+   "margin_mm": -1.0
+  }
+ ],
+ "field": {
+  "semi_axes": [
+   66.1,
+   101.8
+  ],
+  "blank_corner": {
+   "xy_from_lens_axis": [
+    52,
+    61
+   ],
+   "long_axis_along_y": 0.989,
+   "long_axis_along_x": 1.054
+  },
+  "plate_corner": {
+   "xy_from_lens_axis": [
+    56,
+    64
+   ],
+   "long_axis_along_y": 1.055,
+   "long_axis_along_x": 1.113
+  }
+ }
+}

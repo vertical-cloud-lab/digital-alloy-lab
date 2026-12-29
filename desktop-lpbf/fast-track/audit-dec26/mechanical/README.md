@@ -2,10 +2,10 @@
 
 Issue 661. Report only: nothing in the design, the orders or another PR was edited.
 
-**Status of this file: cold findings, fourth batch (2026-12-29, 00:05 UTC).** Written before opening the earlier
-reviews (`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`).
-Ratings are provisional until each must-fix and should-fix has a second, independent confirmation; the optics
-hardware's fits and the comparison with the earlier reviews follow in later pushes.
+**Status of this file: cold findings complete (2026-12-29, 00:35 UTC).** Everything below was written before
+opening the earlier reviews (`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`,
+`study-rev-a1/review/system/`). The comparison with those reviews, the last second-way confirmations, the five
+findings that matter most and the readiness line follow in later pushes.
 
 ## What was audited, and at which commits
 
@@ -83,7 +83,7 @@ sheet or drawing, S = suspected.
   base of the back gantry posts** (overlap 1,958 and 1,722 mm³, and 90 mm³ with each bracket's M6 screw), and the
   tabs end 2.55 mm from the posts. The designed screw positions fall on the feet's pads, 13.1 mm from each foot's
   second hole.
-- **How known.** M (`box/wieg_swap2.log`, section A; `box/foot_holes.py`), D (maker's drawing: no back holes, feet
+- **How known.** M (`box/wieg_swap2_out.txt`, section A; `box/foot_holes.py`), D (maker's drawing: no back holes, feet
   on 9.50 x 17.25 in.).
 - **Smallest fix.** Keep the frame as drawn. Saw the two back feet's tabs off flush with the end walls (or all
   four); drill four Ø6.6 holes through pad and floor at the designed positions (184.15 mm and 133.35 mm from the
@@ -93,11 +93,10 @@ sheet or drawing, S = suspected.
   M6 x 16 reaches 9.44 mm and bottoms before it clamps.) Then carry +3.18 mm through everything that is fixed to the frame but meets
   the box: the head's height (the cross-beams slide on the posts, so it is set at assembly), the beam tube's length
   between the lens and the lid, and PR 562's drive hanger on the support rails against the port plate in the floor.
-  If the feet turn out to be bolted rather than welded, take them off and nothing changes. The other way to
-  take up the 3.18 mm is in the 80/20 cut list (M-15): support posts 3.18 mm shorter, which keeps every height
-  in the model, including S1's target.
-- **Who, by when.** Whoever owns the box programs and the frame (Sterling to decide), before the 80/20 cut list goes
-  out on Jan 4 (see M-15 for the one cut length that may change) and before the box is cut.
+  If the feet turn out to be bolted rather than welded, take them off and nothing changes. No 80/20 cut length
+  changes (M-15).
+- **Who, by when.** Whoever owns the box programs and the frame (Sterling to decide), before the box is cut
+  (S2: Jan 22 on the Jan 4 list).
 
 ### M-02 The six box programs are written for the Saginaw and must not be run on the Wiegmann (should-fix)
 
@@ -154,28 +153,41 @@ sheet or drawing, S = suspected.
   the lid's edge is about 10 mm further in than the Saginaw door's (the lid's skirt is 17 mm inside the wall plane).
   The key bracket is not drawn as a made piece. A key that doesn't meet its switch means the lid interlock can't be
   commissioned.
-- **How known.** M (`box/wieg_swap2.log`, section B), D.
+- **How known.** M (`box/wieg_swap2_out.txt`, section B), D.
 - **Smallest fix.** Move the switch about 10 mm along the wall, clear of the clamp bracket, and draw the key
   bracket for the Wiegmann's lid (its skirt is outside the seal, so the bracket can screw to the skirt without a
   sealed hole). Check the key's entry radius against the continuous hinge's axis (6.9 mm inside the wall face).
 - **Who, by when.** The interlock's owner (PR 500 and the model), before the box is cut. Also passed to the safety
   audit.
 
-### M-05 The scan head's mounting plates are drawn to an estimated pattern (should-fix, verify today)
+### M-05 The scan head's plates: a pattern that matches none of the maker's holes, and a callout to tap the head (must-fix for the callout, should-fix for the rest)
 
-- **Place.** `fab/out/pieces.json` (499a3a4): MK-09a holes A, "PATTERN EST. (SCANLAB's drawing gives M6 screws and
-  6 h6 pins, no positions ...)", and its own change note "not here yet: the window for the head's DIGITAL_IN and
-  POWER IN plugs ... and holes for the input stack's rail and base plate"; MK-09f holes A, "PATTERN EST. (no holes
-  known there ...)"; MK-09d's note that it "needs the model's notch ... and the slot before it is made". PR 504
-  (cf54bf0) O10911 to O10913 cut MK-09a as drawn.
-- **What goes wrong.** MK-09a, MK-09d and MK-09f are on the Jan 4 OSH Cut list. Made as drawn, the flange plate
-  covers the head's two sockets and its four M6 may not meet the head's threads; the far-side plate has nothing to
-  screw into.
-- **How known.** M (the fab pack's own notes; the fasteners helper measured a 977 mm³ overlap of the fab plate with
-  the model's sockets, `fasteners/findings.md` F-02).
-- **Smallest fix.** The head is due today. Measure its entrance-face pattern, pin holes and socket positions, and
-  whether the far face has any thread, then redraw MK-09a, MK-09d and MK-09f before they are ordered. If the
-  far face has no threads, drop MK-09f's four screws or use a clamp bar (do not tap a used head's housing).
+- **Place.** `fab/out/pieces.json` and `fab/drawings/` (499a3a4): MK-09a holes A, "M6 into the hurrySCAN's entrance
+  face: PATTERN EST. (SCANLAB's drawing gives M6 screws and 6 h6 pins, no positions ...)"; MK-09f holes A, "into
+  the head's far face: PATTERN EST. (no holes known there: tap the housing or use its cover screws; check with
+  SCANLAB)"; MK-09a's own note "not here yet: the window for the head's DIGITAL_IN and POWER IN plugs ... and holes
+  for the input stack's rail and base plate"; MK-09d's note that it "needs the model's notch ... and the slot
+  before it is made". PR 504 (cf54bf0) O10911 to O10913 and O10961/O10962 cut them as drawn. All three plates are
+  on the Jan 4 OSH Cut list.
+- **What goes wrong.**
+  - *Must-fix: the words on MK-09f.* A drawing that says "tap the housing" of a used galvo head invites chips on
+    the mirrors. SCANLAB's sheet shows no holes in the far face; the head is meant to hang from its entrance
+    face.
+  - *The pattern.* SCANLAB's 06/2002 sheet does give positions: three M6 and two Ø6 pins on the entrance face, at
+    34.93 mm and 119.93 mm above the beam axis and 57.15 mm and 38.1 mm to either side of it. The repo's own CAD
+    table has them (`cad/vendor/laser-optics/lo_parts.py`, `HS25_ENTRANCE`); the fab plate does not. MK-09a's
+    four M6 miss the maker's three by 15.8, 34.6 and 75.9 mm, and the maker's third M6 is 44.9 mm above the
+    plate's top edge (`optics-fit/lead_recheck.json`). Made as drawn, no screw meets a thread.
+  - *The sockets.* The fab plate covers the head's POWER IN socket (the helper measured a 977 mm³ overlap with
+    the model's sockets, and 19.5 mm of the plate's top over the socket's shell), and MK-09d has no slot for the
+    plug or notch for the collimator adapter.
+  - On this unit the maker's M6 holes "sit under the input stack's base plate" (the fab pack's words), so the
+    plate, the base plate and the screws' length have to be settled together, on the head.
+- **How known.** D (SCANLAB's sheet, read by the lead run and by the helper independently), M (`pieces.json`), C.
+- **Smallest fix.** Strike "tap the housing or use its cover screws" and holes A from MK-09f today: make it a
+  plain steady, or pick up the two M6 the maker provides in the bottom face 18 mm from the far side. The head
+  arrived Dec 28: measure the entrance face (the three M6, their depth, the two pin holes, the sockets, what the
+  input stack's base plate covers) and redraw MK-09a, MK-09d and MK-09f before they are ordered.
 - **Who, by when.** Whoever unpacks the head (measure, Dec 28 to 30); the fab pack's author (redraw) before Jan 4.
 
 ### M-06 The model and the drawings are not the machine being bought (later, but it hides the items above)
@@ -331,7 +343,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   README.
 - **Who, by when.** Sterling, before the 80/20 cart is sent (Jan 4).
 
-### M-15 The 80/20 order has no cut list, and two of its lengths follow the box (should-fix before Jan 4)
+### M-15 The 80/20 order has no cut list (should-fix before Jan 4)
 
 - **Place.** `shop/out/jan4.csv` (499a3a4) rows C6 (B0376) "12520 mm ... cut to length (stand uprights 2 x
   1039.5 mm, tie bars 2 x 427 mm)", C6 (B0377) 30 cut charges, E4 (B0023) 2629 mm of 45-4545, E4 (B0026) four cut
@@ -339,24 +351,77 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **What goes wrong.** Whoever fills the cart has totals and no piece lengths; the frame's 16 pieces of 30-3030
   and four posts are only in the model (`frame/order_compare.csv` lists them as measured: 4 x 580.0, 2 x 236.7,
   4 x 148.0, 2 x 475.0, 389.5, 439.8, 2 x 61.1; posts 2 x 753.2 and 2 x 561.0). The rows' own notes give this
-  order one working day of slack, so a wrong cut costs more than a week. The four 148.0 mm support posts and the
-  two back posts follow the box's underside, which the Wiegmann's feet raise by 3.18 mm (M-01).
+  order one working day of slack, so a wrong cut costs more than a week.
 - **How known.** M (rows read by the lead run; lengths measured on the built model by the helper and equal to
   the rows' totals: 5,286.9 + 2,933 + 1,855.0 + 2,444.5 = 12,519.4 mm).
-- **Smallest fix.** Put the piece list on the order, and decide the box's height first. Two ways:
-  - *Cut the four support posts at 144.8 mm and the two back posts at 564.2 mm.* The box's floor, the powder
-    plane and everything in the model keep their heights: the head, the beam tube, PR 562's drive, and the S1
-    target stand (the deck lies on the support rails in S1, and MK-18a's 51.43 mm height puts the target at the
-    powder plane). Needs the feet's thickness measured on the box (due about Dec 30) before the cart is sent.
-  - *Keep 148.0 mm and carry the 3.18 mm upward* (M-01). Nothing depends on the box arriving, but every
-    frame-mounted height shifts: the cross-beams go up 3.2 of the 10.1 mm they can still rise, the S1 target
-    stand has to be 3.2 mm taller (it is printed, so that is easy, but S1's focus is wrong without it), and the
-    drive's hanger moves against the port plate.
+- **Smallest fix.** Put the piece list on the order, at the modeled lengths. The Wiegmann's feet change no cut
+  length: they lift the box's floor 3.18 mm off the rails (M-01), so every level that is measured from the box
+  (powder plane, lid, window, lens, head) sits 3.2 mm higher on the frame than in the model, and three things
+  that are measured from the rails come up 3.2 mm short:
+  - the head: the cross-beams go up 3.2 of the 10.1 mm they can still rise on the posts;
+  - the S1 target: in S1 the deck lies on the rails with no box under it, so MK-18a (printed) has to be 3.2 mm
+    taller, or the deck shimmed 3.2 mm off the rails, or S1's focus is set 3.2 mm low;
+  - PR 562's drive hanger on the support rails against the port plate in the floor.
 
-  Either way, cut the four gantry posts about 25 mm long: it is free now and keeps room for focus and the head's
-  tilt. Row B2 (B0024), the M12 end tap, has no part number (80/20's option is 45-7053), and there are no spare
-  brackets, pivots or 45 degree supports on the list.
-- **Who, by when.** Whoever sends the 80/20 cart, with Sterling's decision on the box height, by Jan 4.
+  Cutting the four support posts 3.2 mm short instead would only put the head back at its modeled height, and it
+  needs the feet measured before the cart is sent: not worth it (an earlier push of this file offered it as an
+  option and wrongly said it kept the S1 target's height). Cut the four gantry posts about 25 mm long: it is
+  free now and keeps room for focus, the head's tilt and a lens spacer (M-16). Row B2 (B0024), the M12 end tap,
+  has no part number (80/20's option is 45-7053), and there are no spare brackets, pivots or 45 degree supports
+  on the list.
+- **Who, by when.** Whoever sends the 80/20 cart, by Jan 4.
+
+### M-16 The lens may sit too close to the head's second mirror: measure before the lens is first screwed in (must-fix, a ten-minute measurement)
+
+- **Place.** `cad/vendor/laser-optics/lo_parts.py` (499a3a4) lines 381 to 396: the input axis is 30.0 mm above the
+  housing's bottom face and the objective plate stands 4.6 mm proud of it, "the lens seats on that plate".
+  `cad/ft_model.py` `P["head_in_z"] = 30.0`. No check of the mirror against the lens exists in the README, the
+  procedures or `ft_checks`.
+- **What goes wrong.** The lens (LINOS 4401-288-000-20) is the maker's design for a 20 mm beam: its sheet asks for
+  18.5 mm from the second mirror's axis to the lens's mechanical edge, and its nose stands 20.5 mm above its
+  mounting flange. The head is a 25 mm unit (beam displacement 29.88 mm, larger mirrors). As modeled, the
+  mirror's axis is 34.6 mm above the flange, so only 14.1 mm above the nose's rim: 4.4 mm less than LINOS asks
+  (and 9.5 mm if the lens turns out to seat on the bottom face itself). A mirror long enough for a 25 mm beam at
+  this head's scan angle is at least 22.6 mm from its axis to its lower edge, which puts that edge 16 to 19 mm
+  below the axis: 2 to 5 mm below the rim's plane, inside the nose's opening, where the first glass is 0 to
+  4.5 mm under the rim (`optics-fit/lead_recheck.json`). An unpowered galvo mirror turns freely to its stops.
+  Screwing the lens home could put its rim or glass against the mirror of a used head that can't be replaced
+  quickly.
+- **How known.** D (both makers' sheets, read by the lead run), C (the lead run's mirror estimate from the
+  aperture and scan angle; the helper's separate estimate, `optics-fit/head_checks.py`, gives +3.5 to -4.6 mm of
+  clearance over its range of mirror sizes and angles). Suspected, not measured: neither sheet gives the
+  mirror's size or the plate's real height.
+- **Smallest fix.** Before the lens goes near the head: with the head unpowered and the bore facing up, measure
+  from the objective's seat to the lowest edge of the mirror at both ends of its free travel (move it by its
+  mount, never by its face). More than about 22 mm: fit the lens. Less: put a ring between the lens and the
+  head, and raise the cross-beams by its thickness. The lens's M85 x 1 thread is only 6.7 mm long (the sheet's
+  detail Y), so a plain 4.4 mm ring would leave about 2 turns: make it a threaded extension ring (M85 x 1 inside
+  and outside), which the ST-25Y can cut.
+- **Who, by when.** Whoever unpacks the head and the lens, before the lens is first fitted (S1 optics, from
+  Jan 8). Also passed to the optics audit.
+
+### M-17 The head's tilt is a decision that six pieces wait on, and a shim can't make it (should-fix: decide before MK-09a is redrawn and MK-10c is cut)
+
+- **Place.** README (499a3a4) lines 234 and 783 to 791: tilting the head 1° about the bed "(a shim, and the head
+  moved back 6 mm), a proposal" cuts the melt pool's return into the fiber's core from 4.65 W to 1.3 W.
+  `shop/out/jan4.csv` rows B0056 and B0057 (MK-02d, MK-02e): "WATCH: Sterling decides by Tue Dec 22 whether a CAD
+  run redraws the cover-slide holder's bore for the 1.5 degree head tilt ...; if not, buy as drawn (the
+  default)". No piece in `fab/out/pieces.json` and nothing in `ft_model.py` has the tilt.
+- **What goes wrong.** The head hangs from a vertical plate (MK-09a) whose face is the plane the tilt turns in,
+  so a shim between head and plate can't produce it: the tilt has to be in MK-09a's hole pattern (the pattern
+  turned about a point over the bed, or slots along that arc). Raising the back cross-beam instead (5.75 mm for
+  1°) gives the angle without the shift, which the README says returns more light, and leaves the top flange
+  seated on a line. With the tilt, the lens's exit moves 5.2 mm (1°) or 7.8 mm (1.5°) against the box: the
+  collar's spigot ends up 5.0 or 7.5 mm off the beam tube's center against 0.95 mm of play, the tube's top meets
+  the collar on a 1.7 or 2.5 mm wedge, and the beam moves 2.9 or 4.3 mm at the lid, where the window stack has
+  about 2 mm of room inside the gasket. Pieces that change: MK-09a, MK-09d, MK-09f, MK-10c (a Jan 6 cut), MK-10a
+  (a Jan 6 cut), MK-02d, MK-02e, and the lid's hole.
+- **How known.** C (rotation about the bed point, `optics-fit/lead_recheck.json`, equal to the helper's
+  `envelope.py` and to the README's own 5.2 mm), M (no tilt hardware in the pieces or the model).
+- **Smallest fix.** Decide 0°, 1° or 1.5° before MK-09a is redrawn (M-05) and before MK-10c and MK-10a are cut.
+  If the answer is "not yet", build level and say so, and give MK-09a slots that allow 0 to 1.5° later; the
+  collar and tube would then be remade if the tilt is adopted.
+- **Who, by when.** Sterling, before Jan 4 (MK-09a's order) and Jan 6 (MK-10c).
 
 ### Shop programs (PR 504, cf54bf0)
 
@@ -389,9 +454,36 @@ proof, 180 screws ray-cast for tool access. Ratings here are the lead run's.
 | F-03a | MK-09d's flange to the cross-beams, 4 x M6 x 20 into T-nuts (B0038) | 5.4 mm under the head leaves 14.6 mm for a slot 9.17 mm deep: the screw bottoms, the torque driver still clicks, and the plate that carries the scan head is not clamped | should-fix: buy M6 x 12 on Jan 4 | the lead run measured the slot on the model's profile (`box/slot30.py`, 9.17 mm) and did the sum from the drawing |
 | F-03b | well blocks on their Macor standoffs, 8 x M3 x 35 (B0183, B0188) | 6.6 mm of deck and 12.7 mm of Macor leave 15.7 mm for holes tapped 6 deep, drilled 8: the block is not clamped | should-fix: buy M3 x 25 on Jan 4 | MK-03's hole C read by the lead run: "M3 x 6 deep thread, tap drill 2.50 x 8.0" |
 | F-03c | X-VSR20A base, M6 x 30 | bottoms in the riser | drop with the stage (M-07) | |
-| F-05 | beam-tube switch on the lens collar | MK-10c and MK-10d have M3 x 4 holes 12 mm apart; the D4NS takes M4 at 20 or 22 mm | should-fix before MK-10c is cut (from Jan 6): it is the tube's interlock | not re-checked by the lead run |
+| F-05 | beam-tube switch on the lens collar | MK-10c and MK-10d have two M3 x 4 holes 12 mm apart, marked "(est.)"; Omron's sheet for the D4NS gives two M4 at 20 or 22 mm, a body 31 x 30 x 55 mm plus its head, and a key that must enter within ±1 mm. The model draws the switch as a 24 x 20 x 18 mm block and draws no key or key bracket on the tube's half-shell, and one switch on the +x side sees only the +x half | should-fix: leave holes A out of MK-10c's program (Jan 6) and draw the switch's mount and the key's bracket before S2 (Jan 22); two switches and two keys are on the Jan 4 list | Omron's data sheet read by the lead run; the repo's own lid-switch holes for the same part are Ø4.5 at 20 mm (PR 504, O51003) |
 | F-06, F-07 | thread condition and heated joints | the schedule assumes clean, dry threads while the list buys anti-seize and Loctite 243 (rated 180 °C, under the 200 °C bed); the Macor standoff joint loses preload hot | later; state the condition per joint | |
 | F-08 to F-11 | other lengths, short threads in bought units, access, missing part numbers | in `fasteners/findings.md` | later | |
+
+### Optics hardware (helper's audit in `optics-fit/findings.md`; makers' sheets for the lens, head, window and dump)
+
+`optics-fit/findings.md` holds the helper's cold audit of every joint from the collimator to the dump (14 items,
+a joint table, the height stack, beam clearance, the tilt, the dump, access). The lead run re-read the two makers'
+sheets and redid the sums behind the top items (`optics-fit/lead_recheck.py`). Ratings here are the lead run's.
+
+| Id | What | What goes wrong | Rating | Second way |
+|---|---|---|---|---|
+| O-1 | MK-09f's callout | "tap the housing or use its cover screws" on a used galvo head | **must-fix**: strike it (M-05) | callout read by the lead run in `pieces.json` |
+| O-2 | Second mirror against the lens's nose | 14.1 mm where LINOS asks for 18.5 mm, with a larger mirror than the lens was designed for | **must-fix**: measure before the lens is fitted (M-16) | both sheets read and the mirror's reach estimated by the lead run |
+| O-3 | Lid stop | the lid swings into the camera, collar and lens | should-fix (M-13) | two swing checks |
+| O-4 | MK-09a's pattern | matches none of the maker's holes; no window for the sockets | should-fix (M-05) | the maker's positions worked out by the lead run from the sheet |
+| O-5 | The tilt | not drawn, can't be shimmed, changes eight pieces | should-fix: decide (M-17) | rotation redone by the lead run |
+| O-6 | Cover-slide holder MK-02d and MK-02e | its Ø92 opening is the tightest aperture over the T3 plate: 1.5 to 2.5 mm of margin if the lens's pivot is 394 mm above the bed (the repo's value) and 1 to 2 mm short if it is 460 mm; LINOS's sheet gives no pivot. MK-02e is on the Jan 4 list as a flat piece 26.6 mm tall, from "1/2 in. plate", with screws its own note says "no longer reach" | should-fix for MK-02e (settle stock and screws before it is ordered); later for the bore (a cheap remake; measure the pivot with the guide beam first, or open it to about Ø96) | margin redone by hand by the lead run; MK-02e's note read |
+| O-7 | Kentek dump's stand and lens holder | not drawn, and the README's spacing can't be built: a 26 mm beam needs the target 136 mm under a lens at z 120, which is 36 mm above the deck, and the dump is 114 mm long. Standing on the deck on elbow fittings its face is at about z 90: with the cover-slide holder in, the beam is 11 mm at the absorber's tip (about 820 W/cm² on axis against the maker's 150 W/cm²; about 130 W/cm² on the cone's 9° surface). With the window and slide out and the lens in the window's seat it is 27 mm and 138 W/cm². The maker's drawing gives the body one 8-32 thread in its side and four 4-40 on a 57.1 mm circle in its front face, and nothing on its back but the two water fittings | should-fix: draw the stand (a clamp round the Ø69.8 body or on the 8-32, aperture up, 28 mm or more under the back for elbows) and a lens plate for the window seat before S2 full power (Jan 25) | thin-lens sums redone by the lead run, equal to the helper's within 3 % |
+| O-8 | MK-22b's bore | 27.10 mm in the program; the collimator's diameter is from a photo (27.4 +2.1/-1.8). The drawing and the shop plan both say "measure before boring", the program has no stop for it | should-fix: measure the collimator (it arrived Dec 28) and put the number in the program before Jan 6 | MK-22b's tolerance note and `cnc-compare.md` read by the lead run |
+| O-9 | MK-10a's length | 108.9 mm butts on the flange and the collar with no gap; the head can come down only 4 mm (4.85 on the Wiegmann) before the lens lands on the collar's floor, and a lid that bulges pushes the collar up the lens | later, but free now: cut it about 105 mm, or leave its last facing cut until the real lid and a focus test | level table redone from the model's levels |
+| O-10 | Collar's two set screws | both on one side, on a body 1.8 mm smaller than the bore: the collar can cock | later: three screws at 120° while MK-10c is on the mill | |
+| O-11 | MK-22a's pattern | "PATTERN EST. (the block was drawn from listing photos)" | later: measure the mirror block first | callout read |
+| O-12 | Changing the window | the same eight M3 hold the flange, the ring, the lid and the inner clamp ring, so taking the flange off drops MK-02c and the slide holder into the box and breaks the ring's seal to the lid | later: two extra screws that hold MK-02c to the lid on their own | |
+| O-13, O-14 | The lens solid 4.6 mm high in the model; the Ø6 diverging lens clips about 2 W at the window seat | | later | |
+
+Found fine by the helper and not repeated above: the window's seat and squeeze (0.1 to 0.7 mm over tolerances),
+the lid hole Ø94 for every beam case, the tube's and collar's bores, the fiber's bend radius (145 mm against
+100 mm), and the height stack with the Wiegmann (the 0.85 mm lower lid is taken up by the collar's slide on the
+lens; the feet's 3.18 mm only moves the head's clamp height).
 
 ## Needed but not drawn
 
@@ -408,8 +500,12 @@ FT-1's parts Jan 28.
 | The opening in the bench top, 141 x 117 mm (PR 562) | the drive's motor hangs 157 mm under the bench top | in no drawing or procedure; cut before the frame is anchored | S1 frame |
 | Seat for the acoustic-emission sensor (MON5) | it sat on the old rod-end block | not drawn (PR 562) | FT-1 |
 | MK-40's overflow slot, cup and heater holes; the MK-41 hopper; the Ø25 liner (PR 562's tall module) | the tall module | not drawn (PR 562) | after FT-1 |
-| Kentek dump's stand and the holder for its diverging lens | MK-31 (PR 517, 4395741) is drawn for the EKSMA dump, which was not bought | not drawn | S2 full power |
-| Head-tilt shim, and the head moved 6 mm | keeps the window's reflection out of the head (README lines 234 and 790: 1°; 1.5° on Dec 19) | not drawn; MK-09a/d/f, MK-02d and MK-02e follow from it | S1 |
+| Kentek dump's stand, a plate that holds its diverging lens in the window's seat, and two elbow fittings | MK-31 (PR 517, 4395741) is drawn for the EKSMA dump, which was not bought, and bolts into a back face where the Kentek has its water fittings (O-7) | not drawn | S2 full power |
+| The head's tilt, 1° or 1.5° about the bed | cuts the melt pool's return into the fiber (README lines 234 and 790); it is not a shim: MK-09a's pattern turned, with MK-09d, MK-09f, MK-10c, MK-10a, MK-02d, MK-02e and the lid's hole following (M-17) | not drawn; a decision first | S1 |
+| A threaded extension ring between the lens and the head, M85 x 1 | only if M-16's measurement asks for it | not drawn | S1 optics |
+| Beam-tube interlock: the switch's mount on the lens collar, and the key's bracket on a half-shell | F-05: the collar's holes are estimated and wrong, the model's switch is a placeholder a third of the real size, and no key bracket exists | not drawn | S2 |
+| MK-02e in stock that exists, with screws that reach | O-6 | drawn, "NOT RESOLVED" in its own note | S2 |
+| Screws that keep MK-02c and the slide holder on the lid when the window flange is off | O-12 | not drawn | FT-0 |
 | MK-09a's window for the head's two sockets and its holes for the input stack; MK-09d's notch and slot | the fab notes say "not here yet" | drawn without them (M-05) | S1 |
 | Lid interlock key bracket for the Wiegmann's lid, and the switch's new place | S5 | drawn for the Saginaw (`ef_safety.key_bracket`), on the Jan 4 list (B0428) | S2 |
 | Beam-tube interlock switch's mount on the lens collar | the holes on MK-10c and MK-10d don't match the D4NS (F-05) | drawn wrong | S2 |
@@ -420,11 +516,11 @@ FT-1's parts Jan 28.
 | M16 gland and two-hole insert at the recoater cable's hole | the model draws the gland elsewhere (M-12) | not drawn there | FT-1 |
 | Fan bracket's feet | the fan stands on a bent bracket behind the box; PR 504's README says its feet aren't drawn | not drawn | FT-0 |
 | Plate leveling shims, or jack screws for the T3 bed | M-10 | not drawn | FT-1 |
-| S1 target stand MK-18a (printed) and FT-0's lead bracket MK-17b, moved to new holes | MK-18a screws into the deck's four M5 gland taps at (±12.5, ±12.5); PR 562's Ø57 port removes them. MK-17b screws into MK-07, which is no longer made | drawn for holes that will not exist; redraw on the port's four M5 and two dowels, and on port plate S | S1 checks (Jan 21); FT-0 |
+| S1 target stand MK-18a (printed) and FT-0's lead bracket MK-17b, moved to new holes | MK-18a screws into the deck's four M5 gland taps at (±12.5, ±12.5); PR 562's Ø57 port removes them. MK-17b screws into MK-07, which is no longer made. MK-18a also has to be 3.2 mm taller for the Wiegmann's feet (M-15) | drawn for holes that will not exist; redraw on the port's four M5 and two dowels, and on port plate S | S1 checks (Jan 21); FT-0 |
+| Something that holds the deck on the support rails in S1 | in S1 the 2 kg deck lies across the two rails on 4.2 mm of ledge a side (deck 245 mm, rails 236.7 mm apart inside), with no screw or clamp in the model: a 4 mm nudge drops one side | not drawn; two T-slot clamps or a cross-bar | S1 checks (Jan 21) |
 | Holding fixtures FX-2 and FX-3's details (clamping the tube halves at the second seam) | programs P-03 | drawn, incomplete | shop |
 | A mechanical assembly procedure | no file gives the order or the alignment steps (below) | not written | S1 |
 
-The optics helper's list (still running) may add to this.
 
 ## What the box change does to the cuts planned from Jan 6
 
@@ -433,9 +529,9 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | Piece | Depends on the box? | With the Wiegmann |
 |---|---|---|
 | The box's six faces (O51001 to O51006) | yes | **don't run them** (M-02): re-post from the Wiegmann, with M-12's holes, the hold-down holes and no latch cutouts. Wall and floor positions measured from wall faces still land right; the lid's don't (about 15 mm off) |
-| MK-10a beam tube, center section | yes, by its length | the lid's top is 0.85 mm lower against the powder plane, so the gap from the window flange to the lens collar grows by 0.85 mm if the head keeps its working distance. The feet's 3.18 mm doesn't change it (box, bed and head rise together). Cut it after the optics helper's length check; program P-02 must be fixed first in any case |
-| MK-10c lens collar | no | unchanged; but its switch holes are wrong (F-05) |
-| MK-22b collimator adapter | no | unchanged (program P-04) |
+| MK-10a beam tube, center section | yes, by its length | the lid's top is 0.85 mm lower against the powder plane, which the collar's slide on the lens takes up; the feet's 3.18 mm doesn't change it (box, bed and head rise together). As drawn the tube butts at both ends and leaves the head only 4 mm of downward focus travel (O-9): cut it about 105 mm, or leave the last facing cut until the real lid is measured. The tilt decision changes its top end (M-17). Program P-02 must be fixed first in any case |
+| MK-10c lens collar | no | the box doesn't change it, but three other things do: the tilt decision moves its spigot 5.0 or 7.5 mm (M-17), its switch holes are wrong (F-05: leave them out), and its two set screws are on one side (O-10). Hold it until the tilt is decided |
+| MK-22b collimator adapter | no | unchanged by the box. Measure the collimator first and put its diameter in the program (O-8); program P-04 |
 | MK-03s Macor standoffs | no | unchanged |
 | MK-19b camera port block (on the lid) | by its place, not its shape | unchanged shape. Its place on the smaller lid: the screws are 3.8 mm from the gasket's edge, and the camera on it is the first thing to meet the head when the lid opens (M-13). Program P-01 must be fixed first |
 | MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps |
@@ -487,7 +583,7 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 
 | Check | Result | Verdict |
 |---|---|---|
-| Lid bulge at the center, 1.88 mm skin, edges between simply supported and built in | 0.08 to 0.27 mm at +10 mbar; 0.4 to 1.3 mm at +50 mbar (0.75 to 2.5 mm if the skin is 1.5 mm) | fine at the working pressure; the beam tube needs 1.5 mm of free slide at the window flange so a fault doesn't push on the lens (optics helper to confirm) |
+| Lid bulge at the center, 1.88 mm skin, edges between simply supported and built in | 0.08 to 0.27 mm at +10 mbar; 0.4 to 1.3 mm at +50 mbar (0.75 to 2.5 mm if the skin is 1.5 mm) | fine at the working pressure. The beam tube is drawn butting at both ends (O-9), so a bulging lid pushes the collar up the lens: at most about 100 N before the collar's two nylon-tip screws slip (the lid's center is about 120 N/mm stiff), which the lens's thread carries easily. Give the tube 1 to 1.5 mm of end gap |
 | Floor bulge, same bounds | 0.14 to 0.47 mm at +10 mbar; 0.7 to 2.3 mm at +50 mbar | fine: the deck is the datum for the bed and the recoater, and the relief opens below +20 mbar |
 | Lid force and clamp load | 83 N at +10 mbar, 414 N at +50 mbar; about 100 N a clamp at worst | fine |
 | Lid edge between hold-downs (longest span 238 mm) | sag 0.02 mm at +50 mbar against 2.3 mm of squeeze | fine: no extra clamps |
@@ -530,7 +626,77 @@ and the deck spans to within 28 to 48 mm of the walls, which brings this down to
 never run with the port plate unbolted from the deck, and at commissioning put a dial indicator between the plate
 and the well top and change the box's pressure by 5 mbar.
 
-## Not checked yet
+## For the other audits
 
-The optics hardware's fits, the height stack and beam tube length, the head tilt and the dump (helper running),
-and the comparison with the earlier reviews.
+Things seen on the way that belong to another of the eight audits. None is rated here.
+
+**Laser safety**
+- The walls' and lid's burn-through time under a stalled beam goes with the wall gauge (1.9 against 1.5 mm).
+- The lid interlock: its switch lands on a clamp bracket and its key bracket is drawn for the other box (M-04).
+  Omron's sheet wants the key within ±1 mm of the key hole and a separate stop so the key never bottoms in the
+  switch; the lid closes on a foam gasket whose squeeze sets the key's depth, so the bracket needs slots.
+- The beam tube's interlock has no drawn mount or key bracket, and one switch on the +x side of the collar sees
+  only the +x half-shell (F-05).
+- Nothing stops the lid short of the scan head (M-13).
+- The window's reflection of a beam parked at galvo zero goes back onto the mirrors at any tilt up to 1.5°, and
+  the uncoated cover slide returns up to 27 W into the lens and head over the near half of the plate (helper's
+  ray sums, `optics-fit/ghosts.py`; the lens's own elements are not modeled).
+- A tilted head leaves a 1.7 to 2.5 mm wedge-shaped gap at the beam tube's top unless MK-10c is redrawn.
+- The piston drive's motor and screw can push about 0.7 kN: a pinch point between the rod clamp and the port
+  plate, under the bench.
+
+**Optics and process**
+- The lens is a 20 mm-beam design on a 25 mm head, 4.4 mm closer to the second mirror than its sheet asks (M-16).
+- The T3 blanks' far corners are at 0.989 of the head's typical field (±66 x ±102 mm at f 254, from SCANLAB's
+  0.52 and 0.80 rad): about 1 mm inside. Confirm the head's real field on the bench before the T3 bed is made.
+- The cover-slide holder's Ø92 opening clips the T3 plate's corners if the lens's pivot is higher than the
+  repo's 394 mm (O-6). LINOS's sheet gives no pivot height.
+- The Kentek's 150 W/cm²: peak or average, on the beam's cross-section or on the cone's surface? The answer
+  decides whether the cover-slide holder can stay in for the power steps (O-7).
+- The plate zero is set cold; hot it is off by -0.02 to +0.18 mm (stacks table). The plate's level is not
+  adjustable (M-10).
+- The used head's input turret holds a focusing lens of unknown function (the model's own label).
+- The used recoater stage (X-LSM150A) has no encoder and tops out at 26 mm/s.
+
+**Gas**
+- The three Brennan bulkhead unions and the thermocouple's union seat metal to metal on the wall, with no
+  sealing washer or O-ring on the list.
+- The M20 gland closes on ten loose PTFE wires: an estimated 2 to 10 L/min at +10 mbar unless the bundle is
+  potted or sleeved.
+- The vent valve, the purge diffuser and the passive relief are on the Jan 4 list with no hole in any program
+  and no place in the model (M-12).
+- The lid switch's two M4 screws go through the front wall with no seal.
+
+**Wiring and controls**
+- `ftctl`'s S2 field is still sized for the EKSMA dump's mouth (README line 757).
+- `ftctl` has only a Zaber backend for the piston; the drive being bought is a closed-loop stepper (M-07).
+- The recoater's cable hole (back wall, x -125.4, z 40) has no gland drawn or listed for it (M-12).
+- The Kentek's two ports are 1/4 in. BSPP with push-ins for 10 mm tube (the maker's drawing). The elbows the
+  dump's layout needs (O-7) have to be BSPP; the README's NPT push-ins are for the hose side.
+
+**Fasteners and procedures**
+- Loctite 243 is rated to 180 °C and the bed runs at 200 °C; the torque table assumes dry threads while the
+  list buys anti-seize (F-06, F-07).
+- P-07d's level check has no remedy step (M-10). No procedure covers mechanical assembly.
+- A hand-polish step at 1,500 rpm sits inside a CNC program (programs P-18): shop safety.
+
+**The repo itself**
+- `shop/out/cnc-compare.md`, `shop/out/jan4.csv` and a comment in `cad/vendor/laser-optics/lo_parts.py` carry a
+  vendor quote number, a marketplace listing number and prices paid. They are already public; whoever combines
+  the audits may want them out.
+- `budget-35k/README.md` and `shop/out/cnc-compare.md` still give the old need dates (S2 Jan 6, FT-1 Jan 11);
+  the Jan 4 list has S2 on Jan 22 and FT-1's parts on Jan 28.
+
+## What could not be checked
+
+- The real box: wall gauge, the feet's thickness and whether they are welded, whether the hinge pin pulls,
+  the lid's flatness and its offsets on the tub (the maker gives them as reference dimensions).
+- The real head: its entrance-face threads and their depth, what the input stack's base plate covers, the
+  objective seat, the second mirror's size and travel.
+- The collimator's diameter and front face; the fiber's length.
+- The used Zaber stage's mounting pattern against the deck's holes (the model has the other variant).
+- Joint stiffness and damping of the 80/20 frame (the frame numbers are a beam model with a range of joint
+  stiffness; a tap test settles it).
+- The shop's real tool holders, jaws and stock sizes behind the programs.
+- The Wiegmann's lid swing and the deck's path in were tested on the maker's STEP, not the delivered box.
+- Reflection paths through the f-theta lens's own elements.
