@@ -1434,7 +1434,7 @@ No publisher PDF is committed here; the links are to the publishers or to open c
 
 The first run ran out of credits at 03:22 UTC, just after its final report. A retry on another model read the
 report and checked the items below a second way, without re-running this folder's other scripts. Nothing in
-sections 1 to 8 changes.
+sections 1 to 8 changes. 9.2 adds the Wiegmann's drawing, which makes F7 likely to close.
 
 - **The branch** was fully pushed at 0abba19d, with nothing uncommitted.
 - **The 16 PR heads** at 03:24 UTC: every one at the commit the report names (PR 294 499a3a4, 498 fe653cc,
