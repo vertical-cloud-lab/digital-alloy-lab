@@ -590,6 +590,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **How I know:** read on the three files; calculated ([`checks/powder_balance.py`](checks/powder_balance.py):
   7.8 mm of build on the 35 mm walls, 15 mm on the 60 mm).
 - **Smallest fix:** order MK-08a and MK-08b at 60 mm and set `hopper_g` from the drawing.
+- **One caution with the taller walls (second pass).** PR 511's own model puts the full 60 mm hopper's first mode
+  at 172 Hz, beside the motor's 159-170 Hz (PR 511 cc3a034 `process/out/hopper_modes.md:11, 13`). Its dosing pulse
+  then shakes the slit 40 % harder than the short hopper's when full (9.2 against 6.6 g rms) and a fifth less by
+  half fill (7.2 g; `:25-26`). The file gives the numbers and draws no conclusion, and the 20-stroke dose test runs
+  at one fill. Weigh the dose with the hopper full and half full before the first long build.
 - **Who, when:** fab thread; Jan 4.
 
 ### H-1. One thermocouple hole, and one probe on the order, for two thermocouples (should-fix)
