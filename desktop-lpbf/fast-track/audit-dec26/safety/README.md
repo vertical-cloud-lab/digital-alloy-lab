@@ -2,7 +2,7 @@
 
 Report only. Nothing in the design, the orders or another PR was edited. Requested in issue 664.
 
-**How this was done.** Six passes, each pushed before the next.
+**How this was done.** Seven passes, each pushed before the next.
 
 1. **Cold** (commit 01a8de0a): my own reading of the design, before opening any earlier review.
 2. **My own checks** (0b347052): calculations and simulations, the makers' data sheets, the machine's state after
@@ -21,12 +21,18 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    two ratings. All were corrected; the ones that change a finding are in the list below.
 6. **A second re-read, after those corrections** ([`reread2.md`](reread2.md)): of the rewritten sections and the
    parts the first had not reached. It found 19 more things, among them a fault I had not counted as a risk to a
-   person (a failed regulator), S2's power steps in the wrong column of F2's table, and two pieces of my advice
-   that were unsafe as written. All 19 are corrected in this version (corrections 12 to 15 below). In the same
-   pass I read the public preview of ISO 14119:2013 for F1, read the powder and fire procedures again, and added
-   F12 and fault row 37. And a helper built **an independent model of the lid's burn-through**
+   person (a failed regulator), the power steps of S2 in the wrong column of F2's table (S2 is the design's
+   first-light stage: the beam parked on a water-cooled dump in the closed box, at 50 to 400 W), and two pieces of
+   my advice that were unsafe as written. All 19 are corrected in this version (corrections 12 to 15 below). In
+   the same pass I read the public preview of ISO 14119:2013 for F1, read the powder and fire procedures again, and
+   added F12 and fault row 37. And a helper built **an independent model of the lid's burn-through**
    ([`lid-independent.md`](lid-independent.md)), because both of my lid models were my own: it agrees with mine
    on which cases hold in 15 of 16 cells, with times within a factor of 1.06 to 1.43.
+7. **Two last checks by helpers** (this version): a third re-read, of only the text added since the first
+   re-read's corrections ([`reread3.md`](reread3.md): 20 more things, none of which changes a finding or a
+   rating; correction 17), and a check of my final report on the issue against this file
+   ([`final-check.md`](final-check.md): 23 statements that were stronger than this file supports, or not in it;
+   correction 18).
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -54,14 +60,15 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
 6. **F2's rating.** I had it as must-fix as a whole. The re-read showed that one scanner fault in a build gives a
    line or a creeping spot, which the lid holds, not a spot that stands for the seconds to minutes the lid tables
    need. In a build that takes two faults. F2 became must-fix for the documents and should-fix for the deck. The
-   second re-read then held that rating against my own text, which says one fault is enough at S2: so the deck's
+   second re-read then checked that rating against my own text, which says one fault is enough at S2: so the deck's
    finish or cover is also a must-fix before S2's first power step (correction 13).
 7. **F11's rating.** I had it as should-fix. It needs no fault at all and the person is at arm's length, so by the
    request's own rule it is must-fix, before the first powder build.
 8. **A stale lid height in my own check.** `checks/fullfield.py` took the lid's underside at z 148.12 from the
    optics study's list; the CAD has had it at z 163.82 since #350. The independent reach check found it. The
    check now uses the CAD's heights. With the holder fitted the conclusion does not change (no floor, wall or lid
-   in the direct beam's reach; the margins move by a millimeter or two); with it off, the direct beam reaches
+   in the direct beam's reach, at the same margins; the bare-deck area grows by 4 to 23 % at one end of the
+   lens's range, and the reflections land 6 to 8 mm farther out on the lid); with it off, the direct beam reaches
    more floor than I had said, and a few reflections reach a wall. The lid tables were run for a spot 6 % too small,
    so their times are 3 to 26 % short (the safe side).
 9. **The deck-finish estimate** (`checks/deck_lay.py`) quoted a streak 1.4 times wider than its own model surface
@@ -75,7 +82,8 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     [`reread2.md`](reread2.md)). Fault row 24 had the line relief venting "to the room" and stopped there. By the
     design's own model figure that is up to 950 std L/min, upstream of every valve: 19.5 % in about 2 minutes in a
     closed enclosure. It is now counted, the relief is in the orders list, and F4 no longer says that fresh air
-    covers every case (this one needs 550 CFM).
+    covers every case (holding 19.5 % against the full flow needs 550 CFM; see correction 17 for what the third
+    re-read then found in my replacement).
 13. **S2's power steps were in the wrong column of F2's reach table** (the second re-read). The design's S2 layout
     keeps the cover-slide holder in and takes out only the window and the cover slide. So at S2 the direct beam
     stays on the deck and what stands on it. The reflection case is unchanged, and it is the one that needs only
@@ -87,8 +95,27 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     test "before any hole is cut" that needs a gas fitting and had no limit built in. Both are rewritten.
 16. **An unstated input in my first lid model** (found by the independent model, [`lid-independent.md`](lid-independent.md)):
     it fixes the hot face's emissivity at 0.5. That decides two marginal cells of F2's first lid table (14 gauge at
-    250 W and 0.80; 16 gauge at 250 W and 0.60), which are now marked. And its "front melts" column is the time the
-    first cell is fully liquid, which is late for "starts to melt" by a factor of 1.4 to 4.
+    the recipe's 250 W, which is 225 W on the lid, and an absorptance of 0.80; 16 gauge at 250 W and 0.60), which
+    are now marked. And the "front melts" column of its output (`checks/out/burnthrough-lid-long.md`) is the time
+    the first cell is fully liquid, which is late for "starts to melt" by a factor of 1.4 to 4.
+17. **Twenty more corrections from a third re-read** ([`reread3.md`](reread3.md)), which checked only the text
+    added since the first re-read. None changes a finding or a rating. The ones with substance:
+    - F4 said that with the stated fresh air a failed regulator "still holds the enclosure at about 18.7 to
+      19.0 % for the ten minutes its cylinder lasts". That is the steady state, which the cylinder does not last
+      long enough to reach, and a flow through a failed seat falls as the cylinder empties. Rerun
+      ([`checks/failed_regulator_fresh_air.py`](checks/failed_regulator_fresh_air.py)): 18.8 to 19.1 % if the
+      flow is held at its first value, and 19.6 to 19.7 % if it falls with the cylinder's pressure. So fresh air
+      at the stated rate covers that fault by a thin margin or not at all, and F4 now says that.
+    - With the melt removed as it forms, four cells of F2's first lid table go through, not three.
+    - The room monitor's manual gives the default of its 4-20 mA output both ways; I had written "off by default".
+    - "The Wiegmann's heights should differ by millimeters" had nothing behind it: the Saginaw's real collar moved
+      its lid 15.7 mm.
+    - F12 quoted a lid swing (21°, stopped by the head's mirror block) that the same paragraph of the CAD's notes
+      had already replaced (25°, stopped by the beam tube's lens collar).
+    - The fiber's "200 mm" in the receiving draft may be a radius or a diameter; the draft says it does not know.
+18. **The check of my final report against this file** (a helper; 23 rows) found the report stating several
+    things more strongly than this file does, among them a worst case given as the case, for the second time
+    (correction 2). The report was rewritten before it was posted.
 
 ## What was read, and at which commits
 
@@ -119,15 +146,15 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 | # | Rating | Finding | Who, by when | Against the earlier reviews |
 |---|---|---|---|---|
 | F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run and PR 500's owner decide the half-shells' fastening (tool screws, a slow-release knob, or a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
-| F2 | **must-fix for the documents; for the deck, should-fix for builds and must-fix before S2's first power step** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid or its gasket. My check, confirmed by an independent one: with the cover-slide holder fitted the direct beam cannot reach the floor, a wall or the lid: it stays on the aluminum deck and the parts standing on it. If the deck reflects like a mirror, up to 360 W goes on to the stainless lid and the door gasket; an oxidized or sooted 14 gauge lid holds that for 6 to 36 s by three models (about half that if the melt is blown clear as it forms), a clean one for five minutes or more. If the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified. In a build it takes two faults to stand the beam there; at S2, where the beam is parked on purpose, one | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
+| F2 | **must-fix for the documents; for the deck, should-fix for builds and must-fix before S2's first power step** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid or its gasket. My check, confirmed by an independent one: with the cover-slide holder fitted the direct beam cannot reach the floor, a wall or the lid: it stays on the aluminum deck and the parts standing on it. If the deck reflects like a mirror, up to 360 W goes on to the stainless lid and the door gasket; an oxidized or sooted 14 gauge lid holds that for 6 to 36 s by three models (3 to 13 s if the melt is blown clear as it forms), a clean one for five minutes or more if its absorptance stays low. If the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified. In a build it takes two faults to stand the beam there; at S2, where the beam is parked on purpose, one | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 23 places, with 13 more where the documents disagree with each other (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent, and soon: PR 505's question list says three of the LSO's answers block S2's first emission, so the packet is on the path to first light | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
-| F4 | should-fix for the figures and the hardening; **must-fix before the first argon:** knowing whether the enclosure's air is fresh, and deciding where the cylinder and its line relief stand | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; the maker's manual doesn't say what the room monitor's relay does when the monitor loses power; and three single faults release argon upstream of every valve the monitor closes (a hose off, a failed regulator, a broken high-pressure side) | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
+| F4 | should-fix for the figures and the hardening; **must-fix before the first argon:** knowing whether the enclosure's air is fresh, and deciding where the cylinder and its line relief stand | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; the maker's manual doesn't say what the room monitor's relay does when the monitor loses power; and three single faults release argon upstream of every valve the monitor closes (a hose off, a failed regulator, a broken high-pressure side) | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). A failed regulator's flow: **known, deferred** (PR 506 gives the 950 std L/min and leaves the calculation to a later run); what it does to the room's oxygen is **new**. The duct, the orifice's place and the relay: **new** |
 | F5 | should-fix | Pressure relief: sized around the Saginaw door, which lifts at 22 mbar. The Wiegmann door is clamped on three sides (the repo's own chamber study puts its seal at about 345 mbar), so the shop-made pallet is the only relief; it is also an unfiltered path from the box to the room that no dust document lists; and one of the two holes drawn in the door lands on its ground stud | Sterling at the bench after the box arrives (about Dec 30), then the gas run | **new** |
 | F6 | should-fix | A mirror that stops following its command is seen by nothing: the position-acknowledge bits are left out of the status mask, and the layer camera is deferred. The fast stop when a guard opens is firmware only | The firmware and wiring runs, before first light at power | **known, still open** (PR 653). On the firmware-only stop PR 653 **concluded differently**; I think that waits on F1's measurement |
 | F11 | **must-fix before the first powder build** (not a Jan 4 blocker) | The after-build air vent has nothing to move the air: with the argon off, no fan, pump or exhaust draw pushes air through the box, and the sensor that would show it is deferred. A timed vent would open a box still full of argon, with the condensate not yet passivated. It needs no fault: it is the normal end of every build | The gas run and PR 505's owner, before the first powder build | **new** (found by the EHS claim check) |
 | F7 | later (a check at ordering) | Eyewear is not bought yet. Read the laser's wavelength off its test sheet before ordering: the pair named (Thorlabs LG1) is rated to 1080 nm, 10 nm above the laser's nominal line, and its direct-beam figures in the documents are for 300 W | Sterling, at the Jan 4 order | **known, still open** (PR 561 and the Dec 18 review) |
 | F8 | later | The E-stop opens the laser chain and the heaters only. It does not cut the motors' power or the argon (the supervisor stops the stages in software, and only while the laser is armed). Say so on the label and in the documents | The procedures run | the fact is recorded in PR 653; **new** as a finding |
-| F12 | later (free if decided before the door is drilled) | Nothing holds the lid open. It swings only 21 to 25° before it meets the head, so it cannot rest open, and no stay, prop or hold-open is in any parts list, drawing or procedure. Hands are under it at every hopper fill, depowdering and wipe-down | The mechanical run, when the door's holes are laid out on the real box | **new** (fifth pass) |
+| F12 | later (free if decided before the door is drilled) | Nothing holds the lid open. It swings free only to 25° (its front edge about 125 mm up) before its camera port meets the beam tube's lens collar, so it cannot rest open, and no stay, prop or hold-open is in any parts list, drawing or procedure. Hands are under it at every hopper fill, depowdering and wipe-down | The mechanical run, when the door's holes are laid out on the real box | **new** (sixth pass) |
 | F9 | known, still open | The chain is below its required performance level, and the bought key switch has too few contacts (PR 500 says so) | PR 500's owner, before first light | **known, still open** (PR 500 already asks for separate cables and rates the thermostats PL b); the relay maker's own conditions are new evidence for both |
 | F10 | known, still open | The $35,000 build drops parts the software and the board need (PR 505's README says so) | PR 505's and the budget's owners | **known, still open**; the reset prompt is **known and fixed** in software (PR 556, 4c8bb18a) |
 
@@ -166,7 +193,8 @@ comes back is the bed's own scatter through the window, from about 0.45 m: about
   at first hand). The clamps do not make the lid a slow guard, as I first wrote: they are undone before the lid's
   switch opens, as any screw is. The lid is second only because the tube has to come off first.
 - *Standard, read at first hand from its public preview* ([`datasheets.md`](datasheets.md), last section): ISO
-  14119:2013 clause 4.2, for a guard that is interlocked but not locked, "The access time shall be longer than the
+  14119:2013 clause 4.2 (the 2013 edition; a 2024 edition exists and was not read), for a guard that is interlocked
+  but not locked, "The access time shall be longer than the
   overall system stopping performance." The half-shells are such a guard. By the makers' figures the stopping
   performance is up to 515 ms; the access time is about 75 ms (fix 3 below). As drawn, the clause is not met unless
   this laser stops far faster than its maker's bound.
@@ -252,8 +280,10 @@ what my first run got wrong (a stale lid height, correction 8 above) and that so
 "thick aluminum" are thin stainless (below).
 
 Every height in this finding is the CAD's, and the CAD still draws the Saginaw box: its lid, its collar and its
-gasket. The Wiegmann is the same nominal size, so its own heights should differ by millimeters, which moves these
-numbers a little. They are not in the repo; the box itself will show them.
+gasket. The Wiegmann is the same nominal size, but its collar, gasket and door are its own and are not in the
+repo. When the Saginaw's real collar was drawn, its lid moved 15.7 mm (`cad/README.md` lines 298-300), and
+correction 8 shows what that did here. Take these numbers as good to a centimeter or two until the box is
+measured (the third re-read's point; I had written "millimeters" with nothing behind it).
 
 The gate's reach (89 mm at the powder plane) is the ray through the Ø90 window's edge. The Ø92 holder, about 42 mm
 lower and centered differently, cuts it to 26-33 mm from the lens axis toward the front. The independent check found
@@ -267,7 +297,8 @@ the beam is Ø1.04 mm at 94 kW/cm² peak. Ten millimeters of aluminum takes that
 clean (the gate's own screening, and mine: a 370 K rise at absorptance 0.2, the high end for clean aluminum), so a
 smooth deck stays a mirror and returns about 90 % (absorptance 0.1, the low end; each figure is the safe-side one
 for its use). On the lid, 216 mm above the deck, that is up to 360 W in a Ø5.3 mm spot. The tables below were run
-for Ø5.0 mm, from the stale lid height; at Ø5.3 mm the times are 3 to 35 % longer and the same cases hold
+for Ø5.0 mm, from the stale lid height; at Ø5.3 mm the times are 3 to 35 % longer (so the tables' times are 3 to
+26 % short) and the same cases hold
 ([`checks/out/lid_cad_height.md`](checks/out/lid_cad_height.md)). The runs use 1.52 and 1.90 mm for 16 and 14
 gauge; stainless sheet of those gauges is 1.59 and 1.98 mm, which is again slightly on the safe side.
 
@@ -282,8 +313,10 @@ How to read these cells (added after the independent model below was in):
 
 - "Holds" means not melted through in the 300 s each run lasted. A face can be molten and still hold.
 - The melt is left in place. If each bit of melt is taken away the moment it forms (blown, spattered or dripped
-  clear), the independent model's times are about half, and three cells that hold go through: 14 gauge at 360 W
-  and 0.45 in 49 to 99 s, 16 gauge at 360 W and 0.35 in 68 to 267 s, and 14 gauge at 250 W and 0.80 in 30 to 62 s.
+  clear), the independent model's times are a third to a half as long, and four cells that hold go through: 14
+  gauge at 360 W and 0.45 in 49 to 99 s, 16 gauge at 360 W and 0.35 in 68 to 267 s, 14 gauge at the recipe's 250 W
+  (225 W on the lid) and 0.80 in 30 to 62 s, and 16 gauge at 250 W and 0.60 in 61 to 139 s (in three of its four
+  runs; at the CAD's spot and 1.59 mm the crater stalls two-thirds of the way through).
   A pool a few millimeters wide under a sheet should be held by surface tension, so the table is probably nearer
   the truth than that lower bound, but a heat-flow model can't rule spatter out.
 - These cells are from my first model, which fixes the hot face's emissivity at 0.5 whatever the absorptance. I had
@@ -312,8 +345,8 @@ reflection spread into a lobe (the angle is the lobe's 1/e² half-width; 14 gaug
 A 16 gauge lid is worse by one row: it still goes in 36 s at ±2° and 0.60. So the answer to "burn-through time at the
 unconfirmed wall thickness" is: **a lid that stays clean and bright is not through in 5 minutes at either gauge if the melt stays in place,
 though its inner face starts to melt within 13 to 70 s; under a deck that reflects like a mirror, an oxidized or
-sooted lid goes in 6 to 36 s at 14 gauge and 3 to 10 s at 16 gauge by three models, and in about half that if the
-melt is blown or drips clear as it forms; and a deck blasted like the build plates takes the lid out of the question
+sooted lid goes in 6 to 36 s at 14 gauge and 3 to 10 s at 16 gauge by three models (3 to 13 s and 2 to 5 s if the
+melt is blown or drips clear as it forms); and a deck blasted like the build plates takes the lid out of the question
 at any gauge.** Where the faced deck sits between
 those is not knowable from the files. Two things decide whether the lid stays clean:
 
@@ -380,7 +413,7 @@ So with the Wiegmann's probable 14 gauge, a hole in the lid is unlikely: two fau
 few minutes of S2's power steps, together with a near-mirror deck. That is why, for builds, the deck is a
 should-fix and not a must-fix. S2 is different: one fault is enough there, which by the request's rule makes the
 deck's finish or cover a must-fix, with S2's first power step as its deadline and not Jan 4 (the second re-read
-held my first rating against my own text on this). It is also the case the Class 1 claim has to cover (a guard
+checked my first rating against my own text on this, and the text was right). It is also the case the Class 1 claim has to cover (a guard
 must hold a foreseeable fault for as long as nobody intervenes), the documents answer it with a strip that isn't
 there, and closing it costs a line on a drawing.
 
@@ -425,12 +458,13 @@ the door's edge when it arrives settles it.
 - *An independent model* ([`lid-independent.md`](lid-independent.md), scripts in
   [`checks/lid_independent/`](checks/lid_independent/); added in the sixth pass). Both models below are mine, so a
   helper that had not seen my scripts or tables wrote its own (an enthalpy model in rings, with a stiff
-  integrator), checked it against two exact solutions (within 0.1 %) and on three meshes, and wrote its tables
+  integrator), checked it against two exact solutions (within 0.1 % at steady state and from 2 s on; 0.2 % at
+  0.5 s and 1.5 % on the back face at 0.1 s) and on three meshes, and wrote its tables
   before opening mine. I re-ran those checks and three of its cases; they reproduce. With the melt left in place:
   - it gives the same verdict as my first model in 15 of 16 cells and as my second in all 22;
   - its burn-through times are 1.06 to 1.43 times my first model's (mine are the shorter) and 0.76 to 0.97 of my
     second model's;
-  - the one cell that differs is 14 gauge at 225 W and 0.80: 73 s in my first model, "holds, with the back face at
+  - the one cell that differs is 14 gauge at 225 W on the lid (the recipe's 250 W) and 0.80: 73 s in my first model, "holds, with the back face at
     the solidus" in its. The cause is an input, not the method: my first model fixes the hot face's emissivity at
     0.5, and my second and the helper's set it equal to the absorptance. With 0.5 in the helper's model that cell
     goes at 95 s and all sixteen verdicts match, with the other times within 5 to 13 %. A sooted face that absorbs 0.80 also
@@ -447,7 +481,7 @@ the door's edge when it arrives settles it.
   case on the lid it gives 31 s where the first model gives 19 s (14 ga, 0.60), 8.5 s against 6.0 s (0.80), 27 s against
   24 s and 7.4 s against 6.3 s (16 ga, 0.45 and 0.60), and the same "holds" at 0.35 on 14 ga. The two disagree by up to
   a factor of 1.6 near the threshold, and at the margin they disagree on whether a case holds: 14 gauge at 225 W
-  and 0.80 goes through at 73 s in the first model, while the second has the sheet's middle molten at 32 s and the
+  on the lid and 0.80 goes through at 73 s in the first model, while the second has the sheet's middle molten at 32 s and the
   back still solid at 300 s; 16 gauge at 360 W and 0.35 holds in the first and has its middle molten at 69 s in the
   second. Away from the margin they agree. Part of their disagreement is the emissivity (0.5 in the first, equal
   to the absorptance in the second), not the kind of model: the independent model showed that.
@@ -557,16 +591,21 @@ line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-
    question put to EHS (EHS-O6) is about a whole cylinder released by accident.
 2. **Is the enclosure's 337-391 CFM fresh air?** *Measured:* the room sheet says a dehumidifier "supplies 337-391 CFM
    through a MERV 13 filter". If that is outside or building air, the ordinary builds and the hose-off case are
-   covered (42 CFM holds 19.5 % against a T3 build, about 175 CFM against the hose-off case below). A failed
-   regulator (550 CFM) and a broken high-pressure side are not covered even then: with 337-391 CFM of fresh air a
-   failed regulator still holds the enclosure at about 18.7 to 19.0 % for the ten minutes its cylinder lasts
-   (*calculated;* added after the second re-read, where I had written "every case"). If it recirculates, none is. No document for
+   covered (42 CFM holds 19.5 % against a T3 build, about 175 CFM against the hose-off case below). A broken
+   high-pressure side is not covered even then, and a failed regulator only by a thin margin, if at all: holding
+   19.5 % against its full 950 std L/min takes 550 CFM. With 337-391 CFM of fresh air, a release held at that flow
+   takes the enclosure under 19.5 % after about 4 minutes and to 18.8 to 19.1 % by the time the cylinder is empty;
+   if the flow falls with the cylinder's pressure, as it should through a fixed seat, the dip bottoms at 19.6 to
+   19.7 %, and with two cylinders behind the seat at 19.4 to 19.5 % (*calculated,*
+   [`checks/failed_regulator_fresh_air.py`](checks/failed_regulator_fresh_air.py); I first wrote "every case",
+   then a steady-state figure the cylinder does not last long enough to reach, which the third re-read caught).
+   If it recirculates, none is. No document for
    EHS says which, and it is the first thing to find out. *Suspected:* a plug-in 120 V dehumidifier
    (`day0/cb154-facility.md` line 25) normally returns the room's own air, so unless this one is ducted to outside
    air, assume none. **The rating hangs on it:** with fresh air this finding is a
    should-fix (wrong figures and cheap hardening). Two things are must-fix before the first argon whatever the answer: knowing the answer, and deciding where the
-   cylinder and its line relief stand, because for a failed regulator or a broken high-pressure side the alarm and
-   the way out are the only layer with fresh air or without. With recirculated air, the room monitor is the only
+   cylinder and its line relief stand, because for a broken high-pressure side (and, within the margin above, a
+   failed regulator) the only protection is the alarm and a clear way out, fresh air or not. With recirculated air, the room monitor is the only
    thing between
    an ordinary T3 build and a room under 19.5 %, and items 3, 5 and 8 are then gaps in that one layer: must-fix
    before the first argon.
@@ -578,11 +617,15 @@ line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-
    after the second re-read): it vents at the 40 psig line relief, which is also upstream of every valve.
    *Measured:* GAS.md's own model figure is "about 950 std L/min" (lines 85-87), and it leaves the relief's make,
    its flow and where its outlet points open. *Calculated* ([`checks/out/room_o2.md`](checks/out/room_o2.md)):
-   19.5 % in 2.3 minutes in the closed enclosure, and the cylinder empty in 10. My own arithmetic with the valve
+   19.5 % in 2.3 minutes in the closed enclosure and the cylinder empty in 10, if the flow is held; 2.6 minutes, with
+   the cylinder two-thirds gone at 10, if it falls with the cylinder's pressure. My own arithmetic with the valve
    makers' formula for choked gas flow (from memory of Swagelok's sizing bulletin) gives 950 std L/min for
    Cv 0.042 at 2,015 psia, so the figure stands; the regulator's Cv itself I did not find at first hand, and at
-   half or twice that Cv the time is about 5 minutes or 1. With PR 517's two-cylinder changeover on the line, a
-   failed line regulator would have both cylinders behind it (11.4 % in the closed enclosure, my figure for two).
+   half or twice that Cv the time is about 5 minutes or 1. With two cylinders on the line (the parts list's G2b
+   header, which "can feed both cylinders together", or PR 517's changeover, which switches sides by itself), a
+   failed regulator has both behind it (11.4 % in the closed enclosure, my figure for two). Behind the changeover
+   the line regulator sees the changeover's outlet pressure and not 2,000 psig, so the 950 std L/min does not
+   carry over to that layout.
    The valve proposed for the hose does not close this one; only where the relief's outlet goes, or where the
    cylinder stands, answers it.
 4. **Altitude.** *Calculated:* at Provo (85.7 kPa) a standard liter fills 1.18 L, so every release is 18 % bigger
@@ -693,7 +736,8 @@ every decay test. Lay out the relief's hole on the real door, clear of the groun
 relief to P-08b's list of places where condensate can leave the box. Bring back the box-pressure transmitter (PR 517's
 G6b, deferred) and have the supervisor close the argon valves on over-pressure, so that something besides the pallet
 answers a blocked exhaust. Two things for the procedures and the EHS packet, found on a second reading of PR 505's
-drafts: (1) P-07e opens the box with "undo the two latches", which are the Saginaw's. With four screw clamps on a
+drafts: (1) P-07e and P-07a open the box with "undo the two latches" (P-07a: "the two quarter-turn latches"),
+and the SOP and the alignment draft close it with "latch it"; those are the Saginaw's. With four screw clamps on a
 lid that no longer vents itself, add "the box's gauge reads zero" before the clamps are undone. (2) The dust
 analysis's scenario 2 (a deflagration in the box) describes a box "built for argon at +5 to +10 mbar behind a relief
 below +20 mbar" whose "door or window could fail toward the operator". That was written for the Saginaw. A clamped
@@ -809,13 +853,16 @@ find the gas still on. Say on the button's label what it stops, and name the arg
 
 ### F12. Nothing holds the lid open
 
-*Measured on the files:* the lid turns on hinges at the back and "swings **21°** in FT-1 before the layer camera
-meets the head's input-mirror block", 25° at most (`cad/README.md` lines 301-305; `cad/ft_model.py`,
-`door_free_deg`). At that angle its weight closes it. A search of the whole fast-track tree at 499a3a4, and of PRs
+*Measured on the files:* the lid turns on hinges at the back and swings free to 25°, its front edge about 125 mm
+up, before its camera port meets the beam tube's lens collar (`cad/ft_model.py`, `door_free_deg=25.0`: "at 26 the
+door's camera port meets the beam-tube lens collar (MK-10)"; P-07a: "It swings free to 25°, its front edge about
+12 cm up"). The CAD opens it to 21°. (I first quoted an older limit from `cad/README.md` lines 301-303, 21° at the
+head's mirror block, which the same paragraph replaces under issue 493; the third re-read caught it.) At that angle
+its weight closes it. A search of the whole fast-track tree at 499a3a4, and of PRs
 505 and 562, finds no stay, prop, gas spring or hold-open, in the parts lists, the CAD notes, the shop pieces or the
 procedures; the second check is the parts list itself (`parts.csv`), which has no such row. The procedures put
 hands under the raised lid at every hopper fill (P-07a), depowdering and wipe-down (P-07e), one of them holding a
-scoop of powder. The lid is a stainless door with the window stack on it: a few kilograms (my estimate), falling
+can or a spatula of powder. The lid is a stainless door with the window stack on it: a few kilograms (my estimate), falling
 about 120 mm onto a wrist across the box's sheet-metal collar, or onto an open can of powder.
 
 **Smallest fix.** A stay that locks at the open angle, drilled for while the door is on the mill. The Wiegmann's
@@ -856,7 +903,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | The 40 psig line relief (already on the buy list as W12, make not chosen): pick one with a stated flow and a threaded outlet, and decide where that outlet points or where the cylinder stands. A failed regulator vents there, upstream of every valve: up to about 950 std L/min by PR 506's model figure, which is 19.5 % in about 2 minutes in a closed enclosure | F4, fault 24 | no change, or a little more for the threaded outlet |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
 | A second relief for the box (a 1/2 in. check valve cracking at 1/3 to 1/2 psi whose maker gives its flow at 60 mbar, or a shop-made oil-filled seal leg with a trap that keeps its oil out of a cooling box), only if the clamped lid proves tight at 60 mbar | F5 | under $60 |
-| The box-pressure transmitter PR 517 chose and the $35,000 build deferred (G6b) | F5, faults 14 and 36 | about $255 (PR 517's price) |
+| The box-pressure transmitter PR 517 chose and the $35,000 build deferred (G6b) | F5, faults 14 and 36 | $250 to $490 (PR 517's estimate, from another model's price of $255) |
 
 **Machining.**
 
@@ -868,7 +915,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | The beam tube's half-shells | Decide the fastening before the toggle clamps' holes are drilled, with PR 500's fix: tool screws, a slow-release knob that opens the switch first, or a guard lock | F1 |
 | The gas panel plate | Leave room for the vent's air mover and its flow indicator | F11 |
 | The box's door: a stay | Drill for a stay that holds the lid at its open angle | F12 |
-| The deck's stud holes | **Check before the deck is cut.** The pattern carries over (the Wiegmann's studs are 7.24 × 11.24 in. apart, the Saginaw's 7.25 × 11.25). The holes do not: the shop program still drills MK-01 "5.5 through" for "#10 panel studs" (`fab/parts.py`, unchanged on PR 504 at cf54bf0), while the CAD's notes say the box's studs are 3/8-16 collar studs with a Ø15.87 collar, the back two cut off flush and the front two cleared at Ø18 (`cad/README.md` lines 309-311). The Wiegmann's studs are called 5/8 in. long where the Saginaw's are 28.6 mm, so the clamp cups and nuts may change too. I first wrote "no change expected"; the cold re-read caught it | for the mechanical audit; measured on the files |
+| The deck's stud holes | **Check before the deck is cut.** The pattern carries over (the Wiegmann's studs are 7.24 × 11.24 in. apart, the Saginaw's 7.25 × 11.25). The holes do not: the shop program still drills MK-01 "5.5 through" for "#10 panel studs" (`fab/parts.py`, unchanged on PR 504 at cf54bf0), while the CAD's notes say the box's studs are 3/8-16 collar studs with a Ø15.87 collar, the back two cut off flush and the front two cleared at Ø18 (`cad/README.md` lines 309-311). The Wiegmann's studs are called 5/8 in. long where the Saginaw's are 28.6 mm, so the clamp cups and nuts may change too. I first wrote "no change expected"; the cold re-read caught it. Not rated here, because it is outside my topic: as programmed the deck would not go over the studs, so for the mechanical audit it is at least a should-fix (a deck cut twice) | for the mechanical audit; measured on the files |
 
 **On hold, and why it should stay there:** the numbers sheet and the packet for the Laser Safety Officer (F1, F2, F3).
 
@@ -885,7 +932,7 @@ needs one gas fitting in a wall, and comes before the door is cut.
    collar's diameter and height and the stud's length, and hold them against the deck's drawing, which still has
    holes for #10 studs (see the machining table).
 4. **The door.** Which long side the hinge is on, where the four clamps, the hasp and the ground stud sit, and how
-   far the lid swings before it meets the head. Lay out the relief, the vent bulkhead, the lid switch's key and a
+   far the lid swings before it meets the beam tube's lens collar. Lay out the relief, the vent bulkhead, the lid switch's key and a
    stay (F12) on the real door.
 5. **The clamps.** Do they need a tool? Time one full opening of the lid; PR 500 §7 asks for that number.
 6. **The lid's leak pressure.** The box comes with no holes, so this waits for the first gas bulkhead in a wall (a
@@ -894,12 +941,14 @@ needs one gas fitting in a wall, and comes before the door is cut.
    of water is 1 mbar). The box rises about 1.2 mbar a second at that flow (PR 506's model), so 60 mbar comes in
    under a minute: go in steps. Stop at 60 mbar. Write down where the gasket first leaks, or "tight at 60".
    Make the tube 0.7 m tall and no taller: it then blows its water out at about 70 mbar and is its own relief. At
-   60 mbar the lid carries about 500 N and a 14 gauge wall bows by 1 to 3 mm (*calculated,* flat-plate formulas):
+   60 mbar the lid carries about 500 to 750 N (the area inside the collar, or the whole door) and a 14 gauge wall
+   bows by 1 to 3 mm (*calculated,* flat-plate formulas):
    well inside what the box takes.
 7. **The lid switch's key.** 200 mm or more from the hinge line at the place planned for it.
 
 **When the laser arrives:** before anything else, look along the whole fiber cable for a kink, a dent or a crushed
-jacket, and keep every bend above 200 mm while it is handled (the receiving draft's rule, P-01); find in its manual
+jacket, and keep every bend above a 200 mm radius while it is handled (the maker's figure for a stressed fiber; the
+receiving draft, P-01, has "200 mm" without saying radius or diameter); find in its manual
 whether the cable carries a break-detection loop (fault 37). Read its wavelength and its collimator's beam diameter
 off its test sheet (F7; every number on the LSO sheet assumes 5 mm); find the interlock response time and the interlock loops'
 current in the manual that came with it (F1; the safety relay's contacts need 4 mA or more). Leave the interlock
@@ -907,8 +956,8 @@ loops open, with no jumpers, until the box and the chain exist: the stop-time te
 box.
 
 **When the room monitor is mounted, before the cylinder is connected:** run the maker's clean-air calibration; set
-the alarm relay to N.C.; turn the 4-20 mA output on (the manual has it off by default, and the supervisor faults
-on a lost loop); pull the monitor's plug and see K4 drop (F4).
+the alarm relay to N.C.; see that the 4-20 mA output is on (the manual gives its default both ways, off on p. 5 and
+on on p. 11, and the supervisor faults on a lost loop); pull the monitor's plug and see K4 drop (F4).
 
 ## The Class 1 enclosure: its openings, and how it is to be checked
 
@@ -960,7 +1009,7 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 13 | Supervisor commands a point off the bed | FIELD_LIMIT (host), FW-7 (firmware) | list refused | | | | no, unless both fail: then F2 |
 | 14 | Exhaust blocked or HEPA loaded | pallet relief lifts at 18.5 mbar | on | on, **venting unfiltered at the lid** | | | condensate and argon into the room (F5) |
 | 15 | Argon hose off before the orifice | room monitor, minutes later | on | **free flow until the cylinder valve is shut; the monitor's valves are downstream** | | | **yes: 19.5 % in about 7 min in a closed enclosure (F4)** |
-| 16 | Room monitor loses its own power | the supervisor, by the lost 4-20 mA loop (software, not rated, and only if the monitor's 4-20 mA output has been turned on: it is off by default). In hardware, *data sheet:* not stated | on | closed by the supervisor while it runs; **in hardware unknown: stays on unless the relay opens on power loss** | | | argon with no monitor, if the 4-20 mA output is left off or the supervisor is not running (F4 item 5) |
+| 16 | Room monitor loses its own power | the supervisor, by the lost 4-20 mA loop (software, not rated, and only if the monitor's 4-20 mA output is on: the manual gives its default both ways, off on p. 5 and on on p. 11, so read the setting off the unit). In hardware, *data sheet:* not stated | on | closed by the supervisor while it runs; **in hardware unknown: stays on unless the relay opens on power loss** | | | argon with no monitor, if the 4-20 mA output is left off or the supervisor is not running (F4 item 5) |
 | 17 | Room monitor's sensor fails or expires | the monitor: "any internal detector problem will cause the ... alarm relay to activate" | on | closed | | | no |
 | 18 | Room oxygen under 19.5 % | monitor's relay drops K4 | **stays on**; the supervisor stops the build in software | closed | | | leave the room; the build ends in a box that is losing its argon |
 | 19 | Trace oxygen analyzer reads low when the box isn't | nothing: one analyzer, and the percent transmitter is deferred | fires into air | on | on | | fire or deflagration in the box (P-08b scenario 2) |
@@ -968,7 +1017,7 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 21 | Thermocouple opens | the PID's sensor-break action; the supervisor | stops in software | on | off | | no |
 | 22 | Cover slide fouled, window ring heats | supervisor at 65 °C (if the deferred thermocouple is fitted); thermostats at 75 °C in the chain | off | on | on | | no |
 | 23 | Mains fails | everything drops | off | closed | off | stops | box cools in still argon; room monitor dark |
-| 24 | Regulator creeps or fails open | line relief at 40 psig (make not chosen) vents by the cylinder; the room monitor, a minute or two later | on | **the relief vents to the room: up to about 950 std L/min with the seat failed open (PR 506's model figure). Every valve is downstream of it;** the orifice still caps the box | | | **yes, for a failed seat: 19.5 % in about 2 min in a closed enclosure and the cylinder empty in 10 (F4 item 3). Nothing closes it but the cylinder valve.** A creeping seat only weeps |
+| 24 | Regulator creeps or fails open | line relief at 40 psig (make not chosen) vents by the cylinder; the room monitor, a minute or two later | on | **the relief vents to the room: up to about 950 std L/min with the seat failed open (PR 506's model figure). Every valve is downstream of it;** the orifice still caps the box | | | **yes, for a failed seat: 19.5 % in 2 to 3 min in a closed enclosure and the cylinder empty in 10 or more (F4 item 3). Nothing closes it but the cylinder valve.** A creeping seat only weeps |
 | 25 | Cooling water lost | the laser's own protection; the head's flow switch is read in software | off, if the laser trips | | | | no |
 | 26 | One data pair to the head lost (a wire, a pin) | **nothing:** the clock and status are still good (PR 653's B3) | keeps emitting; every vector along the dead axis is a standing spot for that vector's tens of milliseconds | on | on | | not directly; as row 9 |
 | 27 | Laser not in modulation mode (a setting) | the supervisor reads the mode back before emission (PR 556, 25e8fee7); never yet tried on the laser | would ignore the gate and emit at the analog set point | | | | not while the box is closed; every gate-side protection is void (PR 653's S3), and the harm inside is row 12's |
@@ -981,16 +1030,20 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 34 | The power set-point line fails high (a wire, a jumper, a wrong mode) | nothing compares the laser's delivered power with the command: the power monitor is only recorded (io-list L-06); the mode is read back before emission (PR 556) | emits up to 400 W where less was asked | | | | not with the box closed; a "low-power" first light or seam survey would run at full power unnoticed (my reading) |
 | 35 | The collimator's clamp left loose after service | nothing; the guide-beam check after beam-path service (P-06d, A16) | emits normally | | | | no while it sits in its sleeve, where gravity holds it (my reading); an open collimated beam if it is ever out with the loops closed |
 | 36 | The argon runs out or stops mid-build (in the $35,000 build) | the operator, at the dial gauge. The cylinder and box pressure transmitters are deferred (PR 517's G2d and G6b), and the trace analyzer's sample is pushed only by the box's own pressure (io-list G-05: "no pump as standard"), so the sample stalls when the argon does and the reading stays low (my reading) | keeps firing | none | on | continues | not directly: a fire stays in the closed box. But the one reading that should stop the laser is stale just when it is needed |
-| 37 | The delivery fiber is damaged outside the box: bent under its minimum radius, crushed, or hurt in freight (added in the fifth pass; my reading) | not known for this unit. Nothing in the repo says its cable carries a break-detection loop, and the I/O list has no such signal. The laser's own back-reflection trip may or may not act (*suspected*) | emits from the damaged spot until it trips or someone stops it | | | | **yes: the 2 m of fiber from the laser to the head is outside every enclosure** (a bare fiber end is a 23 m hazard distance on the LSO sheet). The guards are the receiving draft's rule (no bend under 200 mm) and the weekly check. The route as drawn has four bends at R 145 (`fast-track/README.md` line 669): above the maker's minimum for an unstressed fiber (100 mm), below its figure for a stressed one and the receiving rule's (200 mm) |
+| 37 | The delivery fiber is damaged outside the box: bent under its minimum radius, crushed, or hurt in freight (added in the sixth pass; my reading) | not known for this unit. Nothing in the repo says its cable carries a break-detection loop, and the I/O list has no such signal. The laser's own back-reflection trip may or may not act (*suspected*) | emits from the damaged spot until it trips or someone stops it | | | | **yes: the 2 m of fiber from the laser to the head is outside every enclosure** (a bare fiber end is a 23 m hazard distance on the LSO sheet). The guards are the receiving draft's rule (no bend under 200 mm) and the weekly check. The route as drawn has four bends at R 145 (`fast-track/README.md` lines 669-670): above the maker's minimum for an unstressed fiber (100 mm), below its 200 mm for a stressed one, and below the receiving draft's 200 mm if that is a radius (the draft says it does not know whether it is a radius or a diameter) |
 
 Seven rows end with a person at risk after one fault: row 2, where the stop comes but up to 515 ms late; rows
 15, 24, 29, 32 and 37, where no automatic stop is known to reach the cause; and row 16, where the only stop is in
-software and works only if the monitor's 4-20 mA output has been turned on. Nothing detects rows 9, 12, 19, 26, 32, 34 and 35
-when they happen; row 36 is left to the operator's eye on a dial, and rows 3 and 4 wait for the next proof test.
-Row 19 is the worst of the undetected ones for the machine (the laser fired into air: a fire or deflagration in
-the closed box). Row 30 is not a fault, which is the point of F11.
+software and works only if the monitor's 4-20 mA output is on. Nothing detects rows 9, 12, 19, 26, 32, 34 and 35
+when they happen (row 32 is in both lists, so thirteen rows in all); row 36 is left to the operator's eye on a
+dial, and rows 3 and 4 wait for the next proof test. Row 19 is the worst of the undetected ones (the laser fired
+into air: a fire or deflagration in the closed box). It is not among the seven because, by my reading, it needs
+more than the one fault: the box left un-purged as well as the analyzer reading low, and for a deflagration powder raised and lit.
+If it does happen, the dust analysis's own consequence is a "door or window could fail toward the operator", and
+the Wiegmann's clamped door holds more before it lets go (F5). Row 14 is an exposure to what weeps at the lid, not
+counted as an injury. Row 30 is not a fault, which is the point of F11.
 
-**One deferred part would close three of these gaps.** PR 517's box-pressure transmitter (G6b, about $255, deferred
+**One deferred part would close three of these gaps.** PR 517's box-pressure transmitter (G6b, $250 to $490 by PR 517's estimate, deferred
 until "after first coupons") is the only electrical sign of a box going over pressure behind a clamped lid (F5, row 14), of
 argon lost mid-build (row 36) and of a purge that never started (PR 517's own "purge check": "a hose off or the lid
 open"). PR 517 §2.6 proposes the over-pressure and under-pressure checks as warnings and the purge check as a
@@ -1095,7 +1148,7 @@ are its own, on Dec 25):
   lockout. *Published,* in support: no limiting oxygen concentration for aluminum in argon was found in the
   literature either (8.5-9.5 % in nitrogen for about 20 µm powder); the machine's 1,000 ppm start limit is far under
   any plausible value. The incident plan's first step for a fire in the box ("E-stop; lid shut") is consistent with
-  what the E-stop does. The one addition is the relief as a path out of the box (F5). In the fifth pass I read
+  what the E-stop does. The one addition is the relief as a path out of the box (F5). In the sixth pass I read
   P-08b, P-08c, P-07e and P-07h again, looking only for what could hurt someone that the drafts do not already
   mark as a gap. I found two things, both consequences of the new box and both under F5: the lid-opening step
   names the Saginaw's latches, and the deflagration scenario describes the Saginaw's door.
@@ -1122,8 +1175,9 @@ are its own, on Dec 25):
   fails, and the head's hard-stop angle.
 - The lens's real exit pupil. The repo brackets the pivot at 296 to 439 mm above the focus; my worst cases and the
   independent check's sit at the 296 end. The lens's exit clear aperture is not in the files either.
-- ISO 13855 itself (its hand speeds are from a published summary) and the part of ISO 14119 on delay fasteners.
-  Clause 4.2 of ISO 14119:2013, which F1 quotes, I did read, in the standard's public preview.
+- ISO 13855 itself (its hand speeds are from a search extract of a published summary), the part of ISO 14119 on
+  delay fasteners, and the 2024 edition of ISO 14119. Clause 4.2 of ISO 14119:2013, which F1 quotes, I did read,
+  in the standard's public preview.
 - What a door gasket does under the reflected beam, and where a small molten pool on the deck sends the light
   (F2). Neither was modeled.
 - Thorlabs' LG1 sheet at first hand.
@@ -1174,8 +1228,9 @@ are its own, on Dec 25):
   is under 4 mA, the contacts may fail to make (safe, but the laser won't arm). Measure it when the loops are mapped.
   Find in the laser's own manual whether its delivery cable carries a break-detection loop: nothing in the repo
   says, and the 2 m of fiber between the laser and the head is outside every enclosure (fault 37). The route as
-  drawn has four bends at R 145 (`fast-track/README.md` line 669), under the receiving draft's own rule of 200 mm
-  (P-01); one of the two should change.
+  drawn has four bends at R 145 (`fast-track/README.md` lines 669-670): under the maker's 200 mm for a stressed
+  fiber, and under the receiving draft's 200 mm (P-01) if that is a radius, which the draft leaves open. Settle it
+  from the laser's own manual.
 - **Electrical:** PR 653's system review found a protective-earth bond for the frame, the box and the head's
   housing "not stated", no DC fuse on the 24 V control bus (the performance-level calculation assumes one), no fuses
   or switch on the head's ±15 V rails, and two breaker ratings that disagree between documents. Not checked here.
@@ -1206,6 +1261,7 @@ are its own, on Dec 25):
 | [`checks/validate_burnthrough.py`](checks/validate_burnthrough.py) | the model against twelve published steel tests | `out/validate_burnthrough.md` |
 | [`checks/stoptime.py`](checks/stoptime.py) | energy, hand travel and exposure against the limits at 20, 515 and 1,015 ms | `out/stoptime.md` |
 | [`checks/room_o2.py`](checks/room_o2.py) | room oxygen at Provo's pressure, with and without fresh air | `out/room_o2.md` |
+| [`checks/failed_regulator_fresh_air.py`](checks/failed_regulator_fresh_air.py) | a failed regulator seat against the stated fresh air, with the flow held or falling with the cylinder's pressure (written to check the third re-read's row 5; its own script is `checks/reread3_fresh_air.py`) | `out/failed_regulator_fresh_air.md` |
 | [`checks/relief.py`](checks/relief.py) | pallet set point and flow, box rise rate, lid force and sag, window stress | `out/relief.json` |
 | [`checks/box_weight.py`](checks/box_weight.py) | which gauge fits the catalog weight | `out/box_weight.txt` |
 | [`checks/lid_lobe.py`](checks/lid_lobe.py) | a second model of the lid (thin plate in x and y), and the lid against the width of the deck's reflection | `out/lid_lobe.md` |
@@ -1215,25 +1271,30 @@ are its own, on Dec 25):
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
-Helpers. Nine helper agents, never more than two started by me at once: makers' data sheets
+Helpers. Eleven helper agents so far, never more than two started by me at once: makers' data sheets
 ([`datasheets.md`](datasheets.md)), the literature ([`literature.md`](literature.md)), the LSO documents claim by
 claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`claims-ehs.md`](claims-ehs.md)), the
 comparison with the system review, after my findings were pushed
 ([`compare-system-review.md`](compare-system-review.md)), the independent beam-reach calculation
 ([`reach-check.md`](reach-check.md)), the cold re-read of this report ([`reread.md`](reread.md)), a second re-read
-after its corrections ([`reread2.md`](reread2.md)) and an independent model of the lid's burn-through
-([`lid-independent.md`](lid-independent.md)). Each file says
+after its corrections ([`reread2.md`](reread2.md)), an independent model of the lid's burn-through
+([`lid-independent.md`](lid-independent.md)), a third re-read of the text added since the first
+([`reread3.md`](reread3.md)) and a check of my final report against this file
+([`final-check.md`](final-check.md)). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
 What the checking helpers did not reach, so nobody takes them for more than they are. The first re-read did not
 check `literature.md`, the insides of the heat models, about half the fault table's rows or the commits table. The
-second covered the fault rows and the commits table, but not the bodies of F1, F3, F4, F6, F7 and F9 again, nor
-`literature.md`, the two claims files or the comparison file. The reach check could not settle the lens's exit
+second covered the fault rows and the commits table, but not the bodies of F1, F3, F4, F5 (beyond its fix), F6, F7
+and F9 again, nor
+`literature.md`, the two claims files or the comparison file. The third read only the text added since the first
+re-read's corrections, re-ran no script, and could not check the inferences marked "(my reading)" in the fault
+table against any file. The final check compared my report with this file and not with the design. The reach check could not settle the lens's exit
 pupil or the head's hard stop. The independent lid model holds the absorptance constant through each run, as I
 asked it to, and so do mine: none of the three follows a face whose absorptance rises as it heats, oxidizes and
-melts, and no published test exists at the lid's conditions. Nobody but me has checked F12 and fault row 37,
-which were added after both re-reads began.
+melts, and no published test at the lid's conditions was found. F12 and fault row 37, which were added after the
+first two re-reads began, were checked by the third (it corrected both).
 
 ## The cold pass, as first pushed (commit 01a8de0a)
 
