@@ -1333,9 +1333,10 @@ None is committed; each is cited by address, with a sha256 where a file was down
    from today's programs (C-01, C-20, C-37).
 2. **The piston that was chosen has no drawings and does not fit under the box.** Choose its layout before the
    bench, screw and rails are ordered, and add what seals its rod (C-13, C-04, C-06).
-3. **Nothing that fires the laser can run as written.** Two power checks would put the beam on the dump lens's
-   rim, the controller refuses the rest and all four build programs, the software's keep-out is half the
-   process plan's, and nothing holds the dump. Write one check that fits, regenerate the programs, set 30 mm and
+3. **Nothing that fires the laser can run as written.** The power check is written five ways: its 10 mm
+   patterns would put the beam on the dump lens's rim, and the controller refuses a parked beam, caps power below
+   the pass mark and refuses all four build programs. The software's keep-out is half the process plan's, and
+   nothing holds the dump. Write one check that fits, regenerate the programs, set 30 mm and
    draw the dump's stand before the first power run (C-08, C-21, C-22, C-32).
 4. **The Jan 4 list is stale.** It buys parts that were replaced and lacks about 50 lines the PRs need, plus a
    reset button, the heartbeat's board and the oxygen transmitter or its software change. Correct the ledger and
