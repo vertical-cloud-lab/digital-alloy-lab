@@ -5,7 +5,10 @@ or other PR was changed. Written 2026-12-28.
 
 **Status: complete.** The cold findings were written and pushed first (commit `26fa3fc7`); the four earlier reviews
 were opened only after that, and every finding now carries a label from that comparison (last column of the table,
-and the section "Compared with the earlier reviews").
+and the section "Compared with the earlier reviews"). A second pass then ran the supervisors' own simulators against
+the findings that are claims about code (O-1, G-2, P-1 and part of G-3) and read the makers' manuals for the
+analyzer, the limit controller, the room monitor, the stage's protocol and the filter housing; what it added is
+marked "second pass" where it sits.
 
 ## The answer
 
@@ -87,18 +90,31 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   the only barrier. The questions drafted for EHS ask about one cylinder released at once (PR 505
   `procedures/questions-ehs-lso.md`, EHS-O6: "about 17 %"); a T3 build with no duct puts two and a half cylinders'
   worth into the same space, and no question asks where the running exhaust goes.
+- **The one barrier is not proven before the first argon (added in the second pass).** The monitor is still to be
+  ordered (PR 294 499a3a4 `shop/out/jan4.csv:308`) and its test-gas kit is `later` (`budget-35k/decisions.csv:23`:
+  "the OX-6 runs on its factory calibration until the first test"). Its maker ships the alarm relay normally open
+  ("The default Alarm Relay Configuration is Normally Open"), and the I/O list needs it normally closed in K4's
+  coil circuit (`control/io-list.csv`, G-07); no wiring note or procedure says to change the setting (the maker's
+  menu item "Arc"), and the maker's instructions don't say what the contact does with the monitor unpowered. It
+  runs on FT-1's own cabinet supply, so it is dark during a lockout while the atomizer's argon is not (PR 505
+  59cf1d8 `procedures/questions-ehs-lso.md`, its own question EHS-O8). The operating procedure's hazard table
+  still reads "the box's exhaust to the building exhaust" (`06a-operating-sop.md:50`).
 - **How I know:** read on the files (four places, quoted above), and calculated two ways
   ([`checks/gas_checks.py`](checks/gas_checks.py) §1; the gas helper's separate count gave 30 min and 42 CFM).
   A search of all thirteen branches for a duct found none: the only "exhaust hose" parts run from the collector to
   the filter, and the design's own gap list has the row "Where the exhaust goes | Open with Facilities: the exhaust
   into building exhaust" (PR 294 499a3a4 `video/every-step/GAPS.md:160`). The design's own pressure budget ends
   the same way: its last row is "HEPA outlet into the room" (`cad/vendor/gas-vacuum/FLOW.md:67`), so no duct's
-  drop is in the numbers the relief was set on.
+  drop is in the numbers the relief was set on. The monitor's defaults are from its maker's user instructions
+  (Macurco OX-6, read today from a distributor's copy).
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
   pressure budget (G-4). Until then, no build flow with a person in the enclosure unless EHS confirms the fresh-air
   rate in writing. The dust hazard analysis has a caution that belongs with the duct: past a torn element it would
   carry fines to "where nobody cleans or watches" (`08b-dust-hazard-analysis.md:215`), so the duct needs the
-  filter's pressure-drop gauge (PR 517's G4b) and an owner.
+  filter's pressure-drop gauge (PR 517's G4b) and an owner. On the monitor's first day: span it in clean air (the
+  maker's "SPn" step, under three minutes; L-2), set "Arc" to nC, and prove the chain before any argon flows: pull
+  the monitor's plug and see K4 drop and both valves shut, then lower the reading at its sensor (EHS's test gas, or
+  a hose of argon held at it) and see the same.
 - **Who, when:** the gas thread draws it; Sterling asks Facilities and EHS. The tube and fittings go on the Jan 4
   order. Before the first purge at build flow.
 
@@ -154,7 +170,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   `pct_fitted = False` runs a build through, and has no `now_set()`. The repo's own `simulate --now` passes only
   because the simulator supplies the sensor that was not bought.
 - **Smallest fix:** one branch with `now_set()`, `pct_fitted = False` and the scan driver together, run end to end
-  on the simulator with the bought set; or buy the percent sensor (G6) on Jan 4.
+  on the simulator with the bought set; or buy the percent sensor (G6) on Jan 4. The software route is the quicker
+  one: G6 is a second room monitor, a diffusion sensor, and on the exhaust it "needs a flow cap or a hood over the
+  HEPA's discharge, not identified yet" (PR 517 4395741 `parts.csv`, row G6; the assumptions audit's GAS-27 says
+  the same), and once the exhaust is ducted (G-1) it has to sit in that duct.
 - **Who, when:** the supervisor thread; before the first purge. Passed to the firmware and supervisor audits too.
 
 ### O-2. The trace analyzer as plumbed and scaled (should-fix; every part of it is cheap)
@@ -183,7 +202,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      ready to process the sample gas through the sensor housing. When the instrument is not in use, keep the
      sensor housing inerted" (manual §5.1.2); a cell that has sat in air takes about an hour on gas to settle
      (§7.1). PR 505's receiving draft has the right check: flow argon and watch the reading fall
-     (`procedures/01-receiving.md:128`). That check needs 0.5-1.0 L/min of argon at under 1.5 psig, and the
+     (`procedures/01-receiving.md:128`), and so does PR 517 4395741 (`gas-monitoring/README.md:359-366`: "check on
+     arrival that its cell responds, without opening it to air"). That check needs 0.5-1.0 L/min of argon at under 1.5 psig, and the
      regulator and flowmeter that could give it (G1b) are not bought yet, while the return window closes about
      Jan 27.
   6. **The alarm relay that feeds the scan controller's oxygen permit (added after the comparison).** The system
@@ -197,16 +217,20 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      then "the analyzer will ignore the switch settings altogether" and start from its stored configuration
      (§3.3), which is its last owner's. Read the stored set points and relay modes at the front panel before
      anything is wired to them, and put switch 8 off if the switches are to rule.
-  7. **The cell is opened above its range at every start (new; found in the second pass).** The maker: exposure to
+  7. **The cell is opened above its range at every start (found in the second pass; in none of the four reviews,
+     though the design's own branches disagree about it).** The maker: exposure to
      "excessive levels … concentrations beyond the highest range of the analyzer" "must be avoided to help
      preserve the longevity of the sensor", and its own protection option shuts the cell at 20 % of the top range,
-     2,000 ppm on a 10,000 ppm unit (manual, Addendum 1). PR 562 85ab455 opens the cell on a timer, 103 s into
-     the purge (`control/ftctl/config.py:92-101`), so that it reads high and then falls; on the design's own
-     three mixing cases the box is then at 1.0 %, 4.9 % or 12.9 %, and the cell sits above its top range for 0,
-     1.9 or 9.0 min. With a percent sensor PR 510 bda5bdc opens it at 1.5 % (`config.py:37`), still 1.5 times the
-     top range. The manual gives no recovery time after such an exposure, only that the time to a true reading
-     grows with it (§7.1), so on the as-bought machine the purge's end waits on a cell that has just been
-     over-ranged, with 20 L/min running.
+     2,000 ppm on a 10,000 ppm unit (manual, Addendum 1). PR 517 4395741 reads the manual the same way: keep the
+     valve shut "until the box is below 10,000 ppm", and the supervisor's 1.5 % "is also above the cell's top
+     range" (`gas-monitoring/README.md:367-371`). The supervisor branches did not take that limit. PR 562 85ab455
+     opens the cell on a timer, 103 s into the purge (`control/ftctl/config.py:92-101`), so that it reads high
+     and then falls, and accepts that "the cell saturates for a few minutes, which costs it a little life"; on
+     the design's own three mixing cases the box is then at 1.0 %, 4.9 % or 12.9 %, and the cell sits above its
+     top range for 0, 1.9 or 9.0 min. With a percent sensor PR 510 bda5bdc opens it at 1.5 % (`config.py:37`),
+     still 1.5 times the top range. The manual gives no recovery time after such an exposure, only that the time
+     to a true reading grows with it (§7.1), so on the as-bought machine the purge's end waits on a cell that has
+     just been over-ranged, with 20 L/min running.
   8. **Its power (new; found in the second pass; check before it is first powered from the cabinet).** The
      wiring feeds the analyzer 24 V DC on terminals 29 and 30 (PR 506 2837a3a `wiring/make_wiring.py:205, 720`;
      `control/io-list.csv:60`). The maker labels those terminals BAT+ and BAT− (§2.2.1) and sells a built-in NiMH
@@ -226,7 +250,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   vent line ahead of the ball valve, with an in-line filter, and a small pump with a 0.1-1 L/min rotameter on its
   outlet. Set SW6-1 on and wire the permit through 27-26. Span it at Provo's pressure. Open the cell no earlier
   than the slow-mixing time to its top range (11 min at 20 L/min), and let the rotameter on its outlet, not a high
-  first reading, prove that it is sampling; or buy the percent sensor (G6) and open at 1 % or less.
+  first reading, prove that it is sampling; or buy the percent sensor (G6) and open at 1 % or less (O-1 says what
+  G6 still needs).
 - **Who, when:** whoever unpacks it, today; the gas thread for the parts on Jan 4; the supervisor thread for the
   scale; the wiring thread for the relay contact.
 
@@ -434,7 +459,12 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   hopper's own geometry (`:1752-1760`: the V closes on the hopper's center line, the cord sits 17 mm to its left,
   which is what puts the blade "1.5 mm into the slot" at this park). No part in the CAD source sits under the slit
   there (searched for a shelf, tray, apron or catch). The leak rate is the repo's own DEM row; the powder helper's
-  Beverloo estimate gave about 13 g/s for free flow.
+  Beverloo estimate gave about 13 g/s for free flow. Checked a second way on files that are not the CAD source:
+  the supervisor's own table has the same parks (PR 510 bda5bdc `control/ftctl/config.py:193`,
+  `"t3": (-64.0, 76.5)`), the CAD's check output has the hopper "at the right park (hx 76.5)"
+  (`cad/out/checks.md:499`), and the block's 136 mm is in `cad/README.md:423`. The design's own answer to a lot
+  that runs free, a spring-closed gate in the V, is drawn for the Ø40 hopper only, as a backup at quantity 0
+  (`cad/README.md:161-176`).
 - **Smallest fix:** a shelf at block-top height under the lasing park (two tapped holes in the block's end face, or
   a bracket off the deck).
 - **Who, when:** fab thread; the block is already made, so the holes are a BYU job before the T3 hopper is used.
@@ -478,8 +508,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   303`; `bom-full/order-rows.csv:109, 279`), where the I/O list names three and `parts.csv` H3 says "type K, 3".
   The limit controller itself was bought on Dec 18.
 - **What goes wrong:** the wiring needs two probes in the plate, the drawing gives one hole and the order one
-  probe. As ordered, the limit controller has no thermocouple at all: it reads a break, its relay stays dropped and
-  K2 never lets the heaters on, until someone shares the loop's probe with it. With both junctions
+  probe: two probes in all for three inputs. Fitted where the order's rows say (the plate's loop and the block's),
+  the limit controller gets none: it shows a break, its relay stays dropped and K2 never lets the heaters on,
+  until someone shares the loop's probe with it. With both junctions
   in one hole or one sheath, a probe that backs out makes the loop and the limit read low together. Then the plate
   heats at full power and the limit never trips: the bed settles near 380 °C (plate) and 320 °C (block), past the
   silicone cord, the rope and the seals. With the limit's probe in its own hole it trips at 240 °C in every heater
@@ -498,8 +529,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   (PR 510 bda5bdc `control/ftctl/commission.py:377-380`). The maker's sheet (Bulletin E-90-CN700, read today)
   lists what has to be right: `d0` Hi, `r3` hoL, `c2` Off (relay off on an open probe), `c3` No (relay off in
   alarm and with power off), and `P5` tch for type K. `P5` matters most: left on type J, a type K probe at a true
-  240 °C reads about 181 °C and the trip comes near 320 °C (from the two types' tables: 9.75 mV and 13.0 mV at
-  240 °C). The sheet gives ±1 % of full scale, so 240 means 230-250 °C. The test is ten minutes: with the bed at
+  240 °C reads about 185 °C and the trip comes near 315 °C (from the two types' tables: 9.75 mV and 13.0 mV at
+  240 °C, with the cold junction at room temperature). The sheet gives ±1 % of full scale, so 240 means
+  230-250 °C. The test is ten minutes: with the bed at
   100 °C set `SP` to 90, see K2 drop and stay dropped until RST, then set 240 and cap `r2`. The model comes in °C
   and °F versions: read the label.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
@@ -607,8 +639,11 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **L-1. No vacuum breaker.** If the argon shuts (room alarm, E-stop) while the box is warm and tight, cooling pulls
   it 50-90 mbar under the room. The box leaks enough that this is unlikely to hold; note it for the proof test.
 - **L-2. Room O₂ monitor at altitude.** If the OX-6's cell reads partial pressure and was spanned at sea level, it
-  shows about 17.7 % in Provo and holds the argon off. Span it in fresh air on arrival (suspected; its manual wasn't
-  found on this point).
+  shows about 17.7 % in Provo and holds the argon off (suspected: the maker's instructions say nothing about
+  altitude). They do give a clean-air span ("SPn", at most 165 s, ending on 20.9); do it the day the monitor
+  arrives. Two more from the same instructions: two years after it is installed the cell's warranty timer raises
+  error t200, and an error sets the alarm relay, so the argon will shut then until the cell is replaced or the
+  timer reset; and every power-up holds the alarm relay on for 10 s of a one-minute self-test.
 - **L-3. Crash loads were worked for the other stage.** PR 500 7fdcf98 `install/recoater.md` uses 25 N; the bought
   X-LSM150A peaks at 55 N on the maker's page, which at the 97.5 mm arm is over the 4 N·m rating. The current cap
   covers it if thrust follows current: measure the stall force at acceptance.
@@ -674,7 +709,10 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   drift check and 7.25 or later to accept the supervisor's moves at all (the Dec 19 review, `:1425-1441`);
   `now_set()` clips the spread speed to 26 mm/s but not the return speed (PR 510 bda5bdc `config.py:601`): check
   the driver clamps it; the dwell rule and block offset as configured make a T3 build 8-10 h (T-1); the software
-  leak test reads a transmitter that is `later`, and its pass mark is seven times tighter than the gas panel's.
+  leak test reads a transmitter that is `later`, and its pass mark is seven times tighter than the gas panel's;
+  a safe stop in once-through mode leaves the main argon valve open at the build flow (G-3); the room monitor's
+  trouble signal, 24 mA, reads as 25.8 % O₂ on the analog input (PR 510 bda5bdc `control/ftctl/hw/pinode.py:68-73`
+  clamps at 20.5 mA), so its relay stops the build with a message that shows a healthy reading.
 - **Orders:** the Jan 4 list against PR 562's substitutions (the 250 mm screw, 200 mm rails, the tall module's own
   lines, 15 cartridges against 20 for three modules); two argon cylinders and a two-cylinder header against EHS's
   rule (G-3); the Ø40 hopper's 35 mm walls (P-5); the deck's DXF still without the Ø57 port (`jan4.csv:119`); the
@@ -771,7 +809,7 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 | D-1 (vacuum, fit tests) | AA EHS-26 (the vacuum's Group E approval, "$3,190 if it fails"), EHS-27 ("a fit-test queue is the schedule risk"), POW-22 (drying) | the tools that don't fit the 12 cm opening, the T3 tray, gland cap, hose, oil, spare element |
 | E-1 | RD `:741-748`, `jan4.csv:91, 240` | still not drawn on its own due date |
 | T-1 | AA PW-15 (`assumptions.csv:47`), THM-25; RD `:1395-1398` (5.9 s more a layer) | the supervisor's rule gives 8-10 h; see "wrong" item 3 |
-| L-2 | AA R12 `result.md:83-85` (an electrochemical cell spanned at sea level "would read about 17.9 % in fresh air at Provo") | none |
+| L-2 | AA R12 `result.md:83-85` (an electrochemical cell spanned at sea level "would read about 17.9 % in fresh air at Provo") | the maker's instructions have a clean-air span and say nothing on altitude |
 | L-3 | RD `:1557-1560` (the current cap, tried only in simulation) | none |
 | L-5 | ABL `README.md:67` (keep the camera in the `later` plan: "without it, lost builds go up 3.2 a year") | none |
 | L-7, L-8 | AA R07 `result.md:61` (powder releases gas for hours), R14 `result.md:51` (the plate's growth closes the gap) | numbers |
@@ -782,6 +820,16 @@ G-1 as the normal running state, G-2, G-5, G-6, G-8, P-3, P-4, H-1, M-1, most of
 L-12. Three of these are known inside the design's own files, though not in the reviews: PR 505's procedures say
 the exhaust has no duct and that the filter's valves are "not in the design" (G-1, G-2); `cad/README.md:790-792`
 says the plate "needs a second hole and probe" (H-1); and PR 562's README lists its own undrawn parts (M-1).
+
+The second pass (after the comparison) added these, and I searched the four reviews for each before calling it
+new: the analyzer's cell opened above its range and the 24 V on its battery terminals (O-2 points 7 and 8; PR 517
+and PR 562 know the first, no file has the second); a safe stop that leaves the main argon valve open, and an
+empty cylinder that nothing notices for 5-15 min (G-3, both run on PR 510's simulator); the check valve's cracking
+pressure resting on a reseller's listing (G-4; the ablation study's parts row repeats the same 0.1 psi); the order
+carrying one plate probe, and the limit controller's settings and trip never being tested (H-1; the assumptions
+audit's CTL-19 takes the limit to be "on its own thermocouple"); and the room monitor's relay default and its
+missing test before the first argon (G-1; the assumptions audit read the same instructions for the set point and
+the mounting height, GAS-28 and GAS-29).
 One earlier result makes P-3 worse: AA's recompute finds the DEM's cohesion 5-10 times too high, so its "stops when
 the vibrator stops" leans optimistic (`recompute/COMPARISON.md:59-60`), and P-3 is the one place where nothing but
 that arch holds the powder.
@@ -856,7 +904,9 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
   spec page and the SSN4161208 cut sheet; Zaber's X-LSM150A page; the Harris 25GX catalog sheet (Lincoln Electric)
   and distributors' listings; the vibration motor's spec; Zaber's ASCII protocol manual (the temperature settings
   and warning flags); DwyerOmega's sheet for the CN700 limit controllers (Bulletin E-90-CN700); a reseller's
-  listing for the exhaust check valve.
+  listing for the exhaust check valve; Macurco's OX-6 user instructions (a distributor's copy); Solberg's
+  installation and maintenance manual for its inlet vacuum filters, the type of the HEPA housing (it added
+  nothing to PR 517's own reading).
 
 | Check | What it settles |
 |---|---|
