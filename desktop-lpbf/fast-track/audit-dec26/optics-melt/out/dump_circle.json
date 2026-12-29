@@ -230,6 +230,11 @@
     "times_the_limit": 6.2,
     "power_at_the_limit_W": 64,
     "focal_length_for_the_limit_mm": -4.5,
+    "beam_on_lens_mm": 2.36,
+    "on_the_6mm_lens_rim_W": {
+     "centered": 0.01,
+     "0.5 mm off": 0.09
+    },
     "beam_at_tip_with_f_minus_6_mm": 19.8,
     "peak_with_f_minus_6_W_cm2": 259
    },
@@ -246,6 +251,11 @@
     "times_the_limit": 14.3,
     "power_at_the_limit_W": 28,
     "focal_length_for_the_limit_mm": -2.6,
+    "beam_on_lens_mm": 2.36,
+    "on_the_6mm_lens_rim_W": {
+     "centered": 0.01,
+     "0.5 mm off": 0.09
+    },
     "beam_at_tip_with_f_minus_6_mm": 12.1,
     "peak_with_f_minus_6_W_cm2": 690
    },
@@ -262,6 +272,11 @@
     "times_the_limit": 2.5,
     "power_at_the_limit_W": 160,
     "focal_length_for_the_limit_mm": -7.5,
+    "beam_on_lens_mm": 2.75,
+    "on_the_6mm_lens_rim_W": {
+     "centered": 0.18,
+     "0.5 mm off": 0.7
+    },
     "beam_at_tip_with_f_minus_6_mm": 32.1,
     "peak_with_f_minus_6_W_cm2": 99
    },
@@ -278,8 +293,55 @@
     "times_the_limit": 4.5,
     "power_at_the_limit_W": 88,
     "focal_length_for_the_limit_mm": -5.3,
+    "beam_on_lens_mm": 2.75,
+    "on_the_6mm_lens_rim_W": {
+     "centered": 0.18,
+     "0.5 mm off": 0.7
+    },
     "beam_at_tip_with_f_minus_6_mm": 23.0,
     "peak_with_f_minus_6_W_cm2": 192
+   },
+   {
+    "lens_h_mm": 155.0,
+    "slide_holder": "holder and window out, lens in the window's seat",
+    "under_the_dump": "elbows, 28 mm under the dump (the EKSMA stand's height)",
+    "mouth_z_mm": 89.6,
+    "lens_to_mouth_mm": 65.4,
+    "lens_to_cone_tip_mm": 81.8,
+    "lens_to_groove_mm": 148.4,
+    "beam_at_tip_mm": 21.8,
+    "peak_at_tip_W_cm2": 214,
+    "times_the_limit": 1.4,
+    "power_at_the_limit_W": 280,
+    "focal_length_for_the_limit_mm": -10.1,
+    "beam_on_lens_mm": 3.05,
+    "on_the_6mm_lens_rim_W": {
+     "centered": 0.75,
+     "0.5 mm off": 2.01
+    },
+    "beam_at_tip_with_f_minus_6_mm": 43.0,
+    "peak_with_f_minus_6_W_cm2": 55
+   },
+   {
+    "lens_h_mm": 155.0,
+    "slide_holder": "holder and window out, lens in the window's seat",
+    "under_the_dump": "the supplied straight fittings and a 25 mm tube bend",
+    "mouth_z_mm": 110.2,
+    "lens_to_mouth_mm": 44.8,
+    "lens_to_cone_tip_mm": 61.2,
+    "lens_to_groove_mm": 127.8,
+    "beam_at_tip_mm": 17.1,
+    "peak_at_tip_W_cm2": 349,
+    "times_the_limit": 2.3,
+    "power_at_the_limit_W": 172,
+    "focal_length_for_the_limit_mm": -7.7,
+    "beam_on_lens_mm": 3.05,
+    "on_the_6mm_lens_rim_W": {
+     "centered": 0.75,
+     "0.5 mm off": 2.01
+    },
+    "beam_at_tip_with_f_minus_6_mm": 32.9,
+    "peak_with_f_minus_6_W_cm2": 94
    }
   ]
  },

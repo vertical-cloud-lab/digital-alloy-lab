@@ -170,7 +170,7 @@ def main():
            "readme_needs_below_lens_mm": {"lens at h 120": 137.0, "lens at h 140": 114.0},
            "dump_body_mm": BODY_LEN, "dump_with_fittings_mm": BODY_WITH_FITTINGS,
            "beam_diameter_for_the_limit_mm": round(d_limit, 1), "cases": []}
-    for h_lens, holder in ((H_LENS, "holder in"), (140.0, "holder out")):
+    for h_lens, holder in ((H_LENS, "holder in"), (140.0, "holder out"), (155.0, "holder and window out, lens in the window's seat")):
         for under, how in ((28.0, "elbows, 28 mm under the dump (the EKSMA stand's height)"),
                            (BODY_WITH_FITTINGS - BODY_LEN + 25.0, "the supplied straight fittings and a 25 mm tube bend")):
             mouth = DECK_TOP + under + BODY_LEN
@@ -184,6 +184,9 @@ def main():
                             "times_the_limit": round(peak(P, d / 2) / LIMIT, 1),
                             "power_at_the_limit_W": round(P * LIMIT / peak(P, d / 2)),
                             "focal_length_for_the_limit_mm": round(f_for(h_lens, to_tip, d_limit), 1),
+                            "beam_on_lens_mm": round(2 * w_at(h_lens), 2),
+                            "on_the_6mm_lens_rim_W": {"centered": round(P * (1 - through(0.0, CA_R, w_at(h_lens))), 2),
+                                                      "0.5 mm off": round(P * (1 - through(0.5, CA_R, w_at(h_lens))), 2)},
                             "beam_at_tip_with_f_minus_6_mm": round(beam_d(h_lens, -6.0, to_tip), 1),
                             "peak_with_f_minus_6_W_cm2": round(peak(P, beam_d(h_lens, -6.0, to_tip) / 2))})
             fit["cases"].append(row)
@@ -239,7 +242,8 @@ def main():
             line += (f"; cone tip {r['lens_to_cone_tip_mm']} mm under the lens: beam {r['beam_at_tip_mm']} mm, {r['peak_at_tip_W_cm2']} W/cm2 "
                      f"({r['times_the_limit']} x the limit; the limit is reached at {r['power_at_the_limit_W']} W); a lens of "
                      f"{r['focal_length_for_the_limit_mm']} mm would meet it; f -6 mm gives {r['beam_at_tip_with_f_minus_6_mm']} mm, "
-                     f"{r['peak_with_f_minus_6_W_cm2']} W/cm2")
+                     f"{r['peak_with_f_minus_6_W_cm2']} W/cm2; the beam on the lens is {r['beam_on_lens_mm']} mm, "
+                     f"{r['on_the_6mm_lens_rim_W']} W on the Ø6 lens's rim")
         else:
             line += ": no room for the lens above the mouth"
         print(line)
