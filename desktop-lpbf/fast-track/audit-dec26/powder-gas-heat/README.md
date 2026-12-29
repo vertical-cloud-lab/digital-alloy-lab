@@ -633,6 +633,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   substitute. Check the stage's firmware at acceptance.
 - **Who, when:** the supervisor thread and one sensor on the Jan 4 order; before the first powder layer under the
   laser. Whether the reflection can reach the lens is for the optics audit; if it can, this is a must-fix.
+  What I can say from the CAD source: the hopper is an open V of sheet metal with no lid (PR 294 499a3a4
+  `cad/ft_model.py:1752-1761`), and its arm and vibration motor sit beside the bed, outside the hopper's width
+  (`:1743`, `:1775`). So a stalled hopper shows the beam sloped walls and powder, which scatter and absorb, and
+  not a flat face that would send it straight back. That is why I hold this at should-fix.
 
 ### P-2. One T3 hopper fill does not last a three-bar build (should-fix; known to the procedures)
 
