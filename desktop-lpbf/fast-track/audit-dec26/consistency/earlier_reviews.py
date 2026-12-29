@@ -40,6 +40,33 @@ OWN = {
              "io-list.csv or PR 506."),
     "C-25": ("known, still open", "shop/rubber-duck-dec18.md section 2 (lines 434-449) and What to do 5 (line 613)",
              "The optics note carries the correction; cad/ft_checks.py does not."),
+    # rows added Dec 29, after the comparison (the system review's items the cold pass lacked, checked at source)
+    "C-01f": ("new", "", "From my own run of fab/parts.py with the box's numbers changed "
+              "(checks/box_sensitivity.py). No earlier review names the Wiegmann."),
+    "C-31": ("new", "", "PR 504 settled it on Dec 17 (shop/programs/README.md row 2.0078); PR 294's fab/parts.py "
+             "still carries the unresolved note. Found by running both heads."),
+    "C-26": ("known, still open", "system review (study-rev-a1/review/system/) and three branches' own notes: PR 505 "
+             "procedures/06a-operating-sop.md lines 124-126, PR 517 gas-monitoring/README.md line 371, PR 562 "
+             "build-modules/README.md lines 505-508 and 808-809",
+             "PR 562 wrote the fix and a note that whichever of PR 510 and PR 562 merges second should apply it. "
+             "No head has it together with the board's driver. The cold report listed the deferral under "
+             "'Checked and found consistent', which was wrong: the ledgers agree, the supervisor does not."),
+    "C-27": ("known, partly fixed", "system review S6; PR 653 study-rev-a1/review/installed/BENCH.md item 10 "
+             "(b0213cbf), ROUNDS.md line 153, round6-review/circuit/README.md lines 576-577",
+             "PR 653 now says to measure the input before J3 is plugged, inside the board's study folders. No "
+             "procedure, bring-up list or receiving sheet says it, and BENCH item 8 drives the input at 12 V "
+             "before item 10 measures it."),
+    "C-28": ("known, still open", "system review; PR 556 control/xy2-100/README.md lines 509-514; PR 505 "
+             "procedures/questions-ehs-lso.md LSO-L5",
+             "Written down on three branches as something another document needs; on no list."),
+    "C-29": ("known, partly fixed", "system review S10; PR 556 control/xy2-100/host-beat/ (c029c66c, Dec 25)",
+             "PR 556 made the beat in software on Dec 25. Its Pico, lead and hub are on no list and wire 851's "
+             "source is still 'open' on PR 506."),
+    "C-30a": ("known, still open", "../pareto/safety/out/nhz-300w.md lines 15-16 (c261bff3, Dec 12); system review",
+              "The 300 W study names day0/lso_numbers.py as root 2 short; the file has not changed since Dec 13."),
+    "C-30b": ("known, still open", "system review", "The sentence is the same on all 14 heads."),
+    "C-30c": ("known, still open", "shop/rubber-duck-dec18.md and assumptions-audit (the 300 W kit sheet)",
+              "Unchanged since Dec 13."),
 }
 
 
