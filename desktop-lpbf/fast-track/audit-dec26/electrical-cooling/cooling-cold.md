@@ -38,7 +38,7 @@ in. Each number is labeled: *sheet* (a maker's document I read), *repo* (the des
 | C4 | should-fix | Loop R has no drawing, no wiring and no commissioning steps of its own. The wiring, the supervisor's texts, the budget rows and the procedures each describe a different, older loop. Its joints are one $150 line with no part numbers (retry run: joint by joint in `cooling-joints.md`). |
 | C5 | should-fix | The flow switch proves 1.2 to 2.3 L/min, which is 35 to 65 % of the laser's 3.5 L/min minimum, and it acts only through software, only while armed. Everything above that rests on the laser's own over-temperature trip, which nobody has read from this laser's manual yet. |
 | C6 | later | If the chiller stops chilling while its pump runs, the water passes 25 °C in 2 to 3.4 minutes at full power, and the chiller's own alarm, at the 10 K default the seller's CW-5200 manual gives, stays quiet for 7 to 11 minutes. |
-| C7 | later | The CW-6000 at the chosen seller may be a 220 V unit and may be sold out (two search summaries; I could not open the pages); the repo already makes the order wait on the seller's word. The CW-5200 fallback carries 60 to 97 % of its nominal rating at 400 W continuous. |
+| C7 | later | The CW-6000 at the chosen seller may be a 220 V unit (two search summaries; the seller's store names the voltage on its CW-5200 and not on its CW-6000), though the retry run found it listed as available, not sold out; the repo already makes the order wait on the seller's word. The CW-5200 fallback carries 60 to 97 % of its nominal rating at 400 W continuous. |
 | C8 | later | The dump's flow switch (L11) has no input to land on, and the dump's tap-water hoses bring an unlimited supply into the process box. |
 | C9 | later | The booster takes 9 L/min through the chiller's own pump. The CW-6000's small pump leaves 0.06 to 0.44 bar at the booster's inlet; the CW-5200's smallest leaves -0.21 to +0.01 bar, at Procon's limit. |
 | C10 | later | Water chemistry is undecided: the inhibitor is on hold, the head's wetted metal is unread, and the vane pump's carbon fines go straight to the flow switch and the laser. |
@@ -397,7 +397,11 @@ repo has it. With the booster's 5.0 A (*sheet*, the motor seller's nameplate tab
 20 A, and 22.4 A with a DN (*calculated*). The repo's rule, order only on the seller's word that the unit is a
 110 V DH or DI, is right and must hold. Two signs that it may not be one: a reseller's listing of the same seller's
 CW-6000 shows a 208-230 V BN model, and a search summary on Dec 28 reported the seller's $1,395 page as sold out (I
-could not open the page: HTTP 429). If the CW-5200 is bought instead, the loop's 0.85 to 1.4 kW at 400 W continuous
+could not open the page: HTTP 429). *(Retry run, Dec 29 about 02:00 UTC:* the product page still refuses the runner, but the seller's store
+search returns its product data: SKU 400019 reads `"available": true`, with one variant, "Standard", and no voltage
+anywhere in its title or text. The same search lists the CW-5200 as two SKUs by voltage, "110v" (400018) and "220v"
+(400070), both available. So the sold-out report is not borne out, and the voltage question is sharper: the seller
+names the voltage on the CW-5200 and not on the CW-6000.*) If the CW-5200 is bought instead, the loop's 0.85 to 1.4 kW at 400 W continuous
 is 60 to 97 % of its 1.43 kW nominal rating (*calculated*); that is enough for LPBF's duty and for minutes-long
 power checks, as the repo says, with no margin for a hot room. The seller's CW-5200 manual (*sheet*) gives the
 110 V models 4.5 to 6.5 A (11.5 A with the booster), a 6 L tank, hose ports of 10 or 8 mm where A41 assumes the
@@ -464,6 +468,9 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
   load here is a 5.0 A, 1/4 hp split-phase motor on a 12 A breaker.
 - The motor's overload protector resets by itself (*sheet*). After a trip it restarts on its own if the relay is
   still on.
+- *(Retry run.)* The motor's cord set (inside A41) joins the motor's leads somewhere among the water hoses. Make
+  that joint in the motor's own terminal box, or a box with a strain relief, and land the cord's green on the
+  motor's frame. The seller's page doesn't say how the leads come out.
 - Ask Facilities for a duplex receptacle on circuit C: the chiller and the power relay each have a plug.
 
 ### C12 (later, added in the retry run). The head's water is a fifth of SCANLAB's typical flow

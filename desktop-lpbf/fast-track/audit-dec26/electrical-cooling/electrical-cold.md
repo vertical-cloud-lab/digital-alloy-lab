@@ -217,8 +217,10 @@ findings; its report is summarized at the end.
   4 mΩ). PR 506's row `pm15` also still names "3 × 1.5 mm² + shield", has no core map, and a 1.5 mm² core does
   not fit a D-sub's solder cup (the change list's own reason for its change); the regenerated list should name the
   Jan 4 cable and its nine cores by pin. The scope check at stage S1 stays the test that settles it.
-- **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
-  on Jan 4; a backorder would end S1.
+- **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days, and the same 38
+  again on Dec 29 at about 02:00 UTC (retry run; Digi-Key's API refused its token). `budget-35k/bought.csv` still
+  has the Dec 18 order as "pending" with no order e-mail, which matches Sterling's word that the two supplies are not
+  bought. Order from stock on Jan 4; a backorder would end stage S1.
 - **Who and when:** the supplies and the four capacitors on the Jan 4 order; the set point and bond at cabinet
   wiring; the scope check at stage S1.
 - **Blind check:** agrees on the set point and the floating midpoint. With its own resistances (76.9 mΩ a loop,
