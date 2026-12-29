@@ -1324,3 +1324,25 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |
 | [`working-notes.md`](working-notes.md) | the cold notes as written, C-01 to C-18 |
 | [`tables.py`](tables.py) | builds the two tables from the three slices |
+
+## In plain words: the five findings that matter most
+
+1. **The box that is coming is not the box the machine is drawn around.** The Wiegmann has the same body, wall
+   and floor studs as the Saginaw, but no holes in its back, four feet, a smaller clamped door and taller stud
+   collars. Decide about the feet before the frame is ordered, and cut no box hole, deck plate or long beam tube
+   from today's programs (C-01, C-20, C-37).
+2. **The piston that was chosen has no drawings and does not fit under the box.** Choose its layout before the
+   bench, screw and rails are ordered, and add what seals its rod (C-13, C-04, C-06).
+3. **Nothing that fires the laser can run as written.** Two power checks would put the beam on the dump lens's
+   rim, the controller refuses the rest and all four build programs, the software's keep-out is half the
+   process plan's, and nothing holds the dump. Write one check that fits, regenerate the programs, set 30 mm and
+   draw the dump's stand before the first power run (C-08, C-21, C-22, C-32).
+4. **The Jan 4 list is stale.** It buys parts that were replaced and lacks about 50 lines the PRs need, plus a
+   reset button, the heartbeat's board and the oxygen transmitter or its software change. Correct the ledger and
+   regenerate it before ordering (L01 to L08, C-26, C-28, C-29).
+5. **Four free fixes protect people, the laser and the head:** measure the laser's gate input before the board
+   is plugged in; put 515 ms in the safety sheet; copy the ±15 V step into the bring-up list; and read the head's
+   eBay return date now (probably about Jan 23) and order board round 6 as soon as it is final (C-27, E-01,
+   E-04, C-16).
+
+**Is this part of FT-1 ready for the Jan 4 orders and machining? Ready after named changes:** a corrected ledger and a regenerated list, the feet and the piston's layout decided by Jan 3, no box hole, deck plate or long beam tube cut from today's programs, and board round 6 ordered as soon as it is final.
