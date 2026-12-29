@@ -1472,14 +1472,16 @@ The retry's dump model treats the lens as thin and the beam as a geometric cone,
 report's figures. Every conclusion of F5 stands.
 
 - **Not re-checked by the retry** (no time left in the job): F2's seam counts, F4's thermal lens, F7's clipped
-  watts, F10's counts against the 30 mm rule, F13's mirror warm-up, and the makers' documents.
+  watts, F10's counts against the 30 mm rule and F13's mirror warm-up. The makers' documents are in 9.1.
 
 ### 9.1 Makers' documents, read a second time
 
-- **F13:** SCANLAB's hurrySCAN series sheet and product page (found by a fresh search) give, for the 20, 25 and 30,
+- **F13:** SCANLAB's hurrySCAN series sheet and product page, as quoted in a fresh search's results (the retry did
+  not open the pages; the series PDF it fetched was a page without the table), give, for the 20, 25 and 30,
   "air cooling of the deflection mirrors", clean, filtered air at 20 l/min and Δp < 2 bar, and the 25's 1,500 W
   rating "with air cooling". Water: 5 l/min, Δp < 0.1 bar, p < 4 bar. As the report says.
-- **F4:** DigiKey lists the LINOS 4401-288-000-20 as "Optical Glass 1064nm 254mm 20mm", and Excelitas's catalog
+- **F4:** as quoted in a fresh search's results (pages not opened), DigiKey lists the LINOS 4401-288-000-20 as
+  "Optical Glass 1064nm 254mm 20mm", and Excelitas's catalog
   puts it in the 1064 nm table headed "Optical Glass", a family apart from the fused-silica lenses. As the report says.
 - **F5:** Laser Components' drawing of the LC-ABD-2C (12/23, V6, read directly): body Ø2.75 in. [69.8 mm], 4.50 in.
   long and 5.43 in. with the fittings (114.3 and 137.9 mm), a Ø2.00 in. aperture, "Maximum damage threshold: 150
