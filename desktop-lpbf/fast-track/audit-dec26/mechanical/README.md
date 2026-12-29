@@ -630,7 +630,7 @@ FT-1's parts Jan 28.
 | Piston drive: base plate, nut-to-platen carrier, motor bracket, rail base (PR 294's budget); tower, hanger and carriage-arm plates (PR 562's layout) | moves the bed | not drawn; PR 562 says "Not done yet"; its stock row (A15) "doesn't make the CAD's 31 mm rail bases" | FT-1 |
 | Rod clamp for the new drive, and the rod "potted at its top" (PR 562) | MK-15c is for the Zaber stage's platform | not drawn | FT-1 |
 | The opening in the bench top, 141 x 117 mm (PR 562) | the drive's motor hangs 157 mm under the bench top | in no drawing or procedure; cut before the frame is anchored | S1 frame |
-| Seat for the acoustic-emission sensor (MON5) | it sat on the old rod-end block | not drawn (PR 562) | FT-1 |
+| Seat for the acoustic-emission sensor (MON5) | it sat on the old rod-end block | not drawn (PR 562) | after the first coupons (the sensor is deferred) |
 | MK-40's overflow slot, cup and heater holes; the MK-41 hopper; the Ø25 liner (PR 562's tall module) | the tall module | not drawn (PR 562) | after FT-1 |
 | Kentek dump's stand, a plate that holds its diverging lens in the window's seat, and two elbow fittings | MK-31 (PR 517, 4395741) is drawn for the EKSMA dump, which was not bought, and bolts into a back face where the Kentek has its water fittings (O-7) | not drawn | S2 full power |
 | The head's tilt, 1° or 1.5° about the bed | cuts the melt pool's return into the fiber (README lines 234 and 790); it is not a shim: MK-09a's pattern turned, with MK-09d, MK-09f, MK-10c, MK-10a, MK-02d, MK-02e and the lid's hole following (M-17) | not drawn; a decision first | S1 |
@@ -640,7 +640,6 @@ FT-1's parts Jan 28.
 | Screws that keep MK-02c and the slide holder on the lid when the window flange is off | O-12 | not drawn | FT-0 |
 | MK-09a's window for the head's two sockets and its holes for the input stack; MK-09d's notch and slot | the fab notes say "not here yet" | drawn without them (M-05) | S1 |
 | Lid interlock key bracket for the Wiegmann's lid, and the switch's new place | S5 | drawn for the Saginaw (`ef_safety.key_bracket`), on the Jan 4 list (B0428) | S2 |
-| Beam-tube interlock switch's mount on the lens collar | the holes on MK-10c and MK-10d don't match the D4NS (F-05) | drawn wrong | S2 |
 | Deck clamp cups, 2, about 18.4 mm tall | hold MK-01 on the front studs | in the model only, 5.7 mm tall (M-03) | S2 |
 | Box hold-down: four holes through pad and floor, M6 x 14, the back feet's tabs sawn off | M-01 | not drawn | S2 |
 | Lid stop and prop | M-13 | not drawn | S2 |
@@ -692,14 +691,14 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 | Rod through the floor | port plate S (not drawn); as MK-07 it was two AS568-112 rod seals, an AS568-031 face seal and bonded seals under 4 x M5 | open until port plate S is drawn. MK-07's counterbore (9.5 mm) is smaller than an M5 bonded seal (9.8 mm; fasteners F-08, not re-checked): carry that into the new plate |
 | Hold-down, 4 x M6 through the floor (new) | bonded sealing washers under the heads, inside (E4, B0042) | fine; the pad under the floor must be flat to the floor (deburr after drilling) |
 | Feed and exhaust bulkhead unions, three (Brennan N2700) | a shoulder and a locknut on bare sheet | no sealing washer or O-ring on the list: for the gas audit |
-| Box-air thermocouple's union (Swagelok SS-100-61BT), Ø5.16 | the same | the same |
+| Box-air thermocouple's union (Swagelok SS-100-61BT), Ø5.16 | the same | the union is not on the Jan 4 list (the extra thermocouples are deferred): leave the hole out or plug it (M-21) |
 | Back-wall glands: M20 (well-block leads), M16 (recoater and motor cables) | IP68 glands; the M16 with a two-hole insert | M-12 for the holes. What the M20 closes on decides its leak: a round jacket seals; ten loose PTFE wires leave gaps (an estimated 2 to 10 L/min at +10 mbar). For the gas and wiring audits |
 | Dump water lines, 2 x M25 glands in the right wall | glands on the hoses at S2, blanking plugs from FT-0 | fine |
 | Lid switch's two M4 screws through the front wall | nothing drawn | add bonded washers or put the switch on a bracket outside the seal (M-04) |
 | Vent, purge diffuser and relief ports | not drawn (M-12) | open |
 | Lid ground stud, panel studs, feet | welded by the maker | fine; the feet's second holes are in the feet only, not through the tub (maker's STEP) |
 
-## Checked and found fine so far
+## Checked and found fine
 
 - The deck (306 x 245 mm) still goes in through the 235.0 x 336.6 mm opening: tilted 20° or more about its long
   side, with 30.6 mm to spare lengthwise. It can go in and come out with the head in place. Under the lens the lid
@@ -715,7 +714,6 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 - The Wiegmann's clamps, hasp and hinge clear the camera post, the window stack and the frame (nearest: a
   thermocouple cable at 3.8 mm).
 - Screw torques, preloads and thread strip (27 joints) agree with PR 498's table within about 3 %.
-
 - The T3 plate with its bars and rod, as drawn, comes out under the Wiegmann's lid with the head in place
   (`stacks/plate_liftout.json`): 68 mm to spare above it at the lid's 23.5° limit.
 - The process fiber has a drawn route with supports on the Jan 4 list, bent at 145 mm against the 100 mm
@@ -749,12 +747,12 @@ bed) give only the order of the big pieces. That order puts the head on the gant
 | 1 | Bench: cut the piston drive's opening before the frame is anchored | PR 562's layout needs 141 x 117 mm; nothing in PR 294 cuts it (M-07) |
 | 2 | Frame: base, support rails, posts, cross-beams, braces | 26 of 52 corner-bracket screws have under 60 mm of tool room once the knee braces are on (fasteners F-10): torque them first |
 | 3 | Box, in the shop: every hole on all six faces, the two back studs cut, the feet's tabs sawn off, deburred and cleaned | locate the floor's holes from the two front studs and the lid's holes from the lid as it sits closed, not from wall or lid edges: the studs, the hinge and the lid's offsets are the maker's reference dimensions (M-02) |
-| 4 | Box, on a bench with the lid wide open: deck over the studs, cups and nuts, recoater stage, the window stack and camera port on the lid | the last time the lid opens past 25°; everything later goes through a 96 to 100 mm slot |
+| 4 | Box, on a bench with the lid wide open: deck over the studs, cups and nuts, recoater stage, the window stack and the three port blanks (M-21) | the last time the lid opens past 25°; everything later goes through a 96 to 100 mm slot |
 | 5 | Slide the box in from the front, between the front posts and under the lens | with the feet's tabs on, the box is 469.9 mm long between posts 475 mm apart (2.55 mm a side), and the back tabs stop on the corner brackets (M-01); with the tabs off, 34 mm a side. The window flange's top passes 99 mm under the lens collar |
 | 6 | Hold the box down: 4 x M6 x 14 from inside, at the corners | outside the deck's footprint, so reachable with the deck in; reach is 290 mm to the back pair, through the slot |
 | 7 | From below: port plate S, the rod and plate from above (bottom end first: programs P-17), the drive on its hanger | the drive's travel has to be set parallel to the bore (stacks table); the floor must be bolted to the deck at the port, or the bed moves with the box's pressure (below) |
 | 8 | Lid interlock switch and key, set with the lid closing on its gasket | M-04 |
-| 9 | Split beam tube, lens collar, thermocouples | optics helper's findings to come |
+| 9 | Lid stop, then the lens collar and the split beam tube with its interlock | fit the stop before the lid is first opened under the head (M-13); the tube's length and end gap (O-9), the collar's place (M-17) and the tube's switch and key (F-05) are settled on the machine |
 
 The two corner brackets at the base of the back posts end up behind the box's back corners. Torque and mark them
 before step 5.
