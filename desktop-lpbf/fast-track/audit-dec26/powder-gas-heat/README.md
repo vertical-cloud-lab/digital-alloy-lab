@@ -110,7 +110,8 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - Port plate S drawn (E-1).
 - A second Ø2 thermocouple hole in MK-25 before its program runs, and in the bought MK-04 by hand (H-1).
 - Slots in the cord clamp (P-4).
-- MK-28's walls and MK-30's cup resized, or the T3 planned as one bar a build (P-2).
+- MK-28 and MK-30's cup resized (MK-28 has only about 25 mm of height to gain under the cover-slide holder), or the
+  T3 planned as one bar a build (P-2).
 - Two tapped holes in the T3 block's end face for a shelf under the lasing park (P-3).
 - No box hole cut from the Saginaw's programs (G-8).
 
@@ -709,8 +710,15 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   together are full by about layer 125-145.
 - **How I know:** calculated from the CAD numbers ([`checks/powder_balance.py`](checks/powder_balance.py)); the
   powder helper's separate script gave the same; PR 505's P-07c reaches the same balance.
-- **Smallest fix:** before the flat pieces are ordered, raise MK-28's walls (about 220-250 cm³), make the cup
-  larger and removable, and correct the pre-build check to count the melted area. Or plan T3 as one bar a build.
+- **Smallest fix:** before the flat pieces are ordered, give MK-28 more volume, make the cup larger and removable,
+  and correct the pre-build check to count the melted area. Or plan T3 as one bar a build.
+- **A correction to my own fix (last pass).** I first wrote "raise MK-28's walls (about 220-250 cm³)". Height alone
+  cannot give that. The hopper's top is at 95 mm, and it crosses the plate under the cover-slide holder, whose
+  lowest face is 125.5 mm over the bed (PR 294 499a3a4 `cad/ft_model.py:156, 260, 1547`), so a straight raise
+  has about 25 mm to use. That is enough (a rim at 115 mm) only if the dose is held near twice a bare layer; at the
+  modeled 0.60 g a stroke the rim would have to be at 134-147 mm, and at the configured pulse higher still
+  ([`checks/powder_balance.py`](checks/powder_balance.py)). Beyond 25 mm the volume has to come from a longer or
+  flared top, checked against the beam at the lasing park (P-1), or the dose has to come down.
 - **Who, when:** hopper and fab threads; before MK-28 and MK-30 go on an order.
 
 ### P-3. The T3's lasing park puts the slit past the end of the block (should-fix)

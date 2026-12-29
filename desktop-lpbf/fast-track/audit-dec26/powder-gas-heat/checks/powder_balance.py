@@ -57,6 +57,23 @@ for rho in RHO_APP:
               f"{'not before 367' if empty >= 367 else f'{empty:.0f}':>22} "
               f"{'not before 367' if ovf_full >= 367 else f'{ovf_full:.0f}':>23}")
 
+# How tall would MK-28 have to be for one fill to last the build, and does that fit under the cover-slide holder?
+# The holder's lowest face is 4.5 mm under the slide's lower face, which is 130 mm over the bed (PR 294 499a3a4
+# cad/ft_model.py:156 `cs_z=130.0`; the holder starts at `zs - 4.5`), and the hopper crosses the plate under it.
+HOLDER = 130.0 - 4.5
+print(f"\n  the T3 hopper's top is at 95 mm and the cover-slide holder's lowest face at {HOLDER:.1f} mm over the bed, so a straight")
+print("  raise has about 25 mm to use (5 mm left under the holder). The rim one fill would need, walls straight up:")
+xi, yi = 30.0 - 3.0, 57.0 - 3.0
+for rho in RHO_APP:
+    bare = bare_per_layer(bore, rho)
+    for label, dose in (("2.0 x bare (ftctl)", 2.0 * bare), ("0.60 g (DEM, 0.15 s)", 0.60), ("0.85 g (config pulse)", 0.85)):
+        need_cm3 = 367 * dose / rho * 1.1                       # 10 % in hand
+        rim = 95.0 + (need_cm3 - usable) * 1000.0 / (xi * yi)
+        print(f"    at {rho:.2f} g/cm3, {label:>22}: {need_cm3:4.0f} cm3 usable with 10 % in hand -> rim at {rim:4.0f} mm "
+              f"({'fits' if rim <= HOLDER - 5 else 'does not fit under the holder'})")
+print("  so raising the walls is enough only if the dose is held near 2 x a bare layer; at the modeled pulses the extra")
+print("  volume has to come from a longer or flared top, clear of the beam at the lasing park, or from one bar a build.")
+
 print("\n== Ø40 bed: five coupons (30 % of the bore scanned), by hopper rim ==")
 bore40 = math.pi * 20.0 ** 2
 part40 = 0.30 * bore40
