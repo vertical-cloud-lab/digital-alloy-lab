@@ -543,6 +543,9 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
   order the chiller and the 24 V return in: that is C2. Nothing new beyond C2 and C5.
 - **IPG's numbers.** The YLR-1000-K sheet I read has the same form as the sheet the repo cites: tap or DI water,
   21/22/25 °C "always above dew point", 1.5 to 3.5 bar, a minimum flow.
+- **The booster's stock** (retry run, Dec 29 about 02:58 UTC). GovETS still lists the Procon 113A140F31BA 250 as
+  "In Stock" with "Lead Time: Ships in 1 days", FNPT intake (read first-hand); several sellers list the Marathon
+  4725 in stock (a search summary). Nothing here moves loop R's Jan 12 arrival.
 
 ## What I could not check
 
