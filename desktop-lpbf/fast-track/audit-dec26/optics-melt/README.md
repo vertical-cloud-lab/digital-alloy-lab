@@ -1498,23 +1498,28 @@ report's figures. Every conclusion of F5 stands.
   floor's thickness. Neither of those is dimensioned. That puts the lid's inner face about 20 to 24 mm below the
   CAD's 226.5 mm. **Suspected, from the drawing; the box (due about Dec 30) settles it.**
 - **What follows, from F7's own sweep** (section 2, F7) and the retry's script:
-  - **MK-02e at 26.6 mm, as on the Jan 4 list, would not work in this box.** At 20 mm below the CAD's lid the
-    holder's lip takes 73 to 200 W of 255 W at bar 3's far corners. By F7's rule (1 mm less cover for each
-    millimeter the lid is lower) the cover that keeps the slide at z 130 is about 3 to 7 mm tall, if the holder's
-    design allows a cover that short. Holding MK-02e on Jan 4 (F7's fix) is now the expected case, not a precaution.
-  - **The window flange's Ø88 bore (MK-02b) clips there too:** up to 8 W at 20 mm below by F7's sweep. That is the
-    branch of F7 where the Dec 18 review's answer (trim the blanks, or open the bore) applies. Release the held
-    ring and flange order only after the beam cone is run at the measured lid height, or accept trimmed blanks.
+  - **MK-02e at 26.6 mm, as on the Jan 4 list, would not work in this box.** With it, the holder's lip takes 73 to
+    202 W of 255 W at bar 3's far corners on a lid 20 mm below the CAD's, and 209 to 252 W at 25 mm below
+    (`out/field_ghosts.json`, `clip_as_ordered_on_a_lower_lid`). By F7's rule (1 mm less cover for each millimeter
+    the lid is lower) the cover that keeps the slide at z 130 is about 3 to 7 mm tall, if the holder's design allows
+    a cover that short. Holding MK-02e on Jan 4 (F7's fix) is now the expected case, not a precaution.
+  - **The window flange's Ø88 bore (MK-02b) clips there even with the right cover:** 0.2 to 11 W at 20.7 mm below
+    the CAD's lid and 3.8 to 57 W at 25.7 mm below (`clip_by_lid_height`, rows −5 and −10 mm from the optics
+    note's stack; the three rows are the three galvo models). That is the branch of F7 where the Dec 18 review's
+    answer (trim the blanks, or open the bore) applies. The box is due about Dec 30, before the Jan 4 orders, so
+    waiting costs nothing: release the held ring and flange order only after the beam cone is run at the measured
+    lid height, with the bore opened if it clips, or accept trimmed blanks.
   - **The beam tube (MK-10a) gets about 20 to 24 mm longer.**
   - **F5's dump lens:** with the window's seat 20 to 24 mm lower and the dump where it was, a −12 mm lens in the
     seat is 1.8 to 2.1 times Kentek's limit at 400 W and a −9 mm lens 1.04 to 1.22 times; a −6 mm lens is 0.48 to
     0.56 (`out/retry_checks.json`, section 5, by the retry's thin-lens model). This is F5's own statement that the
     lens follows the lid's height ("10 mm lower [than the optics note] only −6 mm does"), now with a likely height.
-- **Second check:** F7's "15 mm below" and "20 mm below" rows, recounted by a helper in the first run, bracket this
-  case; the retry did not run the cone again at 20 to 24 mm.
+- **Second check:** the watts above are the first run's own committed sweep (`field_ghosts.py`, whose 15 and 20 mm
+  rows a helper recounted in the first run), read at the rows that bracket the Wiegmann's likely height; the retry
+  did not trace the cone again. The height itself rests on the maker's drawing only.
 - **Smallest fix:** unchanged from F7: read the lid's inner face off the box the day it arrives, put it in the CAD and
-  run the cone again before MK-02e is ordered and MK-10a is made. Expect a cover of a few millimeters and the −6 mm
-  dump lens.
+  run the cone again before MK-02e, MK-02a and MK-02b are ordered and MK-10a is made. Expect a cover a few
+  millimeters tall, a larger bore in MK-02b (or trimmed blanks), a longer tube and the −6 mm dump lens.
 - **Rating:** F7 stays should-fix. The drawing makes its costly branch the likely one.
 
 ### 9.3 For the other audits, from the Wiegmann's drawing
