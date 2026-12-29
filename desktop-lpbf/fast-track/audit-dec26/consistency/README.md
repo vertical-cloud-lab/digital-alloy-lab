@@ -1039,8 +1039,8 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   ([`checks/pr506_drawings.py`](checks/pr506_drawings.py)).
 - **What PR 506 wires into the board's J4, against round 6** (retry run): the same five terminals in the same
   order: IN1 the trace analyzer's alarm contact, IN2 TRACE_SAMPLE's coil, IN3 SAFETY_OK, IN4 the heartbeat, then
-  0V_F (PR 506 `wiring/cores.py` lines 296-304; PR 653 `round6/design.py` lines 403-408 and
-  `design/spec.md` lines 202-203). Round 6 is built with `RESET_INPUT = False`, so the station's PERMIT RESET
+  0V_F (PR 506 `wiring/cores.py` lines 296-304; PR 653 `round6/design.py` lines 403-409 and
+  `design/spec.md` lines 200-203). Round 6 is built with `RESET_INPUT = False`, so the station's PERMIT RESET
   button belongs on J9, which no list wires (C-28).
 - **PR 506's last three drawings** (retry run, about 03:00 UTC). The cabinet's right side has 19 new M16 and M20
   gland holes on 35 to 45 mm pitches (`make_wiring.py` `NEW_GLANDS`; its note says 40 to 45, and the M16 rows are
