@@ -1,0 +1,1126 @@
+{
+ "forces": {
+  "per_unit_tension": 5.78,
+  "gaskets": {
+   "PTFE": {
+    "axial_N": 5000,
+    "band_tension_N": 865,
+    "takeup_mm": 2.2,
+    "lever_peak_N": 38,
+    "at_deg_from_overcenter": 22,
+    "engages_deg": 39
+   },
+   "FKM": {
+    "axial_N": 3912,
+    "band_tension_N": 677,
+    "takeup_mm": 5.21,
+    "lever_peak_N": 44,
+    "at_deg_from_overcenter": 33,
+    "engages_deg": 61
+   },
+   "KF-50 O-ring (MKS clamp)": {
+    "axial_N": 715,
+    "band_tension_N": 99,
+    "takeup_mm": 11.72,
+    "lever_peak_N": 14,
+    "at_deg_from_overcenter": 51,
+    "engages_deg": 108
+   }
+  },
+  "separating_N": {
+   "run +0.15 bar": 96,
+   "relief +0.8 bar": 513,
+   "design +1.2 bar": 770
+  },
+  "slide_N": 7.1,
+  "pot_kg": {
+   "dixon": 2.9,
+   "mks": 3.6
+  }
+ },
+ "options": {
+  "dixon_L1": {
+   "option": "dixon",
+   "layout": "L1",
+   "layout_name": "hinge right, pot out to the front",
+   "clamp": "Dixon 13MHLA300 (3 in tri-clamp, toggle lever)",
+   "steps": {
+    "open the lever": {
+     "frames": 9,
+     "solved": true,
+     "min_clear_mm": -19.6,
+     "closest": "wrist 1 to chamber (estimated)",
+     "max_reach_pct": 87.7,
+     "max_torque_pct": 38.0,
+     "min_push_N": 170
+    },
+    "unhook the latch": {
+     "frames": 3,
+     "solved": true,
+     "min_clear_mm": -20.2,
+     "closest": "wrist 1 to chamber (estimated)",
+     "max_reach_pct": 87.7,
+     "max_torque_pct": 38.0,
+     "min_push_N": 190
+    },
+    "swing the free half clear": {
+     "frames": 9,
+     "solved": true,
+     "min_clear_mm": -20.2,
+     "closest": "wrist 1 to chamber (estimated)",
+     "max_reach_pct": 87.6,
+     "max_torque_pct": 38.0,
+     "min_push_N": 170
+    },
+    "reach in to the pot": {
+     "frames": 2,
+     "solved": true,
+     "min_clear_mm": 10.3,
+     "closest": "finger 1 to clamp fixed half 1",
+     "max_reach_pct": 71.6,
+     "max_torque_pct": 31.8
+    },
+    "grip the pot, slide it out on the plate": {
+     "frames": 7,
+     "solved": true,
+     "min_clear_mm": 5.8,
+     "closest": "finger 1 to clamp fixed half 1",
+     "max_reach_pct": 74.7,
+     "max_torque_pct": 43.1
+    },
+    "lift it off the plate": {
+     "frames": 4,
+     "solved": true,
+     "min_clear_mm": 5.0,
+     "closest": "finger 2 to clamp lever",
+     "max_reach_pct": 62.4,
+     "max_torque_pct": 37.6
+    },
+    "carry it to the stand and set it down": {
+     "frames": 23,
+     "solved": true,
+     "min_clear_mm": 44.4,
+     "closest": "wrist 3 to pot stand",
+     "max_reach_pct": 59.8,
+     "max_torque_pct": 36.9
+    },
+    "refit: the same frames in reverse": {
+     "note": "checked as above (same poses, the clean pot)"
+    }
+   },
+   "tilts": {
+    "0": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -45.0
+    },
+    "30": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -43.3
+    },
+    "45": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -20.2
+    },
+    "60": {
+     "all_solve": true,
+     "smooth": false,
+     "tightest_mm": -17.8
+    },
+    "75": {
+     "all_solve": true,
+     "smooth": false,
+     "tightest_mm": -29.9
+    },
+    "90": {
+     "all_solve": false,
+     "smooth": false,
+     "tightest_mm": -45.0
+    }
+   },
+   "approach_tilt_deg": 45.0,
+   "lever_frames": [
+    {
+     "p": [
+      -58.88547796120139,
+      -83.34850908144684,
+      -110.67999999999999
+     ],
+     "state": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -76.7266798292959,
+      -81.32533570708914,
+      -110.67999999999999
+     ],
+     "state": [
+      13.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -93.57571001099228,
+      -75.11954030786002,
+      -110.67999999999999
+     ],
+     "state": [
+      27.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -108.46685184496792,
+      -65.08681338636806,
+      -110.67999999999999
+     ],
+     "state": [
+      41.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -120.54660672506503,
+      -51.80218931801075,
+      -110.67999999999999
+     ],
+     "state": [
+      55.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -129.12261310723014,
+      -36.02708776100414,
+      -110.67999999999999
+     ],
+     "state": [
+      68.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -133.70332980710103,
+      -18.66567223356708,
+      -110.67999999999999
+     ],
+     "state": [
+      82.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -134.0262091058974,
+      -0.7130272039560355,
+      -110.67999999999999
+     ],
+     "state": [
+      96.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -130.07274489881203,
+      16.801876031977166,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -130.07274489881203,
+      16.801876031977166,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -134.03381717377832,
+      16.245183628136903,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      4.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -137.9948894487446,
+      15.68849122429664,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -137.9948894487446,
+      15.68849122429664,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -136.94310588463242,
+      -25.80165078994642,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      11.875
+     ]
+    },
+    {
+     "p": [
+      -127.37610598712405,
+      -66.18742360648257,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      23.75
+     ]
+    },
+    {
+     "p": [
+      -109.70337905933769,
+      -103.74022451352128,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      35.625
+     ]
+    },
+    {
+     "p": [
+      -84.6813579131668,
+      -136.85270842500657,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      47.5
+     ]
+    },
+    {
+     "p": [
+      -53.381041828586575,
+      -164.10758589736295,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      59.375
+     ]
+    },
+    {
+     "p": [
+      -17.142155354375433,
+      -184.3382863335078,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      71.25
+     ]
+    },
+    {
+     "p": [
+      22.484194942404976,
+      -196.67888985135278,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      83.125
+     ]
+    },
+    {
+     "p": [
+      63.801911356937936,
+      -200.60119061952784,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      95.0
+     ]
+    }
+   ],
+   "moving_clamp_to": {
+    "water couplings": 28.7,
+    "where the hoses may hang": 0.0
+   }
+  },
+  "dixon_L2": {
+   "option": "dixon",
+   "layout": "L2",
+   "layout_name": "hinge at the back, pot out to the left",
+   "clamp": "Dixon 13MHLA300 (3 in tri-clamp, toggle lever)",
+   "steps": {
+    "open the lever": {
+     "frames": 9,
+     "solved": true,
+     "min_clear_mm": 12.0,
+     "closest": "finger 2 to pot (spool, lower clamp, cap)",
+     "max_reach_pct": 75.7,
+     "max_torque_pct": 33.9,
+     "min_push_N": 171
+    },
+    "unhook the latch": {
+     "frames": 3,
+     "solved": true,
+     "min_clear_mm": 55.7,
+     "closest": "finger 1 to pot (spool, lower clamp, cap)",
+     "max_reach_pct": 70.3,
+     "max_torque_pct": 32.1,
+     "min_push_N": 205
+    },
+    "swing the free half clear": {
+     "frames": 9,
+     "solved": true,
+     "min_clear_mm": 23.8,
+     "closest": "wrist 2 to chamber (estimated)",
+     "max_reach_pct": 80.7,
+     "max_torque_pct": 35.8,
+     "min_push_N": 171
+    },
+    "reach in to the pot": {
+     "frames": 2,
+     "solved": true,
+     "min_clear_mm": 5.8,
+     "closest": "finger 2 to clamp fixed half 1",
+     "max_reach_pct": 71.6,
+     "max_torque_pct": 31.8
+    },
+    "grip the pot, slide it out on the plate": {
+     "frames": 7,
+     "solved": true,
+     "min_clear_mm": 5.8,
+     "closest": "finger 2 to clamp fixed half 1",
+     "max_reach_pct": 74.7,
+     "max_torque_pct": 43.1
+    },
+    "lift it off the plate": {
+     "frames": 4,
+     "solved": true,
+     "min_clear_mm": 24.2,
+     "closest": "finger 2 to machine's KF clamp wing",
+     "max_reach_pct": 69.7,
+     "max_torque_pct": 41.0
+    },
+    "carry it to the stand and set it down": {
+     "frames": 23,
+     "solved": true,
+     "min_clear_mm": 24.2,
+     "closest": "finger 2 to machine's KF clamp wing",
+     "max_reach_pct": 67.3,
+     "max_torque_pct": 40.4
+    },
+    "refit: the same frames in reverse": {
+     "note": "checked as above (same poses, the clean pot)"
+    }
+   },
+   "tilts": {
+    "0": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -45.0
+    },
+    "30": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -26.5
+    },
+    "45": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": 12.0
+    },
+    "60": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -2.2
+    },
+    "75": {
+     "all_solve": true,
+     "smooth": false,
+     "tightest_mm": -42.0
+    },
+    "90": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -45.0
+    }
+   },
+   "approach_tilt_deg": 45.0,
+   "lever_frames": [
+    {
+     "p": [
+      -83.34850908144686,
+      -58.88547796120136,
+      -110.67999999999999
+     ],
+     "state": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -81.32533570708917,
+      -76.72667982929588,
+      -110.67999999999999
+     ],
+     "state": [
+      13.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -75.11954030786006,
+      -93.57571001099225,
+      -110.67999999999999
+     ],
+     "state": [
+      27.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -65.0868133863681,
+      -108.46685184496789,
+      -110.67999999999999
+     ],
+     "state": [
+      41.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -51.80218931801078,
+      -120.54660672506503,
+      -110.67999999999999
+     ],
+     "state": [
+      55.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -36.02708776100418,
+      -129.12261310723014,
+      -110.67999999999999
+     ],
+     "state": [
+      68.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -18.665672233567122,
+      -133.703329807101,
+      -110.67999999999999
+     ],
+     "state": [
+      82.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -0.7130272039560772,
+      -134.02620910589744,
+      -110.67999999999999
+     ],
+     "state": [
+      96.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      16.801876031977123,
+      -130.07274489881203,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      16.801876031977123,
+      -130.07274489881203,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      16.24518362813686,
+      -134.03381717377832,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      4.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      15.688491224296596,
+      -137.9948894487446,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      15.688491224296596,
+      -137.9948894487446,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -25.801650789946464,
+      -136.94310588463242,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      11.875
+     ]
+    },
+    {
+     "p": [
+      -66.18742360648261,
+      -127.37610598712402,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      23.75
+     ]
+    },
+    {
+     "p": [
+      -103.74022451352133,
+      -109.70337905933766,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      35.625
+     ]
+    },
+    {
+     "p": [
+      -136.8527084250066,
+      -84.68135791316678,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      47.5
+     ]
+    },
+    {
+     "p": [
+      -164.10758589736298,
+      -53.38104182858655,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      59.375
+     ]
+    },
+    {
+     "p": [
+      -184.3382863335078,
+      -17.14215535437539,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      71.25
+     ]
+    },
+    {
+     "p": [
+      -196.67888985135278,
+      22.484194942405026,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      83.125
+     ]
+    },
+    {
+     "p": [
+      -200.60119061952784,
+      63.801911356937985,
+      -110.67999999999999
+     ],
+     "state": [
+      110.0,
+      8.0,
+      95.0
+     ]
+    }
+   ],
+   "moving_clamp_to": {
+    "water couplings": 71.0,
+    "where the hoses may hang": 55.0
+   }
+  },
+  "mks_L2": {
+   "option": "mks",
+   "layout": "L2",
+   "layout_name": "hinge at the back, pot out to the left",
+   "clamp": "MKS 100318806 (KF-50 toggle clamp, aluminum)",
+   "steps": {
+    "open the lever": {
+     "frames": 9,
+     "solved": true,
+     "min_clear_mm": -6.9,
+     "closest": "finger 2 to clamp band 8",
+     "max_reach_pct": 81.0,
+     "max_torque_pct": 35.3,
+     "min_push_N": 170
+    },
+    "unhook the latch": {
+     "frames": 3,
+     "solved": true,
+     "min_clear_mm": 25.0,
+     "closest": "finger 1 to clamp fixed half 1",
+     "max_reach_pct": 72.3,
+     "max_torque_pct": 32.2,
+     "min_push_N": 221
+    },
+    "swing the free half clear": {
+     "frames": 9,
+     "solved": true,
+     "min_clear_mm": -6.3,
+     "closest": "wrist 1 to base rail x=-388",
+     "max_reach_pct": 85.6,
+     "max_torque_pct": 36.7,
+     "min_push_N": 170
+    },
+    "reach in to the pot": {
+     "frames": 2,
+     "solved": true,
+     "min_clear_mm": 2.0,
+     "closest": "finger 1 to upper clamp",
+     "max_reach_pct": 71.4,
+     "max_torque_pct": 31.8
+    },
+    "grip the pot, slide it out on the plate": {
+     "frames": 7,
+     "solved": true,
+     "min_clear_mm": 12.8,
+     "closest": "finger 2 to support post and V stop",
+     "max_reach_pct": 74.6,
+     "max_torque_pct": 45.4
+    },
+    "lift it off the plate": {
+     "frames": 4,
+     "solved": true,
+     "min_clear_mm": 51.9,
+     "closest": "finger 1 to clamp lever",
+     "max_reach_pct": 69.5,
+     "max_torque_pct": 43.2
+    },
+    "carry it to the stand and set it down": {
+     "frames": 23,
+     "solved": true,
+     "min_clear_mm": 48.2,
+     "closest": "wrist 3 to pot stand",
+     "max_reach_pct": 67.2,
+     "max_torque_pct": 42.6
+    },
+    "refit: the same frames in reverse": {
+     "note": "checked as above (same poses, the clean pot)"
+    }
+   },
+   "tilts": {
+    "0": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -45.0
+    },
+    "30": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -45.0
+    },
+    "45": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -45.0
+    },
+    "60": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -27.5
+    },
+    "75": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -6.9
+    },
+    "90": {
+     "all_solve": true,
+     "smooth": true,
+     "tightest_mm": -7.1
+    }
+   },
+   "approach_tilt_deg": 75.0,
+   "lever_frames": [
+    {
+     "p": [
+      -52.48568098154704,
+      -55.108214438777594,
+      0.0
+     ],
+     "state": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -50.80860765568714,
+      -65.7502087216167,
+      0.0
+     ],
+     "state": [
+      13.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -46.650143872871126,
+      -75.68860880529712,
+      0.0
+     ],
+     "state": [
+      27.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -40.248635562643045,
+      -84.35378673828683,
+      0.0
+     ],
+     "state": [
+      41.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -31.970990681491585,
+      -91.2490903920673,
+      0.0
+     ],
+     "state": [
+      55.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -22.29164956764604,
+      -95.97930950518568,
+      0.0
+     ],
+     "state": [
+      68.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -11.765391984894848,
+      -98.27332749941854,
+      0.0
+     ],
+     "state": [
+      82.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -0.9955394431062201,
+      -97.99966075971423,
+      0.0
+     ],
+     "state": [
+      96.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      9.400624693191732,
+      -95.17399473071444,
+      0.0
+     ],
+     "state": [
+      110.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      9.400624693191732,
+      -95.17399473071444,
+      0.0
+     ],
+     "state": [
+      110.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      8.84393228935147,
+      -99.13506700568072,
+      0.0
+     ],
+     "state": [
+      110.0,
+      4.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      8.287239885511205,
+      -103.09613928064701,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      8.287239885511205,
+      -103.09613928064701,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "p": [
+      -24.628476222979454,
+      -101.39662651359836,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      11.875
+     ]
+    },
+    {
+     "p": [
+      -56.49003766716027,
+      -92.96018099911751,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      23.75
+     ]
+    },
+    {
+     "p": [
+      -85.93369732339715,
+      -78.14790174750331,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      35.625
+     ]
+    },
+    {
+     "p": [
+      -111.69919975079469,
+      -57.593787919758654,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      47.5
+     ]
+    },
+    {
+     "p": [
+      -132.6837229835836,
+      -32.177602224956715,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      59.375
+     ]
+    },
+    {
+     "p": [
+      -147.98908181355665,
+      -2.987215080112641,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      71.25
+     ]
+    },
+    {
+     "p": [
+      -156.96017215496062,
+      28.7279587120406,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      83.125
+     ]
+    },
+    {
+     "p": [
+      -159.21301098579622,
+      61.61043775152897,
+      0.0
+     ],
+     "state": [
+      110.0,
+      8.0,
+      95.0
+     ]
+    }
+   ],
+   "moving_clamp_to": {
+    "water couplings": 63.0,
+    "where the hoses may hang": 80.4
+   }
+  }
+ }
+}
