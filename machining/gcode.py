@@ -188,9 +188,10 @@ def parse(path, lathe=False, rapid_mm_min=25400.0, max_rpm=None, z_home=250.0, x
                     mode = 0
             elif gi in (73, 81, 82, 83, 84, 85, 86, 89, 241, 242, 243, 245, 246, 195, 186):
                 mode = int(gi)
-            elif gi in (21, 40, 49, 43, 54, 55, 56, 57, 58, 59, 53, 4, 28, 187, 103, 154, 10, 41, 42, 71, 70, 76,
-                        112, 113, 12.1, 13.1, 100, 101, 68, 69):
-                pass
+            elif gi in (21, 40, 49, 43, 54, 53, 4, 28, 187, 103, 71, 70, 76, 113, 13.1, 100, 69):
+                pass                # no effect on the path drawn, or handled elsewhere
+            elif gi in (10, 41, 42, 55, 56, 57, 58, 59, 154, 68, 101, 112, 12.1):
+                skip("G%g" % g, ln)  # offsets, cutter compensation, rotation, mirroring, polar: not simulated
             else:
                 skip("G%g" % g, ln)
 
@@ -244,6 +245,10 @@ def parse(path, lathe=False, rapid_mm_min=25400.0, max_rpm=None, z_home=250.0, x
             if k != "G":
                 vals[k] = float(v)
         ms = [int(float(v)) for k, v in words if k == "M"]
+        if not lathe:
+            for ax in ("A", "B"):
+                if ax in vals:
+                    skip(f"{ax} (rotary axis)", ln)
         if any(g == 20 for g in gs):
             scale = 25.4
         if any(g == 21 for g in gs):

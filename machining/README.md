@@ -45,7 +45,8 @@ flutes cut; the shank, the holder, the spindle nose and a saw's collar and screw
 
 - **fail:** any non-cutting section in material, any rapid into material, and any section inside a jaw,
   parallel or chuck jaw;
-- **warn:** under 2 mm to a fixture (3 mm to lathe jaws), and codes the reader skipped;
+- **warn:** under 2 mm to a fixture (3 mm to lathe jaws), and codes the reader skipped: work offsets past
+  G54, cutter compensation, rotation, mirroring, polar interpolation, and a mill's A or B words;
 - **reach:** X and Y travel with the vise at the table's center, and the spindle nose's height above the
   table against the machine's range;
 - **leftover:** after the last op, material left on the part and part material cut away, compared with the
