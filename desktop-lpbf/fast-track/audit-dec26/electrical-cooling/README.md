@@ -31,7 +31,9 @@ regenerated before the cabinet is wired from it.
 4. **The used laser's 30 days are running, and three cheap steps decide whether it is tested safely in time
    (E6, C3, S5).** It landed Dec 28; the seller's window ends about Jan 27. Order both possible cords on Jan 4
    instead of holding the cord. Test its water circuit with 2 bar of air before any water goes in. Measure its
-   modulation input before the scan controller's 12 V gate is ever plugged into it.
+   modulation input before the scan controller's 12 V gate is ever plugged into it. Its first test at power also
+   waits for the chiller and the loop's parts, which the Jan 4 list puts in hand about Jan 12: a week's slip
+   there moves that test into the window's last days.
 5. **The Jan 4 order list and the cooling loop are not what will be built (E9 and C4).** The list is made from
    the base branch and lacks 29 of the 39 parts that the install and wiring branches mark "now", among them the
    heater breaker, the terminal blocks for the laser's and scan controller's signals, the Pi's input board and
