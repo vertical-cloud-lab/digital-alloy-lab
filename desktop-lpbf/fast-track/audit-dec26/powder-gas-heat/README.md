@@ -665,10 +665,16 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   `S.SCAN`), `:527-567` (the drift check: every 5 layers, after the return stroke), `config.py:537-553`,
   `control/io-list.csv:96` ("no encoder: no following error, no stall flag").
 - **What goes wrong:** the bought X-LSM150A is an open-loop stepper. If the blade or lips catch during the spread it
-  loses steps, the controller still reports the right park, and the laser fires with the hopper over the bed: into
-  its powder, its silicone cord and its motor cable, with stray reflections up toward the window. The drift check
-  sees the lost steps only after the next return stroke, up to five layers later, and with stage firmware older
-  than 7.07 it only warns. P-4 makes a stall on the first hot stroke likely enough to plan for.
+  loses steps, the controller still reports the right park, and the laser fires with the hopper over the bed: into its
+  powder, its silicone cord and its motor cable, with stray reflections up toward the window. The drift check sees the
+  lost steps only after the next return stroke, up to five layers later, and with stage firmware older than 7.07 it
+  only warns. P-4 makes a stall on the first hot stroke likely enough to plan for. The parks leave little room for
+  one: the CAD sets them 3 mm outside the scanned envelope at the hopper's top, where the envelope is narrowest (PR
+  511 cc3a034 `cad/ft_checks.py:478-484`). At bed height that puts the Ø40 hopper's lips and cord 6-7 mm outside the
+  Ø30 build area's beam, and 1-2 mm outside the whole field's, at the supervisor's parks (PR 510 bda5bdc
+  `control/ftctl/config.py:193`; [`checks/park_margin.py`](checks/park_margin.py), which reproduces the CAD's own
+  18.61 mm envelope and −31.6 mm park). So a carriage 7 mm or more short of its park is in the path of the outermost
+  vectors.
 - **How I know:** maker's page (no encoder; read earlier today) and read on the code (nothing between `spread()`
   and `S.SCAN` reads a position sensor); the powder helper found the same independently. Then by running PR 510's
   supervisor in its own simulator with the carriage made to stop 30 mm short in one spreading stroke
@@ -760,6 +766,14 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   then shakes the slit 40 % harder than the short hopper's when full (9.2 against 6.6 g rms) and a fifth less by
   half fill (7.2 g; `:22, 25-26`). The file gives the numbers and draws no conclusion, and the 20-stroke dose test runs
   at one fill. Weigh the dose with the hopper full and half full before the first long build.
+- **Its clearance check has no result on the branch (found in the last pass).** PR 511 links three times to the
+  output of its check of the taller hopper "against the CAD: clashes over the travel, the beam, the camera's and
+  lights' sight lines" (`process/README.md:26, 336`; `process/out/powder_budget.md:11`), and the file,
+  `process/out/hopper_rim_checks.md`, is not committed: the branch's file list has the script and no output. From
+  the CAD source the taller rim does clear what is above it: its top is at z 60 and the cover-slide holder's
+  lowest face at z 125.5 over the bed (PR 511 cc3a034 `cad/ft_model.py:109, 161, 1553`), and the parks are worked
+  out with the rim at 60 (`cad/ft_checks.py:478-484`). I did not run the script (it builds the whole CAD model).
+  Run it once and commit its output before MK-08 is ordered at 60 mm.
 - **Who, when:** fab thread; Jan 4.
 
 ### H-1. One thermocouple hole, and one probe on the order, for two thermocouples (should-fix)
@@ -1405,3 +1419,4 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py) | runs the supervisors of PR 510 and PR 562 with the Pi's four thermocouple inputs open, as they are with MON6 deferred |
 | [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
 | [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs; and the vent, the same sum backwards: how fast oxygen returns at the filter (G-2) |
+| [`checks/park_margin.py`](checks/park_margin.py) | how far short of its park the Ø40 hopper can stop before it is in the beam's path (6-7 mm for the Ø30 build area), for P-1 |
