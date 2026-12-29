@@ -7,6 +7,9 @@
 #
 # Kokoro's model files: https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 # (kokoro-v1.0.onnx, voices-v1.0.bin), paths in KOKORO_MODEL and KOKORO_VOICES.
+#
+# data_prep.py and number_check.py read the audit's MAP rerun and outputs from git at its commit
+# (645d0ad), which is on the audit branch: git fetch origin claude/issue-464-20261225-1151 first.
 set -euo pipefail
 PY=${PY:-python}
 V=benchmarks/partial_kgfn/video
@@ -42,7 +45,7 @@ if [[ " $STEPS " == *" mux "* ]]; then
   ffmpeg -loglevel error -y -i "$B/video_only.mp4" -i "$B/narration.wav" -i "$V/subtitles.srt" \
     -map 0:v -map 1:a -map 2:s -c:v copy -c:a aac -b:a 192k -ar 48000 \
     -af "loudnorm=I=-16:TP=-1.5:LRA=11,apad" -c:s mov_text \
-    -metadata:s:s:0 language=eng -metadata title="Which experiment next? Benchmarks on the lab's LPBF network" \
+    -metadata:s:s:0 language=eng -metadata title="Which experiment next? Benchmarks on the lab's LPBF network (updated December 2026)" \
     -movflags +faststart -t "$DUR" "$B/pkgfn_campaigns.mp4"
   ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate \
     -of compact "$B/pkgfn_campaigns.mp4"

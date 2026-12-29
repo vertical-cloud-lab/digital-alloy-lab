@@ -31,14 +31,20 @@ def scripts_link() -> str:
                          check=True).stdout.strip()
     return f"{REPO}/tree/{sha}/benchmarks/partial_kgfn/video"
 
-TITLE_MAIN = "Which experiment next? Bayesian optimization benchmarks on the lab's LPBF network (issues 343, 464)"
-TITLE_SHORT = "Which experiment next? pKGFN against EIFN on the lab's LPBF network (short version)"
+TITLE_MAIN = "Which experiment next? Bayesian optimization on the lab's LPBF network (updated December 2026)"
+TITLE_SHORT = "Which experiment next? pKGFN against EIFN, short version (updated December 2026)"
+# the first versions (December 2026), which these replace; they stay up as they were
+OLD_MAIN = "https://www.youtube.com/watch?v=Jq9rzjOhwKQ"
+OLD_SHORT = "https://www.youtube.com/watch?v=Nnsntk9Onf4"
+WHY = ("because an audit of the write-ups and new runs in which EIFN reuses powder changed some results: "
+       "about half of pKGFN's lead over EIFN came from not remaking powder, and the single best-fit (MAP) "
+       "model trails by 2.5 times with BoTorch's current priors, not 4.9.")
 
 # scene -> chapter title; scene 7 (9 s, under YouTube's 10 s minimum) joins scene 6's chapter
 CHAPTERS = {"s0": "Which experiment next?", "s1": "1. The problem", "s2": "2. Carrying the uncertainty",
             "s3": "3. Batches", "s4": "4. pKGFN against EIFN", "s5": "5. Where the money goes",
             "s6": "6. What to use now, and the data"}
-SHORT_CHAPTERS = ["The question", "The steps and their costs", "pKGFN against EIFN, and the data"]
+SHORT_CHAPTERS = ["The question", "pKGFN against EIFN", "EIFN that reuses powder, and the data"]
 
 
 def mmss(t: float) -> str:
@@ -53,7 +59,7 @@ def chapters_main() -> list[tuple[float, str]]:
 
 def chapters_short() -> list[tuple[float, str]]:
     _, starts, _, _, _ = short_cut.pieces()
-    # pieces: the question, the steps, pKGFN against EIFN, the data (7 s, joins the one before)
+    # pieces: the question, pKGFN against EIFN, EIFN that reuses powder, the data (7 s, joins the one before)
     return list(zip(starts[:3], SHORT_CHAPTERS))
 
 
@@ -69,6 +75,8 @@ def main_description() -> str:
     tl = json.loads((HERE / "timeline.json").read_text())
     ch = chapters_main()
     desc = "\n".join([
+        f"This updated version replaces {OLD_MAIN}, {WHY}",
+        "",
         "Which experiment should the lab run next, when the steps cost anywhere from $1 to $300? A narrated "
         "tour of two Bayesian optimization benchmark campaigns on the lab's laser powder bed fusion (LPBF) "
         "network: an alloy composition screened with CALPHAD, then powder, single tracks, pads, thermal "
@@ -79,7 +87,8 @@ def main_description() -> str:
         "Issue 343: carrying SAAS Gaussian-process uncertainty through the network (aligned MCMC draws against "
         "the median model), and choosing batches while experiments run (MC pending points against fantasy models).",
         "Issue 464: partial evaluations (pKGFN, the partial knowledge gradient) against whole passes (EIFN) over "
-        "the full budget, on 48 seeds.",
+        "the full budget, on 48 seeds, including an EIFN that reuses the starting powders instead of making a "
+        "new one each pass (pull request 468).",
         "",
         "Chapters",
         *[f"{mmss(t)} {name}" for t, name in ch],
@@ -100,22 +109,25 @@ def short_description(main_url: str) -> str:
     _, _, _, length, _ = short_cut.pieces()
     ch = chapters_short()
     desc = "\n".join([
-        "A short cut of \"Which experiment next?\": the question, the lab's laser powder bed fusion (LPBF) "
-        "network and what each step costs, and how pKGFN (the partial knowledge gradient for function networks, "
-        "which buys one step at a time) compared with EIFN (expected improvement for function networks, which "
-        "buys whole passes) over the full budget on 48 seeds, and how sure that result is. Regret is how far the "
-        "true value of a method's best guess falls short of the best possible; lower is better.",
+        f"This updated version replaces {OLD_SHORT}, {WHY}",
+        "",
+        "A short cut of \"Which experiment next?\" on the lab's laser powder bed fusion (LPBF) network: how "
+        "pKGFN (the partial knowledge gradient for function networks, which buys one step at a time) compared "
+        "with EIFN (expected improvement for function networks, which buys whole passes) over the full budget "
+        "on 48 seeds, how much of the lead is left when EIFN reuses its starting powders, and how sure that "
+        "result is. Regret is how far the true value of a method's best guess falls short of the best possible; "
+        "lower is better.",
         "",
         "Every frame and word is taken from the full video; nothing was re-drawn or re-voiced, so the scene "
-        "numbers (1 and 4) are the full video's. The full video also covers carrying the model's uncertainty "
-        "through the network, batches, where the money goes, and the comparisons that did not hold up.",
+        "number (4) is the full video's. The full video also covers what each step costs, carrying the model's "
+        "uncertainty through the network, batches, where the money goes, and the comparisons that did not hold up.",
         "",
         "Every result comes from synthetic functions shaped like the lab's network, not from lab data.",
         "",
         "Chapters",
         *[f"{mmss(t)} {name}" for t, name in ch],
         "",
-        f"Full video: {main_url}",
+        f"Full video (updated December 2026): {main_url}",
         f"Data (Zenodo, concept DOI): {DOI}",
         f"Pull requests: {REPO}/pull/381 and {REPO}/pull/468",
     ])

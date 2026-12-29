@@ -35,7 +35,7 @@ TITLE, BODY, BIG, SMALL = 46, 35, 62, 22
 TEXT, TEXT2, GRID, EDGE, FILL = "#191919", "#555555", "#e3e3e3", "#9a9a9a", "#f3f3f3"
 # one color per method, the whole video (validated with the dataviz skill's checker per chart)
 C = {"pk_a": "#257de0", "pk_d": "#00b894", "ei_a": "#f47230", "ei_d": "#6a4ce2", "map": "#8c8c8c",
-     "pending": "#008a17", "fantasy": "#ee7fac"}
+     "pending": "#008a17", "fantasy": "#ee7fac", "ei_r": "#ec4647", "rand": "#555555"}
 GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
 GLABEL = ["CALPHAD", "Powder", "Tracks", "Pads", "Thermal", "Density", "Tensile"]
 GCOST = [1, 300, 100, 100, 50, 200, 300]
@@ -266,7 +266,7 @@ class S0(Scene):
         cv, q = self.cv, self.q
         self.t1 = cv.text(110, 250, "Which experiment next?", size=BIG, weight="semibold")
         self.t2 = cv.text(110, 360, "Bayesian optimization on the lab's LPBF network", color=TEXT)
-        self.t3 = cv.text(110, 435, "Issues 343 and 464 · December 2026", color=TEXT2)
+        self.t3 = cv.text(110, 435, "Issues 343 and 464 · updated December 2026", color=TEXT2)
         self.chain = Chain(cv, y_label=585, y_box=670, inside=[f"${c}" for c in GCOST])
         # set in the corner label's weight and padding, so it lands exactly on it (no doubled text)
         self.note = cv.text(960, 860, SYNTH, ha="center", z=20,
@@ -426,25 +426,33 @@ class S2(Scene):
         self.xlabel = cv.text(830, 715, "Evaluations after the 16 starting points", ha="center", color=TEXT2, alpha=0)
         x = np.array(D["x"])
         self.thin, self.thick, self.lab = {}, {}, {}
-        keys = [("pending_map", "map", "MAP GP"), ("pending_point", "ei_d", "(d) median"), ("pending", "ei_a", "(a) aligned")]
+        # the MAP GP with BoTorch's current default priors: the audit's rerun (645d0ad), like for like
+        # with the SAAS arms (same 48 seeds, design and budget); the first cut drew the pre-0.12 priors
+        keys = [("map_current", "map", "MAP GP,\ncurrent priors"), ("pending_point", "ei_d", "(d) median"),
+                ("pending", "ei_a", "(a) aligned")]
         for name, col, label in keys:
             c = D["curves"][name]
             self.thin[name] = [ax.plot(x, row, drawstyle="steps-post", color=C[col], lw=1.2, alpha=0)[0] for row in c["log10"]]
             self.thick[name], = ax.plot(x, c["geo_log10"], drawstyle="steps-post", color=C[col], lw=6, alpha=0, zorder=5,
                                         solid_capstyle="round")
-        ends = {"pending": D["curves"]["pending"]["geo_log10"][-1], "pending_point": D["curves"]["pending_point"]["geo_log10"][-1],
-                "pending_map": D["curves"]["pending_map"]["geo_log10"][-1]}
-        # direct labels at the line ends, nudged apart to at least 64 px
+        ends = {name: D["curves"][name]["geo_log10"][-1] for name, _, _ in keys}
+        # direct labels at the line ends, pushed apart evenly until no two overlap (a two-line label
+        # needs twice the room)
+        half = {name: (58 if "\n" in label else 29) for name, _, label in keys}
         px = {k: H - ax.transData.transform((24, v))[1] for k, v in ends.items()}
         order = sorted(px, key=lambda k: px[k])
-        for j in range(1, len(order)):
-            px[order[j]] = max(px[order[j]], px[order[j - 1]] + 64)
-        shift = max(0.0, px[order[-1]] - 600)
+        for _ in range(200):
+            for a_, b_ in zip(order, order[1:]):
+                gap = half[a_] + half[b_] + 6 - (px[b_] - px[a_])
+                if gap > 0:
+                    px[a_] -= gap / 2
+                    px[b_] += gap / 2
+        shift = max(0.0, px[order[-1]] + half[order[-1]] - 630)
         self.lead = {}
         x_end = ax.transData.transform((24, 0))[0] + 8
         for name, col, label in keys:
             y_line = H - ax.transData.transform((24, ends[name]))[1]
-            self.lab[name] = cv.text(1462, px[name] - shift, label, alpha=0)
+            self.lab[name] = cv.text(1462, px[name] - shift, label, alpha=0, linespacing=1.1)
             # a leader in the line's color, from its end to its label (labels are nudged apart)
             self.lead[name], = cv.bg.plot([x_end, 1450], [y_line, px[name] - shift], color=C[col], lw=3, alpha=0,
                                           solid_capstyle="round", zorder=4)
@@ -452,8 +460,10 @@ class S2(Scene):
         p = D["paired"]
         self.r1 = cv.text(110, 800, f"(a) vs (d): 1.6× lower · {sgn(p['a-d']['mean'])} "
                           f"[{sgn(p['a-d']['lo'])}, {sgn(p['a-d']['hi'])}] log10, p = 0.002", alpha=0)
-        self.r2 = cv.text(110, 866, f"(a) vs MAP GP: 4.9× lower · {sgn(p['a-map']['mean'])} "
-                          f"[{sgn(p['a-map']['lo'])}, {sgn(p['a-map']['hi'])}] log10, p < 0.001", alpha=0)
+        # the audit's own interval for this pair (audit/map_prior_output.md at 645d0ad, sign flipped:
+        # "+0.40 [+0.27, +0.53]"), as MCMC_DIMENSION.md quotes it; the mean is the curves' own
+        self.r2 = cv.text(110, 866, f"(a) vs MAP GP: 2.5× lower · {sgn(p['a-map_current']['mean'])} "
+                          f"[{MINUS}0.53, {MINUS}0.27] log10, p < 0.001", alpha=0)
         self.r3 = cv.text(110, 932, f"Four-node problem: (a) vs (d), 0.00 [{MINUS}0.34, +0.31], no clear difference",
                           color=TEXT2, alpha=0)
 
@@ -509,7 +519,7 @@ class S2(Scene):
             self.lab[name].set_alpha(thick * c)
             self.lead[name].set_alpha(thick * c)
         self.r1.set_alpha(ease(t, q.s("s2_result"), 0.5))
-        self.r2.set_alpha(ease(t, q.kw("s2_result", "and four"), 0.5))
+        self.r2.set_alpha(ease(t, q.kw("s2_result", "and two and a half"), 0.5))
         self.r3.set_alpha(ease(t, q.s("s2_manu"), 0.5))
 
 
@@ -613,67 +623,85 @@ class S3(Scene):
 
 
 class S4(Scene):
-    """pKGFN against EIFN: whole passes against single steps, then all 48 seeds over the budget."""
+    """pKGFN against EIFN at equal cost: whole passes against single steps, all 48 seeds over the
+    budget; then EIFN that reuses powder, the comparison fixed in advance, and the median model."""
+
+    # the card on the right steps through the comparisons as the narration gives them
+    CARD = [("A16", "paired_a_eifn", "16", "At 16 passes: 1.9× lower", "than EIFN, new powder", "ei_a"),
+            ("A24", "paired_a_eifn", "24", "At 24 passes: 1.5× lower", "than EIFN, new powder", "ei_a"),
+            ("R16", "paired_a_reuse", "16", "At 16 passes: level", "with EIFN, reuse", "ei_r"),
+            ("R24", "paired_a_reuse", "24", "At 24 passes: 1.55× lower", "than EIFN, reuse", "ei_r"),
+            ("BAND", "band_a_reuse", "regret_refined", "Passes 12–24: 1.35× lower", "than EIFN, reuse (main test)", "ei_r")]
+    SLOTS = [775, 835, 895, 955]
 
     def build(self):
         cv, D = self.cv, self.D
         cv.title("4  pKGFN against EIFN at equal cost")
         self.chain = Chain(cv, y_label=230, y_box=320, inside=[f"${c}" for c in GCOST])
-        self.e_lab = cv.text(110, 470, "EIFN: a whole pass, $1,051 each", alpha=0)
+        self.e_lab = cv.text(110, 470, "EIFN: a whole pass with a new powder, $1,051", alpha=0)
         self.p_lab = cv.text(110, 545, "pKGFN: one step at a time, best value per $", alpha=0)
         self.e_sw, = cv.bg.plot([46, 82], [470, 470], color=C["ei_a"], lw=10, alpha=0)
         self.p_sw, = cv.bg.plot([46, 82], [545, 545], color=C["pk_a"], lw=10, alpha=0)
         self.budget = cv.text(110, 680, "Same start: 16 complete passes. Same budget: 24 more.", weight="semibold", alpha=0)
         self.steps = [s["g"] for s in D["s5"]["steps"][:40]]  # a real run's first choices (seed 21)
-        self.part_a = [self.e_lab, self.p_lab, self.e_sw, self.p_sw, self.budget]
         # --- chart ---
         s4 = D["s4"]
         g = np.array(s4["grid"])
         self.g = g
-        ax = self.ax = cv.axes(200, 215, 1150, 580)
+        ax = self.ax = cv.axes(200, 205, 1150, 545)
         ax.set_xlim(0, 24.3)
-        ax.set_ylim(-6.0, -0.6)  # low enough that no seed's curve runs under the legend
+        ax.set_ylim(-4.8, -0.3)   # room above random search's line for its label
         ax.set_xticks([0, 8, 16, 24])
-        log_ticks(ax, -5, -1)
-        self.ctitle = cv.text(200, 165, "Regret of the recommendation, 48 seeds", alpha=0)
-        self.xlab = cv.text(675, 695, "Budget spent, in full passes", ha="center", color=TEXT2, alpha=0)
+        log_ticks(ax, -4, -1)
+        self.ctitle = cv.text(200, 158, "Regret of the current best guess, 48 seeds", alpha=0)
+        self.xlab = cv.text(675, 652, "Budget spent, in full passes", ha="center", color=TEXT2, alpha=0)
+        self.span = ax.axvspan(12, 24, color="#000000", alpha=0, lw=0, zorder=0)
         self.thin, self.thick = {}, {}
-        for arm, col in (("eifn_sab", "ei_a"), ("pkgfn_long", "pk_a"), ("pkgfn_d_long", "pk_d")):
+        style = {"pkgfn_long": ("pk_a", "-"), "eifn_sab": ("ei_a", "-"), "random": ("rand", (0, (1, 1.6))),
+                 "reuse": ("ei_r", "-"), "pkgfn_d_long": ("pk_d", (0, (6, 3)))}
+        for arm, (col, ls) in style.items():
             c = s4["curves"][arm]
             M = np.array([[np.nan if v is None else v for v in row] for row in c["log10"]], float)
             geo = np.array([np.nan if v is None else v for v in c["geo_log10"]], float)
-            if arm != "pkgfn_d_long":
+            if arm in ("pkgfn_long", "eifn_sab", "reuse"):   # random and (d): the mean only
                 self.thin[arm] = (M, [ax.plot([], [], color=C[col], lw=1.1, alpha=0)[0] for _ in M])
-            ls = (0, (6, 3)) if arm == "pkgfn_d_long" else "-"
-            self.thick[arm] = (geo, ax.plot([], [], color=C[col], lw=6, ls=ls, zorder=6, solid_capstyle="round")[0])
+            cap = "butt" if arm == "random" else "round"
+            self.thick[arm] = (geo, ax.plot([], [], color=C[col], lw=6, ls=ls, zorder=6, solid_capstyle="round",
+                                            dash_capstyle=cap)[0])
         self.cursor = ax.axvline(0, color=TEXT2, lw=2, alpha=0)
-        # legend inside the chart, lower left (the region the curves leave empty)
-        from matplotlib.lines import Line2D
-        hs = [Line2D([], [], color=C["ei_a"], lw=6), Line2D([], [], color=C["pk_a"], lw=6),
-              Line2D([], [], color=C["pk_d"], lw=6, ls=(0, (6, 3)))]
-        self.legend = ax.legend(hs, ["EIFN", "pKGFN (a)", "pKGFN (d)"], loc="lower center", ncol=3, fontsize=BODY, frameon=True,
-                                framealpha=0.92, edgecolor="#dddddd", handlelength=1.2, borderpad=0.25, columnspacing=0.7,
-                                handletextpad=0.35, borderaxespad=0.2, bbox_to_anchor=(0.52, -0.01))
-        self.legend.set_zorder(30)
-        # markers at 16 and 24
-        p = s4["paired_a_eifn"]
+        # legend on the right, one row per method; rows appear with their lines. Random search is
+        # labeled on its line, in the space above it that no seed's curve reaches after 2 passes
+        self.leg = {}
+        for k, (arm, lab) in enumerate((("pkgfn_long", "pKGFN (a)"), ("eifn_sab", "EIFN, new powder"),
+                                        ("reuse", "EIFN, reuse"), ("pkgfn_d_long", "pKGFN (d)"))):
+            y = 216 + 53 * k
+            col, ls = style[arm]
+            sw, = cv.bg.plot([1200, 1252], [y, y], color=C[col], lw=6, ls=ls, solid_capstyle="butt",
+                             dash_capstyle="butt", alpha=0)
+            self.leg[arm] = (sw, cv.text(1270, y, lab, alpha=0))
+        self.rand_lab = ax.text(4.0, -0.86, "random search", fontsize=BODY, color=TEXT, ha="left", va="center",
+                                alpha=0, zorder=9)
+        # markers at 16 and 24: against new-powder EIFN, then against reuse
         self.marks = {}
-        for n, ratio in ((16, "1.9×"), (24, "1.5×")):
+        for key, other, n, lab in (("A16", "eifn_sab", 16, "1.9×"), ("A24", "eifn_sab", 24, "1.5×"),
+                                   ("R16", "reuse", 16, "level"), ("R24", "reuse", 24, "1.55×")):
             i = int(np.argmin(np.abs(g - n)))
-            ya, ye = self.thick["pkgfn_long"][0][i], self.thick["eifn_sab"][0][i]
-            br, = ax.plot([n, n], [ya, ye], color=TEXT, lw=4, alpha=0, zorder=8, marker="_", ms=22, mew=4)
-            tx = ax.text(n - 0.4, ya - 0.65, ratio, fontsize=BODY, fontweight="semibold", color=TEXT, ha="right",
+            ya, yo = self.thick["pkgfn_long"][0][i], self.thick[other][0][i]
+            br, = ax.plot([n, n], [ya, yo], color=TEXT, lw=4, alpha=0, zorder=8, marker="_", ms=22, mew=4)
+            tx = ax.text(n - 0.4, min(ya, yo) - 0.62, lab, fontsize=BODY, fontweight="semibold", color=TEXT, ha="right",
                          va="center", alpha=0, zorder=9,
                          bbox=dict(boxstyle="round,pad=0.12,rounding_size=0.3", fc="white", ec="none", alpha=0))
-            self.marks[n] = (br, tx)
-        # right-hand cards with the per-seed differences
+            self.marks[key] = (br, tx)
+        # one card on the right, stepping through the comparisons
+        y0 = 432
+        self.card_box = box(cv, 1535, y0 + 137, 700, 278, fc="white", ec="#d0d0d0", lw=2, z=2)
+        self.card_box.set_alpha(0)
         self.cards = {}
-        for k, (n, head) in enumerate(((16, "At 16 passes: 1.9× lower"), (24, "At 24 passes: 1.5× lower"))):
-            y0 = 200 + 262 * k
-            c = p[str(n)]
-            bx = box(cv, 1535, y0 + 123, 700, 252, fc="white", ec="#d0d0d0", lw=2, z=2)
-            hd = cv.text(1200, y0 + 30, head, weight="semibold")
-            sax = cv.axes(1210, y0 + 60, 1860, y0 + 125)
+        for key, src, n, head, sub, col in self.CARD:
+            c = s4[src][n]
+            hd = cv.text(1205, y0 + 30, head, weight="semibold", alpha=0)
+            sb = cv.text(1205, y0 + 86, sub, color=TEXT2, alpha=0)
+            sax = cv.axes(1215, y0 + 112, 1860, y0 + 154)
             sax.set_xlim(-2.4, 1.0)
             sax.set_ylim(-0.7, 0.7)
             sax.set_yticks([])
@@ -682,15 +710,39 @@ class S4(Scene):
             sax.spines["bottom"].set_visible(False)
             sax.grid(False)
             sax.axvline(0, color=TEXT2, lw=2)
-            arts = mean_ci_strip(sax, c["d"], c["mean"], c["lo"], c["hi"], 0, (C["pk_a"], C["ei_a"]), jitter=0.45, size=75)
-            pv = "p < 0.001" if c["p"] < 1e-3 else f"p = {c['p']:.3f}"
-            l1 = cv.text(1200, y0 + 160, f"{sgn(c['mean'])} [{sgn(c['lo'])}, {sgn(c['hi'])}] log10", alpha=0)
-            l2 = cv.text(1200, y0 + 211, f"{pv} · better on {c['a_better']} of {c['n']}", color=TEXT2, alpha=0)
-            self.cards[n] = (bx, hd, sax, arts, l1, l2)
-        self.b1 = cv.text(110, 770, "By 24, EIFN closes 32% of the lead on average (interval: none to ¾)", alpha=0)
-        self.b2 = cv.text(110, 830, "The first 25 seeds to finish (the easier ones) overstated it: 60%", color=TEXT2, alpha=0)
-        self.bc = cv.text(110, 890, "Issue 343's EIFN runs, on its score: 1.3× at 24, interval spans 0", alpha=0)
-        self.b3 = cv.text(110, 950, "(d): level with (a) from 4 to 16 passes, at ¼ of the compute", alpha=0)
+            arts = mean_ci_strip(sax, c["d"], c["mean"], c["lo"], c["hi"], 0, (C["pk_a"], C[col]), jitter=0.4, size=70)
+            if src == "paired_a_eifn":   # as in the first cut (RESULTS.md gives these to three places)
+                pv = "p < 0.001" if c["p"] < 1e-3 else f"p = {c['p']:.3f}"
+            else:                        # as the reuse tables give them (results_reuse/tables.md)
+                pv = "p < 0.001" if c["p"] < 1e-3 else f"p = {c['p']:.2f}"
+            l1 = cv.text(1205, y0 + 188, f"{sgn(c['mean'])} [{sgn(c['lo'])}, {sgn(c['hi'])}] log10", alpha=0)
+            l2 = cv.text(1205, y0 + 242, f"{pv} · better on {c['a_better']} of {c['n']}", color=TEXT2, alpha=0)
+            sax.set_visible(False)
+            self.cards[key] = (hd, sb, sax, arts, l1, l2)
+        # lines under the chart: the first set goes when EIFN starts reusing powder
+        S = self.SLOTS
+        self.lines1 = [
+            (cv.text(110, S[0], "With pKGFN's 16-candidate search; a fuller search is untested", color=TEXT2, alpha=0),
+             ("kw", "s4_lead16", "peaks", 1.2)),
+            (cv.text(110, S[1], "Issue 343's own EIFN runs, on its score: 1.3× at 24, p = 0.21", alpha=0),
+             ("kw", "s4_lead24", "Against issue", 0.0)),
+            (cv.text(110, S[2], "Melt-pool measurements by 24 passes (median): pKGFN 172, EIFN 40", alpha=0),
+             ("s", "s4_count", None, 0.0)),
+            (cv.text(110, S[3], "One full pass ($1,051) costs as much as 10 single tracks ($100)", alpha=0),
+             ("kw", "s4_count", "for the price", 0.0))]
+        self.lines2 = [
+            (cv.text(110, S[0], "Simpler pick of the best guess: 1.25×, p = 0.13, not significant", alpha=0),
+             ("kw", "s4_sure", "With a simpler", 0.0)),
+            (cv.text(110, S[1], "Much of the lead came from not remaking powder", weight="semibold", alpha=0),
+             ("s", "s4_takeaway", None, 0.0)),
+            (cv.text(110, S[2], "Partial evaluations add a smaller gain, late in the budget", alpha=0),
+             ("kw", "s4_takeaway", "Partial", 0.0)),
+            (cv.text(110, S[3], "pKGFN (d), ¼ of the time on ½ the cores: level with EIFN, reuse", alpha=0),
+             ("s", "s4_d", None, 0.0))]
+
+    def cue(self, spec):
+        kind, lid, word, lag = spec
+        return (self.q.kw(lid, word) if kind == "kw" else self.q.s(lid)) + lag
 
     def update(self, t):
         q, ch = self.q, self.chain
@@ -720,52 +772,64 @@ class S4(Scene):
         set_alpha([self.e_lab, self.e_sw], ease(t, te0, 0.4) * out)
         set_alpha([self.p_lab, self.p_sw], ease(t, tp0, 0.4) * out)
         self.budget.set_alpha(ease(t, q.s("s4_budget"), 0.5) * out)
-        # chart
+        # chart, first pass: pKGFN, new-powder EIFN and random search, left to right
         c = ease(t, t_chart + 0.4, 0.4)
         fade_axes(self.ax, c)
         set_alpha([self.ctitle, self.xlab], c)
         ts, te = q.s("s4_watch") + 0.3, q.e("s4_watch") + 3.5
-        X = 24.0 * ease(t, ts, te - ts) if t < te else 24.0
         X = 24.0 * min(max((t - ts) / (te - ts), 0), 1)
         n = int(np.searchsorted(self.g, X + 1e-9))
+        # second pass: EIFN that reuses its 16 starting powders, while new-powder EIFN steps back
+        t_re = q.s("s4_reuse")
+        dim = ease(t, t_re, 0.8)
+        tr0 = q.kw("s4_reuse", "Let it reuse")
+        XR = 24.0 * min(max((t - tr0) / 4.0, 0), 1)
+        nr = int(np.searchsorted(self.g, XR + 1e-9))
         for arm, (M, lines) in self.thin.items():
+            m = nr if arm == "reuse" else n
+            a = 0.17 * c * ((1 - dim) if arm == "eifn_sab" else 1.0)
             for row, ln in zip(M, lines):
-                ln.set_data(self.g[:n], row[:n])
-                ln.set_alpha(0.17 * c)
+                ln.set_data(self.g[:m], row[:m])
+                ln.set_alpha(a)
         for arm, (geo, ln) in self.thick.items():
             if arm == "pkgfn_d_long":
                 td = q.s("s4_d")
-                nd = int(np.searchsorted(self.g, 24.0 * min(max((t - td) / 2.0, 0), 1) + 1e-9))
-                ln.set_data(self.g[:nd], geo[:nd])
+                m = int(np.searchsorted(self.g, 24.0 * min(max((t - td) / 2.0, 0), 1) + 1e-9))
             else:
-                ln.set_data(self.g[:n], geo[:n])
-        self.cursor.set_xdata([X, X])
-        self.cursor.set_alpha(c * (1 - ease(t, te, 0.5)) * (X > 0))
-        ad = ease(t, q.s("s4_d"), 0.5)
-        self.legend.get_frame().set_alpha(0.92 * c)
-        for k, (h, tx) in enumerate(zip(self.legend.legend_handles, self.legend.get_texts())):
-            a = c if k < 2 else ad * c
-            h.set_alpha(a)
-            tx.set_alpha(a)
-        for nn, (br, tx) in self.marks.items():
-            a = ease(t, q.s("s4_lead16") if nn == 16 else q.s("s4_lead24"), 0.5)
-            if nn == 16:
-                a = ease(t, q.kw("s4_lead16", "largest"), 0.5)
+                m = nr if arm == "reuse" else n
+            ln.set_data(self.g[:m], geo[:m])
+            ln.set_alpha(c * ((1 - 0.6 * dim) if arm == "eifn_sab" else 1.0))
+        on2 = 0 < XR < 24
+        self.cursor.set_xdata([XR, XR] if on2 else [X, X])
+        self.cursor.set_alpha(c * (1 - ease(t, te, 0.5)) * (X > 0) if not on2 else 1.0)
+        self.span.set_alpha(0.05 * ease(t, q.s("s4_sure"), 0.6))
+        la = {"pkgfn_long": c, "eifn_sab": c * (1 - 0.55 * dim), "reuse": ease(t, tr0, 0.4),
+              "pkgfn_d_long": ease(t, q.s("s4_d"), 0.5)}
+        self.rand_lab.set_alpha(c * ease(t, q.s("s4_random"), 0.5))
+        for arm, (sw, tx) in self.leg.items():
+            set_alpha([sw, tx], la[arm])
+        # markers and the card
+        t_in = {"A16": q.kw("s4_lead16", "peaks"), "A24": q.s("s4_lead24"), "R16": q.kw("s4_reuse", "level"),
+                "R24": q.kw("s4_reuse24", "by twenty"), "BAND": q.s("s4_sure")}
+        t_out = {"A16": t_in["A24"], "A24": t_re, "R16": t_in["R24"], "R24": t_in["BAND"], "BAND": 1e9}
+        for key, (br, tx) in self.marks.items():
+            a = ease(t, t_in[key], 0.5) * (1 - (dim if key[0] == "A" else 0.0))
             set_alpha([br, tx], a)
             tx.get_bbox_patch().set_alpha(0.85 * a)
-        for nn, (bx, hd, sax, arts, l1, l2) in self.cards.items():
-            a = ease(t, q.kw("s4_lead16", "largest") if nn == 16 else q.s("s4_lead24"), 0.5)
-            set_alpha([bx, hd, l1, l2], a)
+        self.card_box.set_alpha(max(ease(t, t_in["A16"], 0.4) * (1 - ease(t, t_re, 0.4)), ease(t, t_in["R16"], 0.4)))
+        for key, (hd, sb, sax, arts, l1, l2) in self.cards.items():
+            a = ease(t, t_in[key], 0.35) * (1 - ease(t, t_out[key] - 0.35, 0.35))
+            set_alpha([hd, sb, l1, l2], a)
             sax.set_visible(a > 0)
             arts[0].set_alpha(0.9 * a)
             arts[1].set_alpha(a)
             arts[2].set_alpha(a)
             for ln in sax.lines:
                 ln.set_alpha(a)
-        self.b1.set_alpha(ease(t, q.s("s4_closes"), 0.5))
-        self.b2.set_alpha(ease(t, q.s("s4_60"), 0.5))
-        self.bc.set_alpha(ease(t, q.s("s4_c"), 0.5))
-        self.b3.set_alpha(ease(t, q.s("s4_d"), 0.5))
+        for txt, spec in self.lines1:
+            txt.set_alpha(ease(t, self.cue(spec), 0.5) * (1 - ease(t, t_re, 0.5)))
+        for txt, spec in self.lines2:
+            txt.set_alpha(ease(t, self.cue(spec), 0.5))
 
 
 class S5(Scene):
@@ -797,9 +861,8 @@ class S5(Scene):
         ax.set_ylim(-3.4, -1.2)
         ax.set_xticks([0, 8, 16, 24])
         log_ticks(ax, -3, -2)
-        self.rhdr = cv.text(990, 590, "Regret:")
         self.rl = []
-        for k, (lab, col, x0) in enumerate((("pKGFN (a)", "pk_a", 1205), ("EIFN", "ei_a", 1560))):
+        for k, (lab, col, x0) in enumerate((("pKGFN (a)", "pk_a", 1000), ("EIFN, new powder", "ei_a", 1350))):
             ln, = cv.bg.plot([x0 - 10, x0 + 35], [590, 590], color=C[col], lw=8)
             self.rl.append((ln, cv.text(x0 + 58, 590, lab)))
         self.g = np.array(self.D["s4"]["grid"])
@@ -811,13 +874,19 @@ class S5(Scene):
         self.all1 = cv.text(80, 610, "All 48 runs: 6,044 of 6,100", weight="semibold", alpha=0)
         self.all2 = cv.text(80, 680, "screened compositions stopped", alpha=0)
         self.all3 = cv.text(80, 750, "at CALPHAD: 99%", alpha=0)
-        self.why1 = cv.text(80, 610, "Knowledge gradient per $ (median):", weight="semibold", alpha=0)
-        self.why2 = cv.text(80, 680, "CALPHAD screen  1.4×10⁻⁷", alpha=0)
-        self.why3 = cv.text(80, 750, "atomization  6.5×10⁻⁹", alpha=0)
-        self.why4 = cv.text(80, 830, "A screen wins per dollar, 21× over", alpha=0)
-        self.end1 = cv.text(80, 905, "Seed 21: EIFN ends lower", weight="semibold", alpha=0)
-        self.end2 = cv.text(80, 970, "All 48 seeds: pKGFN better on 31", alpha=0)
-        self.xcap = cv.text(1485, 972, "budget spent, in passes", ha="center", color=TEXT2)
+        self.all4 = cv.text(80, 820, "97–99% with a full search (rough estimate)", color=TEXT2, alpha=0)
+        # why stopping there is right on these functions: the best starting powder, with the process
+        # re-tuned, leaves almost none of the regret the methods end with (orc/RESULTS.md)
+        self.why1 = cv.text(80, 610, "Regret, ×10⁻³", weight="semibold", alpha=0)
+        self.why = []
+        for k, (a, b) in enumerate((("best starting powder", "≤ 0.4"), ("pKGFN at 24 passes", "3.5"),
+                                    ("EIFN at 24 passes", "5.4"))):
+            y = 672 + 60 * k
+            self.why.append((cv.text(80, y, a, alpha=0), cv.text(900, y, b, ha="right", alpha=0)))
+        self.why4 = cv.text(80, 855, "So reusing powder looks free here", weight="semibold", alpha=0)
+        self.end1 = cv.text(80, 925, "Seed 21: EIFN ends lower", weight="semibold", alpha=0)
+        self.end2 = cv.text(80, 985, "All 48 seeds: pKGFN better on 31", alpha=0)
+        self.xcap = cv.text(1485, 972, "Regret by budget spent, in passes", ha="center", color=TEXT2)
         steps = D["steps"]
         self.n = len(steps)
         cum = np.zeros((self.n + 1, 7))
@@ -854,7 +923,7 @@ class S5(Scene):
 
     def update(self, t):
         q, ch = self.q, self.chain
-        self.rule.set_alpha(ease(t, q.kw("s5_seed", "picked"), 0.5))
+        self.rule.set_alpha(ease(t, q.kw("s5_seed", "chosen because"), 0.5))
         kf = self.step_at(t)
         k = int(kf)
         lev = np.zeros(7)
@@ -895,9 +964,10 @@ class S5(Scene):
         # one block out, then the next in (they share the same lines)
         a1 = summary * (1 - ease(t, q.s("s5_why") - 0.55, 0.3))
         set_alpha([self.all1, self.all2, self.all3], a1)
+        self.all4.set_alpha(ease(t, q.kw("s5_all", "ninety-nine"), 0.5) * a1)
         a2 = ease(t, q.s("s5_why") - 0.2, 0.35)
-        set_alpha([self.why1, self.why2, self.why3], a2)
-        self.why4.set_alpha(ease(t, q.kw("s5_why", "beats"), 0.4))
+        set_alpha([self.why1] + [o for pair in self.why for o in pair], a2)
+        self.why4.set_alpha(ease(t, q.kw("s5_why", "That also makes"), 0.4))
         self.end1.set_alpha(ease(t, q.s("s5_seedresult"), 0.5))
         self.end2.set_alpha(ease(t, q.kw("s5_seedresult", "P-K-G-F-N"), 0.5))
 
@@ -909,11 +979,11 @@ class S6(Scene):
         self.items = []
         y = 190
         self.h1 = cv.text(80, y, "Use now", weight="semibold", size=40)
-        rows = [("s6_draws", ["Carry the SAAS draws aligned (a); keep the SAAS prior"]),
+        rows = [("s6_draws", ["Carry the SAAS draws aligned (a); keep the full SAAS fit"]),
                 ("s6_batches", ["Batches: MC pending points with sample_around_best;",
                                 "fantasy models at 12 or more (on the four-node problem)"]),
-                ("s6_partial", ["LPBF network: pKGFN led EIFN at 16 and 24 passes,",
-                                "at 5–21× its compute; (d) cheaper through 16, (a) safer to 24"])]
+                ("s6_partial", ["LPBF network: reuse powder; pKGFN (a) adds a smaller,",
+                                "late gain, at about 10× reuse-only EIFN's running time"])]
         y += 80
         for lid, lines in rows:
             objs = [cv.text(95, y, "•", weight="semibold")]
@@ -924,8 +994,9 @@ class S6(Scene):
         y += 40
         self.h2 = cv.text(80, y, "Still open", weight="semibold", size=40)
         y += 80
-        for lid, lines in [("s6_open", ["Would a rule that looks further ahead screen better?"]),
-                           ("s6_open2", ["Real CALPHAD data, not synthetic screens"])]:
+        for lid, lines in [("s6_open", ["Where composition matters, as in real alloys:",
+                                        "do screening and new powders pay off?"]),
+                           ("s6_open2", ["Would a fuller search change pKGFN's lead?"])]:
             objs = [cv.text(95, y, "•", weight="semibold")]
             for j, s in enumerate(lines):
                 objs.append(cv.text(140, y + 62 * j, s))
@@ -937,7 +1008,7 @@ class S6(Scene):
         self.h1.set_alpha(ease(t, 0.3, 0.5))
         self.h2.set_alpha(ease(t, q.s("s6_open"), 0.5))
         for lid, objs in self.items:
-            t0 = q.kw("s6_open", "and what real") if lid == "s6_open2" else q.s(lid)
+            t0 = q.kw("s6_open", "and whether a fuller") if lid == "s6_open2" else q.s(lid)
             set_alpha(objs, ease(t, t0, 0.5))
 
 

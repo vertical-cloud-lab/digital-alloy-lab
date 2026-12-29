@@ -369,7 +369,7 @@
    "id": "s6",
    "chapter": "6. What to use now",
    "start": 330.068,
-   "end": 362.854,
+   "end": 363.117,
    "lines": [
     {
      "id": "s6_now",
@@ -395,14 +395,14 @@
     {
      "id": "s6_partial",
      "start": 345.578,
-     "end": 352.506,
-     "sub": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the compute.",
-     "say": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about ten times the compute."
+     "end": 352.77,
+     "sub": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the running time.",
+     "say": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about ten times the running time."
     },
     {
      "id": "s6_open",
-     "start": 353.056,
-     "end": 362.254,
+     "start": 353.32,
+     "end": 362.517,
      "sub": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes pKGFN's lead.",
      "say": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes P-K-G-F-N's lead."
     }
@@ -411,18 +411,18 @@
   {
    "id": "s7",
    "chapter": "Data and code",
-   "start": 362.854,
-   "end": 371.906,
+   "start": 363.117,
+   "end": 372.169,
    "lines": [
     {
      "id": "s7_end",
-     "start": 363.354,
-     "end": 369.306,
+     "start": 363.617,
+     "end": 369.569,
      "sub": "The data are on Zenodo, and the code and write-ups are in pull requests 381 and 468.",
      "say": "The data are on Zenodo, and the code and write-ups are in pull requests three eighty-one and four sixty-eight."
     }
    ]
   }
  ],
- "duration": 371.906
+ "duration": 372.169
 }

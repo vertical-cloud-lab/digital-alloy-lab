@@ -116,8 +116,8 @@
          "say": "Carry the sass draws aligned, and keep the full sass fit, at least on this network."},
         {"id": "s6_batches", "sub": "For batches, MC pending points started near the best points are the simple default; on the four-node problem, fantasy models paid off at 12 or more.",
          "say": "For batches, M-C pending points started near the best points are the simple default; on the four-node problem, fantasy models paid off at twelve or more."},
-        {"id": "s6_partial", "pause_after": 0.3, "sub": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the compute.",
-         "say": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about ten times the compute."},
+        {"id": "s6_partial", "pause_after": 0.3, "sub": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the running time.",
+         "say": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about ten times the running time."},
         {"id": "s6_open", "sub": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes pKGFN's lead.",
          "say": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes P-K-G-F-N's lead."}
       ]

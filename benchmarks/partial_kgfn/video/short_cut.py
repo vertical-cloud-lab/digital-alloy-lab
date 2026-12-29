@@ -1,4 +1,4 @@
-"""Cut the short version (about 85 s) from the finished video, at narration-line boundaries.
+"""Cut the short version (about 1:45) from the finished video, at narration-line boundaries.
 
     python -m benchmarks.partial_kgfn.video.short_cut          # cut it
     python -m benchmarks.partial_kgfn.video.short_cut check    # transcribe it and compare with the script
@@ -27,8 +27,8 @@ XF = 0.4      # the dip through white between pieces (s): the first piece fades 
 # 0.25 s keeps the neighboring lines' words and captions out. Lead and hold are the seconds the
 # piece's first and last frames are held, so each voice starts after the dip and pauses at a cut.
 PIECES = [("s0_question", "s0_synthetic", 0.2, 0.24, 0.3, 0.5),   # the question; the functions are synthetic
-          ("s1_calphad", "s1_full", 0.2, 0.24, 0.2, 0.3),         # the steps and their costs; a full pass
-          ("s4_methods", "s4_closes", 0.2, 0.24, 0.2, 0.3),       # pKGFN against EIFN on 48 seeds, and how sure that is
+          ("s4_methods", "s4_lead16", 0.2, 0.24, 0.2, 0.3),       # pKGFN against EIFN with a new powder each pass
+          ("s4_count", "s4_takeaway", 0.2, 0.24, 0.2, 0.3),       # why, and EIFN that reuses powder: how much is left
           ("s7_end", "s7_end", 0.2, 0.9, 0.2, 0.0)]               # where the data and code are
 
 
