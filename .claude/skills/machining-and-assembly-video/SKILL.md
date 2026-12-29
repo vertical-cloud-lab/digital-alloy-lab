@@ -14,8 +14,10 @@ the every-step video never showed that MK-22b's slot couldn't be cut as drawn (i
   ST-25Y in 117 EB, with its table or chuck, the vise or fixture, the stock, and the tool in its holder at
   the program's stick-out. Material comes off as the tool cuts it. Don't use flat toolpath plots or
   stand-in tools.
-- **Use the maker's CAD** where its license allows. Keep it in `vendor-cache/` and never commit it.
-  Anything built from published dimensions is labeled approximate on screen.
+- **Use the maker's CAD** (the job's `models`) only where its license allows publishing renders of it.
+  `vendor-cache/` files are for fit and fidelity checks: never commit them, and don't publish a clip that
+  shows one unless the maker's terms allow it. Haas's machine models don't. Anything built from published
+  dimensions is labeled approximate on screen.
 - **Check before rendering**, and put every problem in the reply as well as in the clip:
   `python machining/render.py <job> --check`. It checks for holder, shank and arbor hits, rapids into
   material, clearance to jaws and parallels, machine travel, and material left on or cut from the finished

@@ -697,6 +697,13 @@ def hud(img, job: Job, op: Op, move, tnow, total, lapse, findings, flash=None, l
     d = ImageDraw.Draw(im, "RGBA")
     ink, dim = (22, 27, 34, 255), (88, 96, 105, 255)
     d.rectangle((0, 0, W, 132), fill=(255, 255, 255, 200))
+
+    def fit(s, f, room):            # trim to the room it has, with an ellipsis
+        if d.textlength(s, font=f) <= room:
+            return s
+        while s and d.textlength(s + "…", font=f) > room:
+            s = s[:-1]
+        return s.rstrip() + "…"
     title = f"{job.spec['part']}  ·  {op.title}"
     d.text((36, 22), title, font=font(40, True), fill=ink)
     sub = f"{op.M['name']}"
@@ -704,7 +711,7 @@ def hud(img, job: Job, op: Op, move, tnow, total, lapse, findings, flash=None, l
         tl = op.tools[move.tool]
         sub += f"  ·  T{move.tool} {short_tool(tl)}  ·  stick-out {tl.get('stickout', 0):.0f} mm  ·  " \
                f"{op.holders[move.tool]['name'].split(' (')[0]}"
-    d.text((36, 80), sub[:150], font=font(26), fill=dim)
+    d.text((36, 80), fit(sub, font(26), W - 72), font=font(26), fill=dim)
     # program line
     d.rectangle((0, H - 118, W, H), fill=(255, 255, 255, 205))
     sh = total < 90
@@ -721,13 +728,6 @@ def hud(img, job: Job, op: Op, move, tnow, total, lapse, findings, flash=None, l
                "; the rest approximate"
     nw = d.textlength(note, font=font(20))
     d.text((W - 36 - nw, H - 62), note, font=font(20), fill=dim)
-
-    def fit(s, f, room):            # trim to the room left of the right-hand text
-        if d.textlength(s, font=f) <= room:
-            return s
-        while s and d.textlength(s + "…", font=f) > room:
-            s = s[:-1]
-        return s.rstrip() + "…"
     if move is not None:
         opname = (move.op or "").strip()
         d.text((36, H - 108), fit(f"OP: {opname}", font(26, True), W - 36 - rw - 72), font=font(26, True), fill=ink)
@@ -757,11 +757,10 @@ def hud(img, job: Job, op: Op, move, tnow, total, lapse, findings, flash=None, l
     for col, s in wrapped[:16]:
         d.text((x0 + 16, yy), s, font=font(22), fill=col)
         yy += 30
-    if flash:
+    if flash:                       # top left, clear of the checks panel
         tw = d.textlength(flash, font=font(34, True))
-        d.rounded_rectangle((W / 2 - tw / 2 - 20, 150, W / 2 + tw / 2 + 20, 206), radius=10,
-                            fill=(229, 72, 77, 230))
-        d.text((W / 2 - tw / 2, 158), flash, font=font(34, True), fill=(255, 255, 255, 255))
+        d.rounded_rectangle((36, 150, 36 + tw + 40, 206), radius=10, fill=(229, 72, 77, 230))
+        d.text((56, 158), flash, font=font(34, True), fill=(255, 255, 255, 255))
     return np.asarray(im.convert("RGB"))
 
 

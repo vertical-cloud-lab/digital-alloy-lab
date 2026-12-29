@@ -31,7 +31,9 @@ The material carries over from op to op. For each op it gives:
 - `models` (optional): makers' meshes (STL, or STEP) drawn instead of the built ones they `replace`, each with
   `path` (under `vendor-cache/`, never committed here), `replaces` (such as `["vise", "jaw"]`), `label`,
   and optional `scale` and 4 × 4 `transform` into the setup frame. The checks still use the built boxes, so make
-  sure the two agree;
+  sure the two agree. Publish such a clip only if the maker's license allows it: `vendor-cache/` is for fit and
+  fidelity checks, and its README forbids rendering or publishing its files. Haas's DM-1 model
+  (`vendor-cache/haas/DM-1/`) grants no such use;
 - `camera` (optional).
 
 `features` names regions of the part, so the leftover list can say "the slot" instead of giving coordinates.
@@ -51,7 +53,9 @@ flutes cut; the shank, the holder, the spindle nose and a saw's collar and screw
 
 ## What is approximate
 
-None of these are makers' CAD yet, and every frame says so. The sources were read on 2026-12-29.
+None of these are makers' CAD, and every frame says so. The sources were read on 2026-12-29. Haas offers STEP
+and Parasolid models of each machine for collision checks in CAD/CAM (the DM-1's "3D Model (ZIP)"), but
+neither the zip nor the site's terms allow publishing renders of them, so the clips keep these.
 
 | What | Built from |
 |---|---|
