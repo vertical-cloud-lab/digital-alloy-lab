@@ -150,6 +150,14 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     itself: a pump limits the flow but not the pressure, so a blocked water tube would leave nothing to stop
     the rise and nothing to show it. The check now says so and how to see it. It also found the worst case
     given as the case once more, in my first wording of this correction.
+21. **One more piece of advice that was unsafe as written,** found in my own last sweep of everything here that
+    asks a person to do something: under "The Class 1 enclosure" I had the light survey repeated during a
+    full-power scan "with the relief pallet lifted by hand". That puts a hand and a face at an open bore in the
+    lid while the laser emits. It now says: prop the pallet with a shim before the box is closed, do that part
+    on a bare plate and not on powder, meter at arm's length, eyewear on, and the LSO approves how. This last
+    edit was checked by nobody but me. That makes four pieces of my advice that were unsafe as first written,
+    one of them twice (corrections 4, 15, 20 and this one). Each asked a person to do something. Read the rest
+    of my advice with that in mind, and have whoever will do a thing check it before doing it.
 
 ## What was read, and at which commits
 
@@ -835,7 +843,7 @@ needs a trap on the box side that holds its whole oil charge, and an oil of low 
 leg my first choice without that warning; the second re-read caught it.)
 Re-set the
 relief's window from what was measured; a higher set point also stops the weep. Lift the pallet by hand before
-every decay test. Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
+every decay test (with the laser off; never during emission). Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
 relief to P-08b's list of places where condensate can leave the box. Bring back the box-pressure transmitter (PR 517's
 G6b, deferred) and have the supervisor close the argon valves on over-pressure, so that something besides the pallet
 answers a blocked exhaust. Two things for the procedures and the EHS packet, found on a second reading of PR 505's
@@ -1133,8 +1141,16 @@ Two things for the LSO's packet:
    seam and window ... at full power" with the beam in the dump, which absorbs all but about 4.5 %: 18 W loose in the
    box. A build scatters about half the beam off the powder: 125 to 200 W loose, which puts 50 to 120 mW/cm² on every
    wall and seam, 9 to 25 times the eye limit. A box that passes on the dump can still leak in a build. Repeat the
-   survey during the first full-power scan on powder (or on a blasted plate), with the relief pallet lifted by hand
-   and at each blanked port. **Later:** it is one more hour with the meter, but it belongs in the plan the LSO signs.
+   survey during a full-power scan: at every seam and each blanked port during the first scan on powder, and at
+   the relief with its pallet open during a scan on a bare blasted plate (not on powder: an open relief lets the
+   box's argon out). Prop the pallet open with a shim before the box is closed and before any emission, hold the
+   meter at arm's length or on a pole, and wear the eyewear. Nobody's hand or face belongs at an opening of the
+   box while the laser emits. How the survey is done is the LSO's to approve. **Later:** it is one more hour with
+   the meter, but it belongs in the plan the LSO signs.
+   (**A correction, made in my own last sweep, correction 21:** I first wrote "with the relief pallet lifted by
+   hand". That would have put a hand and a face at an open Ø32 mm bore during a full-power scan, where by item 2
+   an eye with a straight view of the bed is several times over the limit, and on powder it would have let the
+   argon out. Nobody but me has checked the new wording.)
 2. **An open port bore is not Class 1.** With a straight view of the bed, an eye 0.35 m from the spot gets about
    40 mW/cm² of scattered light at 400 W, 8 times the limit, before any glint off the melt. The filters as drawn
    (optical density 5 or more at 1070 nm, by the maker's page; not read here) bring that to under a millionth of a
