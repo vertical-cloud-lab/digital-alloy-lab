@@ -417,7 +417,9 @@ does not list the 15SQ045 diode that the reverse-diode row (qty 2) names: choose
 - **Safety.** The Jan 4 list's station box, door switches and station cable are older than PR 506's (E9). The
   block heater's zone has no hardware limit of its own: the CN708 reads the plate's thermocouple only (PR 510
   `control/io-list.csv` T-05, T-06). COOLING_FAULT has no hardware action and is raised only while armed (C5).
-  If the EOS laser has no "emission on" output, the emission lamps have no source (S5). A shorted SSR on the
+  A lead I could not open (retry run): a search summary of IPG's pre-installation guide for a YLR-2000 says a
+  customer's chiller must have a flow monitor wired to the laser's interlock, and calls it mandatory. If this
+  laser's papers say the same, a software-only trip would not meet it. If the EOS laser has no "emission on" output, the emission lamps have no source (S5). A shorted SSR on the
   block's zone is stopped only by software, by the E-stop or by the plate's limit. The block's SOLO has alarm
   relays that PR 506 leaves unwired (AutomationDirect's quick-start guide, read through a search summary); one
   of them could give that zone its own hardware stop. I did not design it. From the earlier

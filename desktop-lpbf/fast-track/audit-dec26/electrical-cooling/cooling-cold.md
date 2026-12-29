@@ -548,7 +548,9 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
 
 - **The laser's own manual** (YLR-400-SM-EOS, 2015): its flow, its pressure drop, what it does on overheat, its
   water rules and its fittings. Not in the repo; not found online. C1's limit and C5 rest on a sibling model's sheet
-  and on a label photo the repo cites.
+  and on a label photo the repo cites. In the retry run a copy of IPG's YLR-Series user guide (2012) refused the
+  runner (HTTP 403), and a YLR-2000 pre-installation guide that a search summary says makes a chiller flow
+  interlock mandatory would not load; passed to the safety audit as a lead.
 - **How long the Aquatrol 55's metal seat lasts passing 2 to 4 L/min all day.** The maker's catalog names by-pass,
   regulation and continuous relief as uses of its Series 69 and shows the Series 55 on the same pages, with a
   capacity but no life.
