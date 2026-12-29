@@ -1950,7 +1950,7 @@ when everything else is on time).
 | `out/coverage-dec19-review.md` | a helper's table of the Dec 19 review's 98 items against this report (last pass); the ten gaps it found are in section 9 |
 | `out/coverage-other-reviews.md` | the same for the assumptions audit, the system review and the ablation study (92 rows; partial, as its own header says) |
 | `out/jlcpcb-notices.md` | the board factory's notices that bear on round 6's order and on a re-spin: titles, dates and the lines quoted |
-| `out/retry-dec29.md` | the retry's reads and checks: branch heads, every script rerun, the hand sums, B15 again, Sterling's Dec 28 comments, Edmund's Ø100 mm windows, and the last stock read (section 12) |
+| `out/retry-dec29.md`, `out/dk-retry-recheck.jsonl`, `out/mouser-retry-recheck.jsonl` | the retry's reads and checks: branch heads, every script rerun, the hand sums, B15 again, Sterling's Dec 28 comments, Edmund's Ø100 mm windows, and the last stock read through the APIs and on AutomationDirect's pages (section 12) |
 
 ## 12. The retry's checks (Dec 29, from 02:20 UTC)
 
@@ -1966,5 +1966,6 @@ read the few things that came in after the cold pass. Its evidence is in `out/re
 | Does `scripts/vendor_api.py digikey` still fail (B15)? | Yes: HTTP 401 at 02:30 UTC. Mouser's half works. The stored values carry a character that is not a letter or a digit, so they need storing again. |
 | Has anything come in since the cold pass that the report missed? | Sterling's two comments on PR 294 of Dec 28. They say Edmund has been asked about the window and has sent only an auto-reply (B16), and that the analyzer's maker answered about the sample pump while the lab's reply is still a draft (B18). Cloudray's CW-6000DN is ruled out, which the list's line 156 already allows for. Nothing else in them bears on FT-1's list. |
 | Is there a better in-stock window than the last #29-605? | Yes. Edmund's #29-608 is the same size, flatness and material, with the YAG-BBAR coat (R < 0.25 % at 1064 nm, band 500 to 1100 nm). It shows 5 in stock at $920. B16's swap is now #29-608, once the optics audit confirms the coat at 1070 nm under CW power. |
+| Has the stock behind B1, B2, B8 and B19 moved since the first run's last read? | No. The same 26 API reads at 02:34 UTC differ only in one connector count. The thermocouple is still at 3, the key switch's substitute at 24, and the head's supply at 19 and 38. AutomationDirect's 14 pages at 02:39 UTC give the same backorder dates and in-stock equals as at 00:55 and 01:19 UTC. |
 
 No rating changed, and the readiness line stands.

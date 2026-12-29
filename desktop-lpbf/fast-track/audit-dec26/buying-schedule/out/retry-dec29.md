@@ -104,3 +104,37 @@ URLs (all `https://www.edmundoptics.com/p/...`): `100mm-dia-5mm-thick-yag-bbar-1
 `100mm-dia-8mm-thick-yag-bbar-1-fused-silica-window/55523/`,
 `100mm-dia-6mm-thick-yag-bbar-coated-4-n-bk7-window/55507/`,
 `100mm-dia-2mm-thick-uncoatedlambda4-fused-silica-window/47746/`.
+
+### 7. The few-left parts and the backordered lines, read again 02:34 to 02:40 UTC
+
+**Through the APIs, 02:34:27 to 02:35:08 UTC** (`out/dk-retry-recheck.jsonl`, `out/mouser-retry-recheck.jsonl`,
+`checks/dk_mouser_read.py`, the same 18 Digi-Key and 8 Mouser parts as the 02:08 UTC read). Stock, price, lead
+and status are the same on every part except one connector count: Phoenix 1757019 went from 56,724 to 56,714. So:
+
+- the power check's type T thermocouple is still at 3 at Digi-Key ($102.73), and its type K twin at 26;
+- the key switch's substitute XB5AG21 is at 24 at Digi-Key and 27 at Mouser;
+- the head's HDR-150-15 is at 19 at Digi-Key and 38 at Mouser;
+- the listed IDEC key switch, E-stop and station boxes are still at zero, with 27 weeks at Digi-Key.
+
+**AutomationDirect's pages, 02:39:35 to 02:39:56 UTC**, fetched from the runner. A plain fetch now loops through
+the site's sign-in redirect, and a fetch that keeps the site's cookies gets the page. Each page's own stock text
+and structured-data flag:
+
+| list line | part | the page's stock text | price | flag | against 00:55 UTC |
+|---|---|---|---|---|---|
+| 317 | CWBS12-33-30C03 (K1, K2) | "Backordered 180 more, earliest 1/29/2027" | $120.00 | BackOrder | the same |
+| (equal for 317) | CWBS18-33-30C03, 18 A | "34 Available" | $137.00 | InStock | the same |
+| (equal for 317) | CWBS9-33-30C03, 9 A | "50 Available" | $108.00 | InStock | the same |
+| 260 | LR4-302WJNW-RYG | "Backordered 53 more, earliest 1/19/2027" | $103.00 | BackOrder | the same |
+| 185 | H11131403-1, 14/3 cord | "Backordered More available 1/29/2027" | $1.35 a foot | BackOrder | the same |
+| (equal for 185) | H11131203-1, 12/3 cord | "In Stock" | $2.04 a foot | InStock | the same as 01:19 UTC |
+| 193 | BM-ENX-22-W | "Backordered 918 more, earliest 1/20/2027" | $4.50 | BackOrder | the same |
+| (equal for 193) | BM-ENX-12-W | "131 Available" | $4.50 | InStock | the same as 01:19 UTC |
+| 194 | BM-ENX-23-W | "Backordered 413 more, earliest 1/20/2027" | $5.75 | BackOrder | the same |
+| (equal for 194) | BM-ENX-13-W | "2 Available" | $5.75 | InStock | the same as 01:19 UTC |
+| 189 | V30AE000006 | "Backordered 93 more, earliest 1/26/2027" | $10.50 | BackOrder | the same |
+| 192 | V30AE000055 | "Backordered 94 more, earliest 1/26/2027" | $19.00 | BackOrder | the same |
+| 123 | DN-LA100 | "Backordered 77 more, earliest 1/15/2027" | $66.00 | BackOrder | the same |
+| 124 | DN-G10-10 | "Backordered 105 more, delayed until 12/30/2026" | $46.00 | BackOrder | the same |
+
+Nothing moved in the 1 h 45 min since the first run's second read.
