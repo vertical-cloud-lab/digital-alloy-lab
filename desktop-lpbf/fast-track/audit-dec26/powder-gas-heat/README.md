@@ -759,7 +759,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   new hole layout (G-8). Then run the decay test as planned.
 - **Who, when:** the gas and wiring threads; on the Jan 4 order, settled before the back wall is drilled. Rated
   should-fix because a failed decay test and a wait for the part would cost about a week at commissioning, against
-  tens of dollars now.
+  tens of dollars now. It is a borderline rating: silicone worked round the wires inside the insert might pass the
+  test the same day, but silicone does not bond to PTFE and the box already counts its RTV as a source of film on
+  the cover slide, so I would treat that as a stopgap.
 
 ### P-1. Nothing confirms the hopper is at its park before a scan (should-fix)
 
