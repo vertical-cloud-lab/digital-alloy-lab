@@ -11,6 +11,10 @@ with no cross-flow first. The time to the oxygen trip is the simulator's, from i
 through it; on the machine that sample comes from the box's own pressure (O-2), so the real reading would lag or
 stand still, and the real delay is longer than the one printed here.
 
+The last section asks a related question: after a safe stop (here the repo's own `stage_stall` fault, in layer 3),
+which argon valve is left open? In once-through mode the safe stop leaves the valves as they were
+(supervisor.py, safe_stop(): "the valves stay as they are, as once-through leaves them").
+
 Usage: python cylinder_empty_sim.py <path to PR 510's desktop-lpbf/fast-track/control>
 """
 import copy
@@ -84,3 +88,22 @@ print("The scan program is the repo's synthetic 10 x 10 mm square (about a secon
 for bed in (None, "t3"):
     run(bed, None, 12)
     run(bed, 5, 400)
+
+
+print("\nAfter a safe stop (the piston stalls in layer 3), the outputs the supervisor leaves:")
+for bed in (None, "t3"):
+    cfg = Config().for_state("FT-1", bed).now_set()
+    prog = synthetic(12)
+    clock = SimClock(speed=0.0)
+    m = make_sim_machine(cfg, clock, prog.timing(), seed=1, recorder=False)
+    sup = Supervisor(m, cfg, prog, BuildLog(pathlib.Path(tempfile.mkdtemp(prefix="g3-")), clock, "stop"), clock)
+    m.world.on_layer(3, lambda w: setattr(w.axes["piston"], "stall_next", True))
+    summ = sup.run(list(range(12)), startup=True, finish=True)
+    f = summ.get("fault") or {}
+    outs = {k: bool(sup.outputs.get(k)) for k in ("ARGON", "ARGON_LOW", "VENT")}
+    q = cfg.gas.build_flow_Lpm if outs["ARGON"] else (cfg.gas.idle_flow_Lpm if outs["ARGON_LOW"] else 0.0)
+    label = {None: "Ø40", "t3": "T3"}[bed]
+    print(f"  {label}: {summ.get('result')} {f.get('code', '') if isinstance(f, dict) else f}; {outs}: "
+          f"{q:g} L/min keeps flowing until someone shuts it at the panel "
+          f"(a full cylinder lasts {8790.0 / (q * 85.6 / 101.325 * 293.15 / 294.3) / 60.0:.1f} h at that flow)" if q else
+          f"  {bed}: argon off")

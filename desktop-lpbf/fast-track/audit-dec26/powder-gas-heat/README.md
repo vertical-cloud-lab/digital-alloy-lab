@@ -258,11 +258,15 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   `O2_TIMEOUT` ([`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py)). The oxygen reading is the only
   thing that reacts, and on the machine that reading needs the box's pressure to push its sample (O-2), so the
   real delay is longer. The gas-flow and box-pressure checks exist only for the recirculating loop
-  (`control/ftctl/supervisor.py:233-306`).
+  (`control/ftctl/supervisor.py:233-306`). The same run shows what a fault leaves behind: after a safe stop the
+  once-through valves "stay as they are" (`supervisor.py:1661-1663`), so the main valve stays open at the build
+  flow, 27 or 86 L/min, until someone shuts it at the panel. A faulted T3 build empties a full cylinder in two
+  hours, into the room (G-1).
 - **Smallest fix:** take the second cylinder and the header off the Jan 4 list until EHS answers, and ask EHS now
   for what a T3 build really takes (three cylinders' worth with swaps, or a changeover and a spare). Put a pressure
   switch on the regulator's outlet, wired to a hold (about $50). Bench-test the low-flow-between-scans switch. Leave
-  the needle valve at the purge setting through the heat-up.
+  the needle valve at the purge setting through the heat-up. Make the safe stop drop to the idle flow once the
+  laser is off, as the cool-down already does.
 - **Who, when:** Sterling with EHS, before the Jan 4 list is approved; the supervisor thread; switch on the Jan 4
   order; before any T3 build.
 
@@ -831,4 +835,4 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 | [`checks/powder_balance.py`](checks/powder_balance.py) | one hopper fill against a T3 and a Ø40 build |
 | [`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) | runs the supervisors of PR 510, 556 and 562 with no percent sensor, and their vents with the air the breather can pass |
 | [`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py) | runs PR 510's supervisor with the bought stage stalled in a spreading stroke: how many scans fire before it notices |
-| [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when |
+| [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when; and which argon valve a safe stop leaves open |
