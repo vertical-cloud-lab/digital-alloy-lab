@@ -501,7 +501,26 @@ current manual may differ; this is the newest one found.
 Not in the manual: what either relay's contact does with the power off; the standing current with the alarm relay
 set to N.C.; the kind of oxygen cell; any word on altitude or air pressure; a response time; anything about argon.
 
-## Two standards, checked in the fifth pass (for F1)
+## Thorlabs' laser safety glasses, read at first hand in the seventh pass (for F7)
+
+Section 8 above records that the helper could not open any Thorlabs document. On Dec 29 I opened Thorlabs' page for
+its certified laser safety glasses (<https://www.thorlabs.com/certified-laser-safety-glasses>, reached from the LG1
+item page) in a headed browser through the lab's network, and read the page's text. No file was downloaded and
+nothing is kept. The spec sheet and the raw transmission data linked from the page were not opened.
+
+| Item | What the page says | Note |
+|---|---|---|
+| LG1 (light green lenses, "59% Visible Light Transmission"), OD | "190 to 400 nm, OD = 5+"; "808 to 840 nm, OD = 4+"; ">840 to 950 nm, OD = 5+"; ">950 to 1080 nm, OD = 7+"; ">1080 to 1090 nm, OD = 5+" | under "OD Specs (ANSI Z136)". The repo's figure for 1070 nm is right |
+| LG1, EN 207 | ">840 to 950 nm (DIRM LB5)"; ">950 to 1080 nm (D LB6 + IRM LB7b)"; ">1080 to 1090 nm (DIRM LB5 S)" | under "LB-Rating Specs (EN 207)". The b after LB7 is the page's footnote mark: "For the M rating of LB7 in the wavelength range of >950 to 1064 nm, the glasses were tested at pulses between 12 ps and 170 fs." |
+| LG1, the filter | "The OD and LB-Rating Specifications are determined by the filters in the glasses, NoIR model # YG3." | |
+| The family | "Protection Lasts for a Minimum of 10 seconds at Maximum EN 207 Rated Exposure (See Specs Tutorial Tab)"; "Plotted Values are Nominal; Refer to Printed Specifications" | the tutorial tab was not opened |
+| LG20 (green lenses, "45% Visible Light Transmission"), OD | "190 to 420 nm, OD = 5+"; "765 to 1100 nm, OD = 5+"; "775 to 1085 nm, OD = 6+"; "790 to 1080 nm, OD = 7+" | a pair whose marking runs further past 1080 nm |
+| LG20, EN 207 | "765 to 1100 nm (DIRM LB5)"; "775 to 1085 nm (D LB5 + IRM LB6)"; "790 to 1080 nm (D LB6 + IR LB7 + M LB7Y)"; "950 to 1085 nm (DIRM LB6 S)" | filter "NoIR model # ML1" |
+
+So the search extract in section 8 was right about the LG1 (OD 7+ and D LB6 from above 950 to 1080 nm, then OD 5+ to
+1090 nm), and the selection guide that ends the OD 7+ band at 1070 nm is not what the product page says.
+
+## Two standards, checked in the sixth pass (for F1)
 
 Read by the audit's main session on Dec 29, 2026.
 

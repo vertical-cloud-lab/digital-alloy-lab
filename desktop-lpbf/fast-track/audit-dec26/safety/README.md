@@ -32,8 +32,10 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    re-read's corrections ([`reread3.md`](reread3.md): 20 more things, none of which changes a finding or a
    rating; correction 17), and a check of my final report on the issue against this file
    ([`final-check.md`](final-check.md): 23 statements that were stronger than this file supports, or not in it;
-   correction 18). And one run the three lid models had left open, the lid in air with an absorptance that rises
-   as it heats, with an independent check of it ([`rising-check.md`](rising-check.md)).
+   correction 18), with a second check after the rewrite ([`final-check2.md`](final-check2.md): 16 more, most of
+   them small). And one run the three lid models had left open, the lid in air with an absorptance that rises
+   as it heats, with an independent check of it ([`rising-check.md`](rising-check.md)). I also read the eyewear
+   maker's page at first hand, which a helper had not been able to open (F7).
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -116,7 +118,9 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     - The fiber's "200 mm" in the receiving draft may be a radius or a diameter; the draft says it does not know.
 18. **The check of my final report against this file** (a helper; 23 rows) found the report stating several
     things more strongly than this file does, among them a worst case given as the case, for the second time
-    (correction 2). The report was rewritten before it was posted.
+    (correction 2). The report was rewritten before it was posted. A second check of the rewrite
+    ([`final-check2.md`](final-check2.md)) found 16 more, among them the same fault a third time: the lid's times
+    in air given without "under a mirror-like deck".
 
 ## What was read, and at which commits
 
@@ -153,7 +157,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 | F5 | should-fix | Pressure relief: sized around the Saginaw door, which lifts at 22 mbar. The Wiegmann door is clamped on three sides (the repo's own chamber study puts its seal at about 345 mbar), so the shop-made pallet is the only relief; it is also an unfiltered path from the box to the room that no dust document lists; and one of the two holes drawn in the door lands on its ground stud | Sterling at the bench after the box arrives (about Dec 30), then the gas run | **new** |
 | F6 | should-fix | A mirror that stops following its command is seen by nothing: the position-acknowledge bits are left out of the status mask, and the layer camera is deferred. The fast stop when a guard opens is firmware only | The firmware and wiring runs, before first light at power | **known, still open** (PR 653). On the firmware-only stop PR 653 **concluded differently**; I think that waits on F1's measurement |
 | F11 | **must-fix before the first powder build** (not a Jan 4 blocker) | The after-build air vent has nothing to move the air: with the argon off, no fan, pump or exhaust draw pushes air through the box, and the sensor that would show it is deferred. A timed vent would open a box still full of argon, with the condensate not yet passivated. It needs no fault: it is the normal end of every build | The gas run and PR 505's owner, before the first powder build | **new** (found by the EHS claim check) |
-| F7 | later (a check at ordering) | Eyewear is not bought yet. Read the laser's wavelength off its test sheet before ordering: the pair named (Thorlabs LG1) is rated to 1080 nm, 10 nm above the laser's nominal line, and its direct-beam figures in the documents are for 300 W | Sterling, at the Jan 4 order | **known, still open** (PR 561 and the Dec 18 review) |
+| F7 | later (a check at ordering) | Eyewear is not bought yet. Read the laser's wavelength off its test sheet before ordering: the pair named (Thorlabs LG1) is rated OD 7+ to 1080 nm, 10 nm above the laser's nominal line (and OD 5+ to 1090 nm, by the maker's page, read at first hand), and its direct-beam figures in the documents are for 300 W | Sterling, at the Jan 4 order | **known, still open** (PR 561 and the Dec 18 review) |
 | F8 | later | The E-stop opens the laser chain and the heaters only. It does not cut the motors' power or the argon (the supervisor stops the stages in software, and only while the laser is armed). Say so on the label and in the documents | The procedures run | the fact is recorded in PR 653; **new** as a finding |
 | F12 | later (free if decided before the door is drilled) | Nothing holds the lid open. It swings free only to 25° (its front edge about 125 mm up) before its camera port meets the beam tube's lens collar, so it cannot rest open, and no stay, prop or hold-open is in any parts list, drawing or procedure. Hands are under it at every hopper fill, depowdering and wipe-down | The mechanical run, when the door's holes are laid out on the real box | **new** (sixth pass) |
 | F9 | known, still open | The chain is below its required performance level, and the bought key switch has too few contacts (PR 500 says so) | PR 500's owner, before first light | **known, still open** (PR 500 already asks for separate cables and rates the thermostats PL b); the relay maker's own conditions are new evidence for both |
@@ -372,7 +376,7 @@ beam, the box in air. The ranges take in my run and the check's.
 | The laser's step (power on the lid) | 16 gauge, 1.52 to 1.59 mm | 14 gauge, 1.90 to 1.98 mm |
 |---|---|---|
 | 400 W (360 W) | through in 8 to 10 s; 5 to 6 s if the melt is removed as it forms | through in 20 to 29 s; 11 to 14 s if the melt is removed |
-| the recipe's 250 W (225 W) | **at the margin.** The back face is partly molten from 100 to 180 s on and within 45 K of fully molten at 5 min; whether it goes through turns on small changes (one of my cases did, at 216 s; the check's same case held, 13 K short, and went through at 228 s when the cold sheet was made to radiate half as much). Through in 51 to 76 s if the melt is removed | holds for the 5 min of a run, the back face 125 to 190 K under melting and the inner face molten; holds with the melt removed too (a crater a sixth to a quarter of the way through) |
+| the recipe's 250 W (225 W) | **at the margin.** The back face is partly molten from 80 to 240 s on and within 50 K of fully molten at 5 min; whether it goes through turns on small changes (one of my cases did, at 216 s; the check's same case held, 13 K short, and went through at 228 s when the cold sheet was made to radiate half as much). Through in 51 to 76 s if the melt is removed (my run only) | holds for the 5 min of a run, the back face 125 to 190 K under melting and the inner face molten; holds with the melt removed too (a crater a sixth to a quarter of the way through; my run only) |
 | 200 W (180 W) | holds for 5 min, the back face 150 to 220 K under melting; at 1.52 mm the inner face starts to melt after about 140 s | holds, with 390 to 440 K to spare |
 | 100 W (90 W) | nothing melts | nothing melts |
 
@@ -889,13 +893,19 @@ cheap and quick to get, so it does not hold up the Jan 4 orders.
 *Measured on the files:* `parts.csv` row S2 and `day0/safety-equipment.md` give Thorlabs LG1 as OD 7+ and EN 207
 D LB6 + IRM LB7 over ">950-1080 nm", read from Thorlabs' page on Dec 12 and 13. My helper could not open Thorlabs'
 pages; a search extract gave the same marking, and one selection guide that ends the OD 7+ band at 1070 nm.
+*Data sheet, read at first hand in the seventh pass* (Thorlabs' page for its certified laser safety glasses, opened
+on Dec 29 through the lab's browser rig; quoted in [`datasheets.md`](datasheets.md)): for the LG1, ">950 to 1080 nm,
+OD = 7+" and, under EN 207, D LB6 + IRM LB7 for the same band, as the repo says. Beyond that it lists ">1080 to
+1090 nm, OD = 5+" and ">1080 to 1090 nm (DIRM LB5 S)", so the pair does not stop dead at 1080 nm.
 *Published:* D LB6 means 10 MW/m² (1 kW/cm²) for 5 s. The documents say this "holds the collimated beam only up to
 98 W, and the full 300 W only from 0.44 m past the" focus. Both figures are for 300 W; at 400 W the distance is about
 0.5 m. That is normal for eyewear, and it is why the machine must not rely on it.
 
 The check before buying: the laser's own test sheet gives its wavelength. Lasers of this family are nominally
-1070 nm with a tolerance of several nm, and the LG1's band ends at 1080 nm. If the sheet shows a line above about
-1075 nm, pick a pair whose marking runs further. **Later,** but before the Jan 4 order. The assumptions audit
+1070 nm with a tolerance of several nm, and the LG1's OD 7+ band ends at 1080 nm. If the sheet shows a line above
+about 1075 nm, pick a pair whose marking runs further: on the same page the LG20 has the same D LB6 from 790 to
+1080 nm and a wider skirt ("775 to 1085 nm, OD = 6+", "765 to 1100 nm, OD = 5+"). **Later,** but before the Jan 4
+order. The assumptions audit
 (PR 561, R11) raised the same band-edge question, and the Dec 18 review put the limit plainly: the eyewear is "a
 backup for a leak at the 100-400 W steps, not protection from a direct hit".
 
@@ -1238,7 +1248,8 @@ are its own, on Dec 25):
   in the standard's public preview.
 - What a door gasket does under the reflected beam, and where a small molten pool on the deck sends the light
   (F2). Neither was modeled.
-- Thorlabs' LG1 sheet at first hand.
+- Thorlabs' LG1 spec sheet and its raw transmission data. Its product page I did read at first hand, in the
+  seventh pass (F7).
 - How wide the faced deck's reflection is (F2). A card and a laser pointer settle it in a minute.
 - What the room monitor's relay does on loss of power (F4). I read the maker's manual myself in the fourth pass
   and it does not say. A bench test settles it.
@@ -1331,7 +1342,7 @@ are its own, on Dec 25):
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
-Helpers. Twelve helper agents, never more than two started by me at once: makers' data sheets
+Helpers. Thirteen helper agents, never more than two started by me at once: makers' data sheets
 ([`datasheets.md`](datasheets.md)), the literature ([`literature.md`](literature.md)), the LSO documents claim by
 claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`claims-ehs.md`](claims-ehs.md)), the
 comparison with the system review, after my findings were pushed
@@ -1340,8 +1351,9 @@ comparison with the system review, after my findings were pushed
 after its corrections ([`reread2.md`](reread2.md)), an independent model of the lid's burn-through
 ([`lid-independent.md`](lid-independent.md)), a third re-read of the text added since the first
 ([`reread3.md`](reread3.md)), a check of my final report against this file
-([`final-check.md`](final-check.md)) and an independent check of the rising-absorptance lid run
-([`rising-check.md`](rising-check.md)). Each file says
+([`final-check.md`](final-check.md)), an independent check of the rising-absorptance lid run
+([`rising-check.md`](rising-check.md)) and a second check of the final report after its rewrite
+([`final-check2.md`](final-check2.md)). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
@@ -1351,7 +1363,7 @@ second covered the fault rows and the commits table, but not the bodies of F1, F
 and F9 again, nor
 `literature.md`, the two claims files or the comparison file. The third read only the text added since the first
 re-read's corrections, re-ran no script, and could not check the inferences marked "(my reading)" in the fault
-table against any file. The final check compared my report with this file and not with the design. The reach check could not settle the lens's exit
+table against any file. The two checks of the final report compared it with this file and not with the design. The reach check could not settle the lens's exit
 pupil or the head's hard stop. The independent lid model holds the absorptance constant through each run, as I
 asked it to, and so do mine. The rising-absorptance run follows one published curve, measured in 5 s exposures;
 its check did not rerun my script, ran 14 of its 60 cases, and checked the melt-removed model only at 400 W. No
