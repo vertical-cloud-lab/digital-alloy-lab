@@ -177,6 +177,28 @@ PR 294's base is `claude/issue-260-20261113-2332` (`1b0a4b0`), not `main`. Measu
 The thirteen PRs above all target PR 294's branch (653 targets 649's), so they can merge into it in the order
 given and reach `main` with it.
 
+## Outside the list: the nine other PRs that target PR 294 (retry run, Dec 29)
+
+Heads fetched at 02:41 UTC; `git merge-tree --write-tree --name-only` of each into PR 294's head (`499a3a4`) and
+into the scratch merge of all thirteen (`435ae536`, local only, never pushed).
+
+| PR | Head | Into PR 294's head | Into the scratch merge of the 13 | What it is |
+|---|---|---|---|---|
+| 484 | `50712992` | clean | clean | alternatives to the Zaber stages, `motion-alternatives/` only |
+| 507 | `44784b04` | clean | clean | every-step video chapters, `video/` only |
+| 535 | `8e572bc1` (draft) | clean | clean | simulation audit, `desktop-lpbf/analysis/` and 10 lines of `analysis/cfd/geom.py` |
+| 539 | `b5143e9e` | clean | not run | spreading simulations, `desktop-lpbf/analysis/` and two parent-folder notes |
+| 540 | `501dd45e` (draft) | clean | not run | powder calibration simulations, `desktop-lpbf/analysis/` |
+| 545 | `9b9109f4` | clean | 7 files: the break plan and its outputs | the break staffing plan, `shop/` |
+| 548 | `873536b0` (targets 545) | clean | 7 files, the same | the same plan, next revision |
+| 563 | `de42c333` | `budget-35k/budget.py`, `shop/order-now.md` | `shop/order-now.md` | return terms and incoming tests: `shop/returns.md`, `returns.csv` |
+| 620 | `05e4f50d` | clean | clean | every-step video v2, `video/` only (346 files) |
+
+None of them changes a design-of-record file except PR 563's `budget.py` (the cap check) and `order-now.md`. PR 563
+is Dec 18 and still plans the RTC4 card and a Cloudray CW-6000DN; its eBay late-package rule corrects this audit's
+C-16. Merge it after the thirteen with `order-now.md` by hand, or carry its dates into PR 294 and close it. The
+break-plan PRs conflict only with themselves and with the thirteen's edits of the same plan; they carry no design.
+
 ## Reproduce
 
 ```
@@ -195,7 +217,8 @@ partial clone, fetch the text blobs first: a listing with sizes fetches them one
 - A careful hand merge of the ten scripts, and so the merged cap total and the merged test results.
 - Conflicts in binary files other than the two git reported (`control/diagrams/power-single-line.png`,
   `fab/drawings/MK-15c.pdf`); both are regenerated.
-- PRs outside the audit's list that also target PR 294 (484, 507, 535, 539, 540, 545, 548, 561, 563, 564, 620).
+- PRs outside the audit's list that also target PR 294: surveyed by the retry run, below (561 and 564 were read
+  as reviews, not merged).
 - Cold rule: I did not open `shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/` or
   `study-rev-a1/review/system/`. One early file-name search over `*.py` could have matched files in
   `shop/duck/`; it returned none, and no content from an excluded file was read.

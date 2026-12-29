@@ -98,6 +98,17 @@ OWN = {
     # Added Dec 29 by the retry run. Searched the four reviews for the bracket, the half-shells' switches, the door's
     # swing, the 67L075 seats, the relief cap, the PE stud, the stack light and the UPS's gland: the reviews count
     # the switches (L08) and list the 67L075 as a part (assumptions audit CTL-18), and none places them.
+    "C-16": ("known, still open", "rubber-duck: shop/rubber-duck-dec18.md section 9, line 1881; and PR 563 (de42c333; not "
+             "one of the four reviews) shop/returns.md item 6",
+             "Known: the thin margin to the return windows. New in the audit: bought.csv L1's Jan 8 and Jan 13 dates "
+             "against late-dates.json. assumptions.csv CST-25 (csv line 232) concluded 'margin 2-3 weeks', which looks "
+             "wrong: notes (a)4. Same topic, other finding: the review sets the board's lead time against the head's "
+             "return window and asks for the head's bench test inside it (A8, with GOTO steps that need no armed board). "
+             "It does not raise the two full-power dates or the laser's guarantee. Its window dates are the shop "
+             "review's and predate the Dec 28 delivery. Added Dec 29 by the retry run: PR 563, which targets PR 294 and "
+             "was not read before, already says eBay counts a late package's 30 days from the estimated delivery date; "
+             "that makes the eBay windows (head, analyzer, stage, lens) close about Jan 22-23, not Jan 27 as this "
+             "report first said."),
     "C-38": ("new", "study-rev-a1/review/system/evidence/other_ends.md line 327 (the switch count only, which is L08)",
              "No review places the beam-tube switches or checks the door's swing against anything PR 506 hangs under "
              "the collar. Found by PR 506's drawings against the model (checks/pr506_drawings.py)."),

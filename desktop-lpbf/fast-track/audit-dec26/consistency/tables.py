@@ -507,6 +507,21 @@ PATCH = [
     ("E-14b", "value_a", "17.4 A, the CW-6000DN alone (87 % of 20 A); no row for the booster",
      "17.4 A, the CW-6000DN alone (87 % of 20 A); no row for the booster on circuit C. Row F of the same file has the loop pump's 5.0 A on 'a 120 V receptacle with 5 A to spare, not B', "
      "and the change list's A37 line allows either (corrected Dec 29: this row first said the budget has no row for the booster)"),
+    # Corrected Dec 29 by the retry run: eBay counts a late package's 30 days from its estimated delivery date
+    ("C-16", "why", "the laser's guarantee and the head's returns close about Jan 27",
+     "the laser's guarantee (OCO's own terms, 30 days from delivery) closes about Jan 27. The eBay buys came late, and "
+     "eBay counts a late package's 30 days from its estimated delivery date: by bought.csv's own estimates the head's "
+     "window closes about Jan 23, the trace analyzer's and the lens's about Jan 22 and the stage's about Jan 23 "
+     "(bought.csv row M1d still says Jan 29, from the Dec 29-30 estimate eBay replaced with Dec 24). Corrected Dec 29 "
+     "by the retry run: this row first said the head's window closes about Jan 27 too"),
+    ("C-16", "second_check", "PR 505 procedures/01-receiving.md lists the guarantee question as open",
+     "PR 505 procedures/01-receiving.md lists the guarantee question as open. For the eBay windows: eBay's Money Back "
+     "Guarantee policy (read Dec 29), whose table gives 'When tracking shows the item was delivered/collected after the "
+     "estimated delivery date' -> 'Estimated delivery date'; and PR 563 (de42c333, Dec 18) shop/returns.md item 6, "
+     "'eBay counts from the estimated delivery date when a package comes late'"),
+    ("C-16", "fix", "one schedule; test the laser and head on the bench inside their windows",
+     "one schedule; today, read the date each eBay order page gives for its return window; test the head, the "
+     "analyzer and the stage on the bench by about Jan 20 and the laser by about Jan 25, apart from the machine's build"),
     ("E-14b", "fix", "change circuit C row to the chiller plus the booster; correct 16.3 A to 17.4 A",
      "say in both files whether the booster is on circuit C or on row F's receptacle, and name the relay that switches it; correct 16.3 A to 17.4 A"),
 ]

@@ -87,6 +87,7 @@ machined as planned. The named changes:
 | Now (the laser arrived Dec 28) | Read the laser's power inlet and the collimator's label (5 or 7.5 mm beam), and photograph the rear connectors (interlock, reset, DA-15). They decide the cord, the breaker request, the mating plugs and which dump lens is ordered | Sterling | E-02, E-12, L04, C-08 |
 | Now, before the board or a function generator is connected to the laser | Measure the laser's gate input at its BNC (resistance, open-circuit voltage) and write it down; J3 stays unplugged until then | Sterling or whoever unpacks the laser | C-27 |
 | Now (the analyzer was due Dec 28) | Read the trace oxygen analyzer's range code off its label. If it has three ranges, take it off Auto and hold it on its top range before it is wired: the software reads its signal on one fixed scale | Sterling or whoever unpacks it | C-36 |
+| Now (the eBay packages arrived Dec 28) | Read the return-window date on each eBay order page (scan head, trace analyzer, stage, lens). eBay counts a late package's 30 days from its estimated delivery date, so by `bought.csv`'s estimates the head's window closes about Jan 23, not Jan 27, and its bench test has to fit before that | Sterling | C-16 |
 | Now | Send IPG the back-reflection question with the serial number. The answer decides the 300 W ceiling, the 30 mm keep-out and whether the 400 W acceptance can run inside the return window | Sterling | C-08, C-21, C-22, C-16 |
 | About Dec 30, when the box lands | Check five things on it against its maker's CAD file (list under C-01): feet welded or bolted; the door's inner face above the floor with the clamps tight; the studs' thread and collar height; the gauge; the door's outline and the clamps' places | Sterling or a student | C-01 |
 | By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, eight frame cuts changed (support posts 3.2 mm shorter, back posts 3.2 mm longer, side diagonals 2.3 mm longer) and one new hole in each foot's overhang over the rail's T-slot | Sterling | C-01c |
@@ -159,6 +160,11 @@ named in its entry.
   | 3 | PR 294 (`499a3a4`) `README.md` section 3.2 item 4 (`57e3c952`, Dec 19, the latest) and `budget-35k/bought.csv` row L9 | the dump that was bought is a Kentek ABD-2CNP, under 150 W/cm² on its target, so a Ø6 mm diverging lens (clear aperture 5.4 mm, on the Jan 4 list) sits about 120 mm above the focal plane; "Park the beam at the field's center ... S2 fires no vectors into the dump"; a "5-10 W shot of under 1 s" centers it |
   | 4 | PR 556 (`6b4855a`) `control/xy2-100/README.md` section 7, line 634 (`6b4855a3`); `control/README.md` section 5 on every head (line 496 on PR 294) | "power into the dump with the head parked. The gate comes from a function generator or the controller's gate output"; the gate's response is tested from a function generator "with the beam in the dump" |
   | 5 | PR 510 (`bda5bdc`) `control/README.md` line 1137 (`bda5bdc4`); `control/ftctl/commission.py` `dump_layer()` lines 210-231 (`6e381504`) | the monthly check: "100, 200 and 350 W into the calorimetric dump ..., 30 s each", fired as a 10 x 10 mm raster of 10 mm lines at 200 mm/s (50 ms a line), "so the beam never parks". It fits the gate timer, but not the Ø6 mm lens or the 300 W ceiling |
+
+  A sixth, on a PR outside the audit's list (read by the retry run): PR 563 (`de42c333`, Dec 18)
+  `shop/returns.md` test T-L1 step 4, "10 %, 25 %, 50 % for a minute each" into the dump about Jan 13, with no
+  word on how the beam is gated, moved or sized on the dump's lens. Whatever procedure replaces the five
+  should replace this one too.
 - **What the hardware allows:**
   - The board (PR 653 `43c39a4`, `control/scan-controller/design/spec.md` permit P3, `5fa5b235`): a gate-on stretch
     longer than about 100 ms latches the gate off until RESET. The shortest board is 75 ms by its README (line
@@ -330,6 +336,9 @@ named in its entry.
     with single pulses ... at 5 V and at 12 V" from a function generator.
   - PR 505 (`59cf1d8`) `procedures/06d-alignment.md` rule 12 (`9fe69080`): "Never a function generator, a jumper or
     a wire on the laser's modulation input." `control/README.md` section 5 and BENCH item 8 both put one there.
+  - PR 563 (`de42c333`, outside the audit's list; read by the retry run) `shop/returns.md` test T-L1, the laser's
+    incoming test, checks the interlock pins unpowered and goes on to power-on and 10 to 50 % into the dump. It
+    has no step for the gate input either.
 - **What goes wrong:** if this unit's BNC is a 50 Ω or a 5 V logic input, 12 V on it can damage the input of the
   used laser, on the first day the two are connected.
 - **How I know:** measured on the files of four branches (I read each line quoted). **Second check:** IPG's YLR
@@ -629,20 +638,35 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
 
 - **Place:** PR 294 `budget-35k/bought.csv` row L1 (`154942fd`, Dec 22): "laser on the bench Jan 8; full power at
   S2 about Jan 13". `shop/out/late-dates.json` (`bab8a046`, Dec 19), the Jan 4 list's own dates: full power Jan 25
-  (middle case) to Jan 27. The laser's 30-day guarantee and the head's 30-day returns run from delivery (Dec 28),
-  so both close about Jan 27.
+  (middle case) to Jan 27. The laser's 30-day guarantee runs from delivery under OCO's own terms (Dec 28), so it
+  closes about Jan 27. The head, the trace analyzer, the stage and the lens were bought on eBay and came late,
+  and eBay counts a late package's 30 days from its estimated delivery date (its Money Back Guarantee policy:
+  "delivered/collected after the estimated delivery date" -> "Estimated delivery date"). By `bought.csv`'s own
+  estimates the head's window closes about Jan 23, the analyzer's and the lens's about Jan 22 and the stage's
+  about Jan 23; row M1d still says Jan 29, from the estimate eBay replaced. **Corrected Dec 29 by the retry run:**
+  this entry first said the head's window closes about Jan 27 as well. PR 563 (`de42c333`, Dec 18), which
+  targets PR 294 and had not been read, had the rule (`shop/returns.md` item 6).
 - **What goes wrong:** by the list's dates the first full-power run falls in the last two days of the guarantee,
   before the box change and the board re-order are counted. **Second check:** PR 505 (`59cf1d8`)
   `procedures/01-receiving.md` (`7a0f8973`) already lists "Whether the laser's 30-day guarantee can cover a
   full-power test" as open.
-- **Smallest fix:** one schedule; plan the laser's and head's acceptance tests on the bench, inside their windows,
-  apart from the machine's build. **Who, when:** the schedule audit and Sterling; Jan 4.
+- **What makes the head's date matter:** PR 563's test of the head (T-L3) pairs it with the RTC4 card in a
+  borrowed PC, but PR 294's `budget-35k/decisions.csv` defers the card and the PC ("none now"), so the only thing
+  that can move the head is the scan controller board, whose round 6 is not ordered yet. A board ordered around
+  Jan 4 leaves little or no bench time before about Jan 20, when a return would have to be opened.
+- **Smallest fix:** one schedule; today, read the return-window date on each eBay order page; plan the head's,
+  the analyzer's and the stage's tests on the bench by about Jan 20 and the laser's by about Jan 25, apart from
+  the machine's build. If the head's window is Jan 23, ask its seller for more time, or at least power the head
+  (rails set and metered first, E-04) and read its status inside the window, and order round 6 as soon as it is
+  final. **Who, when:** Sterling, today for the dates; the schedule audit; Jan 4.
 
 ### E-04. The step that sets and checks the head's ±15 V is only in a video storyboard
 
 - **Place:** `parts.csv` L6 (PR 294, `154942fd`): "adjustable 13.5-18 V, so 16.5 V is in range". No step in
   PR 506's bench tests, PR 649's bring-up, PR 505's procedures, PR 508's marks or `control/README.md` sets or
-  meters the rails with the head's plug out (two searches by the helper).
+  meters the rails with the head's plug out (two searches by the helper). PR 563 (`de42c333`, outside the audit's
+  list; read by the retry run) `shop/returns.md` test T-L3 step 4 says "Power the head from L6 (±15 V)", also
+  with no step that sets and meters the rails first.
 - **Corrected Dec 29.** This entry first said nothing sets or checks the rails. The every-step video storyboard
   does, on every head: `video/every-step/ch4/STORYBOARD.md` lines 24-25 and 106 (`6b365f70`, Dec 17): "set each
   supply to about 15.3 volts", then "read every pin with a meter on the live cable", head unplugged.
@@ -797,8 +821,8 @@ sheet (the vendor's page refused the runner and a search found none).
   0.4 W of 400 W lands on its rim, rising fast beyond that
   ([`checks/dump_small_circle.py`](checks/dump_small_circle.py)). MK-31 as drawn cannot be used: the Kentek is a
   69.8 mm square body 137.9 mm long, sold "No Stand", and its page shows no M6 in a base. With the laser's
-  guarantee and the head's return window closing about Jan 27 (C-16), a week lost here is a week of the test
-  time those windows allow.
+  guarantee closing about Jan 27 and the head's return window about Jan 23 (C-16), a week lost here is a week
+  of the test time those windows allow.
 - **How I know:** simulated: I built every made piece from each branch's own `fab/parts.py`
   ([`checks/pieces_by_head.json`](checks/pieces_by_head.json)). As a made piece MK-31 exists only on PR 517 (the stand
   is in the CAD model and the BOM on every head), and it takes its dimensions from the EKSMA's entry (`M.LO.EKS`). **Second check:** on all 14 heads, no file under `cad/` or
@@ -1019,8 +1043,17 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   gland is not chosen), and where the beam-tube key arm's base sits against the +y toggle clamp on the
   half-shell (not drawn). The five gas-panel brackets are fine if they are cut from the 2 x 2 in. angle on the
   list (B0540), which PR 506's drawings do not name.
-- PRs outside the list that also target PR 294: 484, 507, 535, 539, 540, 545, 548, 561, 563, 564, 620. PR 484
-  (a custom recoater) decides whether the used Zaber stage goes back.
+- PRs outside the list that also target PR 294. The retry run surveyed nine of them (561 and 564 were read as
+  reviews): heads fetched at 02:41 UTC, files listed against each one's merge base with PR 294, and a trial merge
+  of each into PR 294's head with `git merge-tree`.
+
+  | PR | Head | What it changes | Trial merge into PR 294 | For this audit |
+  |---|---|---|---|---|
+  | 484 | `50712992` | 129 files, all in `motion-alternatives/` (alternatives to the Zaber stages) | clean | an option study; no design file. It decides whether the used stage goes back, inside the stage's eBay window (about Jan 23, C-16) |
+  | 507, 620 | `44784b04`, `05e4f50d` | the every-step video, `video/` only (620: 346 files) | clean | not read for statements; E-04's storyboard lines are on every head |
+  | 535, 539, 540 | `8e572bc1`, `b5143e9e`, `501dd45e` | simulations under `desktop-lpbf/analysis/`; 535 also changes 10 lines of `analysis/cfd/geom.py`, 539 two notes in `desktop-lpbf/` | clean | no design file |
+  | 545, 548 | `9b9109f4`, `873536b0` (548 targets 545) | the break plan's files in `shop/` | clean | no design content |
+  | 563 | `de42c333` | `shop/returns.md` and `returns.csv` (return terms and incoming tests), `shop/order-now.md`, `budget-35k/budget.py` | **conflicts** in `budget-35k/budget.py` and `shop/order-now.md` | corrects C-16 (eBay counts a late package's window from its estimate); a sixth power check (C-08); no gate-input step (C-27) and no ±15 V step (E-04) in its incoming tests; it still plans the RTC4 card in a borrowed PC and a CW-6000DN from Cloudray, both since deferred or changed (C-02). Merge it last, or close it once C-16's dates are carried over |
 
 ## For the other audits
 
@@ -1175,6 +1208,14 @@ wrong. I checked each "partly" myself before changing the text.
 | The earlier board order's cancellation was requested Dec 26 | That is Sterling's fact; three PR 294 files say it was canceled and refunded Dec 21. The two statements differ | L02 |
 | MK-31 exists only on PR 517 | As a made piece; the stand is in the CAD model and the BOM on every head | C-32 |
 | Commit ids of five files | `cooling/series.md` `57e3c952`; `shop/jan4-changes/cooling.csv` `af4cc85c`; `shop/jan4-changes/power.csv`, `jan4-summary.md` and `jan4-totals.json` `eb680683`; `jan4-doc.md` `ef2f4339`; `cad/vendor/laser-optics/lo_parts.py` `7dd2f8c8` | L01, L03, L04, L06, C-32 |
+
+
+**Corrections by the retry run (Dec 29, after 02:27 UTC).**
+
+| What this report said | What is right | Row |
+|---|---|---|
+| The laser's guarantee and the head's returns both close about Jan 27 | The laser's, under OCO's own terms, about Jan 27. The head, analyzer, stage and lens were bought on eBay and came late; eBay counts a late package's 30 days from the estimated delivery date, so by `bought.csv`'s estimates they close about Jan 22-23. Found in PR 563, then read in eBay's Money Back Guarantee policy | C-16 |
+| PR 506's twenty drawings were not checked one by one | Six disagree with the model or the list (C-38 to C-43); the rest are still unchecked | C-38 to C-43 |
 
 ## Cold rule
 
