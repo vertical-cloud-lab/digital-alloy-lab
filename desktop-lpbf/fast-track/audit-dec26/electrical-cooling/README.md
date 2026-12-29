@@ -45,8 +45,9 @@ regenerated before the cabinet is wired from it.
   the ripple at the scan head, the cabinet's heat and layout; the chiller, booster, relief, flow switch and
   hoses, and what happens when the water stops; and what connects to the scan controller (not the board).
 - **Branches read.** PR 294 `499a3a4` (the base, and this branch's parent), PR 500 `7fdcf98`, PR 505 `59cf1d8`,
-  PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 517 `4395741`, PR 556 `6b4855a`, PR 649 `24ce205`, PR 653 `43c39a4`.
-  Every head matched the commit named in the task; the task named no commit for PR 653.
+  PR 506 `2837a3a`, PR 508 `c7437d4`, PR 510 `bda5bdc`, PR 517 `4395741`, PR 556 `6b4855a`, PR 649 `24ce205`,
+  PR 653 `43c39a4`. Every head matched the commit named in the task; the task named no commit for PR 653.
+  PRs 498, 504, 511 and 562 (fasteners, shop programs, hopper, build modules) hold nothing in this topic.
 - **Cold first.** The three topic files were written and pushed before any earlier review was opened:
   [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 to E14 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
   [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
@@ -99,8 +100,8 @@ regenerated before the cabinet is wired from it.
 
 - PR 500's heater bus: 10 AWG to F1, one contactor pole a zone, a fuse a heater (E4);
 - the heater supply's minus bonded straight to PE in 10 AWG, wire `406-3` dropped, wire `201-2` in 14 AWG, and
-  10 AWG bonds from the PE stud to the frame, the box and the laser's earth stud, plus the scan box's strap (E1,
-  E8);
+  10 AWG bonds from the PE stud to the frame, the box, the laser's earth stud, the chiller and the head's mount
+  (the parts PR 508's bond check lists), plus the scan box's strap (E1, E8);
 - one wire from X3:39 to X2:7 (S1) and one from X2:12 to PE (E3);
 - LASER_EMISSION and LIMIT_OK moved off GPIO 16 and 20, with `io-list.csv`, `pinode.py` and its tests (E2);
 - the heater bus on terminal 2 of each solid-state relay and the heaters on terminal 1 (E14), with a lamp test
@@ -177,7 +178,7 @@ review rates the host beat and the reset must-fix.
 | E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head. The LC filter that the earlier review asks for can push the head out of its voltage window: with 22 µH or more a rail, a 6 A pulse swings the head's supply by 1.3 V or more (simulated, `elec_head_filter_sim.py`) | Scope the rails at the head. If they are over 10 mVp-p, fit a 2,200 to 4,700 µF capacitor a rail at the head's end of the cable, with no inductor | **known, open** (rated should-fix by the whole-machine review). On the cure I **differ**: no inductor |
 | E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it. On the 24 V side no wire overheats (the supply shuts down in 2 to 3 s over 11 A; checked wire by wire). On the 5 V side one branch does: a short on the LED trigger cable holds 8 to 10 A in three 22 AWG wires (110 to 157 °C in the duct) | A 1 to 2 A fuse in the scan controller's lead and a 0.5 A fuse in the trigger's wire `528-1` now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
 | E7 | The Pi 5 on a plain 5 V supply limits its USB ports and may throttle; its boot settings (`dtoverlay=spi0-1cs` and three more) are in no file | Set the supply to 5.15 to 5.20 V; one checked-in config file | **new** |
-| E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables | A 10 AWG bond between their earth studs | **differs**: the installed review accepts the lead's shield as the join |
+| E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables. PR 508's own commissioning check 2 (c7437d4) asks for 0.1 Ω or less from the cabinet's PE bar to the frame, the box, the laser, the chiller and the scan head before mains is landed; as PR 506 draws it, the box, the laser and the chiller would fail it | 10 AWG bonds from the cabinet's PE stud to each, made before that check | **differs**: the installed review accepts the lead's shield as the join |
 | E10 | The wire list puts ferrules on the breakers, which Eaton advises against | Bare stranded wire, to the leaflet's torque | **new** |
 | E11 | F1 does not fit on rail C (2.6 mm into the heater supply, 1.8 mm into the duct); K1's and K2's lower terminals are 11.6 mm above the heater supply; the G9SE fills its bay | Check each device's height in PR 506's next pass, before the panel is drilled | **differs**: the Dec 18 review's "The cabinet's layout holds them" was a check along the rails |
 | E12 | K1's and K2's 24 VDC coils (5.8 W each, WEG's catalog) are switched off by small relay contacts with no suppressor: contact wear and noise beside the controllers' wiring | Two of WEG's plug-in suppressors on the Jan 4 order | **known, open** (the installed review asks for one on every coil) |
@@ -300,7 +301,7 @@ the makers' sheets. "No vendor" means the row says "(vendor to choose)".
 | Scan controller J1 (24 V) | 2-pin 5.08 mm header | Phoenix 1757019, two, priority 1, no vendor | Fits. A reversed plug is a dead short: fuse the lead (E5) |
 | Scan controller J4 (status) and J3 (laser) | 5-pin and 4-pin 3.81 mm headers | Phoenix 1803604 and 1803594, two each, no vendor | Fit. The status cable is too thick for the box's gland (L1) |
 | Scan controller USB | micro-B on the Pico | A lead through a gland: on no list | L8 |
-| Cabinet mains | (none) | 14/3 SJOOW with a 5-15P (Fastenal 0701958) through an M20 gland | Fits |
+| Cabinet mains | (none) | PR 500: 12/3 SJOOW (about 11 mm) with a 5-15P (Fastenal 0701958) through an M20 gland (6 to 12 mm). The Jan 4 list and PR 506 still have 14/3 | Either fits the gland; the 12/3 is at the top of its range, and PR 500 asks to check that the plug grips it. One more row for E9's merge |
 | Chiller, booster and power relay | The chiller's own cord; the motor has leads only; the relay has its own plug and four outlets | "a 3-wire cord set for the booster's motor" inside row A41, no part number | C11: two plugs need a duplex receptacle on circuit C |
 | Chiller alarm port | A port on the chiller's rear, pins to find with a meter | A two-core lead: on no cable list | C4 |
 | Valves | An 18 mm DIN plug on each of the three Jan 4 valves; DIN 43650-A on the argon main valve | PR 506 draws conduit and junction boxes for three of the four | S2: plugs with suppressors; redraw |

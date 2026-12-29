@@ -6,7 +6,8 @@ smallest fix, who acts and by when. Ratings follow the task: must-fix (could hur
 or the machine can't work), should-fix (a week or about $500), later.
 
 Branches read: PR 294 `499a3a4`, PR 500 `7fdcf98`, PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 556 `6b4855a`,
-PR 653 `43c39a4`. Every listed head matched the commit in the task.
+PR 653 `43c39a4`, and later PR 508 `c7437d4` (the commissioning marks). Every listed head matched the commit in
+the task.
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
@@ -295,6 +296,17 @@ findings; its report is summarized at the end.
 - **Smallest fix:** a 10 AWG bond from the laser's earth stud to the cabinet's PE stud, with E1's bond to the
   frame.
 - **Who and when:** at installation of the laser (S1).
+- **The project's own pass mark needs these bonds** (added later). PR 508's commissioning chapter (c7437d4,
+  `commissioning/README.md`, check 2, "protective-earth bonds") asks for 0.1 Ω or less, by 4-wire measurement,
+  from the cabinet's PE bar to the frame, the box shell with its door and lid, the laser chassis, the chiller and
+  the scan head, and says "Never land mains on an assembly that fails." As PR 506 draws it, the box has no
+  conductor at all; the laser and the chiller reach the cabinet's PE only through their own cords and the
+  building's wiring (tens of meters of 12 AWG, well over 0.1 Ω); and the frame's 20 AWG core is about 0.07 Ω
+  before its two terminals (2.1 m at 33 mΩ/m), and is too thin for the 25 A test that the chapter cites: held at
+  that current it settles near 160 °C inside its cable (E1's third way). So the check fails on the day unless the
+  bonds are made first: 10 AWG
+  green/yellow, ring lugs and star washers, to the frame, the box, the laser, the chiller and the head's mount.
+  None of these is in the wire list or on an order list.
 
 ### E9. The Jan 4 list is built on the base branch, and it lacks the parts the install and wiring branches call for (should-fix)
 
@@ -436,7 +448,10 @@ from memory until I looked at the drawing. No design file and no earlier review 
   block would climb past any set point until the supervisor's 225 °C soft limit opens K1 or the CN708 opens K2 at
   240 °C. The limits are there for this, so nothing should be damaged. But the first heat-up overshoots by as much
   as the set point was under 225 °C, the block's zone has only the software limit, and the natural diagnosis is
-  "the SSR has failed shorted": a re-order and a week, for two swapped wires a relay.
+  "the SSR has failed shorted": a re-order and a week, for two swapped wires a relay. PR 508's commissioning
+  chapter (c7437d4) would not catch it early: its proof of the cutout (check 12, the CN708 set to 100 °C) passes
+  with the relays reversed, and the first heat (check 12a, a 100 °C set point) is where it would show, as a run
+  to the soft limit.
 - **How I know:** the terminals: data sheet, two editions with separate drawings (Sensata's current 1-DC sheet,
   whose wiring diagram marks the relay "1 ... +2" and "4 ... +3"; Crydom's older sheet, "1 (-)", "2 (+)", "3 (+)",
   "4 (-)"), each drawing rendered and read. The rows: measured on the wire list. The consequence: inferred from
