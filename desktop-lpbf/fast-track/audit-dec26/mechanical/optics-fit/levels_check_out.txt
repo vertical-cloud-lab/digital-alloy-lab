@@ -1,0 +1,56 @@
+[blanks] two-k k2 0.58 (k1 0.463), 2w, DUCK levels
+   holder under slide +0.12; holder over slide +0.74; MK-02c clamp ring -0.29; door bore +2.46; window ring ledge +0.69; window CA +0.94; MK-02b flange bore -1.10; MK-02b spigot -0.34; beam tube +0.04; lens collar +5.39
+[blanks] two-k k2 0.58 (k1 0.463), 2w, CAD levels 
+   holder under slide +0.12; holder over slide +0.74; MK-02c clamp ring +1.65; door bore +4.37; window ring ledge +2.60; window CA +2.84; MK-02b flange bore +0.89; MK-02b spigot +1.64; beam tube +2.02; lens collar +5.39
+[blanks] two-k k2 0.6 (k1 0.483), 2w, DUCK levels
+   holder under slide +0.82; holder over slide +1.20; MK-02c clamp ring +0.52; door bore +3.30; window ring ledge +1.54; window CA +1.79; MK-02b flange bore -0.20; MK-02b spigot +0.60; beam tube +1.00; lens collar +6.20
+[blanks] two-k k2 0.6 (k1 0.483), 2w, CAD levels 
+   holder under slide +0.82; holder over slide +1.20; MK-02c clamp ring +2.53; door bore +5.28; window ring ledge +3.50; window CA +3.62; MK-02b flange bore +1.88; MK-02b spigot +2.66; beam tube +3.04; lens collar +6.20
+[blanks] two-k k2 0.65 (k1 0.533), 2w, DUCK levels
+   holder under slide +1.94; holder over slide +2.27; MK-02c clamp ring +2.53; door bore +5.37; window ring ledge +3.64; window CA +3.91; MK-02b flange bore +2.05; MK-02b spigot +2.92; beam tube +3.36; lens collar +8.11
+[blanks] two-k k2 0.65 (k1 0.533), 2w, CAD levels 
+   holder under slide +1.94; holder over slide +2.27; MK-02c clamp ring +4.36; door bore +6.75; window ring ledge +4.88; window CA +5.01; MK-02b flange bore +4.31; MK-02b spigot +5.16; beam tube +5.58; lens collar +8.11
+[plate] two-k k2 0.58 (k1 0.463), 2w, DUCK levels
+   holder under slide -3.56; holder over slide -2.88; MK-02c clamp ring -3.84; door bore -1.03; window ring ledge -2.77; window CA -2.51; MK-02b flange bore -4.54; MK-02b spigot -3.71; beam tube -3.30; lens collar +3.18
+[plate] two-k k2 0.58 (k1 0.463), 2w, CAD levels 
+   holder under slide -3.56; holder over slide -2.88; MK-02c clamp ring -1.74; door bore +1.05; window ring ledge -0.70; window CA -0.44; MK-02b flange bore -2.38; MK-02b spigot -1.57; beam tube -1.16; lens collar +3.18
+[plate] two-k k2 0.6 (k1 0.483), 2w, DUCK levels
+   holder under slide -2.80; holder over slide -2.38; MK-02c clamp ring -2.97; door bore -0.13; window ring ledge -1.86; window CA -1.59; MK-02b flange bore -3.57; MK-02b spigot -2.71; beam tube -2.28; lens collar +4.11
+[plate] two-k k2 0.6 (k1 0.483), 2w, CAD levels 
+   holder under slide -2.80; holder over slide -2.38; MK-02c clamp ring -0.78; door bore +2.04; window ring ledge +0.28; window CA +0.41; MK-02b flange bore -1.33; MK-02b spigot -0.48; beam tube -0.06; lens collar +4.11
+[plate] two-k k2 0.65 (k1 0.533), 2w, DUCK levels
+   holder under slide -1.58; holder over slide -1.20; MK-02c clamp ring -0.81; door bore +2.11; window ring ledge +0.40; window CA +0.70; MK-02b flange bore -1.16; MK-02b spigot -0.22; beam tube +0.25; lens collar +6.31
+[plate] two-k k2 0.65 (k1 0.533), 2w, CAD levels 
+   holder under slide -1.58; holder over slide -1.20; MK-02c clamp ring +1.20; door bore +3.65; window ring ledge +1.79; window CA +1.94; MK-02b flange bore +1.29; MK-02b spigot +2.21; beam tube +2.66; lens collar +6.31
+[blanks] one pivot H 394.3 (k 0.645), 1.5w, CAD levels
+   holder under slide +5.22; holder over slide +5.67; MK-02c clamp ring +8.50; door bore +11.03; window ring ledge +9.19; window CA +9.37; MK-02b flange bore +8.67; MK-02b spigot +9.70; beam tube +10.21; lens collar +14.48
+[plate] one pivot H 394.3 (k 0.645), 1.5w, CAD levels
+   holder under slide +1.88; holder over slide +2.39; MK-02c clamp ring +5.56; door bore +8.16; window ring ledge +6.35; window CA +6.54; MK-02b flange bore +5.89; MK-02b spigot +7.00; beam tube +7.55; lens collar +13.09
+[blanks] one pivot H 460.0 (k 0.553), 1.5w, CAD levels
+   holder under slide +2.54; holder over slide +3.28; MK-02c clamp ring +4.66; door bore +7.52; window ring ledge +5.80; window CA +6.08; MK-02b flange bore +4.05; MK-02b spigot +4.94; beam tube +5.38; lens collar +11.48
+[plate] one pivot H 460.0 (k 0.553), 1.5w, CAD levels
+   holder under slide -1.02; holder over slide -0.22; MK-02c clamp ring +1.42; door bore +4.36; window ring ledge +2.66; window CA +2.97; MK-02b flange bore +0.94; MK-02b spigot +1.89; beam tube +2.37; lens collar +9.56
+[blanks] k2 0.60 tilt 0.0: DUCK levels
+   holder under slide +0.82; holder over slide +1.20; MK-02c clamp ring +0.52; door bore +3.30; window ring ledge +1.54; window CA +1.79; MK-02b flange bore -0.20; MK-02b spigot +0.60; beam tube +1.00; lens collar +6.20
+[blanks] k2 0.60 tilt 0.0: CAD levels 
+   holder under slide +0.82; holder over slide +1.20; MK-02c clamp ring +2.53; door bore +5.28; window ring ledge +3.50; window CA +3.62; MK-02b flange bore +1.88; MK-02b spigot +2.66; beam tube +3.04; lens collar +6.20
+[blanks] k2 0.60 tilt 1.0: DUCK levels
+   holder under slide +0.05; holder over slide +0.28; MK-02c clamp ring +1.22; door bore +3.52; window ring ledge +1.62; window CA +1.71; MK-02b flange bore +0.97; MK-02b spigot +1.78; beam tube +2.17; lens collar +3.32
+[blanks] k2 0.60 tilt 1.0: CAD levels 
+   holder under slide +0.05; holder over slide +0.28; MK-02c clamp ring +2.00; door bore +4.28; window ring ledge +2.37; window CA +2.46; MK-02b flange bore +2.99; MK-02b spigot +3.31; beam tube +3.46; lens collar +3.32
+[blanks] k2 0.60 tilt 1.5: DUCK levels
+   holder under slide -0.42; holder over slide -0.21; MK-02c clamp ring +0.74; door bore +3.00; window ring ledge +1.09; window CA +1.17; MK-02b flange bore +1.50; MK-02b spigot +1.97; beam tube +2.11; lens collar +1.69
+[blanks] k2 0.60 tilt 1.5: CAD levels 
+   holder under slide -0.42; holder over slide -0.21; MK-02c clamp ring +1.42; door bore +3.66; window ring ledge +1.74; window CA +1.82; MK-02b flange bore +2.43; MK-02b spigot +2.70; beam tube +2.83; lens collar +1.69
+holder Ø92 at y -3.0 tilt 0.0 DUCK top 142.1: {'holder under': 0.82, 'holder over': 1.2}
+holder Ø92 at y -3.0 tilt 0.0 CAD top 157.82: {'holder under': 0.82, 'holder over': 1.2}
+holder Ø94 at y -5.0 tilt 0.0 DUCK top 142.1: {'holder under': 1.04, 'holder over': 1.7}
+holder Ø94 at y -5.0 tilt 0.0 CAD top 157.82: {'holder under': 1.04, 'holder over': 1.7}
+holder Ø92 at y -3.0 tilt 1.0 DUCK top 142.1: {'holder under': 0.05, 'holder over': 0.28}
+holder Ø92 at y -3.0 tilt 1.0 CAD top 157.82: {'holder under': 0.05, 'holder over': 0.28}
+holder Ø94 at y -5.0 tilt 1.0 DUCK top 142.1: {'holder under': 1.83, 'holder over': 2.09}
+holder Ø94 at y -5.0 tilt 1.0 CAD top 157.82: {'holder under': 1.83, 'holder over': 2.09}
+holder Ø92 at y -3.0 tilt 1.5 DUCK top 142.1: {'holder under': -0.42, 'holder over': -0.21}
+holder Ø92 at y -3.0 tilt 1.5 CAD top 157.82: {'holder under': -0.42, 'holder over': -0.21}
+holder Ø94 at y -5.0 tilt 1.5 DUCK top 142.1: {'holder under': 1.41, 'holder over': 1.64}
+holder Ø94 at y -5.0 tilt 1.5 CAD top 157.82: {'holder under': 1.41, 'holder over': 1.64}

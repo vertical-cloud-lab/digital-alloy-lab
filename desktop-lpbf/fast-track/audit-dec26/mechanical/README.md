@@ -409,9 +409,10 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   Cutting the four support posts 3.2 mm short instead would only put the head back at its modeled height, and it
   needs the feet measured before the cart is sent: not worth it (an earlier push of this file offered it as an
   option and wrongly said it kept the S1 target's height). Cut the four gantry posts about 25 mm long: it is
-  free now and keeps room for focus, the head's tilt and a lens spacer (M-16). Row B2 (B0024), the M12 end tap,
-  has no part number (80/20's option is 45-7053), and there are no spare brackets, pivots or 45 degree supports
-  on the list.
+  free now and keeps room for focus, the head's tilt and a lens spacer (M-16). The two end-tap rows (B0024,
+  B0025) are marked to drop on the list, as the Dec 18 review asked, so the 15 center bores (13 x M8, 2 x M12)
+  are tapped in 117 EB: no shop plan has hours for that (about an hour, the review's estimate). There are no
+  spare brackets, pivots or 45 degree supports on the list.
 - **Who, by when.** Whoever sends the 80/20 cart, by Jan 4.
 
 ### M-16 The lens may sit too close to the head's second mirror: measure before the lens is first screwed in (must-fix, a ten-minute measurement)
