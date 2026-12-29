@@ -448,6 +448,18 @@ CON_C = [
      "the first attempt's helper found the same",
      "add a twelfth gland and X0 to PR 506's hole list and wire list, or say in PR 500 that the cord takes a spare",
      "PR 506's next pass", "before the cabinet's holes are cut"),
+    ("C-44", "dimension", "The camera's new M32 gland hole in the cabinet's bottom lands over the cabinet table's right rail",
+     "PR 506 2837a3a wiring/make_wiring.py lines 599-615 (NEW_GLANDS) and wiring/out/holes-cabinet-body.csv row 'camera'",
+     "an M32 hole, D32.5, 575 mm from the hinge-side wall and 100 mm from the back, with the basis 'clear of the door's return and the stand'",
+     "PR 294 499a3a4 cad/ft_electrical.py lines 83-85 and 97 (35e3aa18, Dec 12; the same on PR 506): the cabinet at x 437 (its back), y -180 (its hinge side), z 140 (its bottom); the table of #408",
+     "the table's right side rail, a 30 mm T-slot bar, runs front to back under the cabinet at y 400-430 (u 580-610), x 432-600 (w -5 to 163), its top at z 110, 30 mm under the cabinet's bottom. The hole's center is at u 575, w 100, so 11.25 mm of the D32.5 hole is over the rail",
+     "the model's table (built for #408 and checked for sway there)",
+     "an M32 gland's body and dome hang about 35 to 45 mm under the wall (none is chosen), so it cannot be fitted over a rail 30 mm down, and the HDMI cable has no room to bend. The camera is deferred, so nothing needs the hole yet. The helper's fix (25 mm toward the hinge side) puts the gland's nut on the stack light's M16 at u 525, w 100",
+     "later (the camera is deferred; move the hole before the bottom is drilled)",
+     "calculated from the two files' coordinates (the cabinet's width runs along world +y from its hinge side at y -180; its right side is +y)",
+     "the first attempt's helper found 11 mm from the same files with its own code (checks/pr506_drawings_helper.csv, row 8); the retry run recomputed it from PR 294's and PR 506's constants",
+     "move the camera's gland where no rail runs and no nut meets another: for example u about 400, w 100 (clear of both rails, 55 mm from the nearest gland), or the right side above its top row; correct the basis note. Or leave the hole uncut while the camera is deferred",
+     "PR 506's next pass", "before the cabinet's bottom is drilled"),
 ]
 
 
