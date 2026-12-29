@@ -461,7 +461,7 @@ CON_C = [
      "move the camera's gland where no rail runs and no nut meets another: for example u about 400, w 100 (clear of both rails, 55 mm from the nearest gland), or the right side above its top row; correct the basis note. Or leave the hole uncut while the camera is deferred",
      "PR 506's next pass", "before the cabinet's bottom is drilled"),
     ("C-45", "dimension", "The scan-head frame's cut lengths: the parts list's text against the model-generated BOM",
-     "PR 294 499a3a4 parts.csv E4 (252ca988, Dec 17; the same on PRs 498, 504, 517, 562), copied into shop/out/order-now.csv and budget-35k/out/order-now-cap.csv; cad/vendor/enclosure-frame/FIDELITY.md line 138 (c19d190c)",
+     "PR 294 499a3a4 parts.csv E4 (252ca988, Dec 17; the same on all fourteen heads), copied into shop/out/order-now.csv and budget-35k/out/order-now-cap.csv; cad/vendor/enclosure-frame/FIDELITY.md line 138 (c19d190c)",
      "'30-3030 5.34 m in 16 pieces ... 45-4545 2.64 m in 4 posts (2 x 760, 2 x 561 mm)'; FIDELITY.md: front posts 760, back 561, 'side diagonals 576 mm at 60.4 deg'",
      "PR 294 499a3a4 bom-full/lines/frame.csv lines 4 and 8 (77009bd0, Dec 17), counted from the model (cad/ft_model.py lines 984-986: the front posts stand on #409's 5/8 in. foot plates)",
      "front posts 2 x 753.2 ('on B2's foot plates') and back 2 x 561.0 = 2,628.4 mm, the Jan 4 list's 2,629 (B0023); the 16 pieces of 30-3030 total 5,286.9 mm, the side diagonals 389.6 and 439.8. The Jan 4 list's merged 30-3030 row (B0376, 12,520 mm, 30 cuts) names only the cabinet stand's four lengths; the other 26 are in the BOM lines' count notes",
