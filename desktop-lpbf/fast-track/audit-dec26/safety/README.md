@@ -40,7 +40,8 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    fault (row 38). A third check of the final report covered the passages changed for that
    ([`final-check3.md`](final-check3.md)). And I calculated whether the lid leak test's water tube is the relief
    I had called it, with an independent calculation by a helper ([`leak-check.md`](leak-check.md)): it is not,
-   for a narrow tube, and the test is rewritten (correction 20).
+   for a narrow tube, and the test is rewritten (correction 20). A fourth check, of that rewrite
+   ([`final-check4.md`](final-check4.md)), found nine more points, one of them a real gap in the new test.
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -141,10 +142,14 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
 20. **The lid leak test, a second time.** Correction 15 gave the test a limit: a 0.7 m water tube as "its own
     relief". My own calculation at the end of the seventh pass, and a helper's independent one
     ([`leak-check.md`](leak-check.md)), show that this holds only for a wide tube or a weak source. Fed from
-    the 30 psig argon line through a needle valve, as I had written it, a valve opened wide by mistake outruns
-    a 4 or 6 mm tube and the box goes to hundreds of millibar. The check now asks for a small air pump or a hand
-    bulb in place of the cylinder, and a 10 mm tube (arrival check 6). The helper also found that "0.7 m tall"
-    was ambiguous and that I had not said how to see the first leak.
+    the 30 psig argon line through a needle valve, as I had written it, a valve opened wide by mistake can
+    outrun a 4 or 6 mm tube, and the box then goes to anywhere from about 90 mbar to more than a bar. The check
+    now asks for a small air pump or a hand bulb in place of the cylinder, and a 10 mm tube (arrival check 6).
+    The helper also found that "0.7 m tall" was ambiguous and that I had not said how to see the first leak.
+    A fourth check of the final report ([`final-check4.md`](final-check4.md)) then found a gap in the rewrite
+    itself: a pump limits the flow but not the pressure, so a blocked water tube would leave nothing to stop
+    the rise and nothing to show it. The check now says so and how to see it. It also found the worst case
+    given as the case once more, in my first wording of this correction.
 
 ## What was read, and at which commits
 
@@ -1049,14 +1054,22 @@ needs one gas fitting in a wall, and comes before the door is cut.
    - **Feed air from a source that cannot deliver much:** a small aquarium air pump (typically 1 to 4 L/min and
      0.1 to 0.25 bar at most; typical figures, not a data sheet) or a hand bulb. **Not the argon cylinder.** The
      test does not need argon.
-   - **An open water tube as the gauge and as the relief** (10 mm of water is 1 mbar), on a tee at the fitting:
-     10 mm bore or more, with no narrower fitting between it and the tee, and set up to blow out at about 70 mbar.
-     For a U-tube that means legs 0.7 m tall and filled to 0.35 m or a little more (it blows at the smaller of
-     the leg's height and twice the fill, so a fill of 0.30 m blows at 59 mbar, under the stop). Point the open
-     end into a bucket.
+   - **An open water tube as the gauge and as the relief,** on a tee at the fitting: 10 mm bore or more, with no
+     narrower fitting between it and the tee, and set up to blow out at about 70 mbar. For a U-tube that means
+     filled to 0.35 m, with the open leg ending 0.7 m above the bottom of the U and no higher (it blows at the
+     smaller of the leg's height and twice the fill, so a fill of 0.30 m blows at 59 mbar, under the stop). Read
+     the difference between the two levels: 10 mm of difference is 1 mbar, so each level moves 5 mm per mbar.
+     Point the open end into an empty bucket, with the end in air.
+   - **The pump limits the flow, not the pressure.** With the water tube kinked, pinched or its end under water,
+     a pump can reach 100 to 250 mbar and a hand bulb more (typical figures). That is past the low estimates of
+     where a wall starts to yield (about 120 mbar at 16 gauge, 190 to 200 at 14 gauge). The tube is also the
+     only gauge, so a blocked tube reads low while the box rises. Before each run, see that the two levels part as soon as the pump starts
+     (about 10 mm a second at 2 L/min). If they do not, stop and find the blockage. Never put a clamp or a valve
+     on the water tube.
    - **Go in steps and stop at 60 mbar.** The box rises about 1.2 mbar a second at 2 L/min (PR 506's model; my
-     figure is 1.1 to 1.3). At each step shut the feed and watch the level for 30 to 60 s: a leak of 0.1 L/min
-     drops it by about 3 mbar a minute (the independent check's figure). Soap solution on the gasket shows where.
+     figure is 1.1 to 1.3). Above 50 mbar, pump in short bursts. At each step shut the feed with a clamp on the
+     pump's hose, between the pump and the tee, and watch the level for 30 to 60 s: a leak of 0.1 L/min drops
+     it by about 3 mbar a minute (the independent check's figure). Soap solution on the gasket shows where.
      Keep hands and sun off the box during a hold: 1 K moves the reading by about 3 mbar. Write down where the
      gasket first leaks, or "tight at 60".
    - Stand at the hinge side, not over the lid, and wear glasses.
@@ -1070,14 +1083,17 @@ needs one gas fitting in a wall, and comes before the door is cut.
    without giving its bore. That holds only while the valve is set right. A needle valve opened wide by mistake
    with 30 psig behind it can deliver some 25 to 190 std L/min (28 to 225 L/min at the room's pressure; flow
    coefficients of 0.05 to 0.4, no particular valve), which raises the box by 16 to 130 mbar a second, and a
-   water tube of 4 or 6 mm bore, 1 to 2 m long, passes only 17 to 67 L/min at 70 mbar. Wherever the valve
+   water tube of 4 or 6 mm bore, 1 to 2 m long, passes only 17 to 67 L/min at the room's pressure at 70 mbar. Wherever the valve
    outruns the tube the box goes on rising, to anywhere from about 90 mbar to more than a bar, depending on the
    two. A 14 gauge wall starts to yield at about 200 to 320 mbar (a permanent bow, not a burst), and the lid
-   carries 3 to 4 kN at 345 mbar. *Calculated* twice:
+   carries 3 to 4 kN at 345 mbar (5 psi, where the design's own chamber study puts this door's seal).
+   *Calculated* twice:
    [`checks/leak_test_relief.py`](checks/leak_test_relief.py), and a helper's own calculation
    ([`leak-check.md`](leak-check.md)), which agree within a few percent on the tube and the valve. With a pump
-   that gives a few liters a minute, even a 4 mm tube is a true relief, and the 10 mm tube is a second limit that
-   does not depend on the pump. If the cylinder has to be used after all: a fixed orifice of 0.5 mm in the line
+   that gives a few liters a minute, even a 4 mm tube passes all the pump can deliver. That is one limit on the
+   pressure, not two, and it holds only while the tube is clear: hence the bullet above on the pump's own
+   pressure, which a fourth check of the final report found missing ([`final-check4.md`](final-check4.md)). If
+   the cylinder has to be used after all: a fixed orifice of 0.5 mm in the line
    after the regulator (about 4 to 6 std L/min at 30 psig) and a water tube of 12.7 mm (1/2 in.) bore, so that
    neither limit needs a valve to be set right. The helper's figures for the box itself are rough, by its own
    account good to a factor of 2, and nobody has a rating for the clamps, the hinge or the seams.
@@ -1428,7 +1444,7 @@ are its own, on Dec 25):
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
-Helpers. Sixteen helper agents, never more than two started by me at once: makers' data sheets
+Helpers. Seventeen helper agents, never more than two started by me at once: makers' data sheets
 ([`datasheets.md`](datasheets.md)), the literature ([`literature.md`](literature.md)), the LSO documents claim by
 claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`claims-ehs.md`](claims-ehs.md)), the
 comparison with the system review, after my findings were pushed
@@ -1441,8 +1457,9 @@ after its corrections ([`reread2.md`](reread2.md)), an independent model of the 
 ([`rising-check.md`](rising-check.md)), a second check of the final report after its rewrite
 ([`final-check2.md`](final-check2.md)), a check of one late fault row and of F1's credit to PR 500
 ([`key-check.md`](key-check.md)), a third check of the final report, of the passages changed after that
-([`final-check3.md`](final-check3.md)), and an independent calculation of the lid leak test's limits
-([`leak-check.md`](leak-check.md)). Each file says
+([`final-check3.md`](final-check3.md)), an independent calculation of the lid leak test's limits
+([`leak-check.md`](leak-check.md)), and a fourth check of the final report, of the leak test's rewrite
+([`final-check4.md`](final-check4.md)). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
@@ -1452,7 +1469,7 @@ second covered the fault rows and the commits table, but not the bodies of F1, F
 and F9 again, nor
 `literature.md`, the two claims files or the comparison file. The third read only the text added since the first
 re-read's corrections, re-ran no script, and could not check the inferences marked "(my reading)" in the fault
-table against any file. The first two checks of the final report compared it with this file and not with the design; the third read only the passages changed after the second. The key check searched the four earlier reviews by keyword and did not open the drawings or the CAD. The leak-test check took its plate, valve and pump figures from memory and modeled the tube dry. The reach check could not settle the lens's exit
+table against any file. The first two checks of the final report compared it with this file and not with the design; the third and the fourth read only the passages changed since the check before, and the fourth did not rerun the two leak-test scripts. The key check searched the four earlier reviews by keyword and did not open the drawings or the CAD. The leak-test check took its plate, valve and pump figures from memory and modeled the tube dry. The reach check could not settle the lens's exit
 pupil or the head's hard stop. The independent lid model holds the absorptance constant through each run, as I
 asked it to, and so do mine. The rising-absorptance run follows one published curve, measured in 5 s exposures;
 its check did not rerun my script, ran 14 of its 60 cases, and checked the melt-removed model only at 400 W. No
