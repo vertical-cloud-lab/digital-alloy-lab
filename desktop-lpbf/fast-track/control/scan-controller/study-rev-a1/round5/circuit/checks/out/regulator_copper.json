@@ -1,0 +1,109 @@
+{
+ "U22": {
+  "ref": "U22",
+  "pad": "2",
+  "net": "GND_L",
+  "pads": [
+   [
+    106.14,
+    63.0,
+    1.475,
+    0.9
+   ]
+  ],
+  "zone_connect": [
+   "2"
+  ],
+  "tab_pad_area_mm2": 5.42,
+  "zones_containing_tab": [
+   {
+    "layer": "F.Cu",
+    "area_mm2": 1312.8
+   },
+   {
+    "layer": "B.Cu",
+    "area_mm2": 1650.7
+   },
+   {
+    "layer": "In1.Cu",
+    "area_mm2": 1677.5
+   },
+   {
+    "layer": "In2.Cu",
+    "area_mm2": 1501.3
+   }
+  ],
+  "vias_within_4mm": 1,
+  "tracks_within_3mm": [
+   {
+    "layer": "F.Cu",
+    "width": 0.3
+   }
+  ],
+  "same_layer_zone_mm2": 1312.8,
+  "other_layer_zone_mm2": 4829.5,
+  "tj": {
+   "200 K/W": {
+    "typ": 90,
+    "worst": 130
+   },
+   "100 K/W": {
+    "typ": 68,
+    "worst": 87
+   },
+   "60 K/W": {
+    "typ": 59,
+    "worst": 70
+   }
+  },
+  "p_typ_W": 0.22596543710153183,
+  "p_max_W": 0.4229949520510161,
+  "air_C": 45.0
+ },
+ "U30": {
+  "ref": "U30",
+  "pad": "2",
+  "net": "+3V3_H",
+  "pads": [
+   [
+    59.85,
+    61.5,
+    2.0,
+    1.5
+   ],
+   [
+    66.15,
+    61.5,
+    2.0,
+    3.8
+   ]
+  ],
+  "zone_connect": [
+   "board default",
+   "board default"
+  ],
+  "tab_pad_area_mm2": 10.6,
+  "zones_containing_tab": [],
+  "vias_within_4mm": 0,
+  "tracks_within_3mm": [],
+  "same_layer_zone_mm2": 0,
+  "other_layer_zone_mm2": 0,
+  "tj": {
+   "200 K/W": {
+    "typ": 81,
+    "worst": 102
+   },
+   "100 K/W": {
+    "typ": 63,
+    "worst": 74
+   },
+   "60 K/W": {
+    "typ": 56,
+    "worst": 62
+   }
+  },
+  "p_typ_W": 0.17951008780837324,
+  "p_max_W": 0.2872161404933972,
+  "air_C": 45.0
+ }
+}

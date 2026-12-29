@@ -1,0 +1,40 @@
+(version 1)
+# JLCPCB's published limits for a multilayer 1 oz board (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-25),
+# written as KiCad custom rules so KiCad's own rule engine checks the board against them.
+(rule "JLC via hole-to-hole spacing 0.2 mm"
+  (constraint hole_to_hole (min 0.2mm)))
+(rule "JLC pad hole-to-hole spacing 0.45 mm"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+(rule "JLC track width 0.09 mm"
+  (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.09mm)))
+(rule "JLC track spacing 0.09 mm"
+  (condition "A.Type == 'Track' && B.Type == 'Track'")
+  (constraint clearance (min 0.09mm)))
+(rule "JLC pad to track clearance 0.1 mm"
+  (condition "A.Type == 'Pad' && B.Type == 'Track'")
+  (constraint clearance (min 0.1mm)))
+(rule "JLC SMD pad to pad clearance, different nets, 0.15 mm"
+  (condition "A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD' && A.Net != B.Net")
+  (constraint clearance (min 0.15mm)))
+(rule "JLC via hole to track 0.2 mm"
+  (condition "A.Type == 'Via' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.2mm)))
+(rule "JLC plated component hole to track 0.28 mm"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.28mm)))
+(rule "JLC annular ring of plated component holes 0.15 mm"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.15mm)))
+(rule "JLC copper to routed edge 0.2 mm"
+  (constraint edge_clearance (min 0.2mm)))
+(rule "JLC silkscreen to pad 0.15 mm"
+  (layer "F.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+(rule "JLC silkscreen text height 1.0 mm"
+  (layer "F.Silkscreen")
+  (constraint text_height (min 1.0mm)))
+(rule "JLC silkscreen line width 0.15 mm"
+  (layer "F.Silkscreen")
+  (constraint text_thickness (min 0.15mm)))

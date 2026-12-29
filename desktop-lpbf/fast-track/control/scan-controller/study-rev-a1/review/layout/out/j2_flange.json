@@ -1,0 +1,101 @@
+{
+ "rev A": {
+  "pin_holes": 25,
+  "pin_rows_y": [
+   87.9,
+   90.74
+  ],
+  "row_pitch_mm": 2.84,
+  "board_lock_holes": [
+   [
+    13.45,
+    89.32
+   ],
+   [
+    60.55,
+    89.32
+   ]
+  ],
+  "board_lock_spacing_mm": 47.1,
+  "near_row_to_board_edge_mm": 9.26,
+  "board_locks_to_board_edge_mm": 10.68,
+  "fitted_part": {
+   "flange_front_to_near_row_mm": 8.1,
+   "flange_front_face_y": 98.84,
+   "beyond_board_edge_mm": -1.16,
+   "shell_tip_beyond_board_edge_mm": 4.74
+  },
+  "footprint_model": {
+   "flange_front_to_near_row_mm": 10.3,
+   "flange_front_face_y": 101.04,
+   "beyond_board_edge_mm": 1.04
+  },
+  "flange_lands_short_of_the_model_by_mm": 2.2
+ },
+ "round 2": {
+  "pin_holes": 25,
+  "pin_rows_y": [
+   87.9,
+   90.74
+  ],
+  "row_pitch_mm": 2.84,
+  "board_lock_holes": [
+   [
+    13.45,
+    89.32
+   ],
+   [
+    60.55,
+    89.32
+   ]
+  ],
+  "board_lock_spacing_mm": 47.1,
+  "near_row_to_board_edge_mm": 9.26,
+  "board_locks_to_board_edge_mm": 10.68,
+  "fitted_part": {
+   "flange_front_to_near_row_mm": 8.1,
+   "flange_front_face_y": 98.84,
+   "beyond_board_edge_mm": -1.16,
+   "shell_tip_beyond_board_edge_mm": 4.74
+  },
+  "footprint_model": {
+   "flange_front_to_near_row_mm": 10.3,
+   "flange_front_face_y": 101.04,
+   "beyond_board_edge_mm": 1.04
+  },
+  "flange_lands_short_of_the_model_by_mm": 2.2
+ },
+ "round 2b": {
+  "pin_holes": 25,
+  "pin_rows_y": [
+   87.9,
+   90.74
+  ],
+  "row_pitch_mm": 2.84,
+  "board_lock_holes": [
+   [
+    13.45,
+    89.32
+   ],
+   [
+    60.55,
+    89.32
+   ]
+  ],
+  "board_lock_spacing_mm": 47.1,
+  "near_row_to_board_edge_mm": 9.26,
+  "board_locks_to_board_edge_mm": 10.68,
+  "fitted_part": {
+   "flange_front_to_near_row_mm": 8.1,
+   "flange_front_face_y": 98.84,
+   "beyond_board_edge_mm": -1.16,
+   "shell_tip_beyond_board_edge_mm": 4.74
+  },
+  "footprint_model": {
+   "flange_front_to_near_row_mm": 10.3,
+   "flange_front_face_y": 101.04,
+   "beyond_board_edge_mm": 1.04
+  },
+  "flange_lands_short_of_the_model_by_mm": 2.2
+ }
+}

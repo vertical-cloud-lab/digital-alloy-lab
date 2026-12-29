@@ -1,0 +1,26 @@
+board sha256: 462ec1710ce0d94e70b3869af835f2c6339ded7f620085fe596541dfd4fe7749
+zip members: 16; fresh plot files: 16
+  scan-controller-B_Cu.gbl: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-B_Mask.gbs: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-B_Paste.gbp: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-B_Silkscreen.gbo: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-Edge_Cuts.gm1: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-F_Cu.gtl: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-F_Mask.gts: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-F_Paste.gtp: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-F_Silkscreen.gto: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-In1_Cu.g1: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-In2_Cu.g2: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-NPTH-drl_map.gbr: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-NPTH.drl: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-PTH-drl_map.gbr: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-PTH.drl: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+  scan-controller-job.gbrjob: lines differing from the fresh plot, date lines left out: 0; byte-identical to order/gerbers
+lines that differ at all (first file shown): 
+    < G04 #@! TF.CreationDate,2026-12-26T06:01:15+00:00*
+    > G04 #@! TF.CreationDate,2026-12-26T08:02:50+00:00*
+    < G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-26 06:01:15*
+    > G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-26 08:02:50*
+SHA256SUMS:
+       21 OK
+DRC: errors 0 | warnings 22 {'copper_sliver': 2, 'silk_over_copper': 8, 'silk_edge_clearance': 11, 'track_dangling': 1} | unconnected 0 | parity 0

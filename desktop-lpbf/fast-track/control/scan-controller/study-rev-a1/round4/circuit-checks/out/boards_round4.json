@@ -1,0 +1,153 @@
+{
+ "about": "--against adds the same comparison with another scratch copy's board (for one whose board file changed after the decks were run: build a second scratch copy from the folder as it is now and compare the two).",
+ "rev_a": {
+  "pairs": 157,
+  "pads": 287,
+  "pads_with_via": 111
+ },
+ "round2_against_rev_a": {
+  "summary": "157 pad pairs against rev A's 157: 0 added, 0 removed, 0 with another gap; 287 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 157,
+  "pairs_added": [],
+  "pairs_removed": [],
+  "gap_changed": [],
+  "pads": 285,
+  "pads_added": [],
+  "pads_removed": [],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": true
+ },
+ "round4_against_rev_a": {
+  "summary": "158 pad pairs against rev A's 157: 1 added, 0 removed, 0 with another gap; 289 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 158,
+  "pairs_added": [
+   {
+    "kind": "neighbor",
+    "a": "C79:1",
+    "b": "C79:2",
+    "net_a": "GATE_OUT",
+    "net_b": "GND_L",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "pairs_removed": [],
+  "gap_changed": [],
+  "pads": 287,
+  "pads_added": [
+   "C79:1",
+   "C79:2"
+  ],
+  "pads_removed": [],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": false
+ },
+ "new_part_neighbors": {
+  "about": "measured with pcbnew from the design's board: copper outline to copper outline, pads sharing a copper layer, every pad on the board",
+  "new_parts": [
+   "C79"
+  ],
+  "pads": {
+   "C79:1": {
+    "net": "GATE_OUT",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R35:2",
+      "net": "GND_L",
+      "gap_mm": 2.037
+     },
+     {
+      "pad": "D11:2",
+      "net": "GND_L",
+      "gap_mm": 5.56
+     },
+     {
+      "pad": "J3:2",
+      "net": "GND_L",
+      "gap_mm": 6.403
+     },
+     {
+      "pad": "TP43:1",
+      "net": "AOUT",
+      "gap_mm": 6.916
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 0.952
+     },
+     {
+      "pad": "R35:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.175
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C79:2": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R35:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.219
+     },
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.67
+     },
+     {
+      "pad": "J3:1",
+      "net": "GATE_OUT",
+      "gap_mm": 4.074
+     },
+     {
+      "pad": "D11:1",
+      "net": "GATE_OUT",
+      "gap_mm": 4.355
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R35:2",
+      "net": "GND_L",
+      "gap_mm": 1.194
+     },
+     {
+      "pad": "D11:2",
+      "net": "GND_L",
+      "gap_mm": 6.488
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   }
+  }
+ },
+ "round4_against_r4now": {
+  "summary": "158 pad pairs against r4now's 158: 0 added, 0 removed, 0 with another gap; 289 pads against 289, 0 on another net; pads with a via in them 0 against 0 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 158,
+  "pairs_added": [],
+  "pairs_removed": [],
+  "gap_changed": [],
+  "pads": 287,
+  "pads_added": [],
+  "pads_removed": [],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": true,
+  "same_circuit_changes_from_rev_a": true,
+  "same_substituted_text": true
+ }
+}

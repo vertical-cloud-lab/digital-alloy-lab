@@ -1,0 +1,43 @@
+libresolar-bms-c1                orig   26 checks   25 pass   0 fail  1 info | patched   25 checks   24 pass   0 fail  1 info
+     auto:serves:C47: PASS -> -
+sparkfun-xrp-controller          orig   65 checks   63 pass   0 fail  2 info | patched   65 checks   63 pass   0 fail  2 info
+gsg-hackrf-one                   orig  180 checks  179 pass   1 fail  0 info | patched  179 checks  179 pass   0 fail  0 info
+     auto:decoupling:U15:/mcu/usb/power/VBUS:5: FAIL -> -
+gsg-cynthion                     orig  118 checks  118 pass   0 fail  0 info | patched  118 checks  118 pass   0 fail  0 info
+glasgow-revC3                    orig  150 checks  150 pass   0 fail  0 info | patched  150 checks  150 pass   0 fail  0 info
+moteus-x1                        orig   86 checks   85 pass   1 fail  0 info | patched   86 checks   85 pass   0 fail  1 info
+     auto:protection:D3:V+: FAIL -> INFO   [D3.1 (SMBJ51D-M3/I) on V+: a clamp on a supply rail, 17.8 mm in a straight line from J1.P (not judged; set "ra]
+moteus-r5                        orig   56 checks   53 pass   2 fail  1 info | patched   55 checks   53 pass   1 fail  1 info
+     auto:decoupling:U7:Net-(U7-GND):8: INFO -> -
+     auto:inductor:L1:+5V: FAIL -> PASS   [L1.1 (47uH) on +5V: nearest capacitor to ground is C5 (1uF) at 0.8 mm, 2.9 mm of copper]
+     auto:protection:D1:V+: PASS -> INFO   [D1.1 (SMBJ33D-M3/I) on V+: a clamp on a supply rail, 1.2 mm in a straight line from J1.P (not judged; set "rai]
+moteus-c1                        orig   50 checks   48 pass   0 fail  2 info | patched   50 checks   48 pass   0 fail  2 info
+moteus-mjuart                    orig    5 checks    3 pass   2 fail  0 info | patched    5 checks    3 pass   2 fail  0 info
+antmicro-jetson-nano-baseboard   orig  104 checks   96 pass   7 fail  1 info | patched  102 checks   96 pass   3 fail  3 info
+     auto:decoupling:IC11:1V8_SYS:5: FAIL -> PASS   [IC11 (SN74LV1T125DBVR) pin 5 on 1V8_SYS: nearest capacitor C5 (C_100n_0402) at 0.8 mm, 1.1 mm of copper]
+     auto:decoupling:IC18:HDMI_PWR:13: FAIL -> -
+     auto:decoupling:IC2:5V0_SYS:13: FAIL -> -
+     auto:protection:D1:3V3_SYS: PASS -> INFO   [D1.2 (ESD5B5_0ST1G) on 3V3_SYS: a clamp on a supply rail, 5.2 mm in a straight line from J8.2 (not judged; set]
+     auto:protection:D9:5V0_SYS: FAIL -> INFO   [D9.2 (ESD5B5_0ST1G) on 5V0_SYS: a clamp on a supply rail, 48.7 mm in a straight line from J6.49 (not judged; s]
+bitaxe-gamma                     orig   63 checks   54 pass   9 fail  0 info | patched   62 checks   54 pass   8 fail  0 info
+     auto:serves:C22: FAIL -> -
+opulo-lumenpnp-mobo              orig  128 checks  114 pass  14 fail  0 info | patched  124 checks  111 pass  10 fail  3 info
+     auto:decoupling:U23:+5V: PASS -> -
+     auto:decoupling:U27:+3.3V: FAIL -> -
+     auto:decoupling:U2:/Power/VIN: FAIL -> -
+     auto:decoupling:U3:Net-(C10-Pad2): FAIL -> -
+     auto:protection:U23:+5V: PASS -> INFO   [U23.1 (PESD5V2S2UT) on +5V: a clamp on a supply rail, 4.1 mm in a straight line from J8.2 (not judged; set "ra]
+     auto:protection:U24:RESET: FAIL -> PASS   [U24.1 (PESD3V3S2UT) on RESET: 30.6 mm of copper from J2.10; no IC pin is nearer the connector]
+     auto:protection:U27:+3.3V: PASS -> INFO   [U27.2 (PESD3V3S2UT) on +3.3V: a clamp on a supply rail, 2.4 mm in a straight line from J11.1 (not judged; set ]
+olimex-esp32-poe-M2              orig   31 checks   27 pass   4 fail  0 info | patched   28 checks   26 pass   2 fail  0 info
+     auto:decoupling:U9:Spare2:4: FAIL -> -
+     auto:decoupling:U9:Spare2:9: FAIL -> -
+     auto:serves:C20: PASS -> -
+olimex-esp32-poe-iso-O           orig   33 checks   28 pass   5 fail  0 info | patched   30 checks   27 pass   3 fail  0 info
+     auto:decoupling:U2:Spare2:4: FAIL -> -
+     auto:decoupling:U2:Spare2:9: FAIL -> -
+     auto:serves:C31: PASS -> -
+olimex-esp32-evb-L               orig   37 checks   33 pass   3 fail  1 info | patched   37 checks   34 pass   2 fail  1 info
+     auto:decoupling:U2:Net-(D4-K):3: FAIL -> PASS   [U2 (TPS62A02ADRLR(SOT-563-6)) pin 3 on Net-(D4-K): nearest capacitor C37 (22uF/6.3V/20%/X5R/C0603) at 1.5 mm, ]
+rpi-rp2350a-minimal-2024         orig   35 checks   35 pass   0 fail  0 info | patched   35 checks   35 pass   0 fail  0 info
+rpi-rp2350b-minimal-2024         orig   41 checks   41 pass   0 fail  0 info | patched   41 checks   41 pass   0 fail  0 info

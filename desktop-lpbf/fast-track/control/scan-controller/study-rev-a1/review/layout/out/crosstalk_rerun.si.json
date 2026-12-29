@@ -1,0 +1,405 @@
+{
+ "rs422_pairs": {
+  "rev A": {
+   "CLK_P/CLK_N": {
+    "legs_mm": {
+     "CLK_P": 20.24,
+     "CLK_N": 21.4
+    },
+    "skew_ps": 4.3,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "SYNC_P/SYNC_N": {
+    "legs_mm": {
+     "SYNC_P": 18.54,
+     "SYNC_N": 21.11
+    },
+    "skew_ps": 12.8,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "X_P/X_N": {
+    "legs_mm": {
+     "X_P": 27.72,
+     "X_N": 18.02
+    },
+    "skew_ps": 67.1,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     117.3
+    ]
+   },
+   "Y_P/Y_N": {
+    "legs_mm": {
+     "Y_P": 17.74,
+     "Y_N": 22.51
+    },
+    "skew_ps": 12.3,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     117.3
+    ]
+   },
+   "Z_P/Z_N": {
+    "legs_mm": {
+     "Z_P": 22.37,
+     "Z_N": 20.13
+    },
+    "skew_ps": 15.8,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     102.5
+    ]
+   },
+   "ST_P/ST_N": {
+    "legs_mm": {
+     "ST_P": 30.75,
+     "ST_N": 22.72
+    },
+    "skew_ps": 63.7,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   }
+  },
+  "round 2": {
+   "CLK_P/CLK_N": {
+    "legs_mm": {
+     "CLK_P": 24.43,
+     "CLK_N": 24.19
+    },
+    "skew_ps": 4.8,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "SYNC_P/SYNC_N": {
+    "legs_mm": {
+     "SYNC_P": 22.73,
+     "SYNC_N": 23.9
+    },
+    "skew_ps": 3.5,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "X_P/X_N": {
+    "legs_mm": {
+     "X_P": 30.5,
+     "X_N": 22.9
+    },
+    "skew_ps": 53.8,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     117.3
+    ]
+   },
+   "Y_P/Y_N": {
+    "legs_mm": {
+     "Y_P": 22.14,
+     "Y_N": 24.49
+    },
+    "skew_ps": 4.5,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     117.3
+    ]
+   },
+   "Z_P/Z_N": {
+    "legs_mm": {
+     "Z_P": 26.55,
+     "Z_N": 24.32
+    },
+    "skew_ps": 15.7,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "ST_P/ST_N": {
+    "legs_mm": {
+     "ST_P": 35.26,
+     "ST_N": 24.12
+    },
+    "skew_ps": 84.2,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   }
+  },
+  "round 2b": {
+   "CLK_P/CLK_N": {
+    "legs_mm": {
+     "CLK_P": 24.43,
+     "CLK_N": 24.19
+    },
+    "skew_ps": 4.8,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "SYNC_P/SYNC_N": {
+    "legs_mm": {
+     "SYNC_P": 22.73,
+     "SYNC_N": 23.9
+    },
+    "skew_ps": 3.5,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "X_P/X_N": {
+    "legs_mm": {
+     "X_P": 30.5,
+     "X_N": 22.9
+    },
+    "skew_ps": 53.8,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     117.3
+    ]
+   },
+   "Y_P/Y_N": {
+    "legs_mm": {
+     "Y_P": 22.14,
+     "Y_N": 24.49
+    },
+    "skew_ps": 4.5,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     117.3
+    ]
+   },
+   "Z_P/Z_N": {
+    "legs_mm": {
+     "Z_P": 26.55,
+     "Z_N": 24.32
+    },
+    "skew_ps": 15.7,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   },
+   "ST_P/ST_N": {
+    "legs_mm": {
+     "ST_P": 35.26,
+     "ST_N": 24.12
+    },
+    "skew_ps": 84.2,
+    "Zdiff_uncoupled_ohm": [
+     102.5,
+     116.9
+    ]
+   }
+  }
+ },
+ "ringing": {
+  "rev A": {
+   "XY_CLK": {
+    "length_mm": 140.6,
+    "one_way_delay_ns": 0.988,
+    "worst_overshoot_V": 1.11,
+    "default_drive_overshoot_V": 0.014,
+    "recrosses_VIH": false
+   },
+   "XY_SYNC": {
+    "length_mm": 140.0,
+    "one_way_delay_ns": 0.896,
+    "worst_overshoot_V": 1.097,
+    "default_drive_overshoot_V": 0.055,
+    "recrosses_VIH": false
+   },
+   "XY_X": {
+    "length_mm": 141.6,
+    "one_way_delay_ns": 0.994,
+    "worst_overshoot_V": 1.113,
+    "default_drive_overshoot_V": 0.014,
+    "recrosses_VIH": false
+   },
+   "XY_Y": {
+    "length_mm": 141.6,
+    "one_way_delay_ns": 0.993,
+    "worst_overshoot_V": 1.115,
+    "default_drive_overshoot_V": 0.015,
+    "recrosses_VIH": false
+   },
+   "XY_Z": {
+    "length_mm": 124.3,
+    "one_way_delay_ns": 0.876,
+    "worst_overshoot_V": 1.039,
+    "default_drive_overshoot_V": 0.01,
+    "recrosses_VIH": false
+   },
+   "DAC_SCLK": {
+    "length_mm": 64.0,
+    "one_way_delay_ns": 0.451,
+    "worst_overshoot_V": 0.491,
+    "default_drive_overshoot_V": 0.003,
+    "recrosses_VIH": false
+   },
+   "GATE_REQ": {
+    "length_mm": 60.2,
+    "one_way_delay_ns": 0.416,
+    "worst_overshoot_V": 0.439,
+    "default_drive_overshoot_V": 0.006,
+    "recrosses_VIH": false
+   },
+   "WD_HB": {
+    "length_mm": 84.6,
+    "one_way_delay_ns": 0.517,
+    "worst_overshoot_V": 0.719,
+    "default_drive_overshoot_V": 0.041,
+    "recrosses_VIH": false
+   }
+  },
+  "round 2": {
+   "XY_CLK": {
+    "length_mm": 147.6,
+    "one_way_delay_ns": 1.034,
+    "worst_overshoot_V": 1.132,
+    "default_drive_overshoot_V": 0.016,
+    "recrosses_VIH": false
+   },
+   "XY_SYNC": {
+    "length_mm": 142.7,
+    "one_way_delay_ns": 0.914,
+    "worst_overshoot_V": 1.109,
+    "default_drive_overshoot_V": 0.056,
+    "recrosses_VIH": false
+   },
+   "XY_X": {
+    "length_mm": 146.2,
+    "one_way_delay_ns": 1.025,
+    "worst_overshoot_V": 1.128,
+    "default_drive_overshoot_V": 0.015,
+    "recrosses_VIH": false
+   },
+   "XY_Y": {
+    "length_mm": 146.2,
+    "one_way_delay_ns": 1.023,
+    "worst_overshoot_V": 1.129,
+    "default_drive_overshoot_V": 0.016,
+    "recrosses_VIH": false
+   },
+   "XY_Z": {
+    "length_mm": 126.7,
+    "one_way_delay_ns": 0.892,
+    "worst_overshoot_V": 1.052,
+    "default_drive_overshoot_V": 0.011,
+    "recrosses_VIH": false
+   },
+   "DAC_SCLK": {
+    "length_mm": 66.9,
+    "one_way_delay_ns": 0.457,
+    "worst_overshoot_V": 0.525,
+    "default_drive_overshoot_V": 0.01,
+    "recrosses_VIH": false
+   },
+   "GATE_REQ": {
+    "length_mm": 65.6,
+    "one_way_delay_ns": 0.452,
+    "worst_overshoot_V": 0.509,
+    "default_drive_overshoot_V": 0.007,
+    "recrosses_VIH": false
+   },
+   "WD_HB": {
+    "length_mm": 91.4,
+    "one_way_delay_ns": 0.559,
+    "worst_overshoot_V": 0.79,
+    "default_drive_overshoot_V": 0.045,
+    "recrosses_VIH": false
+   }
+  },
+  "round 2b": {
+   "XY_CLK": {
+    "length_mm": 147.6,
+    "one_way_delay_ns": 1.034,
+    "worst_overshoot_V": 1.132,
+    "default_drive_overshoot_V": 0.016,
+    "recrosses_VIH": false
+   },
+   "XY_SYNC": {
+    "length_mm": 142.7,
+    "one_way_delay_ns": 0.914,
+    "worst_overshoot_V": 1.109,
+    "default_drive_overshoot_V": 0.056,
+    "recrosses_VIH": false
+   },
+   "XY_X": {
+    "length_mm": 146.2,
+    "one_way_delay_ns": 1.025,
+    "worst_overshoot_V": 1.128,
+    "default_drive_overshoot_V": 0.015,
+    "recrosses_VIH": false
+   },
+   "XY_Y": {
+    "length_mm": 146.2,
+    "one_way_delay_ns": 1.023,
+    "worst_overshoot_V": 1.129,
+    "default_drive_overshoot_V": 0.016,
+    "recrosses_VIH": false
+   },
+   "XY_Z": {
+    "length_mm": 126.7,
+    "one_way_delay_ns": 0.892,
+    "worst_overshoot_V": 1.052,
+    "default_drive_overshoot_V": 0.011,
+    "recrosses_VIH": false
+   },
+   "DAC_SCLK": {
+    "length_mm": 66.9,
+    "one_way_delay_ns": 0.457,
+    "worst_overshoot_V": 0.525,
+    "default_drive_overshoot_V": 0.01,
+    "recrosses_VIH": false
+   },
+   "GATE_REQ": {
+    "length_mm": 65.6,
+    "one_way_delay_ns": 0.452,
+    "worst_overshoot_V": 0.509,
+    "default_drive_overshoot_V": 0.007,
+    "recrosses_VIH": false
+   },
+   "WD_HB": {
+    "length_mm": 91.4,
+    "one_way_delay_ns": 0.559,
+    "worst_overshoot_V": 0.79,
+    "default_drive_overshoot_V": 0.045,
+    "recrosses_VIH": false
+   }
+  }
+ },
+ "barrier": {
+  "rev A": {
+   "values": 326,
+   "values_differing_from_rev A": 0,
+   "copper_in_barrier_bands_other_than_pads": [],
+   "nets_in_two_domains": {}
+  },
+  "round 2": {
+   "values": 326,
+   "values_differing_from_rev A": 0,
+   "copper_in_barrier_bands_other_than_pads": [],
+   "nets_in_two_domains": {}
+  },
+  "round 2b": {
+   "values": 326,
+   "values_differing_from_rev A": 0,
+   "copper_in_barrier_bands_other_than_pads": [],
+   "nets_in_two_domains": {}
+  }
+ },
+ "rerun_of_first_board_gives_committed_skews": true
+}

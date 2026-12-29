@@ -1,0 +1,19 @@
+(version 1)
+# Each limit set just above the smallest value my Gerber checks measured on round 2, so each rule must fire.
+(rule "T hole-to-hole 0.27 (measured 0.265)"
+  (constraint hole_to_hole (min 0.27mm)))
+(rule "T hole to other-net copper 0.31 (measured 0.30)"
+  (constraint hole_clearance (min 0.31mm)))
+(rule "T via ring 0.16 (measured 0.149 to 0.15)"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.16mm)))
+(rule "T pad ring 0.26"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.26mm)))
+(rule "T edge 0.7 (measured 0.65)"
+  (constraint edge_clearance (min 0.7mm)))
+(rule "T copper spacing 0.16 (measured 0.15)"
+  (constraint clearance (min 0.16mm)))
+(rule "T track width 0.21"
+  (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.21mm)))

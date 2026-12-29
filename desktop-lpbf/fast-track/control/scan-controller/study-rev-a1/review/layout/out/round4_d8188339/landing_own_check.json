@@ -1,0 +1,159 @@
+{
+ "board": "study-rev-a1/round4/scan-controller.kicad_pcb (commit d8188339)",
+ "files": "the BOM and placement file of the dry run of round 4's own export (with the footprint fit and patch 04), sha256 640b5392... and bd2d94d8...",
+ "method": "footprints/scripts/landing.py: JLC's library footprint for each row placed from its placement row; this review's own code, separate from the repo's check_cpl_landing",
+ "rows": 190,
+ "raw_verdicts": {
+  "does not land by number (cover 0.00)": 4,
+  "lands": 183,
+  "by number, turned 180 deg": 3
+ },
+ "not_plain_lands": [
+  "A1",
+  "D5",
+  "D6",
+  "D9",
+  "J2",
+  "SW2",
+  "U30"
+ ],
+ "round_2_resolution_of_those_seven": {
+  "A1": "lands; JLC numbers its pads differently",
+  "D5": "lands; JLC numbers its pads differently",
+  "D6": "lands; JLC numbers its pads differently",
+  "D9": "lands; JLC numbers its pads differently",
+  "J1": "lands (holes)",
+  "J2": "lands (holes)",
+  "J3": "lands (holes)",
+  "J4": "lands (holes)",
+  "J9": "lands (holes)",
+  "JP1": "lands (holes)",
+  "JP2": "lands (holes)",
+  "PS1": "lands (holes)",
+  "PS2": "lands (holes)",
+  "SW2": "lands; JLC numbers its pads differently",
+  "U30": "lands; JLC numbers its pads differently"
+ },
+ "changed_or_moved_rows": {
+  "C4": {
+   "verdict": "lands",
+   "lcsc": "C12891",
+   "least_cover": "0.77",
+   "pin1_cover": "0.77",
+   "pin1_center_offset_mm": "0.118",
+   "jlc_pin_names": "1:1; 2:2"
+  },
+  "C5": {
+   "verdict": "lands",
+   "lcsc": "C12891",
+   "least_cover": "0.77",
+   "pin1_cover": "0.77",
+   "pin1_center_offset_mm": "0.118",
+   "jlc_pin_names": "1:1; 2:2"
+  },
+  "C10": {
+   "verdict": "lands",
+   "lcsc": "C15850",
+   "least_cover": "0.71",
+   "pin1_cover": "0.71",
+   "pin1_center_offset_mm": "0.05",
+   "jlc_pin_names": "1:1; 2:2"
+  },
+  "D3": {
+   "verdict": "lands",
+   "lcsc": "C8598",
+   "least_cover": "0.75",
+   "pin1_cover": "0.75",
+   "pin1_center_offset_mm": "0.05",
+   "jlc_pin_names": "1:-; 2:+"
+  },
+  "Q2": {
+   "verdict": "lands",
+   "lcsc": "C75547",
+   "least_cover": "0.82",
+   "pin1_cover": "1.0",
+   "pin1_center_offset_mm": "0.198",
+   "jlc_pin_names": "1:G; 2:S; 3:D"
+  },
+  "R8": {
+   "verdict": "lands",
+   "lcsc": "C23162",
+   "least_cover": "0.91",
+   "pin1_cover": "0.91",
+   "pin1_center_offset_mm": "0.072",
+   "jlc_pin_names": "1:1; 2:2"
+  },
+  "R9": {
+   "verdict": "lands",
+   "lcsc": "C23162",
+   "least_cover": "0.91",
+   "pin1_cover": "0.91",
+   "pin1_center_offset_mm": "0.072",
+   "jlc_pin_names": "1:1; 2:2"
+  },
+  "U20": {
+   "verdict": "lands",
+   "lcsc": "C92651",
+   "least_cover": "0.94",
+   "pin1_cover": "0.94",
+   "pin1_center_offset_mm": "0.22",
+   "jlc_pin_names": "1:1; 2:2; 3:3; 4:4; 5:5; 6:6; 7:7; 8:8"
+  },
+  "U21": {
+   "verdict": "lands",
+   "lcsc": "C92651",
+   "least_cover": "0.94",
+   "pin1_cover": "0.94",
+   "pin1_center_offset_mm": "0.22",
+   "jlc_pin_names": "1:1; 2:2; 3:3; 4:4; 5:5; 6:6; 7:7; 8:8"
+  },
+  "U50": {
+   "verdict": "lands",
+   "lcsc": "C2859595",
+   "least_cover": "1.0",
+   "pin1_cover": "1.0",
+   "pin1_center_offset_mm": "0.031",
+   "jlc_pin_names": "1:A; 2:B; 3:GND; 4:Y; 5:VCC"
+  }
+ },
+ "rows_differing_from_round_2_in_part_number_or_cover": [
+  [
+   "Q2",
+   "number",
+   "C8545",
+   "C75547"
+  ],
+  [
+   "R8",
+   "number",
+   "C25803",
+   "C23162"
+  ],
+  [
+   "R9",
+   "number",
+   "C25803",
+   "C23162"
+  ],
+  [
+   "U20",
+   "number",
+   "C16496",
+   "C92651"
+  ],
+  [
+   "U21",
+   "number",
+   "C16496",
+   "C92651"
+  ],
+  [
+   "U50",
+   "number",
+   "C16360",
+   "C2859595"
+  ]
+ ],
+ "not_plain_lands_note": "These seven are unchanged from round 2 (same part number, same position, same cover) and are the rows the report's section on footprints resolves there: A1, D5, D6, D9, SW2 and U30 as 'lands; JLC numbers its pads differently', J2 as 'lands (holes)'.",
+ "rows_differing_note": "Every other row has round 2's part number and round 2's cover figure."
+}

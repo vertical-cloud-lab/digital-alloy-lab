@@ -1,0 +1,88 @@
+{
+ "case 1: the operator presses when asked, two builds in a row": [
+  {
+   "build": 1,
+   "result": "fault",
+   "fault": "INTERNAL_ERROR",
+   "message": "unexpected: Nak('ARM: NAK PERMIT')",
+   "layers_done": 0,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "laser EMON"
+   ],
+   "simulated_s": 1045.4,
+   "reset_prompts": 0,
+   "emission_switched_on": 1,
+   "controller_fault_after": "STOPPED"
+  },
+  {
+   "build": 2,
+   "result": "fault",
+   "fault": "INTERNAL_ERROR",
+   "message": "unexpected: Nak('ARM: NAK PERMIT')",
+   "layers_done": 0,
+   "order": [
+    "laser EMON"
+   ],
+   "simulated_s": 317.5,
+   "reset_prompts": 0,
+   "emission_switched_on": 1,
+   "controller_fault_after": "STOPPED"
+  }
+ ],
+ "case 2: the operator never presses": [
+  {
+   "build": 1,
+   "result": "fault",
+   "fault": "INTERNAL_ERROR",
+   "message": "unexpected: Nak('ARM: NAK PERMIT')",
+   "layers_done": 0,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "laser EMON"
+   ],
+   "simulated_s": 1045.4,
+   "reset_prompts": 0,
+   "emission_switched_on": 1,
+   "controller_fault_after": "STOPPED"
+  }
+ ],
+ "case 3: pressed when asked; the host beat is lost for a moment as layer 0's list ends": [
+  {
+   "build": 1,
+   "result": "fault",
+   "fault": "INTERNAL_ERROR",
+   "message": "unexpected: Nak('ARM: NAK PERMIT')",
+   "layers_done": 0,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "laser EMON"
+   ],
+   "simulated_s": 1045.4,
+   "reset_prompts": 0,
+   "emission_switched_on": 1,
+   "controller_fault_after": "STOPPED"
+  }
+ ],
+ "case 4: pressed when asked; the same loss in the pause after layer 0": [
+  {
+   "build": 1,
+   "result": "fault",
+   "fault": "INTERNAL_ERROR",
+   "message": "unexpected: Nak('ARM: NAK PERMIT')",
+   "layers_done": 0,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "laser EMON"
+   ],
+   "simulated_s": 1045.4,
+   "reset_prompts": 0,
+   "emission_switched_on": 1,
+   "controller_fault_after": "STOPPED"
+  }
+ ]
+}

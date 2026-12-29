@@ -1,0 +1,409 @@
+{
+ "bom_rows": 85,
+ "cpl_rows": 192,
+ "stock_rows": 85,
+ "bom_designators": 192,
+ "bom_dups": [],
+ "cpl_dups": [],
+ "in_bom_not_cpl": [],
+ "in_cpl_not_bom": [],
+ "part_numbers": 78,
+ "rows": {
+  "U20": {
+   "bom": "C2878299",
+   "cpl": [
+    {
+     "Designator": "U20",
+     "Mid X": "101.900mm",
+     "Mid Y": "-50.000mm",
+     "Layer": "Top",
+     "Rotation": "180"
+    }
+   ]
+  },
+  "C81": {
+   "bom": "C14663",
+   "cpl": [
+    {
+     "Designator": "C81",
+     "Mid X": "97.800mm",
+     "Mid Y": "-44.700mm",
+     "Layer": "Top",
+     "Rotation": "270"
+    }
+   ]
+  },
+  "C82": {
+   "bom": "C14663",
+   "cpl": [
+    {
+     "Designator": "C82",
+     "Mid X": "106.000mm",
+     "Mid Y": "-54.585mm",
+     "Layer": "Top",
+     "Rotation": "270"
+    }
+   ]
+  },
+  "R39": {
+   "bom": "C25804",
+   "cpl": [
+    {
+     "Designator": "R39",
+     "Mid X": "106.000mm",
+     "Mid Y": "-41.800mm",
+     "Layer": "Top",
+     "Rotation": "90"
+    }
+   ]
+  },
+  "R12": {
+   "bom": "C4190",
+   "cpl": [
+    {
+     "Designator": "R12",
+     "Mid X": "103.170mm",
+     "Mid Y": "-41.485mm",
+     "Layer": "Top",
+     "Rotation": "270"
+    }
+   ]
+  },
+  "R31": {
+   "bom": "C25804",
+   "cpl": [
+    {
+     "Designator": "R31",
+     "Mid X": "100.130mm",
+     "Mid Y": "-58.265mm",
+     "Layer": "Top",
+     "Rotation": "90"
+    }
+   ]
+  },
+  "R33": {
+   "bom": "C23162",
+   "cpl": [
+    {
+     "Designator": "R33",
+     "Mid X": "83.300mm",
+     "Mid Y": "-82.700mm",
+     "Layer": "Top",
+     "Rotation": "90"
+    }
+   ]
+  },
+  "Q2": {
+   "bom": null,
+   "cpl": []
+  },
+  "U21": {
+   "bom": "C92651",
+   "cpl": [
+    {
+     "Designator": "U21",
+     "Mid X": "80.100mm",
+     "Mid Y": "-50.000mm",
+     "Layer": "Top",
+     "Rotation": "180"
+    }
+   ]
+  },
+  "U27": {
+   "bom": "C99395",
+   "cpl": [
+    {
+     "Designator": "U27",
+     "Mid X": "87.033mm",
+     "Mid Y": "-78.000mm",
+     "Layer": "Top",
+     "Rotation": "180"
+    }
+   ]
+  }
+ },
+ "design_vs_bom_lcsc_mismatch": [],
+ "design_parts_not_in_bom": [
+  "MH1",
+  "MH2",
+  "MH3",
+  "MH4",
+  "TP1",
+  "TP10",
+  "TP11",
+  "TP12",
+  "TP13",
+  "TP14",
+  "TP15",
+  "TP16",
+  "TP17",
+  "TP18",
+  "TP19",
+  "TP2",
+  "TP20",
+  "TP21",
+  "TP22",
+  "TP3",
+  "TP30",
+  "TP31",
+  "TP40",
+  "TP41",
+  "TP42",
+  "TP43",
+  "TP44",
+  "TP45"
+ ],
+ "design_lcsc_empty_in_bom": [],
+ "cpl_vs_board_position_diffs": [
+  [
+   "A1",
+   -0.312,
+   -0.002
+  ],
+  [
+   "D20",
+   -0.055,
+   0.0
+  ],
+  [
+   "D21",
+   0.0,
+   -0.055
+  ],
+  [
+   "D22",
+   0.0,
+   -0.055
+  ],
+  [
+   "D23",
+   0.0,
+   -0.055
+  ],
+  [
+   "D25",
+   0.0,
+   -0.055
+  ],
+  [
+   "J1",
+   2.54,
+   0.0
+  ],
+  [
+   "J2",
+   -16.62,
+   1.42
+  ],
+  [
+   "J3",
+   5.715,
+   0.0
+  ],
+  [
+   "J4",
+   7.62,
+   0.0
+  ],
+  [
+   "J9",
+   0.0,
+   1.27
+  ],
+  [
+   "JP1",
+   0.0,
+   1.27
+  ],
+  [
+   "JP2",
+   -1.27,
+   0.0
+  ],
+  [
+   "Q1",
+   0.021,
+   0.0
+  ],
+  [
+   "U11",
+   0.033,
+   0.0
+  ],
+  [
+   "U13",
+   0.033,
+   0.0
+  ],
+  [
+   "U22",
+   -0.723,
+   0.0
+  ],
+  [
+   "U25",
+   0.099,
+   0.0
+  ],
+  [
+   "U27",
+   0.033,
+   0.0
+  ],
+  [
+   "U30",
+   -0.18,
+   0.0
+  ],
+  [
+   "U50",
+   -0.007,
+   0.0
+  ],
+  [
+   "U54",
+   0.033,
+   0.0
+  ]
+ ],
+ "board_fitted_not_in_cpl": [],
+ "cpl_not_board_fitted": [],
+ "cpl_minus_board_rotation_by_footprint": {
+  "RaspberryPi_Pico_SMD": [
+   270.0
+  ],
+  "CP_Elec_10x10": [
+   0.0
+  ],
+  "C_1210_3225Metric": [
+   0.0
+  ],
+  "C_1206_3216Metric": [
+   0.0
+  ],
+  "C_0603_1608Metric": [
+   0.0
+  ],
+  "C_0805_2012Metric": [
+   0.0
+  ],
+  "D_SMA": [
+   0.0
+  ],
+  "D_SMB": [
+   0.0
+  ],
+  "D_SOD-123": [
+   0.0
+  ],
+  "LED_0603_1608Metric": [
+   0.0
+  ],
+  "SOT-23": [
+   180.0
+  ],
+  "Fuse_1206_3216Metric": [
+   0.0
+  ],
+  "PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal": [
+   0.0
+  ],
+  "DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm": [
+   0.0
+  ],
+  "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal": [
+   0.0
+  ],
+  "PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal": [
+   0.0
+  ],
+  "PinHeader_1x02_P2.54mm_Vertical": [
+   270.0
+  ],
+  "L_Sunlord_SWPA6045S": [
+   0.0
+  ],
+  "SIP-4_B05xxS-1WR3": [
+   270.0
+  ],
+  "R_0603_1608Metric": [
+   0.0
+  ],
+  "R_0805_2012Metric": [
+   0.0
+  ],
+  "R_1206_3216Metric": [
+   0.0
+  ],
+  "SW_Push_1P1T_XKB_TS-1187A": [
+   0.0
+  ],
+  "HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm": [
+   270.0
+  ],
+  "VSSOP-8_2.3x2mm_P0.5mm": [
+   180.0
+  ],
+  "SOT-23-5": [
+   180.0
+  ],
+  "SOIC-8_7.5x5.85mm_P1.27mm": [
+   270.0
+  ],
+  "SMDIP-8_W9.53mm": [
+   270.0
+  ],
+  "SOT-89-3": [
+   180.0
+  ],
+  "SOIC-16W_7.5x10.3mm_P1.27mm": [
+   270.0
+  ],
+  "VSSOP-8_3x3mm_P0.65mm": [
+   270.0
+  ],
+  "SOIC-8_3.9x4.9mm_P1.27mm": [
+   270.0
+  ],
+  "SOT-223-3_TabPin2": [
+   180.0
+  ],
+  "SO-4_4.4x3.6mm_P2.54mm": [
+   270.0
+  ],
+  "SOT-23-6": [
+   180.0
+  ]
+ },
+ "stock_header": [
+  "line",
+  "designators",
+  "qty",
+  "value",
+  "footprint",
+  "lcsc",
+  "maker",
+  "mpn_jlc",
+  "package_jlc",
+  "jlc_stock",
+  "lcsc_stock",
+  "jlc_type",
+  "jlc_minimum",
+  "jlc_attrition",
+  "qty_this_lcsc",
+  "need_line",
+  "need_part_number",
+  "stock_over_need",
+  "flag",
+  "assembly_type",
+  "pcba_type",
+  "read_utc",
+  "lcsc_read_utc",
+  "jlc_page"
+ ],
+ "bom_lcsc_not_in_stock": [],
+ "vias": {
+  "0.3": 351,
+  "0.4": 4
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "what": "KiCad 9.0.8 DRC (kicad-cli pcb drc --severity-all) on the layout review's round2b.kicad_pcb, before and after out/fix_no1/moves.json (zones not refilled, tracks not rerouted)",
+ "runs": {
+  "before": {
+   "violations": {
+    "copper_sliver": 2,
+    "silk_edge_clearance": 12,
+    "silk_over_copper": 85,
+    "track_dangling": 1
+   },
+   "total": 100,
+   "unconnected": 0
+  },
+  "after": {
+   "violations": {
+    "clearance": 12,
+    "copper_sliver": 2,
+    "hole_clearance": 7,
+    "shorting_items": 3,
+    "silk_edge_clearance": 12,
+    "silk_over_copper": 85,
+    "solder_mask_bridge": 8,
+    "track_dangling": 2
+   },
+   "total": 131,
+   "unconnected": 5
+  }
+ },
+ "new_after_move": [
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Track [+5V] on F.Cu, length 3.2800 mm",
+    "Pad 2 [GND] of C5 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Track [VSYS] on F.Cu, length 0.0707 mm",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Track [VSYS] on F.Cu, length 2.7000 mm",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Pad 1 [VSYS] of C10 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Pad 1 [+5V] of C4 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Pad 1 [+5V] of C5 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Pad 1 [VSYS] of D3 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "solder_mask_bridge",
+   "items": [
+    "Pad 2 [+5V] of D3 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Pad 1 [+5V] of C5 on F.Cu"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Via [VSYS] on F.Cu - B.Cu",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "shorting_items",
+   "items": [
+    "Track [VSYS] on F.Cu, length 0.0707 mm",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Track [VSYS] on F.Cu, length 0.9000 mm",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "shorting_items",
+   "items": [
+    "Track [VSYS] on F.Cu, length 2.7000 mm",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Via [VSYS] on F.Cu - B.Cu",
+    "Pad 1 [+5V] of C4 on F.Cu"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Track [+5V] on F.Cu, length 1.1500 mm",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "shorting_items",
+   "items": [
+    "Pad 2 [GND] of C5 on F.Cu",
+    "Track [+5V] on F.Cu, length 3.2800 mm"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC pour' [GND] on B.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC pour' [GND] on B.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC plane' [GND] on In1.Cu, priority 1"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC plane' [GND] on In1.Cu, priority 1"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC pour' [GND] on In2.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Via [+5V] on F.Cu - B.Cu",
+    "Zone 'LOGIC pour' [GND] on In2.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Pad 1 [VSYS] of C10 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "hole_clearance",
+   "items": [
+    "Pad 1 [+5V] of C4 on F.Cu",
+    "Via [VSYS] on F.Cu - B.Cu"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Pad 1 [+5V] of C4 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Pad 1 [+5V] of C5 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Pad 1 [VSYS] of D3 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "clearance",
+   "items": [
+    "Pad 2 [+5V] of D3 on F.Cu",
+    "Zone 'LOGIC pour' [GND] on F.Cu, priority 0"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "PCB text '24 V to 5 V buck' on F.Silkscreen"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C10"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C4"
+   ]
+  },
+  {
+   "type": "track_dangling",
+   "items": [
+    "Track [VSYS] on F.Cu, length 2.7000 mm"
+   ]
+  }
+ ],
+ "between_two_moved_parts": 0,
+ "courtyards_overlap": 0
+}

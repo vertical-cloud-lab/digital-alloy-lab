@@ -1,0 +1,2404 @@
+[
+ {
+  "refs": [
+   "U1"
+  ],
+  "mpn": "LM5164DDAR",
+  "maker": "Texas Instruments",
+  "lcsc": "C477928",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+    "title": "LM5164 100-V Input, 1-A Synchronous Buck DC/DC Converter with Ultra-Low IQ, data sheet SNVSAU4D (September 2018, revised February 2026), 38 pages",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/snvu620",
+    "title": "LM5164-Q1 EVM User's Guide, SNVU620A (September 2018, revised April 2019)",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "Evaluation board schematic, bill of materials and 4-layer layout description."
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/snva874",
+    "title": "Stability Analysis and Design of COT Type-3 Ripple Circuit, SNVA874 (March 2019)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/snva776",
+    "title": "Selecting an Ideal Ripple Generation Network for Your COT Buck Converter, SNVA776A (revised June 2017)",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "Repeats the C0G/NPO advice for CB and the 12 mV minimum ripple; no extra layout rule."
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/slma002",
+    "title": "PowerPAD Thermally Enhanced Package, SLMA002H (revised July 2018)",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "Referenced by note 8 of the LM5164 land pattern."
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/slma004",
+    "title": "PowerPAD Made Easy, SLMA004",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "Read; nothing beyond SLMA002."
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/snva166",
+    "title": "AN-1481 Controlling Output Ripple and Achieving ESR Independence in Constant On-Time (COT) Regulator Designs, SNVA166",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "Read; no layout statement used."
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0adc8e389ed3e6197be57b9940aa6370.pdf?productCode=C477928",
+    "title": "LCSC's copy of the LM5164 data sheet for C477928",
+    "kind": "other",
+    "fetched": true,
+    "note": "Downloaded but not used; all quotes are from TI's current copy."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U1-1",
+    "what": "Put the ceramic input capacitor right at the VIN and GND pins. TI gives no distance, only 'as close as possible'.",
+    "quote": "Place CIN as close as possible to the LM5164 VIN and GND pins.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 1; PDF page 23",
+    "number": "as close as possible (no distance given)",
+    "involves": "C2 (2.2 uF 100 V 1210 ceramic), U1 pin 2 (VIN), U1 pin 1 (GND)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-2",
+    "what": "Keep the loop input capacitor - VIN pin - GND pin as small as possible.",
+    "quote": "Minimize the loop area formed by the input capacitor connections to the VIN and GND pins.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 2; PDF page 23",
+    "number": "minimize (no number given)",
+    "involves": "loop: C2(+) - U1 VIN pin 2 - internal FETs - U1 GND pin 1 / exposed pad - C2(-)",
+    "kind": "loop",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-3",
+    "what": "TI calls a small switching loop (input capacitor plus the two internal FETs) mandatory, because this loop carries the high di/dt current.",
+    "quote": "reducing the parasitic inductance of this loop by minimizing the effective loop area becomes mandatory",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction (Figure 7-18 shows the loop); PDF page 24",
+    "number": "minimize; called mandatory (no number given)",
+    "involves": "loop: C2 - VIN pin 2 - high-side FET - SW - low-side FET - GND pin 1 - C2",
+    "kind": "loop",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-4",
+    "what": "The ceramic input capacitor at the VIN and GND pins is what controls EMI.",
+    "quote": "Placing a ceramic capacitor as close as possible to the VIN and GND pins is the key to EMI reduction.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24",
+    "number": "as close as possible (no distance given)",
+    "involves": "C2, U1 pins 2 and 1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-5",
+    "what": "Ground the input and output capacitors on local top-layer copper that joins the GND pin and the exposed pad, not only through vias to an inner plane.",
+    "quote": "Grounding for both the input and output capacitors must consist of localized top-side planes that connect to the GND pin and GND PAD.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 1; PDF page 23",
+    "number": "top-side copper (no size given)",
+    "involves": "C2, C1, both output capacitors (2 x 22 uF), U1 pin 1 (GND), U1 exposed pad",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-6",
+    "what": "Put the inductor next to the SW pin and keep the switch-node copper small.",
+    "quote": "Locate the inductor close to the SW pin. Minimize the area of the SW trace or plane to prevent excessive capacitive coupling.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 3; PDF page 23",
+    "number": "close; minimize SW area (no number given)",
+    "involves": "L1, U1 pin 8 (SW), SW copper (also carries CBST and RA)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-7",
+    "what": "The SW-to-inductor trace should be as short as possible and no wider than the load current needs.",
+    "quote": "Keep the trace connecting SW to the inductor as short as possible and just wide enough to carry the load current without excessive heating.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24",
+    "number": "as short as possible; just wide enough for the load current (1 A rated)",
+    "involves": "U1 pin 8 (SW), L1 pad 1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-8",
+    "what": "Put the output capacitors at the output side of the inductor. (This is the rule the 136 mm capacitor placement breaks.) TI gives no distance, only 'close'.",
+    "quote": "Place the output capacitor close to the VOUT side of the inductor",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24",
+    "number": "close (no distance given)",
+    "involves": "both output capacitors (2 x 22 uF 1206), L1 output pad",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-9",
+    "what": "Return the output capacitors' ground terminal to the GND pin and the exposed pad of the LM5164 (short return path, same top-side ground as the input capacitor).",
+    "quote": "connect the return terminal of the capacitor to the GND pin and exposed PAD of the LM5164",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24",
+    "number": "no number given",
+    "involves": "output capacitors' ground pads, U1 pin 1 (GND), U1 exposed pad",
+    "kind": "loop",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-10",
+    "what": "Tie the GND pin straight to the pad under the package and to a ground plane that spreads heat.",
+    "quote": "Tie the GND pin directly to the power pad under the device and to a heat-sinking PCB ground plane.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 4; PDF page 23",
+    "number": "direct connection (no number given)",
+    "involves": "U1 pin 1 (GND), U1 exposed pad, ground plane",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-11",
+    "what": "Use a solid ground plane on layer 2 under the power stage (shield and heat path).",
+    "quote": "Use a ground plane in layer 2 (below the power stage) one of the middle layers as a noise shielding and heat dissipation path.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 5; PDF page 23",
+    "number": "layer 2 ground plane under the power stage",
+    "involves": "inner layer 2 under U1, L1, C2, output capacitors",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-12",
+    "what": "Connect the grounds of the feedback, RON and enable parts to the ground plane (quiet ground), with one connection point between power ground and the plane, so that switched or load current does not flow in their ground.",
+    "quote": "Have a single-point ground connection to the plane. Route the ground connections for the feedback, RON, and enable components to the ground plane.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 6; PDF page 23",
+    "number": "single-point connection (no number given)",
+    "involves": "ground ends of RFB2 (10k), RRON (31.6k), lower EN divider resistor (13.7k)",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-13",
+    "what": "Make the VIN, VOUT and ground connections as wide as possible.",
+    "quote": "Make VIN, VOUT and ground bus connections as wide as possible.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 7; PDF page 23",
+    "number": "as wide as possible (no number given)",
+    "involves": "24 V input copper, 5 V output copper, ground",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-14",
+    "what": "Keep the FB node tiny: both divider resistors go next to the FB pin.",
+    "quote": "Minimize trace length to the FB pin. Place both feedback resistors, RFB1 and RFB2, close to the FB pin.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 8; PDF page 23",
+    "number": "close; minimize FB trace length (no number given)",
+    "involves": "RFB1 (31.6k), RFB2 (10k), CB (100 nF, also on the FB node), U1 pin 5 (FB)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-15",
+    "what": "The divider belongs at the FB pin, not at the load.",
+    "quote": "placing the resistor divider close to the FB pin, rather than close to the load",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.2 Feedback Resistors; PDF page 24",
+    "number": "close to FB (no number given)",
+    "involves": "RFB1, RFB2, U1 pin 5 (FB)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-16",
+    "what": "The layout example labels the divider 'very close' to the FB and GND pins.",
+    "quote": "Place FB resistors very close to FB & GND pins",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25",
+    "number": "very close (no number given)",
+    "involves": "RFB1, RFB2, U1 pins 5 (FB) and 1 (GND)",
+    "kind": "placement",
+    "quote_check": "read by eye from a figure or image-only page"
+   },
+   {
+    "id": "U1-17",
+    "what": "Where output accuracy at the load matters, take the VOUT sense (top of the divider) from the load, that is from the output capacitors or the point of use, not from the inductor pad.",
+    "quote": "If output setpoint accuracy at the load is important, connect the VOUT sense at the load.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 8; PDF page 23",
+    "number": "sense at the load (optional, 'if accuracy at the load is important')",
+    "involves": "top of RFB1 (and CA, which also connects to VOUT), 5 V output node",
+    "kind": "sense-point",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-18",
+    "what": "The VOUT sense trace to the divider may be long, because VOUT is a low-impedance node.",
+    "quote": "the trace from VOUT to the resistor divider can be long if a short path is not available",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.2 Feedback Resistors; PDF page 24",
+    "number": "may be long (no limit given)",
+    "involves": "VOUT sense trace to RFB1",
+    "kind": "sense-point",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-19",
+    "what": "Route the VOUT sense trace away from noisy nodes, preferably on the far side of a ground plane.",
+    "quote": "Route the VOUT sense path away from noisy nodes and preferably through a layer on the other side of a grounded shielding layer.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 8; PDF page 23",
+    "number": "no distance given",
+    "involves": "VOUT sense trace; SW node, L1, VIN copper",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-20",
+    "what": "Keep the sense trace away from the SW node, the inductor and VIN, and on a different layer from them with ground between.",
+    "quote": "route the voltage sense trace on a different layer from the inductor, SW node, and VIN",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.2 Feedback Resistors; PDF page 25",
+    "number": "different layer, ground plane between (no distance given)",
+    "involves": "VOUT sense trace; L1, SW copper, VIN copper",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-21",
+    "what": "Route the feedback trace away from noisy areas (stated again in the feature description).",
+    "quote": "Route the feedback trace away from the noisy area of the PCB and keep the feedback resistors close to the FB pin.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 6.3.3 Regulation Comparator; PDF page 12",
+    "number": "no distance given",
+    "involves": "FB trace, RFB1, RFB2",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-22",
+    "what": "Put the RON resistor right at the device with the shortest possible traces; the RON pin is noise sensitive.",
+    "quote": "locate the RRON resistor as close as possible to the device and route with minimal lengths of trace",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 9; PDF page 24",
+    "number": "as close as possible (no distance given)",
+    "involves": "RRON (31.6k), U1 pin 4 (RON)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-23",
+    "what": "Stray capacitance from the RON pin to ground (trace, pad, anything probed or routed nearby) must stay at or below 20 pF.",
+    "quote": "The parasitic capacitance from RON to GND must not exceed 20 pF.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 9; PDF page 24",
+    "number": "<= 20 pF",
+    "involves": "RON net (U1 pin 4, RRON pad and trace) to ground",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-24",
+    "what": "Connect the exposed pad to the ground plane with an array of thermal vias.",
+    "quote": "Use an array of heat-sinking vias to connect the exposed pad to the PCB ground plane.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 10; PDF page 24",
+    "number": "array of vias (count not given in the text; see U1-27)",
+    "involves": "U1 exposed pad, ground planes",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact-ignoring-line-breaks"
+   },
+   {
+    "id": "U1-25",
+    "what": "On a multilayer board the thermal vias must also connect to the inner ground planes.",
+    "quote": "these thermal vias must also be connected to inner layer heat-spreading ground planes",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 10; PDF page 24",
+    "number": "connect on every ground layer",
+    "involves": "U1 thermal vias, inner layers",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-26",
+    "what": "The exposed pad has no internal connection; tie it to GND and to a large copper area.",
+    "quote": "Connect the EP to the GND pin and connect to a large copper plane to reduce thermal resistance.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); Table 4-1 Pin Functions (EP); PDF page 3",
+    "number": "large copper plane (no area given)",
+    "involves": "U1 exposed pad (EP), U1 pin 1",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-27",
+    "what": "TI's example land pattern for the DDA0008B package: thermal land with a 2.71 x 3.4 mm solder-mask opening (solder-mask-defined pad), metal 2.95 x 4.9 mm, vias 0.2 mm diameter on a 1.3 mm pitch.",
+    "quote": "This package is designed to be soldered to a thermal pad on the board.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); mechanical data, DDA0008B example board layout, note 8 (drawing 4214849/B); PDF page 29",
+    "number": "land opening 2.71 x 3.4 mm; metal 2.95 x 4.9 mm; via dia 0.2 mm typ on 1.3 mm pitch; pads 8 x (1.55 x 0.6) mm on 1.27 mm pitch, 5.4 mm row spacing",
+    "involves": "U1 footprint",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-28",
+    "what": "Vias inside the paste area should be filled, plugged or tented.",
+    "quote": "It is recommended that vias under paste be filled, plugged or tented.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); mechanical data, DDA0008B example board layout, note 10; PDF page 29",
+    "number": "filled, plugged or tented",
+    "involves": "U1 thermal vias under the pad",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-29",
+    "what": "Keep the junction below 150 C; the top-side ground copper is a main heat path at full load. Thermal data: RthJA 43.4 C/W, RthJB 16.1 C/W, RthJC(bottom) 3.9 C/W.",
+    "quote": "Provide adequate heat sinking for the LM5164 to keep the junction temperature below 150°C.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 10 (thermal numbers from section 5.4); PDF page 24",
+    "number": "Tj < 150 C; RthJA 43.4 C/W",
+    "involves": "U1, top-side ground copper",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-30",
+    "what": "TI's PowerPAD report: thermal vias under the pad connect to the planes with solid copper, no thermal-relief spokes.",
+    "quote": "the thermal vias used in the thermal land should not use web construction techniques",
+    "where": "TI application report SLMA002H (PowerPAD); section 2.4 Thermal Vias; PDF page 10",
+    "number": "no thermal relief on the pad vias",
+    "involves": "U1 thermal vias, plane connections",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-31",
+    "what": "TI's PowerPAD report: a thermal via drill of 0.33 mm or smaller keeps solder from wicking away.",
+    "quote": "a via drill diameter of 0.33 mm (13 mils) or smaller works well",
+    "where": "TI application report SLMA002H (PowerPAD); section 2.4 Thermal Vias; PDF page 9",
+    "number": "drill <= 0.33 mm",
+    "involves": "U1 thermal vias",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-32",
+    "what": "TI's PowerPAD report: five to nine thermal vias are enough for a small die.",
+    "quote": "For a small die, having from five to nine vias should prove adequate for most applications.",
+    "where": "TI application report SLMA002H (PowerPAD); section 2.4 Thermal Vias; PDF page 8",
+    "number": "5 to 9 vias",
+    "involves": "U1 thermal vias",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-33",
+    "what": "TI's evaluation board: the pad must be soldered to copper, and thermal vias under it reach all four layers (2 oz outer, 1 oz inner copper).",
+    "quote": "array of thermal vias under the thermal pad to connect to all four layers",
+    "where": "TI LM5164-Q1 EVM User's Guide SNVU620A; section 6 PCB Layout; PDF page 11",
+    "number": "vias to all 4 layers; EVM copper 2 oz outer, 1 oz inner",
+    "involves": "U1 exposed pad",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-34",
+    "what": "VIN pin: short, low-impedance connection to the input supply.",
+    "quote": "Connect directly to the input supply of the buck converter with short, low impedance paths.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); Table 4-1 Pin Functions (VIN); PDF page 3",
+    "number": "short (no number given)",
+    "involves": "U1 pin 2 (VIN)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-35",
+    "what": "Bootstrap capacitor: 2.2 nF 50 V X7R between BST and SW. Absolute maximum table: 1.5 nF minimum, 2.5 nF maximum.",
+    "quote": "Required to connect a high-quality 2.2nF 50V X7R ceramic capacitor between BST and SW",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); Table 4-1 Pin Functions (BST); limits in section 5.1 Absolute Maximum Ratings; PDF page 3",
+    "number": "2.2 nF nominal; 1.5 nF min, 2.5 nF max",
+    "involves": "CBST (2.2 nF), U1 pins 7 (BST) and 8 (SW)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-36",
+    "what": "A larger bootstrap capacitor damages the device.",
+    "quote": "Selecting a higher value capacitance stresses the internal VCC regulator and damages the device.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 6.3.2 Internal VCC Regulator and Bootstrap Capacitor; PDF page 12",
+    "number": "<= 2.5 nF",
+    "involves": "CBST",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-37",
+    "what": "The layout example places the bootstrap capacitor right at the BST and SW pins.",
+    "quote": "Connect BST cap close to BST and SW",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25",
+    "number": "close (no number given)",
+    "involves": "CBST, U1 pins 7 and 8",
+    "kind": "placement",
+    "quote_check": "read by eye from a figure or image-only page"
+   },
+   {
+    "id": "U1-38",
+    "what": "Ceramic input capacitance: 2.2 uF or more, X7S or X7R, rated at twice the highest input voltage.",
+    "quote": "The recommended high-frequency input capacitance is 2.2µF or higher.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.5 Input Capacitor (CIN); PDF page 19",
+    "number": ">= 2.2 uF, X7S/X7R, voltage rating 2 x VIN(max)",
+    "involves": "C2 (2.2 uF 100 V X7R)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-39",
+    "what": "Bulk capacitance is required when the converter is more than about 5 cm from the input source.",
+    "quote": "some bulk capacitance is required if the LM5164 is not located within approximately 5cm from the input voltage source",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.5 Input Capacitor (CIN); PDF page 19",
+    "number": "approximately 5 cm",
+    "involves": "C1 (33 uF electrolytic), distance from the 24 V source to U1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-40",
+    "what": "An electrolytic in parallel with the ceramic damps the input resonance; TI's reference value is 10 uF with about 0.5 ohm ESR.",
+    "quote": "A 10μF electrolytic capacitor with a typical ESR of 0.5Ω provides enough damping for most input circuit configurations.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.3 Power Supply Recommendations; PDF page 23",
+    "number": "10 uF, ESR about 0.5 ohm",
+    "involves": "C1 (33 uF 100 V electrolytic), C2",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-41",
+    "what": "TI's evaluation board adds the electrolytic when the supply leads are long.",
+    "quote": "If long cables are used to power up the board, add a damping capacitor C8",
+    "where": "TI LM5164-Q1 EVM User's Guide SNVU620A; section 4.2 Detailed Descriptions (VIN connector); the bill of materials (Table 3) lists C8 as 33 uF 100 V, 0.7 ohm; PDF page 8",
+    "number": "EVM: 33 uF 100 V, 0.7 ohm",
+    "involves": "C1",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-42",
+    "what": "The FB pin needs at least 20 mV of in-phase ripple (constant on-time control).",
+    "quote": "The minimum recommended ripple voltage is 20mV.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 6.3.1 Control Architecture; PDF page 10",
+    "number": ">= 20 mV at FB (nominal input)",
+    "involves": "RA (100k), CA (3.3 nF), CB (100 nF), FB node",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-43",
+    "what": "Type-3 network: size RA and CA for 20 mV at typical input and no less than 12 mV at minimum input. Equations 24 to 26: CA >= 10 / (FSW x (RFB1 || RFB2)); RA x CA <= tON x (VIN - VOUT) / 20 mV; CB >= t_settling / (3 x RFB1).",
+    "quote": "ensuring a 12mV minimum ripple voltage on FB at minimum VIN",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.6 Type-3 Ripple Network (equations 24, 25, 26; same as equations 7, 8, 9 in Table 6-1); PDF page 19",
+    "number": ">= 12 mV at minimum VIN; 20 mV typical",
+    "involves": "RA, CA, CB",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-44",
+    "what": "CB: TI sizes it from a 75 us settling time (56 pF with their 453k RFB1) and asks for a C0G/NP0 part.",
+    "quote": "To avoid capacitance fall-off with DC bias, use a C0G or NP0 dielectric capacitor for CB.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.6 Type-3 Ripple Network; PDF page 19",
+    "number": "C0G/NP0; value from CB >= 75 us / (3 x RFB1)",
+    "involves": "CB (100 nF on the board)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-45",
+    "what": "TI's type-3 design note: keep CA and CB near the calculated values; a large CB slows the loop.",
+    "quote": "Avoid choosing a large coupling capacitor CB.",
+    "where": "TI application report SNVA874; section 3 Understanding a Type-3 Ripple Network; PDF page 6",
+    "number": "CB close to the calculated value (75 us settling recommended)",
+    "involves": "CB (100 nF on the board)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-46",
+    "what": "Same note: why a large CB is unwanted.",
+    "quote": "A large capacitor on the feedback node slows down response time and overall converter loop response.",
+    "where": "TI application report SNVA874; section 3 Understanding a Type-3 Ripple Network; PDF page 6",
+    "number": null,
+    "involves": "CB, FB node",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-47",
+    "what": "TI recommends RFB1 between 100 kohm and 1 Mohm.",
+    "quote": "TI recommends selecting RFB1 in the range of 100kΩ to 1MΩ for most applications.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 6.3.3 Regulation Comparator; PDF page 12",
+    "number": "100 kohm to 1 Mohm",
+    "involves": "RFB1 (31.6k on the board)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-48",
+    "what": "Choose the inductor for 30% to 50% ripple current at nominal input.",
+    "quote": "choose an inductance such that the inductor ripple current, ΔIL, is between 30% and 50% of the rated load current at nominal input voltage",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.3 Buck Inductor (LO); PDF page 18",
+    "number": "ripple 30% to 50% of 1 A",
+    "involves": "L1 (33 uH)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-49",
+    "what": "The inductor's saturation current must be well above the LM5164 current limit (peak limit 1.25 A min, 1.5 A typ, 1.75 A max).",
+    "quote": "make sure the saturation current of the inductor is well above the current limit setting of the LM5164",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.3 Buck Inductor (LO); limits from section 5.5 Electrical Characteristics; PDF page 18",
+    "number": "Isat well above 1.5 A typ / 1.75 A max",
+    "involves": "L1 (SWPA6045S330MT, Isat 1.65 A max / 1.80 A typ)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-50",
+    "what": "Size the ceramic output capacitance for a ripple of 0.5% of VOUT (equation 21); allow for DC-bias loss.",
+    "quote": "Select an output capacitance using Equation 21 to limit the voltage ripple component to 0.5% of the output voltage.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.4 Output Capacitor (COUT); PDF page 18",
+    "number": "COUT >= dIL / (8 x FSW x 0.5% x VOUT)",
+    "involves": "output capacitors (2 x 22 uF 25 V X5R 1206)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-51",
+    "what": "TI recommends about 1 Mohm for the upper EN/UVLO divider resistor (the board uses 100k; this only costs divider current).",
+    "quote": "TI recommends selecting RUV1 in the range of 1 MΩ for most applications.",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 6.3.9 Enable/Undervoltage Lockout (EN/UVLO); PDF page 14",
+    "number": "about 1 Mohm",
+    "involves": "EN divider (100k / 13.7k), U1 pin 3",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U1-52",
+    "what": "The layout example leaves room for an optional RC snubber from SW to ground.",
+    "quote": "Optional RC snubber to reduce SW node ringing",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25",
+    "number": "optional",
+    "involves": "SW node to GND",
+    "kind": "other",
+    "quote_check": "read by eye from a figure or image-only page"
+   },
+   {
+    "id": "U1-53",
+    "what": "The layout example places the RON resistor at the RON pin.",
+    "quote": "Place resistor R8 close to the RON pin",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25",
+    "number": "close (no number given)",
+    "involves": "RRON, U1 pin 4",
+    "kind": "placement",
+    "quote_check": "read by eye from a figure or image-only page"
+   },
+   {
+    "id": "U1-54",
+    "what": "The layout example places the ceramic input capacitor at VIN and GND.",
+    "quote": "Connect ceramic input cap close to VIN and GND",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25",
+    "number": "close (no number given)",
+    "involves": "C2, U1 pins 2 and 1",
+    "kind": "placement",
+    "quote_check": "read by eye from a figure or image-only page"
+   }
+  ],
+  "board_notes": [
+   "All lines below are calculated by the researcher from the schematic values in the task; they are not maker statements.",
+   "Switching frequency (eq. 1): FSW = 5 V x 2500 / 31.6 kohm = 395.6 kHz. Output set point: 1.2 V x (1 + 31.6k/10k) = 4.992 V.",
+   "On-time at 24 V (eq. 11): 527 ns. Inductor ripple (eq. 18): 303 mA peak to peak = 30% of 1 A (inside TI's 30% to 50% window, at its lower edge). Peak inductor current at 1 A load: 1.15 A.",
+   "CA minimum (eq. 24): 10 / (395.6 kHz x 7.596 kohm) = 3.33 nF. Fitted CA is 3.3 nF nominal, so it sits at the limit (about 1% under before tolerance).",
+   "RA x CA limit (eq. 25): 500 us. Fitted 100k x 3.3 nF = 330 us, so the FB ripple is about 30 mV at 24 V (meets the 20 mV minimum). At the UVLO turn-on voltage (12.4 V) it is about 23 mV (meets the 12 mV minimum).",
+   "CB for TI's recommended 75 us settling (eq. 26): 75 us / (3 x 31.6k) = 791 pF. Fitted CB is 100 nF, 126 times larger; 3 x RFB1 x CB = 9.5 ms. The inequality CB >= ... is met, but SNVA874 says to stay close to the calculated value and avoid a large CB, and the data sheet asks for C0G/NP0 (a 100 nF part is normally X7R).",
+   "RFB1 is 31.6 kohm; TI recommends 100 kohm to 1 Mohm (section 6.3.3). This is a recommendation, not a limit; the lower value is what pushes the CA minimum up to 3.33 nF.",
+   "Output capacitance for 0.5% ripple (eq. 21): 3.8 uF. Two 22 uF 25 V X5R 1206 parts give about 22 uF effective at 5 V (Samsung small-signal model, 11.0 uF each), so the capacitance itself is ample. What a 136 mm connection changes is the inductance and resistance between the inductor and the capacitors (ROHM's yardstick is about 1 nH per mm for a 0.5 mm trace with no plane near it), and with it the ripple at the point where FB senses VOUT.",
+   "Input ceramic: one 2.2 uF 100 V X7R 1210 is about 1.78 uF at 24 V (Samsung DC-bias curve) and 1.56 uF in Samsung's small-signal model. TI's text asks for '2.2 uF or higher'; TI's evaluation board fits two 2.2 uF 100 V 1210 plus a 0.1 uF 100 V 0603 at the VIN pin (SNVU620A, Figure 4 and Table 3).",
+   "EN/UVLO divider 100k/13.7k: turn-on 12.45 V, turn-off 11.62 V (eq. 13 and 14).",
+   "Inductor saturation: L1 is rated Isat 1.65 A max / 1.80 A typ (30% inductance drop). The LM5164 peak current limit is 1.5 A typ and 1.75 A max, so Isat is not 'well above' the limit as section 7.2.2.3 asks; in normal operation the peak is only about 1.15 A."
+  ],
+  "not_found": "TI gives no distance in millimeters for any LM5164 placement rule (input capacitor, inductor, output capacitor, FB divider, RON resistor, bootstrap capacitor): the words are 'as close as possible' or 'close'. The only numeric layout limits are RON stray capacitance <= 20 pF and 'approximately 5 cm' from the source before bulk capacitance is required. No written placement rule for RA, CA and CB beyond keeping the FB node short; Figure 7-19 shows them beside the FB divider. No maximum SW copper area and no maximum output capacitance are given. The Figure 7-19 callouts were read from the page image."
+ },
+ {
+  "refs": [
+   "L1"
+  ],
+  "mpn": "SWPA6045S330MT",
+  "maker": "Sunlord (Shenzhen Sunlord Electronics Co., Ltd.)",
+  "lcsc": "C83451",
+  "sources": [
+   {
+    "url": "https://jlcpcb.com/partdetail/C83451",
+    "title": "JLCPCB's data sheet file for C83451: Sunlord 'Wire Wound SMD Power Inductors - SWPA Series' catalog, revised 2025/5/9, 20 pages (image-only PDF)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "Copy served by JLCPCB (signed download link from the part record). The pages are images, so they were rendered and read by eye. The part record confirms maker Sunlord, model SWPA6045S330MT."
+   },
+   {
+    "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/SWPA6045-Series.pdf",
+    "title": "Sunlord 'Specifications for Wire Wound SMD Power Inductor', SWPA6045S Series, SPEC No. SWPA07160000, 19 pages",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "Third-party copy (an attachment on TI's E2E forum) of Sunlord's own specification; text PDF, used for the quotes. Values agree with the JLCPCB copy."
+   },
+   {
+    "url": "https://www.lcsc.com/product-detail/C83451.html",
+    "title": "LCSC product page for C83451",
+    "kind": "other",
+    "fetched": false,
+    "note": "LCSC's international site returned 'Page Not Found' for this code; the part is listed by JLCPCB only."
+   },
+   {
+    "url": "https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf",
+    "title": "Hardware design with RP2350 (Raspberry Pi Ltd)",
+    "kind": "other",
+    "fetched": true,
+    "note": "Not the inductor's maker; quoted only for the remark on shielded inductors."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "L1-1",
+    "what": "Sunlord's recommended land pattern for the 6045 size: two pads 1.7 mm x 5.7 mm with a 2.8 mm gap (dimensions a, b, c in Table 5-1). The part is 6.0 x 6.0 mm, 4.5 mm high at most.",
+    "quote": "Dimensions and recommended PCB pattern for reflow soldering, please see Fig.5-1, Fig. 5-2 and Table 5-1.",
+    "where": "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 5 Shape and Dimensions, Table 5-1; PDF page 4",
+    "number": "pad gap a = 2.8 mm typ; pad b = 1.7 mm typ; pad c = 5.7 mm typ; body 6.0 +/- 0.3 x 6.0 +/- 0.3 x 4.5 max mm",
+    "involves": "L1 footprint",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "L1-2",
+    "what": "The part (ambient plus self-heating) must stay at or below 125 C.",
+    "quote": "The part temperature (ambient + temp. rise) should not exceed 125 °C under worst case operating conditions.",
+    "where": "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 12 Electrical Characteristics, note under the table; PDF page 11",
+    "number": "<= 125 C part temperature; Irms rating is for a 40 C rise",
+    "involves": "L1",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "L1-3",
+    "what": "Sunlord says placement and copper affect the part temperature and asks for a check in the application; no copper area is given.",
+    "quote": "Circuit design, component placement, PCB trace size and thickness, airflow and other cooling provisions all affect the part temperature.",
+    "where": "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 12 Electrical Characteristics, note under the table; PDF page 11",
+    "number": "no number given",
+    "involves": "L1, copper on its pads, neighbors",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "L1-4",
+    "what": "Ratings for the 33 uH part: 33 uH +/- 20% (100 kHz, 1 V), DCR 0.178 ohm max / 0.137 ohm typ, self-resonance 7.8 MHz min, Isat 1.65 A max / 1.80 A typ, Irms 1.45 A max / 1.60 A typ.",
+    "quote": "Saturation Current: DC current at which the inductance drops approximates 30% from its value without current",
+    "where": "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 12 Electrical Characteristics, row SWPA6045S330MT and note 2; PDF page 11",
+    "number": "Isat 1.65 A (30% drop); Irms 1.45 A (40 C rise); DCR <= 0.178 ohm; SRF >= 7.8 MHz",
+    "involves": "L1; compare with the LM5164 current limit (1.5 A typ, 1.75 A max)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "L1-5",
+    "what": "Reflow soldering only.",
+    "quote": "Applicable soldering process to this product is reflow soldering only.",
+    "where": "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 13.1 Surface mounting; PDF page 11",
+    "number": "reflow only",
+    "involves": "L1 assembly",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "L1-6",
+    "what": "Handling precaution: keep the parts away from magnets. This is in the handling section, not a board keep-out.",
+    "quote": "Keep the products away from all magnets and magnetic objects.",
+    "where": "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 13.2 Handling; PDF page 12",
+    "number": "no distance given",
+    "involves": "L1",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "L1-7",
+    "what": "The series catalog describes the part as magnetically shielded (magnetic resin over a ferrite core). It gives no keep-out distance.",
+    "quote": "Closed magnetic circuit design reduces leakage flux and Electro Magnetic Interference (EMI)",
+    "where": "Sunlord SWPA series catalog, revised 2025/5/9, JLCPCB's copy for C83451 (image-only PDF); page 1, Features (read by eye from the page image)",
+    "number": "no keep-out given",
+    "involves": "L1 and nearby traces",
+    "kind": "other",
+    "quote_check": "read by eye from a figure or image-only page"
+   },
+   {
+    "id": "L1-8",
+    "what": "Not from Sunlord: Raspberry Pi's RP2350 design guide warns that a shielded inductor still leaks some field. Useful when judging what runs next to L1.",
+    "quote": "inductor doesn’t mean what you think it might. The magnetic field is attenuated to a large extent, but some does still escape.",
+    "where": "Hardware design with RP2350 (release 3, build date 20 Aug 2026); section 2.1 New on-chip voltage regulator; PDF page 7",
+    "number": "no distance given",
+    "involves": "L1, FB and sense traces, RON net",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "Calculated: with 24 V in, 5 V out, 33 uH and 396 kHz the ripple current is about 303 mA, so the peak at 1 A load is about 1.15 A, inside Irms (1.45 A) and Isat (1.65 A).",
+   "Observation: Isat 1.65 A max is below the LM5164's maximum peak current limit (1.75 A) and only 10% above the typical limit (1.5 A). TI asks for a saturation current 'well above' the limit (LM5164 data sheet section 7.2.2.3).",
+   "Calculated: DCR loss at 1 A is at most 0.18 W (0.178 ohm)."
+  ],
+  "not_found": "Sunlord states no keep-out, no orientation mark rule, no 'do not route under the part' rule and no minimum copper area. sunlordinc.com itself was not fetched; the two copies above were used. The land pattern figure and the feature list were read from page images."
+ },
+ {
+  "refs": [
+   "U2",
+   "U30"
+  ],
+  "mpn": "AMS1117-3.3",
+  "maker": "Advanced Monolithic Systems",
+  "lcsc": "C6186",
+  "sources": [
+   {
+    "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+    "title": "AMS1117 1A Low Dropout Voltage Regulator, data sheet, 8 pages",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "The maker's own file; byte-identical to LCSC's copy for C6186."
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e6935943fc6b1bbf350a1a0f3e90dc4a.pdf?productCode=C6186",
+    "title": "LCSC's copy of the AMS1117 data sheet for C6186",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf",
+    "title": "LM1117 800-mA, Low-Dropout Linear Regulator, data sheet SNOS412Q (revised January 2023)",
+    "kind": "other",
+    "fetched": true,
+    "note": "A different maker's part of the same type and pinout. Used only because AMS gives no ESR range; it is not binding for the AMS part."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U2-1",
+    "what": "The regulator needs an output capacitor for loop compensation. The maker's stated value is 22 uF solid tantalum. No ESR range, no ceramic option and no maximum are given.",
+    "quote": "The addition of 22µF solid tantalum on the output will ensure stability for all operating conditions.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Stability; PDF page 4",
+    "number": "22 uF solid tantalum",
+    "involves": "output capacitor of U2 and of U30 (22 uF ceramic 1206 on the board)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-2",
+    "what": "The output capacitor is part of the frequency compensation, so its type matters.",
+    "quote": "requires the use of an output capacitor as part of the device frequency compensation",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Stability; PDF page 4",
+    "number": null,
+    "involves": "output capacitor of U2 and of U30",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-3",
+    "what": "More output capacitance is allowed.",
+    "quote": "To further improve stability and transient response of these devices larger values of output capacitor can be used.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Stability; PDF page 4",
+    "number": "no maximum given",
+    "involves": "output capacitor of U2 and of U30",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-4",
+    "what": "Not from AMS: TI's data sheet for the LM1117 (same pinout and regulator type, a different maker) gives the ESR window that this kind of regulator needs.",
+    "quote": "The ESR of the output capacitor should range between 0.3 Ω to 22 Ω.",
+    "where": "TI LM1117 data sheet SNOS412Q (related part, other maker); section 9.2.2.1.3 Output Capacitor; PDF page 15",
+    "number": "ESR 0.3 ohm to 22 ohm; >= 10 uF tantalum (LM1117, TI)",
+    "involves": "output capacitor of U2 and of U30",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-5",
+    "what": "Not from AMS: TI recommends a 10 uF input capacitor for the LM1117. The AMS data sheet says nothing about an input capacitor.",
+    "quote": "An input capacitor is recommended. A 10-µF tantalum on the input is a suitable input capacitor for almost all applications.",
+    "where": "TI LM1117 data sheet SNOS412Q (related part, other maker); section 9.2.2.1.1 Input Bypass Capacitor; PDF page 14",
+    "number": "10 uF (LM1117, TI)",
+    "involves": "input capacitor of U2 and of U30 (10 uF ceramic on the board)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-6",
+    "what": "The SOT-223 tab is the output (3.3 V), not ground. Copper under the tab is on the 3.3 V net.",
+    "quote": "TAB IS OUTPUT",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Pin Connections drawing, page 1",
+    "number": "tab = VOUT",
+    "involves": "U2, U30 tab (pin 4), 3.3 V copper",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-7",
+    "what": "Thermal resistance depends on the copper the tab is soldered to: 46 C/W to more than 90 C/W.",
+    "quote": "ϕ JA can vary from 46°C/W to >90°C/W depending on mounting technique and the size of the copper area",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Absolute Maximum Ratings / thermal resistance note, page 2",
+    "number": "46 C/W to > 90 C/W; 90 C/W listed for SOT-223",
+    "involves": "U2, U30, tab copper",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-8",
+    "what": "Maker's table of thermal resistance against copper area (1.6 mm FR-4, 1 oz, tab on the top copper): top 2500 mm2 + back 2500 mm2: 55 C/W; 1000 + 2500: 55; 225 + 2500: 65; 100 + 2500: 80; 1000 + 1000 (1000 mm2 board): 60; 1000 + 0: 65.",
+    "quote": "The data in Table 1, was taken using 1/16” FR-4 board with 1 oz. copper foil",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Thermal Considerations, Table 1; PDF page 5",
+    "number": "100 mm2 top: 80 C/W; 225 mm2: 65 C/W; 1000 mm2: 55 to 65 C/W",
+    "involves": "U2, U30 tab copper area (top and back)",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-9",
+    "what": "The heat-spreading copper does not have to be connected to the tab; a ground plane under the pad area also works.",
+    "quote": "Experiments have shown that the heat spreading copper layer does not need to be electrically connected to the tab of the device.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Thermal Considerations; PDF page 5",
+    "number": null,
+    "involves": "U2, U30, ground plane under the tab",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-10",
+    "what": "Junction limit 125 C; junction-to-tab 15 C/W.",
+    "quote": "Maximum junction temperature must not exceed 125°C.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Thermal Considerations; PDF page 5",
+    "number": "Tj <= 125 C; 15 C/W junction to tab",
+    "involves": "U2, U30",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-11",
+    "what": "Count other heat sources near the regulator.",
+    "quote": "For the surface mount package SOT-223 additional heat sources mounted near the device must be considered.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Thermal Considerations; PDF page 5",
+    "number": "no distance given",
+    "involves": "U2, U30 and neighbors (for example U1, L1, D-series Schottky)",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-12",
+    "what": "Regulation is only guaranteed up to 1.2 W dissipation in SOT-223.",
+    "quote": "Line and Load regulation are guaranteed up to the maximum power dissipation of 1.2 W for SOT-223",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Electrical Characteristics, Note 2; PDF page 3",
+    "number": "<= 1.2 W",
+    "involves": "U2, U30: (5 V - 3.3 V) x load current",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-13",
+    "what": "Load regulation is specified at the output lead about 3 mm (1/8 inch) from the package, and a three-terminal regulator cannot sense remotely, so trace resistance to the load adds directly.",
+    "quote": "Load regulation is measured at the output lead ~1/8” from the package.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Electrical Characteristics, Note 3; PDF page 3",
+    "number": "about 1/8 inch (3.2 mm)",
+    "involves": "U2, U30 output trace to the loads",
+    "kind": "sense-point",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U2-14",
+    "what": "Trace resistance between regulator and load limits load regulation.",
+    "quote": "The resistance of the wire connecting the regulator to the load will limit the load regulation.",
+    "where": "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Load Regulation; PDF page 4",
+    "number": null,
+    "involves": "3.3 V distribution from U2 and U30; ground return",
+    "kind": "sense-point",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "Observation (the main surprise in this review): the board fits a 22 uF X5R 1206 ceramic at each AMS1117 output. AMS specifies 22 uF solid tantalum for stability and states nothing for ceramics. Samsung's model for CL31A226KAHNNNE gives an ESR of about 3 to 5 milliohm between 100 kHz and 1 MHz, roughly 100 times below the 0.3 ohm lower limit TI gives for the LM1117, and the capacitance at 3.3 V bias is about 17.7 uF (120 Hz curve) or 13.7 uF (small-signal model), below 22 uF. The stability requirement as written by the maker is therefore not met by the listed capacitor. Whether a given lot oscillates has to be checked on the bench (load step and no-load), or the output needs a tantalum, an electrolytic, or a ceramic with about 0.3 to 1 ohm in series.",
+   "Calculated: with 5 V in and 3.3 V out the regulator dissipates 1.7 V x load current. 1.2 W (the limit for guaranteed regulation) is reached at 0.71 A. With 80 C/W (the table value for 100 mm2 of top copper) a 0.3 A load gives 0.51 W and about 41 C rise; 0.71 A gives about 96 C rise.",
+   "Observation: the AMS data sheet's minimum load of 10 mA applies to the adjustable version (Note 5); the fixed 3.3 V version is specified from 0 mA with 5 mA typical quiescent current.",
+   "Observation: AMS states no input capacitor requirement. The 10 uF on the drawings in the data sheet is the adjust-pin capacitor, not an input capacitor."
+  ],
+  "not_found": "AMS gives no ESR range, no statement about ceramic capacitors, no maximum output capacitance, no input capacitor requirement, no distance for either capacitor and no layout section. The ESR window quoted is TI's for the LM1117 and is not an AMS statement."
+ },
+ {
+  "refs": [
+   "U22"
+  ],
+  "mpn": "78L05 (SOT-89)",
+  "maker": "UMW (UTD Semiconductor Co., Limited), per the LCSC record for C347258",
+  "lcsc": "C347258",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/abf0a8625cd1e343baabba40c4ec674c.pdf?productCode=C347258",
+    "title": "UMW 78Lxx Linear Integrated Circuit, data sheet dated Jan. 2025, 22 pages",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "LCSC's copy of the maker's data sheet; umw-ic.com itself was not fetched."
+   },
+   {
+    "url": "https://mornsun-power.com/index/support_category/download/vid/412.html",
+    "title": "Mornsun, Fixed Input Unregulated Output Series Product General Failure Analysis, 4 pages",
+    "kind": "other",
+    "fetched": true,
+    "note": "Different maker; quoted for the remark on capacitors at a 78L05 that follows an isolated module."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U22-1",
+    "what": "Fit bypass capacitors at input and output, as close to the regulator as possible.",
+    "quote": "Bypass capacitors are recommended for optimum stability and transient response and should be located as close as possible to the regulators",
+    "where": "UMW 78Lxx data sheet (Jan. 2025); section 7 Typical Application, Note 2; PDF page 13",
+    "number": "as close as possible (no distance given)",
+    "involves": "U22 input capacitor (1 uF) and output capacitor (10 uF)",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U22-2",
+    "what": "Reference values in the maker's circuit and test conditions: 0.33 uF at the input, 0.1 uF at the output. No minimum, maximum or ESR limit is stated.",
+    "quote": "(VI=10V, IO=40mA, 0<TJ<25°C, C1=0.33µF, CO=0.1µF, unless otherwise specified)",
+    "where": "UMW 78Lxx data sheet (Jan. 2025); section 6.2 Electrical Characteristics (78L05), test conditions (the temperature range is printed this way); the section 7 circuit shows the same two values; PDF page 4",
+    "number": "0.33 uF input, 0.1 uF output (reference values)",
+    "involves": "U22 input and output capacitors",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U22-3",
+    "what": "Usable current and input voltage depend on heat sinking. Limits: input 35 V, 400 mW in SOT-89, junction -20 to 120 C, dropout 1.7 V typical.",
+    "quote": "The Maximum steady state usable output current and input voltage are very dependent on the heating sinking and/or lead temperature length of the package.",
+    "where": "UMW 78Lxx data sheet (Jan. 2025); section 6 Electrical Characteristics, Note 1 below the last table; limits from section 5 Absolute Maximum Ratings; PDF page 12",
+    "number": "Pd 400 mW (SOT-89); VIN <= 35 V; Tj -20 to 120 C",
+    "involves": "U22 and the copper on its tab / center lead",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U22-4",
+    "what": "Maker's suggested SOT-89 pad layout (reference only): outline 4.25 mm long, tab pad 2.16 mm wide, lead pads 0.48 mm wide on 1.50 mm pitch.",
+    "quote": "The pad layout is for reference purposes only.",
+    "where": "UMW 78Lxx data sheet (Jan. 2025); section 9.2 SOT-89-3L Suggested Pad Layout, note 3; PDF page 17",
+    "number": "drawing dimensions 2.16, 1.70, 2.90, 4.25, 1.35, 0.48, 0.95, 1.50, 0.40, 3.00 mm",
+    "involves": "U22 footprint",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "U22-5",
+    "what": "Pin order in SOT-89: output, ground (center lead, which is also the tab in this package), input.",
+    "quote": "SOT-89",
+    "where": "UMW 78Lxx data sheet (Jan. 2025); section 3 Pinning information, page 1 (drawing read by eye)",
+    "number": "1 output, 2 GND, 3 input",
+    "involves": "U22 pins and tab",
+    "kind": "other",
+    "quote_check": "read by eye from a figure or image-only page"
+   },
+   {
+    "id": "U22-6",
+    "what": "Not from UMW: Mornsun's failure guide for unregulated modules lists missing or badly placed capacitors at a following 78L05 as a cause of low output, overheating and failure.",
+    "quote": "Connect sufficient capacitors closely to the two ends of linear regulators.",
+    "where": "Mornsun 'Fixed Input Unregulated Output Series Product General Failure Analysis'; table row 'The output voltage is lower than rating', solution 5; PDF page 1",
+    "number": "closely (no distance given)",
+    "involves": "U22 if it is fed from an isolated module (PS2), its input and output capacitors",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "Observation: 1 uF at the input and 10 uF at the output are both above the maker's reference values (0.33 uF and 0.1 uF). The data sheet gives no maximum and no ESR limit, so nothing in it is contradicted by ceramic capacitors.",
+   "Calculated: the 400 mW limit is reached at 57 mA if the input is 12 V, and at 21 mA if the input is 24 V. The task did not say which rail feeds U22.",
+   "Observation: the junction temperature range in the UMW table is -20 to 120 C."
+  ],
+  "not_found": "UMW gives no distance for the capacitors, no maximum capacitance, no ESR range, no thermal resistance figure and no copper area. The tab connection is not written in the data sheet; in SOT-89 the tab and the center lead are one piece of the lead frame. umw-ic.com was not fetched (LCSC's copy used)."
+ },
+ {
+  "refs": [
+   "PS1"
+  ],
+  "mpn": "B0505S-1WR3",
+  "maker": "RLT (Luoding Ruilvte Electronic Technology Co., Ltd., rlt-otte.com), per the LCSC record for C512048",
+  "lcsc": "C512048",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/2aabaa2065130a0ea17c22b8bc16f04b.pdf?productCode=C512048",
+    "title": "RLT DC/DC Converters B-S-1WR3 series data sheet, version A1, 3 pages, Chinese",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "LCSC's copy of the actual maker's data sheet; rlt-otte.com was not fetched. Quotes are in Chinese with a translation."
+   },
+   {
+    "url": "https://www.mornsun-power.com/public/uploads/pdf/B_S-1WR3.pdf",
+    "title": "Mornsun B_S-1WR3 Series DC/DC Converter data sheet, 2026.09.07-A/7, 6 pages",
+    "kind": "other",
+    "fetched": true,
+    "note": "Second source: the original maker of this part number family, not the maker of the fitted part."
+   },
+   {
+    "url": "https://www.mornsun-power.com/index/support_category/download/vid/614.html",
+    "title": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021, 25 pages",
+    "kind": "other",
+    "fetched": true,
+    "note": "Second source."
+   },
+   {
+    "url": "https://mornsun-power.com/index/support_category/download/vid/412.html",
+    "title": "Mornsun, Fixed Input Unregulated Output Series Product General Failure Analysis, 4 pages",
+    "kind": "other",
+    "fetched": true,
+    "note": "Second source."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "PS1-1",
+    "what": "Minimum load: avoid running without load. Below 10% of rated power (20 mA for this part) fit a dummy load sized at 5% to 10% of rated power. The selection table lists 20 mA minimum, 200 mA maximum.",
+    "quote": "当负载的实际功耗小于模块输出额定功率的 10%或有空载现象,建议在输出端外接假负载",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 3, notes (注意事项), item 1; minimum current from the selection table on page 1",
+    "number": ">= 20 mA (10% of 200 mA); dummy load 5% to 10% of 1 W, that is 500 to 250 ohm on 5 V",
+    "involves": "PS1 output, the 1 kohm load resistor",
+    "kind": "value",
+    "quote_translation": "When the actual load power is below 10% of the module's rated output power, or there is no load, fit a dummy load at the output.",
+    "quote_check": "found in the extracted text: exact-ignoring-line-breaks"
+   },
+   {
+    "id": "PS1-2",
+    "what": "The external output capacitor must not be too large, or the module may see overcurrent at start-up or fail to start; choose it from the maker's table: 4.7 uF at a 5 V input, 10 uF at a 5 V output.",
+    "quote": "输出端外接电容其容值不能过大,否则容易造成模块启动时过流或启动不良",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 3, notes, item 3, and the capacitive-load table above it",
+    "number": "table: Cin 4.7 uF (5 V input), Cout 10 uF (5 V output)",
+    "involves": "PS1 input capacitor (10 uF), output capacitor (10 uF)",
+    "kind": "value",
+    "quote_translation": "The external output capacitance must not be too large, otherwise the module easily sees overcurrent at start-up or starts badly.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-3",
+    "what": "Use ceramic or low-impedance electrolytic output capacitors. Tantalum can damage the module.",
+    "quote": "建议 Cout 使用陶瓷电容或者高频低阻抗电解电容",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 3, notes, item 4",
+    "number": "ceramic or low-impedance electrolytic; no tantalum",
+    "involves": "PS1 output capacitor",
+    "kind": "value",
+    "quote_translation": "Cout should be a ceramic capacitor or a high-frequency low-impedance electrolytic capacitor.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-4",
+    "what": "Tantalum at the output is named as a cause of module damage.",
+    "quote": "使用钽电容会造成模块损坏的现象出现",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 3, notes, item 4",
+    "number": "no tantalum",
+    "involves": "PS1 output capacitor",
+    "kind": "value",
+    "quote_translation": "Using a tantalum capacitor can damage the module.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-5",
+    "what": "The maker says the output has no overload protection in normal conditions and suggests a resettable fuse in series with the input. (The feature list on page 1 also claims self-recovering short-circuit protection.)",
+    "quote": "最简单的方法是在输入端串接一个自恢复保险丝",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 3, notes, item 2",
+    "number": "resettable fuse at the input (suggested)",
+    "involves": "PS1 input (5 V rail)",
+    "kind": "other",
+    "quote_translation": "The simplest method is to put a resettable fuse in series with the input.",
+    "quote_check": "found in the extracted text: exact-ignoring-line-breaks"
+   },
+   {
+    "id": "PS1-6",
+    "what": "Footprint: pins on a 2.54 mm grid, 1.00 mm holes. Pins: 1 -Vin, 2 +Vin, 3 0V, 4 +Vo.",
+    "quote": "开孔直径 1.00mm",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 3, recommended PCB pattern (建议印刷板图)",
+    "number": "grid 2.54 mm; hole 1.00 mm; body 11.60 x 6.00 mm, 9.50 mm high; pins 0.50 x 0.30 mm",
+    "involves": "PS1 footprint",
+    "kind": "other",
+    "quote_translation": "Hole diameter 1.00 mm.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-7",
+    "what": "Isolation rating: 1000 VDC for one minute between input and output. The data sheet gives no creepage, clearance or copper keep-out for the board under the module.",
+    "quote": "隔离电压(输入与输出)",
+    "where": "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 2, general characteristics table",
+    "number": "1000 VDC, 1 minute, leakage < 1 mA",
+    "involves": "PS1 pins 1-2 (input side) and 3-4 (output side), copper between them",
+    "kind": "keep-out",
+    "quote_translation": "Isolation voltage (input to output).",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-8",
+    "what": "Second source (Mornsun data sheet for the same part number): 200 mA maximum, 20 mA minimum load, 2400 uF maximum capacitive load.",
+    "quote": "If the product is not operated within the required load range, the product performance cannot be guaranteed",
+    "where": "Mornsun B_S-1WR3 data sheet (2026.09.07-A/7); page 6, note 2; values from the Selection Guide on page 1 (B0505S-1WR3: 200/20 mA, 2400 uF)",
+    "number": "load 20 to 200 mA; capacitive load <= 2400 uF",
+    "involves": "PS1 output load and capacitor",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-9",
+    "what": "Second source: recommended capacitors are 4.7 uF/16 V at a 5 V input and 10 uF/16 V at a 5 V output; too much capacitance causes start-up trouble.",
+    "quote": "avoid start-up problems caused by capacitor values that are too high",
+    "where": "Mornsun B_S-1WR3 data sheet (2026.09.07-A/7); page 5, Design Reference 1 (Typical application), Table 1",
+    "number": "Cin 4.7 uF/16 V; Cout 10 uF/16 V",
+    "involves": "PS1 input and output capacitors",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-10",
+    "what": "Second source: these modules must not be hot-plugged. The data sheet table says 'Hot Plug: Unavailable'.",
+    "quote": "The converters is not allowed to hot-plug during operation",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 4.1 (FAQ: hot-plug); the data sheet's input table lists Hot Plug as Unavailable; PDF page 23",
+    "number": "no hot-plug",
+    "involves": "PS1 and PS2 input (5 V rail); any switch, jumper or connector between the 5 V rail and the modules",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-11",
+    "what": "Second source: keep the load at or above 10% of rated current; 30% to 80% is suggested.",
+    "quote": "the minimum output current of the converters should be no less than",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 4.2 (FAQ: no-load or light-load); the sentence ends '10% of rated one' on the next page",
+    "number": ">= 10% of rated current; 30% to 80% suggested",
+    "involves": "PS1 (>= 20 mA), PS2 (>= 8.4 mA)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-12",
+    "what": "Second source: ceramic capacitors, not tantalum, at these unregulated modules.",
+    "quote": "it's recommended to connect conventional ceramic capacitors, not tantalum capacitor",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 3.6 Input and Output Filtering Circuit, note 1; PDF page 21",
+    "number": "ceramic; no tantalum",
+    "involves": "PS1 and PS2 capacitors",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-13",
+    "what": "Second source: too much capacitance or too low ESR at the output can stop the module from starting.",
+    "quote": "it's likely to cause the failure of start-up due to too large capacitance or too low ESR",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 3.6 Input and Output Filtering Circuit; PDF page 20",
+    "number": "stay under the maximum capacitive load",
+    "involves": "PS1 and PS2 output capacitors",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-14",
+    "what": "Second source, general layout advice: keep the converters apart from small-signal circuits.",
+    "quote": "To separately layout the converters and the small signal circuit",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 3.7 Electromagnetic Interference and Electromagnetic Compatibility, a) iv); PDF page 21",
+    "number": "no distance given",
+    "involves": "PS1, PS2 and nearby analog or small-signal circuits",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-15",
+    "what": "Second source: keep the module away from temperature-sensitive parts in a closed housing.",
+    "quote": "to keep power supply away from components that",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 2.2 Testing Converter's Performance, h) Temperature rise test, note; PDF page 14",
+    "number": "no distance given",
+    "involves": "PS1, PS2 and temperature-sensitive neighbors",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-16",
+    "what": "Second source: the isolation voltage in the data sheet is a one-minute test value, not a working-voltage rating.",
+    "quote": "Isolation test voltage is not equal to insulation level of the entire system.",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 4.5 (FAQ: isolation voltage); PDF page 25",
+    "number": "test value only",
+    "involves": "PS1, PS2 isolation barrier",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS1-17",
+    "what": "Second source: a fuse ahead of the converter must survive the switch-on surge.",
+    "quote": "Ensure that the fuse can withstand the instantaneous surge current when switch-on.",
+    "where": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 3.5 Input Over-current and Over-voltage Protection, note 1; PDF page 19",
+    "number": null,
+    "involves": "any fuse feeding the modules; F1 on the 24 V input",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "Calculated: the 1 kohm load on PS1's 5 V output draws 5 mA, 25 mW, 2.5% of rated power. The maker's minimum is 20 mA (10%), and its dummy-load rule (5% to 10% of rated power) gives 500 to 250 ohm. Unless other loads on this output always add at least 15 mA, the minimum-load requirement is not met; RLT specifies the output only from 10% to 100% load (its tolerance graph allows up to +10% at 10% load, and load regulation is 10% typical, 15% maximum), so below 10% the output voltage is unspecified and rises further. Check that everything on this output tolerates it.",
+   "Observation: 10 uF at the output equals the maker's table value. The 10 uF at the input is above the table's 4.7 uF; the maker's warning about too much capacitance is written for the output. With DC bias a 10 uF 25 V X5R 0805 is about 5.4 uF at 5 V (Samsung curve).",
+   "Observation: neither RLT nor Mornsun gives a distance for the capacitors; their figures only show Cin across pins 1-2 and Cout across pins 3-4."
+  ],
+  "not_found": "No statement in the RLT, EVISUN or Mornsun documents about copper or traces under the module, creepage or clearance across the isolation gap on the board, capacitor distance from the pins, or thermal copper. RLT's own website was not fetched (LCSC's copy used)."
+ },
+ {
+  "refs": [
+   "PS2"
+  ],
+  "mpn": "B0512S-1WR3",
+  "maker": "EVISUN (Xingning Yicheng Electronic Technology Co., Ltd.), per the LCSC record for C7465188",
+  "lcsc": "C7465188",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/c319f7eb60cbe36257d5851eb6174fa0.pdf?productCode=C7465188",
+    "title": "EVISUN B_S-1WR3 series data sheet, V1.0, 5 pages, Chinese",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "LCSC's copy of the actual maker's data sheet. Quotes are in Chinese with a translation."
+   },
+   {
+    "url": "https://www.mornsun-power.com/public/uploads/pdf/B_S-1WR3.pdf",
+    "title": "Mornsun B_S-1WR3 Series DC/DC Converter data sheet, 2026.09.07-A/7, 6 pages",
+    "kind": "other",
+    "fetched": true,
+    "note": "Second source."
+   },
+   {
+    "url": "https://www.mornsun-power.com/index/support_category/download/vid/614.html",
+    "title": "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021",
+    "kind": "other",
+    "fetched": true,
+    "note": "Second source; its statements are listed under PS1 (PS1-10 to PS1-17) and apply to PS2 as well."
+   },
+   {
+    "url": "https://mornsun-power.com/index/support_category/download/vid/412.html",
+    "title": "Mornsun, Fixed Input Unregulated Output Series Product General Failure Analysis",
+    "kind": "other",
+    "fetched": true,
+    "note": "Second source."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "PS2-1",
+    "what": "Minimum load: avoid running without load. The selection table lists 84 mA maximum and 8.4 mA minimum for B0512S-1WR3.",
+    "quote": "尽量避免空载使用",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 5, usage notes (产品使用注意事项), output load requirement; currents from the selection table on page 1",
+    "number": ">= 8.4 mA (10% of 84 mA)",
+    "involves": "PS2 12 V output and whatever load is always present on it",
+    "kind": "value",
+    "quote_translation": "Avoid no-load use as far as possible.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-2",
+    "what": "Below 10% load fit a dummy resistor sized at 5% to 10% of rated power: R = Uo squared / (Po x 10%).",
+    "quote": "假负载(电阻)可按照模块额定功率的5~10%计算",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 5, usage notes, output load requirement",
+    "number": "1440 ohm (10%) to 2880 ohm (5%) on 12 V",
+    "involves": "PS2 output dummy load (none listed for the board)",
+    "kind": "value",
+    "quote_translation": "The dummy load (resistor) can be calculated as 5% to 10% of the module's rated power.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-3",
+    "what": "Maximum capacitive load 560 uF; more gives poor start-up and lower long-term reliability.",
+    "quote": "一般外接输出电容不能超过模块电源的最大容性负载值",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 2, note 2 under the selection table; 560 uF from the table row B0512S-1WR3",
+    "number": "<= 560 uF",
+    "involves": "PS2 output capacitance, including capacitors at whatever it feeds",
+    "kind": "value",
+    "quote_translation": "In general the external output capacitor must not exceed the module's maximum capacitive load.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-4",
+    "what": "Recommended filter capacitors: 4.7 uF/16 V at a 5 V input, 2.2 uF/25 V at a 12 V output. Too much capacitance is likely to cause start-up problems.",
+    "quote": "若电容太大,很可能会造成启动问题",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 4, recommended external circuit 1 (典型应用), Table (1)",
+    "number": "Cin 4.7 uF/16 V; Cout 2.2 uF/25 V",
+    "involves": "PS2 input capacitor (10 uF), output capacitor (10 uF)",
+    "kind": "value",
+    "quote_translation": "If the capacitance is too large it is very likely to cause start-up problems.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-5",
+    "what": "The output capacitor should not be too large (start-up overcurrent or poor start).",
+    "quote": "输出端外接电容其容值不宜过大,否则容易造成模块启动时过流或启动不良",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 5, usage notes",
+    "number": "no number in this sentence; see PS2-3 and PS2-4",
+    "involves": "PS2 output capacitor",
+    "kind": "value",
+    "quote_translation": "The external output capacitance should not be too large, otherwise the module easily sees overcurrent at start-up or starts badly.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-6",
+    "what": "Hot-plug is not supported.",
+    "quote": "热插拔 不支持",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 2, input characteristics table (产品输入特性)",
+    "number": "not supported",
+    "involves": "PS2 input",
+    "kind": "other",
+    "quote_translation": "Hot-plug: not supported.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-7",
+    "what": "For strict EMI limits the maker's circuit adds 4.7 uF/25 V capacitors and a 6.8 uH inductor at the input and a 270 pF/2 kV capacitor across the isolation barrier.",
+    "quote": "若实际使用过程中,对EMI要求很高,建议添加CY电容",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 5, EMC recommended circuit, Figure (4) and Table (2)",
+    "number": "C1/C2 4.7 uF/25 V; LDM 6.8 uH; CY 270 pF/2 kV",
+    "involves": "PS2 input filter, capacitor across the barrier (optional)",
+    "kind": "other",
+    "quote_translation": "If EMI requirements are very strict in actual use, adding the CY capacitor is recommended.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-8",
+    "what": "Footprint: pins on a 2.54 x 2.54 mm grid (hole 1.0 mm in the drawing). Case 11.68 x 10.20 x 6.00 mm.",
+    "quote": "栅格距离为:2.54*2.54mm",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 4, dimensions and recommended footprint, remark",
+    "number": "grid 2.54 mm; hole 1.0 mm",
+    "involves": "PS2 footprint",
+    "kind": "other",
+    "quote_translation": "Grid spacing is 2.54 x 2.54 mm.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-9",
+    "what": "Derate above 85 C ambient; the case runs about 25 C above ambient.",
+    "quote": "温度≥85°C降额使用",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 3, general characteristics table (工作温度)",
+    "number": "derate at >= 85 C; case rise 25 C typ",
+    "involves": "PS2 and hot neighbors",
+    "kind": "thermal",
+    "quote_translation": "Derate at temperatures of 85 C and above.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-10",
+    "what": "Isolation 1500 VDC for one minute (3000 VDC for one second); 20 pF typical across the barrier. No board keep-out is stated.",
+    "quote": "隔离电容",
+    "where": "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 3, general characteristics table",
+    "number": "1500 VDC 1 min; 20 pF typ",
+    "involves": "PS2 pins 1-2 (input) and 3-4 (output), copper between them",
+    "kind": "keep-out",
+    "quote_translation": "Isolation capacitance.",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-11",
+    "what": "Second source (Mornsun data sheet, same part number): 84 mA maximum, 9 mA minimum, 560 uF maximum capacitive load, recommended Cout 2.2 uF/25 V for a 12 V output, hot-plug unavailable.",
+    "quote": "Choosing suitable filter capacitor values is very important for a smooth operation of the modules",
+    "where": "Mornsun B_S-1WR3 data sheet (2026.09.07-A/7); page 5, Design Reference 1, Table 1; Selection Guide on page 1 (B0512S-1WR3: 84/9 mA, 560 uF)",
+    "number": "load 9 to 84 mA; Cout 2.2 uF/25 V; <= 560 uF",
+    "involves": "PS2 output load and capacitor",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "PS2-12",
+    "what": "Second source: Mornsun's rule of thumb for the output capacitor of unregulated modules, and a capacitor voltage rating of at least 1.5 times the highest voltage.",
+    "quote": "Capacitance is determined by the output current, according to the principle 1uF/100mA.",
+    "where": "Mornsun 'Fixed Input Unregulated Output Series Product General Failure Analysis'; table rows on over-large output capacitors (repeated on PDF pages 1 to 3)",
+    "number": "1 uF per 100 mA; capacitor rating >= 1.5 x highest voltage",
+    "involves": "PS2 output capacitor (10 uF 25 V on a 12 V unregulated output)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "Observation: the task lists a minimum load only for PS1. PS2 needs at least 8.4 mA (EVISUN) or 9 mA (Mornsun) on its 12 V output, or a dummy load of 1440 to 2880 ohm. Check what is always connected to the 12 V output.",
+   "Observation: the board's 10 uF at the 12 V output is 4.5 times the recommended 2.2 uF nominal value, but a 10 uF 25 V X5R 0805 at 12 V bias is only about 2.05 uF (Samsung curve, 1 kHz) or 1.82 uF (small-signal model), so the effective value is at the recommendation and far below the 560 uF limit. At light load the unregulated output rises, which lowers the capacitance further.",
+   "Calculated: Mornsun's rule of 1.5 times the highest voltage asks for at least 18 V at 12 V nominal and about 20 V if the output rises 10% at light load; the 25 V part meets it.",
+   "Observation: the Mornsun application guide statements PS1-10 to PS1-17 (no hot-plug, 10% minimum load, no tantalum, layout apart from small-signal circuits) apply to PS2 as well."
+  ],
+  "not_found": "No statement about copper or traces under the module, creepage or clearance on the board, or capacitor distance. EVISUN's own website was not fetched (LCSC's copy used). The 1.0 mm hole size was read from the drawing."
+ },
+ {
+  "refs": [
+   "A1"
+  ],
+  "mpn": "Raspberry Pi Pico 2 (SC1631)",
+  "maker": "Raspberry Pi Ltd",
+  "sources": [
+   {
+    "url": "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf",
+    "title": "Raspberry Pi Pico 2 Datasheet, release 5, build date 3 July 2026, 24 pages",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "The link redirects to pip-assets.raspberrypi.com. Figures 5, 6 and 7 were read from rendered page images."
+   },
+   {
+    "url": "https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf",
+    "title": "Hardware design with RP2350, release 3, build date 20 August 2026, 25 pages",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "A chip-level design guide; it does not cover using a Pico 2 as a module."
+   },
+   {
+    "url": "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
+    "title": "RP2350 Datasheet, release 9, build date 19 November 2026, 1371 pages",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "Only the IO electrical limits were used."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "A1-1",
+    "what": "VSYS must stay between 1.8 V and 5.5 V.",
+    "quote": "VSYS is the main system input voltage, which can vary in the allowed range 1.8 V to 5.5 V",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.1 Raspberry Pi Pico 2 pinout (pin descriptions); PDF page 10",
+    "number": "1.8 V to 5.5 V",
+    "involves": "A1 pin 39 (VSYS), 5 V rail through the B5819W Schottky",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-2",
+    "what": "Keep the load on the 3V3 pin under 300 mA (the available current also depends on the RP2350's own load and on VSYS).",
+    "quote": "it is recommended to keep the load on this pin less than 300 mA",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.1 Raspberry Pi Pico 2 pinout (3V3); PDF page 10",
+    "number": "< 300 mA",
+    "involves": "A1 pin 36 (3V3 OUT), the roughly 25 logic ICs it powers",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-3",
+    "what": "3V3_EN is pulled up to VSYS with 100 kohm on the module; pulling it low turns off the 3.3 V supply and the RP2350.",
+    "quote": "3V3_EN connects to the on-board SMPS enable pin, and is pulled high (to VSYS) via a 100 kΩ resistor.",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.1 Raspberry Pi Pico 2 pinout (3V3_EN); PDF page 10",
+    "number": "100 kohm pull-up to VSYS",
+    "involves": "A1 pin 37 (3V3_EN)",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-4",
+    "what": "AGND may be tied to digital ground when ADC accuracy is not critical; the module keeps a separate analog ground under the ADC pins that ends at this pin.",
+    "quote": "If the ADC is not used or ADC performance is not critical, this pin can be connected to digital ground.",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.1 Raspberry Pi Pico 2 pinout (AGND); PDF page 10",
+    "number": null,
+    "involves": "A1 pin 33 (AGND), ground plane",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-5",
+    "what": "Use the maker's SMT footprint (Figure 5) when the module is reflow-soldered: 40 castellated pads plus pads for the seven test points and four USB shell pads.",
+    "quote": "The following footprint (Figure 5) is recommended for systems which will be reflow-soldering Pico 2 units as modules.",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.2 Surface-mount footprint (sentence on PDF page 10; Figure 5 is on the next PDF page and was read from the page image)",
+    "number": "test point pads 1.5 x 1.5 mm (0.3 mm corner radius) centered at (9.5, 49.8), (11.5, 49.8), (10.5, 46.5), (8, 43), (8, 40.5), (8, 38), (11.5, 30.5) mm from the bottom-left origin; USB shell pads A (7.775, 49.5), B (13.225, 49.5), C (8.075, 46.47), D (12.925, 46.47)",
+    "involves": "A1 footprint",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-6",
+    "what": "Under test points that are not used, the carrier copper may be removed (with clearance). The data sheet states no other keep-out under the module.",
+    "quote": "For test points that are not used, it is acceptable to void any copper under these (with suitable clearance) on the carrier board.",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.2 Surface-mount footprint; PDF page 11",
+    "number": "'suitable clearance' (no number given)",
+    "involves": "carrier copper, vias and traces under TP1 to TP7 of A1",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-7",
+    "what": "TP4 (GPIO23 / regulator power-save pin) and TP7 (1V1) must not be used; TP5 (LED) is not recommended.",
+    "quote": "Note that TP4 and TP7 are not intended to be used externally",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.1 Raspberry Pi Pico 2 pinout (test point list); PDF page 10",
+    "number": "TP4, TP7: do not use; TP5: not recommended",
+    "involves": "carrier pads or copper touching TP4, TP5, TP7",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-8",
+    "what": "The footprint includes pads for the four USB shell pins so that solder pooled there can reflow and the module sits flat.",
+    "quote": "we provide pads on the SMT module footprint to allow this solder to reflow in a controlled manner",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.2 Surface-mount footprint; PDF page 11",
+    "number": "A, B pads 1.8 x 1.1 mm (radius 0.55); the other pair 1.45 x 1.05 mm (radius 0.525)",
+    "involves": "A1 footprint pads A, B, C, D",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-9",
+    "what": "Paste apertures larger than the pads: the maker recommends 163%. Figure 6 shows paste zones 2.20 mm x 3.80 mm on the 2.54 mm pitch, 15.58 mm between the two rows of zones.",
+    "quote": "We recommend paste zones 163% larger than the footprint.",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.2 Surface-mount footprint, Figure 6; PDF page 11",
+    "number": "163%; zones 2.20 x 3.80 mm",
+    "involves": "A1 stencil apertures",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-10",
+    "what": "Temperature: 85 C maximum including self-heating, -20 C minimum; 70 C ambient recommended maximum.",
+    "quote": "Recommended maximum ambient temperature of operation is 70°C.",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.3 Recommended operating conditions; PDF page 13",
+    "number": "<= 70 C ambient recommended; 85 C max including self-heating; -20 C min",
+    "involves": "A1 and hot neighbors (regulators, buck)",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-11",
+    "what": "Powering through VSYS alone is allowed when USB is not used.",
+    "quote": "If the USB port is not going to be used, it is safe to power Pico 2 by connecting VSYS to your preferred power source",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 5.5 Powering Pico 2; PDF page 16",
+    "number": "1.8 V to 5.5 V",
+    "involves": "A1 pin 39 (VSYS)",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-12",
+    "what": "With USB and an external supply both possible, feed the external supply into VSYS through a Schottky diode (what the board does with the B5819W).",
+    "quote": "The simplest way to safely add a second power source to Pico 2 is to feed it into VSYS via another Schottky diode",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 5.5 Powering Pico 2, Figure 8; PDF page 17",
+    "number": null,
+    "involves": "B5819W between the 5 V rail and A1 pin 39",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-13",
+    "what": "ADC-capable pins GPIO26 to GPIO29 must not go more than about 300 mV above the 3.3 V rail.",
+    "quote": "must not exceed IOVDD plus about 300 mV",
+    "where": "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 5.2 General purpose I/O; PDF page 15",
+    "number": "<= IOVDD + about 0.3 V",
+    "involves": "A1 pins 31, 32, 34 (GPIO26 to GPIO28) and what drives them",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-14",
+    "what": "RP2350 limit that applies through the module: the total current sourced by all GPIO must not exceed 100 mA, and the same for the total sunk.",
+    "quote": "must not exceed IIOVDD_MAX",
+    "where": "RP2350 Datasheet (release 9, build date 19 Nov 2026); section 14.9.4.1 Interpreting GPIO output voltage specifications; the limits IIOVDD_MAX and IIOVSS_MAX (100 mA each) are in the table of section 14.9.4 IO electrical characteristics; PDF page 1340",
+    "number": "<= 100 mA total sourced; <= 100 mA total sunk",
+    "involves": "all A1 GPIO loads (LEDs, optocouplers, pull-downs)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-15",
+    "what": "RP2350 GPIO tolerate up to 5.5 V only while the 3.3 V supply (IOVDD) is on; with IOVDD off they are specified only up to 3.63 V.",
+    "quote": "5.5 V, provided IOVDD is powered to 3.3 V",
+    "where": "RP2350 Datasheet (release 9, build date 19 Nov 2026); section 14.8.2.1 Pin types, Table 1673; PDF page 1332",
+    "number": "<= 5.5 V with IOVDD at 3.3 V; <= 3.63 V with IOVDD at 0 V",
+    "involves": "5 V signals into A1 GPIO, power sequencing between the 5 V rail and the Pico's 3.3 V",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "A1-16",
+    "what": "General rule from the RP2350 design guide (written for chip-level designs, not for the module): decoupling goes close to the power pins, normally 100 nF per pin. It applies to the logic ICs fed from the 3V3 pin.",
+    "quote": "it is important to place decoupling close to the power pins",
+    "where": "Hardware design with RP2350 (release 3, build date 20 Aug 2026); section 2.2 Input supply; PDF page 9",
+    "number": "100 nF per power pin (general recommendation)",
+    "involves": "decoupling capacitors of the ICs on the 3.3 V rail",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "Observation: the data sheet states no requirement for a capacitor on VSYS on the carrier. The module carries its own 47 uF on VSYS and 47 uF on 3V3 (Figure 7, read from the image). The board's 10 uF on VSYS is extra, not required.",
+   "Observation: the 3V3 limit is a recommendation ('less than 300 mA') and the data sheet says the real maximum depends on the RP2350 load and on VSYS. Add up the supply current of the roughly 25 ICs, plus any GPIO-driven loads, against 300 mA.",
+   "Observation: Figure 5 gives the test point coordinates but does not label which coordinate is which TP number.",
+   "Calculated: VSYS is about 5 V minus the B5819W drop, roughly 4.6 to 4.7 V at light load, inside the 1.8 to 5.5 V range."
+  ],
+  "not_found": "The Pico 2 data sheet contains no carrier-side VSYS or 3V3 decoupling requirement, no keep-out for copper or traces under the module other than the test point remark, no statement about ground copper under the module, and no trace-width or via rule for VSYS, 3V3 or GND. 'Hardware design with RP2350' does not discuss the Pico 2 as a module."
+ },
+ {
+  "refs": [
+   "J1",
+   "F1",
+   "D1",
+   "D2",
+   "C1",
+   "C2"
+  ],
+  "mpn": "24 V entry: 2-pin 5.08 mm pluggable terminal; 0466001.NRHF; SS210; SMBJ58A-13-F; RVT2A330M1010; CL32B225KCJSNNE",
+  "maker": "F1 Littelfuse; D2 Diodes Incorporated; C2 Samsung Electro-Mechanics; C1 maker not given (Honor Elec C45162, ROQANG C33553761 and DMBJ C976028 all sell this part number); D1 and J1 maker not given",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/pdf/slva680",
+    "title": "ESD Protection Layout Guide, SLVA680A (February 2015, revised April 2022)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/tvs3300.pdf",
+    "title": "TVS3300 33-V Flat-Clamp Surge Protection Device, data sheet SLVSDO2C",
+    "kind": "maker application note",
+    "fetched": true,
+    "note": "A data sheet for a different TVS; used for its layout section only."
+   },
+   {
+    "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/diodes/pcb_layout_for_tvs_diodes_an-e.pdf",
+    "title": "PCB Layout for TVS Diodes, ROHM application note No. 66AN067E Rev.001 (December 2023)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.onsemi.com/pub/Collateral/AND8230-D.PDF",
+    "title": "AND8230/D, Application Hints for Transient Voltage Suppression Diode Circuits (onsemi, Rev. 2, May 2016)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.pe2bz.philpem.me.uk/Comm01/-%20-%20Parts-NonActive/Capacitor/82784.pdf",
+    "title": "G. Perica (Linear Technology), 'Ceramic capacitors in dc/dc-input filters: OK, but watch out for those transients', EDN, 10 May 2001",
+    "kind": "other",
+    "fetched": true,
+    "note": "The magazine version of Linear Technology Application Note 88, from a third-party mirror. In this text the unit prefix micro prints as 'm' and ohm as 'V' (font substitution)."
+   },
+   {
+    "url": "https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf",
+    "title": "Linear Technology / Analog Devices Application Note 88, 'Ceramic Input Capacitors Can Cause Overvoltage Transients'",
+    "kind": "maker application note",
+    "fetched": false,
+    "note": "Not fetched: analog.com timed out for curl and WebFetch, web.archive.org returned 403. The EDN version above was read instead."
+   },
+   {
+    "url": "https://www.diodes.com/assets/Datasheets/ds19002.pdf",
+    "title": "SMBJ5.0(C)A - SMBJ200A, 600W Surface Mount Transient Voltage Suppressor, DS19002 Rev. 20-2 (May 2017)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "No layout guidance in it beyond the suggested pad layout."
+   },
+   {
+    "url": "https://www.farnell.com/datasheets/2197665.pdf",
+    "title": "Littelfuse 466 Series 1206 Fast-Acting Fuse data sheet (revised 05/18/15)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "Farnell's copy; LCSC's copy for C151135 is the same file. littelfuse.com returned 403 to the runner."
+   },
+   {
+    "url": "https://info.littelfuse.com/hubfs/Fuseology%20Design%20Guide.pdf",
+    "title": "Littelfuse Fuseology Design Guide (2022)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+    "title": "LM5164 data sheet SNVSAU4D, section 7.3 Power Supply Recommendations",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/snva489",
+    "title": "AN-2162 Simple Success With Conducted EMI From DC-DC Converters, SNVA489C",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/28b7f65130241c48e650f325ce318c84.pdf?productCode=C33553761",
+    "title": "ROQANG RVT series aluminum electrolytic capacitor data sheet (Chinese)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "One of three possible makers of RVT2A330M1010; the Honor Elec file (C45162) is image-only and its first page agrees."
+   },
+   {
+    "url": "https://www.onsemi.com/pub/Collateral/AND8232-D.PDF",
+    "title": "AND8232/D, PCB design guidelines that maximize the performance of TVS diodes (onsemi)",
+    "kind": "maker application note",
+    "fetched": false,
+    "note": "Not found at any onsemi address tried."
+   },
+   {
+    "url": "https://www.semtech.com/uploads/documents/si99-01.pdf",
+    "title": "Semtech SI99-01, PCB design guidelines for ESD suppression",
+    "kind": "maker application note",
+    "fetched": false,
+    "note": "The address returned a web page, not the document."
+   },
+   {
+    "url": "https://www.littelfuse.com/",
+    "title": "Littelfuse TVS diode application notes",
+    "kind": "maker application note",
+    "fetched": false,
+    "note": "littelfuse.com returned 403 to every request from the runner."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "IN-1",
+    "what": "Place the TVS as near to the connector as the design rules allow.",
+    "quote": "Place the TVS as near to the connector as design rules allow",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1 Optimizing Impedance for Dissipating ESD, Summary; PDF page 4",
+    "number": "as near as design rules allow (no distance given)",
+    "involves": "D2 (SMBJ58A), J1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-2",
+    "what": "The protected circuit should be much farther from the TVS than the TVS is from the connector, so the surge current prefers the TVS.",
+    "quote": "Place the Protected IC much further from the TVS than the TVS is to the connector",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1, Summary; PDF page 4",
+    "number": "distance TVS-to-IC much greater than connector-to-TVS",
+    "involves": "D2, J1, U1 and C2",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-3",
+    "what": "No stub to the TVS: the protected line runs from the connector straight through the TVS pad and then on.",
+    "quote": "Do not use stubs between the TVS and the Protected Line, route directly from the ESD Source to the TVS",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1, Summary; PDF page 4",
+    "number": "no stub",
+    "involves": "24 V trace at D2's cathode pad",
+    "kind": "loop",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-4",
+    "what": "Inductance in the TVS branch adds to the clamp voltage: remove the stub inductance (L2) and minimize the TVS-to-ground inductance (L3).",
+    "quote": "Thus the PCB designer needs to minimize L3 and eliminate L2.",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1 (Figure 2-1); PDF page 4",
+    "number": "minimize (TI's example: 0.25 nH adds 10 V at 8 kV ESD)",
+    "involves": "D2 pads, its ground connection",
+    "kind": "loop",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-5",
+    "what": "TVS ground: connect the ground pad to a ground plane on the same layer that is coupled to a ground plane on the next layer.",
+    "quote": "The TVS ground pin should connect to a same layer ground plane that is coupled with another ground plane on an immediately adjacent layer.",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.4 Optimizing Ground Schemes for ESD; PDF page 7",
+    "number": null,
+    "involves": "D2 anode pad, top ground copper, layer 2 ground plane",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-6",
+    "what": "Stitch those planes with vias, one of them right at the TVS ground pad.",
+    "quote": "These ground planes should be stitched together with VIAs, with one VIA immediately adjacent to the ground pin of the TVS",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.4 Optimizing Ground Schemes for ESD; PDF page 7",
+    "number": "one via immediately adjacent to the ground pad",
+    "involves": "D2 anode pad, ground vias",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-7",
+    "what": "Keep unprotected traces out of the area between the connector and the TVS.",
+    "quote": "Do not route unprotected circuits in the area between the ESD Source and the TVS.",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.2 Limiting EMI from ESD, Summary; PDF page 6",
+    "number": "keep-out between connector and TVS",
+    "involves": "area around J1, F1, D1, D2; other nets routed there",
+    "kind": "keep-out",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-8",
+    "what": "Avoid vias in the path from the connector to the TVS.",
+    "quote": "Avoid VIAs between the ESD Source and TVS if possible",
+    "where": "TI application note SLVA680A, ESD Protection Layout Guide; section 2.3 Routing with VIAs, Summary; PDF page 7",
+    "number": "no vias if possible",
+    "involves": "24 V path J1 - F1 - D1 - D2",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-9",
+    "what": "TI's data sheet for a surge TVS gives the same placement.",
+    "quote": "The optimum placement is close to the connector.",
+    "where": "TI TVS3300 data sheet SLVSDO2C; section 11.1 Layout Guidelines; PDF page 13",
+    "number": "close to the connector (no distance given)",
+    "involves": "D2, J1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-10",
+    "what": "ROHM: the TVS goes as close as possible to where the surge enters.",
+    "quote": "the TVS diode must be placed as close to the ESD entry source as possible",
+    "where": "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Guidelines for PCB layout', guideline 2 'Place the TVS diode close to the ESD entry source'; PDF page 5",
+    "number": "as close as possible (no distance given)",
+    "involves": "D2, J1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: words-in-order (multi-column page)"
+   },
+   {
+    "id": "IN-11",
+    "what": "ROHM: lay out so that the ground plane is directly below the diode; a long anode-to-ground connection spoils the clamping.",
+    "quote": "so that the ground plane is preferentially located directly below",
+    "where": "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Example of breakdown and countermeasures', text on the anode-side wiring (Figure 11); PDF page 3",
+    "number": "ground plane directly below the diode",
+    "involves": "D2 anode, ground plane",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-12",
+    "what": "ROHM: a few nanohenries already matter. Its example: 50 mm of 0.5 mm wide trace is 52 nH (about 1 nH per mm).",
+    "quote": "the parasitic inductance is 52 nH between the",
+    "where": "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Example of breakdown and countermeasures' (Figure 2); PDF page 2",
+    "number": "50 mm x 0.5 mm trace = 52 nH; 80 mm = 91 nH",
+    "involves": "trace lengths around D2; also a yardstick for any long power trace",
+    "kind": "loop",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-13",
+    "what": "ROHM: several vias in parallel lower the via inductance in the ground connection.",
+    "quote": "The value can be decreased by arranging several vias.",
+    "where": "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Guidelines for PCB layout', guideline 1 'Minimize the parasitic inductance due to the PCB wiring (trace)'; PDF page 4",
+    "number": "several vias",
+    "involves": "D2 ground vias",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-14",
+    "what": "onsemi: protection diodes near the connector take the surge current away from the IC.",
+    "quote": "Locating the external diode array close to the I/O connector helps to ensure that IPU2 < IPU1.",
+    "where": "onsemi application note AND8230/D; section 'Back Drive Protection' (Figure 11); PDF page 6",
+    "number": "close to the connector (no distance given)",
+    "involves": "D2, J1",
+    "kind": "placement",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-15",
+    "what": "Hot-plugging a supply into a low-ESR ceramic input capacitor rings the input to about twice the supply voltage. Measured in the article at 24 V: 57.2 V with 10 uF ceramic, about 41 V with 22 uF.",
+    "quote": "produces a voltage spike whose amplitude can easily exceed twice that of the original voltage step",
+    "where": "G. Perica (Linear Technology), EDN 10 May 2001 (magazine version of AN88), third-party mirror; page 1 (introduction; Figure 1 and Table 1)",
+    "number": "up to 2 x VIN (48 V on a 24 V supply); 57.2 V measured with 10 uF + 1 uH",
+    "involves": "J1 hot-plug, C2 (2.2 uF ceramic), cable inductance",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-16",
+    "what": "A TVS only clamps the ring, it does not remove it.",
+    "quote": "transient is clamped but not",
+    "where": "G. Perica (Linear Technology), EDN 10 May 2001 (magazine version of AN88), third-party mirror; section 'Input-voltage transients' (Figure 7, Table 3); PDF page 4",
+    "number": "30 V TVS: 32 to 35 V peak in the article",
+    "involves": "D2",
+    "kind": "other",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-17",
+    "what": "The article's best fix is an aluminum electrolytic in parallel with the ceramic: 47 uF, 0.44 ohm ESR gave no overshoot (25 V peak) with a 22 uF ceramic.",
+    "quote": "ESR to provide critical damping of the 22-µF ceramic capacitor",
+    "where": "G. Perica (Linear Technology), EDN 10 May 2001 (magazine version of AN88), third-party mirror; section 'Optimizing input capacitors' (Figure 8, Table 4); PDF page 4",
+    "number": "47 uF, ESR 0.44 ohm for 22 uF ceramic and 1 uH",
+    "involves": "C1 (33 uF electrolytic) beside C2",
+    "kind": "value",
+    "quote_check": "found in the extracted text: words-in-order (multi-column page)"
+   },
+   {
+    "id": "IN-18",
+    "what": "TI says the same for the LM5164 input: an electrolytic in parallel with the ceramics, and a short distance to the source.",
+    "quote": "use an aluminum electrolytic input capacitor in parallel with the ceramics",
+    "where": "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.3 Power Supply Recommendations; PDF page 23",
+    "number": "TI's reference: 10 uF with 0.5 ohm ESR",
+    "involves": "C1, C2, 24 V wiring",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-19",
+    "what": "TI's input-filter note gives the size of a damping capacitor: at least four times the ceramic capacitance, with ESR about sqrt(L / CIN).",
+    "quote": "An electrolytic cap Cd can be used as damping device, with value",
+    "where": "TI application report SNVA489C (AN-2162); section 4.4 Damping capacitor: Cd (equation 6: Cd >= 4 x CIN); PDF page 6",
+    "number": "Cd >= 4 x CIN; ESR about sqrt(Lf / CIN)",
+    "involves": "C1 (damping), C2 (CIN)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-20",
+    "what": "Fuse current rating: derate 25% for continuous use at 25 C, and more with temperature (the 466 data sheet's example is 0.60 of rating at 70 C).",
+    "quote": "The current rating of a fuse is typically derated 25% for operation at",
+    "where": "Littelfuse Fuseology Design Guide (2022); Fuse Selection Checklist, 1. Normal Operating Current; PDF page 4",
+    "number": "<= 0.75 A continuous for the 1 A fuse at 25 C; 0.60 A at 70 C",
+    "involves": "F1 (0466001.NRHF)",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-21",
+    "what": "Inrush pulses must stay under a fraction of the fuse's melting I2t that depends on how many pulses it must survive: 22% for 100,000, 29% for 10,000, 38% for 1,000, 48% for 100.",
+    "quote": "Pulse I2t = 22% of Nominal Melting I2t",
+    "where": "Littelfuse Fuseology Design Guide (2022); Fuse Selection Checklist, 6. Pulses, Pulse Cycle Withstand Capability table; PDF page 5",
+    "number": "nominal melting I2t 0.0423 A2s (1 A, 466 series): 0.0093 A2s for 100,000 pulses, 0.0203 A2s for 100 pulses",
+    "involves": "F1, inrush into C1 and C2 at plug-in",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-22",
+    "what": "Leave at least 10 seconds between inrush pulses.",
+    "quote": "Adequate time (10 seconds) must exist between pulse events",
+    "where": "Littelfuse Fuseology Design Guide (2022); Fuse Selection Checklist, 6. Pulses, note under the table; PDF page 5",
+    "number": ">= 10 s between pulses",
+    "involves": "F1",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-23",
+    "what": "Fuse ratings for 0466001.NRHF: 1 A, 63 V, interrupting rating 50 A at 63 V, cold resistance 0.075 ohm, melting I2t 0.0423 A2s. Reflow land pattern from the drawing: pads 1.14 x 2.03 mm, 1.52 mm gap (3.81 mm overall).",
+    "quote": "50A @63 V AC/DC",
+    "where": "Littelfuse 466 Series data sheet (revised 05/18/15), Farnell copy; Electrical Specifications by Item (row 1.00 A), PDF page 1; the land pattern is in the Dimensions drawing on PDF page 3 (read from the image)",
+    "number": "63 V; 50 A interrupting; 0.075 ohm; 0.0423 A2s; pads 1.14 x 2.03 mm, gap 1.52 mm",
+    "involves": "F1 footprint and ratings",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-24",
+    "what": "The fuse's opening current falls with temperature; the data sheet tells the user to apply its temperature curve on top of the 25% derating. Operating range -55 to 90 C.",
+    "quote": "Re-rating depicted in this curve is in addition to the standard re-rating of 25% for",
+    "where": "Littelfuse 466 Series data sheet (revised 05/18/15), Farnell copy; Temperature Re-rating Curve, note 1; PDF page 2",
+    "number": "see curve; 0.80 factor at 70 C in the example",
+    "involves": "F1 and hot neighbors (D1, U1)",
+    "kind": "thermal",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-25",
+    "what": "TVS ratings for SMBJ58A: stand-off 58 V, breakdown 64.4 to 74.6 V at 1 mA, clamp 93.6 V at 6.4 A, 600 W peak (10/1000 us), 5 W steady state at 75 C lead temperature. Suggested SMB pads: 2.50 x 2.30 mm each, 1.80 mm gap, 6.80 mm overall, 4.30 mm pad centers.",
+    "quote": "Valid provided that terminals are kept at ambient temperature.",
+    "where": "Diodes Inc. data sheet DS19002 Rev. 20-2 (SMBJ5.0(C)A - SMBJ200A); Maximum Ratings, note 5; values from the Electrical Characteristics table (row SMBJ58(C)A) and Suggested Pad Layout (SMB); PDF page 2",
+    "number": "VRWM 58 V; VBR 64.4 to 74.6 V; VC 93.6 V at 6.4 A; pads X 2.50, Y 2.30, G 1.80, X1 6.80, C 4.30 mm",
+    "involves": "D2 footprint and ratings",
+    "kind": "value",
+    "quote_check": "found in the extracted text: exact"
+   },
+   {
+    "id": "IN-26",
+    "what": "C1 (one of the three makers that sell this part number): loss tangent at most 0.14 at 100 V (120 Hz, 20 C); 33 uF 100 V is the 10 x 10 mm can with 150 mA rms ripple rating (120 Hz, 105 C). No ESR or impedance at 100 kHz is specified.",
+    "quote": "损耗角正切值(120Hz,20°C)",
+    "where": "ROQANG RVT series data sheet (LCSC copy, Chinese); characteristics table (loss tangent row) and the size / ripple-current table for 100 V parts; PDF page 1",
+    "number": "tan delta <= 0.14, so ESR <= 5.6 ohm at 120 Hz (calculated); ripple 150 mA rms",
+    "involves": "C1 (RVT2A330M1010)",
+    "kind": "value",
+    "quote_translation": "Loss tangent (120 Hz, 20 C).",
+    "quote_check": "found in the extracted text: exact"
+   }
+  ],
+  "board_notes": [
+   "All lines below are the researcher's calculations or observations, not maker statements.",
+   "Hot-plug ring: the worst case in the article is twice the supply, 48 V on a 24 V input. SMBJ58A does not conduct below its 58 V stand-off (64.4 V minimum breakdown), so D2 does nothing for this ring; it clamps only larger surges, to at most 93.6 V at 6.4 A. Everything behind it is rated 100 V (LM5164 absolute maximum VIN 100 V, C1 and C2 100 V, SS210 100 V by its part number, unverified), so a 48 V ring is inside the ratings. The 63 V fuse rating is also above it.",
+   "Damping: C1 (33 uF) is 15 times C2 (2.2 uF nominal; about 1.8 uF at 24 V), well above the 4 times of SNVA489. For a 1 to 2 uH supply lead, sqrt(L / CIN) is about 0.75 to 1.05 ohm. C1's ESR at high frequency is not specified by its makers; a general-purpose 33 uF 100 V part is probably 1 to 3 ohm at 20 C (estimate), which damps the ring but less than the ideal value.",
+   "Fuse inrush (estimate): a capacitor C charged to V through a resistance R puts C x V^2 / (2 x R) of I2t into the fuse. Assuming about 0.25 ohm in the common path (fuse 0.075 ohm cold, diode slope, connector, source) and 23.5 V, the 2.2 uF ceramic adds about 2.4 mA2s, and the 33 uF electrolytic adds 7.3 mA2s if its ESR is 1 ohm, 16.6 mA2s if 0.3 ohm, 2.8 mA2s if 3 ohm. The total is therefore somewhere between about 5 and 20 mA2s, against Littelfuse's limits of 9.3 mA2s (22% of 42.3, for 100,000 plug-ins) and 20.3 mA2s (48%, for 100 plug-ins). Live plug-in is comfortable only if C1's ESR is about 1 ohm or more, or if the supply ramps up; C1's ESR is not specified, so this should be measured or simulated.",
+   "Order of parts: the board has J1, then F1, then D1 (series Schottky), then D2 with C1 and C2. The notes above ask for the TVS near the connector with a short, wide, via-free path and a low-inductance ground. None of the fetched documents gives a rule for the order of fuse, series diode and TVS.",
+   "Fuse steady-state load: at 5 W output the 24 V input current is about 0.25 A, well under 0.75 A (1 A derated 25%)."
+  ],
+  "not_found": "ADI/Linear AN88 itself (the EDN version was read instead); onsemi AND8232; Semtech SI99-01; any Littelfuse TVS application note (site blocked). No document was found that states where the TVS should sit relative to the fuse, the series diode and the bulk capacitor; from memory (unverified), Littelfuse's notes draw the fuse upstream of the TVS so that a shorted TVS opens it. D1 (SS210): maker not given and no data sheet fetched; '2 A, 100 V Schottky' is unverified, from memory. J1: no maker or part number given, nothing fetched. C1: maker not given; the ESR at 100 kHz is not in the ROQANG or Honor Elec data sheets. The Diodes Inc. data sheet has no layout text."
+ },
+ {
+  "refs": [
+   "capacitors"
+  ],
+  "mpn": "CL31A226KAHNNNE; CL21A106KAYNNNE; CL32B225KCJSNNE",
+  "maker": "Samsung Electro-Mechanics",
+  "sources": [
+   {
+    "url": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "title": "Samsung Electro-Mechanics Component Library, MLCC electrical characteristics (same page for each part number)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "Curves were fetched as JSON from the library's own graph service (POST https://weblib.samsungsem.com/graph/mlccEcMakeGraphJson.do) and saved in /tmp/ds/power/samsung/. The library lists the 14-character part number without the trailing packaging letter E. Samsung's notice on the page: 'This Simulation Model is provided solely for reference purposes. For the characteristics of products, You have to refer to the Specifications.'"
+   },
+   {
+    "url": "https://product.samsungsem.com/mlcc/CL31A226KAHNNNE.do",
+    "title": "Samsung product pages for the three parts",
+    "kind": "maker data sheet",
+    "fetched": false,
+    "note": "Returned HTTP 500 to the runner; the component library was used instead."
+   }
+  ],
+  "requirements": [],
+  "derating": [
+   {
+    "part": "CL31A226KAHNNNE",
+    "description": "22 uF 25 V X5R 1206 (3216 metric)",
+    "dc_bias_V": 0.0,
+    "capacitance_uF": 22.3,
+    "change_percent": 0.0,
+    "measured_at": "120 Hz, 0.5 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 18.63,
+    "small_signal_model_uF_at_100kHz": 17.21,
+    "small_signal_model_uF_at_400kHz": 17.15
+   },
+   {
+    "part": "CL31A226KAHNNNE",
+    "description": "22 uF 25 V X5R 1206 (3216 metric)",
+    "dc_bias_V": 3.3,
+    "capacitance_uF": 17.73,
+    "change_percent": -20.5,
+    "measured_at": "120 Hz, 0.5 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 14.91,
+    "small_signal_model_uF_at_100kHz": 13.76,
+    "small_signal_model_uF_at_400kHz": 13.72
+   },
+   {
+    "part": "CL31A226KAHNNNE",
+    "description": "22 uF 25 V X5R 1206 (3216 metric)",
+    "dc_bias_V": 5.0,
+    "capacitance_uF": 13.84,
+    "change_percent": -38.0,
+    "measured_at": "120 Hz, 0.5 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 11.89,
+    "small_signal_model_uF_at_100kHz": 11.06,
+    "small_signal_model_uF_at_400kHz": 11.03
+   },
+   {
+    "part": "CL31A226KAHNNNE",
+    "description": "22 uF 25 V X5R 1206 (3216 metric)",
+    "dc_bias_V": 12.0,
+    "capacitance_uF": 5.808,
+    "change_percent": -74.0,
+    "measured_at": "120 Hz, 0.5 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "description": "10 uF 25 V X5R 0805 (2012 metric)",
+    "dc_bias_V": 0.0,
+    "capacitance_uF": 10.94,
+    "change_percent": 0.0,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 8.398,
+    "small_signal_model_uF_at_100kHz": 7.769,
+    "small_signal_model_uF_at_400kHz": 7.621
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "description": "10 uF 25 V X5R 0805 (2012 metric)",
+    "dc_bias_V": 3.3,
+    "capacitance_uF": 7.612,
+    "change_percent": -30.5,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "description": "10 uF 25 V X5R 0805 (2012 metric)",
+    "dc_bias_V": 5.0,
+    "capacitance_uF": 5.438,
+    "change_percent": -50.3,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 4.987,
+    "small_signal_model_uF_at_100kHz": 4.651,
+    "small_signal_model_uF_at_400kHz": 4.597
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "description": "10 uF 25 V X5R 0805 (2012 metric)",
+    "dc_bias_V": 12.0,
+    "capacitance_uF": 2.054,
+    "change_percent": -81.2,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 1.899,
+    "small_signal_model_uF_at_100kHz": 1.822,
+    "small_signal_model_uF_at_400kHz": 1.816
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "description": "2.2 uF 100 V X7R 1210 (3225 metric)",
+    "dc_bias_V": 0.0,
+    "capacitance_uF": 2.257,
+    "change_percent": 0.0,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 2.117,
+    "small_signal_model_uF_at_100kHz": 2.001,
+    "small_signal_model_uF_at_400kHz": 1.972
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "description": "2.2 uF 100 V X7R 1210 (3225 metric)",
+    "dc_bias_V": 12.0,
+    "capacitance_uF": 2.141,
+    "change_percent": -5.2,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "description": "2.2 uF 100 V X7R 1210 (3225 metric)",
+    "dc_bias_V": 24.0,
+    "capacitance_uF": 1.775,
+    "change_percent": -21.4,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false,
+    "small_signal_model_uF_at_100Hz": 1.66,
+    "small_signal_model_uF_at_100kHz": 1.569,
+    "small_signal_model_uF_at_400kHz": 1.559
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "description": "2.2 uF 100 V X7R 1210 (3225 metric)",
+    "dc_bias_V": 28.0,
+    "capacitance_uF": 1.639,
+    "change_percent": -27.4,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "description": "2.2 uF 100 V X7R 1210 (3225 metric)",
+    "dc_bias_V": 40.0,
+    "capacitance_uF": 1.236,
+    "change_percent": -45.3,
+    "measured_at": "1000 Hz, 1 Vrms, 25 C",
+    "curve": "Samsung DC-bias characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false
+   }
+  ],
+  "esr_esl": [
+   {
+    "part": "CL31A226KAHNNNE",
+    "case": "1206 (3216 metric)",
+    "dc_bias_V": 0.0,
+    "esr_mohm_at_100kHz": 4.13,
+    "esr_mohm_at_400kHz": 3.12,
+    "esr_mohm_at_1MHz": 3.89,
+    "esr_min_mohm": 3.1,
+    "esr_min_at_MHz": 0.345,
+    "impedance_mohm_at_400kHz": 20.8,
+    "self_resonance_MHz": 1.08,
+    "esl_nH_just_above_self_resonance": 1.12,
+    "esl_nH_at_10MHz": 0.504,
+    "esl_nH_at_100MHz": 0.356,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL31A226KAHNNNE",
+    "case": "1206 (3216 metric)",
+    "dc_bias_V": 3.3,
+    "esr_mohm_at_100kHz": 4.59,
+    "esr_mohm_at_400kHz": 3.33,
+    "esr_mohm_at_1MHz": 3.96,
+    "esr_min_mohm": 3.32,
+    "esr_min_at_MHz": 0.413,
+    "impedance_mohm_at_400kHz": 26.6,
+    "self_resonance_MHz": 1.29,
+    "esl_nH_just_above_self_resonance": 1.08,
+    "esl_nH_at_10MHz": 0.5,
+    "esl_nH_at_100MHz": 0.354,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL31A226KAHNNNE",
+    "case": "1206 (3216 metric)",
+    "dc_bias_V": 5.0,
+    "esr_mohm_at_100kHz": 4.86,
+    "esr_mohm_at_400kHz": 3.49,
+    "esr_mohm_at_1MHz": 4.03,
+    "esr_min_mohm": 3.46,
+    "esr_min_at_MHz": 0.438,
+    "impedance_mohm_at_400kHz": 33.7,
+    "self_resonance_MHz": 1.45,
+    "esl_nH_just_above_self_resonance": 1.04,
+    "esl_nH_at_10MHz": 0.501,
+    "esl_nH_at_100MHz": 0.353,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "case": "0805 (2012 metric)",
+    "dc_bias_V": 0.0,
+    "esr_mohm_at_100kHz": 6.41,
+    "esr_mohm_at_400kHz": 3.24,
+    "esr_mohm_at_1MHz": 2.97,
+    "esr_min_mohm": 2.86,
+    "esr_min_at_MHz": 0.708,
+    "impedance_mohm_at_400kHz": 50.7,
+    "self_resonance_MHz": 2.08,
+    "esl_nH_just_above_self_resonance": 0.712,
+    "esl_nH_at_10MHz": 0.292,
+    "esl_nH_at_100MHz": 0.175,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "case": "0805 (2012 metric)",
+    "dc_bias_V": 5.0,
+    "esr_mohm_at_100kHz": 8.47,
+    "esr_mohm_at_400kHz": 3.87,
+    "esr_mohm_at_1MHz": 3.51,
+    "esr_min_mohm": 3.23,
+    "esr_min_at_MHz": 0.9,
+    "impedance_mohm_at_400kHz": 85.1,
+    "self_resonance_MHz": 2.81,
+    "esl_nH_just_above_self_resonance": 0.662,
+    "esl_nH_at_10MHz": 0.312,
+    "esl_nH_at_100MHz": 0.174,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "case": "0805 (2012 metric)",
+    "dc_bias_V": 12.0,
+    "esr_mohm_at_100kHz": 11.8,
+    "esr_mohm_at_400kHz": 5.23,
+    "esr_mohm_at_1MHz": 5.07,
+    "esr_min_mohm": 4.18,
+    "esr_min_at_MHz": 0.847,
+    "impedance_mohm_at_400kHz": 217.0,
+    "self_resonance_MHz": 4.81,
+    "esl_nH_just_above_self_resonance": 0.585,
+    "esl_nH_at_10MHz": 0.366,
+    "esl_nH_at_100MHz": 0.173,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "case": "1210 (3225 metric)",
+    "dc_bias_V": 0.0,
+    "esr_mohm_at_100kHz": 16.0,
+    "esr_mohm_at_400kHz": 7.64,
+    "esr_mohm_at_1MHz": 5.95,
+    "esr_min_mohm": 5.78,
+    "esr_min_at_MHz": 1.54,
+    "impedance_mohm_at_400kHz": 200.0,
+    "self_resonance_MHz": 3.57,
+    "esl_nH_just_above_self_resonance": 0.978,
+    "esl_nH_at_10MHz": 0.586,
+    "esl_nH_at_100MHz": 0.361,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "case": "1210 (3225 metric)",
+    "dc_bias_V": 24.0,
+    "esr_mohm_at_100kHz": 19.1,
+    "esr_mohm_at_400kHz": 8.21,
+    "esr_mohm_at_1MHz": 6.59,
+    "esr_min_mohm": 6.19,
+    "esr_min_at_MHz": 1.74,
+    "impedance_mohm_at_400kHz": 252.0,
+    "self_resonance_MHz": 4.02,
+    "esl_nH_just_above_self_resonance": 0.958,
+    "esl_nH_at_10MHz": 0.488,
+    "esl_nH_at_100MHz": 0.358,
+    "curve": "Samsung frequency-characteristic model ('Precise' model), 25 C, at the stated DC bias (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false
+   }
+  ],
+  "ac_level_dependence": [
+   {
+    "part": "CL31A226KAHNNNE",
+    "at": "120 Hz, 0 V DC, 25 C",
+    "capacitance_uF_at_0.01Vrms": 18.89,
+    "capacitance_uF_at_0.1Vrms": 19.87,
+    "capacitance_uF_at_0.5Vrms": 22.63,
+    "capacitance_uF_at_1Vrms": 24.44,
+    "curve": "Samsung AC-voltage characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226KAHNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL21A106KAYNNNE",
+    "at": "1000 Hz, 0 V DC, 25 C",
+    "capacitance_uF_at_0.01Vrms": 8.225,
+    "capacitance_uF_at_0.1Vrms": 8.456,
+    "capacitance_uF_at_0.5Vrms": 9.873,
+    "capacitance_uF_at_1Vrms": 10.86,
+    "curve": "Samsung AC-voltage characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21A106KAYNNNE",
+    "estimate": false
+   },
+   {
+    "part": "CL32B225KCJSNNE",
+    "at": "1000 Hz, 0 V DC, 25 C",
+    "capacitance_uF_at_0.01Vrms": 2.171,
+    "capacitance_uF_at_0.1Vrms": 2.163,
+    "capacitance_uF_at_0.5Vrms": 2.231,
+    "capacitance_uF_at_1Vrms": 2.293,
+    "curve": "Samsung AC-voltage characteristic curve (typical)",
+    "source": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL32B225KCJSNNE",
+    "estimate": false
+   }
+  ],
+  "estimates": [
+   {
+    "what": "Mounted inductance added by pads, vias and the plane spreading path for each ceramic capacitor on a 4-layer board",
+    "value": "roughly 0.5 to 1.5 nH on top of the body ESL",
+    "estimate": true,
+    "basis": "Engineering estimate by the researcher, not from a maker document. Extract it from the real copper if it matters."
+   },
+   {
+    "what": "ESR of C1 (RVT2A330M1010, 33 uF 100 V aluminum electrolytic) at 100 kHz and above, 20 C",
+    "value": "roughly 1 to 3 ohm; several times higher at -20 C",
+    "estimate": true,
+    "basis": "Estimate by the researcher. The maker data sheets give only tan delta <= 0.14 at 120 Hz, which works out to ESR <= 5.6 ohm at 120 Hz (calculated). For comparison, TI's evaluation board lists its 33 uF 100 V low-impedance part (Panasonic EEE-FK2A330P) as 0.7 ohm."
+   },
+   {
+    "what": "Trace inductance yardstick",
+    "value": "about 1 nH per mm for a 0.5 mm wide trace away from a plane (ROHM example: 50 mm = 52 nH); much less over an adjacent ground plane",
+    "estimate": true,
+    "basis": "ROHM's 52 nH example is from application note 66AN067E; the remark about a plane is the researcher's."
+   }
+  ],
+  "notes": [
+   "All Samsung figures are typical values at 25 C from the maker's library, not guaranteed limits. Capacitance tolerance (+/- 10%) and temperature come on top: Samsung's temperature curves give -7.3% at 85 C for the 22 uF part, -14.6% at 85 C for the 10 uF part and -5.5% at 85 C for the 2.2 uF part, all at 0 V bias.",
+   "Two capacitance figures are given per bias point because class II ceramics also depend on the AC level. The DC-bias curve is measured with 0.5 or 1 Vrms; the frequency model is a small-signal model and reads lower (see ac_level_dependence). For ripple and loop simulation of the buck (tens of millivolts of ripple) the small-signal figure at 100 kHz and above is the better choice: 11.0 uF per 22 uF part at 5 V, 13.7 uF at 3.3 V, 4.6 uF per 10 uF part at 5 V, 1.82 uF at 12 V, 1.56 uF for the 2.2 uF part at 24 V. This choice is the researcher's recommendation, not Samsung's.",
+   "The ESL in Samsung's model falls with frequency. For a single-inductor capacitor model use the value just above self-resonance: about 1.1 nH (1206), 0.6 to 0.7 nH (0805), 1.0 nH (1210)."
+  ],
+  "not_found": "Samsung's PDF specification sheets for the three parts were not retrieved (product.samsungsem.com returned HTTP 500), so no guaranteed ESR, ESL or DC-bias limit is quoted; the library gives typical curves only. The AC level assumed by the frequency model is not stated in the data retrieved."
+ }
+]

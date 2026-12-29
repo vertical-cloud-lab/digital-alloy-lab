@@ -1,0 +1,18 @@
+{
+ "generic": {
+  "capacitor_serves_something": {},
+  "inductor_has_capacitor": {},
+  "supply_pin_decoupling": {
+   "prefixes": [
+    "U",
+    "IC",
+    "A",
+    "PS"
+   ]
+  },
+  "crystal": {},
+  "protection_at_connector": {}
+ },
+ "unfitted_value_regex": "^NA[(/]",
+ "notes": "Olimex marks parts that are not fitted by their value, NA(...) or NA/..., instead of KiCad DNP flag; unfitted_value_regex (a key the patched checker reads; the current one ignores it) treats those as not fitted."
+}

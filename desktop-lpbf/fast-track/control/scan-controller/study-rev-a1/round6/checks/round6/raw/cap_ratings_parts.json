@@ -1,0 +1,18 @@
+{
+ "fitted_capacitors_on_the_board": 63,
+ "value_or_part_number_differs_from_the_stock_table": [],
+ "not_in_the_stock_table": [],
+ "in_the_stock_table_by_part_number_only": [
+  {
+   "ref": "C81",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "ref": "C82",
+   "value": "100nF",
+   "lcsc": "C14663"
+  }
+ ],
+ "on_the_board_but_not_in_design_py": []
+}

@@ -1,0 +1,784 @@
+{
+ "about": "Round 3's single-fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's own pins at each accepted time point, and 1 ns steps forced where the check failed (review/gate/numerics.py). A model result, not a measurement.",
+ "no_fault": {
+  "run": "nominal",
+  "events_per_try": [
+   0
+  ],
+  "left": 0,
+  "early_changes": 9
+ },
+ "decks": 370,
+ "decks_with_an_unexplained_state_change": 12,
+ "decks_still_with_one_after_fine_steps": [
+  "short_U27-5_U27-4"
+ ],
+ "errors": {
+  "short_U27-5_U27-4": "1.25162e-03\n Reference value :  1.25179e-03\n Reference value :  1.25196e-03\n Reference value :  1.25213e-03\n Reference value :  1.25230e-03\n Reference value :  1.25247e-03\n Reference value :  1.25265e-03\n Reference value :  1.25282e-03\n Reference value :  1.25299e-03\n Reference value :  1.25316e-03\n"
+ },
+ "verdict_changed_with_fine_steps": [
+  {
+   "id": "short_U11-1_U11-2",
+   "study": {
+    "cls": "indeterminate",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "indeterminate",
+    "worst": "degraded",
+    "props": "d"
+   }
+  },
+  {
+   "id": "short_U53-1_U53-2",
+   "study": {
+    "cls": "indeterminate",
+    "worst": "fail-safe",
+    "props": ""
+   },
+   "checked": {
+    "cls": "indeterminate",
+    "worst": "dangerous",
+    "props": "ce"
+   }
+  }
+ ],
+ "verdict_differs_from_the_study_with_no_event": [
+  {
+   "id": "open_R51-1",
+   "study": {
+    "cls": "indeterminate",
+    "worst": "dangerous",
+    "props": "be"
+   },
+   "checked": {
+    "cls": "indeterminate",
+    "worst": "dangerous",
+    "props": "b"
+   }
+  },
+  {
+   "id": "open_R51-2",
+   "study": {
+    "cls": "indeterminate",
+    "worst": "dangerous",
+    "props": "be"
+   },
+   "checked": {
+    "cls": "indeterminate",
+    "worst": "dangerous",
+    "props": "b"
+   }
+  },
+  {
+   "id": "open_R77-1",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R77-2",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R78-1",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R78-2",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R79-1",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R79-2",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R80-1",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  },
+  {
+   "id": "open_R80-2",
+   "study": {
+    "cls": "latent",
+    "worst": "latent",
+    "props": ""
+   },
+   "checked": {
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": ""
+   }
+  }
+ ],
+ "affected": {
+  "short_U54-1_U54-2": {
+   "cls": "indeterminate",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "short_U54-1_U54-2",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 24,
+     "first_events": [
+      {
+       "what": "U52 input B cleared with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    },
+    {
+     "run": "short_U54-1_U54-2_hi",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 17
+    },
+    {
+     "run": "short_U54-1_U54-2_lo",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 893,
+     "first_events": [
+      {
+       "what": "U52 input B cleared with no cause at its pins",
+       "t_us": 2104.039,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "short_U11-1_U11-2": {
+   "cls": "indeterminate",
+   "worst": "degraded",
+   "props": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "short_U11-1_U11-2",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 9
+    },
+    {
+     "run": "short_U11-1_U11-2_hi",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 12,
+     "first_events": [
+      {
+       "what": "U52 timer cleared with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "degraded",
+      "hazards": "d"
+     }
+    },
+    {
+     "run": "short_U11-1_U11-2_lo",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 51
+    }
+   ]
+  },
+  "short_U12-6_U12-5": {
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "short_U12-6_U12-5",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 3,
+     "first_events": [
+      {
+       "what": "U12 timer cleared with no cause at its pins",
+       "t_us": 2297.771,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "short_U53-1_U53-2": {
+   "cls": "indeterminate",
+   "worst": "dangerous",
+   "props": [
+    "c",
+    "e"
+   ],
+   "runs": [
+    {
+     "run": "short_U53-1_U53-2",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 4,
+     "first_events": [
+      {
+       "what": "U53 Schmitt input 1 set with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    },
+    {
+     "run": "short_U53-1_U53-2_hi",
+     "events_per_try": [
+      4,
+      0
+     ],
+     "left": 0,
+     "early_changes": 15,
+     "first_events": [
+      {
+       "what": "U56 latch cleared with no cause at its pins",
+       "t_us": 1811.022,
+       "step_ns": 131.1
+      },
+      {
+       "what": "U61 latch cleared with no cause at its pins",
+       "t_us": 1811.022,
+       "step_ns": 131.1
+      },
+      {
+       "what": "U56 latch cleared with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      },
+      {
+       "what": "U61 latch cleared with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "dangerous",
+      "hazards": "ce"
+     }
+    },
+    {
+     "run": "short_U53-1_U53-2_lo",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 36,
+     "first_events": [
+      {
+       "what": "U53 Schmitt input 1 set with no cause at its pins",
+       "t_us": 2104.039,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "short_U52-6_U52-5": {
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "short_U52-6_U52-5",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 4,
+     "first_events": [
+      {
+       "what": "U52 timer cleared with no cause at its pins",
+       "t_us": 1805.708,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "short_U10-6_U10-5": {
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "short_U10-6_U10-5",
+     "events_per_try": [
+      2,
+      0
+     ],
+     "left": 0,
+     "early_changes": 3,
+     "first_events": [
+      {
+       "what": "U10 timer cleared with no cause at its pins",
+       "t_us": 2102.555,
+       "step_ns": 200.0
+      },
+      {
+       "what": "U10 timer cleared with no cause at its pins",
+       "t_us": 2452.425,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "short_U51-6_U51-5": {
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "short_U51-6_U51-5",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 4,
+     "first_events": [
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 1362.909,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "open_C60-2": {
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "open_C60-2_up",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 5
+    },
+    {
+     "run": "open_C60-2_down",
+     "events_per_try": [
+      2,
+      0
+     ],
+     "left": 0,
+     "early_changes": 3,
+     "first_events": [
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 2230.821,
+       "step_ns": 83.1
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 2290.82,
+       "step_ns": 83.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    }
+   ]
+  },
+  "open_U10-7": {
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": [
+    "c",
+    "d",
+    "e"
+   ],
+   "runs": [
+    {
+     "run": "open_U10-7_up",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 5,
+     "first_events": [
+      {
+       "what": "U10 timer cleared with no cause at its pins",
+       "t_us": 2350.392,
+       "step_ns": 28.8
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "dangerous",
+      "hazards": "ce"
+     },
+     "with_fine_steps": {
+      "cls": "dangerous",
+      "hazards": "ce"
+     }
+    },
+    {
+     "run": "open_U10-7_down",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 8
+    }
+   ]
+  },
+  "open_U13-4": {
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": [],
+   "runs": [
+    {
+     "run": "open_U13-4_up",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 3,
+     "first_events": [
+      {
+       "what": "U53 Schmitt input 3 cleared with no cause at its pins",
+       "t_us": 10.506,
+       "step_ns": 200.0
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    },
+    {
+     "run": "open_U13-4_down",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 9
+    }
+   ]
+  },
+  "open_U51-7": {
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": [
+    "b",
+    "e"
+   ],
+   "runs": [
+    {
+     "run": "open_U51-7_up",
+     "events_per_try": [
+      24,
+      0
+     ],
+     "left": 0,
+     "early_changes": 4,
+     "first_events": [
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 170.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 230.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 290.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 350.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 410.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 470.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 770.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 830.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 890.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 950.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 1010.922,
+       "step_ns": 49.7
+      },
+      {
+       "what": "U51 timer cleared with no cause at its pins",
+       "t_us": 1070.922,
+       "step_ns": 49.7
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    },
+    {
+     "run": "open_U51-7_down",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 11
+    }
+   ]
+  },
+  "open_U52-7": {
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": [
+    "c",
+    "e"
+   ],
+   "runs": [
+    {
+     "run": "open_U52-7_up",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "early_changes": 18,
+     "first_events": [
+      {
+       "what": "U52 timer cleared with no cause at its pins",
+       "t_us": 620.813,
+       "step_ns": 86.6
+      }
+     ],
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     }
+    },
+    {
+     "run": "open_U52-7_down",
+     "events_per_try": [
+      0
+     ],
+     "left": 0,
+     "early_changes": 8
+    }
+   ]
+  }
+ }
+}

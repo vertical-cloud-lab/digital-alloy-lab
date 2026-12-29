@@ -1,0 +1,74 @@
+{
+ "same_as_round_2b": true,
+ "pairs": [
+  {
+   "pair": "FIELD | HEAD",
+   "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+   "tracks_vias_pours_gap_seen_from_above_mm": 45.25,
+   "nearest_pad_to_pad_mm": null,
+   "nearest_pads": null,
+   "nearest_pad_to_other_domain_copper_mm": 46.225,
+   "that_pad": "C19.1"
+  },
+  {
+   "pair": "FIELD | LASER",
+   "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+   "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+   "nearest_pad_to_pad_mm": 6.308,
+   "nearest_pads": [
+    "D41.1",
+    "PS2.4"
+   ],
+   "nearest_pad_to_other_domain_copper_mm": 4.755,
+   "that_pad": "D41.1"
+  },
+  {
+   "pair": "FIELD | LOGIC",
+   "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+   "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+   "nearest_pad_to_pad_mm": 4.3,
+   "nearest_pads": [
+    "U41.1",
+    "U41.4"
+   ],
+   "nearest_pad_to_other_domain_copper_mm": 3.9,
+   "that_pad": "U41.1"
+  },
+  {
+   "pair": "HEAD | LASER",
+   "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+   "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+   "nearest_pad_to_pad_mm": 5.125,
+   "nearest_pads": [
+    "C19.2",
+    "U21.5"
+   ],
+   "nearest_pad_to_other_domain_copper_mm": 4.15,
+   "that_pad": "U21.5"
+  },
+  {
+   "pair": "HEAD | LOGIC",
+   "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+   "tracks_vias_pours_gap_seen_from_above_mm": 2.827,
+   "nearest_pad_to_pad_mm": 0.94,
+   "nearest_pads": [
+    "PS1.3",
+    "PS1.2"
+   ],
+   "nearest_pad_to_other_domain_copper_mm": 1.54,
+   "that_pad": "PS1.3"
+  },
+  {
+   "pair": "LASER | LOGIC",
+   "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+   "tracks_vias_pours_gap_seen_from_above_mm": 2.827,
+   "nearest_pad_to_pad_mm": 0.94,
+   "nearest_pads": [
+    "PS2.3",
+    "PS2.2"
+   ],
+   "nearest_pad_to_other_domain_copper_mm": 1.54,
+   "that_pad": "PS2.3"
+  }
+ ]
+}

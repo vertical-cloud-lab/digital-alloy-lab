@@ -1,0 +1,27 @@
+{
+ "board": "round2.kicad_pcb",
+ "board_sha256": "5eb25e9adbaefc90f7a802d70ad9426aed13a305b6ce10d9c95d3f05b0c652ee",
+ "rule_file": "round2.kicad_dru",
+ "rule_file_sha256": "85bcc66785efe82f6f7267d04bcdb5f9aef37c674f16b686a8c888301516d773",
+ "rule_file_is_the_boards_own": true,
+ "project_file_sha256": "4514b2b62444ed095f013c09007006b59c008f5dba350e0a5898525c7e01bb89",
+ "boards_own_project_file_differs_from_the_sources": false,
+ "schematic_sha256": {
+  "field.kicad_sch": "11aa42ca4342ba38",
+  "head.kicad_sch": "7df042d9e380a41f",
+  "laser.kicad_sch": "c6b133ea48c37634",
+  "mcu.kicad_sch": "cd059d1d43361dbd",
+  "permit.kicad_sch": "5026a80485213af8",
+  "power.kicad_sch": "da24486144942c55",
+  "scan-controller.kicad_sch": "842796bc399151ba"
+ },
+ "design_py_sha256": "cbbd122350e91ebbc2dda4eb54e30596f2874961b80231419569636338c511a6",
+ "order_files_in_the_source_folder": [
+  "jlc/scan-controller-bom.csv",
+  "jlc/scan-controller-cpl.csv",
+  "jlc_footprint_check/result.json",
+  "jlc_parts.json"
+ ],
+ "netlist_components": 226,
+ "netlist_nets": 164
+}

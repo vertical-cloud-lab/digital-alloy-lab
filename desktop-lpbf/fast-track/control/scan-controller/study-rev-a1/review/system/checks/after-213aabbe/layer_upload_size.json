@@ -1,0 +1,31 @@
+{
+ "records_per_packet": 84,
+ "record_bytes": 12,
+ "payload_bytes": 1024,
+ "controller_list_limit_records": 16384,
+ "coupons on the d40 bed": {
+  "layers_sampled": 50,
+  "layers_in_program": 500,
+  "records_median": 1631,
+  "records_max": 1931,
+  "bytes_max": 23172,
+  "packets_max": 23,
+  "share_of_the_controllers_list_limit": 0.12,
+  "host_build_and_check_s_median": 0.004,
+  "host_build_and_check_s_max": 0.006,
+  "of_which_check_s": 0.004
+ },
+ "t3 bars on the t3 bed": {
+  "layers_sampled": 37,
+  "layers_in_program": 366,
+  "records_median": 7023,
+  "records_max": 9462,
+  "bytes_max": 113544,
+  "packets_max": 113,
+  "share_of_the_controllers_list_limit": 0.58,
+  "host_build_and_check_s_median": 0.014,
+  "host_build_and_check_s_max": 0.021,
+  "of_which_check_s": 0.005
+ },
+ "note": "host times are from the computer that ran this script, not the Pi 5; the USB link and the Pico's own handling of each packet are not timed here"
+}

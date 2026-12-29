@@ -1,0 +1,402 @@
+{
+ "about": "SPICE checks of the logic model (review/gate/pairs.py), on round 3's own deck. A model result, not a measurement.",
+ "single faults: model against round3/faults.jsonl": {
+  "compared": 27,
+  "agree": 27,
+  "rows": [
+   {
+    "model_fault": "GATE_FINAL stuck high",
+    "solder_fault": "short_U57-5_U57-4",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "GATE_B stuck high",
+    "solder_fault": "short_U59-4_U59-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "NGATE stuck low",
+    "solder_fault": "short_U20-6_U20-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "NARM stuck low",
+    "solder_fault": "short_U21-6_U21-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "NARM stuck low (Q2 1-2)",
+    "solder_fault": "short_Q2-1_Q2-2",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "ARM_L stuck high (Q2 drain open)",
+    "solder_fault": "open_Q2-3",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "ARM_L stuck high (Q2 source open)",
+    "solder_fault": "open_Q2-2",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "pin Q2.1 reads low",
+    "solder_fault": "open_Q2-1",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "ARM_L stuck high (R32 open)",
+    "solder_fault": "open_R32-1",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "PERMIT stuck high",
+    "solder_fault": "short_U57-6_U57-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "PERMIT_B stuck high",
+    "solder_fault": "short_U61-4_U61-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "PERMIT_B stuck high (U59 5-6)",
+    "solder_fault": "short_U59-5_U59-6",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "PERMITS_B stuck high",
+    "solder_fault": "short_U58-4_U58-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "PERMITS_B stuck high (U61 5-6)",
+    "solder_fault": "short_U61-5_U61-6",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "P1_OK_B stuck high",
+    "solder_fault": "short_U60-4_U60-5",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "NFAULT stuck high",
+    "solder_fault": "short_U58-5_U58-6",
+    "model": "dangerous e",
+    "spice": "degraded e",
+    "agree": true
+   },
+   {
+    "model_fault": "IN1 stuck low",
+    "solder_fault": "short_U41-4_U41-3",
+    "model": "dangerous be",
+    "spice": "dangerous be",
+    "agree": true
+   },
+   {
+    "model_fault": "IN2 stuck low",
+    "solder_fault": "short_U42-4_U42-3",
+    "model": "dangerous be",
+    "spice": "dangerous b",
+    "agree": true
+   },
+   {
+    "model_fault": "P2_OK stuck high",
+    "solder_fault": "short_U51-7_U51-6",
+    "model": "dangerous be",
+    "spice": "dangerous be",
+    "agree": true
+   },
+   {
+    "model_fault": "T_max timer never runs out",
+    "solder_fault": "short_U52-7_U52-6",
+    "model": "dangerous ce",
+    "spice": "dangerous ce",
+    "agree": true
+   },
+   {
+    "model_fault": "T_max timer never runs out (JP2)",
+    "solder_fault": "short_JP2-1_JP2-2",
+    "model": "dangerous ce",
+    "spice": "dangerous ce",
+    "agree": true
+   },
+   {
+    "model_fault": "pin U59.1 reads high",
+    "solder_fault": "open_U59-1",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "pin U59.6 reads high",
+    "solder_fault": "open_U59-6",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "pin U58.1 reads high",
+    "solder_fault": "open_U58-1",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "pin U61.6 reads high",
+    "solder_fault": "open_U61-6",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "pin U60.1 reads low",
+    "solder_fault": "open_U60-1",
+    "model": "hidden",
+    "spice": "latent",
+    "agree": true
+   },
+   {
+    "model_fault": "GATE_REQ stuck high",
+    "solder_fault": "short_A1-11_A1-12",
+    "model": "dangerous a",
+    "spice": "dangerous ad",
+    "agree": true
+   }
+  ]
+ },
+ "no fault": {
+  "a": 0.0,
+  "b": 0.0,
+  "c": 0.0,
+  "d": 0.0,
+  "e": 0.0
+ },
+ "pairs": {
+  "U57 4-5 + U59 4-5 (both channel outputs to +3V3)": {
+   "model_expects": "abcde",
+   "spice_hazards": "abcde",
+   "us": {
+    "a": 1059.9,
+    "b": 228.9,
+    "c": 80.0,
+    "d": 139.1,
+    "e": 546.4
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  },
+  "U20 5-6 + U21 5-6 (both isolator outputs to GND_L)": {
+   "model_expects": "abcde",
+   "spice_hazards": "abcde",
+   "us": {
+    "a": 1059.9,
+    "b": 228.9,
+    "c": 80.0,
+    "d": 139.1,
+    "e": 548.1
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  },
+  "U57 4-5 + Q2 drain open": {
+   "model_expects": "abcde",
+   "spice_hazards": "abcde",
+   "us": {
+    "a": 1059.9,
+    "b": 228.9,
+    "c": 80.0,
+    "d": 139.1,
+    "e": 546.4
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  },
+  "U20 5-6 + U59 4-5": {
+   "model_expects": "abcde",
+   "spice_hazards": "abcde",
+   "us": {
+    "a": 1059.9,
+    "b": 228.9,
+    "c": 80.0,
+    "d": 139.1,
+    "e": 546.4
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  },
+  "U56 4-5 + U61 4-5 (both latch outputs to +3V3)": {
+   "model_expects": "be",
+   "spice_hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 138.8,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 141.0
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  },
+  "U55 4-5 + U58 4-5 (both permit ANDs to +3V3)": {
+   "model_expects": "be",
+   "spice_hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 138.8,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 141.0
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  },
+  "U50 4-5 + U60 4-5 (both O2/valve NORs to +3V3)": {
+   "model_expects": "b",
+   "spice_hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 78.4,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 30.2
+   },
+   "on_fraction": 1.0,
+   "agree": true
+  }
+ },
+ "Pico pins 10-11 bridged": {
+  "status held high, 100 ohm, Pico pad at its 4 mA limits (as faults.py)": {
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 0.0
+  },
+  "status toggling, 100 ohm, Pico pad at its 4 mA limits": {
+   "status_source_ohm": 100,
+   "pico_low_ohm": 125.0,
+   "pico_high_ohm": 155.0,
+   "request_low_level_V": 1.83,
+   "hazards": "ace",
+   "us": {
+    "a": 356.3,
+    "b": 0.0,
+    "c": 44.0,
+    "d": 0.0,
+    "e": 22.0
+   },
+   "on_fraction": 0.548
+  },
+  "status toggling, 50 ohm, Pico pad at its 4 mA limits": {
+   "status_source_ohm": 50,
+   "pico_low_ohm": 125.0,
+   "pico_high_ohm": 155.0,
+   "request_low_level_V": 2.36,
+   "hazards": "ace",
+   "us": {
+    "a": 356.3,
+    "b": 0.0,
+    "c": 44.0,
+    "d": 0.0,
+    "e": 22.0
+   },
+   "on_fraction": 0.548
+  },
+  "status toggling, 50 ohm, Pico pad typical at 4 mA (30 / 45 ohm)": {
+   "status_source_ohm": 50,
+   "pico_low_ohm": 30.0,
+   "pico_high_ohm": 45.0,
+   "request_low_level_V": 1.24,
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 1.0
+  },
+  "status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)": {
+   "status_source_ohm": 50,
+   "pico_low_ohm": 42.0,
+   "pico_high_ohm": 57.0,
+   "request_low_level_V": 1.51,
+   "hazards": "a",
+   "us": {
+    "a": 166.5,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 0.03,
+   "note": "The level sits on the deck's 1.5 V input threshold, so the simulated on-time depends on the solver's steps and is not reliable: with numerics.py's check on, the T_max timer model still loses state here with 1 ns steps, and the on-time comes out different. What stands is the level, which is not a valid low (0.8 V maximum)."
+  },
+  "status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)": {
+   "status_source_ohm": 50,
+   "pico_low_ohm": 16.0,
+   "pico_high_ohm": 22.0,
+   "request_low_level_V": 0.8,
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 1.0
+  },
+  "status toggling, 25 ohm, Pico pad typical at 12 mA (16 / 22 ohm)": {
+   "status_source_ohm": 25,
+   "pico_low_ohm": 16.0,
+   "pico_high_ohm": 22.0,
+   "request_low_level_V": 1.29,
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 1.0
+  }
+ }
+}

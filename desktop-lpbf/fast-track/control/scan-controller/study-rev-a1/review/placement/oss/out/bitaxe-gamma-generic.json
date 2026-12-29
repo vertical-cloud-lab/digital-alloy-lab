@@ -1,0 +1,1383 @@
+{
+ "board": "https://github.com/bitaxeorg/bitaxeGamma @ f04c421e28d2 : bitaxeGamma.kicad_pcb",
+ "rules": "rules/generic-only.json",
+ "fail_on": [
+  "must",
+  "should"
+ ],
+ "gate": "failed",
+ "results": [
+  {
+   "id": "auto:serves:C20",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.1,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "C20 (100uF) on /VDD: nearest fitted user is L1.2 at 2.1 mm",
+   "parts": [
+    "C20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C15",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.85,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.19,
+   "text": "C15 (22uF) on /VDD: nearest fitted user is L1.2 at 3.8 mm",
+   "parts": [
+    "C15"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C51",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.51,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.01,
+   "text": "C51 (47uF) on /5V: nearest fitted user is J7.2 at 0.5 mm",
+   "parts": [
+    "C51"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C9",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.62,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.08,
+   "text": "C9 (2200pF) on /5V: nearest fitted user is U2.21 at 1.6 mm",
+   "parts": [
+    "C9"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C42",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.42,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.12,
+   "text": "C42 (1uF) on Net-(U8-VDDIO_12_1): nearest fitted user is U8.16 at 2.4 mm",
+   "parts": [
+    "C42"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C40",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.04,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.4,
+   "text": "C40 (1uF) on /VDD: nearest fitted user is U8.31 at 8.0 mm",
+   "parts": [
+    "C40"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C39",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.04,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.4,
+   "text": "C39 (1uF) on /VDD: nearest fitted user is U8.31 at 8.0 mm",
+   "parts": [
+    "C39"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C14",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.58,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.18,
+   "text": "C14 (22uF) on /VDD: nearest fitted user is L1.2 at 3.6 mm",
+   "parts": [
+    "C14"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C18",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.73,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C18 (100uF) on /VDD: nearest fitted user is L1.2 at 0.7 mm",
+   "parts": [
+    "C18"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C24",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.36,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.17,
+   "text": "C24 (10uF) on /3V3: nearest fitted user is U4.2 at 3.4 mm",
+   "parts": [
+    "C24"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C16",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.59,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.18,
+   "text": "C16 (22uF) on /VDD: nearest fitted user is L1.2 at 3.6 mm",
+   "parts": [
+    "C16"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C45",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.29,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.16,
+   "text": "C45 (1uF) on Net-(U8-VDDIO_08_1): nearest fitted user is U8.17 at 3.3 mm",
+   "parts": [
+    "C45"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C10",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 9.49,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "C10 (4.7uF) on Net-(U2-VDD5): nearest fitted user is U2.28 at 9.5 mm",
+   "parts": [
+    "C10"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C35",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.8,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.14,
+   "text": "C35 (1uF) on /BM1370/1V2: nearest fitted user is U7.4 at 2.8 mm",
+   "parts": [
+    "C35"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C4",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.06,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C4 (47uF) on /5V: nearest fitted user is J1.1 at 6.1 mm",
+   "parts": [
+    "C4"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C6",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.38,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C6 (4700pF) on /5V: nearest fitted user is U2.21 at 0.4 mm",
+   "parts": [
+    "C6"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C25",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.44,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "C25 (0.1uF) on /3V3: nearest fitted user is U4.2 at 5.4 mm",
+   "parts": [
+    "C25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C27",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.81,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C27 (1uF) on /5V: nearest fitted user is U6.3 at 0.8 mm",
+   "parts": [
+    "C27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C29",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.68,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C29 (0.1uF) on /BM1370/1V2: nearest fitted user is U7.4 at 0.7 mm",
+   "parts": [
+    "C29"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C43",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.73,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.22,
+   "text": "C43 (100uF) on /VDD: nearest fitted user is U8.31 at 8.7 mm",
+   "parts": [
+    "C43"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C49",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.89,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C49 (0.1uF) on /3V3: nearest fitted user is U9.15 at 1.9 mm",
+   "parts": [
+    "C49"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C38",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.04,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.4,
+   "text": "C38 (0.1uF) on /VDD: nearest fitted user is U8.31 at 8.0 mm",
+   "parts": [
+    "C38"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C23",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.82,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C23 (1uF) on /3V3: nearest fitted user is U3.5 at 1.8 mm",
+   "parts": [
+    "C23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C19",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.61,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C19 (100uF) on /VDD: nearest fitted user is L1.2 at 0.6 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C7",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.84,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.14,
+   "text": "C7 (1uF) on /5V: nearest fitted user is U2.21 at 2.8 mm",
+   "parts": [
+    "C7"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C53",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.92,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.25,
+   "text": "C53 (0.1uF) on /5V: nearest fitted user is J6.2 at 4.9 mm",
+   "parts": [
+    "C53"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C48",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.79,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.24,
+   "text": "C48 (1uF) on /BM1370/VDD3_1: nearest fitted user is U8.28 at 4.8 mm",
+   "parts": [
+    "C48"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C28",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.05,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.25,
+   "text": "C28 (1uF) on /BM1370/VDD3_0: nearest fitted user is U8.3 at 5.0 mm",
+   "parts": [
+    "C28"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C5",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 7.57,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "C5 (1uF) on Net-(U2-AVIN): nearest fitted user is U2.26 at 7.6 mm",
+   "parts": [
+    "C5"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C17",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.55,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C17 (100uF) on /VDD: nearest fitted user is L1.2 at 3.6 mm",
+   "parts": [
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C26",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.95,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "C26 (1uF) on /5V: nearest fitted user is U5.3 at 0.9 mm",
+   "parts": [
+    "C26"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C47",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.27,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.26,
+   "text": "C47 (0.1uF) on /BM1370/1V2: nearest fitted user is U9.16 at 5.3 mm",
+   "parts": [
+    "C47"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C33",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.99,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C33 (1uF) on /BM1370/0V8: nearest fitted user is U8.14 at 3.0 mm",
+   "parts": [
+    "C33"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C37",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.04,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.4,
+   "text": "C37 (0.1uF) on /VDD: nearest fitted user is U8.31 at 8.0 mm",
+   "parts": [
+    "C37"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C3",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.29,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.21,
+   "text": "C3 (47uF) on /5V: nearest fitted user is J1.1 at 8.3 mm",
+   "parts": [
+    "C3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C52",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.4,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "C52 (0.1uF) on /5V: nearest fitted user is J7.2 at 5.4 mm",
+   "parts": [
+    "C52"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C21",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.82,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C21 (1uF) on /5V: nearest fitted user is U3.1 at 1.8 mm",
+   "parts": [
+    "C21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C30",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C30 (1uF) on /BM1370/1V2: nearest fitted user is U5.5 at 1.1 mm",
+   "parts": [
+    "C30"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C2",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.61,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.23,
+   "text": "C2 (10uF) on /5V: nearest fitted user is U2.22 at 4.6 mm",
+   "parts": [
+    "C2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C31",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.12,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C31 (1uF) on /BM1370/0V8: nearest fitted user is U6.5 at 1.1 mm",
+   "parts": [
+    "C31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:inductor:L1:/VDD",
+   "type": "inductor_has_capacitor",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.61,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.3,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.22,
+   "text": "L1.2 (300nH) on /VDD: nearest capacitor to ground is C19 (100uF) at 0.6 mm, 3.3 mm of copper",
+   "parts": [
+    "L1",
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U6:/5V",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.81,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.54,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.16,
+   "text": "U6 (MCP1824T-0802E) pin 3 on /5V: nearest capacitor C27 (1uF) at 0.8 mm, 1.5 mm of copper",
+   "parts": [
+    "U6",
+    "C27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U6:/BM1370/0V8",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.12,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.28,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.22,
+   "text": "U6 (MCP1824T-0802E) pin 5 on /BM1370/0V8: nearest capacitor C31 (1uF) at 1.1 mm, 2.3 mm of copper",
+   "parts": [
+    "U6",
+    "C31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U7:/BM1370/1V2",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.68,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.26,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.14,
+   "text": "U7 (25MHz) pin 4 on /BM1370/1V2: nearest capacitor C29 (0.1uF) at 0.7 mm, 1.3 mm of copper",
+   "parts": [
+    "U7",
+    "C29"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U10:/3V3:1",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 38.19,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 40.92,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 7.64,
+   "text": "U10 (EMC2101) pin 1 on /3V3: nearest capacitor C49 (0.1uF) at 38.2 mm, 40.9 mm of copper",
+   "parts": [
+    "U10",
+    "C49"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U5:/5V",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.95,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.68,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.19,
+   "text": "U5 (MCP1824T-1202E/OT) pin 3 on /5V: nearest capacitor C26 (1uF) at 0.9 mm, 1.7 mm of copper",
+   "parts": [
+    "U5",
+    "C26"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U5:/BM1370/1V2",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.23,
+   "text": "U5 (MCP1824T-1202E/OT) pin 5 on /BM1370/1V2: nearest capacitor C30 (1uF) at 1.1 mm, 2.2 mm of copper",
+   "parts": [
+    "U5",
+    "C30"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U9:/3V3:15",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.89,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.06,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "U9 (SN74AVC4T774) pin 15 on /3V3: nearest capacitor C49 (0.1uF) at 1.9 mm, 3.1 mm of copper",
+   "parts": [
+    "U9",
+    "C49"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U9:/BM1370/1V2:16",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.27,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.41,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.05,
+   "text": "U9 (SN74AVC4T774) pin 16 on /BM1370/1V2: nearest capacitor C47 (0.1uF) at 5.3 mm, 7.4 mm of copper",
+   "parts": [
+    "U9",
+    "C47"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U3:/5V:1",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.82,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.41,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.36,
+   "text": "U3 (RT9080-33GJ5) pin 1 on /5V: nearest capacitor C21 (1uF) at 1.8 mm, 2.4 mm of copper",
+   "parts": [
+    "U3",
+    "C21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:/3V3:2",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.36,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.79,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.67,
+   "text": "U4 (ESP32-S3-WROOM-1) pin 2 on /3V3: nearest capacitor C24 (10uF) at 3.4 mm, 4.8 mm of copper",
+   "parts": [
+    "U4",
+    "C24"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/VDD1_0:1",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.43,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.91,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.29,
+   "text": "U8 (BM1370_mode1) pin 1 on /BM1370/VDD1_0: nearest capacitor C34 (1uF) at 6.4 mm, 7.9 mm of copper",
+   "parts": [
+    "U8",
+    "C34"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/VDD2_0:2",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.58,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.64,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.12,
+   "text": "U8 (BM1370_mode1) pin 2 on /BM1370/VDD2_0: nearest capacitor C32 (1uF) at 5.6 mm, 7.6 mm of copper",
+   "parts": [
+    "U8",
+    "C32"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/VDD3_0:3",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.05,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.25,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.01,
+   "text": "U8 (BM1370_mode1) pin 3 on /BM1370/VDD3_0: nearest capacitor C28 (1uF) at 5.0 mm, 7.2 mm of copper",
+   "parts": [
+    "U8",
+    "C28"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/0V8:14",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.99,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.91,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.6,
+   "text": "U8 (BM1370_mode1) pin 14 on /BM1370/0V8: nearest capacitor C33 (1uF) at 3.0 mm, 5.9 mm of copper",
+   "parts": [
+    "U8",
+    "C33"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/1V2:15",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.1,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 8.57,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.71,
+   "text": "U8 (BM1370_mode1) pin 15 on /BM1370/1V2: nearest capacitor C35 (1uF) at 3.1 mm, 8.6 mm of copper",
+   "parts": [
+    "U8",
+    "C35"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:Net-(U8-VDDIO_12_1):16",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.42,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.13,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.48,
+   "text": "U8 (BM1370_mode1) pin 16 on Net-(U8-VDDIO_12_1): nearest capacitor C42 (1uF) at 2.4 mm, 5.1 mm of copper",
+   "parts": [
+    "U8",
+    "C42"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:Net-(U8-VDDIO_08_1):17",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.29,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.56,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.66,
+   "text": "U8 (BM1370_mode1) pin 17 on Net-(U8-VDDIO_08_1): nearest capacitor C45 (1uF) at 3.3 mm, 6.6 mm of copper",
+   "parts": [
+    "U8",
+    "C45"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/VDD3_1:28",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.79,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.02,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.96,
+   "text": "U8 (BM1370_mode1) pin 28 on /BM1370/VDD3_1: nearest capacitor C48 (1uF) at 4.8 mm, 7.0 mm of copper",
+   "parts": [
+    "U8",
+    "C48"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/VDD2_1:29",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.47,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.49,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.09,
+   "text": "U8 (BM1370_mode1) pin 29 on /BM1370/VDD2_1: nearest capacitor C46 (1uF) at 5.5 mm, 7.5 mm of copper",
+   "parts": [
+    "U8",
+    "C46"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/BM1370/VDD1_1:30",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.37,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.49,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.27,
+   "text": "U8 (BM1370_mode1) pin 30 on /BM1370/VDD1_1: nearest capacitor C44 (1uF) at 6.4 mm, 7.5 mm of copper",
+   "parts": [
+    "U8",
+    "C44"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/VDD:31",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 8.04,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 13.48,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.61,
+   "text": "U8 (BM1370_mode1) pin 31 on /VDD: nearest capacitor C40 (1uF) at 8.0 mm, 13.5 mm of copper",
+   "parts": [
+    "U8",
+    "C40"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

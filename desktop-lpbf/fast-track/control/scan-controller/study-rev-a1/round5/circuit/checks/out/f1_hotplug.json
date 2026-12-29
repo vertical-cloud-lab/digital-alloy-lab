@@ -1,0 +1,60 @@
+{
+ "i2t_melt": 0.0423,
+ "pulse_rule": "Littelfuse Fuseology guide: 48 % of melting I2t for 100 pulses, 38 % for 1,000, 22 % for 100,000",
+ "rows": [
+  {
+   "feed": "PR 506 feed: 2 x 1.41 m of 20 AWG",
+   "esr": 0.3,
+   "peak_a": 37.2,
+   "peak_v": 23.8,
+   "i2t": 0.01929,
+   "pct_of_melt": 45.6,
+   "closed_form_i2t": 0.01987
+  },
+  {
+   "feed": "PR 506 feed: 2 x 1.41 m of 20 AWG",
+   "esr": 1.0,
+   "peak_a": 30.2,
+   "peak_v": 23.8,
+   "i2t": 0.01014,
+   "pct_of_melt": 24.0,
+   "closed_form_i2t": 0.0111
+  },
+  {
+   "feed": "PR 506 feed: 2 x 1.41 m of 20 AWG",
+   "esr": 3.0,
+   "peak_a": 28.4,
+   "peak_v": 28.9,
+   "i2t": 0.00572,
+   "pct_of_melt": 13.5,
+   "closed_form_i2t": 0.00662
+  },
+  {
+   "feed": "bench leads: 2 x 0.5 m of 18 AWG",
+   "esr": 0.3,
+   "peak_a": 50.8,
+   "peak_v": 23.8,
+   "i2t": 0.02256,
+   "pct_of_melt": 53.3,
+   "closed_form_i2t": 0.02341
+  },
+  {
+   "feed": "bench leads: 2 x 0.5 m of 18 AWG",
+   "esr": 1.0,
+   "peak_a": 44.9,
+   "peak_v": 23.9,
+   "i2t": 0.01171,
+   "pct_of_melt": 27.7,
+   "closed_form_i2t": 0.0128
+  },
+  {
+   "feed": "bench leads: 2 x 0.5 m of 18 AWG",
+   "esr": 3.0,
+   "peak_a": 43.3,
+   "peak_v": 28.8,
+   "i2t": 0.00697,
+   "pct_of_melt": 16.5,
+   "closed_form_i2t": 0.00794
+  }
+ ]
+}

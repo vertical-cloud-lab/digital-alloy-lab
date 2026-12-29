@@ -1,0 +1,967 @@
+{
+ "limit_mm": 0.3,
+ "a": {
+  "board": "board.json",
+  "via_pad_pairs": 32,
+  "by_distance": {
+   "0.15-0.20": 28,
+   "0.20-0.25": 2,
+   "0.25-0.30": 2
+  },
+  "via_via_pairs": 4,
+  "pairs": [
+   {
+    "via": [
+     82.695,
+     74.74
+    ],
+    "via_net": "NARM",
+    "pad": "TP40.1",
+    "pad_net": "+12V_L",
+    "part": "12VL",
+    "side": "F",
+    "ring_to_pad_mm": 0.152,
+    "hole_to_pad_mm": 0.302
+   },
+   {
+    "via": [
+     71.537,
+     30.968
+    ],
+    "via_net": "WD_CLR",
+    "pad": "U51.2",
+    "pad_net": "+3V3",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.154,
+    "hole_to_pad_mm": 0.304
+   },
+   {
+    "via": [
+     67.531,
+     13.881
+    ],
+    "via_net": "SYNC_OK",
+    "pad": "U10.6",
+    "pad_net": "WDS_C",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.156,
+    "hole_to_pad_mm": 0.306
+   },
+   {
+    "via": [
+     85.4,
+     34.475
+    ],
+    "via_net": "DWELL_WIN",
+    "pad": "C61.1",
+    "pad_net": "DW_C",
+    "part": "1uF 50V X7R",
+    "side": "F",
+    "ring_to_pad_mm": 0.158,
+    "hole_to_pad_mm": 0.308
+   },
+   {
+    "via": [
+     93.17,
+     63.025
+    ],
+    "via_net": "GND_L",
+    "pad": "U24.7",
+    "pad_net": "L_MOSI",
+    "part": "DAC8551IADGKR",
+    "side": "F",
+    "ring_to_pad_mm": 0.159,
+    "hole_to_pad_mm": 0.309
+   },
+   {
+    "via": [
+     73.497,
+     30.75
+    ],
+    "via_net": "+3V3",
+    "pad": "U51.1",
+    "pad_net": "IN4",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.16,
+    "hole_to_pad_mm": 0.31
+   },
+   {
+    "via": [
+     73.497,
+     30.75
+    ],
+    "via_net": "+3V3",
+    "pad": "U51.3",
+    "pad_net": "WD_CLR",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.16,
+    "hole_to_pad_mm": 0.31
+   },
+   {
+    "via": [
+     95.888,
+     53.241
+    ],
+    "via_net": "GND_L",
+    "pad": "U23.16",
+    "pad_net": "+5V_L",
+    "part": "CA-IS3741LW",
+    "side": "F",
+    "ring_to_pad_mm": 0.16,
+    "hole_to_pad_mm": 0.31
+   },
+   {
+    "via": [
+     90.464,
+     30.114
+    ],
+    "via_net": "DWELL_WIN",
+    "pad": "U53.2",
+    "pad_net": "NFAULT",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.161,
+    "hole_to_pad_mm": 0.311
+   },
+   {
+    "via": [
+     93.164,
+     64.975
+    ],
+    "via_net": "L_CS",
+    "pad": "U24.6",
+    "pad_net": "L_SCLK",
+    "part": "DAC8551IADGKR",
+    "side": "F",
+    "ring_to_pad_mm": 0.162,
+    "hole_to_pad_mm": 0.312
+   },
+   {
+    "via": [
+     64.462,
+     22.112
+    ],
+    "via_net": "GND",
+    "pad": "U12.2",
+    "pad_net": "WD_HB",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.163,
+    "hole_to_pad_mm": 0.313
+   },
+   {
+    "via": [
+     63.696,
+     23.25
+    ],
+    "via_net": "WD_CLR",
+    "pad": "U12.2",
+    "pad_net": "WD_HB",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.165,
+    "hole_to_pad_mm": 0.315
+   },
+   {
+    "via": [
+     63.696,
+     23.25
+    ],
+    "via_net": "WD_CLR",
+    "pad": "U12.4",
+    "pad_net": "GND",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.165,
+    "hole_to_pad_mm": 0.315
+   },
+   {
+    "via": [
+     93.258,
+     31.892
+    ],
+    "via_net": "BTN",
+    "pad": "U53.6",
+    "pad_net": "FAULT_F",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.166,
+    "hole_to_pad_mm": 0.317
+   },
+   {
+    "via": [
+     67.541,
+     23.891
+    ],
+    "via_net": "HB_OK",
+    "pad": "U12.6",
+    "pad_net": "WDH_C",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.166,
+    "hole_to_pad_mm": 0.316
+   },
+   {
+    "via": [
+     73.043,
+     30.109
+    ],
+    "via_net": "IN4",
+    "pad": "U51.2",
+    "pad_net": "+3V3",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.166,
+    "hole_to_pad_mm": 0.316
+   },
+   {
+    "via": [
+     31.634,
+     68.163
+    ],
+    "via_net": "GND_H",
+    "pad": "U37.4",
+    "pad_net": "H_Z",
+    "part": "SP3485EN",
+    "side": "F",
+    "ring_to_pad_mm": 0.171,
+    "hole_to_pad_mm": 0.321
+   },
+   {
+    "via": [
+     66.516,
+     12.223
+    ],
+    "via_net": "+3V3",
+    "pad": "U10.7",
+    "pad_net": "WDS_RC",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.172,
+    "hole_to_pad_mm": 0.322
+   },
+   {
+    "via": [
+     75.4,
+     34.502
+    ],
+    "via_net": "P2_OK",
+    "pad": "C60.1",
+    "pad_net": "HBP_C",
+    "part": "1uF 50V X7R",
+    "side": "F",
+    "ring_to_pad_mm": 0.172,
+    "hole_to_pad_mm": 0.322
+   },
+   {
+    "via": [
+     85.093,
+     30.1
+    ],
+    "via_net": "+3V3",
+    "pad": "U52.7",
+    "pad_net": "DW_RC",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.175,
+    "hole_to_pad_mm": 0.325
+   },
+   {
+    "via": [
+     153.264,
+     39.022
+    ],
+    "via_net": "BUCK_BST",
+    "pad": "U1.9",
+    "pad_net": "GND",
+    "part": "LM5164DDAR",
+    "side": "F",
+    "ring_to_pad_mm": 0.175,
+    "hole_to_pad_mm": 0.325
+   },
+   {
+    "via": [
+     82.537,
+     80.391
+    ],
+    "via_net": "NARM",
+    "pad": "Q2.2",
+    "pad_net": "GND_L",
+    "part": "2N7002",
+    "side": "F",
+    "ring_to_pad_mm": 0.176,
+    "hole_to_pad_mm": 0.326
+   },
+   {
+    "via": [
+     83.647,
+     31.594
+    ],
+    "via_net": "GND",
+    "pad": "U52.3",
+    "pad_net": "GATE_DRV",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.183,
+    "hole_to_pad_mm": 0.333
+   },
+   {
+    "via": [
+     90.759,
+     31.909
+    ],
+    "via_net": "GND",
+    "pad": "U53.3",
+    "pad_net": "BTN_RC",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.184,
+    "hole_to_pad_mm": 0.334
+   },
+   {
+    "via": [
+     93.293,
+     30.089
+    ],
+    "via_net": "+3V3",
+    "pad": "U53.7",
+    "pad_net": "NDWELL",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.186,
+    "hole_to_pad_mm": 0.336
+   },
+   {
+    "via": [
+     64.439,
+     12.089
+    ],
+    "via_net": "GND",
+    "pad": "U10.2",
+    "pad_net": "XY_SYNC",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.186,
+    "hole_to_pad_mm": 0.336
+   },
+   {
+    "via": [
+     73.537,
+     31.75
+    ],
+    "via_net": "GND",
+    "pad": "U51.3",
+    "pad_net": "WD_CLR",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.187,
+    "hole_to_pad_mm": 0.337
+   },
+   {
+    "via": [
+     64.437,
+     23.913
+    ],
+    "via_net": "GND",
+    "pad": "U12.3",
+    "pad_net": "WD_CLR",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.188,
+    "hole_to_pad_mm": 0.338
+   },
+   {
+    "via": [
+     89.593,
+     30.75
+    ],
+    "via_net": "NFAULT",
+    "pad": "U53.1",
+    "pad_net": "DWELL_WIN",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.238,
+    "hole_to_pad_mm": 0.388
+   },
+   {
+    "via": [
+     89.593,
+     30.75
+    ],
+    "via_net": "NFAULT",
+    "pad": "U53.3",
+    "pad_net": "BTN_RC",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.238,
+    "hole_to_pad_mm": 0.388
+   },
+   {
+    "via": [
+     84.283,
+     32.167
+    ],
+    "via_net": "DW_C",
+    "pad": "U52.5",
+    "pad_net": "DWELL_WIN",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.279,
+    "hole_to_pad_mm": 0.429
+   },
+   {
+    "via": [
+     153.264,
+     39.022
+    ],
+    "via_net": "BUCK_BST",
+    "pad": "U1.5",
+    "pad_net": "BUCK_FB",
+    "part": "LM5164DDAR",
+    "side": "F",
+    "ring_to_pad_mm": 0.286,
+    "hole_to_pad_mm": 0.436
+   }
+  ],
+  "via_via": [
+   {
+    "a": [
+     93.164,
+     64.975
+    ],
+    "a_net": "L_CS",
+    "b": [
+     92.828,
+     64.301
+    ],
+    "b_net": "L_SCLK",
+    "ring_to_ring_mm": 0.153
+   },
+   {
+    "a": [
+     73.497,
+     30.75
+    ],
+    "a_net": "+3V3",
+    "b": [
+     73.043,
+     30.109
+    ],
+    "b_net": "IN4",
+    "ring_to_ring_mm": 0.186
+   },
+   {
+    "a": [
+     92.351,
+     63.675
+    ],
+    "a_net": "L_MOSI",
+    "b": [
+     92.828,
+     64.301
+    ],
+    "b_net": "L_SCLK",
+    "ring_to_ring_mm": 0.187
+   },
+   {
+    "a": [
+     84.283,
+     32.167
+    ],
+    "a_net": "DW_C",
+    "b": [
+     83.647,
+     31.594
+    ],
+    "b_net": "GND",
+    "ring_to_ring_mm": 0.256
+   }
+  ]
+ },
+ "b": {
+  "board": "board.json",
+  "via_pad_pairs": 32,
+  "by_distance": {
+   "0.15-0.20": 28,
+   "0.20-0.25": 2,
+   "0.25-0.30": 2
+  },
+  "via_via_pairs": 4,
+  "pairs": [
+   {
+    "via": [
+     82.695,
+     74.74
+    ],
+    "via_net": "NARM",
+    "pad": "TP40.1",
+    "pad_net": "+12V_L",
+    "part": "12VL",
+    "side": "F",
+    "ring_to_pad_mm": 0.152,
+    "hole_to_pad_mm": 0.302
+   },
+   {
+    "via": [
+     71.537,
+     30.968
+    ],
+    "via_net": "WD_CLR",
+    "pad": "U51.2",
+    "pad_net": "+3V3",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.154,
+    "hole_to_pad_mm": 0.304
+   },
+   {
+    "via": [
+     67.531,
+     13.881
+    ],
+    "via_net": "SYNC_OK",
+    "pad": "U10.6",
+    "pad_net": "WDS_C",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.156,
+    "hole_to_pad_mm": 0.306
+   },
+   {
+    "via": [
+     85.4,
+     34.475
+    ],
+    "via_net": "DWELL_WIN",
+    "pad": "C61.1",
+    "pad_net": "DW_C",
+    "part": "1uF 50V X7R",
+    "side": "F",
+    "ring_to_pad_mm": 0.158,
+    "hole_to_pad_mm": 0.308
+   },
+   {
+    "via": [
+     93.17,
+     63.025
+    ],
+    "via_net": "GND_L",
+    "pad": "U24.7",
+    "pad_net": "L_MOSI",
+    "part": "DAC8551IADGKR",
+    "side": "F",
+    "ring_to_pad_mm": 0.159,
+    "hole_to_pad_mm": 0.309
+   },
+   {
+    "via": [
+     73.497,
+     30.75
+    ],
+    "via_net": "+3V3",
+    "pad": "U51.1",
+    "pad_net": "IN4",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.16,
+    "hole_to_pad_mm": 0.31
+   },
+   {
+    "via": [
+     73.497,
+     30.75
+    ],
+    "via_net": "+3V3",
+    "pad": "U51.3",
+    "pad_net": "WD_CLR",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.16,
+    "hole_to_pad_mm": 0.31
+   },
+   {
+    "via": [
+     95.888,
+     53.241
+    ],
+    "via_net": "GND_L",
+    "pad": "U23.16",
+    "pad_net": "+5V_L",
+    "part": "CA-IS3741LW",
+    "side": "F",
+    "ring_to_pad_mm": 0.16,
+    "hole_to_pad_mm": 0.31
+   },
+   {
+    "via": [
+     90.464,
+     30.114
+    ],
+    "via_net": "DWELL_WIN",
+    "pad": "U53.2",
+    "pad_net": "NFAULT",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.161,
+    "hole_to_pad_mm": 0.311
+   },
+   {
+    "via": [
+     93.164,
+     64.975
+    ],
+    "via_net": "L_CS",
+    "pad": "U24.6",
+    "pad_net": "L_SCLK",
+    "part": "DAC8551IADGKR",
+    "side": "F",
+    "ring_to_pad_mm": 0.162,
+    "hole_to_pad_mm": 0.312
+   },
+   {
+    "via": [
+     64.462,
+     22.112
+    ],
+    "via_net": "GND",
+    "pad": "U12.2",
+    "pad_net": "WD_HB",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.163,
+    "hole_to_pad_mm": 0.313
+   },
+   {
+    "via": [
+     63.696,
+     23.25
+    ],
+    "via_net": "WD_CLR",
+    "pad": "U12.2",
+    "pad_net": "WD_HB",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.165,
+    "hole_to_pad_mm": 0.315
+   },
+   {
+    "via": [
+     63.696,
+     23.25
+    ],
+    "via_net": "WD_CLR",
+    "pad": "U12.4",
+    "pad_net": "GND",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.165,
+    "hole_to_pad_mm": 0.315
+   },
+   {
+    "via": [
+     93.258,
+     31.892
+    ],
+    "via_net": "BTN",
+    "pad": "U53.6",
+    "pad_net": "FAULT_F",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.166,
+    "hole_to_pad_mm": 0.317
+   },
+   {
+    "via": [
+     67.541,
+     23.891
+    ],
+    "via_net": "HB_OK",
+    "pad": "U12.6",
+    "pad_net": "WDH_C",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.166,
+    "hole_to_pad_mm": 0.316
+   },
+   {
+    "via": [
+     73.043,
+     30.109
+    ],
+    "via_net": "IN4",
+    "pad": "U51.2",
+    "pad_net": "+3V3",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.166,
+    "hole_to_pad_mm": 0.316
+   },
+   {
+    "via": [
+     31.634,
+     68.163
+    ],
+    "via_net": "GND_H",
+    "pad": "U37.4",
+    "pad_net": "H_Z",
+    "part": "SP3485EN",
+    "side": "F",
+    "ring_to_pad_mm": 0.171,
+    "hole_to_pad_mm": 0.321
+   },
+   {
+    "via": [
+     66.516,
+     12.223
+    ],
+    "via_net": "+3V3",
+    "pad": "U10.7",
+    "pad_net": "WDS_RC",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.172,
+    "hole_to_pad_mm": 0.322
+   },
+   {
+    "via": [
+     75.4,
+     34.502
+    ],
+    "via_net": "P2_OK",
+    "pad": "C60.1",
+    "pad_net": "HBP_C",
+    "part": "1uF 50V X7R",
+    "side": "F",
+    "ring_to_pad_mm": 0.172,
+    "hole_to_pad_mm": 0.322
+   },
+   {
+    "via": [
+     85.093,
+     30.1
+    ],
+    "via_net": "+3V3",
+    "pad": "U52.7",
+    "pad_net": "DW_RC",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.175,
+    "hole_to_pad_mm": 0.325
+   },
+   {
+    "via": [
+     153.264,
+     39.022
+    ],
+    "via_net": "BUCK_BST",
+    "pad": "U1.9",
+    "pad_net": "GND",
+    "part": "LM5164DDAR",
+    "side": "F",
+    "ring_to_pad_mm": 0.175,
+    "hole_to_pad_mm": 0.325
+   },
+   {
+    "via": [
+     82.537,
+     80.391
+    ],
+    "via_net": "NARM",
+    "pad": "Q2.2",
+    "pad_net": "GND_L",
+    "part": "2N7002",
+    "side": "F",
+    "ring_to_pad_mm": 0.176,
+    "hole_to_pad_mm": 0.326
+   },
+   {
+    "via": [
+     83.647,
+     31.594
+    ],
+    "via_net": "GND",
+    "pad": "U52.3",
+    "pad_net": "GATE_DRV",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.183,
+    "hole_to_pad_mm": 0.333
+   },
+   {
+    "via": [
+     90.759,
+     31.909
+    ],
+    "via_net": "GND",
+    "pad": "U53.3",
+    "pad_net": "BTN_RC",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.184,
+    "hole_to_pad_mm": 0.334
+   },
+   {
+    "via": [
+     93.293,
+     30.089
+    ],
+    "via_net": "+3V3",
+    "pad": "U53.7",
+    "pad_net": "NDWELL",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.186,
+    "hole_to_pad_mm": 0.336
+   },
+   {
+    "via": [
+     64.439,
+     12.089
+    ],
+    "via_net": "GND",
+    "pad": "U10.2",
+    "pad_net": "XY_SYNC",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.186,
+    "hole_to_pad_mm": 0.336
+   },
+   {
+    "via": [
+     73.537,
+     31.75
+    ],
+    "via_net": "GND",
+    "pad": "U51.3",
+    "pad_net": "WD_CLR",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.187,
+    "hole_to_pad_mm": 0.337
+   },
+   {
+    "via": [
+     64.437,
+     23.913
+    ],
+    "via_net": "GND",
+    "pad": "U12.3",
+    "pad_net": "WD_CLR",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.188,
+    "hole_to_pad_mm": 0.338
+   },
+   {
+    "via": [
+     89.593,
+     30.75
+    ],
+    "via_net": "NFAULT",
+    "pad": "U53.1",
+    "pad_net": "DWELL_WIN",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.238,
+    "hole_to_pad_mm": 0.388
+   },
+   {
+    "via": [
+     89.593,
+     30.75
+    ],
+    "via_net": "NFAULT",
+    "pad": "U53.3",
+    "pad_net": "BTN_RC",
+    "part": "74LVC3G14",
+    "side": "F",
+    "ring_to_pad_mm": 0.238,
+    "hole_to_pad_mm": 0.388
+   },
+   {
+    "via": [
+     84.283,
+     32.167
+    ],
+    "via_net": "DW_C",
+    "pad": "U52.5",
+    "pad_net": "DWELL_WIN",
+    "part": "74LVC1G123",
+    "side": "F",
+    "ring_to_pad_mm": 0.279,
+    "hole_to_pad_mm": 0.429
+   },
+   {
+    "via": [
+     153.264,
+     39.022
+    ],
+    "via_net": "BUCK_BST",
+    "pad": "U1.5",
+    "pad_net": "BUCK_FB",
+    "part": "LM5164DDAR",
+    "side": "F",
+    "ring_to_pad_mm": 0.286,
+    "hole_to_pad_mm": 0.436
+   }
+  ],
+  "via_via": [
+   {
+    "a": [
+     93.164,
+     64.975
+    ],
+    "a_net": "L_CS",
+    "b": [
+     92.828,
+     64.301
+    ],
+    "b_net": "L_SCLK",
+    "ring_to_ring_mm": 0.153
+   },
+   {
+    "a": [
+     73.497,
+     30.75
+    ],
+    "a_net": "+3V3",
+    "b": [
+     73.043,
+     30.109
+    ],
+    "b_net": "IN4",
+    "ring_to_ring_mm": 0.186
+   },
+   {
+    "a": [
+     92.351,
+     63.675
+    ],
+    "a_net": "L_MOSI",
+    "b": [
+     92.828,
+     64.301
+    ],
+    "b_net": "L_SCLK",
+    "ring_to_ring_mm": 0.187
+   },
+   {
+    "a": [
+     84.283,
+     32.167
+    ],
+    "a_net": "DW_C",
+    "b": [
+     83.647,
+     31.594
+    ],
+    "b_net": "GND",
+    "ring_to_ring_mm": 0.256
+   }
+  ]
+ }
+}

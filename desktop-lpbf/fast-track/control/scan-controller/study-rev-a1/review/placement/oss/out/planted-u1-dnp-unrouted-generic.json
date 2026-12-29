@@ -1,0 +1,527 @@
+{
+ "board": "local copy: bms-c1-u1-dnp.kicad_pcb @ planted copy : bms-c1-u1-dnp.kicad_pcb",
+ "rules": "rules/generic-only.json",
+ "fail_on": [
+  "must",
+  "should"
+ ],
+ "gate": "failed",
+ "results": [
+  {
+   "id": "auto:serves:C23",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.7,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C23 (2.2\u00b5F) on /Power Supply/VIN: nearest fitted user is D1.1 at 0.7 mm",
+   "parts": [
+    "C23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C17",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.14,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C17 (47\u00b5F) on +3V3: nearest fitted user is L2.2 at 1.1 mm",
+   "parts": [
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C18",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.44,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C18 (47\u00b5F) on +3V3: nearest fitted user is L2.2 at 3.4 mm",
+   "parts": [
+    "C18"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C25",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.99,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.3,
+   "text": "C25 (1\u00b5F) on /BQ76952/BAT: nearest fitted user is U4.47 at 6.0 mm",
+   "parts": [
+    "C25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C40",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.87,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C40 (100nF) on /Power Supply/VIN: nearest fitted user is U3.3 at 0.9 mm",
+   "parts": [
+    "C40"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C21",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "mm to the nearest fitted user",
+     "value": 9.89,
+     "limit": 5.0
+    }
+   ],
+   "ratio": 1.98,
+   "text": "C21 (100nF) on +3V3: placed 0.5 mm from U1.3, which is not fitted; the nearest fitted user is U2.8 at 9.9 mm",
+   "parts": [
+    "C21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C46",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.0,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C46 (10\u00b5F) on +3V3: nearest fitted user is U5.3 at 3.0 mm",
+   "parts": [
+    "C46"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C29",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.21,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.21,
+   "text": "C29 (100pF) on /BQ76952/BAT: nearest fitted user is U4.47 at 4.2 mm",
+   "parts": [
+    "C29"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C19",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.25,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C19 (100nF) on +3V3: nearest fitted user is U5.3 at 1.2 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C36",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.84,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C36 (100nF) on +3V3: nearest fitted user is U2.8 at 0.8 mm",
+   "parts": [
+    "C36"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C22",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.06,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "C22 (2.2\u00b5F) on /Power Supply/VIN: nearest fitted user is D1.1 at 1.1 mm",
+   "parts": [
+    "C22"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C20",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C20 (2.2\u00b5F) on /REG18: nearest fitted user is U4.24 at 1.3 mm",
+   "parts": [
+    "C20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:inductor:L2:+3V3",
+   "type": "inductor_has_capacitor",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.14,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.43,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.19,
+   "text": "L2.2 (22\u00b5H) on +3V3: nearest capacitor to ground is C17 (47\u00b5F) at 1.1 mm, 1.4 mm of copper",
+   "parts": [
+    "L2",
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U5:+3V3:3",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.25,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.56,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.25,
+   "text": "U5 (ESP32-C3-MINI-1) pin 3 on +3V3: nearest capacitor C19 (100nF) at 1.2 mm, 1.6 mm of copper",
+   "parts": [
+    "U5",
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:/REG18",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.69,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "U4 (BQ76952) pin 24 on /REG18: nearest capacitor C20 (2.2\u00b5F) at 1.3 mm, 1.7 mm of copper",
+   "parts": [
+    "U4",
+    "C20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:/BQ76952/BAT",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.21,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.27,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.84,
+   "text": "U4 (BQ76952) pin 47 on /BQ76952/BAT: nearest capacitor C29 (100pF) at 4.2 mm, 5.3 mm of copper",
+   "parts": [
+    "U4",
+    "C29"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U2:+3V3:8",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.84,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.06,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.17,
+   "text": "U2 (SN65HVD75) pin 8 on +3V3: nearest capacitor C36 (100nF) at 0.8 mm, 1.1 mm of copper",
+   "parts": [
+    "U2",
+    "C36"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U3:/Power Supply/VIN:3",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.87,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.09,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.17,
+   "text": "U3 (LMR38010) pin 3 on /Power Supply/VIN: nearest capacitor C40 (100nF) at 0.9 mm, 1.1 mm of copper",
+   "parts": [
+    "U3",
+    "C40"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D8:/CAN_L",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 10.19,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.51,
+   "text": "D8.1 (PESD2CANFD) on /CAN_L: 10.2 mm of copper from J4.2",
+   "parts": [
+    "D8"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D8:/CAN_H",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 5.31,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "D8.2 (PESD2CANFD) on /CAN_H: 5.3 mm of copper from J4.1",
+   "parts": [
+    "D8"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D3:/ESP32-C3 MCU/USB_D-",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 1.08,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "D3.2 (ESD5B5.0ST1G) on /ESP32-C3 MCU/USB_D-: 1.1 mm of copper from J3.B7",
+   "parts": [
+    "D3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D4:/ESP32-C3 MCU/USB_D+",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 1.11,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "D4.2 (ESD5B5.0ST1G) on /ESP32-C3 MCU/USB_D+: 1.1 mm of copper from J3.B6",
+   "parts": [
+    "D4"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D12:/BAT+",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 24.88,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 1.24,
+   "text": "D12.1 (SMCJ70A) on /BAT+: 24.9 mm of copper from P1.1; Q2.2 is nearer the connector (4.2 mm)",
+   "parts": [
+    "D12"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D12:/BAT-",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 36.05,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 1.8,
+   "text": "D12.2 (SMCJ70A) on /BAT-: 36.1 mm of copper from P2.1; no IC pin is nearer the connector",
+   "parts": [
+    "D12"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

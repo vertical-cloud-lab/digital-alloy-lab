@@ -1,0 +1,85 @@
+{
+ "board_sha256": "70f4351d1ceff95fb914a49a8a354573fae996418d5c9107eff1061dd322445f",
+ "zip_sha256": "97aa582f47e9cf8ad77b0a94b6bf1fff45213219e6e1750b646261c7c90dc31a",
+ "files_in_zip": 14,
+ "files_in_fresh_plot": 14,
+ "only_in_fresh_plot": [],
+ "left_out_of_the_comparison": [
+  "line endings",
+  "creation date",
+  "KiCad build string"
+ ],
+ "differing_lines_total": 0,
+ "files": [
+  {
+   "file": "round2b-B_Cu.gbl",
+   "lines_compared": 11341,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-B_Mask.gbs",
+   "lines_compared": 178,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-B_Paste.gbp",
+   "lines_compared": 13,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-B_Silkscreen.gbo",
+   "lines_compared": 180,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-Edge_Cuts.gm1",
+   "lines_compared": 31,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-F_Cu.gtl",
+   "lines_compared": 40846,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-F_Mask.gts",
+   "lines_compared": 1109,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-F_Paste.gtp",
+   "lines_compared": 891,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-F_Silkscreen.gto",
+   "lines_compared": 23257,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-In1_Cu.g1",
+   "lines_compared": 10917,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-In2_Cu.g2",
+   "lines_compared": 14123,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-NPTH.drl",
+   "lines_compared": 10,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-PTH.drl",
+   "lines_compared": 484,
+   "differing_lines": 0
+  },
+  {
+   "file": "round2b-job.gbrjob",
+   "lines_compared": 168,
+   "differing_lines": 0
+  }
+ ]
+}

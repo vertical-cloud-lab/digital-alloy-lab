@@ -1,0 +1,13 @@
+{
+ "parts_in_reference": 251,
+ "parts_on_board": 251,
+ "missing_on_board": [],
+ "extra_on_board": [],
+ "footprint_differs": [],
+ "value_differs": [],
+ "fitted_mark_differs": [],
+ "pad_net_differs": [],
+ "pin_without_pad": [],
+ "pads_without_pin": [],
+ "pins_checked": 785
+}

@@ -1,0 +1,119 @@
+category,what,same_part,layer,a,net_a,b,net_b,gap_mm,parallel_mm,x,y,new,fault_study
+A-B,pad-pad,True,F.Cu,U27.3,ARM_L,U27.4,NGATE,0.95,,87.0,78.8,False,
+A-+3V3,pad-pad,True,F.Cu,U55.4,PERMITS_OK,U55.5,+3V3,0.35,,70.62,38.97,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-pad,True,F.Cu,U57.4,GATE_FINAL,U57.5,+3V3,0.35,,96.62,38.97,False,U57.5-U57.4: latent
+A-+3V3,pad-pad,True,F.Cu,U57.5,+3V3,U57.6,PERMIT,0.35,,96.62,38.03,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-pad,True,F.Cu,U56.4,PERMIT,U56.5,+3V3,0.35,,78.62,38.97,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-pad,True,F.Cu,U56.5,+3V3,U56.6,PERMITS_OK,0.35,,78.62,38.03,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-pad,True,F.Cu,R82.1,+3V3,R82.2,IN2_A,0.8,,128.95,38.25,True,
+A-+3V3,pad-pad,True,F.Cu,R81.1,+3V3,R81.2,IN1_A,0.8,,107.62,40.3,True,
+A-+3V3,pad-pad,True,F.Cu,U13.1,GREQ_A,U13.5,+3V3,0.95,,88.0,16.9,True,
+A-+3V3,pad-pad,True,F.Cu,U54.1,GATE_DRV,U54.5,+3V3,0.95,,88.0,37.4,False,U13.5-U13.4: fail-safe
+A-+3V3,pad-pad,True,F.Cu,U50.1,IN1_A,U50.5,+3V3,0.95,,66.0,29.9,True,
+A-+3V3,pad-track,False,F.Cu,U13.5,+3V3,"track (90.7, 17.6017)-(88.4585, 17.6017)",GREQ_A,0.152,,89.65,17.43,True,
+A-+3V3,pad-track,False,F.Cu,U56.5,+3V3,"track (78.2233, 38.1834)-(78.2233, 38.37)",PERMITS_OK,0.152,,78.4,38.35,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-track,False,F.Cu,U56.5,+3V3,"track (78.2233, 38.37)-(77.1433, 39.45)",PERMITS_OK,0.152,,78.4,38.37,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-track,False,F.Cu,U13.5,+3V3,"track (88.4585, 17.6017)-(87.9068, 17.05)",GREQ_A,0.154,,88.48,17.38,True,
+A-+3V3,pad-track,False,F.Cu,U56.5,+3V3,"track (78.8567, 37.55)-(78.2233, 38.1834)",PERMITS_OK,0.154,,78.48,38.17,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-track,False,F.Cu,C70.1,+3V3,"track (76.8625, 39.45)-(71.1375, 39.45)",PERMITS_OK,0.175,,73.89,39.26,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-track,False,F.Cu,U57.6,PERMIT,"track (99.6125, 38.25)-(97.3875, 38.25)",+3V3,0.2,,97.65,37.95,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-track,False,F.Cu,U57.6,PERMIT,"track (97.3875, 38.25)-(97.1375, 38.5)",+3V3,0.2,,97.39,37.95,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-track,False,F.Cu,U56.4,PERMIT,"track (79.3875, 38.75)-(79.1375, 38.5)",+3V3,0.2,,79.39,39.05,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-track,False,F.Cu,U56.4,PERMIT,"track (81.6125, 38.75)-(79.3875, 38.75)",+3V3,0.2,,79.39,39.05,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-track,False,F.Cu,U57.6,PERMIT,"track (96.6375, 38.5)-(96.0375, 37.9)",+3V3,0.209,,96.46,37.9,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-track,False,F.Cu,U52.5,DWELL_WIN,"track (86.3926, 30.6003)-(86.3926, 33.7003)",+3V3,0.218,,86.13,31.66,False,
+A-+3V3,pad-track,False,F.Cu,U55.4,PERMITS_OK,"track (71.3625, 38.725)-(71.1375, 38.5)",+3V3,0.225,,71.36,39.04,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-track,False,F.Cu,U55.4,PERMITS_OK,"track (73.6375, 38.725)-(71.3625, 38.725)",+3V3,0.225,,71.36,39.04,False,U55.5-U55.4: latent; U56.6-U56.5: latent
+A-+3V3,pad-via,False,F.Cu,U57.6,PERMIT,"via (96.0375, 37.9)",+3V3,0.171,,96.4,37.77,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,pad-via,False,F.Cu,U57.1,GATE_DRV,"via (96.0375, 37.9)",+3V3,0.242,,95.63,37.78,False,U13.5-U13.4: fail-safe
+A-+3V3,track-track,False,In2.Cu,tracks,+3V3,tracks,IN1_A,0.16,7.35,66.8..68.6,31.8..36.4,True,
+A-+3V3,track-track,False,B.Cu,tracks,+3V3,tracks,PERMIT,0.188,0.0,96.3..96.3,38.2..38.2,False,U57.6-U57.5: latent; U56.5-U56.4: latent
+A-+3V3,track-track,False,B.Cu,tracks,+3V3,tracks,DWELL_WIN,0.248,0.0,89.1..89.1,36.8..36.8,False,
+A-+3V3,track-track,False,F.Cu,tracks,+3V3,tracks,GREQ_A,0.252,0.06,89.1..89.1,17.4..17.4,True,
+A-+3V3,track-track,False,In2.Cu,tracks,+3V3,tracks,GATE_DRV,0.261,0.09,89.1..89.1,37.9..37.9,False,U13.5-U13.4: fail-safe
+A-+3V3,track-track,False,In2.Cu,tracks,+3V3,tracks,GATE_FINAL,0.274,0.1,97.5..97.5,38.5..38.5,False,U57.5-U57.4: latent
+B-+3V3,pad-pad,True,F.Cu,U59.4,GATE_B,U59.5,+3V3,0.35,,98.42,21.77,True,U59.4-U59.5: latent
+B-+3V3,pad-pad,True,F.Cu,U59.5,+3V3,U59.6,PERMIT_B,0.35,,98.42,20.82,True,U59.5-U59.6: latent; U61.4-U61.5: latent
+B-+3V3,pad-pad,True,F.Cu,U58.4,PERMITS_B,U58.5,+3V3,0.35,,108.58,28.02,True,U58.4-U58.5: latent; U61.5-U61.6: latent
+B-+3V3,pad-pad,True,F.Cu,U61.4,PERMIT_B,U61.5,+3V3,0.35,,104.97,28.98,True,U59.5-U59.6: latent; U61.4-U61.5: latent
+B-+3V3,pad-pad,True,F.Cu,U61.5,+3V3,U61.6,PERMITS_B,0.35,,104.97,28.02,True,U58.4-U58.5: latent; U61.5-U61.6: latent
+B-+3V3,pad-pad,True,F.Cu,R83.1,+3V3,R83.2,IN1_B,0.8,,118.68,38.5,True,
+B-+3V3,pad-pad,True,F.Cu,R84.1,+3V3,R84.2,IN2_B,0.8,,125.4,39.15,True,
+B-+3V3,pad-pad,False,F.Cu,U60.5,+3V3,R80.2,IN2_B,0.804,,123.54,40.05,True,
+B-+3V3,pad-pad,False,F.Cu,C75.1,+3V3,U59.6,PERMIT_B,0.812,,99.94,20.76,True,U59.5-U59.6: latent; U61.4-U61.5: latent
+B-+3V3,pad-pad,False,F.Cu,C75.1,+3V3,U59.4,GATE_B,0.812,,99.94,21.84,True,U59.4-U59.5: latent
+B-+3V3,pad-pad,False,F.Cu,U60.5,+3V3,R84.2,IN2_B,0.828,,123.59,39.34,True,
+B-+3V3,pad-pad,False,F.Cu,R84.2,IN2_B,C73.1,+3V3,0.85,,123.55,38.25,True,
+B-+3V3,pad-pad,True,F.Cu,U60.1,IN1_B,U60.5,+3V3,0.95,,121.4,39.5,True,
+B-+3V3,pad-track,False,F.Cu,U61.5,+3V3,"track (104.45, 28.2)-(105.05, 27.6)",PERMITS_B,0.229,,104.77,28.18,True,U58.4-U58.5: latent; U61.5-U61.6: latent
+B-+3V3,pad-track,False,F.Cu,U61.5,+3V3,"track (104.45, 28.95)-(104.45, 28.2)",PERMITS_B,0.275,,104.69,28.35,True,U58.4-U58.5: latent; U61.5-U61.6: latent
+permit-GND,pad-pad,True,F.Cu,U60.2,IN2_B,U60.3,GND,0.35,,120.78,41.08,True,U60.2-U60.3: latent
+permit-GND,pad-pad,True,F.Cu,U50.2,IN2_A,U50.3,GND,0.35,,65.38,31.48,True,U50.2-U50.3: latent
+permit-GND,pad-pad,False,F.Cu,U60.1,IN1_B,C73.2,GND,0.884,,120.83,38.91,True,
+permit-GND,pad-pad,False,F.Cu,U60.3,GND,R79.2,IN1_B,0.917,,119.15,41.29,True,
+permit-GND,track-track,False,In2.Cu,tracks,GND,tracks,IN2_A,0.152,0.0,68.0..68.0,38.2..38.2,True,U50.2-U50.3: latent
+permit-GND,track-track,False,In2.Cu,tracks,GND,tracks,IN2,0.155,0.0,126.3..131.8,45.2..46.0,False,U42.4-U42.3: dangerous
+study-dangerous,pad-pad,True,F.Cu,U12.7,WDH_RC,U12.8,+3V3,0.15,,66.86,22.5,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,pad-pad,True,F.Cu,U52.6,DW_C,U52.7,DW_RC,0.15,,84.86,31.0,False,C61.1-C61.2: dangerous; U52.7-U52.6: dangerous
+study-dangerous,pad-pad,True,F.Cu,U10.7,WDS_RC,U10.8,+3V3,0.15,,66.86,12.5,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-pad,True,F.Cu,U51.6,HBP_C,U51.7,HBP_RC,0.15,,74.86,31.0,False,C60.1-C60.2: dangerous; U51.7-U51.6: dangerous
+study-dangerous,pad-pad,True,F.Cu,JP2.1,DW_JP,JP2.2,DW_RC,0.842,,88.88,27.19,False,JP2.1-JP2.2: dangerous
+study-dangerous,pad-pad,True,B.Cu,JP2.1,DW_JP,JP2.2,DW_RC,0.842,,88.88,27.19,False,JP2.1-JP2.2: dangerous
+study-dangerous,pad-pad,True,F.Cu,R38.1,+3V3,R38.2,WDH_RC,0.85,,70.65,23.02,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,pad-pad,True,F.Cu,R10.1,+3V3,R10.2,WDS_RC,0.85,,70.65,13.03,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-pad,True,F.Cu,A1.11,GATE_REQ,A1.12,WD_HB,0.94,,136.66,6.61,False,A1.11-A1.12: dangerous
+study-dangerous,pad-pad,False,F.Cu,C61.2,DW_RC,C71.2,GND,0.981,,83.43,37.79,False,C61.2-C71.2: dangerous
+study-dangerous,pad-track,False,F.Cu,U12.7,WDH_RC,"track (67.4, 21.897)-(67.4, 22.2231)",+3V3,0.152,,67.4,22.5,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U10.7,WDS_RC,"track (67.4, 11.9177)-(67.4, 12.2231)",+3V3,0.152,,67.4,12.5,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U10.7,WDS_RC,"track (67.3732, 12.2232)-(66.5164, 12.2232)",+3V3,0.152,,66.86,12.5,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-track,False,F.Cu,R10.2,WDS_RC,"track (67.4, 11.9177)-(70.6427, 11.9177)",+3V3,0.157,,69.62,12.2,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U12.7,WDH_RC,"track (67.4, 22.2231)-(67.4, 22.25)",+3V3,0.175,,67.4,22.49,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U10.7,WDS_RC,"track (67.4, 12.2231)-(67.4, 12.25)",+3V3,0.175,,67.4,12.49,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U10.7,WDS_RC,"track (67.3732, 12.2232)-(67.4, 12.25)",+3V3,0.175,,67.4,12.49,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-track,False,F.Cu,R38.2,WDH_RC,"track (67.4, 21.897)-(71.475, 21.897)",+3V3,0.178,,69.62,22.19,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U51.6,HBP_C,"track (76.3202, 30.75)-(76.3202, 34.5548)",HBP_RC,0.195,,76.12,31.16,False,C60.1-C60.2: dangerous; U51.7-U51.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U12.8,+3V3,"track (68.925, 22.75)-(67.4, 22.75)",WDH_RC,0.225,,67.4,22.54,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U52.6,DW_C,"track (84.7574, 30.75)-(85.4, 30.75)",DW_RC,0.225,,84.86,30.96,False,C61.1-C61.2: dangerous; U52.7-U52.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U52.7,DW_RC,"track (84.7881, 31.25)-(85.4, 31.25)",DW_C,0.225,,85.4,31.04,False,C61.1-C61.2: dangerous; U52.7-U52.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U10.8,+3V3,"track (69.825, 12.75)-(67.4, 12.75)",WDS_RC,0.225,,67.94,12.54,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,pad-track,False,F.Cu,U51.6,HBP_C,"track (76.3202, 30.75)-(75.4, 30.75)",HBP_RC,0.225,,75.4,30.96,False,C60.1-C60.2: dangerous; U51.7-U51.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U51.7,HBP_RC,"track (74.7949, 31.25)-(75.4, 31.25)",HBP_C,0.225,,75.4,31.04,False,C60.1-C60.2: dangerous; U51.7-U51.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U51.7,HBP_RC,"track (74.15, 31.8949)-(74.7949, 31.25)",HBP_C,0.232,,74.84,31.04,False,C60.1-C60.2: dangerous; U51.7-U51.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U52.7,DW_RC,"track (84.2833, 31.7548)-(84.7881, 31.25)",DW_C,0.233,,84.83,31.04,False,C61.1-C61.2: dangerous; U52.7-U52.6: dangerous
+study-dangerous,pad-track,False,F.Cu,U52.6,DW_C,"track (84.4927, 30.4853)-(84.7574, 30.75)",DW_RC,0.239,,84.8,30.96,False,C61.1-C61.2: dangerous; U52.7-U52.6: dangerous
+study-dangerous,pad-via,False,F.Cu,U10.7,WDS_RC,"via (66.5164, 12.2232)",+3V3,0.173,,66.75,12.53,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,track-track,False,F.Cu,tracks,+3V3,tracks,WDH_RC,0.227,0.1,67.4..67.4,22.5..22.5,False,R38.1-R38.2: dangerous; U12.8-U12.7: dangerous
+study-dangerous,track-track,False,F.Cu,tracks,+3V3,tracks,WDS_RC,0.227,0.4,67.4..67.4,12.5..12.5,False,R10.1-R10.2: dangerous; U10.8-U10.7: dangerous
+study-dangerous,track-track,False,F.Cu,tracks,DW_C,tracks,DW_RC,0.3,0.61,85.4..85.4,31.0..31.0,False,C61.1-C61.2: dangerous; U52.7-U52.6: dangerous
+study-dangerous,track-track,False,F.Cu,tracks,HBP_C,tracks,HBP_RC,0.3,0.0,75.4..75.4,31.0..31.0,False,C60.1-C60.2: dangerous; U51.7-U51.6: dangerous
+channel-shared,pad-pad,True,F.Cu,U53.1,DWELL_WIN,U53.2,NFAULT,0.15,,91.14,30.5,False,U53.1-U53.2: fail-safe
+channel-shared,pad-pad,True,F.Cu,U13.1,GREQ_A,U13.2,ARM,0.35,,87.38,17.52,True,U13.1-U13.2: fail-safe
+channel-shared,pad-pad,True,F.Cu,R70.1,GATE_REQ,R70.2,GREQ_A,0.85,,94.03,16.55,True,R70.1-R70.2: no effect
+channel-shared,pad-pad,True,F.Cu,R78.1,IN2,R78.2,IN2_A,0.85,,128.9,40.33,True,R78.1-R78.2: no effect
+channel-shared,pad-pad,True,F.Cu,R77.1,IN1,R77.2,IN1_A,0.85,,108.0,43.17,True,R77.1-R77.2: no effect
+channel-shared,pad-pad,True,F.Cu,R71.1,GATE_REQ,R71.2,GREQ_B,0.85,,94.58,19.65,True,R71.1-R71.2: no effect
+channel-shared,pad-pad,True,F.Cu,R79.1,IN1,R79.2,IN1_B,0.85,,117.95,41.8,True,R79.1-R79.2: no effect
+channel-shared,pad-pad,True,F.Cu,R80.1,IN2,R80.2,IN2_B,0.85,,125.1,40.88,True,R80.1-R80.2: no effect
+channel-shared,pad-pad,True,F.Cu,U59.3,ARM,U59.4,GATE_B,0.95,,97.8,22.1,True,
+channel-shared,pad-pad,True,F.Cu,U55.1,P1_OK,U55.6,NFAULT,0.95,,70.0,37.4,False,
+channel-shared,pad-pad,True,F.Cu,U55.3,P2_OK,U55.4,PERMITS_OK,0.95,,70.0,39.3,False,
+channel-shared,pad-pad,True,F.Cu,U58.1,P1_OK_B,U58.6,NFAULT,0.95,,109.2,29.6,True,
+channel-shared,pad-pad,True,F.Cu,U58.3,P2_OK,U58.4,PERMITS_B,0.95,,109.2,27.7,True,
+channel-shared,pad-pad,True,F.Cu,U56.1,BTN,U56.6,PERMITS_OK,0.95,,78.0,37.4,False,
+channel-shared,pad-pad,True,F.Cu,U61.1,BTN,U61.6,PERMITS_B,0.95,,104.35,27.4,True,
+channel-shared,pad-track,False,F.Cu,U13.1,GREQ_A,"track (85.931, 17.3685)-(86.5625, 18.0)",ARM,0.167,,86.2,17.38,True,U13.1-U13.2: fail-safe
+channel-shared,pad-track,False,F.Cu,U13.1,GREQ_A,"track (85.931, 15.7565)-(85.931, 17.3685)",ARM,0.169,,86.12,16.9,True,U13.1-U13.2: fail-safe
+channel-shared,pad-track,False,F.Cu,U53.1,DWELL_WIN,"track (92.05, 30.0)-(91.3, 30.75)",NFAULT,0.219,,91.28,30.48,True,U53.1-U53.2: fail-safe
+channel-shared,pad-track,False,F.Cu,U53.1,DWELL_WIN,"track (90.6, 30.75)-(89.5928, 30.75)",NFAULT,0.225,,90.6,30.54,False,U53.1-U53.2: fail-safe
+channel-shared,pad-track,False,F.Cu,U53.1,DWELL_WIN,"track (91.3, 30.75)-(90.6, 30.75)",NFAULT,0.225,,91.14,30.54,True,U53.1-U53.2: fail-safe
+channel-shared,pad-track,False,F.Cu,U53.2,NFAULT,"track (90.4638, 30.1138)-(90.6, 30.25)",DWELL_WIN,0.225,,90.6,30.46,False,U53.1-U53.2: fail-safe
+channel-shared,pad-via,False,F.Cu,U53.1,DWELL_WIN,"via (89.5928, 30.75)",NFAULT,0.238,,89.91,30.48,False,U53.1-U53.2: fail-safe
+channel-shared,track-track,False,In2.Cu,tracks,GATE_REQ,tracks,PERMIT,0.152,12.76,124.0..137.8,5.1..8.5,False,
+channel-shared,track-track,False,In2.Cu,tracks,IN1_A,tracks,P2_OK,0.152,19.77,69.2..102.7,40.4..47.2,True,
+across-new-resistor,pad-pad,True,F.Cu,R74.1,IN2,R74.2,IN2_RB,0.85,,141.2,29.8,True,R74.1-R74.2: no effect
+across-new-resistor,pad-pad,True,F.Cu,R76.1,IN4,R76.2,IN4_RB,0.85,,134.57,32.9,True,R76.1-R76.2: no effect
+across-new-resistor,pad-pad,True,F.Cu,R73.1,IN1,R73.2,IN1_RB,0.85,,136.91,28.6,True,R73.1-R73.2: no effect
+across-new-resistor,pad-pad,True,F.Cu,R72.1,NARM,R72.2,CLAMP_G,0.85,,90.53,70.7,True,R72.1-R72.2: latent; D12.1-D12.2: latent
+across-new-resistor,pad-pad,True,F.Cu,R75.1,IN3,R75.2,IN3_RB,0.85,,143.78,28.6,True,R75.1-R75.2: no effect
+across-new-resistor,pad-pad,False,F.Cu,R51.2,IN1,R73.2,IN1_RB,0.856,,136.29,28.07,True,R73.1-R73.2: no effect
+across-new-resistor,pad-via,False,F.Cu,R75.2,IN3_RB,"via (143.01, 27.69)",IN3,0.265,,143.44,27.69,True,R75.1-R75.2: no effect

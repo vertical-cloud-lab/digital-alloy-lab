@@ -1,0 +1,28 @@
+# Output of the pcb-design skill's order_files_check.py (branch skill/pcb-design, commit 6d2e137f, PR 650), run by
+# this review on scratch copies of round 6's board, zip, placement file and BOM. It is the skill's script, not one of
+# this review's own checks; it is here because the request named the PCB skill.
+
+ok   0 of 192 placed parts lie outside the Gerber outline (X 0 to 166, Y -100 to 0) []
+ok   0 placed parts are not on the board []
+ok   45 of 192 rotations differ from KiCad's
+     typical offset from the board's own coordinates: X 0.00, Y 0.00 mm
+LOOK 1 parts are placed over 1 mm from the center of their pads: U22 1.2
+ok   BOM and placement file: [] only in the BOM, [] only in the placement file
+ok   0 via holes in or within 0.1 mm of an SMD pad, plus 4 locked ones []
+LOOK compare with each data sheet's recommended hole; a square pin needs its diagonal (1.41 x side) plus clearance:
+     J1 24 V in: 1.6 mm
+     J2 DB-25 female (XY2-100): 1.0, 3.2 mm
+     J3 Laser: 1.4 mm
+     J4 Status in: 1.4 mm
+     J6 W5500 module: 1.0 mm
+     J7 AUX: 1.0 mm
+     J9 RESET (panel): 1.0 mm
+     JP1 SERVICE: 1.0 mm
+     JP2 T_MAX 430 ms: 1.0 mm
+     MH1 M3: 0.5, 3.2 mm
+     MH2 M3: 0.5, 3.2 mm
+     MH3 M3: 0.5, 3.2 mm
+     MH4 M3: 0.5, 3.2 mm
+     PS1 B0505S-1WR3: 1.0 mm
+     PS2 B0512S-1WR3: 1.0 mm
+exit 0

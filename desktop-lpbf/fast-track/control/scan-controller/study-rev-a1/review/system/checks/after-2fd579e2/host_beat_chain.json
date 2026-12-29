@@ -1,0 +1,367 @@
+{
+ "case 1: two runs in a row": [
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 0,
+   "worst_checkin_gap_s": 2.0,
+   "beating_1s_after_the_last_poll": true,
+   "beating_4s_after_the_last_poll": false
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 2,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    },
+    {
+     "t": 5965.0,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 4.0,
+   "beating_1s_after_the_last_poll": true,
+   "beating_4s_after_the_last_poll": false
+  }
+ ],
+ "case 2: a step that blocks the loop in each layer, RESET pressed whenever asked": [
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 0,
+   "worst_checkin_gap_s": 2.0,
+   "blocking_step_s": 0.5,
+   "blocking_calls": 6,
+   "run_took_s": 4979.8
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 0,
+   "worst_checkin_gap_s": 2.0,
+   "blocking_step_s": 1.0,
+   "blocking_calls": 6,
+   "run_took_s": 4982.8
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 0,
+   "worst_checkin_gap_s": 2.0,
+   "blocking_step_s": 1.5,
+   "blocking_calls": 6,
+   "run_took_s": 4985.8
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 0,
+   "worst_checkin_gap_s": 2.0,
+   "blocking_step_s": 2.0,
+   "blocking_calls": 6,
+   "run_took_s": 4988.8
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 2.3,
+   "blocking_step_s": 2.3,
+   "blocking_calls": 6,
+   "run_took_s": 4990.6
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 4,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    },
+    {
+     "t": 1055.0,
+     "took": true
+    },
+    {
+     "t": 1074.7,
+     "took": true
+    },
+    {
+     "t": 1094.3,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 3,
+   "pico_leases_run_out": 6,
+   "worst_checkin_gap_s": 2.6,
+   "blocking_step_s": 2.6,
+   "blocking_calls": 6,
+   "run_took_s": 5006.4
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 4,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    },
+    {
+     "t": 1055.4,
+     "took": true
+    },
+    {
+     "t": 1075.9,
+     "took": true
+    },
+    {
+     "t": 1096.3,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 3,
+   "pico_leases_run_out": 6,
+   "worst_checkin_gap_s": 3.0,
+   "blocking_step_s": 3.0,
+   "blocking_calls": 6,
+   "run_took_s": 5008.8
+  },
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 4,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    },
+    {
+     "t": 1057.4,
+     "took": true
+    },
+    {
+     "t": 1081.9,
+     "took": true
+    },
+    {
+     "t": 1106.3,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 3,
+   "pico_leases_run_out": 6,
+   "worst_checkin_gap_s": 5.0,
+   "blocking_step_s": 5.0,
+   "blocking_calls": 6,
+   "run_took_s": 5020.8
+  }
+ ],
+ "case 3: the same, nobody there after the first press": [
+  {
+   "result": "complete",
+   "layers_logged_complete": 3,
+   "fault_code": null,
+   "fault_message": null,
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 0,
+   "worst_checkin_gap_s": 2.0,
+   "blocking_step_s": 2.0,
+   "blocking_calls": 6,
+   "run_took_s": 4988.8
+  },
+  {
+   "result": "fault",
+   "layers_logged_complete": 0,
+   "fault_code": "RTC_ERROR",
+   "fault_message": "layer 0: the scan board's PERMIT did not set (its inputs are true: RESET was not pressed); operator prompt 'scan_reset' not answered in 600 s",
+   "reset_prompts": 2,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 1,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 3.0,
+   "blocking_step_s": 3.0,
+   "blocking_calls": 1,
+   "run_took_s": 1652.9
+  }
+ ],
+ "case 4: the loop hangs 0.3 s into a list": [
+  {
+   "result": "fault",
+   "layers_logged_complete": 1,
+   "fault_code": "RTC_ERROR",
+   "fault_message": "layer 1: the scan controller cut the list short (FAULT after 295000 of 502328 frames); the layer is not complete: fault PERMIT (the host beat stopped)",
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 0.5,
+   "board_window_s": 0.162,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 2.95,
+   "ran_on_after_the_hang_s": 2.65
+  },
+  {
+   "result": "fault",
+   "layers_logged_complete": 1,
+   "fault_code": "RTC_ERROR",
+   "fault_message": "layer 1: the scan controller cut the list short (FAULT after 315000 of 502328 frames); the layer is not complete: fault PERMIT (the host beat stopped)",
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 0.5,
+   "board_window_s": 0.333,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 3.15,
+   "ran_on_after_the_hang_s": 2.85
+  }
+ ],
+ "case 5: the beat Pico unplugged": {
+  "unplugged_0_3_s_into_layer_1": {
+   "result": "fault",
+   "layers_logged_complete": 1,
+   "fault_code": "RTC_ERROR",
+   "fault_message": "layer 1: the scan controller cut the list short (FAULT after 90000 of 502328 frames); the layer is not complete: fault PERMIT (the host beat stopped)",
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 0.5,
+   "list_end": "FAULT",
+   "list_ran_s": 0.9,
+   "ran_on_after_the_unplug_s": 0.6,
+   "feeder_write_errors": 12
+  },
+  "next_program_run_still_unplugged": {
+   "result": "fault",
+   "layers_logged_complete": 0,
+   "fault_code": "INTERNAL_ERROR",
+   "fault_message": "unexpected: OSError('device not there')",
+   "reset_prompts": 1,
+   "presses": [
+    {
+     "t": 1044.6,
+     "took": true
+    }
+   ],
+   "permit_dropped_warnings": 0,
+   "pico_leases_run_out": 1,
+   "worst_checkin_gap_s": 0.5
+  }
+ },
+ "case 6: another device on the beat's port": {
+  "result": "fault",
+  "layers_logged_complete": 0,
+  "fault_code": "INTERNAL_ERROR",
+  "fault_message": "unexpected: BeatError(\"the device on the host beat's port did not answer as the beat Pico\")",
+  "reset_prompts": 0,
+  "presses": [],
+  "permit_dropped_warnings": 0,
+  "pico_leases_run_out": 0,
+  "worst_checkin_gap_s": 0.0
+ }
+}

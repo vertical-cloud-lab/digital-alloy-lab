@@ -1,0 +1,77 @@
+[
+ {
+  "slug": "libresolar-bms-c1",
+  "name": "Libre Solar BMS C1",
+  "repo": "https://github.com/LibreSolar/bms-c1",
+  "path": "kicad/bms-c1.kicad_pcb",
+  "source": "7c2dcc1c4f266ce2a977c386ddaa4319f1ed1095",
+  "format": 20241229,
+  "layers": 4,
+  "footprints": 210,
+  "tracks": 1097,
+  "vias": 805,
+  "zones": 62,
+  "seconds": 0.8,
+  "exit": 0,
+  "status": "checked",
+  "checks": 58,
+  "gate": "passed",
+  "pass": 41,
+  "fail": 10,
+  "error": 0,
+  "skip": 0,
+  "info": 7,
+  "failures": [
+   {
+    "id": "U3-thermal-vias",
+    "level": "later",
+    "text": "U3.9: 6 vias in the pad (6 of them the footprint's own, drill 0.20 mm)"
+   },
+   {
+    "id": "U4-BAT-cap",
+    "level": "later",
+    "text": "C25 (1\u00b5F) to U4.47: 6.0 mm apart, 7.3 mm of copper, loop 30.5 mm"
+   },
+   {
+    "id": "U4-BAT-HF",
+    "level": "later",
+    "text": "C29 (100pF) to U4.47: 4.2 mm apart, 5.6 mm of copper, loop 28.5 mm"
+   },
+   {
+    "id": "U4-SRP-filter-cap",
+    "level": "later",
+    "text": "C28.1 to U4.18: 3.7 mm apart, 4.5 mm of copper"
+   },
+   {
+    "id": "U4-SRN-filter-cap",
+    "level": "later",
+    "text": "C28.2 to U4.20: 3.8 mm apart, 4.5 mm of copper"
+   },
+   {
+    "id": "U5-EN-RC",
+    "level": "later",
+    "text": "C47.1 to U5.8: 32.1 mm apart, 36.2 mm of copper"
+   },
+   {
+    "id": "U1-VCC-cap-vias",
+    "level": "later",
+    "text": "C21@GND: 1 vias of GND within 1 mm of the pad"
+   },
+   {
+    "id": "U2-VCC-cap-vias",
+    "level": "later",
+    "text": "C36@GND: 1 vias of GND within 1 mm of the pad"
+   },
+   {
+    "id": "D8-CANL-at-J4",
+    "level": "later",
+    "text": "D8.1: 15.8 mm of copper from J4.2, on a 0.0 mm stub off the 20.4 mm run to U1.6"
+   },
+   {
+    "id": "D8-ground-vias",
+    "level": "later",
+    "text": "D8.3: 1 vias of GND within 1 mm of the pad"
+   }
+  ]
+ }
+]

@@ -1,0 +1,638 @@
+[
+ {
+  "slug": "libresolar-bms-c1",
+  "name": "Libre Solar BMS C1",
+  "repo": "https://github.com/LibreSolar/bms-c1",
+  "path": "kicad/bms-c1.kicad_pcb",
+  "source": "7c2dcc1c4f266ce2a977c386ddaa4319f1ed1095",
+  "format": 20241229,
+  "layers": 4,
+  "footprints": 210,
+  "tracks": 1097,
+  "vias": 805,
+  "zones": 62,
+  "seconds": 1.1,
+  "exit": 0,
+  "status": "checked",
+  "checks": 25,
+  "gate": "passed",
+  "pass": 24,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 1,
+  "failures": []
+ },
+ {
+  "slug": "sparkfun-xrp-controller",
+  "name": "SparkFun XRP Controller",
+  "repo": "https://github.com/sparkfun/SparkFun_XRP_Controller",
+  "path": "Hardware/SparkFun_XRP_Controller.kicad_pcb",
+  "source": "86c4cd7fbc40c49308ec9d28007809906f18eec3",
+  "format": 20240108,
+  "layers": 6,
+  "footprints": 387,
+  "tracks": 1630,
+  "vias": 510,
+  "zones": 40,
+  "seconds": 3.7,
+  "exit": 0,
+  "status": "checked",
+  "checks": 65,
+  "gate": "passed",
+  "pass": 63,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 2,
+  "failures": []
+ },
+ {
+  "slug": "gsg-hackrf-one",
+  "name": "Great Scott Gadgets HackRF One",
+  "repo": "https://github.com/greatscottgadgets/hackrf",
+  "path": "hardware/hackrf-one/hackrf-one.kicad_pcb",
+  "source": "6166455ade2685559d2472e8ec8e178f5279bd14",
+  "format": 20211014,
+  "layers": 4,
+  "footprints": 437,
+  "tracks": 3817,
+  "vias": 498,
+  "zones": 6,
+  "seconds": 3.6,
+  "exit": 0,
+  "status": "checked",
+  "checks": 179,
+  "gate": "passed",
+  "pass": 179,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": []
+ },
+ {
+  "slug": "gsg-cynthion",
+  "name": "Great Scott Gadgets Cynthion",
+  "repo": "https://github.com/greatscottgadgets/cynthion-hardware",
+  "path": "cynthion.kicad_pcb",
+  "source": "40cbd9df5fc5237e8046e6e7c6f387bdbd8d226e",
+  "format": 20221018,
+  "layers": 6,
+  "footprints": 348,
+  "tracks": 3622,
+  "vias": 651,
+  "zones": 57,
+  "seconds": 11.1,
+  "exit": 0,
+  "status": "checked",
+  "checks": 118,
+  "gate": "passed",
+  "pass": 118,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": []
+ },
+ {
+  "slug": "glasgow-revC3",
+  "name": "Glasgow Interface Explorer revC3",
+  "repo": "https://github.com/GlasgowEmbedded/glasgow",
+  "path": "hardware/boards/glasgow/revC3/glasgow.kicad_pcb",
+  "source": "dea426cd629db21d567ed5848f4a2f2320ba2c26",
+  "format": 20221018,
+  "layers": 4,
+  "footprints": 272,
+  "tracks": 4715,
+  "vias": 416,
+  "zones": 31,
+  "seconds": 11.2,
+  "exit": 0,
+  "status": "checked",
+  "checks": 150,
+  "gate": "passed",
+  "pass": 150,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": []
+ },
+ {
+  "slug": "glasgow-revD1",
+  "name": "Glasgow Interface Explorer revD1",
+  "repo": "https://github.com/GlasgowEmbedded/glasgow",
+  "path": "hardware/boards/glasgow/revD1/glasgow.kicad_pcb",
+  "source": "dea426cd629db21d567ed5848f4a2f2320ba2c26",
+  "format": 20260206,
+  "status": "not loadable",
+  "note": "file format 20260206 (KiCad 10): KiCad 9's pcbnew cannot read it"
+ },
+ {
+  "slug": "moteus-x1",
+  "name": "mjbots moteus x1",
+  "repo": "https://github.com/mjbots/moteus",
+  "path": "hw/x1/moteus_x1.kicad_pcb",
+  "source": "5d9c6693123a68a71894b2b1acdaa12868313307",
+  "format": 20240108,
+  "layers": 6,
+  "footprints": 187,
+  "tracks": 1473,
+  "vias": 1087,
+  "zones": 101,
+  "seconds": 3.9,
+  "exit": 0,
+  "status": "checked",
+  "checks": 86,
+  "gate": "passed",
+  "pass": 85,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 1,
+  "failures": []
+ },
+ {
+  "slug": "moteus-r5",
+  "name": "mjbots moteus (hw/r5)",
+  "repo": "https://github.com/mjbots/moteus",
+  "path": "hw/r5/moteus_r5.kicad_pcb",
+  "source": "5d9c6693123a68a71894b2b1acdaa12868313307",
+  "format": 20241229,
+  "layers": 4,
+  "footprints": 142,
+  "tracks": 1388,
+  "vias": 692,
+  "zones": 82,
+  "seconds": 2.8,
+  "exit": 1,
+  "status": "checked",
+  "checks": 55,
+  "gate": "failed",
+  "pass": 53,
+  "fail": 1,
+  "error": 0,
+  "skip": 0,
+  "info": 1,
+  "failures": [
+   {
+    "id": "auto:decoupling:U2:+5V:1",
+    "level": "should",
+    "text": "U2 (TLV70233PDBVR) pin 1 on +5V: nearest capacitor C5 (1uF) at 5.6 mm, 6.7 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "moteus-c1",
+  "name": "mjbots moteus c1",
+  "repo": "https://github.com/mjbots/moteus",
+  "path": "hw/c1/moteus_c1.kicad_pcb",
+  "source": "5d9c6693123a68a71894b2b1acdaa12868313307",
+  "format": 20221018,
+  "layers": 4,
+  "footprints": 125,
+  "tracks": 1099,
+  "vias": 290,
+  "zones": 51,
+  "seconds": 2.4,
+  "exit": 0,
+  "status": "checked",
+  "checks": 50,
+  "gate": "passed",
+  "pass": 48,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 2,
+  "failures": []
+ },
+ {
+  "slug": "moteus-mjuart",
+  "name": "mjbots mjuart",
+  "repo": "https://github.com/mjbots/moteus",
+  "path": "hw/mjuart/mjuart.kicad_pcb",
+  "source": "5d9c6693123a68a71894b2b1acdaa12868313307",
+  "format": 20241229,
+  "layers": 4,
+  "footprints": 16,
+  "tracks": 150,
+  "vias": 37,
+  "zones": 7,
+  "seconds": 0.5,
+  "exit": 1,
+  "status": "checked",
+  "checks": 5,
+  "gate": "failed",
+  "pass": 3,
+  "fail": 2,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": [
+   {
+    "id": "auto:decoupling:U1:+5V:12",
+    "level": "should",
+    "text": "U1 (FT231XQ) pin 12 on +5V: nearest capacitor C2 (100nF) at 6.3 mm, 13.3 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U1:+3V:20",
+    "level": "should",
+    "text": "U1 (FT231XQ) pin 20 on +3V: nearest capacitor C6 (100nF) at 7.9 mm, 10.3 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "moteus-aux2-hall",
+  "name": "mjbots aux2 hall sample",
+  "repo": "https://github.com/mjbots/moteus",
+  "path": "docs/guides/images/aux2-hall-sample/aux2-hall-sample.kicad_pcb",
+  "source": "5d9c6693123a68a71894b2b1acdaa12868313307",
+  "format": 20241229,
+  "layers": 2,
+  "footprints": 0,
+  "tracks": 0,
+  "vias": 0,
+  "zones": 0,
+  "status": "left out",
+  "note": "not routed"
+ },
+ {
+  "slug": "antmicro-jetson-nano-baseboard",
+  "name": "Antmicro Jetson Nano Baseboard",
+  "repo": "https://github.com/antmicro/jetson-nano-baseboard",
+  "path": "jetson-nano-baseboard.kicad_pcb",
+  "source": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3",
+  "format": 20241229,
+  "layers": 8,
+  "footprints": 391,
+  "tracks": 15624,
+  "vias": 794,
+  "zones": 47,
+  "seconds": 4.6,
+  "exit": 1,
+  "status": "checked",
+  "checks": 102,
+  "gate": "failed",
+  "pass": 96,
+  "fail": 3,
+  "error": 0,
+  "skip": 0,
+  "info": 3,
+  "failures": [
+   {
+    "id": "auto:decoupling:IC7:5V0_SYS",
+    "level": "should",
+    "text": "IC7 (HD3SS3220RNH) pin 30 on 5V0_SYS: nearest capacitor C34 (C_47u_0805) at 5.5 mm, 7.4 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:IC13:5V0_SYS",
+    "level": "should",
+    "text": "IC13 (SN74LVC1G126_SC-70) pin 5 on 5V0_SYS: nearest capacitor C34 (C_47u_0805) at 5.8 mm, 6.4 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:IC5:1V8_DBG:1",
+    "level": "should",
+    "text": "IC5 (FT232R_QFN) pin 1 on 1V8_DBG: nearest capacitor C66 (C_1u_0402) at 11.2 mm, 15.3 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "bitaxe-gamma",
+  "name": "Bitaxe Gamma",
+  "repo": "https://github.com/bitaxeorg/bitaxeGamma",
+  "path": "bitaxeGamma.kicad_pcb",
+  "source": "f04c421e28d2c7b5b8db8a6ac4ae3801cae59384",
+  "format": 20241229,
+  "layers": 4,
+  "footprints": 147,
+  "tracks": 825,
+  "vias": 200,
+  "zones": 16,
+  "seconds": 1.5,
+  "exit": 1,
+  "status": "checked",
+  "checks": 62,
+  "gate": "failed",
+  "pass": 54,
+  "fail": 8,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": [
+   {
+    "id": "auto:decoupling:U10:/3V3:1",
+    "level": "should",
+    "text": "U10 (EMC2101) pin 1 on /3V3: nearest capacitor C49 (0.1uF) at 38.2 mm, 40.9 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U9:/BM1370/1V2:16",
+    "level": "should",
+    "text": "U9 (SN74AVC4T774) pin 16 on /BM1370/1V2: nearest capacitor C47 (0.1uF) at 5.3 mm, 7.4 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/BM1370/VDD1_0:1",
+    "level": "should",
+    "text": "U8 (BM1370_mode1) pin 1 on /BM1370/VDD1_0: nearest capacitor C34 (1uF) at 6.4 mm, 7.9 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/BM1370/VDD2_0:2",
+    "level": "should",
+    "text": "U8 (BM1370_mode1) pin 2 on /BM1370/VDD2_0: nearest capacitor C32 (1uF) at 5.6 mm, 7.6 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/BM1370/VDD3_0:3",
+    "level": "should",
+    "text": "U8 (BM1370_mode1) pin 3 on /BM1370/VDD3_0: nearest capacitor C28 (1uF) at 5.0 mm, 7.2 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/BM1370/VDD2_1:29",
+    "level": "should",
+    "text": "U8 (BM1370_mode1) pin 29 on /BM1370/VDD2_1: nearest capacitor C46 (1uF) at 5.5 mm, 7.5 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/BM1370/VDD1_1:30",
+    "level": "should",
+    "text": "U8 (BM1370_mode1) pin 30 on /BM1370/VDD1_1: nearest capacitor C44 (1uF) at 6.4 mm, 7.5 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/VDD:31",
+    "level": "should",
+    "text": "U8 (BM1370_mode1) pin 31 on /VDD: nearest capacitor C40 (1uF) at 8.0 mm, 13.5 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "opulo-lumenpnp-mobo",
+  "name": "Opulo LumenPnP motherboard",
+  "repo": "https://github.com/opulo-inc/lumenpnp",
+  "path": "src/PCB/mobo/mobo.kicad_pcb",
+  "source": "64cf68d5b7980f095ef11913065e7f45a1e3e447",
+  "format": 20241229,
+  "layers": 4,
+  "footprints": 399,
+  "tracks": 2176,
+  "vias": 1010,
+  "zones": 82,
+  "seconds": 6.1,
+  "exit": 1,
+  "status": "checked",
+  "checks": 124,
+  "gate": "failed",
+  "pass": 111,
+  "fail": 10,
+  "error": 0,
+  "skip": 0,
+  "info": 3,
+  "failures": [
+   {
+    "id": "auto:decoupling:U14:+3.3V:2",
+    "level": "should",
+    "text": "U14 (XGZP6857D) pin 2 on +3.3V: nearest capacitor C119 (100n) at 4.9 mm, 13.5 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U21:VDC",
+    "level": "should",
+    "text": "U21 (~) pin 1 on VDC: nearest capacitor C64 (100n) at 12.2 mm, 134.3 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U20:VDC",
+    "level": "should",
+    "text": "U20 (~) pin 1 on VDC: nearest capacitor C105 (10u) at 14.6 mm, 87.2 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U19:VDC",
+    "level": "should",
+    "text": "U19 (~) pin 1 on VDC: nearest capacitor C106 (100n) at 14.3 mm, 66.9 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U5:+3.3V:11",
+    "level": "should",
+    "text": "U5 (STM32F407VETx) pin 11 on +3.3V: nearest capacitor C32 (100n) at 5.7 mm, 11.0 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U5:+3.3V:19",
+    "level": "should",
+    "text": "U5 (STM32F407VETx) pin 19 on +3.3V: nearest capacitor C28 (100n) at 8.5 mm, 13.1 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U5:+3.3V:21",
+    "level": "should",
+    "text": "U5 (STM32F407VETx) pin 21 on +3.3V: nearest capacitor C28 (100n) at 7.5 mm, 12.4 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U5:+3.3V:22",
+    "level": "should",
+    "text": "U5 (STM32F407VETx) pin 22 on +3.3V: nearest capacitor C28 (100n) at 7.0 mm, 11.9 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U1:VDC",
+    "level": "should",
+    "text": "U1 (~) pin 1 on VDC: nearest capacitor C106 (100n) at 12.4 mm, 57.2 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U18:+5V",
+    "level": "should",
+    "text": "U18 (SN74LVC2G34) pin 5 on +5V: nearest capacitor C12 (10u) at 21.4 mm, 36.4 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "olimex-esp32-poe-M2",
+  "name": "Olimex ESP32-PoE rev M2",
+  "repo": "https://github.com/OLIMEX/ESP32-POE",
+  "path": "HARDWARE/ESP32-PoE-hardware-revision-M2/ESP32-PoE_Rev_M2.kicad_pcb",
+  "source": "a48aefca610ede3c000a1c92d3aa2effb6c1650e",
+  "format": 20221018,
+  "layers": 4,
+  "footprints": 143,
+  "tracks": 2528,
+  "vias": 233,
+  "zones": 628,
+  "seconds": 0.9,
+  "exit": 1,
+  "status": "checked",
+  "checks": 28,
+  "gate": "failed",
+  "pass": 26,
+  "fail": 2,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": [
+   {
+    "id": "auto:decoupling:U6:+3.3V:2",
+    "level": "should",
+    "text": "U6 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C22 (22uF/6.3V/20%/X5R/C0603) at 59.7 mm, 62.6 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U9:Spare1:1",
+    "level": "should",
+    "text": "U9 (TPS2378DDAR(HSOIC-8)) pin 1 on Spare1: nearest capacitor C27 (15uF/100V/20%/RM2.5/6.3x11mm(Farnell:1281844)) at 16.1 mm, 20.8 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "olimex-esp32-poe-iso-O",
+  "name": "Olimex ESP32-PoE-ISO rev O",
+  "repo": "https://github.com/OLIMEX/ESP32-POE-ISO",
+  "path": "HARDWARE/ESP32-PoE-ISO-Rev.O/ESP32-PoE-ISO_Rev_O.kicad_pcb",
+  "source": "c19307ecd8a9d8c5703de7a1571cd89945e39c01",
+  "format": 20221018,
+  "layers": 4,
+  "footprints": 147,
+  "tracks": 3790,
+  "vias": 327,
+  "zones": 597,
+  "seconds": 1.3,
+  "exit": 1,
+  "status": "checked",
+  "checks": 30,
+  "gate": "failed",
+  "pass": 27,
+  "fail": 3,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": [
+   {
+    "id": "auto:decoupling:U6:+3.3V:2",
+    "level": "should",
+    "text": "U6 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C22 (22uF/6.3V/20%/X5R/C0603) at 39.3 mm, 38.5 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U5:Spare1:3",
+    "level": "should",
+    "text": "U5 (TX4138(ESOIC-8)) pin 3 on Spare1: nearest capacitor C27 (15uF/100V/20%/RM2.5/6.3x11mm(Farnell:1281844)) at 6.3 mm, 7.6 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U2:Spare1:1",
+    "level": "should",
+    "text": "U2 (TPS2378DDAR(HSOIC-8)) pin 1 on Spare1: nearest capacitor C24 (100nF/100V/10%/X7R/C0603) at 6.3 mm, 12.0 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "olimex-esp32-evb-L",
+  "name": "Olimex ESP32-EVB rev L",
+  "repo": "https://github.com/OLIMEX/ESP32-EVB",
+  "path": "HARDWARE/REV-L/ESP32-EVB_Rev_L.kicad_pcb",
+  "source": "a3ec2f448109cb8f35ce7cb21a027bb7c837ab61",
+  "format": 20221018,
+  "layers": 2,
+  "footprints": 170,
+  "tracks": 3066,
+  "vias": 307,
+  "zones": 664,
+  "seconds": 0.9,
+  "exit": 1,
+  "status": "checked",
+  "checks": 37,
+  "gate": "failed",
+  "pass": 34,
+  "fail": 2,
+  "error": 0,
+  "skip": 0,
+  "info": 1,
+  "failures": [
+   {
+    "id": "auto:decoupling:U3:+3.3V:2",
+    "level": "should",
+    "text": "U3 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C27 (100nF/50V/20%/Y5V/C0603) at 51.4 mm, 73.9 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U8:/ESP_EN:2",
+    "level": "should",
+    "text": "U8 (NA(NCP303LSN27T1G(SOT-23-5))) pin 2 on /ESP_EN: nearest capacitor C31 (1uF/10V/10%/X5R/C0603) at 12.1 mm, 13.9 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "rpi-rp2350a-minimal-2024",
+  "name": "Raspberry Pi RP2350A minimal (2024)",
+  "repo": "https://web.archive.org/web/20251127004935id_/https://datasheets.raspberrypi.com/rp2350/Minimal-KiCAD.zip",
+  "path": "RP2350A/RP2350_60QFN_minimal.kicad_pcb",
+  "source": "zip sha256 a72b03e753b83c49e5cf5edb9e1a5f7b31b2b2ea10433833a3bb8ba9e3d546cf",
+  "format": 20221018,
+  "layers": 2,
+  "footprints": 43,
+  "tracks": 352,
+  "vias": 40,
+  "zones": 10,
+  "seconds": 1.1,
+  "exit": 0,
+  "status": "checked",
+  "checks": 35,
+  "gate": "passed",
+  "pass": 35,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": []
+ },
+ {
+  "slug": "rpi-rp2350b-minimal-2024",
+  "name": "Raspberry Pi RP2350B minimal (2024)",
+  "repo": "https://web.archive.org/web/20251127004935id_/https://datasheets.raspberrypi.com/rp2350/Minimal-KiCAD.zip",
+  "path": "RP2350B/RP2350_80QFN_minimal.kicad_pcb",
+  "source": "zip sha256 a72b03e753b83c49e5cf5edb9e1a5f7b31b2b2ea10433833a3bb8ba9e3d546cf",
+  "format": 20221018,
+  "layers": 2,
+  "footprints": 49,
+  "tracks": 511,
+  "vias": 48,
+  "zones": 9,
+  "seconds": 1.1,
+  "exit": 0,
+  "status": "checked",
+  "checks": 41,
+  "gate": "passed",
+  "pass": 41,
+  "fail": 0,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": []
+ },
+ {
+  "slug": "rpi-rp2350a-minimal-R4",
+  "name": "Raspberry Pi RP2350A minimal R4-S1",
+  "repo": "https://datasheets.raspberrypi.com/rp2350/Minimal-KiCAD.zip",
+  "path": "RPI-RP2350A-MINIMAL_R4-S1_public/RPI-RP2350A-MINIMAL_R4-S1.kicad_pcb",
+  "source": "zip sha256 c0b858d78f56fa271a827064198e8ee81e4ec246234ce6659be8a1fcd877d06b",
+  "format": 20260206,
+  "status": "not loadable",
+  "note": "file format 20260206 (KiCad 10): KiCad 9's pcbnew cannot read it"
+ },
+ {
+  "slug": "sparkfun-esp32-p4-poe",
+  "name": "SparkFun IoT RedBoard ESP32-P4 PoE",
+  "repo": "https://github.com/sparkfun/SparkFun_IoT_RedBoard-ESP32-P4",
+  "path": "Hardware/PoE/SparkFun_IoT_RedBoard-ESP32-P4_PoE.kicad_pcb",
+  "source": "16d98a8af84d29aa00a0d95626c2d050da74bda4",
+  "format": 20260206,
+  "status": "not loadable",
+  "note": "file format 20260206 (KiCad 10): KiCad 9's pcbnew cannot read it"
+ },
+ {
+  "slug": "prusa-buddy-mini",
+  "name": "Prusa MINI Buddy board 1.0.0",
+  "repo": "https://github.com/prusa3d/Buddy-board-MINI-PCB",
+  "path": "rev.1.0.0/BUDDY_v1.0.0.kicad_pcb",
+  "source": "0741ba414d7af81b82e5c0e2b55aa19f3000efef",
+  "format": 20171130,
+  "status": "left out",
+  "note": "KiCad 5 or older file format (20171130): outside the brief (KiCad 6 and later)"
+ },
+ {
+  "slug": "libresolar-mppt-2420-hc",
+  "name": "Libre Solar MPPT 2420 HC",
+  "repo": "https://github.com/LibreSolar/mppt-2420-hc",
+  "path": "kicad/mppt-2420-hc.kicad_pcb",
+  "source": "b1c11fee826d40b0465eae3dd58a15a336be2d7c",
+  "format": 20171130,
+  "status": "left out",
+  "note": "KiCad 5 or older file format (20171130): outside the brief (KiCad 6 and later)"
+ }
+]

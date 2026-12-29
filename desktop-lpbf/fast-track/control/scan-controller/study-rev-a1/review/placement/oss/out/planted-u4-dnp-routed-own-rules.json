@@ -1,0 +1,1194 @@
+{
+ "board": "local copy: bms-c1-u4-dnp.kicad_pcb @ planted copy : bms-c1-u4-dnp.kicad_pcb",
+ "rules": "rules/libresolar-bms-c1.json",
+ "fail_on": [
+  "must",
+  "should"
+ ],
+ "gate": "failed",
+ "results": [
+  {
+   "id": "U3-CIN-HF",
+   "type": "decouple",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.87,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.28,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 6.1,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.46,
+   "text": "C40 (100nF) to U3.3: 0.9 mm apart, 2.3 mm of copper, loop 6.1 mm",
+   "parts": [
+    "C40"
+   ],
+   "why": "the small input capacitor closes the buck's fast current loop (VIN to GND through the switches)",
+   "source": "LMR38010 data sheet SNVSC73B, 9.2.2.6 p. 21: 'a small case size 100-nF to 220-nF ceramic capacitor must be used at the input, as close as possible to the regulator'; 9.5.1 p. 26: 'loop area as small as possible'; numbers: engineering limit, tier A"
+  },
+  {
+   "id": "U3-CIN-bulk",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.44,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.3,
+     "limit": 8.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.76,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.81,
+   "text": "C23 (2.2\u00b5F) to U3.3: 2.4 mm apart, 4.3 mm of copper, loop 11.8 mm",
+   "parts": [
+    "C22",
+    "C23"
+   ],
+   "why": "the ceramic input capacitance carries the input ripple current",
+   "source": "LMR38010 SNVSC73B 9.5.1 p. 26: 'Place the input capacitor or capacitors as close as possible to the VIN and GND terminals'; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U3-CBOOT-BOOT",
+   "type": "near",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.45,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.8,
+     "limit": 5.0
+    }
+   ],
+   "ratio": 0.36,
+   "text": "C24.1 to U3.7: 0.4 mm apart, 1.8 mm of copper",
+   "parts": [
+    "C24"
+   ],
+   "why": "the bootstrap capacitor drives the high-side gate; its loop switches at the switch-node edge rate",
+   "source": "LMR38010 SNVSC73B 9.5.1 p. 26: 'Place CBOOT close to the device with short/wide traces to the BOOT and SW pins'; numbers: engineering limit, tier A"
+  },
+  {
+   "id": "U3-CBOOT-SW",
+   "type": "near",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.45,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.82,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.23,
+   "text": "C24.2 to U3.8: 0.4 mm apart, 1.8 mm of copper",
+   "parts": [
+    "C24"
+   ],
+   "why": "the other end of the bootstrap loop",
+   "source": "LMR38010 SNVSC73B 9.5.1 p. 26 (as above); numbers: engineering limit, tier B (the SW side may share the switch-node copper)"
+  },
+  {
+   "id": "U3-FB-top",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.45,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.8,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.22,
+   "text": "R28.2 to U3.5: 0.4 mm apart, 1.8 mm of copper",
+   "parts": [
+    "R28"
+   ],
+   "why": "the feedback node is high impedance: keep it short so it picks up nothing",
+   "source": "LMR38010 SNVSC73B 9.5.1 p. 26: 'Place the feedback divider as close as possible to the FB pin ... The connections to FB and GND must be short and close to those pins'; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U3-FB-bottom",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.87,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.26,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.29,
+   "text": "R31.1 to U3.5: 0.9 mm apart, 1.3 mm of copper",
+   "parts": [
+    "R31"
+   ],
+   "why": "as above, lower divider resistor",
+   "source": "LMR38010 SNVSC73B 9.5.1 p. 26 (as above); numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U3-FB-away-from-SW",
+   "type": "apart",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "side by side mm",
+     "value": 0.0,
+     "limit": 3.0
+    },
+    {
+     "what": "gap mm",
+     "value": 3.34,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "/Power Supply/FB runs 0.0 mm within 1 mm of /Power Supply/SW; closest on one layer 3.34 mm at (146.5, 103.8, 'F.Cu')",
+   "parts": [
+    "R28",
+    "R31"
+   ],
+   "why": "the switch node's dV/dt couples into a feedback trace that runs beside it",
+   "source": "LMR38010 SNVSC73B 9.5.1 p. 26: the sense trace 'must not be routed near any noise source (such as the SW node)'; numbers: engineering limit"
+  },
+  {
+   "id": "U3-COUT-at-L2",
+   "type": "near",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.44,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.15,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.57,
+   "text": "L2.2 to C18.1: 3.4 mm apart, 6.2 mm of copper",
+   "parts": [
+    "C17",
+    "C18"
+   ],
+   "why": "the output capacitor closes the inductor's ripple-current loop; far away, the ripple flows through the output copper",
+   "source": "LMR38010 SNVSC73B Figure 9-16 p. 29 (layout example: output capacitors beside the inductor; no text); numbers: the generic inductor_has_capacitor limits of placement_check.py"
+  },
+  {
+   "id": "U3-COUT2-at-L2",
+   "type": "near",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.14,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.07,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "L2.2 to C17.1: 1.1 mm apart, 4.1 mm of copper",
+   "parts": [
+    "C17"
+   ],
+   "why": "second output capacitor",
+   "source": "as U3-COUT-at-L2"
+  },
+  {
+   "id": "U3-catch-diode",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.23,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.65,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.41,
+   "text": "D9.1 to U3.8: 1.2 mm apart, 2.7 mm of copper",
+   "parts": [
+    "D9"
+   ],
+   "why": "a diode from SW to GND conducts in the dead time; a long lead puts its inductance in the switching loop",
+   "source": "TI AN-1229 (SNVA054C) p. 7: catch diode 'very close to the IC ... directly to the SW pin and GND pins ... very short and fairly wide' (the LMR38010 data sheet does not mention one); numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U3-thermal-vias",
+   "type": "vias",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "vias",
+     "value": 6.0,
+     "limit": 12
+    }
+   ],
+   "ratio": 2.0,
+   "text": "U3.9: 6 vias in the pad (6 of them the footprint's own, drill 0.20 mm)",
+   "parts": [
+    "U3"
+   ],
+   "why": "the exposed pad is the converter's heat path to the inner ground planes",
+   "source": "LMR38010 SNVSC73B 9.5.1.1 p. 28: 'Use a minimum 4 x 3 array of 10-mil thermal vias to connect the PAD to the system ground plane heat sink' (the land pattern, p. 38, calls vias optional)"
+  },
+  {
+   "id": "U4-REG18",
+   "type": "decouple",
+   "level": "should",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C20"
+   ],
+   "why": "the 1.8 V regulator's output capacitor sets its stability and supplies the digital core",
+   "source": "BQ76952 data sheet SLUSE13B 18.1 p. 75: 'should be placed as close to the REG18 pin as possible, with minimized trace inductance'; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U4-BAT-cap",
+   "type": "decouple",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C25"
+   ],
+   "why": "the BAT pin is the chip's supply; its RC filter holds it up through stack transients",
+   "source": "BQ76952 SLUSE13B 16.2 p. 64: 'A series diode is recommended at the BAT pin, together with a capacitor from the pin to VSS'; Figure 16-2 p. 67 (1 uF + 100 pF at the pin); numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U4-BAT-HF",
+   "type": "decouple",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C29"
+   ],
+   "why": "the 100 pF beside the 1 uF filters RF on the supply pin",
+   "source": "BQ76952 SLUSE13B Figure 16-2 p. 67; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U4-CP1",
+   "type": "near",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C30"
+   ],
+   "why": "the charge-pump capacitor (CP1 to BAT) is switched by the pump",
+   "source": "BQ76952 SLUSE13B 16.2 p. 65 (CP1 capacitor, 470 nF recommended); no placement text, so engineering limit, tier B"
+  },
+  {
+   "id": "U4-SRP-filter-cap",
+   "type": "near",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C28"
+   ],
+   "why": "the current-sense filter belongs at the chip, so the long run from the shunt is filtered before it reaches the pins",
+   "source": "BQ76952 SLUSE13B 18.1 p. 75: 'All filter components should be placed as close as possible to the device, rather than close to the sense resistor'; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U4-SRN-filter-cap",
+   "type": "near",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C28"
+   ],
+   "why": "as above, SRN side",
+   "source": "as U4-SRP-filter-cap"
+  },
+  {
+   "id": "U4-SR-filter-cap-HF",
+   "type": "near",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "C27"
+   ],
+   "why": "the optional 100 pF differential filter",
+   "source": "BQ76952 SLUSE13B 16.2 p. 65 and 18.1 p. 75; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U4-SRP-resistor",
+   "type": "near",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "R19"
+   ],
+   "why": "the 100 ohm series resistors are part of the filter, so they too belong near the chip",
+   "source": "BQ76952 SLUSE13B 18.1 p. 75 (as above); numbers: engineering limit, tier C (the resistor side of the filter may sit a little back from the capacitor)"
+  },
+  {
+   "id": "U4-SRN-resistor",
+   "type": "near",
+   "level": "later",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U4",
+   "parts": [
+    "R20"
+   ],
+   "why": "as above, SRN side",
+   "source": "as U4-SRP-resistor"
+  },
+  {
+   "id": "U4-shunt-Kelvin-pair",
+   "type": "pair",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "mismatch mm",
+     "value": 0.63,
+     "limit": 2.0
+    },
+    {
+     "what": "layer changes",
+     "value": 0.0,
+     "limit": 0
+    },
+    {
+     "what": "copper mm",
+     "value": 12.81,
+     "limit": null
+    }
+   ],
+   "ratio": 0.32,
+   "text": "R45.2 to R19.1: 12.8 mm, 0 layer changes; R45.3 to R20.1: 12.2 mm, 0 layer changes",
+   "parts": [
+    "R19",
+    "R20",
+    "R45"
+   ],
+   "why": "the two Kelvin traces from the 300 uohm shunt carry microvolts: run them together and alike so the same noise lands on both",
+   "source": "BQ76952 SLUSE13B 18.1 p. 75: 'the traces from the sense resistor routed in parallel to the filter circuit'; 16.2 p. 65: 'fully symmetric, with all components ... on the same side of the PCB with the device'; numbers: engineering limit (2 mm mismatch, no layer change)"
+  },
+  {
+   "id": "U5-3V3-100n",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.25,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.8,
+     "limit": 8.0
+    },
+    {
+     "what": "loop mm",
+     "value": 5.52,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.42,
+   "text": "C19 (100nF) to U5.3: 1.2 mm apart, 1.8 mm of copper, loop 5.5 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "the module's supply pin sees the radio's current bursts",
+   "source": "ESP32-C3-MINI-1 data sheet v2.3, 9 Peripheral Schematics, Figure 9-1 p. 34 (C2 = 0.1 uF on 3V3; no distance); numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U5-3V3-bulk",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.0,
+     "limit": 10.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.09,
+     "limit": 20.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.19,
+     "limit": null
+    }
+   ],
+   "ratio": 0.3,
+   "text": "C46 (10\u00b5F) to U5.3: 3.0 mm apart, 4.1 mm of copper, loop 10.2 mm",
+   "parts": [
+    "C46"
+   ],
+   "why": "the 10 uF holds the rail through Wi-Fi transmit bursts",
+   "source": "ESP32-C3-MINI-1 data sheet v2.3, Figure 9-1 p. 34 (C1 = 10 uF on 3V3); numbers: engineering limit, tier C"
+  },
+  {
+   "id": "U5-EN-RC",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 32.06,
+     "limit": 10.0
+    },
+    {
+     "what": "copper mm",
+     "value": 36.15,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 3.21,
+   "text": "C47.1 to U5.8: 32.1 mm apart, 36.2 mm of copper",
+   "parts": [
+    "C47",
+    "R68"
+   ],
+   "why": "the EN delay capacitor; a long EN trace picks up resets",
+   "source": "Espressif ESP32-C3 Hardware Design Guidelines, Schematic Checklist: RC 'R = 10 kohm and C = 1 uF' and 'make the CHIP_EN trace as short as possible'; numbers: engineering limit, tier C"
+  },
+  {
+   "id": "U1-VCC",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.5,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.66,
+     "limit": 8.0
+    },
+    {
+     "what": "loop mm",
+     "value": 5.12,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.26,
+   "text": "C21 (100nF) to U1.3: 0.5 mm apart, 1.7 mm of copper, loop 5.1 mm",
+   "parts": [
+    "C21"
+   ],
+   "why": "the CAN driver switches the bus current at each edge",
+   "source": "SN65HVD230 data sheet SLOS346O 12 p. 32: '100-nF ceramic capacitor located as close to the VCC and GND pins as possible'; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U1-VCC-cap-vias",
+   "type": "vias_near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "vias",
+     "value": 1.0,
+     "limit": 2
+    }
+   ],
+   "ratio": 2.0,
+   "text": "C21@GND: 1 vias of GND within 1 mm of the pad",
+   "parts": [
+    "C21"
+   ],
+   "why": "two vias halve the inductance of the bypass capacitor's ground connection",
+   "source": "SN65HVD230 SLOS346O 13.1 p. 33: 'Use at least two vias for VCC and ground connections of bypass capacitors and protection devices'"
+  },
+  {
+   "id": "U2-VCC",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.84,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.42,
+     "limit": 8.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.38,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.42,
+   "text": "C36 (100nF) to U2.8: 0.8 mm apart, 1.4 mm of copper, loop 8.4 mm",
+   "parts": [
+    "C36"
+   ],
+   "why": "the RS-485 driver switches the bus current at each edge",
+   "source": "SN65HVD75 data sheet SLLSE11H 11 p. 24: '100-nF ceramic capacitor located as close to the supply pins as possible'; 12.1 p. 25; numbers: engineering limit, tier B"
+  },
+  {
+   "id": "U2-VCC-cap-vias",
+   "type": "vias_near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "vias",
+     "value": 1.0,
+     "limit": 2
+    }
+   ],
+   "ratio": 2.0,
+   "text": "C36@GND: 1 vias of GND within 1 mm of the pad",
+   "parts": [
+    "C36"
+   ],
+   "why": "as U1-VCC-cap-vias",
+   "source": "SN65HVD75 SLLSE11H 12.1 p. 25: 'at least two vias for VCC and ground connections of bypass capacitors and protection devices'"
+  },
+  {
+   "id": "D8-CANH-at-J4",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 10.45,
+     "limit": 15.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.7,
+   "text": "D8.2: 10.4 mm of copper from J4.1, on a 0.0 mm stub off the 19.9 mm run to U1.7",
+   "parts": [
+    "D8"
+   ],
+   "why": "a bus transient must reach the clamp before it reaches the transceiver",
+   "source": "PESD2CANFD data sheet (Nexperia, v.4 2020-08-11) 10 p. 7: 'Place the device as close to the input terminal or connector as possible', 'Minimize the path length between the device and the protected line'; SN65HVD230 SLOS346O 13.1 p. 33: 'as close to the bus connector, J1, as possible'; numbers: engineering limit"
+  },
+  {
+   "id": "D8-CANL-at-J4",
+   "type": "inline",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 15.75,
+     "limit": 15.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 1.05,
+   "text": "D8.1: 15.8 mm of copper from J4.2, on a 0.0 mm stub off the 20.4 mm run to U1.6",
+   "parts": [
+    "D8"
+   ],
+   "why": "as above, CAN_L",
+   "source": "as D8-CANH-at-J4"
+  },
+  {
+   "id": "D8-ground-vias",
+   "type": "vias_near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "vias",
+     "value": 1.0,
+     "limit": 2
+    }
+   ],
+   "ratio": 2.0,
+   "text": "D8.3: 1 vias of GND within 1 mm of the pad",
+   "parts": [
+    "D8"
+   ],
+   "why": "the clamp current returns through this pin; one via is a few nH in its path",
+   "source": "SN65HVD230 SLOS346O 13.1 p. 33 and SN65HVD75 SLLSE11H 12.1 p. 25: 'at least two vias for ... protection devices'; PESD2CANFD 10 p. 7: 'Minimize the length of the transient return path to ground'"
+  },
+  {
+   "id": "D3-USB-D-at-J3",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 3.81,
+     "limit": 15.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.25,
+   "text": "D3.2: 3.8 mm of copper from J3.A7, on a 0.0 mm stub off the 13.7 mm run to U5.26",
+   "parts": [
+    "D3"
+   ],
+   "why": "ESD on the USB data line must reach the clamp first",
+   "source": "ESD5B5.0ST1G data sheet (onsemi Rev. 9) has no layout section; TI ESD Protection Layout Guide SLVA680A p. 4: 'Place the TVS as near to the connector as design rules allow'; numbers: engineering limit"
+  },
+  {
+   "id": "D4-USB-D+-at-J3",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 3.07,
+     "limit": 15.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.2,
+   "text": "D4.2: 3.1 mm of copper from J3.A6, on a 0.0 mm stub off the 11.2 mm run to U5.27",
+   "parts": [
+    "D4"
+   ],
+   "why": "as above, D+",
+   "source": "as D3-USB-D-at-J3"
+  },
+  {
+   "id": "auto:serves:C23",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.7,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C23 (2.2\u00b5F) on /Power Supply/VIN: nearest fitted user is D1.1 at 0.7 mm",
+   "parts": [
+    "C23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C17",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.14,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C17 (47\u00b5F) on +3V3: nearest fitted user is L2.2 at 1.1 mm",
+   "parts": [
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C18",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.44,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C18 (47\u00b5F) on +3V3: nearest fitted user is L2.2 at 3.4 mm",
+   "parts": [
+    "C18"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C25",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": null,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 99.0,
+   "text": "C25 (1\u00b5F) on /BQ76952/BAT: every part on this net is unfitted (nearest: U4.47, 6.0 mm)",
+   "parts": [
+    "C25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C40",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.87,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C40 (100nF) on /Power Supply/VIN: nearest fitted user is U3.3 at 0.9 mm",
+   "parts": [
+    "C40"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C21",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C21 (100nF) on +3V3: nearest fitted user is U1.3 at 0.5 mm",
+   "parts": [
+    "C21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C46",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.0,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C46 (10\u00b5F) on +3V3: nearest fitted user is U5.3 at 3.0 mm",
+   "parts": [
+    "C46"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C29",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": null,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 99.0,
+   "text": "C29 (100pF) on /BQ76952/BAT: every part on this net is unfitted (nearest: U4.47, 4.2 mm)",
+   "parts": [
+    "C29"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C19",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.25,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C19 (100nF) on +3V3: nearest fitted user is U5.3 at 1.2 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C36",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.84,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C36 (100nF) on +3V3: nearest fitted user is U2.8 at 0.8 mm",
+   "parts": [
+    "C36"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C22",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.06,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "C22 (2.2\u00b5F) on /Power Supply/VIN: nearest fitted user is D1.1 at 1.1 mm",
+   "parts": [
+    "C22"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C20",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": null,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 99.0,
+   "text": "C20 (2.2\u00b5F) on /REG18: every part on this net is unfitted (nearest: U4.24, 1.3 mm)",
+   "parts": [
+    "C20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:inductor:L2:+3V3",
+   "type": "inductor_has_capacitor",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.14,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.07,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "L2.2 (22\u00b5H) on +3V3: nearest capacitor to ground is C17 (47\u00b5F) at 1.1 mm, 4.1 mm of copper",
+   "parts": [
+    "L2",
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U5:+3V3:3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U5 on +3V3: judged by the explicit rule U5-3V3-100n",
+   "parts": [
+    "U5"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U2:+3V3:8",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U2 on +3V3: judged by the explicit rule U2-VCC",
+   "parts": [
+    "U2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U1:+3V3:3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U1 on +3V3: judged by the explicit rule U1-VCC",
+   "parts": [
+    "U1"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U3:/Power Supply/VIN:3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U3 on /Power Supply/VIN: judged by the explicit rule U3-CIN-HF",
+   "parts": [
+    "U3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D8:/CAN_L",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 15.75,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.79,
+   "text": "D8.1 (PESD2CANFD) on /CAN_L: 15.8 mm of copper from J4.2",
+   "parts": [
+    "D8"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D8:/CAN_H",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 10.45,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.52,
+   "text": "D8.2 (PESD2CANFD) on /CAN_H: 10.4 mm of copper from J4.1",
+   "parts": [
+    "D8"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D3:/ESP32-C3 MCU/USB_D-",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 1.91,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.1,
+   "text": "D3.2 (ESD5B5.0ST1G) on /ESP32-C3 MCU/USB_D-: 1.9 mm of copper from J3.B7",
+   "parts": [
+    "D3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D4:/ESP32-C3 MCU/USB_D+",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 1.34,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "D4.2 (ESD5B5.0ST1G) on /ESP32-C3 MCU/USB_D+: 1.3 mm of copper from J3.B6",
+   "parts": [
+    "D4"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D12:/BAT+",
+   "type": "protection_at_connector",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "D12.1 (SMCJ70A) on /BAT+: 19.9 mm in a straight line from P1.1; the copper between them is not one the path model follows (not judged)",
+   "parts": [
+    "D12"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D12:/BAT-",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 39.98,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 2.0,
+   "text": "D12.2 (SMCJ70A) on /BAT-: 40.0 mm of copper from P2.1; no IC pin is nearer the connector",
+   "parts": [
+    "D12"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

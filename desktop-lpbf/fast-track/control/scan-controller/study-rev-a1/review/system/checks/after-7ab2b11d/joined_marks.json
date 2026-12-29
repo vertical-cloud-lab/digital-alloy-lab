@@ -1,0 +1,77 @@
+{
+ "what": "marks that join, through the driver into the firmware's C core; simulated, no hardware",
+ "bed": "d40",
+ "mark_ms": 61.0,
+ "firmware_gate_on_max_ms": 67.77,
+ "committed_timing_ms": {
+  "mark_delay": 0.55,
+  "polygon_delay": 0.25,
+  "laser_on_delay": 0.25,
+  "laser_off_delay": 0.5
+ },
+ "board_dwell_ms_simulated_short_corner_JP2_open": 75.3,
+ "firmware_version": null,
+ "cases": {
+  "1. six 61 ms marks end to end, six powers (a POWER record between each two)": {
+   "taken": true,
+   "gate_runs": 6,
+   "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": 0.3,
+   "fault": "none",
+   "longer_than_the_limit": false
+  },
+  "2. six 61 ms marks end to end, one power (one polyline)": {
+   "taken": false,
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 13 (MARK_ABS): bed 'd40' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with",
+   "longer_than_the_limit": false
+  },
+  "3. six 61 ms marks side by side, six powers, a jump back between each two": {
+   "taken": true,
+   "gate_runs": 6,
+   "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": 3.62,
+   "fault": "none",
+   "longer_than_the_limit": false
+  },
+  "4. one 61 ms mark": {
+   "taken": true,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": null,
+   "fault": "none",
+   "longer_than_the_limit": false
+  },
+  "5. as 1, with the mark delay set to 0": {
+   "taken": true,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 366.31,
+   "shortest_gap_ms": null,
+   "fault": "none",
+   "longer_than_the_limit": true
+  },
+  "6. as 1, with the laser-off delay set to 1.0 ms": {
+   "taken": false,
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: OFF_DELAY at record 2 (LASER_DELAYS)",
+   "longer_than_the_limit": false
+  },
+  "7. as 5, with the driver's own check switched off": {
+   "taken": true,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 366.31,
+   "shortest_gap_ms": null,
+   "fault": "none",
+   "longer_than_the_limit": true
+  },
+  "8. as 1, with the mark delay set to 0.26 ms": {
+   "taken": true,
+   "gate_runs": 6,
+   "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": 0.01,
+   "fault": "none",
+   "longer_than_the_limit": false
+  }
+ },
+ "a_list_was_taken_that_holds_the_gate_past_the_limit": true
+}

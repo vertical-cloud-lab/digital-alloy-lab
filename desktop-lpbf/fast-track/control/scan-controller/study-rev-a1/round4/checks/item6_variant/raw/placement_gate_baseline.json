@@ -1,0 +1,7 @@
+{
+ "baseline": "review/placement/out/round2.json",
+ "ratchet": 2.0,
+ "gate": "passed",
+ "raised_by_the_baseline": [],
+ "failing_the_gate": []
+}

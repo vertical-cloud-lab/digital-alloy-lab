@@ -1,0 +1,17 @@
+{
+ "zone_layers": 16,
+ "changed": 1,
+ "area_before_mm2": 51906.5379,
+ "area_after_mm2": 51906.5379,
+ "largest_changes": [
+  {
+   "zone": "LOGIC pour|GND|In2.Cu",
+   "area_before": 6920.4961,
+   "area_after": 6920.4961,
+   "outlines": [
+    18,
+    18
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3195 @@
+{
+ "what": "Installed-fit review, check D: access to the scan controller board with the Hammond 1590D's lid on",
+ "service_actions": [
+  {
+   "action": "Press RESET to set the permit latch (after every power-up and every permit drop)",
+   "lid_on": false,
+   "why": "SW2 is on the board under the lid; J9, the header for a panel button, has nothing wired to it: the enclosure has no hole for a button and its BOM has none. Firmware cannot do it (spec 3a: the RP2350 reads PERMIT, never drives it).",
+   "fix": "BOX: a panel push button wired to J9"
+  },
+  {
+   "action": "Hold BOOTSEL to load firmware",
+   "lid_on": false,
+   "why": "The button is on the Pico, 13.3 mm in from its USB end; the USB cutout shows it only with the cable out, at 7 degrees or less above the board, and the plug fills the cutout when the cable is in.",
+   "fix": "neither, if the firmware accepts a reboot-to-BOOTSEL request over USB (the docs do not say); otherwise six lid screws"
+  },
+  {
+   "action": "Fit or pull the JP1 SERVICE shunt, change JP2 T_MAX",
+   "lid_on": false,
+   "why": "2.54 mm headers under the lid, tops 31.4 mm below the lid's lip",
+   "fix": "neither: opening the box to enter service mode is the intent of FW-8"
+  },
+  {
+   "action": "Connect a recorder to J7 AUX (layer marker, LASERON copy)",
+   "lid_on": false,
+   "why": "J7 is not fitted (DNP); once it is, the box has no opening for its lead",
+   "fix": "BOX, when the recorder is fitted"
+  },
+  {
+   "action": "Read the 12 status LEDs",
+   "lid_on": false,
+   "why": "All are top-emitting 0603 parts 38.8 mm below the lid's lip; the only opening is filled by the USB plug",
+   "fix": "neither if the host shows PERMIT, HOST_OK, ARM, IN1-IN4 and LASER_PG from the Pico's read-backs (GP0, GP20, GP14, GP22/26/27/28, GP12); BOX for light pipes"
+  },
+  {
+   "action": "Probe the test points (bring-up/CHECKLIST.md)",
+   "lid_on": false,
+   "why": "Pads on the board's top, 39.9 mm below the lid's lip, no opening above them",
+   "fix": "neither: the checklist is a bench procedure, done with the lid off"
+  },
+  {
+   "action": "Plug and unplug the USB cable, the DB-25 and the three terminals",
+   "lid_on": true,
+   "why": "USB and DB-25 from outside; the terminals after the hood's three screws (check C)",
+   "fix": ""
+  }
+ ],
+ "frames": "KiCad x, y (mm); box x = x - 83.0, box y = -55.12 + (100.0 - y); board top at z = 12.1; lid lip at z = 50.1, lid inside face at z = 53.5",
+ "sources": {
+  "positions": "kicad/out/placement.json (routed board)",
+  "heights": "kicad/out/scan-controller.step.zip (KiCad library models on the routed board)",
+  "checklist": "bring-up/CHECKLIST.md",
+  "casting": "casting.json: Hammond 1590D dimensioned drawing, https://www.hammfg.com/files/parts/pdf/1590D.pdf (vector geometry scaled by its stated dimensions; Hammond's STEP was not reachable from the runner)",
+  "openings": "enclosure/out/enclosure.json (the earlier model's cutouts)"
+ },
+ "casting_used": {
+  "screws": [
+   [
+    -89.0,
+    -55.0
+   ],
+   [
+    89.0,
+    -55.0
+   ],
+   [
+    -89.0,
+    55.0
+   ],
+   [
+    89.0,
+    55.0
+   ],
+   [
+    0.0,
+    -55.0
+   ],
+   [
+    0.0,
+    55.0
+   ]
+  ],
+  "boss_r_floor": 4.94,
+  "boss_r_rim": 3.22,
+  "floor_z": 2.5,
+  "rim_z": 52.0,
+  "in_half_w_floor": 55.828,
+  "in_half_w_rim": 57.549,
+  "out_half_w_rim": 59.75,
+  "out_half_w_bottom": 57.968,
+  "in_half_l_floor": 89.924,
+  "in_half_l_rim": 91.646,
+  "out_half_l_rim": 93.875,
+  "out_half_l_bottom": 92.051,
+  "lid_lip": [
+   182.0,
+   111.24
+  ],
+  "lid_lip_wall": 2.0,
+  "lid_plate": 2.5
+ },
+ "closed_box_openings": [
+  {
+   "name": "USB cutout",
+   "wall": "right end (+x)",
+   "y": 29.38,
+   "z": 14.3,
+   "size": [
+    12.0,
+    9.0
+   ],
+   "wall_x": [
+    90.33,
+    92.55
+   ],
+   "state": "open around the plug: 0.5 mm a side and above an 11 x 8 overmold; fully open with the cable out"
+  },
+  {
+   "name": "DB-25 D cutout",
+   "wall": "front (-y)",
+   "state": "filled by J2's shell and the mated plug"
+  },
+  {
+   "name": "LASER, STATUS IN, 24 V cutouts",
+   "wall": "front (-y)",
+   "state": "filled by the plugs and covered by the hood; they open onto the headers' backs only"
+  },
+  {
+   "name": "Ethernet knockout",
+   "wall": "left end (-x)",
+   "state": "engraved outline, not drilled"
+  },
+  {
+   "name": "lid",
+   "state": "no opening; held by six 6-32 screws"
+  }
+ ],
+ "summary": {
+  "items": 52,
+  "reachable_lid_on": [],
+  "visible_in_service_lid_on": [],
+  "sight_through_slits_around_the_plug": [
+   "A1 LED",
+   "J9",
+   "JP2",
+   "J7",
+   "D4",
+   "D6",
+   "D60",
+   "TP11",
+   "TP15",
+   "TP17"
+  ],
+  "sight_usb_cutout_cable_out": [
+   "SW2",
+   "A1 BOOTSEL",
+   "A1 LED",
+   "J9",
+   "JP1",
+   "JP2",
+   "J7",
+   "D4",
+   "D5",
+   "D6",
+   "D60",
+   "D61",
+   "D62",
+   "TP1",
+   "TP10",
+   "TP11",
+   "TP14",
+   "TP15",
+   "TP16",
+   "TP17",
+   "TP18",
+   "TP19",
+   "TP20",
+   "TP21",
+   "TP45",
+   "U56",
+   "R51",
+   "R52",
+   "R53",
+   "C60",
+   "C61"
+  ],
+  "sight_usb_cutout_cable_out_elevation_deg": [
+   -30.0,
+   17.1
+  ],
+  "parts_top_below_lid_lip_mm": [
+   29.5,
+   38.0
+  ],
+  "test_points": 24,
+  "checklist_test_points": [
+   "TP3",
+   "TP11",
+   "TP14",
+   "TP15",
+   "TP16",
+   "TP18",
+   "TP19",
+   "TP20",
+   "TP44",
+   "TP45"
+  ],
+  "checklist_leds": [
+   "D5",
+   "D6",
+   "D9",
+   "D60",
+   "D61",
+   "D62"
+  ],
+  "answer": "With the lid on, nothing on the board can be probed, no button can be pressed and no jumper can be changed. The enclosure has no panel RESET button, so the permit latch cannot be set and the laser gate stays off after every power-up."
+ },
+ "items": [
+  {
+   "ref": "SW2",
+   "name": "RESET button on the board: sets the gate-permit latch (needed after every power-up and every permit drop)",
+   "kind": "button",
+   "needs": "press down",
+   "kicad_xy": [
+    60.0,
+    35.0
+   ],
+   "box_xy": [
+    -23.0,
+    9.88
+   ],
+   "top_z": 13.6,
+   "height_above_board": 1.5,
+   "height_basis": "est.: no solid in the STEP; TS-1187A, about 1.5 mm",
+   "below_lid_lip_mm": 36.5,
+   "below_lid_inside_mm": 39.9,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.312,
+    "elevation_deg": [
+     -0.3,
+     2.4
+    ],
+    "best_elevation_any_ray_deg": 2.4,
+    "blocked_mostly_by": [
+     "A1",
+     "JP2"
+    ],
+    "distance_to_cutout_mm": 116.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.4,
+    "blocked_mostly_by": [
+     "A1",
+     "JP2"
+    ],
+    "distance_to_cutout_mm": 116.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "A1 BOOTSEL",
+   "name": "Pico 2 BOOTSEL button: held at power-up or reset to load firmware over USB",
+   "kind": "button",
+   "needs": "press down, held while the Pico powers up or resets",
+   "kicad_xy": [
+    152.7,
+    12.0
+   ],
+   "box_xy": [
+    69.7,
+    32.88
+   ],
+   "top_z": 15.59,
+   "height_above_board": 3.49,
+   "height_basis": "routed board's STEP (KiCad library model RaspberryPi_Pico)",
+   "below_lid_lip_mm": 34.5,
+   "below_lid_inside_mm": 37.9,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.354,
+    "elevation_deg": [
+     -1.5,
+     7.2
+    ],
+    "best_elevation_any_ray_deg": 7.2,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 22.9
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 7.2,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 22.9
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout (cable out) the steepest clear line to it is 7 degrees above the board, and the plug fills the cutout when the cable is in",
+   "note": "Position from KiCad's Raspberry Pi Pico model (the Pico 2 has the same outline, button, LED and USB positions); the rest of the Pico still blocks rays",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "A1 LED",
+   "name": "Pico 2's own LED (GP25), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    159.9,
+    9.8
+   ],
+   "box_xy": [
+    76.9,
+    35.08
+   ],
+   "top_z": 13.7,
+   "height_above_board": 1.6,
+   "height_basis": "routed board's STEP (KiCad library model RaspberryPi_Pico)",
+   "below_lid_lip_mm": 36.4,
+   "below_lid_inside_mm": 39.8,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.306,
+    "elevation_deg": [
+     -6.2,
+     17.1
+    ],
+    "best_elevation_any_ray_deg": 17.1,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 15.7
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.032,
+    "elevation_deg": [
+     -6.2,
+     17.1
+    ],
+    "best_elevation_any_ray_deg": 17.1,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 15.7
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout (cable out) the steepest clear line to it is 17 degrees above the board, and the plug fills the cutout when the cable is in",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "J9",
+   "name": "2-pin header for a panel RESET button, in parallel with SW2",
+   "kind": "header",
+   "needs": "plug a lead on from above",
+   "kicad_xy": [
+    53.75,
+    34.4
+   ],
+   "box_xy": [
+    -29.25,
+    10.48
+   ],
+   "top_z": 20.63,
+   "height_above_board": 8.53,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 29.5,
+   "below_lid_inside_mm": 32.9,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.271,
+    "elevation_deg": [
+     -3.8,
+     -1.0
+    ],
+    "best_elevation_any_ray_deg": -1.0,
+    "blocked_mostly_by": [
+     "JP2",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 122.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.056,
+    "elevation_deg": [
+     -3.8,
+     -1.0
+    ],
+    "best_elevation_any_ray_deg": -1.0,
+    "blocked_mostly_by": [
+     "JP2",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 122.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; its top stands above the USB cutout, which only shows it from below",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "JP1",
+   "name": "SERVICE shunt: the only state in which firmware may rewrite its limits (FW-8)",
+   "kind": "jumper",
+   "needs": "fit or pull a shunt from above",
+   "kicad_xy": [
+    160.79,
+    30.77
+   ],
+   "box_xy": [
+    77.79,
+    14.11
+   ],
+   "top_z": 20.63,
+   "height_above_board": 8.53,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 29.5,
+   "below_lid_inside_mm": 32.9,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.826,
+    "elevation_deg": [
+     -30.0,
+     -5.9
+    ],
+    "best_elevation_any_ray_deg": -4.8,
+    "blocked_mostly_by": [],
+    "distance_to_cutout_mm": 17.6
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": -4.8,
+    "blocked_mostly_by": [],
+    "distance_to_cutout_mm": 17.6
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; its top stands above the USB cutout, which only shows it from below",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "JP2",
+   "name": "T_MAX shunt: dwell limit about 430 ms instead of about 100 ms",
+   "kind": "jumper",
+   "needs": "fit or pull a shunt from above",
+   "kicad_xy": [
+    88.88,
+    27.25
+   ],
+   "box_xy": [
+    5.88,
+    17.63
+   ],
+   "top_z": 20.63,
+   "height_above_board": 8.53,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 29.5,
+   "below_lid_inside_mm": 32.9,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.479,
+    "elevation_deg": [
+     -5.3,
+     -1.4
+    ],
+    "best_elevation_any_ray_deg": -1.4,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 86.9
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.083,
+    "elevation_deg": [
+     -5.3,
+     -1.4
+    ],
+    "best_elevation_any_ray_deg": -1.4,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 86.9
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; its top stands above the USB cutout, which only shows it from below",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "J7",
+   "name": "AUX header: AUX1 layer marker, AUX2 LASERON copy, GND, GND (for the recorder; not fitted, DNP)",
+   "kind": "header",
+   "needs": "plug a lead on from above",
+   "kicad_xy": [
+    83.37,
+    22.77
+   ],
+   "box_xy": [
+    0.37,
+    22.12
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "bare pads: not fitted (DNP), no solid",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.308,
+    "elevation_deg": [
+     1.8,
+     4.0
+    ],
+    "best_elevation_any_ray_deg": 4.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 92.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.019,
+    "elevation_deg": [
+     1.8,
+     4.0
+    ],
+    "best_elevation_any_ray_deg": 4.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 92.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "J6",
+   "name": "2 x 5 header for the optional W5500 Ethernet module (not fitted, DNP)",
+   "kind": "header",
+   "needs": "plug a lead on from above",
+   "kicad_xy": [
+    15.27,
+    20.09
+   ],
+   "box_xy": [
+    -67.72,
+    24.79
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "bare pads: not fitted (DNP), no solid",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.3,
+    "blocked_mostly_by": [
+     "D4",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 160.3
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.3,
+    "blocked_mostly_by": [
+     "D4",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 160.3
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D4",
+   "name": "LED PWR (+5V), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    21.77,
+    19.8
+   ],
+   "box_xy": [
+    -61.23,
+    25.08
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.368,
+    "elevation_deg": [
+     0.1,
+     2.0
+    ],
+    "best_elevation_any_ray_deg": 2.0,
+    "blocked_mostly_by": [
+     "U11",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 153.8
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.021,
+    "elevation_deg": [
+     0.5,
+     2.0
+    ],
+    "best_elevation_any_ray_deg": 2.0,
+    "blocked_mostly_by": [
+     "U11",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 153.8
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "D5",
+   "name": "LED GATE (GATE_FINAL, logic side), red",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    100.71,
+    40.95
+   ],
+   "box_xy": [
+    17.71,
+    3.93
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.338,
+    "elevation_deg": [
+     0.2,
+     3.9
+    ],
+    "best_elevation_any_ray_deg": 3.9,
+    "blocked_mostly_by": [
+     "A1",
+     "C1"
+    ],
+    "distance_to_cutout_mm": 77.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.9,
+    "blocked_mostly_by": [
+     "A1",
+     "C1"
+    ],
+    "distance_to_cutout_mm": 77.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "D6",
+   "name": "LED ARMED (ARM), yellow",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    86.11,
+    11.18
+   ],
+   "box_xy": [
+    3.11,
+    33.71
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.306,
+    "elevation_deg": [
+     0.5,
+     3.4
+    ],
+    "best_elevation_any_ray_deg": 3.4,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 89.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.023,
+    "elevation_deg": [
+     0.5,
+     3.4
+    ],
+    "best_elevation_any_ray_deg": 3.4,
+    "blocked_mostly_by": [
+     "A1"
+    ],
+    "distance_to_cutout_mm": 89.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "D7",
+   "name": "LED HEAD (+3V3_H), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    68.85,
+    57.17
+   ],
+   "box_xy": [
+    -14.15,
+    -12.29
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.7,
+    "blocked_mostly_by": [
+     "U21"
+    ],
+    "distance_to_cutout_mm": 112.6
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.7,
+    "blocked_mostly_by": [
+     "U21"
+    ],
+    "distance_to_cutout_mm": 112.6
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D8",
+   "name": "LED LASER (+5V_L), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    103.05,
+    57.42
+   ],
+   "box_xy": [
+    20.05,
+    -12.54
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.7,
+    "blocked_mostly_by": [
+     "PS2"
+    ],
+    "distance_to_cutout_mm": 81.0
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.7,
+    "blocked_mostly_by": [
+     "PS2"
+    ],
+    "distance_to_cutout_mm": 81.0
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D9",
+   "name": "LED GATE OUT (laser side), red",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    91.46,
+    79.05
+   ],
+   "box_xy": [
+    8.46,
+    -34.17
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.0,
+    "blocked_mostly_by": [
+     "U26"
+    ],
+    "distance_to_cutout_mm": 102.0
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.0,
+    "blocked_mostly_by": [
+     "U26"
+    ],
+    "distance_to_cutout_mm": 102.0
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D41",
+   "name": "LED IN1 (O2 OK input), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    118.98,
+    55.9
+   ],
+   "box_xy": [
+    35.98,
+    -11.02
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 4.6,
+    "blocked_mostly_by": [
+     "C1",
+     "U42"
+    ],
+    "distance_to_cutout_mm": 66.3
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 4.6,
+    "blocked_mostly_by": [
+     "C1",
+     "U42"
+    ],
+    "distance_to_cutout_mm": 66.3
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 5 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D42",
+   "name": "LED IN2 (sample valve input), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    127.98,
+    55.9
+   ],
+   "box_xy": [
+    44.98,
+    -11.02
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 5.2,
+    "blocked_mostly_by": [
+     "C1",
+     "U43"
+    ],
+    "distance_to_cutout_mm": 58.9
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 5.2,
+    "blocked_mostly_by": [
+     "C1",
+     "U43"
+    ],
+    "distance_to_cutout_mm": 58.9
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 5 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D43",
+   "name": "LED IN3 (SAFETY_OK input), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    127.98,
+    58.15
+   ],
+   "box_xy": [
+    44.98,
+    -13.27
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 5.0,
+    "blocked_mostly_by": [
+     "D52",
+     "C1"
+    ],
+    "distance_to_cutout_mm": 60.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 5.0,
+    "blocked_mostly_by": [
+     "D52",
+     "C1"
+    ],
+    "distance_to_cutout_mm": 60.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 5 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "D60",
+   "name": "LED O2 + VALVE OK (permit P1), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    70.19,
+    32.55
+   ],
+   "box_xy": [
+    -12.81,
+    12.33
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.262,
+    "elevation_deg": [
+     0.2,
+     2.9
+    ],
+    "best_elevation_any_ray_deg": 2.9,
+    "blocked_mostly_by": [
+     "JP2",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 106.0
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.025,
+    "elevation_deg": [
+     0.2,
+     2.9
+    ],
+    "best_elevation_any_ray_deg": 2.9,
+    "blocked_mostly_by": [
+     "JP2",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 106.0
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "D61",
+   "name": "LED HOST OK (permit P2), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    71.86,
+    43.27
+   ],
+   "box_xy": [
+    -11.14,
+    1.61
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.271,
+    "elevation_deg": [
+     1.5,
+     2.9
+    ],
+    "best_elevation_any_ray_deg": 2.9,
+    "blocked_mostly_by": [
+     "U54"
+    ],
+    "distance_to_cutout_mm": 106.0
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.9,
+    "blocked_mostly_by": [
+     "U54"
+    ],
+    "distance_to_cutout_mm": 106.0
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "D62",
+   "name": "LED PERMIT (latch), green",
+   "kind": "LED",
+   "needs": "see",
+   "kicad_xy": [
+    100.14,
+    33.73
+   ],
+   "box_xy": [
+    17.14,
+    11.16
+   ],
+   "top_z": 13.2,
+   "height_above_board": 1.1,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.9,
+   "below_lid_inside_mm": 40.3,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.347,
+    "elevation_deg": [
+     0.2,
+     4.0
+    ],
+    "best_elevation_any_ray_deg": 4.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 76.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 4.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 76.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP1",
+   "name": "test point 24V",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    146.1,
+    29.11
+   ],
+   "box_xy": [
+    63.1,
+    15.77
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.227,
+    "elevation_deg": [
+     5.4,
+     11.8
+    ],
+    "best_elevation_any_ray_deg": 11.9,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 30.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 11.9,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 30.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 12 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP2",
+   "name": "test point 5V",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    23.6,
+    27.3
+   ],
+   "box_xy": [
+    -59.4,
+    17.58
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.4,
+    "blocked_mostly_by": [
+     "C5"
+    ],
+    "distance_to_cutout_mm": 152.1
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.4,
+    "blocked_mostly_by": [
+     "C5"
+    ],
+    "distance_to_cutout_mm": 152.1
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP3",
+   "name": "test point GND",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    157.35,
+    43.09
+   ],
+   "box_xy": [
+    74.35,
+    1.79
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 12.7,
+    "blocked_mostly_by": [
+     "L_Sunlord_SWPA6045S",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 28.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 12.7,
+    "blocked_mostly_by": [
+     "L_Sunlord_SWPA6045S",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 28.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 13 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP10",
+   "name": "test point CLK",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    35.91,
+    41.85
+   ],
+   "box_xy": [
+    -47.09,
+    3.03
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.014,
+    "elevation_deg": [
+     2.4,
+     2.6
+    ],
+    "best_elevation_any_ray_deg": 2.6,
+    "blocked_mostly_by": [
+     "SW2",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 141.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.6,
+    "blocked_mostly_by": [
+     "SW2",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 141.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP11",
+   "name": "test point SYNC",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    64.6,
+    9.75
+   ],
+   "box_xy": [
+    -18.4,
+    35.13
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.058,
+    "elevation_deg": [
+     1.2,
+     3.3
+    ],
+    "best_elevation_any_ray_deg": 3.3,
+    "blocked_mostly_by": [
+     "C16",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 111.0
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.021,
+    "elevation_deg": [
+     1.2,
+     3.3
+    ],
+    "best_elevation_any_ray_deg": 3.3,
+    "blocked_mostly_by": [
+     "C16",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 111.0
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP12",
+   "name": "test point X",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    32.62,
+    41.85
+   ],
+   "box_xy": [
+    -50.38,
+    3.03
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.5,
+    "blocked_mostly_by": [
+     "SW2",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 144.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.5,
+    "blocked_mostly_by": [
+     "SW2",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 144.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP13",
+   "name": "test point Y",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    29.34,
+    41.85
+   ],
+   "box_xy": [
+    -53.66,
+    3.03
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.5,
+    "blocked_mostly_by": [
+     "SW2",
+     "J9"
+    ],
+    "distance_to_cutout_mm": 147.7
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.5,
+    "blocked_mostly_by": [
+     "SW2",
+     "J9"
+    ],
+    "distance_to_cutout_mm": 147.7
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP14",
+   "name": "test point HB",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    64.6,
+    19.75
+   ],
+   "box_xy": [
+    -18.4,
+    25.13
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.072,
+    "elevation_deg": [
+     1.2,
+     3.3
+    ],
+    "best_elevation_any_ray_deg": 3.3,
+    "blocked_mostly_by": [
+     "U11",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 111.0
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.3,
+    "blocked_mostly_by": [
+     "U11",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 111.0
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP15",
+   "name": "test point ARM",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    87.11,
+    21.75
+   ],
+   "box_xy": [
+    4.11,
+    23.13
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.296,
+    "elevation_deg": [
+     2.2,
+     4.1
+    ],
+    "best_elevation_any_ray_deg": 4.1,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 88.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.016,
+    "elevation_deg": [
+     2.2,
+     4.1
+    ],
+    "best_elevation_any_ray_deg": 4.1,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 88.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP16",
+   "name": "test point GREQ",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    92.11,
+    17.3
+   ],
+   "box_xy": [
+    9.11,
+    27.58
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.273,
+    "elevation_deg": [
+     2.7,
+     4.4
+    ],
+    "best_elevation_any_ray_deg": 4.4,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 83.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 4.4,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 83.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP17",
+   "name": "test point GDRV",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    90.39,
+    21.7
+   ],
+   "box_xy": [
+    7.39,
+    23.18
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.285,
+    "elevation_deg": [
+     2.6,
+     4.3
+    ],
+    "best_elevation_any_ray_deg": 4.3,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 85.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.014,
+    "elevation_deg": [
+     2.6,
+     4.3
+    ],
+    "best_elevation_any_ray_deg": 4.3,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 85.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": true,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP18",
+   "name": "test point 3V3",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    89.64,
+    12.3
+   ],
+   "box_xy": [
+    6.64,
+    32.58
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.266,
+    "elevation_deg": [
+     2.6,
+     4.3
+    ],
+    "best_elevation_any_ray_deg": 4.3,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 85.9
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 4.3,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 85.9
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP19",
+   "name": "test point GOUT",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    103.89,
+    38.45
+   ],
+   "box_xy": [
+    20.89,
+    6.43
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.363,
+    "elevation_deg": [
+     1.1,
+     5.0
+    ],
+    "best_elevation_any_ray_deg": 5.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 73.7
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 5.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 73.7
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 5 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP20",
+   "name": "test point PRMT",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    103.64,
+    35.55
+   ],
+   "box_xy": [
+    20.64,
+    9.33
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.345,
+    "elevation_deg": [
+     1.5,
+     5.0
+    ],
+    "best_elevation_any_ray_deg": 5.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 73.3
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 5.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 73.3
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 5 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP21",
+   "name": "test point DWL",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    100.11,
+    31.2
+   ],
+   "box_xy": [
+    17.11,
+    13.68
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.31,
+    "elevation_deg": [
+     1.4,
+     4.8
+    ],
+    "best_elevation_any_ray_deg": 4.8,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 76.1
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 4.8,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 76.1
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 5 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "TP22",
+   "name": "test point HOST",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    65.86,
+    39.45
+   ],
+   "box_xy": [
+    -17.14,
+    5.43
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.3,
+    "blocked_mostly_by": [
+     "U55"
+    ],
+    "distance_to_cutout_mm": 111.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.3,
+    "blocked_mostly_by": [
+     "U55"
+    ],
+    "distance_to_cutout_mm": 111.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP30",
+   "name": "test point 3V3H",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    33.16,
+    77.72
+   ],
+   "box_xy": [
+    -49.84,
+    -32.84
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.4,
+    "blocked_mostly_by": [
+     "U36",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 153.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.4,
+    "blocked_mostly_by": [
+     "U36",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 153.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 2 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP31",
+   "name": "test point GNDH",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    56.37,
+    83.4
+   ],
+   "box_xy": [
+    -26.63,
+    -38.52
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.7,
+    "blocked_mostly_by": [
+     "C41",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 134.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.7,
+    "blocked_mostly_by": [
+     "C41",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 134.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP40",
+   "name": "test point 12VL",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    82.86,
+    73.55
+   ],
+   "box_xy": [
+    -0.14,
+    -28.67
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.4,
+    "blocked_mostly_by": [
+     "C36",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 106.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.4,
+    "blocked_mostly_by": [
+     "C36",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 106.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP41",
+   "name": "test point 5VL",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    78.87,
+    61.52
+   ],
+   "box_xy": [
+    -4.13,
+    -16.63
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.5,
+    "blocked_mostly_by": [
+     "C38",
+     "U23"
+    ],
+    "distance_to_cutout_mm": 104.7
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.5,
+    "blocked_mostly_by": [
+     "C38",
+     "U23"
+    ],
+    "distance_to_cutout_mm": 104.7
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP42",
+   "name": "test point DAC",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    89.89,
+    67.83
+   ],
+   "box_xy": [
+    6.89,
+    -22.95
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.8,
+    "blocked_mostly_by": [
+     "U24",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 97.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.8,
+    "blocked_mostly_by": [
+     "U24",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 97.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP43",
+   "name": "test point AOUT",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    97.16,
+    87.75
+   ],
+   "box_xy": [
+    14.16,
+    -42.87
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": false,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.6,
+    "blocked_mostly_by": [
+     "D10",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 102.8
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.6,
+    "blocked_mostly_by": [
+     "D10",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 102.8
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP44",
+   "name": "test point GATE",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    89.78,
+    87.75
+   ],
+   "box_xy": [
+    6.78,
+    -42.87
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.4,
+    "blocked_mostly_by": [
+     "D11"
+    ],
+    "distance_to_cutout_mm": 108.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.4,
+    "blocked_mostly_by": [
+     "D11"
+    ],
+    "distance_to_cutout_mm": 108.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "TP45",
+   "name": "test point GNDL",
+   "kind": "test point",
+   "needs": "probe from above",
+   "kicad_xy": [
+    109.84,
+    92.0
+   ],
+   "box_xy": [
+    26.84,
+    -47.12
+   ],
+   "top_z": 12.1,
+   "height_above_board": 0.0,
+   "height_basis": "a 1.5 mm pad on the board's top (no solid)",
+   "below_lid_lip_mm": 38.0,
+   "below_lid_inside_mm": 41.4,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.002,
+    "elevation_deg": [
+     3.7,
+     3.7
+    ],
+    "best_elevation_any_ray_deg": 3.8,
+    "blocked_mostly_by": [
+     "L_Sunlord_SWPA6045S",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 96.6
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.8,
+    "blocked_mostly_by": [
+     "L_Sunlord_SWPA6045S",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 96.6
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 4 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "U56",
+   "name": "74LVC1G175: probed at pin 6 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    78.0,
+    38.5
+   ],
+   "box_xy": [
+    -5.0,
+    6.38
+   ],
+   "top_z": 13.64,
+   "height_above_board": 1.54,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.5,
+   "below_lid_inside_mm": 39.9,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.398,
+    "elevation_deg": [
+     -0.4,
+     2.8
+    ],
+    "best_elevation_any_ray_deg": 2.8,
+    "blocked_mostly_by": [
+     "C61",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 99.1
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.8,
+    "blocked_mostly_by": [
+     "C61",
+     "A1"
+    ],
+    "distance_to_cutout_mm": 99.1
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "R67",
+   "name": "1k: probed at pin 1 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    69.61,
+    35.3
+   ],
+   "box_xy": [
+    -13.39,
+    9.58
+   ],
+   "top_z": 12.54,
+   "height_above_board": 0.45,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 37.6,
+   "below_lid_inside_mm": 41.0,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.2,
+    "blocked_mostly_by": [
+     "C60"
+    ],
+    "distance_to_cutout_mm": 106.9
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.2,
+    "blocked_mostly_by": [
+     "C60"
+    ],
+    "distance_to_cutout_mm": 106.9
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  },
+  {
+   "ref": "R51",
+   "name": "10k: probed at pin 2 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    134.64,
+    28.44
+   ],
+   "box_xy": [
+    51.64,
+    16.44
+   ],
+   "top_z": 12.54,
+   "height_above_board": 0.45,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 37.6,
+   "below_lid_inside_mm": 41.0,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.273,
+    "elevation_deg": [
+     2.7,
+     8.1
+    ],
+    "best_elevation_any_ray_deg": 8.2,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 41.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 8.2,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 41.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 8 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "R52",
+   "name": "10k: probed at pin 2 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    139.72,
+    28.44
+   ],
+   "box_xy": [
+    56.72,
+    16.44
+   ],
+   "top_z": 12.54,
+   "height_above_board": 0.45,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 37.6,
+   "below_lid_inside_mm": 41.0,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.269,
+    "elevation_deg": [
+     3.0,
+     9.2
+    ],
+    "best_elevation_any_ray_deg": 9.3,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 36.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 9.3,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 36.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 9 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "R53",
+   "name": "10k: probed at pin 2 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    152.51,
+    29.19
+   ],
+   "box_xy": [
+    69.51,
+    15.69
+   ],
+   "top_z": 12.54,
+   "height_above_board": 0.45,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 37.6,
+   "below_lid_inside_mm": 41.0,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.343,
+    "elevation_deg": [
+     3.3,
+     13.5
+    ],
+    "best_elevation_any_ray_deg": 13.7,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 24.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 13.7,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 24.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 14 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "C60",
+   "name": "1uF 50V X7R: probed at across (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    74.15,
+    35.25
+   ],
+   "box_xy": [
+    -8.85,
+    9.63
+   ],
+   "top_z": 13.7,
+   "height_above_board": 1.6,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.4,
+   "below_lid_inside_mm": 39.8,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.373,
+    "elevation_deg": [
+     -0.1,
+     2.7
+    ],
+    "best_elevation_any_ray_deg": 2.7,
+    "blocked_mostly_by": [
+     "A1",
+     "C61"
+    ],
+    "distance_to_cutout_mm": 102.4
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.7,
+    "blocked_mostly_by": [
+     "A1",
+     "C61"
+    ],
+    "distance_to_cutout_mm": 102.4
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "C61",
+   "name": "1uF 50V X7R: probed at across and pin 2 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    84.15,
+    35.25
+   ],
+   "box_xy": [
+    1.15,
+    9.63
+   ],
+   "top_z": 13.7,
+   "height_above_board": 1.6,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.4,
+   "below_lid_inside_mm": 39.8,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.384,
+    "elevation_deg": [
+     -0.4,
+     3.0
+    ],
+    "best_elevation_any_ray_deg": 3.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 92.5
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 3.0,
+    "blocked_mostly_by": [
+     "A1",
+     "PCB"
+    ],
+    "distance_to_cutout_mm": 92.5
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": true,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "sight line through the USB cutout, cable unplugged"
+  },
+  {
+   "ref": "U27",
+   "name": "UCC27517DBVR: probed at pin 4 (CHECKLIST.md part B, unpowered)",
+   "kind": "pin probe",
+   "needs": "probe from above",
+   "kicad_xy": [
+    87.0,
+    78.0
+   ],
+   "box_xy": [
+    4.0,
+    -33.12
+   ],
+   "top_z": 13.64,
+   "height_above_board": 1.54,
+   "height_basis": "routed board's STEP",
+   "below_lid_lip_mm": 36.5,
+   "below_lid_inside_mm": 39.9,
+   "in_checklist": true,
+   "usb_cutout_cable_out": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.6,
+    "blocked_mostly_by": [
+     "C1",
+     "U26"
+    ],
+    "distance_to_cutout_mm": 105.2
+   },
+   "usb_cutout_cable_in": {
+    "fraction": 0.0,
+    "elevation_deg": null,
+    "best_elevation_any_ray_deg": 2.6,
+    "blocked_mostly_by": [
+     "C1",
+     "U26"
+    ],
+    "distance_to_cutout_mm": 105.2
+   },
+   "reachable_lid_on": false,
+   "why_not_reachable": "no opening above it; through the USB cutout the steepest straight line to it is 3 degrees above the board, so a tool can only graze it",
+   "sight_usb_cutout_cable_out": false,
+   "sight_usb_cutout_cable_in_slits_only": false,
+   "visible_in_service_lid_on": false,
+   "status": "neither"
+  }
+ ],
+ "options": {
+  "reset_button": [
+   {
+    "where": "rear long wall (+y; it faces the machine's front at P3, the connectors face the back)",
+    "button": "12 mm momentary push button",
+    "hole_d_mm": 12.2,
+    "behind_panel_mm": 20.0,
+    "hole_center_box": [
+     -29.2,
+     59.27,
+     38.0
+    ],
+    "wall_thickness_mm": 2.21,
+    "to_boss_fillet_mm": 14.4,
+    "nut_to_lid_lip_mm": 4.0,
+    "body_over_tallest_part_mm": 19.9,
+    "tallest_part_under_z": 12.1,
+    "lead_to_J9_mm": 72.0,
+    "ok": true
+   },
+   {
+    "where": "rear long wall (+y; it faces the machine's front at P3, the connectors face the back)",
+    "button": "7 mm miniature momentary push button",
+    "hole_d_mm": 7.2,
+    "behind_panel_mm": 17.0,
+    "hole_center_box": [
+     -29.2,
+     59.27,
+     38.0
+    ],
+    "wall_thickness_mm": 2.21,
+    "to_boss_fillet_mm": 16.8,
+    "nut_to_lid_lip_mm": 6.4,
+    "body_over_tallest_part_mm": 21.1,
+    "tallest_part_under_z": 12.1,
+    "lead_to_J9_mm": 74.0,
+    "ok": true
+   },
+   {
+    "where": "right end wall (+x), beside the USB cutout",
+    "button": "12 mm momentary push button",
+    "hole_d_mm": 12.2,
+    "behind_panel_mm": 20.0,
+    "hole_center_box": [
+     93.38,
+     0.0,
+     38.0
+    ],
+    "wall_thickness_mm": 2.22,
+    "to_boss_fillet_mm": 40.2,
+    "nut_to_lid_lip_mm": 4.0,
+    "body_over_tallest_part_mm": 15.4,
+    "tallest_part_under_z": 16.6,
+    "to_usb_label_mm": 19.4,
+    "lead_to_J9_mm": 141.0,
+    "ok": true
+   },
+   {
+    "where": "right end wall (+x), beside the USB cutout",
+    "button": "7 mm miniature momentary push button",
+    "hole_d_mm": 7.2,
+    "behind_panel_mm": 17.0,
+    "hole_center_box": [
+     93.38,
+     0.0,
+     38.0
+    ],
+    "wall_thickness_mm": 2.22,
+    "to_boss_fillet_mm": 42.5,
+    "nut_to_lid_lip_mm": 6.4,
+    "body_over_tallest_part_mm": 16.7,
+    "tallest_part_under_z": 16.6,
+    "to_usb_label_mm": 21.7,
+    "lead_to_J9_mm": 144.0,
+    "ok": true
+   },
+   {
+    "where": "lid, between the title and the rear edge",
+    "button": "12 mm momentary push button",
+    "hole_d_mm": 12.2,
+    "behind_panel_mm": 20.0,
+    "hole_center_box": [
+     -29.2,
+     36.0,
+     56.0
+    ],
+    "lid_plate_mm": 2.5,
+    "to_lid_lip_mm": 9.5,
+    "to_boss_mm": 21.1,
+    "to_nearest_label_mm": 4.4,
+    "nearest_label": "FT-1 SCAN CONTROLLER",
+    "ok": true,
+    "body_bottom_z": 33.5,
+    "body_over_tallest_part_mm": 21.4,
+    "lead_to_J9_mm": 118.0,
+    "note": "the lead ties the lid to the board: it needs a plug at J9 and slack to lay the lid aside"
+   },
+   {
+    "where": "lid, between the title and the rear edge",
+    "button": "7 mm miniature momentary push button",
+    "hole_d_mm": 7.2,
+    "behind_panel_mm": 17.0,
+    "hole_center_box": [
+     -29.2,
+     36.0,
+     56.0
+    ],
+    "lid_plate_mm": 2.5,
+    "to_lid_lip_mm": 11.9,
+    "to_boss_mm": 23.4,
+    "to_nearest_label_mm": 6.8,
+    "nearest_label": "FT-1 SCAN CONTROLLER",
+    "ok": true,
+    "body_bottom_z": 36.5,
+    "body_over_tallest_part_mm": 24.4,
+    "lead_to_J9_mm": 118.0,
+    "note": "the lead ties the lid to the board: it needs a plug at J9 and slack to lay the lid aside"
+   }
+  ],
+  "lid_holes": {
+   "light_pipe": {
+    "hole_d_mm": 3.2,
+    "rod_len_mm": 41.8,
+    "holes": [
+     {
+      "ref": "D4",
+      "name": "LED PWR (+5V), green",
+      "lid_xy": [
+       -61.23,
+       25.08
+      ],
+      "to_lid_lip_mm": 26.2,
+      "to_boss_mm": 33.5,
+      "to_nearest_label_mm": 15.5,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": true
+     },
+     {
+      "ref": "D5",
+      "name": "LED GATE (GATE_FINAL, logic side), red",
+      "lid_xy": [
+       17.71,
+       3.93
+      ],
+      "to_lid_lip_mm": 48.1,
+      "to_boss_mm": 46.7,
+      "to_nearest_label_mm": -1.5,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": false
+     },
+     {
+      "ref": "D6",
+      "name": "LED ARMED (ARM), yellow",
+      "lid_xy": [
+       3.11,
+       33.71
+      ],
+      "to_lid_lip_mm": 18.3,
+      "to_boss_mm": 14.2,
+      "to_nearest_label_mm": 8.6,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": true
+     },
+     {
+      "ref": "D7",
+      "name": "LED HEAD (+3V3_H), green",
+      "lid_xy": [
+       -14.15,
+       -12.29
+      ],
+      "to_lid_lip_mm": 39.7,
+      "to_boss_mm": 37.7,
+      "to_nearest_label_mm": 2.7,
+      "nearest_label": "24 V DC, 4 W max",
+      "ok": true
+     },
+     {
+      "ref": "D8",
+      "name": "LED LASER (+5V_L), green",
+      "lid_xy": [
+       20.05,
+       -12.54
+      ],
+      "to_lid_lip_mm": 39.5,
+      "to_boss_mm": 39.6,
+      "to_nearest_label_mm": 2.9,
+      "nearest_label": "24 V DC, 4 W max",
+      "ok": true
+     },
+     {
+      "ref": "D9",
+      "name": "LED GATE OUT (laser side), red",
+      "lid_xy": [
+       8.46,
+       -34.17
+      ],
+      "to_lid_lip_mm": 17.8,
+      "to_boss_mm": 15.2,
+      "to_nearest_label_mm": 6.6,
+      "nearest_label": "CONNECTORS THIS SIDE",
+      "ok": true
+     },
+     {
+      "ref": "D41",
+      "name": "LED IN1 (O2 OK input), green",
+      "lid_xy": [
+       35.98,
+       -11.02
+      ],
+      "to_lid_lip_mm": 41.0,
+      "to_boss_mm": 49.5,
+      "to_nearest_label_mm": 5.8,
+      "nearest_label": "BYU Vertical Cloud Lab  -  digital-alloy-lab issue 551",
+      "ok": true
+     },
+     {
+      "ref": "D42",
+      "name": "LED IN2 (sample valve input), green",
+      "lid_xy": [
+       44.98,
+       -11.02
+      ],
+      "to_lid_lip_mm": 41.0,
+      "to_boss_mm": 54.9,
+      "to_nearest_label_mm": 5.8,
+      "nearest_label": "BYU Vertical Cloud Lab  -  digital-alloy-lab issue 551",
+      "ok": true
+     },
+     {
+      "ref": "D43",
+      "name": "LED IN3 (SAFETY_OK input), green",
+      "lid_xy": [
+       44.98,
+       -13.27
+      ],
+      "to_lid_lip_mm": 38.7,
+      "to_boss_mm": 53.3,
+      "to_nearest_label_mm": 3.5,
+      "nearest_label": "BYU Vertical Cloud Lab  -  digital-alloy-lab issue 551",
+      "ok": true
+     },
+     {
+      "ref": "D60",
+      "name": "LED O2 + VALVE OK (permit P1), green",
+      "lid_xy": [
+       -12.81,
+       12.33
+      ],
+      "to_lid_lip_mm": 39.7,
+      "to_boss_mm": 37.2,
+      "to_nearest_label_mm": 2.6,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": true
+     },
+     {
+      "ref": "D61",
+      "name": "LED HOST OK (permit P2), green",
+      "lid_xy": [
+       -11.14,
+       1.61
+      ],
+      "to_lid_lip_mm": 50.4,
+      "to_boss_mm": 47.2,
+      "to_nearest_label_mm": 0.8,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": true
+     },
+     {
+      "ref": "D62",
+      "name": "LED PERMIT (latch), green",
+      "lid_xy": [
+       17.14,
+       11.16
+      ],
+      "to_lid_lip_mm": 40.9,
+      "to_boss_mm": 39.8,
+      "to_nearest_label_mm": 1.6,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": true
+     }
+    ]
+   },
+   "probe": {
+    "hole_d_mm": 11.0,
+    "holes": [
+     {
+      "ref": "TP3",
+      "name": "test point GND",
+      "lid_xy": [
+       74.35,
+       1.79
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 9.2,
+      "to_boss_mm": 44.0,
+      "to_nearest_label_mm": 8.2,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": true
+     },
+     {
+      "ref": "TP11",
+      "name": "test point SYNC",
+      "lid_xy": [
+       -18.4,
+       35.13
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 13.0,
+      "to_boss_mm": 15.9,
+      "to_nearest_label_mm": 6.1,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": true
+     },
+     {
+      "ref": "TP14",
+      "name": "test point HB",
+      "lid_xy": [
+       -18.4,
+       25.13
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 23.0,
+      "to_boss_mm": 23.9,
+      "to_nearest_label_mm": -3.9,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": false
+     },
+     {
+      "ref": "TP15",
+      "name": "test point ARM",
+      "lid_xy": [
+       4.11,
+       23.13
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 25.0,
+      "to_boss_mm": 20.9,
+      "to_nearest_label_mm": -5.5,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": false
+     },
+     {
+      "ref": "TP16",
+      "name": "test point GREQ",
+      "lid_xy": [
+       9.11,
+       27.58
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 20.5,
+      "to_boss_mm": 17.7,
+      "to_nearest_label_mm": -1.4,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": false
+     },
+     {
+      "ref": "TP18",
+      "name": "test point 3V3",
+      "lid_xy": [
+       6.64,
+       32.58
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 15.5,
+      "to_boss_mm": 12.2,
+      "to_nearest_label_mm": 3.6,
+      "nearest_label": "FT-1 SCAN CONTROLLER",
+      "ok": true
+     },
+     {
+      "ref": "TP19",
+      "name": "test point GOUT",
+      "lid_xy": [
+       20.89,
+       6.43
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 41.7,
+      "to_boss_mm": 41.7,
+      "to_nearest_label_mm": -5.5,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": false
+     },
+     {
+      "ref": "TP20",
+      "name": "test point PRMT",
+      "lid_xy": [
+       20.64,
+       9.33
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 38.8,
+      "to_boss_mm": 38.9,
+      "to_nearest_label_mm": -4.2,
+      "nearest_label": "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN",
+      "ok": false
+     },
+     {
+      "ref": "TP44",
+      "name": "test point GATE",
+      "lid_xy": [
+       6.78,
+       -42.87
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 5.2,
+      "to_boss_mm": 2.7,
+      "to_nearest_label_mm": -5.5,
+      "nearest_label": "CONNECTORS THIS SIDE",
+      "ok": false
+     },
+     {
+      "ref": "TP45",
+      "name": "test point GNDL",
+      "lid_xy": [
+       26.84,
+       -47.12
+      ],
+      "depth_to_pad_mm": 43.9,
+      "to_lid_lip_mm": 1.0,
+      "to_boss_mm": 16.8,
+      "to_nearest_label_mm": 1.7,
+      "nearest_label": "CONNECTORS THIS SIDE",
+      "ok": false
+     }
+    ],
+    "pairs_closer_than_13_mm": [
+     [
+      "TP11",
+      "TP14",
+      10.0
+     ],
+     [
+      "TP15",
+      "TP16",
+      6.7
+     ],
+     [
+      "TP15",
+      "TP18",
+      9.8
+     ],
+     [
+      "TP16",
+      "TP18",
+      5.6
+     ],
+     [
+      "TP19",
+      "TP20",
+      2.9
+     ]
+    ]
+   }
+  },
+  "shielding": {
+   "rule": "sim/fields/shielding.py: SE = 20 log10(lambda / 2L) per opening, openings added in amplitude",
+   "baseline_db": {
+    "2 MHz": 51.7,
+    "100 MHz": 17.7
+   },
+   "cases": {
+    "one 12.2 mm RESET button hole, open (a metal button closes most of it)": {
+     "2 MHz": 51.2,
+     "100 MHz": 17.2
+    },
+    "one 7.2 mm RESET button hole, open": {
+     "2 MHz": 51.4,
+     "100 MHz": 17.4
+    },
+    "12 light-pipe holes of 3.2 mm": {
+     "2 MHz": 50.1,
+     "100 MHz": 16.1
+    },
+    "3 light-pipe holes of 3.2 mm (PERMIT, GATE, PWR)": {
+     "2 MHz": 51.3,
+     "100 MHz": 17.3
+    },
+    "10 probe holes of 11 mm over the checklist's test points": {
+     "2 MHz": 47.8,
+     "100 MHz": 13.8
+    },
+    "a 60 x 40 mm window in the lid, no mesh": {
+     "2 MHz": 49.4,
+     "100 MHz": 15.4
+    }
+   },
+   "lid_off": "Not modeled. sim/fields/README.md has the box with its lid on and no box at all; a box with its lid off lies between. No box (section 'Induced noise at P3'): worst margins 11 dB (0-10 V stage input, 28 mV), 35 dB (heartbeat), 38 dB (logic-side gate), 40 dB (laser-side gate), 44 dB (watchdog RC), the rest 62 dB or more; magnetic pickup 88 dB or more under. In the 1590D: 32 dB or more (0-10 V stage input, 2.5 mV), every other net 55 dB or more."
+  }
+ }
+}

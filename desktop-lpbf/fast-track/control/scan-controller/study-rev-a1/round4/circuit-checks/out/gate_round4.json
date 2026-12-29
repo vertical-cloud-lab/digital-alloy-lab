@@ -1,0 +1,271 @@
+{
+ "about": "sim/spice/gate.py run from the scratch copy (circuit-checks/cc_gate.py). Simulated (ngspice 45.2, behavioral models) and Monte Carlo; not measured.",
+ "design": "study-rev-a1/round4/design.py",
+ "substitutions": [
+  {
+   "file": "sim/spice/models.py",
+   "old": "    p = nmos_params(corner)\n",
+   "new": "    p = nmos_params(corner)\n    if name == \"Q2\":      # BSS138P (circuit-checks/cc_scratch.py)\n        p = dict(vto=1.1562, kp=0.2602) if corner == \"typ\" else dict(vto=1.4403, kp=0.1405)\n",
+   "why": "Q2 = BSS138P in gate.py, permit.py and faults.py: level-1 model fitted to 250 uA at the threshold and to R_DSon at V_GS 5 V. 'typ' = 1.2 V, 1 ohm (was 2N7002: vto 1.8 V, 2.6 ohm); 'worst' = 1.5 V, 2 ohm (was vto 2.5 V, 7.5 ohm). Q1 keeps the 2N7002. data sheet: Nexperia BSS138P (Table 7, Fig. 12, Fig. 13), read in part-checks/REPORT.md section 3",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": "            f\"C{name}gs {g} {s} 30p\\nC{name}gd {g} {d} 5p\\n\"",
+   "new": "            f\"C{name}gs {g} {s} \" + (\"34p\" if name == \"Q2\" else \"30p\") + f\"\\nC{name}gd {g} {d} \" + (\"4p\" if name == \"Q2\" else \"5p\") + \"\\n\"",
+   "why": "Q2's capacitances: C_gs 34pF, C_gd 4pF (C_iss 38 pF, C_rss 4 pF typical; was 30 pF and 5 pF). data sheet: Nexperia BSS138P (Table 7, Fig. 12, Fig. 13), read in part-checks/REPORT.md section 3",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": ".model dled d is=1e-20 n=1.7 rs=4\n",
+   "new": ".model dled d is=4.02e-19 n=1.7 rs=4\n",
+   "why": "U20/U21 = 6N137S-TA1-L in gate.py and permit.py: LED at the maximum V_F, 1.7 V at 10 mA (was 1.86 V at 10 mA in the model, for Everlight's 1.8 V maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": "Bon on 0 V = I(Vs) > 3.75m ? 1 : 0\n",
+   "new": "Bon on 0 V = I(Vs) > 1.35m ? 1 : 0\n",
+   "why": "U20/U21 = 6N137S-TA1-L in gate.py and permit.py: output switches at the typical threshold current, 1.35 mA (was 3.75 mA; Everlight 2.5 typ, both 5 mA maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/gate.py",
+   "old": "\"RGRQ greq 0 100k\", \"RHBP hb 0 100k\",",
+   "new": "\"RGRQ greq 0 4.7k\", \"RHBP hb 0 4.7k\",",
+   "why": "gate.py: R8 = 4.7k, R9 = 4.7k (were 100k). The deck drives GATE_REQ and WD_HB from ideal sources, so these only load the sources there; the fault deck has the Pico's pad resistance and reads R8 and R9 from design.py",
+   "kind": "value"
+  }
+ ],
+ "corners": {
+  "frame": {
+   "short": [
+    29799.0,
+    9.5e-10,
+    0.95
+   ],
+   "typ": [
+    30100.0,
+    1e-09,
+    1.06
+   ],
+   "long": [
+    30401.0,
+    1.05e-09,
+    1.17
+   ]
+  },
+  "heartbeat": {
+   "short": [
+    49401.0,
+    7.5e-08,
+    0.9
+   ],
+   "typ": [
+    49900.0,
+    1e-07,
+    1.0
+   ],
+   "long": [
+    50399.0,
+    1.1e-07,
+    1.1
+   ]
+  },
+  "delays": {
+   "short": [
+    2e-08,
+    4e-09,
+    1e-09,
+    "typ"
+   ],
+   "typ": [
+    4e-08,
+    1.3e-08,
+    3e-09,
+    "typ"
+   ],
+   "long": [
+    7.5e-08,
+    2.3e-08,
+    4e-09,
+    "worst"
+   ]
+  }
+ },
+ "results": {
+  "gate_edges_typ": {
+   "on_delay_ns": 95.0,
+   "off_delay_ns": 96.9,
+   "pulse_width_change_ns": 1.9,
+   "gate_high_at_laser_V": 11.22,
+   "label": "simulated; delays to 6 V (half of 12 V) at the laser input"
+  },
+  "gate_edges_long": {
+   "on_delay_ns": 142.0,
+   "off_delay_ns": 144.0,
+   "pulse_width_change_ns": 2.0,
+   "gate_high_at_laser_V": 11.22,
+   "label": "simulated; delays to 6 V (half of 12 V) at the laser input"
+  },
+  "gate_sync_stop_low_short": {
+   "tw_K_R_C_us": 26.89,
+   "syncok_low_after_last_sync_edge_us": 26.913,
+   "gate_below_1V_after_last_sync_edge_us": 27.06,
+   "opto_and_driver_delay_ns": 147.4,
+   "label": "simulated"
+  },
+  "gate_sync_stop_low_typ": {
+   "tw_K_R_C_us": 31.91,
+   "syncok_low_after_last_sync_edge_us": 31.925,
+   "gate_below_1V_after_last_sync_edge_us": 32.107,
+   "opto_and_driver_delay_ns": 181.8,
+   "label": "simulated"
+  },
+  "gate_sync_stop_low_long": {
+   "tw_K_R_C_us": 37.35,
+   "syncok_low_after_last_sync_edge_us": 37.367,
+   "gate_below_1V_after_last_sync_edge_us": 37.598,
+   "opto_and_driver_delay_ns": 231.3,
+   "label": "simulated"
+  },
+  "gate_sync_stop_high_short": {
+   "tw_K_R_C_us": 26.89,
+   "syncok_low_after_last_sync_edge_us": 26.913,
+   "gate_below_1V_after_last_sync_edge_us": 27.06,
+   "opto_and_driver_delay_ns": 147.4,
+   "label": "simulated"
+  },
+  "gate_sync_stop_high_typ": {
+   "tw_K_R_C_us": 31.91,
+   "syncok_low_after_last_sync_edge_us": 31.925,
+   "gate_below_1V_after_last_sync_edge_us": 32.107,
+   "opto_and_driver_delay_ns": 182.2,
+   "label": "simulated"
+  },
+  "gate_sync_stop_high_long": {
+   "tw_K_R_C_us": 37.35,
+   "syncok_low_after_last_sync_edge_us": 37.367,
+   "gate_below_1V_after_last_sync_edge_us": 37.598,
+   "opto_and_driver_delay_ns": 231.3,
+   "label": "simulated"
+  },
+  "gate_hb_stop_low_short": {
+   "tw_K_R_C_ms": 3.335,
+   "last_heartbeat_edge_ms": 2.0005,
+   "gate_below_1V_after_last_heartbeat_edge_ms": 3.335,
+   "gate_on_before_hang": true,
+   "label": "simulated; frames keep running"
+  },
+  "gate_hb_stop_low_typ": {
+   "tw_K_R_C_ms": 4.99,
+   "last_heartbeat_edge_ms": 2.0005,
+   "gate_below_1V_after_last_heartbeat_edge_ms": 4.988,
+   "gate_on_before_hang": true,
+   "label": "simulated; frames keep running"
+  },
+  "gate_hb_stop_low_long": {
+   "tw_K_R_C_ms": 6.098,
+   "last_heartbeat_edge_ms": 2.0005,
+   "gate_below_1V_after_last_heartbeat_edge_ms": 6.094,
+   "gate_on_before_hang": true,
+   "label": "simulated; frames keep running"
+  },
+  "gate_hb_stop_high_short": {
+   "tw_K_R_C_ms": 3.335,
+   "last_heartbeat_edge_ms": 2.0005,
+   "gate_below_1V_after_last_heartbeat_edge_ms": 3.335,
+   "gate_on_before_hang": true,
+   "label": "simulated; frames keep running"
+  },
+  "gate_hb_stop_high_typ": {
+   "tw_K_R_C_ms": 4.99,
+   "last_heartbeat_edge_ms": 2.0005,
+   "gate_below_1V_after_last_heartbeat_edge_ms": 4.988,
+   "gate_on_before_hang": true,
+   "label": "simulated; frames keep running"
+  },
+  "gate_hb_stop_high_long": {
+   "tw_K_R_C_ms": 6.098,
+   "last_heartbeat_edge_ms": 2.0005,
+   "gate_below_1V_after_last_heartbeat_edge_ms": 6.094,
+   "gate_on_before_hang": true,
+   "label": "simulated; frames keep running"
+  },
+  "gate_power_up_logic": {
+   "gate_max_before_firmware_V": 0.0,
+   "arm_max_before_firmware_V": 0.0,
+   "gate_on_after_first_edges_us": 0.125,
+   "label": "simulated"
+  },
+  "gate_power_up_laser": {
+   "gate_max_V": 0.0,
+   "label": "simulated"
+  },
+  "monte_carlo": {
+   "n": 100000,
+   "label": "Monte Carlo (uniform over the data-sheet tolerances and the estimates above)",
+   "frame_gate_low_after_last_sync_edge_us": {
+    "min": 27.05,
+    "p1": 27.87,
+    "median": 32.01,
+    "p99": 36.45,
+    "max": 37.39
+   },
+   "heartbeat_tw_ms": {
+    "min": 3.346,
+    "p1": 3.52,
+    "median": 4.598,
+    "p99": 5.831,
+    "max": 6.067
+   },
+   "frame_false_trip_margin_x": 2.69,
+   "heartbeat_false_trip_margin_x": 1.67
+  }
+ },
+ "run_time_s": 74.9,
+ "slowest_corner_with_the_optocoupler_delay_over_temperature": {
+  "optocoupler_delay_ns": 100.0,
+  "source": "data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+  "results": {
+   "gate_edges_longT": {
+    "on_delay_ns": 167.0,
+    "off_delay_ns": 168.9,
+    "pulse_width_change_ns": 1.9,
+    "gate_high_at_laser_V": 11.22,
+    "label": "simulated"
+   },
+   "gate_sync_stop_low_longT": {
+    "tw_K_R_C_us": 37.35,
+    "syncok_low_after_last_sync_edge_us": 37.367,
+    "gate_below_1V_after_last_sync_edge_us": 37.623,
+    "opto_and_driver_delay_ns": 256.3,
+    "label": "simulated"
+   }
+  },
+  "run_time_s": 1.7
+ },
+ "arm_path_alone": {
+  "what": "gate.py's frames-stop deck with U20's LED fed from +3V3, so only ARM_L switches the gate: ARM high to gate on, and SYNC_OK low to gate off, through U21 and Q2",
+  "results": {
+   "gate_arm_path_typ": {
+    "arm_high_to_gate_above_6V_ns": 120.3,
+    "syncok_low_to_gate_below_1V_ns": 187.2,
+    "narm_while_armed_V": 0.098,
+    "arml_while_armed_V": 4.762,
+    "arml_disarmed_V": 0.0005,
+    "label": "simulated"
+   },
+   "gate_arm_path_long": {
+    "arm_high_to_gate_above_6V_ns": 165.4,
+    "syncok_low_to_gate_below_1V_ns": 238.5,
+    "narm_while_armed_V": 0.098,
+    "arml_while_armed_V": 4.762,
+    "arml_disarmed_V": 0.001,
+    "label": "simulated"
+   }
+  },
+  "run_time_s": 1.0
+ }
+}

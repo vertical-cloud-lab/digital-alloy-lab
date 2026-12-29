@@ -1,0 +1,2094 @@
+{
+ "U20": {
+  "board_footprint": "Package_DIP:SMDIP-8_W9.53mm",
+  "current": "C16496",
+  "current_jlc_footprint": "SMD-8_L9.8-W6.6-P2.54-LS10.3-BL",
+  "current_uuid": "2e99ef1193db4d38839d9ba07168453a",
+  "current_pins": {
+   "1": "NC",
+   "2": "AN",
+   "3": "CAT",
+   "4": "NC",
+   "5": "GND",
+   "6": "VO",
+   "7": "VE",
+   "8": "VCC"
+  },
+  "fit_current_to_board": {
+   "rotation_deg": 270,
+   "shift_mm": [
+    0.0,
+    0.0
+   ],
+   "worst_pad_center_error_mm": 0.035
+  },
+  "current_on_board": [
+   {
+    "pad": "1",
+    "jlc_center": [
+     -4.8,
+     -3.81
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     -4.765,
+     -3.81
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     -0.035,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "2",
+    "jlc_center": [
+     -4.8,
+     -1.27
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     -4.765,
+     -1.27
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     -0.035,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "3",
+    "jlc_center": [
+     -4.8,
+     1.27
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     -4.765,
+     1.27
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     -0.035,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "4",
+    "jlc_center": [
+     -4.8,
+     3.81
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     -4.765,
+     3.81
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     -0.035,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "5",
+    "jlc_center": [
+     4.8,
+     3.81
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     4.765,
+     3.81
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     0.035,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "6",
+    "jlc_center": [
+     4.8,
+     1.27
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     4.765,
+     1.27
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     0.035,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "7",
+    "jlc_center": [
+     4.8,
+     -1.27
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     4.765,
+     -1.27
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     0.035,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   },
+   {
+    "pad": "8",
+    "jlc_center": [
+     4.8,
+     -3.81
+    ],
+    "jlc_size": [
+     2.6,
+     1.78
+    ],
+    "board_center": [
+     4.765,
+     -3.81
+    ],
+    "board_size": [
+     2.0,
+     1.78
+    ],
+    "center_offset": [
+     0.035,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.0,
+    "on_board_pad_y_mm": 1.78,
+    "share_of_jlc_pad_on_board_pad": 0.769
+   }
+  ],
+  "candidates": {
+   "C92651": {
+    "title": "6N137S-TA1",
+    "jlc_footprint": "SOP-8_L9.8-W6.6-P2.54-LS10.3-BL",
+    "uuid": "e425aca6993a4cf0a6ce7dd486b1ec18",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.255,
+    "pins": {
+     "3": "",
+     "2": "",
+     "5": "",
+     "6": "",
+     "1": "",
+     "4": "",
+     "7": "",
+     "8": ""
+    },
+    "pads": {
+     "1": {
+      "x": -3.81,
+      "y": -4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": -1.27,
+      "y": -4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": 1.27,
+      "y": -4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "4": {
+      "x": 3.81,
+      "y": -4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "5": {
+      "x": 3.81,
+      "y": 4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "6": {
+      "x": 1.27,
+      "y": 4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "7": {
+      "x": -1.27,
+      "y": 4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "8": {
+      "x": -3.81,
+      "y": 4.545,
+      "w": 1.525,
+      "h": 1.78,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -4.545,
+       -3.81
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       -4.765,
+       -3.81
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       0.22,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -4.545,
+       -1.27
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       -4.765,
+       -1.27
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       0.22,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       -4.545,
+       1.27
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       -4.765,
+       1.27
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       0.22,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "4",
+      "jlc_center": [
+       -4.545,
+       3.81
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       -4.765,
+       3.81
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       0.22,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "5",
+      "jlc_center": [
+       4.545,
+       3.81
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       4.765,
+       3.81
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       -0.22,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "6",
+      "jlc_center": [
+       4.545,
+       1.27
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       4.765,
+       1.27
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       -0.22,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "7",
+      "jlc_center": [
+       4.545,
+       -1.27
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       4.765,
+       -1.27
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       -0.22,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     },
+     {
+      "pad": "8",
+      "jlc_center": [
+       4.545,
+       -3.81
+      ],
+      "jlc_size": [
+       1.78,
+       1.525
+      ],
+      "board_center": [
+       4.765,
+       -3.81
+      ],
+      "board_size": [
+       2.0,
+       1.78
+      ],
+      "center_offset": [
+       -0.22,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.67,
+      "on_board_pad_y_mm": 1.525,
+      "share_of_jlc_pad_on_board_pad": 0.938
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0.938
+   }
+  }
+ },
+ "Q2": {
+  "board_footprint": "Package_TO_SOT_SMD:SOT-23",
+  "current": "C8545",
+  "current_jlc_footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "current_uuid": "bade90667a6e4731855e9a223387b8a6",
+  "current_pins": {
+   "3": "D",
+   "1": "G",
+   "2": "S"
+  },
+  "fit_current_to_board": {
+   "rotation_deg": 180,
+   "shift_mm": [
+    0.021,
+    0.0
+   ],
+   "worst_pad_center_error_mm": 0.083
+  },
+  "current_on_board": [
+   {
+    "pad": "1",
+    "jlc_center": [
+     -0.979,
+     -0.95
+    ],
+    "jlc_size": [
+     1.0,
+     0.65
+    ],
+    "board_center": [
+     -0.9375,
+     -0.95
+    ],
+    "board_size": [
+     1.475,
+     0.6
+    ],
+    "center_offset": [
+     -0.042,
+     0.0
+    ],
+    "on_board_pad_x_mm": 1.0,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.923
+   },
+   {
+    "pad": "2",
+    "jlc_center": [
+     -0.979,
+     0.95
+    ],
+    "jlc_size": [
+     1.0,
+     0.65
+    ],
+    "board_center": [
+     -0.9375,
+     0.95
+    ],
+    "board_size": [
+     1.475,
+     0.6
+    ],
+    "center_offset": [
+     -0.042,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 1.0,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.923
+   },
+   {
+    "pad": "3",
+    "jlc_center": [
+     1.021,
+     0.0
+    ],
+    "jlc_size": [
+     1.0,
+     0.65
+    ],
+    "board_center": [
+     0.9375,
+     0.0
+    ],
+    "board_size": [
+     1.475,
+     0.6
+    ],
+    "center_offset": [
+     0.083,
+     0.0
+    ],
+    "on_board_pad_x_mm": 1.0,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.923
+   }
+  ],
+  "candidates": {
+   "C82045": {
+    "title": "BSS138LT1G",
+    "jlc_footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+    "uuid": "b3b82869fa924bae820e3a6cfb44d689",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.235,
+    "pins": {
+     "3": "D",
+     "1": "G",
+     "2": "S"
+    },
+    "pads": {
+     "1": {
+      "x": 1.235,
+      "y": -0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.235,
+      "y": 0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": -1.235,
+      "y": -0.0,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.214,
+       -0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       -0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -1.214,
+       0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       1.256,
+       0.0
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       0.9375,
+       0.0
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       0.318,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.954,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.892
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0.892
+   },
+   "C75547": {
+    "title": "BSS138P,215",
+    "jlc_footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+    "uuid": "b3b82869fa924bae820e3a6cfb44d689",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.235,
+    "pins": {
+     "1": "G",
+     "2": "S",
+     "3": "D"
+    },
+    "pads": {
+     "1": {
+      "x": 1.235,
+      "y": -0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.235,
+      "y": 0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": -1.235,
+      "y": -0.0,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.214,
+       -0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       -0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -1.214,
+       0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       1.256,
+       0.0
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       0.9375,
+       0.0
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       0.318,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.954,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.892
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0.892
+   },
+   "C40912": {
+    "title": "BSS138-7-F",
+    "jlc_footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+    "uuid": "b3b82869fa924bae820e3a6cfb44d689",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.235,
+    "pins": {
+     "3": "D",
+     "1": "G",
+     "2": "S"
+    },
+    "pads": {
+     "1": {
+      "x": 1.235,
+      "y": -0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.235,
+      "y": 0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": -1.235,
+      "y": -0.0,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.214,
+       -0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       -0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -1.214,
+       0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       1.256,
+       0.0
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       0.9375,
+       0.0
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       0.318,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.954,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.892
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0.892
+   },
+   "C52895": {
+    "title": "BSS138_C52895",
+    "jlc_footprint": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+    "uuid": "b3b82869fa924bae820e3a6cfb44d689",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.235,
+    "pins": {
+     "2": "S",
+     "1": "G",
+     "3": "D"
+    },
+    "pads": {
+     "1": {
+      "x": 1.235,
+      "y": -0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.235,
+      "y": 0.95,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": -1.235,
+      "y": -0.0,
+      "w": 1.07,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.214,
+       -0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       -0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -1.214,
+       0.95
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       -0.9375,
+       0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.277,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 0.996,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.931
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       1.256,
+       0.0
+      ],
+      "jlc_size": [
+       1.07,
+       0.6
+      ],
+      "board_center": [
+       0.9375,
+       0.0
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       0.318,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.954,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.892
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0.892
+   },
+   "C94638": {
+    "title": "BSS138NH6327",
+    "jlc_footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+    "uuid": "bade90667a6e4731855e9a223387b8a6",
+    "same_uuid_as_current": true,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.0,
+    "pins": {
+     "1": "G",
+     "2": "S",
+     "3": "D"
+    },
+    "pads": {
+     "1": {
+      "x": 1.0,
+      "y": -0.95,
+      "w": 1.0,
+      "h": 0.65,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.0,
+      "y": 0.95,
+      "w": 1.0,
+      "h": 0.65,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": -1.0,
+      "y": -0.0,
+      "w": 1.0,
+      "h": 0.65,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -0.979,
+       -0.95
+      ],
+      "jlc_size": [
+       1.0,
+       0.65
+      ],
+      "board_center": [
+       -0.9375,
+       -0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.042,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.923
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -0.979,
+       0.95
+      ],
+      "jlc_size": [
+       1.0,
+       0.65
+      ],
+      "board_center": [
+       -0.9375,
+       0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.042,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.923
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       1.021,
+       0.0
+      ],
+      "jlc_size": [
+       1.0,
+       0.65
+      ],
+      "board_center": [
+       0.9375,
+       0.0
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       0.083,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 0.923
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0.923
+   },
+   "C255592": {
+    "title": "BSS138K",
+    "jlc_footprint": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+    "uuid": "1fb6146406a34819a86e33d73e7677db",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.101,
+    "pins": {
+     "3": "D",
+     "1": "G",
+     "2": "S"
+    },
+    "pads": {
+     "1": {
+      "x": 1.101,
+      "y": -0.95,
+      "w": 1.037,
+      "h": 0.532,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.101,
+      "y": 0.95,
+      "w": 1.037,
+      "h": 0.532,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": -1.101,
+      "y": -0.0,
+      "w": 1.037,
+      "h": 0.532,
+      "shape": "RECT",
+      "rot": 0.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.081,
+       -0.95
+      ],
+      "jlc_size": [
+       1.037,
+       0.532
+      ],
+      "board_center": [
+       -0.9375,
+       -0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.143,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.037,
+      "on_board_pad_y_mm": 0.532,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -1.081,
+       0.95
+      ],
+      "jlc_size": [
+       1.037,
+       0.532
+      ],
+      "board_center": [
+       -0.9375,
+       0.95
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       -0.143,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.037,
+      "on_board_pad_y_mm": 0.532,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       1.122,
+       0.0
+      ],
+      "jlc_size": [
+       1.037,
+       0.532
+      ],
+      "board_center": [
+       0.9375,
+       0.0
+      ],
+      "board_size": [
+       1.475,
+       0.6
+      ],
+      "center_offset": [
+       0.185,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.037,
+      "on_board_pad_y_mm": 0.532,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 1.0
+   }
+  }
+ },
+ "U50": {
+  "board_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "current": "C16360",
+  "current_jlc_footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "current_uuid": "e7f085e4f71344109c090040716070ab",
+  "current_pins": {
+   "1": "A",
+   "2": "B",
+   "3": "GND",
+   "4": "Y",
+   "5": "VCC"
+  },
+  "fit_current_to_board": {
+   "rotation_deg": 180,
+   "shift_mm": [
+    0.033,
+    -0.0
+   ],
+   "worst_pad_center_error_mm": 0.195
+  },
+  "current_on_board": [
+   {
+    "pad": "1",
+    "jlc_center": [
+     -1.268,
+     -0.95
+    ],
+    "jlc_size": [
+     1.1,
+     0.6
+    ],
+    "board_center": [
+     -1.1375,
+     -0.95
+    ],
+    "board_size": [
+     1.325,
+     0.6
+    ],
+    "center_offset": [
+     -0.13,
+     0.0
+    ],
+    "on_board_pad_x_mm": 1.082,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.984
+   },
+   {
+    "pad": "2",
+    "jlc_center": [
+     -1.268,
+     -0.0
+    ],
+    "jlc_size": [
+     1.1,
+     0.6
+    ],
+    "board_center": [
+     -1.1375,
+     0.0
+    ],
+    "board_size": [
+     1.325,
+     0.6
+    ],
+    "center_offset": [
+     -0.13,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 1.082,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.984
+   },
+   {
+    "pad": "3",
+    "jlc_center": [
+     -1.268,
+     0.95
+    ],
+    "jlc_size": [
+     1.1,
+     0.6
+    ],
+    "board_center": [
+     -1.1375,
+     0.95
+    ],
+    "board_size": [
+     1.325,
+     0.6
+    ],
+    "center_offset": [
+     -0.13,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 1.082,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.984
+   },
+   {
+    "pad": "4",
+    "jlc_center": [
+     1.333,
+     0.95
+    ],
+    "jlc_size": [
+     1.1,
+     0.6
+    ],
+    "board_center": [
+     1.1375,
+     0.95
+    ],
+    "board_size": [
+     1.325,
+     0.6
+    ],
+    "center_offset": [
+     0.195,
+     -0.0
+    ],
+    "on_board_pad_x_mm": 1.017,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.925
+   },
+   {
+    "pad": "5",
+    "jlc_center": [
+     1.333,
+     -0.95
+    ],
+    "jlc_size": [
+     1.1,
+     0.6
+    ],
+    "board_center": [
+     1.1375,
+     -0.95
+    ],
+    "board_size": [
+     1.325,
+     0.6
+    ],
+    "center_offset": [
+     0.195,
+     0.0
+    ],
+    "on_board_pad_x_mm": 1.017,
+    "on_board_pad_y_mm": 0.6,
+    "share_of_jlc_pad_on_board_pad": 0.925
+   }
+  ],
+  "candidates": {
+   "C2859595": {
+    "title": "SN74LVC1G02DBVT",
+    "jlc_footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+    "uuid": "0578b39d94674c0886345dcbf3a746c7",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": true,
+    "largest_pad_center_shift_vs_current_mm": 0.2,
+    "pins": {
+     "1": "A",
+     "2": "B",
+     "3": "GND",
+     "5": "VCC",
+     "4": "Y"
+    },
+    "pads": {
+     "1": {
+      "x": 1.1,
+      "y": -0.95,
+      "w": 1.0,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 90.0,
+      "hole_r": 0.0
+     },
+     "2": {
+      "x": 1.1,
+      "y": -0.0,
+      "w": 1.0,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 90.0,
+      "hole_r": 0.0
+     },
+     "3": {
+      "x": 1.1,
+      "y": 0.95,
+      "w": 1.0,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 90.0,
+      "hole_r": 0.0
+     },
+     "4": {
+      "x": -1.1,
+      "y": 0.95,
+      "w": 1.0,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 90.0,
+      "hole_r": 0.0
+     },
+     "5": {
+      "x": -1.1,
+      "y": -0.95,
+      "w": 1.0,
+      "h": 0.6,
+      "shape": "RECT",
+      "rot": 90.0,
+      "hole_r": 0.0
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.067,
+       -0.95
+      ],
+      "jlc_size": [
+       1.0,
+       0.6
+      ],
+      "board_center": [
+       -1.1375,
+       -0.95
+      ],
+      "board_size": [
+       1.325,
+       0.6
+      ],
+      "center_offset": [
+       0.07,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       -1.067,
+       -0.0
+      ],
+      "jlc_size": [
+       1.0,
+       0.6
+      ],
+      "board_center": [
+       -1.1375,
+       0.0
+      ],
+      "board_size": [
+       1.325,
+       0.6
+      ],
+      "center_offset": [
+       0.07,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       -1.067,
+       0.95
+      ],
+      "jlc_size": [
+       1.0,
+       0.6
+      ],
+      "board_center": [
+       -1.1375,
+       0.95
+      ],
+      "board_size": [
+       1.325,
+       0.6
+      ],
+      "center_offset": [
+       0.07,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     },
+     {
+      "pad": "4",
+      "jlc_center": [
+       1.133,
+       0.95
+      ],
+      "jlc_size": [
+       1.0,
+       0.6
+      ],
+      "board_center": [
+       1.1375,
+       0.95
+      ],
+      "board_size": [
+       1.325,
+       0.6
+      ],
+      "center_offset": [
+       -0.005,
+       0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     },
+     {
+      "pad": "5",
+      "jlc_center": [
+       1.133,
+       -0.95
+      ],
+      "jlc_size": [
+       1.0,
+       0.6
+      ],
+      "board_center": [
+       1.1375,
+       -0.95
+      ],
+      "board_size": [
+       1.325,
+       0.6
+      ],
+      "center_offset": [
+       -0.005,
+       -0.0
+      ],
+      "on_board_pad_x_mm": 1.0,
+      "on_board_pad_y_mm": 0.6,
+      "share_of_jlc_pad_on_board_pad": 1.0
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 1.0
+   }
+  }
+ },
+ "J4": {
+  "board_footprint": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+  "current": "C441185",
+  "current_jlc_footprint": "CONN-TH_5P-P3.81_KF2EDGR-3.81-5P",
+  "current_uuid": "2754fd71a5cd49b3baa1d782b09dfe1c",
+  "current_pins": {
+   "1": "",
+   "2": "",
+   "3": "",
+   "4": "",
+   "5": ""
+  },
+  "fit_current_to_board": {
+   "rotation_deg": 0,
+   "shift_mm": [
+    7.62,
+    0.0
+   ],
+   "worst_pad_center_error_mm": 0.0
+  },
+  "current_on_board": [
+   {
+    "pad": "1",
+    "jlc_center": [
+     0.0,
+     0.0
+    ],
+    "jlc_size": [
+     2.4,
+     2.4
+    ],
+    "board_center": [
+     0.0,
+     0.0
+    ],
+    "board_size": [
+     2.1,
+     3.6
+    ],
+    "center_offset": [
+     0.0,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.1,
+    "on_board_pad_y_mm": 2.4,
+    "share_of_jlc_pad_on_board_pad": 0.875
+   },
+   {
+    "pad": "2",
+    "jlc_center": [
+     3.81,
+     0.0
+    ],
+    "jlc_size": [
+     2.4,
+     2.4
+    ],
+    "board_center": [
+     3.81,
+     0.0
+    ],
+    "board_size": [
+     2.1,
+     3.6
+    ],
+    "center_offset": [
+     -0.0,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.1,
+    "on_board_pad_y_mm": 2.4,
+    "share_of_jlc_pad_on_board_pad": 0.875
+   },
+   {
+    "pad": "3",
+    "jlc_center": [
+     7.62,
+     0.0
+    ],
+    "jlc_size": [
+     2.4,
+     2.4
+    ],
+    "board_center": [
+     7.62,
+     0.0
+    ],
+    "board_size": [
+     2.1,
+     3.6
+    ],
+    "center_offset": [
+     0.0,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.1,
+    "on_board_pad_y_mm": 2.4,
+    "share_of_jlc_pad_on_board_pad": 0.875
+   },
+   {
+    "pad": "4",
+    "jlc_center": [
+     11.43,
+     0.0
+    ],
+    "jlc_size": [
+     2.4,
+     2.4
+    ],
+    "board_center": [
+     11.43,
+     0.0
+    ],
+    "board_size": [
+     2.1,
+     3.6
+    ],
+    "center_offset": [
+     0.0,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.1,
+    "on_board_pad_y_mm": 2.4,
+    "share_of_jlc_pad_on_board_pad": 0.875
+   },
+   {
+    "pad": "5",
+    "jlc_center": [
+     15.24,
+     0.0
+    ],
+    "jlc_size": [
+     2.4,
+     2.4
+    ],
+    "board_center": [
+     15.24,
+     0.0
+    ],
+    "board_size": [
+     2.1,
+     3.6
+    ],
+    "center_offset": [
+     0.0,
+     0.0
+    ],
+    "on_board_pad_x_mm": 2.1,
+    "on_board_pad_y_mm": 2.4,
+    "share_of_jlc_pad_on_board_pad": 0.875
+   }
+  ],
+  "candidates": {
+   "C441186": {
+    "title": "KF2EDGR-3.81-6P",
+    "jlc_footprint": "CONN-TH_6P-P3.81_KF2EDGR-3.81-6P",
+    "uuid": "b429339f3b974fe38dfb4133b3c60ff4",
+    "same_uuid_as_current": false,
+    "same_pad_numbers": false,
+    "largest_pad_center_shift_vs_current_mm": 1.905,
+    "pins": {
+     "1": "",
+     "2": "",
+     "3": "",
+     "4": "",
+     "5": "",
+     "6": ""
+    },
+    "pads": {
+     "1": {
+      "x": -9.525,
+      "y": -0.0,
+      "w": 2.4,
+      "h": 2.4,
+      "shape": "ELLIPSE",
+      "rot": 0.0,
+      "hole_r": 0.8
+     },
+     "2": {
+      "x": -5.715,
+      "y": -0.0,
+      "w": 2.4,
+      "h": 2.4,
+      "shape": "ELLIPSE",
+      "rot": 0.0,
+      "hole_r": 0.8
+     },
+     "3": {
+      "x": -1.905,
+      "y": -0.0,
+      "w": 2.4,
+      "h": 2.4,
+      "shape": "ELLIPSE",
+      "rot": 0.0,
+      "hole_r": 0.8
+     },
+     "4": {
+      "x": 1.905,
+      "y": -0.0,
+      "w": 2.4,
+      "h": 2.4,
+      "shape": "ELLIPSE",
+      "rot": 0.0,
+      "hole_r": 0.8
+     },
+     "5": {
+      "x": 5.715,
+      "y": -0.0,
+      "w": 2.4,
+      "h": 2.4,
+      "shape": "ELLIPSE",
+      "rot": 0.0,
+      "hole_r": 0.8
+     },
+     "6": {
+      "x": 9.525,
+      "y": -0.0,
+      "w": 2.4,
+      "h": 2.4,
+      "shape": "ELLIPSE",
+      "rot": 0.0,
+      "hole_r": 0.8
+     }
+    },
+    "on_board_with_the_current_placement_row": [
+     {
+      "pad": "1",
+      "jlc_center": [
+       -1.905,
+       0.0
+      ],
+      "jlc_size": [
+       2.4,
+       2.4
+      ],
+      "board_center": [
+       0.0,
+       0.0
+      ],
+      "board_size": [
+       2.1,
+       3.6
+      ],
+      "center_offset": [
+       -1.905,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.345,
+      "on_board_pad_y_mm": 2.4,
+      "share_of_jlc_pad_on_board_pad": 0.144
+     },
+     {
+      "pad": "2",
+      "jlc_center": [
+       1.905,
+       0.0
+      ],
+      "jlc_size": [
+       2.4,
+       2.4
+      ],
+      "board_center": [
+       3.81,
+       0.0
+      ],
+      "board_size": [
+       2.1,
+       3.6
+      ],
+      "center_offset": [
+       -1.905,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.345,
+      "on_board_pad_y_mm": 2.4,
+      "share_of_jlc_pad_on_board_pad": 0.144
+     },
+     {
+      "pad": "3",
+      "jlc_center": [
+       5.715,
+       0.0
+      ],
+      "jlc_size": [
+       2.4,
+       2.4
+      ],
+      "board_center": [
+       7.62,
+       0.0
+      ],
+      "board_size": [
+       2.1,
+       3.6
+      ],
+      "center_offset": [
+       -1.905,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.345,
+      "on_board_pad_y_mm": 2.4,
+      "share_of_jlc_pad_on_board_pad": 0.144
+     },
+     {
+      "pad": "4",
+      "jlc_center": [
+       9.525,
+       0.0
+      ],
+      "jlc_size": [
+       2.4,
+       2.4
+      ],
+      "board_center": [
+       11.43,
+       0.0
+      ],
+      "board_size": [
+       2.1,
+       3.6
+      ],
+      "center_offset": [
+       -1.905,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.345,
+      "on_board_pad_y_mm": 2.4,
+      "share_of_jlc_pad_on_board_pad": 0.144
+     },
+     {
+      "pad": "5",
+      "jlc_center": [
+       13.335,
+       0.0
+      ],
+      "jlc_size": [
+       2.4,
+       2.4
+      ],
+      "board_center": [
+       15.24,
+       0.0
+      ],
+      "board_size": [
+       2.1,
+       3.6
+      ],
+      "center_offset": [
+       -1.905,
+       0.0
+      ],
+      "on_board_pad_x_mm": 0.345,
+      "on_board_pad_y_mm": 2.4,
+      "share_of_jlc_pad_on_board_pad": 0.144
+     },
+     {
+      "pad": "6",
+      "note": "no such pad on the board"
+     }
+    ],
+    "smallest_share_of_a_jlc_pad_on_its_board_pad": 0
+   }
+  }
+ }
+}

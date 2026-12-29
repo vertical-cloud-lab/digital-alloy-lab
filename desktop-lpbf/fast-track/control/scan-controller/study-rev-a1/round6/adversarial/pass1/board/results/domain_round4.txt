@@ -1,0 +1,20 @@
+nets whose pads sit in two regions (or only in a band): {}
+pieces of copper outside their domain's region: 18
+  area 1.715 mm2, reaches 1.276 mm out of LOGIC: +5V pad PS1.2
+  area 1.715 mm2, reaches 1.276 mm out of HEAD: GND_H pad PS1.3
+  area 1.715 mm2, reaches 1.276 mm out of LOGIC: +5V pad PS2.2
+  area 1.715 mm2, reaches 1.276 mm out of LASER: GND_L pad PS2.3
+  area 0.255 mm2, reaches 0.680 mm out of LOGIC: +5V track F.Cu (110.70,48.73)-(110.70,47.85)
+  area 0.334 mm2, reaches 0.680 mm out of LOGIC: +5V track F.Cu (63.00,48.73)-(65.00,46.73)
+  area 0.334 mm2, reaches 0.680 mm out of LOGIC: +5V track In2.Cu (60.60,46.33)-(63.00,48.73)
+  area 0.139 mm2, reaches 0.250 mm out of LOGIC: +3V3 pad U32.1
+  area 0.139 mm2, reaches 0.250 mm out of LOGIC: XY_STATUS pad U32.2
+  area 0.139 mm2, reaches 0.250 mm out of LOGIC: XY_Z pad U32.3
+  area 0.139 mm2, reaches 0.250 mm out of LOGIC: GND pad U32.4
+  area 0.139 mm2, reaches 0.250 mm out of HEAD: GND_H pad U32.5
+  area 0.139 mm2, reaches 0.250 mm out of HEAD: H_Z pad U32.6
+  area 0.139 mm2, reaches 0.250 mm out of HEAD: H_STATUS pad U32.7
+  area 0.139 mm2, reaches 0.250 mm out of HEAD: +3V3_H pad U32.8
+  area 0.041 mm2, reaches 0.141 mm out of LOGIC: +5V track In2.Cu (52.18,48.19)-(54.04,46.33)
+  area 0.041 mm2, reaches 0.141 mm out of LOGIC: +5V track In2.Cu (46.89,47.43)-(47.66,48.19)
+  area 0.678 mm2, reaches 0.141 mm out of LOGIC: +5V track In2.Cu (47.66,48.19)-(52.18,48.19)

@@ -1,0 +1,18 @@
+1. BARE METAL UNDER THE PICO 2 (module body 51 x 21 mm; anything with a mask opening that is not one of its own pads)
+   A1 at (139.2, 15.5), pads span x 115.07..163.33, y 5.81..25.19; body box (113.7, 5.0, 164.7, 26.0)
+   pads of other parts with a mask opening inside the body box: none
+   vias under the module: 19 (all vias on this board are covered by mask; none has a mask opening of its own)
+   A1's own pads without a number or with TP names: [('', '', ('F.Cu', 'F.Mask', 'F.Paste')), ('', '', ('F.Paste',)), ('D1', '', ('F.Cu', 'F.Mask')), ('D2', '', ('F.Cu', 'F.Mask')), ('D3', '', ('F.Cu', 'F.Mask')), ('TP1', '', ('F.Cu', 'F.Mask', 'F.Paste')), ('TP2', '', ('F.Cu', 'F.Mask')), ('TP3', '', ('F.Cu', 'F.Mask')), ('TP4', '', ('F.Cu', 'F.Mask', 'F.Paste')), ('TP5', '', ('F.Cu', 'F.Mask', 'F.Paste')), ('TP6', '', ('F.Cu', 'F.Mask', 'F.Paste'))]
+   TP pads of the footprint relative to A1's center: [('TP1', 21.0, -0.0), ('TP2', 24.3, 1.0), ('TP3', 24.3, -1.0), ('TP4', 17.5, -2.5), ('TP5', 15.0, -2.5), ('TP6', 12.5, -2.5)]
+   texts or silkscreen under the module do not matter; tracks under it on F.Cu: 14
+
+2. SUPPLY PATH RESISTANCE (tracks: 35 um outer, 17.5 um inner copper, 1.72e-8 ohm m; a via: 0.3 mm hole, 18 um plating, 1.6 mm long = about 1.6 mohm)
+   +24V_IN  from J1.1: F1.1 3 mohm (1 mV at 0.5 A)
+   +24V     from D1.1: U1.2 63 mohm (31 mV at 0.5 A); C3.1 69 mohm (35 mV at 0.5 A); C1.1 63 mohm (32 mV at 0.5 A); C2.1 2 mohm (1 mV at 0.5 A)
+   +5V      from L1.2: PS1.2 155 mohm (47 mV at 0.3 A); PS2.2 95 mohm (29 mV at 0.3 A); D3.2 10 mohm (3 mV at 0.3 A); C4.1 5 mohm (1 mV at 0.3 A); R1.1 36 mohm (11 mV at 0.3 A); R7.1 304 mohm (91 mV at 0.3 A)
+   VSYS     from D3.1: A1.39 70 mohm (14 mV at 0.2 A); C10.1 2 mohm (0 mV at 0.2 A)
+   +3V3     from A1.36: U20.2 123 mohm (12 mV at 0.1 A); U23.1 114 mohm (11 mV at 0.1 A); U31.1 293 mohm (29 mV at 0.1 A); U32.1 275 mohm (27 mV at 0.1 A); U10.8 211 mohm (21 mV at 0.1 A); U57.5 85 mohm (9 mV at 0.1 A); R66.1 50 mohm (5 mV at 0.1 A)
+   +5V_H    from PS1.4: U30.3 33 mohm (7 mV at 0.2 A); C19.1 9 mohm (2 mV at 0.2 A)
+   +3V3_H   from U30.2: U33.8 26 mohm (5 mV at 0.2 A); U34.8 18 mohm (4 mV at 0.2 A); U35.8 9 mohm (2 mV at 0.2 A); U36.8 39 mohm (8 mV at 0.2 A); U38.8 64 mohm (13 mV at 0.2 A); U31.16 102 mohm (20 mV at 0.2 A); U32.8 23 mohm (5 mV at 0.2 A); C20.1 9 mohm (2 mV at 0.2 A)
+   +12V_L   from PS2.4: U20.8 9 mohm (1 mV at 0.1 A); U27.1 89 mohm (9 mV at 0.1 A); U26.7 60 mohm (6 mV at 0.1 A); U22.3 74 mohm (7 mV at 0.1 A); C34.1 5 mohm (1 mV at 0.1 A)
+   +5V_L    from U22.1: U23.16 19 mohm (1 mV at 0.05 A); U24.1 27 mohm (1 mV at 0.05 A); U25.1 37 mohm (2 mV at 0.05 A); U21.8 37 mohm (2 mV at 0.05 A)

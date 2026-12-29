@@ -1,0 +1,20 @@
+GATE_IN/GATE_FINAL: 0.8062 to 0.8226 (nominal 0.8123)
+  from a 1.65 V rail, worst: 1.357 V against U20 VINH min 1.6 V
+  request at 3.135 V (U57 high ~3.10 V at ~1.6 mA), worst low ratio: 2.499 V against VINH max 2.0 V
+GATE_L/U20 OUT: 0.3093 to 0.3241
+  2.1 V clamp worst: 0.681 V against U27 VIN_L min 1.0 V
+  11.0 V request worst: 3.402 V against U27 VIN_H max 2.4 V
+step 7b GATE_IN at +3V3 3.3 V with U57 low: 2.613 V
+step 7b GATE_IN at +3V3 3.135 V with U57 low: 2.482 V
+GATE_L ratio as measured with +/-3 % ratio error: 0.300 to 0.334 (window 0.30-0.33)
+GATE_L ratio as measured with +/-6 % ratio error: 0.291 to 0.344 (window 0.30-0.33)
+GATE_IN ratio as measured with +/-3 % ratio error: 0.782 to 0.847 (window 0.78-0.84)
+GATE_IN ratio as measured with +/-6 % ratio error: 0.758 to 0.872 (window 0.78-0.84)
+GATE_L/+12V_L read as DC averages during a 50 % pulse train: 0.158
+fault ratios: R12 bridged 1.000; R39 open 0.989 ; R31 bridged 1.000; R33 open 0.958
+U20 7-8 bridged, 0.20 A from PS2: clamp about 2.10 V, 0.42 W in U20 (theta_JA 108.5 C/W -> +46 K)
+U20 7-8 bridged, 0.40 A from PS2: clamp about 2.40 V, 0.96 W in U20 (theta_JA 108.5 C/W -> +104 K)
+U20 7-8 bridged, 0.62 A from PS2: clamp about 2.73 V, 1.69 W in U20 (theta_JA 108.5 C/W -> +184 K)
+AOUT with Q1 at 7.5 ohm: 0.075 V
+AOUT with Q1 at 10.0 ohm: 0.099 V
+AOUT with Q1 at 13.5 ohm: 0.134 V

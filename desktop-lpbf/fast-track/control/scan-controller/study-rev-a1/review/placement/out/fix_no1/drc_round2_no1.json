@@ -1,0 +1,75 @@
+{
+ "what": "The same reroute on round 2 (round2/round2.kicad_pcb, never written; the result is not kept, reroute_moves.py rebuilds it in seconds). KiCad 9.0.8 DRC (--severity-all) with round 2's .kicad_pro and .kicad_dru beside each board under its own name, and the routed gate with --baseline out/round2.json",
+ "round2": {
+  "violations": {
+   "copper_sliver": 2,
+   "silk_edge_clearance": 12,
+   "silk_over_copper": 85,
+   "track_dangling": 1
+  },
+  "total": 100,
+  "unconnected": 0
+ },
+ "round2_no1": {
+  "violations": {
+   "copper_sliver": 2,
+   "silk_edge_clearance": 12,
+   "silk_over_copper": 85,
+   "track_dangling": 1
+  },
+  "total": 100,
+  "unconnected": 0
+ },
+ "new": [
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "PCB text '24 V to 5 V buck' on F.Silkscreen"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C10"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C4"
+   ]
+  }
+ ],
+ "gone": [
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of R7"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of TP2"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C5"
+   ]
+  }
+ ],
+ "gate": {
+  "result": "passed",
+  "baseline": "out/round2.json",
+  "ratchet": 2.0,
+  "counts": {
+   "info INFO": 71,
+   "info SKIP": 1,
+   "later FAIL": 50,
+   "later PASS": 108,
+   "should PASS": 64
+  }
+ }
+}

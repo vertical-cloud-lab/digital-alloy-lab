@@ -1,0 +1,26 @@
+ref,value,footprint,side,x_mm,y_mm,rotation_deg,domain,lcsc,lcsc_from,same_part_already_on_round2,lcsc_of_those,dnp
+C73,100nF,Capacitor_SMD:C_0603_1608Metric,top,121.9,38.0,180.0,LOGIC,C14663,kicad/jlc_parts.py PICKS,C15 C16 C17 C22 (+29),C14663,False
+C74,100nF,Capacitor_SMD:C_0603_1608Metric,top,108.4,31.6,0.0,LOGIC,C14663,kicad/jlc_parts.py PICKS,C15 C16 C17 C22 (+29),C14663,False
+C75,100nF,Capacitor_SMD:C_0603_1608Metric,top,101.5,21.3,0.0,LOGIC,C14663,kicad/jlc_parts.py PICKS,C15 C16 C17 C22 (+29),C14663,False
+C76,100nF,Capacitor_SMD:C_0603_1608Metric,top,90.25,73.75,-90.0,LASER,C14663,kicad/jlc_parts.py PICKS,C15 C16 C17 C22 (+29),C14663,False
+C77,100nF,Capacitor_SMD:C_0603_1608Metric,top,105.2,31.6,180.0,LOGIC,C14663,kicad/jlc_parts.py PICKS,C15 C16 C17 C22 (+29),C14663,False
+D12,B5819W,Diode_SMD:D_SOD-123,top,87.2,69.1,-90.0,LASER,C8598,design.py,D3,C8598,False
+R70,1k,Resistor_SMD:R_0603_1608Metric,top,94.3,16.55,90.0,LOGIC,C21190,kicad/jlc_parts.py PICKS,R14 R15 R18 R19 (+8),C21190,False
+R71,1k,Resistor_SMD:R_0603_1608Metric,top,94.3,19.65,-90.0,LOGIC,C21190,kicad/jlc_parts.py PICKS,R14 R15 R18 R19 (+8),C21190,False
+R72,100k,Resistor_SMD:R_0603_1608Metric,top,90.25,70.7,-90.0,LASER,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R73,100k,Resistor_SMD:R_0603_1608Metric,top,137.18,28.6,90.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R74,100k,Resistor_SMD:R_0603_1608Metric,top,141.2,30.08,0.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R75,100k,Resistor_SMD:R_0603_1608Metric,top,144.05,28.6,90.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R76,100k,Resistor_SMD:R_0603_1608Metric,top,134.85,32.9,90.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R77,100k,Resistor_SMD:R_0603_1608Metric,top,108.0,42.9,180.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R78,100k,Resistor_SMD:R_0603_1608Metric,top,128.9,40.6,0.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R79,100k,Resistor_SMD:R_0603_1608Metric,top,118.23,41.8,90.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R80,100k,Resistor_SMD:R_0603_1608Metric,top,125.1,40.6,180.0,LOGIC,C25803,kicad/jlc_parts.py PICKS,R30 R6 R8 R9,C25803,False
+R81,1M,Resistor_SMD:R_0805_2012Metric,top,107.175,40.3,-90.0,LOGIC,C17514,kicad/jlc_parts.py PICKS,R23,C17514,False
+R82,1M,Resistor_SMD:R_0805_2012Metric,top,128.95,38.7,0.0,LOGIC,C17514,kicad/jlc_parts.py PICKS,R23,C17514,False
+R83,1M,Resistor_SMD:R_0805_2012Metric,top,118.23,38.5,-90.0,LOGIC,C17514,kicad/jlc_parts.py PICKS,R23,C17514,False
+R84,1M,Resistor_SMD:R_0805_2012Metric,top,125.4,38.7,180.0,LOGIC,C17514,kicad/jlc_parts.py PICKS,R23,C17514,False
+U58,74LVC1G11,Package_TO_SOT_SMD:SOT-23-6,top,109.2,28.5,180.0,LOGIC,C22046,kicad/jlc_parts.py PICKS,U55 U57,C22046,False
+U59,74LVC1G11,Package_TO_SOT_SMD:SOT-23-6,top,97.8,21.3,0.0,LOGIC,C22046,kicad/jlc_parts.py PICKS,U55 U57,C22046,False
+U60,74LVC1G02,Package_TO_SOT_SMD:SOT-23-5,top,121.4,40.6,0.0,LOGIC,C16360,kicad/jlc_parts.py PICKS,U50,C16360,False
+U61,74LVC1G175,Package_TO_SOT_SMD:SOT-23-6,top,104.35,28.5,0.0,LOGIC,C128412,kicad/jlc_parts.py PICKS,U56,C128412,False

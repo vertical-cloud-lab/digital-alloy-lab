@@ -1,0 +1,823 @@
+{
+ "board": "https://github.com/OLIMEX/ESP32-EVB @ a3ec2f448109 : HARDWARE/REV-L/ESP32-EVB_Rev_L.kicad_pcb",
+ "rules": "rules/generic-only.json",
+ "fail_on": [
+  "must",
+  "should"
+ ],
+ "gate": "failed",
+ "results": [
+  {
+   "id": "auto:serves:C5",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.51,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C5 (22uF/6.3V/20%/X5R/C0603) on Net-(C5-Pad2): nearest fitted user is L1.2 at 0.5 mm",
+   "parts": [
+    "C5"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C8",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.76,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C8 (22uF/6.3V/20%/X5R/C0603) on +3.3VLAN: nearest fitted user is L3.1 at 0.8 mm",
+   "parts": [
+    "C8"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C9",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.08,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "C9 (22uF/6.3V/20%/X5R/C0603) on +3.3VLAN: nearest fitted user is RM3.1.2 at 1.1 mm",
+   "parts": [
+    "C9"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C10",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.64,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C10 (47uF/6.3V/20%/X5R/C0805) on Net-(MICRO_SD1-VDD): nearest fitted user is L4.2 at 0.6 mm",
+   "parts": [
+    "C10"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C13",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.25,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C13 (100nF/50V/20%/Y5V/C0603) on +3.3VLAN: nearest fitted user is RM2.4.1 at 1.3 mm",
+   "parts": [
+    "C13"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C15",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.35,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.12,
+   "text": "C15 (100nF/50V/20%/Y5V/C0603) on /VDD1A-2A: nearest fitted user is U4.1 at 2.3 mm",
+   "parts": [
+    "C15"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C16",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.14,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.11,
+   "text": "C16 (2.2uF/6.3V/10%/X5R/C0603) on /VDDCR: nearest fitted user is U4.6 at 2.1 mm",
+   "parts": [
+    "C16"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C17",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.1,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.11,
+   "text": "C17 (100nF/50V/20%/Y5V/C0603) on /VDDCR: nearest fitted user is U4.6 at 2.1 mm",
+   "parts": [
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C19",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.39,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C19 (1nF/2000V/10%/X7R/C1206) on Net-(C19-Pad1): nearest fitted user is LAN1.GND2 at 0.4 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C20",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.39,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C20 (NA(1nF/2000V/10%/X7R/C1206)) on Net-(C19-Pad1): nearest fitted user is LAN1.GND2 at 0.4 mm",
+   "parts": [
+    "C20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C25",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.46,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.02,
+   "text": "C25 (100nF/50V/20%/Y5V/C0603) on Net-(U6-VDD): nearest fitted user is 5.0V/3.3V1.2 at 0.5 mm",
+   "parts": [
+    "C25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C27",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C27 (100nF/50V/20%/Y5V/C0603) on +3.3V: nearest fitted user is U7.3 at 1.1 mm",
+   "parts": [
+    "C27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C3",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.05,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.05,
+   "text": "C3 (NA(47uF/6.3V/20%/X5R/C0805)) on Net-(D4-K): nearest fitted user is D4.1 at 1.1 mm",
+   "parts": [
+    "C3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C12",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.89,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.04,
+   "text": "C12 (22uF/6.3V/20%/X5R/C0603) on /VDD1A-2A: nearest fitted user is L3.2 at 0.9 mm",
+   "parts": [
+    "C12"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C1",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.07,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C1 (NA(47uF/6.3V/20%/X5R/C0805)) on +5V: nearest fitted user is FET2.2 at 3.1 mm",
+   "parts": [
+    "C1"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C2",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.42,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.11,
+   "text": "C2 (47uF/6.3V/20%/X5R/C0805) on +5V: nearest fitted user is FET2.2 at 4.4 mm",
+   "parts": [
+    "C2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C14",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.34,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.12,
+   "text": "C14 (100nF/50V/20%/Y5V/C0603) on /VDD1A-2A: nearest fitted user is U4.27 at 2.3 mm",
+   "parts": [
+    "C14"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C26",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C26 (10uF/6.3V/20%/X5R/C0603) on Net-(U6-VDD): nearest fitted user is U6.3 at 1.5 mm",
+   "parts": [
+    "C26"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C31",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 7.41,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.37,
+   "text": "C31 (1uF/10V/10%/X5R/C0603) on /ESP_EN: nearest fitted user is RST1.1 at 7.4 mm",
+   "parts": [
+    "C31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C32",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.41,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C32 (1uF/10V/10%/X5R/C0603) on Net-(U11-VIn): nearest fitted user is U11.3 at 1.4 mm",
+   "parts": [
+    "C32"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C35",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.42,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C35 (22uF/6.3V/20%/X5R/C0603) on /+5V_USB: nearest fitted user is U5.7 at 1.4 mm",
+   "parts": [
+    "C35"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C38",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.62,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.03,
+   "text": "C38 (22uF/6.3V/20%/X5R/C0603) on +3.3V: nearest fitted user is L7.2 at 0.6 mm",
+   "parts": [
+    "C38"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C37",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.53,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.08,
+   "text": "C37 (22uF/6.3V/20%/X5R/C0603) on Net-(D4-K): nearest fitted user is U2.3 at 1.5 mm",
+   "parts": [
+    "C37"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U3:+3.3V:2",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 51.39,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 73.87,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 10.28,
+   "text": "U3 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C27 (100nF/50V/20%/Y5V/C0603) at 51.4 mm, 73.9 mm of copper",
+   "parts": [
+    "U3",
+    "C27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:/VDD1A-2A:1",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.35,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.17,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "U4 (LAN8710A-EZC(QFN32)) pin 1 on /VDD1A-2A: nearest capacitor C15 (100nF/50V/20%/Y5V/C0603) at 2.3 mm, 3.2 mm of copper",
+   "parts": [
+    "U4",
+    "C15"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:/VDDCR:6",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.1,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.05,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.42,
+   "text": "U4 (LAN8710A-EZC(QFN32)) pin 6 on /VDDCR: nearest capacitor C17 (100nF/50V/20%/Y5V/C0603) at 2.1 mm, 2.0 mm of copper",
+   "parts": [
+    "U4",
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:+3.3VLAN:12",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.14,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.32,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.43,
+   "text": "U4 (LAN8710A-EZC(QFN32)) pin 12 on +3.3VLAN: nearest capacitor C13 (100nF/50V/20%/Y5V/C0603) at 2.1 mm, 3.3 mm of copper",
+   "parts": [
+    "U4",
+    "C13"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U4:/VDD1A-2A:27",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.34,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.62,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "U4 (LAN8710A-EZC(QFN32)) pin 27 on /VDD1A-2A: nearest capacitor C14 (100nF/50V/20%/Y5V/C0603) at 2.3 mm, 3.6 mm of copper",
+   "parts": [
+    "U4",
+    "C14"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U6:Net-(U6-VDD):3",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.25,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.3,
+   "text": "U6 (SIT1050T(SOIC-8_150mil)) pin 3 on Net-(U6-VDD): nearest capacitor C26 (10uF/6.3V/20%/X5R/C0603) at 1.5 mm, 3.2 mm of copper",
+   "parts": [
+    "U6",
+    "C26"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U6:Net-(U6-VIO):5",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U6 supply pin 5 on Net-(U6-VIO): no capacitor on this net (the pin is typed as a supply input but the net is not named like a supply: not judged)",
+   "parts": [
+    "U6"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U1:+5V:4",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 4.74,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.06,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.95,
+   "text": "U1 (TP4054-42-SOT25-R) pin 4 on +5V: nearest capacitor C2 (47uF/6.3V/20%/X5R/C0805) at 4.7 mm, 5.1 mm of copper",
+   "parts": [
+    "U1",
+    "C2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U8:/ESP_EN:2",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 12.07,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 13.9,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 2.41,
+   "text": "U8 (NA(NCP303LSN27T1G(SOT-23-5))) pin 2 on /ESP_EN: nearest capacitor C31 (1uF/10V/10%/X5R/C0603) at 12.1 mm, 13.9 mm of copper",
+   "parts": [
+    "U8",
+    "C31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U11:Net-(U11-VIn)",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.41,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.37,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.28,
+   "text": "U11 (HX7027(SOT-23)) pin 3 on Net-(U11-VIn): nearest capacitor C32 (1uF/10V/10%/X5R/C0603) at 1.4 mm, 2.4 mm of copper",
+   "parts": [
+    "U11",
+    "C32"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U2:Net-(D4-K):3",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.53,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.27,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.31,
+   "text": "U2 (TPS62A02ADRLR(SOT-563-6)) pin 3 on Net-(D4-K): nearest capacitor C37 (22uF/6.3V/20%/X5R/C0603) at 1.5 mm, 1.3 mm of copper",
+   "parts": [
+    "U2",
+    "C37"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U7:+3.3V:3",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.03,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.23,
+   "text": "U7 (VS1838B) pin 3 on +3.3V: nearest capacitor C27 (100nF/50V/20%/Y5V/C0603) at 1.1 mm, 2.0 mm of copper",
+   "parts": [
+    "U7",
+    "C27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U5:/+5V_USB:7",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.42,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.75,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.28,
+   "text": "U5 (CH340X(MSOP-10)) pin 7 on /+5V_USB: nearest capacitor C35 (22uF/6.3V/20%/X5R/C0603) at 1.4 mm, 1.8 mm of copper",
+   "parts": [
+    "U5",
+    "C35"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U5:Net-(U5-V3):10",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.52,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.91,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.3,
+   "text": "U5 (CH340X(MSOP-10)) pin 10 on Net-(U5-V3): nearest capacitor C36 (100nF/10V/20%/X5R/C04020) at 1.5 mm, 1.9 mm of copper",
+   "parts": [
+    "U5",
+    "C36"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

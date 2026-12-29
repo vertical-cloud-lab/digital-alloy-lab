@@ -1,0 +1,111 @@
+{
+ "A: nothing on J4, no head": {
+  "head": "none",
+  "status_frame": "0xfffff",
+  "open": "accepted",
+  "goto_2mm": "accepted",
+  "mirror_command_moved": true,
+  "goto_outside_the_bed_30_30_mm": "refused: NAK LIMIT",
+  "gate_allowed_after_goto": false,
+  "flags": {
+   "head_ok": true,
+   "permit": false,
+   "host_ok": false,
+   "valve_open": false,
+   "armed": false
+  },
+  "arm": "refused: NAK INTERLOCK",
+  "load_a_layer": "accepted",
+  "start_the_list": "refused: NAK INTERLOCK",
+  "list_frames_run": 0,
+  "fault_at_the_end": "none"
+ },
+ "A2: nothing on J4, a head with the documented frame": {
+  "head": "documented",
+  "status_frame": "0x000d8",
+  "open": "accepted",
+  "goto_2mm": "accepted",
+  "mirror_command_moved": true,
+  "goto_outside_the_bed_30_30_mm": "refused: NAK LIMIT",
+  "gate_allowed_after_goto": false,
+  "flags": {
+   "head_ok": true,
+   "permit": false,
+   "host_ok": false,
+   "valve_open": false,
+   "armed": false
+  },
+  "arm": "refused: NAK INTERLOCK",
+  "load_a_layer": "accepted",
+  "start_the_list": "refused: NAK INTERLOCK",
+  "list_frames_run": 0,
+  "fault_at_the_end": "none"
+ },
+ "B: J4 made up, a head with the documented frame": {
+  "head": "documented",
+  "status_frame": "0x000d8",
+  "open": "accepted",
+  "goto_2mm": "accepted",
+  "mirror_command_moved": true,
+  "goto_outside_the_bed_30_30_mm": "refused: NAK LIMIT",
+  "gate_allowed_after_goto": false,
+  "flags": {
+   "head_ok": true,
+   "permit": true,
+   "host_ok": true,
+   "valve_open": true,
+   "armed": false
+  },
+  "arm": "accepted",
+  "load_a_layer": "accepted",
+  "start_the_list": "accepted",
+  "list_frames_with_gate_on": 83971,
+  "list_frames_run": 86957,
+  "fault_at_the_end": "none"
+ },
+ "C: J4 made up, no head": {
+  "head": "none",
+  "status_frame": "0xfffff",
+  "open": "accepted",
+  "goto_2mm": "accepted",
+  "mirror_command_moved": true,
+  "goto_outside_the_bed_30_30_mm": "refused: NAK LIMIT",
+  "gate_allowed_after_goto": false,
+  "flags": {
+   "head_ok": true,
+   "permit": true,
+   "host_ok": true,
+   "valve_open": true,
+   "armed": false
+  },
+  "arm": "accepted",
+  "load_a_layer": "accepted",
+  "start_the_list": "accepted",
+  "list_frames_with_gate_on": 83971,
+  "list_frames_run": 86957,
+  "fault_at_the_end": "none"
+ },
+ "D: J4 made up, the status word one bit over": {
+  "head": "one bit over",
+  "status_frame": "0x001b0",
+  "open": "accepted",
+  "goto_2mm": "accepted",
+  "mirror_command_moved": true,
+  "goto_outside_the_bed_30_30_mm": "refused: NAK LIMIT",
+  "gate_allowed_after_goto": false,
+  "flags": {
+   "head_ok": true,
+   "permit": true,
+   "host_ok": true,
+   "valve_open": true,
+   "armed": false
+  },
+  "arm": "accepted",
+  "load_a_layer": "accepted",
+  "start_the_list": "accepted",
+  "list_frames_with_gate_on": 83971,
+  "list_frames_run": 86957,
+  "fault_at_the_end": "none"
+ },
+ "fw_version": null
+}

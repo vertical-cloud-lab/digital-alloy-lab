@@ -1,0 +1,312 @@
+{
+ "label": "simulated (ngspice, lumped), per 100 V of step with a 5 ns rise",
+ "lead_m": 1.35,
+ "cases": [
+  {
+   "case": "isolated, shield at box, tie no",
+   "hand": {
+    "fraction": 0.23946360153256702,
+    "slope_kV_per_us": 4.7892720306513406
+   },
+   "ngspice": {
+    "peak_V": 47.0818612,
+    "settled_V": 24.302246941169997,
+    "max_slope_kV_per_us": 2.805079999999939,
+    "ring_MHz": 19.192403848582035,
+    "within_10pct_after_us": 0.9989750000000001
+   }
+  },
+  {
+   "case": "isolated, shield at box, tie yes",
+   "hand": {
+    "fraction": 0.010185788787483704,
+    "slope_kV_per_us": 0.2037157757496741
+   },
+   "ngspice": {
+    "peak_V": 2.00143153,
+    "settled_V": 1.0344209780707,
+    "max_slope_kV_per_us": 0.08014753999999619,
+    "ring_MHz": 13.1316447385035,
+    "within_10pct_after_us": 0.0
+   }
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "hand": {
+    "fraction": 0.886015325670498,
+    "slope_kV_per_us": 17.720306513409962
+   },
+   "ngspice": {
+    "peak_V": 102.77423,
+    "settled_V": 88.819091883925,
+    "max_slope_kV_per_us": 15.292148736666016,
+    "ring_MHz": 19.192403848582035,
+    "within_10pct_after_us": 0.526375
+   }
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "hand": {
+    "fraction": 0.03768741851368971,
+    "slope_kV_per_us": 0.7537483702737942
+   },
+   "ngspice": {
+    "peak_V": 6.04589413,
+    "settled_V": 3.8051725822740003,
+    "max_slope_kV_per_us": 0.31881236724959566,
+    "ring_MHz": 13.1316447385035,
+    "within_10pct_after_us": 0.0
+   }
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "hand": {
+    "slope_kV_per_us": 17.641870800832105,
+    "ring_MHz": 28.07790943341004,
+    "ring_us": 1.3499999999999999
+   },
+   "ngspice": {
+    "peak_V": 195.520004,
+    "settled_V": 99.81948679748,
+    "max_slope_kV_per_us": 16.963137999999756,
+    "ring_MHz": 28.283542513699842,
+    "within_10pct_after_us": 0.9989750000000001
+   }
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "hand": {
+    "slope_kV_per_us": 1.252239402000261,
+    "ring_MHz": 1.9930009076278061,
+    "ring_us": 1.3499999999999999
+   },
+   "ngspice": {
+    "peak_V": 182.997757,
+    "settled_V": 99.86463917972,
+    "max_slope_kV_per_us": 1.1447455,
+    "ring_MHz": 2.005062783528409,
+    "within_10pct_after_us": 3.0446
+   }
+  }
+ ],
+ "upset_window": [
+  {
+   "case": "isolated, shield at box, tie no",
+   "source": "IEC pulse, 2 kV, 50 ohm",
+   "peak_V": 851.36668972,
+   "last_above_1kV_per_us_us": 1.03205,
+   "last_above_10kV_per_us_us": 0.45965
+  },
+  {
+   "case": "isolated, shield at box, tie no",
+   "source": "IEC pulse, 4 kV, 50 ohm",
+   "peak_V": 1702.7333800000001,
+   "last_above_1kV_per_us_us": 1.1908999999999998,
+   "last_above_10kV_per_us_us": 0.6179
+  },
+  {
+   "case": "isolated, shield at box, tie no",
+   "source": "stiff 2 kV step, 2 ohm lead",
+   "peak_V": 941.632568,
+   "last_above_1kV_per_us_us": 5.4331000000000005,
+   "last_above_10kV_per_us_us": 2.3196499999999998
+  },
+  {
+   "case": "isolated, shield at box, tie yes",
+   "source": "IEC pulse, 2 kV, 50 ohm",
+   "peak_V": 33.0499872,
+   "last_above_1kV_per_us_us": 0.14295000000000002,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at box, tie yes",
+   "source": "IEC pulse, 4 kV, 50 ohm",
+   "peak_V": 66.0999743,
+   "last_above_1kV_per_us_us": 0.29924999999999996,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at box, tie yes",
+   "source": "stiff 2 kV step, 2 ohm lead",
+   "peak_V": 40.0284538,
+   "last_above_1kV_per_us_us": 0.649,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "source": "IEC pulse, 2 kV, 50 ohm",
+   "peak_V": 1741.531783,
+   "last_above_1kV_per_us_us": 1.822,
+   "last_above_10kV_per_us_us": 0.6714500000000001
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "source": "IEC pulse, 4 kV, 50 ohm",
+   "peak_V": 3483.0635716,
+   "last_above_1kV_per_us_us": 2.1866,
+   "last_above_10kV_per_us_us": 1.0118
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "source": "stiff 2 kV step, 2 ohm lead",
+   "peak_V": 2055.48176,
+   "last_above_1kV_per_us_us": 4.778700000000001,
+   "last_above_10kV_per_us_us": 1.6652500000000001
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "source": "IEC pulse, 2 kV, 50 ohm",
+   "peak_V": 77.62075986800001,
+   "last_above_1kV_per_us_us": 0.07730000000000001,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "source": "IEC pulse, 4 kV, 50 ohm",
+   "peak_V": 155.24151956,
+   "last_above_1kV_per_us_us": 0.1417,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "source": "stiff 2 kV step, 2 ohm lead",
+   "peak_V": 120.9174744,
+   "last_above_1kV_per_us_us": 1.78275,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "source": "IEC pulse, 2 kV, 50 ohm",
+   "peak_V": 3337.0171778,
+   "last_above_1kV_per_us_us": 0.31870000000000004,
+   "last_above_10kV_per_us_us": 0.17750000000000002
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "source": "IEC pulse, 4 kV, 50 ohm",
+   "peak_V": 6674.0343634,
+   "last_above_1kV_per_us_us": 0.35495,
+   "last_above_10kV_per_us_us": 0.21355
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "source": "stiff 2 kV step, 2 ohm lead",
+   "peak_V": 3910.32464,
+   "last_above_1kV_per_us_us": 7.86555,
+   "last_above_10kV_per_us_us": 4.7665500000000005
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "source": "IEC pulse, 2 kV, 50 ohm",
+   "peak_V": 398.88660567398,
+   "last_above_1kV_per_us_us": 0.3265,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "source": "IEC pulse, 4 kV, 50 ohm",
+   "peak_V": 797.773210452944,
+   "last_above_1kV_per_us_us": 0.5092500000000001,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "source": "stiff 2 kV step, 2 ohm lead",
+   "peak_V": 3659.9530600000003,
+   "last_above_1kV_per_us_us": 4.18775,
+   "last_above_10kV_per_us_us": 1.161
+  }
+ ],
+ "damping": [
+  {
+   "case": "isolated, shield at box, tie no",
+   "R_lead_ohm": 2.0,
+   "last_above_1kV_per_us_us": 1.1908999999999998,
+   "last_above_10kV_per_us_us": 0.6179
+  },
+  {
+   "case": "isolated, shield at box, tie no",
+   "R_lead_ohm": 10.0,
+   "last_above_1kV_per_us_us": 0.67235,
+   "last_above_10kV_per_us_us": 0.3578
+  },
+  {
+   "case": "isolated, shield at box, tie no",
+   "R_lead_ohm": 50.0,
+   "last_above_1kV_per_us_us": 0.2128,
+   "last_above_10kV_per_us_us": 0.10490000000000001
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "R_lead_ohm": 2.0,
+   "last_above_1kV_per_us_us": 2.1866,
+   "last_above_10kV_per_us_us": 1.0118
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "R_lead_ohm": 10.0,
+   "last_above_1kV_per_us_us": 0.8803500000000001,
+   "last_above_10kV_per_us_us": 0.41095000000000004
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie no",
+   "R_lead_ohm": 50.0,
+   "last_above_1kV_per_us_us": 0.26935000000000003,
+   "last_above_10kV_per_us_us": 0.15315
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "R_lead_ohm": 2.0,
+   "last_above_1kV_per_us_us": 0.35495,
+   "last_above_10kV_per_us_us": 0.21355
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "R_lead_ohm": 10.0,
+   "last_above_1kV_per_us_us": 0.32055,
+   "last_above_10kV_per_us_us": 0.2104
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie no",
+   "R_lead_ohm": 50.0,
+   "last_above_1kV_per_us_us": 0.2832,
+   "last_above_10kV_per_us_us": 0.14495000000000002
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "R_lead_ohm": 2.0,
+   "last_above_1kV_per_us_us": 0.1417,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "R_lead_ohm": 10.0,
+   "last_above_1kV_per_us_us": 0.08285000000000001,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "isolated, shield at laser only / none, tie yes",
+   "R_lead_ohm": 50.0,
+   "last_above_1kV_per_us_us": 0.0869,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "R_lead_ohm": 2.0,
+   "last_above_1kV_per_us_us": 0.5092500000000001,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "R_lead_ohm": 10.0,
+   "last_above_1kV_per_us_us": 0.4864,
+   "last_above_10kV_per_us_us": 0.0
+  },
+  {
+   "case": "commons tied, shield at laser only / none, tie yes",
+   "R_lead_ohm": 50.0,
+   "last_above_1kV_per_us_us": 0.12355000000000002,
+   "last_above_10kV_per_us_us": 0.0
+  }
+ ]
+}

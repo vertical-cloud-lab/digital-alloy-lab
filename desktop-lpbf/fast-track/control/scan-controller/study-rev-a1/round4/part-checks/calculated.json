@@ -1,0 +1,227 @@
+{
+ "u20_u21_led": {
+  "R_out_of_the_gate_max_ohm": 37.5,
+  "nominal_mA (3.3 V, V_F 1.38 V, 150 ohm, gate 20 ohm assumed)": 11.29,
+  "low_corner_mA (3.135 V, V_F 1.74 V at 0 C, 151.5 ohm, gate 37.5 ohm)": 7.39,
+  "low_corner_3.0V_mA (the same with the rail at 3.0 V)": 6.68,
+  "high_corner_mA (3.465 V, V_F 1.20 V assumed hot, 148.5 ohm, gate 10 ohm)": 14.29,
+  "high_corner_ideal_gate_mA (the same with a 0 ohm gate)": 15.25,
+  "over_the_5_mA_threshold_limit: nominal_mA": 2.26,
+  "over_the_5_mA_threshold_limit: low_corner_mA": 1.48,
+  "over_the_5_mA_threshold_limit: low_corner_3.0V_mA": 1.34,
+  "over_the_5_mA_threshold_limit: high_corner_mA": 2.86,
+  "over_the_5_mA_threshold_limit: high_corner_ideal_gate_mA": 3.05
+ },
+ "u20_u21_output": {
+  "I_OL_max_mA (5.25 V, 990 ohm, V_OL 0)": 5.3,
+  "I_OL_U20_with_the_driver_pull_up_mA (plus 12.6 V / 200 kohm)": 5.37,
+  "I_OL_nominal_mA (5.0 V, 1 kohm, V_OL 0.3 V)": 4.7,
+  "share_of_the_13_mA_test_current": 0.41,
+  "V_high_min_V (4.75 V - 100 uA x 1010 ohm)": 4.65,
+  "pull_up_current_at_V_O_2V_in_the_CMR_test_mA ((5 - 2) / 350)": 8.57,
+  "pull_up_current_at_V_O_2V_on_the_board_mA ((4.75..5.25 - 2) / 1 kohm)": [
+   2.72,
+   3.28
+  ],
+  "board_over_test": [
+   0.32,
+   0.38
+  ],
+  "I_OL_with_R31_390_ohm_mA (5.25 V, 386 ohm)": 13.6,
+  "I_OL_with_R31_360_ohm_mA (5.25 V, 356 ohm)": 14.7
+ },
+ "q2_off_state": {
+  "I_D_limit_uA (+5V_L 4.75 V, R33 10.1 kohm, 230 kohm in U27, ARM_L 2.4 V)": 222.2,
+  "I_D_limit_nominal_uA (5.0 V, 10 kohm)": 249.6,
+  "method": "Fig. 7 minimum curve at 25 C (250 uA at 0.856 V, 138 mV/decade); hot: the curve moved by Fig. 12's minimum-threshold drift and its slope scaled with absolute temperature",
+  "by_temperature": {
+   "25 C": {
+    "V_GS_for_250uA_min_part_V": 0.856,
+    "slope_mV_per_decade": 138.0,
+    "I_D_at_V_GS_0.60V_uA": 3.6,
+    "ARM_L_V": 4.52,
+    "ARM_L_over_2.4V_V": 2.12,
+    "limit_over_I_D": 62.3,
+    "V_GS_that_reaches_the_limit_V": 0.849,
+    "room_above_V_OL_0.60V_V": 0.249
+   },
+   "50 C": {
+    "V_GS_for_250uA_min_part_V": 0.779,
+    "slope_mV_per_decade": 149.6,
+    "I_D_at_V_GS_0.60V_uA": 15.9,
+    "ARM_L_V": 4.4,
+    "ARM_L_over_2.4V_V": 2.0,
+    "limit_over_I_D": 14.0,
+    "V_GS_that_reaches_the_limit_V": 0.771,
+    "room_above_V_OL_0.60V_V": 0.171
+   },
+   "70 C": {
+    "V_GS_for_250uA_min_part_V": 0.715,
+    "slope_mV_per_decade": 158.8,
+    "I_D_at_V_GS_0.60V_uA": 47.2,
+    "ARM_L_V": 4.09,
+    "ARM_L_over_2.4V_V": 1.69,
+    "limit_over_I_D": 4.7,
+    "V_GS_that_reaches_the_limit_V": 0.707,
+    "room_above_V_OL_0.60V_V": 0.107
+   },
+   "85 C": {
+    "V_GS_for_250uA_min_part_V": 0.665,
+    "slope_mV_per_decade": 165.8,
+    "I_D_at_V_GS_0.60V_uA": 101.4,
+    "ARM_L_V": 3.57,
+    "ARM_L_over_2.4V_V": 1.17,
+    "limit_over_I_D": 2.2,
+    "V_GS_that_reaches_the_limit_V": 0.657,
+    "room_above_V_OL_0.60V_V": 0.057
+   }
+  },
+  "other_candidates_I_D_at_0.60V_uA (assumed slope and drift)": {
+   "onsemi BSS138 (0.8 V min at 1 mA)": {
+    "25 C": 35.5,
+    "70 C": 425.1
+   },
+   "onsemi BSS138L rev 15 (0.85 V min at 1 mA)": {
+    "25 C": 15.4,
+    "70 C": 205.9
+   },
+   "onsemi BSS138L rev 8, 2013 (0.5 V min at 1 mA)": {
+    "25 C": "over 2000 (on)",
+    "70 C": "over 2000 (on)"
+   },
+   "Diodes BSS138 (0.5 V min at 250 uA)": {
+    "25 C": 1326.1,
+    "70 C": "over 2000 (on)"
+   },
+   "Infineon BSS138N (0.6 V min at 26 uA)": {
+    "25 C": 26.0,
+    "70 C": 200.8
+   },
+   "onsemi BSS138K (0.6 V min at 250 uA)": {
+    "25 C": 250.0,
+    "70 C": 1930.6
+   },
+   "Nexperia BSS138P from its one table point (0.9 V min at 250 uA)": {
+    "25 C": 1.7,
+    "70 C": 24.9
+   }
+  },
+  "R33_lever": {
+   "10 kohm": {
+    "I_D_limit_uA": 222.0,
+    "room_above_V_OL_at_70C_V": 0.107
+   },
+   "4.7 kohm": {
+    "I_D_limit_uA": 485.0,
+    "room_above_V_OL_at_70C_V": 0.161
+   },
+   "2.2 kohm": {
+    "I_D_limit_uA": 1047.0,
+    "room_above_V_OL_at_70C_V": 0.214
+   }
+  }
+ },
+ "r8_r9": {
+  "I_at_3.3V_mA": 0.702,
+  "I_max_mA (3.465 V, 4.653 kohm)": 0.745,
+  "source_resistance_bound_ohm (0.68 V at the rated current)": {
+   "2 mA": 340,
+   "4 mA": 170,
+   "8 mA": 85,
+   "12 mA": 56.7
+  },
+  "V_OH_floor_at_0.70mA_V (IOVDD 3.3 V, linear bound)": {
+   "2 mA": 3.077,
+   "4 mA": 3.185,
+   "8 mA": 3.241,
+   "12 mA": 3.261
+  },
+  "E9_typical_120uA_x_4.7kohm_V": 0.564,
+  "E9_typical_120uA_x_8.2kohm_V": 0.984,
+  "gate_input_leakage_5uA_x_4.7kohm_mV": 23.5,
+  "pull_down_with_the_pad_kohm (4.7 kohm with 36 to 113 kohm)": [
+   4.16,
+   4.51
+  ],
+  "generator_50ohm_3.3V_open_circuit_gives_V": [
+   3.261,
+   3.264
+  ],
+  "generator_current_mA": 0.78,
+  "supply_mA": {
+   "each_pin_high": 0.7,
+   "WD_HB_average_at_50_percent": 0.35,
+   "both_worst_case_average (gate high all the time)": 1.05,
+   "today_with_100k_each_high": 0.033
+  },
+  "power_per_resistor_mW": 2.32
+ },
+ "lead_fit": {
+  "U20_U21 Lite-On 6N137S-L on Package_DIP:SMDIP-8_W9.53mm (pads 2.00 x 1.78 at 4.765)": {
+   "board_pad_from_to_mm": [
+    3.765,
+    5.765
+   ],
+   "board_pad_width_mm": 1.78,
+   "lead_tip_min_nom_max_mm": [
+    4.93,
+    5.08,
+    5.23
+   ],
+   "toe_room_min_nom_mm (pad outer edge - tip)": [
+    0.535,
+    0.685
+   ],
+   "heel_min_nom_max_mm": [
+    3.68,
+    4.08,
+    4.48
+   ],
+   "heel_room_min_nom_mm (heel - pad inner edge; negative = off the pad)": [
+    -0.085,
+    0.315
+   ],
+   "share_of_the_longest_foot_on_the_pad_at_the_shortest_span": 0.932,
+   "side_room_at_the_widest_lead_mm": 0.24,
+   "maker_land_from_to_mm": [
+    3.85,
+    5.15
+   ],
+   "maker_land_width_mm": 1.5,
+   "board_pad_covers_the_maker_land": true
+  },
+  "Q2 Nexperia BSS138P (SOT23) on Package_TO_SOT_SMD:SOT-23 (pads 1.475 x 0.60 at 0.9375)": {
+   "board_pad_from_to_mm": [
+    0.2,
+    1.675
+   ],
+   "board_pad_width_mm": 0.6,
+   "lead_tip_min_nom_max_mm": [
+    1.05,
+    1.15,
+    1.25
+   ],
+   "toe_room_min_nom_mm (pad outer edge - tip)": [
+    0.425,
+    0.525
+   ],
+   "heel_min_nom_max_mm": [
+    0.6,
+    0.85,
+    1.1
+   ],
+   "heel_room_min_nom_mm (heel - pad inner edge; negative = off the pad)": [
+    0.4,
+    0.65
+   ],
+   "share_of_the_longest_foot_on_the_pad_at_the_shortest_span": 1.0,
+   "side_room_at_the_widest_lead_mm": 0.06,
+   "maker_land_from_to_mm": [
+    0.65,
+    1.35
+   ],
+   "maker_land_width_mm": 0.6,
+   "board_pad_covers_the_maker_land": true
+  }
+ }
+}

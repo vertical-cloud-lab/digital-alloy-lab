@@ -1,0 +1,79 @@
+{
+ "rules": "jlc_limits.kicad_dru",
+ "kicad": "9.0.8",
+ "boards": {
+  "board": {
+   "violations": 504,
+   "unconnected": 0,
+   "by_rule": {
+    "copper_sliver | board setup or built-in check": {
+     "count": 2,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_edge_clearance | JLC silkscreen to pad 0.15 mm": {
+     "count": 16,
+     "smallest_actual_mm": 0.0,
+     "example": [
+      [
+       "Segment on Edge.Cuts",
+       {
+        "x": 166.0,
+        "y": 100.0
+       }
+      ],
+      [
+       "Segment of J3 on F.Silkscreen",
+       {
+        "x": 90.575,
+        "y": 90.69
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "silk_over_copper | board setup or built-in check": {
+     "count": 87,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "text_height | JLC silkscreen text height 1.0 mm": {
+     "count": 199,
+     "smallest_actual_mm": 0.8,
+     "example": [
+      [
+       "PCB text '+24V  GND' on F.Silkscreen",
+       {
+        "x": 152.96,
+        "y": 82.9
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "text_thickness | JLC silkscreen line width 0.15 mm": {
+     "count": 199,
+     "smallest_actual_mm": 0.12,
+     "example": [
+      [
+       "PCB text '+24V  GND' on F.Silkscreen",
+       {
+        "x": 152.96,
+        "y": 82.9
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "track_dangling | board setup or built-in check": {
+     "count": 1,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    }
+   }
+  }
+ }
+}

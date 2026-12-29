@@ -1,0 +1,392 @@
+{
+ "committed_result": "sim/si/out/crosstalk.json",
+ "boards": {
+  "rev A": {
+   "tracks_read": 1122,
+   "vias_read": 343,
+   "pairs": 154,
+   "worst_pairs": [
+    {
+     "aggressor": "ETH_RST",
+     "victim": "IN4",
+     "share_of_limit": 0.467,
+     "coupled_mm": 43.1,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_X",
+     "victim": "XY_Y",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Y",
+     "victim": "XY_X",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "P2_OK",
+     "victim": "IN1",
+     "share_of_limit": 0.397,
+     "coupled_mm": 18.86,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_STATUS",
+     "victim": "XY_Z",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Z",
+     "victim": "XY_STATUS",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    }
+   ]
+  },
+  "round 2": {
+   "tracks_read": 1662,
+   "vias_read": 351,
+   "pairs": 148,
+   "worst_pairs": [
+    {
+     "aggressor": "ETH_RST",
+     "victim": "IN4",
+     "share_of_limit": 0.467,
+     "coupled_mm": 43.1,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_X",
+     "victim": "XY_Y",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Y",
+     "victim": "XY_X",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "P2_OK",
+     "victim": "IN1",
+     "share_of_limit": 0.408,
+     "coupled_mm": 19.78,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_STATUS",
+     "victim": "XY_Z",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Z",
+     "victim": "XY_STATUS",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    }
+   ],
+   "against_rev A": {
+    "pairs_new": 8,
+    "pairs_gone": 14,
+    "largest_rises": [
+     {
+      "aggressor": "GATE_REQ",
+      "victim": "DAC_CS",
+      "from": 0.055,
+      "to": 0.078,
+      "coupled_mm": [
+       35.06,
+       34.79
+      ],
+      "model_gap_mm": [
+       0.374,
+       0.374
+      ]
+     },
+     {
+      "aggressor": "DAC_CS",
+      "victim": "GATE_REQ",
+      "from": 0.055,
+      "to": 0.078,
+      "coupled_mm": [
+       35.06,
+       34.79
+      ],
+      "model_gap_mm": [
+       0.374,
+       0.374
+      ]
+     },
+     {
+      "aggressor": "H_Y",
+      "victim": "H_X",
+      "from": 0.004,
+      "to": 0.026,
+      "coupled_mm": [
+       9.0,
+       11.43
+      ],
+      "model_gap_mm": [
+       0.698,
+       0.071
+      ]
+     },
+     {
+      "aggressor": "H_X",
+      "victim": "H_Y",
+      "from": 0.004,
+      "to": 0.026,
+      "coupled_mm": [
+       9.0,
+       11.43
+      ],
+      "model_gap_mm": [
+       0.698,
+       0.071
+      ]
+     },
+     {
+      "aggressor": "DW_C",
+      "victim": "IN4",
+      "from": 0.057,
+      "to": 0.071,
+      "coupled_mm": [
+       3.72,
+       4.72
+      ],
+      "model_gap_mm": [
+       0.152,
+       0.152
+      ]
+     },
+     {
+      "aggressor": "P2_OK",
+      "victim": "IN1",
+      "from": 0.397,
+      "to": 0.408,
+      "coupled_mm": [
+       18.86,
+       19.78
+      ],
+      "model_gap_mm": [
+       0.152,
+       0.152
+      ]
+     },
+     {
+      "aggressor": "GATE_DRV",
+      "victim": "FAULT_F",
+      "from": null,
+      "to": 0.006,
+      "coupled_mm": [
+       null,
+       2.03
+      ],
+      "model_gap_mm": [
+       null,
+       0.287
+      ]
+     },
+     {
+      "aggressor": "L_SCLK",
+      "victim": "L_MOSI",
+      "from": null,
+      "to": 0.004,
+      "coupled_mm": [
+       null,
+       2.8
+      ],
+      "model_gap_mm": [
+       null,
+       0.45
+      ]
+     }
+    ]
+   }
+  },
+  "round 2b": {
+   "tracks_read": 1693,
+   "vias_read": 351,
+   "pairs": 148,
+   "worst_pairs": [
+    {
+     "aggressor": "ETH_RST",
+     "victim": "IN4",
+     "share_of_limit": 0.467,
+     "coupled_mm": 43.1,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_X",
+     "victim": "XY_Y",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Y",
+     "victim": "XY_X",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "P2_OK",
+     "victim": "IN1",
+     "share_of_limit": 0.408,
+     "coupled_mm": 19.78,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_STATUS",
+     "victim": "XY_Z",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Z",
+     "victim": "XY_STATUS",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    }
+   ],
+   "against_rev A": {
+    "pairs_new": 8,
+    "pairs_gone": 14,
+    "largest_rises": [
+     {
+      "aggressor": "GATE_REQ",
+      "victim": "DAC_CS",
+      "from": 0.055,
+      "to": 0.078,
+      "coupled_mm": [
+       35.06,
+       34.79
+      ],
+      "model_gap_mm": [
+       0.374,
+       0.374
+      ]
+     },
+     {
+      "aggressor": "DAC_CS",
+      "victim": "GATE_REQ",
+      "from": 0.055,
+      "to": 0.078,
+      "coupled_mm": [
+       35.06,
+       34.79
+      ],
+      "model_gap_mm": [
+       0.374,
+       0.374
+      ]
+     },
+     {
+      "aggressor": "H_Y",
+      "victim": "H_X",
+      "from": 0.004,
+      "to": 0.026,
+      "coupled_mm": [
+       9.0,
+       11.43
+      ],
+      "model_gap_mm": [
+       0.698,
+       0.071
+      ]
+     },
+     {
+      "aggressor": "H_X",
+      "victim": "H_Y",
+      "from": 0.004,
+      "to": 0.026,
+      "coupled_mm": [
+       9.0,
+       11.43
+      ],
+      "model_gap_mm": [
+       0.698,
+       0.071
+      ]
+     },
+     {
+      "aggressor": "DW_C",
+      "victim": "IN4",
+      "from": 0.057,
+      "to": 0.071,
+      "coupled_mm": [
+       3.72,
+       4.72
+      ],
+      "model_gap_mm": [
+       0.152,
+       0.152
+      ]
+     },
+     {
+      "aggressor": "P2_OK",
+      "victim": "IN1",
+      "from": 0.397,
+      "to": 0.408,
+      "coupled_mm": [
+       18.86,
+       19.78
+      ],
+      "model_gap_mm": [
+       0.152,
+       0.152
+      ]
+     },
+     {
+      "aggressor": "GATE_DRV",
+      "victim": "FAULT_F",
+      "from": null,
+      "to": 0.006,
+      "coupled_mm": [
+       null,
+       2.03
+      ],
+      "model_gap_mm": [
+       null,
+       0.287
+      ]
+     },
+     {
+      "aggressor": "L_SCLK",
+      "victim": "L_MOSI",
+      "from": null,
+      "to": 0.004,
+      "coupled_mm": [
+       null,
+       2.8
+      ],
+      "model_gap_mm": [
+       null,
+       0.45
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "rerun_of_first_board_against_committed": {
+  "same_pairs": true,
+  "largest_difference_in_share_of_limit": 0.0
+ }
+}

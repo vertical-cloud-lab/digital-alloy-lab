@@ -1,0 +1,3 @@
+pairs r4 60 r6 61
+only r6: [('ref C82', 'ref PS2')]
+only r4: []

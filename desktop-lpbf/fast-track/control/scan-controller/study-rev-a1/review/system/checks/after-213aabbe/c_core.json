@@ -1,0 +1,470 @@
+{
+ "S2 head dead from the start": [
+  {
+   "status_mask": "0x0",
+   "arm_and_execute": "refused: NAK HEAD"
+  },
+  {
+   "status_mask": "0xc0",
+   "arm_and_execute": "refused: NAK HEAD"
+  }
+ ],
+ "S2 head dies 20 ms into a list": [
+  {
+   "status_mask": "0x0",
+   "status_word_after_the_head_died": "0xfffff",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "frames_with_gate_on_after_the_head_died": 0,
+   "list_frames_after": 0,
+   "fault_at_the_end": "HEAD_STATUS"
+  },
+  {
+   "status_mask": "0x0",
+   "status_word_after_the_head_died": "0x0",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "frames_with_gate_on_after_the_head_died": 0,
+   "list_frames_after": 0,
+   "fault_at_the_end": "HEAD_STATUS"
+  },
+  {
+   "status_mask": "0xc0",
+   "status_word_after_the_head_died": "0xfffff",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "frames_with_gate_on_after_the_head_died": 0,
+   "list_frames_after": 0,
+   "fault_at_the_end": "HEAD_STATUS"
+  },
+  {
+   "status_mask": "0xc0",
+   "status_word_after_the_head_died": "0x0",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "frames_with_gate_on_after_the_head_died": 0,
+   "list_frames_after": 0,
+   "fault_at_the_end": "HEAD_STATUS"
+  }
+ ],
+ "S4 no RESET press": {
+  "start": "refused",
+  "error": "ARM: NAK PERMIT",
+  "armed": false
+ },
+ "S5 at the driver": {
+  "armed_after_the_last_layer": true,
+  "fault_after_the_valve_shut": "PERMIT",
+  "reset_fault_with_the_valve_shut": "refused: NAK PERMIT",
+  "fault_after_the_next_open": "PERMIT",
+  "first_layer_of_the_next_run": "refused: controller fault PERMIT: reset_fault() first"
+ },
+ "aborted layer": {
+  "busy_right_after_the_abort": false,
+  "fault": "PERMIT",
+  "report_end_code": 3,
+  "report_end_code_of_a_normal_end": 1,
+  "frames_run": 1981,
+  "frames_planned": 86926
+ },
+ "S5 with the supervisor, on the C core": [
+  {
+   "build": "first",
+   "controller_fault_before": "none",
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "controller_fault_after": "none"
+  },
+  {
+   "build": "second, controller not restarted",
+   "controller_fault_before": "none",
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "controller_fault_after": "none"
+  }
+ ],
+ "aborted layer, whole supervisor: first of two layers": [
+  {
+   "permit_dropped_steps_into_the_scan": 1,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 4957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 2,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 9957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 3,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 14957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 4,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 19957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 5,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "the scan controller stopped the list: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 6,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 29957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 7,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 34957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 8,
+   "layer_hit": 0,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 39957 of 111696 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 0,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": false
+    }
+   ]
+  }
+ ],
+ "aborted layer, whole supervisor: last layer": [
+  {
+   "permit_dropped_steps_into_the_scan": 1,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 4960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 2,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 9960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 3,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 14960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 4,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 19960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 5,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "the scan controller stopped the list: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 6,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 29960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 7,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 34960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  },
+  {
+   "permit_dropped_steps_into_the_scan": 8,
+   "layer_hit": 1,
+   "dropped": true,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "layer 1: the scan controller cut the list short (FAULT after 39960 of 108749 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "layer_rows": [
+    {
+     "layer": 0,
+     "complete": true
+    },
+    {
+     "layer": 1,
+     "complete": false
+    }
+   ]
+  }
+ ],
+ "aborted layer, counts": {
+  "first_layer_logged_complete": 0,
+  "first_layer_cases": 8,
+  "last_layer_build_reported_complete": 0,
+  "last_layer_cases": 8
+ },
+ "S2 with the supervisor: head dies mid-layer, mask 0": [
+  {
+   "head_died_steps_into_the_scan": 1,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 4957 of 111696 frames); the layer is not complete: fault HE",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 2,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 9957 of 111696 frames); the layer is not complete: fault HE",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 3,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 14957 of 111696 frames); the layer is not complete: fault H",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 4,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 19957 of 111696 frames); the layer is not complete: fault H",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 5,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "scan head status {'pos_x': False, 'pos_y': False, 'temp': False, 'power': False} (STATUS frame 0xFFFFF: all ones (no hea",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 6,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 29957 of 111696 frames); the layer is not complete: fault H",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 7,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 34957 of 111696 frames); the layer is not complete: fault H",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 8,
+   "status_mask": "0x0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 39957 of 111696 frames); the layer is not complete: fault H",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  }
+ ],
+ "S2 with the supervisor: head dies mid-layer, mask 0xC0": [
+  {
+   "head_died_steps_into_the_scan": 1,
+   "status_mask": "0xc0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 4957 of 111696 frames); the layer is not complete: fault HE",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  },
+  {
+   "head_died_steps_into_the_scan": 4,
+   "status_mask": "0xc0",
+   "result": "fault",
+   "fault": "SCANNER_FAULT",
+   "message": "layer 0: the scan controller cut the list short (FAULT after 19957 of 111696 frames); the layer is not complete: fault H",
+   "gate_on_frames_after_the_head_died": 0,
+   "gate_on_ms_after_the_head_died": 0.0
+  }
+ ],
+ "S2 with the supervisor, gate-on time after the head died, mask 0 (ms)": {
+  "min": 0.0,
+  "max": 0.0
+ }
+}

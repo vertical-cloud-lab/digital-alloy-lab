@@ -1,0 +1,35 @@
+{
+ "zone_layers": 16,
+ "changed": 3,
+ "area_before_mm2": 52083.0329,
+ "area_after_mm2": 52083.0329,
+ "largest_changes": [
+  {
+   "zone": "LOGIC pour|GND|F.Cu",
+   "area_before": 6933.001,
+   "area_after": 6933.001,
+   "outlines": [
+    4,
+    4
+   ]
+  },
+  {
+   "zone": "LASER pour|GND_L|F.Cu",
+   "area_before": 1318.1155,
+   "area_after": 1318.1155,
+   "outlines": [
+    1,
+    1
+   ]
+  },
+  {
+   "zone": "LASER pour|GND_L|In2.Cu",
+   "area_before": 1539.4056,
+   "area_after": 1539.4056,
+   "outlines": [
+    3,
+    3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "firmware_version": null,
+ "one bit of the status word wrong for one poll, during a list": [
+  {
+   "good_frame": "0xd8",
+   "bad_frame": "0xc8",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": null,
+   "frames_run": null,
+   "frames_planned": null,
+   "fault_at_the_end": "none"
+  },
+  {
+   "good_frame": "0xd8",
+   "bad_frame": "0x58",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": null,
+   "frames_run": null,
+   "frames_planned": null,
+   "fault_at_the_end": "none"
+  },
+  {
+   "good_frame": "0xd8",
+   "bad_frame": "0x20d8",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": null,
+   "frames_run": null,
+   "frames_planned": null,
+   "fault_at_the_end": "none"
+  }
+ ],
+ "the same in the pause between two lists, controller armed": [
+  {
+   "bad_frame": "0xc8",
+   "fault_after_the_first_list": "none",
+   "armed_before_the_bad_frame": true,
+   "fault_after_the_bad_frame": "none",
+   "armed_after": true,
+   "next_list": "accepted"
+  },
+  {
+   "bad_frame": "0x20d8",
+   "fault_after_the_first_list": "none",
+   "armed_before_the_bad_frame": true,
+   "fault_after_the_bad_frame": "none",
+   "armed_after": true,
+   "next_list": "accepted"
+  }
+ ],
+ "a bit outside the 16-bit word wrong for one poll, during a list (bit 0 of the frame; its top bit)": [
+  {
+   "good_frame": "0xd8",
+   "bad_frame": "0xd9",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": null,
+   "frames_run": null,
+   "frames_planned": null,
+   "fault_at_the_end": "none"
+  },
+  {
+   "good_frame": "0xd8",
+   "bad_frame": "0x800d8",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": null,
+   "frames_run": null,
+   "frames_planned": null,
+   "fault_at_the_end": "none"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "<scratch>": [
+  {
+   "ref": "C12",
+   "value": "10uF",
+   "fp": "C_0805_2012Metric",
+   "fitted": false,
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "via_net": "GND",
+   "via": [
+    30.4,
+    27.3
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 0.2
+  },
+  {
+   "ref": "C3",
+   "value": "2.2uF 100V",
+   "fp": "C_1210_3225Metric",
+   "fitted": true,
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "via_net": "+24V",
+   "via": [
+    149.6,
+    31.49
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 0.875
+  },
+  {
+   "ref": "C2",
+   "value": "2.2uF 100V",
+   "fp": "C_1210_3225Metric",
+   "fitted": true,
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "via_net": "GND",
+   "via": [
+    153.185,
+    76.1
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.075
+  },
+  {
+   "ref": "C3",
+   "value": "2.2uF 100V",
+   "fp": "C_1210_3225Metric",
+   "fitted": true,
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "via_net": "GND",
+   "via": [
+    148.6,
+    30.64
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.075
+  },
+  {
+   "ref": "C61",
+   "value": "1uF 50V X7R",
+   "fp": "C_1206_3216Metric",
+   "fitted": true,
+   "nets": [
+    "DW_C",
+    "DW_RC"
+   ],
+   "via_net": "DW_RC",
+   "via": [
+    84.15,
+    35.725
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.075
+  },
+  {
+   "ref": "C62",
+   "value": "3.3uF 50V X7R",
+   "fp": "C_1206_3216Metric",
+   "fitted": true,
+   "nets": [
+    "DW_C",
+    "DW_JP"
+   ],
+   "via_net": "DW_C",
+   "via": [
+    95.375,
+    27.25
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.075
+  },
+  {
+   "ref": "D51",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "fitted": true,
+   "nets": [
+    "FA1",
+    "0V_F"
+   ],
+   "via_net": "0V_F",
+   "via": [
+    124.2675,
+    56.15
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.65
+  },
+  {
+   "ref": "D52",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "fitted": true,
+   "nets": [
+    "FA2",
+    "0V_F"
+   ],
+   "via_net": "0V_F",
+   "via": [
+    133.2675,
+    56.15
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.65
+  },
+  {
+   "ref": "D53",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "fitted": true,
+   "nets": [
+    "FA3",
+    "0V_F"
+   ],
+   "via_net": "0V_F",
+   "via": [
+    122.9425,
+    58.9
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.65
+  },
+  {
+   "ref": "D54",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "fitted": true,
+   "nets": [
+    "FL4",
+    "0V_F"
+   ],
+   "via_net": "0V_F",
+   "via": [
+    136.73,
+    58.15
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 1.65
+  },
+  {
+   "ref": "L1",
+   "value": "33uH",
+   "fp": "L_Sunlord_SWPA6045S",
+   "fitted": true,
+   "nets": [
+    "BUCK_SW",
+    "+5V"
+   ],
+   "via_net": "+5V",
+   "via": [
+    160.85,
+    37.845
+   ],
+   "share_of_ring_in_gap": 1.0,
+   "ring_to_other_pad": 2.05
+  }
+ ]
+}

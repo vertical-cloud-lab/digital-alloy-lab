@@ -1,0 +1,1669 @@
+{
+ "limits": {
+  "min_text_height_mm": 1.0,
+  "min_text_stroke_mm": 0.15,
+  "pad_clearance_mm": 0.15
+ },
+ "texts": 297,
+ "texts_by_kind": {
+  "reference": 227,
+  "board text": 70
+ },
+ "texts_by_side": {
+  "front": 297
+ },
+ "strokes": 839,
+ "mask_openings": {
+  "front": 735,
+  "back": 102
+ },
+ "sizes": {
+  "texts_under_min_height": 29,
+  "texts_under_min_stroke": 0,
+  "smallest_height_mm": 0.7,
+  "smallest_stroke_mm": 0.15,
+  "by_height_and_stroke": {
+   "0.7 mm high, 0.15 mm stroke": 4,
+   "0.8 mm high, 0.15 mm stroke": 25,
+   "1 mm high, 0.15 mm stroke": 260,
+   "1.1 mm high, 0.22 mm stroke": 4,
+   "1.2 mm high, 0.24 mm stroke": 1,
+   "1.3 mm high, 0.26 mm stroke": 2,
+   "1.5 mm high, 0.3 mm stroke": 1
+  },
+  "under_min_height": [
+   {
+    "text": "D61",
+    "of": "D61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.71,
+     44.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP11",
+    "of": "TP11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     64.64,
+     6.4
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R66",
+    "of": "R66",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     164.58,
+     35.62
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "JP1",
+    "of": "JP1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.78,
+     29.46
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D20",
+    "of": "D20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     51.97,
+     85.32
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C63",
+    "of": "C63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     95.51,
+     35.62
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R15",
+    "of": "R15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     95.42,
+     43.24
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C43",
+    "of": "C43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     95.79,
+     70.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "JP2",
+    "of": "JP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.67,
+     29.09
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C42",
+    "of": "C42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     81.57,
+     62.67
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R68",
+    "of": "R68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.0,
+     43.28
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R13",
+    "of": "R13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.45,
+     43.36
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D43",
+    "of": "D43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     128.6,
+     59.73
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R6",
+    "of": "R6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     156.1,
+     31.49
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D5",
+    "of": "D5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     101.86,
+     43.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP30",
+    "of": "TP30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     35.78,
+     78.28
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R36",
+    "of": "R36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.16,
+     75.22
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP15",
+    "of": "TP15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.41,
+     25.08
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D42",
+    "of": "D42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.5,
+     53.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D24",
+    "of": "D24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     36.12,
+     85.27
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "1",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     92.54,
+     89.64
+    ],
+    "h": 0.7
+   },
+   {
+    "text": "2",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     97.11,
+     89.64
+    ],
+    "h": 0.7
+   },
+   {
+    "text": "3",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     100.17,
+     89.64
+    ],
+    "h": 0.7
+   },
+   {
+    "text": "4",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     104.7,
+     89.64
+    ],
+    "h": 0.7
+   },
+   {
+    "text": "1",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     119.98,
+     89.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "2",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     123.96,
+     89.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "3",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     127.77,
+     89.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "4",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     131.54,
+     89.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "5",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     136.12,
+     89.6
+    ],
+    "h": 0.8
+   }
+  ],
+  "under_min_stroke": []
+ },
+ "text_against_text": {
+  "texts_whose_box_overlaps_another_texts_box": 94,
+  "box_pairs": 52,
+  "texts_whose_strokes_touch_another_texts_strokes": 0,
+  "stroke_pairs": 0,
+  "reference_texts_whose_box_overlaps_another_reference_texts": 35,
+  "reference_texts_whose_strokes_touch_another_reference_texts": 0,
+  "reference_stroke_pairs": 0,
+  "box_pair_list": [
+   [
+    "C62 (C62)",
+    "C68 (C68)"
+   ],
+   [
+    "C36 (C36)",
+    "R31 (R31)"
+   ],
+   [
+    "TP43 (TP43)",
+    "AOUT (board)"
+   ],
+   [
+    "TP12 (TP12)",
+    "XY_X (board)"
+   ],
+   [
+    "U1 (U1)",
+    "R2 (R2)"
+   ],
+   [
+    "TP18 (TP18)",
+    "3V3 (board)"
+   ],
+   [
+    "U54 (U54)",
+    "C37 (C37)"
+   ],
+   [
+    "TP42 (TP42)",
+    "DAC_OUT (board)"
+   ],
+   [
+    "F1 (F1)",
+    "24 V IN (board)"
+   ],
+   [
+    "J6 (J6)",
+    "D4 (D4)"
+   ],
+   [
+    "TP31 (TP31)",
+    "GND_H (board)"
+   ],
+   [
+    "TP11 (TP11)",
+    "XY_SYNC (board)"
+   ],
+   [
+    "TP11 (TP11)",
+    "issue 551   BYU Vertical Cloud Lab   2026-12 (board)"
+   ],
+   [
+    "C35 (C35)",
+    "0-10 V DAC (board)"
+   ],
+   [
+    "C72 (C72)",
+    "D62 (D62)"
+   ],
+   [
+    "U11 (U11)",
+    "R16 (R16)"
+   ],
+   [
+    "MH3 (MH3)",
+    "C51 (C51)"
+   ],
+   [
+    "TP19 (TP19)",
+    "GATE_FINAL (board)"
+   ],
+   [
+    "U24 (U24)",
+    "C39 (C39)"
+   ],
+   [
+    "C65 (C65)",
+    "U50 (U50)"
+   ],
+   [
+    "D60 (D60)",
+    "U51 (U51)"
+   ],
+   [
+    "C79 (C79)",
+    "TP44 (TP44)"
+   ],
+   [
+    "TP10 (TP10)",
+    "XY_CLK (board)"
+   ],
+   [
+    "R30 (R30)",
+    "D10 (D10)"
+   ],
+   [
+    "C18 (C18)",
+    "U21 (U21)"
+   ],
+   [
+    "TP44 (TP44)",
+    "GATE_OUT (board)"
+   ],
+   [
+    "C10 (C10)",
+    "TP3 (TP3)"
+   ],
+   [
+    "C47 (C47)",
+    "C39 (C39)"
+   ],
+   [
+    "TP20 (TP20)",
+    "PERMIT (board)"
+   ],
+   [
+    "TP41 (TP41)",
+    "5V_L (board)"
+   ],
+   [
+    "Q1 (Q1)",
+    "DAC_OUT (board)"
+   ],
+   [
+    "R34 (R34)",
+    "R36 (R36)"
+   ],
+   [
+    "D43 (D43)",
+    "STATUS INPUTS (board)"
+   ],
+   [
+    "TP3 (TP3)",
+    "GND (board)"
+   ],
+   [
+    "TP45 (TP45)",
+    "GND_L (board)"
+   ],
+   [
+    "C15 (C15)",
+    "TP14 (TP14)"
+   ],
+   [
+    "TP30 (TP30)",
+    "XY2-100 to the hurrySCAN 25 (board)"
+   ],
+   [
+    "TP2 (TP2)",
+    "5V (board)"
+   ],
+   [
+    "TP13 (TP13)",
+    "XY_Y (board)"
+   ],
+   [
+    "TP1 (TP1)",
+    "24V (board)"
+   ],
+   [
+    "C49 (C49)",
+    "DAC_OUT (board)"
+   ],
+   [
+    "TP17 (TP17)",
+    "GATE_DRV (board)"
+   ],
+   [
+    "TP16 (TP16)",
+    "GATE_REQ (board)"
+   ],
+   [
+    "TP15 (TP15)",
+    "ARM (board)"
+   ],
+   [
+    "C16 (C16)",
+    "WATCHDOG AND GATE LOGIC (board)"
+   ],
+   [
+    "TP21 (TP21)",
+    "DWELL_WIN (board)"
+   ],
+   [
+    "TP40 (TP40)",
+    "12V_L (board)"
+   ],
+   [
+    "TP14 (TP14)",
+    "WD_HB (board)"
+   ],
+   [
+    "issue 551   BYU Vertical Cloud Lab   2026-12 (board)",
+    "FT-1 SCAN CONTROLLER   rev A1 (board)"
+   ],
+   [
+    "1 GATE (board)",
+    "2 GND (board)"
+   ],
+   [
+    "2 GND (board)",
+    "3 AOUT (board)"
+   ],
+   [
+    "3 AOUT (board)",
+    "4 GND (board)"
+   ]
+  ],
+  "stroke_pair_list": []
+ },
+ "text_against_drawings": {
+  "texts_whose_strokes_cross_a_silkscreen_drawing": 0,
+  "text_and_drawing_pairs": 0,
+  "of_them_only_their_own_footprints": 0,
+  "list": []
+ },
+ "mask_openings_against_silkscreen": {
+  "texts_clipped_by_an_opening": 0,
+  "texts_with_more_than_15_pct_clipped": 0,
+  "texts_with_more_than_half_clipped": 0,
+  "texts_within_clearance_of_an_opening": 0,
+  "texts_with_more_than_15_pct_within_clearance": 0,
+  "strokes_clipped_by_an_opening": 8,
+  "strokes_within_clearance_of_an_opening": 43,
+  "footprints_with_a_clipped_stroke": 3,
+  "silkscreen_area_clipped_mm2": 2.466,
+  "clipped_texts": [],
+  "clipped_strokes": [
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     101.09,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.676615
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     53.2,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.599509
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     95.19,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     122.78,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     91.41,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     119.0,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     26.06
+    ],
+    "area_in_an_opening_mm2": 0.617551
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     42.45
+    ],
+    "area_in_an_opening_mm2": 0.549999
+   }
+  ],
+  "texts": [],
+  "strokes": [
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     101.09,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.676615,
+    "share_in_an_opening": 0.204,
+    "share_within_clearance": 0.288,
+    "openings": [
+     "C72.2",
+     "D5.1",
+     "D5.2",
+     "D62.1",
+     "TP21.1"
+    ]
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     53.2,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.599509,
+    "share_in_an_opening": 0.181,
+    "share_within_clearance": 0.222,
+    "openings": [
+     "J9.1",
+     "J9.2"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     95.19,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524,
+    "share_in_an_opening": 0.026,
+    "share_within_clearance": 0.141,
+    "openings": [
+     "J3.1",
+     "J3.2"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     122.78,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524,
+    "share_in_an_opening": 0.026,
+    "share_within_clearance": 0.141,
+    "openings": [
+     "J4.1",
+     "J4.2"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     91.41,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524,
+    "share_in_an_opening": 0.026,
+    "share_within_clearance": 0.112,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     119.0,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.005524,
+    "share_in_an_opening": 0.026,
+    "share_within_clearance": 0.112,
+    "openings": [
+     "J4.1"
+    ]
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     26.06
+    ],
+    "area_in_an_opening_mm2": 0.617551,
+    "share_in_an_opening": 0.064,
+    "share_within_clearance": 0.085,
+    "openings": [
+     "C52.1",
+     "C52.2",
+     "J7.4"
+    ]
+   },
+   {
+    "of": "TP43",
+    "side": "front",
+    "at": [
+     97.16,
+     87.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP43.1"
+    ]
+   },
+   {
+    "of": "TP12",
+    "side": "front",
+    "at": [
+     32.62,
+     41.85
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP12.1"
+    ]
+   },
+   {
+    "of": "TP18",
+    "side": "front",
+    "at": [
+     89.64,
+     12.3
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP18.1"
+    ]
+   },
+   {
+    "of": "TP42",
+    "side": "front",
+    "at": [
+     89.89,
+     67.83
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP42.1"
+    ]
+   },
+   {
+    "of": "TP31",
+    "side": "front",
+    "at": [
+     56.37,
+     83.4
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP31.1"
+    ]
+   },
+   {
+    "of": "TP11",
+    "side": "front",
+    "at": [
+     64.6,
+     9.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP11.1"
+    ]
+   },
+   {
+    "of": "TP19",
+    "side": "front",
+    "at": [
+     103.89,
+     38.45
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP19.1"
+    ]
+   },
+   {
+    "of": "TP10",
+    "side": "front",
+    "at": [
+     35.91,
+     41.85
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP10.1"
+    ]
+   },
+   {
+    "of": "TP44",
+    "side": "front",
+    "at": [
+     89.79,
+     87.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP44.1"
+    ]
+   },
+   {
+    "of": "TP20",
+    "side": "front",
+    "at": [
+     103.64,
+     35.55
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP20.1"
+    ]
+   },
+   {
+    "of": "TP41",
+    "side": "front",
+    "at": [
+     78.87,
+     61.52
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP41.1"
+    ]
+   },
+   {
+    "of": "TP3",
+    "side": "front",
+    "at": [
+     157.35,
+     43.1
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP3.1"
+    ]
+   },
+   {
+    "of": "TP45",
+    "side": "front",
+    "at": [
+     109.85,
+     92.0
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP45.1"
+    ]
+   },
+   {
+    "of": "TP22",
+    "side": "front",
+    "at": [
+     65.86,
+     39.45
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP22.1"
+    ]
+   },
+   {
+    "of": "TP30",
+    "side": "front",
+    "at": [
+     33.16,
+     77.73
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP30.1"
+    ]
+   },
+   {
+    "of": "TP2",
+    "side": "front",
+    "at": [
+     23.6,
+     27.3
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP2.1"
+    ]
+   },
+   {
+    "of": "TP13",
+    "side": "front",
+    "at": [
+     29.35,
+     41.85
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP13.1"
+    ]
+   },
+   {
+    "of": "TP1",
+    "side": "front",
+    "at": [
+     146.1,
+     29.12
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP1.1"
+    ]
+   },
+   {
+    "of": "TP17",
+    "side": "front",
+    "at": [
+     90.39,
+     21.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP17.1"
+    ]
+   },
+   {
+    "of": "TP16",
+    "side": "front",
+    "at": [
+     92.11,
+     17.3
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP16.1"
+    ]
+   },
+   {
+    "of": "TP15",
+    "side": "front",
+    "at": [
+     87.11,
+     21.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP15.1"
+    ]
+   },
+   {
+    "of": "TP21",
+    "side": "front",
+    "at": [
+     100.11,
+     31.2
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP21.1"
+    ]
+   },
+   {
+    "of": "TP40",
+    "side": "front",
+    "at": [
+     82.86,
+     73.55
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP40.1"
+    ]
+   },
+   {
+    "of": "TP14",
+    "side": "front",
+    "at": [
+     64.6,
+     19.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP14.1"
+    ]
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     42.45
+    ],
+    "area_in_an_opening_mm2": 0.549999,
+    "share_in_an_opening": 0.057,
+    "share_within_clearance": 0.076,
+    "openings": [
+     "C37.1",
+     "C37.2",
+     "R13.2"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     99.0,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.064,
+    "openings": [
+     "J3.2",
+     "J3.3"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     102.81,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.064,
+    "openings": [
+     "J3.3",
+     "J3.4"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     126.59,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.064,
+    "openings": [
+     "J4.2",
+     "J4.3"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     130.41,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.064,
+    "openings": [
+     "J4.3",
+     "J4.4"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     134.22,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.064,
+    "openings": [
+     "J4.4",
+     "J4.5"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     106.6,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.033,
+    "openings": [
+     "J3.4"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     138.0,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.033,
+    "openings": [
+     "J4.5"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     93.13,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     93.43,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     120.73,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J4.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     121.03,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J4.1"
+    ]
+   }
+  ]
+ },
+ "test_points": {
+  "what": "a label with the test point's own name (net or value) within 2 mm of its pad, no other label nearer to the pad, and no other test point nearer to that label",
+  "test_points": 24,
+  "by_state": {
+   "named": 24
+  },
+  "rows": [
+   {
+    "ref": "TP1",
+    "net": "+24V",
+    "name_in_design": "24V",
+    "at": [
+     146.1,
+     29.11
+    ],
+    "own_name_label": "24V",
+    "own_name_label_gap_mm": 0.73,
+    "nearest_other_label": "SERVICE",
+    "nearest_other_label_gap_mm": 11.06,
+    "its_label_is_nearest_to": "TP1",
+    "state": "named"
+   },
+   {
+    "ref": "TP2",
+    "net": "+5V",
+    "name_in_design": "5V",
+    "at": [
+     23.6,
+     27.3
+    ],
+    "own_name_label": "5V",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "W5500 (option)",
+    "nearest_other_label_gap_mm": 8.8,
+    "its_label_is_nearest_to": "TP2",
+    "state": "named"
+   },
+   {
+    "ref": "TP3",
+    "net": "GND",
+    "name_in_design": "GND",
+    "at": [
+     157.35,
+     43.09
+    ],
+    "own_name_label": "GND",
+    "own_name_label_gap_mm": 0.67,
+    "nearest_other_label": "24 V to 5 V buck",
+    "nearest_other_label_gap_mm": 5.89,
+    "its_label_is_nearest_to": "TP3",
+    "state": "named"
+   },
+   {
+    "ref": "TP10",
+    "net": "XY_CLK",
+    "name_in_design": "CLK",
+    "at": [
+     35.91,
+     41.85
+    ],
+    "own_name_label": "XY_CLK",
+    "own_name_label_gap_mm": 0.72,
+    "nearest_other_label": "XY_X",
+    "nearest_other_label_gap_mm": 1.47,
+    "its_label_is_nearest_to": "TP10",
+    "state": "named"
+   },
+   {
+    "ref": "TP11",
+    "net": "XY_SYNC",
+    "name_in_design": "SYNC",
+    "at": [
+     64.6,
+     9.75
+    ],
+    "own_name_label": "XY_SYNC",
+    "own_name_label_gap_mm": 0.75,
+    "nearest_other_label": "issue 551   BYU Vertical Cloud Lab   2026-12",
+    "nearest_other_label_gap_mm": 3.44,
+    "its_label_is_nearest_to": "TP11",
+    "state": "named"
+   },
+   {
+    "ref": "TP12",
+    "net": "XY_X",
+    "name_in_design": "X",
+    "at": [
+     32.62,
+     41.85
+    ],
+    "own_name_label": "XY_X",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "XY_Y",
+    "nearest_other_label_gap_mm": 3.96,
+    "its_label_is_nearest_to": "TP12",
+    "state": "named"
+   },
+   {
+    "ref": "TP13",
+    "net": "XY_Y",
+    "name_in_design": "Y",
+    "at": [
+     29.34,
+     41.85
+    ],
+    "own_name_label": "XY_Y",
+    "own_name_label_gap_mm": 0.75,
+    "nearest_other_label": "XY_X",
+    "nearest_other_label_gap_mm": 1.46,
+    "its_label_is_nearest_to": "TP13",
+    "state": "named"
+   },
+   {
+    "ref": "TP14",
+    "net": "WD_HB",
+    "name_in_design": "HB",
+    "at": [
+     64.6,
+     19.75
+    ],
+    "own_name_label": "WD_HB",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "XY_SYNC",
+    "nearest_other_label_gap_mm": 10.67,
+    "its_label_is_nearest_to": "TP14",
+    "state": "named"
+   },
+   {
+    "ref": "TP15",
+    "net": "ARM",
+    "name_in_design": "ARM",
+    "at": [
+     87.11,
+     21.75
+    ],
+    "own_name_label": "ARM",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "T_MAX 430 ms",
+    "nearest_other_label_gap_mm": 2.91,
+    "its_label_is_nearest_to": "TP15",
+    "state": "named"
+   },
+   {
+    "ref": "TP16",
+    "net": "GATE_REQ",
+    "name_in_design": "GREQ",
+    "at": [
+     92.11,
+     17.3
+    ],
+    "own_name_label": "GATE_REQ",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "GATE_DRV",
+    "nearest_other_label_gap_mm": 3.03,
+    "its_label_is_nearest_to": "TP16",
+    "state": "named"
+   },
+   {
+    "ref": "TP17",
+    "net": "GATE_DRV",
+    "name_in_design": "GDRV",
+    "at": [
+     90.39,
+     21.7
+    ],
+    "own_name_label": "GATE_DRV",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "ARM",
+    "nearest_other_label_gap_mm": 1.45,
+    "its_label_is_nearest_to": "TP17",
+    "state": "named"
+   },
+   {
+    "ref": "TP18",
+    "net": "+3V3",
+    "name_in_design": "3V3",
+    "at": [
+     89.64,
+     12.3
+    ],
+    "own_name_label": "3V3",
+    "own_name_label_gap_mm": 0.68,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 2.03,
+    "its_label_is_nearest_to": "TP18",
+    "state": "named"
+   },
+   {
+    "ref": "TP19",
+    "net": "GATE_FINAL",
+    "name_in_design": "GOUT",
+    "at": [
+     103.89,
+     38.45
+    ],
+    "own_name_label": "GATE_FINAL",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "PERMIT",
+    "nearest_other_label_gap_mm": 1.99,
+    "its_label_is_nearest_to": "TP19",
+    "state": "named"
+   },
+   {
+    "ref": "TP20",
+    "net": "PERMIT",
+    "name_in_design": "PRMT",
+    "at": [
+     103.64,
+     35.55
+    ],
+    "own_name_label": "PERMIT",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "GATE_FINAL",
+    "nearest_other_label_gap_mm": 2.25,
+    "its_label_is_nearest_to": "TP20",
+    "state": "named"
+   },
+   {
+    "ref": "TP21",
+    "net": "DWELL_WIN",
+    "name_in_design": "DWL",
+    "at": [
+     100.11,
+     31.2
+    ],
+    "own_name_label": "DWELL_WIN",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "T_MAX 430 ms",
+    "nearest_other_label_gap_mm": 5.02,
+    "its_label_is_nearest_to": "TP21",
+    "state": "named"
+   },
+   {
+    "ref": "TP22",
+    "net": "P2_OK",
+    "name_in_design": "HOST",
+    "at": [
+     65.86,
+     39.45
+    ],
+    "own_name_label": "P2_OK",
+    "own_name_label_gap_mm": 0.78,
+    "nearest_other_label": "RESET",
+    "nearest_other_label_gap_mm": 3.18,
+    "its_label_is_nearest_to": "TP22",
+    "state": "named"
+   },
+   {
+    "ref": "TP30",
+    "net": "+3V3_H",
+    "name_in_design": "3V3H",
+    "at": [
+     33.16,
+     77.72
+    ],
+    "own_name_label": "3V3_H",
+    "own_name_label_gap_mm": 0.74,
+    "nearest_other_label": "XY2-100 to the hurrySCAN 25",
+    "nearest_other_label_gap_mm": 2.37,
+    "its_label_is_nearest_to": "TP30",
+    "state": "named"
+   },
+   {
+    "ref": "TP31",
+    "net": "GND_H",
+    "name_in_design": "GNDH",
+    "at": [
+     56.37,
+     83.4
+    ],
+    "own_name_label": "GND_H",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "XY2-100 to the hurrySCAN 25",
+    "nearest_other_label_gap_mm": 2.62,
+    "its_label_is_nearest_to": "TP31",
+    "state": "named"
+   },
+   {
+    "ref": "TP40",
+    "net": "+12V_L",
+    "name_in_design": "12VL",
+    "at": [
+     82.86,
+     73.55
+    ],
+    "own_name_label": "12V_L",
+    "own_name_label_gap_mm": 0.68,
+    "nearest_other_label": "DAC_OUT",
+    "nearest_other_label_gap_mm": 3.39,
+    "its_label_is_nearest_to": "TP40",
+    "state": "named"
+   },
+   {
+    "ref": "TP41",
+    "net": "+5V_L",
+    "name_in_design": "5VL",
+    "at": [
+     78.87,
+     61.52
+    ],
+    "own_name_label": "5V_L",
+    "own_name_label_gap_mm": 0.66,
+    "nearest_other_label": "12V_L",
+    "nearest_other_label_gap_mm": 8.84,
+    "its_label_is_nearest_to": "TP41",
+    "state": "named"
+   },
+   {
+    "ref": "TP42",
+    "net": "DAC_OUT",
+    "name_in_design": "DAC",
+    "at": [
+     89.89,
+     67.83
+    ],
+    "own_name_label": "DAC_OUT",
+    "own_name_label_gap_mm": 0.69,
+    "nearest_other_label": "12V_L",
+    "nearest_other_label_gap_mm": 5.71,
+    "its_label_is_nearest_to": "TP42",
+    "state": "named"
+   },
+   {
+    "ref": "TP43",
+    "net": "AOUT",
+    "name_in_design": "AOUT",
+    "at": [
+     97.16,
+     87.75
+    ],
+    "own_name_label": "AOUT",
+    "own_name_label_gap_mm": 0.69,
+    "nearest_other_label": "2",
+    "nearest_other_label_gap_mm": 0.68,
+    "its_label_is_nearest_to": "TP43",
+    "state": "named"
+   },
+   {
+    "ref": "TP44",
+    "net": "GATE_OUT",
+    "name_in_design": "GATE",
+    "at": [
+     89.78,
+     87.75
+    ],
+    "own_name_label": "GATE_OUT",
+    "own_name_label_gap_mm": 0.75,
+    "nearest_other_label": "GATE DRIVER",
+    "nearest_other_label_gap_mm": 1.34,
+    "its_label_is_nearest_to": "TP44",
+    "state": "named"
+   },
+   {
+    "ref": "TP45",
+    "net": "GND_L",
+    "name_in_design": "GNDL",
+    "at": [
+     109.84,
+     92.0
+    ],
+    "own_name_label": "GND_L",
+    "own_name_label_gap_mm": 0.76,
+    "nearest_other_label": "1 GATE",
+    "nearest_other_label_gap_mm": 1.25,
+    "its_label_is_nearest_to": "TP45",
+    "state": "named"
+   }
+  ]
+ },
+ "references": {
+  "what": "each part's printed reference (test points apart): its strokes' distance to its own part's pads and fab outline, and to the nearest other part's",
+  "printed": 203,
+  "not_printed": [],
+  "limit_mm": 1.0,
+  "farther_than_limit": 0,
+  "farther_than_limit_and_nearer_to_another_part": 0,
+  "largest_distance_mm": 0.937,
+  "farther_than_limit_rows": []
+ }
+}

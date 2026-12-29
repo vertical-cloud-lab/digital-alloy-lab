@@ -1,0 +1,33 @@
+{
+ "rev A": {
+  "zone_layers": 16,
+  "changed": 0,
+  "area_before_mm2": 52691.513,
+  "area_after_mm2": 52691.513,
+  "largest_changes": []
+ },
+ "round 2": {
+  "zone_layers": 16,
+  "changed": 1,
+  "area_before_mm2": 52249.7791,
+  "area_after_mm2": 52249.7791,
+  "largest_changes": [
+   {
+    "zone": "LOGIC pour|GND|F.Cu",
+    "area_before": 7008.8665,
+    "area_after": 7008.8665,
+    "outlines": [
+     5,
+     5
+    ]
+   }
+  ]
+ },
+ "round 2b": {
+  "zone_layers": 16,
+  "changed": 0,
+  "area_before_mm2": 52257.3786,
+  "area_after_mm2": 52257.3786,
+  "largest_changes": []
+ }
+}

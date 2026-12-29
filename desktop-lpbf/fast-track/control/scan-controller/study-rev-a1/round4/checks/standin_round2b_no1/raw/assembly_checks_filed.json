@@ -1,0 +1,1358 @@
+{
+ "meta": {
+  "generated_utc": "2026-12-25T12:30:15Z",
+  "board": "<scratch>/order/kicad/scan-controller.kicad_pcb",
+  "bom": "<scratch>/order/kicad/out/jlc/scan-controller-bom.csv",
+  "cpl": "<scratch>/order/kicad/out/jlc/scan-controller-cpl.csv",
+  "jlc_bodies": "<scratch>/order/kicad/jlc_bodies.json (78 LCSC parts)",
+  "runtime_s": 19.7,
+  "timings_s": {
+   "kicad_drc": 16.53,
+   "load_board": 1.01,
+   "via_in_smd_pad": 0.09,
+   "fits": 0.34,
+   "cpl_landing+jlc_body_collision": 0.17,
+   "paste": 0.42,
+   "solder_mask": 0.74,
+   "tht_smd_spacing": 0.0,
+   "board_edge": 0.02,
+   "fiducials": 0.0,
+   "silk_on_pads": 0.31
+  },
+  "thresholds": {
+   "overlap_mm2": 0.01,
+   "cy_intrusion_mm": 0.1,
+   "stencil_mm": 0.12,
+   "area_ratio_min": 0.66,
+   "mask_dam_mm": 0.1,
+   "mask_expansion_mm": 0.0,
+   "tht_smd_mm": 2.5,
+   "edge_mm": 2.5,
+   "silk_clear_mm": 0.15,
+   "board_min_mm": [
+    70,
+    70
+   ],
+   "board_max_mm": [
+    460,
+    500
+   ]
+  },
+  "note": null
+ },
+ "results": [
+  {
+   "check": "kicad_drc",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 DRC errors outside the via rule, 0 unconnected, 0 parity issues; the \"no via in SMD pad\" rule's 0 hits are left to via_in_smd_pad.",
+   "threshold": "0 errors, 0 unconnected, 0 parity issues: kicad-cli pcb drc --severity-error --schematic-parity with the board's .kicad_dru (our rule set)",
+   "details": [
+    {
+     "kind": "counts",
+     "errors_by_type": {},
+     "unconnected": 0,
+     "schematic_parity": 0,
+     "parity_checked": true,
+     "via_rule_hits": 0,
+     "via_rule_capped": false,
+     "types_at_report_cap": [],
+     "kicad_version": "9.0.8",
+     "dru": "board's own .kicad_dru"
+    }
+   ],
+   "via_rule_hits": 0
+  },
+  {
+   "check": "via_in_smd_pad",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 of 353 vias have their hole in an SMD pad or within 0.20 mm of one (0 under paste, 0 in pads of fitted parts) on 0 pads of 0 parts; 4 locked U1 thermal vias excepted. DRC's 0 via-rule hits all appear in this list.",
+   "threshold": "0 vias whose hole is within 0.20 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
+   "details": [
+    {
+     "kind": "counts",
+     "vias": 353,
+     "vias_in_smd_pads": 0,
+     "under_paste": 0,
+     "in_pads_of_fitted_parts": 0,
+     "hole_fully_inside_pad": 0,
+     "center_inside_pad": 0,
+     "pads_with_via": 0,
+     "parts": 0,
+     "excepted_U1_locked": 4,
+     "annulus_touches_pad_hole_clear": 0,
+     "by_part": {}
+    },
+    {
+     "kind": "drc_crosscheck",
+     "drc_via_rule_hits": 0,
+     "script_hits": 0,
+     "drc_hits_not_in_script_list": 0,
+     "expected_drc_hits_at_least": 0,
+     "ok": true,
+     "missing_examples": []
+    }
+   ]
+  },
+  {
+   "check": "bom_lcsc",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 BOM/CPL problems in 190 fitted parts, 84 BOM rows, 190 CPL rows.",
+   "threshold": "every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with an LCSC number C<digits>; BOM designators = CPL designators (JLC places from these two files)",
+   "details": [
+    {
+     "kind": "counts",
+     "fitted": 190,
+     "bom_designators": 190,
+     "cpl_rows": 190
+    }
+   ]
+  },
+  {
+   "check": "cpl_landing",
+   "status": "fail",
+   "count": 4,
+   "summary": "4 of 190 CPL rows would put JLC's part off our pads or turned (position 2, position_and_rotation 2); taken separately, 4 rows have the wrong position and 2 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 186 land; 1 need a person's look (C1 pin1_unverifiable).",
+   "threshold": "JLC's pads, placed from the CPL row as JLC does, within 0.5 mm of where they land on ours with pin 1 on pad 1 (estimate: half a 0402 pad length); parts whose polarity JLC's pin names cannot confirm are warnings",
+   "details": [
+    {
+     "kind": "counts",
+     "rows": 190,
+     "land": 186,
+     "fail": 4,
+     "warn": 1,
+     "by_kind": {
+      "position": 2,
+      "position_and_rotation": 2
+     },
+     "position_wrong": 4,
+     "rotation_wrong": 2
+    },
+    {
+     "kind": "position",
+     "part": "C4",
+     "lcsc": "C12891",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      22.6,
+      -24.3
+     ],
+     "mid_needed": [
+      161.25,
+      -42.5
+     ],
+     "position_error_mm": 139.839,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 139.839,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 139.956,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position_and_rotation",
+     "part": "C5",
+     "lcsc": "C12891",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      26.85,
+      -28.55
+     ],
+     "mid_needed": [
+      161.0,
+      -45.0
+     ],
+     "position_error_mm": 135.155,
+     "rotation_wrong": true,
+     "max_pad_error_mm": 133.779,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 133.896,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C10",
+     "lcsc": "C15850",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      163.54,
+      -43.44
+     ],
+     "mid_needed": [
+      158.0,
+      -48.0
+     ],
+     "position_error_mm": 7.175,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 7.175,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 7.207,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position_and_rotation",
+     "part": "D3",
+     "lcsc": "C8598",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      160.79,
+      -44.19
+     ],
+     "mid_needed": [
+      161.5,
+      -47.5
+     ],
+     "position_error_mm": 3.385,
+     "rotation_wrong": true,
+     "max_pad_error_mm": 5.107,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 5.097,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": false
+    },
+    {
+     "kind": "pin1_unverifiable",
+     "part": "C1",
+     "lcsc": "C45162",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      141.1,
+      -36.365
+     ],
+     "mid_needed": [
+      141.1,
+      -36.365
+     ],
+     "position_error_mm": 0.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 0.0,
+     "worst_jlc_pad": null,
+     "max_distance_to_our_pads_mm": 0.5,
+     "pin_mapping": "by pin number",
+     "confidence": "low",
+     "symmetric": false
+    }
+   ]
+  },
+  {
+   "check": "jlc_body_collision",
+   "status": "warn",
+   "count": 0,
+   "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 190 of 190 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board).",
+   "threshold": "JLC's library body (jlc_bodies.json, placed so its pads land on ours) must not overlap another JLC body (> 0.01 mm^2, JLC's own DFM test) or another part's pads, nor enter another part's courtyard deeper than 0.10 mm (IPC-7351 least-density courtyard excess, so it cannot reach that part's body)",
+   "details": [
+    {
+     "kind": "counts",
+     "parts_with_jlc_body": 190,
+     "parts_without": 0,
+     "colliding_pairs": 0,
+     "bodies_past_own_courtyard": 1
+    },
+    {
+     "kind": "body_past_own_courtyard",
+     "part": "J1",
+     "lcsc": "C441204",
+     "outside_by_more_than_tol_mm2": 5.832,
+     "of_which_off_board_mm2": 5.832,
+     "body_mm2": 129.706,
+     "courtyard_mm2": 170.948
+    }
+   ]
+  },
+  {
+   "check": "paste",
+   "status": "fail",
+   "count": 2,
+   "summary": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (587 apertures of placed parts).",
+   "threshold": "every SMD pad of a placed part gets paste and every paste aperture has a pad (fail); overprint past the pad > 0.02 mm^2 and area ratio < 0.66 (IPC-7525) at a 0.12 mm stencil (warn; estimate: JLC does not publish its PCBA stencil, its standard ones are 0.10-0.20 mm, https://jlcpcb.com/help/article/instructions-for-stencil-order)",
+   "details": [
+    {
+     "kind": "counts",
+     "apertures": 587,
+     "min_area_ratio": 1.18
+    },
+    {
+     "kind": "smd_pad_without_paste",
+     "part": "A1",
+     "pad": "TP2",
+     "net": ""
+    },
+    {
+     "kind": "smd_pad_without_paste",
+     "part": "A1",
+     "pad": "TP3",
+     "net": ""
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    }
+   ]
+  },
+  {
+   "check": "solder_mask",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 pad openings expose copper of another net; 0 parts or part pairs have a mask web under 0.10 mm between different-net pads (none; JLC may remove such webs, so solder can bridge).",
+   "threshold": "no other-net copper inside a pad opening (fail); mask web >= 0.10 mm between openings of different nets (published, green mask on 1 oz copper, https://jlcpcb.com/capabilities/pcb-capabilities; JLC turns thinner webs into one gang opening, https://jlcpcb.com/blog/basic-design-of-solder-mask: warn). Openings as in our Gerbers (0.00 mm expansion; JLC accepts 1:1)",
+   "details": []
+  },
+  {
+   "check": "tht_smd_spacing",
+   "status": "warn",
+   "count": 19,
+   "summary": "19 THT/SMD part pairs (27 pad pairs) closer than 2.5 mm (closest 1.425 mm, J4:1 to R41:1).",
+   "threshold": "THT pad to another placed part's SMD pad >= 2.5 mm (published, JLC blog on wave soldering, https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht; selective soldering asks 3-5 mm, https://jlcpcb.com/blog/selective-soldering; hand soldering: no number published); a soldering risk, not a hold, so warn",
+   "details": [
+    {
+     "kind": "counts",
+     "part_pairs": 19,
+     "pad_pairs": 27
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:1",
+     "smd": "R41:1",
+     "distance_mm": 1.425
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:2",
+     "smd": "R42:1",
+     "distance_mm": 1.43
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:3",
+     "smd": "R43:1",
+     "distance_mm": 1.43
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:4",
+     "smd": "R44:1",
+     "distance_mm": 1.43
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J3:1",
+     "smd": "D11:1",
+     "distance_mm": 1.45
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J3:3",
+     "smd": "D10:1",
+     "distance_mm": 1.455
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J3:4",
+     "smd": "R30:1",
+     "distance_mm": 1.516
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J1:1",
+     "smd": "F1:1",
+     "distance_mm": 1.675
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:1",
+     "smd": "C62:2",
+     "distance_mm": 1.85
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:1",
+     "smd": "A1:39",
+     "distance_mm": 1.86
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J9:1",
+     "smd": "SW2:1",
+     "distance_mm": 1.9
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:1",
+     "smd": "U53:1",
+     "distance_mm": 1.975
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:1",
+     "smd": "C8:1",
+     "distance_mm": 2.035
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:2",
+     "smd": "R61:2",
+     "distance_mm": 2.179
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:2",
+     "smd": "L1:2",
+     "distance_mm": 2.201
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J9:1",
+     "smd": "R63:2",
+     "distance_mm": 2.335
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:2",
+     "smd": "U52:8",
+     "distance_mm": 2.422
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:2",
+     "smd": "R66:2",
+     "distance_mm": 2.429
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J2:0",
+     "smd": "R23:2",
+     "distance_mm": 2.479
+    }
+   ]
+  },
+  {
+   "check": "board_edge",
+   "status": "warn",
+   "count": 0,
+   "summary": "0 parts have pads off the board; 11 parts have a body or pad closer than 2.5 mm to the edge (closest J1 0.00 mm); bodies past the edge: J1, J2. Board 166.0 x 100.0 mm.",
+   "threshold": "no pad of a placed part off the board and board size 70x70-460x500 mm (fail, published https://jlcpcb.com/capabilities/pcb-assembly-capabilities); component body >= 2.5 mm from the edge (published, https://jlcpcb.com/help/article/Terms-and-Conditions-of-JLCPCB-Assembly-Service), which JLC meets by adding 5 mm process rails on two sides by default (https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq), so warn only",
+   "details": [
+    {
+     "kind": "near_or_over_edge",
+     "part": "J1",
+     "pad_to_edge_mm": 8.2,
+     "body_outside_mm2": 12.028,
+     "body_to_edge_mm": 0,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "J2",
+     "pad_to_edge_mm": 8.464,
+     "body_outside_mm2": 245.045,
+     "body_to_edge_mm": 0,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "J3",
+     "pad_to_edge_mm": 5.352,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 0.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "J4",
+     "pad_to_edge_mm": 6.2,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 0.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R66",
+     "pad_to_edge_mm": 0.985,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.06,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "A1",
+     "pad_to_edge_mm": 1.75,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.297,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "C8",
+     "pad_to_edge_mm": 1.375,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.45,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R8",
+     "pad_to_edge_mm": 2.025,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 2.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R9",
+     "pad_to_edge_mm": 2.025,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 2.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R64",
+     "pad_to_edge_mm": 2.025,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 2.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "D3",
+     "pad_to_edge_mm": 2.4,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 3.15,
+     "body": "JLC"
+    }
+   ]
+  },
+  {
+   "check": "fiducials",
+   "status": "warn",
+   "count": 1,
+   "summary": "No fiducial marks on the board: JLC adds them on the 5 mm process rails it adds by default (the rails stay on the delivered boards).",
+   "threshold": "fiducials are required for Standard PCBA; when the board has none JLC adds them on its process rails by default (published, https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order and https://jlcpcb.com/help/article/Terms-and-Conditions-of-JLCPCB-Assembly-Service), so a missing set is a warning",
+   "details": [
+    {
+     "kind": "no_fiducials"
+    }
+   ]
+  },
+  {
+   "check": "silk_on_pads",
+   "status": "warn",
+   "count": 127,
+   "summary": "127 silkscreen items (on 109 parts or the board) come within 0.15 mm of a pad opening or hole; JLC removes that silkscreen, so check that refdes and pin-1 marks stay readable.",
+   "threshold": "no silkscreen within 0.15 mm of exposed copper or holes (published, https://jlcpcb.com/blog/character-design-specifications: JLC removes it; warn only)",
+   "details": [
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C10",
+     "item": "field Reference",
+     "clipped_mm2": 1.091,
+     "at": [
+      159.64,
+      48.0
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.948,
+     "at": [
+      101.09,
+      34.25
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C65",
+     "item": "field Reference",
+     "clipped_mm2": 0.813,
+     "at": [
+      67.89,
+      26.33
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.812,
+     "at": [
+      77.15,
+      26.05
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R19",
+     "item": "field Reference",
+     "clipped_mm2": 0.769,
+     "at": [
+      67.38,
+      60.73
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.733,
+     "at": [
+      53.2,
+      34.25
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.73,
+     "at": [
+      77.15,
+      42.44
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R53",
+     "item": "field Reference",
+     "clipped_mm2": 0.63,
+     "at": [
+      151.04,
+      29.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C67",
+     "item": "field Reference",
+     "clipped_mm2": 0.63,
+     "at": [
+      87.42,
+      32.78
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "Q2",
+     "item": "field Reference",
+     "clipped_mm2": 0.599,
+     "at": [
+      82.36,
+      76.55
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D51",
+     "item": "field Reference",
+     "clipped_mm2": 0.598,
+     "at": [
+      123.53,
+      54.11
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R67",
+     "item": "field Reference",
+     "clipped_mm2": 0.596,
+     "at": [
+      69.65,
+      33.83
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "J4",
+     "item": "field Reference",
+     "clipped_mm2": 0.576,
+     "at": [
+      128.5,
+      88.94
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D8",
+     "item": "field Reference",
+     "clipped_mm2": 0.556,
+     "at": [
+      103.07,
+      55.96
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_TEXT",
+     "clipped_mm2": 0.532,
+     "at": [
+      155.93,
+      49.85
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R24",
+     "item": "field Reference",
+     "clipped_mm2": 0.501,
+     "at": [
+      104.31,
+      58.21
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D52",
+     "item": "field Reference",
+     "clipped_mm2": 0.482,
+     "at": [
+      132.54,
+      54.11
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "MH3",
+     "item": "field Reference",
+     "clipped_mm2": 0.475,
+     "at": [
+      161.02,
+      88.81
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "JP2",
+     "item": "field Reference",
+     "clipped_mm2": 0.464,
+     "at": [
+      92.49,
+      27.27
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C45",
+     "item": "field Reference",
+     "clipped_mm2": 0.449,
+     "at": [
+      105.97,
+      70.88
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R29",
+     "item": "field Reference",
+     "clipped_mm2": 0.43,
+     "at": [
+      105.99,
+      73.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R34",
+     "item": "field Reference",
+     "clipped_mm2": 0.411,
+     "at": [
+      86.9,
+      74.01
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R27",
+     "item": "field Reference",
+     "clipped_mm2": 0.407,
+     "at": [
+      98.92,
+      67.83
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U55",
+     "item": "field Reference",
+     "clipped_mm2": 0.396,
+     "at": [
+      70.02,
+      36.06
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D3",
+     "item": "field Reference",
+     "clipped_mm2": 0.393,
+     "at": [
+      161.52,
+      45.46
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D9",
+     "item": "field Reference",
+     "clipped_mm2": 0.38,
+     "at": [
+      91.48,
+      77.58
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U24",
+     "item": "field Reference",
+     "clipped_mm2": 0.37,
+     "at": [
+      92.04,
+      61.49
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C54",
+     "item": "field Reference",
+     "clipped_mm2": 0.365,
+     "at": [
+      89.9,
+      13.31
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R52",
+     "item": "field Reference",
+     "clipped_mm2": 0.365,
+     "at": [
+      139.74,
+      26.97
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R51",
+     "item": "field Reference",
+     "clipped_mm2": 0.363,
+     "at": [
+      134.66,
+      26.97
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "SW2",
+     "item": "field Reference",
+     "clipped_mm2": 0.341,
+     "at": [
+      60.0,
+      31.21
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C20",
+     "item": "field Reference",
+     "clipped_mm2": 0.334,
+     "at": [
+      55.6,
+      63.06
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "TP41",
+     "item": "field Reference",
+     "clipped_mm2": 0.329,
+     "at": [
+      78.83,
+      59.81
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C27",
+     "item": "field Reference",
+     "clipped_mm2": 0.323,
+     "at": [
+      54.88,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "MH2",
+     "item": "field Reference",
+     "clipped_mm2": 0.317,
+     "at": [
+      5.02,
+      88.81
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C29",
+     "item": "field Reference",
+     "clipped_mm2": 0.316,
+     "at": [
+      40.86,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C30",
+     "item": "field Reference",
+     "clipped_mm2": 0.316,
+     "at": [
+      33.86,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C28",
+     "item": "field Reference",
+     "clipped_mm2": 0.316,
+     "at": [
+      47.86,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "JP1",
+     "item": "field Reference",
+     "clipped_mm2": 0.305,
+     "at": [
+      160.77,
+      27.08
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R61",
+     "item": "field Reference",
+     "clipped_mm2": 0.298,
+     "at": [
+      86.43,
+      31.48
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R6",
+     "item": "field Reference",
+     "clipped_mm2": 0.294,
+     "at": [
+      153.18,
+      29.58
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R31",
+     "item": "field Reference",
+     "clipped_mm2": 0.289,
+     "at": [
+      98.66,
+      58.25
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U27",
+     "item": "field Reference",
+     "clipped_mm2": 0.288,
+     "at": [
+      87.04,
+      75.56
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D24",
+     "item": "field Reference",
+     "clipped_mm2": 0.288,
+     "at": [
+      33.7,
+      82.7
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U13",
+     "item": "field Reference",
+     "clipped_mm2": 0.272,
+     "at": [
+      88.02,
+      15.56
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D41",
+     "item": "field Reference",
+     "clipped_mm2": 0.269,
+     "at": [
+      119.0,
+      54.41
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R26",
+     "item": "field Reference",
+     "clipped_mm2": 0.263,
+     "at": [
+      93.0,
+      77.62
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R4",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      149.36,
+      44.35
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C63",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      94.15,
+      32.28
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C52",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      68.15,
+      24.28
+     ]
+    }
+   ],
+   "details_truncated": 127
+  }
+ ]
+}

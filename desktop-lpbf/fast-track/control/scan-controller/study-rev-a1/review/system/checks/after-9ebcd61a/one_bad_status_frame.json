@@ -1,0 +1,90 @@
+{
+ "firmware_version": null,
+ "one bit of the status word wrong for one poll, during a list": [
+  {
+   "good_frame": "0x7fbfa",
+   "bad_frame": "0x7fbea",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "armed_after": false,
+   "list_frames_after_the_bad_frame": 0,
+   "gate_on_frames_after_the_bad_frame": 0,
+   "list_end": "FAULT",
+   "frames_run": 1981,
+   "frames_planned": 86926,
+   "fault_at_the_end": "HEAD_STATUS"
+  },
+  {
+   "good_frame": "0x7fbfa",
+   "bad_frame": "0x7fb7a",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "armed_after": false,
+   "list_frames_after_the_bad_frame": 0,
+   "gate_on_frames_after_the_bad_frame": 0,
+   "list_end": "FAULT",
+   "frames_run": 1981,
+   "frames_planned": 86926,
+   "fault_at_the_end": "HEAD_STATUS"
+  },
+  {
+   "good_frame": "0x7fbfa",
+   "bad_frame": "0x7dbfa",
+   "fault_right_after": "HEAD_STATUS",
+   "still_busy_right_after": false,
+   "armed_after": false,
+   "list_frames_after_the_bad_frame": 0,
+   "gate_on_frames_after_the_bad_frame": 0,
+   "list_end": "FAULT",
+   "frames_run": 1981,
+   "frames_planned": 86926,
+   "fault_at_the_end": "HEAD_STATUS"
+  }
+ ],
+ "the same in the pause between two lists, controller armed": [
+  {
+   "bad_frame": "0x7fbea",
+   "fault_after_the_first_list": "none",
+   "armed_before_the_bad_frame": true,
+   "fault_after_the_bad_frame": "HEAD_STATUS",
+   "armed_after": false,
+   "next_list": "refused: controller fault HEAD_STATUS: reset_fault() first"
+  },
+  {
+   "bad_frame": "0x7dbfa",
+   "fault_after_the_first_list": "none",
+   "armed_before_the_bad_frame": true,
+   "fault_after_the_bad_frame": "HEAD_STATUS",
+   "armed_after": false,
+   "next_list": "refused: controller fault HEAD_STATUS: reset_fault() first"
+  }
+ ],
+ "a bit outside the 16-bit word wrong for one poll, during a list (bit 0 of the frame; its top bit)": [
+  {
+   "good_frame": "0x7fbfa",
+   "bad_frame": "0x7fbfb",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": "END",
+   "frames_run": 86926,
+   "frames_planned": 86926,
+   "fault_at_the_end": "none"
+  },
+  {
+   "good_frame": "0x7fbfa",
+   "bad_frame": "0xffbfa",
+   "fault_right_after": "none",
+   "still_busy_right_after": true,
+   "armed_after": true,
+   "list_frames_after_the_bad_frame": 84945,
+   "gate_on_frames_after_the_bad_frame": 82215,
+   "list_end": "END",
+   "frames_run": 86926,
+   "frames_planned": 86926,
+   "fault_at_the_end": "none"
+  }
+ ]
+}

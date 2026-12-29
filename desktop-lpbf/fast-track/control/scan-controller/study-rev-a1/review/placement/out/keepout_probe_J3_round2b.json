@@ -1,0 +1,52 @@
+{
+ "board": "round2b.kicad_pcb",
+ "net": "CHASSIS",
+ "track": [
+  60.55,
+  89.32,
+  88.0,
+  89.32
+ ],
+ "via": [
+  73.0,
+  86.0
+ ],
+ "drawn": [
+  "track on F.Cu",
+  "track on In2.Cu",
+  "track on B.Cu",
+  "via at (73.0, 86.0)"
+ ],
+ "refused": [
+  {
+   "rule": "Items not allowed (keepout area 'Isolation barrier B1')",
+   "items": [
+    "Track [CHASSIS] on F.Cu, length 27.4500 mm"
+   ]
+  },
+  {
+   "rule": "Items not allowed (keepout area 'Isolation barrier B1')",
+   "items": [
+    "Via [CHASSIS] on F.Cu - B.Cu"
+   ]
+  },
+  {
+   "rule": "Items not allowed (keepout area 'Isolation barrier B1')",
+   "items": [
+    "Track [CHASSIS] on B.Cu, length 27.4500 mm"
+   ]
+  },
+  {
+   "rule": "Items not allowed (keepout area 'Isolation barrier B1')",
+   "items": [
+    "Track [CHASSIS] on In2.Cu, length 27.4500 mm"
+   ]
+  }
+ ],
+ "other_errors_on_the_probe": {
+  "solder_mask_bridge": 1,
+  "shorting_items": 5,
+  "clearance": 6,
+  "via_dangling": 1
+ }
+}

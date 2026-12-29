@@ -1,0 +1,1553 @@
+{
+ "about": "--against adds the same comparison with another scratch copy's board (for one whose board file changed after the decks were run: build a second scratch copy from the folder as it is now and compare the two).",
+ "rev_a": {
+  "pairs": 157,
+  "pads": 287,
+  "pads_with_via": 111
+ },
+ "round2_against_rev_a": {
+  "summary": "157 pad pairs against rev A's 157: 0 added, 0 removed, 0 with another gap; 287 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 157,
+  "pairs_added": [],
+  "pairs_removed": [],
+  "gap_changed": [],
+  "pads": 285,
+  "pads_added": [],
+  "pads_removed": [],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": true
+ },
+ "item6_against_rev_a": {
+  "summary": "163 pad pairs against rev A's 157: 7 added, 1 removed, 0 with another gap; 299 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 163,
+  "pairs_added": [
+   {
+    "kind": "neighbor",
+    "a": "C79:1",
+    "b": "C79:2",
+    "net_a": "GATE_OUT",
+    "net_b": "GND_L",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "C80:1",
+    "b": "C80:2",
+    "net_a": "FA5",
+    "net_b": "0V_F",
+    "gap_mm": 1.8,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "D45:1",
+    "b": "D45:2",
+    "net_a": "FL5",
+    "net_b": "FA5",
+    "gap_mm": 0.7,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "D55:1",
+    "b": "D55:2",
+    "net_a": "FA5",
+    "net_b": "0V_F",
+    "gap_mm": 2.4,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "R45:1",
+    "b": "R45:2",
+    "net_a": "FIN5",
+    "net_b": "FA5",
+    "gap_mm": 1.8,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U45:1",
+    "b": "U45:2",
+    "net_a": "FL5",
+    "net_b": "0V_F",
+    "gap_mm": 1.9,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U45:4",
+    "b": "U45:3",
+    "net_a": "BTN_RC",
+    "net_b": "GND",
+    "gap_mm": 1.9,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "pairs_removed": [
+   {
+    "kind": "neighbor",
+    "a": "J9:1",
+    "b": "J9:2",
+    "net_a": "BTN_RC",
+    "net_b": "GND",
+    "gap_mm": 0.844,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "gap_changed": [],
+  "pads": 297,
+  "pads_added": [
+   "C79:1",
+   "C79:2",
+   "C80:1",
+   "C80:2",
+   "D45:1",
+   "D45:2",
+   "D55:1",
+   "D55:2",
+   "R45:1",
+   "R45:2",
+   "U45:1",
+   "U45:2",
+   "U45:3",
+   "U45:4"
+  ],
+  "pads_removed": [
+   "J9:1",
+   "J9:2"
+  ],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": false
+ },
+ "new_part_neighbors": {
+  "about": "measured with pcbnew from the design's board: copper outline to copper outline, pads sharing a copper layer, every pad on the board",
+  "new_parts": [
+   "C79",
+   "C80",
+   "D45",
+   "D55",
+   "J4",
+   "R45",
+   "U45"
+  ],
+  "pads": {
+   "D45:1": {
+    "net": "FL5",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.7
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 1.887
+     },
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 4.35
+     },
+     {
+      "pad": "D55:2",
+      "net": "0V_F",
+      "gap_mm": 5.311
+     },
+     {
+      "pad": "C80:1",
+      "net": "FA5",
+      "gap_mm": 6.85
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U45:1",
+      "net": "FL5",
+      "gap_mm": 4.373
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "D45:2": {
+    "net": "FA5",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.7
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 3.421
+     },
+     {
+      "pad": "D55:2",
+      "net": "0V_F",
+      "gap_mm": 4.073
+     },
+     {
+      "pad": "U45:1",
+      "net": "FL5",
+      "gap_mm": 5.935
+     },
+     {
+      "pad": "C80:2",
+      "net": "0V_F",
+      "gap_mm": 5.964
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 2.775
+     },
+     {
+      "pad": "C80:1",
+      "net": "FA5",
+      "gap_mm": 5.275
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U45:1": {
+    "net": "FL5",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.9,
+     4.701,
+     4.3
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D54:2",
+      "net": "0V_F",
+      "gap_mm": 2.131
+     },
+     {
+      "pad": "D54:1",
+      "net": "FL4",
+      "gap_mm": 5.304
+     },
+     {
+      "pad": "D52:2",
+      "net": "0V_F",
+      "gap_mm": 5.91
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 5.935
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 4.373
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U45:2": {
+    "net": "0V_F",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.9,
+     4.3,
+     4.701
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 1.887
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 3.421
+     },
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 7.085
+     },
+     {
+      "pad": "D2:2",
+      "net": "GND",
+      "gap_mm": 7.183
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D54:2",
+      "net": "0V_F",
+      "gap_mm": 4.559
+     },
+     {
+      "pad": "D52:2",
+      "net": "0V_F",
+      "gap_mm": 8.075
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U45:3": {
+    "net": "GND",
+    "gap_to_the_part_s_other_pads_mm": [
+     4.701,
+     4.3,
+     1.9
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D2:1",
+      "net": "+24V",
+      "gap_mm": 6.693
+     },
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 7.01
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 7.594
+     },
+     {
+      "pad": "D54:2",
+      "net": "0V_F",
+      "gap_mm": 8.443
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D2:2",
+      "net": "GND",
+      "gap_mm": 2.445
+     },
+     {
+      "pad": "C2:2",
+      "net": "GND",
+      "gap_mm": 12.56
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U45:4": {
+    "net": "BTN_RC",
+    "gap_to_the_part_s_other_pads_mm": [
+     4.3,
+     4.701,
+     1.9
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D2:2",
+      "net": "GND",
+      "gap_mm": 4.944
+     },
+     {
+      "pad": "D54:2",
+      "net": "0V_F",
+      "gap_mm": 7.377
+     },
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 8.083
+     },
+     {
+      "pad": "D54:1",
+      "net": "FL4",
+      "gap_mm": 8.874
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U53:3",
+      "net": "BTN_RC",
+      "gap_mm": 61.079
+     },
+     {
+      "pad": "SW2:1",
+      "net": "BTN_RC",
+      "gap_mm": 85.579
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "D55:1": {
+    "net": "FA5",
+    "gap_to_the_part_s_other_pads_mm": [
+     2.4
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C80:2",
+      "net": "0V_F",
+      "gap_mm": 2.661
+     },
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 4.35
+     },
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 7.085
+     },
+     {
+      "pad": "D2:1",
+      "net": "+24V",
+      "gap_mm": 9.51
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C80:1",
+      "net": "FA5",
+      "gap_mm": 1.3
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 2.775
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "D55:2": {
+    "net": "0V_F",
+    "gap_to_the_part_s_other_pads_mm": [
+     2.4
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C80:1",
+      "net": "FA5",
+      "gap_mm": 2.661
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 4.073
+     },
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 5.311
+     },
+     {
+      "pad": "U45:1",
+      "net": "FL5",
+      "gap_mm": 10.464
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C80:2",
+      "net": "0V_F",
+      "gap_mm": 1.3
+     },
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 8.207
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C80:1": {
+    "net": "FA5",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.8
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D55:2",
+      "net": "0V_F",
+      "gap_mm": 2.661
+     },
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 6.85
+     },
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 9.573
+     },
+     {
+      "pad": "D2:1",
+      "net": "+24V",
+      "gap_mm": 9.598
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 1.3
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 5.275
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C80:2": {
+    "net": "0V_F",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.8
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 2.661
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 5.964
+     },
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 7.401
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 9.127
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D55:2",
+      "net": "0V_F",
+      "gap_mm": 1.3
+     },
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 10.317
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "J4:1": {
+    "net": "FIN1",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.71,
+     5.52,
+     9.33,
+     13.14,
+     16.95
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R42:1",
+      "net": "FIN2",
+      "gap_mm": 2.584
+     },
+     {
+      "pad": "R41:2",
+      "net": "FA1",
+      "gap_mm": 4.35
+     },
+     {
+      "pad": "R42:2",
+      "net": "FA2",
+      "gap_mm": 4.922
+     },
+     {
+      "pad": "R43:1",
+      "net": "FIN3",
+      "gap_mm": 5.999
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R41:1",
+      "net": "FIN1",
+      "gap_mm": 1.425
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "J4:2": {
+    "net": "FIN2",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.71,
+     1.71,
+     5.52,
+     9.33,
+     13.14
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R41:1",
+      "net": "FIN1",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R43:1",
+      "net": "FIN3",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R42:2",
+      "net": "FA2",
+      "gap_mm": 4.355
+     },
+     {
+      "pad": "R41:2",
+      "net": "FA1",
+      "gap_mm": 5.188
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R42:1",
+      "net": "FIN2",
+      "gap_mm": 1.43
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "J4:3": {
+    "net": "FIN3",
+    "gap_to_the_part_s_other_pads_mm": [
+     5.52,
+     1.71,
+     1.71,
+     5.52,
+     9.33
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R42:1",
+      "net": "FIN2",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R43:2",
+      "net": "FA3",
+      "gap_mm": 4.355
+     },
+     {
+      "pad": "R42:2",
+      "net": "FA2",
+      "gap_mm": 5.188
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R43:1",
+      "net": "FIN3",
+      "gap_mm": 1.43
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "J4:4": {
+    "net": "FIN4",
+    "gap_to_the_part_s_other_pads_mm": [
+     9.33,
+     5.52,
+     1.71,
+     1.71,
+     5.52
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R43:1",
+      "net": "FIN3",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 4.355
+     },
+     {
+      "pad": "R43:2",
+      "net": "FA3",
+      "gap_mm": 5.188
+     },
+     {
+      "pad": "R42:1",
+      "net": "FIN2",
+      "gap_mm": 6.211
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 1.43
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "J4:5": {
+    "net": "0V_F",
+    "gap_to_the_part_s_other_pads_mm": [
+     13.14,
+     9.33,
+     5.52,
+     1.71,
+     1.71
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R45:1",
+      "net": "FIN5",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 5.188
+     },
+     {
+      "pad": "R45:2",
+      "net": "FA5",
+      "gap_mm": 5.188
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C80:2",
+      "net": "0V_F",
+      "gap_mm": 14.305
+     },
+     {
+      "pad": "D55:2",
+      "net": "0V_F",
+      "gap_mm": 17.408
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "J4:6": {
+    "net": "FIN5",
+    "gap_to_the_part_s_other_pads_mm": [
+     16.95,
+     13.14,
+     9.33,
+     5.52,
+     1.71
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R45:2",
+      "net": "FA5",
+      "gap_mm": 4.355
+     },
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 6.211
+     },
+     {
+      "pad": "J1:1",
+      "net": "+24V_IN",
+      "gap_mm": 7.685
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 7.693
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R45:1",
+      "net": "FIN5",
+      "gap_mm": 1.43
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R45:1": {
+    "net": "FIN5",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.8
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "J4:5",
+      "net": "0V_F",
+      "gap_mm": 2.893
+     },
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 5.87
+     },
+     {
+      "pad": "J4:4",
+      "net": "FIN4",
+      "gap_mm": 6.211
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 6.273
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "J4:6",
+      "net": "FIN5",
+      "gap_mm": 1.43
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R45:2": {
+    "net": "FA5",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.8
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "J4:6",
+      "net": "FIN5",
+      "gap_mm": 4.355
+     },
+     {
+      "pad": "J4:5",
+      "net": "0V_F",
+      "gap_mm": 5.188
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 5.87
+     },
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 6.273
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C80:1",
+      "net": "FA5",
+      "gap_mm": 8.834
+     },
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 11.929
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C79:1": {
+    "net": "GATE_OUT",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R35:2",
+      "net": "GND_L",
+      "gap_mm": 2.037
+     },
+     {
+      "pad": "D11:2",
+      "net": "GND_L",
+      "gap_mm": 5.56
+     },
+     {
+      "pad": "J3:2",
+      "net": "GND_L",
+      "gap_mm": 6.403
+     },
+     {
+      "pad": "TP43:1",
+      "net": "AOUT",
+      "gap_mm": 6.916
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 0.952
+     },
+     {
+      "pad": "R35:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.175
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C79:2": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R35:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.219
+     },
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.67
+     },
+     {
+      "pad": "J3:1",
+      "net": "GATE_OUT",
+      "gap_mm": 4.074
+     },
+     {
+      "pad": "D11:1",
+      "net": "GATE_OUT",
+      "gap_mm": 4.355
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R35:2",
+      "net": "GND_L",
+      "gap_mm": 1.194
+     },
+     {
+      "pad": "D11:2",
+      "net": "GND_L",
+      "gap_mm": 6.488
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   }
+  }
+ },
+ "item6_against_round4": {
+  "summary": "163 pad pairs against round4's 158: 6 added, 1 removed, 0 with another gap; 299 pads against 289, 0 on another net; pads with a via in them 0 against 0 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 163,
+  "pairs_added": [
+   {
+    "kind": "neighbor",
+    "a": "C80:1",
+    "b": "C80:2",
+    "net_a": "FA5",
+    "net_b": "0V_F",
+    "gap_mm": 1.8,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "D45:1",
+    "b": "D45:2",
+    "net_a": "FL5",
+    "net_b": "FA5",
+    "gap_mm": 0.7,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "D55:1",
+    "b": "D55:2",
+    "net_a": "FA5",
+    "net_b": "0V_F",
+    "gap_mm": 2.4,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "R45:1",
+    "b": "R45:2",
+    "net_a": "FIN5",
+    "net_b": "FA5",
+    "gap_mm": 1.8,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U45:1",
+    "b": "U45:2",
+    "net_a": "FL5",
+    "net_b": "0V_F",
+    "gap_mm": 1.9,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U45:4",
+    "b": "U45:3",
+    "net_a": "BTN_RC",
+    "net_b": "GND",
+    "gap_mm": 1.9,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "pairs_removed": [
+   {
+    "kind": "neighbor",
+    "a": "J9:1",
+    "b": "J9:2",
+    "net_a": "BTN_RC",
+    "net_b": "GND",
+    "gap_mm": 0.844,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "gap_changed": [],
+  "pads": 297,
+  "pads_added": [
+   "C80:1",
+   "C80:2",
+   "D45:1",
+   "D45:2",
+   "D55:1",
+   "D55:2",
+   "R45:1",
+   "R45:2",
+   "U45:1",
+   "U45:2",
+   "U45:3",
+   "U45:4"
+  ],
+  "pads_removed": [
+   "J9:1",
+   "J9:2"
+  ],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": false,
+  "same_circuit_changes_from_rev_a": false,
+  "same_substituted_text": false
+ },
+ "net_copper_neighbors": {
+  "about": "measured with pcbnew and shapely from the boards: copper of the named nets (tracks and vias, as drawn; zones are not included) to pads and to tracks and vias of other nets on the same copper layer. A track is under solder mask, so a pad near a track is not a bridge candidate of the fault list (that list is pad to pad); the gaps are given so the new routing can be judged",
+  "nets": [
+   "BTN_RC",
+   "FIN5",
+   "FA5",
+   "FL5"
+  ],
+  "this_board": {
+   "BTN_RC": {
+    "segments": 33,
+    "vias": 5,
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "outline_half_length_mm": 145.6,
+    "pads_of_other_nets_within_1mm": [
+     {
+      "pad": "U53:2",
+      "net": "NFAULT",
+      "gap_mm": 0.219
+     },
+     {
+      "pad": "U53:4",
+      "net": "GND",
+      "gap_mm": 0.225
+     },
+     {
+      "pad": "U53:1",
+      "net": "DWELL_WIN",
+      "gap_mm": 0.425
+     },
+     {
+      "pad": "C37:2",
+      "net": "GND",
+      "gap_mm": 0.575
+     },
+     {
+      "pad": "R61:1",
+      "net": "+3V3",
+      "gap_mm": 0.584
+     },
+     {
+      "pad": "R62:2",
+      "net": "FAULT_F",
+      "gap_mm": 0.662
+     },
+     {
+      "pad": "R61:2",
+      "net": "DW_RC",
+      "gap_mm": 0.721
+     },
+     {
+      "pad": "U50:3",
+      "net": "GND",
+      "gap_mm": 0.847
+     },
+     {
+      "pad": "U53:8",
+      "net": "+3V3",
+      "gap_mm": 0.859
+     },
+     {
+      "pad": "U53:7",
+      "net": "NDWELL",
+      "gap_mm": 0.925
+     },
+     {
+      "pad": "U53:6",
+      "net": "FAULT_F",
+      "gap_mm": 0.983
+     }
+    ],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "U53:2",
+      "net": "NFAULT",
+      "gap_mm": 0.219
+     },
+     {
+      "pad": "U53:4",
+      "net": "GND",
+      "gap_mm": 0.225
+     },
+     {
+      "pad": "U53:1",
+      "net": "DWELL_WIN",
+      "gap_mm": 0.425
+     },
+     {
+      "pad": "C37:2",
+      "net": "GND",
+      "gap_mm": 0.575
+     },
+     {
+      "pad": "R61:1",
+      "net": "+3V3",
+      "gap_mm": 0.584
+     },
+     {
+      "pad": "R62:2",
+      "net": "FAULT_F",
+      "gap_mm": 0.662
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "DW_C",
+      "gap_mm": 0.152
+     },
+     {
+      "net": "NFAULT",
+      "gap_mm": 0.152
+     },
+     {
+      "net": "GND",
+      "gap_mm": 0.232
+     },
+     {
+      "net": "DWELL_WIN",
+      "gap_mm": 0.35
+     },
+     {
+      "net": "GATE_DRV",
+      "gap_mm": 0.35
+     },
+     {
+      "net": "NDWELL",
+      "gap_mm": 0.44
+     }
+    ]
+   },
+   "FIN5": {
+    "segments": 1,
+    "vias": 0,
+    "layers": [
+     "F.Cu"
+    ],
+    "outline_half_length_mm": 4.1,
+    "pads_of_other_nets_within_1mm": [],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "R45:2",
+      "net": "FA5",
+      "gap_mm": 2.263
+     },
+     {
+      "pad": "J4:5",
+      "net": "0V_F",
+      "gap_mm": 2.66
+     },
+     {
+      "pad": "J4:4",
+      "net": "FIN4",
+      "gap_mm": 6.47
+     },
+     {
+      "pad": "R44:1",
+      "net": "FIN4",
+      "gap_mm": 6.645
+     },
+     {
+      "pad": "R44:2",
+      "net": "FL4",
+      "gap_mm": 7.117
+     },
+     {
+      "pad": "J1:1",
+      "net": "+24V_IN",
+      "gap_mm": 8.635
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "FA5",
+      "gap_mm": 2.725
+     },
+     {
+      "net": "FIN4",
+      "gap_mm": 7.42
+     },
+     {
+      "net": "FL4",
+      "gap_mm": 7.962
+     },
+     {
+      "net": "+24V_IN",
+      "gap_mm": 9.435
+     },
+     {
+      "net": "+24V_F",
+      "gap_mm": 10.673
+     },
+     {
+      "net": "FIN3",
+      "gap_mm": 11.23
+     }
+    ]
+   },
+   "FA5": {
+    "segments": 7,
+    "vias": 0,
+    "layers": [
+     "F.Cu"
+    ],
+    "outline_half_length_mm": 22.0,
+    "pads_of_other_nets_within_1mm": [],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "D45:1",
+      "net": "FL5",
+      "gap_mm": 1.038
+     },
+     {
+      "pad": "R45:1",
+      "net": "FIN5",
+      "gap_mm": 2.263
+     },
+     {
+      "pad": "C80:2",
+      "net": "0V_F",
+      "gap_mm": 2.275
+     },
+     {
+      "pad": "D55:2",
+      "net": "0V_F",
+      "gap_mm": 2.75
+     },
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 3.803
+     },
+     {
+      "pad": "J4:6",
+      "net": "FIN5",
+      "gap_mm": 4.818
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "FL5",
+      "gap_mm": 1.375
+     },
+     {
+      "net": "0V_F",
+      "gap_mm": 2.7
+     },
+     {
+      "net": "FIN5",
+      "gap_mm": 2.725
+     },
+     {
+      "net": "FL4",
+      "gap_mm": 7.22
+     },
+     {
+      "net": "+24V",
+      "gap_mm": 7.735
+     },
+     {
+      "net": "FIN4",
+      "gap_mm": 7.962
+     }
+    ]
+   },
+   "FL5": {
+    "segments": 2,
+    "vias": 0,
+    "layers": [
+     "F.Cu"
+    ],
+    "outline_half_length_mm": 7.6,
+    "pads_of_other_nets_within_1mm": [
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 0.8
+     }
+    ],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "U45:2",
+      "net": "0V_F",
+      "gap_mm": 0.8
+     },
+     {
+      "pad": "D45:2",
+      "net": "FA5",
+      "gap_mm": 1.038
+     },
+     {
+      "pad": "D54:2",
+      "net": "0V_F",
+      "gap_mm": 2.132
+     },
+     {
+      "pad": "D55:1",
+      "net": "FA5",
+      "gap_mm": 4.689
+     },
+     {
+      "pad": "U45:4",
+      "net": "BTN_RC",
+      "gap_mm": 5.2
+     },
+     {
+      "pad": "D54:1",
+      "net": "FL4",
+      "gap_mm": 5.431
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "FA5",
+      "gap_mm": 1.375
+     },
+     {
+      "net": "0V_F",
+      "gap_mm": 1.5
+     },
+     {
+      "net": "FL4",
+      "gap_mm": 5.798
+     },
+     {
+      "net": "BTN_RC",
+      "gap_mm": 5.823
+     },
+     {
+      "net": "GND",
+      "gap_mm": 6.429
+     },
+     {
+      "net": "FA2",
+      "gap_mm": 8.24
+     }
+    ]
+   }
+  },
+  "round4_board": {
+   "BTN_RC": {
+    "segments": 15,
+    "vias": 2,
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "outline_half_length_mm": 47.6,
+    "pads_of_other_nets_within_1mm": [
+     {
+      "pad": "U53:2",
+      "net": "NFAULT",
+      "gap_mm": 0.225
+     },
+     {
+      "pad": "U53:4",
+      "net": "GND",
+      "gap_mm": 0.225
+     },
+     {
+      "pad": "R61:1",
+      "net": "+3V3",
+      "gap_mm": 0.584
+     },
+     {
+      "pad": "R61:2",
+      "net": "DW_RC",
+      "gap_mm": 0.721
+     },
+     {
+      "pad": "U53:1",
+      "net": "DWELL_WIN",
+      "gap_mm": 0.725
+     },
+     {
+      "pad": "U50:3",
+      "net": "GND",
+      "gap_mm": 0.847
+     }
+    ],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "U53:2",
+      "net": "NFAULT",
+      "gap_mm": 0.225
+     },
+     {
+      "pad": "U53:4",
+      "net": "GND",
+      "gap_mm": 0.225
+     },
+     {
+      "pad": "R61:1",
+      "net": "+3V3",
+      "gap_mm": 0.584
+     },
+     {
+      "pad": "R61:2",
+      "net": "DW_RC",
+      "gap_mm": 0.721
+     },
+     {
+      "pad": "U53:1",
+      "net": "DWELL_WIN",
+      "gap_mm": 0.725
+     },
+     {
+      "pad": "U50:3",
+      "net": "GND",
+      "gap_mm": 0.847
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "DW_C",
+      "gap_mm": 0.152
+     },
+     {
+      "net": "NFAULT",
+      "gap_mm": 0.152
+     },
+     {
+      "net": "GND",
+      "gap_mm": 0.232
+     },
+     {
+      "net": "BTN",
+      "gap_mm": 0.503
+     },
+     {
+      "net": "+3V3",
+      "gap_mm": 0.787
+     },
+     {
+      "net": "DWELL_WIN",
+      "gap_mm": 0.8
+     }
+    ]
+   },
+   "FIN5": {
+    "no_copper": true
+   },
+   "FA5": {
+    "no_copper": true
+   },
+   "FL5": {
+    "no_copper": true
+   }
+  },
+  "within_1mm_here_and_not_on_round4": {
+   "BTN_RC": [
+    {
+     "pad": "C37:2",
+     "net": "GND",
+     "gap_mm": 0.575
+    },
+    {
+     "pad": "R62:2",
+     "net": "FAULT_F",
+     "gap_mm": 0.662
+    },
+    {
+     "pad": "U53:8",
+     "net": "+3V3",
+     "gap_mm": 0.859
+    },
+    {
+     "pad": "U53:7",
+     "net": "NDWELL",
+     "gap_mm": 0.925
+    },
+    {
+     "pad": "U53:6",
+     "net": "FAULT_F",
+     "gap_mm": 0.983
+    }
+   ],
+   "FIN5": [],
+   "FA5": [],
+   "FL5": [
+    {
+     "pad": "U45:2",
+     "net": "0V_F",
+     "gap_mm": 0.8
+    }
+   ]
+  }
+ }
+}

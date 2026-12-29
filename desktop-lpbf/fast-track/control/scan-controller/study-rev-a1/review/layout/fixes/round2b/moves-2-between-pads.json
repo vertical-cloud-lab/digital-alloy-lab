@@ -1,0 +1,265 @@
+{
+ "source": "step1.kicad_pcb",
+ "other_gap_mm": 0.3,
+ "own_gap_mm": 0.1,
+ "reach_mm": 1.6,
+ "moved": 10,
+ "stuck": [],
+ "moves": [
+  {
+   "part": "C41",
+   "value": "1uF",
+   "pad": "C41.2",
+   "net": "GND_L",
+   "other_pad": "C41.1",
+   "other_net": "VREF_2V5",
+   "was": [
+    83.0625,
+    68.25
+   ],
+   "now": [
+    81.9125,
+    69.15
+   ],
+   "moved_mm": 1.46,
+   "ring_to_other_pad_was": 0.2,
+   "ring_to_other_pad_now": 1.23,
+   "stub_width_mm": 0.3,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": []
+  },
+  {
+   "part": "R63",
+   "value": "10k",
+   "pad": "R63.1",
+   "net": "+3V3",
+   "other_pad": "R63.2",
+   "other_net": "BTN_RC",
+   "was": [
+    56.6,
+    29.85
+   ],
+   "now": [
+    57.9,
+    29.05
+   ],
+   "moved_mm": 1.53,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 1.08,
+   "stub_width_mm": 0.4,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": [
+    {
+     "layer": "In2.Cu",
+     "width_mm": 0.4
+    }
+   ]
+  },
+  {
+   "part": "R52",
+   "value": "10k",
+   "pad": "R52.1",
+   "net": "+3V3",
+   "other_pad": "R52.2",
+   "other_net": "IN2",
+   "was": [
+    139.695,
+    28.04
+   ],
+   "now": [
+    138.895,
+    29.34
+   ],
+   "moved_mm": 1.53,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 1.08,
+   "stub_width_mm": 0.4,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": [
+    {
+     "layer": "B.Cu",
+     "width_mm": 0.4
+    }
+   ]
+  },
+  {
+   "part": "R2",
+   "value": "10k 1%",
+   "pad": "R2.2",
+   "net": "GND",
+   "other_pad": "R2.1",
+   "other_net": "BUCK_FB",
+   "was": [
+    151.625,
+    41.005
+   ],
+   "now": [
+    150.825,
+    40.505
+   ],
+   "moved_mm": 0.94,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 1.08,
+   "stub_width_mm": 0.3,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": []
+  },
+  {
+   "part": "C18",
+   "value": "10uF",
+   "pad": "C18.2",
+   "net": "GND",
+   "other_pad": "C18.1",
+   "other_net": "+5V",
+   "was": [
+    70.35,
+    46.73
+   ],
+   "now": [
+    71.25,
+    45.58
+   ],
+   "moved_mm": 1.46,
+   "ring_to_other_pad_was": 0.2,
+   "ring_to_other_pad_now": 1.23,
+   "stub_width_mm": 0.3,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": []
+  },
+  {
+   "part": "C10",
+   "value": "10uF",
+   "pad": "C10.2",
+   "net": "GND",
+   "other_pad": "C10.1",
+   "other_net": "VSYS",
+   "was": [
+    163.54,
+    43.49
+   ],
+   "now": [
+    162.39,
+    44.39
+   ],
+   "moved_mm": 1.46,
+   "ring_to_other_pad_was": 0.2,
+   "ring_to_other_pad_now": 1.23,
+   "stub_width_mm": 0.3,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": []
+  },
+  {
+   "part": "R16",
+   "value": "47R",
+   "pad": "R16.1",
+   "net": "AUX1_RAW",
+   "other_pad": "R16.2",
+   "other_net": "AUX1",
+   "was": [
+    82.9625,
+    14.925
+   ],
+   "now": [
+    82.4625,
+    14.125
+   ],
+   "moved_mm": 0.94,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 1.08,
+   "stub_width_mm": 0.2,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": [
+    {
+     "layer": "In2.Cu",
+     "width_mm": 0.2
+    }
+   ]
+  },
+  {
+   "part": "R13",
+   "value": "150R",
+   "pad": "R13.1",
+   "net": "ARM",
+   "other_pad": "R13.2",
+   "other_net": "OPTO_A_A",
+   "was": [
+    81.22,
+    41.71
+   ],
+   "now": [
+    80.72,
+    40.91
+   ],
+   "moved_mm": 0.94,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 1.08,
+   "stub_width_mm": 0.2,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": [
+    {
+     "layer": "In2.Cu",
+     "width_mm": 0.2
+    }
+   ]
+  },
+  {
+   "part": "R11",
+   "value": "10k",
+   "pad": "R11.1",
+   "net": "+3V3",
+   "other_pad": "R11.2",
+   "other_net": "WD_CLR",
+   "was": [
+    61.325,
+    12.85
+   ],
+   "now": [
+    61.225,
+    12.6
+   ],
+   "moved_mm": 0.27,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 0.34,
+   "stub_width_mm": 0.4,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": [
+    {
+     "layer": "In2.Cu",
+     "width_mm": 0.4
+    }
+   ]
+  },
+  {
+   "part": "R5",
+   "value": "13.7k 1%",
+   "pad": "R5.2",
+   "net": "GND",
+   "other_pad": "R5.1",
+   "other_net": "BUCK_EN",
+   "was": [
+    145.575,
+    42.735
+   ],
+   "now": [
+    144.775,
+    42.235
+   ],
+   "moved_mm": 0.94,
+   "ring_to_other_pad_was": 0.16,
+   "ring_to_other_pad_now": 1.08,
+   "stub_width_mm": 0.3,
+   "old_stub_segments_removed": 1,
+   "cuts_a_pour": false,
+   "tracks_extended": []
+  }
+ ]
+}

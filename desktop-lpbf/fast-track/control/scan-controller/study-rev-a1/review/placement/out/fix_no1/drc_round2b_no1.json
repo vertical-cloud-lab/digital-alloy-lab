@@ -1,0 +1,63 @@
+{
+ "what": "KiCad 9.0.8 DRC (kicad-cli pcb drc --severity-all, each board with round 2b's .kicad_pro and .kicad_dru beside it under its own name, zones refilled by reroute_moves.py) on the layout review's round2b.kicad_pcb and on round2b_no1.kicad_pcb: the same board with the four parts of finding No. 1 moved (moves.json) and rerouted (reroute_moves.py)",
+ "round2b": {
+  "violations": {
+   "copper_sliver": 2,
+   "silk_edge_clearance": 12,
+   "silk_over_copper": 85,
+   "track_dangling": 1
+  },
+  "total": 100,
+  "unconnected": 0
+ },
+ "round2b_no1": {
+  "violations": {
+   "copper_sliver": 2,
+   "silk_edge_clearance": 12,
+   "silk_over_copper": 85,
+   "track_dangling": 1
+  },
+  "total": 100,
+  "unconnected": 0
+ },
+ "new": [
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "PCB text '24 V to 5 V buck' on F.Silkscreen"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C10"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C4"
+   ]
+  }
+ ],
+ "gone": [
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of R7"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of TP2"
+   ]
+  },
+  {
+   "type": "silk_over_copper",
+   "items": [
+    "Reference field of C5"
+   ]
+  }
+ ]
+}

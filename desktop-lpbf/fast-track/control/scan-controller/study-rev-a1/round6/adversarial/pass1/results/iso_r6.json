@@ -1,0 +1,654 @@
+{
+ "board": "/tmp/r6adv1/work/r6.kicad_pcb",
+ "refill_area_changes_mm2": {
+  "LOGIC pour/GND/F.Cu": [
+   6933.001,
+   6976.7313
+  ],
+  "LOGIC pour/GND/B.Cu": [
+   7670.8305,
+   7681.5684
+  ],
+  "LOGIC plane/GND/In1.Cu": [
+   8529.0858,
+   8539.8237
+  ],
+  "LOGIC pour/GND/In2.Cu": [
+   6930.0092,
+   6969.7941
+  ]
+ },
+ "board_vs_design": {
+  "parts": 229,
+  "pads_checked": 734,
+  "errors": []
+ },
+ "nets_with_pads_in_more_than_one_region": {
+  "GND_L": [
+   "BARRIER",
+   "LASER"
+  ],
+  "GND_H": [
+   "BARRIER",
+   "HEAD"
+  ],
+  "+5V": [
+   "BARRIER",
+   "LOGIC"
+  ]
+ },
+ "mixed_domain_nets_on_copper": [],
+ "gaps": {
+  "F.Cu LOGIC|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 2.8265,
+   "a": "track +5V F.Cu (110.700,48.730)-(110.700,47.852) w0.40",
+   "b": "zone GND_L 'LASER pour' F.Cu"
+  },
+  "F.Cu LOGIC|LASER window around U20": {
+   "min_gap_mm": 3.6975,
+   "a": "track +5V F.Cu (110.700,47.852)-(69.350,47.852) w0.40 at (108.500,48.052)",
+   "b": "zone GND_L 'LASER pour' F.Cu at (108.500,51.750)"
+  },
+  "F.Cu LOGIC|HEAD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 2.8265,
+   "a": "track +5V F.Cu (63.000,48.730)-(65.000,46.730) w0.40",
+   "b": "zone GND_H 'HEAD pour' F.Cu"
+  },
+  "F.Cu LOGIC|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' F.Cu",
+   "b": "zone 0V_F 'FIELD pour' F.Cu"
+  },
+  "F.Cu HEAD|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_H 'HEAD pour' F.Cu",
+   "b": "zone GND_L 'LASER pour' F.Cu"
+  },
+  "F.Cu LASER|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_L 'LASER pour' F.Cu",
+   "b": "zone 0V_F 'FIELD pour' F.Cu"
+  },
+  "F.Cu copper inside the barrier band x 92..112": [
+   "pad PS2.2 +5V (110.700,48.730)",
+   "pad PS2.3 GND_L (110.700,51.270)",
+   "track +5V F.Cu (110.700,48.730)-(110.700,47.852) w0.40",
+   "zone GND_L 'LASER pour' F.Cu"
+  ],
+  "In1.Cu LOGIC|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC plane' In1.Cu",
+   "b": "zone GND_L 'LASER plane' In1.Cu"
+  },
+  "In1.Cu LOGIC|LASER window around U20": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC plane' In1.Cu at (108.500,48.250)",
+   "b": "zone GND_L 'LASER plane' In1.Cu at (108.500,51.750)"
+  },
+  "In1.Cu LOGIC|HEAD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC plane' In1.Cu",
+   "b": "zone GND_H 'HEAD plane' In1.Cu"
+  },
+  "In1.Cu LOGIC|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC plane' In1.Cu",
+   "b": "zone 0V_F 'FIELD plane' In1.Cu"
+  },
+  "In1.Cu HEAD|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_H 'HEAD plane' In1.Cu",
+   "b": "zone GND_L 'LASER plane' In1.Cu"
+  },
+  "In1.Cu LASER|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_L 'LASER plane' In1.Cu",
+   "b": "zone 0V_F 'FIELD plane' In1.Cu"
+  },
+  "In1.Cu copper inside the barrier band x 92..112": [
+   "pad PS2.2 +5V (110.700,48.730)",
+   "pad PS2.3 GND_L (110.700,51.270)",
+   "zone GND 'LOGIC plane' In1.Cu",
+   "zone GND_L 'LASER plane' In1.Cu"
+  ],
+  "In2.Cu LOGIC|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' In2.Cu",
+   "b": "zone GND_L 'LASER pour' In2.Cu"
+  },
+  "In2.Cu LOGIC|LASER window around U20": {
+   "min_gap_mm": 3.9295,
+   "a": "track IN2 In2.Cu (100.746,47.721)-(101.094,47.372) w0.20 at (100.746,47.821)",
+   "b": "zone GND_L 'LASER pour' In2.Cu at (100.746,51.750)"
+  },
+  "In2.Cu LOGIC|HEAD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 2.8265,
+   "a": "track +5V In2.Cu (60.597,46.328)-(63.000,48.730) w0.40",
+   "b": "zone GND_H 'HEAD pour' In2.Cu"
+  },
+  "In2.Cu LOGIC|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' In2.Cu",
+   "b": "zone 0V_F 'FIELD pour' In2.Cu"
+  },
+  "In2.Cu HEAD|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_H 'HEAD pour' In2.Cu",
+   "b": "zone GND_L 'LASER pour' In2.Cu"
+  },
+  "In2.Cu LASER|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_L 'LASER pour' In2.Cu",
+   "b": "zone 0V_F 'FIELD pour' In2.Cu"
+  },
+  "In2.Cu copper inside the barrier band x 92..112": [
+   "pad PS2.2 +5V (110.700,48.730)",
+   "pad PS2.3 GND_L (110.700,51.270)",
+   "zone GND 'LOGIC pour' In2.Cu",
+   "zone GND_L 'LASER pour' In2.Cu"
+  ],
+  "B.Cu LOGIC|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' B.Cu",
+   "b": "zone GND_L 'LASER pour' B.Cu"
+  },
+  "B.Cu LOGIC|LASER window around U20": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' B.Cu at (108.500,48.250)",
+   "b": "zone GND_L 'LASER pour' B.Cu at (108.500,51.750)"
+  },
+  "B.Cu LOGIC|HEAD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' B.Cu",
+   "b": "zone GND_H 'HEAD pour' B.Cu"
+  },
+  "B.Cu LOGIC|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND 'LOGIC pour' B.Cu",
+   "b": "zone 0V_F 'FIELD pour' B.Cu"
+  },
+  "B.Cu HEAD|LASER (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_H 'HEAD pour' B.Cu",
+   "b": "zone GND_L 'LASER pour' B.Cu"
+  },
+  "B.Cu LASER|FIELD (PS1 and PS2 pads left out)": {
+   "min_gap_mm": 3.5,
+   "a": "zone GND_L 'LASER pour' B.Cu",
+   "b": "zone 0V_F 'FIELD pour' B.Cu"
+  },
+  "B.Cu copper inside the barrier band x 92..112": [
+   "pad PS2.2 +5V (110.700,48.730)",
+   "pad PS2.3 GND_L (110.700,51.270)",
+   "zone GND 'LOGIC pour' B.Cu",
+   "zone GND_L 'LASER pour' B.Cu"
+  ]
+ },
+ "rule_areas": [
+  {
+   "name": "Edge",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     0.0,
+     99.35
+    ],
+    [
+     166.0,
+     99.35
+    ],
+    [
+     166.0,
+     100.0
+    ],
+    [
+     0.0,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Edge",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.65,
+     0.0
+    ],
+    [
+     0.65,
+     100.0
+    ],
+    [
+     0.0,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     52.805,
+     48.25
+    ],
+    [
+     61.6,
+     48.25
+    ],
+    [
+     61.6,
+     51.75
+    ],
+    [
+     52.805,
+     51.75
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     0.0,
+     48.25
+    ],
+    [
+     47.195,
+     48.25
+    ],
+    [
+     47.195,
+     51.75
+    ],
+    [
+     0.0,
+     51.75
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Edge",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     165.35,
+     0.0
+    ],
+    [
+     166.0,
+     0.0
+    ],
+    [
+     166.0,
+     100.0
+    ],
+    [
+     165.35,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier B1",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     71.25,
+     51.75
+    ],
+    [
+     74.75,
+     51.75
+    ],
+    [
+     74.75,
+     100.0
+    ],
+    [
+     71.25,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier B2",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     113.0,
+     51.75
+    ],
+    [
+     116.5,
+     51.75
+    ],
+    [
+     116.5,
+     100.0
+    ],
+    [
+     113.0,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier under PS1",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     61.6,
+     49.73
+    ],
+    [
+     64.4,
+     49.73
+    ],
+    [
+     64.4,
+     50.27
+    ],
+    [
+     61.6,
+     50.27
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier under U32",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     47.195,
+     48.7
+    ],
+    [
+     52.805,
+     48.7
+    ],
+    [
+     52.805,
+     51.3
+    ],
+    [
+     47.195,
+     51.3
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     112.1,
+     48.25
+    ],
+    [
+     144.0,
+     48.25
+    ],
+    [
+     144.0,
+     51.75
+    ],
+    [
+     112.1,
+     51.75
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier B3",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     140.5,
+     51.75
+    ],
+    [
+     144.0,
+     51.75
+    ],
+    [
+     144.0,
+     100.0
+    ],
+    [
+     140.5,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier under PS2",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     109.3,
+     49.73
+    ],
+    [
+     112.1,
+     49.73
+    ],
+    [
+     112.1,
+     50.27
+    ],
+    [
+     109.3,
+     50.27
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Edge",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     166.0,
+     0.0
+    ],
+    [
+     166.0,
+     0.65
+    ],
+    [
+     0.0,
+     0.65
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Notch",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     76.35,
+     93.55
+    ],
+    [
+     89.65,
+     93.55
+    ],
+    [
+     89.65,
+     100.0
+    ],
+    [
+     76.35,
+     100.0
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  },
+  {
+   "name": "Isolation barrier",
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "pts": [
+    [
+     64.4,
+     48.25
+    ],
+    [
+     109.3,
+     48.25
+    ],
+    [
+     109.3,
+     51.75
+    ],
+    [
+     64.4,
+     51.75
+    ]
+   ],
+   "no_tracks": true,
+   "no_vias": true,
+   "no_pour": true,
+   "no_pads": false
+  }
+ ]
+}

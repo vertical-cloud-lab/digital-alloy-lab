@@ -1,0 +1,157 @@
+{
+ "topology": {
+  "J1_pin1": "+24V_IN",
+  "J1_pin2": "GND",
+  "F1": [
+   "+24V_IN",
+   "+24V_F"
+  ],
+  "D1": [
+   "+24V",
+   "+24V_F"
+  ],
+  "R37": [
+   "GND",
+   "CHASSIS_E"
+  ],
+  "MH3": [
+   "CHASSIS_E"
+  ],
+  "pico_ground_pins": [
+   "GND"
+  ]
+ },
+ "checks": {
+  "J1 pin 2 is the board's GND": true,
+  "J1 pin 1 goes to F1 and nowhere else first": true,
+  "D1 follows F1 (same net on one pad each)": true,
+  "R37 joins GND to the chassis net": true,
+  "MH3 is on the chassis net": true,
+  "every Pico ground pin is the board's GND": true
+ },
+ "parts_on_chassis_net": [
+  "C51",
+  "MH3",
+  "R37"
+ ],
+ "parts_on_j1_plus_net": [
+  "F1",
+  "J1"
+ ],
+ "loop": {
+  "common": {
+   "feed_core_1p41m_20awg": 0.046953,
+   "cabinet_wiring_x2_to_x4_18awg_2m": 0.042,
+   "j1_terminal_and_board_copper": 0.005
+  },
+  "through_r37": {
+   "r37_0805_jumper": 0.02,
+   "standoff_box_stud": 0.005,
+   "pe_strap_1m_4mm2": 0.0043,
+   "cabinet_pe_bar_to_x2_8": 0.01
+  },
+  "through_usb": {
+   "pico_ground_to_usb_shell": 0.01,
+   "usb_cable_ground_1p5m": 0.05051383399209486,
+   "pi_ground_wire_206_18awg_1m": 0.021
+  },
+  "r_common": 0.09395300000000001,
+  "r_r37": 0.0393,
+  "r_usb": 0.08151383399209486
+ },
+ "cases": [
+  {
+   "c_out_uF": 1000.0,
+   "i_lim_A": 11.0,
+   "with_r37": {
+    "peak_A": 177.2,
+    "i2t_first_20ms_A2s": 4.79,
+    "v_at_20ms": 1.49,
+    "steady_A": 11.0
+   },
+   "share_in_r37": 0.675,
+   "r37_steady_A": 7.4,
+   "r37_steady_W": 1.1,
+   "r37_i2t_20ms": 2.18,
+   "usb_steady_A_with_r37": 3.6,
+   "after_r37_opens": {
+    "peak_A": 126.0,
+    "i2t_first_20ms_A2s": 4.16,
+    "v_at_20ms": 2.1,
+    "steady_A": 11.0
+   },
+   "usb_ground_W_after": 6.1
+  },
+  {
+   "c_out_uF": 1000.0,
+   "i_lim_A": 15.0,
+   "with_r37": {
+    "peak_A": 177.2,
+    "i2t_first_20ms_A2s": 6.95,
+    "v_at_20ms": 2.03,
+    "steady_A": 15.0
+   },
+   "share_in_r37": 0.675,
+   "r37_steady_A": 10.1,
+   "r37_steady_W": 2.05,
+   "r37_i2t_20ms": 3.16,
+   "usb_steady_A_with_r37": 4.9,
+   "after_r37_opens": {
+    "peak_A": 126.0,
+    "i2t_first_20ms_A2s": 6.31,
+    "v_at_20ms": 2.86,
+    "steady_A": 15.0
+   },
+   "usb_ground_W_after": 11.4
+  },
+  {
+   "c_out_uF": 3000.0,
+   "i_lim_A": 11.0,
+   "with_r37": {
+    "peak_A": 177.2,
+    "i2t_first_20ms_A2s": 9.52,
+    "v_at_20ms": 1.49,
+    "steady_A": 11.0
+   },
+   "share_in_r37": 0.675,
+   "r37_steady_A": 7.4,
+   "r37_steady_W": 1.1,
+   "r37_i2t_20ms": 4.33,
+   "usb_steady_A_with_r37": 3.6,
+   "after_r37_opens": {
+    "peak_A": 126.0,
+    "i2t_first_20ms_A2s": 7.64,
+    "v_at_20ms": 2.1,
+    "steady_A": 11.0
+   },
+   "usb_ground_W_after": 6.1
+  },
+  {
+   "c_out_uF": 3000.0,
+   "i_lim_A": 15.0,
+   "with_r37": {
+    "peak_A": 177.2,
+    "i2t_first_20ms_A2s": 11.82,
+    "v_at_20ms": 2.03,
+    "steady_A": 15.0
+   },
+   "share_in_r37": 0.675,
+   "r37_steady_A": 10.1,
+   "r37_steady_W": 2.05,
+   "r37_i2t_20ms": 5.38,
+   "usb_steady_A_with_r37": 4.9,
+   "after_r37_opens": {
+    "peak_A": 126.0,
+    "i2t_first_20ms_A2s": 9.92,
+    "v_at_20ms": 2.86,
+    "steady_A": 15.0
+   },
+   "usb_ground_W_after": 11.4
+  }
+ ],
+ "ratings": {
+  "r37_jumper_rated_A": 2.0,
+  "usb_micro_b_contact_rated_A": 1.8,
+  "note": "typical ratings: a 0805 jumper 2 A; a micro-B ground contact 1.8 A"
+ }
+}

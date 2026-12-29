@@ -1,0 +1,38 @@
+{
+ "compared": "round4/order/scan-controller-gerbers.zip (commit 2f9a2604) against round2/rev-a1-round2-gerbers.zip, both unpacked in scratch folders",
+ "outline_gerber_identical_apart_from_header_lines": true,
+ "unplated_drill_file_identical_apart_from_header_lines": true,
+ "job_file": {
+  "layer_functions_equal": true,
+  "stackup_equal": true,
+  "size_mm": [
+   166.1,
+   100.1
+  ],
+  "layers": 4,
+  "board_thickness_mm": 1.6,
+  "layer_functions": [
+   "Copper,L1,Top",
+   "Copper,L2,Inr",
+   "Copper,L3,Inr",
+   "Copper,L4,Bot"
+  ]
+ },
+ "plated_holes_over_0_45_mm": {
+  "round2": 102,
+  "round4": 102,
+  "identical_in_size_and_place": true,
+  "by_size_mm": {
+   "0.5": 32,
+   "1.0": 53,
+   "1.4": 9,
+   "1.6": 2,
+   "3.2": 6
+  }
+ },
+ "via_size_holes": {
+  "round2": 351,
+  "round4": 354,
+  "in_common": 321
+ }
+}

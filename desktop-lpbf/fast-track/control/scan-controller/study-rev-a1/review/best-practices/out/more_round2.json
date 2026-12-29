@@ -1,0 +1,384 @@
+{
+ "zone_fill_current": {
+  "zones_layers": 16,
+  "changed_by_refill": []
+ },
+ "via_mask_openings_front_back": {
+  "(False, False)": 351
+ },
+ "connector_pins": {
+  "J1": {
+   "1": "+24V_IN",
+   "2": "GND"
+  },
+  "J2": {
+   "0": "CHASSIS",
+   "1": "CLK_N",
+   "2": "SYNC_N",
+   "3": "X_N",
+   "4": "Y_N",
+   "5": "Z_N",
+   "6": "ST_N",
+   "7": "unconnected-(J2-Pad7)",
+   "8": "unconnected-(J2-Pad8)",
+   "9": "unconnected-(J2-Pad9)",
+   "10": "unconnected-(J2-Pad10)",
+   "11": "unconnected-(J2-Pad11)",
+   "12": "unconnected-(J2-Pad12)",
+   "13": "unconnected-(J2-Pad13)",
+   "14": "CLK_P",
+   "15": "SYNC_P",
+   "16": "X_P",
+   "17": "Y_P",
+   "18": "Z_P",
+   "19": "ST_P",
+   "20": "unconnected-(J2-P20-Pad20)",
+   "21": "unconnected-(J2-P21-Pad21)",
+   "22": "unconnected-(J2-P22-Pad22)",
+   "23": "unconnected-(J2-P23-Pad23)",
+   "24": "unconnected-(J2-P24-Pad24)",
+   "25": "unconnected-(J2-P25-Pad25)"
+  },
+  "J3": {
+   "1": "GATE_OUT",
+   "2": "GND_L",
+   "3": "AOUT",
+   "4": "GND_L"
+  },
+  "J4": {
+   "1": "FIN1",
+   "2": "FIN2",
+   "3": "FIN3",
+   "4": "FIN4",
+   "5": "0V_F"
+  },
+  "J9": {
+   "1": "BTN_RC",
+   "2": "GND"
+  },
+  "J7": {
+   "1": "AUX1",
+   "2": "AUX2",
+   "3": "GND",
+   "4": "GND"
+  },
+  "JP1": {
+   "1": "SERVICE",
+   "2": "GND"
+  },
+  "JP2": {
+   "1": "DW_JP",
+   "2": "DW_RC"
+  },
+  "J6": {
+   "1": "+3V3_AUX",
+   "2": "GND",
+   "3": "ETH_SCK",
+   "4": "ETH_MOSI",
+   "5": "ETH_MISO",
+   "6": "ETH_CS",
+   "7": "unconnected-(J6-Pin_7-Pad7)",
+   "8": "ETH_RST",
+   "9": "+5V",
+   "10": "GND"
+  }
+ },
+ "copper_path_from_connector_mm": {
+  "CLK_P from J2.14": {
+   "D20.2": 10.7,
+   "U33.6": 23.0
+  },
+  "CLK_N from J2.1": {
+   "D20.1": 4.0,
+   "U33.7": 20.1
+  },
+  "SYNC_P from J2.15": {
+   "D21.2": 8.6,
+   "U34.6": 21.3
+  },
+  "SYNC_N from J2.2": {
+   "D21.1": 5.1,
+   "U34.7": 18.2
+  },
+  "X_P from J2.16": {
+   "D22.2": 7.7,
+   "U35.6": 22.8
+  },
+  "X_N from J2.3": {
+   "D22.1": 8.0,
+   "U35.7": 22.2
+  },
+  "Y_P from J2.17": {
+   "D23.2": 9.8,
+   "U36.6": 20.5
+  },
+  "Y_N from J2.4": {
+   "D23.1": 7.8,
+   "U36.7": 22.0
+  },
+  "ST_P from J2.19": {
+   "D25.2": 15.4,
+   "U38.6": 28.4,
+   "R20.1": 31.1,
+   "R21.2": 33.2
+  },
+  "ST_N from J2.6": {
+   "D25.1": 11.7,
+   "R22.1": 17.3,
+   "R20.2": 20.4,
+   "U38.7": 23.0
+  },
+  "GATE_OUT from J3.1": {
+   "R35.1": 4.7,
+   "TP44.1": 7.8,
+   "D11.1": 11.0,
+   "R34.2": 23.1
+  },
+  "AOUT from J3.3": {
+   "D10.1": 4.1,
+   "R30.1": 6.5,
+   "TP43.1": 7.6,
+   "R29.2": 21.4
+  },
+  "+24V_IN from J1.1": {
+   "F1.1": 4.1
+  },
+  "+24V from D1.1": {
+   "C2.1": 3.3,
+   "D2.1": 3.6,
+   "R4.1": 42.1,
+   "U1.2": 52.2,
+   "C1.1": 53.2,
+   "C3.1": 57.6,
+   "TP1.1": 60.4
+  },
+  "FIN1 from J4.1": {
+   "R41.1": 3.8
+  },
+  "FIN4 from J4.4": {
+   "R44.1": 3.8
+  },
+  "BTN_RC from J9.1": {
+   "SW2.1": 3.2,
+   "R63.2": 5.7,
+   "C64.1": 5.9,
+   "U53.3": 31.8
+  }
+ },
+ "mounting_holes": [
+  {
+   "ref": "MH1",
+   "at": [
+    5.0,
+    5.0
+   ],
+   "net": [
+    "unconnected-(MH1-Pad1)"
+   ],
+   "to_edge_mm": 5.0,
+   "F.Cu_tracks_pads_vias_within_4.5mm": [],
+   "F.Cu_pour_mm": 3.5,
+   "B.Cu_tracks_pads_vias_within_4.5mm": [],
+   "B.Cu_pour_mm": 3.5,
+   "courtyards_within_6mm": []
+  },
+  {
+   "ref": "MH2",
+   "at": [
+    5.0,
+    93.0
+   ],
+   "net": [
+    "CHASSIS"
+   ],
+   "to_edge_mm": 5.0,
+   "F.Cu_tracks_pads_vias_within_4.5mm": [
+    [
+     2.25,
+     "track",
+     "CHASSIS"
+    ]
+   ],
+   "F.Cu_pour_mm": 3.5,
+   "B.Cu_tracks_pads_vias_within_4.5mm": [],
+   "B.Cu_pour_mm": 3.5,
+   "courtyards_within_6mm": [
+    [
+     4.28,
+     "C32"
+    ],
+    [
+     4.96,
+     "J2"
+    ]
+   ]
+  },
+  {
+   "ref": "MH3",
+   "at": [
+    161.0,
+    93.0
+   ],
+   "net": [
+    "CHASSIS_E"
+   ],
+   "to_edge_mm": 5.0,
+   "F.Cu_tracks_pads_vias_within_4.5mm": [
+    [
+     2.25,
+     "track",
+     "CHASSIS_E"
+    ],
+    [
+     2.25,
+     "track",
+     "CHASSIS_E"
+    ],
+    [
+     2.3,
+     "track",
+     "CHASSIS_E"
+    ],
+    [
+     2.35,
+     "track",
+     "CHASSIS_E"
+    ],
+    [
+     4.47,
+     "pad R37:2",
+     "CHASSIS_E"
+    ]
+   ],
+   "F.Cu_pour_mm": 3.5,
+   "B.Cu_tracks_pads_vias_within_4.5mm": [],
+   "B.Cu_pour_mm": 3.5,
+   "courtyards_within_6mm": [
+    [
+     3.91,
+     "J1"
+    ],
+    [
+     4.22,
+     "R37"
+    ],
+    [
+     4.38,
+     "C51"
+    ]
+   ]
+  },
+  {
+   "ref": "MH4",
+   "at": [
+    106.0,
+    5.0
+   ],
+   "net": [
+    "unconnected-(MH4-Pad1)"
+   ],
+   "to_edge_mm": 5.0,
+   "F.Cu_tracks_pads_vias_within_4.5mm": [
+    [
+     3.53,
+     "track",
+     "XY_SYNC"
+    ]
+   ],
+   "F.Cu_pour_mm": 3.5,
+   "B.Cu_tracks_pads_vias_within_4.5mm": [],
+   "B.Cu_pour_mm": 3.5,
+   "courtyards_within_6mm": []
+  }
+ ],
+ "zone_pad_connection": {
+  "zones": {
+   "('0V_F', 1, 0.4, 0.3)": 4,
+   "('GND_H', 1, 0.4, 0.3)": 4,
+   "('GND', 1, 0.4, 0.3)": 4,
+   "('GND_L', 1, 0.4, 0.3)": 4
+  },
+  "pad_overrides": {
+   "(-1, False)": 676,
+   "(2, False)": 2,
+   "(-1, True)": 66,
+   "(2, True)": 36
+  },
+  "legend": "ZONE_CONNECTION: -1 inherited, 0 none, 1 thermal spokes, 2 solid, 3 spokes for through-hole only"
+ },
+ "outline": [
+  {
+   "shape": "Line",
+   "start": [
+    0.0,
+    0.0
+   ],
+   "end": [
+    166.0,
+    0.0
+   ],
+   "w": 0.1
+  },
+  {
+   "shape": "Line",
+   "start": [
+    0.0,
+    100.0
+   ],
+   "end": [
+    0.0,
+    0.0
+   ],
+   "w": 0.1
+  },
+  {
+   "shape": "Line",
+   "start": [
+    77.003,
+    100.0
+   ],
+   "end": [
+    0.0,
+    100.0
+   ],
+   "w": 0.1
+  },
+  {
+   "shape": "Arc",
+   "start": [
+    77.003,
+    100.0
+   ],
+   "end": [
+    88.997,
+    100.0
+   ],
+   "w": 0.1,
+   "radius": 6.0
+  },
+  {
+   "shape": "Line",
+   "start": [
+    166.0,
+    0.0
+   ],
+   "end": [
+    166.0,
+    100.0
+   ],
+   "w": 0.1
+  },
+  {
+   "shape": "Line",
+   "start": [
+    166.0,
+    100.0
+   ],
+   "end": [
+    88.997,
+    100.0
+   ],
+   "w": 0.1
+  }
+ ]
+}

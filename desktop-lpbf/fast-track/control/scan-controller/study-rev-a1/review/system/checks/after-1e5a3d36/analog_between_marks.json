@@ -1,0 +1,123 @@
+{
+ "frame_period_us": 10.0,
+ "layers": [
+  {
+   "layer": 0,
+   "frames": 86926,
+   "gate_on_frames": 83971,
+   "power_word_while_marking": [
+    24576,
+    40959
+   ],
+   "gate_off_frames_between_marks": 2608,
+   "of_them_with_power_above_zero": 2608,
+   "gate_off_time_between_marks_at_power_ms": 26.1,
+   "power_words_seen_there": [
+    24576,
+    40959
+   ],
+   "frames_before_the_first_gate": 177,
+   "of_them_with_power_above_zero_all_at_the_end": 10,
+   "power_is_zero_until_then": true,
+   "frames_after_the_last_mark": 170,
+   "power_words_after_the_last_mark": [
+    0
+   ],
+   "rests_at": [
+    0,
+    11058
+   ],
+   "park_point": [
+    0,
+    11058
+   ],
+   "bed_box": {
+    "x_min": -8073,
+    "x_max": 8073,
+    "y_min": 2985,
+    "y_max": 19131
+   }
+  },
+  {
+   "layer": 1,
+   "frames": 88124,
+   "gate_on_frames": 84366,
+   "power_word_while_marking": [
+    24576,
+    40959
+   ],
+   "gate_off_frames_between_marks": 3412,
+   "of_them_with_power_above_zero": 3412,
+   "gate_off_time_between_marks_at_power_ms": 34.1,
+   "power_words_seen_there": [
+    24576,
+    40959
+   ],
+   "frames_before_the_first_gate": 176,
+   "of_them_with_power_above_zero_all_at_the_end": 10,
+   "power_is_zero_until_then": true,
+   "frames_after_the_last_mark": 170,
+   "power_words_after_the_last_mark": [
+    0
+   ],
+   "rests_at": [
+    0,
+    11058
+   ],
+   "park_point": [
+    0,
+    11058
+   ],
+   "bed_box": {
+    "x_min": -8073,
+    "x_max": 8073,
+    "y_min": 2985,
+    "y_max": 19131
+   }
+  },
+  {
+   "layer": 40,
+   "frames": 87781,
+   "gate_on_frames": 84301,
+   "power_word_while_marking": [
+    24576,
+    40959
+   ],
+   "gate_off_frames_between_marks": 3133,
+   "of_them_with_power_above_zero": 3133,
+   "gate_off_time_between_marks_at_power_ms": 31.3,
+   "power_words_seen_there": [
+    24576,
+    40959
+   ],
+   "frames_before_the_first_gate": 177,
+   "of_them_with_power_above_zero_all_at_the_end": 10,
+   "power_is_zero_until_then": true,
+   "frames_after_the_last_mark": 170,
+   "power_words_after_the_last_mark": [
+    0
+   ],
+   "rests_at": [
+    0,
+    11058
+   ],
+   "park_point": [
+    0,
+    11058
+   ],
+   "bed_box": {
+    "x_min": -8073,
+    "x_max": 8073,
+    "y_min": 2985,
+    "y_max": 19131
+   }
+  }
+ ],
+ "summary": {
+  "share_of_gate_off_frames_between_marks_that_hold_the_marking_power": 1.0,
+  "first_jump_at_power_zero_until_the_power_is_set_for_the_first_mark": true,
+  "most_frames_at_power_before_the_first_gate": 10,
+  "after_the_last_mark_power_zero_from_some_frame_on": true,
+  "rests_at_the_park_point": true
+ }
+}

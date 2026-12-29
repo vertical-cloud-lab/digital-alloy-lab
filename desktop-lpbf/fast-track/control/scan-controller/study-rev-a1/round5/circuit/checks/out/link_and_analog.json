@@ -1,0 +1,495 @@
+{
+ "rows": [
+  {
+   "group": "link",
+   "what": "Clock",
+   "value": "2.000 MHz, high 233 ns, low 267 ns",
+   "limit": "2 MHz (SCANLAB, Novanta)",
+   "ok": true,
+   "basis": "calculated from PR 556's PIO",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "Data setup before CLK falls, at J2",
+   "value": "161 ns worst (233 ns nominal)",
+   "limit": ">= 50 ns (Novanta's XY2-100 timing)",
+   "ok": true,
+   "basis": "calculated",
+   "note": "skew budget 72.5 ns: isolator channels 2.5, two drivers 40, differential skew 10, slowest edge 20"
+  },
+  {
+   "group": "link",
+   "what": "Data hold after CLK falls, at J2",
+   "value": "194 ns worst (267 ns nominal)",
+   "limit": ">= 50 ns (Novanta)",
+   "ok": true,
+   "basis": "calculated",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "Driver differential level into the head's termination",
+   "value": ">= 2.0 V into 100 ohm, >= 1.5 V into 54 ohm",
+   "limit": "receiver threshold +/- 0.2 V (RS-422; RAYLASE's manual gives the same for its head)",
+   "ok": true,
+   "basis": "data sheet",
+   "note": "a margin of 7 or more whatever the head's termination is between 54 and 120 ohm; SCANLAB publishes neither"
+  },
+  {
+   "group": "link",
+   "what": "Driver edge against half a bit",
+   "value": "5 ns typical, 20 ns maximum = 8 % of 250 ns",
+   "limit": "<= 30 %",
+   "ok": true,
+   "basis": "data sheet, calculated",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "Toggle rate against the driver's rating",
+   "value": "4 Mbps equivalent (2 MHz clock)",
+   "limit": "10 Mbps",
+   "ok": true,
+   "basis": "data sheet",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "Cable 2 m: one-way delay and the reflection's return",
+   "value": "10 ns, 20 ns",
+   "limit": "10 m at most (SCANLAB hurrySCAN 10 manual); PR 506 draws 2, 3 or 5 m stock",
+   "ok": true,
+   "basis": "calculated (5 ns/m)",
+   "note": "the far end is terminated by the head; the drivers are low impedance, so a reflection is absorbed at the source only partly, but it returns well inside the half bit"
+  },
+  {
+   "group": "link",
+   "what": "Cable 3 m: one-way delay and the reflection's return",
+   "value": "15 ns, 30 ns",
+   "limit": "10 m at most (SCANLAB hurrySCAN 10 manual); PR 506 draws 2, 3 or 5 m stock",
+   "ok": true,
+   "basis": "calculated (5 ns/m)",
+   "note": "the far end is terminated by the head; the drivers are low impedance, so a reflection is absorbed at the source only partly, but it returns well inside the half bit"
+  },
+  {
+   "group": "link",
+   "what": "Cable 5 m: one-way delay and the reflection's return",
+   "value": "25 ns, 50 ns",
+   "limit": "10 m at most (SCANLAB hurrySCAN 10 manual); PR 506 draws 2, 3 or 5 m stock",
+   "ok": true,
+   "basis": "calculated (5 ns/m)",
+   "note": "the far end is terminated by the head; the drivers are low impedance, so a reflection is absorbed at the source only partly, but it returns well inside the half bit"
+  },
+  {
+   "group": "link",
+   "what": "Cable 10 m: one-way delay and the reflection's return",
+   "value": "50 ns, 100 ns",
+   "limit": "10 m at most (SCANLAB hurrySCAN 10 manual); PR 506 draws 2, 3 or 5 m stock",
+   "ok": true,
+   "basis": "calculated (5 ns/m)",
+   "note": "the far end is terminated by the head; the drivers are low impedance, so a reflection is absorbed at the source only partly, but it returns well inside the half bit"
+  },
+  {
+   "group": "link",
+   "what": "SM712 capacitance on each pair",
+   "value": "75 pF per line: about 9 ns with a 120 ohm line",
+   "limit": "small against the 5 to 20 ns edge",
+   "ok": true,
+   "basis": "data sheet, calculated",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "STATUS fail-safe bias, head unplugged, +3V3_H lowest",
+   "value": "254 mV",
+   "limit": "> 200 mV (SP3485 threshold)",
+   "ok": true,
+   "basis": "calculated (1 % resistors move it by 2 %)",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "STATUS fail-safe bias, head unplugged, +3V3_H nominal",
+   "value": "268 mV",
+   "limit": "> 200 mV (SP3485 threshold)",
+   "ok": true,
+   "basis": "calculated (1 % resistors move it by 2 %)",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "Load on the head's STATUS driver",
+   "value": "110 ohm",
+   "limit": ">= 100 ohm (the RS-422 test load)",
+   "ok": true,
+   "basis": "calculated",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "STATUS sample point after CLK rises at the Pico",
+   "value": "87 ns (100 ns less the pad synchronizer's 13 ns)",
+   "limit": "-",
+   "ok": true,
+   "basis": "calculated from PR 556's PIO",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "Board's share of the STATUS round trip (U31, U33, U38, U32)",
+   "value": "70 / 81 / 192 ns (minimum from the older sheet / typical / maximum)",
+   "limit": "-",
+   "ok": true,
+   "basis": "data sheet",
+   "note": ""
+  },
+  {
+   "group": "link",
+   "what": "STATUS: distance from the sample point to the bit's edge, over head delay 0 to 100 ns, cable 2 to 5 m, board minimum to maximum",
+   "value": "3 ns at the least (head 0 ns, cable 2 m, board minimum); the largest is 255 ns",
+   "limit": ">= 30 ns wanted",
+   "ok": false,
+   "basis": "calculated",
+   "note": "the PIO reads the previous bit in every case, so the word is whole; the margin is thin only with a fast head, a short cable and fast parts. A sample in the cell's last cycle would have 90 ns or more on both sides in every case. Assumes the head changes STATUS on the clock's rising edge (Novanta's controller latches it on the falling edge); the head's delay and edge are not public: measure them once."
+  },
+  {
+   "group": "dac",
+   "what": "DAC8551 clock",
+   "value": "7.5 MHz, high and low 66.7 ns",
+   "limit": "<= 30 MHz, high and low >= 13 ns (VDD 3.6 to 5.5 V)",
+   "ok": true,
+   "basis": "calculated from PR 556's PIO, data sheet",
+   "note": ""
+  },
+  {
+   "group": "dac",
+   "what": "DAC8551 data setup and hold around SCLK's falling edge, after U23",
+   "value": "59.7 ns each",
+   "limit": ">= 5 ns and >= 4.5 ns",
+   "ok": true,
+   "basis": "calculated",
+   "note": ""
+  },
+  {
+   "group": "dac",
+   "what": "U23's output high against the DAC's input threshold",
+   "value": ">= VDD - 0.4 V",
+   "limit": ">= 0.7 x VDD (3.5 V at 5 V)",
+   "ok": true,
+   "basis": "data sheet",
+   "note": "both run from +5V_L, so the ratio holds as the rail moves"
+  },
+  {
+   "group": "dac",
+   "what": "Update point in each frame",
+   "value": "3.30 us after the frame's first cell",
+   "limit": "-",
+   "ok": true,
+   "basis": "calculated from PR 556's PIO",
+   "note": "one write every 10 us frame; the laser's analog input takes 100 us"
+  },
+  {
+   "group": "analog",
+   "what": "Full scale at OPA_OUT, nominal",
+   "value": "10.0248 V (gain 4.010)",
+   "limit": "10 V = 100 % (IPG guide)",
+   "ok": true,
+   "basis": "calculated",
+   "note": ""
+  },
+  {
+   "group": "analog",
+   "what": "Full scale at J3 into 10 kohm",
+   "value": "9.970 V (-0.30 % of 10 V)",
+   "limit": "within 1 % at 10 kohm; the other two loads are for information",
+   "ok": true,
+   "basis": "calculated",
+   "note": "IPG's guide value is 1 mA at 10 V, which is 10 kohm; the 2015 unit's own input is unknown, and one calibration point at bring-up absorbs a lower one"
+  },
+  {
+   "group": "analog",
+   "what": "Full scale at J3 into 5 kohm",
+   "value": "9.921 V (-0.79 % of 10 V)",
+   "limit": "within 1 % at 10 kohm; the other two loads are for information",
+   "ok": true,
+   "basis": "calculated",
+   "note": "IPG's guide value is 1 mA at 10 V, which is 10 kohm; the 2015 unit's own input is unknown, and one calibration point at bring-up absorbs a lower one"
+  },
+  {
+   "group": "analog",
+   "what": "Full scale at J3 into 2 kohm",
+   "value": "9.776 V (-2.24 % of 10 V)",
+   "limit": "within 1 % at 10 kohm; the other two loads are for information",
+   "ok": true,
+   "basis": "calculated",
+   "note": "IPG's guide value is 1 mA at 10 V, which is 10 kohm; the 2015 unit's own input is unknown, and one calibration point at bring-up absorbs a lower one"
+  },
+  {
+   "group": "analog",
+   "what": "Full-scale error, parts at their data sheet limits",
+   "value": "+/- 1.04 % summed, +/- 0.59 % root-sum-square",
+   "limit": "<= 2 % (no requirement is written; 1 % of 400 W is 4 W)",
+   "ok": true,
+   "basis": "calculated",
+   "note": "reference 0.2 % and 0.18 % drift over 35 K, DAC 0.5 %, gain resistors 0.15 %, amplifier 0.010 %. One calibration point at bring-up removes all but the drift."
+  },
+  {
+   "group": "analog",
+   "what": "Lowest output with the DAC at code 0",
+   "value": "up to 48 mV from the DAC's zero error, plus 5 to 25 mV of amplifier swing",
+   "limit": "< 1 V (10 % on IPG's scale; what the laser does below 1 V is unknown)",
+   "ok": true,
+   "basis": "data sheet, calculated",
+   "note": ""
+  },
+  {
+   "group": "analog",
+   "what": "Disarmed, DAC at full scale: residue at OPA_OUT, Q1 on at 2.0 ohm (typical)",
+   "value": "20 mV",
+   "limit": "< 1 V",
+   "ok": true,
+   "basis": "calculated (2N7002 on resistance at 4.5 to 5 V of gate drive: data sheet; hot value x 1.8)",
+   "note": ""
+  },
+  {
+   "group": "analog",
+   "what": "Disarmed, DAC at full scale: residue at OPA_OUT, Q1 on at 13.5 ohm (maximum, hot)",
+   "value": "134 mV",
+   "limit": "< 1 V",
+   "ok": true,
+   "basis": "calculated (2N7002 on resistance at 4.5 to 5 V of gate drive: data sheet; hot value x 1.8)",
+   "note": ""
+  },
+  {
+   "group": "analog",
+   "what": "Amplifier headroom at full scale, +12V_L at its lowest",
+   "value": "0.99 V",
+   "limit": ">= 0.33 V",
+   "ok": true,
+   "basis": "calculated (+12V_L from limits_and_timing.py)",
+   "note": ""
+  },
+  {
+   "group": "analog",
+   "what": "Highest output with R28 open or the amplifier's loop broken",
+   "value": "up to 13.4 V",
+   "limit": "D10 starts at 13.3 V; the laser's absolute maximum is not public",
+   "ok": true,
+   "basis": "calculated",
+   "note": "there is no ceiling below full scale in hardware: the firmware's power_max is the only one"
+  },
+  {
+   "group": "analog",
+   "what": "Step response, 0 to full scale",
+   "value": "10 to 90 % in about 2.6 us after the DAC's own 1.4 us slew; within 1 % after about 6 us",
+   "limit": "the laser's analog input: 100 us typical (IPG guide)",
+   "ok": true,
+   "basis": "calculated",
+   "note": "input filter 1.00 us, feedback 0.66 us; the DAC's settling to 0.003 % is 8 to 10 us"
+  },
+  {
+   "group": "analog",
+   "what": "R29 with 5 m of cable and D10",
+   "value": "100 ns",
+   "limit": "-",
+   "ok": true,
+   "basis": "estimate",
+   "note": "R29 is outside the feedback loop, so the cable cannot make the amplifier ring; TI's table asks for 24 to 100 ohm in series with 1 nF"
+  }
+ ],
+ "status_cases": [
+  {
+   "head_ns": 0.0,
+   "cable_m": 2.0,
+   "board": "minimum",
+   "arrive_ns": 90.0,
+   "margin_now_ns": 3.3333333333333286,
+   "margin_end_of_cell_ns": 90.0
+  },
+  {
+   "head_ns": 0.0,
+   "cable_m": 2.0,
+   "board": "typical",
+   "arrive_ns": 101.0,
+   "margin_now_ns": 14.333333333333329,
+   "margin_end_of_cell_ns": 101.0
+  },
+  {
+   "head_ns": 0.0,
+   "cable_m": 2.0,
+   "board": "maximum",
+   "arrive_ns": 212.0,
+   "margin_now_ns": 125.33333333333333,
+   "margin_end_of_cell_ns": 212.0
+  },
+  {
+   "head_ns": 0.0,
+   "cable_m": 5.0,
+   "board": "minimum",
+   "arrive_ns": 120.0,
+   "margin_now_ns": 33.33333333333333,
+   "margin_end_of_cell_ns": 120.0
+  },
+  {
+   "head_ns": 0.0,
+   "cable_m": 5.0,
+   "board": "typical",
+   "arrive_ns": 131.0,
+   "margin_now_ns": 44.33333333333333,
+   "margin_end_of_cell_ns": 131.0
+  },
+  {
+   "head_ns": 0.0,
+   "cable_m": 5.0,
+   "board": "maximum",
+   "arrive_ns": 242.0,
+   "margin_now_ns": 155.33333333333331,
+   "margin_end_of_cell_ns": 242.0
+  },
+  {
+   "head_ns": 20.0,
+   "cable_m": 2.0,
+   "board": "minimum",
+   "arrive_ns": 110.0,
+   "margin_now_ns": 23.33333333333333,
+   "margin_end_of_cell_ns": 110.0
+  },
+  {
+   "head_ns": 20.0,
+   "cable_m": 2.0,
+   "board": "typical",
+   "arrive_ns": 121.0,
+   "margin_now_ns": 34.33333333333333,
+   "margin_end_of_cell_ns": 121.0
+  },
+  {
+   "head_ns": 20.0,
+   "cable_m": 2.0,
+   "board": "maximum",
+   "arrive_ns": 232.0,
+   "margin_now_ns": 145.33333333333331,
+   "margin_end_of_cell_ns": 232.0
+  },
+  {
+   "head_ns": 20.0,
+   "cable_m": 5.0,
+   "board": "minimum",
+   "arrive_ns": 140.0,
+   "margin_now_ns": 53.33333333333333,
+   "margin_end_of_cell_ns": 140.0
+  },
+  {
+   "head_ns": 20.0,
+   "cable_m": 5.0,
+   "board": "typical",
+   "arrive_ns": 151.0,
+   "margin_now_ns": 64.33333333333333,
+   "margin_end_of_cell_ns": 151.0
+  },
+  {
+   "head_ns": 20.0,
+   "cable_m": 5.0,
+   "board": "maximum",
+   "arrive_ns": 262.0,
+   "margin_now_ns": 175.33333333333331,
+   "margin_end_of_cell_ns": 238.00000000000006
+  },
+  {
+   "head_ns": 50.0,
+   "cable_m": 2.0,
+   "board": "minimum",
+   "arrive_ns": 140.0,
+   "margin_now_ns": 53.33333333333333,
+   "margin_end_of_cell_ns": 140.0
+  },
+  {
+   "head_ns": 50.0,
+   "cable_m": 2.0,
+   "board": "typical",
+   "arrive_ns": 151.0,
+   "margin_now_ns": 64.33333333333333,
+   "margin_end_of_cell_ns": 151.0
+  },
+  {
+   "head_ns": 50.0,
+   "cable_m": 2.0,
+   "board": "maximum",
+   "arrive_ns": 262.0,
+   "margin_now_ns": 175.33333333333331,
+   "margin_end_of_cell_ns": 238.00000000000006
+  },
+  {
+   "head_ns": 50.0,
+   "cable_m": 5.0,
+   "board": "minimum",
+   "arrive_ns": 170.0,
+   "margin_now_ns": 83.33333333333333,
+   "margin_end_of_cell_ns": 170.0
+  },
+  {
+   "head_ns": 50.0,
+   "cable_m": 5.0,
+   "board": "typical",
+   "arrive_ns": 181.0,
+   "margin_now_ns": 94.33333333333333,
+   "margin_end_of_cell_ns": 181.0
+  },
+  {
+   "head_ns": 50.0,
+   "cable_m": 5.0,
+   "board": "maximum",
+   "arrive_ns": 292.0,
+   "margin_now_ns": 205.33333333333331,
+   "margin_end_of_cell_ns": 208.00000000000006
+  },
+  {
+   "head_ns": 100.0,
+   "cable_m": 2.0,
+   "board": "minimum",
+   "arrive_ns": 190.0,
+   "margin_now_ns": 103.33333333333333,
+   "margin_end_of_cell_ns": 190.0
+  },
+  {
+   "head_ns": 100.0,
+   "cable_m": 2.0,
+   "board": "typical",
+   "arrive_ns": 201.0,
+   "margin_now_ns": 114.33333333333333,
+   "margin_end_of_cell_ns": 201.0
+  },
+  {
+   "head_ns": 100.0,
+   "cable_m": 2.0,
+   "board": "maximum",
+   "arrive_ns": 312.0,
+   "margin_now_ns": 225.33333333333331,
+   "margin_end_of_cell_ns": 188.00000000000006
+  },
+  {
+   "head_ns": 100.0,
+   "cable_m": 5.0,
+   "board": "minimum",
+   "arrive_ns": 220.0,
+   "margin_now_ns": 133.33333333333331,
+   "margin_end_of_cell_ns": 220.0
+  },
+  {
+   "head_ns": 100.0,
+   "cable_m": 5.0,
+   "board": "typical",
+   "arrive_ns": 231.0,
+   "margin_now_ns": 144.33333333333331,
+   "margin_end_of_cell_ns": 231.0
+  },
+  {
+   "head_ns": 100.0,
+   "cable_m": 5.0,
+   "board": "maximum",
+   "arrive_ns": 342.0,
+   "margin_now_ns": 255.33333333333331,
+   "margin_end_of_cell_ns": 158.00000000000006
+  }
+ ]
+}

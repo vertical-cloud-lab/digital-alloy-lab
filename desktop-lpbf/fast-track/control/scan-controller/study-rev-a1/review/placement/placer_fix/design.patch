@@ -1,0 +1,13 @@
+diff --git a/desktop-lpbf/fast-track/control/scan-controller/kicad/design.py b/desktop-lpbf/fast-track/control/scan-controller/kicad/design.py
+index ca2c0836..23ea1e11 100644
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/design.py
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/design.py
+@@ -131,7 +131,7 @@ LED("D4", "green", "LED_PWR", "GND", "LOGIC", "BUCK", note="PWR")
+ R("R37", "0R", "GND", "CHASSIS_E", "LOGIC", "ENTRY", size="0805", note="GND to chassis at the 24 V entry (or 1M)", fields={"near": "MH3"})
+ C("C51", "10nF 100V", "GND", "CHASSIS_E", "LOGIC", "ENTRY", size="0805", dnp=True, note="option with R37 = 1M", fields={"near": "MH3"})
+ TP("TP1", "+24V", "LOGIC", "ENTRY", "24V")
+-TP("TP2", "+5V", "LOGIC", "BUCK", "5V")
++TP("TP2", "+5V", "LOGIC", "BUCK", "5V", fields={"near": "L1"})
+ TP("TP3", "GND", "LOGIC", "BUCK", "GND")
+ 
+ add("D3", "B5819W", "Device:D_Schottky", "Diode_SMD:D_SOD-123", {"2": "+5V", "1": "VSYS"}, "LOGIC", "MCU",

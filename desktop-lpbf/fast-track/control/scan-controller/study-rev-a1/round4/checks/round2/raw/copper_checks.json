@@ -1,0 +1,815 @@
+{
+ "nets_per_domain": {
+  "LASER": 22,
+  "LOGIC": 96,
+  "HEAD": 40,
+  "FIELD": 12,
+  "CHASSIS": 4
+ },
+ "copper_in_barrier_bands_or_two_domains": [
+  {
+   "net": "+5V",
+   "domain": "LOGIC",
+   "area_in": {
+    "LOGIC": 105.06
+   },
+   "area_in_barrier_band": 4.1332
+  },
+  {
+   "net": "GND_H",
+   "domain": "HEAD",
+   "area_in": {
+    "HEAD": 3142.795
+   },
+   "area_in_barrier_band": 1.8624
+  },
+  {
+   "net": "GND_L",
+   "domain": "LASER",
+   "area_in": {
+    "LASER": 1688.548
+   },
+   "area_in_barrier_band": 1.7221
+  },
+  {
+   "net": "+3V3_H",
+   "domain": "HEAD",
+   "area_in": {
+    "HEAD": 95.439
+   },
+   "area_in_barrier_band": 0.1403
+  },
+  {
+   "net": "+3V3",
+   "domain": "LOGIC",
+   "area_in": {
+    "LOGIC": 148.565
+   },
+   "area_in_barrier_band": 0.1403
+  },
+  {
+   "net": "GND",
+   "domain": "LOGIC",
+   "area_in": {
+    "LOGIC": 8563.569
+   },
+   "area_in_barrier_band": 0.1403
+  },
+  {
+   "net": "H_Z",
+   "domain": "HEAD",
+   "area_in": {
+    "HEAD": 9.804
+   },
+   "area_in_barrier_band": 0.1403
+  },
+  {
+   "net": "H_STATUS",
+   "domain": "HEAD",
+   "area_in": {
+    "HEAD": 10.161
+   },
+   "area_in_barrier_band": 0.1403
+  },
+  {
+   "net": "XY_STATUS",
+   "domain": "LOGIC",
+   "area_in": {
+    "LOGIC": 30.005
+   },
+   "area_in_barrier_band": 0.1403
+  },
+  {
+   "net": "XY_Z",
+   "domain": "LOGIC",
+   "area_in": {
+    "LOGIC": 30.546
+   },
+   "area_in_barrier_band": 0.1403
+  }
+ ],
+ "domain_gaps_mm": [
+  {
+   "a": "CHASSIS",
+   "b": "FIELD",
+   "F.Cu": 17.3,
+   "In1.Cu": 17.3,
+   "In2.Cu": 17.3,
+   "B.Cu": 17.3,
+   "any_layer_to_any_layer": 17.3,
+   "closest_at": [
+    157.8,
+    93.0
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "MH3.1 (CHASSIS_E)"
+  },
+  {
+   "a": "CHASSIS",
+   "b": "HEAD",
+   "F.Cu": 0.3,
+   "In1.Cu": 0.3,
+   "In2.Cu": 0.3,
+   "B.Cu": 0.3,
+   "any_layer_to_any_layer": 0.0,
+   "closest_at": [
+    6.32,
+    89.49
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "MH2.1 (CHASSIS)"
+  },
+  {
+   "a": "CHASSIS",
+   "b": "LASER",
+   "F.Cu": 8.7,
+   "In1.Cu": 12.2,
+   "In2.Cu": 12.2,
+   "B.Cu": 12.2,
+   "any_layer_to_any_layer": 8.7,
+   "closest_at": [
+    66.05,
+    88.87
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "R23.2 (CHASSIS)"
+  },
+  {
+   "a": "CHASSIS",
+   "b": "LOGIC",
+   "F.Cu": 0.3,
+   "In1.Cu": 0.3,
+   "In2.Cu": 0.3,
+   "B.Cu": 0.3,
+   "any_layer_to_any_layer": 0.0,
+   "closest_at": [
+    107.78,
+    7.66
+   ],
+   "closest_layer": "In1.Cu",
+   "nearest_pad": "MH4.1 (unconnected-(MH4-Pad1))"
+  },
+  {
+   "a": "FIELD",
+   "b": "HEAD",
+   "F.Cu": 45.25,
+   "In1.Cu": 45.25,
+   "In2.Cu": 45.25,
+   "B.Cu": 45.25,
+   "any_layer_to_any_layer": 45.25,
+   "closest_at": [
+    116.5,
+    99.25
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "J4.1 (FIN1)"
+  },
+  {
+   "a": "FIELD",
+   "b": "LASER",
+   "F.Cu": 3.5,
+   "In1.Cu": 3.5,
+   "In2.Cu": 3.5,
+   "B.Cu": 3.5,
+   "any_layer_to_any_layer": 3.5,
+   "closest_at": [
+    116.5,
+    99.25
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "J4.1 (FIN1)"
+  },
+  {
+   "a": "FIELD",
+   "b": "LOGIC",
+   "F.Cu": 3.5,
+   "In1.Cu": 3.5,
+   "In2.Cu": 3.5,
+   "B.Cu": 3.5,
+   "any_layer_to_any_layer": 3.5,
+   "closest_at": [
+    121.35,
+    51.75
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "U41.2 (0V_F)"
+  },
+  {
+   "a": "HEAD",
+   "b": "LASER",
+   "F.Cu": 3.5,
+   "In1.Cu": 3.5,
+   "In2.Cu": 3.5,
+   "B.Cu": 3.5,
+   "any_layer_to_any_layer": 3.5,
+   "closest_at": [
+    71.25,
+    51.85
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "C19.1 (+5V_H)"
+  },
+  {
+   "a": "HEAD",
+   "b": "LOGIC",
+   "F.Cu": 0.94,
+   "In1.Cu": 0.94,
+   "In2.Cu": 0.94,
+   "B.Cu": 0.94,
+   "any_layer_to_any_layer": 0.94,
+   "closest_at": [
+    63.0,
+    50.47
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "PS1.3 (GND_H)"
+  },
+  {
+   "a": "LASER",
+   "b": "LOGIC",
+   "F.Cu": 0.94,
+   "In1.Cu": 0.94,
+   "In2.Cu": 0.94,
+   "B.Cu": 0.94,
+   "any_layer_to_any_layer": 0.94,
+   "closest_at": [
+    110.7,
+    50.47
+   ],
+   "closest_layer": "F.Cu",
+   "nearest_pad": "PS2.3 (GND_L)"
+  }
+ ],
+ "different_net_spacing": {
+  "F.Cu": {
+   "min_mm": 0.15,
+   "closest": [
+    [
+     0.15,
+     "+3V3",
+     "WD_CLR",
+     [
+      73.137,
+      30.925
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "+5V_L",
+     "VREF_2V5",
+     [
+      90.575,
+      63.275
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "BTN",
+     "FAULT_F",
+     [
+      92.863,
+      31.575
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "BTN_RC",
+     "GND",
+     [
+      91.137,
+      31.425
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "DWELL_WIN",
+     "DW_C",
+     [
+      84.863,
+      31.575
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "DWELL_WIN",
+     "NFAULT",
+     [
+      91.137,
+      30.425
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "DW_C",
+     "DW_RC",
+     [
+      84.863,
+      31.075
+     ],
+     "flash/flash"
+    ],
+    [
+     0.15,
+     "DW_RC",
+     "+3V3",
+     [
+      84.863,
+      30.575
+     ],
+     "flash/flash"
+    ]
+   ],
+   "pairs_by_gap": {
+    "<0.20": 195,
+    "<0.26": 172
+   }
+  },
+  "In1.Cu": {
+   "min_mm": 0.1759,
+   "closest": [
+    [
+     0.1759,
+     "L_CS",
+     "L_SCLK",
+     [
+      92.837,
+      64.776
+     ],
+     "flash/flash"
+    ],
+    [
+     0.1772,
+     "GATE_FINAL",
+     "GND",
+     [
+      96.839,
+      40.179
+     ],
+     "flash/flash"
+    ],
+    [
+     0.1875,
+     "L_MOSI",
+     "L_SCLK",
+     [
+      92.541,
+      63.907
+     ],
+     "flash/flash"
+    ],
+    [
+     0.1962,
+     "GND_H",
+     "H_CLK",
+     [
+      37.488,
+      56.037
+     ],
+     "flash/flash"
+    ],
+    [
+     0.2,
+     "DWELL_WIN",
+     "GATE_DRV",
+     [
+      93.663,
+      40.65
+     ],
+     "flash/flash"
+    ],
+    [
+     0.2019,
+     "GND",
+     "XY_SYNC",
+     [
+      63.206,
+      12.338
+     ],
+     "flash/flash"
+    ],
+    [
+     0.2027,
+     "ETH_CS",
+     "ETH_MISO",
+     [
+      113.539,
+      24.889
+     ],
+     "flash/flash"
+    ],
+    [
+     0.2239,
+     "X_N",
+     "Y_P",
+     [
+      42.28,
+      83.536
+     ],
+     "flash/flash"
+    ]
+   ],
+   "pairs_by_gap": {
+    "<0.20": 4,
+    "<0.26": 7
+   }
+  },
+  "In2.Cu": {
+   "min_mm": 0.1516,
+   "closest": [
+    [
+     0.1516,
+     "GATE_FINAL",
+     "DAC_CS",
+     [
+      88.001,
+      24.07
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1516,
+     "XY_Y",
+     "+5V",
+     [
+      32.635,
+      44.033
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1517,
+     "ARM",
+     "DAC_CS",
+     [
+      85.744,
+      25.719
+     ],
+     "draw/draw"
+    ],
+    [
+     0.1517,
+     "BTN_RC",
+     "IN2",
+     [
+      65.998,
+      33.354
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1517,
+     "BUCK_FB",
+     "+5V",
+     [
+      157.818,
+      31.389
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1517,
+     "GATE_FINAL",
+     "ARM",
+     [
+      85.813,
+      24.16
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1517,
+     "GATE_REQ",
+     "PERMIT",
+     [
+      133.192,
+      5.005
+     ],
+     "draw/draw"
+    ],
+    [
+     0.1517,
+     "GATE_REQ",
+     "XY_STATUS",
+     [
+      124.79,
+      4.805
+     ],
+     "draw/draw"
+    ]
+   ],
+   "pairs_by_gap": {
+    "<0.20": 71,
+    "<0.26": 64
+   }
+  },
+  "B.Cu": {
+   "min_mm": 0.1516,
+   "closest": [
+    [
+     0.1516,
+     "WD_HB",
+     "ETH_MOSI",
+     [
+      75.169,
+      19.025
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1517,
+     "BTN",
+     "NFAULT",
+     [
+      88.515,
+      33.322
+     ],
+     "draw/draw"
+    ],
+    [
+     0.1517,
+     "BTN_RC",
+     "NFAULT",
+     [
+      88.042,
+      32.819
+     ],
+     "draw/draw"
+    ],
+    [
+     0.1517,
+     "DW_C",
+     "BTN_RC",
+     [
+      84.283,
+      32.467
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1517,
+     "DW_C",
+     "IN4",
+     [
+      87.674,
+      28.676
+     ],
+     "draw/draw"
+    ],
+    [
+     0.1517,
+     "ETH_CS",
+     "ETH_MISO",
+     [
+      17.556,
+      21.197
+     ],
+     "draw/draw"
+    ],
+    [
+     0.1518,
+     "AUX1",
+     "ETH_MOSI",
+     [
+      82.513,
+      19.8
+     ],
+     "flash/draw"
+    ],
+    [
+     0.1518,
+     "ETH_CS",
+     "ETH_SCK",
+     [
+      16.54,
+      19.23
+     ],
+     "flash/draw"
+    ]
+   ],
+   "pairs_by_gap": {
+    "<0.20": 31,
+    "<0.26": 26
+   }
+  }
+ },
+ "annular_ring_min": {
+  "ComponentDrill 0.5 mm on B.Cu": 0.1494,
+  "ComponentDrill 0.5 mm on F.Cu": 0.1494,
+  "ComponentDrill 0.5 mm on In1.Cu": 0.1494,
+  "ComponentDrill 0.5 mm on In2.Cu": 0.1494,
+  "ComponentDrill 1.0 mm on B.Cu": 0.299,
+  "ComponentDrill 1.0 mm on F.Cu": 0.299,
+  "ComponentDrill 1.0 mm on In1.Cu": 0.299,
+  "ComponentDrill 1.0 mm on In2.Cu": 0.299,
+  "ComponentDrill 1.4 mm on B.Cu": 0.35,
+  "ComponentDrill 1.4 mm on F.Cu": 0.35,
+  "ComponentDrill 1.4 mm on In1.Cu": 0.35,
+  "ComponentDrill 1.4 mm on In2.Cu": 0.35,
+  "ComponentDrill 1.6 mm on B.Cu": 0.4,
+  "ComponentDrill 1.6 mm on F.Cu": 0.4,
+  "ComponentDrill 1.6 mm on In1.Cu": 0.4,
+  "ComponentDrill 1.6 mm on In2.Cu": 0.4,
+  "ComponentDrill 3.2 mm on B.Cu": 0.3976,
+  "ComponentDrill 3.2 mm on F.Cu": 0.3976,
+  "ComponentDrill 3.2 mm on In1.Cu": 0.3976,
+  "ComponentDrill 3.2 mm on In2.Cu": 0.3976,
+  "ViaDrill 0.3 mm on B.Cu": 0.1489,
+  "ViaDrill 0.3 mm on F.Cu": 0.1489,
+  "ViaDrill 0.3 mm on In1.Cu": 0.1489,
+  "ViaDrill 0.3 mm on In2.Cu": 0.1489,
+  "ViaDrill 0.4 mm on B.Cu": 0.1989,
+  "ViaDrill 0.4 mm on F.Cu": 0.1989,
+  "ViaDrill 0.4 mm on In1.Cu": 0.1989,
+  "ViaDrill 0.4 mm on In2.Cu": 0.1989
+ },
+ "hole_wall_to_other_net_copper": {
+  "min_mm": 0.3012,
+  "closest": [
+   [
+    0.3012,
+    "F.Cu",
+    "GATE_FINAL",
+    "GATE_DRV",
+    [
+     88.213,
+     24.282
+    ],
+    0.3
+   ],
+   [
+    0.3012,
+    "In2.Cu",
+    "GATE_FINAL",
+    "DAC_CS",
+    [
+     88.213,
+     24.282
+    ],
+    0.3
+   ],
+   [
+    0.3013,
+    "F.Cu",
+    "H_X",
+    "+3V3_H",
+    [
+     42.172,
+     67.947
+    ],
+    0.3
+   ],
+   [
+    0.3015,
+    "B.Cu",
+    "DW_C",
+    "BTN_RC",
+    [
+     84.283,
+     32.167
+    ],
+    0.3
+   ],
+   [
+    0.3016,
+    "B.Cu",
+    "WD_HB",
+    "ETH_MOSI",
+    [
+     75.381,
+     18.813
+    ],
+    0.3
+   ],
+   [
+    0.3016,
+    "In2.Cu",
+    "GATE_FINAL",
+    "ARM",
+    [
+     85.601,
+     23.948
+    ],
+    0.3
+   ]
+  ]
+ },
+ "hole_to_hole": {
+  "min_mm": 0.2652,
+  "closest": [
+   [
+    0.2652,
+    [
+     132.45,
+     2.51
+    ],
+    0.3,
+    0.3,
+    "GND",
+    "GND"
+   ],
+   [
+    0.4748,
+    [
+     92.828,
+     64.301
+    ],
+    0.3,
+    0.3,
+    "L_SCLK",
+    "L_CS"
+   ],
+   [
+    0.4767,
+    [
+     96.362,
+     40.2
+    ],
+    0.3,
+    0.3,
+    "GND",
+    "GATE_FINAL"
+   ],
+   [
+    0.4871,
+    [
+     92.351,
+     63.675
+    ],
+    0.3,
+    0.3,
+    "L_MOSI",
+    "L_SCLK"
+   ],
+   [
+    0.4956,
+    [
+     37.005,
+     56.15
+    ],
+    0.3,
+    0.3,
+    "H_CLK",
+    "GND_H"
+   ],
+   [
+    0.5,
+    [
+     93.162,
+     40.65
+    ],
+    0.3,
+    0.3,
+    "GATE_DRV",
+    "DWELL_WIN"
+   ]
+  ]
+ },
+ "outline_bbox": [
+  0.0,
+  -100.0,
+  166.0,
+  0.0
+ ],
+ "copper_to_board_edge_mm": {
+  "F.Cu": 0.65,
+  "In1.Cu": 0.65,
+  "In2.Cu": 0.65,
+  "B.Cu": 0.65
+ },
+ "copper_share": {
+  "F.Cu": {
+   "copper_pct": 81.8,
+   "left-top": 86.8,
+   "right-top": 80.6,
+   "left-bottom": 81.5,
+   "right-bottom": 78.5
+  },
+  "In1.Cu": {
+   "copper_pct": 89.4,
+   "left-top": 92.9,
+   "right-top": 92.9,
+   "left-bottom": 87.2,
+   "right-bottom": 84.7
+  },
+  "In2.Cu": {
+   "copper_pct": 79.6,
+   "left-top": 84.3,
+   "right-top": 74.8,
+   "left-bottom": 79.3,
+   "right-bottom": 79.9
+  },
+  "B.Cu": {
+   "copper_pct": 85.3,
+   "left-top": 86.8,
+   "right-top": 83.8,
+   "left-bottom": 86.3,
+   "right-bottom": 84.3
+  }
+ }
+}

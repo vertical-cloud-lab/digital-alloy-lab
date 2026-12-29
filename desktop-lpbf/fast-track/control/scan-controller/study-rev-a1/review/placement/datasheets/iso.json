@@ -1,0 +1,1856 @@
+[
+ {
+  "refs": [
+   "U31"
+  ],
+  "mpn": "CA-IS3740HW",
+  "maker": "Chipanalog (Shanghai Chipanalog Microelectronics)",
+  "sources": [
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS374xdatasheetVersion1.08en20241217.pdf",
+    "title": "Chipanalog CA-IS3740/CA-IS3741/CA-IS3742 data sheet, English, Version 1.08 (2024/12/17), from the maker's site",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a47611d83f8b8be5a0525e8630cfd482.pdf",
+    "title": "Same data sheet in Chinese, V1.05 (2023/09/13): the copy LCSC links for C528653 and C428891 (used as a cross-check)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U31-1",
+    "what": "One low-ESR ceramic bypass capacitor of 0.1 uF to 1 uF from VDDA to GNDA and one from VDDB to GNDB. The board's 100 nF sits at the lower limit; the maker's own application figure is drawn with 1 uF.",
+    "quote": "bypass VDDA and VDDB pins with 0.1μF to 1μF low-ESR ceramic capacitors to GNDA and GNDB respectively",
+    "where": "CA-IS374x data sheet v1.08, Section 10 Application and Implementation, p. 20",
+    "number": "0.1 uF to 1 uF",
+    "involves": "U31 pin 1 (VDDA), pins 2 and 8 (GNDA), pin 16 (VDDB), pins 9 and 15 (GNDB), and the two 100 nF capacitors",
+    "kind": "value"
+   },
+   {
+    "id": "U31-2",
+    "what": "Each bypass capacitor is no more than 2 mm from its supply pin. This is the only distance the maker gives. It is a label in the typical application figure (titled for the CA-IS3742, drawn with 1 uF capacitors), repeated for VDDB.",
+    "quote": "2mm maximum from VDDA",
+    "where": "CA-IS374x data sheet v1.08, Figure 10-1, p. 20 (the VDDB side carries the label '2mm maximum from VDDB')",
+    "number": "<= 2 mm",
+    "involves": "distance from each bypass capacitor to U31 pin 1 (VDDA) and to pin 16 (VDDB)",
+    "kind": "placement"
+   },
+   {
+    "id": "U31-3",
+    "what": "The text adds that the capacitors go as close to the supply pins as possible; the sentence itself gives no number.",
+    "quote": "Place the bypass capacitors as close to the power supply input pins as possible.",
+    "where": "CA-IS374x data sheet v1.08, Section 10, p. 20",
+    "number": "as close as possible",
+    "involves": "U31 pins 1 and 16 and their bypass capacitors",
+    "kind": "placement"
+   },
+   {
+    "id": "U31-4",
+    "what": "ENB (pin 10) has an internal pull-up and enables the outputs when high or open, but the maker recommends tying an unused enable to a logic level in a noisy environment. Connect pin 10 to VDDB; do not leave it open next to a laser driver.",
+    "quote": "If ENA, ENB are unused, it is recommended to connect these pins to a logic level, especially in the noisy environment.",
+    "where": "CA-IS374x data sheet v1.08, Table 6-1 note 2, p. 5 (repeated under Tables 9-1 and 9-2, p. 19)",
+    "number": null,
+    "involves": "U31 pin 10 (ENB), VDDB",
+    "kind": "other"
+   },
+   {
+    "id": "U31-5",
+    "what": "The Chinese edition of the same data sheet adds: to keep noise coupling low, if an enable pin is left open, no trace may be attached to it (so either tie it to a level, or leave the bare pad).",
+    "quote": "如果它们悬空，请不要将电路走线连接到 ENA 或 ENB",
+    "where": "CA-IS374x data sheet, Chinese V1.05 (LCSC copy), pin description note 2, p. 4",
+    "number": null,
+    "involves": "U31 pin 10 (ENB): any trace or stub on the pad",
+    "kind": "other"
+   },
+   {
+    "id": "U31-6",
+    "what": "Pin 7 is not connected inside the package. It may be left open or tied to VDDA or GNDA; nothing is required of it.",
+    "quote": "Not internally connected. It can be left floating, tied to VDDA or tied to GNDA.",
+    "where": "CA-IS374x data sheet v1.08, Table 6-1, p. 5",
+    "number": null,
+    "involves": "U31 pin 7 (NC)",
+    "kind": "other"
+   },
+   {
+    "id": "U31-7",
+    "what": "Each side has two ground pins (2 and 8 are GNDA, 9 and 15 are GNDB). The data sheet does not say they are joined inside the package, so connect all four to their own side's ground.",
+    "quote": "Ground reference for side A.",
+    "where": "CA-IS374x data sheet v1.08, Table 6-1, p. 5",
+    "number": null,
+    "involves": "U31 pins 2, 8 (GNDA) and 9, 15 (GNDB)",
+    "kind": "other"
+   },
+   {
+    "id": "U31-8",
+    "what": "The wide-body package is rated at 8 mm external clearance and 8 mm external creepage across the barrier. Outer-layer copper of the two sides must not come closer than that if the rating is to be kept. The data sheet states no board keep-out itself; see ISO-1 and ISO-2.",
+    "quote": "Shortest terminal-to-terminal distance through air",
+    "where": "CA-IS374x data sheet v1.08, Section 7.6 Insulation Specifications, p. 8 (CLR and CPG rows, W column)",
+    "number": "8 mm clearance and 8 mm creepage (W package)",
+    "involves": "U31 pins 1-8 against pins 9-16; all copper under and beside the package",
+    "kind": "keep-out"
+   },
+   {
+    "id": "U31-9",
+    "what": "Recommended land pattern for the wide-body SOIC-16: pads 0.60 mm x 1.65 mm on a 1.27 mm pitch, the two rows 9.75 mm apart center to center. That leaves 8.10 mm between the inner pad ends of the two rows (9.75 - 1.65, derived), so longer pads eat into the 8 mm creepage.",
+    "quote": "RECOMMENDED LAND PATTERN",
+    "where": "CA-IS374x data sheet v1.08, Section 11.1 16-Pin Wide Body SOIC Package Outline, p. 22 (dimensions read from the drawing)",
+    "number": "pad 0.60 x 1.65 mm; pitch 1.27 mm; row spacing 9.75 mm; inner gap 8.10 mm (derived)",
+    "involves": "U31 footprint",
+    "kind": "value"
+   },
+   {
+    "id": "U31-10",
+    "what": "An open input, or an unpowered input side, sends that channel's output to its default state, which is High on the H version fitted here. Check that High is the safe idle level of every XY2-100 line through this part.",
+    "quote": "When input VIx is open, the corresponding channel output goes to its default logic state.",
+    "where": "CA-IS374x data sheet v1.08, Table 9-1 Operation Mode Table, p. 19",
+    "number": null,
+    "involves": "U31 inputs VI1-VI4 (pins 3-6), outputs VO1-VO4 (pins 14-11)",
+    "kind": "other"
+   },
+   {
+    "id": "U31-11",
+    "what": "Do not drive an input while that side's supply is off: the signal can back-power the side through the input protection diode, and the output state is then undefined. This matters for power sequencing between the isolated zones.",
+    "quote": "A strongly driven input signal can weakly power the floating VDD through an internal protection diode and cause undetermined output.",
+    "where": "CA-IS374x data sheet v1.08, Table 9-1 note 2, p. 19",
+    "number": null,
+    "involves": "U31 input pins and the supply of the side they sit on",
+    "kind": "other"
+   },
+   {
+    "id": "U31-12",
+    "what": "Each output may source or sink at most 2 mA at a 3.3 V supply (4 mA at 5 V). An output must not drive an optocoupler LED or a low-value pull-up directly.",
+    "quote": "High-level Output Current",
+    "where": "CA-IS374x data sheet v1.08, Section 7.3 Recommended Operating Conditions, p. 6 (IOH -2 mA and IOL 2 mA at VDDO = 3.3 V)",
+    "number": "<= 2 mA per output at 3.3 V; <= 4 mA at 5 V",
+    "involves": "U31 outputs (pins 11-14) and whatever they drive",
+    "kind": "value"
+   },
+   {
+    "id": "U31-13",
+    "what": "No signal pin may go more than 0.5 V above its own side's supply or 0.5 V below its ground (absolute maximum). Logic thresholds are VIH 2.0 V and VIL 0.8 V.",
+    "quote": "Voltage at VIX, VOX, ENX",
+    "where": "CA-IS374x data sheet v1.08, Section 7.1 Absolute Maximum Ratings, p. 6",
+    "number": "-0.5 V to VDD + 0.5 V",
+    "involves": "all U31 signal pins",
+    "kind": "value"
+   }
+  ],
+  "not_found": "The data sheet has no keep-out rule for copper under the package, nothing on plane edges near the barrier and nothing on stitching capacitance; those rules come only from other makers' notes (see the digital isolator topic). The 2 mm limit is a figure label (figure titled for the CA-IS3742, drawn with 1 uF); the text sentence gives no number. Chipanalog's notes that repeat a 2 mm limit (AN005, AN027) are written for its isolated-power parts and the CA-IS364x, not for this part. Land-pattern numbers were read from the drawing, not from text."
+ },
+ {
+  "refs": [
+   "U23"
+  ],
+  "mpn": "CA-IS3741LW",
+  "maker": "Chipanalog (Shanghai Chipanalog Microelectronics)",
+  "sources": [
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS374xdatasheetVersion1.08en20241217.pdf",
+    "title": "Chipanalog CA-IS3740/CA-IS3741/CA-IS3742 data sheet, English, Version 1.08 (2024/12/17), from the maker's site",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a47611d83f8b8be5a0525e8630cfd482.pdf",
+    "title": "Same data sheet in Chinese, V1.05 (2023/09/13): the copy LCSC links for C528653 and C428891 (used as a cross-check)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U23-1",
+    "what": "One low-ESR ceramic bypass capacitor of 0.1 uF to 1 uF from VDDA to GNDA and one from VDDB to GNDB. The board's 100 nF sits at the lower limit; the maker's figure is drawn with 1 uF.",
+    "quote": "bypass VDDA and VDDB pins with 0.1μF to 1μF low-ESR ceramic capacitors to GNDA and GNDB respectively",
+    "where": "CA-IS374x data sheet v1.08, Section 10 Application and Implementation, p. 20",
+    "number": "0.1 uF to 1 uF",
+    "involves": "U23 pin 1 (VDDA), pins 2 and 8 (GNDA), pin 16 (VDDB), pins 9 and 15 (GNDB), and the two 100 nF capacitors",
+    "kind": "value"
+   },
+   {
+    "id": "U23-2",
+    "what": "Each bypass capacitor is no more than 2 mm from its supply pin (label in the typical application figure, drawn with 1 uF capacitors; the same label is given for VDDA).",
+    "quote": "2mm maximum from VDDB",
+    "where": "CA-IS374x data sheet v1.08, Figure 10-1, p. 20",
+    "number": "<= 2 mm",
+    "involves": "distance from each bypass capacitor to U23 pin 1 (VDDA) and to pin 16 (VDDB)",
+    "kind": "placement"
+   },
+   {
+    "id": "U23-3",
+    "what": "The text adds that the capacitors go as close to the supply pins as possible; the sentence itself gives no number.",
+    "quote": "Place the bypass capacitors as close to the power supply input pins as possible.",
+    "where": "CA-IS374x data sheet v1.08, Section 10, p. 20",
+    "number": "as close as possible",
+    "involves": "U23 pins 1 and 16 and their bypass capacitors",
+    "kind": "placement"
+   },
+   {
+    "id": "U23-4",
+    "what": "This part has two enables: ENA (pin 7) for the one output on side A and ENB (pin 10) for the three outputs on side B. Both have internal pull-ups, but the maker recommends tying unused enables to a logic level in a noisy environment: pin 7 to VDDA and pin 10 to VDDB. A low level puts the outputs in high impedance.",
+    "quote": "It is recommended to connect the enable inputs to external logic high or low level when the CA-IS374x operates in noisy environments.",
+    "where": "CA-IS374x data sheet v1.08, Table 9-1 note 3, p. 19 (same advice in Table 6-1 note 2, p. 5)",
+    "number": null,
+    "involves": "U23 pin 7 (ENA) to VDDA, pin 10 (ENB) to VDDB",
+    "kind": "other"
+   },
+   {
+    "id": "U23-5",
+    "what": "The Chinese edition of the same data sheet adds: if an enable pin is left open, no trace may be attached to it.",
+    "quote": "如果它们悬空，请不要将电路走线连接到 ENA 或 ENB",
+    "where": "CA-IS374x data sheet, Chinese V1.05 (LCSC copy), pin description note 2, p. 4",
+    "number": null,
+    "involves": "U23 pins 7 and 10: any trace or stub on the pads",
+    "kind": "other"
+   },
+   {
+    "id": "U23-6",
+    "what": "Each side has two ground pins (2 and 8 are GNDA, 9 and 15 are GNDB). The data sheet does not say they are joined inside the package, so connect all four to their own side's ground.",
+    "quote": "Ground reference for side B.",
+    "where": "CA-IS374x data sheet v1.08, Table 6-1, p. 5",
+    "number": null,
+    "involves": "U23 pins 2, 8 (GNDA) and 9, 15 (GNDB)",
+    "kind": "other"
+   },
+   {
+    "id": "U23-7",
+    "what": "The wide-body package is rated at 8 mm external clearance and 8 mm external creepage across the barrier (the logic zone against the laser zone here). Outer-layer copper of the two sides must not come closer than that. The data sheet states no board keep-out itself; see ISO-1 and ISO-2.",
+    "quote": "Shortest terminal-to-terminal distance across the package surface",
+    "where": "CA-IS374x data sheet v1.08, Section 7.6 Insulation Specifications, p. 8 (CLR and CPG rows, W column)",
+    "number": "8 mm clearance and 8 mm creepage (W package)",
+    "involves": "U23 pins 1-8 against pins 9-16; all copper under and beside the package",
+    "kind": "keep-out"
+   },
+   {
+    "id": "U23-8",
+    "what": "Recommended land pattern for the wide-body SOIC-16: pads 0.60 mm x 1.65 mm on a 1.27 mm pitch, rows 9.75 mm apart center to center, which leaves 8.10 mm between inner pad ends (derived).",
+    "quote": "RECOMMENDED LAND PATTERN",
+    "where": "CA-IS374x data sheet v1.08, Section 11.1, p. 22 (dimensions read from the drawing)",
+    "number": "pad 0.60 x 1.65 mm; pitch 1.27 mm; row spacing 9.75 mm; inner gap 8.10 mm (derived)",
+    "involves": "U23 footprint",
+    "kind": "value"
+   },
+   {
+    "id": "U23-9",
+    "what": "An open input, or an unpowered input side, sends that channel's output to its default state, which is Low on the L version fitted here. Check each SPI line's idle level against that: a chip select that is active low would be asserted whenever the logic side is unpowered or its pin is not yet driven.",
+    "quote": "Default is High for CA-IS374xH and Low for CA-IS374xL",
+    "where": "CA-IS374x data sheet v1.08, Table 9-1 Operation Mode Table, p. 19",
+    "number": null,
+    "involves": "U23 inputs VI1-VI3 (pins 3, 4, 5) and VI4 (pin 11); outputs VO1-VO3 (pins 14, 13, 12) and VO4 (pin 6); the DAC's chip select, clock and data pins",
+    "kind": "other"
+   },
+   {
+    "id": "U23-10",
+    "what": "Do not drive an input while that side's supply is off: the signal can back-power the side through the input protection diode and the output is then undefined. Relevant here because the two sides run from different rails (3.3 V and 5 V) that may come up at different times.",
+    "quote": "A strongly driven input signal can weakly power the floating VDD through an internal protection diode and cause undetermined output.",
+    "where": "CA-IS374x data sheet v1.08, Table 9-1 note 2, p. 19",
+    "number": null,
+    "involves": "U23 input pins and the 3.3 V and 5 V rails",
+    "kind": "other"
+   },
+   {
+    "id": "U23-11",
+    "what": "Each side may run from 2.375 V to 5.5 V, so 3.3 V on one side and 5 V on the other is allowed. Output current is limited to 2 mA on the 3.3 V side and 4 mA on the 5 V side.",
+    "quote": "Supply voltage on side A, B",
+    "where": "CA-IS374x data sheet v1.08, Section 7.3 Recommended Operating Conditions, p. 6",
+    "number": "2.375 V to 5.5 V per side; <= 2 mA per output at 3.3 V, <= 4 mA at 5 V",
+    "involves": "U23 pins 1 and 16; outputs on pins 6, 12, 13, 14",
+    "kind": "value"
+   },
+   {
+    "id": "U23-12",
+    "what": "No signal pin may go more than 0.5 V above its own side's supply (absolute maximum). A 5 V signal must never reach a pin on the 3.3 V side. Thresholds are VIH 2.0 V and VIL 0.8 V on both sides.",
+    "quote": "Voltage at VIX, VOX, ENX",
+    "where": "CA-IS374x data sheet v1.08, Section 7.1 Absolute Maximum Ratings, p. 6",
+    "number": "-0.5 V to VDD + 0.5 V",
+    "involves": "all U23 signal pins",
+    "kind": "value"
+   }
+  ],
+  "not_found": "Same gaps as for U31: no keep-out rule, nothing on plane edges or stitching capacitance in the data sheet; the 2 mm limit is a figure label drawn with 1 uF capacitors. Which side of U23 carries 3.3 V and which 5 V was not given to me, so the per-side limits are stated for both cases."
+ },
+ {
+  "refs": [
+   "U32"
+  ],
+  "mpn": "CA-IS3722HS",
+  "maker": "Chipanalog (Shanghai Chipanalog Microelectronics)",
+  "sources": [
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf",
+    "title": "Chipanalog CA-IS3720/CA-IS3721/CA-IS3722 data sheet, English, Version 1.08, from the maker's site",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/7a41728767d8cfd8a0e142f700d570d7.pdf",
+    "title": "Same data sheet in Chinese, Rev C: the copy LCSC links for C428879 (cross-check only)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U32-1",
+    "what": "One low-ESR ceramic bypass capacitor of 0.1 uF to 1 uF from VDDA to GNDA and one from VDDB to GNDB. On the narrow SOIC-8 the supply and ground pins of a side are at opposite ends of the row (pins 1 and 4, pins 8 and 5).",
+    "quote": "bypass VDDA and VDDB pins with 0.1μF to 1μF low-ESR ceramic capacitors to GNDA and GNDB, respectively",
+    "where": "CA-IS372x data sheet v1.08, Section 10 Application and Implementation, p. 19",
+    "number": "0.1 uF to 1 uF",
+    "involves": "U32 pin 1 (VDDA), pin 4 (GNDA), pin 8 (VDDB), pin 5 (GNDB), and the two 100 nF capacitors",
+    "kind": "value"
+   },
+   {
+    "id": "U32-2",
+    "what": "Bypass capacitors as close to the supply pins as possible. This data sheet gives no distance: its Figures 10-1 and 10-2 show 0.1uF capacitors with no dimension. (The sister CA-IS374x data sheet from the same maker labels 2 mm maximum.)",
+    "quote": "Place the bypass capacitors as close to the power supply input pins as possible.",
+    "where": "CA-IS372x data sheet v1.08, Section 10, p. 19",
+    "number": "as close as possible",
+    "involves": "U32 pins 1 and 8 and their bypass capacitors",
+    "kind": "placement"
+   },
+   {
+    "id": "U32-3",
+    "what": "The narrow SOIC-8 (S package) is rated at only 4 mm external clearance and 4 mm external creepage, half that of the wide-body parts. Outer-layer copper of the two sides must not come closer than that. The data sheet states no board keep-out itself; see ISO-1 and ISO-2.",
+    "quote": "Shortest terminal-to-terminal distance through air",
+    "where": "CA-IS372x data sheet v1.08, Section 7.6 Insulation Specifications, p. 8 (CLR and CPG rows, S column)",
+    "number": "4 mm clearance and 4 mm creepage (S package)",
+    "involves": "U32 pins 1-4 against pins 5-8; all copper under and beside the package",
+    "kind": "keep-out"
+   },
+   {
+    "id": "U32-4",
+    "what": "Recommended land pattern for the narrow SOIC-8: pads 0.60 mm x 1.40 mm on a 1.27 mm pitch, rows 5.50 mm apart center to center, which leaves 4.10 mm between inner pad ends (5.50 - 1.40, derived). Pads only 0.1 mm longer than this drop the gap below the 4 mm rating.",
+    "quote": "RECOMMENDED LAND PATTERN",
+    "where": "CA-IS372x data sheet v1.08, Section 11.1 8-Pin SOIC Package Outline, p. 20 (dimensions read from the drawing)",
+    "number": "pad 0.60 x 1.40 mm; pitch 1.27 mm; row spacing 5.50 mm; inner gap 4.10 mm (derived)",
+    "involves": "U32 footprint",
+    "kind": "value"
+   },
+   {
+    "id": "U32-5",
+    "what": "An open input, or an unpowered input side, sends that channel's output to its default state, which is High on the H version fitted here. Check that High is the safe idle level of both lines.",
+    "quote": "If a channel input is open, the corresponding channel output goes to the default logic state",
+    "where": "CA-IS372x data sheet v1.08, Table 9-1 Operation Mode Table, p. 18",
+    "number": null,
+    "involves": "U32 inputs VI1 (pin 7) and VI2 (pin 3); outputs VO1 (pin 2) and VO2 (pin 6)",
+    "kind": "other"
+   },
+   {
+    "id": "U32-6",
+    "what": "Do not drive an input while that side's supply is off: the signal can back-power the side through the input protection diode and the output is then undefined.",
+    "quote": "A strongly driven input signal can weakly power the floating VDD through an internal protection diode and cause undetermined output.",
+    "where": "CA-IS372x data sheet v1.08, Table 9-1 note 2, p. 18",
+    "number": null,
+    "involves": "U32 input pins 3 and 7 and the supply of the side they sit on",
+    "kind": "other"
+   },
+   {
+    "id": "U32-7",
+    "what": "Each output may source or sink at most 2 mA at a 3.3 V supply. The SOIC-8 version has no enable pins and no unconnected pins, so nothing else needs tying off.",
+    "quote": "Low-level Output Current",
+    "where": "CA-IS372x data sheet v1.08, Section 7.3 Recommended Operating Conditions, p. 6 (IOH -2 mA and IOL 2 mA at VDDO = 3.3 V); pin table for the 8-pin SOIC, p. 4",
+    "number": "<= 2 mA per output at 3.3 V",
+    "involves": "U32 outputs (pins 2 and 6) and whatever they drive",
+    "kind": "value"
+   }
+  ],
+  "not_found": "No numeric bypass distance in this data sheet (only 'as close as possible'). No keep-out rule, nothing on plane edges or stitching capacitance. Land-pattern numbers were read from the drawing, not from text."
+ },
+ {
+  "refs": [
+   "U20",
+   "U21"
+  ],
+  "mpn": "6N137S(TA)",
+  "maker": "Everlight",
+  "sources": [
+   {
+    "url": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000120.pdf",
+    "title": "Everlight 6N137 / EL26XX series data sheet, DPC-0000120 Rev. 8 (release 07/01/2019), maker's site; reached from the LCSC product page for C16496 (LCSC's own data sheet link returned Page Not Found)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U20-1",
+    "what": "A bypass capacitor of 0.1 uF or more between pin 8 (VCC) and pin 5 (GND) of each coupler is mandatory, ceramic or solid tantalum with good high-frequency behavior. U20 and U21 each need their own.",
+    "quote": "A 0.1μF bypass capacitor must be connected between pins 8 and 5",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, p. 1 (schematic caption)",
+    "number": ">= 0.1 uF",
+    "involves": "U20 and U21 pin 8 (VCC), pin 5 (GND) and their 100 nF capacitors",
+    "kind": "value"
+   },
+   {
+    "id": "U20-2",
+    "what": "The capacitor goes as close as possible to the VCC and GND pins of the package. Everlight gives no distance. Other makers of the same part type do: see OPT-1 to OPT-3 (10 mm maximum, total lead length 20 mm or 10 mm).",
+    "quote": "should be connected as close as possible to the package VCC and GND pins",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, note *3, p. 8",
+    "number": "as close as possible",
+    "involves": "distance from each 100 nF capacitor to pins 8 and 5 of U20 and U21",
+    "kind": "placement"
+   },
+   {
+    "id": "U20-3",
+    "what": "The enable input (pin 7, VE) has an internal pull-up; Everlight needs no external pull-up and its truth table shows the output enabled with pin 7 not connected. Other makers advise tying pin 7 to VCC for common-mode immunity: see OPT-5 and OPT-6.",
+    "quote": "Enable Input – No pull up resistor required as the device has an internal pull up resistor.",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, note *4, p. 8; truth table, p. 1",
+    "number": null,
+    "involves": "U20 and U21 pin 7 (VE)",
+    "kind": "other"
+   },
+   {
+    "id": "U20-4",
+    "what": "If pin 7 is tied to a rail, that rail must not exceed 5.5 V and must not be more than 0.5 V above the coupler's own VCC (absolute maximum). Tie it to the same 5 V node as pin 8.",
+    "quote": "Enable input voltage Not exceed VCC by more than 500mV",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Absolute Maximum Ratings, p. 2",
+    "number": "VE <= 5.5 V and <= VCC + 0.5 V",
+    "involves": "U20 and U21 pin 7 against pin 8",
+    "kind": "value"
+   },
+   {
+    "id": "U20-5",
+    "what": "LED current must clear the 5 mA maximum threshold with margin; switching times are specified at 7.5 mA and the absolute maximum is 50 mA. With 150 ohm from 3.3 V and a forward voltage of 1.4 V typical (1.8 V maximum) the current is 12.7 mA (10 mA) before the driver's own output drop (derived). The driving pin must be rated to sink that.",
+    "quote": "Switching Characteristics (Ta=-40 to 85°C, VCC=5V, IF=7.5mA unless specified otherwise)",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Switching Characteristics, p. 4; Input Threshold Current, p. 3; Absolute Maximum Ratings, p. 2",
+    "number": "IFT <= 5 mA; specified at 7.5 mA; absolute maximum 50 mA",
+    "involves": "U20 and U21 pins 2 and 3, the 150 ohm resistors and the 3.3 V logic outputs that drive them",
+    "kind": "value"
+   },
+   {
+    "id": "U20-6",
+    "what": "All timing (propagation delay 75 ns maximum, pulse-width distortion 35 ns maximum) is specified with a 350 ohm pull-up and 15 pF load at VCC = 5 V. Everlight gives no allowed range for the pull-up; the board's 1 k is slower on the rising edge than the data sheet condition. Other makers allow 330 ohm to 4 k (OPT-8). Matters for U20, the laser gate.",
+    "quote": "CL = 15pF, RL=350Ω",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Switching Characteristics, p. 4",
+    "number": "RL = 350 ohm, CL = 15 pF (test condition; no range given)",
+    "involves": "U20 and U21 pin 6 (Vout), the 1 k pull-ups and the trace capacitance on that node",
+    "kind": "value"
+   },
+   {
+    "id": "U20-7",
+    "what": "Pins 1 and 4 are not connected. Leave them open, or tie them to the LED-side ground as one maker suggests for common-mode immunity (OPT-7). They must not be tied to anything on the output side.",
+    "quote": "1, No Connection",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Pin Configuration, p. 1",
+    "number": null,
+    "involves": "U20 and U21 pins 1 and 4",
+    "kind": "other"
+   },
+   {
+    "id": "U20-8",
+    "what": "Recommended pads for the surface-mount lead form: 1.83 mm x 1.71 mm on a 2.54 mm pitch, 11.07 mm over the outside of the two rows. That leaves 7.41 mm between the inner pad ends of the input and output rows (11.07 - 2 x 1.83, derived). The maker calls the pads a reference only and gives no creepage figure or keep-out rule.",
+    "quote": "Suggested pad dimension is just for reference only.",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Recommended pad layout for surface mount leadform, p. 12 (dimensions read from the drawing)",
+    "number": "pad 1.83 x 1.71 mm; pitch 2.54 mm; outer span 11.07 mm; inner gap 7.41 mm (derived)",
+    "involves": "U20 and U21 footprints; copper between the pad rows",
+    "kind": "keep-out"
+   },
+   {
+    "id": "U20-9",
+    "what": "Everlight guarantees no common-mode transient immunity for the plain 6N137: the table has no minimum, typical or maximum for it (only the EL2601 at 5,000 V/us and the EL2611 at 10,000 V/us). Layout therefore has to keep the capacitance between the LED side and the output side small; see OPT-9 to OPT-11.",
+    "quote": "10kV/μs min. common mode transient immunity",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Features, p. 1 (applies to the EL2611 only); Switching Characteristics, common mode rows, p. 4",
+    "number": "none guaranteed for the 6N137",
+    "involves": "U20 (laser gate) and U21: spacing between LED-side copper and output-side copper",
+    "kind": "other"
+   },
+   {
+    "id": "U20-10",
+    "what": "Absolute maximum ratings to respect: supply 7.0 V, output voltage 7.0 V, output current 50 mA, LED reverse voltage 5 V, isolation 5000 V rms. Characteristics are given at VCC = 5 V; Everlight states no operating supply range (other makers: 4.5 V to 5.5 V).",
+    "quote": "Isolation voltage *1",
+    "where": "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Absolute Maximum Ratings, p. 2",
+    "number": "VCC <= 7.0 V; VR <= 5 V; IO <= 50 mA; VISO 5000 V rms",
+    "involves": "U20 and U21 supply and output pins",
+    "kind": "value"
+   }
+  ],
+  "not_found": "Everlight gives no distance for the bypass capacitor, no recommended operating conditions table (no pull-up range, no supply range, no recommended LED current), no creepage or clearance figure in the text, and no layout section. Pad dimensions were read from the drawing. The numeric limits in the high-speed optocoupler topic come from other makers' data sheets for the same part type and are not Everlight's promises."
+ },
+ {
+  "refs": [
+   "U41",
+   "U42",
+   "U43",
+   "U44"
+  ],
+  "mpn": "EL357N(A)(TA)-VG",
+  "maker": "Everlight",
+  "sources": [
+   {
+    "url": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000014.pdf",
+    "title": "Everlight EL357N-G series data sheet, DPC-0000014 Rev. 10 (release 09/17/2026), maker's site; reached from the LCSC product page for C359074 (LCSC's own data sheet link returned Page Not Found)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U41-1",
+    "what": "The input LED is not made to be reverse biased and its reverse rating is only 6 V, so a field input wired backward at 24 V would exceed it. A diode across the LED (D51-D54, cathode to pin 1, anode to pin 2) must hold the reverse voltage below 6 V, and the 4.7 k resistor must stay in series with the pair.",
+    "quote": "The device is not designed for reverse operation",
+    "where": "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, note under Electro-Optical Characteristics, p. 3; reverse voltage 6 V in Absolute Maximum Ratings, p. 2",
+    "number": "VR <= 6 V",
+    "involves": "U41-U44 pins 1 (anode) and 2 (cathode); D51-D54; the 4.7 k input resistors",
+    "kind": "protection-order"
+   },
+   {
+    "id": "U41-2",
+    "what": "LED current: absolute maximum 50 mA; transfer ratio for rank A is 80 % to 160 % at 5 mA. With 24 V through 4.7 k the LED gets about 4.9 mA (derived, 1.2 V forward drop assumed), right at the test point.",
+    "quote": "IF = 5mA ,VCE = 5V",
+    "where": "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, Electro-Optical Characteristics (CTR rows), p. 3; Absolute Maximum Ratings, p. 2",
+    "number": "IF <= 50 mA; CTR 80 % to 160 % at IF = 5 mA (EL357NA)",
+    "involves": "U41-U44 pins 1-2 and the 4.7 k resistors",
+    "kind": "value"
+   },
+   {
+    "id": "U41-3",
+    "what": "Output side: collector-emitter 80 V, emitter-collector only 7 V, collector current 50 mA (absolute maximum). Rise and fall times are 18 us maximum, but only for a 100 ohm load at 2 mA; with the board's 10 k pull-up to 3.3 V the turn-off will be much slower and is not specified.",
+    "quote": "VCE = 2V, IC = 2mA,",
+    "where": "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, Electro-Optical Characteristics (rise and fall time rows), p. 3; Absolute Maximum Ratings, p. 2",
+    "number": "tr, tf <= 18 us at RL = 100 ohm, IC = 2 mA",
+    "involves": "U41-U44 pins 3 (emitter) and 4 (collector) and the 10 k pull-ups",
+    "kind": "value"
+   },
+   {
+    "id": "U41-4",
+    "what": "Recommended pads: 1.5 mm x 0.6 mm on a 2.54 mm pitch, with 4.85 mm between the inner ends of the input and output pads and 7.85 mm over the outside. The 4.85 mm gap is the creepage the footprint offers between the 24 V field side and the 3.3 V logic side; copper or longer pads between the rows reduce it. The maker states no keep-out rule and no creepage figure.",
+    "quote": "Recommended pad layout for surface mount leadform",
+    "where": "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, p. 7 (dimensions read from the drawing)",
+    "number": "pad 1.5 x 0.6 mm; pitch 2.54 mm; inner gap 4.85 mm; outer span 7.85 mm",
+    "involves": "U41-U44 footprints; copper between the pad rows",
+    "kind": "keep-out"
+   },
+   {
+    "id": "U41-5",
+    "what": "Isolation rating 3750 V rms; input-to-output capacitance 0.6 pF typical, 1.0 pF maximum.",
+    "quote": "High isolation voltage between input and output (Viso=3750 V rms )",
+    "where": "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, Features, p. 1; Floating capacitance row, p. 3",
+    "number": "VISO 3750 V rms; CIO <= 1.0 pF",
+    "involves": "U41-U44",
+    "kind": "other"
+   }
+  ],
+  "not_found": "The data sheet has no layout or placement text, no bypass requirement (none applies to a phototransistor coupler), no creepage or clearance figure and no switching data for a 10 k load. Pad dimensions were read from the drawing."
+ },
+ {
+  "refs": [
+   "U33",
+   "U34",
+   "U35",
+   "U36",
+   "U38"
+  ],
+  "mpn": "SP3485EN-L/TR",
+  "maker": "MaxLinear (formerly Exar / Sipex)",
+  "sources": [
+   {
+    "url": "https://www.maxlinear.com/ds/sp3485.pdf",
+    "title": "MaxLinear SP3485 data sheet, Rev. 2.0.2 (Aug 5, 2021), maker's site",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/621d20e6d635fc4ea92a536db4271ee0.pdf",
+    "title": "Exar SP3485 data sheet Rev 1.0.0 (June 2012): the older copy LCSC links for C8963 (cross-check; it also has no layout text)",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.maxlinear.com/appnote/an-293.pdf",
+    "title": "MaxLinear AN-293 (293ANR00, Dec 1, 2022), RS-232 and RS-485 PCB Layout Application Note",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.maxlinear.com/appnote/an_291.pdf",
+    "title": "MaxLinear AN-291 (291ANR01, May 18, 2023), RS-485 Advanced Fail-Safe Feature Application Note",
+    "kind": "maker application note",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U33-1",
+    "what": "A low-ESR ceramic bypass capacitor of 0.1 uF (or 0.01 uF) from the supply pin to ground at every transceiver. The data sheet itself says nothing about bypassing; this is from the maker's layout note. (The quote leaves out the values because the micro sign is lost when the PDF text is extracted.)",
+    "quote": "ceramic bypass capacitors between each supply pin and ground",
+    "where": "MaxLinear AN-293, Tip #1, p. 1 (PDF p. 5)",
+    "number": "0.1 uF (or 0.01 uF)",
+    "involves": "pin 8 (VCC) and pin 5 (GND) of U33-U36 and U38, and their 100 nF capacitors",
+    "kind": "value"
+   },
+   {
+    "id": "U33-2",
+    "what": "Bypass capacitor as close to the supply pin as possible. The maker gives no distance.",
+    "quote": "Always keep the filtering bypass capacitors as close to the device supply pin as possible.",
+    "where": "MaxLinear AN-293, Tip #1, p. 1 (PDF p. 5)",
+    "number": "as close as possible",
+    "involves": "distance from each 100 nF capacitor to pin 8 of U33-U36 and U38",
+    "kind": "placement"
+   },
+   {
+    "id": "U33-3",
+    "what": "The bus pins A and B are rated only to +/-15 V (absolute maximum) and the part's ESD rating is 2 kV human body model, with no IEC 61000-4-2 rating. Everything that comes in on the DB-25 must be clamped and current limited before it reaches pins 6 and 7: see D20-6 and RS-4 to RS-7.",
+    "quote": "Human Body Model (HBM)",
+    "where": "MaxLinear SP3485 data sheet Rev. 2.0.2, Absolute Maximum Ratings and ESD Rating, p. 2",
+    "number": "A, B within +/-15 V; ESD +/-2 kV HBM",
+    "involves": "pins 6 (A) and 7 (B) of U33-U36 and U38; D20-D25; any series resistors",
+    "kind": "protection-order"
+   },
+   {
+    "id": "U33-4",
+    "what": "The data sheet text promises a High receiver output only when the inputs are left unconnected. With the 120 ohm terminator fitted, an idle or unplugged STATUS pair sits near 0 V differential, so the bias resistors must hold A above B by more than the threshold. Note that the maker's documents disagree: Table 2 on the same page lists -50 mV and 'Open/Shorted' as output High, while the electrical table gives -0.2 V to +0.2 V and AN-291 lists the SP3485 as standard fail-safe. Design to the +0.2 V threshold.",
+    "quote": "guarantees the receiver output will be in a HIGH state when the input is left unconnected",
+    "where": "MaxLinear SP3485 data sheet Rev. 2.0.2, Receiver description and Table 2, p. 7",
+    "number": null,
+    "involves": "U38 pins 6 (A) and 7 (B), the 120 ohm terminator and the two 680 ohm bias resistors",
+    "kind": "termination"
+   },
+   {
+    "id": "U33-5",
+    "what": "Receiver threshold: the output is only defined for differential inputs beyond -0.2 V and +0.2 V (hysteresis 20 mV typical), over a common-mode range of -7 V to +12 V. Input resistance is 12 k minimum.",
+    "quote": "Differential input threshold",
+    "where": "MaxLinear SP3485 data sheet Rev. 2.0.2, Receiver DC Characteristics, p. 3",
+    "number": "-0.2 V to +0.2 V; input resistance >= 12 k",
+    "involves": "U38 pins 6 and 7",
+    "kind": "value"
+   },
+   {
+    "id": "U33-6",
+    "what": "MaxLinear lists the SP3485 as a standard fail-safe receiver, which handles open inputs only; with a terminator on the pair it needs a pull-up on A and a pull-down on B.",
+    "quote": "the standard fail-safe receivers must have additional resistors—pull-up (Rpu) and pull-down (Rpd) resistors—on the RS-485 bus",
+    "where": "MaxLinear AN-291, section 1.0, p. 2 (PDF p. 7); Table 1, p. 7 (PDF p. 12) lists the SP3485 under Standard Fail-Safe",
+    "number": null,
+    "involves": "U38: pull-up on pin 6 (A) to 3.3 V, pull-down on pin 7 (B) to ground, 120 ohm across A-B",
+    "kind": "termination"
+   },
+   {
+    "id": "U33-7",
+    "what": "MaxLinear's worked example sizes the bias network for about 400 mV across the terminated idle pair, using V_AB = VCC x RT / (Rpu + Rpd + RT). This board (3.3 V, 680 ohm + 680 ohm, 120 ohm) gives 268 mV nominal, 254 mV at 3.135 V and about 250 mV with 1 % resistor tolerance on top (all derived): 50 mV above the threshold. 400 mV would need about 435 ohm per resistor (derived).",
+    "quote": "the voltage difference between the node A and the node B is set to approximately 400mV",
+    "where": "MaxLinear AN-291, section 1.0, p. 4 (PDF p. 9)",
+    "number": "about 400 mV in the maker's example; > 200 mV is the hard limit",
+    "involves": "U38 bias resistors (680 ohm each) and the 120 ohm terminator",
+    "kind": "value"
+   },
+   {
+    "id": "U33-8",
+    "what": "DE, RE and DI are plain logic inputs (input current +/-10 uA, no pull-up or pull-down stated), so none may float. Drivers U33-U36: DE (pin 3) tied High, RE (pin 2) at a fixed level. Receiver U38: RE (pin 2) Low, DE (pin 3) Low, DI (pin 4) at a fixed level. MaxLinear's layout note says unused inputs must be tied to ground, directly or through 50 ohm.",
+    "quote": "Applies to DE, DI, RE",
+    "where": "MaxLinear SP3485 data sheet Rev. 2.0.2, Electrical Characteristics, p. 2; unused inputs: MaxLinear AN-293, Tip #2, p. 3",
+    "number": "input current +/-10 uA",
+    "involves": "pins 2 (RE), 3 (DE) and 4 (DI) of U33-U36 and U38",
+    "kind": "other"
+   },
+   {
+    "id": "U33-9",
+    "what": "RE High together with DE Low puts the part in shutdown after 600 ns, and enable times from shutdown are much longer. U38 must not be wired that way; on the drivers DE is High, so RE may be either level.",
+    "quote": "Low-power shutdown mode is initiated by bringing both RE high and DE low.",
+    "where": "MaxLinear SP3485 data sheet Rev. 2.0.2, Low Power Shutdown Mode, p. 7",
+    "number": null,
+    "involves": "pins 2 (RE) and 3 (DE) of U33-U36 and U38",
+    "kind": "other"
+   },
+   {
+    "id": "U33-10",
+    "what": "All limits are given for a supply of 3.3 V +/-5 %. The driver edge is 5 ns typical (20 ns maximum), so the pairs behave as transmission lines over a 5 m cable and the stub and termination rules of the RS-422 topic apply.",
+    "quote": "Driver rise or fall time",
+    "where": "MaxLinear SP3485 data sheet Rev. 2.0.2, Driver AC Characteristics, p. 2",
+    "number": "VCC 3.135 V to 3.465 V; rise/fall 5 ns typ, 20 ns max",
+    "involves": "U33-U36 pins 6 and 7 and the traces to J2",
+    "kind": "value"
+   },
+   {
+    "id": "U33-11",
+    "what": "Solid ground and power planes under the transceivers, not routed ground and power traces.",
+    "quote": "Use a solid ground plane and solid power plane instead of ground traces and power traces.",
+    "where": "MaxLinear AN-293, Tip #1, p. 1 (PDF p. 5)",
+    "number": null,
+    "involves": "ground and 3.3 V distribution of the scan-head zone",
+    "kind": "loop"
+   },
+   {
+    "id": "U33-12",
+    "what": "No vias or pads in the path of the fast signals.",
+    "quote": "Avoid placing vias and pads in the path of critical signals.",
+    "where": "MaxLinear AN-293, Tip #3, p. 4 (PDF p. 8)",
+    "number": null,
+    "involves": "A/B traces between U33-U36, U38 and J2",
+    "kind": "loop"
+   }
+  ],
+  "not_found": "Neither revision of the SP3485 data sheet (MaxLinear Rev. 2.0.2 and the Exar Rev 1.0.0 copy at LCSC) has a layout section, a bypass capacitor statement, or any statement on TVS, series resistors or termination placement. The bypass and plane rules come from MaxLinear's general note AN-293, which gives no distances. The fail-safe classification comes from AN-291 and conflicts with the truth table in the Rev. 2.0.2 data sheet; I could not resolve which is right."
+ },
+ {
+  "refs": [
+   "D20",
+   "D21",
+   "D22",
+   "D23",
+   "D24",
+   "D25"
+  ],
+  "mpn": "PSM712-LF-T7",
+  "maker": "ProTek Devices (SM712-type; Semtech SM712 data sheet used for the layout text)",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/c2ed56a8cad54293a14003751ad8d348.pdf",
+    "title": "ProTek Devices PSM712 data sheet 05094.R8 (10/12): the copy LCSC links for C32677",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.protekdevices.com/",
+    "title": "ProTek Devices site: the data sheet path could not be found (guessed paths returned 404), so the maker-site copy was not read",
+    "kind": "maker data sheet",
+    "fetched": false
+   },
+   {
+    "url": "https://www.farnell.com/datasheets/2552001.pdf",
+    "title": "Semtech SM712 Final Datasheet Rev 6.0 (10/17/2017), as bundled in Semtech PCN-000439 and hosted by Farnell (data sheet page 5 is PDF page 13)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://semtech.my.salesforce.com/sfc/p/E0000000JelG/a/440000001MKW/f6pBKheIN2CeR0DxWdS3THuJ7nh4aKYltSzghsLP5iw",
+    "title": "Semtech's own link for the SM712 data sheet (listed as 2019-02-07): a script-driven viewer, could not be downloaded",
+    "kind": "other",
+    "fetched": false
+   }
+  ],
+  "requirements": [
+   {
+    "id": "D20-1",
+    "what": "Each array sits next to the connector whose lines it protects, not next to the transceiver. The ProTek data sheet has no layout text; this and the next four items are from Semtech's data sheet for the original SM712. No distance is given.",
+    "quote": "Place the SM712 near the input terminals or connectors to restrict electromagnetic coupling.",
+    "where": "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5 (PDF p. 13 of the Farnell copy)",
+    "number": "near the connector (no distance given)",
+    "involves": "D20-D25 against J2 pins and against U33-U36, U38",
+    "kind": "placement"
+   },
+   {
+    "id": "D20-2",
+    "what": "The connection from each protected line to its TVS pin is as short as possible: the line should run through the pad, with no branch trace to the diode.",
+    "quote": "Minimize the path length between the SM712 and the protected line.",
+    "where": "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5",
+    "number": "as short as possible",
+    "involves": "D20-D25 pins 1 and 2 and the A/B traces",
+    "kind": "loop"
+   },
+   {
+    "id": "D20-3",
+    "what": "Pin 3 goes straight into a ground plane, not through a long single ground trace.",
+    "quote": "The ground pin (Pin 3) should be connected directly to a ground plane on the circuit board for best results.",
+    "where": "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5",
+    "number": null,
+    "involves": "D20-D25 pin 3 and its via or vias to the scan-head zone ground plane",
+    "kind": "loop"
+   },
+   {
+    "id": "D20-4",
+    "what": "No long single-trace ground returns, ground planes wherever possible, and all loops kept small.",
+    "quote": "Long, single trace ground conductors should be avoided.",
+    "where": "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5",
+    "number": null,
+    "involves": "ground return of D20-D25",
+    "kind": "loop"
+   },
+   {
+    "id": "D20-5",
+    "what": "Keep critical signals away from the board edge.",
+    "quote": "Never run critical signals near board edges.",
+    "where": "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5",
+    "number": null,
+    "involves": "XY2-100 pairs and the laser gate trace against the board outline",
+    "kind": "keep-out"
+   },
+   {
+    "id": "D20-6",
+    "what": "The clamp is asymmetric and well above what the transceiver tolerates: with a line positive it is 19.0 V at 1 A and 30 V at 30 A; with a line negative 11.0 V at 1 A and 17 V at 34 A. The SP3485 bus pins are rated +/-15 V. Semtech allows a series resistor; other makers ask for 10 to 20 ohm between the TVS and the transceiver (RS-4 to RS-6). Check whether the board has them.",
+    "quote": "A series current limiting resistor may be added in applications requiring enhanced surge immunity.",
+    "where": "Semtech SM712 data sheet Rev 6.0, Application Information, data sheet p. 5; clamping values from the ProTek PSM712 data sheet 05094.R8, p. 2",
+    "number": "clamp 19.0 V at 1 A, 30 V at 30 A (line positive); 11.0 V at 1 A, 17 V at 34 A (line negative)",
+    "involves": "D20-D25, any series resistors, pins 6 and 7 of U33-U36 and U38",
+    "kind": "protection-order"
+   },
+   {
+    "id": "D20-7",
+    "what": "Orientation: pins 1 and 2 go to the two lines of one pair, pin 3 to ground. The lines may then swing to +12 V and -7 V against ground before the diodes conduct. Pin 3 on a line would reverse the two limits.",
+    "quote": "For 7V, pin 3 is positive. For 12V, pins 1 and 2 are positive.",
+    "where": "ProTek PSM712 data sheet 05094.R8, Electrical Characteristics note 1, p. 2",
+    "number": "stand-off +12 V / -7 V on the lines against pin 3",
+    "involves": "D20-D25 pins 1, 2 (lines) and 3 (ground)",
+    "kind": "value"
+   },
+   {
+    "id": "D20-8",
+    "what": "Each line sees 75 pF typical to ground from the TVS (at 0 V, 1 MHz), far more than the trace or the transceiver adds. Balance it: both lines of a pair must have their TVS pin at the same electrical position.",
+    "quote": "ELECTRICAL CHARACTERISTICS PER LINE @ 25°C Unless Otherwise Specified",
+    "where": "ProTek PSM712 data sheet 05094.R8, p. 2 (typical capacitance column)",
+    "number": "75 pF typical per line",
+    "involves": "D20-D25 pins 1 and 2 on each A/B pair",
+    "kind": "value"
+   },
+   {
+    "id": "D20-9",
+    "what": "ProTek's pad layout for the SOT-23: pad width A 0.71 to 0.97 mm, row spacing B 1.88 to 2.13 mm, pad height C 0.71 to 0.97 mm, half pitch D 0.81 to 1.07 mm.",
+    "quote": "PAD LAYOUT DIMENSIONS",
+    "where": "ProTek PSM712 data sheet 05094.R8, SOT-23 Package Information, p. 5",
+    "number": "A 0.71-0.97 mm; B 1.88-2.13 mm; C 0.71-0.97 mm; D 0.81-1.07 mm",
+    "involves": "D20-D25 footprints",
+    "kind": "value"
+   }
+  ],
+  "not_found": "The ProTek PSM712 data sheet has no layout or placement section at all; the maker-site copy could not be reached, so the LCSC copy was used. The layout text is from Semtech's SM712 data sheet Rev 6.0 (2017) in a Farnell-hosted PCN bundle; Semtech's own current copy (2019) could not be downloaded. No Semtech SI96-xx or SI99-01 layout note could be opened. Neither data sheet gives a distance to the connector."
+ },
+ {
+  "refs": [
+   "J2"
+  ],
+  "mpn": "DS1037-25FNAKT74-0CC",
+  "maker": "Connfly (connector); SCANLAB documents for the XY2-100 interface it carries",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/c4cb10194f6aa70c266152eda573acf9.pdf",
+    "title": "Connfly DS1037 series drawing C-DS1037-XXXXXXXX-XXX-H (Rev. H, 08/08/17): the copy LCSC links for C77838",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.scanlab.de/sites/default/files/2020-10/pin-out-hurrySCAN-7-14mm.pdf",
+    "title": "SCANLAB, hurrySCAN, hurrySCAN II, SCANgine (7-14 mm): Standard Connector Positions and Pin-Outs (2021)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.scanlab.de/sites/default/files/2020-10/pin-out-hurrySCAN-20-30mm.pdf",
+    "title": "SCANLAB, hurrySCAN 20, 25, 30: Standard Connector Positions and Pin-Outs (2021)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.scanlab.de/sites/default/files/2020-10/pin-out_SCANcube.pdf",
+    "title": "SCANLAB, SCANcube: Standard Connector Positions and Pin-Outs (2021)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=55",
+    "title": "SCANLAB RTC 4 PC Interface Board, Installation and Operation manual, Rev. 1.3 e: ManualsLib copy, pages 54-55 read through a web fetch (the site blocks direct download, so no file was saved)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://manuals.online/scanlab/test-equipment/hurryscan-10/guide/18ux3",
+    "title": "SCANLAB hurrySCAN 10 manual (Rev. 2.6 e): third-party copies returned 403 or a bot check; not read",
+    "kind": "other",
+    "fetched": false
+   }
+  ],
+  "requirements": [
+   {
+    "id": "J2-1",
+    "what": "Board pattern from the maker: 25 signal holes of 1.00 mm diameter on a 2.77 mm pitch, the two rows 2.84 mm apart and offset by 1.385 mm, and two board-lock holes of 3.20 mm diameter 47.04 mm apart. Tolerance 0.05 mm. The drawing gives no pad size.",
+    "quote": "Recommend PCB layout",
+    "where": "Connfly drawing C-DS1037-XXXXXXXX-XXX-H, 'Recommend PCB layout (Tolerance:±0.05)' (dimensions read from the drawing)",
+    "number": "holes 1.00 mm; pitch 2.77 mm; row spacing 2.84 mm; lock holes 3.20 mm at 47.04 mm; +/-0.05 mm",
+    "involves": "J2 footprint",
+    "kind": "value"
+   },
+   {
+    "id": "J2-2",
+    "what": "The connector withstands only 500 V AC for one minute (the drawing does not say between which parts; normally contact to contact and contact to shell). Nothing that passes through J2 can claim a higher isolation rating than that, whatever the isolators are rated for.",
+    "quote": "Dielectric withstanding voltage: 500V AC(rms) for 1 minute.",
+    "where": "Connfly drawing C-DS1037-XXXXXXXX-XXX-H, note 1.2",
+    "number": "500 V AC rms, 1 minute",
+    "involves": "J2 contacts against the shell and against each other; the scan-head zone against chassis",
+    "kind": "value"
+   },
+   {
+    "id": "J2-3",
+    "what": "The shell is nickel-plated steel and this variant has copper-alloy board locks (3.70 mm) and screw locks. The drawing says nothing about grounding the shell; the board locks are the only electrical path from the shell into the board.",
+    "quote": "Shell:Steel",
+    "where": "Connfly drawing C-DS1037-XXXXXXXX-XXX-H, note 3.2 and product number code",
+    "number": null,
+    "involves": "J2 shell, the two board-lock holes and the copper they land on",
+    "kind": "other"
+   },
+   {
+    "id": "J2-4",
+    "what": "SCANLAB's pin assignment for a hurrySCAN with separate data and power connectors: CLOCK- 1, CLOCK+ 14, SYNC- 2, SYNC+ 15, CHAN1- 3, CHAN1+ 16, CHAN2- 4, CHAN2+ 17, STATUS- 6, STATUS+ 19 (CHAN3- 5 and CHAN3+ 18 only on heads with a z-out connector). Each pair must use exactly these two pins.",
+    "quote": "XY2-100 interface (separate connectors for data and power)",
+    "where": "SCANLAB pin-out sheet hurrySCAN, hurrySCAN II, SCANgine (7-14 mm), p. 1; same assignment on the hurrySCAN 20, 25, 30 sheet",
+    "number": null,
+    "involves": "J2 pins 1-4, 6, 14-17, 19 (and 5, 18)",
+    "kind": "other"
+   },
+   {
+    "id": "J2-5",
+    "what": "Every other pin is marked DO NOT CONNECT: 7 to 13 and 20 to 25 (and 5 and 18 on heads without z-out). On J2 these pins must carry no net at all: not ground, not a pour, not tied together.",
+    "quote": "DO NOT CONNECT (25)",
+    "where": "SCANLAB pin-out sheet hurrySCAN, hurrySCAN II, SCANgine (7-14 mm), p. 1",
+    "number": null,
+    "involves": "J2 pins 5, 7-13, 18, 20-25",
+    "kind": "keep-out"
+   },
+   {
+    "id": "J2-6",
+    "what": "On heads with the common data-and-power connector the same pins carry the head's supply: +15 V on 9, 10 and 22, GND on 11, 23 and 24, -15 V on 12, 13 and 25. Board copper on any of these would meet +/-15 V from the cable if such a head or cable is ever plugged in.",
+    "quote": "XY2-100 interface (common connector for data and power)",
+    "where": "SCANLAB pin-out sheet hurrySCAN, hurrySCAN II, SCANgine (7-14 mm), p. 1; SCANcube sheet shows the same arrangement",
+    "number": "+15 V on pins 9, 10, 22; GND on 11, 23, 24; -15 V on 12, 13, 25",
+    "involves": "J2 pins 9-13 and 22-25",
+    "kind": "keep-out"
+   },
+   {
+    "id": "J2-7",
+    "what": "SCANLAB requires the data cable's braid to end all around on a fully shielded metal D-SUB housing, not on a wire. The cable shield therefore arrives on J2's shell, and the shell needs a short, wide path to the enclosure at the connector (my conclusion for the board; SCANLAB's text is about the cable).",
+    "quote": "The D-SUB connectors must have fully shielded metal housings.",
+    "where": "SCANLAB RTC 4 manual Rev. 1.3 e, section 6.5 Data Cable (ManualsLib viewer page 55 of 136); read through a web fetch, not from a downloaded file",
+    "number": null,
+    "involves": "J2 shell, board locks, and the connection from there to the enclosure",
+    "kind": "other"
+   },
+   {
+    "id": "J2-8",
+    "what": "The same section fixes the cable: six twisted pairs under a copper braid, male 25-pin plugs at both ends (so J2 must be a socket, which it is), no longer than 10 m (20 m at most, with timing adjusted), and a ferrite ring at the controller end. The planned 5 m cable is inside this.",
+    "quote": "The data cable should not be longer than 10 m.",
+    "where": "SCANLAB RTC 4 manual Rev. 1.3 e, section 6.5 Data Cable (ManualsLib viewer page 55 of 136); read through a web fetch, not from a downloaded file",
+    "number": "<= 10 m (20 m absolute); six twisted pairs; ferrite ring at the controller end",
+    "involves": "the cable between J2 and the scan head",
+    "kind": "other"
+   }
+  ],
+  "not_found": "The Connfly drawing says nothing about grounding the shell and gives no pad size. No SCANLAB document that I could open states a termination resistor value, a receiver input impedance or signal levels for XY2-100; the hurrySCAN manual itself was not reachable (third-party copies returned 403 or a bot check, and SCANLAB does not publish it). The RTC 4 manual text was read only through a web fetch of the ManualsLib copy, so its quotes could not be checked against a downloaded file. The pin-out sheets do not say what a DO NOT CONNECT pin is tied to inside the head."
+ },
+ {
+  "refs": [
+   "D10",
+   "D11"
+  ],
+  "mpn": "SMAJ12A (D10), SMAJ15A (D11)",
+  "maker": "MDD (Microdiode), as listed by LCSC for C113957 and C113958",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf",
+    "title": "MDD (Microdiode) SMAJ5.0(C)A thru SMAJ440(C)A data sheet, Rev:2025A6: the copy LCSC links for C113957 and C113958 (LCSC lists MDD as the maker)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "D10-1",
+    "what": "SMAJ12A (D10, on the 0-10 V output): stand-off 12.0 V, breakdown 13.30 to 14.70 V at 1 mA, clamp 19.9 V at 20.1 A, leakage 1 uA at stand-off. Whatever sits behind the 49.9 ohm resistor must survive about 20 V on the terminal side during a surge.",
+    "quote": "13.30~14.70",
+    "where": "MDD SMAJ5.0(C)A-SMAJ440(C)A data sheet Rev:2025A6, Electrical Characteristics, p. 2",
+    "number": "VRWM 12.0 V; VBR 13.30-14.70 V; VC 19.9 V at 20.1 A; IR 1 uA",
+    "involves": "D10, the 49.9 ohm series resistor and the output amplifier behind it",
+    "kind": "value"
+   },
+   {
+    "id": "D10-2",
+    "what": "SMAJ15A (D11, on the laser gate output): stand-off 15.0 V, breakdown 16.70 to 18.50 V at 1 mA, clamp 24.4 V at 16.4 A, leakage 1 uA. The clamp level is more than twice the 7.0 V absolute maximum of a 6N137 output and far above the 5 V rail, so check what limits the voltage behind the 100 ohm resistor (a buffer, or a clamp to the rail). I was not given that part of the schematic.",
+    "quote": "16.70~18.50",
+    "where": "MDD SMAJ5.0(C)A-SMAJ440(C)A data sheet Rev:2025A6, Electrical Characteristics, p. 2",
+    "number": "VRWM 15.0 V; VBR 16.70-18.50 V; VC 24.4 V at 16.4 A; IR 1 uA",
+    "involves": "D11, the 100 ohm series resistor and the 6N137 output (7.0 V absolute maximum) behind it",
+    "kind": "value"
+   },
+   {
+    "id": "D10-3",
+    "what": "The power rating assumes a 5.0 mm x 5.0 mm copper pad on each terminal. Smaller pads lower the surge the part survives.",
+    "quote": "Mounted on 5.0mm×5.0mm (0.03mm thick) copper pads to each terminal.",
+    "where": "MDD SMAJ5.0(C)A-SMAJ440(C)A data sheet Rev:2025A6, note 2, p. 1",
+    "number": "5.0 mm x 5.0 mm copper per terminal (test condition)",
+    "involves": "D10 and D11 pads and the copper attached to them",
+    "kind": "value"
+   },
+   {
+    "id": "D10-4",
+    "what": "Suggested pads: each 1.52 mm long by 1.68 mm wide, 2.41 mm apart, 3.93 mm center to center, 5.45 mm overall.",
+    "quote": "Suggested Pad Layout",
+    "where": "MDD SMAJ5.0(C)A-SMAJ440(C)A data sheet Rev:2025A6, p. 5 (letters matched to the drawing)",
+    "number": "A 1.68 mm; B 1.52 mm; C 3.93 mm; D 2.41 mm; E 5.45 mm",
+    "involves": "D10 and D11 footprints",
+    "kind": "value"
+   },
+   {
+    "id": "D10-5",
+    "what": "Junction capacitance of a unidirectional part of this voltage is about 1 nF at 0 V (typical curve, read off a log-log graph, so +/-30 %). With D11 after the 100 ohm resistor that is a time constant near 0.1 us and an edge near 0.2 us on the laser gate (derived), before cable capacitance is added. Count it against the shortest gate pulse.",
+    "quote": "Figure 4. Typical Junction Capacitance",
+    "where": "MDD SMAJ5.0(C)A-SMAJ440(C)A data sheet Rev:2025A6, Figure 4, p. 3 (value read from the graph)",
+    "number": "about 1 nF at 0 V (approximate)",
+    "involves": "D11 with its 100 ohm resistor on the laser gate; D10 with its 49.9 ohm resistor on the 0-10 V output",
+    "kind": "value"
+   }
+  ],
+  "not_found": "The data sheet has no placement or layout text. Where D10 and D11 sit relative to J3 and to their series resistors is covered only by the general notes in the TVS topic. Capacitance is given only as a typical curve against breakdown voltage, not as a number for these two parts. LCSC lists MDD as the maker of both LCSC numbers; I did not check the marking on the fitted parts."
+ },
+ {
+  "refs": [
+   "D51",
+   "D52",
+   "D53",
+   "D54"
+  ],
+  "mpn": "1N4148W",
+  "maker": "Semtech Electronics Ltd. (Hong Kong; LCSC brand label ST(Semtech)), as listed by LCSC for C81598",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/8abd7fc00ebe41ffb03ad1383c10753b.pdf",
+    "title": "1N4148W data sheet, Semtech Electronics Ltd. (Hong Kong; LCSC brand label ST(Semtech)), Rev 05 (20/09/2016): the copy LCSC links for C81598",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "D51-1",
+    "what": "Polarity: pin 1 (the marked end) is the cathode. Across an optocoupler LED as reverse protection, the cathode goes to the LED anode (EL357N pin 1) and the anode to the LED cathode (pin 2).",
+    "quote": "Simplified outline SOD-123 and symbol",
+    "where": "Semtech Electronics 1N4148W data sheet Rev 05 (20/09/2016), Pinning, p. 1",
+    "number": null,
+    "involves": "D51-D54 pin 1 (cathode) to pin 1 of U41-U44; pin 2 (anode) to pin 2 of U41-U44",
+    "kind": "value"
+   },
+   {
+    "id": "D51-2",
+    "what": "Forward voltage is at most 0.855 V at 10 mA (1 V at 50 mA), so with the 4.7 k resistor in series a reversed 24 V input puts under 1 V across the optocoupler LED, inside its 6 V reverse rating. Reverse rating of the diode itself is 75 V; capacitance 2 pF; recovery 4 ns.",
+    "quote": "at IF = 10 mA",
+    "where": "Semtech Electronics 1N4148W data sheet Rev 05 (20/09/2016), Characteristics at Ta = 25 C, p. 1",
+    "number": "VF <= 0.855 V at 10 mA; VR 75 V; CT <= 2 pF",
+    "involves": "D51-D54 against the LEDs of U41-U44",
+    "kind": "value"
+   }
+  ],
+  "not_found": "The data sheet has no layout, placement or pad information beyond the package outline. Nothing says how close the diode must be to the optocoupler; electrically it only has to be on the optocoupler side of the 4.7 k resistor."
+ },
+ {
+  "refs": [
+   "J1",
+   "J3",
+   "J4"
+  ],
+  "mpn": "KF2EDGR-5.08-2P (J1), KF2EDGR-3.81-4P and -5P (J3, J4)",
+  "maker": "Cixi KEFA",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/50dc2d683fb501b638dea6cde12ab25d.pdf",
+    "title": "Cixi KEFA KF2EDGR-5.08 drawing, Rev. A (21.03.13): the copy LCSC links for C441204 (image-only PDF, read from the rendered drawing)",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/11686e49efb193cb1c7cfe22ba6039ad.pdf",
+    "title": "Cixi KEFA KF2EDGR-3.81 drawing, Rev. A (21.03.13): the copy LCSC links for C441184 and C441185 (image-only PDF, read from the rendered drawing)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "J1-1",
+    "what": "5.08 mm header: hole diameter 1.60 mm (+0.10, -0.00), pitch 5.08 mm +/-0.03, pin 1.00 mm square, pin row 1.30 mm in from the outline edge as drawn. The maker gives no pad size.",
+    "quote": "PCB LAYOUT",
+    "where": "KEFA KF2EDGR-5.08 drawing Rev. A, PCB LAYOUT detail (image-only PDF; values read from the rendered drawing)",
+    "number": "hole 1.60 +0.10/-0.00 mm; pitch 5.08 +/-0.03 mm",
+    "involves": "J1 footprint",
+    "kind": "value"
+   },
+   {
+    "id": "J1-2",
+    "what": "3.81 mm headers: hole diameter 1.40 mm (+0.10, -0.00), pitch 3.81 mm +/-0.03, pin 0.80 mm square. The maker gives no pad size.",
+    "quote": "PCB LAYOUT",
+    "where": "KEFA KF2EDGR-3.81 drawing Rev. A, PCB LAYOUT detail (image-only PDF; values read from the rendered drawing)",
+    "number": "hole 1.40 +0.10/-0.00 mm; pitch 3.81 +/-0.03 mm",
+    "involves": "J3 and J4 footprints",
+    "kind": "value"
+   },
+   {
+    "id": "J1-3",
+    "what": "Ratings on the drawings: 5.08 mm part 300 V / 10 A (UL), 320 V / 15 A (IEC, III/2), impulse 4.0 kV; 3.81 mm part 300 V / 8 A (UL), 160 V / 7 A (IEC, III/2), impulse 2.5 kV; both withstand 1600 V for one minute. If one header carries circuits of two isolated zones, the pad-to-pad gap between neighboring pins (pitch less pad diameter) becomes the isolation distance.",
+    "quote": "PCB Hole Diameter",
+    "where": "KEFA KF2EDGR-5.08 and KF2EDGR-3.81 drawings Rev. A, specification table (image-only PDFs; values read from the rendered drawings)",
+    "number": "5.08: 320 V / 15 A (IEC), 4.0 kV impulse; 3.81: 160 V / 7 A (IEC), 2.5 kV impulse; 1600 V / 1 min",
+    "involves": "J1, J3, J4 pin-to-pin spacing",
+    "kind": "value"
+   }
+  ],
+  "not_found": "Neither drawing gives a pad (land) size, an annular ring or a keep-out; only the hole diameter and pitch. Both PDFs are drawings with no text layer, so the values were read from rendered images and could not be machine-checked. The views on the LCSC drawing for the 3.81 mm part show a different body style from the 5.08 mm drawing, although the title block says KF2EDGR-3.81; I took only the hole, pitch and ratings from it."
+ },
+ {
+  "refs": [
+   "U31",
+   "U23",
+   "U32"
+  ],
+  "mpn": "(topic) digital isolator layout",
+  "maker": "application notes: Texas Instruments, Analog Devices, Skyworks (Silicon Labs), Chipanalog",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/pdf/slla284",
+    "title": "Texas Instruments SLLA284G (July 2022, revised Sept 2023), Digital Isolator Design Guide",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20220904224439if_/https://www.analog.com/media/en/technical-documentation/application-notes/an-1109.pdf",
+    "title": "Analog Devices AN-1109 Rev. 0, Recommendations for Control of Radiated Emissions with iCoupler Devices: Wayback Machine copy (analog.com timed out from the runner)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/application-notes/AN583.pdf",
+    "title": "Skyworks (formerly Silicon Labs) AN583 Rev. 0.3 (Dec 10, 2021), Safety Considerations and Layout Recommendations for Digital Isolators (the silabs.com address returned 403)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240515/an005pcbwiringdesignreferenceforisolatedpowersupplyfin.pdf",
+    "title": "Chipanalog AN005 Rev1.0 (June 2021), PCB Wiring Design Reference for Isolated Power Supply (written for Chipanalog's isolated-power parts)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240703/an027emioptimizeddesignforcais364xdigitalisolator.pdf",
+    "title": "Chipanalog AN027 Rev 1.0 (Feb 2024), EMI-Optimized Design for the CA-IS364x digital isolator (a part with built-in DC/DC)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240515/an004notesonselectionofdigitalisolatorfin.pdf",
+    "title": "Chipanalog AN004, Notes on Selection of Digital Isolator (creepage table only, no layout text)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240515/an002howtoisolatethers485systemfin.pdf",
+    "title": "Chipanalog AN002 Rev1.0 (Mar 2021), How to Isolate the RS-485 System (no layout text)",
+    "kind": "maker application note",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "ISO-1",
+    "what": "Nothing runs under an isolator on any of the four layers: no trace, via, pad or plane between the two pin rows.",
+    "quote": "on all layers keep the space under the isolator free from traces, vias, and pads to maintain maximum creepage distance",
+    "where": "TI SLLA284G, section 4.3, p. 11",
+    "number": "0 conductors under the package, all layers",
+    "involves": "the strip under U31, U23 and U32 between their pin rows, layers 1 to 4",
+    "kind": "keep-out"
+   },
+   {
+    "id": "ISO-2",
+    "what": "The planes of the two sides stop at the pin rows; the gap between them stays free of planes as well as traces. TI gives no width; the pad-to-pad gap of the Chipanalog land patterns is 8.10 mm (wide body) and 4.10 mm (narrow body), derived.",
+    "quote": "Keep this space free from planes, traces, pads, and vias",
+    "where": "TI SLLA284G, Figure 4-1, p. 10",
+    "number": null,
+    "involves": "inner-layer ground and power plane edges at U31, U23, U32",
+    "kind": "keep-out"
+   },
+   {
+    "id": "ISO-3",
+    "what": "The bypass capacitor's supply end connects directly to the isolator's supply pin (trace on the same layer, capacitor at the pin), with vias to the planes on the far side of the capacitor.",
+    "quote": "Place smaller 0.1-μF or 0.01-μF bypass capacitors at the device by connecting the power-side of the capacitor directly to the supply terminal",
+    "where": "TI SLLA284G, section 4.6 item 10, p. 15",
+    "number": "at the device (no distance given)",
+    "involves": "bypass capacitors of U31, U23, U32 and their supply pins",
+    "kind": "placement"
+   },
+   {
+    "id": "ISO-4",
+    "what": "Each end of a bypass capacitor gets two vias to its plane.",
+    "quote": "the ground-side of the capacitor through two vias to the ground plane",
+    "where": "TI SLLA284G, section 4.6 item 10, p. 15",
+    "number": "2 vias per capacitor end",
+    "involves": "vias at the bypass capacitors of U31, U23, U32",
+    "kind": "loop"
+   },
+   {
+    "id": "ISO-5",
+    "what": "Enable pins are tied to their level by a via straight to the plane (active-high enables to the supply plane), not left open and not on a long trace.",
+    "quote": "connect the Enable inputs of an isolator through a via to the appropriate reference plane, that is, High-Enable inputs to the VCC plane",
+    "where": "TI SLLA284G, section 4.6 item 3, p. 14",
+    "number": null,
+    "involves": "U31 pin 10; U23 pins 7 and 10",
+    "kind": "other"
+   },
+   {
+    "id": "ISO-6",
+    "what": "A four-layer board is the minimum, stacked fast signals / ground plane / power plane / slow signals, so the isolator's signal traces run directly over an unbroken ground plane of their own side.",
+    "quote": "A minimum of four layers is required to accomplish a low EMI PCB design",
+    "where": "TI SLLA284G, section 4.2, p. 10",
+    "number": "4 layers minimum",
+    "involves": "layer stack and plane assignment in each isolated zone",
+    "kind": "other"
+   },
+   {
+    "id": "ISO-7",
+    "what": "Traces between an isolator and the parts it talks to are short.",
+    "quote": "Use short trace lengths between isolator and surrounding circuits to avoid noise pick-up.",
+    "where": "TI SLLA284G, section 4.6 item 8, p. 15",
+    "number": "short (no figure given)",
+    "involves": "signal traces at U31, U23, U32",
+    "kind": "loop"
+   },
+   {
+    "id": "ISO-8",
+    "what": "Neighboring signal traces are spaced at least three times their height above the ground plane.",
+    "quote": "Keep signal traces 3 times the trace-to-ground height, (d = 3h), apart",
+    "where": "TI SLLA284G, section 4.6 item 1, p. 14",
+    "number": "spacing >= 3 x height above the plane",
+    "involves": "XY2-100 and SPI traces at the isolators",
+    "kind": "loop"
+   },
+   {
+    "id": "ISO-9",
+    "what": "A second maker says the same about bypassing and adds an option for noisy systems: 1 uF bypass capacitors and 100 ohm in series with the isolator inputs and outputs.",
+    "quote": "The capacitors should be placed as close as possible to the package.",
+    "where": "Skyworks AN583 Rev. 0.3, section 3.1.3 items 1 and 7, p. 8",
+    "number": "as close as possible",
+    "involves": "bypass capacitors of U31, U23, U32",
+    "kind": "placement"
+   },
+   {
+    "id": "ISO-10",
+    "what": "If ground planes of two zones are ever overlapped on inner layers to form a stitching capacitance (Analog Devices' method for emissions), the top and bottom layers under the isolator must still stay clear, and the overlap must be on inner layers only. This contradicts ISO-1; for plain signal isolators without a built-in DC/DC, no overlap is the simpler rule.",
+    "quote": "the top and bottom layers must remain clear for creepage and clearance reasons",
+    "where": "Analog Devices AN-1109 Rev. 0, p. 7",
+    "number": null,
+    "involves": "inner-layer plane overlap, if any, under U31, U23, U32",
+    "kind": "keep-out"
+   },
+   {
+    "id": "ISO-11",
+    "what": "Where copper of two zones faces each other inside the board (same inner layer, or layer to layer), reinforced insulation needs at least 0.4 mm of board material between them.",
+    "quote": "a minimum distance of 0.4 mm (about 16 mil) of insulation along a bonded surface",
+    "where": "Analog Devices AN-1109 Rev. 0, p. 10",
+    "number": ">= 0.4 mm inside the board (reinforced)",
+    "involves": "inner-layer gaps and layer-to-layer spacing between zones",
+    "kind": "keep-out"
+   },
+   {
+    "id": "ISO-12",
+    "what": "A signal line stays over one reference plane for its whole length; it never crosses the gap between zones except through the isolator. Fast lines stay away from the board edge.",
+    "quote": "Do not route high speed lines close to the edges of the PCB.",
+    "where": "Analog Devices AN-1109 Rev. 0, Recommended Design Practices, p. 10",
+    "number": null,
+    "involves": "XY2-100, SPI and laser gate traces against plane gaps and the board outline",
+    "kind": "loop"
+   },
+   {
+    "id": "ISO-13",
+    "what": "Chipanalog's own layout notes, written for its isolators with a built-in DC/DC converter, repeat the 2 mm bypass limit and ask for the vias to sit outside the capacitor, not between capacitor and pin. Shown here as supporting evidence for the 2 mm figure on U31 and U23.",
+    "quote": "The distance between the capacitor closest to the chip and the chip pin should be within 2mm.",
+    "where": "Chipanalog AN005 Rev1.0, p. 1 (the same limit is in AN027 Rev 1.0, pp. 3 and 5)",
+    "number": "<= 2 mm",
+    "involves": "bypass capacitors of U31, U23 (by analogy U32)",
+    "kind": "placement"
+   },
+   {
+    "id": "ISO-14",
+    "what": "Chipanalog's rule for the copper gap between the two grounds: not less than the spacing between the primary and secondary sides of the part, more than 8 mm recommended. The same note asks for more than 0.4 mm of board between overlapping planes of the two grounds.",
+    "quote": "is recommended to be greater than 8mm",
+    "where": "Chipanalog AN005 Rev1.0, p. 3",
+    "number": "> 8 mm between the two grounds on a layer; > 0.4 mm between layers",
+    "involves": "ground copper of the two zones at U31 and U23",
+    "kind": "keep-out"
+   }
+  ],
+  "not_found": "No note gives a numeric bypass distance except Chipanalog's 2 mm (TI and Skyworks say 'at the device' and 'as close as possible'). TI SLLA284 and Analog Devices AN-1109 disagree on whether inner layers may overlap under the part; AN-1109 is about emissions from parts with a built-in DC/DC. The Analog Devices note was read from a Wayback Machine copy and AN583 from Skyworks' site, because analog.com and silabs.com did not serve the runner. Chipanalog publishes no layout note for the plain CA-IS37xx signal isolators that I could find (AN002, AN004 and AN006 have no layout text)."
+ },
+ {
+  "refs": [
+   "U33",
+   "U34",
+   "U35",
+   "U36",
+   "U38",
+   "D20",
+   "D21",
+   "D22",
+   "D23",
+   "D24",
+   "D25",
+   "J2"
+  ],
+  "mpn": "(topic) RS-485 / RS-422 interface layout",
+  "maker": "application notes: Texas Instruments, Analog Devices, MaxLinear, Chipanalog",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/pdf/slla292",
+    "title": "Texas Instruments SLLA292A (May 2009, revised March 2011), Protecting RS-485 Interfaces Against Lethal Electrical Transients (its Figure 7 uses the PSM712)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/slla272",
+    "title": "Texas Instruments SLLA272D (Feb 2008, revised May 2021), The RS-485 Design Guide",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/slla070",
+    "title": "Texas Instruments SLLA070D (June 2002, revised May 2010), RS-422 and RS-485 Standards Overview and System Configurations",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20221202151423if_/https://www.analog.com/media/en/technical-documentation/application-notes/AN-960.pdf",
+    "title": "Analog Devices AN-960 Rev. 0, RS-485/RS-422 Circuit Implementation Guide: Wayback Machine copy (analog.com timed out from the runner)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.maxlinear.com/appnote/an-293.pdf",
+    "title": "MaxLinear AN-293 (293ANR00, Dec 1, 2022), RS-232 and RS-485 PCB Layout Application Note",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.maxlinear.com/appnote/an_291.pdf",
+    "title": "MaxLinear AN-291 (291ANR01, May 18, 2023), RS-485 Advanced Fail-Safe Feature Application Note",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240515/an006howtobuildtheisolatedrs485rs422solutionfin.pdf",
+    "title": "Chipanalog AN006 Rev1.0 (Aug 2021), How to Build the Isolated RS-485/RS-422 Solution (circuit figures only, no layout text)",
+    "kind": "maker application note",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "RS-1",
+    "what": "Order along each line from the DB-25 inward: connector pin, TVS, then (after some trace length) the series resistors, terminator and transceiver. The TVS is the first thing on the board.",
+    "quote": "Eliminate them right at the board entrance by placing the transient voltage suppressors as close to the connector as possible.",
+    "where": "TI SLLA292A, section 5, p. 8",
+    "number": "as close to the connector as possible",
+    "involves": "J2 pins, D20-D25, then U33-U36 and U38",
+    "kind": "protection-order"
+   },
+   {
+    "id": "RS-2",
+    "what": "Each TVS ground pin has several vias to the ground plane, so that its path to ground has less inductance than the signal trace on to the transceiver.",
+    "quote": "Ground TVS with multiple ground vias to make inductance between TVS and ground plane lower than the signal trace inductance between TVS and transceiver.",
+    "where": "TI SLLA292A, section 5, p. 8",
+    "number": ">= 2 ('multiple') ground vias per TVS",
+    "involves": "D20-D25 pin 3 and its vias",
+    "kind": "loop"
+   },
+   {
+    "id": "RS-3",
+    "what": "The transceiver is deliberately not right next to its TVS: some trace length between them is wanted.",
+    "quote": "Introducing some distance between the TVS and the transceiver is recommended as it increases the signal trace inductance.",
+    "where": "TI SLLA292A, section 5, p. 8",
+    "number": "some distance (no figure given)",
+    "involves": "trace length D20-D25 to pins 6 and 7 of U33-U36, U38",
+    "kind": "placement"
+   },
+   {
+    "id": "RS-4",
+    "what": "A transceiver with a low ESD rating, such as the SP3485 at 2 kV, gets a surge-rated resistor of 10 to 20 ohm in each bus line between the TVS and its bus pins.",
+    "quote": "For transceivers with low ESD rating insert surge-rated 10Ω to 20Ω MELF resistors in series to the transceiver bus terminals",
+    "where": "TI SLLA292A, section 5, p. 8",
+    "number": "10 ohm to 20 ohm per line",
+    "involves": "between D20-D25 and pins 6 and 7 of U33-U36, U38",
+    "kind": "protection-order"
+   },
+   {
+    "id": "RS-5",
+    "what": "A second maker gives the same value and position for the series resistors: between the TVS and the transceiver.",
+    "quote": "protection can be increased by adding Resistors RS (between 10 Ω and 20 Ω) between the protected device and the input pin",
+    "where": "Analog Devices AN-960 Rev. 0, p. 9, Figures 15 and 16",
+    "number": "10 ohm to 20 ohm per line",
+    "involves": "between D20-D25 and pins 6 and 7 of U33-U36, U38",
+    "kind": "protection-order"
+   },
+   {
+    "id": "RS-6",
+    "what": "Chipanalog's reference circuits for an isolated RS-485/RS-422 port draw a 10 ohm resistor in each bus line with the TVS on the cable side of it.",
+    "quote": "10Ω",
+    "where": "Chipanalog AN006 Rev1.0, Fig. 1, p. 2 (figure labels only)",
+    "number": "10 ohm per line",
+    "involves": "between D20-D25 and the transceivers",
+    "kind": "protection-order"
+   },
+   {
+    "id": "RS-7",
+    "what": "Why the resistors are needed: a 12 V bus TVS clamps well above what a standard transceiver's bus pins tolerate.",
+    "quote": "the maximum clamp voltages can range from 25V up to 35V, which is significantly higher than the maximum bus voltage of 14V",
+    "where": "TI SLLA292A, section 4, p. 6",
+    "number": "clamp 25 V to 35 V against a 14 V bus rating",
+    "involves": "D20-D25 against pins 6 and 7 of U33-U36, U38",
+    "kind": "value"
+   },
+   {
+    "id": "RS-8",
+    "what": "Layer order for the interface zone: bus signals on top, then ground plane, power plane, control signals on the bottom.",
+    "quote": "use a four-layer PCB with layer stacking in the following order (top-to-bottom): Bus signal layer, ground plane, power plane and control signal layer",
+    "where": "TI SLLA292A, section 5, p. 7",
+    "number": null,
+    "involves": "layer assignment of the A/B pairs in the scan-head zone",
+    "kind": "other"
+   },
+   {
+    "id": "RS-9",
+    "what": "The A/B pairs run on the top layer from J2 through the TVS pads to the transceiver without changing layer.",
+    "quote": "Routing the differential signal traces on the top layer avoids the need for vias",
+    "where": "TI SLLA292A, section 5, p. 7",
+    "number": "0 vias in each bus line",
+    "involves": "A/B traces J2 to U33-U36, U38",
+    "kind": "loop"
+   },
+   {
+    "id": "RS-10",
+    "what": "A 100 nF bypass capacitor as close as possible to every IC, each with at least two vias to the ground plane.",
+    "quote": "Apply 100nF by-pass capacitors as close as possible to every IC. Ground each capacitor with at least two vias to the ground plane",
+    "where": "TI SLLA292A, section 5, p. 8",
+    "number": "as close as possible; >= 2 ground vias per capacitor",
+    "involves": "bypass capacitors of U33-U36 and U38",
+    "kind": "placement"
+   },
+   {
+    "id": "RS-11",
+    "what": "RS-422 has one driver per pair, so each pair is terminated once, at the receiver end. On this board that means 120 ohm across A-B at U38 for STATUS, and no terminator on the board for the driven pairs (their termination belongs at the scan head; SCANLAB's public sheets do not say what the head contains).",
+    "quote": "if termination is to be used it must be placed at the end of the cable near the last receiver",
+    "where": "Analog Devices AN-960 Rev. 0, p. 5",
+    "number": "one terminator per pair, at the receiver",
+    "involves": "120 ohm resistor at U38 pins 6 and 7; no terminators at U33-U36",
+    "kind": "termination"
+   },
+   {
+    "id": "RS-12",
+    "what": "The terminator must match the cable within 20 %. The bias resistors appear in parallel with it: 120 ohm with 680 + 680 ohm is 110 ohm (derived), still inside the band for a 120 ohm cable.",
+    "quote": "the termination resistor, ZT, must be within 20% of the characteristic impedance, Zo, of the cable",
+    "where": "TI SLLA070D, section 4, p. 13",
+    "number": "within +/-20 % of the cable impedance (typical values 90 ohm to 120 ohm)",
+    "involves": "120 ohm terminator and 680 ohm bias resistors at U38",
+    "kind": "termination"
+   },
+   {
+    "id": "RS-13",
+    "what": "Anything hanging off a pair is a stub and must be electrically shorter than one tenth of the driver's rise time. For the SP3485's 5 ns typical edge and about half the speed of light on FR-4 that is roughly 75 mm (derived). It covers the trace that runs on from the terminator to U38's pins, any branch to a TVS pad, and test points.",
+    "quote": "The electrical length of a stub, (the distance between a transceiver and cable trunk), should be shorter than 1/10 of the driver’s output rise time",
+    "where": "TI SLLA272D, section 6, p. 3",
+    "number": "stub delay < rise time / 10 (about 75 mm for 5 ns, derived)",
+    "involves": "A/B traces between J2, D20-D25, the terminator and the transceivers",
+    "kind": "termination"
+   },
+   {
+    "id": "RS-14",
+    "what": "Lines are always terminated and stubs kept as short as possible.",
+    "quote": "Data transmission lines should always be terminated and stubs should be as short as possible",
+    "where": "TI SLLA272D, section 6, p. 3",
+    "number": "as short as possible",
+    "involves": "all XY2-100 pairs",
+    "kind": "termination"
+   },
+   {
+    "id": "RS-15",
+    "what": "The two traces of a pair run side by side with constant spacing and equal length from connector to transceiver, and the two pins of a pair are neighbors on the connector.",
+    "quote": "keeping both signal lines close and equidistant to another",
+    "where": "TI SLLA272D, section 5, p. 2",
+    "number": null,
+    "involves": "each A/B trace pair between J2 and its transceiver",
+    "kind": "loop"
+   },
+   {
+    "id": "RS-16",
+    "what": "Bias for an idle terminated pair: the differential voltage must exceed the 200 mV threshold by the expected noise. TI's own example aims at 250 mV. The board's 254 mV at minimum supply just meets that example and has no spare margin beyond it.",
+    "quote": "VAB must include the maximum differential noise measured in addition to the 200-mV receiver input threshold",
+    "where": "TI SLLA272D, section 7, p. 4",
+    "number": "V_AB = 200 mV + noise (250 mV in the example)",
+    "involves": "680 ohm bias resistors and 120 ohm terminator at U38",
+    "kind": "termination"
+   },
+   {
+    "id": "RS-17",
+    "what": "Analog Devices' check of the same thing: with a 120 ohm terminator the bias resistors must be at most 960 ohm each at 3 V (930 ohm at 3.3 V, derived) to reach 200 mV, and lower values give more margin. The pull-up and pull-down sit together at one place on the pair, here at U38.",
+    "quote": "If lower values for R are used (VIA − VIB > 200 mV), a greater noise margin can be achieved",
+    "where": "Analog Devices AN-960 Rev. 0, Open Fail-Safe, p. 6",
+    "number": "R <= 960 ohm at 3 V for 200 mV",
+    "involves": "680 ohm bias resistors at U38",
+    "kind": "termination"
+   },
+   {
+    "id": "RS-18",
+    "what": "Capacitance budget per line: a 3 V transceiver adds about 16 pF and board trace 0.5 to 0.8 pF per cm; the TVS adds 75 pF (D20-8).",
+    "quote": "Board traces add approximately 0.5 to 0.8 pF/cm depending on their construction.",
+    "where": "TI SLLA272D, section 10, p. 6",
+    "number": "0.5 to 0.8 pF per cm of trace; about 16 pF per 3 V transceiver",
+    "involves": "A/B traces and parts on them",
+    "kind": "value"
+   },
+   {
+    "id": "RS-19",
+    "what": "Optional hardening on the logic side of each transceiver: a small R-C low-pass in the receive and transmit paths.",
+    "quote": "Implement EMI filtering on the single-ended side of the transceiver through simple R-C low-pass filters.",
+    "where": "TI SLLA292A, section 5, p. 8",
+    "number": null,
+    "involves": "RO and DI lines between the transceivers and U31 / U32",
+    "kind": "other"
+   }
+  ],
+  "not_found": "No Maxim (now Analog Devices) RS-485 layout note was read; analog.com did not answer the runner and only AN-960 was pulled from the Wayback Machine. None of the notes gives a distance in millimeters for the TVS or for the bypass capacitor. The 75 mm stub figure and the bias voltages are my arithmetic from the makers' formulas, not maker numbers. What the scan head presents on its inputs (its own terminators) is not in any document I could open."
+ },
+ {
+  "refs": [
+   "D20",
+   "D21",
+   "D22",
+   "D23",
+   "D24",
+   "D25",
+   "D10",
+   "D11",
+   "J2",
+   "J3"
+  ],
+  "mpn": "(topic) TVS placement at a connector",
+  "maker": "application notes: Texas Instruments, Semtech, onsemi, Littelfuse, Nexperia, ROHM",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/pdf/slva680",
+    "title": "Texas Instruments SLVA680A (Feb 2015, revised April 2022), ESD Protection Layout Guide",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/slvaex9",
+    "title": "Texas Instruments SLVAEX9B (April 2022, revised Aug 2022), ESD Packaging and Layout Guide",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.semtech.com/uploads/common/ARTICLE-SEMTECH-TVS-FAQ-SYSTEM-LEVEL.pdf",
+    "title": "Semtech, Five Frequently Asked Questions about System Level Transient Voltage Protection (T. Puls), maker's site",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20190328150025if_/https://www.onsemi.com/pub/Collateral/AND8232-D.PDF",
+    "title": "onsemi AND8232/D Rev. 1 (May 2016), PCB Design Guidelines that Maximize the Performance of TVS Diodes: Wayback Machine copy (the onsemi.com address no longer serves the file)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.farnell.com/datasheets/3767683.pdf",
+    "title": "Littelfuse, TVS Diode Arrays (SPA Diodes) Product Catalog and Design Guide (revised 02/23/17): Farnell-hosted copy",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20230225135037if_/https://assets.nexperia.com/documents/user-manual/Nexperia_document_book_ESDApplicationHandbook_2018.pdf",
+    "title": "Nexperia ESD Application Handbook (2018), section 4.8: Wayback Machine copy of the file on assets.nexperia.com",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/diodes/pcb_layout_for_tvs_diodes_an-e.pdf",
+    "title": "ROHM application note No. 66AN067E Rev.001 (December 2023), PCB Layout for TVS Diodes",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.mouser.com/pdfdocs/Semtech_Application_Note_PCB_Design_Guide.pdf",
+    "title": "Semtech SI99-01, PCB Design Guidelines for ESD Suppression (rev. 02/01/2002): Mouser returned a bot check and no archive copy exists; not read. No Semtech SI96-xx layout note was found either",
+    "kind": "maker application note",
+    "fetched": false
+   }
+  ],
+  "requirements": [
+   {
+    "id": "TVS-1",
+    "what": "The TVS sits as near the connector (or terminal block) as the design rules allow.",
+    "quote": "Place the TVS as near to the connector as design rules allow",
+    "where": "TI SLVA680A, section 2.1 summary, p. 4",
+    "number": "as near as design rules allow (no figure given)",
+    "involves": "D20-D25 against J2; D10, D11 against J3",
+    "kind": "placement"
+   },
+   {
+    "id": "TVS-2",
+    "what": "The protected IC is much farther from the TVS than the TVS is from the connector.",
+    "quote": "Place the Protected IC much further from the TVS than the TVS is to the connector",
+    "where": "TI SLVA680A, section 2.1 summary, p. 4",
+    "number": "TVS-to-IC distance much greater than connector-to-TVS distance (ratio not given)",
+    "involves": "D20-D25 to U33-U36, U38; D10, D11 to the output driver and U20",
+    "kind": "placement"
+   },
+   {
+    "id": "TVS-3",
+    "what": "No stub to the TVS: the trace from the connector runs into the TVS pad and leaves from the same pad toward the IC.",
+    "quote": "Do not use stubs between the TVS and the Protected Line, route directly from the ESD Source to the TVS",
+    "where": "TI SLVA680A, section 2.1 summary, p. 4",
+    "number": "stub length 0",
+    "involves": "line pads of D20-D25, D10, D11",
+    "kind": "loop"
+   },
+   {
+    "id": "TVS-4",
+    "what": "No via between the connector pin and the TVS. If the line must change layer, it does so after the TVS.",
+    "quote": "Avoid VIAs between the ESD Source and TVS if possible",
+    "where": "TI SLVA680A, section 2.3, p. 7",
+    "number": "0 vias between connector and TVS",
+    "involves": "traces J2 to D20-D25 and J3 to D10, D11",
+    "kind": "loop"
+   },
+   {
+    "id": "TVS-5",
+    "what": "The TVS ground pin connects to a ground plane on its own layer that is stitched to the plane on the next layer, with one via immediately next to the pin.",
+    "quote": "The TVS ground pin should connect to a same layer ground plane that is coupled with another ground plane on an immediately adjacent layer",
+    "where": "TI SLVA680A, section 2.4, p. 7",
+    "number": ">= 1 via immediately adjacent to the ground pin",
+    "involves": "ground pins of D20-D25, D10, D11",
+    "kind": "loop"
+   },
+   {
+    "id": "TVS-6",
+    "what": "Why the ground path matters: a quarter of a nanohenry in the TVS path already adds 10 V to the clamp for an 8 kV contact discharge.",
+    "quote": "So even with 0.25 nH of inductance an additional 10 V is presented to the system.",
+    "where": "TI SLVA680A, section 2.1, p. 4",
+    "number": "10 V per 0.25 nH at 8 kV contact discharge",
+    "involves": "trace and via length at every TVS",
+    "kind": "value"
+   },
+   {
+    "id": "TVS-7",
+    "what": "No unprotected trace runs through the area between the connector and the TVS, and the trace there is straight (corners 45 degrees at most).",
+    "quote": "Do not route unprotected circuits in the area between the ESD Source and the TVS",
+    "where": "TI SLVA680A, section 2.2, p. 6 (same list in SLVAEX9B, p. 4)",
+    "number": null,
+    "involves": "the strip between J2 and D20-D25 and between J3 and D10, D11",
+    "kind": "keep-out"
+   },
+   {
+    "id": "TVS-8",
+    "what": "A chassis connection (screw hole to the enclosure) sits next to the TVS ground and the connector shield.",
+    "quote": "Use a grounded chassis screw to connect the PCB ground and position it near the TVS and ESD source as the connector ground shield",
+    "where": "TI SLVAEX9B, section 2.4, p. 5",
+    "number": null,
+    "involves": "mounting hole or board lock near J2 and D20-D25",
+    "kind": "other"
+   },
+   {
+    "id": "TVS-9",
+    "what": "Semtech: TVS near the interface connector, shortest possible trace from the TVS to the line, ground straight into the plane with several vias. It also gives a number for the cost of trace inductance.",
+    "quote": "a 30A pulse (IEC 61000-4-2) on a 1nH series inductance trace can raise the clamping voltage of the device by 30V",
+    "where": "Semtech, Five Frequently Asked Questions about System Level Transient Voltage Protection, question 5, p. 5",
+    "number": "30 V per 1 nH at 30 A, 1 ns rise",
+    "involves": "trace length at every TVS",
+    "kind": "placement"
+   },
+   {
+    "id": "TVS-10",
+    "what": "onsemi: TVS next to the I/O connector, with a shorter trace from the connector to the TVS than from the connector to the IC.",
+    "quote": "The TVS devices should be located as close as possible to the noise source.",
+    "where": "onsemi AND8232/D Rev. 1, Location, p. 1",
+    "number": "as close as possible",
+    "involves": "D20-D25 against J2; D10, D11 against J3",
+    "kind": "placement"
+   },
+   {
+    "id": "TVS-11",
+    "what": "onsemi: the TVS returns to chassis or power ground where one exists, not to the transceiver's own signal ground trace, to avoid ground bounce at the IC.",
+    "quote": "If possible, the protection circuits should shunt the surge voltage to either the reference or chassis ground",
+    "where": "onsemi AND8232/D Rev. 1, Ground Selection, p. 3",
+    "number": null,
+    "involves": "ground return of D20-D25, D10, D11",
+    "kind": "other"
+   },
+   {
+    "id": "TVS-12",
+    "what": "Littelfuse: the suppressor is the first component a transient meets on the board, directly behind the connector. Series resistors, filters and terminators therefore come after it, on the IC side.",
+    "quote": "Install the ESD suppressors directly behind the connector so that they are the first board-level circuit component encountered by the ESD transient.",
+    "where": "Littelfuse TVS Diode Array Product Catalog and Design Guide (rev. 02/23/17), Design Consideration, PDF p. 56",
+    "number": "first component after the connector",
+    "involves": "order of parts on each line from J2 and J3 inward",
+    "kind": "protection-order"
+   },
+   {
+    "id": "TVS-13",
+    "what": "Nexperia: protection close to the entry point, connected without stubs, and extra inductance or resistance between the protection and the IC helps. This is the reason for putting series resistance after the TVS.",
+    "quote": "A comparably higher inductance and resistance in the path towards the SoC helps to reduce the surge energy and voltage at the chip",
+    "where": "Nexperia ESD Application Handbook (2018), section 4.8, printed pp. 56-57 (PDF p. 29)",
+    "number": null,
+    "involves": "series resistors between each TVS and its IC",
+    "kind": "protection-order"
+   },
+   {
+    "id": "TVS-14",
+    "what": "ROHM: TVS immediately next to the connector, and its ground side on a low-impedance path to the supply or chassis ground, not on the thin ground of the signal IC.",
+    "quote": "the TVS diode must be placed as close to the ESD entry source as possible",
+    "where": "ROHM application note 66AN067E Rev.001, guideline 2, p. 5",
+    "number": "as close as possible",
+    "involves": "D20-D25 against J2; D10, D11 against J3",
+    "kind": "placement"
+   },
+   {
+    "id": "TVS-15",
+    "what": "ROHM on the ground side of the TVS.",
+    "quote": "It is recommended to connect the ground side of the TVS diode to the ground of the power supply or chassis with a low impedance",
+    "where": "ROHM application note 66AN067E Rev.001, guideline 3, p. 5",
+    "number": null,
+    "involves": "ground return of D20-D25, D10, D11",
+    "kind": "loop"
+   }
+  ],
+  "not_found": "No note gives a maximum distance in millimeters from connector to TVS; every one says 'as close as possible' or equivalent. Semtech's SI99-01 (PCB Design Guidelines for ESD Suppression) and any SI96-xx note could not be opened (the only copy found, at Mouser, returns a bot check and is not archived). onsemi AND8232 and the Nexperia handbook were read from Wayback Machine copies, the Littelfuse guide from a Farnell-hosted copy. For D10 and D11 the order given in my brief (driver, series resistor, TVS, terminal) agrees with these notes: the TVS is the first part seen from the terminal and the resistance lies between it and the driver."
+ },
+ {
+  "refs": [
+   "U20",
+   "U21"
+  ],
+  "mpn": "(topic) high-speed optocoupler (6N137 type) layout",
+  "maker": "data sheets and notes of other makers of the same part type: Avago/Broadcom, Vishay, onsemi",
+  "sources": [
+   {
+    "url": "https://www.farnell.com/datasheets/1790941.pdf",
+    "title": "Avago 6N137 / HCPL-26xx family data sheet AV02-0940EN (April 16, 2013): Farnell-hosted copy (docs.broadcom.com/doc/AV02-0940EN redirected to a search page). Another maker of the same part type",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://docs.broadcom.com/doc/AV02-0391EN",
+    "title": "Broadcom HCPL-261A/261N family data sheet AV02-0391EN (10 MBd, same pinout; its selection guide lists the 6N137)",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.vishay.com/docs/83747/appnote71.pdf",
+    "title": "Vishay Application Note 71, 10 MBd High-Speed Optocoupler Design Guide (Doc. 83747, Rev. 1.4, 04-Jun-14)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.vishay.com/docs/84732/6n137.pdf",
+    "title": "Vishay 6N137 / VO26xx data sheet (Doc. 84732, Rev. 2.2, 15-Mar-2023). Another maker of the same part type",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/hcpl2631-d.pdf",
+    "title": "onsemi 6N137 / HCPL26xx data sheet HCPL2631/D (August 2024, Rev. 4). Another maker of the same part type",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "OPT-1",
+    "what": "Avago's recommended board layout for the 6N137 shows the 0.1 uF capacitor within 10 mm of the coupler, with the VCC bus on one side of the board and the ground bus on the other.",
+    "quote": "10 mm MAX. (SEE NOTE 5)",
+    "where": "Avago 6N137 data sheet AV02-0940EN, Figure 17 Recommended printed circuit board layout, p. 18",
+    "number": "<= 10 mm",
+    "involves": "distance from the 100 nF capacitor to pins 8 and 5 of U20 and U21",
+    "kind": "placement"
+   },
+   {
+    "id": "OPT-2",
+    "what": "Avago's note to that figure limits the copper between the capacitor and the pins: both connections added together may be at most 20 mm.",
+    "quote": "Total lead length between both ends of the capacitor and the isolator pins should not exceed 20 mm.",
+    "where": "Avago 6N137 data sheet AV02-0940EN, note 5, p. 13",
+    "number": "<= 20 mm total (both ends added)",
+    "involves": "trace from capacitor to pin 8 plus trace from capacitor to pin 5, U20 and U21",
+    "kind": "placement"
+   },
+   {
+    "id": "OPT-3",
+    "what": "Broadcom's current data sheet for the faster parts of the same family and pinout halves that: 10 mm total.",
+    "quote": "The total lead length between both ends of the capacitor and the isolator pins should not exceed 10 mm.",
+    "where": "Broadcom AV02-0391EN, note under Figure 20, p. 16 (also p. 2)",
+    "number": "<= 10 mm total (both ends added)",
+    "involves": "trace from capacitor to pin 8 plus trace from capacitor to pin 5, U20 and U21",
+    "kind": "placement"
+   },
+   {
+    "id": "OPT-4",
+    "what": "One 0.1 uF ceramic capacitor per coupler, right beside it; a shared capacitor does not count.",
+    "quote": "Bypassing of the power supply line is required, with a 0.1 µF ceramic disc capacitor adjacent to each optocoupler",
+    "where": "Avago 6N137 data sheet AV02-0940EN, note 5, p. 13",
+    "number": "0.1 uF per coupler",
+    "involves": "the 100 nF capacitors at U20 and U21",
+    "kind": "value"
+   },
+   {
+    "id": "OPT-5",
+    "what": "Tie an unused enable pin (pin 7) to VCC (pin 8): it improves common-mode rejection.",
+    "quote": "tying VE to VCC will result in improved CMR performance",
+    "where": "Avago 6N137 data sheet AV02-0940EN, note 19, p. 13",
+    "number": null,
+    "involves": "U20 and U21 pin 7 to pin 8",
+    "kind": "other"
+   },
+   {
+    "id": "OPT-6",
+    "what": "Broadcom explains the failure: a floating enable pin picks up common-mode transients and the output glitches high while the LED is on. For U20 that would be a gap in a laser gate pulse.",
+    "quote": "the enable pin should be connected to either VCC or logic-level high for best common-mode performance with the output low (CMRL)",
+    "where": "Broadcom AV02-0391EN, Application Information, p. 17",
+    "number": null,
+    "involves": "U20 and U21 pin 7",
+    "kind": "other"
+   },
+   {
+    "id": "OPT-7",
+    "what": "The two unconnected pins on the LED side (1 and 4) may be tied to the LED-side ground to shield the input.",
+    "quote": "HIGHER CMR MAY BE OBTAINABLE BY CONNECTING PINS 1, 4 TO INPUT GROUND (GND1).",
+    "where": "Broadcom AV02-0391EN, Figure 21, p. 16",
+    "number": null,
+    "involves": "U20 and U21 pins 1 and 4, logic-side ground",
+    "kind": "other"
+   },
+   {
+    "id": "OPT-8",
+    "what": "Avago's operating window for the 6N137: LED on-current 5 to 15 mA (6.3 to 10 mA recommended), off-current below 250 uA, supply 4.5 to 5.5 V, pull-up 330 ohm to 4 k. The board's 1 k pull-up and roughly 10 to 12.7 mA LED current are inside the window; the current is at or above the recommended 10 mA.",
+    "quote": "It is recommended that 6.3 mA to 10 mA be used for best performance",
+    "where": "Avago 6N137 data sheet AV02-0940EN, Recommended Operating Conditions and footnote, p. 10",
+    "number": "IF 5-15 mA (6.3-10 mA recommended); RL 330 ohm to 4 k; VCC 4.5-5.5 V",
+    "involves": "U20 and U21: 150 ohm LED resistors, 1 k pull-ups, 5 V supply",
+    "kind": "value"
+   },
+   {
+    "id": "OPT-9",
+    "what": "Capacitance from the LED pins to the output-side ground lets a common-mode step steal or inject LED current. Keep LED-side traces and copper away from output-side copper. Broadcom's circuit also splits the LED resistor in two, one in the anode and one in the cathode; the board has a single 150 ohm resistor.",
+    "quote": "Two LED-current setting resistors are used instead of one.",
+    "where": "Broadcom AV02-0391EN, Application Information, p. 17",
+    "number": null,
+    "involves": "U20 and U21 pins 2 and 3, the 150 ohm resistors and nearby laser-zone copper",
+    "kind": "loop"
+   },
+   {
+    "id": "OPT-10",
+    "what": "A continuous ground plane under the output side; where that is not possible, the VCC trace and its return are short and run on top of each other on opposite sides of the board.",
+    "quote": "A continuous ground plane is ideal for providing a low-impedance signal return path",
+    "where": "Vishay Application Note 71, Board Layout Considerations, p. 5",
+    "number": null,
+    "involves": "5 V and ground routing at U20 and U21",
+    "kind": "loop"
+   },
+   {
+    "id": "OPT-11",
+    "what": "Vishay's fallback when there is no plane.",
+    "quote": "VCC and the return trace should mirror each other on opposite sides of the board",
+    "where": "Vishay Application Note 71, Board Layout Considerations, p. 5",
+    "number": null,
+    "involves": "5 V and ground traces at U20 and U21",
+    "kind": "loop"
+   },
+   {
+    "id": "OPT-12",
+    "what": "Vishay and onsemi say the same about the capacitor as Everlight: about 0.1 uF, surface-mount ceramic, as close as possible to pins 8 and 5, with no distance.",
+    "quote": "An SMD ceramic bypass capacitor of approximately 0.1 μF in value is recommended.",
+    "where": "Vishay Application Note 71, p. 5 (onsemi HCPL2631/D note 1 has the 'as close as possible' wording)",
+    "number": "as close as possible",
+    "involves": "the 100 nF capacitors at U20 and U21",
+    "kind": "value"
+   }
+  ],
+  "not_found": "These limits are from other makers of the 6N137 type (Avago/Broadcom, Vishay, onsemi), not from Everlight, whose data sheet says only 'as close as possible'. The Avago data sheet was read from a Farnell-hosted copy because Broadcom's link redirected to a search page. I found no maker statement of a '1 cm' rule other than the 10 mm figure label and the lead-length notes quoted here, and no maker rule for a guard trace or slot between input and output for this package (Vishay's note only mentions a slot as a way to gain creepage). onsemi AN-3012 was downloaded but covers a different part and has no layout rule."
+ }
+]

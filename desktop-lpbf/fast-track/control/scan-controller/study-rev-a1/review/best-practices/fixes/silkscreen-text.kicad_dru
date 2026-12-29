@@ -1,0 +1,15 @@
+# Silkscreen text at the fabricator's printable minimum, as KiCad custom rules (tested with KiCad 9.0.8).
+# Append these two rules to <board>.kicad_dru, below its "(version 1)" line, and set the numbers to the
+# board house's (JLCPCB's standard legend: text 1.0 mm tall, stroke 0.15 mm).
+# On round 2 they report the board's 0.8 mm / 0.12 mm texts, which the board's own minimums
+# (0.6 mm / 0.10 mm) let through. KiCad's report stops at 199 hits per rule.
+(rule "silkscreen text height (fab minimum)"
+  (layer "?.Silkscreen")
+  (condition "A.Type == 'Text' || A.Type == 'Field'")
+  (constraint text_height (min 1.0mm))
+  (severity warning))
+(rule "silkscreen text stroke (fab minimum)"
+  (layer "?.Silkscreen")
+  (condition "A.Type == 'Text' || A.Type == 'Field'")
+  (constraint text_thickness (min 0.15mm))
+  (severity warning))

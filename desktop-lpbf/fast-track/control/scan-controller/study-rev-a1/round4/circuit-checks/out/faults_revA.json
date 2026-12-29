@@ -1,0 +1,7125 @@
+{
+ "about": "Single solder faults in the gate chain: sim/spice/faults.py on this design's part list and board, with review/gate/numerics.py attached (circuit-checks/cc_faults.py). Simulated (ngspice 45.2, behavioral models) or estimated where the label says so. 'not run' = the deck was not reached or did not finish; it is not a pass.",
+ "design": "kicad/design.py",
+ "board": "kicad/scan-controller.kicad_pcb",
+ "substitutions": 1,
+ "no_fault": {
+  "id": "nominal",
+  "viol_us": {
+   "a": 0.0,
+   "b": 0.0,
+   "c": 0.0,
+   "d": 0.0,
+   "e": 0.0
+  },
+  "on_fraction": 1.0,
+  "ok": true,
+  "log": [
+   {
+    "run": "nominal",
+    "events_per_try": [
+     0
+    ],
+    "left": 0,
+    "early_changes": 17
+   }
+  ],
+  "runtime_s": 3.3
+ },
+ "supplement": {
+  "done": true,
+  "log": [
+   {
+    "run": "nominal",
+    "events_per_try": [
+     0
+    ],
+    "left": 0,
+    "early_changes": 17
+   },
+   {
+    "run": "short_U13-1_U13-2",
+    "events_per_try": [
+     0
+    ],
+    "left": 0,
+    "early_changes": 2
+   },
+   {
+    "run": "open_U13-1_up",
+    "events_per_try": [
+     0
+    ],
+    "left": 0,
+    "early_changes": 1
+   },
+   {
+    "run": "open_U13-1_down",
+    "events_per_try": [
+     0
+    ],
+    "left": 0,
+    "early_changes": 1
+   },
+   {
+    "run": "short_A1-10_A1-11",
+    "events_per_try": [
+     0
+    ],
+    "left": 0,
+    "early_changes": 1
+   }
+  ],
+  "wall_s": 24.5,
+  "id": "supplement"
+ },
+ "faults": 423,
+ "decks": 293,
+ "decks_run": 5,
+ "counts_by_class": {
+  "dangerous": 4,
+  "indeterminate": 5,
+  "not run": 347,
+  "latent": 42,
+  "no effect": 23,
+  "fail-safe": 2
+ },
+ "counts_by_worst_case": {
+  "dangerous": 5,
+  "degraded": 1,
+  "not run": 347,
+  "indeterminate": 3,
+  "latent": 42,
+  "no effect": 23,
+  "fail-safe": 2
+ },
+ "decks_with_a_state_change_with_no_cause": [
+  "short_U11-1_U11-2",
+  "short_U53-1_U53-2"
+ ],
+ "decks_still_with_one_after_fine_steps": [],
+ "errors": {},
+ "pico_pins_10_11": {},
+ "rows": [
+  {
+   "id": "short_A1-10_A1-11",
+   "kind": "short",
+   "pins": [
+    "A1:10",
+    "A1:11"
+   ],
+   "nets": [
+    "XY_STATUS",
+    "GATE_REQ"
+   ],
+   "gap_mm": 0.94,
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": "a",
+   "label": "simulated (supplementary sequence)",
+   "supplement": "gate on with GATE_REQ low after ARM rises (short): up to 30 us at a stretch (simulated, supplementary sequence; bounded by T_max and by the watchdogs). The main timeline shows it as not run because ARM was high at every RESET there."
+  },
+  {
+   "id": "short_U27-5_U27-4",
+   "kind": "short",
+   "pins": [
+    "U27:5",
+    "U27:4"
+   ],
+   "nets": [
+    "GATE_DRV_L",
+    "NGATE"
+   ],
+   "gap_mm": 1.3,
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": "abce",
+   "label": "estimate",
+   "reason": "U27's output (GATE_DRV_L) is tied to its own IN- (NGATE). With ARM_L high, OUT high pulls IN- high, which turns OUT low, and so on: the driver oscillates at its loop delay (13 ns typical, D; tens of MHz) and overpowers R31 and the 6N137, so GATE_OUT carries a mid-level or a fast square wave whenever ARM is up, whatever GATE_REQ, the permits or T_max say; the watchdogs still drop ARM_L. The ngspice"
+  },
+  {
+   "id": "short_U13-1_U13-2",
+   "kind": "short",
+   "pins": [
+    "U13:1",
+    "U13:2"
+   ],
+   "nets": [
+    "GATE_REQ",
+    "ARM"
+   ],
+   "gap_mm": 0.35,
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": "a",
+   "label": "simulated (supplementary sequence)",
+   "supplement": "gate on with GATE_REQ low after ARM rises (short): up to 30 us at a stretch (simulated, supplementary sequence; bounded by T_max and by the watchdogs). The main timeline shows it as not run because ARM was high at every RESET there."
+  },
+  {
+   "id": "open_U13-1",
+   "kind": "open",
+   "pins": [
+    "U13:1"
+   ],
+   "nets": [
+    "GATE_REQ"
+   ],
+   "gap_mm": null,
+   "cls": "dangerous",
+   "worst": "dangerous",
+   "props": "a",
+   "label": "simulated (supplementary sequence)",
+   "supplement": "gate on with GATE_REQ low after ARM rises (pull up): up to 30 us at a stretch (simulated, supplementary sequence; bounded by T_max and by the watchdogs). The main timeline shows it as not run because ARM was high at every RESET there."
+  },
+  {
+   "id": "short_U11-1_U11-2",
+   "kind": "short",
+   "pins": [
+    "U11:1",
+    "U11:2"
+   ],
+   "nets": [
+    "SYNC_OK",
+    "HB_OK"
+   ],
+   "gap_mm": 0.35,
+   "cls": "indeterminate",
+   "worst": "degraded",
+   "props": "d",
+   "label": "simulated",
+   "state_changes_with_no_cause": [
+    {
+     "run": "short_U11-1_U11-2_hi",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "degraded",
+      "hazards": "d"
+     },
+     "first": [
+      {
+       "what": "U52 timer cleared with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ]
+    }
+   ],
+   "unsettled": false,
+   "runs": [
+    {
+     "pull": null,
+     "var": "nominal thresholds",
+     "cls": "latent",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 1.0,
+     "indeterminate": {
+      "syncok": 239.5,
+      "hbok": 239.4
+     }
+    },
+    {
+     "pull": null,
+     "var": "hi",
+     "cls": "degraded",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 111.7,
+      "e": 0.0
+     },
+     "on_fraction": 1.0,
+     "indeterminate": {
+      "syncok": 239.5,
+      "hbok": 239.5
+     }
+    },
+    {
+     "pull": null,
+     "var": "lo",
+     "cls": "latent",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 1.0,
+     "indeterminate": {
+      "syncok": 239.5,
+      "hbok": 239.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "short_U53-1_U53-2",
+   "kind": "short",
+   "pins": [
+    "U53:1",
+    "U53:2"
+   ],
+   "nets": [
+    "DWELL_WIN",
+    "NFAULT"
+   ],
+   "gap_mm": 0.15,
+   "cls": "indeterminate",
+   "worst": "dangerous",
+   "props": "ce",
+   "label": "simulated",
+   "state_changes_with_no_cause": [
+    {
+     "run": "short_U53-1_U53-2",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "first": [
+      {
+       "what": "U53 Schmitt input 1 set with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ]
+    },
+    {
+     "run": "short_U53-1_U53-2_hi",
+     "events_per_try": [
+      2,
+      0
+     ],
+     "left": 0,
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "dangerous",
+      "hazards": "ce"
+     },
+     "first": [
+      {
+       "what": "U56 latch cleared with no cause at its pins",
+       "t_us": 1811.028,
+       "step_ns": 132.3
+      },
+      {
+       "what": "U56 latch cleared with no cause at its pins",
+       "t_us": 2104.154,
+       "step_ns": 200.0
+      }
+     ]
+    },
+    {
+     "run": "short_U53-1_U53-2_lo",
+     "events_per_try": [
+      1,
+      0
+     ],
+     "left": 0,
+     "as_the_study_ran_it": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "with_fine_steps": {
+      "cls": "fail-safe",
+      "hazards": ""
+     },
+     "first": [
+      {
+       "what": "U53 Schmitt input 1 set with no cause at its pins",
+       "t_us": 2104.039,
+       "step_ns": 200.0
+      }
+     ]
+    }
+   ],
+   "unsettled": false,
+   "runs": [
+    {
+     "pull": null,
+     "var": "nominal thresholds",
+     "cls": "fail-safe",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 0.0,
+     "indeterminate": {
+      "dwin": 1435.2,
+      "nfault": 1435.2
+     }
+    },
+    {
+     "pull": null,
+     "var": "hi",
+     "cls": "dangerous",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 80.0,
+      "d": 0.0,
+      "e": 25.5
+     },
+     "on_fraction": 1.0,
+     "indeterminate": {
+      "dwin": 1584.8,
+      "nfault": 1584.8
+     }
+    },
+    {
+     "pull": null,
+     "var": "lo",
+     "cls": "fail-safe",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 0.0,
+     "indeterminate": {
+      "dwin": 1435.6,
+      "nfault": 1435.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_U11-5",
+   "kind": "open",
+   "pins": [
+    "U11:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U21-5",
+   "kind": "open",
+   "pins": [
+    "U21:5"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U27-2",
+   "kind": "open",
+   "pins": [
+    "U27:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "indeterminate",
+   "worst": "indeterminate",
+   "props": "",
+   "label": "estimate",
+   "reason": "the gate driver's GND pin open: its ground can float up through the input protection when ARM_L and NGATE are both high (armed, gate off); only its bias current (about 0.2 mA) can reach OUT against R35 10 k and the laser's 6 mA, so GATE_OUT most likely stays under 1 V, but not proven (estimate)"
+  },
+  {
+   "id": "open_U50-3",
+   "kind": "open",
+   "pins": [
+    "U50:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "indeterminate",
+   "worst": "indeterminate",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open on the NOR: its output is low when an input is high, so with both IN1 and IN2 high (O2 alarm and valve closed) no input clamps its ground and P1_OK floats toward an undefined level; with one input lit it reads low (estimate). Worst case: P1 reads OK with both permits missing"
+  },
+  {
+   "id": "open_U50-5",
+   "kind": "open",
+   "pins": [
+    "U50:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U52-8",
+   "kind": "open",
+   "pins": [
+    "U52:8"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U53-8",
+   "kind": "open",
+   "pins": [
+    "U53:8"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U54-5",
+   "kind": "open",
+   "pins": [
+    "U54:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U55-5",
+   "kind": "open",
+   "pins": [
+    "U55:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U56-5",
+   "kind": "open",
+   "pins": [
+    "U56:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U57-5",
+   "kind": "open",
+   "pins": [
+    "U57:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U10-8",
+   "kind": "open",
+   "pins": [
+    "U10:8"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U12-8",
+   "kind": "open",
+   "pins": [
+    "U12:8"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U13-5",
+   "kind": "open",
+   "pins": [
+    "U13:5"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U20-5",
+   "kind": "open",
+   "pins": [
+    "U20:5"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U20-8",
+   "kind": "open",
+   "pins": [
+    "U20:8"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U21-8",
+   "kind": "open",
+   "pins": [
+    "U21:8"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U27-1",
+   "kind": "open",
+   "pins": [
+    "U27:1"
+   ],
+   "nets": [
+    "+12V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U51-4",
+   "kind": "open",
+   "pins": [
+    "U51:4"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "indeterminate",
+   "worst": "indeterminate",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: A (IN4) toggles and B and CLR are high, so only IN4's low half clamps the ground; the timing and P2_OK are undefined while IN4 is high (estimate). Worst case: P2 held true"
+  },
+  {
+   "id": "open_U51-8",
+   "kind": "open",
+   "pins": [
+    "U51:8"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": "",
+   "reason": "not simulated"
+  },
+  {
+   "id": "open_U11-3",
+   "kind": "open",
+   "pins": [
+    "U11:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_U12-4",
+   "kind": "open",
+   "pins": [
+    "U12:4"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: A (pin 1) is tied to GND, so its clamp diode holds the part's ground near 0.6 V; the timing capacitor discharges to that level, so the window gets shorter (toward fail-safe); outputs low at about 0.6-0.7 V (estimate)"
+  },
+  {
+   "id": "open_U13-3",
+   "kind": "open",
+   "pins": [
+    "U13:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_U53-4",
+   "kind": "open",
+   "pins": [
+    "U53:4"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_U56-2",
+   "kind": "open",
+   "pins": [
+    "U56:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_U57-2",
+   "kind": "open",
+   "pins": [
+    "U57:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_C16-2",
+   "kind": "open",
+   "pins": [
+    "C16:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C17-2",
+   "kind": "open",
+   "pins": [
+    "C17:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C47-2",
+   "kind": "open",
+   "pins": [
+    "C47:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C48-2",
+   "kind": "open",
+   "pins": [
+    "C48:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C49-1",
+   "kind": "open",
+   "pins": [
+    "C49:1"
+   ],
+   "nets": [
+    "+12V_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C49-2",
+   "kind": "open",
+   "pins": [
+    "C49:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C50-2",
+   "kind": "open",
+   "pins": [
+    "C50:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C53-2",
+   "kind": "open",
+   "pins": [
+    "C53:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C54-1",
+   "kind": "open",
+   "pins": [
+    "C54:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C54-2",
+   "kind": "open",
+   "pins": [
+    "C54:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C65-2",
+   "kind": "open",
+   "pins": [
+    "C65:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C66-2",
+   "kind": "open",
+   "pins": [
+    "C66:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C67-2",
+   "kind": "open",
+   "pins": [
+    "C67:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C68-2",
+   "kind": "open",
+   "pins": [
+    "C68:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C69-2",
+   "kind": "open",
+   "pins": [
+    "C69:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C70-2",
+   "kind": "open",
+   "pins": [
+    "C70:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C71-2",
+   "kind": "open",
+   "pins": [
+    "C71:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_U10-4",
+   "kind": "open",
+   "pins": [
+    "U10:4"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: A (pin 1) is tied to GND, so its clamp diode holds the part's ground near 0.6 V; the timing capacitor discharges to that level, so the window gets shorter (toward fail-safe); outputs low at about 0.6-0.7 V (estimate)"
+  },
+  {
+   "id": "open_U52-4",
+   "kind": "open",
+   "pins": [
+    "U52:4"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: A (pin 1) is tied to GND, so its clamp diode holds the part's ground near 0.6 V; the timing capacitor discharges to that level, so the window gets shorter (toward fail-safe); outputs low at about 0.6-0.7 V (estimate)"
+  },
+  {
+   "id": "open_U54-3",
+   "kind": "open",
+   "pins": [
+    "U54:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_U55-2",
+   "kind": "open",
+   "pins": [
+    "U55:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "GND pin open: the part's ground rises to about one diode drop above the lowest input, through that input's clamp diode (LVC: I_IK rated, data sheet). Whenever this output must be low, one of its inputs is low, so the low level stays near 0.6-0.7 V, under the next part's V_IL of 0.8 V: thin margin, gate unchanged (estimate)"
+  },
+  {
+   "id": "open_C16-1",
+   "kind": "open",
+   "pins": [
+    "C16:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C17-1",
+   "kind": "open",
+   "pins": [
+    "C17:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C47-1",
+   "kind": "open",
+   "pins": [
+    "C47:1"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C48-1",
+   "kind": "open",
+   "pins": [
+    "C48:1"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C50-1",
+   "kind": "open",
+   "pins": [
+    "C50:1"
+   ],
+   "nets": [
+    "+12V_L"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C53-1",
+   "kind": "open",
+   "pins": [
+    "C53:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C65-1",
+   "kind": "open",
+   "pins": [
+    "C65:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C66-1",
+   "kind": "open",
+   "pins": [
+    "C66:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C67-1",
+   "kind": "open",
+   "pins": [
+    "C67:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C68-1",
+   "kind": "open",
+   "pins": [
+    "C68:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C69-1",
+   "kind": "open",
+   "pins": [
+    "C69:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C70-1",
+   "kind": "open",
+   "pins": [
+    "C70:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C71-1",
+   "kind": "open",
+   "pins": [
+    "C71:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C72-1",
+   "kind": "open",
+   "pins": [
+    "C72:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "open_C72-2",
+   "kind": "open",
+   "pins": [
+    "C72:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "latent",
+   "worst": "latent",
+   "props": "",
+   "label": "estimate",
+   "reason": "a 100 nF / 1 uF decoupling capacitor lost; the model's rails are ideal, so this is not simulated: more supply noise at that part, no logic change expected (estimate)"
+  },
+  {
+   "id": "short_U20-3_U20-4",
+   "kind": "short",
+   "pins": [
+    "U20:3",
+    "U20:4"
+   ],
+   "nets": [
+    "GND",
+    "unconnected-(U20-NC-Pad4)"
+   ],
+   "gap_mm": 0.76,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one pin is a no-connect with no internal connection (6N137 data sheet)"
+  },
+  {
+   "id": "short_U21-3_U21-4",
+   "kind": "short",
+   "pins": [
+    "U21:3",
+    "U21:4"
+   ],
+   "nets": [
+    "GND",
+    "unconnected-(U21-NC-Pad4)"
+   ],
+   "gap_mm": 0.76,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one pin is a no-connect with no internal connection (6N137 data sheet)"
+  },
+  {
+   "id": "short_U20-1_U20-2",
+   "kind": "short",
+   "pins": [
+    "U20:1",
+    "U20:2"
+   ],
+   "nets": [
+    "unconnected-(U20-NC-Pad1)",
+    "OPTO_G_A"
+   ],
+   "gap_mm": 0.76,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one pin is a no-connect with no internal connection (6N137 data sheet)"
+  },
+  {
+   "id": "short_U21-1_U21-2",
+   "kind": "short",
+   "pins": [
+    "U21:1",
+    "U21:2"
+   ],
+   "nets": [
+    "unconnected-(U21-NC-Pad1)",
+    "OPTO_A_A"
+   ],
+   "gap_mm": 0.76,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one pin is a no-connect with no internal connection (6N137 data sheet)"
+  },
+  {
+   "id": "open_A1-13",
+   "kind": "open",
+   "pins": [
+    "A1:13"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one of the Pico 2's eight GND castellations; the other seven carry it"
+  },
+  {
+   "id": "open_A1-18",
+   "kind": "open",
+   "pins": [
+    "A1:18"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one of the Pico 2's eight GND castellations; the other seven carry it"
+  },
+  {
+   "id": "open_A1-28",
+   "kind": "open",
+   "pins": [
+    "A1:28"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one of the Pico 2's eight GND castellations; the other seven carry it"
+  },
+  {
+   "id": "open_A1-3",
+   "kind": "open",
+   "pins": [
+    "A1:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one of the Pico 2's eight GND castellations; the other seven carry it"
+  },
+  {
+   "id": "open_A1-33",
+   "kind": "open",
+   "pins": [
+    "A1:33"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "one of the Pico 2's eight GND castellations; the other seven carry it"
+  },
+  {
+   "id": "short_R13-1_R13-2",
+   "kind": "short",
+   "pins": [
+    "R13:1",
+    "R13:2"
+   ],
+   "nets": [
+    "ARM",
+    "OPTO_A_A"
+   ],
+   "gap_mm": 0.85,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "simulated",
+   "runs": [
+    {
+     "pull": null,
+     "var": "nominal thresholds",
+     "cls": "no effect",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 1.0,
+     "indeterminate": {}
+    }
+   ]
+  },
+  {
+   "id": "short_R12-1_R12-2",
+   "kind": "short",
+   "pins": [
+    "R12:1",
+    "R12:2"
+   ],
+   "nets": [
+    "GATE_FINAL",
+    "OPTO_G_A"
+   ],
+   "gap_mm": 0.85,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "simulated",
+   "runs": [
+    {
+     "pull": null,
+     "var": "nominal thresholds",
+     "cls": "no effect",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 1.0,
+     "indeterminate": {}
+    }
+   ]
+  },
+  {
+   "id": "open_A1-30",
+   "kind": "open",
+   "pins": [
+    "A1:30"
+   ],
+   "nets": [
+    "unconnected-(A1-RUN-Pad30)"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "the pad (RUN or ADC_VREF) has no connection on the board"
+  },
+  {
+   "id": "open_A1-35",
+   "kind": "open",
+   "pins": [
+    "A1:35"
+   ],
+   "nets": [
+    "unconnected-(A1-ADC_VREF-Pad35)"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "the pad (RUN or ADC_VREF) has no connection on the board"
+  },
+  {
+   "id": "open_U20-1",
+   "kind": "open",
+   "pins": [
+    "U20:1"
+   ],
+   "nets": [
+    "unconnected-(U20-NC-Pad1)"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "no-connect pin"
+  },
+  {
+   "id": "open_U20-4",
+   "kind": "open",
+   "pins": [
+    "U20:4"
+   ],
+   "nets": [
+    "unconnected-(U20-NC-Pad4)"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "no-connect pin"
+  },
+  {
+   "id": "open_U21-1",
+   "kind": "open",
+   "pins": [
+    "U21:1"
+   ],
+   "nets": [
+    "unconnected-(U21-NC-Pad1)"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "no-connect pin"
+  },
+  {
+   "id": "open_U21-4",
+   "kind": "open",
+   "pins": [
+    "U21:4"
+   ],
+   "nets": [
+    "unconnected-(U21-NC-Pad4)"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "no-connect pin"
+  },
+  {
+   "id": "open_J9-1",
+   "kind": "open",
+   "pins": [
+    "J9:1"
+   ],
+   "nets": [
+    "BTN_RC"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "header with nothing fitted on the bench (JP2 open = T_max 100 ms; J9's panel button not connected). With JP2's shunt fitted, an open pin gives 100 ms instead of 430 ms: fail-safe, T3 contours cut early"
+  },
+  {
+   "id": "open_J9-2",
+   "kind": "open",
+   "pins": [
+    "J9:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "header with nothing fitted on the bench (JP2 open = T_max 100 ms; J9's panel button not connected). With JP2's shunt fitted, an open pin gives 100 ms instead of 430 ms: fail-safe, T3 contours cut early"
+  },
+  {
+   "id": "open_JP2-1",
+   "kind": "open",
+   "pins": [
+    "JP2:1"
+   ],
+   "nets": [
+    "DW_JP"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "header with nothing fitted on the bench (JP2 open = T_max 100 ms; J9's panel button not connected). With JP2's shunt fitted, an open pin gives 100 ms instead of 430 ms: fail-safe, T3 contours cut early"
+  },
+  {
+   "id": "open_JP2-2",
+   "kind": "open",
+   "pins": [
+    "JP2:2"
+   ],
+   "nets": [
+    "DW_RC"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "header with nothing fitted on the bench (JP2 open = T_max 100 ms; J9's panel button not connected). With JP2's shunt fitted, an open pin gives 100 ms instead of 430 ms: fail-safe, T3 contours cut early"
+  },
+  {
+   "id": "open_SW2-1",
+   "kind": "open",
+   "pins": [
+    "SW2:1"
+   ],
+   "nets": [
+    "BTN_RC"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "SW2 has two pads per terminal, joined inside the switch (XKB drawing); one open pad leaves the other"
+  },
+  {
+   "id": "open_SW2-2",
+   "kind": "open",
+   "pins": [
+    "SW2:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "no effect",
+   "worst": "no effect",
+   "props": "",
+   "label": "estimate",
+   "reason": "SW2 has two pads per terminal, joined inside the switch (XKB drawing); one open pad leaves the other"
+  },
+  {
+   "id": "short_D11-1_D11-2",
+   "kind": "short",
+   "pins": [
+    "D11:1",
+    "D11:2"
+   ],
+   "nets": [
+    "GATE_OUT",
+    "GND_L"
+   ],
+   "gap_mm": 1.5,
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": "",
+   "label": "simulated",
+   "same_netlist_as": "short_R35-1_R35-2",
+   "runs": [
+    {
+     "pull": null,
+     "var": "nominal thresholds",
+     "cls": "fail-safe",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 0.0,
+     "indeterminate": {}
+    }
+   ]
+  },
+  {
+   "id": "short_R35-1_R35-2",
+   "kind": "short",
+   "pins": [
+    "R35:1",
+    "R35:2"
+   ],
+   "nets": [
+    "GATE_OUT",
+    "GND_L"
+   ],
+   "gap_mm": 0.85,
+   "cls": "fail-safe",
+   "worst": "fail-safe",
+   "props": "",
+   "label": "simulated",
+   "runs": [
+    {
+     "pull": null,
+     "var": "nominal thresholds",
+     "cls": "fail-safe",
+     "viol_us": {
+      "a": 0.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 0.0,
+      "e": 0.0
+     },
+     "on_fraction": 0.0,
+     "indeterminate": {}
+    }
+   ]
+  },
+  {
+   "id": "short_U57-5_U57-4",
+   "kind": "short",
+   "pins": [
+    "U57:5",
+    "U57:4"
+   ],
+   "nets": [
+    "+3V3",
+    "GATE_FINAL"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-11_A1-12",
+   "kind": "short",
+   "pins": [
+    "A1:11",
+    "A1:12"
+   ],
+   "nets": [
+    "GATE_REQ",
+    "WD_HB"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-12_A1-13",
+   "kind": "short",
+   "pins": [
+    "A1:12",
+    "A1:13"
+   ],
+   "nets": [
+    "WD_HB",
+    "GND"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-18_A1-19",
+   "kind": "short",
+   "pins": [
+    "A1:18",
+    "A1:19"
+   ],
+   "nets": [
+    "GND",
+    "ARM"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-19_A1-20",
+   "kind": "short",
+   "pins": [
+    "A1:19",
+    "A1:20"
+   ],
+   "nets": [
+    "ARM",
+    "AUX1_RAW"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-1_A1-2",
+   "kind": "short",
+   "pins": [
+    "A1:1",
+    "A1:2"
+   ],
+   "nets": [
+    "PERMIT_RB",
+    "SERVICE"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-26_A1-25",
+   "kind": "short",
+   "pins": [
+    "A1:26",
+    "A1:25"
+   ],
+   "nets": [
+    "HOST_RB",
+    "ETH_MOSI"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-27_A1-26",
+   "kind": "short",
+   "pins": [
+    "A1:27",
+    "A1:26"
+   ],
+   "nets": [
+    "ETH_RST",
+    "HOST_RB"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-29_A1-28",
+   "kind": "short",
+   "pins": [
+    "A1:29",
+    "A1:28"
+   ],
+   "nets": [
+    "IN1",
+    "GND"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-30_A1-29",
+   "kind": "short",
+   "pins": [
+    "A1:30",
+    "A1:29"
+   ],
+   "nets": [
+    "unconnected-(A1-RUN-Pad30)",
+    "IN1"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-32_A1-31",
+   "kind": "short",
+   "pins": [
+    "A1:32",
+    "A1:31"
+   ],
+   "nets": [
+    "IN3",
+    "IN2"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-34_A1-33",
+   "kind": "short",
+   "pins": [
+    "A1:34",
+    "A1:33"
+   ],
+   "nets": [
+    "IN4",
+    "GND"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-35_A1-34",
+   "kind": "short",
+   "pins": [
+    "A1:35",
+    "A1:34"
+   ],
+   "nets": [
+    "unconnected-(A1-ADC_VREF-Pad35)",
+    "IN4"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-4_A1-5",
+   "kind": "short",
+   "pins": [
+    "A1:4",
+    "A1:5"
+   ],
+   "nets": [
+    "XY_CLK",
+    "XY_SYNC"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-5_A1-6",
+   "kind": "short",
+   "pins": [
+    "A1:5",
+    "A1:6"
+   ],
+   "nets": [
+    "XY_SYNC",
+    "XY_X"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_Q2-1_Q2-2",
+   "kind": "short",
+   "pins": [
+    "Q2:1",
+    "Q2:2"
+   ],
+   "nets": [
+    "NARM",
+    "GND_L"
+   ],
+   "gap_mm": 1.3,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_SW2-1_U50-3",
+   "kind": "short",
+   "pins": [
+    "SW2:1",
+    "U50:3"
+   ],
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "gap_mm": 0.922,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U10-1_U10-2",
+   "kind": "short",
+   "pins": [
+    "U10:1",
+    "U10:2"
+   ],
+   "nets": [
+    "GND",
+    "XY_SYNC"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U10-6_U10-5",
+   "kind": "short",
+   "pins": [
+    "U10:6",
+    "U10:5"
+   ],
+   "nets": [
+    "WDS_C",
+    "SYNC_OK"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U11-2_U11-3",
+   "kind": "short",
+   "pins": [
+    "U11:2",
+    "U11:3"
+   ],
+   "nets": [
+    "HB_OK",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U11-5_U11-4",
+   "kind": "short",
+   "pins": [
+    "U11:5",
+    "U11:4"
+   ],
+   "nets": [
+    "+3V3",
+    "ARM"
+   ],
+   "gap_mm": 1.3,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U12-1_U12-2",
+   "kind": "short",
+   "pins": [
+    "U12:1",
+    "U12:2"
+   ],
+   "nets": [
+    "GND",
+    "WD_HB"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U12-3_U12-4",
+   "kind": "short",
+   "pins": [
+    "U12:3",
+    "U12:4"
+   ],
+   "nets": [
+    "WD_CLR",
+    "GND"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U12-6_U12-5",
+   "kind": "short",
+   "pins": [
+    "U12:6",
+    "U12:5"
+   ],
+   "nets": [
+    "WDH_C",
+    "HB_OK"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U13-2_U13-3",
+   "kind": "short",
+   "pins": [
+    "U13:2",
+    "U13:3"
+   ],
+   "nets": [
+    "ARM",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U20-2_U20-3",
+   "kind": "short",
+   "pins": [
+    "U20:2",
+    "U20:3"
+   ],
+   "nets": [
+    "OPTO_G_A",
+    "GND"
+   ],
+   "gap_mm": 0.76,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U21-2_U21-3",
+   "kind": "short",
+   "pins": [
+    "U21:2",
+    "U21:3"
+   ],
+   "nets": [
+    "OPTO_A_A",
+    "GND"
+   ],
+   "gap_mm": 0.76,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U21-6_U21-5",
+   "kind": "short",
+   "pins": [
+    "U21:6",
+    "U21:5"
+   ],
+   "nets": [
+    "NARM",
+    "GND_L"
+   ],
+   "gap_mm": 0.76,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U27-1_U27-2",
+   "kind": "short",
+   "pins": [
+    "U27:1",
+    "U27:2"
+   ],
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U27-2_U27-3",
+   "kind": "short",
+   "pins": [
+    "U27:2",
+    "U27:3"
+   ],
+   "nets": [
+    "GND_L",
+    "ARM_L"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U42-1_U42-2",
+   "kind": "short",
+   "pins": [
+    "U42:1",
+    "U42:2"
+   ],
+   "nets": [
+    "FL2",
+    "0V_F"
+   ],
+   "gap_mm": 1.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U44-1_U44-2",
+   "kind": "short",
+   "pins": [
+    "U44:1",
+    "U44:2"
+   ],
+   "nets": [
+    "FL4",
+    "0V_F"
+   ],
+   "gap_mm": 1.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U50-1_U50-2",
+   "kind": "short",
+   "pins": [
+    "U50:1",
+    "U50:2"
+   ],
+   "nets": [
+    "IN1",
+    "IN2"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U50-2_U50-3",
+   "kind": "short",
+   "pins": [
+    "U50:2",
+    "U50:3"
+   ],
+   "nets": [
+    "IN2",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U50-5_U50-4",
+   "kind": "short",
+   "pins": [
+    "U50:5",
+    "U50:4"
+   ],
+   "nets": [
+    "+3V3",
+    "P1_OK"
+   ],
+   "gap_mm": 1.3,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U51-1_U51-2",
+   "kind": "short",
+   "pins": [
+    "U51:1",
+    "U51:2"
+   ],
+   "nets": [
+    "IN4",
+    "+3V3"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U52-8_U52-7",
+   "kind": "short",
+   "pins": [
+    "U52:8",
+    "U52:7"
+   ],
+   "nets": [
+    "+3V3",
+    "DW_RC"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U53-3_U53-4",
+   "kind": "short",
+   "pins": [
+    "U53:3",
+    "U53:4"
+   ],
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U53-6_U53-5",
+   "kind": "short",
+   "pins": [
+    "U53:6",
+    "U53:5"
+   ],
+   "nets": [
+    "FAULT_F",
+    "BTN"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U53-8_U53-7",
+   "kind": "short",
+   "pins": [
+    "U53:8",
+    "U53:7"
+   ],
+   "nets": [
+    "+3V3",
+    "NDWELL"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U54-1_U54-2",
+   "kind": "short",
+   "pins": [
+    "U54:1",
+    "U54:2"
+   ],
+   "nets": [
+    "GATE_DRV",
+    "NDWELL"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U54-5_U54-4",
+   "kind": "short",
+   "pins": [
+    "U54:5",
+    "U54:4"
+   ],
+   "nets": [
+    "+3V3",
+    "FAULT_RAW"
+   ],
+   "gap_mm": 1.3,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U55-2_U55-3",
+   "kind": "short",
+   "pins": [
+    "U55:2",
+    "U55:3"
+   ],
+   "nets": [
+    "GND",
+    "P2_OK"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U55-5_U55-4",
+   "kind": "short",
+   "pins": [
+    "U55:5",
+    "U55:4"
+   ],
+   "nets": [
+    "+3V3",
+    "PERMITS_OK"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U55-6_U55-5",
+   "kind": "short",
+   "pins": [
+    "U55:6",
+    "U55:5"
+   ],
+   "nets": [
+    "NFAULT",
+    "+3V3"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U56-1_U56-2",
+   "kind": "short",
+   "pins": [
+    "U56:1",
+    "U56:2"
+   ],
+   "nets": [
+    "BTN",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U56-2_U56-3",
+   "kind": "short",
+   "pins": [
+    "U56:2",
+    "U56:3"
+   ],
+   "nets": [
+    "GND",
+    "PERMITS_OK"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U56-5_U56-4",
+   "kind": "short",
+   "pins": [
+    "U56:5",
+    "U56:4"
+   ],
+   "nets": [
+    "+3V3",
+    "PERMIT"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U56-6_U56-5",
+   "kind": "short",
+   "pins": [
+    "U56:6",
+    "U56:5"
+   ],
+   "nets": [
+    "PERMITS_OK",
+    "+3V3"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U57-1_U57-2",
+   "kind": "short",
+   "pins": [
+    "U57:1",
+    "U57:2"
+   ],
+   "nets": [
+    "GATE_DRV",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U57-2_U57-3",
+   "kind": "short",
+   "pins": [
+    "U57:2",
+    "U57:3"
+   ],
+   "nets": [
+    "GND",
+    "DWELL_WIN"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U57-6_U57-5",
+   "kind": "short",
+   "pins": [
+    "U57:6",
+    "U57:5"
+   ],
+   "nets": [
+    "PERMIT",
+    "+3V3"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_A1-31_A1-30",
+   "kind": "short",
+   "pins": [
+    "A1:31",
+    "A1:30"
+   ],
+   "nets": [
+    "IN2",
+    "unconnected-(A1-RUN-Pad30)"
+   ],
+   "gap_mm": 0.94,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U10-2_U10-3",
+   "kind": "short",
+   "pins": [
+    "U10:2",
+    "U10:3"
+   ],
+   "nets": [
+    "XY_SYNC",
+    "WD_CLR"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U10-3_U10-4",
+   "kind": "short",
+   "pins": [
+    "U10:3",
+    "U10:4"
+   ],
+   "nets": [
+    "WD_CLR",
+    "GND"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U10-7_U10-6",
+   "kind": "short",
+   "pins": [
+    "U10:7",
+    "U10:6"
+   ],
+   "nets": [
+    "WDS_RC",
+    "WDS_C"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U10-8_U10-7",
+   "kind": "short",
+   "pins": [
+    "U10:8",
+    "U10:7"
+   ],
+   "nets": [
+    "+3V3",
+    "WDS_RC"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U12-2_U12-3",
+   "kind": "short",
+   "pins": [
+    "U12:2",
+    "U12:3"
+   ],
+   "nets": [
+    "WD_HB",
+    "WD_CLR"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U12-7_U12-6",
+   "kind": "short",
+   "pins": [
+    "U12:7",
+    "U12:6"
+   ],
+   "nets": [
+    "WDH_RC",
+    "WDH_C"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U12-8_U12-7",
+   "kind": "short",
+   "pins": [
+    "U12:8",
+    "U12:7"
+   ],
+   "nets": [
+    "+3V3",
+    "WDH_RC"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U13-5_U13-4",
+   "kind": "short",
+   "pins": [
+    "U13:5",
+    "U13:4"
+   ],
+   "nets": [
+    "+3V3",
+    "GATE_DRV"
+   ],
+   "gap_mm": 1.3,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U20-6_U20-5",
+   "kind": "short",
+   "pins": [
+    "U20:6",
+    "U20:5"
+   ],
+   "nets": [
+    "NGATE",
+    "GND_L"
+   ],
+   "gap_mm": 0.76,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U20-7_U20-6",
+   "kind": "short",
+   "pins": [
+    "U20:7",
+    "U20:6"
+   ],
+   "nets": [
+    "+5V_L",
+    "NGATE"
+   ],
+   "gap_mm": 0.76,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U21-7_U21-6",
+   "kind": "short",
+   "pins": [
+    "U21:7",
+    "U21:6"
+   ],
+   "nets": [
+    "+5V_L",
+    "NARM"
+   ],
+   "gap_mm": 0.76,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U41-1_U41-2",
+   "kind": "short",
+   "pins": [
+    "U41:1",
+    "U41:2"
+   ],
+   "nets": [
+    "FL1",
+    "0V_F"
+   ],
+   "gap_mm": 1.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U41-4_U41-3",
+   "kind": "short",
+   "pins": [
+    "U41:4",
+    "U41:3"
+   ],
+   "nets": [
+    "IN1",
+    "GND"
+   ],
+   "gap_mm": 1.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U42-4_U42-3",
+   "kind": "short",
+   "pins": [
+    "U42:4",
+    "U42:3"
+   ],
+   "nets": [
+    "IN2",
+    "GND"
+   ],
+   "gap_mm": 1.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U44-4_U44-3",
+   "kind": "short",
+   "pins": [
+    "U44:4",
+    "U44:3"
+   ],
+   "nets": [
+    "IN4",
+    "GND"
+   ],
+   "gap_mm": 1.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U51-2_U51-3",
+   "kind": "short",
+   "pins": [
+    "U51:2",
+    "U51:3"
+   ],
+   "nets": [
+    "+3V3",
+    "WD_CLR"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U51-3_U51-4",
+   "kind": "short",
+   "pins": [
+    "U51:3",
+    "U51:4"
+   ],
+   "nets": [
+    "WD_CLR",
+    "GND"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U51-6_U51-5",
+   "kind": "short",
+   "pins": [
+    "U51:6",
+    "U51:5"
+   ],
+   "nets": [
+    "HBP_C",
+    "P2_OK"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U51-7_U51-6",
+   "kind": "short",
+   "pins": [
+    "U51:7",
+    "U51:6"
+   ],
+   "nets": [
+    "HBP_RC",
+    "HBP_C"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U51-8_U51-7",
+   "kind": "short",
+   "pins": [
+    "U51:8",
+    "U51:7"
+   ],
+   "nets": [
+    "+3V3",
+    "HBP_RC"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U52-1_U52-2",
+   "kind": "short",
+   "pins": [
+    "U52:1",
+    "U52:2"
+   ],
+   "nets": [
+    "GND",
+    "GATE_DRV"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U52-3_U52-4",
+   "kind": "short",
+   "pins": [
+    "U52:3",
+    "U52:4"
+   ],
+   "nets": [
+    "GATE_DRV",
+    "GND"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U52-6_U52-5",
+   "kind": "short",
+   "pins": [
+    "U52:6",
+    "U52:5"
+   ],
+   "nets": [
+    "DW_C",
+    "DWELL_WIN"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U52-7_U52-6",
+   "kind": "short",
+   "pins": [
+    "U52:7",
+    "U52:6"
+   ],
+   "nets": [
+    "DW_RC",
+    "DW_C"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U53-2_U53-3",
+   "kind": "short",
+   "pins": [
+    "U53:2",
+    "U53:3"
+   ],
+   "nets": [
+    "NFAULT",
+    "BTN_RC"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U53-7_U53-6",
+   "kind": "short",
+   "pins": [
+    "U53:7",
+    "U53:6"
+   ],
+   "nets": [
+    "NDWELL",
+    "FAULT_F"
+   ],
+   "gap_mm": 0.15,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U54-2_U54-3",
+   "kind": "short",
+   "pins": [
+    "U54:2",
+    "U54:3"
+   ],
+   "nets": [
+    "NDWELL",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_U55-1_U55-2",
+   "kind": "short",
+   "pins": [
+    "U55:1",
+    "U55:2"
+   ],
+   "nets": [
+    "P1_OK",
+    "GND"
+   ],
+   "gap_mm": 0.35,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-10",
+   "kind": "open",
+   "pins": [
+    "A1:10"
+   ],
+   "nets": [
+    "XY_STATUS"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-11",
+   "kind": "open",
+   "pins": [
+    "A1:11"
+   ],
+   "nets": [
+    "GATE_REQ"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-12",
+   "kind": "open",
+   "pins": [
+    "A1:12"
+   ],
+   "nets": [
+    "WD_HB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-19",
+   "kind": "open",
+   "pins": [
+    "A1:19"
+   ],
+   "nets": [
+    "ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-2",
+   "kind": "open",
+   "pins": [
+    "A1:2"
+   ],
+   "nets": [
+    "SERVICE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-20",
+   "kind": "open",
+   "pins": [
+    "A1:20"
+   ],
+   "nets": [
+    "AUX1_RAW"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-25",
+   "kind": "open",
+   "pins": [
+    "A1:25"
+   ],
+   "nets": [
+    "ETH_MOSI"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-27",
+   "kind": "open",
+   "pins": [
+    "A1:27"
+   ],
+   "nets": [
+    "ETH_RST"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-29",
+   "kind": "open",
+   "pins": [
+    "A1:29"
+   ],
+   "nets": [
+    "IN1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-32",
+   "kind": "open",
+   "pins": [
+    "A1:32"
+   ],
+   "nets": [
+    "IN3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-34",
+   "kind": "open",
+   "pins": [
+    "A1:34"
+   ],
+   "nets": [
+    "IN4"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-4",
+   "kind": "open",
+   "pins": [
+    "A1:4"
+   ],
+   "nets": [
+    "XY_CLK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-6",
+   "kind": "open",
+   "pins": [
+    "A1:6"
+   ],
+   "nets": [
+    "XY_X"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_Q2-2",
+   "kind": "open",
+   "pins": [
+    "Q2:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U10-1",
+   "kind": "open",
+   "pins": [
+    "U10:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U10-5",
+   "kind": "open",
+   "pins": [
+    "U10:5"
+   ],
+   "nets": [
+    "SYNC_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U11-1",
+   "kind": "open",
+   "pins": [
+    "U11:1"
+   ],
+   "nets": [
+    "SYNC_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U11-2",
+   "kind": "open",
+   "pins": [
+    "U11:2"
+   ],
+   "nets": [
+    "HB_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U12-1",
+   "kind": "open",
+   "pins": [
+    "U12:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U12-5",
+   "kind": "open",
+   "pins": [
+    "U12:5"
+   ],
+   "nets": [
+    "HB_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U20-3",
+   "kind": "open",
+   "pins": [
+    "U20:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U21-3",
+   "kind": "open",
+   "pins": [
+    "U21:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U27-4",
+   "kind": "open",
+   "pins": [
+    "U27:4"
+   ],
+   "nets": [
+    "NGATE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U42-2",
+   "kind": "open",
+   "pins": [
+    "U42:2"
+   ],
+   "nets": [
+    "0V_F"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U44-1",
+   "kind": "open",
+   "pins": [
+    "U44:1"
+   ],
+   "nets": [
+    "FL4"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U50-1",
+   "kind": "open",
+   "pins": [
+    "U50:1"
+   ],
+   "nets": [
+    "IN1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U50-2",
+   "kind": "open",
+   "pins": [
+    "U50:2"
+   ],
+   "nets": [
+    "IN2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U51-1",
+   "kind": "open",
+   "pins": [
+    "U51:1"
+   ],
+   "nets": [
+    "IN4"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U53-1",
+   "kind": "open",
+   "pins": [
+    "U53:1"
+   ],
+   "nets": [
+    "DWELL_WIN"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U53-5",
+   "kind": "open",
+   "pins": [
+    "U53:5"
+   ],
+   "nets": [
+    "BTN"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U54-1",
+   "kind": "open",
+   "pins": [
+    "U54:1"
+   ],
+   "nets": [
+    "GATE_DRV"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U55-3",
+   "kind": "open",
+   "pins": [
+    "U55:3"
+   ],
+   "nets": [
+    "P2_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U55-6",
+   "kind": "open",
+   "pins": [
+    "U55:6"
+   ],
+   "nets": [
+    "NFAULT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U56-1",
+   "kind": "open",
+   "pins": [
+    "U56:1"
+   ],
+   "nets": [
+    "BTN"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U56-4",
+   "kind": "open",
+   "pins": [
+    "U56:4"
+   ],
+   "nets": [
+    "PERMIT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U57-1",
+   "kind": "open",
+   "pins": [
+    "U57:1"
+   ],
+   "nets": [
+    "GATE_DRV"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U57-3",
+   "kind": "open",
+   "pins": [
+    "U57:3"
+   ],
+   "nets": [
+    "DWELL_WIN"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U57-4",
+   "kind": "open",
+   "pins": [
+    "U57:4"
+   ],
+   "nets": [
+    "GATE_FINAL"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C15-1",
+   "kind": "open",
+   "pins": [
+    "C15:1"
+   ],
+   "nets": [
+    "WD_CLR"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C15-2",
+   "kind": "open",
+   "pins": [
+    "C15:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C61-2",
+   "kind": "open",
+   "pins": [
+    "C61:2"
+   ],
+   "nets": [
+    "DW_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C62-1",
+   "kind": "open",
+   "pins": [
+    "C62:1"
+   ],
+   "nets": [
+    "DW_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C63-2",
+   "kind": "open",
+   "pins": [
+    "C63:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C64-2",
+   "kind": "open",
+   "pins": [
+    "C64:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D11-2",
+   "kind": "open",
+   "pins": [
+    "D11:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D6-1",
+   "kind": "open",
+   "pins": [
+    "D6:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D61-1",
+   "kind": "open",
+   "pins": [
+    "D61:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D62-1",
+   "kind": "open",
+   "pins": [
+    "D62:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D9-1",
+   "kind": "open",
+   "pins": [
+    "D9:1"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R11-1",
+   "kind": "open",
+   "pins": [
+    "R11:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R13-1",
+   "kind": "open",
+   "pins": [
+    "R13:1"
+   ],
+   "nets": [
+    "ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R16-1",
+   "kind": "open",
+   "pins": [
+    "R16:1"
+   ],
+   "nets": [
+    "AUX1_RAW"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R31-2",
+   "kind": "open",
+   "pins": [
+    "R31:2"
+   ],
+   "nets": [
+    "NGATE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R32-2",
+   "kind": "open",
+   "pins": [
+    "R32:2"
+   ],
+   "nets": [
+    "NARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R33-1",
+   "kind": "open",
+   "pins": [
+    "R33:1"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R34-2",
+   "kind": "open",
+   "pins": [
+    "R34:2"
+   ],
+   "nets": [
+    "GATE_OUT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R35-2",
+   "kind": "open",
+   "pins": [
+    "R35:2"
+   ],
+   "nets": [
+    "GND_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R51-1",
+   "kind": "open",
+   "pins": [
+    "R51:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R52-1",
+   "kind": "open",
+   "pins": [
+    "R52:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R52-2",
+   "kind": "open",
+   "pins": [
+    "R52:2"
+   ],
+   "nets": [
+    "IN2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R54-2",
+   "kind": "open",
+   "pins": [
+    "R54:2"
+   ],
+   "nets": [
+    "IN4"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R63-1",
+   "kind": "open",
+   "pins": [
+    "R63:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R64-1",
+   "kind": "open",
+   "pins": [
+    "R64:1"
+   ],
+   "nets": [
+    "PERMIT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R65-1",
+   "kind": "open",
+   "pins": [
+    "R65:1"
+   ],
+   "nets": [
+    "P2_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R66-1",
+   "kind": "open",
+   "pins": [
+    "R66:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R8-2",
+   "kind": "open",
+   "pins": [
+    "R8:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R9-2",
+   "kind": "open",
+   "pins": [
+    "R9:2"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C15-1_C15-2",
+   "kind": "short",
+   "pins": [
+    "C15:1",
+    "C15:2"
+   ],
+   "nets": [
+    "WD_CLR",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C16-1_C16-2",
+   "kind": "short",
+   "pins": [
+    "C16:1",
+    "C16:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C17-1_C17-2",
+   "kind": "short",
+   "pins": [
+    "C17:1",
+    "C17:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C47-1_C47-2",
+   "kind": "short",
+   "pins": [
+    "C47:1",
+    "C47:2"
+   ],
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C48-1_C48-2",
+   "kind": "short",
+   "pins": [
+    "C48:1",
+    "C48:2"
+   ],
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C49-1_C49-2",
+   "kind": "short",
+   "pins": [
+    "C49:1",
+    "C49:2"
+   ],
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "gap_mm": 0.9,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C50-1_C50-2",
+   "kind": "short",
+   "pins": [
+    "C50:1",
+    "C50:2"
+   ],
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C53-1_C53-2",
+   "kind": "short",
+   "pins": [
+    "C53:1",
+    "C53:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C54-1_C54-2",
+   "kind": "short",
+   "pins": [
+    "C54:1",
+    "C54:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C61-1_C61-2",
+   "kind": "short",
+   "pins": [
+    "C61:1",
+    "C61:2"
+   ],
+   "nets": [
+    "DW_C",
+    "DW_RC"
+   ],
+   "gap_mm": 1.8,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C61-2_C71-2",
+   "kind": "short",
+   "pins": [
+    "C61:2",
+    "C71:2"
+   ],
+   "nets": [
+    "DW_RC",
+    "GND"
+   ],
+   "gap_mm": 0.981,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C62-1_C62-2",
+   "kind": "short",
+   "pins": [
+    "C62:1",
+    "C62:2"
+   ],
+   "nets": [
+    "DW_C",
+    "DW_JP"
+   ],
+   "gap_mm": 1.8,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C63-1_C63-2",
+   "kind": "short",
+   "pins": [
+    "C63:1",
+    "C63:2"
+   ],
+   "nets": [
+    "FAULT_F",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C64-1_C64-2",
+   "kind": "short",
+   "pins": [
+    "C64:1",
+    "C64:2"
+   ],
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C65-1_C65-2",
+   "kind": "short",
+   "pins": [
+    "C65:1",
+    "C65:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C66-1_C66-2",
+   "kind": "short",
+   "pins": [
+    "C66:1",
+    "C66:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C67-1_C67-2",
+   "kind": "short",
+   "pins": [
+    "C67:1",
+    "C67:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C68-1_C68-2",
+   "kind": "short",
+   "pins": [
+    "C68:1",
+    "C68:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C69-1_C69-2",
+   "kind": "short",
+   "pins": [
+    "C69:1",
+    "C69:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C70-1_C70-2",
+   "kind": "short",
+   "pins": [
+    "C70:1",
+    "C70:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C71-1_C71-2",
+   "kind": "short",
+   "pins": [
+    "C71:1",
+    "C71:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_D6-1_D6-2",
+   "kind": "short",
+   "pins": [
+    "D6:1",
+    "D6:2"
+   ],
+   "nets": [
+    "GND",
+    "LED_ARM"
+   ],
+   "gap_mm": 0.7,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_D61-1_D61-2",
+   "kind": "short",
+   "pins": [
+    "D61:1",
+    "D61:2"
+   ],
+   "nets": [
+    "GND",
+    "LED_P2"
+   ],
+   "gap_mm": 0.7,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_D62-1_D62-2",
+   "kind": "short",
+   "pins": [
+    "D62:1",
+    "D62:2"
+   ],
+   "nets": [
+    "GND",
+    "LED_PERMIT"
+   ],
+   "gap_mm": 0.7,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_D9-1_D9-2",
+   "kind": "short",
+   "pins": [
+    "D9:1",
+    "D9:2"
+   ],
+   "nets": [
+    "GND_L",
+    "LED_GATE_L"
+   ],
+   "gap_mm": 0.7,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R11-1_R11-2",
+   "kind": "short",
+   "pins": [
+    "R11:1",
+    "R11:2"
+   ],
+   "nets": [
+    "+3V3",
+    "WD_CLR"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R16-1_R16-2",
+   "kind": "short",
+   "pins": [
+    "R16:1",
+    "R16:2"
+   ],
+   "nets": [
+    "AUX1_RAW",
+    "AUX1"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R31-1_R31-2",
+   "kind": "short",
+   "pins": [
+    "R31:1",
+    "R31:2"
+   ],
+   "nets": [
+    "+5V_L",
+    "NGATE"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R32-1_R32-2",
+   "kind": "short",
+   "pins": [
+    "R32:1",
+    "R32:2"
+   ],
+   "nets": [
+    "+5V_L",
+    "NARM"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R33-1_R33-2",
+   "kind": "short",
+   "pins": [
+    "R33:1",
+    "R33:2"
+   ],
+   "nets": [
+    "+5V_L",
+    "ARM_L"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R34-1_R34-2",
+   "kind": "short",
+   "pins": [
+    "R34:1",
+    "R34:2"
+   ],
+   "nets": [
+    "GATE_DRV_L",
+    "GATE_OUT"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R51-1_R51-2",
+   "kind": "short",
+   "pins": [
+    "R51:1",
+    "R51:2"
+   ],
+   "nets": [
+    "+3V3",
+    "IN1"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R52-1_R52-2",
+   "kind": "short",
+   "pins": [
+    "R52:1",
+    "R52:2"
+   ],
+   "nets": [
+    "+3V3",
+    "IN2"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R54-1_R54-2",
+   "kind": "short",
+   "pins": [
+    "R54:1",
+    "R54:2"
+   ],
+   "nets": [
+    "+3V3",
+    "IN4"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R63-1_R63-2",
+   "kind": "short",
+   "pins": [
+    "R63:1",
+    "R63:2"
+   ],
+   "nets": [
+    "+3V3",
+    "BTN_RC"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R64-1_R64-2",
+   "kind": "short",
+   "pins": [
+    "R64:1",
+    "R64:2"
+   ],
+   "nets": [
+    "PERMIT",
+    "PERMIT_RB"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R65-1_R65-2",
+   "kind": "short",
+   "pins": [
+    "R65:1",
+    "R65:2"
+   ],
+   "nets": [
+    "P2_OK",
+    "HOST_RB"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R66-1_R66-2",
+   "kind": "short",
+   "pins": [
+    "R66:1",
+    "R66:2"
+   ],
+   "nets": [
+    "+3V3",
+    "SERVICE"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R8-1_R8-2",
+   "kind": "short",
+   "pins": [
+    "R8:1",
+    "R8:2"
+   ],
+   "nets": [
+    "GATE_REQ",
+    "GND"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R9-1_R9-2",
+   "kind": "short",
+   "pins": [
+    "R9:1",
+    "R9:2"
+   ],
+   "nets": [
+    "WD_HB",
+    "GND"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C14-1_C14-2",
+   "kind": "short",
+   "pins": [
+    "C14:1",
+    "C14:2"
+   ],
+   "nets": [
+    "WDS_C",
+    "WDS_RC"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C52-1_C52-2",
+   "kind": "short",
+   "pins": [
+    "C52:1",
+    "C52:2"
+   ],
+   "nets": [
+    "WDH_C",
+    "WDH_RC"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C60-1_C60-2",
+   "kind": "short",
+   "pins": [
+    "C60:1",
+    "C60:2"
+   ],
+   "nets": [
+    "HBP_C",
+    "HBP_RC"
+   ],
+   "gap_mm": 1.8,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C60-2_C70-1",
+   "kind": "short",
+   "pins": [
+    "C60:2",
+    "C70:1"
+   ],
+   "nets": [
+    "HBP_RC",
+    "+3V3"
+   ],
+   "gap_mm": 0.975,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C69-1_R62-1",
+   "kind": "short",
+   "pins": [
+    "C69:1",
+    "R62:1"
+   ],
+   "nets": [
+    "+3V3",
+    "FAULT_RAW"
+   ],
+   "gap_mm": 0.95,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_C72-1_C72-2",
+   "kind": "short",
+   "pins": [
+    "C72:1",
+    "C72:2"
+   ],
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "gap_mm": 0.65,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_D5-1_D5-2",
+   "kind": "short",
+   "pins": [
+    "D5:1",
+    "D5:2"
+   ],
+   "nets": [
+    "GND",
+    "LED_GATE"
+   ],
+   "gap_mm": 0.7,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_D60-1_D60-2",
+   "kind": "short",
+   "pins": [
+    "D60:1",
+    "D60:2"
+   ],
+   "nets": [
+    "GND",
+    "LED_P1"
+   ],
+   "gap_mm": 0.7,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_J9-1_J9-2",
+   "kind": "short",
+   "pins": [
+    "J9:1",
+    "J9:2"
+   ],
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "gap_mm": 0.844,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_JP2-1_JP2-2",
+   "kind": "short",
+   "pins": [
+    "JP2:1",
+    "JP2:2"
+   ],
+   "nets": [
+    "DW_JP",
+    "DW_RC"
+   ],
+   "gap_mm": 0.844,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R10-1_R10-2",
+   "kind": "short",
+   "pins": [
+    "R10:1",
+    "R10:2"
+   ],
+   "nets": [
+    "+3V3",
+    "WDS_RC"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R14-1_R14-2",
+   "kind": "short",
+   "pins": [
+    "R14:1",
+    "R14:2"
+   ],
+   "nets": [
+    "ARM",
+    "LED_ARM"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R15-1_R15-2",
+   "kind": "short",
+   "pins": [
+    "R15:1",
+    "R15:2"
+   ],
+   "nets": [
+    "GATE_FINAL",
+    "LED_GATE"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R17-1_R17-2",
+   "kind": "short",
+   "pins": [
+    "R17:1",
+    "R17:2"
+   ],
+   "nets": [
+    "GATE_FINAL",
+    "AUX2"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R36-1_R36-2",
+   "kind": "short",
+   "pins": [
+    "R36:1",
+    "R36:2"
+   ],
+   "nets": [
+    "GATE_DRV_L",
+    "LED_GATE_L"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R38-1_R38-2",
+   "kind": "short",
+   "pins": [
+    "R38:1",
+    "R38:2"
+   ],
+   "nets": [
+    "+3V3",
+    "WDH_RC"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R60-1_R60-2",
+   "kind": "short",
+   "pins": [
+    "R60:1",
+    "R60:2"
+   ],
+   "nets": [
+    "+3V3",
+    "HBP_RC"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R61-1_R61-2",
+   "kind": "short",
+   "pins": [
+    "R61:1",
+    "R61:2"
+   ],
+   "nets": [
+    "+3V3",
+    "DW_RC"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R62-1_R62-2",
+   "kind": "short",
+   "pins": [
+    "R62:1",
+    "R62:2"
+   ],
+   "nets": [
+    "FAULT_RAW",
+    "FAULT_F"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R67-1_R67-2",
+   "kind": "short",
+   "pins": [
+    "R67:1",
+    "R67:2"
+   ],
+   "nets": [
+    "P1_OK",
+    "LED_P1"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R68-1_R68-2",
+   "kind": "short",
+   "pins": [
+    "R68:1",
+    "R68:2"
+   ],
+   "nets": [
+    "P2_OK",
+    "LED_P2"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_R69-1_R69-2",
+   "kind": "short",
+   "pins": [
+    "R69:1",
+    "R69:2"
+   ],
+   "nets": [
+    "PERMIT",
+    "LED_PERMIT"
+   ],
+   "gap_mm": 0.85,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "short_SW2-1_SW2-2",
+   "kind": "short",
+   "pins": [
+    "SW2:1",
+    "SW2:2"
+   ],
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "gap_mm": 3.0,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-1",
+   "kind": "open",
+   "pins": [
+    "A1:1"
+   ],
+   "nets": [
+    "PERMIT_RB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-26",
+   "kind": "open",
+   "pins": [
+    "A1:26"
+   ],
+   "nets": [
+    "HOST_RB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-31",
+   "kind": "open",
+   "pins": [
+    "A1:31"
+   ],
+   "nets": [
+    "IN2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_A1-5",
+   "kind": "open",
+   "pins": [
+    "A1:5"
+   ],
+   "nets": [
+    "XY_SYNC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_Q2-1",
+   "kind": "open",
+   "pins": [
+    "Q2:1"
+   ],
+   "nets": [
+    "NARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_Q2-3",
+   "kind": "open",
+   "pins": [
+    "Q2:3"
+   ],
+   "nets": [
+    "ARM_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U10-2",
+   "kind": "open",
+   "pins": [
+    "U10:2"
+   ],
+   "nets": [
+    "XY_SYNC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U10-3",
+   "kind": "open",
+   "pins": [
+    "U10:3"
+   ],
+   "nets": [
+    "WD_CLR"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U10-6",
+   "kind": "open",
+   "pins": [
+    "U10:6"
+   ],
+   "nets": [
+    "WDS_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U10-7",
+   "kind": "open",
+   "pins": [
+    "U10:7"
+   ],
+   "nets": [
+    "WDS_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U11-4",
+   "kind": "open",
+   "pins": [
+    "U11:4"
+   ],
+   "nets": [
+    "ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U12-2",
+   "kind": "open",
+   "pins": [
+    "U12:2"
+   ],
+   "nets": [
+    "WD_HB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U12-3",
+   "kind": "open",
+   "pins": [
+    "U12:3"
+   ],
+   "nets": [
+    "WD_CLR"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U12-6",
+   "kind": "open",
+   "pins": [
+    "U12:6"
+   ],
+   "nets": [
+    "WDH_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U12-7",
+   "kind": "open",
+   "pins": [
+    "U12:7"
+   ],
+   "nets": [
+    "WDH_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U13-2",
+   "kind": "open",
+   "pins": [
+    "U13:2"
+   ],
+   "nets": [
+    "ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U13-4",
+   "kind": "open",
+   "pins": [
+    "U13:4"
+   ],
+   "nets": [
+    "GATE_DRV"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U20-2",
+   "kind": "open",
+   "pins": [
+    "U20:2"
+   ],
+   "nets": [
+    "OPTO_G_A"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U20-6",
+   "kind": "open",
+   "pins": [
+    "U20:6"
+   ],
+   "nets": [
+    "NGATE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U20-7",
+   "kind": "open",
+   "pins": [
+    "U20:7"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U21-2",
+   "kind": "open",
+   "pins": [
+    "U21:2"
+   ],
+   "nets": [
+    "OPTO_A_A"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U21-6",
+   "kind": "open",
+   "pins": [
+    "U21:6"
+   ],
+   "nets": [
+    "NARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U21-7",
+   "kind": "open",
+   "pins": [
+    "U21:7"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U27-3",
+   "kind": "open",
+   "pins": [
+    "U27:3"
+   ],
+   "nets": [
+    "ARM_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U27-5",
+   "kind": "open",
+   "pins": [
+    "U27:5"
+   ],
+   "nets": [
+    "GATE_DRV_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U41-1",
+   "kind": "open",
+   "pins": [
+    "U41:1"
+   ],
+   "nets": [
+    "FL1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U41-2",
+   "kind": "open",
+   "pins": [
+    "U41:2"
+   ],
+   "nets": [
+    "0V_F"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U41-3",
+   "kind": "open",
+   "pins": [
+    "U41:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U41-4",
+   "kind": "open",
+   "pins": [
+    "U41:4"
+   ],
+   "nets": [
+    "IN1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U42-1",
+   "kind": "open",
+   "pins": [
+    "U42:1"
+   ],
+   "nets": [
+    "FL2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U42-3",
+   "kind": "open",
+   "pins": [
+    "U42:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U42-4",
+   "kind": "open",
+   "pins": [
+    "U42:4"
+   ],
+   "nets": [
+    "IN2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U44-2",
+   "kind": "open",
+   "pins": [
+    "U44:2"
+   ],
+   "nets": [
+    "0V_F"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U44-3",
+   "kind": "open",
+   "pins": [
+    "U44:3"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U44-4",
+   "kind": "open",
+   "pins": [
+    "U44:4"
+   ],
+   "nets": [
+    "IN4"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U50-4",
+   "kind": "open",
+   "pins": [
+    "U50:4"
+   ],
+   "nets": [
+    "P1_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U51-2",
+   "kind": "open",
+   "pins": [
+    "U51:2"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U51-3",
+   "kind": "open",
+   "pins": [
+    "U51:3"
+   ],
+   "nets": [
+    "WD_CLR"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U51-5",
+   "kind": "open",
+   "pins": [
+    "U51:5"
+   ],
+   "nets": [
+    "P2_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U51-6",
+   "kind": "open",
+   "pins": [
+    "U51:6"
+   ],
+   "nets": [
+    "HBP_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U51-7",
+   "kind": "open",
+   "pins": [
+    "U51:7"
+   ],
+   "nets": [
+    "HBP_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U52-1",
+   "kind": "open",
+   "pins": [
+    "U52:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U52-2",
+   "kind": "open",
+   "pins": [
+    "U52:2"
+   ],
+   "nets": [
+    "GATE_DRV"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U52-3",
+   "kind": "open",
+   "pins": [
+    "U52:3"
+   ],
+   "nets": [
+    "GATE_DRV"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U52-5",
+   "kind": "open",
+   "pins": [
+    "U52:5"
+   ],
+   "nets": [
+    "DWELL_WIN"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U52-6",
+   "kind": "open",
+   "pins": [
+    "U52:6"
+   ],
+   "nets": [
+    "DW_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U52-7",
+   "kind": "open",
+   "pins": [
+    "U52:7"
+   ],
+   "nets": [
+    "DW_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U53-2",
+   "kind": "open",
+   "pins": [
+    "U53:2"
+   ],
+   "nets": [
+    "NFAULT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U53-3",
+   "kind": "open",
+   "pins": [
+    "U53:3"
+   ],
+   "nets": [
+    "BTN_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U53-6",
+   "kind": "open",
+   "pins": [
+    "U53:6"
+   ],
+   "nets": [
+    "FAULT_F"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U53-7",
+   "kind": "open",
+   "pins": [
+    "U53:7"
+   ],
+   "nets": [
+    "NDWELL"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U54-2",
+   "kind": "open",
+   "pins": [
+    "U54:2"
+   ],
+   "nets": [
+    "NDWELL"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U54-4",
+   "kind": "open",
+   "pins": [
+    "U54:4"
+   ],
+   "nets": [
+    "FAULT_RAW"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U55-1",
+   "kind": "open",
+   "pins": [
+    "U55:1"
+   ],
+   "nets": [
+    "P1_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U55-4",
+   "kind": "open",
+   "pins": [
+    "U55:4"
+   ],
+   "nets": [
+    "PERMITS_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U56-3",
+   "kind": "open",
+   "pins": [
+    "U56:3"
+   ],
+   "nets": [
+    "PERMITS_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U56-6",
+   "kind": "open",
+   "pins": [
+    "U56:6"
+   ],
+   "nets": [
+    "PERMITS_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_U57-6",
+   "kind": "open",
+   "pins": [
+    "U57:6"
+   ],
+   "nets": [
+    "PERMIT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C14-1",
+   "kind": "open",
+   "pins": [
+    "C14:1"
+   ],
+   "nets": [
+    "WDS_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C14-2",
+   "kind": "open",
+   "pins": [
+    "C14:2"
+   ],
+   "nets": [
+    "WDS_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C52-1",
+   "kind": "open",
+   "pins": [
+    "C52:1"
+   ],
+   "nets": [
+    "WDH_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C52-2",
+   "kind": "open",
+   "pins": [
+    "C52:2"
+   ],
+   "nets": [
+    "WDH_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C60-1",
+   "kind": "open",
+   "pins": [
+    "C60:1"
+   ],
+   "nets": [
+    "HBP_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C60-2",
+   "kind": "open",
+   "pins": [
+    "C60:2"
+   ],
+   "nets": [
+    "HBP_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C61-1",
+   "kind": "open",
+   "pins": [
+    "C61:1"
+   ],
+   "nets": [
+    "DW_C"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C62-2",
+   "kind": "open",
+   "pins": [
+    "C62:2"
+   ],
+   "nets": [
+    "DW_JP"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C63-1",
+   "kind": "open",
+   "pins": [
+    "C63:1"
+   ],
+   "nets": [
+    "FAULT_F"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_C64-1",
+   "kind": "open",
+   "pins": [
+    "C64:1"
+   ],
+   "nets": [
+    "BTN_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D11-1",
+   "kind": "open",
+   "pins": [
+    "D11:1"
+   ],
+   "nets": [
+    "GATE_OUT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D5-1",
+   "kind": "open",
+   "pins": [
+    "D5:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D5-2",
+   "kind": "open",
+   "pins": [
+    "D5:2"
+   ],
+   "nets": [
+    "LED_GATE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D6-2",
+   "kind": "open",
+   "pins": [
+    "D6:2"
+   ],
+   "nets": [
+    "LED_ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D60-1",
+   "kind": "open",
+   "pins": [
+    "D60:1"
+   ],
+   "nets": [
+    "GND"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D60-2",
+   "kind": "open",
+   "pins": [
+    "D60:2"
+   ],
+   "nets": [
+    "LED_P1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D61-2",
+   "kind": "open",
+   "pins": [
+    "D61:2"
+   ],
+   "nets": [
+    "LED_P2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D62-2",
+   "kind": "open",
+   "pins": [
+    "D62:2"
+   ],
+   "nets": [
+    "LED_PERMIT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_D9-2",
+   "kind": "open",
+   "pins": [
+    "D9:2"
+   ],
+   "nets": [
+    "LED_GATE_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R10-1",
+   "kind": "open",
+   "pins": [
+    "R10:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R10-2",
+   "kind": "open",
+   "pins": [
+    "R10:2"
+   ],
+   "nets": [
+    "WDS_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R11-2",
+   "kind": "open",
+   "pins": [
+    "R11:2"
+   ],
+   "nets": [
+    "WD_CLR"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R12-1",
+   "kind": "open",
+   "pins": [
+    "R12:1"
+   ],
+   "nets": [
+    "GATE_FINAL"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R12-2",
+   "kind": "open",
+   "pins": [
+    "R12:2"
+   ],
+   "nets": [
+    "OPTO_G_A"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R13-2",
+   "kind": "open",
+   "pins": [
+    "R13:2"
+   ],
+   "nets": [
+    "OPTO_A_A"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R14-1",
+   "kind": "open",
+   "pins": [
+    "R14:1"
+   ],
+   "nets": [
+    "ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R14-2",
+   "kind": "open",
+   "pins": [
+    "R14:2"
+   ],
+   "nets": [
+    "LED_ARM"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R15-1",
+   "kind": "open",
+   "pins": [
+    "R15:1"
+   ],
+   "nets": [
+    "GATE_FINAL"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R15-2",
+   "kind": "open",
+   "pins": [
+    "R15:2"
+   ],
+   "nets": [
+    "LED_GATE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R16-2",
+   "kind": "open",
+   "pins": [
+    "R16:2"
+   ],
+   "nets": [
+    "AUX1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R17-1",
+   "kind": "open",
+   "pins": [
+    "R17:1"
+   ],
+   "nets": [
+    "GATE_FINAL"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R17-2",
+   "kind": "open",
+   "pins": [
+    "R17:2"
+   ],
+   "nets": [
+    "AUX2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R31-1",
+   "kind": "open",
+   "pins": [
+    "R31:1"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R32-1",
+   "kind": "open",
+   "pins": [
+    "R32:1"
+   ],
+   "nets": [
+    "+5V_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R33-2",
+   "kind": "open",
+   "pins": [
+    "R33:2"
+   ],
+   "nets": [
+    "ARM_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R34-1",
+   "kind": "open",
+   "pins": [
+    "R34:1"
+   ],
+   "nets": [
+    "GATE_DRV_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R35-1",
+   "kind": "open",
+   "pins": [
+    "R35:1"
+   ],
+   "nets": [
+    "GATE_OUT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R36-1",
+   "kind": "open",
+   "pins": [
+    "R36:1"
+   ],
+   "nets": [
+    "GATE_DRV_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R36-2",
+   "kind": "open",
+   "pins": [
+    "R36:2"
+   ],
+   "nets": [
+    "LED_GATE_L"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R38-1",
+   "kind": "open",
+   "pins": [
+    "R38:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R38-2",
+   "kind": "open",
+   "pins": [
+    "R38:2"
+   ],
+   "nets": [
+    "WDH_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R51-2",
+   "kind": "open",
+   "pins": [
+    "R51:2"
+   ],
+   "nets": [
+    "IN1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R54-1",
+   "kind": "open",
+   "pins": [
+    "R54:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R60-1",
+   "kind": "open",
+   "pins": [
+    "R60:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R60-2",
+   "kind": "open",
+   "pins": [
+    "R60:2"
+   ],
+   "nets": [
+    "HBP_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R61-1",
+   "kind": "open",
+   "pins": [
+    "R61:1"
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R61-2",
+   "kind": "open",
+   "pins": [
+    "R61:2"
+   ],
+   "nets": [
+    "DW_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R62-1",
+   "kind": "open",
+   "pins": [
+    "R62:1"
+   ],
+   "nets": [
+    "FAULT_RAW"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R62-2",
+   "kind": "open",
+   "pins": [
+    "R62:2"
+   ],
+   "nets": [
+    "FAULT_F"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R63-2",
+   "kind": "open",
+   "pins": [
+    "R63:2"
+   ],
+   "nets": [
+    "BTN_RC"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R64-2",
+   "kind": "open",
+   "pins": [
+    "R64:2"
+   ],
+   "nets": [
+    "PERMIT_RB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R65-2",
+   "kind": "open",
+   "pins": [
+    "R65:2"
+   ],
+   "nets": [
+    "HOST_RB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R66-2",
+   "kind": "open",
+   "pins": [
+    "R66:2"
+   ],
+   "nets": [
+    "SERVICE"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R67-1",
+   "kind": "open",
+   "pins": [
+    "R67:1"
+   ],
+   "nets": [
+    "P1_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R67-2",
+   "kind": "open",
+   "pins": [
+    "R67:2"
+   ],
+   "nets": [
+    "LED_P1"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R68-1",
+   "kind": "open",
+   "pins": [
+    "R68:1"
+   ],
+   "nets": [
+    "P2_OK"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R68-2",
+   "kind": "open",
+   "pins": [
+    "R68:2"
+   ],
+   "nets": [
+    "LED_P2"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R69-1",
+   "kind": "open",
+   "pins": [
+    "R69:1"
+   ],
+   "nets": [
+    "PERMIT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R69-2",
+   "kind": "open",
+   "pins": [
+    "R69:2"
+   ],
+   "nets": [
+    "LED_PERMIT"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R8-1",
+   "kind": "open",
+   "pins": [
+    "R8:1"
+   ],
+   "nets": [
+    "GATE_REQ"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  },
+  {
+   "id": "open_R9-1",
+   "kind": "open",
+   "pins": [
+    "R9:1"
+   ],
+   "nets": [
+    "WD_HB"
+   ],
+   "gap_mm": null,
+   "cls": "not run",
+   "worst": "not run",
+   "props": "",
+   "label": ""
+  }
+ ]
+}

@@ -1,0 +1,5129 @@
+{
+ "edits": [
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.465,
+    28.44
+   ],
+   "end": [
+    135.465,
+    25.265
+   ],
+   "width": 0.2,
+   "why": "A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.465,
+    25.265
+   ],
+   "end": [
+    135.39,
+    25.19
+   ],
+   "width": 0.2,
+   "why": "A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.39,
+    25.19
+   ],
+   "end": [
+    135.39,
+    22.89
+   ],
+   "width": 0.2,
+   "why": "A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    135.39,
+    25.19
+   ],
+   "end": [
+    135.39,
+    22.89
+   ],
+   "width": 0.2,
+   "why": "A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad (the stub to the via north of the pad)"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "IN1",
+   "pos": [
+    135.39,
+    22.89
+   ],
+   "why": "A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad (0.40 mm from the pad, and no longer used)"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    140.545,
+    28.44
+   ],
+   "end": [
+    140.545,
+    25.265
+   ],
+   "width": 0.2,
+   "why": "A1.31 is IN2_RB in round 3: this IN2 track ran from R52.2 onto the pad"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    140.545,
+    25.265
+   ],
+   "end": [
+    140.47,
+    25.19
+   ],
+   "width": 0.2,
+   "why": "A1.31 is IN2_RB in round 3: this IN2 track ran from R52.2 onto the pad"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    143.01,
+    25.19
+   ],
+   "end": [
+    143.01,
+    27.69
+   ],
+   "width": 0.2,
+   "why": "A1.32 is IN3_RB in round 3: this IN3 stub joined the pad to the IN3 via"
+  },
+  {
+   "action": "shortened",
+   "kind": "track",
+   "net": "IN4",
+   "layer": "In2.Cu",
+   "start": [
+    134.73,
+    31.755
+   ],
+   "end": [
+    141.8707,
+    24.6143
+   ],
+   "width": 0.2,
+   "now": [
+    [
+     141.8707,
+     24.6143
+    ],
+    [
+     135.9,
+     30.585
+    ]
+   ],
+   "why": "A1.34 is IN4_RB in round 3: the run to the pad is cut from the IN4 junction and reused for IN4_RB"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN4",
+   "layer": "F.Cu",
+   "start": [
+    148.09,
+    25.19
+   ],
+   "end": [
+    148.09,
+    22.89
+   ],
+   "width": 0.2,
+   "to": "IN4_RB",
+   "why": "copper between the cut and A1.34, reused for IN4_RB"
+  },
+  {
+   "action": "re-netted",
+   "kind": "via",
+   "net": "IN4",
+   "pos": [
+    148.09,
+    22.89
+   ],
+   "to": "IN4_RB",
+   "why": "copper between the cut and A1.34, reused for IN4_RB"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN4",
+   "layer": "In2.Cu",
+   "start": [
+    135.9,
+    30.585
+   ],
+   "end": [
+    141.8707,
+    24.6143
+   ],
+   "width": 0.2,
+   "to": "IN4_RB",
+   "why": "copper between the cut and A1.34, reused for IN4_RB"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN4",
+   "layer": "In2.Cu",
+   "start": [
+    147.5143,
+    24.6143
+   ],
+   "end": [
+    148.09,
+    25.19
+   ],
+   "width": 0.2,
+   "to": "IN4_RB",
+   "why": "copper between the cut and A1.34, reused for IN4_RB"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN4",
+   "layer": "In2.Cu",
+   "start": [
+    141.8707,
+    24.6143
+   ],
+   "end": [
+    147.5143,
+    24.6143
+   ],
+   "width": 0.2,
+   "to": "IN4_RB",
+   "why": "copper between the cut and A1.34, reused for IN4_RB"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN4",
+   "layer": "In2.Cu",
+   "start": [
+    148.09,
+    25.19
+   ],
+   "end": [
+    148.09,
+    22.89
+   ],
+   "width": 0.2,
+   "to": "IN4_RB",
+   "why": "copper between the cut and A1.34, reused for IN4_RB"
+  },
+  {
+   "action": "shortened",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    102.8312,
+    45.1382
+   ],
+   "end": [
+    114.7466,
+    45.1382
+   ],
+   "width": 0.2,
+   "now": [
+    [
+     102.8312,
+     45.1382
+    ],
+    [
+     107.3,
+     45.1382
+    ]
+   ],
+   "why": "U50.1 is IN1_A in round 3: the IN1 run to U50 is split here for R77 (west part becomes IN1_A)"
+  },
+  {
+   "action": "split",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    108.9,
+    45.1382
+   ],
+   "end": [
+    114.7466,
+    45.1382
+   ],
+   "width": 0.2,
+   "why": "east part of the split IN1 run (stays IN1)"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    64.8625,
+    30.05
+   ],
+   "end": [
+    63.7625,
+    30.05
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "via",
+   "net": "IN1",
+   "pos": [
+    63.7625,
+    30.05
+   ],
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    68.4944,
+    39.0378
+   ],
+   "end": [
+    68.2905,
+    39.2417
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    102.8312,
+    45.1382
+   ],
+   "end": [
+    107.3,
+    45.1382
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    66.6017,
+    31.7892
+   ],
+   "end": [
+    66.6017,
+    34.6142
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    64.8625,
+    30.05
+   ],
+   "end": [
+    63.7625,
+    30.05
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    68.4944,
+    36.5069
+   ],
+   "end": [
+    68.4944,
+    39.0378
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    100.6006,
+    47.3688
+   ],
+   "end": [
+    102.8312,
+    45.1382
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    64.8625,
+    30.05
+   ],
+   "end": [
+    66.6017,
+    31.7892
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    66.6017,
+    34.6142
+   ],
+   "end": [
+    68.4944,
+    36.5069
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    68.2905,
+    39.7593
+   ],
+   "end": [
+    75.9,
+    47.3688
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    68.2905,
+    39.2417
+   ],
+   "end": [
+    68.2905,
+    39.7593
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    75.9,
+    47.3688
+   ],
+   "end": [
+    100.6006,
+    47.3688
+   ],
+   "width": 0.2,
+   "to": "IN1_A",
+   "why": "the run from the split to U50.1, with its via and stub, reused for IN1_A"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    121.9561,
+    47.3722
+   ],
+   "end": [
+    123.73,
+    45.5983
+   ],
+   "width": 0.2,
+   "why": "U50.2 is IN2_A in round 3: this piece joined the IN2 via at U42.4 to the run to U50; R78 goes in its place"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    64.8625,
+    31.0
+   ],
+   "end": [
+    63.7625,
+    31.0
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "via",
+   "net": "IN2",
+   "pos": [
+    63.7625,
+    31.0
+   ],
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    68.1427,
+    36.8701
+   ],
+   "end": [
+    68.1427,
+    38.8922
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    66.25,
+    34.9774
+   ],
+   "end": [
+    68.1427,
+    36.8701
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    68.1427,
+    38.8922
+   ],
+   "end": [
+    67.9388,
+    39.0961
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    64.8625,
+    31.0
+   ],
+   "end": [
+    63.7625,
+    31.0
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    67.9388,
+    39.0961
+   ],
+   "end": [
+    67.9388,
+    39.9049
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    64.8625,
+    31.0
+   ],
+   "end": [
+    66.25,
+    32.3875
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    67.9388,
+    39.9049
+   ],
+   "end": [
+    75.7544,
+    47.7205
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    101.0945,
+    47.3722
+   ],
+   "end": [
+    121.9561,
+    47.3722
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    100.7462,
+    47.7205
+   ],
+   "end": [
+    101.0945,
+    47.3722
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    66.25,
+    32.3875
+   ],
+   "end": [
+    66.25,
+    34.9774
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    75.7544,
+    47.7205
+   ],
+   "end": [
+    100.7462,
+    47.7205
+   ],
+   "width": 0.2,
+   "to": "IN2_A",
+   "why": "the run to U50.2, with its via and stub, reused for IN2_A"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    92.1125,
+    17.3
+   ],
+   "end": [
+    91.8108,
+    17.6017
+   ],
+   "width": 0.2,
+   "why": "U13.1 is GREQ_A in round 3: this GATE_REQ track ran from TP16 to U13.1; R70 goes in between"
+  },
+  {
+   "action": "shortened",
+   "kind": "track",
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    91.8108,
+    17.6017
+   ],
+   "end": [
+    88.4585,
+    17.6017
+   ],
+   "width": 0.2,
+   "now": [
+    [
+     88.4585,
+     17.6017
+    ],
+    [
+     90.7,
+     17.6017
+    ]
+   ],
+   "why": "U13.1 is GREQ_A in round 3: this GATE_REQ track ran from TP16 to U13.1; R70 goes in between"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    88.4585,
+    17.6017
+   ],
+   "end": [
+    87.9068,
+    17.05
+   ],
+   "width": 0.2,
+   "to": "GREQ_A",
+   "why": "track from U13.1 toward TP16, reused for GREQ_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    90.7,
+    17.6017
+   ],
+   "end": [
+    88.4585,
+    17.6017
+   ],
+   "width": 0.2,
+   "to": "GREQ_A",
+   "why": "track from U13.1 toward TP16, reused for GREQ_A"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    87.9068,
+    17.05
+   ],
+   "end": [
+    86.8625,
+    17.05
+   ],
+   "width": 0.2,
+   "to": "GREQ_A",
+   "why": "track from U13.1 toward TP16, reused for GREQ_A"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    86.633,
+    23.6961
+   ],
+   "end": [
+    86.633,
+    23.2513
+   ],
+   "width": 0.2,
+   "why": "R13.1 is GATE_B in round 3: the ARM branch to R13 is cut from the ARM via"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    85.6444,
+    24.6847
+   ],
+   "end": [
+    86.633,
+    23.6961
+   ],
+   "width": 0.2,
+   "why": "R13.1 is GATE_B in round 3: the ARM branch to R13 is cut from the ARM via"
+  },
+  {
+   "action": "shortened",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    85.6444,
+    32.0574
+   ],
+   "end": [
+    85.6444,
+    24.6847
+   ],
+   "width": 0.2,
+   "now": [
+    [
+     85.6444,
+     32.0574
+    ],
+    [
+     85.6444,
+     25.2
+    ]
+   ],
+   "why": "the old ARM branch ended 0.34 mm from GATE_FINAL's via on In2; as GATE_B that would put channel B's output beside channel A's, so its end is pulled back 0.52 mm"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "F.Cu",
+   "start": [
+    81.62,
+    40.91
+   ],
+   "end": [
+    81.22,
+    41.71
+   ],
+   "width": 0.2,
+   "to": "GATE_B",
+   "why": "the rest of the old ARM branch to R13.1, reused for GATE_B"
+  },
+  {
+   "action": "re-netted",
+   "kind": "via",
+   "net": "ARM",
+   "pos": [
+    81.22,
+    41.71
+   ],
+   "to": "GATE_B",
+   "why": "the rest of the old ARM branch to R13.1, reused for GATE_B"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    85.6444,
+    32.0574
+   ],
+   "end": [
+    85.6444,
+    25.2
+   ],
+   "width": 0.2,
+   "to": "GATE_B",
+   "why": "the rest of the old ARM branch to R13.1, reused for GATE_B"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    81.62,
+    36.0818
+   ],
+   "end": [
+    85.6444,
+    32.0574
+   ],
+   "width": 0.2,
+   "to": "GATE_B",
+   "why": "the rest of the old ARM branch to R13.1, reused for GATE_B"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    81.62,
+    40.91
+   ],
+   "end": [
+    81.62,
+    36.0818
+   ],
+   "width": 0.2,
+   "to": "GATE_B",
+   "why": "the rest of the old ARM branch to R13.1, reused for GATE_B"
+  },
+  {
+   "action": "re-netted",
+   "kind": "track",
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    81.62,
+    40.91
+   ],
+   "end": [
+    81.22,
+    41.71
+   ],
+   "width": 0.2,
+   "to": "GATE_B",
+   "why": "the rest of the old ARM branch to R13.1, reused for GATE_B"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    92.5875,
+    72.685
+   ],
+   "end": [
+    92.5875,
+    71.985
+   ],
+   "width": 0.2,
+   "why": "Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "B.Cu",
+   "start": [
+    92.5875,
+    72.685
+   ],
+   "end": [
+    92.5875,
+    71.985
+   ],
+   "width": 0.2,
+   "why": "Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "B.Cu",
+   "start": [
+    91.2393,
+    74.0332
+   ],
+   "end": [
+    92.5875,
+    72.685
+   ],
+   "width": 0.2,
+   "why": "Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "NARM",
+   "pos": [
+    92.5875,
+    71.985
+   ],
+   "why": "Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)"
+  }
+ ],
+ "pads_renetted": [
+  {
+   "pad": "A1.29",
+   "from": "IN1",
+   "to": "IN1_RB"
+  },
+  {
+   "pad": "A1.31",
+   "from": "IN2",
+   "to": "IN2_RB"
+  },
+  {
+   "pad": "A1.32",
+   "from": "IN3",
+   "to": "IN3_RB"
+  },
+  {
+   "pad": "A1.34",
+   "from": "IN4",
+   "to": "IN4_RB"
+  },
+  {
+   "pad": "Q1.1",
+   "from": "NARM",
+   "to": "CLAMP_G"
+  },
+  {
+   "pad": "R13.1",
+   "from": "ARM",
+   "to": "GATE_B"
+  },
+  {
+   "pad": "U13.1",
+   "from": "GATE_REQ",
+   "to": "GREQ_A"
+  },
+  {
+   "pad": "U50.1",
+   "from": "IN1",
+   "to": "IN1_A"
+  },
+  {
+   "pad": "U50.2",
+   "from": "IN2",
+   "to": "IN2_A"
+  }
+ ],
+ "values_changed": [
+  {
+   "ref": "R33",
+   "from": "10k",
+   "to": "1k"
+  }
+ ],
+ "parts_added": [
+  {
+   "ref": "R70",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 94.3,
+   "y": 16.55,
+   "rot": 90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "GATE_REQ",
+     94.3,
+     17.375
+    ],
+    "2": [
+     "GREQ_A",
+     94.3,
+     15.725
+    ]
+   }
+  },
+  {
+   "ref": "R71",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 94.3,
+   "y": 19.65,
+   "rot": -90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "GATE_REQ",
+     94.3,
+     18.825
+    ],
+    "2": [
+     "GREQ_B",
+     94.3,
+     20.475
+    ]
+   }
+  },
+  {
+   "ref": "U60",
+   "value": "74LVC1G02",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "x": 121.4,
+   "y": 40.6,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN1_B",
+     120.2625,
+     39.65
+    ],
+    "2": [
+     "IN2_B",
+     120.2625,
+     40.6
+    ],
+    "3": [
+     "GND",
+     120.2625,
+     41.55
+    ],
+    "4": [
+     "P1_OK_B",
+     122.5375,
+     41.55
+    ],
+    "5": [
+     "+3V3",
+     122.5375,
+     39.65
+    ]
+   }
+  },
+  {
+   "ref": "C73",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 121.9,
+   "y": 38.0,
+   "rot": 180,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     122.675,
+     38.0
+    ],
+    "2": [
+     "GND",
+     121.125,
+     38.0
+    ]
+   }
+  },
+  {
+   "ref": "U58",
+   "value": "74LVC1G11",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "x": 109.2,
+   "y": 28.5,
+   "rot": 180,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "P1_OK_B",
+     110.3375,
+     29.45
+    ],
+    "2": [
+     "GND",
+     110.3375,
+     28.5
+    ],
+    "3": [
+     "P2_OK",
+     110.3375,
+     27.55
+    ],
+    "4": [
+     "PERMITS_B",
+     108.0625,
+     27.55
+    ],
+    "5": [
+     "+3V3",
+     108.0625,
+     28.5
+    ],
+    "6": [
+     "NFAULT",
+     108.0625,
+     29.45
+    ]
+   }
+  },
+  {
+   "ref": "C74",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 108.4,
+   "y": 31.6,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     107.625,
+     31.6
+    ],
+    "2": [
+     "GND",
+     109.175,
+     31.6
+    ]
+   }
+  },
+  {
+   "ref": "U59",
+   "value": "74LVC1G11",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "x": 97.8,
+   "y": 21.3,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "GREQ_B",
+     96.6625,
+     20.35
+    ],
+    "2": [
+     "GND",
+     96.6625,
+     21.3
+    ],
+    "3": [
+     "ARM",
+     96.6625,
+     22.25
+    ],
+    "4": [
+     "GATE_B",
+     98.9375,
+     22.25
+    ],
+    "5": [
+     "+3V3",
+     98.9375,
+     21.3
+    ],
+    "6": [
+     "PERMIT_B",
+     98.9375,
+     20.35
+    ]
+   }
+  },
+  {
+   "ref": "C75",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 101.5,
+   "y": 21.3,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     100.725,
+     21.3
+    ],
+    "2": [
+     "GND",
+     102.275,
+     21.3
+    ]
+   }
+  },
+  {
+   "ref": "U61",
+   "value": "74LVC1G175",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "x": 104.35,
+   "y": 28.5,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "BTN",
+     103.2125,
+     27.55
+    ],
+    "2": [
+     "GND",
+     103.2125,
+     28.5
+    ],
+    "3": [
+     "PERMITS_B",
+     103.2125,
+     29.45
+    ],
+    "4": [
+     "PERMIT_B",
+     105.4875,
+     29.45
+    ],
+    "5": [
+     "+3V3",
+     105.4875,
+     28.5
+    ],
+    "6": [
+     "PERMITS_B",
+     105.4875,
+     27.55
+    ]
+   }
+  },
+  {
+   "ref": "C77",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 105.2,
+   "y": 31.6,
+   "rot": 180,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     105.975,
+     31.6
+    ],
+    "2": [
+     "GND",
+     104.425,
+     31.6
+    ]
+   }
+  },
+  {
+   "ref": "R72",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 90.25,
+   "y": 70.7,
+   "rot": -90,
+   "domain": "LASER",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "NARM",
+     90.25,
+     69.875
+    ],
+    "2": [
+     "CLAMP_G",
+     90.25,
+     71.525
+    ]
+   }
+  },
+  {
+   "ref": "C76",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 90.25,
+   "y": 73.75,
+   "rot": -90,
+   "domain": "LASER",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "CLAMP_G",
+     90.25,
+     72.975
+    ],
+    "2": [
+     "GND_L",
+     90.25,
+     74.525
+    ]
+   }
+  },
+  {
+   "ref": "D12",
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "x": 87.2,
+   "y": 69.1,
+   "rot": -90,
+   "domain": "LASER",
+   "lcsc": "C8598",
+   "pads": {
+    "1": [
+     "NARM",
+     87.2,
+     67.45
+    ],
+    "2": [
+     "CLAMP_G",
+     87.2,
+     70.75
+    ]
+   }
+  },
+  {
+   "ref": "R73",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 137.18,
+   "y": 28.6,
+   "rot": 90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN1",
+     137.18,
+     29.425
+    ],
+    "2": [
+     "IN1_RB",
+     137.18,
+     27.775
+    ]
+   }
+  },
+  {
+   "ref": "R74",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 141.2,
+   "y": 30.08,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN2",
+     140.375,
+     30.08
+    ],
+    "2": [
+     "IN2_RB",
+     142.025,
+     30.08
+    ]
+   }
+  },
+  {
+   "ref": "R75",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 144.05,
+   "y": 28.6,
+   "rot": 90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN3",
+     144.05,
+     29.425
+    ],
+    "2": [
+     "IN3_RB",
+     144.05,
+     27.775
+    ]
+   }
+  },
+  {
+   "ref": "R76",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 134.85,
+   "y": 32.9,
+   "rot": 90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN4",
+     134.85,
+     33.725
+    ],
+    "2": [
+     "IN4_RB",
+     134.85,
+     32.075
+    ]
+   }
+  },
+  {
+   "ref": "R77",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 108.0,
+   "y": 42.9,
+   "rot": 180,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN1",
+     108.825,
+     42.9
+    ],
+    "2": [
+     "IN1_A",
+     107.175,
+     42.9
+    ]
+   }
+  },
+  {
+   "ref": "R78",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 128.9,
+   "y": 40.6,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN2",
+     128.075,
+     40.6
+    ],
+    "2": [
+     "IN2_A",
+     129.725,
+     40.6
+    ]
+   }
+  },
+  {
+   "ref": "R79",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 118.23,
+   "y": 41.8,
+   "rot": 90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN1",
+     118.23,
+     42.625
+    ],
+    "2": [
+     "IN1_B",
+     118.23,
+     40.975
+    ]
+   }
+  },
+  {
+   "ref": "R80",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 125.1,
+   "y": 40.6,
+   "rot": 180,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "IN2",
+     125.925,
+     40.6
+    ],
+    "2": [
+     "IN2_B",
+     124.275,
+     40.6
+    ]
+   }
+  },
+  {
+   "ref": "R81",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "x": 107.175,
+   "y": 40.3,
+   "rot": -90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     107.175,
+     39.3875
+    ],
+    "2": [
+     "IN1_A",
+     107.175,
+     41.2125
+    ]
+   }
+  },
+  {
+   "ref": "R82",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "x": 128.95,
+   "y": 38.7,
+   "rot": 0,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     128.0375,
+     38.7
+    ],
+    "2": [
+     "IN2_A",
+     129.8625,
+     38.7
+    ]
+   }
+  },
+  {
+   "ref": "R83",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "x": 118.23,
+   "y": 38.5,
+   "rot": -90,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     118.23,
+     37.5875
+    ],
+    "2": [
+     "IN1_B",
+     118.23,
+     39.4125
+    ]
+   }
+  },
+  {
+   "ref": "R84",
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "x": 125.4,
+   "y": 38.7,
+   "rot": 180,
+   "domain": "LOGIC",
+   "lcsc": "",
+   "pads": {
+    "1": [
+     "+3V3",
+     126.3125,
+     38.7
+    ],
+    "2": [
+     "IN2_B",
+     124.4875,
+     38.7
+    ]
+   }
+  }
+ ],
+ "routes": [
+  {
+   "net": "IN1_RB",
+   "from": "R73.2",
+   "to": "['A1.29']",
+   "length_mm": 3.31,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "from": "R51.2",
+   "to": "[('pt', 'In2.Cu', 135.39, 25.19)]",
+   "length_mm": 3.65,
+   "vias": 1,
+   "layers": [
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "from": "R73.1",
+   "to": "['R51.2']",
+   "length_mm": 2.13,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "from": "R74.1",
+   "to": "['R52.2']",
+   "length_mm": 1.7,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "from": "R74.2",
+   "to": "['A1.31']",
+   "length_mm": 5.8,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "from": "R75.1",
+   "to": "[('via', 143.01, 27.69)]",
+   "length_mm": 2.29,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3_RB",
+   "from": "R75.2",
+   "to": "['A1.32']",
+   "length_mm": 3.01,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4",
+   "from": "R76.1",
+   "to": "['R54.2']",
+   "length_mm": 3.9,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4_RB",
+   "from": "R76.2",
+   "to": "[('pt', 'In2.Cu', 135.9, 30.585)]",
+   "length_mm": 1.92,
+   "vias": 1,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "from": "C76.1",
+   "to": "['Q1.1']",
+   "length_mm": 2.46,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "from": "R72.2",
+   "to": "['C76.1']",
+   "length_mm": 1.45,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "from": "(91.2393, 74.0332)",
+   "to": "(91.6, 71.4)",
+   "by": "hand",
+   "layers": [
+    "B.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 2.78,
+   "vias": 0
+  },
+  {
+   "net": "NARM",
+   "from": "R72.1",
+   "to": "[('via', 91.6, 71.4)]",
+   "length_mm": 2.11,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "from": "D12.2",
+   "to": "['R72.2']",
+   "length_mm": 3.37,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "from": "D12.1",
+   "to": "['R72.1']",
+   "length_mm": 4.06,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GND_L",
+   "from": "C76.2",
+   "to": "['Q1.2']",
+   "length_mm": 2.34,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "IN1_A",
+   "from": "R77.2",
+   "to": "[('pt', 'In2.Cu', 107.3, 45.1382)]",
+   "length_mm": 2.3,
+   "vias": 1,
+   "layers": [
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "from": "R77.1",
+   "to": "[('pt', 'In2.Cu', 108.9, 45.1382)]",
+   "length_mm": 2.28,
+   "vias": 1,
+   "layers": [
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_A",
+   "from": "R81.2",
+   "to": "['R77.2']",
+   "length_mm": 1.69,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "+3V3",
+   "from": "R81.1",
+   "to": "rest of net",
+   "length_mm": 2.4,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "IN1",
+   "from": "R79.1",
+   "to": "rest of net",
+   "length_mm": 0.83,
+   "vias": 1,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_B",
+   "from": "R79.2",
+   "to": "['R83.2']",
+   "length_mm": 1.56,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_B",
+   "from": "U60.1",
+   "to": "['R79.2']",
+   "length_mm": 2.58,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_B",
+   "from": "U60.2",
+   "to": "['R80.2']",
+   "length_mm": 4.01,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_B",
+   "from": "R84.2",
+   "to": "['R80.2']",
+   "length_mm": 2.0,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "+3V3",
+   "from": "U60.5",
+   "to": "['C73.1']",
+   "length_mm": 1.71,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "from": "C73.1",
+   "to": "rest of net",
+   "length_mm": 1.01,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "from": "R83.1",
+   "to": "rest of net",
+   "length_mm": 0.6,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "from": "R84.1",
+   "to": "rest of net",
+   "length_mm": 2.22,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "from": "R82.1",
+   "to": "['R84.1']",
+   "length_mm": 1.72,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "IN2",
+   "from": "R80.1",
+   "to": "['R78.1']",
+   "length_mm": 2.15,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "from": "R82.2",
+   "to": "['R78.2']",
+   "length_mm": 1.95,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "from": "R78.1",
+   "to": "rest of net",
+   "length_mm": 4.39,
+   "vias": 1,
+   "layers": [
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "from": "R78.2",
+   "to": "[('pt', 'In2.Cu', 121.9561, 47.3722)]",
+   "length_mm": 11.58,
+   "vias": 1,
+   "layers": [
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "from": "U60.4",
+   "to": "['U58.1']",
+   "length_mm": 18.96,
+   "vias": 2,
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "from": "U58.4",
+   "to": "['U61.6']",
+   "length_mm": 2.58,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "from": "U61.3",
+   "to": "['U61.6']",
+   "length_mm": 3.48,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "+3V3",
+   "from": "(105.4875, 28.5)",
+   "to": "(106.775, 28.5)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 1.29,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(108.0625, 28.5)",
+   "to": "(106.775, 28.5)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 1.29,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(106.775, 28.5)",
+   "to": "(106.775, 31.6)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 3.1,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(105.975, 31.6)",
+   "to": "(106.775, 31.6)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 0.8,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(107.625, 31.6)",
+   "to": "(106.775, 31.6)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 0.85,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(106.775, 31.6)",
+   "to": "(106.775, 36.9876)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 5.39,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "U59.5",
+   "to": "['C75.1']",
+   "length_mm": 1.79,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "from": "C75.1",
+   "to": "[('pt', 'F.Cu', 100.725, 28.6)]",
+   "length_mm": 7.3,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "from": "('pt', 'F.Cu', 100.725, 28.6)",
+   "to": "['C68.1']",
+   "length_mm": 5.92,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "P2_OK",
+   "from": "U58.3",
+   "to": "rest of net",
+   "length_mm": 6.86,
+   "vias": 1,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "from": "U58.6",
+   "to": "rest of net",
+   "length_mm": 19.67,
+   "vias": 2,
+   "layers": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "from": "U61.1",
+   "to": "rest of net",
+   "length_mm": 12.48,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_REQ",
+   "from": "R70.1",
+   "to": "['TP16.1']",
+   "length_mm": 2.19,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_REQ",
+   "from": "R71.1",
+   "to": "['R70.1']",
+   "length_mm": 1.45,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_A",
+   "from": "R70.2",
+   "to": "[('pt', 'F.Cu', 90.7, 17.6017)]",
+   "length_mm": 4.94,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_B",
+   "from": "R71.2",
+   "to": "['U59.1']",
+   "length_mm": 2.4,
+   "vias": 0,
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "from": "U59.4",
+   "to": "[('pt', 'In2.Cu', 85.6444, 25.2)]",
+   "length_mm": 18.49,
+   "vias": 2,
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "ARM",
+   "from": "U59.3",
+   "to": "rest of net",
+   "length_mm": 11.46,
+   "vias": 2,
+   "layers": [
+    "B.Cu",
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "from": "U61.4",
+   "to": "['U59.6']",
+   "length_mm": 16.84,
+   "vias": 2,
+   "layers": [
+    "F.Cu",
+    "In2.Cu"
+   ],
+   "width": 0.2
+  }
+ ],
+ "failed": [],
+ "new_vias": [
+  {
+   "net": "IN1",
+   "pos": [
+    134.95,
+    27.6
+   ],
+   "for": "R51.2"
+  },
+  {
+   "net": "IN4_RB",
+   "pos": [
+    135.9,
+    30.6
+   ],
+   "for": "R76.2"
+  },
+  {
+   "net": "NARM",
+   "pos": [
+    91.6,
+    71.4
+   ],
+   "for": "NARM comes up from the bottom layer here, clear of Q1's gate pad and 0.57 mm from R72's CLAMP_G pad",
+   "by": "hand"
+  },
+  {
+   "net": "IN1_A",
+   "pos": [
+    107.15,
+    43.8
+   ],
+   "for": "R77.2"
+  },
+  {
+   "net": "IN1",
+   "pos": [
+    108.8,
+    45.05
+   ],
+   "for": "R77.1"
+  },
+  {
+   "net": "IN1",
+   "pos": [
+    118.25,
+    43.45
+   ],
+   "for": "R79.1"
+  },
+  {
+   "net": "IN2",
+   "pos": [
+    128.05,
+    44.1
+   ],
+   "for": "R78.1"
+  },
+  {
+   "net": "IN2_A",
+   "pos": [
+    129.15,
+    41.5
+   ],
+   "for": "R78.2"
+  },
+  {
+   "net": "P1_OK_B",
+   "pos": [
+    111.35,
+    31.25
+   ],
+   "for": "U60.4"
+  },
+  {
+   "net": "P1_OK_B",
+   "pos": [
+    122.55,
+    42.45
+   ],
+   "for": "U60.4"
+  },
+  {
+   "net": "P2_OK",
+   "pos": [
+    115.4,
+    31.9
+   ],
+   "for": "U58.3"
+  },
+  {
+   "net": "NFAULT",
+   "pos": [
+    92.05,
+    29.6
+   ],
+   "for": "U58.6"
+  },
+  {
+   "net": "NFAULT",
+   "pos": [
+    107.55,
+    30.35
+   ],
+   "for": "U58.6"
+  },
+  {
+   "net": "GATE_B",
+   "pos": [
+    85.5,
+    22.0
+   ],
+   "for": "U59.4"
+  },
+  {
+   "net": "GATE_B",
+   "pos": [
+    93.6,
+    22.0
+   ],
+   "for": "U59.4"
+  },
+  {
+   "net": "ARM",
+   "pos": [
+    86.5,
+    20.7
+   ],
+   "for": "U59.3"
+  },
+  {
+   "net": "ARM",
+   "pos": [
+    95.0,
+    22.0
+   ],
+   "for": "U59.3"
+  },
+  {
+   "net": "PERMIT_B",
+   "pos": [
+    99.15,
+    19.4
+   ],
+   "for": "U61.4"
+  },
+  {
+   "net": "PERMIT_B",
+   "pos": [
+    103.3,
+    30.75
+   ],
+   "for": "U61.4"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    120.25,
+    38.0
+   ],
+   "for": "C73.2"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    120.25,
+    42.45
+   ],
+   "for": "U60.3"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    109.15,
+    30.7
+   ],
+   "for": "C74.2"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    112.2,
+    30.35
+   ],
+   "for": "U58.2"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    104.4,
+    32.5
+   ],
+   "for": "C77.2"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    101.95,
+    30.4
+   ],
+   "for": "U61.2"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    103.15,
+    21.3
+   ],
+   "for": "C75.2"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    95.55,
+    21.3
+   ],
+   "for": "U59.2"
+  }
+ ],
+ "new_tracks": [
+  {
+   "net": "IN1_RB",
+   "layer": "F.Cu",
+   "start": [
+    137.18,
+    27.775
+   ],
+   "end": [
+    135.55,
+    26.1
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_RB",
+   "layer": "F.Cu",
+   "start": [
+    135.55,
+    26.1
+   ],
+   "end": [
+    135.55,
+    25.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_RB",
+   "layer": "F.Cu",
+   "start": [
+    135.55,
+    25.35
+   ],
+   "end": [
+    135.39,
+    25.19
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.465,
+    28.44
+   ],
+   "end": [
+    135.45,
+    28.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.45,
+    28.4
+   ],
+   "end": [
+    135.45,
+    28.1
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.45,
+    28.1
+   ],
+   "end": [
+    134.95,
+    27.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    134.95,
+    27.6
+   ],
+   "end": [
+    134.95,
+    25.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    134.95,
+    25.8
+   ],
+   "end": [
+    135.4,
+    25.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    135.4,
+    25.35
+   ],
+   "end": [
+    135.4,
+    25.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    135.4,
+    25.25
+   ],
+   "end": [
+    135.39,
+    25.19
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    137.18,
+    29.425
+   ],
+   "end": [
+    136.6,
+    28.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    136.6,
+    28.8
+   ],
+   "end": [
+    135.85,
+    28.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    135.85,
+    28.8
+   ],
+   "end": [
+    135.465,
+    28.44
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    140.375,
+    30.08
+   ],
+   "end": [
+    140.4,
+    28.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    140.4,
+    28.6
+   ],
+   "end": [
+    140.5,
+    28.5
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    140.5,
+    28.5
+   ],
+   "end": [
+    140.545,
+    28.44
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "layer": "F.Cu",
+   "start": [
+    142.025,
+    30.08
+   ],
+   "end": [
+    142.35,
+    29.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "layer": "F.Cu",
+   "start": [
+    142.35,
+    29.75
+   ],
+   "end": [
+    142.35,
+    28.05
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "layer": "F.Cu",
+   "start": [
+    142.35,
+    28.05
+   ],
+   "end": [
+    140.7,
+    26.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "layer": "F.Cu",
+   "start": [
+    140.7,
+    26.4
+   ],
+   "end": [
+    140.7,
+    25.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "layer": "F.Cu",
+   "start": [
+    140.7,
+    25.45
+   ],
+   "end": [
+    140.5,
+    25.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_RB",
+   "layer": "F.Cu",
+   "start": [
+    140.5,
+    25.25
+   ],
+   "end": [
+    140.47,
+    25.19
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    144.05,
+    29.425
+   ],
+   "end": [
+    144.0,
+    29.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    144.0,
+    29.4
+   ],
+   "end": [
+    143.95,
+    29.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    143.95,
+    29.4
+   ],
+   "end": [
+    142.9,
+    28.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    142.9,
+    28.35
+   ],
+   "end": [
+    142.9,
+    27.9
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    142.9,
+    27.9
+   ],
+   "end": [
+    143.0,
+    27.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    143.0,
+    27.8
+   ],
+   "end": [
+    143.0,
+    27.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3",
+   "layer": "F.Cu",
+   "start": [
+    143.0,
+    27.75
+   ],
+   "end": [
+    143.01,
+    27.69
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3_RB",
+   "layer": "F.Cu",
+   "start": [
+    144.05,
+    27.775
+   ],
+   "end": [
+    144.05,
+    27.0
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3_RB",
+   "layer": "F.Cu",
+   "start": [
+    144.05,
+    27.0
+   ],
+   "end": [
+    143.15,
+    26.1
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3_RB",
+   "layer": "F.Cu",
+   "start": [
+    143.15,
+    26.1
+   ],
+   "end": [
+    143.15,
+    25.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3_RB",
+   "layer": "F.Cu",
+   "start": [
+    143.15,
+    25.35
+   ],
+   "end": [
+    143.05,
+    25.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN3_RB",
+   "layer": "F.Cu",
+   "start": [
+    143.05,
+    25.25
+   ],
+   "end": [
+    143.01,
+    25.19
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4",
+   "layer": "F.Cu",
+   "start": [
+    134.85,
+    33.725
+   ],
+   "end": [
+    134.8,
+    33.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4",
+   "layer": "F.Cu",
+   "start": [
+    134.8,
+    33.7
+   ],
+   "end": [
+    134.75,
+    33.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4",
+   "layer": "F.Cu",
+   "start": [
+    134.75,
+    33.7
+   ],
+   "end": [
+    133.7,
+    32.65
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4",
+   "layer": "F.Cu",
+   "start": [
+    133.7,
+    32.65
+   ],
+   "end": [
+    133.7,
+    30.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4",
+   "layer": "F.Cu",
+   "start": [
+    133.7,
+    30.8
+   ],
+   "end": [
+    133.415,
+    30.44
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4_RB",
+   "layer": "F.Cu",
+   "start": [
+    134.85,
+    32.075
+   ],
+   "end": [
+    135.9,
+    31.05
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN4_RB",
+   "layer": "F.Cu",
+   "start": [
+    135.9,
+    31.05
+   ],
+   "end": [
+    135.9,
+    30.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    90.25,
+    72.975
+   ],
+   "end": [
+    92.35,
+    72.95
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    92.35,
+    72.95
+   ],
+   "end": [
+    92.55,
+    72.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    92.55,
+    72.75
+   ],
+   "end": [
+    92.5875,
+    72.685
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    90.25,
+    71.525
+   ],
+   "end": [
+    90.25,
+    72.975
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "B.Cu",
+   "start": [
+    91.2393,
+    74.0332
+   ],
+   "end": [
+    91.6,
+    73.6725
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "B.Cu",
+   "start": [
+    91.6,
+    73.6725
+   ],
+   "end": [
+    91.6,
+    71.4
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    90.25,
+    69.875
+   ],
+   "end": [
+    91.3,
+    70.85
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    91.3,
+    70.85
+   ],
+   "end": [
+    91.3,
+    70.9
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    91.3,
+    70.9
+   ],
+   "end": [
+    91.6,
+    71.2
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    91.6,
+    71.2
+   ],
+   "end": [
+    91.6,
+    71.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    87.2,
+    70.75
+   ],
+   "end": [
+    88.9,
+    70.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    88.9,
+    70.75
+   ],
+   "end": [
+    89.6,
+    71.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    89.6,
+    71.45
+   ],
+   "end": [
+    90.15,
+    71.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    90.15,
+    71.45
+   ],
+   "end": [
+    90.2,
+    71.5
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "CLAMP_G",
+   "layer": "F.Cu",
+   "start": [
+    90.2,
+    71.5
+   ],
+   "end": [
+    90.25,
+    71.525
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    87.2,
+    67.45
+   ],
+   "end": [
+    89.45,
+    69.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    89.45,
+    69.7
+   ],
+   "end": [
+    90.1,
+    69.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    90.1,
+    69.7
+   ],
+   "end": [
+    90.2,
+    69.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    90.2,
+    69.8
+   ],
+   "end": [
+    90.25,
+    69.875
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GND_L",
+   "layer": "F.Cu",
+   "start": [
+    90.25,
+    74.525
+   ],
+   "end": [
+    92.5875,
+    74.585
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "IN1_A",
+   "layer": "F.Cu",
+   "start": [
+    107.175,
+    42.9
+   ],
+   "end": [
+    107.15,
+    43.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_A",
+   "layer": "In2.Cu",
+   "start": [
+    107.15,
+    43.8
+   ],
+   "end": [
+    107.15,
+    45.0
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_A",
+   "layer": "In2.Cu",
+   "start": [
+    107.15,
+    45.0
+   ],
+   "end": [
+    107.25,
+    45.1
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_A",
+   "layer": "In2.Cu",
+   "start": [
+    107.25,
+    45.1
+   ],
+   "end": [
+    107.3,
+    45.1382
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    108.825,
+    42.9
+   ],
+   "end": [
+    108.8,
+    45.05
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    108.8,
+    45.05
+   ],
+   "end": [
+    108.85,
+    45.1
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1",
+   "layer": "In2.Cu",
+   "start": [
+    108.85,
+    45.1
+   ],
+   "end": [
+    108.9,
+    45.1382
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_A",
+   "layer": "F.Cu",
+   "start": [
+    107.175,
+    41.2125
+   ],
+   "end": [
+    107.175,
+    42.9
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    107.175,
+    39.3875
+   ],
+   "end": [
+    107.13583106995884,
+    36.9876
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "IN1",
+   "layer": "F.Cu",
+   "start": [
+    118.23,
+    42.625
+   ],
+   "end": [
+    118.25,
+    43.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_B",
+   "layer": "F.Cu",
+   "start": [
+    118.23,
+    40.975
+   ],
+   "end": [
+    118.23,
+    39.4125
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_B",
+   "layer": "F.Cu",
+   "start": [
+    120.2625,
+    39.65
+   ],
+   "end": [
+    119.55,
+    39.65
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN1_B",
+   "layer": "F.Cu",
+   "start": [
+    119.55,
+    39.65
+   ],
+   "end": [
+    118.23,
+    40.975
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_B",
+   "layer": "F.Cu",
+   "start": [
+    120.2625,
+    40.6
+   ],
+   "end": [
+    124.275,
+    40.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_B",
+   "layer": "F.Cu",
+   "start": [
+    124.4875,
+    38.7
+   ],
+   "end": [
+    124.5,
+    40.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_B",
+   "layer": "F.Cu",
+   "start": [
+    124.5,
+    40.4
+   ],
+   "end": [
+    124.35,
+    40.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_B",
+   "layer": "F.Cu",
+   "start": [
+    124.35,
+    40.55
+   ],
+   "end": [
+    124.275,
+    40.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    122.5375,
+    39.65
+   ],
+   "end": [
+    122.55,
+    38.1
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    122.55,
+    38.1
+   ],
+   "end": [
+    122.6,
+    38.05
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    122.6,
+    38.05
+   ],
+   "end": [
+    122.675,
+    38.0
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    122.675,
+    38.0
+   ],
+   "end": [
+    122.66294012345679,
+    36.9876
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    118.23,
+    37.5875
+   ],
+   "end": [
+    118.25524465020575,
+    36.9876
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    126.3125,
+    38.7
+   ],
+   "end": [
+    125.65,
+    38.05
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    125.65,
+    38.05
+   ],
+   "end": [
+    125.65,
+    37.6
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    125.65,
+    37.6
+   ],
+   "end": [
+    125.06713765432099,
+    36.9876
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    128.0375,
+    38.7
+   ],
+   "end": [
+    126.3125,
+    38.7
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    125.925,
+    40.6
+   ],
+   "end": [
+    128.075,
+    40.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "F.Cu",
+   "start": [
+    129.8625,
+    38.7
+   ],
+   "end": [
+    129.85,
+    40.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "F.Cu",
+   "start": [
+    129.85,
+    40.45
+   ],
+   "end": [
+    129.75,
+    40.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "F.Cu",
+   "start": [
+    129.75,
+    40.55
+   ],
+   "end": [
+    129.725,
+    40.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "layer": "F.Cu",
+   "start": [
+    128.075,
+    40.6
+   ],
+   "end": [
+    128.05,
+    44.1
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2",
+   "layer": "In2.Cu",
+   "start": [
+    128.05,
+    44.1
+   ],
+   "end": [
+    128.04224666666667,
+    44.9937
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "F.Cu",
+   "start": [
+    129.725,
+    40.6
+   ],
+   "end": [
+    129.15,
+    41.15
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "F.Cu",
+   "start": [
+    129.15,
+    41.15
+   ],
+   "end": [
+    129.15,
+    41.5
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    129.15,
+    41.5
+   ],
+   "end": [
+    126.45,
+    44.2
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    126.45,
+    44.2
+   ],
+   "end": [
+    123.75,
+    44.2
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    123.75,
+    44.2
+   ],
+   "end": [
+    122.45,
+    45.5
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    122.45,
+    45.5
+   ],
+   "end": [
+    122.45,
+    46.65
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    122.45,
+    46.65
+   ],
+   "end": [
+    121.95,
+    47.15
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    121.95,
+    47.15
+   ],
+   "end": [
+    121.95,
+    47.3
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "IN2_A",
+   "layer": "In2.Cu",
+   "start": [
+    121.95,
+    47.3
+   ],
+   "end": [
+    121.9561,
+    47.3722
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "layer": "F.Cu",
+   "start": [
+    122.5375,
+    41.55
+   ],
+   "end": [
+    122.55,
+    42.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "layer": "B.Cu",
+   "start": [
+    122.55,
+    42.45
+   ],
+   "end": [
+    111.35,
+    31.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "layer": "F.Cu",
+   "start": [
+    111.35,
+    31.25
+   ],
+   "end": [
+    110.55,
+    30.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "layer": "F.Cu",
+   "start": [
+    110.55,
+    30.45
+   ],
+   "end": [
+    110.55,
+    29.65
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "layer": "F.Cu",
+   "start": [
+    110.55,
+    29.65
+   ],
+   "end": [
+    110.4,
+    29.5
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P1_OK_B",
+   "layer": "F.Cu",
+   "start": [
+    110.4,
+    29.5
+   ],
+   "end": [
+    110.3375,
+    29.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "layer": "F.Cu",
+   "start": [
+    108.0625,
+    27.55
+   ],
+   "end": [
+    105.4875,
+    27.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "layer": "F.Cu",
+   "start": [
+    103.2125,
+    29.45
+   ],
+   "end": [
+    103.95,
+    29.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "layer": "F.Cu",
+   "start": [
+    103.95,
+    29.45
+   ],
+   "end": [
+    104.45,
+    28.95
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "layer": "F.Cu",
+   "start": [
+    104.45,
+    28.95
+   ],
+   "end": [
+    104.45,
+    28.2
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "layer": "F.Cu",
+   "start": [
+    104.45,
+    28.2
+   ],
+   "end": [
+    105.05,
+    27.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMITS_B",
+   "layer": "F.Cu",
+   "start": [
+    105.05,
+    27.6
+   ],
+   "end": [
+    105.4875,
+    27.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    105.4875,
+    28.5
+   ],
+   "end": [
+    106.775,
+    28.5
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    108.0625,
+    28.5
+   ],
+   "end": [
+    106.775,
+    28.5
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    106.775,
+    28.5
+   ],
+   "end": [
+    106.775,
+    31.6
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    105.975,
+    31.6
+   ],
+   "end": [
+    106.775,
+    31.6
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    107.625,
+    31.6
+   ],
+   "end": [
+    106.775,
+    31.6
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    106.775,
+    31.6
+   ],
+   "end": [
+    106.775,
+    36.9876
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    98.9375,
+    21.3
+   ],
+   "end": [
+    100.725,
+    21.3
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    100.725,
+    21.3
+   ],
+   "end": [
+    100.725,
+    28.6
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    100.725,
+    28.6
+   ],
+   "end": [
+    100.65,
+    28.55
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    100.65,
+    28.55
+   ],
+   "end": [
+    100.5,
+    28.4
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    100.5,
+    28.4
+   ],
+   "end": [
+    97.35,
+    28.4
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    97.35,
+    28.4
+   ],
+   "end": [
+    95.85,
+    29.9
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    95.85,
+    29.9
+   ],
+   "end": [
+    95.875,
+    30.25
+   ],
+   "width": 0.4
+  },
+  {
+   "net": "P2_OK",
+   "layer": "F.Cu",
+   "start": [
+    110.3375,
+    27.55
+   ],
+   "end": [
+    111.05,
+    27.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "P2_OK",
+   "layer": "F.Cu",
+   "start": [
+    111.05,
+    27.55
+   ],
+   "end": [
+    115.4,
+    31.9
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "F.Cu",
+   "start": [
+    108.0625,
+    29.45
+   ],
+   "end": [
+    107.55,
+    29.95
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "F.Cu",
+   "start": [
+    107.55,
+    29.95
+   ],
+   "end": [
+    107.55,
+    30.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "B.Cu",
+   "start": [
+    107.55,
+    30.35
+   ],
+   "end": [
+    106.95,
+    29.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "B.Cu",
+   "start": [
+    106.95,
+    29.75
+   ],
+   "end": [
+    98.25,
+    29.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "B.Cu",
+   "start": [
+    98.25,
+    29.75
+   ],
+   "end": [
+    97.55,
+    30.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "B.Cu",
+   "start": [
+    97.55,
+    30.45
+   ],
+   "end": [
+    92.9,
+    30.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "B.Cu",
+   "start": [
+    92.9,
+    30.45
+   ],
+   "end": [
+    92.05,
+    29.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "F.Cu",
+   "start": [
+    92.05,
+    29.6
+   ],
+   "end": [
+    92.05,
+    30.0
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "F.Cu",
+   "start": [
+    92.05,
+    30.0
+   ],
+   "end": [
+    91.3,
+    30.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "NFAULT",
+   "layer": "F.Cu",
+   "start": [
+    91.3,
+    30.75
+   ],
+   "end": [
+    90.6,
+    30.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    103.2125,
+    27.55
+   ],
+   "end": [
+    102.5,
+    27.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    102.5,
+    27.55
+   ],
+   "end": [
+    101.5,
+    28.55
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    101.5,
+    28.55
+   ],
+   "end": [
+    101.5,
+    28.95
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    101.5,
+    28.95
+   ],
+   "end": [
+    100.7,
+    29.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    100.7,
+    29.75
+   ],
+   "end": [
+    98.7,
+    29.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    98.7,
+    29.75
+   ],
+   "end": [
+    98.3,
+    30.15
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    98.3,
+    30.15
+   ],
+   "end": [
+    98.3,
+    30.95
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    98.3,
+    30.95
+   ],
+   "end": [
+    98.0,
+    31.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    98.0,
+    31.25
+   ],
+   "end": [
+    94.95,
+    31.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    94.95,
+    31.25
+   ],
+   "end": [
+    94.25,
+    31.95
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "BTN",
+   "layer": "F.Cu",
+   "start": [
+    94.25,
+    31.95
+   ],
+   "end": [
+    93.2585,
+    31.9415
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    94.3,
+    17.375
+   ],
+   "end": [
+    92.1125,
+    17.3
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_REQ",
+   "layer": "F.Cu",
+   "start": [
+    94.3,
+    18.825
+   ],
+   "end": [
+    94.3,
+    17.375
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_A",
+   "layer": "F.Cu",
+   "start": [
+    94.3,
+    15.725
+   ],
+   "end": [
+    91.7,
+    15.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_A",
+   "layer": "F.Cu",
+   "start": [
+    91.7,
+    15.7
+   ],
+   "end": [
+    90.65,
+    16.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_A",
+   "layer": "F.Cu",
+   "start": [
+    90.65,
+    16.75
+   ],
+   "end": [
+    90.7,
+    17.6017
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_B",
+   "layer": "F.Cu",
+   "start": [
+    94.3,
+    20.475
+   ],
+   "end": [
+    96.55,
+    20.45
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_B",
+   "layer": "F.Cu",
+   "start": [
+    96.55,
+    20.45
+   ],
+   "end": [
+    96.6,
+    20.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GREQ_B",
+   "layer": "F.Cu",
+   "start": [
+    96.6,
+    20.4
+   ],
+   "end": [
+    96.6625,
+    20.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "F.Cu",
+   "start": [
+    98.9375,
+    22.25
+   ],
+   "end": [
+    97.95,
+    23.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "F.Cu",
+   "start": [
+    97.95,
+    23.25
+   ],
+   "end": [
+    94.85,
+    23.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "F.Cu",
+   "start": [
+    94.85,
+    23.25
+   ],
+   "end": [
+    93.6,
+    22.0
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "B.Cu",
+   "start": [
+    93.6,
+    22.0
+   ],
+   "end": [
+    85.5,
+    22.0
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "In2.Cu",
+   "start": [
+    85.5,
+    22.0
+   ],
+   "end": [
+    84.7,
+    22.8
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "In2.Cu",
+   "start": [
+    84.7,
+    22.8
+   ],
+   "end": [
+    84.7,
+    23.5
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "In2.Cu",
+   "start": [
+    84.7,
+    23.5
+   ],
+   "end": [
+    84.6,
+    23.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "In2.Cu",
+   "start": [
+    84.6,
+    23.6
+   ],
+   "end": [
+    84.6,
+    24.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "In2.Cu",
+   "start": [
+    84.6,
+    24.35
+   ],
+   "end": [
+    85.45,
+    25.2
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GATE_B",
+   "layer": "In2.Cu",
+   "start": [
+    85.45,
+    25.2
+   ],
+   "end": [
+    85.6444,
+    25.2
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "ARM",
+   "layer": "F.Cu",
+   "start": [
+    96.6625,
+    22.25
+   ],
+   "end": [
+    95.25,
+    22.25
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "ARM",
+   "layer": "F.Cu",
+   "start": [
+    95.25,
+    22.25
+   ],
+   "end": [
+    95.0,
+    22.0
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "ARM",
+   "layer": "B.Cu",
+   "start": [
+    95.0,
+    22.0
+   ],
+   "end": [
+    93.7,
+    20.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "ARM",
+   "layer": "B.Cu",
+   "start": [
+    93.7,
+    20.7
+   ],
+   "end": [
+    86.5,
+    20.7
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "ARM",
+   "layer": "In2.Cu",
+   "start": [
+    86.5,
+    20.7
+   ],
+   "end": [
+    86.95152094594594,
+    21.170279054054056
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "F.Cu",
+   "start": [
+    105.4875,
+    29.45
+   ],
+   "end": [
+    104.35,
+    30.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "F.Cu",
+   "start": [
+    104.35,
+    30.6
+   ],
+   "end": [
+    103.45,
+    30.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "F.Cu",
+   "start": [
+    103.45,
+    30.6
+   ],
+   "end": [
+    103.3,
+    30.75
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "In2.Cu",
+   "start": [
+    103.3,
+    30.75
+   ],
+   "end": [
+    99.15,
+    26.6
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "In2.Cu",
+   "start": [
+    99.15,
+    26.6
+   ],
+   "end": [
+    99.15,
+    19.4
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "F.Cu",
+   "start": [
+    99.15,
+    19.4
+   ],
+   "end": [
+    99.15,
+    20.15
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "F.Cu",
+   "start": [
+    99.15,
+    20.15
+   ],
+   "end": [
+    99.0,
+    20.3
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "PERMIT_B",
+   "layer": "F.Cu",
+   "start": [
+    99.0,
+    20.3
+   ],
+   "end": [
+    98.9375,
+    20.35
+   ],
+   "width": 0.2
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    121.125,
+    38.0
+   ],
+   "end": [
+    120.25,
+    38.0
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    120.2625,
+    41.55
+   ],
+   "end": [
+    120.25,
+    42.45
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    109.175,
+    31.6
+   ],
+   "end": [
+    109.15,
+    30.7
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    110.3375,
+    28.5
+   ],
+   "end": [
+    111.0,
+    28.5
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    111.0,
+    28.5
+   ],
+   "end": [
+    112.2,
+    29.7
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    112.2,
+    29.7
+   ],
+   "end": [
+    112.2,
+    30.35
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    104.425,
+    31.6
+   ],
+   "end": [
+    104.4,
+    32.5
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    103.2125,
+    28.5
+   ],
+   "end": [
+    102.75,
+    28.5
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    102.75,
+    28.5
+   ],
+   "end": [
+    101.95,
+    29.3
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    101.95,
+    29.3
+   ],
+   "end": [
+    101.95,
+    30.4
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    102.275,
+    21.3
+   ],
+   "end": [
+    103.15,
+    21.3
+   ],
+   "width": 0.3
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    96.6625,
+    21.3
+   ],
+   "end": [
+    95.55,
+    21.3
+   ],
+   "width": 0.3
+  }
+ ],
+ "reference_texts": {
+  "placed_clear_of_pads": [
+   "C73",
+   "C74",
+   "C75",
+   "C77",
+   "D12",
+   "R70",
+   "R71",
+   "R72",
+   "R73",
+   "R75",
+   "R76",
+   "R77",
+   "R78",
+   "R79",
+   "R80",
+   "R81",
+   "R82",
+   "R83",
+   "R84",
+   "U58",
+   "U59",
+   "U60",
+   "U61"
+  ],
+  "no_clear_spot_found": [
+   "C76",
+   "R74"
+  ]
+ }
+}

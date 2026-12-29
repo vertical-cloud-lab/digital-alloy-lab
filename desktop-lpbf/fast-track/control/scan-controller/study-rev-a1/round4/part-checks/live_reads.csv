@@ -1,0 +1,31 @@
+role,lcsc,maker,mpn_jlc,package_jlc,jlc_stock,lcsc_stock,jlc_type,jlc_minimum,jlc_attrition,can_be_bought,assembly_type,pcba_type,read_utc,lcsc_read_utc,read_from
+U50: the pick,C2859595,Texas Instruments,SN74LVC1G02DBVT,SOT-23-5,583,437,extended,0,0,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:24Z,2026-12-25T11:37:25Z,part record
+U50: today's part,C16360,Texas Instruments,SN74LVC1G02DBVR,SOT-23-5,0,0,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:27Z,2026-12-25T11:37:28Z,part record
+"U20, U21: the pick",C92651,Lite-On,6N137S-TA1-L,SOP-8-2.54mm,98145,98185,extended,0,0,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:32Z,2026-12-25T11:37:32Z,part record
+"U20, U21: today's part",C16496,Everlight Elec,6N137S(TA),SOP-8-2.54mm,149362,92500,extended,0,0,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:36Z,2026-12-25T11:37:37Z,part record
+"U20, U21: backup rated 15 kV/us",C188741,Broadcom Limited,HCPL-2611-500E,SOP-8-2.54mm,3915,3915,extended,0,0,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:24Z,2026-12-25T11:38:25Z,part record
+optocoupler alternate,C6612676,Everlight Elec,EL2611S(TA)-V,SMD-8P,0,,extended,0,0,yes,,,2026-12-25T11:31:59Z,,search for EL2611
+optocoupler alternate,C6190234,Everlight Elec,EL2611S1(TA)-V,SMD-8P,0,,extended,0,0,yes,,,2026-12-25T11:31:59Z,,search for EL2611
+optocoupler alternate,C559568,Vishay Intertech,VO2611-X007T,SOP-8-2.54mm,40,,extended,0,0,yes,,,2026-12-25T11:32:00Z,,search for VO2611
+optocoupler alternate,C899515,onsemi,HCPL2611SDM,SOP-8-2.54mm,50,,extended,0,0,yes,,,2026-12-25T11:32:02Z,,search for HCPL2611
+optocoupler alternate,C15825,onsemi,6N137SDM,SOP-8-2.54mm,54460,,extended,0,0,yes,,,2026-12-25T11:31:56Z,,search for 6N137
+Q2: the pick,C75547,Nexperia,"BSS138P,215",SOT-23,281459,281440,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:43Z,2026-12-25T11:37:44Z,part record
+Q2 candidate,C82045,onsemi,BSS138LT1G,SOT-23,242448,239520,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:39Z,2026-12-25T11:37:40Z,part record
+Q2 candidate,C40912,Diodes Incorporated,BSS138-7-F,SOT-23,365960,362920,extended,5,5,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:46Z,2026-12-25T11:37:47Z,part record
+Q2 candidate,C52895,onsemi,BSS138,SOT-23,27169,26090,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:50Z,2026-12-25T11:37:50Z,part record
+Q2 candidate,C255592,onsemi,BSS138K,SOT-23,22712,,extended,5,2,yes,,,2026-12-25T11:32:03Z,,search for BSS138
+Q2 candidate,C94638,Infineon Technologies,BSS138NH6327,SOT-23,27756,27520,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:27Z,2026-12-25T11:38:28Z,part record
+Q2 candidate,C83790,onsemi,BSS138LT3G,SOT-23,24653,24640,extended,5,2,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:43Z,2026-12-25T11:38:44Z,part record
+Q2 candidate,C3289984,ROHM Semicon,BSS138BKT116,SOT-23,8780,8780,extended,5,0,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:40Z,2026-12-25T11:38:41Z,part record
+Q2 candidate,C282529,Nexperia,"BSS138BK,215",SOT-23,1435,1420,extended,10,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:30Z,2026-12-25T11:38:31Z,part record
+Q2 candidate,C549756,Nexperia,BSS138AKAR,SOT-23,2077,2075,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:34Z,2026-12-25T11:38:34Z,part record
+Q2 candidate,C28355062,Nexperia,BSS138AK-QR,SOT-23,4972,4960,extended,5,4,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:37Z,2026-12-25T11:38:38Z,part record
+Q1 (stays); Q2: today's part,C8545,"Jiangsu Changjing Electronics Technology Co., Ltd.",2N7002,SOT-23,4332709,3691900,basic,10,8,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:53Z,2026-12-25T11:37:54Z,part record
+"R8, R9: the pick (R36's line)",C23162,UNI-ROYAL(Uniroyal Elec),0603WAF4701T5E,0603,21287697,8745300,basic,20,10,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:21Z,2026-12-25T11:38:21Z,part record
+C79 (not fitted),C57112,FH (Guangdong Fenghua Advanced Tech),0603B103K500NT,0603,7014952,1997900,basic,20,10,yes,SMT Assembly,Economic and Standard,2026-12-25T11:37:56Z,2026-12-25T11:37:57Z,part record
+"J4 with 6 pins, if item 6 is kept",C441186,Cixi Kefa Elec,KF2EDGR-3.81-6P,"Push-Pull,P=3.81mm",23059,21835,extended,2,0,yes,Wave Soldering,Economic and Standard,2026-12-25T11:38:00Z,2026-12-25T11:38:01Z,part record
+J4: today's part,C441185,Cixi Kefa Elec,KF2EDGR-3.81-5P,"Push-Pull,P=3.81mm",7375,6740,extended,2,0,yes,Wave Soldering,Economic and Standard,2026-12-25T11:38:03Z,2026-12-25T11:38:04Z,part record
+reused if item 6 is kept,C359074,Everlight Elec,EL357N(A)(TA)-VG,SOP-4-2.54mm,31767,20905,extended,5,2,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:07Z,2026-12-25T11:38:07Z,part record
+reused if item 6 is kept,C17936,UNI-ROYAL(Uniroyal Elec),1206W4F4701T5E,1206,2052146,1131700,basic,15,10,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:10Z,2026-12-25T11:38:11Z,part record
+reused if item 6 is kept,C12624,Hubei KENTO Elec,KT-0603G,0603,289049,287050,extended,20,16,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:13Z,2026-12-25T11:38:14Z,part record
+reused if item 6 is kept,C81598,ST(Semtech),1N4148W,SOD-123,2681140,1319850,basic,15,14,yes,SMT Assembly,Economic and Standard,2026-12-25T11:38:17Z,2026-12-25T11:38:17Z,part record

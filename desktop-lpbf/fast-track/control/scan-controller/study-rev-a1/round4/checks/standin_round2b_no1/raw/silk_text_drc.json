@@ -1,0 +1,64 @@
+{
+ "rules": "silkscreen-text.kicad_dru",
+ "kicad": "9.0.8",
+ "boards": {
+  "board": {
+   "violations": 498,
+   "unconnected": 0,
+   "by_rule": {
+    "copper_sliver | board setup or built-in check": {
+     "count": 2,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_edge_clearance | board setup or built-in check": {
+     "count": 12,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_over_copper | board setup or built-in check": {
+     "count": 85,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "text_height | silkscreen text height (fab minimum)": {
+     "count": 199,
+     "smallest_actual_mm": 0.8,
+     "example": [
+      [
+       "PCB text '+24V  GND' on F.Silkscreen",
+       {
+        "x": 152.96,
+        "y": 82.9
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "text_thickness | silkscreen text stroke (fab minimum)": {
+     "count": 199,
+     "smallest_actual_mm": 0.12,
+     "example": [
+      [
+       "PCB text '+24V  GND' on F.Silkscreen",
+       {
+        "x": 152.96,
+        "y": 82.9
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "track_dangling | board setup or built-in check": {
+     "count": 1,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    }
+   }
+  }
+ }
+}

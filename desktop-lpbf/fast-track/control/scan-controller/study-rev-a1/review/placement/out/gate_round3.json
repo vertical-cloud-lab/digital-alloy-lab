@@ -1,0 +1,79 @@
+{
+ "what": "placement_check.py on the layout review's round3-layout/round3.kicad_pcb with rules/scan-controller.json and --baseline out/round2.json. Round 3 adds 25 parts for a second gate channel; ROUNDS.md No. 3 drops it as drawn, so no rules were written for its parts.",
+ "gate": "failed",
+ "counts": {
+  "info INFO": 71,
+  "info SKIP": 1,
+  "later FAIL": 50,
+  "later PASS": 108,
+  "should FAIL": 28,
+  "should PASS": 65
+ },
+ "new_parts_without_a_rule": [
+  "C73",
+  "C74",
+  "C75",
+  "C76",
+  "C77",
+  "D12",
+  "R70",
+  "R71",
+  "R72",
+  "R73",
+  "R74",
+  "R75",
+  "R76",
+  "R77",
+  "R78",
+  "R79",
+  "R80",
+  "R81",
+  "R82",
+  "R83",
+  "R84"
+ ],
+ "new_checks_passing": [
+  {
+   "id": "auto:serves:C75",
+   "ratio": 0.03,
+   "text": "C75 (100nF) on +3V3: nearest fitted user is U59.5 at 0.7 mm"
+  },
+  {
+   "id": "auto:serves:C77",
+   "ratio": 0.12,
+   "text": "C77 (100nF) on +3V3: nearest fitted user is U61.5 at 2.3 mm"
+  },
+  {
+   "id": "auto:serves:C73",
+   "ratio": 0.04,
+   "text": "C73 (100nF) on +3V3: nearest fitted user is U60.5 at 0.9 mm"
+  },
+  {
+   "id": "auto:serves:C74",
+   "ratio": 0.12,
+   "text": "C74 (100nF) on +3V3: nearest fitted user is U58.5 at 2.3 mm"
+  },
+  {
+   "id": "auto:decoupling:U60:+3V3",
+   "ratio": 0.17,
+   "text": "U60 (74LVC1G02) pin 5 on +3V3: nearest capacitor C73 (100nF) at 0.9 mm, 1.6 mm of copper"
+  },
+  {
+   "id": "auto:decoupling:U59:+3V3",
+   "ratio": 0.15,
+   "text": "U59 (74LVC1G11) pin 5 on +3V3: nearest capacitor C75 (100nF) at 0.7 mm, 1.8 mm of copper"
+  },
+  {
+   "id": "auto:decoupling:U58:+3V3",
+   "ratio": 0.53,
+   "text": "U58 (74LVC1G11) pin 5 on +3V3: nearest capacitor C77 (100nF) at 2.6 mm, 5.2 mm of copper"
+  },
+  {
+   "id": "auto:decoupling:U61:+3V3",
+   "ratio": 0.46,
+   "text": "U61 (74LVC1G175) pin 5 on +3V3: nearest capacitor C77 (100nF) at 2.3 mm, 5.2 mm of copper"
+  }
+ ],
+ "round2_checks_whose_status_changed": [],
+ "round2_checks_raised_by_the_baseline": []
+}

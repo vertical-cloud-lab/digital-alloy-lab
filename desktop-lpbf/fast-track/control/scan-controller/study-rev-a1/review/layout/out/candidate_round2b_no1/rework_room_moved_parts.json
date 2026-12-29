@@ -1,0 +1,124 @@
+{
+ "board": "review/placement/out/fix_no1/round2b_no1/round2b_no1.kicad_pcb",
+ "sha256_first_16": "8958a8df72b724b2",
+ "pad_gap_under_0.5": 0,
+ "pad_gap_under_1.0": 26,
+ "round2b_pad_gap_under_1.0": 20,
+ "parts": {
+  "C4": {
+   "candidate": {
+    "ref": "C4",
+    "value": "22uF",
+    "footprint": "C_1206_3216Metric",
+    "nearest_pad_gap_mm": 0.7,
+    "nearest_part": "C5",
+    "nearest_tall_part": "L1",
+    "to_tall_body_mm": 0.86,
+    "tall_height_mm": 4.5
+   },
+   "round 2b": {
+    "ref": "C4",
+    "value": "22uF",
+    "footprint": "C_1206_3216Metric",
+    "nearest_pad_gap_mm": 1.12,
+    "nearest_part": "R7",
+    "nearest_tall_part": "J9",
+    "to_tall_body_mm": 29.08,
+    "tall_height_mm": 8.5
+   }
+  },
+  "C5": {
+   "candidate": {
+    "ref": "C5",
+    "value": "22uF",
+    "footprint": "C_1206_3216Metric",
+    "nearest_pad_gap_mm": 0.69,
+    "nearest_part": "C10",
+    "nearest_tall_part": "L1",
+    "to_tall_body_mm": 3.36,
+    "tall_height_mm": 4.5
+   },
+   "round 2b": {
+    "ref": "C5",
+    "value": "22uF",
+    "footprint": "C_1206_3216Metric",
+    "nearest_pad_gap_mm": 1.6,
+    "nearest_part": "TP2",
+    "nearest_tall_part": "J9",
+    "to_tall_body_mm": 24.89,
+    "tall_height_mm": 8.5
+   }
+  },
+  "D3": {
+   "candidate": {
+    "ref": "D3",
+    "value": "B5819W",
+    "footprint": "D_SOD-123",
+    "nearest_pad_gap_mm": 0.68,
+    "nearest_part": "C10",
+    "nearest_tall_part": "L1",
+    "to_tall_body_mm": 5.76,
+    "tall_height_mm": 4.5
+   },
+   "round 2b": {
+    "ref": "D3",
+    "value": "B5819W",
+    "footprint": "D_SOD-123",
+    "nearest_pad_gap_mm": 1.4,
+    "nearest_part": "L1",
+    "nearest_tall_part": "L1",
+    "to_tall_body_mm": 1.95,
+    "tall_height_mm": 4.5
+   }
+  },
+  "C10": {
+   "candidate": {
+    "ref": "C10",
+    "value": "10uF",
+    "footprint": "C_0805_2012Metric",
+    "nearest_pad_gap_mm": 0.68,
+    "nearest_part": "D3",
+    "nearest_tall_part": "L1",
+    "to_tall_body_mm": 6.16,
+    "tall_height_mm": 4.5
+   },
+   "round 2b": {
+    "ref": "C10",
+    "value": "10uF",
+    "footprint": "C_0805_2012Metric",
+    "nearest_pad_gap_mm": 1.3,
+    "nearest_part": "L1",
+    "nearest_tall_part": "L1",
+    "to_tall_body_mm": 1.6,
+    "tall_height_mm": 4.5
+   }
+  },
+  "L1": {
+   "candidate": {
+    "ref": "L1",
+    "value": "33uH",
+    "footprint": "L_Sunlord_SWPA6045S",
+    "nearest_pad_gap_mm": 0.91,
+    "nearest_part": "C4",
+    "nearest_tall_part": "JP1",
+    "to_tall_body_mm": 1.53,
+    "tall_height_mm": 8.5
+   },
+   "round 2b": {
+    "ref": "L1",
+    "value": "33uH",
+    "footprint": "L_Sunlord_SWPA6045S",
+    "nearest_pad_gap_mm": 1.3,
+    "nearest_part": "C10",
+    "nearest_tall_part": "JP1",
+    "to_tall_body_mm": 1.53,
+    "tall_height_mm": 8.5
+   }
+  }
+ },
+ "ground_of_moved_capacitors": {
+  "C4.2": "GND via 0.45 mm from the pad's edge at (158.75, 42.50); top pour touches the pad",
+  "C5.2": "GND via 0.45 mm from the pad's edge at (158.50, 45.00); top pour touches the pad",
+  "C10.2": "GND via 0.45 mm from the pad's edge at (158.00, 49.90); top pour touches the pad"
+ }
+}

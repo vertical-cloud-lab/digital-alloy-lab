@@ -1,0 +1,20 @@
+[
+ {
+  "case": "no percent-O2 transmitter, supervisor as PR 556 ships",
+  "result": "fault",
+  "fault": "O2_HIGH",
+  "message": "o2_pct signal lost (4-20 mA loop below 3.6 mA)",
+  "layers_done": 0,
+  "sample_valve_ever_opened": false,
+  "simulated_seconds": 0.0
+ },
+ {
+  "case": "the same, lost-signal check for o2_pct taken out, purge limit 10 min",
+  "result": "fault",
+  "fault": "O2_TIMEOUT",
+  "message": "purge did not reach 1000 ppm in 600 s (at 10000 ppm)",
+  "layers_done": 0,
+  "sample_valve_ever_opened": false,
+  "simulated_seconds": 600.0
+ }
+]

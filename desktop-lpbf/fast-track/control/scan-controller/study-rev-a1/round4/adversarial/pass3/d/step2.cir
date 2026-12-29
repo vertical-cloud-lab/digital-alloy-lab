@@ -1,0 +1,25 @@
+* Bench gate step 2: +5V_L with +12V_L up, U22 (78L05) as a 5.00 V source with a 140 mA limit.
+* C = C36 10u + C40 1u + 5 x 100n = 11.5u. Base load 20 mA (optos dark, U23, LED).
+.param ilim=0.14
+Bu 0 v5 I = min(ilim, max(0, (5.0 - V(v5))*20))
+C5 v5 0 11.5u IC=5
+Rbase v5 0 250
+* case A: 10 ohm short applied at 1 ms, removed at 3 ms (switch)
+Sa v5 na ctl 0 swm
+Ra na 0 10
+Vctl ctl 0 PWL(0 0 1m 0 1.001m 1 3m 1 3.001m 0)
+.model swm SW(Ron=0.01 Roff=1e9 Vt=0.5 Vh=0.1)
+.tran 0.2u 6m UIC
+.control
+run
+meas tran t_in45 WHEN v(v5)=4.5 FALL=1
+meas tran t_in36 WHEN v(v5)=3.6 FALL=1
+meas tran t_in27 WHEN v(v5)=2.7 FALL=1
+meas tran t_in23 WHEN v(v5)=2.3 FALL=1
+meas tran vstall FIND v(v5) AT=2.9m
+meas tran t_up23 WHEN v(v5)=2.3 RISE=1
+meas tran t_up27 WHEN v(v5)=2.7 RISE=1
+meas tran t_up36 WHEN v(v5)=3.6 RISE=1
+meas tran t_up45 WHEN v(v5)=4.5 RISE=1
+.endc
+.end

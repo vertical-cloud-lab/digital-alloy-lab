@@ -1,0 +1,2183 @@
+{
+ "pr510_commit": "bda5bdc4",
+ "why_not": null,
+ "join": {
+  "conflicts": {
+   "ftctl/hw/sim.py": [
+    "from .interfaces import ANALOG"
+   ],
+   "ftctl/logger.py": [
+    "\"scan_end\""
+   ],
+   "ftctl/supervisor.py": [
+    "Operator closes the chain (SAFETY RESET)",
+    "self.log.event(\"armed\", \"EMON\"",
+    "def _layer(self, k: int, first: bool)"
+   ]
+  },
+  "extra": [
+   "ftctl/supervisor.py: build(): a refusal by the scan card in a layer keeps its own name and code (RTC_ERROR, SCANNER_FAULT, ...) when the hold takes it; PR 510's loop made it INTERNAL_ERROR, as any device's exception"
+  ],
+  "files": {
+   "only_pr556": [
+    "ftctl/fieldcal.py",
+    "ftctl/hw/beat.py",
+    "ftctl/hw/xy2.py",
+    "ftctl/scanctl.py"
+   ],
+   "only_pr510": [
+    "ftctl/contacts.py",
+    "ftctl/hw/nut.py",
+    "ftctl/hw/picoscope.py",
+    "ftctl/hw/sht45.py",
+    "ftctl/hw/stepdir.py",
+    "ftctl/runlock.py",
+    "ftctl/spread.py",
+    "ftctl/stroke.py"
+   ],
+   "same": 14,
+   "merged": 13
+  }
+ },
+ "scenarios_exit_code": 0,
+ "fake": {
+  "0 plain": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ]
+    ],
+    "lists_run": 3,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   }
+  },
+  "1a hold, lid": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "INTERLOCK_OPEN",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      null
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108733,
+      108733
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault INTERLOCK, armed; PERMIT set"
+    ]
+   }
+  },
+  "1b hold, o2": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 4,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "layer 2: scan controller cleared its fault PERMIT (the O2 analyzer's relay opened), armed; PERMIT set"
+    ]
+   }
+  },
+  "1c hold, relay": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "O2_HIGH",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      30000,
+      108749
+     ],
+     [
+      "END",
+      108789,
+      108789
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault PERMIT (the O2 analyzer's relay opened), armed; PERMIT set"
+    ]
+   }
+  },
+  "1d hold, asked": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      2,
+      "OPERATOR_HOLD",
+      2
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 4,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault STOPPED, armed; PERMIT set"
+    ]
+   }
+  },
+  "1e hold, gate-on limit": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "RTC_ERROR",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      30000,
+      108749
+     ],
+     [
+      "END",
+      108789,
+      108789
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed), armed; PERMIT set"
+    ]
+   }
+  },
+  "1f hold, lost reply": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "RTC_ERROR",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      null
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108733,
+      108733
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault STOPPED, armed; PERMIT set"
+    ]
+   }
+  },
+  "1g hold, asked, the real host beat": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      2,
+      "OPERATOR_HOLD",
+      2
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 4,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault STOPPED, armed; PERMIT set"
+    ],
+    "host_beat": {
+     "expired": 0,
+     "fed": 13197,
+     "withheld": 0,
+     "worst_checkin_gap_s": 0.9999999999990905
+    }
+   }
+  },
+  "2a take-up, lid, same board": {
+   "first_run": {
+    "result": "fault",
+    "fault": "INTERLOCK_OPEN",
+    "layers_done": 1,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      35000,
+      108749
+     ]
+    ],
+    "lists_run": 2,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "INTERLOCK",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "take_up": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller cleared its fault INTERLOCK, armed; PERMIT set"
+    ]
+   },
+   "state_file": {
+    "status": "ended",
+    "next_layer": 1,
+    "layers": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "2a take-up, lid, spare board": {
+   "first_run": {
+    "result": "fault",
+    "fault": "INTERLOCK_OPEN",
+    "layers_done": 1,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      35000,
+      108749
+     ]
+    ],
+    "lists_run": 2,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "INTERLOCK",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "take_up": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 3,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "state_file": {
+    "status": "ended",
+    "next_layer": 1,
+    "layers": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "2b take-up, relay, same board": {
+   "first_run": {
+    "result": "fault",
+    "fault": "O2_HIGH",
+    "layers_done": 1,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      30000,
+      108749
+     ]
+    ],
+    "lists_run": 2,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "PERMIT",
+    "controller_armed_left": false,
+    "latch_left": false,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "take_up": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller cleared its fault PERMIT (the O2 analyzer's relay opened), armed; PERMIT set"
+    ]
+   },
+   "state_file": {
+    "status": "ended",
+    "next_layer": 1,
+    "layers": [
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "core": {
+  "0 plain": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ]
+    ],
+    "lists_run": 3,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   }
+  },
+  "1a hold, lid": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "INTERLOCK_OPEN",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      null
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108756,
+      108756
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault INTERLOCK, armed; PERMIT set"
+    ]
+   }
+  },
+  "1b hold, o2": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 4,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "layer 2: scan controller cleared its fault PERMIT (the O2 analyzer's relay opened), armed; PERMIT set"
+    ]
+   }
+  },
+  "1c hold, relay": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "O2_HIGH",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      29961,
+      108749
+     ],
+     [
+      "END",
+      108756,
+      108756
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault PERMIT (the O2 analyzer's relay opened), armed; PERMIT set"
+    ]
+   }
+  },
+  "1d hold, asked": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      2,
+      "OPERATOR_HOLD",
+      2
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 4,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault STOPPED, armed; PERMIT set"
+    ]
+   }
+  },
+  "1e hold, gate-on limit": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "RTC_ERROR",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      29961,
+      108749
+     ],
+     [
+      "END",
+      108756,
+      108756
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed), armed; PERMIT set"
+    ]
+   }
+  },
+  "1f hold, lost reply": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      1,
+      "RTC_ERROR",
+      1
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      null
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108739,
+      108739
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault STOPPED, armed; PERMIT set"
+    ]
+   }
+  },
+  "1g hold, asked, the real host beat": {
+   "run": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 4,
+    "holds": [
+     [
+      2,
+      "OPERATOR_HOLD",
+      2
+     ]
+    ],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 4,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "hold",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set",
+     "arming: scan controller cleared its fault STOPPED, armed; PERMIT set"
+    ],
+    "host_beat": {
+     "expired": 0,
+     "fed": 13197,
+     "withheld": 0,
+     "worst_checkin_gap_s": 0.9999999999990905
+    }
+   }
+  },
+  "2a take-up, lid, same board": {
+   "first_run": {
+    "result": "fault",
+    "fault": "INTERLOCK_OPEN",
+    "layers_done": 1,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      29961,
+      108749
+     ]
+    ],
+    "lists_run": 2,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "INTERLOCK",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "take_up": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller cleared its fault INTERLOCK, armed; PERMIT set"
+    ]
+   },
+   "state_file": {
+    "status": "ended",
+    "next_layer": 1,
+    "layers": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "2a take-up, lid, spare board": {
+   "first_run": {
+    "result": "fault",
+    "fault": "INTERLOCK_OPEN",
+    "layers_done": 1,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      29961,
+      108749
+     ]
+    ],
+    "lists_run": 2,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "INTERLOCK",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "take_up": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 3,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "state_file": {
+    "status": "ended",
+    "next_layer": 1,
+    "layers": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "2b take-up, relay, same board": {
+   "first_run": {
+    "result": "fault",
+    "fault": "O2_HIGH",
+    "layers_done": 1,
+    "holds": [],
+    "layer_rows": [
+     [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      111696,
+      111696
+     ],
+     [
+      "FAULT",
+      29961,
+      108749
+     ]
+    ],
+    "lists_run": 2,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 1,
+    "controller_fault_left": "PERMIT",
+    "controller_armed_left": false,
+    "latch_left": false,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller armed; PERMIT set"
+    ]
+   },
+   "take_up": {
+    "result": "complete",
+    "fault": null,
+    "layers_done": 3,
+    "holds": [],
+    "layer_rows": [
+     [
+      1,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "list_reports": [
+     [
+      "END",
+      108749,
+      108749
+     ],
+     [
+      "END",
+      108683,
+      108683
+     ],
+     [
+      "END",
+      108411,
+      108411
+     ]
+    ],
+    "lists_run": 5,
+    "prompts": [
+     "safety_reset",
+     "laser_start",
+     "scan_reset",
+     "resume_key_off",
+     "safety_reset",
+     "laser_start",
+     "scan_reset"
+    ],
+    "board_reset_presses": 2,
+    "controller_fault_left": "",
+    "controller_armed_left": false,
+    "latch_left": true,
+    "emission_left": false,
+    "controller_ready": [
+     "arming: scan controller cleared its fault PERMIT (the O2 analyzer's relay opened), armed; PERMIT set"
+    ]
+   },
+   "state_file": {
+    "status": "ended",
+    "next_layer": 1,
+    "layers": [
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "summary": {
+  "fake": {
+   "cases": 11,
+   "errors": 0,
+   "end_complete_and_left_clean": 11,
+   "a_cut_layer_logged_complete": 0,
+   "most_board_reset_presses_in_one_run": 2
+  },
+  "core": {
+   "cases": 11,
+   "errors": 0,
+   "end_complete_and_left_clean": 11,
+   "a_cut_layer_logged_complete": 0,
+   "most_board_reset_presses_in_one_run": 2
+  }
+ }
+}

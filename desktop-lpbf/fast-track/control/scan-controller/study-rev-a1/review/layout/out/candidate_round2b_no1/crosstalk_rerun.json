@@ -1,0 +1,225 @@
+{
+ "committed_result": "sim/si/out/crosstalk.json",
+ "boards": {
+  "round 2b": {
+   "tracks_read": 1693,
+   "vias_read": 351,
+   "pairs": 148,
+   "worst_pairs": [
+    {
+     "aggressor": "ETH_RST",
+     "victim": "IN4",
+     "share_of_limit": 0.467,
+     "coupled_mm": 43.1,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_X",
+     "victim": "XY_Y",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Y",
+     "victim": "XY_X",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "P2_OK",
+     "victim": "IN1",
+     "share_of_limit": 0.408,
+     "coupled_mm": 19.78,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_STATUS",
+     "victim": "XY_Z",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Z",
+     "victim": "XY_STATUS",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    }
+   ]
+  },
+  "candidate": {
+   "tracks_read": 1712,
+   "vias_read": 353,
+   "pairs": 148,
+   "worst_pairs": [
+    {
+     "aggressor": "ETH_RST",
+     "victim": "IN4",
+     "share_of_limit": 0.467,
+     "coupled_mm": 43.1,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_X",
+     "victim": "XY_Y",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Y",
+     "victim": "XY_X",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "P2_OK",
+     "victim": "IN1",
+     "share_of_limit": 0.408,
+     "coupled_mm": 19.78,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_STATUS",
+     "victim": "XY_Z",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Z",
+     "victim": "XY_STATUS",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    }
+   ],
+   "against_round 2b": {
+    "pairs_new": 0,
+    "pairs_gone": 0,
+    "largest_rises": [
+     {
+      "aggressor": "Z_P",
+      "victim": "Z_N",
+      "from": 0.004,
+      "to": 0.004,
+      "coupled_mm": [
+       13.8,
+       13.8
+      ],
+      "model_gap_mm": [
+       0.387,
+       0.387
+      ]
+     },
+     {
+      "aggressor": "Z_P",
+      "victim": "Y_N",
+      "from": 0.005,
+      "to": 0.005,
+      "coupled_mm": [
+       3.16,
+       3.16
+      ],
+      "model_gap_mm": [
+       0.918,
+       0.918
+      ]
+     },
+     {
+      "aggressor": "Z_P",
+      "victim": "ST_P",
+      "from": 0.004,
+      "to": 0.004,
+      "coupled_mm": [
+       7.47,
+       7.47
+      ],
+      "model_gap_mm": [
+       0.233,
+       0.233
+      ]
+     },
+     {
+      "aggressor": "Z_N",
+      "victim": "Z_P",
+      "from": 0.004,
+      "to": 0.004,
+      "coupled_mm": [
+       13.8,
+       13.8
+      ],
+      "model_gap_mm": [
+       0.387,
+       0.387
+      ]
+     },
+     {
+      "aggressor": "Z_N",
+      "victim": "Y_P",
+      "from": 0.001,
+      "to": 0.001,
+      "coupled_mm": [
+       2.7,
+       2.7
+      ],
+      "model_gap_mm": [
+       0.449,
+       0.449
+      ]
+     },
+     {
+      "aggressor": "Z_N",
+      "victim": "Y_N",
+      "from": 0.007,
+      "to": 0.007,
+      "coupled_mm": [
+       3.72,
+       3.72
+      ],
+      "model_gap_mm": [
+       0.645,
+       0.645
+      ]
+     },
+     {
+      "aggressor": "Y_P",
+      "victim": "Z_N",
+      "from": 0.001,
+      "to": 0.001,
+      "coupled_mm": [
+       2.7,
+       2.7
+      ],
+      "model_gap_mm": [
+       0.449,
+       0.449
+      ]
+     },
+     {
+      "aggressor": "Y_N",
+      "victim": "Z_P",
+      "from": 0.005,
+      "to": 0.005,
+      "coupled_mm": [
+       3.16,
+       3.16
+      ],
+      "model_gap_mm": [
+       0.918,
+       0.918
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "rerun_of_first_board_against_committed": {
+  "same_pairs": false,
+  "largest_difference_in_share_of_limit": 0.03015009028278373
+ }
+}

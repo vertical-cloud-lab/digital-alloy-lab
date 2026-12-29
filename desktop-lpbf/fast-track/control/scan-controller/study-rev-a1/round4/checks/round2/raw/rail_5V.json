@@ -1,0 +1,213 @@
+{
+ "net": "+5V",
+ "from": "L1.2",
+ "rows": [
+  {
+   "pad": "L1.2",
+   "value": "33uH",
+   "at": [
+    162.15,
+    37.845
+   ],
+   "path_mm": 0.0,
+   "layer_changes": 0,
+   "by_layer_width_mm": {}
+  },
+  {
+   "pad": "D3.2",
+   "value": "B5819W",
+   "at": [
+    160.79,
+    45.84
+   ],
+   "path_mm": 9.4,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 2.2,
+    "In2.Cu 0.4 mm": 7.2
+   }
+  },
+  {
+   "pad": "C7.2",
+   "value": "3.3nF",
+   "at": [
+    156.9,
+    30.295
+   ],
+   "path_mm": 11.9,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 2.2,
+    "In2.Cu 0.4 mm": 9.7
+   }
+  },
+  {
+   "pad": "R1.1",
+   "value": "31.6k 1%",
+   "at": [
+    154.65,
+    42.98
+   ],
+   "path_mm": 16.4,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 9.3,
+    "In2.Cu 0.4 mm": 7.2
+   }
+  },
+  {
+   "pad": "C33.1",
+   "value": "10uF",
+   "at": [
+    115.7,
+    42.95
+   ],
+   "path_mm": 62.4,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 55.2,
+    "In2.Cu 0.4 mm": 7.2
+   }
+  },
+  {
+   "pad": "PS2.2",
+   "value": "B0512S-1WR3",
+   "at": [
+    110.7,
+    48.73
+   ],
+   "path_mm": 64.7,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 57.5,
+    "In2.Cu 0.4 mm": 7.2
+   }
+  },
+  {
+   "pad": "C18.1",
+   "value": "10uF",
+   "at": [
+    69.35,
+    46.73
+   ],
+   "path_mm": 106.3,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 99.1,
+    "In2.Cu 0.4 mm": 7.2
+   }
+  },
+  {
+   "pad": "PS1.2",
+   "value": "B0505S-1WR3",
+   "at": [
+    63.0,
+    48.73
+   ],
+   "path_mm": 113.4,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 106.3,
+    "In2.Cu 0.4 mm": 7.2
+   }
+  },
+  {
+   "pad": "C4.1",
+   "value": "22uF",
+   "at": [
+    24.075,
+    24.3
+   ],
+   "path_mm": 172.9,
+   "layer_changes": 3,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 107.3,
+    "In2.Cu 0.4 mm": 65.6
+   }
+  },
+  {
+   "pad": "R7.1",
+   "value": "2.2k",
+   "at": [
+    24.175,
+    21.8
+   ],
+   "path_mm": 175.4,
+   "layer_changes": 3,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 109.8,
+    "In2.Cu 0.4 mm": 65.6
+   }
+  },
+  {
+   "pad": "U2.3",
+   "value": "AMS1117-3.3",
+   "at": [
+    26.85,
+    24.3
+   ],
+   "path_mm": 175.5,
+   "layer_changes": 3,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 110.0,
+    "In2.Cu 0.4 mm": 65.6
+   }
+  },
+  {
+   "pad": "C5.1",
+   "value": "22uF",
+   "at": [
+    26.85,
+    27.075
+   ],
+   "path_mm": 178.3,
+   "layer_changes": 3,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 112.7,
+    "In2.Cu 0.4 mm": 65.6
+   }
+  },
+  {
+   "pad": "C12.1",
+   "value": "10uF",
+   "at": [
+    29.4,
+    27.3
+   ],
+   "path_mm": 180.6,
+   "layer_changes": 3,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 115.1,
+    "In2.Cu 0.4 mm": 65.6
+   }
+  },
+  {
+   "pad": "TP2.1",
+   "value": "5V",
+   "at": [
+    23.6,
+    27.3
+   ],
+   "path_mm": 181.3,
+   "layer_changes": 3,
+   "by_layer_width_mm": {
+    "F.Cu 0.4 mm": 115.8,
+    "In2.Cu 0.4 mm": 65.6
+   }
+  },
+  {
+   "pad": "J6.9",
+   "value": "W5500 module",
+   "at": [
+    14.0,
+    25.16
+   ],
+   "path_mm": 181.8,
+   "layer_changes": 2,
+   "by_layer_width_mm": {
+    "In2.Cu 0.4 mm": 75.6,
+    "F.Cu 0.4 mm": 106.3
+   }
+  }
+ ]
+}

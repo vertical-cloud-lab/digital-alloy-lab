@@ -1,0 +1,4319 @@
+{
+ "startup": {
+  "planned": {
+   "states": 114,
+   "marking": false,
+   "light_not_asked": 0,
+   "light_beam_not_moving": 0,
+   "ended_laser_enabled": 0,
+   "stops": {
+    "laser not answering at connect": [
+     "host on",
+     "start the program"
+    ],
+    "operator prompt not answered": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) a prompt times out"
+    ],
+    "SCANNER_FAULT at arm": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) arming steps run"
+    ],
+    "ARM refused: PERMIT": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "head +/-15 V on",
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) arming steps run",
+     "(time) first scan starts"
+    ]
+   },
+   "order_rules": []
+  },
+  "beat": {
+   "states": 132,
+   "marking": true,
+   "light_not_asked": 0,
+   "light_beam_not_moving": 0,
+   "ended_laser_enabled": 0,
+   "stops": {
+    "laser not answering at connect": [
+     "host on",
+     "start the program"
+    ],
+    "operator prompt not answered": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) a prompt times out"
+    ],
+    "SCANNER_FAULT at arm": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) arming steps run"
+    ],
+    "ARM refused: PERMIT": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "head +/-15 V on",
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) arming steps run",
+     "(time) first scan starts"
+    ]
+   },
+   "order_rules": [
+    [
+     "cabinet 24 V on",
+     "SAFETY RESET"
+    ],
+    [
+     "cabinet 24 V on",
+     "LASER START"
+    ],
+    [
+     "cabinet 24 V on",
+     "board RESET"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) purge done"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) heat and home done"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) arming steps run"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) first scan starts"
+    ],
+    [
+     "host on",
+     "board RESET"
+    ],
+    [
+     "host on",
+     "start the program"
+    ],
+    [
+     "host on",
+     "(time) purge done"
+    ],
+    [
+     "host on",
+     "(time) heat and home done"
+    ],
+    [
+     "host on",
+     "(time) arming steps run"
+    ],
+    [
+     "host on",
+     "(time) first scan starts"
+    ],
+    [
+     "laser mains and key on",
+     "LASER START"
+    ],
+    [
+     "laser mains and key on",
+     "board RESET"
+    ],
+    [
+     "laser mains and key on",
+     "start the program"
+    ],
+    [
+     "laser mains and key on",
+     "(time) purge done"
+    ],
+    [
+     "laser mains and key on",
+     "(time) heat and home done"
+    ],
+    [
+     "laser mains and key on",
+     "(time) arming steps run"
+    ],
+    [
+     "laser mains and key on",
+     "(time) first scan starts"
+    ],
+    [
+     "head +/-15 V on",
+     "(time) arming steps run"
+    ],
+    [
+     "head +/-15 V on",
+     "(time) first scan starts"
+    ],
+    [
+     "lid closed, key on",
+     "SAFETY RESET"
+    ],
+    [
+     "lid closed, key on",
+     "LASER START"
+    ],
+    [
+     "lid closed, key on",
+     "(time) arming steps run"
+    ],
+    [
+     "lid closed, key on",
+     "(time) first scan starts"
+    ],
+    [
+     "SAFETY RESET",
+     "LASER START"
+    ],
+    [
+     "SAFETY RESET",
+     "(time) arming steps run"
+    ],
+    [
+     "SAFETY RESET",
+     "(time) first scan starts"
+    ],
+    [
+     "LASER START",
+     "(time) arming steps run"
+    ],
+    [
+     "LASER START",
+     "(time) first scan starts"
+    ],
+    [
+     "board RESET",
+     "(time) first scan starts"
+    ],
+    [
+     "start the program",
+     "board RESET"
+    ],
+    [
+     "start the program",
+     "(time) purge done"
+    ],
+    [
+     "start the program",
+     "(time) heat and home done"
+    ],
+    [
+     "start the program",
+     "(time) arming steps run"
+    ],
+    [
+     "start the program",
+     "(time) first scan starts"
+    ]
+   ]
+  },
+  "fixed": {
+   "states": 135,
+   "marking": true,
+   "light_not_asked": 0,
+   "light_beam_not_moving": 0,
+   "ended_laser_enabled": 0,
+   "stops": {
+    "laser not answering at connect": [
+     "host on",
+     "start the program"
+    ],
+    "operator prompt not answered": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) a prompt times out"
+    ],
+    "SCANNER_FAULT at arm": [
+     "cabinet 24 V on",
+     "host on",
+     "laser mains and key on",
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "(time) purge done",
+     "(time) heat and home done",
+     "(time) arming steps run"
+    ]
+   },
+   "order_rules": [
+    [
+     "cabinet 24 V on",
+     "SAFETY RESET"
+    ],
+    [
+     "cabinet 24 V on",
+     "LASER START"
+    ],
+    [
+     "cabinet 24 V on",
+     "board RESET"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) purge done"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) heat and home done"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) arming steps run"
+    ],
+    [
+     "cabinet 24 V on",
+     "(time) first scan starts"
+    ],
+    [
+     "host on",
+     "board RESET"
+    ],
+    [
+     "host on",
+     "start the program"
+    ],
+    [
+     "host on",
+     "(time) purge done"
+    ],
+    [
+     "host on",
+     "(time) heat and home done"
+    ],
+    [
+     "host on",
+     "(time) arming steps run"
+    ],
+    [
+     "host on",
+     "(time) first scan starts"
+    ],
+    [
+     "laser mains and key on",
+     "LASER START"
+    ],
+    [
+     "laser mains and key on",
+     "board RESET"
+    ],
+    [
+     "laser mains and key on",
+     "start the program"
+    ],
+    [
+     "laser mains and key on",
+     "(time) purge done"
+    ],
+    [
+     "laser mains and key on",
+     "(time) heat and home done"
+    ],
+    [
+     "laser mains and key on",
+     "(time) arming steps run"
+    ],
+    [
+     "laser mains and key on",
+     "(time) first scan starts"
+    ],
+    [
+     "head +/-15 V on",
+     "(time) arming steps run"
+    ],
+    [
+     "head +/-15 V on",
+     "(time) first scan starts"
+    ],
+    [
+     "lid closed, key on",
+     "SAFETY RESET"
+    ],
+    [
+     "lid closed, key on",
+     "LASER START"
+    ],
+    [
+     "lid closed, key on",
+     "(time) arming steps run"
+    ],
+    [
+     "lid closed, key on",
+     "(time) first scan starts"
+    ],
+    [
+     "SAFETY RESET",
+     "LASER START"
+    ],
+    [
+     "SAFETY RESET",
+     "(time) arming steps run"
+    ],
+    [
+     "SAFETY RESET",
+     "(time) first scan starts"
+    ],
+    [
+     "LASER START",
+     "(time) arming steps run"
+    ],
+    [
+     "LASER START",
+     "(time) first scan starts"
+    ],
+    [
+     "board RESET",
+     "(time) first scan starts"
+    ],
+    [
+     "start the program",
+     "board RESET"
+    ],
+    [
+     "start the program",
+     "(time) purge done"
+    ],
+    [
+     "start the program",
+     "(time) heat and home done"
+    ],
+    [
+     "start the program",
+     "(time) arming steps run"
+    ],
+    [
+     "start the program",
+     "(time) first scan starts"
+    ]
+   ]
+  }
+ },
+ "faults": {
+  "shipped": {
+   "While marking: E-stop pressed, or a lid opened": {
+    "light_s": 0.017,
+    "beam": "moving",
+    "ended_by": "firmware: SAFETY_OK low",
+    "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: O2 rises past the analyzer's set point": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      0.05,
+      "supervisor: O2 reading"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "O2_HIGH",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The sample valve's coil loses power": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Host loses power": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: USB cable pulled": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor process killed": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor loop hangs, process alive": {
+    "light_s": 0.333,
+    "beam": "moving",
+    "ended_by": "board: host-beat permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Host-beat source or its wire fails": {
+    "light_s": 0.333,
+    "beam": "moving",
+    "ended_by": "board: host-beat permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 0 hangs": {
+    "light_s": 0.0061,
+    "beam": "moving",
+    "ended_by": "board: firmware watchdog",
+    "then": [
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 1 hangs (frames stop)": {
+    "light_s": 3.8e-05,
+    "beam": "still",
+    "ended_by": "board: frame watchdog",
+    "then": [
+     [
+      0.0061,
+      "board: firmware watchdog"
+     ],
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      0.134,
+      "board: dwell limit"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Field plug (J4) pulled": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      0.002,
+      "firmware: SAFETY_OK low"
+     ],
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The list holds the gate on with the mirrors still": {
+    "light_s": 0.134,
+    "beam": "still",
+    "ended_by": "board: dwell limit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: E-stop pressed, or a lid opened": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: O2 rises past the analyzer's set point": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: The sample valve's coil loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: USB cable pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor process killed": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor loop hangs, process alive": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host-beat source or its wire fails": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 0 hangs": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 1 hangs (frames stop)": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Field plug (J4) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "controller fault INTERLOCK at start",
+     "emon": false,
+     "latch": false
+    }
+   }
+  },
+  "fixed": {
+   "While marking: E-stop pressed, or a lid opened": {
+    "light_s": 0.017,
+    "beam": "moving",
+    "ended_by": "firmware: SAFETY_OK low",
+    "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: O2 rises past the analyzer's set point": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      0.05,
+      "supervisor: O2 reading"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "O2_HIGH",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The sample valve's coil loses power": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Host loses power": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: USB cable pulled": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor process killed": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor loop hangs, process alive": {
+    "light_s": 0.333,
+    "beam": "moving",
+    "ended_by": "board: host-beat permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Host-beat source or its wire fails": {
+    "light_s": 0.333,
+    "beam": "moving",
+    "ended_by": "board: host-beat permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 0 hangs": {
+    "light_s": 0.0061,
+    "beam": "moving",
+    "ended_by": "board: firmware watchdog",
+    "then": [
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 1 hangs (frames stop)": {
+    "light_s": 3.8e-05,
+    "beam": "still",
+    "ended_by": "board: frame watchdog",
+    "then": [
+     [
+      0.0061,
+      "board: firmware watchdog"
+     ],
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      0.134,
+      "board: dwell limit"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head's +/-15 V lost": {
+    "light_s": 0.002,
+    "beam": "loose",
+    "ended_by": "firmware: head status",
+    "then": [
+     [
+      0.25,
+      "supervisor: head status"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HEAD",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head cable (J2) pulled": {
+    "light_s": 0.002,
+    "beam": "loose",
+    "ended_by": "firmware: head status",
+    "then": [
+     [
+      0.25,
+      "supervisor: head status"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HEAD",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head reports a fault in its status word": {
+    "light_s": 0.002,
+    "beam": "loose",
+    "ended_by": "firmware: head status",
+    "then": [
+     [
+      0.25,
+      "supervisor: head status"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HEAD",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Field plug (J4) pulled": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      0.002,
+      "firmware: SAFETY_OK low"
+     ],
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The list holds the gate on with the mirrors still": {
+    "light_s": 0.134,
+    "beam": "still",
+    "ended_by": "board: dwell limit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: E-stop pressed, or a lid opened": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: O2 rises past the analyzer's set point": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: The sample valve's coil loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: USB cable pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor process killed": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor loop hangs, process alive": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host-beat source or its wire fails": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 0 hangs": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 1 hangs (frames stop)": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head's +/-15 V lost": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HEAD",
+     "sup": "stopped",
+     "sup_fault": "controller fault HEAD at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head cable (J2) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HEAD",
+     "sup": "stopped",
+     "sup_fault": "controller fault HEAD at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head reports a fault in its status word": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HEAD",
+     "sup": "stopped",
+     "sup_fault": "controller fault HEAD at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Field plug (J4) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "controller fault INTERLOCK at start",
+     "emon": false,
+     "latch": false
+    }
+   }
+  },
+  "no_mod": {
+   "While marking: E-stop pressed, or a lid opened": {
+    "light_s": 0.017,
+    "beam": "moving",
+    "ended_by": "firmware: SAFETY_OK low",
+    "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: O2 rises past the analyzer's set point": {
+    "light_s": 0.002201,
+    "beam": "moving",
+    "ended_by": "firmware: permit low",
+    "then": [
+     [
+      0.05,
+      "supervisor: O2 reading"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "O2_HIGH",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The sample valve's coil loses power": {
+    "light_s": 0.002201,
+    "beam": "moving",
+    "ended_by": "firmware: permit low",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Host loses power": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.335,
+      "firmware: permit low"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: USB cable pulled": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor process killed": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.335,
+      "firmware: permit low"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor loop hangs, process alive": {
+    "light_s": 0.335,
+    "beam": "moving",
+    "ended_by": "firmware: permit low",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Host-beat source or its wire fails": {
+    "light_s": 0.335,
+    "beam": "moving",
+    "ended_by": "firmware: permit low",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 0 hangs": {
+    "light_s": 0.0061,
+    "beam": "moving",
+    "ended_by": "board: firmware watchdog",
+    "then": [
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 1 hangs (frames stop)": {
+    "light_s": 3.8e-05,
+    "beam": "still",
+    "ended_by": "board: frame watchdog",
+    "then": [
+     [
+      0.0061,
+      "board: firmware watchdog"
+     ],
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Field plug (J4) pulled": {
+    "light_s": 0.002,
+    "beam": "moving",
+    "ended_by": "firmware: SAFETY_OK low",
+    "then": [
+     [
+      0.002201,
+      "firmware: permit low"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The list holds the gate on with the mirrors still": {
+    "light_s": 0.136,
+    "beam": "still",
+    "ended_by": "firmware: permit low",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: E-stop pressed, or a lid opened": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: O2 rises past the analyzer's set point": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: The sample valve's coil loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: USB cable pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor process killed": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor loop hangs, process alive": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host-beat source or its wire fails": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 0 hangs": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 1 hangs (frames stop)": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Field plug (J4) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "controller fault INTERLOCK at start",
+     "emon": false,
+     "latch": false
+    }
+   }
+  },
+  "no_mod_no_analog": {
+   "While marking: E-stop pressed, or a lid opened": {
+    "light_s": 0.065,
+    "beam": "moving",
+    "ended_by": "supervisor: SAFETY_OK low",
+    "then": [
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      10.017,
+      "supervisor: controller fault, found at the next layer's start"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: O2 rises past the analyzer's set point": {
+    "light_s": 0.05,
+    "beam": "moving",
+    "ended_by": "supervisor: O2 reading",
+    "then": [
+     [
+      10.002201,
+      "supervisor: controller fault, found at the next layer's start"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "O2_HIGH",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The sample valve's coil loses power": {
+    "light_s": 10.002201,
+    "beam": "moving",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.065,
+    "beam": "loose",
+    "ended_by": "supervisor: SAFETY_OK low",
+    "then": [
+     [
+      0.25,
+      "supervisor: head status"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      10.002,
+      "supervisor: controller fault, found at the next layer's start"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.065,
+    "beam": "loose",
+    "ended_by": "supervisor: SAFETY_OK low",
+    "then": [
+     [
+      0.25,
+      "supervisor: head status"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      10.002,
+      "supervisor: controller fault, found at the next layer's start"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Host loses power": {
+    "light_s": null,
+    "beam": "moving",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: USB cable pulled": {
+    "light_s": 1.0,
+    "beam": "moving",
+    "ended_by": "supervisor: controller silent",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor process killed": {
+    "light_s": null,
+    "beam": "moving",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor loop hangs, process alive": {
+    "light_s": null,
+    "beam": "moving",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Host-beat source or its wire fails": {
+    "light_s": 10.335,
+    "beam": "moving",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 0 hangs": {
+    "light_s": 1.0,
+    "beam": "moving",
+    "ended_by": "supervisor: controller silent",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 1 hangs (frames stop)": {
+    "light_s": 1.1,
+    "beam": "still",
+    "ended_by": "supervisor: controller silent",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico restarts": {
+    "light_s": 1.0,
+    "beam": "still",
+    "ended_by": "firmware: started again",
+    "then": [
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Frames no longer reach the mirrors, status word still good": {
+    "light_s": null,
+    "beam": "still",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Laser cable (J3) pulled": {
+    "light_s": null,
+    "beam": "moving",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Field plug (J4) pulled": {
+    "light_s": 10.002,
+    "beam": "moving",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The list holds the gate on with the mirrors still": {
+    "light_s": 10.136,
+    "beam": "still",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: E-stop pressed, or a lid opened": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: O2 rises past the analyzer's set point": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: The sample valve's coil loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host loses power": {
+    "light_s": null,
+    "beam": "still",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: USB cable pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor process killed": {
+    "light_s": null,
+    "beam": "still",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor loop hangs, process alive": {
+    "light_s": null,
+    "beam": "still",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host-beat source or its wire fails": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 0 hangs": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 1 hangs (frames stop)": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Frames no longer reach the mirrors, status word still good": {
+    "light_s": null,
+    "beam": "still",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser cable (J3) pulled": {
+    "light_s": null,
+    "beam": "moving",
+    "ended_by": "nothing",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Field plug (J4) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "controller fault INTERLOCK at start",
+     "emon": false,
+     "latch": false
+    }
+   }
+  },
+  "free_beat": {
+   "While marking: E-stop pressed, or a lid opened": {
+    "light_s": 0.017,
+    "beam": "moving",
+    "ended_by": "firmware: SAFETY_OK low",
+    "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: O2 rises past the analyzer's set point": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      0.05,
+      "supervisor: O2 reading"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "O2_HIGH",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The sample valve's coil loses power": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Host loses power": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: USB cable pulled": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor process killed": {
+    "light_s": 0.252,
+    "beam": "moving",
+    "ended_by": "firmware: host silent",
+    "then": [
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "While marking: Supervisor loop hangs, process alive": {
+    "light_s": 60.0,
+    "beam": "moving",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Host-beat source or its wire fails": {
+    "light_s": 0.333,
+    "beam": "moving",
+    "ended_by": "board: host-beat permit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 0 hangs": {
+    "light_s": 0.0061,
+    "beam": "moving",
+    "ended_by": "board: firmware watchdog",
+    "then": [
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      1.0,
+      "supervisor: controller silent"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico core 1 hangs (frames stop)": {
+    "light_s": 3.8e-05,
+    "beam": "still",
+    "ended_by": "board: frame watchdog",
+    "then": [
+     [
+      0.0061,
+      "board: firmware watchdog"
+     ],
+     [
+      0.1,
+      "firmware: chip watchdog"
+     ],
+     [
+      0.134,
+      "board: dwell limit"
+     ],
+     [
+      null,
+      "nothing"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "LINK_LOST",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "While marking: Field plug (J4) pulled": {
+    "light_s": 0.000201,
+    "beam": "moving",
+    "ended_by": "board: O2 and valve permit",
+    "then": [
+     [
+      0.002,
+      "firmware: SAFETY_OK low"
+     ],
+     [
+      0.333,
+      "board: host-beat permit"
+     ],
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "While marking: The list holds the gate on with the mirrors still": {
+    "light_s": 0.134,
+    "beam": "still",
+    "ended_by": "board: dwell limit",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "CONTROLLER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: E-stop pressed, or a lid opened": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: O2 rises past the analyzer's set point": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: The sample valve's coil loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Cabinet 24 V lost; host, laser and head supply stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "INTERLOCK_OPEN",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Host loses power": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: USB cable pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor process killed": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "HOST",
+     "sup": "none",
+     "sup_fault": "",
+     "emon": true,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Supervisor loop hangs, process alive": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "hung",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Host-beat source or its wire fails": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "PERMIT",
+     "sup": "stopped",
+     "sup_fault": "controller fault PERMIT at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 0 hangs": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico core 1 hangs (frames stop)": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "WDT",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Pico restarts": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "idle",
+     "fw_fault": "",
+     "sup": "stopped",
+     "sup_fault": "controller not answering at start",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head's +/-15 V lost": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head cable (J2) pulled": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Head reports a fault in its status word": {
+    "light_s": 0.25,
+    "beam": "loose",
+    "ended_by": "supervisor: head status",
+    "then": [
+     [
+      60.0,
+      "(the list runs out: not a protection)"
+     ]
+    ],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "SCANNER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Frames no longer reach the mirrors, status word still good": {
+    "light_s": 60.0,
+    "beam": "still",
+    "ended_by": "(the list runs out: not a protection)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser fault": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "STOPPED",
+     "sup": "stopped",
+     "sup_fault": "LASER_FAULT",
+     "emon": false,
+     "latch": false
+    }
+   },
+   "In the armed pause, then the next layer starts: Laser cable (J3) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "armed",
+     "fw_fault": "",
+     "sup": "ready",
+     "sup_fault": "",
+     "emon": true,
+     "latch": true
+    }
+   },
+   "In the armed pause, then the next layer starts: Field plug (J4) pulled": {
+    "light_s": 0.0,
+    "beam": "-",
+    "ended_by": "(no light after the fault)",
+    "then": [],
+    "end": {
+     "fw": "fault",
+     "fw_fault": "INTERLOCK",
+     "sup": "stopped",
+     "sup_fault": "controller fault INTERLOCK at start",
+     "emon": false,
+     "latch": false
+    }
+   }
+  }
+ },
+ "recovery": {
+  "prompt_only": {
+   "An ordinary finished build (cooled and vented)": {
+    "fewest": [
+     "restart the Pico",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "**never**: every run ends with controller fault PERMIT at start"
+   },
+   "E-stop pressed, or a lid opened": {
+    "fewest": [
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "lid closed, key on \u2192 start the program \u2192 SAFETY RESET \u2192 start the program \u2192 LASER START \u2192 board RESET"
+   },
+   "O2 rises past the analyzer's set point": {
+    "fewest": [
+     "restart the Pico",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "**never**: every run ends with controller fault PERMIT at start"
+   },
+   "The sample valve's coil loses power": {
+    "fewest": [
+     "restart the Pico",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "**never**: every run ends with controller fault PERMIT at start"
+   },
+   "Cabinet 24 V lost; host, laser and head supply stay up": {
+    "fewest": [
+     "cabinet 24 V on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "cabinet 24 V on \u2192 start the program \u2192 SAFETY RESET \u2192 start the program \u2192 LASER START \u2192 board RESET"
+   },
+   "Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "fewest": [
+     "cabinet 24 V on",
+     "head +/-15 V on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "cabinet 24 V on \u2192 head +/-15 V on \u2192 start the program \u2192 SAFETY RESET \u2192 start the program \u2192 LASER START \u2192 board RESET"
+   },
+   "Host loses power": {
+    "fewest": [
+     "host on",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "host on \u2192 start the program \u2192 board RESET"
+   },
+   "USB cable pulled": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Supervisor process killed": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Supervisor loop hangs, process alive": {
+    "fewest": [
+     "restart the Pico",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "**never**: every run ends with controller fault PERMIT at start"
+   },
+   "Host-beat source or its wire fails": {
+    "fewest": [
+     "restart the Pico",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "**never**: every run ends with controller fault PERMIT at start"
+   },
+   "Pico core 0 hangs": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Pico core 1 hangs (frames stop)": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Pico restarts": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Head's +/-15 V lost": {
+    "fewest": [
+     "head +/-15 V on",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "head +/-15 V on \u2192 start the program \u2192 board RESET"
+   },
+   "Head cable (J2) pulled": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Head reports a fault in its status word": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Frames no longer reach the mirrors, status word still good": "not stopped",
+   "Laser fault": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Laser cable (J3) pulled": "not stopped",
+   "Field plug (J4) pulled": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "The list holds the gate on with the mirrors still": {
+    "fewest": [
+     "restart the Pico",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "**never**: every run ends with controller fault PERMIT at start"
+   }
+  },
+  "fixed": {
+   "An ordinary finished build (cooled and vented)": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "E-stop pressed, or a lid opened": {
+    "fewest": [
+     "lid closed, key on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "lid closed, key on \u2192 start the program \u2192 SAFETY RESET \u2192 LASER START \u2192 board RESET"
+   },
+   "O2 rises past the analyzer's set point": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "The sample valve's coil loses power": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Cabinet 24 V lost; host, laser and head supply stay up": {
+    "fewest": [
+     "cabinet 24 V on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "cabinet 24 V on \u2192 start the program \u2192 SAFETY RESET \u2192 LASER START \u2192 board RESET"
+   },
+   "Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
+    "fewest": [
+     "cabinet 24 V on",
+     "head +/-15 V on",
+     "SAFETY RESET",
+     "LASER START",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "cabinet 24 V on \u2192 head +/-15 V on \u2192 start the program \u2192 SAFETY RESET \u2192 LASER START \u2192 board RESET"
+   },
+   "Host loses power": {
+    "fewest": [
+     "host on",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "host on \u2192 start the program \u2192 board RESET"
+   },
+   "USB cable pulled": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Supervisor process killed": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Supervisor loop hangs, process alive": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Host-beat source or its wire fails": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Pico core 0 hangs": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Pico core 1 hangs (frames stop)": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Pico restarts": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Head's +/-15 V lost": {
+    "fewest": [
+     "head +/-15 V on",
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "head +/-15 V on \u2192 start the program \u2192 board RESET"
+   },
+   "Head cable (J2) pulled": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Head reports a fault in its status word": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Frames no longer reach the mirrors, status word still good": "not stopped",
+   "Laser fault": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "Laser cable (J3) pulled": "not stopped",
+   "Field plug (J4) pulled": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   },
+   "The list holds the gate on with the mirrors still": {
+    "fewest": [
+     "start the program",
+     "board RESET"
+    ],
+    "by_prompts": "start the program \u2192 board RESET"
+   }
+  }
+ }
+}

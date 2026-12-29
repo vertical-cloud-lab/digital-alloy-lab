@@ -1,0 +1,1023 @@
+{
+ "reference_texts": 227,
+ "hard_to_read": 32,
+ "counts": {
+  "more_than_half_removed_near_pads": 0,
+  "15_to_50_pct_removed": 0,
+  "overlapping_another_reference": 27,
+  "under_another_parts_body": 5
+ },
+ "silkscreen_labels": [
+  {
+   "text": "1",
+   "at": [
+    92.5,
+    89.6
+   ],
+   "h": 0.7,
+   "w": 0.15
+  },
+  {
+   "text": "2",
+   "at": [
+    97.1,
+    89.6
+   ],
+   "h": 0.7,
+   "w": 0.15
+  },
+  {
+   "text": "3",
+   "at": [
+    100.2,
+    89.6
+   ],
+   "h": 0.7,
+   "w": 0.15
+  },
+  {
+   "text": "4",
+   "at": [
+    104.7,
+    89.6
+   ],
+   "h": 0.7,
+   "w": 0.15
+  },
+  {
+   "text": "5V_L",
+   "at": [
+    80.6,
+    63.4
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "ARM",
+   "at": [
+    91.0,
+    23.6
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "1",
+   "at": [
+    120.0,
+    89.6
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "2",
+   "at": [
+    124.0,
+    89.6
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "3",
+   "at": [
+    127.8,
+    89.6
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "4",
+   "at": [
+    131.5,
+    89.6
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "5",
+   "at": [
+    136.1,
+    89.6
+   ],
+   "h": 0.8,
+   "w": 0.15
+  },
+  {
+   "text": "ISOLATION BARRIER  3.5 mm",
+   "at": [
+    14.0,
+    50.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "5V",
+   "at": [
+    21.4,
+    27.3
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "W5500 (option)",
+   "at": [
+    25.0,
+    17.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "XY_Y",
+   "at": [
+    26.3,
+    41.8
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "XY_X",
+   "at": [
+    34.9,
+    39.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "3V3_H",
+   "at": [
+    41.2,
+    77.7
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "RP2350 reads it only",
+   "at": [
+    42.9,
+    29.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "logic only, no code",
+   "at": [
+    43.7,
+    28.2
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "RS-422 DRIVERS",
+   "at": [
+    44.0,
+    76.3
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "XY_CLK",
+   "at": [
+    44.3,
+    41.8
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "XY2-100 to the hurrySCAN 25",
+   "at": [
+    46.0,
+    79.5
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "RESET 1",
+   "at": [
+    48.9,
+    33.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GND 2",
+   "at": [
+    49.6,
+    35.6
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "issue 551   BYU Vertical Cloud Lab   2026-12",
+   "at": [
+    50.0,
+    6.2
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "RESET",
+   "at": [
+    59.9,
+    38.6
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "XY_SYNC",
+   "at": [
+    60.2,
+    9.7
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "WD_HB",
+   "at": [
+    60.9,
+    19.7
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "P2_OK",
+   "at": [
+    64.5,
+    41.4
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GND_H",
+   "at": [
+    64.5,
+    83.4
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "WATCHDOG AND GATE LOGIC",
+   "at": [
+    79.5,
+    9.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "12V_L",
+   "at": [
+    81.6,
+    71.6
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GATE DRIVER",
+   "at": [
+    84.0,
+    85.5
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GATE_OUT",
+   "at": [
+    84.9,
+    87.7
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "DAC_OUT",
+   "at": [
+    88.6,
+    71.1
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "T_MAX 430 ms",
+   "at": [
+    90.7,
+    24.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "3V3",
+   "at": [
+    96.7,
+    12.3
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "AOUT",
+   "at": [
+    97.0,
+    84.6
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GATE_DRV",
+   "at": [
+    99.7,
+    21.7
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GATE_REQ",
+   "at": [
+    101.4,
+    17.3
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "0-10 V DAC",
+   "at": [
+    106.5,
+    67.5
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GND_L",
+   "at": [
+    109.7,
+    88.7
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "DWELL_WIN",
+   "at": [
+    109.9,
+    31.2
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "1 GATE",
+   "at": [
+    110.5,
+    94.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "2 GND",
+   "at": [
+    110.5,
+    95.6
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "3 AOUT",
+   "at": [
+    110.5,
+    97.2
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "4 GND",
+   "at": [
+    110.5,
+    98.8
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "PERMIT",
+   "at": [
+    112.0,
+    35.6
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GATE_FINAL",
+   "at": [
+    113.8,
+    38.4
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "IN1",
+   "at": [
+    120.9,
+    82.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "IN2",
+   "at": [
+    124.7,
+    82.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "IN3",
+   "at": [
+    128.5,
+    82.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "STATUS INPUTS",
+   "at": [
+    131.2,
+    61.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "5 V\nmax",
+   "at": [
+    132.3,
+    80.4
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "IN4",
+   "at": [
+    132.3,
+    82.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "0V",
+   "at": [
+    136.1,
+    82.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "2 GND",
+   "at": [
+    153.3,
+    87.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "24 V to 5 V buck",
+   "at": [
+    156.3,
+    50.3
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "GND",
+   "at": [
+    156.8,
+    45.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "24V",
+   "at": [
+    143.0,
+    29.4
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "1 +24V",
+   "at": [
+    146.1,
+    84.8
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "SERVICE",
+   "at": [
+    158.5,
+    30.8
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "LASER (isolated)",
+   "at": [
+    103.0,
+    80.5
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "FIELD (isolated)",
+   "at": [
+    128.5,
+    70.0
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "Pico 2",
+   "at": [
+    131.2,
+    33.0
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "24 V IN",
+   "at": [
+    153.0,
+    85.0
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "HEAD (isolated)",
+   "at": [
+    13.0,
+    54.5
+   ],
+   "h": 1.2,
+   "w": 0.24
+  },
+  {
+   "text": "LOGIC",
+   "at": [
+    12.0,
+    46.0
+   ],
+   "h": 1.3,
+   "w": 0.26
+  },
+  {
+   "text": "GATE PERMIT",
+   "at": [
+    44.8,
+    26.0
+   ],
+   "h": 1.3,
+   "w": 0.26
+  },
+  {
+   "text": "FT-1 SCAN CONTROLLER   rev A1",
+   "at": [
+    50.0,
+    3.2
+   ],
+   "h": 1.5,
+   "w": 0.3
+  }
+ ],
+ "test_points": [
+  {
+   "ref": "TP1",
+   "name_in_design": "24V",
+   "net": "+24V",
+   "at": [
+    146.1,
+    29.1
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.4,
+   "nearest_other_pad": "C3.2 (GND)",
+   "name_printed_nearby": [
+    "24V"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP2",
+   "name_in_design": "5V",
+   "net": "+5V",
+   "at": [
+    23.6,
+    27.3
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 2.12,
+   "nearest_other_pad": "U2.3 (+5V)",
+   "name_printed_nearby": [
+    "5V"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP3",
+   "name_in_design": "GND",
+   "net": "GND",
+   "at": [
+    157.3,
+    43.1
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 0.89,
+   "nearest_other_pad": "C5.2 (GND)",
+   "name_printed_nearby": [
+    "GND"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP10",
+   "name_in_design": "CLK",
+   "net": "XY_CLK",
+   "at": [
+    35.9,
+    41.9
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.73,
+   "nearest_other_pad": "U31.3 (XY_CLK)",
+   "name_printed_nearby": [
+    "XY_X"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP11",
+   "name_in_design": "SYNC",
+   "net": "XY_SYNC",
+   "at": [
+    64.6,
+    9.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.57,
+   "nearest_other_pad": "U10.1 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP12",
+   "name_in_design": "X",
+   "net": "XY_X",
+   "at": [
+    32.6,
+    41.9
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.73,
+   "nearest_other_pad": "U31.5 (XY_X)",
+   "name_printed_nearby": [
+    "XY_X"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP13",
+   "name_in_design": "Y",
+   "net": "XY_Y",
+   "at": [
+    29.3,
+    41.9
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.73,
+   "nearest_other_pad": "U31.8 (GND)",
+   "name_printed_nearby": [
+    "XY_Y"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP14",
+   "name_in_design": "HB",
+   "net": "WD_HB",
+   "at": [
+    64.6,
+    19.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.57,
+   "nearest_other_pad": "U12.1 (GND)",
+   "name_printed_nearby": [
+    "WD_HB"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP15",
+   "name_in_design": "ARM",
+   "net": "ARM",
+   "at": [
+    87.1,
+    21.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.75,
+   "nearest_other_pad": "U13.3 (GND)",
+   "name_printed_nearby": [
+    "ARM"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP16",
+   "name_in_design": "GREQ",
+   "net": "GATE_REQ",
+   "at": [
+    92.1,
+    17.3
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.3,
+   "nearest_other_pad": "C54.2 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP17",
+   "name_in_design": "GDRV",
+   "net": "GATE_DRV",
+   "at": [
+    90.4,
+    21.7
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.7,
+   "nearest_other_pad": "U13.4 (GATE_DRV)",
+   "name_printed_nearby": [
+    "ARM"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP18",
+   "name_in_design": "3V3",
+   "net": "+3V3",
+   "at": [
+    89.6,
+    12.3
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.27,
+   "nearest_other_pad": "C54.1 (+3V3)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP18",
+    "text_at": [
+     92.76,
+     12.35
+    ],
+    "share_removed_near_pads": 0.0,
+    "pads": [],
+    "overlaps_text_of": [
+     "C54"
+    ],
+    "under_body_of": []
+   }
+  },
+  {
+   "ref": "TP19",
+   "name_in_design": "GOUT",
+   "net": "GATE_FINAL",
+   "at": [
+    103.9,
+    38.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.31,
+   "nearest_other_pad": "R12.1 (GATE_FINAL)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP20",
+   "name_in_design": "PRMT",
+   "net": "PERMIT",
+   "at": [
+    103.6,
+    35.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.4,
+   "nearest_other_pad": "TP19.1 (GATE_FINAL)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP21",
+   "name_in_design": "DWL",
+   "net": "DWELL_WIN",
+   "at": [
+    100.1,
+    31.2
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.3,
+   "nearest_other_pad": "D62.1 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP22",
+   "name_in_design": "HOST",
+   "net": "P2_OK",
+   "at": [
+    65.9,
+    39.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.59,
+   "nearest_other_pad": "U55.2 (GND)",
+   "name_printed_nearby": [
+    "P2_OK"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP30",
+   "name_in_design": "3V3H",
+   "net": "+3V3_H",
+   "at": [
+    33.2,
+    77.7
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.52,
+   "nearest_other_pad": "U37.6 (Z_P)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP31",
+   "name_in_design": "GNDH",
+   "net": "GND_H",
+   "at": [
+    56.4,
+    83.4
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.32,
+   "nearest_other_pad": "D20.1 (CLK_N)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP40",
+   "name_in_design": "12VL",
+   "net": "+12V_L",
+   "at": [
+    82.9,
+    73.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.28,
+   "nearest_other_pad": "C50.1 (+12V_L)",
+   "name_printed_nearby": [
+    "12V_L"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP41",
+   "name_in_design": "5VL",
+   "net": "+5V_L",
+   "at": [
+    78.9,
+    61.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.27,
+   "nearest_other_pad": "R32.1 (+5V_L)",
+   "name_printed_nearby": [
+    "5V_L"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP42",
+   "name_in_design": "DAC",
+   "net": "DAC_OUT",
+   "at": [
+    89.9,
+    67.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.85,
+   "nearest_other_pad": "U24.4 (DAC_OUT)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP43",
+   "name_in_design": "AOUT",
+   "net": "AOUT",
+   "at": [
+    97.2,
+    87.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.7,
+   "nearest_other_pad": "J3.2 (GND_L)",
+   "name_printed_nearby": [
+    "2",
+    "3"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP44",
+   "name_in_design": "GATE",
+   "net": "GATE_OUT",
+   "at": [
+    89.8,
+    87.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 0.92,
+   "nearest_other_pad": "C79.1 (GATE_OUT)",
+   "name_printed_nearby": [
+    "1"
+   ],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP45",
+   "name_in_design": "GNDL",
+   "net": "GND_L",
+   "at": [
+    109.8,
+    92.0
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 3.33,
+   "nearest_other_pad": "J3.4 (GND_L)",
+   "name_printed_nearby": [
+    "1 GATE"
+   ],
+   "reference_text_problem": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+PTH file: metric True tools {1: 0.3, 2: 0.4, 3: 0.5, 4: 1.0, 5: 1.4, 6: 1.6, 7: 3.2} hits 457
+NPTH file: metric True tools {} hits 0
+PTH hits by size: {0.3: 351, 0.4: 4, 0.5: 32, 1.0: 53, 1.4: 9, 1.6: 2, 3.2: 6}
+slots in PTH: 0 ; slots in NPTH: 0
+board asks for 457 holes: {'0.3': 351, '0.4': 4, '0.5': 32, '1.0': 53, '1.4': 9, '1.6': 2, '3.2': 6}
+holes the board asks for that are missing from the drill files: []
+holes with another size in the drill files: []
+drill hits with no hole in the board file: 0
+oval (slot) holes asked for: []
+closest hole walls (under 0.5 mm; JLCPCB: via to via 0.2 mm, pad hole to pad hole 0.45 mm): [(0.265, (132.45, 2.51, 0.3), (133.015, 2.5, 0.3)), (0.475, (92.828, 64.301, 0.3), (92.864, 65.075, 0.3)), (0.477, (96.362, 40.2, 0.3), (97.137, 40.15, 0.3)), (0.487, (92.351, 63.675, 0.3), (92.828, 64.301, 0.3)), (0.496, (37.005, 56.15, 0.3), (37.775, 55.95, 0.3)), (0.5, (93.162, 40.65, 0.3), (93.962, 40.65, 0.3))]
+
+through-hole pads of fitted parts: part, pin count, hole, pad, ring
+   J6   (not fitted)  10 x hole 1.0 pad 1.7x1.7 rect      ring 0.35  PinHeader_2x05_P2.54mm_Vertical
+   J6   (not fitted)  10 x hole 1.0 pad 1.7x1.7 circle    ring 0.35  PinHeader_2x05_P2.54mm_Vertical
+   J3                  4 x hole 1.4 pad 2.1x3.6 roundrect ring 0.35  PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal
+   J3                  4 x hole 1.4 pad 2.1x3.6 oval      ring 0.35  PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal
+   JP1                 2 x hole 1.0 pad 1.7x1.7 rect      ring 0.35  PinHeader_1x02_P2.54mm_Vertical
+   JP1                 2 x hole 1.0 pad 1.7x1.7 circle    ring 0.35  PinHeader_1x02_P2.54mm_Vertical
+   J2                  2 x hole 3.2 pad 4.0x4.0 circle    ring 0.40  DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_H
+   J2                 25 x hole 1.0 pad 1.6x1.6 rect      ring 0.30  DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_H
+   J2                 25 x hole 1.0 pad 1.6x1.6 circle    ring 0.30  DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_H
+   JP2                 2 x hole 1.0 pad 1.7x1.7 rect      ring 0.35  PinHeader_1x02_P2.54mm_Vertical
+   JP2                 2 x hole 1.0 pad 1.7x1.7 circle    ring 0.35  PinHeader_1x02_P2.54mm_Vertical
+   J9                  2 x hole 1.0 pad 1.7x1.7 rect      ring 0.35  PinHeader_1x02_P2.54mm_Vertical
+   J9                  2 x hole 1.0 pad 1.7x1.7 circle    ring 0.35  PinHeader_1x02_P2.54mm_Vertical
+   J1                  2 x hole 1.6 pad 2.4x3.6 roundrect ring 0.40  PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal
+   J1                  2 x hole 1.6 pad 2.4x3.6 oval      ring 0.40  PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal
+   PS1                 4 x hole 1.0 pad 1.6x1.6 rect      ring 0.30  SIP-4_B05xxS-1WR3
+   PS1                 4 x hole 1.0 pad 1.6x1.6 circle    ring 0.30  SIP-4_B05xxS-1WR3
+   PS2                 4 x hole 1.0 pad 1.6x1.6 rect      ring 0.30  SIP-4_B05xxS-1WR3
+   PS2                 4 x hole 1.0 pad 1.6x1.6 circle    ring 0.30  SIP-4_B05xxS-1WR3
+   J4                  5 x hole 1.4 pad 2.1x3.6 roundrect ring 0.35  PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal
+   J4                  5 x hole 1.4 pad 2.1x3.6 oval      ring 0.35  PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal
+   J7   (not fitted)   4 x hole 1.0 pad 1.7x1.7 rect      ring 0.35  PinHeader_1x04_P2.54mm_Vertical
+   J7   (not fitted)   4 x hole 1.0 pad 1.7x1.7 circle    ring 0.35  PinHeader_1x04_P2.54mm_Vertical

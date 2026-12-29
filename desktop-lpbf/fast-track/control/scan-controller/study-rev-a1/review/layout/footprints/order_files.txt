@@ -1,0 +1,44 @@
+Plated holes in the drill file:
+  0.3 mm x 347
+  0.4 mm x 4
+  0.5 mm x 32
+  1.0 mm x 53
+  1.4 mm x 9
+  1.6 mm x 2
+  3.2 mm x 6
+Tool under each through-hole pad:
+  J1: board [1.6], drill file [1.6], largest center offset 0.000 mm
+  J3: board [1.4], drill file [1.4], largest center offset 0.000 mm
+  J4: board [1.4], drill file [1.4], largest center offset 0.000 mm
+  J2: board [1.0, 3.2], drill file [1.0, 3.2], largest center offset 0.000 mm
+  J9: board [1.0], drill file [1.0], largest center offset 0.000 mm
+  JP1: board [1.0], drill file [1.0], largest center offset 0.000 mm
+  JP2: board [1.0], drill file [1.0], largest center offset 0.000 mm
+  PS1: board [1.0], drill file [1.0], largest center offset 0.000 mm
+  PS2: board [1.0], drill file [1.0], largest center offset 0.000 mm
+Apertures flashed at the connector pads (pad 2 of each):
+  F_Cu.gtl     J1: ['O 2.400000X3.600000']
+  F_Cu.gtl     J3: ['O 2.100000X3.600000']
+  F_Cu.gtl     J4: ['O 2.100000X3.600000']
+  In1_Cu.g1    J1: ['O 2.400000X3.600000']
+  In1_Cu.g1    J3: ['O 2.100000X3.600000']
+  In1_Cu.g1    J4: ['O 2.100000X3.600000']
+  In2_Cu.g2    J1: ['O 2.400000X3.600000']
+  In2_Cu.g2    J3: ['O 2.100000X3.600000']
+  In2_Cu.g2    J4: ['O 2.100000X3.600000']
+  B_Cu.gbl     J1: ['O 2.400000X3.600000']
+  B_Cu.gbl     J3: ['O 2.100000X3.600000']
+  B_Cu.gbl     J4: ['O 2.100000X3.600000']
+  F_Mask.gts   J1: ['O 2.400000X3.600000']
+  F_Mask.gts   J3: ['O 2.100000X3.600000']
+  F_Mask.gts   J4: ['O 2.100000X3.600000']
+  B_Mask.gbs   J1: ['O 2.400000X3.600000']
+  B_Mask.gbs   J3: ['O 2.100000X3.600000']
+  B_Mask.gbs   J4: ['O 2.100000X3.600000']
+Paste apertures at the Pico's test pads:
+  TP1 at (160.20, -15.50): 1
+  TP2 at (163.50, -16.50): 0
+  TP3 at (163.50, -14.50): 0
+  TP4 at (156.70, -13.00): 1
+  TP5 at (154.20, -13.00): 1
+  TP6 at (151.70, -13.00): 1

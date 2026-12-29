@@ -1,0 +1,1682 @@
+{
+ "a": "round2b_no1.kicad_pcb",
+ "b": "scan-controller.kicad_pcb",
+ "footprints_only_a": [],
+ "footprints_only_b": [
+  "C79"
+ ],
+ "footprint_diffs": [
+  {
+   "ref": "C10",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C15850"
+    ]
+   }
+  },
+  {
+   "ref": "C14",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C106246"
+    ]
+   }
+  },
+  {
+   "ref": "C15",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C16",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C17",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C18",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C15850"
+    ]
+   }
+  },
+  {
+   "ref": "C19",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C15850"
+    ]
+   }
+  },
+  {
+   "ref": "C20",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C12891"
+    ]
+   }
+  },
+  {
+   "ref": "C22",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C23",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C24",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C25",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C26",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C27",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C28",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C29",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C30",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C31",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C33",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C15850"
+    ]
+   }
+  },
+  {
+   "ref": "C34",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C15850"
+    ]
+   }
+  },
+  {
+   "ref": "C35",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C28323"
+    ]
+   }
+  },
+  {
+   "ref": "C36",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C15850"
+    ]
+   }
+  },
+  {
+   "ref": "C37",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C38",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C39",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C4",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C12891"
+    ]
+   }
+  },
+  {
+   "ref": "C40",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C28323"
+    ]
+   }
+  },
+  {
+   "ref": "C41",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C28323"
+    ]
+   }
+  },
+  {
+   "ref": "C42",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C43",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C106246"
+    ]
+   }
+  },
+  {
+   "ref": "C44",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C1653"
+    ]
+   }
+  },
+  {
+   "ref": "C45",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C46",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C28323"
+    ]
+   }
+  },
+  {
+   "ref": "C47",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C48",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C49",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C28323"
+    ]
+   }
+  },
+  {
+   "ref": "C5",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C12891"
+    ]
+   }
+  },
+  {
+   "ref": "C50",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C52",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C53",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C54",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C6",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C1604"
+    ]
+   }
+  },
+  {
+   "ref": "C60",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C1848"
+    ]
+   }
+  },
+  {
+   "ref": "C61",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C1848"
+    ]
+   }
+  },
+  {
+   "ref": "C62",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C342695"
+    ]
+   }
+  },
+  {
+   "ref": "C63",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C106246"
+    ]
+   }
+  },
+  {
+   "ref": "C64",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C65",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C66",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C67",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C68",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C69",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C7",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C1613"
+    ]
+   }
+  },
+  {
+   "ref": "C70",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C71",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C72",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "C8",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C14663"
+    ]
+   }
+  },
+  {
+   "ref": "J9",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C492401"
+    ]
+   }
+  },
+  {
+   "ref": "JP1",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C492401"
+    ]
+   }
+  },
+  {
+   "ref": "JP2",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C492401"
+    ]
+   }
+  },
+  {
+   "ref": "Q2",
+   "what": "value",
+   "a": "2N7002",
+   "b": "BSS138"
+  },
+  {
+   "ref": "Q2",
+   "what": "fields",
+   "change": {
+    "MPN": [
+     null,
+     "BSS138LT1G"
+    ],
+    "Value": [
+     "2N7002",
+     "BSS138"
+    ],
+    "LCSC": [
+     "C8545",
+     "C82045"
+    ]
+   }
+  },
+  {
+   "ref": "R1",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25967"
+    ]
+   }
+  },
+  {
+   "ref": "R10",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C137745"
+    ]
+   }
+  },
+  {
+   "ref": "R11",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R12",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C22808"
+    ]
+   }
+  },
+  {
+   "ref": "R13",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C22808"
+    ]
+   }
+  },
+  {
+   "ref": "R14",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R15",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R16",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23182"
+    ]
+   }
+  },
+  {
+   "ref": "R17",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23182"
+    ]
+   }
+  },
+  {
+   "ref": "R18",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R19",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R2",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R20",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C22787"
+    ]
+   }
+  },
+  {
+   "ref": "R21",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23228"
+    ]
+   }
+  },
+  {
+   "ref": "R22",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23228"
+    ]
+   }
+  },
+  {
+   "ref": "R23",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C17514"
+    ]
+   }
+  },
+  {
+   "ref": "R24",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C4190"
+    ]
+   }
+  },
+  {
+   "ref": "R26",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C110776"
+    ]
+   }
+  },
+  {
+   "ref": "R27",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C705764"
+    ]
+   }
+  },
+  {
+   "ref": "R28",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C95204"
+    ]
+   }
+  },
+  {
+   "ref": "R29",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23185"
+    ]
+   }
+  },
+  {
+   "ref": "R3",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25967"
+    ]
+   }
+  },
+  {
+   "ref": "R30",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25803"
+    ]
+   }
+  },
+  {
+   "ref": "R31",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R32",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R33",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R34",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C22775"
+    ]
+   }
+  },
+  {
+   "ref": "R35",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R36",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23162"
+    ]
+   }
+  },
+  {
+   "ref": "R37",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C17477"
+    ]
+   }
+  },
+  {
+   "ref": "R38",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C23184"
+    ]
+   }
+  },
+  {
+   "ref": "R4",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25803"
+    ]
+   }
+  },
+  {
+   "ref": "R41",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C17936"
+    ]
+   }
+  },
+  {
+   "ref": "R42",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C17936"
+    ]
+   }
+  },
+  {
+   "ref": "R43",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C17936"
+    ]
+   }
+  },
+  {
+   "ref": "R44",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C114945"
+    ]
+   }
+  },
+  {
+   "ref": "R5",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C2930064"
+    ]
+   }
+  },
+  {
+   "ref": "R51",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R52",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R53",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R54",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R6",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25803"
+    ]
+   }
+  },
+  {
+   "ref": "R60",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C2933177"
+    ]
+   }
+  },
+  {
+   "ref": "R61",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25803"
+    ]
+   }
+  },
+  {
+   "ref": "R62",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R63",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R64",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R65",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R66",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C25804"
+    ]
+   }
+  },
+  {
+   "ref": "R67",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R68",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R69",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C21190"
+    ]
+   }
+  },
+  {
+   "ref": "R7",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C4190"
+    ]
+   }
+  },
+  {
+   "ref": "R8",
+   "what": "value",
+   "a": "100k",
+   "b": "4.7k"
+  },
+  {
+   "ref": "R8",
+   "what": "fields",
+   "change": {
+    "Value": [
+     "100k",
+     "4.7k"
+    ],
+    "LCSC": [
+     null,
+     "C23162"
+    ]
+   }
+  },
+  {
+   "ref": "R9",
+   "what": "value",
+   "a": "100k",
+   "b": "4.7k"
+  },
+  {
+   "ref": "R9",
+   "what": "fields",
+   "change": {
+    "Value": [
+     "100k",
+     "4.7k"
+    ],
+    "LCSC": [
+     null,
+     "C23162"
+    ]
+   }
+  },
+  {
+   "ref": "U20",
+   "what": "value",
+   "a": "6N137S",
+   "b": "6N137S-TA1-L"
+  },
+  {
+   "ref": "U20",
+   "what": "fields",
+   "change": {
+    "MPN": [
+     "6N137S(TA)",
+     "6N137S-TA1-L"
+    ],
+    "Value": [
+     "6N137S",
+     "6N137S-TA1-L"
+    ],
+    "LCSC": [
+     "C16496",
+     "C92651"
+    ]
+   }
+  },
+  {
+   "ref": "U21",
+   "what": "value",
+   "a": "6N137S",
+   "b": "6N137S-TA1-L"
+  },
+  {
+   "ref": "U21",
+   "what": "fields",
+   "change": {
+    "MPN": [
+     "6N137S(TA)",
+     "6N137S-TA1-L"
+    ],
+    "Value": [
+     "6N137S",
+     "6N137S-TA1-L"
+    ],
+    "LCSC": [
+     "C16496",
+     "C92651"
+    ]
+   }
+  },
+  {
+   "ref": "U50",
+   "what": "fields",
+   "change": {
+    "MPN": [
+     null,
+     "SN74LVC1G02DBVT"
+    ],
+    "LCSC": [
+     null,
+     "C2859595"
+    ]
+   }
+  },
+  {
+   "ref": "U53",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C98856"
+    ]
+   }
+  },
+  {
+   "ref": "U55",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C22046"
+    ]
+   }
+  },
+  {
+   "ref": "U56",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C128412"
+    ]
+   }
+  },
+  {
+   "ref": "U57",
+   "what": "fields",
+   "change": {
+    "LCSC": [
+     null,
+     "C22046"
+    ]
+   }
+  }
+ ],
+ "pad_diffs": [],
+ "vias": {
+  "a": 353,
+  "b": 354,
+  "unchanged": 353,
+  "moved": [],
+  "removed": [],
+  "added": [
+   {
+    "net": "GND_L",
+    "at": [
+     97.85,
+     84.4
+    ],
+    "dia": 0.6,
+    "drill": 0.3
+   }
+  ]
+ },
+ "tracks": {
+  "a": 1712,
+  "b": 1721,
+  "unchanged": 1711,
+  "removed": 1,
+  "added": 10,
+  "nets_changed": {
+   "GATE_OUT": {
+    "removed": 0,
+    "added": 4,
+    "removed_len": 0.0,
+    "added_len": 3.955,
+    "a_len": 35.607,
+    "b_len": 39.562,
+    "a_layers": [
+     "F.Cu",
+     "In2.Cu"
+    ],
+    "b_layers": [
+     "F.Cu",
+     "In2.Cu"
+    ],
+    "a_minw": 0.2,
+    "b_minw": 0.2
+   },
+   "GND_L": {
+    "removed": 0,
+    "added": 1,
+    "removed_len": 0.0,
+    "added_len": 0.9,
+    "a_len": 38.647,
+    "b_len": 39.548,
+    "a_layers": [
+     "F.Cu"
+    ],
+    "b_layers": [
+     "F.Cu"
+    ],
+    "a_minw": 0.3,
+    "b_minw": 0.3
+   },
+   "XY_SYNC": {
+    "removed": 1,
+    "added": 5,
+    "removed_len": 68.924,
+    "added_len": 69.565,
+    "a_len": 142.736,
+    "b_len": 143.376,
+    "a_layers": [
+     "F.Cu",
+     "In2.Cu"
+    ],
+    "b_layers": [
+     "F.Cu",
+     "In2.Cu"
+    ],
+    "a_minw": 0.2,
+    "b_minw": 0.2
+   }
+  },
+  "added_widths": {
+   "0.2": 9,
+   "0.3": 1
+  },
+  "removed_widths": {
+   "0.2": 1
+  },
+  "added_layers": {
+   "F.Cu": 10
+  },
+  "removed_layers": {
+   "F.Cu": 1
+  },
+  "added_list": [
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     94.35,
+     87.3
+    ],
+    "e": [
+     96.325,
+     85.3
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     93.5,
+     87.3
+    ],
+    "e": [
+     94.35,
+     87.3
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     93.285,
+     87.5
+    ],
+    "e": [
+     93.35,
+     87.45
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     93.35,
+     87.45
+    ],
+    "e": [
+     93.5,
+     87.3
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GND_L",
+    "layer": "F.Cu",
+    "s": [
+     97.85,
+     84.4
+    ],
+    "e": [
+     97.875,
+     85.3
+    ],
+    "w": 0.3
+   },
+   {
+    "net": "XY_SYNC",
+    "layer": "F.Cu",
+    "s": [
+     108.327,
+     9.4
+    ],
+    "e": [
+     109.1,
+     8.627
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "XY_SYNC",
+    "layer": "F.Cu",
+    "s": [
+     109.1,
+     8.627
+    ],
+    "e": [
+     134.6474,
+     8.627
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "XY_SYNC",
+    "layer": "F.Cu",
+    "s": [
+     65.723,
+     8.627
+    ],
+    "e": [
+     102.9,
+     8.627
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "XY_SYNC",
+    "layer": "F.Cu",
+    "s": [
+     103.673,
+     9.4
+    ],
+    "e": [
+     108.327,
+     9.4
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "XY_SYNC",
+    "layer": "F.Cu",
+    "s": [
+     102.9,
+     8.627
+    ],
+    "e": [
+     103.673,
+     9.4
+    ],
+    "w": 0.2
+   }
+  ],
+  "removed_list": [
+   {
+    "net": "XY_SYNC",
+    "layer": "F.Cu",
+    "s": [
+     65.723,
+     8.627
+    ],
+    "e": [
+     134.6474,
+     8.627
+    ],
+    "w": 0.2
+   }
+  ]
+ },
+ "zones": {
+  "a": 31,
+  "b": 31,
+  "diffs": [
+   {
+    "net": "GND",
+    "layers": [
+     "B.Cu"
+    ],
+    "what": "only in a"
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "B.Cu"
+    ],
+    "what": "only in b"
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "F.Cu"
+    ],
+    "what": "only in a"
+   },
+   {
+    "net": "GND",
+    "layers": [
+     "F.Cu"
+    ],
+    "what": "only in b"
+   },
+   {
+    "net": "GND",
+    "layer": "In1.Cu",
+    "what": "fill",
+    "area_a": 8542.67,
+    "area_b": 8529.08,
+    "islands_a": 1,
+    "islands_b": 1,
+    "holes_a": 0,
+    "holes_b": 0
+   },
+   {
+    "net": "GND",
+    "layer": "In2.Cu",
+    "what": "fill",
+    "area_a": 6943.2,
+    "area_b": 6930.01,
+    "islands_a": 16,
+    "islands_b": 16,
+    "holes_a": 0,
+    "holes_b": 0
+   },
+   {
+    "net": "GND_H",
+    "layers": [
+     "B.Cu"
+    ],
+    "what": "only in a"
+   },
+   {
+    "net": "GND_H",
+    "layers": [
+     "B.Cu"
+    ],
+    "what": "only in b"
+   },
+   {
+    "net": "GND_H",
+    "layers": [
+     "F.Cu"
+    ],
+    "what": "only in a"
+   },
+   {
+    "net": "GND_H",
+    "layers": [
+     "F.Cu"
+    ],
+    "what": "only in b"
+   },
+   {
+    "net": "GND_H",
+    "layer": "In1.Cu",
+    "what": "fill",
+    "area_a": 3142.48,
+    "area_b": 3137.95,
+    "islands_a": 1,
+    "islands_b": 1,
+    "holes_a": 0,
+    "holes_b": 0
+   },
+   {
+    "net": "GND_H",
+    "layer": "In2.Cu",
+    "what": "fill",
+    "area_a": 2715.41,
+    "area_b": 2710.88,
+    "islands_a": 5,
+    "islands_b": 5,
+    "holes_a": 0,
+    "holes_b": 0
+   },
+   {
+    "net": "GND_L",
+    "layer": "F.Cu",
+    "what": "fill",
+    "area_a": 1315.35,
+    "area_b": 1310.48,
+    "islands_a": 1,
+    "islands_b": 1,
+    "holes_a": 0,
+    "holes_b": 0
+   }
+  ]
+ },
+ "drawings": {
+  "only_a": [],
+  "only_b": []
+ },
+ "settings": {},
+ "edge_bbox": [
+  [
+   -0.05,
+   -0.05,
+   166.05,
+   100.05
+  ],
+  [
+   -0.05,
+   -0.05,
+   166.05,
+   100.05
+  ]
+ ]
+}

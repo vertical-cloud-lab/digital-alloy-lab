@@ -1,0 +1,94 @@
+{
+ "note": "differing_lines_total counts 1 for each file the fresh plot does not make: the two drill maps. The 14 files compared differ in 0 lines.",
+ "board_sha256": "97bbe819e92fbbe0c77d2a17698658280d0d5327090fc52175a991d133558e17",
+ "zip_sha256": "d4cb57a277ad3067b0dcba52fa99e1805c66c84a79d2dde557851534be8fd27b",
+ "files_in_zip": 16,
+ "files_in_fresh_plot": 14,
+ "only_in_fresh_plot": [],
+ "left_out_of_the_comparison": [
+  "line endings",
+  "creation date",
+  "KiCad build string"
+ ],
+ "differing_lines_total": 2,
+ "files": [
+  {
+   "file": "scan-controller-B_Cu.gbl",
+   "lines_compared": 11526,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-B_Mask.gbs",
+   "lines_compared": 178,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-B_Paste.gbp",
+   "lines_compared": 13,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-B_Silkscreen.gbo",
+   "lines_compared": 180,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-Edge_Cuts.gm1",
+   "lines_compared": 31,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-F_Cu.gtl",
+   "lines_compared": 41115,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-F_Mask.gts",
+   "lines_compared": 1112,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-F_Paste.gtp",
+   "lines_compared": 894,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-F_Silkscreen.gto",
+   "lines_compared": 26017,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-In1_Cu.g1",
+   "lines_compared": 10923,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-In2_Cu.g2",
+   "lines_compared": 14133,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-NPTH-drl_map.gbr",
+   "in_fresh_plot": false
+  },
+  {
+   "file": "scan-controller-NPTH.drl",
+   "lines_compared": 10,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-PTH-drl_map.gbr",
+   "in_fresh_plot": false
+  },
+  {
+   "file": "scan-controller-PTH.drl",
+   "lines_compared": 487,
+   "differing_lines": 0
+  },
+  {
+   "file": "scan-controller-job.gbrjob",
+   "lines_compared": 168,
+   "differing_lines": 0
+  }
+ ]
+}

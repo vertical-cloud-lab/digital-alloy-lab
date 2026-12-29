@@ -1,0 +1,27 @@
+{
+ "about": "Simulated (review/gate/pico_corner.py, round 3's deck, state check on): Pico pins 10-11 bridged, status line toggling from 50 ohm, pad at its 12 mA limits (42 / 57 ohm), with the deck's input thresholds moved off the level the request reaches. Hazards as in faults.py; times are simulated microseconds on its scaled clock.",
+ "request_level_when_it_should_be_low_V": 1.51,
+ "request_level_when_it_should_be_high_V": 1.54,
+ "inputs switch at 0.81 V (the study's 'hi' variant)": {
+  "hazards": "a",
+  "us": {
+   "a": 350.5,
+   "b": 0.0,
+   "c": 0.0,
+   "d": 0.0,
+   "e": 0.0
+  },
+  "requested_gate_delivered": 1.0
+ },
+ "inputs switch at 1.99 V (the study's 'lo' variant)": {
+  "hazards": "ce",
+  "us": {
+   "a": 0.0,
+   "b": 0.0,
+   "c": 44.0,
+   "d": 0.0,
+   "e": 13.2
+  },
+  "requested_gate_delivered": 0.548
+ }
+}

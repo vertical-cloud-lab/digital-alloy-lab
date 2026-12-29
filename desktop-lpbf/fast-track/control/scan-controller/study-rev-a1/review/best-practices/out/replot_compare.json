@@ -1,0 +1,96 @@
+{
+ "files": [
+  {
+   "file": "round2-B_Cu.gbl",
+   "lines_zip": 11232,
+   "lines_replot": 11232,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-B_Mask.gbs",
+   "lines_zip": 168,
+   "lines_replot": 168,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-B_Paste.gbp",
+   "lines_zip": 5,
+   "lines_replot": 5,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-B_Silkscreen.gbo",
+   "lines_zip": 170,
+   "lines_replot": 170,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-Edge_Cuts.gm1",
+   "lines_zip": 22,
+   "lines_replot": 22,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-F_Cu.gtl",
+   "lines_zip": 40518,
+   "lines_replot": 40518,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-F_Mask.gts",
+   "lines_zip": 1099,
+   "lines_replot": 1099,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-F_Paste.gtp",
+   "lines_zip": 881,
+   "lines_replot": 881,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-F_Silkscreen.gto",
+   "lines_zip": 23247,
+   "lines_replot": 23247,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-In1_Cu.g1",
+   "lines_zip": 10872,
+   "lines_replot": 10872,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-In2_Cu.g2",
+   "lines_zip": 13769,
+   "lines_replot": 13769,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-NPTH.drl",
+   "lines_zip": 7,
+   "lines_replot": 7,
+   "identical": true,
+   "first_diff": []
+  },
+  {
+   "file": "round2-PTH.drl",
+   "lines_zip": 474,
+   "lines_replot": 474,
+   "identical": true,
+   "first_diff": []
+  }
+ ],
+ "replot_only": []
+}

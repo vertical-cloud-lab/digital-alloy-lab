@@ -1,0 +1,4 @@
+top: image 6535 x 3937; calibration: mounting hole at (5, 5) open 1.00, spot at (2, 50) open 0.00
+   vias whose hole lies in a mask opening on the top: 4 of 355: [(151.4, 37.85, 'GND', 1.0), (152.6, 36.15, 'GND', 1.0), (151.4, 36.15, 'GND', 1.0), (152.6, 37.85, 'GND', 1.0)]
+bottom: image 6535 x 3937; calibration: mounting hole at (5, 5) open 1.00, spot at (2, 50) open 0.00
+   vias whose hole lies in a mask opening on the bottom: 0 of 355: []

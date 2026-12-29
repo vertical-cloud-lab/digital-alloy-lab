@@ -1,0 +1,62 @@
+{
+ "totals_track_mm_and_mm_off_reference": {
+  "F.Cu": [
+   1563.5,
+   186.1
+  ],
+  "In2.Cu": [
+   2813.8,
+   180.4
+  ],
+  "B.Cu": [
+   1019.5,
+   300.1
+  ]
+ },
+ "capacitor_via_distance": [
+  {
+   "ref": "C3",
+   "value": "2.2uF 100V",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.525,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 0.95
+  },
+  {
+   "ref": "C4",
+   "value": "22uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 3.974,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 4.424
+  },
+  {
+   "ref": "C5",
+   "value": "22uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 4.3,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 4.75
+  },
+  {
+   "ref": "C10",
+   "value": "10uF",
+   "nets": [
+    "VSYS",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 2.832,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 3.282
+  }
+ ]
+}

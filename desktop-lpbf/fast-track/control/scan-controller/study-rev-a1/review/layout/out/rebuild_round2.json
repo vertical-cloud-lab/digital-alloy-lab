@@ -1,0 +1,23 @@
+{
+ "vias": {
+  "a": 351,
+  "b": 351,
+  "unchanged": 351,
+  "moved": 0,
+  "removed": 0,
+  "added": 0
+ },
+ "tracks": {
+  "a": 1662,
+  "b": 1662,
+  "unchanged": 1662,
+  "removed": 0,
+  "added": 0
+ },
+ "footprint_differences": 0,
+ "pad_differences": 0,
+ "drawings_only_in_one": 0,
+ "pour_layers": 52,
+ "pour_layers_identical_point_for_point": 49,
+ "largest_pour_area_difference_mm2": 0.0
+}

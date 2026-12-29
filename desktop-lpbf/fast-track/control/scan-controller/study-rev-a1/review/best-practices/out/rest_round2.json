@@ -1,0 +1,130 @@
+{
+ "nets_with_pads_in_two_domains": {},
+ "smallest_gap_between_domains_any_copper": {
+  "CHASSIS / HEAD": {
+   "gap_mm": 0.3,
+   "layer": "F.Cu",
+   "a": "pad MH2:1 CHASSIS",
+   "b": "zone GND_H"
+  },
+  "CHASSIS_E / LOGIC": {
+   "gap_mm": 0.3,
+   "layer": "F.Cu",
+   "a": "pad MH3:1 CHASSIS_E",
+   "b": "zone GND"
+  },
+  "LASER / LOGIC": {
+   "gap_mm": 0.948,
+   "layer": "B.Cu",
+   "a": "pad PS2:2 +5V",
+   "b": "pad PS2:3 GND_L"
+  },
+  "HEAD / LOGIC": {
+   "gap_mm": 0.948,
+   "layer": "B.Cu",
+   "a": "pad PS1:2 +5V",
+   "b": "pad PS1:3 GND_H"
+  },
+  "FIELD / LOGIC": {
+   "gap_mm": 3.5,
+   "layer": "F.Cu",
+   "a": "zone 0V_F",
+   "b": "zone GND"
+  },
+  "FIELD / LASER": {
+   "gap_mm": 3.5,
+   "layer": "F.Cu",
+   "a": "zone 0V_F",
+   "b": "zone GND_L"
+  },
+  "HEAD / LASER": {
+   "gap_mm": 3.5,
+   "layer": "F.Cu",
+   "a": "zone GND_H",
+   "b": "zone GND_L"
+  },
+  "CHASSIS / LOGIC": {
+   "gap_mm": 38.42,
+   "layer": "F.Cu",
+   "a": "pad C32:2 CHASSIS",
+   "b": "zone GND"
+  }
+ },
+ "clamp_ground_pads": {
+  "D20.3": {
+   "net": "GND_H",
+   "nearest_same_net_via_center_mm": 0.7,
+   "pad_touches_top_pour": true
+  },
+  "D21.3": {
+   "net": "GND_H",
+   "nearest_same_net_via_center_mm": 0.7,
+   "pad_touches_top_pour": true
+  },
+  "D22.3": {
+   "net": "GND_H",
+   "nearest_same_net_via_center_mm": 0.7,
+   "pad_touches_top_pour": true
+  },
+  "D23.3": {
+   "net": "GND_H",
+   "nearest_same_net_via_center_mm": 0.7,
+   "pad_touches_top_pour": true
+  },
+  "D25.3": {
+   "net": "GND_H",
+   "nearest_same_net_via_center_mm": 0.7,
+   "pad_touches_top_pour": true
+  },
+  "D10.2": {
+   "net": "GND_L",
+   "nearest_same_net_via_center_mm": 1.3,
+   "pad_touches_top_pour": true
+  },
+  "D11.2": {
+   "net": "GND_L",
+   "nearest_same_net_via_center_mm": 1.3,
+   "pad_touches_top_pour": true
+  },
+  "D2.2": {
+   "net": "GND",
+   "nearest_same_net_via_center_mm": 1.6,
+   "pad_touches_top_pour": true
+  }
+ },
+ "pads_with_solid_zone_connection": {
+  "count": 38,
+  "parts": [
+   "MH1",
+   "MH2",
+   "MH3",
+   "MH4",
+   "U1",
+   "U22"
+  ]
+ },
+ "buck_pad_gaps_mm": {
+  "C3.1 to U1.2": 2.9,
+  "C3.2 to U1.1": 4.58,
+  "C6.1 to U1.7": 2.97,
+  "C6.2 to U1.8": 1.81,
+  "L1.1 to U1.8": 1.35,
+  "R3.2 to U1.4": 3.48,
+  "R1.2 to U1.5": 1.73,
+  "R2.1 to U1.5": 2.12,
+  "C8.2 to U1.5": 11.55,
+  "R6.1 to U1.8": 3.98,
+  "C7.2 to L1.2": 5.98,
+  "R5.1 to U1.3": 5.13,
+  "C1.1 to U1.2": 1.45
+ },
+ "buck_net_track_mm": {
+  "BUCK_SW": 10.3,
+  "BUCK_FB": 26.1,
+  "BUCK_RON": 4.5,
+  "BUCK_BST": 12.1,
+  "BUCK_RR": 13.4,
+  "BUCK_EN": 16.0
+ },
+ "buck_sw_vias": 0
+}

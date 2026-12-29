@@ -1,0 +1,173 @@
+{
+ "label": "simulated (2D finite-volume board + lumped enclosure network); inputs labeled in board_thermal.py",
+ "placement": "design/board_spec.json (from the routed board)",
+ "copper": "routed board (scan-controller.kicad_pcb), copper rasterized at 0.5 mm by thermal/out/copper_raster.npz; matched: same file (sha256)",
+ "grid_mm": {
+  "sweep_and_maps": 0.5,
+  "check": 1.0
+ },
+ "configs": {
+  "1590D_panel": "1590D, natural finish, bolted by its floor to a vertical steel panel (in the cabinet)",
+  "1590D_shelf": "1590D, natural finish, lying on a bench or shelf, lid up (P3; floor insulated)",
+  "1590D_painted_shelf": "1590D, painted outside, lying on a bench, lid up",
+  "plastic_din": "Plastic DIN-rail housing, same size",
+  "open_panel": "Open board on standoffs on the back panel"
+ },
+ "power": {
+  "typical": 2.230759130966074,
+  "max": 3.995457999541395,
+  "max_noeth": 3.144751218898749
+ },
+ "cases": {
+  "1590D_panel / typical / 25C": {
+   "board_max_C": 52.656,
+   "worst_part": "PS2",
+   "worst_margin_K": 32.66
+  },
+  "1590D_panel / typical / 35C": {
+   "board_max_C": 62.262,
+   "worst_part": "PS2",
+   "worst_margin_K": 23.05
+  },
+  "1590D_panel / typical / 44C": {
+   "board_max_C": 70.902,
+   "worst_part": "PS2",
+   "worst_margin_K": 14.4
+  },
+  "1590D_panel / max / 25C": {
+   "board_max_C": 65.86,
+   "worst_part": "PS2",
+   "worst_margin_K": 19.14
+  },
+  "1590D_panel / max / 35C": {
+   "board_max_C": 75.3,
+   "worst_part": "PS2",
+   "worst_margin_K": 9.7
+  },
+  "1590D_panel / max / 44C": {
+   "board_max_C": 83.787,
+   "worst_part": "PS2",
+   "worst_margin_K": 1.21
+  },
+  "1590D_shelf / typical / 25C": {
+   "board_max_C": 56.766,
+   "worst_part": "PS2",
+   "worst_margin_K": 28.55
+  },
+  "1590D_shelf / typical / 35C": {
+   "board_max_C": 66.329,
+   "worst_part": "PS2",
+   "worst_margin_K": 18.97
+  },
+  "1590D_shelf / typical / 44C": {
+   "board_max_C": 74.929,
+   "worst_part": "PS2",
+   "worst_margin_K": 10.36
+  },
+  "1590D_shelf / max / 25C": {
+   "board_max_C": 72.166,
+   "worst_part": "PS2",
+   "worst_margin_K": 12.83
+  },
+  "1590D_shelf / max / 35C": {
+   "board_max_C": 81.544,
+   "worst_part": "PS2",
+   "worst_margin_K": 3.46
+  },
+  "1590D_shelf / max / 44C": {
+   "board_max_C": 89.973,
+   "worst_part": "PS2",
+   "worst_margin_K": -4.97
+  },
+  "1590D_painted_shelf / typical / 25C": {
+   "board_max_C": 53.53,
+   "worst_part": "PS2",
+   "worst_margin_K": 31.79
+  },
+  "1590D_painted_shelf / typical / 35C": {
+   "board_max_C": 62.928,
+   "worst_part": "PS2",
+   "worst_margin_K": 22.38
+  },
+  "1590D_painted_shelf / typical / 44C": {
+   "board_max_C": 71.388,
+   "worst_part": "PS2",
+   "worst_margin_K": 13.91
+  },
+  "1590D_painted_shelf / max / 25C": {
+   "board_max_C": 67.299,
+   "worst_part": "PS2",
+   "worst_margin_K": 17.7
+  },
+  "1590D_painted_shelf / max / 35C": {
+   "board_max_C": 76.413,
+   "worst_part": "PS2",
+   "worst_margin_K": 8.59
+  },
+  "1590D_painted_shelf / max / 44C": {
+   "board_max_C": 84.617,
+   "worst_part": "PS2",
+   "worst_margin_K": 0.38
+  },
+  "plastic_din / typical / 25C": {
+   "board_max_C": 45.867,
+   "worst_part": "PS2",
+   "worst_margin_K": 39.24
+  },
+  "plastic_din / typical / 35C": {
+   "board_max_C": 55.103,
+   "worst_part": "PS2",
+   "worst_margin_K": 29.98
+  },
+  "plastic_din / typical / 44C": {
+   "board_max_C": 63.438,
+   "worst_part": "PS2",
+   "worst_margin_K": 21.63
+  },
+  "plastic_din / max / 25C": {
+   "board_max_C": 56.137,
+   "worst_part": "PS2",
+   "worst_margin_K": 28.86
+  },
+  "plastic_din / max / 35C": {
+   "board_max_C": 65.038,
+   "worst_part": "PS2",
+   "worst_margin_K": 19.96
+  },
+  "plastic_din / max / 44C": {
+   "board_max_C": 73.081,
+   "worst_part": "PS2",
+   "worst_margin_K": 11.92
+  },
+  "open_panel / typical / 25C": {
+   "board_max_C": 41.472,
+   "worst_part": "PS2",
+   "worst_margin_K": 43.61
+  },
+  "open_panel / typical / 35C": {
+   "board_max_C": 50.958,
+   "worst_part": "PS2",
+   "worst_margin_K": 34.11
+  },
+  "open_panel / typical / 44C": {
+   "board_max_C": 59.506,
+   "worst_part": "PS2",
+   "worst_margin_K": 25.55
+  },
+  "open_panel / max / 25C": {
+   "board_max_C": 48.906,
+   "worst_part": "PS2",
+   "worst_margin_K": 36.09
+  },
+  "open_panel / max / 35C": {
+   "board_max_C": 58.191,
+   "worst_part": "PS2",
+   "worst_margin_K": 26.81
+  },
+  "open_panel / max / 44C": {
+   "board_max_C": 66.563,
+   "worst_part": "PS2",
+   "worst_margin_K": 18.44
+  }
+ }
+}

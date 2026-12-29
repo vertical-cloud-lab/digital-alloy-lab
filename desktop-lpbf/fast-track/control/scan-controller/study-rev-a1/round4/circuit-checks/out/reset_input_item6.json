@@ -1,0 +1,3825 @@
+{
+ "about": "The deck (values from the design's design.py, read from the scratch copy cc_scratch.py made):   field side   FIN5 - R45 - FA5 - D45 (green LED) - FL5 - U45's LED - 0V_F, C80 from FA5 to 0V_F, D55 reversed across it   logic side   U45's transistor from BTN_RC to GND, R63 to +3V3 and C64 to GND, into U53's Schmitt input Models: the LEDs are the repo's own (faults_models.py: green 3.1 V at 5 mA, EL357N LED 1.2 V at 5 mA); a second pass uses a 2.0 V LED for D45 (the figure the design note assumes). U45's transistor is a current source, CTR x the LED current, that collapses below about 0.1 V (a model: the data sheet gives CTR at 5 mA only, and less at lower currents, so near the threshold a real part needs more voltage than this deck says). CTR 50 % and 600 % are the ends of the EL357N's range as the task gave it. Photocurrent lag 10 us (the repo's estimate for turn-on with a 10 k pull-up; its 40 to 200 us turn-off estimate is not in the deck). U53: V_T- 0.6 to 1.3 V, V_T+ 1.3 to 2.2 V (SN74LVC3G14 data sheet at 3 V, as models.py has them). IN1 and IN2 are the same stage without the capacitor, into U50's inputs (V_IL 0.8 V, V_IH 2.0 V). Cases:   a  24 V (19, 24, 30 V) switched onto FIN5: time until BTN_RC is under V_T- (BTN rises), with and without C80; then      the button opens (FIN5 open): time until BTN_RC is back over V_T+.   b  the button stuck closed (FIN5 on the field 24 V), the field 24 V returns as a ramp with IN1 and IN2 made: when      P1_OK's inputs are low (PERMITS_OK can go high, host alive) against when BTN rises. BTN after PERMITS_OK = the      latch sets with no press.   c  FIN5 swept slowly from 0 V: the voltage where BTN_RC passes V_T-, for the most and least sensitive part.   d  the button stuck closed and the field 24 V on, then the 24 V dips to 0 V (a low-impedance source, which empties      C80 through R45 as well) for 0.05 to 20 ms and returns in 0.1 ms: whether the permit inputs see the dip (PERMIT      is cleared), whether BTN_RC recovers (BTN goes low), and whether BTN then rises after the permits are back. Simulated (ngspice), except where a row says calculated. ",
+ "label": "simulated (ngspice 45.2); a model of the input stage, not a measurement",
+ "design": "a design folder outside the repository: round4/design.py",
+ "values_from_design": {
+  "r45": "4.7k",
+  "c80": "1u",
+  "r63": "10k",
+  "c64": "100n",
+  "r41": "4.7k",
+  "r51": "10k",
+  "u45": "EL357N(A)",
+  "d45": "LED green",
+  "d55": "1N4148W",
+  "u45_pins": {
+   "1": "FL5",
+   "2": "0V_F",
+   "3": "GND",
+   "4": "BTN_RC"
+  },
+  "d55_pins": {
+   "1": "FA5",
+   "2": "0V_F"
+  }
+ },
+ "thresholds": {
+  "u53_vt_minus_V": [
+   0.6,
+   1.3
+  ],
+  "u53_vt_plus_V": [
+   1.3,
+   2.2
+  ],
+  "u50_vil_vih_V": [
+   0.8,
+   2.0
+  ],
+  "ctr": [
+   0.5,
+   6.0
+  ]
+ },
+ "calculated": {
+  "led_current_at_24V_mA": {
+   "3.1 V LED": 4.19,
+   "2.0 V LED": 4.43
+  },
+  "collector_current_to_hold_btn_rc_under_vt_minus_mA": [
+   0.27,
+   0.2
+  ],
+  "r45_times_c80_ms": 4.7,
+  "r63_times_c64_ms": 1.0
+ },
+ "cases": {
+  "green LED 3.1 V at 5 mA (the repo's model of the part)": {
+   "a_press_and_release": [
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 50,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 1.5211,
+      "latest_vt_minus_0p6": 1.5763
+     },
+     "btn_rc_while_pressed_V": 0.011,
+     "led_current_while_pressed_mA": 3.02,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.9137,
+      "latest_vt_plus_2p2": 1.7006
+     }
+    },
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 50,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.1526,
+      "latest_vt_minus_0p6": 0.2075
+     },
+     "btn_rc_while_pressed_V": 0.011,
+     "led_current_while_pressed_mA": 3.02,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5156,
+      "latest_vt_plus_2p2": 1.1136
+     }
+    },
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 600,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 1.3527,
+      "latest_vt_minus_0p6": 1.3641
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 3.02,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 3.8462,
+      "latest_vt_plus_2p2": 6.3234
+     }
+    },
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 600,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0203,
+      "latest_vt_minus_0p6": 0.0247
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 3.02,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5406,
+      "latest_vt_plus_2p2": 1.1389
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 50,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 1.169,
+      "latest_vt_minus_0p6": 1.2081
+     },
+     "btn_rc_while_pressed_V": 0.008,
+     "led_current_while_pressed_mA": 4.08,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.9217,
+      "latest_vt_plus_2p2": 1.7086
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 50,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.1138,
+      "latest_vt_minus_0p6": 0.1526
+     },
+     "btn_rc_while_pressed_V": 0.008,
+     "led_current_while_pressed_mA": 4.08,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5187,
+      "latest_vt_plus_2p2": 1.1167
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 600,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 1.0457,
+      "latest_vt_minus_0p6": 1.0542
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 4.08,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 3.8544,
+      "latest_vt_plus_2p2": 6.332
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 600,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0168,
+      "latest_vt_minus_0p6": 0.0203
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 4.08,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5436,
+      "latest_vt_plus_2p2": 1.142
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 50,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.9173,
+      "latest_vt_minus_0p6": 0.9462
+     },
+     "btn_rc_while_pressed_V": 0.006,
+     "led_current_while_pressed_mA": 5.35,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.9271,
+      "latest_vt_plus_2p2": 1.714
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 50,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0883,
+      "latest_vt_minus_0p6": 0.117
+     },
+     "btn_rc_while_pressed_V": 0.006,
+     "led_current_while_pressed_mA": 5.35,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5214,
+      "latest_vt_plus_2p2": 1.1194
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 600,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.8235,
+      "latest_vt_minus_0p6": 0.83
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 5.35,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 3.8601,
+      "latest_vt_plus_2p2": 6.3383
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 600,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0143,
+      "latest_vt_minus_0p6": 0.0171
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 5.35,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5464,
+      "latest_vt_plus_2p2": 1.145
+     }
+    }
+   ],
+   "b_field_24V_returns_button_stuck": [
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0314,
+      "latest": 0.0377
+     },
+     "btn_rises_after_ms": {
+      "earliest": 1.0951,
+      "latest": 1.1035
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.0574,
+      "largest": 1.0721
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0217,
+      "latest": 0.0231
+     },
+     "btn_rises_after_ms": {
+      "earliest": 1.2183,
+      "latest": 1.2574
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.1952,
+      "largest": 1.2357
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0314,
+      "latest": 0.0377
+     },
+     "btn_rises_after_ms": {
+      "earliest": 1.2183,
+      "latest": 1.2574
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.1807,
+      "largest": 1.226
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0217,
+      "latest": 0.0231
+     },
+     "btn_rises_after_ms": {
+      "earliest": 1.0951,
+      "latest": 1.1035
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.0719,
+      "largest": 1.0818
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0314,
+      "latest": 0.0377
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.0644,
+      "latest": 0.0706
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.0268,
+      "largest": 0.0392
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0217,
+      "latest": 0.0231
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.1732,
+      "latest": 0.212
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.1501,
+      "largest": 0.1903
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0314,
+      "latest": 0.0377
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.1732,
+      "latest": 0.212
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.1355,
+      "largest": 0.1806
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0217,
+      "latest": 0.0231
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.0644,
+      "latest": 0.0706
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.0489
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 2.4225,
+      "latest": 2.9179
+     },
+     "btn_rises_after_ms": {
+      "earliest": 5.0413,
+      "latest": 5.0635
+     },
+     "btn_after_permits_ms": {
+      "smallest": 2.1234,
+      "largest": 2.641
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.8591,
+      "latest": 1.9238
+     },
+     "btn_rises_after_ms": {
+      "earliest": 5.3719,
+      "latest": 5.4835
+     },
+     "btn_after_permits_ms": {
+      "smallest": 3.4481,
+      "largest": 3.6244
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 2.4225,
+      "latest": 2.9179
+     },
+     "btn_rises_after_ms": {
+      "earliest": 5.3719,
+      "latest": 5.4835
+     },
+     "btn_after_permits_ms": {
+      "smallest": 2.4539,
+      "largest": 3.061
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.8591,
+      "latest": 1.9238
+     },
+     "btn_rises_after_ms": {
+      "earliest": 5.0413,
+      "latest": 5.0635
+     },
+     "btn_after_permits_ms": {
+      "smallest": 3.1175,
+      "largest": 3.2044
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 2.4225,
+      "latest": 2.9179
+     },
+     "btn_rises_after_ms": {
+      "earliest": 2.2503,
+      "latest": 2.3243
+     },
+     "btn_after_permits_ms": {
+      "smallest": -0.6676,
+      "largest": -0.0982
+     },
+     "latch_sets_with_no_press": "in no threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.8591,
+      "latest": 1.9238
+     },
+     "btn_rises_after_ms": {
+      "earliest": 3.5086,
+      "latest": 3.851
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.5848,
+      "largest": 1.9919
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 2.4225,
+      "latest": 2.9179
+     },
+     "btn_rises_after_ms": {
+      "earliest": 3.5086,
+      "latest": 3.851
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.5907,
+      "largest": 1.4285
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.8591,
+      "latest": 1.9238
+     },
+     "btn_rises_after_ms": {
+      "earliest": 2.2503,
+      "latest": 2.3243
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.3265,
+      "largest": 0.4652
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 24.1336,
+      "latest": 29.0873
+     },
+     "btn_rises_after_ms": {
+      "earliest": 23.5173,
+      "latest": 23.6781
+     },
+     "btn_after_permits_ms": {
+      "smallest": -5.57,
+      "largest": -0.4555
+     },
+     "latch_sets_with_no_press": "in no threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 18.5021,
+      "latest": 19.1475
+     },
+     "btn_rises_after_ms": {
+      "earliest": 28.3111,
+      "latest": 31.0718
+     },
+     "btn_after_permits_ms": {
+      "smallest": 9.1636,
+      "largest": 12.5698
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 24.1336,
+      "latest": 29.0873
+     },
+     "btn_rises_after_ms": {
+      "earliest": 28.3111,
+      "latest": 31.0718
+     },
+     "btn_after_permits_ms": {
+      "smallest": -0.7762,
+      "largest": 6.9383
+     },
+     "latch_sets_with_no_press": "depends on the thresholds"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 18.5021,
+      "latest": 19.1475
+     },
+     "btn_rises_after_ms": {
+      "earliest": 23.5173,
+      "latest": 23.6781
+     },
+     "btn_after_permits_ms": {
+      "smallest": 4.3698,
+      "largest": 5.176
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 24.1336,
+      "latest": 29.0873
+     },
+     "btn_rises_after_ms": {
+      "earliest": 19.6857,
+      "latest": 20.074
+     },
+     "btn_after_permits_ms": {
+      "smallest": -9.4016,
+      "largest": -4.0595
+     },
+     "latch_sets_with_no_press": "in no threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 18.5021,
+      "latest": 19.1475
+     },
+     "btn_rises_after_ms": {
+      "earliest": 28.0387,
+      "latest": 30.8986
+     },
+     "btn_after_permits_ms": {
+      "smallest": 8.8912,
+      "largest": 12.3965
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 24.1336,
+      "latest": 29.0873
+     },
+     "btn_rises_after_ms": {
+      "earliest": 28.0387,
+      "latest": 30.8986
+     },
+     "btn_after_permits_ms": {
+      "smallest": -1.0486,
+      "largest": 6.765
+     },
+     "latch_sets_with_no_press": "depends on the thresholds"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 18.5021,
+      "latest": 19.1475
+     },
+     "btn_rises_after_ms": {
+      "earliest": 19.6857,
+      "latest": 20.074
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.5382,
+      "largest": 1.5719
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    }
+   ],
+   "c_slow_sweep": {
+    "by_ctr": {
+     "CTR 50 %": {
+      "vt_minus_1p3": {
+       "fin5_V": 6.49,
+       "current_into_fin5_uA": 400.0
+      },
+      "vt_minus_0p6": {
+       "fin5_V": 7.17,
+       "current_into_fin5_uA": 540.0
+      },
+      "btn_rc_at_5V": 2.754,
+      "btn_rc_at_12V": 0.023,
+      "btn_rc_at_24V": 0.008
+     },
+     "CTR 600 %": {
+      "vt_minus_1p3": {
+       "fin5_V": 4.53,
+       "current_into_fin5_uA": 33.3
+      },
+      "vt_minus_0p6": {
+       "fin5_V": 4.62,
+       "current_into_fin5_uA": 45.0
+      },
+      "btn_rc_at_5V": 0.027,
+      "btn_rc_at_12V": 0.002,
+      "btn_rc_at_24V": 0.001
+     }
+    },
+    "no_part_registers_a_press_below": {
+     "fin5_V": 4.53,
+     "current_into_fin5_uA": 33.3
+    },
+    "every_part_registers_a_press_above": {
+     "fin5_V": 7.17,
+     "current_into_fin5_uA": 540.0
+    },
+    "at_5V": "depends on the part"
+   },
+   "d_field_24V_dips_button_stuck": [
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.284,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.004,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.108,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.069,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.284,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.069,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.108,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.004,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.284,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.115,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.108,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.224,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.284,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.224,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.108,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.115,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.032,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.505,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.505,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.032,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.556,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.649,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0374
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.649,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0276
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.556,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.733,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.123
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.329,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.1711,
+      "largest": 0.2462
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.329,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.1565,
+      "largest": 0.2363
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.733,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.1328
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.266,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0175
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.332,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.029,
+      "largest": 0.0929
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.332,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0144,
+      "largest": 0.0831
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.266,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0273
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.861,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.2362,
+      "largest": 0.2603
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.201,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.3481,
+      "largest": 0.3908
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.201,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.3336,
+      "largest": 0.381
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.861,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.2507,
+      "largest": 0.2701
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.065,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0125,
+      "largest": 0.028
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.103,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.092,
+      "largest": 0.1326
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.103,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0774,
+      "largest": 0.1228
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.065,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.027,
+      "largest": 0.0378
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.839,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.4202,
+      "largest": 0.4365
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.947,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5484,
+      "largest": 0.5891
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.947,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5338,
+      "largest": 0.5793
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.839,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.4348,
+      "largest": 0.4463
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.845,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0223,
+      "largest": 0.0355
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.858,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1292,
+      "largest": 0.1695
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.858,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1146,
+      "largest": 0.1597
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.845,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0369,
+      "largest": 0.0453
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.147,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5521,
+      "largest": 0.5673
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.183,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.6868,
+      "largest": 0.7274
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.183,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.6722,
+      "largest": 0.7176
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.147,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5667,
+      "largest": 0.5771
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.132,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0252,
+      "largest": 0.0379
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.137,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1425,
+      "largest": 0.1828
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.137,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1279,
+      "largest": 0.173
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.132,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0398,
+      "largest": 0.0477
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.282,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.7344,
+      "largest": 0.7492
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.286,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.8719,
+      "largest": 0.9125
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.286,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.8574,
+      "largest": 0.9027
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.282,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.749,
+      "largest": 0.759
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.277,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0265,
+      "largest": 0.039
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.278,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1491,
+      "largest": 0.1894
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.278,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1345,
+      "largest": 0.1796
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.277,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0411,
+      "largest": 0.0488
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.8897,
+      "largest": 0.9044
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.0275,
+      "largest": 1.0681
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.013,
+      "largest": 1.0583
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.9042,
+      "largest": 0.9142
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0267,
+      "largest": 0.0392
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1501,
+      "largest": 0.1904
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1355,
+      "largest": 0.1805
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.049
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.9865,
+      "largest": 1.0013
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.1244,
+      "largest": 1.1649
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.1098,
+      "largest": 1.1551
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.0011,
+      "largest": 1.0111
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0267,
+      "largest": 0.0392
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1501,
+      "largest": 0.1904
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1355,
+      "largest": 0.1806
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.049
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.0445,
+      "largest": 1.0593
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.1824,
+      "largest": 1.223
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.1679,
+      "largest": 1.2132
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 1.0591,
+      "largest": 1.0691
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0267,
+      "largest": 0.0392
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1501,
+      "largest": 0.1904
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1355,
+      "largest": 0.1806
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.049
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    }
+   ]
+  },
+  "2.0 V LED (the design note's figure)": {
+   "a_press_and_release": [
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 50,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 1.1459,
+      "latest_vt_minus_0p6": 1.1963
+     },
+     "btn_rc_while_pressed_V": 0.01,
+     "led_current_while_pressed_mA": 3.26,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.916,
+      "latest_vt_plus_2p2": 1.7029
+     }
+    },
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 50,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.1413,
+      "latest_vt_minus_0p6": 0.1915
+     },
+     "btn_rc_while_pressed_V": 0.01,
+     "led_current_while_pressed_mA": 3.26,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5164,
+      "latest_vt_plus_2p2": 1.1144
+     }
+    },
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 600,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.9906,
+      "latest_vt_minus_0p6": 1.0012
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 3.26,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 3.8485,
+      "latest_vt_plus_2p2": 6.3258
+     }
+    },
+    {
+     "fin5_V": 19.0,
+     "ctr_pct": 600,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0193,
+      "latest_vt_minus_0p6": 0.0234
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 3.26,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5414,
+      "latest_vt_plus_2p2": 1.1397
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 50,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.8904,
+      "latest_vt_minus_0p6": 0.927
+     },
+     "btn_rc_while_pressed_V": 0.008,
+     "led_current_while_pressed_mA": 4.32,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.923,
+      "latest_vt_plus_2p2": 1.7099
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 50,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.1077,
+      "latest_vt_minus_0p6": 0.1441
+     },
+     "btn_rc_while_pressed_V": 0.008,
+     "led_current_while_pressed_mA": 4.32,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5193,
+      "latest_vt_plus_2p2": 1.1172
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 600,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.7741,
+      "latest_vt_minus_0p6": 0.7821
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 4.32,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 3.8557,
+      "latest_vt_plus_2p2": 6.3335
+     }
+    },
+    {
+     "fin5_V": 24.0,
+     "ctr_pct": 600,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0162,
+      "latest_vt_minus_0p6": 0.0195
+     },
+     "btn_rc_while_pressed_V": 0.001,
+     "led_current_while_pressed_mA": 4.32,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5442,
+      "latest_vt_plus_2p2": 1.1426
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 50,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.7043,
+      "latest_vt_minus_0p6": 0.7318
+     },
+     "btn_rc_while_pressed_V": 0.006,
+     "led_current_while_pressed_mA": 5.59,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.9279,
+      "latest_vt_plus_2p2": 1.7148
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 50,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0848,
+      "latest_vt_minus_0p6": 0.1121
+     },
+     "btn_rc_while_pressed_V": 0.006,
+     "led_current_while_pressed_mA": 5.59,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5218,
+      "latest_vt_plus_2p2": 1.1198
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 600,
+     "c80": "fitted",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.6147,
+      "latest_vt_minus_0p6": 0.6209
+     },
+     "btn_rc_while_pressed_V": 0.0,
+     "led_current_while_pressed_mA": 5.59,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 3.8609,
+      "latest_vt_plus_2p2": 6.3392
+     }
+    },
+    {
+     "fin5_V": 30.0,
+     "ctr_pct": 600,
+     "c80": "left out",
+     "press_to_btn_ms": {
+      "earliest_vt_minus_1p3": 0.0139,
+      "latest_vt_minus_0p6": 0.0166
+     },
+     "btn_rc_while_pressed_V": 0.0,
+     "led_current_while_pressed_mA": 5.59,
+     "release_to_btn_back_ms": {
+      "earliest_vt_plus_1p3": 0.5469,
+      "latest_vt_plus_2p2": 1.1454
+     }
+    }
+   ],
+   "b_field_24V_returns_button_stuck": [
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0266,
+      "latest": 0.0329
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.8235,
+      "latest": 0.8316
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.7907,
+      "largest": 0.8049
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0169,
+      "latest": 0.0183
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.9397,
+      "latest": 0.9763
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.9214,
+      "largest": 0.9594
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0266,
+      "latest": 0.0329
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.9397,
+      "latest": 0.9763
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.9069,
+      "largest": 0.9497
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0169,
+      "latest": 0.0183
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.8235,
+      "latest": 0.8316
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.8052,
+      "largest": 0.8146
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0266,
+      "latest": 0.0329
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.0596,
+      "latest": 0.0658
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.0268,
+      "largest": 0.0392
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0169,
+      "latest": 0.0183
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.1647,
+      "latest": 0.2011
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.1464,
+      "largest": 0.1842
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0266,
+      "latest": 0.0329
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.1647,
+      "latest": 0.2011
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.1319,
+      "largest": 0.1745
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 0.1,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 0.0169,
+      "latest": 0.0183
+     },
+     "btn_rises_after_ms": {
+      "earliest": 0.0596,
+      "latest": 0.0658
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.0489
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.9434,
+      "latest": 2.4388
+     },
+     "btn_rises_after_ms": {
+      "earliest": 4.2722,
+      "latest": 4.2968
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.8334,
+      "largest": 2.3533
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.38,
+      "latest": 1.4447
+     },
+     "btn_rises_after_ms": {
+      "earliest": 4.6382,
+      "latest": 4.7624
+     },
+     "btn_after_permits_ms": {
+      "smallest": 3.1935,
+      "largest": 3.3824
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.9434,
+      "latest": 2.4388
+     },
+     "btn_rises_after_ms": {
+      "earliest": 4.6382,
+      "latest": 4.7624
+     },
+     "btn_after_permits_ms": {
+      "smallest": 2.1994,
+      "largest": 2.8189
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.38,
+      "latest": 1.4447
+     },
+     "btn_rises_after_ms": {
+      "earliest": 4.2722,
+      "latest": 4.2968
+     },
+     "btn_after_permits_ms": {
+      "smallest": 2.8275,
+      "largest": 2.9168
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.9434,
+      "latest": 2.4388
+     },
+     "btn_rises_after_ms": {
+      "earliest": 1.7712,
+      "latest": 1.8452
+     },
+     "btn_after_permits_ms": {
+      "smallest": -0.6676,
+      "largest": -0.0982
+     },
+     "latch_sets_with_no_press": "in no threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.38,
+      "latest": 1.4447
+     },
+     "btn_rises_after_ms": {
+      "earliest": 3.0295,
+      "latest": 3.3719
+     },
+     "btn_after_permits_ms": {
+      "smallest": 1.5848,
+      "largest": 1.9919
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.9434,
+      "latest": 2.4388
+     },
+     "btn_rises_after_ms": {
+      "earliest": 3.0295,
+      "latest": 3.3719
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.5907,
+      "largest": 1.4285
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 10.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 1.38,
+      "latest": 1.4447
+     },
+     "btn_rises_after_ms": {
+      "earliest": 1.7712,
+      "latest": 1.8452
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.3265,
+      "largest": 0.4652
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 19.3427,
+      "latest": 24.2964
+     },
+     "btn_rises_after_ms": {
+      "earliest": 18.6662,
+      "latest": 18.8293
+     },
+     "btn_after_permits_ms": {
+      "smallest": -5.6302,
+      "largest": -0.5134
+     },
+     "latch_sets_with_no_press": "in no threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 13.7112,
+      "latest": 14.3566
+     },
+     "btn_rises_after_ms": {
+      "earliest": 23.5175,
+      "latest": 26.2808
+     },
+     "btn_after_permits_ms": {
+      "smallest": 9.1609,
+      "largest": 12.5696
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 19.3427,
+      "latest": 24.2964
+     },
+     "btn_rises_after_ms": {
+      "earliest": 23.5175,
+      "latest": 26.2808
+     },
+     "btn_after_permits_ms": {
+      "smallest": -0.7788,
+      "largest": 6.9381
+     },
+     "latch_sets_with_no_press": "depends on the thresholds"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 13.7112,
+      "latest": 14.3566
+     },
+     "btn_rises_after_ms": {
+      "earliest": 18.6662,
+      "latest": 18.8293
+     },
+     "btn_after_permits_ms": {
+      "smallest": 4.3096,
+      "largest": 5.1181
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 19.3427,
+      "latest": 24.2964
+     },
+     "btn_rises_after_ms": {
+      "earliest": 14.8948,
+      "latest": 15.2831
+     },
+     "btn_after_permits_ms": {
+      "smallest": -9.4016,
+      "largest": -4.0595
+     },
+     "latch_sets_with_no_press": "in no threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 13.7112,
+      "latest": 14.3566
+     },
+     "btn_rises_after_ms": {
+      "earliest": 23.2478,
+      "latest": 26.1077
+     },
+     "btn_after_permits_ms": {
+      "smallest": 8.8912,
+      "largest": 12.3965
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "permits_inputs_low_after_ms": {
+      "earliest": 19.3427,
+      "latest": 24.2964
+     },
+     "btn_rises_after_ms": {
+      "earliest": 23.2478,
+      "latest": 26.1077
+     },
+     "btn_after_permits_ms": {
+      "smallest": -1.0486,
+      "largest": 6.765
+     },
+     "latch_sets_with_no_press": "depends on the thresholds"
+    },
+    {
+     "field_24V_rise_ms": 100.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "permits_inputs_low_after_ms": {
+      "earliest": 13.7112,
+      "latest": 14.3566
+     },
+     "btn_rises_after_ms": {
+      "earliest": 14.8948,
+      "latest": 15.2831
+     },
+     "btn_after_permits_ms": {
+      "smallest": 0.5382,
+      "largest": 1.5719
+     },
+     "latch_sets_with_no_press": "in every threshold corner"
+    }
+   ],
+   "c_slow_sweep": {
+    "by_ctr": {
+     "CTR 50 %": {
+      "vt_minus_1p3": {
+       "fin5_V": 5.34,
+       "current_into_fin5_uA": 400.0
+      },
+      "vt_minus_0p6": {
+       "fin5_V": 6.02,
+       "current_into_fin5_uA": 540.0
+      },
+      "btn_rc_at_5V": 1.641,
+      "btn_rc_at_12V": 0.019,
+      "btn_rc_at_24V": 0.008
+     },
+     "CTR 600 %": {
+      "vt_minus_1p3": {
+       "fin5_V": 3.38,
+       "current_into_fin5_uA": 33.3
+      },
+      "vt_minus_0p6": {
+       "fin5_V": 3.47,
+       "current_into_fin5_uA": 45.0
+      },
+      "btn_rc_at_5V": 0.008,
+      "btn_rc_at_12V": 0.002,
+      "btn_rc_at_24V": 0.001
+     }
+    },
+    "no_part_registers_a_press_below": {
+     "fin5_V": 3.38,
+     "current_into_fin5_uA": 33.3
+    },
+    "every_part_registers_a_press_above": {
+     "fin5_V": 6.02,
+     "current_into_fin5_uA": 540.0
+    },
+    "at_5V": "depends on the part"
+   },
+   "d_field_24V_dips_button_stuck": [
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.274,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.004,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 2.986,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.055,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.274,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.055,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 2.986,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.004,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.274,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.097,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 2.986,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.207,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.274,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.207,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.05,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 2.986,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.098,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.02,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.421,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.421,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.02,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.541,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.634,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0342
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.634,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0243
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.2,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.541,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.458,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.217,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.2089
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.217,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.1991
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 0.458,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": null
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.255,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0173
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.321,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0259,
+      "largest": 0.0921
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.321,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0113,
+      "largest": 0.0822
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 0.5,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.255,
+     "btn_rc_recovers": "in no threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": null,
+      "largest": 0.0271
+     },
+     "verdict": "PERMIT is cleared and stays clear (no new edge on BTN after the permits are back)"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.63,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.1738,
+      "largest": 0.2022
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.104,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.2843,
+      "largest": 0.3251
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.104,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.2698,
+      "largest": 0.3152
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 1.63,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.1884,
+      "largest": 0.2121
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.058,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0124,
+      "largest": 0.0279
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.097,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0913,
+      "largest": 0.1297
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.096,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0767,
+      "largest": 0.1198
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 1.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.058,
+     "btn_rc_recovers": "depends on the thresholds",
+     "btn_after_permits_ms": {
+      "smallest": 0.0269,
+      "largest": 0.0378
+     },
+     "verdict": "depends on the thresholds"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.74,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.319,
+      "largest": 0.335
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.899,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.4398,
+      "largest": 0.4783
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.899,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.4252,
+      "largest": 0.4684
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.74,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.3335,
+      "largest": 0.3449
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.843,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0223,
+      "largest": 0.0355
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.856,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1267,
+      "largest": 0.1646
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.856,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1121,
+      "largest": 0.1547
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 2.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 2.842,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0368,
+      "largest": 0.0453
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.108,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.4166,
+      "largest": 0.4314
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.163,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5439,
+      "largest": 0.5821
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.163,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5293,
+      "largest": 0.5723
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.108,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.4312,
+      "largest": 0.4413
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.132,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0252,
+      "largest": 0.0379
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.136,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1392,
+      "largest": 0.1771
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.136,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1246,
+      "largest": 0.1673
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 3.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.132,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0397,
+      "largest": 0.0477
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.276,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5508,
+      "largest": 0.5651
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.283,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.6812,
+      "largest": 0.7193
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.283,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.6666,
+      "largest": 0.7094
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.276,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.5653,
+      "largest": 0.575
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.277,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0265,
+      "largest": 0.039
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.278,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1455,
+      "largest": 0.1834
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.278,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1309,
+      "largest": 0.1735
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 5.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.277,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0411,
+      "largest": 0.0489
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.6656,
+      "largest": 0.6799
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.7964,
+      "largest": 0.8345
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.7818,
+      "largest": 0.8247
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.6802,
+      "largest": 0.6898
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0267,
+      "largest": 0.0392
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1464,
+      "largest": 0.1843
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1318,
+      "largest": 0.1744
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 8.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.299,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.0491
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.7377,
+      "largest": 0.752
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.8685,
+      "largest": 0.9066
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.8539,
+      "largest": 0.8967
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.7522,
+      "largest": 0.7618
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0267,
+      "largest": 0.0392
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1464,
+      "largest": 0.1844
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1319,
+      "largest": 0.1745
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 12.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.0491
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.781,
+      "largest": 0.7953
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.9118,
+      "largest": 0.95
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.8973,
+      "largest": 0.9401
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "fitted",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.7956,
+      "largest": 0.8052
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0267,
+      "largest": 0.0392
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1464,
+      "largest": 0.1844
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 50,
+     "ctr_u45_pct": 50,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.1319,
+      "largest": 0.1745
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    },
+    {
+     "dip_ms": 20.0,
+     "c80": "left out",
+     "ctr_in1_in2_pct": 600,
+     "ctr_u45_pct": 600,
+     "in1_highest_V": 3.3,
+     "permit_inputs_drop": "in every threshold corner",
+     "btn_rc_highest_V": 3.3,
+     "btn_rc_recovers": "in every threshold corner",
+     "btn_after_permits_ms": {
+      "smallest": 0.0413,
+      "largest": 0.0491
+     },
+     "verdict": "PERMIT is cleared and sets again with no press, in every threshold corner"
+    }
+   ]
+  }
+ },
+ "run_time_s": 30.1
+}

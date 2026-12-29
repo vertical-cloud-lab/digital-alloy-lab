@@ -1,0 +1,7288 @@
+{
+ "pins": {
+  "SS210 (MDD), SMA": {
+   "refs": [
+    "D1"
+   ],
+   "data_sheet": "C14996",
+   "pages": "p1",
+   "rows": [
+    {
+     "ref": "D1",
+     "at": [
+      147.96,
+      78.1,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "+24V"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "+24V_F"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SMBJ58A-13-F (Diodes Inc.), SMB, unidirectional": {
+   "refs": [
+    "D2"
+   ],
+   "data_sheet": "C135085",
+   "pages": "p1, p5",
+   "rows": [
+    {
+     "ref": "D2",
+     "at": [
+      147.96,
+      70.35,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "+24V"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "B5819W (JSCJ), SOD-123": {
+   "refs": [
+    "D3"
+   ],
+   "data_sheet": "C8598",
+   "pages": "p1, p3",
+   "rows": [
+    {
+     "ref": "D3",
+     "at": [
+      161.5,
+      47.5,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (marking bar, '-')",
+       "net": [
+        "VSYS"
+       ],
+       "jlc_library": [
+        "1=-"
+       ]
+      },
+      "2": {
+       "maker": "anode ('+')",
+       "net": [
+        "+5V"
+       ],
+       "jlc_library": [
+        "2=+"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SMAJ12A (MDD), SMA, unidirectional": {
+   "refs": [
+    "D10"
+   ],
+   "data_sheet": "C113957",
+   "pages": "p1, p2",
+   "rows": [
+    {
+     "ref": "D10",
+     "at": [
+      100.905,
+      85.5,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "AOUT"
+       ],
+       "jlc_library": [
+        "1=C"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SMAJ15A (MDD), SMA, unidirectional": {
+   "refs": [
+    "D11"
+   ],
+   "data_sheet": "C113957",
+   "pages": "p1, p2",
+   "rows": [
+    {
+     "ref": "D11",
+     "at": [
+      93.285,
+      85.5,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "GATE_OUT"
+       ],
+       "jlc_library": [
+        "1=1"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "2=2"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "PSM712-LF-T7 (ProTek), SOT-23": {
+   "refs": [
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D25"
+   ],
+   "data_sheet": "C32677",
+   "pages": "p1, p2, p5",
+   "rows": [
+    {
+     "ref": "D20",
+     "at": [
+      52.62,
+      82.9,
+      180.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "line 1 (+12 V / -7 V against pin 3)",
+       "net": [
+        "CLK_N"
+       ],
+       "jlc_library": [
+        "1=A1"
+       ]
+      },
+      "2": {
+       "maker": "line 2 (same)",
+       "net": [
+        "CLK_P"
+       ],
+       "jlc_library": [
+        "2=A1"
+       ]
+      },
+      "3": {
+       "maker": "common, to ground",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "3=K"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D21",
+     "at": [
+      48.215,
+      82.74,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "line 1 (+12 V / -7 V against pin 3)",
+       "net": [
+        "SYNC_N"
+       ],
+       "jlc_library": [
+        "1=A1"
+       ]
+      },
+      "2": {
+       "maker": "line 2 (same)",
+       "net": [
+        "SYNC_P"
+       ],
+       "jlc_library": [
+        "2=A1"
+       ]
+      },
+      "3": {
+       "maker": "common, to ground",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "3=K"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D22",
+     "at": [
+      44.195,
+      82.74,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "line 1 (+12 V / -7 V against pin 3)",
+       "net": [
+        "X_N"
+       ],
+       "jlc_library": [
+        "1=A1"
+       ]
+      },
+      "2": {
+       "maker": "line 2 (same)",
+       "net": [
+        "X_P"
+       ],
+       "jlc_library": [
+        "2=A1"
+       ]
+      },
+      "3": {
+       "maker": "common, to ground",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "3=K"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D23",
+     "at": [
+      40.175,
+      82.74,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "line 1 (+12 V / -7 V against pin 3)",
+       "net": [
+        "Y_N"
+       ],
+       "jlc_library": [
+        "1=A1"
+       ]
+      },
+      "2": {
+       "maker": "line 2 (same)",
+       "net": [
+        "Y_P"
+       ],
+       "jlc_library": [
+        "2=A1"
+       ]
+      },
+      "3": {
+       "maker": "common, to ground",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "3=K"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D25",
+     "at": [
+      32.134999,
+      82.74,
+      90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "line 1 (+12 V / -7 V against pin 3)",
+       "net": [
+        "ST_N"
+       ],
+       "jlc_library": [
+        "1=A1"
+       ]
+      },
+      "2": {
+       "maker": "line 2 (same)",
+       "net": [
+        "ST_P"
+       ],
+       "jlc_library": [
+        "2=A1"
+       ]
+      },
+      "3": {
+       "maker": "common, to ground",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "3=K"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "1N4148W (Semtech Electronics), SOD-123": {
+   "refs": [
+    "D51",
+    "D52",
+    "D53",
+    "D54"
+   ],
+   "data_sheet": "C81598",
+   "pages": "p1, p3",
+   "rows": [
+    {
+     "ref": "D51",
+     "at": [
+      123.5175,
+      56.15,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "FA1"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "0V_F"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D52",
+     "at": [
+      132.5175,
+      56.15,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "FA2"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "0V_F"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D53",
+     "at": [
+      123.692499,
+      58.9,
+      180.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "FA3"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "0V_F"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D54",
+     "at": [
+      136.73,
+      57.4,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (band end)",
+       "net": [
+        "FL4"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode",
+       "net": [
+        "0V_F"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "KT-0603G green LED (KENTO)": {
+   "refs": [
+    "D4",
+    "D7",
+    "D8",
+    "D41",
+    "D42",
+    "D43",
+    "D60",
+    "D61",
+    "D62"
+   ],
+   "data_sheet": "C12624",
+   "pages": "p2, p6",
+   "rows": [
+    {
+     "ref": "D4",
+     "at": [
+      21.775,
+      19.8,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_PWR"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D7",
+     "at": [
+      68.85,
+      57.574999,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_HEAD"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D8",
+     "at": [
+      103.05,
+      57.425,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_LASER"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D41",
+     "at": [
+      118.98,
+      55.9,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "FL1"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "FA1"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D42",
+     "at": [
+      127.98,
+      55.9,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "FL2"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "FA2"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D43",
+     "at": [
+      127.979999,
+      58.15,
+      180.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "FL3"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "FA3"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D60",
+     "at": [
+      70.1875,
+      32.549999,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_P1"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D61",
+     "at": [
+      71.8625,
+      43.275,
+      180.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_P2"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D62",
+     "at": [
+      100.1375,
+      33.725,
+      180.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_PERMIT"
+       ],
+       "jlc_library": [
+        "2=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "KT-0603R red LED (KENTO)": {
+   "refs": [
+    "D5",
+    "D9"
+   ],
+   "data_sheet": "C2286",
+   "pages": "p2, p6",
+   "rows": [
+    {
+     "ref": "D5",
+     "at": [
+      100.7125,
+      40.95,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "2=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_GATE"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "D9",
+     "at": [
+      91.4625,
+      79.05,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "2=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_GATE_L"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "KT-0603Y yellow LED (KENTO)": {
+   "refs": [
+    "D6"
+   ],
+   "data_sheet": "C2287",
+   "pages": "p2, p6",
+   "rows": [
+    {
+     "ref": "D6",
+     "at": [
+      86.1125,
+      11.175,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "cathode (maker's terminal 2, '-', marked end)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "2=K"
+       ]
+      },
+      "2": {
+       "maker": "anode (maker's terminal 1, '+')",
+       "net": [
+        "LED_ARM"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "2N7002 (JSCJ), SOT-23": {
+   "refs": [
+    "Q1"
+   ],
+   "data_sheet": "C8545",
+   "pages": "p1, p4",
+   "rows": [
+    {
+     "ref": "Q1",
+     "at": [
+      93.525,
+      73.635,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "GATE",
+       "net": [
+        "NARM"
+       ],
+       "jlc_library": [
+        "1=G"
+       ]
+      },
+      "2": {
+       "maker": "SOURCE",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "2=S"
+       ]
+      },
+      "3": {
+       "maker": "DRAIN",
+       "net": [
+        "OPA_IN"
+       ],
+       "jlc_library": [
+        "3=D"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "78L05 (UMW), SOT-89": {
+   "refs": [
+    "U22"
+   ],
+   "data_sheet": "C347258",
+   "pages": "p1, p16, p17, p21",
+   "rows": [
+    {
+     "ref": "U22",
+     "at": [
+      108.0,
+      63.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "Output",
+       "net": [
+        "+5V_L"
+       ],
+       "jlc_library": [
+        "1=OUT"
+       ]
+      },
+      "2": {
+       "maker": "GND (and tab)",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "2=GND"
+       ]
+      },
+      "3": {
+       "maker": "Input",
+       "net": [
+        "+12V_L"
+       ],
+       "jlc_library": [
+        "3=IN"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "AMS1117-3.3 (AMS), SOT-223": {
+   "refs": [
+    "U30"
+   ],
+   "data_sheet": "ams1117",
+   "pages": "p1, p7",
+   "rows": [
+    {
+     "ref": "U30",
+     "at": [
+      63.0,
+      61.5,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "Ground/Adjust",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "1=GND"
+       ]
+      },
+      "2": {
+       "maker": "VOUT (and tab)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "2=VOUT",
+        "4=VOUT"
+       ]
+      },
+      "3": {
+       "maker": "VIN",
+       "net": [
+        "+5V_H"
+       ],
+       "jlc_library": [
+        "3=VIN"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "REF3025AIDBZR (TI), SOT-23": {
+   "refs": [
+    "U25"
+   ],
+   "data_sheet": "C11334",
+   "pages": "p1, p15",
+   "rows": [
+    {
+     "ref": "U25",
+     "at": [
+      84.0,
+      64.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "IN",
+       "net": [
+        "+5V_L"
+       ],
+       "jlc_library": [
+        "1=IN"
+       ]
+      },
+      "2": {
+       "maker": "OUT",
+       "net": [
+        "VREF_2V5"
+       ],
+       "jlc_library": [
+        "2=OUT"
+       ]
+      },
+      "3": {
+       "maker": "GND",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "3=GND"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "DAC8551IADGKR (TI), VSSOP-8": {
+   "refs": [
+    "U24"
+   ],
+   "data_sheet": "dac8551",
+   "pages": "p3, p28",
+   "rows": [
+    {
+     "ref": "U24",
+     "at": [
+      92.0,
+      64.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "VDD",
+       "net": [
+        "+5V_L"
+       ],
+       "jlc_library": [
+        "1=VDD"
+       ]
+      },
+      "2": {
+       "maker": "VREF",
+       "net": [
+        "VREF_2V5"
+       ],
+       "jlc_library": [
+        "2=VREF"
+       ]
+      },
+      "3": {
+       "maker": "VFB",
+       "net": [
+        "DAC_OUT"
+       ],
+       "jlc_library": [
+        "3=VFB"
+       ]
+      },
+      "4": {
+       "maker": "VOUT",
+       "net": [
+        "DAC_OUT"
+       ],
+       "jlc_library": [
+        "4=VOUT"
+       ]
+      },
+      "5": {
+       "maker": "SYNC (active low)",
+       "net": [
+        "L_CS"
+       ],
+       "jlc_library": [
+        "5=SYNC#"
+       ]
+      },
+      "6": {
+       "maker": "SCLK",
+       "net": [
+        "L_SCLK"
+       ],
+       "jlc_library": [
+        "6=SCLK"
+       ]
+      },
+      "7": {
+       "maker": "DIN",
+       "net": [
+        "L_MOSI"
+       ],
+       "jlc_library": [
+        "7=DIN"
+       ]
+      },
+      "8": {
+       "maker": "GND",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "8=GND"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "OPA197IDR (TI), SOIC-8": {
+   "refs": [
+    "U26"
+   ],
+   "data_sheet": "opa197",
+   "pages": "p3, p4, p50",
+   "rows": [
+    {
+     "ref": "U26",
+     "at": [
+      100.0,
+      73.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "NC",
+       "net": [
+        "unconnected-(U26-NC-Pad1)"
+       ],
+       "jlc_library": [
+        "1=NC"
+       ]
+      },
+      "2": {
+       "maker": "-IN",
+       "net": [
+        "OPA_FB"
+       ],
+       "jlc_library": [
+        "2=IN-"
+       ]
+      },
+      "3": {
+       "maker": "+IN",
+       "net": [
+        "OPA_IN"
+       ],
+       "jlc_library": [
+        "3=IN+"
+       ]
+      },
+      "4": {
+       "maker": "V-",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "4=V-"
+       ]
+      },
+      "5": {
+       "maker": "NC",
+       "net": [
+        "unconnected-(U26-NC-Pad5)"
+       ],
+       "jlc_library": [
+        "5=NC"
+       ]
+      },
+      "6": {
+       "maker": "OUT",
+       "net": [
+        "OPA_OUT"
+       ],
+       "jlc_library": [
+        "6=OUT"
+       ]
+      },
+      "7": {
+       "maker": "V+",
+       "net": [
+        "+12V_L"
+       ],
+       "jlc_library": [
+        "7=V+"
+       ]
+      },
+      "8": {
+       "maker": "NC",
+       "net": [
+        "unconnected-(U26-NC-Pad8)"
+       ],
+       "jlc_library": [
+        "8=NC"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "UCC27517DBVR (TI), SOT-23-5": {
+   "refs": [
+    "U27"
+   ],
+   "data_sheet": "ucc27517",
+   "pages": "p4, p31",
+   "rows": [
+    {
+     "ref": "U27",
+     "at": [
+      87.0,
+      78.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "VDD",
+       "net": [
+        "+12V_L"
+       ],
+       "jlc_library": [
+        "1=VDD"
+       ]
+      },
+      "2": {
+       "maker": "GND",
+       "net": [
+        "GND_L"
+       ],
+       "jlc_library": [
+        "2=GND"
+       ]
+      },
+      "3": {
+       "maker": "IN+",
+       "net": [
+        "GATE_L"
+       ],
+       "jlc_library": [
+        "3=IN+"
+       ]
+      },
+      "4": {
+       "maker": "IN-",
+       "net": [
+        "NARM"
+       ],
+       "jlc_library": [
+        "4=IN-"
+       ]
+      },
+      "5": {
+       "maker": "OUT",
+       "net": [
+        "GATE_DRV_L"
+       ],
+       "jlc_library": [
+        "5=OUT"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SP3485EN-L/TR (MaxLinear), NSOIC-8": {
+   "refs": [
+    "U33",
+    "U34",
+    "U35",
+    "U36",
+    "U38"
+   ],
+   "data_sheet": "sp3485",
+   "pages": "p4, p8",
+   "rows": [
+    {
+     "ref": "U33",
+     "at": [
+      62.0,
+      72.0,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "RO",
+       "net": [
+        "unconnected-(U33-RO-Pad1)"
+       ],
+       "jlc_library": [
+        "1=RO"
+       ]
+      },
+      "2": {
+       "maker": "RE (active low)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "2=RE#"
+       ]
+      },
+      "3": {
+       "maker": "DE (active high)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "3=DE"
+       ]
+      },
+      "4": {
+       "maker": "DI",
+       "net": [
+        "H_CLK"
+       ],
+       "jlc_library": [
+        "4=DI"
+       ]
+      },
+      "5": {
+       "maker": "GND",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "5=GND"
+       ]
+      },
+      "6": {
+       "maker": "A, non-inverting",
+       "net": [
+        "CLK_P"
+       ],
+       "jlc_library": [
+        "6=A"
+       ]
+      },
+      "7": {
+       "maker": "B, inverting",
+       "net": [
+        "CLK_N"
+       ],
+       "jlc_library": [
+        "7=B"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U34",
+     "at": [
+      55.0,
+      72.0,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "RO",
+       "net": [
+        "unconnected-(U34-RO-Pad1)"
+       ],
+       "jlc_library": [
+        "1=RO"
+       ]
+      },
+      "2": {
+       "maker": "RE (active low)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "2=RE#"
+       ]
+      },
+      "3": {
+       "maker": "DE (active high)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "3=DE"
+       ]
+      },
+      "4": {
+       "maker": "DI",
+       "net": [
+        "H_SYNC"
+       ],
+       "jlc_library": [
+        "4=DI"
+       ]
+      },
+      "5": {
+       "maker": "GND",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "5=GND"
+       ]
+      },
+      "6": {
+       "maker": "A, non-inverting",
+       "net": [
+        "SYNC_P"
+       ],
+       "jlc_library": [
+        "6=A"
+       ]
+      },
+      "7": {
+       "maker": "B, inverting",
+       "net": [
+        "SYNC_N"
+       ],
+       "jlc_library": [
+        "7=B"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U35",
+     "at": [
+      48.0,
+      72.0,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "RO",
+       "net": [
+        "unconnected-(U35-RO-Pad1)"
+       ],
+       "jlc_library": [
+        "1=RO"
+       ]
+      },
+      "2": {
+       "maker": "RE (active low)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "2=RE#"
+       ]
+      },
+      "3": {
+       "maker": "DE (active high)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "3=DE"
+       ]
+      },
+      "4": {
+       "maker": "DI",
+       "net": [
+        "H_X"
+       ],
+       "jlc_library": [
+        "4=DI"
+       ]
+      },
+      "5": {
+       "maker": "GND",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "5=GND"
+       ]
+      },
+      "6": {
+       "maker": "A, non-inverting",
+       "net": [
+        "X_P"
+       ],
+       "jlc_library": [
+        "6=A"
+       ]
+      },
+      "7": {
+       "maker": "B, inverting",
+       "net": [
+        "X_N"
+       ],
+       "jlc_library": [
+        "7=B"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U36",
+     "at": [
+      41.0,
+      72.0,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "RO",
+       "net": [
+        "unconnected-(U36-RO-Pad1)"
+       ],
+       "jlc_library": [
+        "1=RO"
+       ]
+      },
+      "2": {
+       "maker": "RE (active low)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "2=RE#"
+       ]
+      },
+      "3": {
+       "maker": "DE (active high)",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "3=DE"
+       ]
+      },
+      "4": {
+       "maker": "DI",
+       "net": [
+        "H_Y"
+       ],
+       "jlc_library": [
+        "4=DI"
+       ]
+      },
+      "5": {
+       "maker": "GND",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "5=GND"
+       ]
+      },
+      "6": {
+       "maker": "A, non-inverting",
+       "net": [
+        "Y_P"
+       ],
+       "jlc_library": [
+        "6=A"
+       ]
+      },
+      "7": {
+       "maker": "B, inverting",
+       "net": [
+        "Y_N"
+       ],
+       "jlc_library": [
+        "7=B"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U38",
+     "at": [
+      27.0,
+      72.0,
+      -90.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "RO",
+       "net": [
+        "H_STATUS"
+       ],
+       "jlc_library": [
+        "1=RO"
+       ]
+      },
+      "2": {
+       "maker": "RE (active low)",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "2=RE#"
+       ]
+      },
+      "3": {
+       "maker": "DE (active high)",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "3=DE"
+       ]
+      },
+      "4": {
+       "maker": "DI",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "4=DI"
+       ]
+      },
+      "5": {
+       "maker": "GND",
+       "net": [
+        "GND_H"
+       ],
+       "jlc_library": [
+        "5=GND"
+       ]
+      },
+      "6": {
+       "maker": "A, non-inverting",
+       "net": [
+        "ST_P"
+       ],
+       "jlc_library": [
+        "6=A"
+       ]
+      },
+      "7": {
+       "maker": "B, inverting",
+       "net": [
+        "ST_N"
+       ],
+       "jlc_library": [
+        "7=B"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3_H"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "74LVC1G123DC (Nexperia), VSSOP8 SOT765-1": {
+   "refs": [
+    "U10",
+    "U12",
+    "U51",
+    "U52"
+   ],
+   "data_sheet": "C77273",
+   "pages": "p3, p4, p18",
+   "rows": [
+    {
+     "ref": "U10",
+     "at": [
+      66.0,
+      13.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A (active low, falling-edge trigger)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=A#"
+       ]
+      },
+      "2": {
+       "maker": "B (rising-edge trigger)",
+       "net": [
+        "XY_SYNC"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "CLR (active low reset, rising-edge trigger)",
+       "net": [
+        "WD_CLR"
+       ],
+       "jlc_library": [
+        "3=CLR#"
+       ]
+      },
+      "4": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "4=GND"
+       ]
+      },
+      "5": {
+       "maker": "Q",
+       "net": [
+        "SYNC_OK"
+       ],
+       "jlc_library": [
+        "5=Q"
+       ]
+      },
+      "6": {
+       "maker": "CEXT",
+       "net": [
+        "WDS_C"
+       ],
+       "jlc_library": [
+        "6=CEXT"
+       ]
+      },
+      "7": {
+       "maker": "REXT/CEXT",
+       "net": [
+        "WDS_RC"
+       ],
+       "jlc_library": [
+        "7=REXT/CEXT"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U12",
+     "at": [
+      66.0,
+      23.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A (active low, falling-edge trigger)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=A#"
+       ]
+      },
+      "2": {
+       "maker": "B (rising-edge trigger)",
+       "net": [
+        "WD_HB"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "CLR (active low reset, rising-edge trigger)",
+       "net": [
+        "WD_CLR"
+       ],
+       "jlc_library": [
+        "3=CLR#"
+       ]
+      },
+      "4": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "4=GND"
+       ]
+      },
+      "5": {
+       "maker": "Q",
+       "net": [
+        "HB_OK"
+       ],
+       "jlc_library": [
+        "5=Q"
+       ]
+      },
+      "6": {
+       "maker": "CEXT",
+       "net": [
+        "WDH_C"
+       ],
+       "jlc_library": [
+        "6=CEXT"
+       ]
+      },
+      "7": {
+       "maker": "REXT/CEXT",
+       "net": [
+        "WDH_RC"
+       ],
+       "jlc_library": [
+        "7=REXT/CEXT"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U51",
+     "at": [
+      74.0,
+      31.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A (active low, falling-edge trigger)",
+       "net": [
+        "IN4"
+       ],
+       "jlc_library": [
+        "1=A#"
+       ]
+      },
+      "2": {
+       "maker": "B (rising-edge trigger)",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "CLR (active low reset, rising-edge trigger)",
+       "net": [
+        "WD_CLR"
+       ],
+       "jlc_library": [
+        "3=CLR#"
+       ]
+      },
+      "4": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "4=GND"
+       ]
+      },
+      "5": {
+       "maker": "Q",
+       "net": [
+        "P2_OK"
+       ],
+       "jlc_library": [
+        "5=Q"
+       ]
+      },
+      "6": {
+       "maker": "CEXT",
+       "net": [
+        "HBP_C"
+       ],
+       "jlc_library": [
+        "6=CEXT"
+       ]
+      },
+      "7": {
+       "maker": "REXT/CEXT",
+       "net": [
+        "HBP_RC"
+       ],
+       "jlc_library": [
+        "7=REXT/CEXT"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U52",
+     "at": [
+      84.0,
+      31.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A (active low, falling-edge trigger)",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "1=A#"
+       ]
+      },
+      "2": {
+       "maker": "B (rising-edge trigger)",
+       "net": [
+        "GATE_DRV"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "CLR (active low reset, rising-edge trigger)",
+       "net": [
+        "GATE_DRV"
+       ],
+       "jlc_library": [
+        "3=CLR#"
+       ]
+      },
+      "4": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "4=GND"
+       ]
+      },
+      "5": {
+       "maker": "Q",
+       "net": [
+        "DWELL_WIN"
+       ],
+       "jlc_library": [
+        "5=Q"
+       ]
+      },
+      "6": {
+       "maker": "CEXT",
+       "net": [
+        "DW_C"
+       ],
+       "jlc_library": [
+        "6=CEXT"
+       ]
+      },
+      "7": {
+       "maker": "REXT/CEXT",
+       "net": [
+        "DW_RC"
+       ],
+       "jlc_library": [
+        "7=REXT/CEXT"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SN74LVC1G08DBVR (TI), SOT-23-5": {
+   "refs": [
+    "U11",
+    "U13",
+    "U54"
+   ],
+   "data_sheet": "sn74lvc1g08",
+   "pages": "p3, p40",
+   "rows": [
+    {
+     "ref": "U11",
+     "at": [
+      78.0,
+      18.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A",
+       "net": [
+        "SYNC_OK"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      },
+      "2": {
+       "maker": "B",
+       "net": [
+        "HB_OK"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "3=GND"
+       ]
+      },
+      "4": {
+       "maker": "Y",
+       "net": [
+        "ARM"
+       ],
+       "jlc_library": [
+        "4=Y"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U13",
+     "at": [
+      88.0,
+      18.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A",
+       "net": [
+        "GATE_REQ"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      },
+      "2": {
+       "maker": "B",
+       "net": [
+        "ARM"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "3=GND"
+       ]
+      },
+      "4": {
+       "maker": "Y",
+       "net": [
+        "GATE_DRV"
+       ],
+       "jlc_library": [
+        "4=Y"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U54",
+     "at": [
+      88.0,
+      38.5,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A",
+       "net": [
+        "GATE_DRV"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      },
+      "2": {
+       "maker": "B",
+       "net": [
+        "NDWELL"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "3=GND"
+       ]
+      },
+      "4": {
+       "maker": "Y",
+       "net": [
+        "FAULT_RAW"
+       ],
+       "jlc_library": [
+        "4=Y"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SN74LVC1G02DBVT (TI), SOT-23-5": {
+   "refs": [
+    "U50"
+   ],
+   "data_sheet": "sn74lvc1g02",
+   "pages": "p3, p26",
+   "rows": [
+    {
+     "ref": "U50",
+     "at": [
+      66.0,
+      31.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A",
+       "net": [
+        "IN1"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      },
+      "2": {
+       "maker": "B",
+       "net": [
+        "IN2"
+       ],
+       "jlc_library": [
+        "2=B"
+       ]
+      },
+      "3": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "3=GND"
+       ]
+      },
+      "4": {
+       "maker": "Y",
+       "net": [
+        "P1_OK"
+       ],
+       "jlc_library": [
+        "4=Y"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SN74LVC3G14DCUR (TI), VSSOP-8 (DCU)": {
+   "refs": [
+    "U53"
+   ],
+   "data_sheet": "sn74lvc3g14",
+   "pages": "p1, p15",
+   "rows": [
+    {
+     "ref": "U53",
+     "at": [
+      92.0,
+      31.0,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "1A",
+       "net": [
+        "DWELL_WIN"
+       ],
+       "jlc_library": [
+        "1=1A"
+       ]
+      },
+      "2": {
+       "maker": "3Y",
+       "net": [
+        "NFAULT"
+       ],
+       "jlc_library": [
+        "2=3Y"
+       ]
+      },
+      "3": {
+       "maker": "2A",
+       "net": [
+        "BTN_RC"
+       ],
+       "jlc_library": [
+        "3=2A"
+       ]
+      },
+      "4": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "4=GND"
+       ]
+      },
+      "5": {
+       "maker": "2Y",
+       "net": [
+        "BTN"
+       ],
+       "jlc_library": [
+        "5=2Y"
+       ]
+      },
+      "6": {
+       "maker": "3A",
+       "net": [
+        "FAULT_F"
+       ],
+       "jlc_library": [
+        "6=3A"
+       ]
+      },
+      "7": {
+       "maker": "1Y",
+       "net": [
+        "NDWELL"
+       ],
+       "jlc_library": [
+        "7=1Y"
+       ]
+      },
+      "8": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "8=VCC"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SN74LVC1G11DBVR (TI), SOT-23-6": {
+   "refs": [
+    "U55",
+    "U57"
+   ],
+   "data_sheet": "sn74lvc1g11",
+   "pages": "p3, p34",
+   "rows": [
+    {
+     "ref": "U55",
+     "at": [
+      70.0,
+      38.5,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A",
+       "net": [
+        "P1_OK"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      },
+      "2": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "2=GND"
+       ]
+      },
+      "3": {
+       "maker": "B",
+       "net": [
+        "P2_OK"
+       ],
+       "jlc_library": [
+        "3=B"
+       ]
+      },
+      "4": {
+       "maker": "Y",
+       "net": [
+        "PERMITS_OK"
+       ],
+       "jlc_library": [
+        "4=Y"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      },
+      "6": {
+       "maker": "C",
+       "net": [
+        "NFAULT"
+       ],
+       "jlc_library": [
+        "6=C"
+       ]
+      }
+     }
+    },
+    {
+     "ref": "U57",
+     "at": [
+      96.0,
+      38.5,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "A",
+       "net": [
+        "GATE_DRV"
+       ],
+       "jlc_library": [
+        "1=A"
+       ]
+      },
+      "2": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "2=GND"
+       ]
+      },
+      "3": {
+       "maker": "B",
+       "net": [
+        "DWELL_WIN"
+       ],
+       "jlc_library": [
+        "3=B"
+       ]
+      },
+      "4": {
+       "maker": "Y",
+       "net": [
+        "GATE_FINAL"
+       ],
+       "jlc_library": [
+        "4=Y"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      },
+      "6": {
+       "maker": "C",
+       "net": [
+        "PERMIT"
+       ],
+       "jlc_library": [
+        "6=C"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "SN74LVC1G175DBVR (TI), SOT-23-6": {
+   "refs": [
+    "U56"
+   ],
+   "data_sheet": "sn74lvc1g175",
+   "pages": "p3, p25",
+   "rows": [
+    {
+     "ref": "U56",
+     "at": [
+      78.0,
+      38.5,
+      0.0
+     ],
+     "pins": {
+      "1": {
+       "maker": "CLK",
+       "net": [
+        "BTN"
+       ],
+       "jlc_library": [
+        "1=CLK"
+       ]
+      },
+      "2": {
+       "maker": "GND",
+       "net": [
+        "GND"
+       ],
+       "jlc_library": [
+        "2=GND"
+       ]
+      },
+      "3": {
+       "maker": "D",
+       "net": [
+        "PERMITS_OK"
+       ],
+       "jlc_library": [
+        "3=D"
+       ]
+      },
+      "4": {
+       "maker": "Q",
+       "net": [
+        "PERMIT"
+       ],
+       "jlc_library": [
+        "4=Q"
+       ]
+      },
+      "5": {
+       "maker": "VCC",
+       "net": [
+        "+3V3"
+       ],
+       "jlc_library": [
+        "5=VCC"
+       ]
+      },
+      "6": {
+       "maker": "CLR (active low)",
+       "net": [
+        "PERMITS_OK"
+       ],
+       "jlc_library": [
+        "6=CLR#"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "package_vs_pads": {
+  "SMA (MDD SS210, SMAJ12A/15A)": {
+   "refs": [
+    "D1",
+    "D10",
+    "D11"
+   ],
+   "footprint": "Diode_SMD:D_SMA",
+   "pad_outer": 3.25,
+   "pad_inner": 0.75,
+   "pad_across": 1.8,
+   "board_pitch": null,
+   "maker": {
+    "refs": [
+     "D1",
+     "D10",
+     "D11"
+    ],
+    "span": [
+     4.7,
+     5.3
+    ],
+    "foot": [
+     0.75,
+     1.55
+    ],
+    "lead_w": [
+     1.3,
+     1.7
+    ],
+    "body": [
+     4.5,
+     2.8
+    ],
+    "height": 2.45
+   },
+   "toe": [
+    0.6,
+    0.9
+   ],
+   "heel": [
+    0.05,
+    1.15
+   ],
+   "side": [
+    0.05,
+    0.25
+   ],
+   "body_over_pad_inner": 1.5,
+   "all_refs_same_pads": true
+  },
+  "SMB (Diodes SMBJ58A)": {
+   "refs": [
+    "D2"
+   ],
+   "footprint": "Diode_SMD:D_SMB",
+   "pad_outer": 3.4,
+   "pad_inner": 0.9,
+   "pad_across": 2.3,
+   "board_pitch": null,
+   "maker": {
+    "refs": [
+     "D2"
+    ],
+    "span": [
+     5.0,
+     5.59
+    ],
+    "foot": [
+     0.76,
+     1.52
+    ],
+    "lead_w": [
+     1.96,
+     2.21
+    ],
+    "body": [
+     4.57,
+     3.94
+    ],
+    "height": 2.5
+   },
+   "toe": [
+    0.605,
+    0.9
+   ],
+   "heel": [
+    0.08,
+    1.135
+   ],
+   "side": [
+    0.045,
+    0.17
+   ],
+   "body_over_pad_inner": 1.385,
+   "all_refs_same_pads": true
+  },
+  "SOD-123 (JSCJ B5819W)": {
+   "refs": [
+    "D3"
+   ],
+   "footprint": "Diode_SMD:D_SOD-123",
+   "pad_outer": 2.1,
+   "pad_inner": 1.2,
+   "pad_across": 1.2,
+   "board_pitch": null,
+   "maker": {
+    "refs": [
+     "D3"
+    ],
+    "span": [
+     3.55,
+     3.85
+    ],
+    "foot": [
+     0.25,
+     0.45
+    ],
+    "lead_w": [
+     0.45,
+     0.65
+    ],
+    "body": [
+     2.8,
+     1.7
+    ],
+    "height": 1.25
+   },
+   "toe": [
+    0.175,
+    0.325
+   ],
+   "heel": [
+    0.125,
+    0.475
+   ],
+   "side": [
+    0.275,
+    0.375
+   ],
+   "body_over_pad_inner": 0.2,
+   "all_refs_same_pads": true
+  },
+  "SOD-123 (Semtech 1N4148W)": {
+   "refs": [
+    "D51",
+    "D52",
+    "D53",
+    "D54"
+   ],
+   "footprint": "Diode_SMD:D_SOD-123",
+   "pad_outer": 2.1,
+   "pad_inner": 1.2,
+   "pad_across": 1.2,
+   "board_pitch": null,
+   "maker": {
+    "refs": [
+     "D51",
+     "D52",
+     "D53",
+     "D54"
+    ],
+    "span": [
+     3.55,
+     3.85
+    ],
+    "foot": [
+     0.425,
+     0.625
+    ],
+    "lead_w": [
+     0.5,
+     0.6
+    ],
+    "body": [
+     2.7,
+     1.65
+    ],
+    "height": 1.15,
+    "note": "flat leads; foot = span/2 - body/2, not dimensioned by the maker"
+   },
+   "toe": [
+    0.175,
+    0.325
+   ],
+   "heel": [
+    -0.05,
+    0.3
+   ],
+   "side": [
+    0.3,
+    0.35
+   ],
+   "body_over_pad_inner": 0.15,
+   "all_refs_same_pads": true
+  },
+  "0603 LED (KENTO KT-0603G/R/Y)": {
+   "refs": [
+    "D4",
+    "D7",
+    "D8",
+    "D41",
+    "D42",
+    "D43",
+    "D60",
+    "D61",
+    "D62",
+    "D5",
+    "D9",
+    "D6"
+   ],
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "pad_outer": 1.225,
+   "pad_inner": 0.35,
+   "pad_across": 0.95,
+   "board_pitch": null,
+   "maker": {
+    "refs": [
+     "D4",
+     "D7",
+     "D8",
+     "D41",
+     "D42",
+     "D43",
+     "D60",
+     "D61",
+     "D62",
+     "D5",
+     "D9",
+     "D6"
+    ],
+    "span": [
+     1.5,
+     1.7
+    ],
+    "foot": [
+     0.41,
+     0.41
+    ],
+    "lead_w": [
+     0.8,
+     0.8
+    ],
+    "body": [
+     1.6,
+     0.8
+    ],
+    "height": 0.6,
+    "note": "span = body length 1.6 +/- 0.1; foot = bottom terminal 0.41"
+   },
+   "toe": [
+    0.375,
+    0.475
+   ],
+   "heel": [
+    -0.01,
+    0.09
+   ],
+   "side": [
+    0.075,
+    0.075
+   ],
+   "body_over_pad_inner": 0.45,
+   "all_refs_same_pads": true
+  },
+  "SOT-23 (ProTek PSM712)": {
+   "refs": [
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D25"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pad_outer": 1.675,
+   "pad_inner": 0.2,
+   "pad_across": 0.6,
+   "board_pitch": 0.95,
+   "maker": {
+    "refs": [
+     "D20",
+     "D21",
+     "D22",
+     "D23",
+     "D25"
+    ],
+    "span": [
+     2.1,
+     2.5
+    ],
+    "foot": [
+     0.45,
+     0.6
+    ],
+    "lead_w": [
+     0.37,
+     0.5
+    ],
+    "pitch": 0.95,
+    "body": [
+     1.4,
+     3.04
+    ],
+    "height": 1.11
+   },
+   "toe": [
+    0.425,
+    0.625
+   ],
+   "heel": [
+    0.25,
+    0.6
+   ],
+   "side": [
+    0.05,
+    0.115
+   ],
+   "body_over_pad_inner": 0.5,
+   "all_refs_same_pads": true
+  },
+  "SOT-23 (JSCJ 2N7002)": {
+   "refs": [
+    "Q1"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pad_outer": 1.675,
+   "pad_inner": 0.2,
+   "pad_across": 0.6,
+   "board_pitch": 0.95,
+   "maker": {
+    "refs": [
+     "Q1"
+    ],
+    "span": [
+     2.25,
+     2.55
+    ],
+    "foot": [
+     0.3,
+     0.5
+    ],
+    "lead_w": [
+     0.3,
+     0.5
+    ],
+    "pitch": 0.95,
+    "body": [
+     1.4,
+     3.0
+    ],
+    "height": 1.15
+   },
+   "toe": [
+    0.4,
+    0.55
+   ],
+   "heel": [
+    0.425,
+    0.775
+   ],
+   "side": [
+    0.05,
+    0.15
+   ],
+   "body_over_pad_inner": 0.5,
+   "all_refs_same_pads": true
+  },
+  "SOT-23 DBZ (TI REF3025)": {
+   "refs": [
+    "U25"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pad_outer": 1.675,
+   "pad_inner": 0.2,
+   "pad_across": 0.6,
+   "board_pitch": 0.95,
+   "maker": {
+    "refs": [
+     "U25"
+    ],
+    "span": [
+     2.1,
+     2.64
+    ],
+    "foot": [
+     0.2,
+     0.6
+    ],
+    "lead_w": [
+     0.3,
+     0.5
+    ],
+    "pitch": 0.95,
+    "body": [
+     1.4,
+     3.04
+    ],
+    "height": 1.12
+   },
+   "toe": [
+    0.355,
+    0.625
+   ],
+   "heel": [
+    0.25,
+    0.92
+   ],
+   "side": [
+    0.05,
+    0.15
+   ],
+   "body_over_pad_inner": 0.5,
+   "all_refs_same_pads": true
+  },
+  "SOT-23-5 DBV (TI UCC27517, 1G08, 1G02)": {
+   "refs": [
+    "U27",
+    "U11",
+    "U13",
+    "U54",
+    "U50"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "pad_outer": 1.8,
+   "pad_inner": 0.475,
+   "pad_across": 0.6,
+   "board_pitch": 0.95,
+   "maker": {
+    "refs": [
+     "U27",
+     "U11",
+     "U13",
+     "U54",
+     "U50"
+    ],
+    "span": [
+     2.6,
+     3.0
+    ],
+    "foot": [
+     0.3,
+     0.6
+    ],
+    "lead_w": [
+     0.3,
+     0.5
+    ],
+    "pitch": 0.95,
+    "body": [
+     1.75,
+     3.05
+    ],
+    "height": 1.45
+   },
+   "toe": [
+    0.3,
+    0.5
+   ],
+   "heel": [
+    0.225,
+    0.725
+   ],
+   "side": [
+    0.05,
+    0.15
+   ],
+   "body_over_pad_inner": 0.4,
+   "all_refs_same_pads": true
+  },
+  "SOT-23-6 DBV (TI 1G11, 1G175)": {
+   "refs": [
+    "U55",
+    "U57",
+    "U56"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "pad_outer": 1.8,
+   "pad_inner": 0.475,
+   "pad_across": 0.6,
+   "board_pitch": 0.95,
+   "maker": {
+    "refs": [
+     "U55",
+     "U57",
+     "U56"
+    ],
+    "span": [
+     2.6,
+     3.0
+    ],
+    "foot": [
+     0.3,
+     0.6
+    ],
+    "lead_w": [
+     0.25,
+     0.5
+    ],
+    "pitch": 0.95,
+    "body": [
+     1.75,
+     3.05
+    ],
+    "height": 1.45
+   },
+   "toe": [
+    0.3,
+    0.5
+   ],
+   "heel": [
+    0.225,
+    0.725
+   ],
+   "side": [
+    0.05,
+    0.175
+   ],
+   "body_over_pad_inner": 0.4,
+   "all_refs_same_pads": true
+  },
+  "VSSOP-8 DGK (TI DAC8551)": {
+   "refs": [
+    "U24"
+   ],
+   "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+   "pad_outer": 2.925,
+   "pad_inner": 1.3,
+   "pad_across": 0.5,
+   "board_pitch": 0.6499999999999999,
+   "maker": {
+    "refs": [
+     "U24"
+    ],
+    "span": [
+     4.75,
+     5.05
+    ],
+    "foot": [
+     0.4,
+     0.7
+    ],
+    "lead_w": [
+     0.25,
+     0.38
+    ],
+    "pitch": 0.65,
+    "body": [
+     3.1,
+     3.1
+    ],
+    "height": 1.1
+   },
+   "toe": [
+    0.4,
+    0.55
+   ],
+   "heel": [
+    0.375,
+    0.825
+   ],
+   "side": [
+    0.06,
+    0.125
+   ],
+   "body_over_pad_inner": 0.25,
+   "all_refs_same_pads": true
+  },
+  "SOIC-8 D (TI OPA197)": {
+   "refs": [
+    "U26"
+   ],
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "pad_outer": 3.45,
+   "pad_inner": 1.5,
+   "pad_across": 0.6,
+   "board_pitch": 1.27,
+   "maker": {
+    "refs": [
+     "U26"
+    ],
+    "span": [
+     5.8,
+     6.19
+    ],
+    "foot": [
+     0.41,
+     1.27
+    ],
+    "lead_w": [
+     0.31,
+     0.51
+    ],
+    "pitch": 1.27,
+    "body": [
+     3.98,
+     5.0
+    ],
+    "height": 1.75
+   },
+   "toe": [
+    0.355,
+    0.55
+   ],
+   "heel": [
+    0.13,
+    1.185
+   ],
+   "side": [
+    0.045,
+    0.145
+   ],
+   "body_over_pad_inner": 0.49,
+   "all_refs_same_pads": true
+  },
+  "NSOIC-8 (MaxLinear SP3485EN)": {
+   "refs": [
+    "U33",
+    "U34",
+    "U35",
+    "U36",
+    "U38"
+   ],
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "pad_outer": 3.45,
+   "pad_inner": 1.5,
+   "pad_across": 0.6,
+   "board_pitch": 1.27,
+   "maker": {
+    "refs": [
+     "U33",
+     "U34",
+     "U35",
+     "U36",
+     "U38"
+    ],
+    "span": [
+     5.8,
+     6.2
+    ],
+    "foot": [
+     0.4,
+     1.27
+    ],
+    "lead_w": [
+     0.31,
+     0.51
+    ],
+    "pitch": 1.27,
+    "body": [
+     3.9,
+     4.9
+    ],
+    "height": 1.75,
+    "note": "E is 6.00 BSC in the drawing; 5.80..6.20 is JEDEC MS-012"
+   },
+   "toe": [
+    0.35,
+    0.55
+   ],
+   "heel": [
+    0.13,
+    1.2
+   ],
+   "side": [
+    0.045,
+    0.145
+   ],
+   "body_over_pad_inner": 0.45,
+   "all_refs_same_pads": true
+  },
+  "VSSOP8 SOT765-1 (Nexperia 74LVC1G123DC)": {
+   "refs": [
+    "U10",
+    "U12",
+    "U51",
+    "U52"
+   ],
+   "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+   "pad_outer": 2.025,
+   "pad_inner": 0.775,
+   "pad_across": 0.35,
+   "board_pitch": 0.5,
+   "maker": {
+    "refs": [
+     "U10",
+     "U12",
+     "U51",
+     "U52"
+    ],
+    "span": [
+     3.0,
+     3.2
+    ],
+    "foot": [
+     0.15,
+     0.4
+    ],
+    "lead_w": [
+     0.17,
+     0.27
+    ],
+    "pitch": 0.5,
+    "body": [
+     2.4,
+     2.1
+    ],
+    "height": 1.0
+   },
+   "toe": [
+    0.425,
+    0.525
+   ],
+   "heel": [
+    0.325,
+    0.675
+   ],
+   "side": [
+    0.04,
+    0.09
+   ],
+   "body_over_pad_inner": 0.425,
+   "all_refs_same_pads": true
+  },
+  "VSSOP-8 DCU (TI SN74LVC3G14)": {
+   "refs": [
+    "U53"
+   ],
+   "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+   "pad_outer": 2.025,
+   "pad_inner": 0.775,
+   "pad_across": 0.35,
+   "board_pitch": 0.5,
+   "maker": {
+    "refs": [
+     "U53"
+    ],
+    "span": [
+     3.0,
+     3.2
+    ],
+    "foot": [
+     0.2,
+     0.35
+    ],
+    "lead_w": [
+     0.17,
+     0.25
+    ],
+    "pitch": 0.5,
+    "body": [
+     2.4,
+     2.1
+    ],
+    "height": 0.9
+   },
+   "toe": [
+    0.425,
+    0.525
+   ],
+   "heel": [
+    0.375,
+    0.625
+   ],
+   "side": [
+    0.05,
+    0.09
+   ],
+   "body_over_pad_inner": 0.425,
+   "all_refs_same_pads": true
+  },
+  "SOT-89 (UMW 78L05)": {
+   "refs": [
+    "U22"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-89-3",
+   "lead_pad_x": [
+    -2.6,
+    -1.3
+   ],
+   "tab_pad_x": [
+    -2.6,
+    2.0
+   ],
+   "lead_pad_across": 0.9,
+   "maker": {
+    "ref": "U22",
+    "body_w": [
+     2.3,
+     2.6
+    ],
+    "lead_len": [
+     0.9,
+     1.2
+    ],
+    "overall": [
+     3.9,
+     4.35
+    ],
+    "lead_w": [
+     0.32,
+     0.58
+    ],
+    "pitch": 1.5,
+    "height": 1.6
+   },
+   "lead_tip_x": [
+    -2.5,
+    -2.05
+   ],
+   "toe": [
+    0.1,
+    0.55
+   ],
+   "lead_pad_inner_vs_body_edge": [
+    -0.0,
+    0.15
+   ],
+   "side": [
+    0.16,
+    0.29
+   ],
+   "board_pitch": 1.5,
+   "tab_end_x_nominal": 1.825
+  },
+  "SOT-223 (AMS1117-3.3)": {
+   "refs": [
+    "U30"
+   ],
+   "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+   "lead_pad_x": [
+    -4.15,
+    -2.15
+   ],
+   "tab_pad_x": [
+    2.15,
+    4.15
+   ],
+   "tab_pad_across": 3.8,
+   "lead_pad_across": 1.5,
+   "maker": {
+    "ref": "U30",
+    "overall": [
+     6.71,
+     7.29
+    ],
+    "body_w": [
+     3.3,
+     3.71
+    ],
+    "foot_min": 0.31,
+    "lead_w": [
+     0.64,
+     0.84
+    ],
+    "tab_w": [
+     2.95,
+     3.15
+    ],
+    "pitch": 2.29,
+    "height": 1.8,
+    "note": "the drawing gives only a minimum foot length (0.31), so the heel has no upper bound; the pad's inner edge is compared with the body edge instead"
+   },
+   "toe": [
+    0.505,
+    0.795
+   ],
+   "heel_at_minimum_foot": 0.895,
+   "pad_inner_edge_outside_body_edge": [
+    0.295,
+    0.5
+   ],
+   "side": [
+    0.33,
+    0.43
+   ],
+   "tab_side": [
+    0.325,
+    0.425
+   ],
+   "board_pitch": 2.3
+  }
+ },
+ "jlc_library_landing": {
+  "D1": {
+   "lcsc": "C14996",
+   "lib_title": "SS210",
+   "lib_package": "SMA_L4.3-W2.6-LS5.2-RD",
+   "cpl": [
+    147.96,
+    78.1,
+    270.0
+   ],
+   "board_at": [
+    147.96,
+    78.1,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 147.96,
+     "y": 80.3,
+     "lib_w": 2.0,
+     "lib_h": 2.0,
+     "board_pad": "2",
+     "board_net": "+24V_F",
+     "miss": 0.2
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 147.96,
+     "y": 75.9,
+     "lib_w": 2.0,
+     "lib_h": 2.0,
+     "board_pad": "1",
+     "board_net": "+24V",
+     "miss": 0.2
+    }
+   ]
+  },
+  "D2": {
+   "lcsc": "C135085",
+   "lib_title": "SMBJ58A-13-F",
+   "lib_package": "SMB_L4.6-W3.6-LS5.3-RD",
+   "cpl": [
+    147.96,
+    70.35,
+    90.0
+   ],
+   "board_at": [
+    147.96,
+    70.35,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 147.96,
+     "y": 67.989,
+     "lib_w": 2.047,
+     "lib_h": 2.192,
+     "board_pad": "2",
+     "board_net": "GND",
+     "miss": 0.211
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 147.96,
+     "y": 72.711,
+     "lib_w": 2.047,
+     "lib_h": 2.192,
+     "board_pad": "1",
+     "board_net": "+24V",
+     "miss": 0.211
+    }
+   ]
+  },
+  "D3": {
+   "lcsc": "C8598",
+   "lib_title": "B5819W_C8598",
+   "lib_package": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+   "cpl": [
+    161.5,
+    47.5,
+    0.0
+   ],
+   "board_at": [
+    161.5,
+    47.5,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "+",
+     "x": 163.2,
+     "y": 47.5,
+     "lib_w": 1.2,
+     "lib_h": 0.95,
+     "board_pad": "2",
+     "board_net": "+5V",
+     "miss": 0.05
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "-",
+     "x": 159.8,
+     "y": 47.5,
+     "lib_w": 1.2,
+     "lib_h": 0.95,
+     "board_pad": "1",
+     "board_net": "VSYS",
+     "miss": 0.05
+    }
+   ]
+  },
+  "D10": {
+   "lcsc": "C113957",
+   "lib_title": "SMAJ12A-C113957",
+   "lib_package": "SMA_L4.4-W2.6-LS5.0-RD",
+   "cpl": [
+    100.905,
+    85.5,
+    90.0
+   ],
+   "board_at": [
+    100.905,
+    85.5,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 100.905,
+     "y": 83.307,
+     "lib_w": 1.8,
+     "lib_h": 1.7,
+     "board_pad": "2",
+     "board_net": "GND_L",
+     "miss": 0.193
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "C",
+     "x": 100.905,
+     "y": 87.693,
+     "lib_w": 1.8,
+     "lib_h": 1.7,
+     "board_pad": "1",
+     "board_net": "AOUT",
+     "miss": 0.193
+    }
+   ]
+  },
+  "D11": {
+   "lcsc": "C113958",
+   "lib_title": "SMAJ15A_C113958",
+   "lib_package": "SMA_L4.4-W2.6-LS5.0-RD",
+   "cpl": [
+    93.285,
+    85.5,
+    90.0
+   ],
+   "board_at": [
+    93.285,
+    85.5,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "2",
+     "x": 93.285,
+     "y": 83.307,
+     "lib_w": 1.8,
+     "lib_h": 1.7,
+     "board_pad": "2",
+     "board_net": "GND_L",
+     "miss": 0.193
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "1",
+     "x": 93.285,
+     "y": 87.693,
+     "lib_w": 1.8,
+     "lib_h": 1.7,
+     "board_pad": "1",
+     "board_net": "GATE_OUT",
+     "miss": 0.193
+    }
+   ]
+  },
+  "D20": {
+   "lcsc": "C32677",
+   "lib_title": "PSM712-LF-T7",
+   "lib_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "cpl": [
+    52.565,
+    82.9,
+    0.0
+   ],
+   "board_at": [
+    52.62,
+    82.9,
+    180.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "A1",
+     "x": 53.666,
+     "y": 83.85,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "1",
+     "board_net": "CLK_N",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "A1",
+     "x": 53.666,
+     "y": 81.95,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "2",
+     "board_net": "CLK_P",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "K",
+     "x": 51.464,
+     "y": 82.9,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "3",
+     "board_net": "GND_H",
+     "miss": 0.219
+    }
+   ]
+  },
+  "D21": {
+   "lcsc": "C32677",
+   "lib_title": "PSM712-LF-T7",
+   "lib_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "cpl": [
+    48.215,
+    82.685,
+    270.0
+   ],
+   "board_at": [
+    48.215,
+    82.74,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "A1",
+     "x": 47.265,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "1",
+     "board_net": "SYNC_N",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "A1",
+     "x": 49.165,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "2",
+     "board_net": "SYNC_P",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "K",
+     "x": 48.215,
+     "y": 81.584,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "3",
+     "board_net": "GND_H",
+     "miss": 0.219
+    }
+   ]
+  },
+  "D22": {
+   "lcsc": "C32677",
+   "lib_title": "PSM712-LF-T7",
+   "lib_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "cpl": [
+    44.195,
+    82.685,
+    270.0
+   ],
+   "board_at": [
+    44.195,
+    82.74,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "A1",
+     "x": 43.245,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "1",
+     "board_net": "X_N",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "A1",
+     "x": 45.145,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "2",
+     "board_net": "X_P",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "K",
+     "x": 44.195,
+     "y": 81.584,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "3",
+     "board_net": "GND_H",
+     "miss": 0.219
+    }
+   ]
+  },
+  "D23": {
+   "lcsc": "C32677",
+   "lib_title": "PSM712-LF-T7",
+   "lib_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "cpl": [
+    40.175,
+    82.685,
+    270.0
+   ],
+   "board_at": [
+    40.175,
+    82.74,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "A1",
+     "x": 39.225,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "1",
+     "board_net": "Y_N",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "A1",
+     "x": 41.125,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "2",
+     "board_net": "Y_P",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "K",
+     "x": 40.175,
+     "y": 81.584,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "3",
+     "board_net": "GND_H",
+     "miss": 0.219
+    }
+   ]
+  },
+  "D25": {
+   "lcsc": "C32677",
+   "lib_title": "PSM712-LF-T7",
+   "lib_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "cpl": [
+    32.135,
+    82.685,
+    270.0
+   ],
+   "board_at": [
+    32.134999,
+    82.74,
+    90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "A1",
+     "x": 31.185,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "1",
+     "board_net": "ST_N",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "A1",
+     "x": 33.085,
+     "y": 83.786,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "2",
+     "board_net": "ST_P",
+     "miss": 0.109
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "K",
+     "x": 32.135,
+     "y": 81.584,
+     "lib_w": 1.037,
+     "lib_h": 0.532,
+     "board_pad": "3",
+     "board_net": "GND_H",
+     "miss": 0.219
+    }
+   ]
+  },
+  "D51": {
+   "lcsc": "C81598",
+   "lib_title": "1N4148W_C81598",
+   "lib_package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "cpl": [
+    123.517,
+    56.15,
+    0.0
+   ],
+   "board_at": [
+    123.5175,
+    56.15,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 125.252,
+     "y": 56.15,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "2",
+     "board_net": "0V_F",
+     "miss": 0.084
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 121.782,
+     "y": 56.15,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "1",
+     "board_net": "FA1",
+     "miss": 0.085
+    }
+   ]
+  },
+  "D52": {
+   "lcsc": "C81598",
+   "lib_title": "1N4148W_C81598",
+   "lib_package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "cpl": [
+    132.518,
+    56.15,
+    0.0
+   ],
+   "board_at": [
+    132.5175,
+    56.15,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 134.253,
+     "y": 56.15,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "2",
+     "board_net": "0V_F",
+     "miss": 0.085
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 130.783,
+     "y": 56.15,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "1",
+     "board_net": "FA2",
+     "miss": 0.084
+    }
+   ]
+  },
+  "D53": {
+   "lcsc": "C81598",
+   "lib_title": "1N4148W_C81598",
+   "lib_package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "cpl": [
+    123.692,
+    58.9,
+    180.0
+   ],
+   "board_at": [
+    123.692499,
+    58.9,
+    180.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 121.957,
+     "y": 58.9,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "2",
+     "board_net": "0V_F",
+     "miss": 0.085
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 125.427,
+     "y": 58.9,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "1",
+     "board_net": "FA3",
+     "miss": 0.084
+    }
+   ]
+  },
+  "D54": {
+   "lcsc": "C81598",
+   "lib_title": "1N4148W_C81598",
+   "lib_package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "cpl": [
+    136.73,
+    57.4,
+    270.0
+   ],
+   "board_at": [
+    136.73,
+    57.4,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 136.73,
+     "y": 59.135,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "2",
+     "board_net": "0V_F",
+     "miss": 0.085
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 136.73,
+     "y": 55.665,
+     "lib_w": 1.1,
+     "lib_h": 1.0,
+     "board_pad": "1",
+     "board_net": "FL4",
+     "miss": 0.085
+    }
+   ]
+  },
+  "D4": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    21.775,
+    19.8,
+    0.0
+   ],
+   "board_at": [
+    21.775,
+    19.8,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 22.524,
+     "y": 19.8,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_PWR",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 21.026,
+     "y": 19.8,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D7": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    68.85,
+    57.575,
+    270.0
+   ],
+   "board_at": [
+    68.85,
+    57.574999,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 68.85,
+     "y": 58.324,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_HEAD",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 68.85,
+     "y": 56.826,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND_H",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D8": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    103.05,
+    57.425,
+    0.0
+   ],
+   "board_at": [
+    103.05,
+    57.425,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 103.799,
+     "y": 57.425,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_LASER",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 102.301,
+     "y": 57.425,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND_L",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D41": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    118.98,
+    55.9,
+    0.0
+   ],
+   "board_at": [
+    118.98,
+    55.9,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 119.729,
+     "y": 55.9,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "FA1",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 118.231,
+     "y": 55.9,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "FL1",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D42": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    127.98,
+    55.9,
+    0.0
+   ],
+   "board_at": [
+    127.98,
+    55.9,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 128.729,
+     "y": 55.9,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "FA2",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 127.231,
+     "y": 55.9,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "FL2",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D43": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    127.98,
+    58.15,
+    180.0
+   ],
+   "board_at": [
+    127.979999,
+    58.15,
+    180.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 127.231,
+     "y": 58.15,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "FA3",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 128.729,
+     "y": 58.15,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "FL3",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D60": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    70.188,
+    32.55,
+    270.0
+   ],
+   "board_at": [
+    70.1875,
+    32.549999,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 70.188,
+     "y": 33.299,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_P1",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 70.188,
+     "y": 31.801,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D61": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    71.862,
+    43.275,
+    180.0
+   ],
+   "board_at": [
+    71.8625,
+    43.275,
+    180.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 71.113,
+     "y": 43.275,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_P2",
+     "miss": 0.038
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 72.611,
+     "y": 43.275,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.039
+    }
+   ]
+  },
+  "D62": {
+   "lcsc": "C12624",
+   "lib_title": "0603 Green 509-620mcd",
+   "lib_package": "LED0603-RD",
+   "cpl": [
+    100.138,
+    33.725,
+    180.0
+   ],
+   "board_at": [
+    100.1375,
+    33.725,
+    180.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "A",
+     "x": 99.389,
+     "y": 33.725,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_PERMIT",
+     "miss": 0.039
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "K",
+     "x": 100.887,
+     "y": 33.725,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.038
+    }
+   ]
+  },
+  "D5": {
+   "lcsc": "C2286",
+   "lib_title": "KT-0603R",
+   "lib_package": "LED-SMD_L1.6-W0.8-R-RD",
+   "cpl": [
+    100.713,
+    40.95,
+    270.0
+   ],
+   "board_at": [
+    100.7125,
+    40.95,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "K",
+     "x": 100.713,
+     "y": 40.2,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.037
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 100.713,
+     "y": 41.7,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_GATE",
+     "miss": 0.037
+    }
+   ]
+  },
+  "D9": {
+   "lcsc": "C2286",
+   "lib_title": "KT-0603R",
+   "lib_package": "LED-SMD_L1.6-W0.8-R-RD",
+   "cpl": [
+    91.463,
+    79.05,
+    0.0
+   ],
+   "board_at": [
+    91.4625,
+    79.05,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "K",
+     "x": 90.713,
+     "y": 79.05,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND_L",
+     "miss": 0.038
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 92.213,
+     "y": 79.05,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_GATE_L",
+     "miss": 0.037
+    }
+   ]
+  },
+  "D6": {
+   "lcsc": "C2287",
+   "lib_title": "0603YYellow light 90-110",
+   "lib_package": "LED0603-R-RD",
+   "cpl": [
+    86.112,
+    11.175,
+    0.0
+   ],
+   "board_at": [
+    86.1125,
+    11.175,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 86.863,
+     "y": 11.175,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "2",
+     "board_net": "LED_ARM",
+     "miss": 0.037
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "K",
+     "x": 85.361,
+     "y": 11.175,
+     "lib_w": 0.8,
+     "lib_h": 0.8,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.036
+    }
+   ]
+  },
+  "Q1": {
+   "lcsc": "C8545",
+   "lib_title": "2N7002",
+   "lib_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "cpl": [
+    93.546,
+    73.635,
+    180.0
+   ],
+   "board_at": [
+    93.525,
+    73.635,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "G",
+     "x": 92.546,
+     "y": 72.685,
+     "lib_w": 1.0,
+     "lib_h": 0.65,
+     "board_pad": "1",
+     "board_net": "NARM",
+     "miss": 0.041
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "S",
+     "x": 92.546,
+     "y": 74.585,
+     "lib_w": 1.0,
+     "lib_h": 0.65,
+     "board_pad": "2",
+     "board_net": "GND_L",
+     "miss": 0.041
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "D",
+     "x": 94.546,
+     "y": 73.635,
+     "lib_w": 1.0,
+     "lib_h": 0.65,
+     "board_pad": "3",
+     "board_net": "OPA_IN",
+     "miss": 0.083
+    }
+   ]
+  },
+  "U22": {
+   "lcsc": "C347258",
+   "lib_title": "UMW78L05",
+   "lib_package": "SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+   "cpl": [
+    107.277,
+    63.0,
+    180.0
+   ],
+   "board_at": [
+    108.0,
+    63.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "OUT",
+     "x": 105.921,
+     "y": 61.5,
+     "lib_w": 1.575,
+     "lib_h": 0.672,
+     "board_pad": "1",
+     "board_net": "+5V_L",
+     "miss": 0.129
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "IN",
+     "x": 105.921,
+     "y": 64.5,
+     "lib_w": 1.575,
+     "lib_h": 0.672,
+     "board_pad": "3",
+     "board_net": "+12V_L",
+     "miss": 0.129
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "GND",
+     "x": 108.633,
+     "y": 63.0,
+     "lib_w": 1.9,
+     "lib_h": 5.377,
+     "board_pad": "2",
+     "board_net": "GND_L",
+     "miss": 2.496
+    }
+   ]
+  },
+  "U30": {
+   "lcsc": "C6186",
+   "lib_title": "AMS1117-3.3",
+   "lib_package": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+   "cpl": [
+    62.82,
+    61.5,
+    180.0
+   ],
+   "board_at": [
+    63.0,
+    61.5,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "GND",
+     "x": 59.85,
+     "y": 59.2,
+     "lib_w": 2.5,
+     "lib_h": 1.1,
+     "board_pad": "1",
+     "board_net": "GND_H",
+     "miss": 0.0
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "VOUT",
+     "x": 59.85,
+     "y": 61.5,
+     "lib_w": 2.5,
+     "lib_h": 1.1,
+     "board_pad": "2",
+     "board_net": "+3V3_H",
+     "miss": 0.0
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "VIN",
+     "x": 59.85,
+     "y": 63.8,
+     "lib_w": 2.5,
+     "lib_h": 1.1,
+     "board_pad": "3",
+     "board_net": "+5V_H",
+     "miss": 0.0
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "VOUT",
+     "x": 65.79,
+     "y": 61.5,
+     "lib_w": 2.34,
+     "lib_h": 3.6,
+     "board_pad": "2",
+     "board_net": "+3V3_H",
+     "miss": 0.36
+    }
+   ]
+  },
+  "U25": {
+   "lcsc": "C11334",
+   "lib_title": "REF3025AIDBZR",
+   "lib_package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+   "cpl": [
+    84.099,
+    64.0,
+    180.0
+   ],
+   "board_at": [
+    84.0,
+    64.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "IN",
+     "x": 82.864,
+     "y": 63.05,
+     "lib_w": 1.07,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "+5V_L",
+     "miss": 0.199
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "OUT",
+     "x": 82.864,
+     "y": 64.95,
+     "lib_w": 1.07,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "VREF_2V5",
+     "miss": 0.199
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "GND",
+     "x": 85.334,
+     "y": 64.0,
+     "lib_w": 1.07,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "GND_L",
+     "miss": 0.397
+    }
+   ]
+  },
+  "U24": {
+   "lcsc": "C524800",
+   "lib_title": "DAC8551IADGKR",
+   "lib_package": "VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+   "cpl": [
+    92.0,
+    64.0,
+    270.0
+   ],
+   "board_at": [
+    92.0,
+    64.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "VDD",
+     "x": 89.869,
+     "y": 63.025,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "1",
+     "board_net": "+5V_L",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "VREF",
+     "x": 89.869,
+     "y": 63.675,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "2",
+     "board_net": "VREF_2V5",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "VFB",
+     "x": 89.869,
+     "y": 64.325,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "3",
+     "board_net": "DAC_OUT",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "VOUT",
+     "x": 89.869,
+     "y": 64.975,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "4",
+     "board_net": "DAC_OUT",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "GND",
+     "x": 94.131,
+     "y": 63.025,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "8",
+     "board_net": "GND_L",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "DIN",
+     "x": 94.131,
+     "y": 63.675,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "7",
+     "board_net": "L_MOSI",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "SCLK",
+     "x": 94.131,
+     "y": 64.325,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "6",
+     "board_net": "L_SCLK",
+     "miss": 0.019
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "SYNC#",
+     "x": 94.131,
+     "y": 64.975,
+     "lib_w": 0.364,
+     "lib_h": 1.662,
+     "board_pad": "5",
+     "board_net": "L_CS",
+     "miss": 0.019
+    }
+   ]
+  },
+  "U26": {
+   "lcsc": "C79274",
+   "lib_title": "OPA197IDR",
+   "lib_package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "cpl": [
+    100.0,
+    73.0,
+    270.0
+   ],
+   "board_at": [
+    100.0,
+    73.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "5",
+     "lib_name": "NC",
+     "x": 102.6,
+     "y": 74.905,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "5",
+     "board_net": "unconnected-(U26-NC-Pad5)",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "OUT",
+     "x": 102.6,
+     "y": 73.635,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "6",
+     "board_net": "OPA_OUT",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "V+",
+     "x": 102.6,
+     "y": 72.365,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "7",
+     "board_net": "+12V_L",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "NC",
+     "x": 102.6,
+     "y": 71.095,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "8",
+     "board_net": "unconnected-(U26-NC-Pad8)",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "V-",
+     "x": 97.4,
+     "y": 74.905,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "4",
+     "board_net": "GND_L",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "IN+",
+     "x": 97.4,
+     "y": 73.635,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "3",
+     "board_net": "OPA_IN",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "IN-",
+     "x": 97.4,
+     "y": 72.365,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "2",
+     "board_net": "OPA_FB",
+     "miss": 0.125
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "NC",
+     "x": 97.4,
+     "y": 71.095,
+     "lib_w": 0.588,
+     "lib_h": 1.8,
+     "board_pad": "1",
+     "board_net": "unconnected-(U26-NC-Pad1)",
+     "miss": 0.125
+    }
+   ]
+  },
+  "U27": {
+   "lcsc": "C99395",
+   "lib_title": "UCC27517DBVR",
+   "lib_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl": [
+    87.033,
+    78.0,
+    180.0
+   ],
+   "board_at": [
+    87.0,
+    78.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "5",
+     "lib_name": "OUT",
+     "x": 88.333,
+     "y": 77.05,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "GATE_DRV_L",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "IN-",
+     "x": 88.333,
+     "y": 78.95,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "NARM",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "IN+",
+     "x": 85.733,
+     "y": 78.95,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "GATE_L",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "GND",
+     "x": 85.733,
+     "y": 78.0,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "GND_L",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "VDD",
+     "x": 85.733,
+     "y": 77.05,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "+12V_L",
+     "miss": 0.13
+    }
+   ]
+  },
+  "U33": {
+   "lcsc": "C8963",
+   "lib_title": "SP3485EN-L/TR",
+   "lib_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "cpl": [
+    62.0,
+    72.0,
+    180.0
+   ],
+   "board_at": [
+    62.0,
+    72.0,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "RO",
+     "x": 63.905,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "1",
+     "board_net": "unconnected-(U33-RO-Pad1)",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "RE#",
+     "x": 62.635,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "2",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "DE",
+     "x": 61.365,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "3",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "DI",
+     "x": 60.095,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "4",
+     "board_net": "H_CLK",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 63.905,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "8",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "B",
+     "x": 62.635,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "7",
+     "board_net": "CLK_N",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "A",
+     "x": 61.365,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "6",
+     "board_net": "CLK_P",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "GND",
+     "x": 60.095,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "5",
+     "board_net": "GND_H",
+     "miss": 0.23
+    }
+   ]
+  },
+  "U34": {
+   "lcsc": "C8963",
+   "lib_title": "SP3485EN-L/TR",
+   "lib_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "cpl": [
+    55.0,
+    72.0,
+    180.0
+   ],
+   "board_at": [
+    55.0,
+    72.0,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "RO",
+     "x": 56.905,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "1",
+     "board_net": "unconnected-(U34-RO-Pad1)",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "RE#",
+     "x": 55.635,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "2",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "DE",
+     "x": 54.365,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "3",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "DI",
+     "x": 53.095,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "4",
+     "board_net": "H_SYNC",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 56.905,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "8",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "B",
+     "x": 55.635,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "7",
+     "board_net": "SYNC_N",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "A",
+     "x": 54.365,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "6",
+     "board_net": "SYNC_P",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "GND",
+     "x": 53.095,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "5",
+     "board_net": "GND_H",
+     "miss": 0.23
+    }
+   ]
+  },
+  "U35": {
+   "lcsc": "C8963",
+   "lib_title": "SP3485EN-L/TR",
+   "lib_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "cpl": [
+    48.0,
+    72.0,
+    180.0
+   ],
+   "board_at": [
+    48.0,
+    72.0,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "RO",
+     "x": 49.905,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "1",
+     "board_net": "unconnected-(U35-RO-Pad1)",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "RE#",
+     "x": 48.635,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "2",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "DE",
+     "x": 47.365,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "3",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "DI",
+     "x": 46.095,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "4",
+     "board_net": "H_X",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 49.905,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "8",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "B",
+     "x": 48.635,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "7",
+     "board_net": "X_N",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "A",
+     "x": 47.365,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "6",
+     "board_net": "X_P",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "GND",
+     "x": 46.095,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "5",
+     "board_net": "GND_H",
+     "miss": 0.23
+    }
+   ]
+  },
+  "U36": {
+   "lcsc": "C8963",
+   "lib_title": "SP3485EN-L/TR",
+   "lib_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "cpl": [
+    41.0,
+    72.0,
+    180.0
+   ],
+   "board_at": [
+    41.0,
+    72.0,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "RO",
+     "x": 42.905,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "1",
+     "board_net": "unconnected-(U36-RO-Pad1)",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "RE#",
+     "x": 41.635,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "2",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "DE",
+     "x": 40.365,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "3",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "DI",
+     "x": 39.095,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "4",
+     "board_net": "H_Y",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 42.905,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "8",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "B",
+     "x": 41.635,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "7",
+     "board_net": "Y_N",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "A",
+     "x": 40.365,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "6",
+     "board_net": "Y_P",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "GND",
+     "x": 39.095,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "5",
+     "board_net": "GND_H",
+     "miss": 0.23
+    }
+   ]
+  },
+  "U38": {
+   "lcsc": "C8963",
+   "lib_title": "SP3485EN-L/TR",
+   "lib_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "cpl": [
+    27.0,
+    72.0,
+    180.0
+   ],
+   "board_at": [
+    27.0,
+    72.0,
+    -90.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "1",
+     "lib_name": "RO",
+     "x": 28.905,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "1",
+     "board_net": "H_STATUS",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "RE#",
+     "x": 27.635,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "2",
+     "board_net": "GND_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "DE",
+     "x": 26.365,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "3",
+     "board_net": "GND_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "DI",
+     "x": 25.095,
+     "y": 69.295,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "4",
+     "board_net": "GND_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 28.905,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "8",
+     "board_net": "+3V3_H",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "B",
+     "x": 27.635,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "7",
+     "board_net": "ST_N",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "A",
+     "x": 26.365,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "6",
+     "board_net": "ST_P",
+     "miss": 0.23
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "GND",
+     "x": 25.095,
+     "y": 74.705,
+     "lib_w": 0.568,
+     "lib_h": 1.95,
+     "board_pad": "5",
+     "board_net": "GND_H",
+     "miss": 0.23
+    }
+   ]
+  },
+  "U10": {
+   "lcsc": "C77273",
+   "lib_title": "74LVC1G123DC,125",
+   "lib_package": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+   "cpl": [
+    66.0,
+    13.0,
+    180.0
+   ],
+   "board_at": [
+    66.0,
+    13.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 67.55,
+     "y": 12.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "8",
+     "board_net": "+3V3",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "REXT/CEXT",
+     "x": 67.55,
+     "y": 12.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "7",
+     "board_net": "WDS_RC",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "CEXT",
+     "x": 67.55,
+     "y": 13.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "6",
+     "board_net": "WDS_C",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "Q",
+     "x": 67.55,
+     "y": 13.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "5",
+     "board_net": "SYNC_OK",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "GND",
+     "x": 64.45,
+     "y": 13.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "4",
+     "board_net": "GND",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "CLR#",
+     "x": 64.45,
+     "y": 13.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "3",
+     "board_net": "WD_CLR",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 64.45,
+     "y": 12.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "2",
+     "board_net": "XY_SYNC",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A#",
+     "x": 64.45,
+     "y": 12.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.15
+    }
+   ]
+  },
+  "U12": {
+   "lcsc": "C77273",
+   "lib_title": "74LVC1G123DC,125",
+   "lib_package": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+   "cpl": [
+    66.0,
+    23.0,
+    180.0
+   ],
+   "board_at": [
+    66.0,
+    23.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 67.55,
+     "y": 22.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "8",
+     "board_net": "+3V3",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "REXT/CEXT",
+     "x": 67.55,
+     "y": 22.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "7",
+     "board_net": "WDH_RC",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "CEXT",
+     "x": 67.55,
+     "y": 23.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "6",
+     "board_net": "WDH_C",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "Q",
+     "x": 67.55,
+     "y": 23.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "5",
+     "board_net": "HB_OK",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "GND",
+     "x": 64.45,
+     "y": 23.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "4",
+     "board_net": "GND",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "CLR#",
+     "x": 64.45,
+     "y": 23.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "3",
+     "board_net": "WD_CLR",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 64.45,
+     "y": 22.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "2",
+     "board_net": "WD_HB",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A#",
+     "x": 64.45,
+     "y": 22.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.15
+    }
+   ]
+  },
+  "U51": {
+   "lcsc": "C77273",
+   "lib_title": "74LVC1G123DC,125",
+   "lib_package": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+   "cpl": [
+    74.0,
+    31.0,
+    180.0
+   ],
+   "board_at": [
+    74.0,
+    31.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 75.55,
+     "y": 30.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "8",
+     "board_net": "+3V3",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "REXT/CEXT",
+     "x": 75.55,
+     "y": 30.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "7",
+     "board_net": "HBP_RC",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "CEXT",
+     "x": 75.55,
+     "y": 31.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "6",
+     "board_net": "HBP_C",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "Q",
+     "x": 75.55,
+     "y": 31.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "5",
+     "board_net": "P2_OK",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "GND",
+     "x": 72.45,
+     "y": 31.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "4",
+     "board_net": "GND",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "CLR#",
+     "x": 72.45,
+     "y": 31.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "3",
+     "board_net": "WD_CLR",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 72.45,
+     "y": 30.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "2",
+     "board_net": "+3V3",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A#",
+     "x": 72.45,
+     "y": 30.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "1",
+     "board_net": "IN4",
+     "miss": 0.15
+    }
+   ]
+  },
+  "U52": {
+   "lcsc": "C77273",
+   "lib_title": "74LVC1G123DC,125",
+   "lib_package": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+   "cpl": [
+    84.0,
+    31.0,
+    180.0
+   ],
+   "board_at": [
+    84.0,
+    31.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 85.55,
+     "y": 30.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "8",
+     "board_net": "+3V3",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "REXT/CEXT",
+     "x": 85.55,
+     "y": 30.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "7",
+     "board_net": "DW_RC",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "CEXT",
+     "x": 85.55,
+     "y": 31.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "6",
+     "board_net": "DW_C",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "Q",
+     "x": 85.55,
+     "y": 31.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "5",
+     "board_net": "DWELL_WIN",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "GND",
+     "x": 82.45,
+     "y": 31.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "4",
+     "board_net": "GND",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "CLR#",
+     "x": 82.45,
+     "y": 31.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "3",
+     "board_net": "GATE_DRV",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 82.45,
+     "y": 30.75,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "2",
+     "board_net": "GATE_DRV",
+     "miss": 0.15
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A#",
+     "x": 82.45,
+     "y": 30.25,
+     "lib_w": 0.75,
+     "lib_h": 0.25,
+     "board_pad": "1",
+     "board_net": "GND",
+     "miss": 0.15
+    }
+   ]
+  },
+  "U11": {
+   "lcsc": "C7666",
+   "lib_title": "SN74LVC1G08DBVR",
+   "lib_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl": [
+    78.033,
+    18.0,
+    180.0
+   ],
+   "board_at": [
+    78.0,
+    18.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 79.333,
+     "y": 17.05,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Y",
+     "x": 79.333,
+     "y": 18.95,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "ARM",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "GND",
+     "x": 76.733,
+     "y": 18.95,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "GND",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 76.733,
+     "y": 18.0,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "HB_OK",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 76.733,
+     "y": 17.05,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "SYNC_OK",
+     "miss": 0.13
+    }
+   ]
+  },
+  "U13": {
+   "lcsc": "C7666",
+   "lib_title": "SN74LVC1G08DBVR",
+   "lib_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl": [
+    88.033,
+    18.0,
+    180.0
+   ],
+   "board_at": [
+    88.0,
+    18.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 89.333,
+     "y": 17.05,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Y",
+     "x": 89.333,
+     "y": 18.95,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "GATE_DRV",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "GND",
+     "x": 86.733,
+     "y": 18.95,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "GND",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 86.733,
+     "y": 18.0,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "ARM",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 86.733,
+     "y": 17.05,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "GATE_REQ",
+     "miss": 0.13
+    }
+   ]
+  },
+  "U54": {
+   "lcsc": "C7666",
+   "lib_title": "SN74LVC1G08DBVR",
+   "lib_package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "cpl": [
+    88.033,
+    38.5,
+    180.0
+   ],
+   "board_at": [
+    88.0,
+    38.5,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 89.333,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Y",
+     "x": 89.333,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "FAULT_RAW",
+     "miss": 0.196
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "GND",
+     "x": 86.733,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "GND",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 86.733,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "NDWELL",
+     "miss": 0.13
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 86.733,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "GATE_DRV",
+     "miss": 0.13
+    }
+   ]
+  },
+  "U50": {
+   "lcsc": "C2859595",
+   "lib_title": "SN74LVC1G02DBVT",
+   "lib_package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "cpl": [
+    65.993,
+    31.0,
+    180.0
+   ],
+   "board_at": [
+    66.0,
+    31.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "2",
+     "lib_name": "B",
+     "x": 64.893,
+     "y": 31.0,
+     "lib_w": 0.6,
+     "lib_h": 1.0,
+     "board_pad": "2",
+     "board_net": "IN2",
+     "miss": 0.031
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "GND",
+     "x": 64.893,
+     "y": 31.95,
+     "lib_w": 0.6,
+     "lib_h": 1.0,
+     "board_pad": "3",
+     "board_net": "GND",
+     "miss": 0.031
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 64.893,
+     "y": 30.05,
+     "lib_w": 0.6,
+     "lib_h": 1.0,
+     "board_pad": "1",
+     "board_net": "IN1",
+     "miss": 0.031
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Y",
+     "x": 67.093,
+     "y": 31.95,
+     "lib_w": 0.6,
+     "lib_h": 1.0,
+     "board_pad": "4",
+     "board_net": "P1_OK",
+     "miss": 0.044
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 67.093,
+     "y": 30.05,
+     "lib_w": 0.6,
+     "lib_h": 1.0,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.044
+    }
+   ]
+  },
+  "U53": {
+   "lcsc": "C98856",
+   "lib_title": "SN74LVC3G14DCUR",
+   "lib_package": "VSSOP-8_L2.3-W2.0-P0.50-LS3.1-BR",
+   "cpl": [
+    92.0,
+    31.0,
+    180.0
+   ],
+   "board_at": [
+    92.0,
+    31.0,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "5",
+     "lib_name": "2Y",
+     "x": 93.403,
+     "y": 31.75,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "5",
+     "board_net": "BTN",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "3A",
+     "x": 93.403,
+     "y": 31.25,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "6",
+     "board_net": "FAULT_F",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "7",
+     "lib_name": "1Y",
+     "x": 93.403,
+     "y": 30.75,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "7",
+     "board_net": "NDWELL",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "8",
+     "lib_name": "VCC",
+     "x": 93.403,
+     "y": 30.25,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "8",
+     "board_net": "+3V3",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "GND",
+     "x": 90.597,
+     "y": 31.75,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "4",
+     "board_net": "GND",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "3",
+     "lib_name": "2A",
+     "x": 90.597,
+     "y": 31.25,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "3",
+     "board_net": "BTN_RC",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "3Y",
+     "x": 90.597,
+     "y": 30.75,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "2",
+     "board_net": "NFAULT",
+     "miss": 0.003
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "1A",
+     "x": 90.597,
+     "y": 30.25,
+     "lib_w": 0.28,
+     "lib_h": 0.905,
+     "board_pad": "1",
+     "board_net": "DWELL_WIN",
+     "miss": 0.003
+    }
+   ]
+  },
+  "U55": {
+   "lcsc": "C22046",
+   "lib_title": "SN74LVC1G11DBVR",
+   "lib_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+   "cpl": [
+    70.0,
+    38.5,
+    180.0
+   ],
+   "board_at": [
+    70.0,
+    38.5,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "3",
+     "lib_name": "B",
+     "x": 68.65,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "P2_OK",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "GND",
+     "x": 68.65,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "GND",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 68.65,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "P1_OK",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "C",
+     "x": 71.35,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "6",
+     "board_net": "NFAULT",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 71.35,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Y",
+     "x": 71.35,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "PERMITS_OK",
+     "miss": 0.213
+    }
+   ]
+  },
+  "U57": {
+   "lcsc": "C22046",
+   "lib_title": "SN74LVC1G11DBVR",
+   "lib_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+   "cpl": [
+    96.0,
+    38.5,
+    180.0
+   ],
+   "board_at": [
+    96.0,
+    38.5,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "3",
+     "lib_name": "B",
+     "x": 94.65,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "DWELL_WIN",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "GND",
+     "x": 94.65,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "GND",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "A",
+     "x": 94.65,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "GATE_DRV",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "C",
+     "x": 97.35,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "6",
+     "board_net": "PERMIT",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 97.35,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Y",
+     "x": 97.35,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "GATE_FINAL",
+     "miss": 0.213
+    }
+   ]
+  },
+  "U56": {
+   "lcsc": "C128412",
+   "lib_title": "SN74LVC1G175DBVR",
+   "lib_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+   "cpl": [
+    78.0,
+    38.5,
+    180.0
+   ],
+   "board_at": [
+    78.0,
+    38.5,
+    0.0
+   ],
+   "lands": [
+    {
+     "lib_pad": "3",
+     "lib_name": "D",
+     "x": 76.65,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "3",
+     "board_net": "PERMITS_OK",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "2",
+     "lib_name": "GND",
+     "x": 76.65,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "2",
+     "board_net": "GND",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "1",
+     "lib_name": "CLK",
+     "x": 76.65,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "1",
+     "board_net": "BTN",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "6",
+     "lib_name": "CLR#",
+     "x": 79.35,
+     "y": 37.55,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "6",
+     "board_net": "PERMITS_OK",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "5",
+     "lib_name": "VCC",
+     "x": 79.35,
+     "y": 38.5,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "5",
+     "board_net": "+3V3",
+     "miss": 0.213
+    },
+    {
+     "lib_pad": "4",
+     "lib_name": "Q",
+     "x": 79.35,
+     "y": 39.45,
+     "lib_w": 1.1,
+     "lib_h": 0.6,
+     "board_pad": "4",
+     "board_net": "PERMIT",
+     "miss": 0.213
+    }
+   ]
+  }
+ },
+ "sources": {
+  "C14996": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78d8cef4ab1bd9d0cc29c4349be0cd89.pdf?productCode=C14996",
+   "sha256": "a456a883171824a32cec75ed39dae86d8a54b9a2c1774a4bc99262d3b05d3bae",
+   "bytes": 1388399
+  },
+  "C135085": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a98dcba2e58a9f9a1a005c1c0c468785.pdf?productCode=C135085",
+   "sha256": "752945fa3acaf46947c4f9ffdca98027af4ffb4845c5250713f0b608a547d97f",
+   "bytes": 498941
+  },
+  "C8598": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598",
+   "sha256": "1a0fd53a8ed6c62591a3983fd4c29b607975d30ba96c9381679109461399d442",
+   "bytes": 745783
+  },
+  "C113957": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113957",
+   "sha256": "2bd81a6a2db3710efef792b2457c4265e285519cb58796af13d365b7a3f34e49",
+   "bytes": 1223116
+  },
+  "C32677": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c2ed56a8cad54293a14003751ad8d348.pdf?productCode=C32677",
+   "sha256": "a3a92d04a81e2da531b9b41e0cccef41b9e3797f970d1869f2db96148f4ab233",
+   "bytes": 477400
+  },
+  "C81598": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8abd7fc00ebe41ffb03ad1383c10753b.pdf?productCode=C81598",
+   "sha256": "54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f",
+   "bytes": 271760
+  },
+  "C12624": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8d9a5978c65a41f9aa8608494a1f3063.pdf?productCode=C12624",
+   "sha256": "8696d2d2ac15f5c24c96c93a303fdbd8a44032cad6112058cce384860d419c58",
+   "bytes": 682252
+  },
+  "C2286": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286",
+   "sha256": "a3bac1cc9c59cb306ad03512945cce12c87bb54252abc223b796e1d20d41d4a1",
+   "bytes": 610865
+  },
+  "C2287": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ba7b73648918210433b88ee1f2fd7ebf.pdf?productCode=C2287",
+   "sha256": "86f7efb743b271c3cc9d63a09ae3c2fd457c8ea8513dae81b350436317520574",
+   "bytes": 611838
+  },
+  "C8545": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+   "sha256": "7941fb423af7c6c6c8979063a7e8819bb19217ece275efcce18948950a41d9f6",
+   "bytes": 1575038
+  },
+  "C347258": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/abf0a8625cd1e343baabba40c4ec674c.pdf?productCode=C347258",
+   "sha256": "5f9e6691534956010ac880489f1fc9dadf33e48e9b1a538354bfcb16c1c2f72e",
+   "bytes": 347260
+  },
+  "C6186": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e6935943fc6b1bbf350a1a0f3e90dc4a.pdf?productCode=C6186",
+   "sha256": "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0",
+   "bytes": 95151
+  },
+  "C11334": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C11334",
+   "sha256": "ffa7c37e7b71c28290a091082bc2fac26bb979dea2c8daa849934bce9c7c0784",
+   "bytes": 643171
+  },
+  "C524800": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5d3cd469a9ed771ddd951a0d683b759b.pdf?productCode=C524800",
+   "sha256": "4a8cc9fc84a46c5cdb047cf92882c02666c8d3212176c9f3b88ecdaa4341b081",
+   "bytes": 1505643
+  },
+  "C79274": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/660febefc1f04c638aadbddc141218db.pdf?productCode=C79274",
+   "sha256": "cb1e81876d1e3211f293c1903defb7cb1650ed133126573b6f30b6e7897752ed",
+   "bytes": 2273501
+  },
+  "C99395": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9db86598b797ffb116b3608c5b760411.pdf?productCode=C99395",
+   "sha256": "5b3553809f9ef8ec7d15284ff96186d9cdd06570b3db6f896fcc74b0c80bd5b1",
+   "bytes": 1486928
+  },
+  "C8963": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/621d20e6d635fc4ea92a536db4271ee0.pdf?productCode=C8963",
+   "sha256": "b01eb091aab969e31fba045bcf3958a22f43d9f6bff9cee9019c767e0c78ba27",
+   "bytes": 594405
+  },
+  "C77273": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+   "sha256": "af0d5c70498aaec172b8cfaeab97dddb92fcbcd2a89f774bd2a4c5dea25bdff0",
+   "bytes": 337586
+  },
+  "C7666": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e2f1087e6f7247829c67fb7d8225c4dc.pdf?productCode=C7666",
+   "sha256": "65c25fadb918ccd3d37def63cc79e6fb580d828baed2b82b33e77188bfa34465",
+   "bytes": 1406633
+  },
+  "C2859595": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8084e4ed90fbd3083c1843ae6d0702d7.pdf?productCode=C2859595",
+   "sha256": "d8e633d0c348289cc22926acda96f7c610e1679339f56529475526466f7d3bbc",
+   "bytes": 2753005
+  },
+  "C98856": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/34d5658a71d06d9358d801a6099d1893.pdf?productCode=C98856",
+   "sha256": "a21c70def234d746a2ad289fe423378e5d008aa1a069373049a1d9f996a51edc",
+   "bytes": 972790
+  },
+  "C22046": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f9fe4b60fb92429ca2433ed3303bc81b.pdf?productCode=C22046",
+   "sha256": "42eafe36c570f199a18ea7dc4c7c4d7b4f268f872751eb905e14c98c4b298c57",
+   "bytes": 1106217
+  },
+  "C128412": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b028f35685ef49879c89608b0f5f020f.pdf?productCode=C128412",
+   "sha256": "301298b22baa18552bca2a863c245fa36c244c8f831f4cf33d4137ccd984913e",
+   "bytes": 1205822
+  },
+  "dac8551": {
+   "url": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+   "sha256": "56fcdb7afc6c24286050334ff328fd1b8778542770bf9587fbad36b9a9d2115b",
+   "bytes": 1023971
+  },
+  "opa197": {
+   "url": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+   "sha256": "27653a7d5e965cbb2d23f7998919ebd774efd5cd3e126b8f0881469ae91166fd",
+   "bytes": 2174683
+  },
+  "ucc27517": {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+   "sha256": "6b7b8c088746010dfbce36367a03de3e971a91bd6fb705adad0c6258d44bf90c",
+   "bytes": 1222591
+  },
+  "sn74lvc1g08": {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+   "sha256": "6539a3fc8feea1ec0f10650dc658297ad126251e2533f58abb8663956767fa36",
+   "bytes": 3024084
+  },
+  "sn74lvc1g02": {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+   "sha256": "38895735614b7fee3e6ccee1c02026dc1256ff83da5375cdcc4022ad84460d0f",
+   "bytes": 2832362
+  },
+  "sn74lvc3g14": {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf",
+   "sha256": "8c5b91c144dfac265cd941f39fbaa38dce0e6ce489da10e4105abff99075ede5",
+   "bytes": 717343
+  },
+  "sn74lvc1g11": {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+   "sha256": "05464c6cc1df6867150f87b4ce274f41f34e1f7135fc81174f5b9cef70e3d561",
+   "bytes": 2407008
+  },
+  "sn74lvc1g175": {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+   "sha256": "460020f64fba5c3e69221476e8293d8ad0f279dea8e220e34ed6b1cdf5951877",
+   "bytes": 2574896
+  },
+  "smbj_diodes": {
+   "url": "https://www.diodes.com/assets/Datasheets/ds19002.pdf",
+   "sha256": "752945fa3acaf46947c4f9ffdca98027af4ffb4845c5250713f0b608a547d97f",
+   "bytes": 498941
+  },
+  "sp3485": {
+   "url": "https://www.maxlinear.com/ds/sp3485.pdf",
+   "sha256": "e3f71227b89ae4ba0a925dec9138f2ea2746c5651ec593b52bce275cb67dbc70",
+   "bytes": 936182
+  },
+  "ams1117": {
+   "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+   "sha256": "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0",
+   "bytes": 95151
+  }
+ },
+ "polarity": [
+  {
+   "ref": "D1",
+   "lcsc": "C14996",
+   "footprint": "D_SMA",
+   "board_rot": -90.0,
+   "cpl_rot": 270.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    147.96,
+    76.1
+   ],
+   "cathode_end": "north (-y)",
+   "cathode_net": "+24V",
+   "anode_net": "+24V_F",
+   "silk_bar_beyond_pad1_mm": 3.51,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.2
+   }
+  },
+  {
+   "ref": "D2",
+   "lcsc": "C135085",
+   "footprint": "D_SMB",
+   "board_rot": 90.0,
+   "cpl_rot": 90.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    147.96,
+    72.5
+   ],
+   "cathode_end": "south (+y)",
+   "cathode_net": "+24V",
+   "anode_net": "GND",
+   "silk_bar_beyond_pad1_mm": 3.66,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.211
+   }
+  },
+  {
+   "ref": "D3",
+   "lcsc": "C8598",
+   "footprint": "D_SOD-123",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    159.85,
+    47.5
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "VSYS",
+   "anode_net": "+5V",
+   "silk_bar_beyond_pad1_mm": 2.36,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "-",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.05
+   }
+  },
+  {
+   "ref": "D10",
+   "lcsc": "C113957",
+   "footprint": "D_SMA",
+   "board_rot": 90.0,
+   "cpl_rot": 90.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    100.905,
+    87.5
+   ],
+   "cathode_end": "south (+y)",
+   "cathode_net": "AOUT",
+   "anode_net": "GND_L",
+   "silk_bar_beyond_pad1_mm": 3.51,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "C",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.193
+   }
+  },
+  {
+   "ref": "D11",
+   "lcsc": "C113958",
+   "footprint": "D_SMA",
+   "board_rot": 90.0,
+   "cpl_rot": 90.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    93.285,
+    87.5
+   ],
+   "cathode_end": "south (+y)",
+   "cathode_net": "GATE_OUT",
+   "anode_net": "GND_L",
+   "silk_bar_beyond_pad1_mm": 3.51,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "1",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.193
+   }
+  },
+  {
+   "ref": "D51",
+   "lcsc": "C81598",
+   "footprint": "D_SOD-123",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    121.867,
+    56.15
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "FA1",
+   "anode_net": "0V_F",
+   "silk_bar_beyond_pad1_mm": 2.36,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.085
+   }
+  },
+  {
+   "ref": "D52",
+   "lcsc": "C81598",
+   "footprint": "D_SOD-123",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    130.868,
+    56.15
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "FA2",
+   "anode_net": "0V_F",
+   "silk_bar_beyond_pad1_mm": 2.36,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.084
+   }
+  },
+  {
+   "ref": "D53",
+   "lcsc": "C81598",
+   "footprint": "D_SOD-123",
+   "board_rot": 180.0,
+   "cpl_rot": 180.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    125.342,
+    58.9
+   ],
+   "cathode_end": "east (+x)",
+   "cathode_net": "FA3",
+   "anode_net": "0V_F",
+   "silk_bar_beyond_pad1_mm": 2.36,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.084
+   }
+  },
+  {
+   "ref": "D54",
+   "lcsc": "C81598",
+   "footprint": "D_SOD-123",
+   "board_rot": -90.0,
+   "cpl_rot": 270.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    136.73,
+    55.75
+   ],
+   "cathode_end": "north (-y)",
+   "cathode_net": "FL4",
+   "anode_net": "0V_F",
+   "silk_bar_beyond_pad1_mm": 2.36,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.085
+   }
+  },
+  {
+   "ref": "D4",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    20.987,
+    19.8
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "GND",
+   "anode_net": "LED_PWR",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D7",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": -90.0,
+   "cpl_rot": 270.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    68.85,
+    56.787
+   ],
+   "cathode_end": "north (-y)",
+   "cathode_net": "GND_H",
+   "anode_net": "LED_HEAD",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D8",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    102.263,
+    57.425
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "GND_L",
+   "anode_net": "LED_LASER",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D41",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    118.193,
+    55.9
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "FL1",
+   "anode_net": "FA1",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D42",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    127.193,
+    55.9
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "FL2",
+   "anode_net": "FA2",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D43",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 180.0,
+   "cpl_rot": 180.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    128.767,
+    58.15
+   ],
+   "cathode_end": "east (+x)",
+   "cathode_net": "FL3",
+   "anode_net": "FA3",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D60",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": -90.0,
+   "cpl_rot": 270.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    70.188,
+    31.762
+   ],
+   "cathode_end": "north (-y)",
+   "cathode_net": "GND",
+   "anode_net": "LED_P1",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D61",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 180.0,
+   "cpl_rot": 180.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    72.65,
+    43.275
+   ],
+   "cathode_end": "east (+x)",
+   "cathode_net": "GND",
+   "anode_net": "LED_P2",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.039
+   }
+  },
+  {
+   "ref": "D62",
+   "lcsc": "C12624",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 180.0,
+   "cpl_rot": 180.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    100.925,
+    33.725
+   ],
+   "cathode_end": "east (+x)",
+   "cathode_net": "GND",
+   "anode_net": "LED_PERMIT",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "1",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.038
+   }
+  },
+  {
+   "ref": "D5",
+   "lcsc": "C2286",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": -90.0,
+   "cpl_rot": 270.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    100.713,
+    40.163
+   ],
+   "cathode_end": "north (-y)",
+   "cathode_net": "GND",
+   "anode_net": "LED_GATE",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "2",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.037
+   }
+  },
+  {
+   "ref": "D9",
+   "lcsc": "C2286",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    90.675,
+    79.05
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "GND_L",
+   "anode_net": "LED_GATE_L",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "2",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.038
+   }
+  },
+  {
+   "ref": "D6",
+   "lcsc": "C2287",
+   "footprint": "LED_0603_1608Metric",
+   "board_rot": 0.0,
+   "cpl_rot": 0.0,
+   "cathode_pad": "1",
+   "cathode_pad_at": [
+    85.325,
+    11.175
+   ],
+   "cathode_end": "west (-x)",
+   "cathode_net": "GND",
+   "anode_net": "LED_ARM",
+   "silk_bar_beyond_pad1_mm": 1.485,
+   "jlc_library_cathode": {
+    "lib_pad": "2",
+    "lib_name": "K",
+    "lands_on_board_pad": "1",
+    "miss_mm": 0.036
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "board": {
+  "paste_apertures": 608,
+  "paste_only_apertures": 47,
+  "vias": 353,
+  "holes_under_paste": 4,
+  "holes_under_paste_by_part": {
+   "U1": 4
+  },
+  "holes_within_0.10": 0,
+  "holes_within_0.20": 9,
+  "of_those_at_a_paste_only_aperture": 0,
+  "closest_not_under": [
+   {
+    "gap_mm": 0.197,
+    "part": "R11",
+    "pad": "1",
+    "aperture_is_paste_only": false,
+    "net": "+3V3",
+    "at": [
+     61.225,
+     12.6
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U23",
+    "pad": "12",
+    "aperture_is_paste_only": false,
+    "net": "L_CS",
+    "at": [
+     89.765,
+     53.45
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U23",
+    "pad": "13",
+    "aperture_is_paste_only": false,
+    "net": "L_MOSI",
+    "at": [
+     91.035,
+     53.45
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U23",
+    "pad": "14",
+    "aperture_is_paste_only": false,
+    "net": "L_SCLK",
+    "at": [
+     92.305,
+     53.45
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U23",
+    "pad": "3",
+    "aperture_is_paste_only": false,
+    "net": "DAC_SCLK",
+    "at": [
+     93.505,
+     44.15
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U31",
+    "pad": "10",
+    "aperture_is_paste_only": false,
+    "net": "+3V3_H",
+    "at": [
+     31.425,
+     55.85
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U31",
+    "pad": "11",
+    "aperture_is_paste_only": false,
+    "net": "H_Y",
+    "at": [
+     32.695,
+     55.85
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U31",
+    "pad": "2",
+    "aperture_is_paste_only": false,
+    "net": "GND",
+    "at": [
+     36.575,
+     44.15
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.197,
+    "part": "U31",
+    "pad": "4",
+    "aperture_is_paste_only": false,
+    "net": "XY_SYNC",
+    "at": [
+     34.035,
+     44.15
+    ],
+    "drill": 0.3
+   }
+  ],
+  "under": [
+   {
+    "gap_mm": 0.0,
+    "part": "U1",
+    "pad": "",
+    "aperture_is_paste_only": true,
+    "net": "GND",
+    "at": [
+     151.4,
+     37.85
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.0,
+    "part": "U1",
+    "pad": "",
+    "aperture_is_paste_only": true,
+    "net": "GND",
+    "at": [
+     152.6,
+     36.15
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.0,
+    "part": "U1",
+    "pad": "",
+    "aperture_is_paste_only": true,
+    "net": "GND",
+    "at": [
+     151.4,
+     36.15
+    ],
+    "drill": 0.3
+   },
+   {
+    "gap_mm": 0.0,
+    "part": "U1",
+    "pad": "",
+    "aperture_is_paste_only": true,
+    "net": "GND",
+    "at": [
+     152.6,
+     37.85
+    ],
+    "drill": 0.3
+   }
+  ]
+ }
+}

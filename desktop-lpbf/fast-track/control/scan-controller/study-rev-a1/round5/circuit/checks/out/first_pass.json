@@ -1,0 +1,172 @@
+{
+ "feed resistance, one core (1.41 m, 20 AWG)": {
+  "value": 0.047,
+  "unit": "ohm",
+  "how": "33.3 mohm/m x 1.41 m"
+ },
+ "reversed J1: prospective current via R37": {
+  "value": 205.2106,
+  "unit": "A",
+  "how": "24 V / (feed + R37 + PE); no fuse in this loop"
+ },
+ "reversed J1: current the supply can give": {
+  "value": 15.0,
+  "unit": "A",
+  "how": "limited by the SDR-240-24 (10 A, about 150 % peak)"
+ },
+ "reversed J1: power in R37 (0805 jumper)": {
+  "value": 11.25,
+  "unit": "W",
+  "how": "I^2 x 50 mohm; an 0805 is rated 0.125 W"
+ },
+ "then via the USB ground to the Pi: current": {
+  "value": 15.0,
+  "unit": "A",
+  "how": "24 V / (feed + USB ground); micro-USB contacts are rated 1.8 A"
+ },
+ "ground shift across the USB cable": {
+  "value": 3.75,
+  "unit": "V",
+  "how": "I x USB ground resistance: D+/D- see this as a negative voltage"
+ },
+ "short at the J1 plug: prospective current": {
+  "value": 255.5747,
+  "unit": "A",
+  "how": "24 V / two cores; only the 10 A supply limits it"
+ },
+ "IN1/IN2 with the Pico pin driven low": {
+  "value": 0.1,
+  "unit": "V",
+  "how": "pad output low against a 10 k pull-up: reads as 'opto lit'"
+ },
+ "current the Pico must sink to do it": {
+  "value": 0.33,
+  "unit": "mA",
+  "how": "3.3 V / 10 k; the pad's weakest setting is 2 mA"
+ },
+ "with 10 k in series (an earlier proposal)": {
+  "value": 1.65,
+  "unit": "V",
+  "how": "divider 10 k / 10 k: neither high nor low"
+ },
+ "with 100 k in series": {
+  "value": 3.0,
+  "unit": "V",
+  "how": "divider 100 k / 10 k: stays high (VIH 2.0 V)"
+ },
+ "fail-safe bias, nominal": {
+  "value": 267.5676,
+  "unit": "mV",
+  "how": "3.3 x 120 / 1480"
+ },
+ "fail-safe bias, worst case": {
+  "value": 257.4371,
+  "unit": "mV",
+  "how": "AMS1117 -2 %, resistors 1 %; the receiver needs +200 mV"
+ },
+ "R34 dissipation, gate high into short": {
+  "value": 1.44,
+  "unit": "W",
+  "how": "12 V source, 100 ohm 0603 (0.1 W), load 0 ohm; I = 120 mA"
+ },
+ "R34 dissipation, gate high into 50 ohm input": {
+  "value": 0.64,
+  "unit": "W",
+  "how": "12 V source, 100 ohm 0603 (0.1 W), load 50 ohm; I = 80 mA"
+ },
+ "R34 dissipation, gate high into 6 mA input (2 k)": {
+  "value": 0.0033,
+  "unit": "W",
+  "how": "12 V source, 100 ohm 0603 (0.1 W), load 2000 ohm; I = 6 mA"
+ },
+ "full scale, no load": {
+  "value": 10.025,
+  "unit": "V",
+  "how": "2.5 V x (1 + 30.1k/10k)"
+ },
+ "gain error into 10 k (R29 49.9 ohm)": {
+  "value": -0.4965,
+  "unit": "%",
+  "how": "series resistor against the laser's input"
+ },
+ "gain error into 5 k (R29 49.9 ohm)": {
+  "value": -0.9881,
+  "unit": "%",
+  "how": "series resistor against the laser's input"
+ },
+ "IN1-IN3 LED current at 19.2 V": {
+  "value": 3.1915,
+  "unit": "mA",
+  "how": "(V - 3.0 - 1.2) / 4.7 k; R dissipates 48 mW (1206: 250 mW)"
+ },
+ "IN1-IN3 LED current at 24 V": {
+  "value": 4.2128,
+  "unit": "mA",
+  "how": "(V - 3.0 - 1.2) / 4.7 k; R dissipates 83 mW (1206: 250 mW)"
+ },
+ "IN1-IN3 LED current at 28.8 V": {
+  "value": 5.234,
+  "unit": "mA",
+  "how": "(V - 3.0 - 1.2) / 4.7 k; R dissipates 129 mW (1206: 250 mW)"
+ },
+ "IN4 with 24 V on it: LED current": {
+  "value": 48.2979,
+  "unit": "mA",
+  "how": "(24 - 1.3) / 470; the EL357N's LED is rated 50 mA"
+ },
+ "IN4 with 24 V on it: R44 dissipation": {
+  "value": 1.0964,
+  "unit": "W",
+  "how": "a 1206 is rated 0.25 W"
+ },
+ "IN4 at 3.3 V": {
+  "value": 4.0426,
+  "unit": "mA",
+  "how": "from a Pico pin"
+ },
+ "U22 (78L05) dissipation, armed and gating, typ": {
+  "value": 0.2912,
+  "unit": "W",
+  "how": "(12.3 - 5) x 33 mA + quiescent"
+ },
+ "U22 (78L05) dissipation, armed and gating, max": {
+  "value": 0.4416,
+  "unit": "W",
+  "how": "(13.2 - 5) x 44 mA + quiescent"
+ },
+ "PS2 load, armed and gating, typ": {
+  "value": 47.35,
+  "unit": "mA",
+  "how": "+5V_L load + 78L05 + OPA197 + R35 + D9 + the laser's 6 mA: of 83 mA"
+ },
+ "+3V3_H load with the head plugged in": {
+  "value": 89.9631,
+  "unit": "mA",
+  "how": "4 drivers into 120 ohm at 2.2 V + ICC + isolators + bias + LED"
+ },
+ "U30 (AMS1117) dissipation": {
+  "value": 0.1709,
+  "unit": "W",
+  "how": "(5.2 - 3.3) x load"
+ },
+ "PS1 load": {
+  "value": 100.1631,
+  "unit": "mA",
+  "how": "+3V3_H + AMS1117 quiescent + R18: of 200 mA"
+ },
+ "buck switching frequency": {
+  "value": 395.5696,
+  "unit": "kHz",
+  "how": "LM5164: VOUT x 2500 / RON(k)"
+ },
+ "inductor ripple at 24 V": {
+  "value": 0.3032,
+  "unit": "A p-p",
+  "how": "(VIN - VOUT) x D / (L x F)"
+ },
+ "UVLO on / off": {
+  "value": 12.4489,
+  "unit": "V",
+  "how": "1.5 V x (100k + 13.7k) / 13.7k; off at 1.4 V -> 11.6 V"
+ }
+}

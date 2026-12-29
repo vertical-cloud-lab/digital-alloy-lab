@@ -1,0 +1,196 @@
+{
+ "E-stop pressed": {
+  "first_run": {
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN",
+   "fault_message": "safety relay open (lid, beam tube, E-stop, key or temperature switch)",
+   "layers_logged_complete": 1,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 0.35,
+   "list_ran_on_after_the_event_s": 0.05,
+   "controller_fault_left": "INTERLOCK",
+   "controller_left_armed": false,
+   "board_latch_left_set": true,
+   "safety_relay_closed": false,
+   "laser_supply_on": false,
+   "laser_emission_on": false,
+   "last_states": [
+    "SCAN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "next_run_with_the_cause_put_right": {
+   "result": "complete",
+   "fault_code": null,
+   "fault_message": null,
+   "layers_logged_complete": 3,
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "emission_when_it_happened": true
+ },
+ "the lid opened": {
+  "first_run": {
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN",
+   "fault_message": "safety relay open (lid, beam tube, E-stop, key or temperature switch)",
+   "layers_logged_complete": 1,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 0.35,
+   "list_ran_on_after_the_event_s": 0.05,
+   "controller_fault_left": "INTERLOCK",
+   "controller_left_armed": false,
+   "board_latch_left_set": true,
+   "safety_relay_closed": false,
+   "laser_supply_on": false,
+   "laser_emission_on": false,
+   "last_states": [
+    "SCAN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "next_run_with_the_cause_put_right": {
+   "result": "complete",
+   "fault_code": null,
+   "fault_message": null,
+   "layers_logged_complete": 3,
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "emission_when_it_happened": true
+ },
+ "the analyzer's relay opens for 5 s": {
+  "first_run": {
+   "result": "fault",
+   "fault_code": "O2_HIGH",
+   "fault_message": "layer 1: the scan controller cut the list short (FAULT after 30000 of 502328 frames); the layer is not complete: fault PERMIT (the O2 analyzer's relay opened)",
+   "layers_logged_complete": 1,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 0.3,
+   "list_ran_on_after_the_event_s": 0.0,
+   "controller_fault_left": "PERMIT",
+   "controller_left_armed": false,
+   "board_latch_left_set": false,
+   "safety_relay_closed": true,
+   "laser_supply_on": true,
+   "laser_emission_on": false,
+   "last_states": [
+    "SCAN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "next_run_with_the_cause_put_right": {
+   "result": "complete",
+   "fault_code": null,
+   "fault_message": null,
+   "layers_logged_complete": 3,
+   "prompts": [
+    "scan_reset"
+   ]
+  },
+  "emission_when_it_happened": true
+ },
+ "the board's gate-on timer trips": {
+  "first_run": {
+   "result": "fault",
+   "fault_code": "RTC_ERROR",
+   "fault_message": "layer 1: the scan controller cut the list short (FAULT after 30000 of 502328 frames); the layer is not complete: fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)",
+   "layers_logged_complete": 1,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 0.3,
+   "list_ran_on_after_the_event_s": 0.0,
+   "controller_fault_left": "PERMIT",
+   "controller_left_armed": false,
+   "board_latch_left_set": false,
+   "safety_relay_closed": true,
+   "laser_supply_on": true,
+   "laser_emission_on": false,
+   "last_states": [
+    "SCAN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "next_run_with_the_cause_put_right": {
+   "result": "complete",
+   "fault_code": null,
+   "fault_message": null,
+   "layers_logged_complete": 3,
+   "prompts": [
+    "scan_reset"
+   ]
+  },
+  "emission_when_it_happened": true
+ },
+ "the wire from the safety relay to IN3 breaks": {
+  "first_run": {
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN",
+   "fault_message": "layer 1: the scan controller cut the list short (FAULT after 30000 of 502328 frames); the layer is not complete: fault INTERLOCK. The supervisor's own SAFETY_OK input reads closed, so look at the wire from the safety relay to the board's IN3, and at that input",
+   "layers_logged_complete": 1,
+   "list_end": "FAULT",
+   "list_planned_s": 5.02,
+   "list_ran_s": 0.3,
+   "list_ran_on_after_the_event_s": 0.0,
+   "controller_fault_left": "INTERLOCK",
+   "controller_left_armed": false,
+   "board_latch_left_set": true,
+   "safety_relay_closed": true,
+   "laser_supply_on": true,
+   "laser_emission_on": false,
+   "last_states": [
+    "SCAN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    "safety_reset",
+    "laser_start",
+    "scan_reset"
+   ]
+  },
+  "next_run_with_the_cause_put_right": {
+   "result": "complete",
+   "fault_code": null,
+   "fault_message": null,
+   "layers_logged_complete": 3,
+   "prompts": [
+    "scan_reset"
+   ]
+  },
+  "emission_when_it_happened": true
+ }
+}

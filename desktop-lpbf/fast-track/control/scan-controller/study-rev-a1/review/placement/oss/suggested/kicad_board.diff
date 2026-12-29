@@ -1,0 +1,59 @@
+--- a/scripts/kicad_board.py
++++ b/scripts/kicad_board.py
+@@ -403,6 +403,11 @@
+             for l in v["layers"]:
+                 ends.setdefault(l, []).append(((v["x"], v["y"]), v["dia"] / 2))
+         joins = []          # (layer, point on the other copper, point on this track)
++        reach_at = {}       # (layer, x nm, y nm) -> how far the copper reaches around that node (half a track width)
++        for l, lst in ends.items():
++            for (p, r) in lst:
++                k = (l, round(p[0] * 1e6), round(p[1] * 1e6))
++                reach_at[k] = max(reach_at.get(k, 0.0), r)
+         for t in tracks:
+             a, b_, w, layer = t["a"], t["b"], t["w"], t["layer"]
+             L = math.hypot(a[0] - b_[0], a[1] - b_[1])
+@@ -424,15 +429,17 @@
+                         pc = a if u * L < 1e-6 else (b_ if (1 - u) * L < 1e-6 else pc)
+                         cuts.append((u, pc))
+                         joins.append((layer, p, pc))
+-                for q in pad_list:          # the track crosses this pad: cut it at the point nearest the pad's center
+-                    if layer not in q.layers or max(a[0], b_[0]) < q.bbox[0] or min(a[0], b_[0]) > q.bbox[2] \
+-                            or max(a[1], b_[1]) < q.bbox[1] or min(a[1], b_[1]) > q.bbox[3]:
++                for q in pad_list:          # the track (with its width) crosses this pad: cut it at the point nearest the pad's center
++                    if layer not in q.layers or max(a[0], b_[0]) + w / 2 < q.bbox[0] or min(a[0], b_[0]) - w / 2 > q.bbox[2] \
++                            or max(a[1], b_[1]) + w / 2 < q.bbox[1] or min(a[1], b_[1]) - w / 2 > q.bbox[3]:
+                         continue
+                     u = ((q.x - a[0]) * (b_[0] - a[0]) + (q.y - a[1]) * (b_[1] - a[1])) / (L * L)
+                     u = max(0.0, min(1.0, u))
+                     pc = (a[0] + (b_[0] - a[0]) * u, a[1] + (b_[1] - a[1]) * u)
+-                    if 1e-6 < u * L and (1 - u) * L > 1e-6 and pt_poly_gap(pc, q.poly) <= 0.01:
++                    if 1e-6 < u * L and (1 - u) * L > 1e-6 and pt_poly_gap(pc, q.poly) <= max(w / 2 - 0.005, 0.01):
+                         cuts.append((u, pc))
++                        k = (layer, round(pc[0] * 1e6), round(pc[1] * 1e6))
++                        reach_at[k] = max(reach_at.get(k, 0.0), w / 2)
+             cuts.sort(key=lambda c: c[0])
+             length = t["len"] if t["len"] > 0 else L       # arcs: KiCad's own length
+             rl, ll = st.strip_R_mohm_per_mm(layer, w), st.strip_L_nH_per_mm(layer, w)
+@@ -474,8 +481,9 @@
+             for q in qs:
+                 for l in q.layers:
+                     for n in by_layer.get(l, ()):
+-                        if q.bbox[0] - 0.01 <= n[2] <= q.bbox[2] + 0.01 and q.bbox[1] - 0.01 <= n[3] <= q.bbox[3] + 0.01 \
+-                                and pt_poly_gap((n[2], n[3]), q.poly) <= 0.01:
++                        r = max(reach_at.get((l, round(n[2] * 1e6), round(n[3] * 1e6)), 0.0) - 0.005, 0.01)
++                        if q.bbox[0] - r <= n[2] <= q.bbox[2] + r and q.bbox[1] - r <= n[3] <= q.bbox[3] + r \
++                                and pt_poly_gap((n[2], n[3]), q.poly) <= r:
+                             link(pn, n, 0.0, 0.0, 0.0, 0.0, "pad")
+                 if len(q.layers) > 1 and q.drill > 0:      # a plated hole joins its layers
+                     for l in board.layers:
+@@ -491,8 +499,8 @@
+                     ent.append((n, (n[2], n[3])))
+             for key, qs in self.pads.items():
+                 for q in qs:
+-                    if z["layer"] in q.layers and x0 - 1 <= q.x <= x1 + 1 and y0 - 1 <= q.y <= y1 + 1 \
+-                            and self._pad_touches_zone(q, z):
++                    if z["layer"] in q.layers and q.bbox[0] <= x1 + 0.05 and q.bbox[2] >= x0 - 0.05 \
++                            and q.bbox[1] <= y1 + 0.05 and q.bbox[3] >= y0 - 0.05 and self._pad_touches_zone(q, z):
+                         ent.append((("pad",) + key, (q.x, q.y)))
+                         break
+             if ent:

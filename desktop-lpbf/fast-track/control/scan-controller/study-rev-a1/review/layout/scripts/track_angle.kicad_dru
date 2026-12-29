@@ -1,0 +1,4 @@
+(version 1)
+# KiCad's own track-angle rule (new in KiCad 9), as a second count of the sharp corners in finding 12.
+(rule "track corner sharper than 89 degrees"
+  (constraint track_angle (min 89)))

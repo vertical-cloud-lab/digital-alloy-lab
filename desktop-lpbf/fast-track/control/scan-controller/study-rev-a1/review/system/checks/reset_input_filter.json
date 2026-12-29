@@ -1,0 +1,104 @@
+{
+ "24 V applied to the wire": [
+  {
+   "input": "as IN1 to IN3 are drawn",
+   "ctr": 0.5,
+   "schmitt_falling_threshold_V": 1.5,
+   "press_to_clock_ms": 0.105,
+   "shortest_24V_pulse_that_clocks_ms": 0.089,
+   "least_coupled_charge_that_clocks_uC": 0.39
+  },
+  {
+   "input": "as IN1 to IN3 are drawn",
+   "ctr": 0.5,
+   "schmitt_falling_threshold_V": 0.8,
+   "press_to_clock_ms": 0.139,
+   "shortest_24V_pulse_that_clocks_ms": 0.125,
+   "least_coupled_charge_that_clocks_uC": 0.54
+  },
+  {
+   "input": "as IN1 to IN3 are drawn",
+   "ctr": 1.6,
+   "schmitt_falling_threshold_V": 1.5,
+   "press_to_clock_ms": 0.043,
+   "shortest_24V_pulse_that_clocks_ms": 0.027,
+   "least_coupled_charge_that_clocks_uC": 0.12
+  },
+  {
+   "input": "as IN1 to IN3 are drawn",
+   "ctr": 1.6,
+   "schmitt_falling_threshold_V": 0.8,
+   "press_to_clock_ms": 0.055,
+   "shortest_24V_pulse_that_clocks_ms": 0.038,
+   "least_coupled_charge_that_clocks_uC": 0.17
+  },
+  {
+   "input": "100 nF across the two LEDs",
+   "ctr": 0.5,
+   "schmitt_falling_threshold_V": 1.5,
+   "press_to_clock_ms": 0.17,
+   "shortest_24V_pulse_that_clocks_ms": 0.149,
+   "least_coupled_charge_that_clocks_uC": 0.67
+  },
+  {
+   "input": "100 nF across the two LEDs",
+   "ctr": 0.5,
+   "schmitt_falling_threshold_V": 0.8,
+   "press_to_clock_ms": 0.204,
+   "shortest_24V_pulse_that_clocks_ms": 0.185,
+   "least_coupled_charge_that_clocks_uC": 0.82
+  },
+  {
+   "input": "100 nF across the two LEDs",
+   "ctr": 1.6,
+   "schmitt_falling_threshold_V": 1.5,
+   "press_to_clock_ms": 0.108,
+   "shortest_24V_pulse_that_clocks_ms": 0.088,
+   "least_coupled_charge_that_clocks_uC": 0.39
+  },
+  {
+   "input": "100 nF across the two LEDs",
+   "ctr": 1.6,
+   "schmitt_falling_threshold_V": 0.8,
+   "press_to_clock_ms": 0.12,
+   "shortest_24V_pulse_that_clocks_ms": 0.098,
+   "least_coupled_charge_that_clocks_uC": 0.44
+  },
+  {
+   "input": "1 µF across the two LEDs",
+   "ctr": 0.5,
+   "schmitt_falling_threshold_V": 1.5,
+   "press_to_clock_ms": 0.754,
+   "shortest_24V_pulse_that_clocks_ms": 0.706,
+   "least_coupled_charge_that_clocks_uC": 3.29
+  },
+  {
+   "input": "1 µF across the two LEDs",
+   "ctr": 0.5,
+   "schmitt_falling_threshold_V": 0.8,
+   "press_to_clock_ms": 0.79,
+   "shortest_24V_pulse_that_clocks_ms": 0.745,
+   "least_coupled_charge_that_clocks_uC": 3.47
+  },
+  {
+   "input": "1 µF across the two LEDs",
+   "ctr": 1.6,
+   "schmitt_falling_threshold_V": 1.5,
+   "press_to_clock_ms": 0.684,
+   "shortest_24V_pulse_that_clocks_ms": 0.63,
+   "least_coupled_charge_that_clocks_uC": 2.9
+  },
+  {
+   "input": "1 µF across the two LEDs",
+   "ctr": 1.6,
+   "schmitt_falling_threshold_V": 0.8,
+   "press_to_clock_ms": 0.699,
+   "shortest_24V_pulse_that_clocks_ms": 0.645,
+   "least_coupled_charge_that_clocks_uC": 2.98
+  }
+ ],
+ "hand arithmetic these were checked against (item 7, section 1, point e)": {
+  "no capacitor": "30 to 100 µs on the wire sets the latch; so does 0.1 to 0.4 µC coupled into it",
+  "1 µF": "about 0.6 ms before the LED lights; coupled noise has to bring about 3 µC"
+ }
+}

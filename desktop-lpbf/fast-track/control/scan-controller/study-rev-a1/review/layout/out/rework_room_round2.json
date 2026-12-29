@@ -1,0 +1,2659 @@
+{
+ "parts": [
+  {
+   "ref": "A1",
+   "value": "Raspberry Pi Pico 2",
+   "footprint": "RaspberryPi_Pico_SMD",
+   "nearest_pad_gap_mm": 0.87,
+   "nearest_part": "R51",
+   "nearest_tall_part": "JP1",
+   "to_tall_body_mm": 2.23,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C1",
+   "value": "33uF 100V",
+   "footprint": "CP_Elec_10x10",
+   "nearest_pad_gap_mm": 1.45,
+   "nearest_part": "U1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 10.65,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "C10",
+   "value": "10uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "L1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.6,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "C14",
+   "value": "1nF C0G",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C15",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 17.33,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C15",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C14",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 16.53,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C16",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "U10",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 22.4,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C17",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.47,
+   "nearest_part": "U11",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 12.17,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C18",
+   "value": "10uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 2.26,
+   "nearest_part": "D61",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 1.2,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C19",
+   "value": "10uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.09,
+   "nearest_part": "D7",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 0.83,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C2",
+   "value": "2.2uF 100V",
+   "footprint": "C_1210_3225Metric",
+   "nearest_pad_gap_mm": 1.8,
+   "nearest_part": "D1",
+   "nearest_tall_part": "F1",
+   "to_tall_body_mm": 6.03,
+   "tall_height_mm": 4.0
+  },
+  {
+   "ref": "C20",
+   "value": "22uF",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.18,
+   "nearest_part": "R18",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 6.76,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C22",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.48,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 13.0,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C23",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.61,
+   "nearest_part": "U31",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 19.73,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C24",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U32",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 6.15,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C25",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U32",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 6.15,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C26",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.69,
+   "nearest_part": "U33",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 11.51,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "C27",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "U34",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 12.38,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C28",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "U35",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 17.1,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C29",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "U36",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 18.92,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "C3",
+   "value": "2.2uF 100V",
+   "footprint": "C_1210_3225Metric",
+   "nearest_pad_gap_mm": 1.09,
+   "nearest_part": "R53",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 2.1,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "C30",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 3.67,
+   "nearest_part": "U38",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 18.92,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "C31",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R22",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 8.47,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "C32",
+   "value": "4.7nF 1kV",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 2.45,
+   "nearest_part": "J2",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.9,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "C33",
+   "value": "10uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 2.82,
+   "nearest_part": "U41",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 1.2,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C34",
+   "value": "10uF 25V",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.97,
+   "nearest_part": "R24",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 1.64,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C35",
+   "value": "1uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "U22",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 10.06,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C36",
+   "value": "10uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "U22",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 7.86,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C37",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.43,
+   "nearest_part": "R62",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 13.43,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C38",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.5,
+   "nearest_part": "U23",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 19.48,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C39",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "C40",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 18.92,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C4",
+   "value": "22uF",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.12,
+   "nearest_part": "R7",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 29.08,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C40",
+   "value": "1uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "C39",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 18.01,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C41",
+   "value": "1uF",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.5,
+   "nearest_part": "U25",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 18.32,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C42",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.47,
+   "nearest_part": "TP41",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 14.18,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C43",
+   "value": "1nF C0G",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "C44",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 20.01,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "C44",
+   "value": "22pF C0G",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R27",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 18.56,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C45",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C46",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 16.45,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C46",
+   "value": "1uF 25V",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C45",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 13.68,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C47",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.26,
+   "nearest_part": "R31",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 11.9,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C48",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "U21",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 14.28,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C49",
+   "value": "1uF 25V",
+   "footprint": "C_0805_2012Metric",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "R34",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 16.54,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "C5",
+   "value": "22uF",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.6,
+   "nearest_part": "TP2",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 24.89,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C50",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.17,
+   "nearest_part": "Q2",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 16.09,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "C52",
+   "value": "100nF X7R",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.1,
+   "nearest_part": "C65",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 7.84,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C53",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "U12",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 12.75,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C54",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "TP18",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 10.78,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C6",
+   "value": "2.2nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "R6",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.96,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "C60",
+   "value": "1uF 50V X7R",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 0.98,
+   "nearest_part": "C70",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 9.03,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C61",
+   "value": "1uF 50V X7R",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 0.98,
+   "nearest_part": "C71",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 5.31,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C62",
+   "value": "3.3uF 50V X7R",
+   "footprint": "C_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.62,
+   "nearest_part": "C68",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 1.88,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C63",
+   "value": "1nF C0G",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.29,
+   "nearest_part": "R69",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 5.2,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C64",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.23,
+   "nearest_part": "U50",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 1.58,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C65",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.1,
+   "nearest_part": "C52",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 6.07,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "C66",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "U51",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 9.39,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C67",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R61",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 5.33,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C68",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "U53",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 4.63,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C69",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.95,
+   "nearest_part": "R62",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 7.48,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C7",
+   "value": "3.3nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.21,
+   "nearest_part": "A1",
+   "nearest_tall_part": "JP1",
+   "to_tall_body_mm": 2.22,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C70",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.98,
+   "nearest_part": "C60",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 6.45,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C71",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.98,
+   "nearest_part": "C61",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 10.32,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "C72",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.0,
+   "nearest_part": "D5",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 10.25,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "C8",
+   "value": "100nF",
+   "footprint": "C_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R66",
+   "nearest_tall_part": "JP1",
+   "to_tall_body_mm": 1.69,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "D1",
+   "value": "SS210",
+   "footprint": "D_SMA",
+   "nearest_pad_gap_mm": 1.1,
+   "nearest_part": "D2",
+   "nearest_tall_part": "F1",
+   "to_tall_body_mm": 2.5,
+   "tall_height_mm": 4.0
+  },
+  {
+   "ref": "D10",
+   "value": "SMAJ12A",
+   "footprint": "D_SMA",
+   "nearest_pad_gap_mm": 1.45,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 3.0,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "D11",
+   "value": "SMAJ15A",
+   "footprint": "D_SMA",
+   "nearest_pad_gap_mm": 1.45,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 3.0,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "D2",
+   "value": "SMBJ58A",
+   "footprint": "D_SMB",
+   "nearest_pad_gap_mm": 1.1,
+   "nearest_part": "D1",
+   "nearest_tall_part": "F1",
+   "to_tall_body_mm": 10.25,
+   "tall_height_mm": 4.0
+  },
+  {
+   "ref": "D20",
+   "value": "SM712",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "TP31",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.95,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "D21",
+   "value": "SM712",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.48,
+   "nearest_part": "D20",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.68,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "D22",
+   "value": "SM712",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.52,
+   "nearest_part": "D21",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.68,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "D23",
+   "value": "SM712",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.52,
+   "nearest_part": "D22",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.68,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "D25",
+   "value": "SM712",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 2.49,
+   "nearest_part": "R22",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.68,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "D3",
+   "value": "B5819W",
+   "footprint": "D_SOD-123",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "L1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.95,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "D4",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R7",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 32.1,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "D41",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.21,
+   "nearest_part": "D51",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 2.38,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D42",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.14,
+   "nearest_part": "D51",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 11.38,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D43",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.96,
+   "nearest_part": "D53",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 11.55,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D5",
+   "value": "LED red",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.0,
+   "nearest_part": "C72",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 9.03,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D51",
+   "value": "1N4148W",
+   "footprint": "D_SOD-123",
+   "nearest_pad_gap_mm": 1.14,
+   "nearest_part": "D42",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 6.32,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D52",
+   "value": "1N4148W",
+   "footprint": "D_SOD-123",
+   "nearest_pad_gap_mm": 1.21,
+   "nearest_part": "D42",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 13.88,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "D53",
+   "value": "1N4148W",
+   "footprint": "D_SOD-123",
+   "nearest_pad_gap_mm": 0.96,
+   "nearest_part": "D43",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 6.86,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D54",
+   "value": "1N4148W",
+   "footprint": "D_SOD-123",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "U44",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 14.48,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "D6",
+   "value": "LED yellow",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.12,
+   "nearest_part": "R14",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 14.4,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "D60",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R67",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 6.89,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "D61",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "R68",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 3.01,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D62",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "R69",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 9.26,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "D7",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.73,
+   "nearest_part": "R19",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 1.04,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D8",
+   "value": "LED green",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R24",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 6.07,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "D9",
+   "value": "LED red",
+   "footprint": "LED_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R36",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 11.35,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "F1",
+   "value": "1A 63V fast",
+   "footprint": "Fuse_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.12,
+   "nearest_part": "D1",
+   "nearest_tall_part": "J1",
+   "to_tall_body_mm": 1.9,
+   "tall_height_mm": 12.0
+  },
+  {
+   "ref": "J1",
+   "value": "24 V in",
+   "footprint": "PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+   "nearest_pad_gap_mm": 1.67,
+   "nearest_part": "F1",
+   "nearest_tall_part": "F1",
+   "to_tall_body_mm": 1.9,
+   "tall_height_mm": 4.0
+  },
+  {
+   "ref": "J2",
+   "value": "DB-25 female (XY2-100)",
+   "footprint": "DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+   "nearest_pad_gap_mm": 2.45,
+   "nearest_part": "C32",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 27.14,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "J3",
+   "value": "Laser",
+   "footprint": "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+   "nearest_pad_gap_mm": 1.45,
+   "nearest_part": "D10",
+   "nearest_tall_part": "J4",
+   "to_tall_body_mm": 10.97,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "J4",
+   "value": "Status in",
+   "footprint": "PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+   "nearest_pad_gap_mm": 1.42,
+   "nearest_part": "R41",
+   "nearest_tall_part": "J1",
+   "to_tall_body_mm": 5.7,
+   "tall_height_mm": 12.0
+  },
+  {
+   "ref": "J9",
+   "value": "RESET (panel)",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "nearest_pad_gap_mm": 1.9,
+   "nearest_part": "SW2",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 2.08,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "JP1",
+   "value": "SERVICE",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "nearest_pad_gap_mm": 1.56,
+   "nearest_part": "A1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.53,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "JP2",
+   "value": "T_MAX 430 ms",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "nearest_pad_gap_mm": 1.85,
+   "nearest_part": "C62",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 23.79,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "L1",
+   "value": "33uH",
+   "footprint": "L_Sunlord_SWPA6045S",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C10",
+   "nearest_tall_part": "JP1",
+   "to_tall_body_mm": 1.53,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "PS1",
+   "value": "B0505S-1WR3",
+   "footprint": "SIP-4_B05xxS-1WR3",
+   "nearest_pad_gap_mm": 4.07,
+   "nearest_part": "U30",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 6.8,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "PS2",
+   "value": "B0512S-1WR3",
+   "footprint": "SIP-4_B05xxS-1WR3",
+   "nearest_pad_gap_mm": 2.73,
+   "nearest_part": "C34",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 20.33,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "Q1",
+   "value": "2N7002",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "U26",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 15.91,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "Q2",
+   "value": "2N7002",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.16,
+   "nearest_part": "U27",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 12.51,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R1",
+   "value": "31.6k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "R2",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.91,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "R10",
+   "value": "30.1k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "U10",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 19.65,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R11",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "U10",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 18.94,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "R12",
+   "value": "150R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "U20",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 6.44,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R13",
+   "value": "150R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "U21",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 13.14,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R14",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.12,
+   "nearest_part": "D6",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 11.18,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R15",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.12,
+   "nearest_part": "D5",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 11.31,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R16",
+   "value": "47R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.78,
+   "nearest_part": "C17",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 10.55,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R17",
+   "value": "47R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.77,
+   "nearest_part": "U11",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 7.4,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R18",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.18,
+   "nearest_part": "C20",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 9.06,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R19",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.73,
+   "nearest_part": "D7",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 4.16,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R2",
+   "value": "10k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.28,
+   "nearest_part": "R4",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 4.45,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "R20",
+   "value": "120R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "U38",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 7.32,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "R21",
+   "value": "680R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "R20",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 8.46,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "R22",
+   "value": "680R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "C31",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 5.32,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "R23",
+   "value": "1M",
+   "footprint": "R_0805_2012Metric",
+   "nearest_pad_gap_mm": 2.48,
+   "nearest_part": "J2",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.9,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "R24",
+   "value": "2.2k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "D8",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 3.95,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R26",
+   "value": "1.00k 0.1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "D9",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 12.36,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R27",
+   "value": "30.1k 0.1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "C44",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 16.36,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R28",
+   "value": "10.0k 0.1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R27",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 15.16,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R29",
+   "value": "49.9R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "U26",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 15.75,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R3",
+   "value": "31.6k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "R4",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 2.51,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R30",
+   "value": "100k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.48,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 2.14,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R31",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.22,
+   "nearest_part": "D8",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 9.41,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R32",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "TP41",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 10.45,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R33",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.44,
+   "nearest_part": "Q2",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 10.09,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R34",
+   "value": "100R",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "C49",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 16.06,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R35",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 3.03,
+   "nearest_part": "TP44",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 2.1,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R36",
+   "value": "4.7k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "D9",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 13.34,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R37",
+   "value": "0R",
+   "footprint": "R_0805_2012Metric",
+   "nearest_pad_gap_mm": 6.16,
+   "nearest_part": "J1",
+   "nearest_tall_part": "J1",
+   "to_tall_body_mm": 3.89,
+   "tall_height_mm": 12.0
+  },
+  {
+   "ref": "R38",
+   "value": "49.9k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "U12",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 11.72,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "R4",
+   "value": "100k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.28,
+   "nearest_part": "R2",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 4.67,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R41",
+   "value": "4.7k",
+   "footprint": "R_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.42,
+   "nearest_part": "J4",
+   "nearest_tall_part": "J4",
+   "to_tall_body_mm": 2.45,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R42",
+   "value": "4.7k",
+   "footprint": "R_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.42,
+   "nearest_part": "J4",
+   "nearest_tall_part": "J4",
+   "to_tall_body_mm": 2.45,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R43",
+   "value": "4.7k",
+   "footprint": "R_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.42,
+   "nearest_part": "J4",
+   "nearest_tall_part": "J4",
+   "to_tall_body_mm": 2.45,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R44",
+   "value": "470R",
+   "footprint": "R_1206_3216Metric",
+   "nearest_pad_gap_mm": 1.42,
+   "nearest_part": "J4",
+   "nearest_tall_part": "J4",
+   "to_tall_body_mm": 2.45,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "R5",
+   "value": "13.7k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "R3",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 1.21,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R51",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.87,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 2.42,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R52",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.88,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 2.36,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R53",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.87,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 5.97,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R54",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "R51",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 2.59,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R6",
+   "value": "100k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.19,
+   "nearest_part": "R53",
+   "nearest_tall_part": "JP1",
+   "to_tall_body_mm": 4.46,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R60",
+   "value": "249k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "U51",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 7.13,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R61",
+   "value": "100k 1%",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "C67",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 2.18,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R62",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.95,
+   "nearest_part": "C69",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 10.88,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R63",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.65,
+   "nearest_part": "SW2",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 1.93,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "R64",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.93,
+   "nearest_part": "A1",
+   "nearest_tall_part": "JP1",
+   "to_tall_body_mm": 25.32,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R65",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.88,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 7.86,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R66",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "C8",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.61,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "R67",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "D60",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 5.91,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "R68",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "D61",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 1.01,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "R69",
+   "value": "1k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.29,
+   "nearest_part": "C63",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 7.45,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R7",
+   "value": "2.2k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 1.05,
+   "nearest_part": "D4",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 29.93,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "R8",
+   "value": "100k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.93,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 28.3,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "R9",
+   "value": "100k",
+   "footprint": "R_0603_1608Metric",
+   "nearest_pad_gap_mm": 0.93,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 28.31,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "SW2",
+   "value": "RESET",
+   "footprint": "SW_Push_1P1T_XKB_TS-1187A",
+   "nearest_pad_gap_mm": 0.86,
+   "nearest_part": "U50",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 2.08,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP1",
+   "value": "24V",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 1.35,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "TP10",
+   "value": "CLK",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 16.36,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP11",
+   "value": "SYNC",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.57,
+   "nearest_part": "U10",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 22.12,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "TP12",
+   "value": "X",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 19.56,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP13",
+   "value": "Y",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 22.77,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP14",
+   "value": "HB",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.57,
+   "nearest_part": "U12",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 12.14,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "TP15",
+   "value": "ARM",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.75,
+   "nearest_part": "U13",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 3.48,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP16",
+   "value": "GREQ",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C54",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 7.93,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP17",
+   "value": "GDRV",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.7,
+   "nearest_part": "U13",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 3.53,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP18",
+   "value": "3V3",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "C54",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 12.93,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP19",
+   "value": "GOUT",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.31,
+   "nearest_part": "R12",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 7.19,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "TP2",
+   "value": "5V",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C4",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 28.39,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP20",
+   "value": "PRMT",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "TP19",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 9.58,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "TP21",
+   "value": "DWL",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "D62",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 8.17,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "TP22",
+   "value": "HOST",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.59,
+   "nearest_part": "U55",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 2.57,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "TP3",
+   "value": "GND",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.47,
+   "nearest_part": "R1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.5,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "TP30",
+   "value": "3V3H",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.53,
+   "nearest_part": "C31",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 7.63,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "TP31",
+   "value": "GNDH",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "D20",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.95,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "TP40",
+   "value": "12VL",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.28,
+   "nearest_part": "C50",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 17.95,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "TP41",
+   "value": "5VL",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "R32",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 11.18,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "TP42",
+   "value": "DAC",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.85,
+   "nearest_part": "U24",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 22.23,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "TP43",
+   "value": "AOUT",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.7,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 2.3,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "TP44",
+   "value": "GATE",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 1.85,
+   "nearest_part": "D11",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 2.3,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "TP45",
+   "value": "GNDL",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "nearest_pad_gap_mm": 3.33,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 1.78,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "U1",
+   "value": "LM5164DDAR",
+   "footprint": "HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "L1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.45,
+   "tall_height_mm": 4.5
+  },
+  {
+   "ref": "U10",
+   "value": "74LVC1G123",
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C14",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 18.71,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "U11",
+   "value": "74LVC1G08",
+   "footprint": "SOT-23-5",
+   "nearest_pad_gap_mm": 1.47,
+   "nearest_part": "C17",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 9.38,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U12",
+   "value": "74LVC1G123",
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C52",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 8.74,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "U13",
+   "value": "74LVC1G08",
+   "footprint": "SOT-23-5",
+   "nearest_pad_gap_mm": 1.47,
+   "nearest_part": "C54",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 6.73,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U20",
+   "value": "6N137S",
+   "footprint": "SMDIP-8_W9.53mm",
+   "nearest_pad_gap_mm": 1.19,
+   "nearest_part": "D8",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 2.82,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U21",
+   "value": "6N137S",
+   "footprint": "SMDIP-8_W9.53mm",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "C48",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 6.92,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U22",
+   "value": "78L05",
+   "footprint": "SOT-89-3",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "C35",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 4.98,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U23",
+   "value": "CA-IS3741LW",
+   "footprint": "SOIC-16W_7.5x10.3mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.38,
+   "nearest_part": "C47",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 14.05,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U24",
+   "value": "DAC8551IADGKR",
+   "footprint": "VSSOP-8_3x3mm_P0.65mm",
+   "nearest_pad_gap_mm": 1.52,
+   "nearest_part": "C39",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 16.43,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U25",
+   "value": "REF3025",
+   "footprint": "SOT-23",
+   "nearest_pad_gap_mm": 1.48,
+   "nearest_part": "C42",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 15.83,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U26",
+   "value": "OPA197IDR",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C45",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 15.59,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "U27",
+   "value": "UCC27517DBVR",
+   "footprint": "SOT-23-5",
+   "nearest_pad_gap_mm": 1.16,
+   "nearest_part": "Q2",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 11.7,
+   "tall_height_mm": 9.0
+  },
+  {
+   "ref": "U30",
+   "value": "AMS1117-3.3",
+   "footprint": "SOT-223-3_TabPin2",
+   "nearest_pad_gap_mm": 1.2,
+   "nearest_part": "C20",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 2.35,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U31",
+   "value": "CA-IS3740HW",
+   "footprint": "SOIC-16W_7.5x10.3mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.48,
+   "nearest_part": "C22",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 15.6,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U32",
+   "value": "CA-IS3722HS",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "C24",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 9.62,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U33",
+   "value": "SP3485EN",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.69,
+   "nearest_part": "C26",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 10.65,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "U34",
+   "value": "SP3485EN",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C27",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 10.65,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "U35",
+   "value": "SP3485EN",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C28",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 10.65,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "U36",
+   "value": "SP3485EN",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C29",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 10.65,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "U38",
+   "value": "SP3485EN",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C31",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 10.65,
+   "tall_height_mm": 12.5
+  },
+  {
+   "ref": "U41",
+   "value": "EL357N(A)",
+   "footprint": "SO-4_4.4x3.6mm_P2.54mm",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "D41",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 1.9,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U42",
+   "value": "EL357N(A)",
+   "footprint": "SO-4_4.4x3.6mm_P2.54mm",
+   "nearest_pad_gap_mm": 1.29,
+   "nearest_part": "D42",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 7.4,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U43",
+   "value": "EL357N(A)",
+   "footprint": "SO-4_4.4x3.6mm_P2.54mm",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "D42",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 7.27,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "U44",
+   "value": "EL357N(A)",
+   "footprint": "SO-4_4.4x3.6mm_P2.54mm",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "D54",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 6.28,
+   "tall_height_mm": 10.5
+  },
+  {
+   "ref": "U50",
+   "value": "74LVC1G02",
+   "footprint": "SOT-23-5",
+   "nearest_pad_gap_mm": 0.86,
+   "nearest_part": "SW2",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 1.35,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "U51",
+   "value": "74LVC1G123",
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "nearest_pad_gap_mm": 1.28,
+   "nearest_part": "C60",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 9.1,
+   "tall_height_mm": 4.3
+  },
+  {
+   "ref": "U52",
+   "value": "74LVC1G123",
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "nearest_pad_gap_mm": 1.28,
+   "nearest_part": "C61",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 1.59,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U53",
+   "value": "74LVC3G14",
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C63",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 1.55,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U54",
+   "value": "74LVC1G08",
+   "footprint": "SOT-23-5",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "C61",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 8.73,
+   "tall_height_mm": 8.5
+  },
+  {
+   "ref": "U55",
+   "value": "74LVC1G11",
+   "footprint": "SOT-23-6",
+   "nearest_pad_gap_mm": 1.36,
+   "nearest_part": "C70",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 4.45,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U56",
+   "value": "74LVC1G175",
+   "footprint": "SOT-23-6",
+   "nearest_pad_gap_mm": 1.15,
+   "nearest_part": "C60",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 9.24,
+   "tall_height_mm": 10.0
+  },
+  {
+   "ref": "U57",
+   "value": "74LVC1G11",
+   "footprint": "SOT-23-6",
+   "nearest_pad_gap_mm": 1.36,
+   "nearest_part": "C72",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 9.16,
+   "tall_height_mm": 8.5
+  }
+ ],
+ "smd_parts": 181,
+ "pad_gap_under_0.3": [],
+ "pad_gap_under_0.5": 0,
+ "pad_gap_under_1.0": 20,
+ "closer_to_a_tall_part_than_half_its_height": [
+  [
+   "A1",
+   "JP1",
+   2.23
+  ],
+  [
+   "C10",
+   "L1",
+   1.6
+  ],
+  [
+   "C18",
+   "PS1",
+   1.2
+  ],
+  [
+   "C19",
+   "PS1",
+   0.83
+  ],
+  [
+   "C3",
+   "C1",
+   2.1
+  ],
+  [
+   "C32",
+   "J2",
+   1.9
+  ],
+  [
+   "C33",
+   "PS2",
+   1.2
+  ],
+  [
+   "C34",
+   "PS2",
+   1.64
+  ],
+  [
+   "C6",
+   "L1",
+   1.96
+  ],
+  [
+   "C62",
+   "JP2",
+   1.88
+  ],
+  [
+   "C64",
+   "SW2",
+   1.58
+  ],
+  [
+   "C7",
+   "JP1",
+   2.22
+  ],
+  [
+   "C8",
+   "JP1",
+   1.69
+  ],
+  [
+   "D10",
+   "J3",
+   3.0
+  ],
+  [
+   "D11",
+   "J3",
+   3.0
+  ],
+  [
+   "D20",
+   "J2",
+   1.95
+  ],
+  [
+   "D21",
+   "J2",
+   1.68
+  ],
+  [
+   "D22",
+   "J2",
+   1.68
+  ],
+  [
+   "D23",
+   "J2",
+   1.68
+  ],
+  [
+   "D25",
+   "J2",
+   1.68
+  ],
+  [
+   "D3",
+   "L1",
+   1.95
+  ],
+  [
+   "D41",
+   "PS2",
+   2.38
+  ],
+  [
+   "D61",
+   "PS1",
+   3.01
+  ],
+  [
+   "D7",
+   "PS1",
+   1.04
+  ],
+  [
+   "R1",
+   "L1",
+   1.91
+  ],
+  [
+   "R19",
+   "PS1",
+   4.16
+  ],
+  [
+   "R22",
+   "J2",
+   5.32
+  ],
+  [
+   "R23",
+   "J2",
+   1.9
+  ],
+  [
+   "R24",
+   "PS2",
+   3.95
+  ],
+  [
+   "R3",
+   "C1",
+   2.51
+  ],
+  [
+   "R30",
+   "J3",
+   2.14
+  ],
+  [
+   "R35",
+   "J3",
+   2.1
+  ],
+  [
+   "R37",
+   "J1",
+   3.89
+  ],
+  [
+   "R4",
+   "C1",
+   4.67
+  ],
+  [
+   "R41",
+   "J4",
+   2.45
+  ],
+  [
+   "R42",
+   "J4",
+   2.45
+  ],
+  [
+   "R43",
+   "J4",
+   2.45
+  ],
+  [
+   "R44",
+   "J4",
+   2.45
+  ],
+  [
+   "R5",
+   "C1",
+   1.21
+  ],
+  [
+   "R51",
+   "C1",
+   2.42
+  ],
+  [
+   "R52",
+   "C1",
+   2.36
+  ],
+  [
+   "R54",
+   "C1",
+   2.59
+  ],
+  [
+   "R61",
+   "JP2",
+   2.18
+  ],
+  [
+   "R63",
+   "SW2",
+   1.93
+  ],
+  [
+   "R66",
+   "L1",
+   1.61
+  ],
+  [
+   "R68",
+   "PS1",
+   1.01
+  ],
+  [
+   "TP1",
+   "C1",
+   1.35
+  ],
+  [
+   "TP15",
+   "JP2",
+   3.48
+  ],
+  [
+   "TP17",
+   "JP2",
+   3.53
+  ],
+  [
+   "TP3",
+   "L1",
+   1.5
+  ],
+  [
+   "TP31",
+   "J2",
+   1.95
+  ],
+  [
+   "TP43",
+   "J3",
+   2.3
+  ],
+  [
+   "TP44",
+   "J3",
+   2.3
+  ],
+  [
+   "TP45",
+   "J3",
+   1.78
+  ],
+  [
+   "U1",
+   "L1",
+   1.45
+  ],
+  [
+   "U20",
+   "PS2",
+   2.82
+  ],
+  [
+   "U22",
+   "PS2",
+   4.98
+  ],
+  [
+   "U30",
+   "PS1",
+   2.35
+  ],
+  [
+   "U41",
+   "PS2",
+   1.9
+  ],
+  [
+   "U50",
+   "SW2",
+   1.35
+  ],
+  [
+   "U52",
+   "JP2",
+   1.59
+  ],
+  [
+   "U53",
+   "JP2",
+   1.55
+  ],
+  [
+   "U55",
+   "PS1",
+   4.45
+  ]
+ ],
+ "test_points": [
+  {
+   "ref": "TP1",
+   "value": "24V",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "A1",
+   "nearest_tall_part": "C1",
+   "to_tall_body_mm": 1.35
+  },
+  {
+   "ref": "TP10",
+   "value": "CLK",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 16.36
+  },
+  {
+   "ref": "TP11",
+   "value": "SYNC",
+   "nearest_pad_gap_mm": 1.57,
+   "nearest_part": "U10",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 22.12
+  },
+  {
+   "ref": "TP12",
+   "value": "X",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 19.56
+  },
+  {
+   "ref": "TP13",
+   "value": "Y",
+   "nearest_pad_gap_mm": 1.73,
+   "nearest_part": "U31",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 22.77
+  },
+  {
+   "ref": "TP14",
+   "value": "HB",
+   "nearest_pad_gap_mm": 1.57,
+   "nearest_part": "U12",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 12.14
+  },
+  {
+   "ref": "TP15",
+   "value": "ARM",
+   "nearest_pad_gap_mm": 1.75,
+   "nearest_part": "U13",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 3.48
+  },
+  {
+   "ref": "TP16",
+   "value": "GREQ",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "C54",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 7.93
+  },
+  {
+   "ref": "TP17",
+   "value": "GDRV",
+   "nearest_pad_gap_mm": 1.7,
+   "nearest_part": "U13",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 3.53
+  },
+  {
+   "ref": "TP18",
+   "value": "3V3",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "C54",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 12.93
+  },
+  {
+   "ref": "TP19",
+   "value": "GOUT",
+   "nearest_pad_gap_mm": 1.31,
+   "nearest_part": "R12",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 7.19
+  },
+  {
+   "ref": "TP2",
+   "value": "5V",
+   "nearest_pad_gap_mm": 1.35,
+   "nearest_part": "C4",
+   "nearest_tall_part": "J9",
+   "to_tall_body_mm": 28.39
+  },
+  {
+   "ref": "TP20",
+   "value": "PRMT",
+   "nearest_pad_gap_mm": 1.4,
+   "nearest_part": "TP19",
+   "nearest_tall_part": "PS2",
+   "to_tall_body_mm": 9.58
+  },
+  {
+   "ref": "TP21",
+   "value": "DWL",
+   "nearest_pad_gap_mm": 1.3,
+   "nearest_part": "D62",
+   "nearest_tall_part": "JP2",
+   "to_tall_body_mm": 8.17
+  },
+  {
+   "ref": "TP22",
+   "value": "HOST",
+   "nearest_pad_gap_mm": 1.59,
+   "nearest_part": "U55",
+   "nearest_tall_part": "SW2",
+   "to_tall_body_mm": 2.57
+  },
+  {
+   "ref": "TP3",
+   "value": "GND",
+   "nearest_pad_gap_mm": 1.47,
+   "nearest_part": "R1",
+   "nearest_tall_part": "L1",
+   "to_tall_body_mm": 1.5
+  },
+  {
+   "ref": "TP30",
+   "value": "3V3H",
+   "nearest_pad_gap_mm": 1.53,
+   "nearest_part": "C31",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 7.63
+  },
+  {
+   "ref": "TP31",
+   "value": "GNDH",
+   "nearest_pad_gap_mm": 1.32,
+   "nearest_part": "D20",
+   "nearest_tall_part": "J2",
+   "to_tall_body_mm": 1.95
+  },
+  {
+   "ref": "TP40",
+   "value": "12VL",
+   "nearest_pad_gap_mm": 1.28,
+   "nearest_part": "C50",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 17.95
+  },
+  {
+   "ref": "TP41",
+   "value": "5VL",
+   "nearest_pad_gap_mm": 1.27,
+   "nearest_part": "R32",
+   "nearest_tall_part": "PS1",
+   "to_tall_body_mm": 11.18
+  },
+  {
+   "ref": "TP42",
+   "value": "DAC",
+   "nearest_pad_gap_mm": 1.85,
+   "nearest_part": "U24",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 22.23
+  },
+  {
+   "ref": "TP43",
+   "value": "AOUT",
+   "nearest_pad_gap_mm": 1.7,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 2.3
+  },
+  {
+   "ref": "TP44",
+   "value": "GATE",
+   "nearest_pad_gap_mm": 1.85,
+   "nearest_part": "D11",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 2.3
+  },
+  {
+   "ref": "TP45",
+   "value": "GNDL",
+   "nearest_pad_gap_mm": 3.33,
+   "nearest_part": "J3",
+   "nearest_tall_part": "J3",
+   "to_tall_body_mm": 1.78
+  }
+ ]
+}

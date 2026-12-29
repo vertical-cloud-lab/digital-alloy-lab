@@ -1,0 +1,123 @@
+{
+ "board": "https://github.com/mjbots/moteus @ 5d9c6693123a : hw/mjuart/mjuart.kicad_pcb",
+ "rules": "rules/generic-only.json",
+ "fail_on": [
+  "must",
+  "should"
+ ],
+ "gate": "failed",
+ "results": [
+  {
+   "id": "auto:serves:C6",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.79,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.19,
+   "text": "C6 (100nF) on +3V: nearest fitted user is U1.11 at 3.8 mm",
+   "parts": [
+    "C6"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C2",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.11,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.11,
+   "text": "C2 (100nF) on +5V: nearest fitted user is FB1.2 at 2.1 mm",
+   "parts": [
+    "C2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C3",
+   "type": "capacitor_serves_something",
+   "level": "must",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.61,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.18,
+   "text": "C3 (4.7uF) on +5V: nearest fitted user is FB1.2 at 3.6 mm",
+   "parts": [
+    "C3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U1:+5V:12",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 13.28,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.26,
+   "text": "U1 (FT231XQ) pin 12 on +5V: nearest capacitor C2 (100nF) at 6.3 mm, 13.3 mm of copper",
+   "parts": [
+    "U1",
+    "C2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U1:+3V:20",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 7.94,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 10.34,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.59,
+   "text": "U1 (FT231XQ) pin 20 on +3V: nearest capacitor C6 (100nF) at 7.9 mm, 10.3 mm of copper",
+   "parts": [
+    "U1",
+    "C6"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

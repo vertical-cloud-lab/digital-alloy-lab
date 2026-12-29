@@ -1,0 +1,13 @@
+{
+ "fitted_capacitors_on_the_board": 62,
+ "value_or_part_number_differs_from_the_stock_table": [],
+ "not_in_the_stock_table": [],
+ "in_the_stock_table_by_part_number_only": [
+  {
+   "ref": "C80",
+   "value": "1uF 50V X7R",
+   "lcsc": "C1848"
+  }
+ ],
+ "on_the_board_but_not_in_design_py": []
+}

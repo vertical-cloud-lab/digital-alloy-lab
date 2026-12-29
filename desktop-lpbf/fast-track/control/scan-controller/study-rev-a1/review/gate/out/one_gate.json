@@ -1,0 +1,368 @@
+{
+ "about": "Round 3 and the one-gate circuit on round 3's own deck (review/gate/one_gate.py). Simulated. Verdicts are faults.py's: latent = no hazard and nothing shows; dangerous = a hazard with nothing else needed.",
+ "dropped_for_one_gate": [
+  "U58",
+  "U60",
+  "U61",
+  "C73",
+  "C74",
+  "C77",
+  "R79",
+  "R80",
+  "R83",
+  "R84"
+ ],
+ "rows": [
+  {
+   "fault": "none",
+   "round3": {
+    "verdict": "no fault",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "no fault",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U57 pins 4-5 (channel A's output to +3V3)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U59 pins 4-5 (channel B's output to +3V3)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U20 pins 5-6 (channel A's isolator output to GND_L)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U21 pins 5-6 (channel B's isolator output to GND_L)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U13 pins 4-5 (GATE_DRV to +3V3)",
+   "round3": {
+    "verdict": "fail-safe",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 0.0
+   },
+   "one_gate": {
+    "verdict": "fail-safe",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 0.0
+   }
+  },
+  {
+   "fault": "U57 pins 4-5 and U59 pins 4-5",
+   "round3": {
+    "verdict": "dangerous",
+    "hazards": "abcde",
+    "us": {
+     "a": 1059.9,
+     "b": 228.9,
+     "c": 80.0,
+     "d": 139.1,
+     "e": 546.4
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "abcde",
+    "us": {
+     "a": 1059.9,
+     "b": 228.9,
+     "c": 80.0,
+     "d": 139.1,
+     "e": 546.3
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U56 pins 4-5 (PERMIT to +3V3)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 138.8,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 141.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U55 pins 4-5 (PERMITS_OK to +3V3)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 138.8,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 141.0
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U50 pins 4-5 (P1_OK to +3V3)",
+   "round3": {
+    "verdict": "latent",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 78.4,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 30.2
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U41 pins 3-4 (O2 input shorted)",
+   "round3": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 65.2,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 30.2
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 65.2,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 30.2
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U51 pins 6-7 (host timer never ends)",
+   "round3": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 60.4,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 25.2
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "be",
+    "us": {
+     "a": 0.0,
+     "b": 60.4,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 25.2
+    },
+    "requested_gate_delivered": 1.0
+   }
+  },
+  {
+   "fault": "U52 pins 6-7 (T_max timer never ends)",
+   "round3": {
+    "verdict": "dangerous",
+    "hazards": "ce",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 80.0,
+     "d": 0.0,
+     "e": 25.5
+    },
+    "requested_gate_delivered": 1.0
+   },
+   "one_gate": {
+    "verdict": "dangerous",
+    "hazards": "ce",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 80.0,
+     "d": 0.0,
+     "e": 25.5
+    },
+    "requested_gate_delivered": 1.0
+   }
+  }
+ ]
+}

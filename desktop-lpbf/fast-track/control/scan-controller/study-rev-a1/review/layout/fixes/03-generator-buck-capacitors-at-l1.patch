@@ -1,0 +1,13 @@
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/design.py
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/design.py
+@@ -124,8 +124,8 @@
+ R("R6", "100k", "BUCK_SW", "BUCK_RR", "LOGIC", "BUCK", note="type-3 ripple injection (Rr)")
+ C("C7", "3.3nF", "BUCK_RR", "+5V", "LOGIC", "BUCK", note="type-3 ripple injection (Cr)")
+ C("C8", "100nF", "BUCK_RR", "BUCK_FB", "LOGIC", "BUCK", note="type-3 ripple injection (Cac)")
+-C("C4", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206")
+-C("C5", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206")
++C("C4", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206", fields={"near": "L1"})
++C("C5", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206", fields={"near": "L1"})
+ R("R7", "2.2k", "+5V", "LED_PWR", "LOGIC", "BUCK")
+ LED("D4", "green", "LED_PWR", "GND", "LOGIC", "BUCK", note="PWR")
+ R("R37", "0R", "GND", "CHASSIS_E", "LOGIC", "ENTRY", size="0805", note="GND to chassis at the 24 V entry (or 1M)", fields={"near": "MH3"})
