@@ -215,15 +215,15 @@ findings; its report is summarized at the end.
   at 59 to 67 °C. The 2 to 3 s bursts use a tenth to a quarter of what those wires survive (I²t against k²S²). If
   the supply retries every few seconds into a dead short, the wires still stay near 100 °C. My first model, with a
   fixed and harsher cooling figure, gave 100 °C at 11 A and 160 °C at 15 A; the supply does not hold 15 A.
-- **One 5 V branch does overheat.** The LED drivers' trigger leaves the cabinet on the Pi's own 5 V: wires `528-1`,
-  `529-1` and `206-2` (22 AWG), then 2 x 0.75 mm² to two BNC plugs. The Pi's supply (HDR-60-5) holds 6.8 to 10.4 A
-  into a fault for as long as 2.5 V is left at its terminals ("Constant current limiting", "Hiccup mode when
-  output voltage <50%"). A short at the far end of that cable is a loop of 0.31 Ω, which leaves 2.1 to 3.3 V: a
-  supply whose limit is 8 A or more stays in constant current. The Pi browns out, and the three 22 AWG wires run
-  at 80 to 104 °C alone in air and 110 to 157 °C bundled in the duct (calculated), on insulation that is rated
-  80 °C if it is ordinary hook-up wire. Smallest fix: a 0.5 A fuse in `528-1`, or a series resistor sized from the
-  drivers' input current. The other 5 V wires are fine: a short inside the cabinet leaves under 2.5 V, so the supply
-  hiccups.
+- **One 5 V branch can run over its rating.** The LED drivers' trigger leaves the cabinet on the Pi's own 5 V: wires
+  `528-1`, `529-1` and `206-2` (22 AWG), then 2 x 0.75 mm² to two BNC plugs. The Pi's supply (HDR-60-5) holds 6.8
+  to 10.4 A into a fault for as long as 2.5 V is left at its terminals ("Constant current limiting", "Hiccup mode
+  when output voltage <50%"). A short at the far end of that cable is a loop of 0.31 Ω, which leaves 2.1 to 3.3 V:
+  a supply whose limit is 8 A or more stays in constant current. The Pi browns out, and the three 22 AWG wires run
+  at 75 to 95 °C alone in air and 98 to 135 °C bundled in the duct (calculated), on the 105 °C wire that the Jan 4
+  list names (row B0415; thinner 80 °C wire would reach 157 °C). Smallest fix: a 0.5 A fuse in `528-1`, or a series
+  resistor sized from the drivers' input current. The other 5 V wires are fine: a short inside the cabinet leaves
+  under 2.5 V, so the supply hiccups.
 - **Smallest fix:** split X2's +24 V into four fused groups (the G9SE and station, the field valves and instruments,
   the door's controllers, the scan controller) with 2 to 4 A fuse terminals or an electronic 4-channel breaker.
 - **One branch should not wait:** the scan controller's 24 V lead (X4:31 to J1, 20 AWG). Rounds 5 and 6 of the

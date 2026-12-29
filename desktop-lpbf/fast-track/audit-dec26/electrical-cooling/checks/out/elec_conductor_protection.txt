@@ -10,7 +10,7 @@ Single wires inside the cabinet (45 C), at the least and most that each source h
    24 V (G1, SDR-240-24)          14 AWG  2     52 to 52               58 to 58               0.01; 0.01
    heater bus (G5, HRP-600-24)    18 AWG  1     179 to 284             295 to 472             -
    heater bus (G5, HRP-600-24)    12 AWG  9     70 to 85               90 to 119              -
-   5 V (G4, HDR-60-5)             22 AWG  4     70 to 104              92 to 157              -
+   5 V (G4, HDR-60-5)             22 AWG  4     67 to 95               83 to 135              -
    5 V (G4, HDR-60-5)             18 AWG  3     53 to 63               59 to 77               -
    5 V (G4, HDR-60-5)             16 AWG  2     50 to 56               54 to 64               -
    12 V (G6, DDR-30G-12)          18 AWG  4     46 to 48               48 to 50               -
@@ -46,10 +46,10 @@ A short at the far end of the LED trigger cable (its BNC plug), with the LEDS re
    supply limit 9.0 A, wires at 150 C:    loop 0.384 ohm, 3.45 V at the supply: constant current, held
    supply limit 10.4 A, wires cold (20 C): loop 0.313 ohm, 3.26 V at the supply: constant current, held
    supply limit 10.4 A, wires at 150 C:    loop 0.384 ohm, 3.99 V at the supply: constant current, held
-   22 AWG at 6.8 A: 70 C alone in still air, 92 C bundled in a duct
-   22 AWG at 8.0 A: 80 C alone in still air, 110 C bundled in a duct
-   22 AWG at 9.0 A: 89 C alone in still air, 128 C bundled in a duct
-   22 AWG at 10.4 A: 104 C alone in still air, 157 C bundled in a duct
+   22 AWG at 6.8 A: 67 C alone in still air, 83 C bundled in a duct
+   22 AWG at 8.0 A: 75 C alone in still air, 98 C bundled in a duct
+   22 AWG at 9.0 A: 82 C alone in still air, 112 C bundled in a duct
+   22 AWG at 10.4 A: 95 C alone in still air, 135 C bundled in a duct
 
 S1's missing wire, in a fault: a short across an oxygen instrument's 24 V at the instrument returns through
 wire 709-1 (22 AWG), the analog board's ground, the Pi and the USB cable to the RS-485 adapter.

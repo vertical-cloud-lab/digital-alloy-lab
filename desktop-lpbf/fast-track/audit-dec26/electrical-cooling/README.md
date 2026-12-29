@@ -176,7 +176,7 @@ review rates the host beat and the reset must-fix.
 | ID | What | Smallest fix | Label |
 |---|---|---|---|
 | E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head. The LC filter that the earlier review asks for can push the head out of its voltage window: with 22 µH or more a rail, a 6 A pulse swings the head's supply by 1.3 V or more (simulated, `elec_head_filter_sim.py`) | Scope the rails at the head. If they are over 10 mVp-p, fit a 2,200 to 4,700 µF capacitor a rail at the head's end of the cable, with no inductor | **known, open** (rated should-fix by the whole-machine review). On the cure I **differ**: no inductor |
-| E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it. On the 24 V side no wire overheats (the supply shuts down in 2 to 3 s over 11 A; checked wire by wire). On the 5 V side one branch does: a short on the LED trigger cable holds 8 to 10 A in three 22 AWG wires (110 to 157 °C in the duct) | A 1 to 2 A fuse in the scan controller's lead and a 0.5 A fuse in the trigger's wire `528-1` now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
+| E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it. On the 24 V side no wire overheats (the supply shuts down in 2 to 3 s over 11 A; checked wire by wire). On the 5 V side one branch can: a short on the LED trigger cable holds 8 to 10 A in three 22 AWG wires (98 to 135 °C in the duct, on 105 °C wire) | A 1 to 2 A fuse in the scan controller's lead and a 0.5 A fuse in the trigger's wire `528-1` now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
 | E7 | The Pi 5 on a plain 5 V supply limits its USB ports and may throttle; its boot settings (`dtoverlay=spi0-1cs` and three more) are in no file | Set the supply to 5.15 to 5.20 V; one checked-in config file | **new** |
 | E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables. PR 508's own commissioning check 2 (c7437d4) asks for 0.1 Ω or less from the cabinet's PE bar to the frame, the box, the laser, the chiller and the scan head before mains is landed; as PR 506 draws it, the box, the laser and the chiller would fail it | 10 AWG bonds from the cabinet's PE stud to each, made before that check | **differs**: the installed review accepts the lead's shield as the join |
 | E10 | The wire list puts ferrules on the breakers, which Eaton advises against | Bare stranded wire, to the leaflet's torque | **new** |
@@ -260,7 +260,8 @@ Electrical (details in `electrical-cold.md`):
 - Every conductor against the most its supply can hold into a fault (`elec_conductor_protection.py`, a thermal
   model checked against the NEC's ampacity tables): the 24 V wiring stays at 65 to 80 °C and its cable cores at
   59 to 67 °C; the ±15 V wiring at 54 to 59 °C; the head's cable at about 35 °C. Only the heater bus's 18 AWG
-  bond (E1) and the LED trigger's 22 AWG wires (E5) come out over their ratings.
+  bond (E1) and, at the top of the Pi supply's range, the LED trigger's 22 AWG wires (E5) come out over their
+  ratings.
 - The output modules switch on from the Pi's 3.3 V (cut-in about 2 V, Weidmüller), and the solid-state relays'
   control side is drawn the right way round and gets its 10 mA from the SOLO's 14 V pulse (Crydom).
 - The door is bonded, and the door's controllers clear what is behind them by 53 mm or more.

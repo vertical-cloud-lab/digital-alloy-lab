@@ -42,9 +42,10 @@ G = 9.81
 
 BARE = {10: 2.588, 12: 2.053, 14: 1.628, 16: 1.291, 18: 1.024, 20: 0.812, 22: 0.644, 24: 0.511, 26: 0.405,
         28: 0.321}                          # mm, solid-equivalent diameter
-WALL = {10: 0.79, 12: 0.79, 14: 0.79, 16: 0.79, 18: 0.79, 20: 0.40, 22: 0.40, 24: 0.25, 26: 0.25, 28: 0.25}
-# mm of insulation: 30 mil for MTW / UL 1015 hook-up wire (18 AWG and larger), 16 mil for UL 1007 (20, 22 AWG),
-# about 0.25 mm for the cores of a data cable
+WALL = {10: 0.79, 12: 0.79, 14: 0.79, 16: 0.79, 18: 0.79, 20: 0.40, 22: 0.79, 24: 0.25, 26: 0.25, 28: 0.25}
+# mm of insulation: 30 mil for MTW / UL 1015 hook-up wire, which is what the Jan 4 list names for every cabinet
+# wire from 12 to 22 AWG (rows B0415 to B0422, 105 C); 16 mil for a 20 AWG cable core; about 0.25 mm for the cores
+# of a data cable. With thinner UL 1007 wire (16 mil, 80 C) the 22 AWG figures are 3 to 22 K higher.
 
 
 def area_mm2(awg=None, mm2=None):

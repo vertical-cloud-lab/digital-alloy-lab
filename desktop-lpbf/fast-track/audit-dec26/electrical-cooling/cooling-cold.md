@@ -434,8 +434,11 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
   copy: 801 Push-Lok in 3/8 in. (801-6) is rated 350 psi (2.4 MPa), water to 85 °C, smallest bend 75 mm, and is
   "not recommended for applications where extreme pulsation is encountered" (a vane pump's flow is smooth). The
   rating goes with Parker's own Push-Lok fittings (its 82 series): "No clamps or special tools are required".
-  Row A41 says "barbs and clamps" with no part numbers. A plain barb with a worm clamp does not carry Parker's
-  rating, and C1's stuck-relief cases put 4 to 17 bar on the hose: name the 82-series fittings on C4's page.
+  Row A41 says "barbs and clamps" with no part numbers, and the barbs that the Jan 4 list does name (Parker
+  125HBL and 126HBL, rows A34, B0305 and B0306) are by their numbers plain brass hose barbs, not the 82 series (I
+  could not open Parker's pages to confirm). A plain barb with a worm clamp does not carry Parker's rating, and
+  C1's stuck-relief cases put 4 to 17 bar on the hose: name the fittings on C4's page. The list's hose row
+  (B0313) gives 300 psi; Parker gives 350.
 - **Condensation.** A 22 °C set point is far above any dew point CB 154 will see in winter. The supervisor's
   warning when no room sensor is fitted is the right level for now.
 - **The head.** With the relief working, its branch never sees more than the relief's pressure, under SCANLAB's
