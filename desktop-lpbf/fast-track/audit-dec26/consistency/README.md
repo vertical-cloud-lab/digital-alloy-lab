@@ -966,6 +966,12 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   contradiction: a request under 40 W is sent as 40 W (the envelope check tests the raised value against the
   region's band, and no committed program asks for less), and the guide is for the 24-pin interface, so the pin
   on this laser's DA-15 is still to be read off the unit (E-12).
+- **The supervisor's pins:** on each of the six heads that carry `control/io-list.csv`, and in my scratch
+  merge, no GPIO pin is given to two devices. The pins that appear in two rows are a board's row and the row of
+  the device wired to that board (checked Dec 29 with a script; the analog channel that two PRs both claim is
+  E-07).
+- **The focused spot:** 76 µm from a 5 mm beam in `parts.csv` and in `process/README.md`; my own figure from the
+  lens's 254.4 mm and M² 1.1 is 76 µm. It becomes about 51 µm if the collimator's label reads 7.5 mm (C-08).
 - **The used recoater stage against the one the CAD draws:** Zaber's series page gives the X-LSM150A and the
   X-LSM150B the same travel (152.4 mm), weight (0.41 kg) and mounting interface; they differ in lead screw
   (0.6096 against 2.4384 mm a turn), so in speed, thrust and step size. PR 510's driver carries the A's figures
@@ -984,6 +990,11 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   Thorlabs' spec sheet for the eyewear.
 - A careful hand merge of the ten scripts, so the merged cap total is my estimate, not a `budget.py` result.
 - Drawings and diagrams held as PDF, PNG or SVG; KiCad files (the board itself was out of scope).
+- How far the Wiegmann's door opens under the lens collar. The CAD gives the Saginaw's door 25 degrees with the
+  beam tube's half-shells off (`cad/README.md` lines 512 and 626); the Wiegmann's door is smaller and hangs on a
+  continuous hinge in another place, and nobody has run that swing.
+- PR 506's own twenty part drawings (`wiring/drawings/`) one by one against the shop's pieces; I ran only its
+  door-top holes (C-37) and its lid switch and key bracket (C-01e).
 - PRs outside the list that also target PR 294: 484, 507, 535, 539, 540, 545, 548, 561, 563, 564, 620. PR 484
   (a custom recoater) decides whether the used Zaber stage goes back.
 

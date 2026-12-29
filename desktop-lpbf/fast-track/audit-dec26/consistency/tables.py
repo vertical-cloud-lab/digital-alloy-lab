@@ -393,6 +393,7 @@ SECOND = {
     "L08": "Mouser's API, read 2026-12-28 23:40 UTC (checks/vendor-stock-2026-12-28.csv): the list's key switch HW1K-2PB11 has 0 in stock and its 4-hole box FB3W-413Z 0 in stock with 189 days' lead; PR 506's key switch XB5AG21 has 27 in stock, its 5-hole box FB3W-512Z 0; both door switches are in stock",
     "E-04": "Mean Well's HDR-150 spec sheet read directly by the parent and again by a second helper: the 15 V model adjusts 13.5-18 V and its over-voltage protection acts at 18.8-22.5 V",
     "L03": "Mouser's API, 2026-12-28: HDR-150-15, 38 in stock",
+    "E-12": "Added Dec 29 (the parent's own read): IPG's YLR-series user guide, the only public IPG document found, describes a 24-pin interface (15 mentions) and never an EOS model, a BNC or a 15-pin connector (no mention of any), so the cabinet's cable map cannot be checked against a document and has to wait for the unit's own rear panel",
     "E-01": "IPG's YLR user guide, read by a helper on Dec 29: the interlock channels' response is 'Typical Response Time < 500 ms', a typical figure and not a maximum, so the sheet should give 515 ms as a figure to be timed on this laser",
 }
 
