@@ -22,9 +22,10 @@ Written by `robot/catalog/cad_k.py`. Heights above the floor in mm, for the cone
 | upper clamp to KF clamp | 87.7 |
 | lower clamp to the support (seated: the drop) | 3.0 |
 | spool to the V stop (seated) | 1.0 |
+| upper clamp to the bracket's tab (seated; screwed to it) | 0.0 |
 
 Overlaps seated: 0. 
 
 ## Taking the pot off
 
-21 states: the upper clamp off, the pot dropping 3 mm onto the support, sliding 160 mm toward the operator and rising 100 mm. Overlaps: 0. Closest: adapter 1.5 mm, floor 9.12 mm, couplings 44.61 mm.
+21 states: the upper clamp off, the pot dropping 3 mm onto the support, sliding 160 mm to the left (the robot's layout L2) and rising 100 mm. Overlaps: 0. Closest: adapter 1.5 mm, floor 9.12 mm, couplings 44.66 mm.

@@ -1,6 +1,8 @@
 """Hand calculations for the twist-collar cup: loads at each pressure, the pins and collar, the O-ring gland, the
 collar's torques, the forces on the tool, and the payload.
 
+Not the current plan (PR 647, 2026-12-28): the all-catalog cup in catalog/ replaced the twist collar.
+
     python robot/handcalcs_r.py      # writes robot/out/handcalcs_r.{json,md}; reads robot/out/checks.json (masses)
 
 Sources:

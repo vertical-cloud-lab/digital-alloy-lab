@@ -1,24 +1,39 @@
 # A collection cup a UR10e can take off and put back (#646)
 
+**The current plan is the all-catalog cup in [`catalog/`](catalog/README.md)** (Sterling, PR 647, 2026-12-28).
+- **What it is:** catalog parts joined by standard tri-clamps. A P109688 adapter stays on the cone; the pot is a
+  3 × 4 in spool and an end cap, and it comes off at a toggle clamp.
+- **Cost and build:** $439 of parts, no welds and one chamfer, used by hand from the start ($925 more for the robot).
+- **The robot:** the UR10e can work its toggle clamp from the fixed base chosen below, with a bracket that holds
+  the clamp's fixed half.
+- **Why it changed:** the twist collar cost too much for what it did, and full charges of hot shot are no longer
+  planned. A run that starts throwing shot is stopped.
+
+**Everything else in this README is the twist-collar cup, which is not the current plan.** Its files stay here: the
+`*_r.py` scripts, `BOM.md`, `drawings/` and the animation. Three parts still serve the catalog cup:
+- "[Where the arm goes in CB 154](#where-the-arm-goes-in-cb-154)", the fixed base (`fixed_base_r.py`);
+- the arm's model (`ur_reach_r.py`, and the arm, gripper and room in `params_r.py`);
+- the measuring sheet, which now covers the catalog cup.
+
 The atomizer has been down since the Nov 13 cup failure (#269). The cup has to be replaced anyway, so this folder
 asks whether the replacement can be one that a Universal Robots UR10e can unlock, carry away and refit with nobody
 at the machine. It starts from the lab-built cup B′ in [`../README.md`](../README.md) and changes only what a
 robot needs.
 
-**Recommendation: build the twist-collar cup now and use it by hand from January.** The robot can use the same
-cup and adapter later, with $815 of interlocks, sensors and bonding added (the arm's pedestal isn't priced) and one
-target screw in the collar. In CB 154 the arm is bolted down beside the atomizer, with no mobile base: see
-"[Where the arm goes in CB 154](#where-the-arm-goes-in-cb-154)".
+**The twist collar's recommendation (not the current plan): build the twist-collar cup now and use it by hand from
+January.** The robot can use the same cup and adapter later, with $815 of interlocks, sensors and bonding added (the
+arm's pedestal isn't priced) and one target screw in the collar. In CB 154 the arm is bolted down beside the
+atomizer, with no mobile base: see "[Where the arm goes in CB 154](#where-the-arm-goes-in-cb-154)".
 
 ![the UR10e on its pedestal unlocks the pot, slides it out under the lid station, locks the lid on and sets the full pot in the pot stand; then it brings a clean pot from the stand and locks it on the machine](out/img/ur10e_cycle.gif)
 
-*The animation follows the solved arm path (`out/ur_path.json`). The left view shows the whole cell and the right
+*The twist collar's animation follows its solved arm path (`out/ur_path.json`). The left view shows the whole cell and the right
 view follows the pot. The machine, the lid station and the gripper are ghosted so that the pot (steel) and its
 collar (bronze) stay in view. Full size: [`out/img/ur10e_cycle.mp4`](out/img/ur10e_cycle.mp4).*
 
-## The answer: B′ now and convert it, the robot-friendly cup now, or repair the stock cup?
+## The twist collar's answer (not the current plan): B′ now and convert it, the robot-friendly cup now, or repair the stock cup?
 
-| | **Twist-collar cup now** (recommended) | B′ now, converted later | Repair the stock cup and wait |
+| | **Twist-collar cup now** (was recommended) | B′ now, converted later | Repair the stock cup and wait |
 |---|---|---|---|
 | **Cost of catalog parts** | **$1,641** now ([`BOM.md`](BOM.md)). The robot adds **$815** later, plus its pedestal (not priced); the cup itself gains only a target screw in the collar. | $1,228 now (`../BOM.md`). Converting it adds about $770 of parts (lines R1, R2 and R6–R12). B′'s adapter ends 39.7 mm under the KF face, and the socket needs 56.5 mm, so the conversion is a new adapter, a new top on the pot, the collar and the lid. It also means a second round of machining, welding and testing. | Generic parts cost $260, if the measurements in `../repair.md` match. The glass has to be cut and ground to length. Or buy the manufacturer's parts (see its draft quote, in the Dec 23 status comment on this issue). |
 | **Weeks to the first run** (my estimate) | **3–4.** Parts arrive in about a week. The lathe work is B′'s, plus a socket, and the collar's three slots need a 4th axis. Then two welds, finish-turning, and the hydro and leak tests. No CAM has been written yet. | 2–3. B′'s G-code is written (`../cam/gcode/`). Converting it later takes another 3–4 weeks. | The manufacturer's parts arrive in late January at the earliest, and the lab has no spare cup glass or cup seals (both from the Dec 23 status comment). |
@@ -31,7 +46,10 @@ collar (bronze) stay in view. Full size: [`out/img/ur10e_cycle.mp4`](out/img/ur1
 - **The fallback is B′.** Its drawings and G-code are ready. Switch to it if the fit prints show a problem, or if
   the shop can't cut the collar's slots in the first two weeks.
 
-## What it is
+## What it is (the twist collar; not the current plan)
+
+*From here to "Where the arm goes in CB 154", this README describes the twist-collar cup. The current plan is
+[`catalog/`](catalog/README.md).*
 
 ![section through a pin, seated and locked](out/img/joint_section_zoom.png)
 
@@ -381,6 +399,9 @@ By hand, it is B′'s routine with a twist in place of the tri-clamp.
 
 ## Where the arm goes in CB 154
 
+*This section still holds for the catalog cup: [`catalog/clamp_ur.py`](catalog/clamp_ur.py) works from the base chosen
+here (`front_left_out`, the 400 mm pedestal), and only the steps at the cup were checked again.*
+
 In CB 154 the UR10e is bolted down beside the atomizer, with no mobile base. [`fixed_base_r.py`](fixed_base_r.py)
 compares eleven bases for one arm ([`out/fixed_base.md`](out/fixed_base.md)): floor pedestals in front of the cone,
 to its front left and front right at two distances, further out, to its left and right, a wall mount and an overhead
@@ -508,7 +529,9 @@ asked).
 - **If it's taller or closer,** the pot can't leave toward the front. It would have to drop and slide out sideways,
   between the base rails (item 12), with the station moved to that side. That isn't designed.
 
-## Bill of materials
+## Bill of materials (twist collar; not the current plan)
+
+The catalog cup's list is [`catalog/BOM.md`](catalog/BOM.md).
 
 [`BOM.md`](BOM.md) lists every line with its link and the date it was checked. Nothing was ordered or quoted. The
 machining is done in the lab's shop, as for B′, and isn't priced.
@@ -526,7 +549,7 @@ The largest lines are:
 - R6, $238.55: the C954 bar for the collar;
 - T2, $226: the locked sensor.
 
-## Build plan
+## Build plan (twist collar; not the current plan)
 
 ### Manual now (January)
 
@@ -604,9 +627,12 @@ The largest lines are:
    2. then with the steel pot, empty;
    3. then after a powder run, checking the pot-to-machine resistance and the rate of rise each time.
 
-## Dimensions still to measure on the machine
+## Dimensions the twist collar needed (not the current plan)
 
-**To take them, print [`measuring_sheet.pdf`](measuring_sheet.pdf)** (one Letter page, front and back, made by
+*The measuring sheet now covers the catalog cup, so its item numbers have changed. This table and its "Sheet" column
+refer to the twist collar's version of the sheet: `git show 4b624328:atomizer-collection-cup/robot/measuring_sheet.pdf`.*
+
+**To take them, print the twist collar's [`measuring_sheet.pdf`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4b624328/atomizer-collection-cup/robot/measuring_sheet.pdf)** (one Letter page, front and back, made by
 [`measuring_sheet.py`](measuring_sheet.py)). It puts the two that could change the design first (the clear room in
 front of the cone, and the floor), then the rest in the order you meet them at the machine, then what a fixed arm's
 base needs (items F1–F7, which replace 24 and 25 below), and last the stock-cup items, marked optional.
@@ -646,7 +672,7 @@ the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 | 27 | 16 | A mounting point behind the pot for the thermocouple bracket | The "cool" interlock (T3). | Tape from the axis to the frame members behind the pot, 190–210 mm under the KF face. | — |
 | 28 | 17 | A mounting point on the frame for the locked sensor's bracket | T2 has to face the collar's OD (r 55.5) at 45–75 mm under the KF face, 3 mm off it, and stay under 150 °C, so not on the adapter. | Tape from the axis to the nearest frame member at that height, on the -x side, away from the couplings. | — |
 
-## Not done yet
+## Not done yet (twist collar)
 
 - **CAM for the new parts:** there is none yet. The collar's helical slots need a 4th-axis program. The drawings
   ([`drawings/`](drawings/)) haven't been checked by a machinist.

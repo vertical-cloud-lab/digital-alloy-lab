@@ -1,5 +1,7 @@
 """Pictures and the animation of the twist-collar cup. Needs a display, so on a headless machine:
 
+Not the current plan (PR 647, 2026-12-28): the all-catalog cup in catalog/ replaced the twist collar.
+
     python robot/render_r.py section                      # out/img/joint_section.png (2D, no display needed)
     xvfb-run -a python robot/render_r.py stills           # out/img/cutaway.png, exploded.png, gripper.png
     xvfb-run -a python robot/render_r.py anim             # out/img/ur10e_cycle.mp4 / .gif, path_grid.png

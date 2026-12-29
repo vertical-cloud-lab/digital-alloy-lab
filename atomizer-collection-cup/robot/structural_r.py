@@ -2,6 +2,8 @@
 axisymmetric CAX6, 316L properties against temperature), using the R_816 temperature field from thermal_r.py,
 and of the adapter with the R_hangup_25, R_hangup_100 and R_816 fields (adapter_cases()).
 
+Not the current plan (PR 647, 2026-12-28): the all-catalog cup in catalog/ replaced the twist collar.
+
     python robot/thermal_r.py R_816     # first, if robot/out/thermal/R_816/pass2.frd isn't there
     python robot/structural_r.py        # writes robot/out/structural_r.{json,md} and robot/out/img/structural_R_*.png
 

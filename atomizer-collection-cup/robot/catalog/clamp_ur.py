@@ -17,8 +17,8 @@ against UR's ratings, and the largest push the arm can make along the lever's tr
 
 Neither maker publishes the lever's geometry, so the clamp's lever, latch and hinge sizes here are estimates
 (CLAMPS); the bench test in the README measures them. A tri-clamp opened on a vertical joint is held up by nothing,
-so the clamp's fixed half is held on a bracket (CAPTIVE); without it the clamp falls when opened (the README's
-verdict).
+so the clamp's fixed half is held on a bracket on the support (params_k.SUPPORT); without it the clamp falls when
+opened (the verdict).
 """
 
 import json
@@ -217,14 +217,25 @@ def boxes(opt, lay, state, pot_on_plate=True):
         b["machine's KF clamp wing"] = ((-92, -14, -12), (-50, 14, 12))
         b.update(adapter_boxes())
     d = np.array(lay["exit"])
+    c_zj = CLAMPS[opt]["z"]
     # the support: plate (slide top) along the exit, the post with its V stop behind the pot
     zt = K.Z_LOWEST - K.DROP
-    lo, hi = d * 255.0, -d * 65.0
-    p0 = np.minimum(lo, hi) + np.where(np.abs(d) > 0, 0, -75.0)
-    p1 = np.maximum(lo, hi) + np.where(np.abs(d) > 0, 0, 75.0)
+    S = K.SUPPORT
+    lo, hi = d * -S["x0"], -d * S["x1"]
+    p0 = np.minimum(lo, hi) + np.where(np.abs(d) > 0, 0, -S["half_w"])
+    p1 = np.maximum(lo, hi) + np.where(np.abs(d) > 0, 0, S["half_w"])
     b["support plate"] = ((p0[0], p0[1], ZF), (p1[0], p1[1], zt))
-    pc = -d * 72.0
+    pc = -d * S["post_x"]
     b["support post and V stop"] = ((pc[0] - 22, pc[1] - 22, zt), (pc[0] + 22, pc[1] + 22, zt + 70.0))
+    if opt == "dixon":       # the bracket that holds the clamp's fixed half, 45 deg from the hinge toward its middle
+        a = math.radians(lay["hinge_deg"] + lay["swing_sign"] * S["bracket_deg"])
+        u = np.array([math.cos(a), math.sin(a)])
+        cu = u * S["bracket_r"]
+        c_z = c_zj + 4.0
+        b["clamp bracket upright"] = ((cu[0] - 12, cu[1] - 12, zt), (cu[0] + 12, cu[1] + 12, c_z))
+        ct0, ct1 = u * (CLAMPS["dixon"]["r_out"] + 0.5), u * S["bracket_r"]
+        b["clamp bracket tab"] = ((min(ct0[0], ct1[0]) - 6, min(ct0[1], ct1[1]) - 6, c_zj - 4.0),
+                                  (max(ct0[0], ct1[0]) + 6, max(ct0[1], ct1[1]) + 6, c_z))
     # the pot, when it is not in the gripper
     if state.get("pot") == "seated":
         z0 = K.Z_LOWEST
@@ -550,11 +561,18 @@ def plan_figure(results):
                                lw=0.8, zorder=2))
         ax.text(m["r_in"] + 2, -m["y_half"] - 9, "couplings\n(higher up)", fontsize=6.5, color="0.35", va="top")
         # the support plate and the V stop
-        p0 = np.minimum(d * 255.0, -d * 65.0) + np.where(np.abs(d) > 0, 0, -75.0)
-        p1 = np.maximum(d * 255.0, -d * 65.0) + np.where(np.abs(d) > 0, 0, 75.0)
+        S = K.SUPPORT
+        p0 = np.minimum(d * -S["x0"], -d * S["x1"]) + np.where(np.abs(d) > 0, 0, -S["half_w"])
+        p1 = np.maximum(d * -S["x0"], -d * S["x1"]) + np.where(np.abs(d) > 0, 0, S["half_w"])
         ax.add_patch(Rectangle(p0, *(p1 - p0), fc="#e9eef5", ec="#7b8794", lw=0.8, zorder=1))
-        pc = -d * 72.0
+        pc = -d * S["post_x"]
         ax.add_patch(Rectangle(pc - 20, 40, 40, fc="#c9d1dc", ec="#56606b", lw=0.8, zorder=2))
+        if r["option"] == "dixon":    # the bracket that holds the clamp's fixed half
+            a = math.radians(lay["hinge_deg"] + lay["swing_sign"] * S["bracket_deg"])
+            u = np.array([math.cos(a), math.sin(a)])
+            ax.plot(*np.array([u * c["r_out"], u * S["bracket_r"]]).T, color="#56606b", lw=3.0, zorder=6)
+            ax.plot(*(u * S["bracket_r"]), "s", color="#56606b", ms=6, zorder=6)
+            ax.text(*(u * (S["bracket_r"] + 22)), "bracket", fontsize=7, ha="center", va="center", color="#38404a")
         # the pot's outline seated and slid out
         for s, ls in ((0.0, "-"), (SLIDE, ":")):
             ax.add_patch(Circle(d * s, 45.5, fc="none", ec="#33415c", ls=ls, lw=1.0, zorder=3))
@@ -569,7 +587,7 @@ def plan_figure(results):
         tips = np.array([f["p"][:2] for f in fr])
         ax.plot(tips[:, 0], tips[:, 1], "-", color="#2e86ab", lw=1.2, zorder=5, label="lever tip's path (tool)")
         ax.plot(*k0["hinge"], "s", color="k", ms=5, zorder=6)
-        ax.text(*(k0["hinge"] * 1.25), "hinge,\nbracket", fontsize=7, ha="center", va="center")
+        ax.text(*(k0["hinge"] * 1.25), "hinge", fontsize=7, ha="center", va="center")
         ax.plot([k0["piv"][0], k0["tip"][0]], [k0["piv"][1], k0["tip"][1]], color="#2e86ab", lw=3, zorder=6)
         # direction to the base
         b = unit(CAND["base"][:2])
@@ -673,8 +691,11 @@ def verdict(res, frc):
          f"holds the lever by form, fingers either side, so its grip (20-235 N) is not what limits the push.",
          "- **Without the bracket it doesn't work.** A tri-clamp opened on a vertical joint is held up by nothing: it "
          "drops onto the pot or the floor, and one arm can't hold it and the pot at once. The simplest change is a "
-         "tab that holds the clamp's fixed half: from a two-piece shaft collar on the adapter's 3 in tube, or from the "
-         "support's post. The free half then swings on the clamp's own hinge.",
+         "bracket on the support that holds the clamp's fixed half at the back right: an upright of 1 x 1/4 in flat "
+         "bar and a tab, two screws through the band in slotted holes so the band still centers itself as it closes. "
+         "It is in the obstacles above. The free half then swings on the clamp's own hinge. A two-piece collar on the "
+         "adapter doesn't fit: there is about 12 mm of straight 3 in tube between the cone and the clamp, and the "
+         "narrowest 3 in collar found is 19 mm wide (McMaster 60665K58).",
          f"- **Layout L1 (hinge right, pot out toward the operator) fails:** the wrist meets the chamber's underside "
          f"({abs(worst(d1, 'min_clear_mm')):.0f} mm into it at the best approach), and the free half swings into the "
          f"place where the "
@@ -686,9 +707,10 @@ def verdict(res, frc):
          f"swing. Opening the KF joint "
          "also frees the centering ring and the over-pressure ring with the cup, it's the chamber's only seal, and "
          "its bracket would have to hang on the machine's cone.",
-         "- **Checking it's closed:** an inductive sensor on the bracket sees the lever's steel tip only when it's "
-         "over center (into a UR digital input); the arm's wrist force sensor feels the toggle snap over; and the "
-         "pump-down's leak-up rate confirms the seal.",
+         "- **Checking it's closed:** the arm's own pose says where the lever's tip ended up; its wrist force sensor "
+         "feels the toggle snap over; an inductive sensor on a small stand at the front of the plate sees a ferritic "
+         "(430) screw in the lever only when the lever lies closed (into a UR digital input; placed once the bench "
+         "test has measured the lever); and the pump-down's leak-up rate confirms the seal.",
          ""]
     return L
 

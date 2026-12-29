@@ -5,9 +5,16 @@ plate and butterfly valve, just under its seals: it burned the EPDM valve seat a
 (`atomizer-runs/2026-11-13/` on the analysis branches). AMAZEMET can't give a date for a replacement, so this
 folder designs one the lab can make in days to weeks.
 
-**A version a UR10e can remove and refit (#646) is in [`robot/`](robot/README.md).** The twist-collar cup keeps
-B′'s KF end and pot, and replaces the tri-clamp with a bayonet collar and a radial O-ring. Its README weighs
-building it now against building B′ now or repairing the stock cup.
+**The current plan for the cup (#646, PR 647, 2026-12-28) is the all-catalog cup in
+[`robot/catalog/`](robot/catalog/README.md).**
+- **What it is:** a P109688 adapter (KF-50 to 3 in tri-clamp) stays on the cone. The pot is a 3 × 4 in spool and
+  an end cap, joined by standard tri-clamps with PTFE gaskets, and it comes off at a toggle clamp.
+- **Cost and build:** $439 of parts, no welds and one chamfer. It holds a full crucible as loose powder.
+- **Use:** by hand from the start. The UR10e can work its toggle clamp later, with a bracket that holds the clamp's
+  fixed half ($925 more for the robot).
+- **It takes the twist-collar cup's place** in [`robot/`](robot/README.md), which is no longer the current plan.
+
+B′ below remains the folder's lab-built design.
 
 **Recommendation: B', a 316L cup in two parts joined by a 3 in sanitary tri-clamp: an adapter turned from 4 in
 bar, and a welded pot.**

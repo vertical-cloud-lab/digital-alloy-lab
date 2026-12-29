@@ -74,6 +74,20 @@ Z_LOWER_JOINT = (Z_SPOOL_BOT + Z_CAP_FACE) / 2
 Z_CAP_BOT = Z_CAP_FACE - CAP["t"]
 Z_LOWEST = Z_LOWER_JOINT - CLAMP3["w"] / 2      # the lower clamp's band hangs below the cap
 DROP = 3.0           # the pot drops this far to take the gasket's bead out of the adapter's groove, then slides out
+# The support under the pot, for the robot's layout L2 (clamp_ur.py: the toggle's hinge at the back, the pot out to
+# the left, -x): a UHMW slide plate on the floor (McMaster 8752K845, 3/8 x 6 x 12 in, faced to DROP under the lower
+# clamp: 9.1 mm at the cone's 240), a post with a V stop at its +x end, a bracket that holds the toggle clamp's fixed
+# half at the back right (45 deg), and the alarm thermocouple on a leaf. The plate lies on the floor, so nothing can
+# hang under it: the leaf is a spring-steel strip in a groove along the plate's middle (y = 0), fixed at its -x end,
+# flush until x = -40, then bent up so its tip (with a 1/16 in MI thermocouple along it) presses on the cap's center.
+# The lower clamp's band rides over it both ways and presses it into the groove: going out (-x) it meets the tip's
+# downturn first, coming in (+x) it climbs the leaf's 11 deg rise.
+SUPPORT = dict(x0=-225.0, x1=80.0, half_w=76.2,                 # the plate: 305 x 152.4
+               post_x=72.0, post=(16.0, 40.0, 70.0),            # x, y, z
+               bracket_deg=45.0, bracket_r=75.0, bracket=(25.4, 6.35),   # 1 x 1/4 in 6061 flat bar, on edge
+               tab=(18.0, 25.4, 6.35),                          # radial, tangential, axial: two slotted screws to the band
+               leaf=dict(x_fix=-120.0, x_rise=-40.0, x_tip=0.0, x_end=6.0, w=12.0, t=0.25, groove=(14.0, 2.0),
+                         free_h=9.0))                           # free_h: the tip's height above the plate, unloaded
 BEAD = {k: (g["t"] - TC_GAP) / 2 for k, g in GASKETS.items()}   # the bead's height above the flat, each side
 
 

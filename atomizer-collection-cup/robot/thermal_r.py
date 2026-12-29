@@ -1,6 +1,8 @@
 """Thermal check of the twist-collar joint with the folder's own FEA (analysis/thermal.py: CalculiX, axisymmetric;
 the shot lands at 1050 C at t = 0; the pile radiates through Monte-Carlo view factors; an hour is simulated).
 
+Not the current plan (PR 647, 2026-12-28): the all-catalog cup in catalog/ replaced the twist collar.
+
     python robot/thermal_r.py            # every R case, 4 at a time (about 6 min each); writes robot/out/thermal/
     python robot/thermal_r.py R_816      # one case
 

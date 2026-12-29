@@ -1,5 +1,8 @@
 """CadQuery model of the twist-collar cup (README.md, concept 2), mated to the measured cone, with its checks.
 
+Not the current plan (PR 647, 2026-12-28): the all-catalog cup in catalog/ replaced the twist collar. Its machine() (the cone, couplings, rails, cabinet,
+chamber and floor) is still the machine the catalog cup is checked against.
+
     python robot/cad_r.py            # STEP + STL, masses, static and path interference checks (a few minutes)
 
 Frame and sizes: robot/params_r.py (z = 0 at the cone's KF joint, x to the operator's right, y away from the

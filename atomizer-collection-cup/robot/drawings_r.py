@@ -1,5 +1,7 @@
 """Dimensioned shop drawings of the twist-collar cup's made parts (matplotlib, from the same numbers as cad_r.py).
 
+Not the current plan (PR 647, 2026-12-28): the all-catalog cup in catalog/ replaced the twist collar.
+
     python robot/drawings_r.py     # writes robot/drawings/twist_collar_drawings.pdf and one PNG per sheet
 
 Sheets:
@@ -53,6 +55,8 @@ def sheet(title, number, material, notes=()):
     tb.text(0.01, 0.78, title, fontsize=13, weight="bold", transform=tb.transAxes)
     tb.text(0.01, 0.52, "Twist-collar collection cup for the rePowder atomizer (issue #646)", fontsize=9,
             transform=tb.transAxes)
+    tb.text(0.155, 0.52, "NOT THE CURRENT PLAN: see robot/catalog/ (PR 647, 2026-12-28)", fontsize=9, color="#b03a2e",
+            weight="bold", transform=tb.transAxes)
     tb.text(0.01, 0.28, "Units mm. General tolerances ISO 2768-mK. Break sharp edges 0.2-0.5 unless shown.",
             fontsize=8, transform=tb.transAxes)
     tb.text(0.01, 0.07, "Sizes from robot/params_r.py; CAD in robot/out/cad/*.step. * = check on the machine first.",
