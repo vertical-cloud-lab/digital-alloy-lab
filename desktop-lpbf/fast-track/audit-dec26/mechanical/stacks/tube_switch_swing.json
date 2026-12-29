@@ -1,0 +1,86 @@
+{
+ "taps": {
+  "from the lens axis": {
+   "tap_y": 26.03,
+   "r_from_lens_axis": 58.0,
+   "r_from_tube_axis": 39.02,
+   "in_collar_material": false,
+   "plate_tube_side_face_y": 52.03
+  },
+  "from the tube axis": {
+   "tap_y": 46.03,
+   "r_from_lens_axis": 77.49,
+   "r_from_tube_axis": 58.0,
+   "in_collar_material": false,
+   "plate_tube_side_face_y": 72.03
+  }
+ },
+ "collar_past_tube_plus_y": {
+  "0": 0.38,
+  "15": 1.12
+ },
+ "first_contact": {
+  "plate face y 52, switches on the tube side": {
+   "contact": {
+    "deg": 8.35,
+    "lid_part": "flange spigot top, \u00d891",
+    "meets": "switch 2 body",
+    "x": -30.0
+   },
+   "switch bodies cross the tube (y < 37.6)": true
+  },
+  "plate face y 52, switches outboard": {
+   "contact": {
+    "deg": 8.75,
+    "lid_part": "window ring and flange top, \u00d8120",
+    "meets": "plate",
+    "x": -30.5
+   },
+   "switch bodies cross the tube (y < 37.6)": false
+  },
+  "plate face y 62, switches on the tube side": {
+   "contact": {
+    "deg": 8.85,
+    "lid_part": "flange spigot top, \u00d891",
+    "meets": "switch 2 body",
+    "x": -29.5
+   },
+   "switch bodies cross the tube (y < 37.6)": true
+  },
+  "plate face y 62, switches outboard": {
+   "contact": {
+    "deg": 10.4,
+    "lid_part": "window ring and flange top, \u00d8120",
+    "meets": "plate",
+    "x": -1.0
+   },
+   "switch bodies cross the tube (y < 37.6)": false
+  },
+  "plate face y 72, switches on the tube side": {
+   "contact": {
+    "deg": 9.45,
+    "lid_part": "flange spigot top, \u00d891",
+    "meets": "switch 2 body",
+    "x": -12.5
+   },
+   "switch bodies cross the tube (y < 37.6)": false
+  },
+  "plate face y 72, switches outboard": {
+   "contact": {
+    "deg": 16.15,
+    "lid_part": "lid top",
+    "meets": "plate",
+    "x": -70.0
+   },
+   "switch bodies cross the tube (y < 37.6)": false
+  }
+ },
+ "without_bracket_first_contact_deg": "23.5 (the camera on the lid against the head's input mirror block; 24.7 to 25.3 without the camera), M-13",
+ "lid_front_edge_rise_mm": {
+  "8.7": 42.2,
+  "10.5": 50.8,
+  "12.0": 57.9,
+  "19.0": 90.2,
+  "23.5": 110.2
+ }
+}

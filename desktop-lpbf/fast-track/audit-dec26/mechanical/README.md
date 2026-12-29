@@ -5,7 +5,8 @@ Issue 661. Report only: nothing in the design, the orders or another PR was edit
 **Status of this file: complete (2026-12-29, about 03:00 UTC).** The cold findings (M-01 to M-21 and the program,
 fastener and optics tables) were written and pushed before the earlier reviews were opened (00:36 UTC). The
 comparison with those reviews, and what it added (M-22, and notes marked "added after the comparison"), came
-after. The first run of this audit ran out of allowance at 01:43 UTC; a retry on another model finished it from
+after. Then a helper swept PRs 517, 562, 506, 500, 511, 505, 508 and 649 again for mechanical geometry the cold pass
+had missed; what held up when the lead run checked it is M-23 and the notes marked "added after the sweep". The first run of this audit ran out of allowance at 01:43 UTC; a retry on another model finished it from
 the same branch.
 
 ## Summary
@@ -52,15 +53,17 @@ the Macor standoffs can go ahead now.
 
 Next after these: two lathe programs that must not run as posted (P-01, P-02); the 80/20 order's missing cut
 list and the frame-stiffness decision (M-14, M-15); screws that bottom before they clamp (F-03a, F-03b), one of
-them on the plate that carries the scan head; nothing to stop the lid against the head (M-13); and the plate level
-(M-10).
+them on the plate that carries the scan head; nothing to stop the lid against the head (M-13), and PR 506's
+beam-tube switch bracket, which can't be hung where it is drawn and would stop the lid at 8 to 16° (M-23); and the
+plate level (M-10).
 
 **Ratings after the comparison.** Must-fix (could hurt someone, damage the laser or head, or stop the machine):
 the "tap the housing" note (M-05, O-1), the lens and mirror measurement (M-16), the open ports (M-21), and lathe
 programs P-01 and P-02. Should-fix (a week or about $500): M-01 to M-05, M-07, M-08, M-10, M-11, M-13 to M-15,
-M-17, M-18, M-20, M-22, P-03, P-04, P-06, P-09 and P-10, F-01 to F-03b, F-05, O-3 to O-8. Later: everything else.
+M-17, M-18, M-20, M-22, M-23, P-03, P-04, P-06, P-09 and P-10, F-01 to F-03b, F-05, O-3 to O-8. Later: everything else.
 Each must-fix and should-fix item names two ways it is known in its "How known" line. The comparison moved P-08
-from should-fix to later, and added M-22 and the classed rails (in M-07).
+from should-fix to later, and added M-22 and the classed rails (in M-07). The sweep of the other PRs added M-23
+(should-fix).
 
 **What has to happen, by when**
 
@@ -68,17 +71,17 @@ from should-fix to later, and added M-22 and the classed rails (in M-07).
 |---|---|---|
 | Today | strike "tap the housing or use its cover screws" and holes A from MK-09f | M-05, O-1 |
 | Dec 30, when the box and head are in hand | measure the box (wall gauge, the feet, whether the hinge pin pulls, lid flatness and offsets) and the head's entrance face, sockets and objective seat; measure the collimator | M-01, M-02, M-05, M-16, O-8 |
-| Before the Jan 4 orders | hold MK-09a, c, d, e, f, g and MK-02e until redrawn as one set with the tilt decided; redraw MK-01 (stud slots, the T3 cup's cut-out, PR 562's port), flat or machined; drop rows E1 (B0093), E1 alt, E1 (B0088), E6 (B0087), B0151, B0152, B0154, B0186, B0187; four screw rows: B0037 to M6 x 12 for a machined flange (M6 x 20 flat heads for a laser-cut one), B0183 to M3 x 25, the box's hold-down to M6 x 14, the stage's base screws to low-head M3 x 8; a classed rail pair for A08; the 80/20 cut list and the diagonals decision; the chiller planned on the floor. When the port blocks are made, they need 2-1/4 and 2-3/4 in. bar, not rows B0555 and B0556's 2 and 2-1/2 in. | M-01, M-03, M-05, M-07, M-08, M-14, M-15, M-17, M-18, M-20, F-03, F-13, P-06 |
-| Before the Jan 6 cuts | fix P-01 and P-02; put the collimator's measured diameter in MK-22b's program; hold MK-10a and MK-10c for the tilt, MK-06a for the drive's layout and its end callout; take MK-15c off the queue; leave MK-19b and MK-21a for later | P-01, P-02, O-8, M-07, M-10, M-17, M-21 |
+| Before the Jan 4 orders | hold MK-09a, c, d, e, f, g and MK-02e until redrawn as one set with the tilt decided; redraw MK-01 (stud slots, the T3 cup's cut-out, PR 562's port), flat or machined, or, as PR 562 plans, order it as drawn and put the stud slots and the cup's cut-out in BYU's January port job; drop rows E1 (B0093), E1 alt, E1 (B0088), E6 (B0087), B0151, B0152, B0154, B0186, B0187; four screw rows: B0037 to M6 x 12 for a machined flange (M6 x 20 flat heads for a laser-cut one), B0183 to M3 x 25, the box's hold-down to M6 x 14, the stage's base screws to low-head M3 x 8; a classed rail pair for A08; the 80/20 cut list and the diagonals decision; the chiller planned on the floor. When the port blocks are made, they need 2-1/4 and 2-3/4 in. bar, not rows B0555 and B0556's 2 and 2-1/2 in. | M-01, M-03, M-05, M-07, M-08, M-14, M-15, M-17, M-18, M-20, F-03, F-13, P-06 |
+| Before the Jan 6 cuts | fix P-01 and P-02; put the collimator's measured diameter in MK-22b's program; hold MK-10a and MK-10c for the tilt, MK-06a for the drive's layout and its end callout; leave the beam-tube switch taps out of MK-10c; take MK-15c and PR 517's MK-31 (the EKSMA's stand) off the queue; leave MK-19b and MK-21a for later | P-01, P-02, O-7, O-8, M-07, M-10, M-17, M-21, M-23 |
 | Before the lens is first fitted (S1 optics, from Jan 8) | the mirror-to-seat measurement | M-16 |
-| Before the box is cut (S2, Jan 22) | re-post the six box programs from the measured box: hold-down holes, relief and vent holes (the relief moved 14 mm), PR 506's Ø6 rivet-nut holes for the lid switch at its new place, no latch cutouts, the glands' holes; a redrawn key bracket; a lid stop; three port blanks | M-01, M-02, M-04, M-12, M-13, M-21, M-22 |
+| Before the box is cut (S2, Jan 22) | re-post the six box programs from the measured box: hold-down holes, relief and vent holes (the relief moved 14 mm), PR 506's Ø6 rivet-nut holes for the lid switch at its new place, PR 506's pressure tap and the diffuser's union, no latch cutouts, the glands' holes; a redrawn key bracket; a lid stop; the beam-tube switches' mount redrawn outside the lid's sweep; three port blanks | M-01, M-02, M-04, M-12, M-13, M-21, M-22, M-23 |
 | Before the first purge (FT-0, Jan 26) | the relief fitted and proven with PR 506's own test | M-22 |
 | Before the laser fires into the box | the three port blanks in place | M-21 |
 
 ## What was audited, and at which commits
 
 Every branch head matched the commit named in the task, when the audit started (Dec 28, 22:20 UTC) and again at
-01:50 UTC on Dec 29.
+01:50 and 02:09 UTC on Dec 29.
 
 | Topic | PR | Commit |
 |---|---|---|
@@ -93,6 +96,7 @@ Every branch head matched the commit named in the task, when the audit started (
 | Procedures (read for P-07c, P-07d and the open items) | 505 | 59cf1d8 |
 | Commissioning marks (read for check 1) | 508 | c7437d4 |
 | Compared after the cold pass: the assumptions audit, the ablation study, the scan controller's system review | 561, 564, 653 | 7df1093, 1edb650, 43c39a4 |
+| Swept after the comparison for mechanical geometry the cold pass missed (M-23 and the notes "added after the sweep"); PR 649, the scan controller's bring-up, has none | 517, 562, 506, 500, 511, 505, 508, 649 | as above; 649 at 24ce205 |
 
 How the model was checked: the committed assembly `cad/out/ft-1.step` is from Dec 9 (113 parts) and no longer matches
 `cad/ft_model.py` (last changed Dec 17), so the current model was rebuilt from `ft_model.py` at 499a3a4 (599 parts,
@@ -221,6 +225,7 @@ comparison.
 - **One redraw, four changes.** MK-01's order row already holds it for PR 562's Ø57 port (with four tapped and
   two dowel holes) and PR 484's ten M5 holes; at 499a3a4 neither is in the drawing or the order's file (M-18).
   The stud slots here and the T3 cup's cut-out (M-20) belong in the same redraw.
+- **Added after the sweep of the other PRs.** PR 562 (85ab455) `build-modules/README.md` line 397 decides the other way: "MK-01 is ordered as drawn. BYU's shop cuts the port in January, in the deck and in the box floor." That route works too, if the same BYU job also opens the four stud holes into slots and moves the cut-out's edge for the T3 cup (M-20), before the deck first goes into the box; the cups still have to be made. What doesn't work is the deck going out as drawn and coming back to be fitted as drawn: it can't go onto the studs. Either way, Sterling picks one route before Jan 4 and the other document follows.
 
 ### M-04 The lid interlock switch lands on a lid clamp, and its key bracket has to change (should-fix)
 
@@ -351,6 +356,7 @@ comparison.
     T3 plate under half a 30 µm layer.
   - *Back-drive (later).* The bed's ~22 N against an unpowered threshold of 25, 45 or 85 N (row STR-18). Measure it
     on the built drive and fit a brake only if it is under twice the weight, as A says.
+- **Added after the sweep of the other PRs.** PR 562 (85ab455) models the drive's tower and hanger plates and port plate T in its fit study (`build-modules/cad/tall_module.py`), with clearances measured against the Saginaw, but they have no drawing, hole table or program, and port plate S isn't drawn. The helper found nothing in it that the Wiegmann's 3.18 mm feet make hit (the screw support's lock nut gets 10.6 mm under the box instead of 7.4; the helper's figures, not re-checked). PR 562's `budget-35k/decisions.csv` defers rows B0151, B0152 and B0154 on its own branch, which does what this finding and M-08 ask for those three; B0186, B0187 and MK-15c are untouched there, and PR 517's shop queue (4395741) still makes MK-15c and the 84.6 mm MK-06a.
 
 ### M-08 Jan 4 rows the box change makes wrong (should-fix, a few minutes each)
 
@@ -430,6 +436,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 | Purge diffuser "low on one box wall" (G9, B0267) | on the Jan 4 list; PR 506 puts it on a 3/8 in. bulkhead union "low on the box's left wall", with no coordinates | none; not in the model | place it clear of the left wall's light port and of the deck, and add it |
 | Passive relief, "opens below +20 mbar" (E6, B0101) | the list buys a valve or bubbler; PR 506 replaces it with a dead-weight pallet relief on a Ø36.5 hole in the door's top (hole R) | none; not in the model | **M-22**: it is now the box's only vent, and on the Wiegmann's lid it has to move about 14 mm toward the front |
 | Lid interlock switch, two M4 | PR 506 draws Ø6 holes for M4 closed-end (sealed) rivet nuts (`lid-switch-wall-holes.dxf`) | O51003 drills Ø4.5 at the same places, for plain screws | use PR 506's sealed rivet nuts in the re-post, at the switch's new place (M-04) |
+| Box pressure tap for the gauge, "high on the box's back wall" (PR 506 W14; added after the sweep) | PR 506 (2837a3a) `wiring/GAS.md` section 6: "a 1/8 NPT brass bulkhead with a 3/16 in. barb ... (position estimate)", feeding the Magnehelic and later PR 517's G6b transmitter; its own open item asks to place it against "the CAD's back-wall glands and the exhaust branch" | none; not in the model | place it high on the back wall, clear of the glands, the exhaust and the hinge leaves (which sit on the rim), and add it: the Wiegmann's back has no holes |
 | Box hold-down, 4 x M6 through pad and floor (M-01) | new | none | add |
 | Lid interlock key bracket, fan bracket's feet | S5 (B0428); E7 | none (PR 504's README says so) | add after the redraws |
 | Rod hole Ø20 and 4 x M5 (MK-07) | replaced by PR 562's Ø57 port and port plate S | O51002 still cuts MK-07's | M-09 |
@@ -451,6 +458,11 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   to the tub's outside (both are outside the seal on the Wiegmann, so no sealed hole), which also carries the
   lid while it is open. Fit it before the box first goes under the head.
 - **Who, by when.** Whoever fits the box (S2: Jan 22 on the Jan 4 list). Also passed to the safety audit.
+- **Added after the sweep of the other PRs.** PR 505 (59cf1d8) `procedures/07a-hopper-fill.md` step 3 (also 07e
+  step 1 and 06a step 7) tells the operator to "undo the two quarter-turn latches, and raise the lid. It swings free
+  to 25°, its front edge about 12 cm up": the Saginaw's door. On the Wiegmann there are four screw clamps, the first
+  contact is at 23.5° with the front edge 110 mm up, and with PR 506's tube-switch bracket fitted it is 8.4 to
+  16.2° (M-23). Passed to the procedures audit.
 
 ### M-14 The frame stiffness the documents call "as drawn" is for a frame that is neither drawn nor ordered (should-fix: decide before the 80/20 order)
 
@@ -736,6 +748,47 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **Who, by when.** PR 506's author for the new place; the programs' author in the re-post (M-02), before the
   box is cut (S2, Jan 22); whoever commissions the gas, before the first purge (FT-0, Jan 26).
 
+### M-23 PR 506's beam-tube switch bracket can't be hung where it is drawn, and fitted there it stops the lid at 8 to 16° (should-fix; added after the sweep of the other PRs)
+
+- **Place.** PR 506 (2837a3a) `wiring/make_drawings.py` lines 356 to 392 (`beam_tube_switch()`), drawn as
+  `wiring/drawings/tube-switch-bracket.dxf` and `tube-switch-key-arm.dxf`: a 3 mm plate, x ±70, z 200 to 285,
+  "at the +y seam, hung from the lens collar", carrying both D4NS-4CF switches on their sides; its foot's two holes
+  go "M4 into a new M4 tap in the lens collar's underside at r 58 (MK-10)"; the key arms screw into "M3 taps in the
+  3.5 mm wall" of the half-shells. PR 500 (7fdcf98) `install/safety-pl.md` line 94 rests the beam tube's safety
+  function on them: "both on a fixed bracket under the lens collar". The cold pass missed these two drawings and
+  rated the switch's mount as not drawn (F-05).
+- **What goes wrong.** Two things.
+  - *No material for the taps.* The lens axis is 20 mm in front of the tube's (`cad/ft_model.py`, 499a3a4:
+    `axis_off` (0, -30), `win_t3` `tube_c` (0, -10)), so on the +y side the collar (radius 68 about the lens axis)
+    reaches only 0.4 mm past the tube's outside, and what is left of its underside there is where the half-shells'
+    upper ends butt. Read from the lens axis, "r 58" puts the taps at (±15, 26.0), 39.0 mm from the tube's axis,
+    inside the collar's Ø80 floor bore; read from the tube's axis, at (±15, 46.0), 77.5 mm from the lens axis,
+    outside the collar.
+  - *It stops the lid.* The half-shells come off before the lid opens, but the bracket and the switches stay, and
+    they hang in the space the window ring and its flange's spigot sweep through as the lid swings up and back.
+    Over the plate positions the two readings give (its tube-side face at y 52 to 72, switches on either side), the
+    lid meets them at **8.4 to 16.2°**. In the one arrangement whose dimensions fit together (taps 58 mm from the
+    tube's axis, plate at y 72, switches between it and the tube and clear of it), the flange's spigot meets switch
+    2 at 9.5°. Without the bracket the first contact is at 23.5° (M-13). Under 12° the deck can't come out
+    (`stacks/deck_entry.py`), and at 9.5° the lid's front edge is up only 46 mm, so no plate change or hopper fill
+    without taking the bracket off. A lid stopped on the bracket levers the collar, which is clamped on the lens,
+    which is screwed into the used head's objective seat.
+  - Suspected, not checked: switch 2 (z 206.5 to 237.5) at the height of MK-10a's toggle clamps on the +y side (the
+    drawing itself says "check the toggle clamps' places before cutting"); the key arms' taps are in no drawing of
+    MK-10a, whose wall is 3.18 mm, not 3.5.
+- **How known.** C and M: `stacks/tube_switch_swing.py` (exact segment tests in slices of constant x, output in
+  `stacks/tube_switch_swing.json`), from the model's parameters and the hinge measured on the maker's STEP. Second
+  way: the helper's separate point-sampled swing of the same bracket gave 8.25 to 16.25°, and its tap positions
+  match. The two use the same model inputs.
+- **Smallest fix.** Leave the switch taps out of MK-10c's program on Jan 6, as F-05 already says, and redraw the
+  mount outside the lid's sweep: beside the collar, above its underside and outboard of the ring's ±60 mm, where
+  the model draws S5 (x 68 to 92 from the lens axis, z 293 to 311; the lid's front edge reaches only z 277 at
+  24°), or on the cross-beams. Then check the half-shells' slide-off path and the lid's swing with the switches
+  in place.
+- **Who, by when.** PR 506's author with the CAD's owner, before MK-10c is cut (Jan 6 to 7) for its taps, and
+  before S2 (Jan 22) for the bracket. Also passed to the safety audit, since PR 500's beam-tube function rests on
+  this mount.
+
 ### Shop programs (PR 504, cf54bf0)
 
 `programs/findings.md` holds the helper's cold audit of all 195 programs (34 items). The lead run re-read the raw
@@ -744,7 +797,7 @@ lines behind its top items. Ratings here are the lead run's.
 | Id | Piece (who makes it) | What goes wrong | Rating | Second way |
 |---|---|---|---|---|
 | P-01 | MK-19b, MK-21a port blocks (shop, from Jan 6) | `st25y/O21921` holds a 49 mm slug "40 mm out" (9 mm in the jaws), then turns and parts off at Z-39.087: between 0.4 mm clear of the jaw face and 1.1 mm into it, with a Ø20 drill and 3,000 rpm on the same grip | **must-fix before it runs** (a tool into the chuck; the slug can come out) | header and lines 58, 59, 174 and 175 read by the lead run |
-| P-02 | MK-10a beam tube (shop, from Jan 6) | `st25y/O21011` is written for a 95.25 x 3.18 mm tube; the order list buys a 4 in. x 0.250 in. tube (row B0564), and no program turns it down. Run on the bought tube, the first rapid ("X97.25", then "Z1.") ends inside the tube's wall | **must-fix before it runs** | header and first moves read by the lead run; row B0564 |
+| P-02 | MK-10a beam tube (shop, from Jan 6) | `st25y/O21011` is written for a 95.25 x 3.18 mm tube; the order list buys a 4 in. x 0.250 in. tube (row B0564), and no program turns it down. Run on the bought tube, the first rapid ("X97.25", then "Z1.") ends inside the tube's wall | **must-fix before it runs** | header and first moves read by the lead run; row B0564. Added after the sweep: PR 517 (4395741) changes MK-10a's stock line to "6061 round tube 4 x 1/4 in. wall ... the OD turned to 95.25", which states the cause, but neither its lathe steps nor `st25y/O21011` turn the OD: still open |
 | P-03 | MK-10a/b slitting on FX-2 | after seam 2 nothing holds the two half-shells while the 0.79 mm saw is in the kerf | should-fix (a broken saw and a scrapped tube) | lines 185 to 212 of `rotary/O31011` read; that a half moves is suspected |
 | P-04 | MK-22b collimator adapter | in setup C the 3.3 mm drill's holder meets the flange unless its nose is Ø28 or less | should-fix | helper's CAD intersection; line 27 read |
 | P-06 | port blocks | drawings and order rows have 2 in. and 2-1/2 in. bar; the programs need 2-1/4 and 2-3/4 in. | should-fix (order the right bar on Jan 4) | rows B0555, B0556 read; the lead run read the two programs' headers (`st25y/O21921`: 2.25 in. bar, `O22111`: 2.75 in.) against the fab pack's stock lines |
@@ -767,7 +820,7 @@ proof, 180 screws ray-cast for tool access. Ratings here are the lead run's.
 | F-03a | MK-09d's flange to the cross-beams, 4 x M6 x 20 into T-nuts (Bolt Depot 6419: row B0037 on the Jan 4 list) | 5.4 mm under the head leaves 14.6 mm for a slot 9.17 mm deep: the screw bottoms, the torque driver still clicks, and the plate that carries the scan head is not clamped | should-fix: buy M6 x 12 on Jan 4 for the machined, counterbored flange; for the laser-cut one (12.7 mm, countersunk) M6 x 20 flat heads (M-18) | the lead run measured the slot on the model's profile (`box/slot30.py`, 9.17 mm) and did the sum from the drawing |
 | F-03b | well blocks on their Macor standoffs, 8 x M3 x 35 (Bolt Depot 22476: row B0183 on the Jan 4 list) | 6.6 mm of deck and 12.7 mm of Macor leave 15.7 mm for holes tapped 6 deep, drilled 8: the block is not clamped | should-fix: buy M3 x 25 on Jan 4 (5.7 mm in the thread with the machined deck's counterbore; the laser-cut deck needs the same counterbore, M-18) | MK-03's hole C read by the lead run: "M3 x 6 deep thread, tap drill 2.50 x 8.0" |
 | F-03c | X-VSR20A base, M6 x 30 | bottoms in the riser | drop with the stage (M-07) | |
-| F-05 | beam-tube switch on the lens collar | MK-10c and MK-10d have two M3 x 4 holes 12 mm apart, marked "(est.)"; Omron's sheet for the D4NS gives two M4 at 20 or 22 mm, a body 31 x 30 x 55 mm plus its head, and a key that must enter within ±1 mm. The model draws the switch as a 24 x 20 x 18 mm block and draws no key or key bracket on the tube's half-shell, and one switch on the +x side sees only the +x half | should-fix: leave holes A out of MK-10c's program (Jan 6) and draw the switch's mount and the key's bracket before S2 (Jan 22); two switches and two keys are on the Jan 4 list | Omron's data sheet read by the lead run; the repo's own lid-switch holes for the same part are Ø4.5 at 20 mm (PR 504, O51003) |
+| F-05 | beam-tube switch on the lens collar | MK-10c and MK-10d have two M3 x 4 holes 12 mm apart, marked "(est.)"; Omron's sheet for the D4NS gives two M4 at 20 or 22 mm, a body 31 x 30 x 55 mm plus its head, and a key that must enter within ±1 mm. The model draws the switch as a 24 x 20 x 18 mm block and draws no key or key bracket on the tube's half-shell, and one switch on the +x side sees only the +x half. Added after the sweep: PR 506 (2837a3a) draws a mount for two switches, one per half, which the cold pass missed; it can't be hung where drawn and it stops the lid at 8 to 16° (M-23) | should-fix: leave holes A out of MK-10c's program (Jan 6) and redraw the switches' mount and the keys' brackets before S2 (Jan 22) (M-23); two switches and two keys are on the Jan 4 list | Omron's data sheet read by the lead run; the repo's own lid-switch holes for the same part are Ø4.5 at 20 mm (PR 504, O51003) |
 | F-06, F-07 | thread condition and heated joints | the schedule assumes clean, dry threads while the list buys anti-seize and Loctite 243 (rated 180 °C, under the 200 °C bed); the Macor standoff joint loses preload hot | later; state the condition per joint | |
 | F-08 to F-11 | other lengths, short threads in bought units, access, missing part numbers | in `fasteners/findings.md` | later | |
 | F-12 | the schedule's BOM row numbers | PR 498's `schedule.csv` names each screw's order row by number (`bom_lines`), from its own base commit. The rows have since been renumbered: of its 182 references, 99 now point at a different part on the Jan 4 list (its B0038 is the M6 x 20 socket head, the list's B0038 is an M6 x 16 button head; its B0188 is the M3 x 35, the list's is an M2 x 8 flat head). Its vendor part numbers (`bom_parts`) are still right | later: kit by vendor part number, and regenerate the schedule on the order list's commit before the assembly video's steps quote row numbers | counted by the lead run (`fasteners/row_numbers.py`) |
@@ -787,7 +840,7 @@ sheets and redid the sums behind the top items (`optics-fit/lead_recheck.py`). R
 | O-4 | MK-09a's pattern | matches none of the maker's holes; no window for the sockets | should-fix (M-05) | the maker's positions worked out by the lead run from the sheet |
 | O-5 | The tilt | not drawn, can't be shimmed, changes eight pieces | should-fix: decide (M-17) | rotation redone by the lead run |
 | O-6 | Cover-slide holder MK-02d and MK-02e | its Ø92 opening is the tightest aperture over the T3 plate: 1.5 to 2.5 mm of margin if the lens's pivot is 394 mm above the bed (the repo's value) and 1 to 2 mm short if it is 460 mm; LINOS's sheet gives no pivot. MK-02e is on the Jan 4 list as a flat piece 26.6 mm tall, from "1/2 in. plate", with screws its own note says "no longer reach" | should-fix for MK-02e (settle stock and screws before it is ordered); later for the bore (a cheap remake; measure the pivot with the guide beam first, or open it to about Ø96) | margin redone by hand by the lead run; MK-02e's note read. Added after the comparison: the Dec 18 review traces the two mirrors separately, and its x mirror pivots about 527 mm above the bed, beyond this audit's 460 mm. Its rule at the model's heights (`optics-fit/levels_check.py`) leaves the holder's lower lip the tightest opening over the T3 blanks: +0.3 mm by its own trace at k2 0.60 (+0.8 mm paraxial), −0.4 mm at k2 0.58. Size the new bore with two pivots: its Ø94 at (0, −5) gives +0.5 mm level and +1.3 mm at 1.5° |
-| O-7 | Kentek dump's stand and lens holder | not drawn, and the README's spacing can't be built: a 26 mm beam needs the target 136 mm under a lens at z 120, which is 36 mm above the deck, and the dump is 114 mm long. Standing on the deck on elbow fittings its face is at about z 90: with the cover-slide holder in, the beam is 11 mm at the absorber's tip (about 820 W/cm² on axis against the maker's 150 W/cm²; about 130 W/cm² on the cone's 9° surface). With the window and slide out and the lens in the window's seat it is 27 mm and 138 W/cm². The maker's drawing gives the body one 8-32 thread in its side and four 4-40 on a 57.1 mm circle in its front face, and nothing on its back but the two water fittings | should-fix: draw the stand (a clamp round the Ø69.8 body or on the 8-32, aperture up, 28 mm or more under the back for elbows) and a lens plate for the window seat before S2 full power (Jan 25) | thin-lens sums redone by the lead run, equal to the helper's within 3 %. Added after the comparison: 138 W/cm² is the on-axis peak where the beam meets the cone's tip. At the plane of the aperture's face the same beam is 23.1 mm across and peaks at about 190 W/cm² (95 W/cm² averaged over the 1/e² circle), so this layout passes the maker's 150 W/cm² only if that figure is meant at the absorber or as an average. The maker's sheet doesn't say which: the optics audit should settle it before the stand's height is fixed |
+| O-7 | Kentek dump's stand and lens holder | not drawn, and the README's spacing can't be built: a 26 mm beam needs the target 136 mm under a lens at z 120, which is 36 mm above the deck, and the dump is 114 mm long. Standing on the deck on elbow fittings its face is at about z 90: with the cover-slide holder in, the beam is 11 mm at the absorber's tip (about 820 W/cm² on axis against the maker's 150 W/cm²; about 130 W/cm² on the cone's 9° surface). With the window and slide out and the lens in the window's seat it is 27 mm and 138 W/cm². The maker's drawing gives the body one 8-32 thread in its side and four 4-40 on a 57.1 mm circle in its front face, and nothing on its back but the two water fittings | should-fix: draw the stand (a clamp round the Ø69.8 body or on the 8-32, aperture up, 28 mm or more under the back for elbows) and a lens plate for the window seat before S2 full power (Jan 25). Added after the sweep: PR 517 (4395741) queues MK-31 for Jan 7, the stand for the EKSMA that wasn't bought: take it off ("What the box change does to the cuts") | thin-lens sums redone by the lead run, equal to the helper's within 3 %. Added after the comparison: 138 W/cm² is the on-axis peak where the beam meets the cone's tip. At the plane of the aperture's face the same beam is 23.1 mm across and peaks at about 190 W/cm² (95 W/cm² averaged over the 1/e² circle), so this layout passes the maker's 150 W/cm² only if that figure is meant at the absorber or as an average. The maker's sheet doesn't say which: the optics audit should settle it before the stand's height is fixed |
 | O-8 | MK-22b's bore | 27.10 mm in the program; the collimator's diameter is from a photo (27.4 +2.1/-1.8). The drawing and the shop plan both say "measure before boring", the program has no stop for it | should-fix: measure the collimator (it arrived Dec 28) and put the number in the program before Jan 6 | MK-22b's tolerance note and `cnc-compare.md` read by the lead run |
 | O-9 | MK-10a's length | 108.9 mm butts on the flange and the collar with no gap; the head can come down only 4 mm (4.85 on the Wiegmann) before the lens lands on the collar's floor, and a lid that bulges pushes the collar up the lens | later, but free now: cut it about 105 mm, or leave its last facing cut until the real lid and a focus test | level table redone from the model's levels |
 | O-10 | Collar's two set screws | both on one side, on a body 1.8 mm smaller than the bore: the collar can cock | later: three screws at 120° while MK-10c is on the mill | |
@@ -818,7 +871,7 @@ FT-1's parts Jan 28.
 | Kentek dump's stand, a plate that holds its diverging lens in the window's seat, and two elbow fittings | MK-31 (PR 517, 4395741) is drawn for the EKSMA dump, which was not bought, and bolts into a back face where the Kentek has its water fittings (O-7) | not drawn | S2 full power |
 | The head's tilt, 1° or 1.5° about the bed | cuts the melt pool's return into the fiber (README lines 234 and 790); it is not a shim: MK-09a's pattern turned, with MK-09d, MK-09f, MK-10c, MK-10a, MK-02d, MK-02e and the lid's hole following (M-17) | not drawn; a decision first | S1 |
 | A threaded extension ring between the lens and the head, M85 x 1 | only if M-16's measurement asks for it | not drawn | S1 optics |
-| Beam-tube interlock: the switch's mount on the lens collar, and the key's bracket on a half-shell | F-05: the collar's holes are estimated and wrong, the model's switch is a placeholder a third of the real size, and no key bracket exists | not drawn | S2 |
+| Beam-tube interlock: the switches' mount and the keys' brackets on the half-shells | F-05: the collar's holes are estimated and wrong, and the model's switch is a placeholder a third of the real size. PR 506 (2837a3a) draws a bracket for two switches and two key arms, which the cold pass missed; it can't be hung where drawn and it stops the lid at 8 to 16° (M-23) | drawn by PR 506, needs redrawing outside the lid's sweep | S2 (MK-10c's taps: Jan 6) |
 | MK-02e in stock that exists, with screws that reach | O-6 | drawn, "NOT RESOLVED" in its own note | S2 |
 | Screws that keep MK-02c and the slide holder on the lid when the window flange is off | O-12 | not drawn | FT-0 |
 | MK-09a's window for the head's two sockets and its holes for the input stack; MK-09d's notch and slot | the fab notes say "not here yet" | drawn without them (M-05) | S1 |
@@ -826,7 +879,7 @@ FT-1's parts Jan 28.
 | Deck clamp cups, 2, about 18.4 mm tall | hold MK-01 on the front studs | in the model only, 5.7 mm tall (M-03) | S2 |
 | Box hold-down: four holes through pad and floor, M6 x 14, the back feet's tabs sawn off | M-01 | not drawn | S2 |
 | Lid stop and prop | M-13 | not drawn | S2 |
-| Vent valve's port in the lid, purge diffuser's port in a wall, the relief's port | on the Jan 4 list with no hole in any program (M-12) | PR 506 draws the vent's and the relief's holes for the Saginaw door; the relief has to move for the Wiegmann (M-22); the diffuser has no place | the relief before the first purge (FT-0) |
+| Vent valve's port in the lid, purge diffuser's port in a wall, the relief's port, the gauge's pressure tap | on the Jan 4 list or in PR 506's gas line with no hole in any program (M-12) | PR 506 draws the vent's and the relief's holes for the Saginaw door; the relief has to move for the Wiegmann (M-22); the diffuser is "low on the left wall" and the pressure tap "high on the back wall", with no coordinates | the relief before the first purge (FT-0) |
 | M16 gland and two-hole insert at the recoater cable's hole | the model draws the gland elsewhere (M-12) | not drawn there | FT-1 |
 | Fan bracket's feet | the fan stands on a bent bracket behind the box; PR 504's README says its feet aren't drawn | not drawn | FT-0 |
 | Plate leveling shims, or jack screws for the T3 bed | M-10 | not drawn | FT-1 |
@@ -853,9 +906,12 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps. Their windows and lights are deferred too: the blocks can wait, and the two bores need blanks (M-21) |
 | MK-06a piston rod | no | not the box: the drive decides its length (M-07) and M-10 its end's squareness |
 | MK-15c rod-end block | no | for the Zaber stage: take it off the queue (M-07) |
+| MK-31 dump stand (added to the queue by PR 517, 4395741: "the shop finishes it Thu Jan 7"; added after the sweep) | no | **don't make it.** It is the stand for the EKSMA 990-0820 (`fab/parts.py`: "The EKSMA 990-0820 beam dump stands aperture up on three legs, its banjo bolts' heads over two holes, its M6"), and the EKSMA wasn't bought: the dump in hand is the Kentek TRAP-IT ABD-2CNP, bought Dec 18, with the EKSMA-only parts dropped on Dec 19 (`budget-35k/decisions.csv` rows for B0318, 499a3a4). The Kentek's stand and lens holder are still not drawn (O-7). PR 505 (59cf1d8, `procedures/06d-alignment.md` row A7) fires S2's first emission into "the water-cooled dump (L9) on its stand (MK-31)", and PR 508 (c7437d4, `commissioning/README.md` line 172) still names the EKSMA for the power check: for the procedures and optics audits |
 
 Not the box, but the same order: four of the plates bought outside would be cut from files of Dec 11 that no
 longer match the drawings (M-18).
+
+PR 517's newer queue (4395741, `shop/out/cnc-compare.md`: "MK-22b, MK-10a, MK-10c, MK-31, MK-06a, MK-03s, MK-15c: 36.3 h expected") still makes MK-15c for the Zaber stage and the 84.6 mm rod MK-06a, adds MK-31 (above), and puts MK-19b and MK-21a off with the camera and lights (`WAIT_PIECES`), as M-21 asks; that also takes P-01's program and P-06's bar out of January.
 
 Pieces bought outside on Jan 4 that the box does change: MK-01 (M-03), the key bracket (M-04), and, by their
 places on the lid only, the window rings MK-02a to MK-02e (they fit: the Ø120 inner ring clears the gasket by
@@ -879,6 +935,7 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 | Dump water lines, 2 x M25 glands in the right wall | glands on the hoses at S2, blanking plugs from FT-0 | fine |
 | Lid switch's two M4 screws through the front wall | PR 506's M4 closed-end rivet nuts, which are sealed; PR 504's program drills Ø4.5 for plain screws. The cold pass missed PR 506's drawing | fine with PR 506's rivet nuts, if the re-post drills their Ø6 (M-04, M-12) |
 | Vent, purge diffuser and relief ports | PR 506 draws the relief's and the vent's holes for the Saginaw door; no program cuts them; the diffuser has no place | open until the re-post; the relief has to move to fit the lid (M-22) |
+| Box pressure tap, 1/8 NPT bulkhead high on the back wall (PR 506 W14; added after the sweep) | a bulkhead fitting on bare sheet, like the gas unions | open until the re-post places it (M-12); its seal (a bonded washer or an O-ring under the shoulder) is for the gas audit, with the unions |
 | Lid ground stud, panel studs, feet | welded by the maker | fine; the feet's second holes are in the feet only, not through the tub (maker's STEP) |
 
 ## Checked and found fine
@@ -955,7 +1012,7 @@ bed) give only the order of the big pieces. That order puts the head on the gant
 | 6 | Hold the box down: 4 x M6 x 14 from inside, at the corners | outside the deck's footprint, so reachable with the deck in; reach is 290 mm to the back pair, through the slot |
 | 7 | From below: port plate S, the rod and plate from above (bottom end first: programs P-17), the drive on its hanger | the drive's travel has to be set parallel to the bore (stacks table); the floor must be bolted to the deck at the port, or the bed moves with the box's pressure (below) |
 | 8 | Lid interlock switch and key, set with the lid closing on its gasket | M-04 |
-| 9 | Lid stop, then the lens collar and the split beam tube with its interlock | fit the stop before the lid is first opened under the head (M-13); the tube's length and end gap (O-9), the collar's place (M-17) and the tube's switch and key (F-05) are settled on the machine |
+| 9 | Lid stop, then the lens collar and the split beam tube with its interlock | fit the stop before the lid is first opened under the head (M-13); the tube's length and end gap (O-9), the collar's place (M-17) and the tube's switches and keys (F-05) are settled on the machine; PR 506's bracket for them, hung under the collar, would stop the lid at 8 to 16° (M-23) |
 
 The two corner brackets at the base of the back posts end up behind the box's back corners. Torque and mark them
 before step 5.
@@ -1002,7 +1059,7 @@ not done), and the two 80/20 end-tap rows, which the Jan 4 list drops as RD aske
 for a drawing by Dec 28), the Kentek dump's stand and lens holder (RD L1164: "the stand (MK-31) and the lens holder
 aren't drawn"; asked for by Jan 6 and Jan 11, L1266 and L1299 to 1305), and the 1.5° head tilt (RD L615 to 626:
 "Make the head tilt a planned part, not a fallback"). None of the three is in `fab/out/pieces.json`,
-`cad/ft_model.py` or any PR head. They are rows 1, 7 and 8 of "Needed but not drawn".
+`cad/ft_model.py` or any PR head, with one twist: PR 517 (4395741) adds an MK-31 to the fab pack, but it is the stand for the EKSMA, which wasn't bought, not the Kentek's (row 7 below; the sweep then found it in PR 517's Jan 6 queue too). They are rows 1, 7 and 8 of "Needed but not drawn".
 
 | Id | Label | Where the earlier review has it | Note |
 |---|---|---|---|
@@ -1028,6 +1085,7 @@ aren't drawn"; asked for by Jan 6 and Jan 11, L1266 and L1299 to 1305), and the 
 | M-20 | partly; known, still open | PR 505's P-07c (its author found the trapped cup on Dec 17); A `recompute/R09-powder-per-build/result.md` (16.6 g a Ø40 build, 54 g a tensile build) | A has the amount, not the trapped cup |
 | M-21 | known, still open | PR 505 `procedures/README.md` section 4, item 14; B's candidate M2 would also drop the port windows (rows B0462, B0472, "one per port (camera, two lights)") | |
 | M-22 | new (box change) | A row GAS-23 and PR 506 `wiring/GAS.md` have the blocked-exhaust rise (0.23 s from +10 to +22 mbar; 52 mbar/s) | both assume the Saginaw door's corners lift at +22 mbar |
+| M-23 | new (found by the sweep of the other PRs) | none: RD, A and B have only the model's one switch on the collar's +x side (MK-10c holes A, "(est.)"); none of them opens PR 506's bracket | the bracket is PR 506's; PR 500's safety function cites it |
 | P-01 to P-07 | new | none (R3 reviewed round 2's programs; RD opens no program) | for P-07, R3 L145 lists the same hole only as a deep one |
 | P-08 | earlier conclusion differs, unresolved | R3 L99 and L389: "safe; feeds at 50-70 % of the charts' low end" (against charts for carbide and aluminum drills) | same 188 m/min in both. R3 is right for carbide drills, this audit for high-speed steel and for long-series drills at 18 to 33 diameters out; the shop's drills decide it. Re-rated later (it is set at the machine). R3's comment fix went in wrong: `fab/tools.py` line 56 now says "~ 19 m/min" where 60000/d rpm is 188 m/min |
 | P-09, P-10 | partly | R3 L173 and L316 to 318: "The G54 origin is the piece's model origin. It is outside the stock in 20 setups" | R3's fix (G54 from the stock's top front-left corner, `fab/README.md` line 472) is the convention that P-09 finds broken in the later setups, whose stock corners are gone |
@@ -1104,8 +1162,10 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The lid interlock: its switch lands on a clamp bracket and its key bracket is drawn for the other box (M-04).
   Omron's sheet wants the key within ±1 mm of the key hole and a separate stop so the key never bottoms in the
   switch; the lid closes on a foam gasket whose squeeze sets the key's depth, so the bracket needs slots.
-- The beam tube's interlock has no drawn mount or key bracket, and one switch on the +x side of the collar sees
-  only the +x half-shell (F-05).
+- The beam tube's interlock: the model draws one switch on the +x side of the collar, which sees only the +x
+  half-shell (F-05). PR 506 draws two, one per half, on a bracket under the collar, and PR 500's beam-tube safety
+  function rests on that bracket (`install/safety-pl.md` line 94); it can't be hung where drawn, and fitted there
+  it stops the lid at 8 to 16° (M-23).
 - Nothing stops the lid short of the scan head (M-13).
 - The window's reflection of a beam parked at galvo zero goes back onto the mirrors at any tilt up to 1.5°, and
   the uncoated cover slide returns up to 27 W into the lens and head over the near half of the plate (helper's
@@ -1164,6 +1224,10 @@ Things seen on the way that belong to another of the eight audits. None is rated
   the box's only vent. The Jan 4 list still buys row B0101 (a valve or bubbler), which PR 506 replaces.
 - The lid switch's two M4 screws: PR 506 seals them with closed-end rivet nuts; PR 504's program drills Ø4.5,
   too small for them.
+- PR 506's box pressure tap for the Magnehelic (W14: a 1/8 NPT bulkhead high on the back wall) is in no program,
+  drawing or model (M-12). PR 506's leak-down test (`wiring/GAS.md` line 244) starts "Door shut and latched, both
+  toggle clamps on": the Saginaw's door; the Wiegmann has four screw clamps and the toggle clamps aren't needed
+  (M-08).
 - The lid seals on the maker's poured-in-place polyurethane foam bead: a wash-down seal (NEMA 4X), with no
   leak rate given. What it leaks, and what the foam gives off into a low-oxygen box with a 200 °C bed, is not
   in the repo.
@@ -1174,6 +1238,15 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The recoater's cable hole (back wall, x -125.4, z 40) has no gland drawn or listed for it (M-12).
 - The Kentek's two ports are 1/4 in. BSPP with push-ins for 10 mm tube (the maker's drawing). The elbows the
   dump's layout needs (O-7) have to be BSPP; the README's NPT push-ins are for the hose side.
+- PR 506's two 67L075 thermal switches on the window ring (`wiring/drawings/ts-window-ring.dxf`) "lie flat on the
+  ring's annulus outside the retaining flange", but the ring MK-02a and the flange MK-02b are both Ø120
+  (`ft_model.py`), so there is no annulus. On the flange's top, at PR 506's (±46.8, -27.0) from the ring's
+  center, each sits in its half-shell's way out: the +x half's wall reaches the tap after 5.4 mm of its slide
+  (lead run's arithmetic). MK-02a and MK-02b go on the Jan 4 order without the taps. Put the switches on the
+  flange's or the ring's outside face instead, or on the lid beside the ring.
+- PR 506's stack-light plate (`stack-light-plate.dxf`) takes an M12 x 20 into the back-right post's core,
+  "tapped M12 x 1.75, 25 deep"; the Jan 4 list taps only the front posts (row B0024, now done at BYU), and
+  its plate (row B0429) has a Ø6.6 hole "for the screw into the post". One of the two documents has to change.
 
 **Build modules and motion (PR 562, PR 484)**
 - If the BYU-built recoater of PR 484 is used, it adds two holes in the box's left wall (Ø40 and Ø12) and ten
@@ -1182,12 +1255,23 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The round-3 fab review (`fab/review-r3.md`, Nov 28, on the earlier programs) left two items open that it
   rated fine in aluminum: ramp entries into pockets and profiles, and the work-holding recorded per plate. This
   audit did not re-test either on PR 504's programs.
+- From the helper's sweep, not re-checked by the lead run (all later): PR 500's (7fdcf98) planned welded pedestal
+  under the bench (`install/bench-stiffness.md`) has no opening for PR 562's 141 x 117 mm drive cut-out or for
+  the motor 157 mm under the bench top, and its FE rows labeled "T-slot as drawn" use the g4b variant, as M-14
+  describes; PR 511's (cc3a034) hopper walls rise to z 60 with no slot for the blade's height (M-19), and its
+  `process/out/hopper_rim_checks.md` is not committed, so the taller walls' clearances are unchecked there.
 
 **Fasteners and procedures**
 - Loctite 243 is rated to 180 °C and the bed runs at 200 °C; the torque table assumes dry threads while the
   list buys anti-seize (F-06, F-07).
 - P-07d's level check has no remedy step (M-10). No procedure covers mechanical assembly.
 - A hand-polish step at 1,500 rpm sits inside a CNC program (programs P-18): shop safety.
+- PR 505 (59cf1d8) opens the Saginaw's door in its hopper-fill, service and alignment steps ("undo the two
+  quarter-turn latches ... It swings free to 25°", 07a step 3, 07e step 1, 06a step 7): the Wiegmann has four
+  screw clamps and its first contact is at 23.5° (M-13). PR 505's row A7 (`06d-alignment.md`) fires S2's first
+  emission into the dump "on its stand (MK-31)", which is the EKSMA's stand, and PR 508's power check
+  (`commissioning/README.md` line 172) still names the EKSMA. The dump in hand is the Kentek, whose stand and
+  lens holder are not drawn (O-7).
 
 **The repo itself**
 - `shop/out/cnc-compare.md`, `shop/out/jan4.csv` and a comment in `cad/vendor/laser-optics/lo_parts.py` carry a
