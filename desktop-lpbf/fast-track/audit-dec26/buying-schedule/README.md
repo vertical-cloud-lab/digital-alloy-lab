@@ -1580,6 +1580,13 @@ nearly free choice that protects the returns, and the count of people is not.
   cylinder is a third in the booth (B14). MSC's O-ring for the gland's face seal (line 97) is backordered with no
   date. The percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has
   no record (B9).
+- **Controls and the recoater (from the item-by-item comparison, last pass):** the control program on the list's
+  branch still names the planned recoater stage and passes a speed and an acceleration with every move
+  (`control/ftctl/config.py`, `control/ftctl/hw/zaber.py`). The Dec 19 review found that the used stage's firmware
+  has to be 7.25 or later for that call, that nobody knows this unit's firmware, and that a unit on firmware 6
+  "would need to be returned to Zaber"; its fix is marked "Not done". The acceptance test in section 10 reads the
+  firmware. The bought stage is also slower (26 mm/s against 104), which the review puts at about 66 minutes more
+  on a 20 mm build. PR 562's drive plates that the review calls not drawn were not checked here.
 - **Gas (from B18, last pass):** the trace analyzer's sample is pushed by the box alone on the plan as bought (no
   blower, no pump). The maker asks for 0.1 psig at the inlet; the box gives 0.07 to 0.15, less 2.3 to 4.7 mbar in
   25 ft of 1/4 in. tube at the maker's flow. I estimate 0.27 to 0.54 L/min, without the G-04 valve's orifice, which
@@ -1729,11 +1736,13 @@ loop's day of building and commissioning, which my network counts as a purchase 
 3. **The dates depend on people who have not been asked.** Facilities' 208 V outlet has no date; the requests to
    the Laser Safety Officer and EHS have not been sent; the industrial hygienist has to allow FT-1's argon
    cylinder; EHS has to say where the powder may be kept. The plan assumes all of them by mid-January. It also
-   counts on four students giving 4 hours on every class day from Jan 6, which none of them has confirmed; with
-   two, first tracks is nine working days later (Feb 5) and the first bars three weeks later. Once the buying is
+   counts on four students giving 4 hours on every class day from Jan 6 and being signed off on the shop's
+   machines in the first week; neither is confirmed. With two students, first tracks is nine working days later
+   (Feb 5) and the first bars three weeks later. Once the buying is
    fixed, these people set the date of first tracks, not any vendor.
 4. **The board that drives the scan head is not ordered, and neither is the head's power supply.** Order both
-   this week on a card. Waiting for Jan 4 leaves as little as one day before the head's return window closes.
+   this week on a card, if the card has room: the Dec 19 review said it was nearly used up, and no answer is on
+   record (section 6). Waiting for Jan 4 leaves as little as one day before the head's return window closes.
    A board that fails its bench checks once costs about 13 working days and puts the head's first test after
    its return window whatever is done; ordering now takes 2 to 4 days off that and keeps the second order clear
    of the factory's new-year stop.
@@ -1750,33 +1759,32 @@ last working day before the list is due):
 
 | by | who | what | finding |
 |---|---|---|---|
+| Wed Dec 30 | Sterling | ask the department's Finance Business Partner whether the card has room for this week's orders (about $900 to $2,100), or whether the custodian's card can place them | section 6; B8, B16, B19 |
 | Wed Dec 30 | Sterling, on a card | order round 6; choose and order the head's ±15 V supply; with them the board's three plugs, the DB-25 connectors, two Pico 2 boards and the laser's USB to RS-232 cable | B8 |
 | Wed Dec 30 | Sterling, on a card | the two type T thermocouples for the power check, from Digi-Key while it shows three | B19 |
 | Wed Dec 30 | Sterling | ask Facilities for the receptacle's day and type; ask the laser's seller to count the guarantee from first power-up | B7 |
 | Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time; ask EHS about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
 | Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat | B16 |
-| about Dec 30 | whoever unpacks it | measure the Wiegmann box (studs, holes, door edge, wall) | B6 |
-| Wed Dec 30 | Sterling | ask the department's Finance Business Partner whether the card has room for this week's orders (about $900 to $2,100), or whether the custodian's card can place them | section 6; B8, B16, B19 |
+| Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
 | Wed Dec 30 | Sterling | answer Xometry's hold on the five bought pieces (the Dec 19 review has the reply and a corrected model ready); released after Jan 11, each day moves first tracks a day | section 6 |
 | the day the carrier asks | Sterling | pay the import fee on the used stage and on its supply and cable, and write each delivery into the ledger | section 6 |
+| about Dec 30 | whoever unpacks it | measure the Wiegmann box (studs, holes, door edge, wall) | B6 |
 | about Dec 30, and by Jan 8 | whoever unpacks it, then a student | read whether the trace analyzer has a pump and a flow meter fitted; if it has no pump, read its flow at 5 to 10 mbar with the first inert gas on hand | B18 |
-| Fri Jan 8, Jan 13 at the latest | two students | the used stage's acceptance test on a PC (about 3 h) once its cable is in; read the last day for a return off the order, and open any return by Jan 22 | section 6 |
 | Sun Jan 3 | Sterling | decide: which open PRs' picks stand, the cuts for the cap, the chiller, the O2 sensor, the bench and the vacuum's nameplate | B3, B9, B5, B18 |
 | Sun Jan 3 | the list's maintainer (a `@claude` run can do it) | rebuild the list with the PRs' adds and cuts, the powder, the in-stock swaps for the station and the seven backordered AutomationDirect lines, sellers on the no-vendor lines, the held lines marked, the Wiegmann's lines, and round 6 in place of the rev A board the rebuild brings back | B1, B2, B3, B4, B5, B6, B10, B11, section 3.6 |
-| Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
 | Mon Jan 4 | Sterling | name an owner for each piece of work in section 6's table of uncounted work (the Dec 19 review asked for a commissioning, a controls, a cooling, a CAD and a fab lead by Dec 21; no file names them) | section 6 |
 | Mon Jan 4 | Sterling and the four students | each student's hours for Jan 6 to Feb 12, and which 117 EB machines each is signed off on (book the sign-offs for Jan 6 to 8); with them, which of T3's pieces to buy rather than make | B20 |
+| Fri Jan 8, Jan 13 at the latest | two students | the used stage's acceptance test on a PC (about 3 h) once its cable is in; read the last day for a return off the order, and open any return by Jan 22 | section 6 |
 
 **Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2,
 B16 and B19, (b) the powder, the open PRs' lines and a decision on the oxygen sensor, (c) its held lines marked so
-the office skips them, (d) the cuts of section 5, and (e) a seller on each no-vendor line and a plate that can
-be ordered (B10, B11). Round 6 and the head's supply should not wait for Jan 4 at
-all, and the requests of finding 3 should go out this week, the question to the four students and the one to the
-117 EB shop (B21) among them. As it
-stands, about half the list by value (233 of 384 lines) can be placed as written; the other 151 lines each need
-something first (section 3.8). `out/jan4-changes-audit8.csv` has the line changes in the list's own columns, for
-whoever rebuilds it: in a trial merge 135 of its 154 rows went in as they stand and 19 need a hand edit
-(section 3.6).
+the office skips them, (d) the cuts of section 5, and (e) a seller on each no-vendor line and a plate that can be
+ordered (B10, B11). Round 6 and the head's supply should not wait for Jan 4 at all, if the card can take them, and
+the requests of finding 3 should go out this week, the question to the four students and the one to the 117 EB shop
+(B21) among them. As it stands, about half the list by value (233 of 384 lines) can be placed as written; the other
+151 lines each need something first (section 3.8). `out/jan4-changes-audit8.csv` has the line changes in the list's
+own columns, for whoever rebuilds it: in a trial merge 135 of its 154 rows went in as they stand and 19 need a hand
+edit (section 3.6).
 
 **For the machining that starts Jan 4 to 6:** 117 EB opens on Jan 6 (`shop/break-plan.md`), and by the repo's record
 of Dec 22 none of the shop stock has been bought (the ledger has no stock row). By the list's own notes, stock
