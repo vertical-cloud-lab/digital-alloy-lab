@@ -90,8 +90,8 @@ before ordering from Dernord.
 | [Dernord DER020](https://www.dernord.com/products/stainless-steel-304-sanitary-fitting-heavy-duty-tri-clamp-ferrule-tc) clamp, 3 in | 13.99 | 55.00 for an order, the same as the spool alone | – | New | "304 single pin heavy duty clamp with cross hole wing nut" |
 | McMaster 4322K224 + 2 × 4322K155 (the request's) | 56.96 | in the McMaster box | 56.96 + shared box | New | – |
 
-The robot's toggle clamp (Dixon 13MHLA300, `BOM.md` K5) wasn't on the request's list. Austin Surplus is worth a
-search for it too.
+Austin Surplus had no 3 in spool and no KF-50 parts. A search for the robot's toggle clamp (Dixon 13MHLA300,
+`BOM.md` K5) found none; it offered the 4 in 13MHLA400 instead.
 
 ### Over-pressure ring, puck bar, liner tube
 
