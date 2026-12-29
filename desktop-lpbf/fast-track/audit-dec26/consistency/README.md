@@ -1196,6 +1196,9 @@ is not one of the four reviews but had the Wiegmann's fit before any of them.
   7. the ablation study's verdicts that rest on parts since replaced (unsupported for the machine as bought, not
      shown wrong), and its "remove" for the percent-oxygen transmitter, which holds only with PR 562's software
      change.
+- **An earlier conclusion this audit first set aside, and that was right** (retry run): the system review's
+  Jan 21-25 for the head's return window. The first pass kept "about Jan 27" because the head was delivered
+  Dec 28, but eBay counts a late package from its estimated delivery date (C-16).
 
 ## Corrections made after the cold report
 
