@@ -754,6 +754,12 @@ P-card's $3,500 limit (the largest is AutomationDirect at $2,920), so no purchas
 
 Shipping, tax and tariffs are in no row. The three catalog orders of Dec 18 that can be compared came to 7 %,
 10 % and 31 % over their plan rows. Many of the list's vendors ship free above a threshold, so I used 3 % to 6 %.
+A second way, by counting orders (`checks/shipping_estimate.py`, `out/shipping-estimate.md`; the charge per
+parcel is assumed, no checkout was opened): 44 small parcels at $9 to $15, 14 heavy or long ones (the frame, the
+metal stock, the cylinders) at $25 to $60 and the bench's freight come to $900 to $1,800, or 3.5 % to 7 %. The
+same count shows where shipping is wasted: 23 of the orders are under $100 and carry $974 of goods between them,
+and their shipping would be $200 to $350. Moving those lines to vendors already on the list saves most of that
+and 23 orders for the office (B13).
 Tax depends on who pays: orders placed by the office are exempt, and card and marketplace buys pay 7.45 %
 (`budget-35k/README.md`). Every dollar moved from the Jan 4 request to a card this week therefore costs 7 cents
 more where the vendor collects tax: about $320 if the shop stock, flat pieces and frame went that way.
@@ -1203,6 +1209,7 @@ whoever rebuilds it.
 | `checks/path_lines.py` | the line check along the path; `out/path-lines.md` |
 | `checks/list_vs_bom.py` | the list against the BOM, the ledger and itself; `out/list-vs-bom.md` |
 | `checks/lead_check.py` | each line's assumed lead against the lead its vendor's page showed; `out/lead-check.md` |
+| `checks/shipping_estimate.py` | shipping sized by counting vendor orders (assumed charge per parcel); `out/shipping-estimate.md` |
 | `checks/orderable.py` | each line under the first thing that would stop the office placing it; `out/orderable.md` |
 | `checks/people_check.py`, `out/shop-hours.json` | the shop's pieces and the assembly leveled against one pool of people; `out/people-check.md`. The JSON is the design's own hours for each piece, dumped from the repo's piece table |
 | `checks/people_mc.py` | the sampled cases of `schedule_mc.py` leveled the same way, for four, three and two people; `out/people-mc.md` |
