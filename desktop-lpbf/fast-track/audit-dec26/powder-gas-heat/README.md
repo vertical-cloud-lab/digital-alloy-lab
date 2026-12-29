@@ -673,8 +673,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   511 cc3a034 `cad/ft_checks.py:478-484`). At bed height that puts the Ø40 hopper's lips and cord 6-7 mm outside the
   Ø30 build area's beam, and 1-2 mm outside the whole field's, at the supervisor's parks (PR 510 bda5bdc
   `control/ftctl/config.py:193`; [`checks/park_margin.py`](checks/park_margin.py), which reproduces the CAD's own
-  18.61 mm envelope and −31.6 mm park). So a carriage 7 mm or more short of its park is in the path of the outermost
-  vectors.
+  18.61 mm envelope and −31.6 mm park). So a carriage 7 mm or more short of its park is in the path of the
+  outermost vectors. The T3 is worse placed: its lasing park has the same 6 mm, and its other park is inside
+  the scanned rectangle by design ("the hopper overhangs the plate's end there, with the laser off",
+  `cad/ft_checks.py:462-466`), so a spreading stroke that stalls anywhere in its first 134 mm of 140.5 leaves the
+  hopper or its cord over the bars.
 - **How I know:** maker's page (no encoder; read earlier today) and read on the code (nothing between `spread()`
   and `S.SCAN` reads a position sensor); the powder helper found the same independently. Then by running PR 510's
   supervisor in its own simulator with the carriage made to stop 30 mm short in one spreading stroke
@@ -1419,4 +1422,4 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py) | runs the supervisors of PR 510 and PR 562 with the Pi's four thermocouple inputs open, as they are with MON6 deferred |
 | [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
 | [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs; and the vent, the same sum backwards: how fast oxygen returns at the filter (G-2) |
-| [`checks/park_margin.py`](checks/park_margin.py) | how far short of its park the Ø40 hopper can stop before it is in the beam's path (6-7 mm for the Ø30 build area), for P-1 |
+| [`checks/park_margin.py`](checks/park_margin.py) | how far short of its park the hopper can stop before it is in the beam's path (6-7 mm on the Ø40; on the T3 any stop in the first 134 mm of the stroke), for P-1 |
