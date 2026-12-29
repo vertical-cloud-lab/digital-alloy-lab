@@ -180,8 +180,9 @@ list prices, read 2026-12-28 unless marked otherwise. Nothing was ordered or quo
 
 - **Cheaper:** with the eBay spool ($31.31, material and wall not stated) the must-have group is $339.96. Dernord's
   new 3 × 4 in spool (DER2267) is $74.99 delivered to Provo, $55 under Zoro's, once Dernord confirms in writing
-  that 4 in is face to face and the bore is at least 72.9 mm. Other surplus finds are a lot of ten Dixon-type
-  toggles at about $16 each, and a $6.18 end cap. No used KF-50 to 3 in adapter turned up.
+  that 4 in is face to face and the bore is at least 72.9 mm. Austin Surplus sells 3 in caps and single-pin clamps
+  new without a box (five caps for $5.00, clamps at $3.22): they'd replace K3 and K4 for about $16 less. eBay had a
+  lot of ten Dixon-type toggles at about $16 each. No used KF-50 to 3 in adapter turned up.
   [`used-parts.md`](used-parts.md) has the whole search: the sites that turned the Pi away (eBay on 12-29, Amazon,
   Zoro), eBay searches ready for a person, what to check before buying used, and two ideas not recommended now (a
   two-piece cone, and a surplus half nipple with a welded bottom).

@@ -180,7 +180,9 @@ def main():
          "- **eBay lot of ten Dixon-type 13MHLA300 toggles**, new/open box, $162.49 or best offer "
          "([listing](https://www.ebay.com/itm/126851344334)): about $16 each, if spares for later are wanted.",
          "- **Austin Surplus 3 in end cap** (Tri-Clover 16AMP-3-304), new without packaging, $6.18, one in stock "
-         "([listing](https://asisurplus.com/tri-clover-16amp-3-304-solid-end-cap-ss-304-3-clamp/)).",
+         "([listing](https://asisurplus.com/tri-clover-16amp-3-304-solid-end-cap-ss-304-3-clamp/)). It also lists a lot "
+         "of five 3 in caps ($5.00) and 3 in single-pin clamps at $3.22, new without a box: they'd replace K3 and K4 "
+         "for about $16 less delivered (read 2026-12-29 by another session; `used-parts.md`).",
          "- **ZerksPlus gaskets** at $0.99 each (PTFE one left, FKM three): clearance prices.",
          "- **No used KF-50 to 3 in tri-clamp adapter** turned up on eBay or at surplus dealers. eBay has KF-to-KF "
          "reducers and BVV adapters in 1.5 and 2 in tri-clamp only.", "",
