@@ -194,7 +194,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     along lines that point at the lens axis are this seam, not the parameter set.
   - A second mark of the same cause, at the skin. With the hatch turned, every vector in a part that the seam
     misses ends on the side facing the lens axis, 0.06 mm inside the contour's path (measured on the committed
-    builds). If this head stops short as the first- or second-order models do, a band 0.08 to 0.14 mm wide is left
+    builds, `build_file_checks.py`). If this head stops short as the first- or second-order models do, a band 0.08 to 0.14 mm wide is left
     between the hatch ends and the contour's melt on that side (my arithmetic from the table above and the
     contour's 134 µm pool). As committed, with alternating directions, the neighboring vectors' starts cover it.
     Pores in a line just under the skin on the lens-axis side of a coupon point at the delays, not at the
@@ -441,7 +441,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   example at (±40, 0)), because the X mirror's k is the lower one and sets the clip at the bars' ends. My cold draft suggested re-boring MK-02b to Ø90; the review is right that
   this alone does not help, because the beam tube is Ø88 on the same center.
 - **The other side of the plate has no room either.** Bar 1's contour is 16.1 mm from the lens axis (measured on
-  the build file), 1.1 mm outside the 15 mm keep-out, and S1 passes the lens axis anywhere within ±2 mm of
+  the build file, `build_file_checks.py`), 1.1 mm outside the 15 mm keep-out, and S1 passes the lens axis anywhere within ±2 mm of
   (0, −30) (PR 508, check 1). If the axis turns out more than 1.1 mm toward +y, the supervisor refuses the T3
   build once the measured axis is entered, and moving the bars toward +y moves bar 3 further into the clip above.
   Re-lay the T3 plate after k and the axis are measured, not before.
@@ -518,9 +518,10 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     562's 11.8 s recoat on the used stage it is 5.4 h, not 4.6.
   - Those are floors. The design's own figure is 5.5 to 11.0 h, because the plate cannot shed the laser's heat
     faster (`README.md` lines 344-347: 8.3 kJ a layer; 54 to 108 s a layer to hold the plate within +10 K). My
-    count of the build file is 8.2 kJ a layer, and 8.2 kJ at 30 to 60 % absorbed over 46.1 W is 53 to 107 s, so I
-    get the same range. The 6.8 s a layer that F2 adds comes out of that dwell, so it does not lengthen the build
-    within the design's range of absorbed share (below 30 % the scan and recoat times set it: 4.7 to 5.4 h).
+    count of the build file is 8.2 kJ a layer (`build_file_checks.py`), and 8.2 kJ at 30 to 60 % absorbed over
+    46.1 W is 53 to 107 s, so I get the same range. The 6.8 s a layer that F2 adds comes out of that dwell, so it
+    does not lengthen the build within the design's range of absorbed share. Only if the plate takes up less
+    than 26 to 30 % of the laser's energy do the scan and recoat times set the layer time: 4.7 to 5.4 h.
   - Upright bars (PR 562, 85ab455): 3,567 layers at 3.1 + 7.6 s is 10.6 h; I get the same scan time from the
     section (312 mm² at 0.10 mm hatch and 1.25 m/s is 2.5 s, plus contours and jumps). If the inward rule adds
     the same fifth to the scan time it is about 0.6 h more.
@@ -573,7 +574,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     written the day before the rule, put their front row 24.5 mm from the axis at 255 W. In the committed
     first-coupons build (`build_first_coupons_15mm.npz`) cubes A and B sit just outside the line (30.2 mm), but
     cube C lies wholly inside it (18.2 mm at its nearest) and so do 98 % of the vectors of the two small cubes
-    (24.2 mm); on the T3 build it is 48 % of bar 1. `ftctl` passes all of them.
+    (24.2 mm); on the T3 build it is 48 % of bar 1 (`build_file_checks.py`). `ftctl` passes all of them.
 - **What the tilt is for.** The design's own return study
   (`desktop-lpbf/analysis/optics/back-reflection/README.md` §10.4, §10.7 and §10.9) gives, for a level head and a smooth
   pool at 400 W, 4.1 to 4.65 W into the fiber's core, 16 to 18 W into its cladding, and 258 to 293 W at one point
@@ -1050,6 +1051,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
 | `pr556_grid_run.py` | runs PR 556's own grid (its code, not mine, from an extracted copy of the branch) through its own supervisor rule and its own simulated controller | the supervisor's rule refuses 25 of 228 marks; the controller accepts all 228, as PR 556's own test asserts |
 | `ladder_resolution.py` | Monte Carlo of a focus ladder: line widths read with an error, the focus fitted; the committed ladder against two wider ones | the 3.3 % width change over ±1 mm equals the hand value |
+| `build_file_checks.py` | three readings of the committed build files: each part's distance from the lens axis against the 15 mm keep-out and the interim 30 mm rule; the laser energy a T3 layer puts into the plate and the layer time the design's heat figure then allows; where hatch ends sit against the contour's path | 666,456 vectors, as the other scripts and the repo's table give; 8,206 J a layer against the design's 8.3 kJ |
 | `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
 | `short_marks.py` | marks short enough to be refused as still exposures, per layer, before and after the inward rule | 72 and 236 layers against the 84 and 242 that PR 653's review reports with its fuller rule |
 | `seam_angles.py` | the hatch angles at which the inward rule's seam misses each gauge section, for the flat and the upright bars | the rule itself on generated hatches: 180, 69, 0 and 0 end pairs a layer at 0°, 30°, 53° and 127° |
