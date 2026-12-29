@@ -18,5 +18,9 @@ Written by `robot/catalog/thermal_k.py` with `analysis/thermal.py` (CalculiX, ax
 | K_Cu_full_shot100 | 5.3 | 42 | 260 | 188 PTFE [1] | – (260 °C) | 186 | 0.0, 0.0 of 8.76 | 213, 206, 211, 97 | 46 | 171 |
 | K_Al_full_shot100 | 5.3 | 37 | 197 | 190 PTFE [0] | – (260 °C) | 178 | 0.0, 0.0 of 8.76 | 207, 198, 204, 75 | 40 | 160 |
 | K_shot_100_k2 | 5.3 | 27 | 49 | 722 PTFE [0] | 0 (260 °C) | 269 | 8.8, 0.7 of 8.76 | 181, 155, 176, 35 | 27 | 438 |
+| K_shot_100_liner | 6.3 | 27 | 51 | 267 PTFE [72] | 46 (260 °C) | 256 | 1.7, 0.0 of 8.76 | 129, 56, 128, 38 | 27 | 494 |
+| K_shot_200_liner | 12.6 | 28 | 72 | 379 PTFE [90] | 20 (260 °C) | 366 | 8.8, 0.0 of 8.76 | 196, 86, 195, 50 | 29 | 585 |
+| K_shot_100_puck12_liner | 6.3 | 27 | 48 | 143 PTFE [278] | – (260 °C) | 140 | 0.0, 0.0 of 8.76 | 99, 48, 91, 44 | 27 | 169 |
+| K_shot_200_puck12_liner | 12.6 | 28 | 69 | 213 PTFE [300] | – (260 °C) | 209 | 0.0, 0.0 of 8.76 | 151, 75, 140, 60 | 29 | 244 |
 
 Limits: FKM 200 °C continuous, 250 °C short; PTFE 260 / 300 °C. Mid-face: the gasket's mid-radius, where its bead seals. Fields: each case's `field.png`.

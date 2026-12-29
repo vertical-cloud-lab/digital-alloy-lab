@@ -195,6 +195,9 @@ CASES = {
     "K_shot_100_k2": ("K", 100, {}, {"pile_k": 2.0}),
     # the liner alone, standing on the cap: 1.5 mm of argon between the charge and the lower gasket's bore
     "K_shot_100_liner": ("K", 100, {"liner": True}), "K_shot_200_liner": ("K", 200, {"liner": True}),
+    # a 12 mm puck under the liner: between the bare pot's volume and B''s 25 mm puck
+    "K_shot_100_puck12_liner": ("K", 100, {"puck_h": 12.0, "liner": True}),
+    "K_shot_200_puck12_liner": ("K", 200, {"puck_h": 12.0, "liner": True}),
 }
 
 

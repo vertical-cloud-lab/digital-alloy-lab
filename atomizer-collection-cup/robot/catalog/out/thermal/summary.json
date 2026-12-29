@@ -628,5 +628,185 @@
    "mid_peak_t": 840.0,
    "mid_first_limit_s": null
   }
+ },
+ "K_shot_100_liner": {
+  "kf_oring": 26.7,
+  "top_gasket": 50.6,
+  "bot_gasket": 267.0,
+  "bot_gasket_t": 71.9,
+  "bot_gasket_mat": "PTFE",
+  "bot_limit": 260,
+  "bot_first_limit_s": 45.7,
+  "bot_first_150_s": 7.5,
+  "tc_top": 27.1,
+  "tc_bottom": 129.2,
+  "tc_bottom_60s": 56.4,
+  "tc_bottom_300s": 127.7,
+  "tc_bottom_1h": 38.1,
+  "bottom_centre": 494.0,
+  "lower_flange": 149.5,
+  "upper_flange": 50.2,
+  "pile_h_mm": 6.3,
+  "pile_top_below_joint": 208.4,
+  "runtime_s": 164.0,
+  "tc_bottom_first_100_s": 150.0,
+  "tc_bottom_first_150_s": null,
+  "bot_depth": {
+   "depth_mm": {
+    "cont": 1.7,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.76,
+   "mid_peak": 256.5,
+   "mid_peak_t": 83.53,
+   "mid_first_limit_s": null
+  },
+  "top_depth": {
+   "depth_mm": {
+    "cont": 0.0,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.26,
+   "mid_peak": 50.4,
+   "mid_peak_t": 1110.0,
+   "mid_first_limit_s": null
+  }
+ },
+ "K_shot_200_liner": {
+  "kf_oring": 28.2,
+  "top_gasket": 72.2,
+  "bot_gasket": 379.3,
+  "bot_gasket_t": 90.0,
+  "bot_gasket_mat": "PTFE",
+  "bot_limit": 260,
+  "bot_first_limit_s": 20.0,
+  "bot_first_150_s": 6.5,
+  "tc_top": 29.0,
+  "tc_bottom": 196.3,
+  "tc_bottom_60s": 86.3,
+  "tc_bottom_300s": 194.6,
+  "tc_bottom_1h": 50.0,
+  "bottom_centre": 584.9,
+  "lower_flange": 223.4,
+  "upper_flange": 71.5,
+  "pile_h_mm": 12.6,
+  "pile_top_below_joint": 202.1,
+  "runtime_s": 217.8,
+  "tc_bottom_first_100_s": 83.5,
+  "tc_bottom_first_150_s": 150.0,
+  "bot_depth": {
+   "depth_mm": {
+    "cont": 8.8,
+    "short": 8.8,
+    "decomp": 0.0
+   },
+   "width_mm": 8.76,
+   "mid_peak": 366.2,
+   "mid_peak_t": 97.1,
+   "mid_first_limit_s": 30.0
+  },
+  "top_depth": {
+   "depth_mm": {
+    "cont": 0.0,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.26,
+   "mid_peak": 71.8,
+   "mid_peak_t": 1050.0,
+   "mid_first_limit_s": null
+  }
+ },
+ "K_shot_100_puck12_liner": {
+  "kf_oring": 26.6,
+  "top_gasket": 47.7,
+  "bot_gasket": 143.2,
+  "bot_gasket_t": 278.5,
+  "bot_gasket_mat": "PTFE",
+  "bot_limit": 260,
+  "bot_first_limit_s": null,
+  "bot_first_150_s": null,
+  "tc_top": 27.0,
+  "tc_bottom": 98.7,
+  "tc_bottom_60s": 47.5,
+  "tc_bottom_300s": 91.1,
+  "tc_bottom_1h": 44.4,
+  "bottom_centre": 168.7,
+  "lower_flange": 108.3,
+  "upper_flange": 47.4,
+  "pile_h_mm": 6.3,
+  "pile_top_below_joint": 195.9,
+  "runtime_s": 263.9,
+  "tc_bottom_first_100_s": null,
+  "tc_bottom_first_150_s": null,
+  "bot_depth": {
+   "depth_mm": {
+    "cont": 0.0,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.76,
+   "mid_peak": 140.3,
+   "mid_peak_t": 278.53,
+   "mid_first_limit_s": null
+  },
+  "top_depth": {
+   "depth_mm": {
+    "cont": 0.0,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.26,
+   "mid_peak": 47.5,
+   "mid_peak_t": 1200.0,
+   "mid_first_limit_s": null
+  }
+ },
+ "K_shot_200_puck12_liner": {
+  "kf_oring": 28.2,
+  "top_gasket": 68.8,
+  "bot_gasket": 213.1,
+  "bot_gasket_t": 300.0,
+  "bot_gasket_mat": "PTFE",
+  "bot_limit": 260,
+  "bot_first_limit_s": null,
+  "bot_first_150_s": 112.9,
+  "tc_top": 28.9,
+  "tc_bottom": 151.1,
+  "tc_bottom_60s": 74.6,
+  "tc_bottom_300s": 140.5,
+  "tc_bottom_1h": 59.8,
+  "bottom_centre": 244.4,
+  "lower_flange": 164.0,
+  "upper_flange": 68.2,
+  "pile_h_mm": 12.6,
+  "pile_top_below_joint": 189.6,
+  "runtime_s": 353.9,
+  "tc_bottom_first_100_s": 131.2,
+  "tc_bottom_first_150_s": 437.5,
+  "bot_depth": {
+   "depth_mm": {
+    "cont": 0.0,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.76,
+   "mid_peak": 209.2,
+   "mid_peak_t": 330.0,
+   "mid_first_limit_s": null
+  },
+  "top_depth": {
+   "depth_mm": {
+    "cont": 0.0,
+    "short": 0.0,
+    "decomp": 0.0
+   },
+   "width_mm": 8.26,
+   "mid_peak": 68.4,
+   "mid_peak_t": 1050.0,
+   "mid_first_limit_s": null
+  }
  }
 }
