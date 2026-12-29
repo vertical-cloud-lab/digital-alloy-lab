@@ -6,10 +6,11 @@ perfect mixing 6.2-6.4 min to 1,000 ppm at 20 L/min; the CFD's low diffuser with
 allowance of 13-31 min "for dead space and porous powder". As bought the purge is none of the CFD's cases: 12 L/min
 enters through the diffuser and 8 through the nozzle (PR 506 2837a3a `wiring/GAS.md:189-192`).
 
-This script asks three things the report leans on:
+This script asks four things the report leans on:
   1. the two ends, displacement and perfect mixing, for the box's gas volume;
   2. how much a slow pocket can add at most (two volumes, exact solution, worst exchange rate found by a sweep);
-  3. when the analyzer can say so, given the sample line's lag at the purge's pressure, and the argon it costs.
+  3. when the analyzer can say so, given the sample line's lag at the purge's pressure, and the argon it costs;
+  4. the vent after a build, which is the purge run backwards: how fast oxygen comes back at the filter.
 """
 import math
 
@@ -117,3 +118,30 @@ print(f"stood open: {LAG[0]:.1f}-{LAG[1]:.1f} min of it at the purge's sample fl
 print("its valve, has no such leg; so has a cell opened only after the vent is shut and the exhaust is flowing.")
 print("\nSo the purge time is not what limits FT-1: 3-7 min in the box, 5-9 min by a true reading, 1-2 % of a")
 print("cylinder. What decides it on the machine is the reading (report: O-2), which this arithmetic cannot check.")
+
+head("4. The vent after a build: how fast the oxygen comes back where the soot is (report: G-2)")
+# Both supervisors take the vent's air as 10 L/min, marked "(estimate)" (PR 510 bda5bdc control/ftctl/config.py:42;
+# PR 562 85ab455 config.py:55). The design's own estimate for a controlled first oxidation of condensate is air "at no
+# more than about 0.3 L/min into a sealed container", or steps of 0.1, 1, 5 and 21 % O2 "pausing at each step until
+# it cools" (PR 505 59cf1d8 procedures/07h-fines-waste.md:25-27). A well-mixed box, air in, the same volume out:
+AIR = 20.9
+print("air in, L/min | box (and so the gas at the filter) reaches 0.1 %     1 %     5 %    10 %   19.5 % O2")
+for q in (10.0, 3.0, 1.0, 0.3):
+    row = []
+    for c in (0.1, 1.0, 5.0, 10.0, 19.5):
+        t = V_MESHED / q * math.log(AIR / (AIR - c))            # min
+        row.append(f"{t * 60:5.0f} s" if t < 2 else f"{t:5.1f} min")
+    print(f"   {q:5.1f}      |                                         {row[0]:>9s} {row[1]:>9s} {row[2]:>9s} {row[3]:>9s} {row[4]:>9s}")
+# Oxygen a fresh layer of condensate can take up: an oxide skin of 2-4 nm on particles of 20-100 nm.
+print("\nwhat a fresh layer of fume can take up (my estimate): a 3 nm oxide skin on 50 nm particles is")
+frac = 1 - ((50 - 6) / 50) ** 3
+for m in (0.24, 0.71, 2.38):                                  # g of fume a T3 build, checks/gas_checks.py section 7
+    al = m * frac
+    o2_L = al / 26.98 * 0.75 * 8.314 * 298.15 / 85_600 * 1000
+    print(f"   {m:4.2f} g of fume: {frac:.0%} of the metal, {al:.2f} g, {al * 31:.0f} kJ, {o2_L:.2f} L of oxygen "
+          f"({o2_L / 0.209:.1f} L of air)")
+print("so the air for the whole first oxidation arrives within the first minute at 10 L/min: the rate is then set by")
+print("the soot, not by the supply. At 1 L/min the same oxygen takes ten times as long to arrive, and at the design's")
+print("0.3 L/min the box needs about 3.5 h to reach 19.5 %. The vent's 10 L/min is an estimate with no basis given, and")
+print("how far the vent passivates the filter is the dust hazard analysis's own gap (PR 505")
+print("08b-dust-hazard-analysis.md:124). The uptake figures here are an estimate too: suspected, not measured.")

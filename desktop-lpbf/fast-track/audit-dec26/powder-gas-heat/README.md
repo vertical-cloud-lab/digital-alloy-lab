@@ -250,11 +250,21 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   after 3 h with the box at 6.7 %, and PR 562's timed vent goes to `SAFE_TO_OPEN` after 28 min with the box at
   1.3 %.
 - **Smallest fix:** (1) an air source on G-03's inlet: filtered, regulated shop air through a needle valve (the
-  enclosure has an air line), or a small diaphragm pump, set to the design's 10 L/min, with the door-top vent or the
-  exhaust as the way out; (2) the two 1/2 in. ball valves on the HEPA housing that P-08a already asks for, bought now
-  and not `later`; (3) a reading of the housing's temperature during the vent: the tool list's infrared thermometer,
-  meant for "the HEPA housing read before it is lifted" (PR 505 59cf1d8 `procedures/tools-and-supplies.csv:20`, to be
+  enclosure has an air line), or a small diaphragm pump, with the exhaust and its filter as the way out (the door-top
+  vent is unfiltered); (2) the two 1/2 in. ball valves on the HEPA housing that P-08a already asks for, bought now and
+  not `later`; (3) a reading of the housing's temperature during the vent: the tool list's infrared thermometer, meant
+  for "the HEPA housing read before it is lifted" (PR 505 59cf1d8 `procedures/tools-and-supplies.csv:20`, to be
   borrowed), will do if it is in hand, or a thermocouple taped to the housing.
+- **Start the first vents well under 10 L/min (added in the last pass; suspected, not measured).** The 10 L/min is
+  the design's estimate of "slowly", with no basis given. At that flow the gas reaching the filter passes 1 % O₂ in
+  7 s and 5 % in 38 s. The oxygen a fresh layer of soot can take up is small by my estimate (0.06-0.6 L for a T3
+  build's fume, 2-24 kJ of heat), so all of it is there within the first minute and the rate is set by the soot,
+  not by the supply. At 1 L/min the same ramp takes ten times as long
+  ([`checks/purge_time.py`](checks/purge_time.py) §4). The design's own figure for a controlled first oxidation is
+  air at "no more than about 0.3 L/min into a sealed container", or steps of 0.1, 1, 5 and 21 % O₂ "pausing at each
+  step until it cools" (PR 505 59cf1d8 `procedures/07h-fines-waste.md:25-27`), and its dust hazard analysis lists
+  "how far the vent passivates the HEPA" as a gap (`08b-dust-hazard-analysis.md:124`). So fit the needle valve,
+  start near 1 L/min with the housing's temperature watched, and raise the flow only while it stays cool.
 - **Who, when:** the gas thread; parts on the Jan 4 order; working before the first aluminum build (dry runs and
   bare-plate tracks don't need it).
 
@@ -1380,4 +1390,4 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when; and which argon valve a safe stop leaves open |
 | [`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py) | runs the supervisors of PR 510 and PR 562 with the Pi's four thermocouple inputs open, as they are with MON6 deferred |
 | [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
-| [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs |
+| [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs; and the vent, the same sum backwards: how fast oxygen returns at the filter (G-2) |
