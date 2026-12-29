@@ -468,6 +468,15 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   If the answer is "not yet", build level and say so, and give MK-09a slots that allow 0 to 1.5° later; the
   collar and tube would then be remade if the tilt is adopted.
 - **Who, by when.** Sterling, before Jan 4 (MK-09a's order) and Jan 6 (MK-10c).
+- **Added after the comparison.** The Dec 18 review (`shop/rubber-duck-dec18.md` lines 532 to 546 and 615 to 626)
+  has the same shifts and the same conclusion that a shim alone can't do it, and asked for "a CAD run on the
+  head's mount, by FT-0 in the box, about Jan 26". That date is after MK-09a's order and MK-10c's cut, which is
+  why this audit moves the decision to Jan 4. Its ray trace (`shop/duck/out/window_cone.json`, read by the lead
+  run) adds two limits for the redraw. The collar's Ø80 floor ring stays on the tube's center while the beam
+  moves with the head: over the T3 blanks the beam clears the ring by 5.9 mm level, 1.4 mm at 1.5° and misses by
+  0.3 mm at 2° (0.8 mm at 1.5° if the lens's telecentricity k2 is 0.58 and not 0.60), so 1.5° is the most this
+  collar allows unless the ring is opened or moved toward the front. And the cover-slide holder as drawn (Ø92 at
+  (0, −3)) clips the same beam by 0.6 mm at 1.5°; the review's Ø94 at (0, −5) clears by 1.3 mm.
 
 ### M-18 Four plates on the Jan 4 list would be cut from Dec 11 files that the design has since left, and the screws on the list are for the other version of them (should-fix before the order)
 
@@ -631,8 +640,8 @@ sheets and redid the sums behind the top items (`optics-fit/lead_recheck.py`). R
 | O-3 | Lid stop | the lid swings into the camera, collar and lens | should-fix (M-13) | two swing checks |
 | O-4 | MK-09a's pattern | matches none of the maker's holes; no window for the sockets | should-fix (M-05) | the maker's positions worked out by the lead run from the sheet |
 | O-5 | The tilt | not drawn, can't be shimmed, changes eight pieces | should-fix: decide (M-17) | rotation redone by the lead run |
-| O-6 | Cover-slide holder MK-02d and MK-02e | its Ø92 opening is the tightest aperture over the T3 plate: 1.5 to 2.5 mm of margin if the lens's pivot is 394 mm above the bed (the repo's value) and 1 to 2 mm short if it is 460 mm; LINOS's sheet gives no pivot. MK-02e is on the Jan 4 list as a flat piece 26.6 mm tall, from "1/2 in. plate", with screws its own note says "no longer reach" | should-fix for MK-02e (settle stock and screws before it is ordered); later for the bore (a cheap remake; measure the pivot with the guide beam first, or open it to about Ø96) | margin redone by hand by the lead run; MK-02e's note read |
-| O-7 | Kentek dump's stand and lens holder | not drawn, and the README's spacing can't be built: a 26 mm beam needs the target 136 mm under a lens at z 120, which is 36 mm above the deck, and the dump is 114 mm long. Standing on the deck on elbow fittings its face is at about z 90: with the cover-slide holder in, the beam is 11 mm at the absorber's tip (about 820 W/cm² on axis against the maker's 150 W/cm²; about 130 W/cm² on the cone's 9° surface). With the window and slide out and the lens in the window's seat it is 27 mm and 138 W/cm². The maker's drawing gives the body one 8-32 thread in its side and four 4-40 on a 57.1 mm circle in its front face, and nothing on its back but the two water fittings | should-fix: draw the stand (a clamp round the Ø69.8 body or on the 8-32, aperture up, 28 mm or more under the back for elbows) and a lens plate for the window seat before S2 full power (Jan 25) | thin-lens sums redone by the lead run, equal to the helper's within 3 % |
+| O-6 | Cover-slide holder MK-02d and MK-02e | its Ø92 opening is the tightest aperture over the T3 plate: 1.5 to 2.5 mm of margin if the lens's pivot is 394 mm above the bed (the repo's value) and 1 to 2 mm short if it is 460 mm; LINOS's sheet gives no pivot. MK-02e is on the Jan 4 list as a flat piece 26.6 mm tall, from "1/2 in. plate", with screws its own note says "no longer reach" | should-fix for MK-02e (settle stock and screws before it is ordered); later for the bore (a cheap remake; measure the pivot with the guide beam first, or open it to about Ø96) | margin redone by hand by the lead run; MK-02e's note read. Added after the comparison: the Dec 18 review traces the two mirrors separately, and its x mirror pivots about 527 mm above the bed, beyond this audit's 460 mm. Its rule at the model's heights (`optics-fit/levels_check.py`) leaves the holder's lower lip the tightest opening over the T3 blanks: +0.3 mm by its own trace at k2 0.60 (+0.8 mm paraxial), −0.4 mm at k2 0.58. Size the new bore with two pivots: its Ø94 at (0, −5) gives +0.5 mm level and +1.3 mm at 1.5° |
+| O-7 | Kentek dump's stand and lens holder | not drawn, and the README's spacing can't be built: a 26 mm beam needs the target 136 mm under a lens at z 120, which is 36 mm above the deck, and the dump is 114 mm long. Standing on the deck on elbow fittings its face is at about z 90: with the cover-slide holder in, the beam is 11 mm at the absorber's tip (about 820 W/cm² on axis against the maker's 150 W/cm²; about 130 W/cm² on the cone's 9° surface). With the window and slide out and the lens in the window's seat it is 27 mm and 138 W/cm². The maker's drawing gives the body one 8-32 thread in its side and four 4-40 on a 57.1 mm circle in its front face, and nothing on its back but the two water fittings | should-fix: draw the stand (a clamp round the Ø69.8 body or on the 8-32, aperture up, 28 mm or more under the back for elbows) and a lens plate for the window seat before S2 full power (Jan 25) | thin-lens sums redone by the lead run, equal to the helper's within 3 %. Added after the comparison: 138 W/cm² is the on-axis peak where the beam meets the cone's tip. At the plane of the aperture's face the same beam is 23.1 mm across and peaks at about 190 W/cm² (95 W/cm² averaged over the 1/e² circle), so this layout passes the maker's 150 W/cm² only if that figure is meant at the absorber or as an average. The maker's sheet doesn't say which: the optics audit should settle it before the stand's height is fixed |
 | O-8 | MK-22b's bore | 27.10 mm in the program; the collimator's diameter is from a photo (27.4 +2.1/-1.8). The drawing and the shop plan both say "measure before boring", the program has no stop for it | should-fix: measure the collimator (it arrived Dec 28) and put the number in the program before Jan 6 | MK-22b's tolerance note and `cnc-compare.md` read by the lead run |
 | O-9 | MK-10a's length | 108.9 mm butts on the flange and the collar with no gap; the head can come down only 4 mm (4.85 on the Wiegmann) before the lens lands on the collar's floor, and a lid that bulges pushes the collar up the lens | later, but free now: cut it about 105 mm, or leave its last facing cut until the real lid and a focus test | level table redone from the model's levels |
 | O-10 | Collar's two set screws | both on one side, on a body 1.8 mm smaller than the bore: the collar can cock | later: three screws at 120° while MK-10c is on the mill | |
@@ -693,7 +702,7 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | MK-10a beam tube, center section | yes, by its length | the lid's top is 0.85 mm lower against the powder plane, which the collar's slide on the lens takes up; the feet's 3.18 mm doesn't change it (box, bed and head rise together). As drawn the tube butts at both ends and leaves the head only 4 mm of downward focus travel (O-9): cut it about 105 mm, or leave the last facing cut until the real lid is measured. The tilt decision changes its top end (M-17). Program P-02 must be fixed first in any case |
 | MK-10c lens collar | no | the box doesn't change it, but three other things do: the tilt decision moves its spigot 5.0 or 7.5 mm (M-17), its switch holes are wrong (F-05: leave them out), and its two set screws are on one side (O-10). Hold it until the tilt is decided |
 | MK-22b collimator adapter | no | unchanged by the box. Measure the collimator first and put its diameter in the program (O-8); program P-04 |
-| MK-03s Macor standoffs | no | unchanged |
+| MK-03s Macor standoffs | no | unchanged, and no finding here changes them. PR 504 has no program for them: its README still lists "Macor on the ST-25Y: ask the shop" as open, and the shop plan's fallback is to make them by hand |
 | MK-19b camera port block (on the lid) | by its place, not its shape | unchanged shape. Its place on the smaller lid: the screws are 3.8 mm from the gasket's edge, and the camera on it is the first thing to meet the head when the lid opens (M-13). Program P-01 must be fixed first. Its window and seal are deferred and not on the Jan 4 list: the block can wait, and its bore needs a blank (M-21) |
 | MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps. Their windows and lights are deferred too: the blocks can wait, and the two bores need blanks (M-21) |
 | MK-06a piston rod | no | not the box: the drive decides its length (M-07) and M-10 its end's squareness |
@@ -851,6 +860,17 @@ Things seen on the way that belong to another of the eight audits. None is rated
   from its correction file or manual before K is trusted.
 - The cover-slide holder's Ø92 opening clips the T3 plate's corners if the lens's pivot is higher than the
   repo's 394 mm (O-6). LINOS's sheet gives no pivot height.
+- The Dec 18 review (line 613) asked for the model's aperture check to give each mirror its own pivot
+  (k1 = k2 − 29.88/F in `ft_model.beam_rect`) "by Jan 11". At 499a3a4 the model still uses one pivot. That
+  review's rule at the model's heights is in `optics-fit/levels_check.py`: the bought window flange MK-02b
+  clears the T3 blanks by 1.9 mm at k2 0.60 (the review's −0.8 mm came from window heights 15.7 mm lower than
+  the model has had since Dec 10), and the holder's lower lip is the tightest opening (O-6).
+- The dump's diverging lens is Ø6 with a 5.4 mm clear aperture. The Dec 18 review (lines 1174 to 1180) puts
+  3.8 W on its rim at 400 W if the collimated beam is 7.5 mm and centered, and 20 W at 1 mm off. The lens
+  plate proposed for the window seat (O-7) needs a way to center the lens on the parked beam, or the larger
+  lens that review lists as the alternative.
+- The scan head's water push-ins are 6 or 8 mm, to be measured on the head (Dec 18 review, line 842). The
+  Jan 4 list leaves the tubing and fittings to be chosen, so nothing is wrong yet.
 - The Kentek's 150 W/cm²: peak or average, on the beam's cross-section or on the cone's surface? The answer
   decides whether the cover-slide holder can stay in for the power steps (O-7).
 - The plate zero is set cold; hot it is off by -0.02 to +0.18 mm (stacks table). The plate's level is not
@@ -879,6 +899,14 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The recoater's cable hole (back wall, x -125.4, z 40) has no gland drawn or listed for it (M-12).
 - The Kentek's two ports are 1/4 in. BSPP with push-ins for 10 mm tube (the maker's drawing). The elbows the
   dump's layout needs (O-7) have to be BSPP; the README's NPT push-ins are for the hose side.
+
+**Build modules and motion (PR 562, PR 484)**
+- If the BYU-built recoater of PR 484 is used, it adds two holes in the box's left wall (Ø40 and Ø12) and ten
+  M5 holes in the deck (Dec 18 review, lines 749 to 757). Neither is in the box programs or in MK-01 (M-02,
+  M-03). PR 484 numbers its pieces MK-40 to MK-49, and PR 562 uses MK-40 and MK-41 for other pieces.
+- The round-3 fab review (`fab/review-r3.md`, Nov 28, on the earlier programs) left two items open that it
+  rated fine in aluminum: ramp entries into pockets and profiles, and the work-holding recorded per plate. This
+  audit did not re-test either on PR 504's programs.
 
 **Fasteners and procedures**
 - Loctite 243 is rated to 180 °C and the bed runs at 200 °C; the torque table assumes dry threads while the
