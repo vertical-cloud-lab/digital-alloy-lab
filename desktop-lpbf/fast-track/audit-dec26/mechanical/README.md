@@ -2,14 +2,83 @@
 
 Issue 661. Report only: nothing in the design, the orders or another PR was edited.
 
-**Status of this file: cold findings complete (2026-12-29, 00:36 UTC).** Everything below was written before
-opening the earlier reviews (`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`,
-`study-rev-a1/review/system/`). The comparison with those reviews, the last second-way confirmations, the five
-findings that matter most and the readiness line follow in later pushes.
+**Status of this file: complete (2026-12-29, about 03:00 UTC).** The cold findings (M-01 to M-21 and the program,
+fastener and optics tables) were written and pushed before the earlier reviews were opened (00:36 UTC). The
+comparison with those reviews, and what it added (M-22, and notes marked "added after the comparison"), came
+after. The first run of this audit ran out of allowance at 01:43 UTC; a retry on another model finished it from
+the same branch.
+
+## Summary
+
+**Ready after named changes; not ready as it stands.** Before the Jan 4 orders: hold the scan head's six support
+plates and MK-02e until they are redrawn from the measured head with the tilt decided, redraw the deck plate,
+drop the Saginaw, Zaber-stage and MK-15d rows, change four screw rows, buy classed piston rails, and put the 80/20
+cut list on the cart. Before machining: fix the two lathe programs, and re-post the six box programs from the
+measured Wiegmann before the box goes on the mill. Of the cuts planned from Jan 6, only MK-22b (once its collimator is measured) and
+the Macor standoffs can go ahead now.
+
+**The five findings that matter most**
+
+1. **The scan head can't be hung as drawn** (M-05, M-18, M-17; must-fix for one note). Its plate's four screw
+   holes miss all three of SCANLAB's threaded holes by 16 to 76 mm, and the plate covers the head's power socket.
+   The brackets miss their tapped holes by 4.8 mm. Four of the six pieces would be laser-cut on Jan 4 from files of
+   Dec 11, and three of those files no longer match the drawings: in one, the beam's opening is 13.5 mm too high.
+   And one drawing tells the shop to "tap the housing" of the used head. Strike that note today. The head arrived Dec 28: measure its face,
+   decide the 0°, 1° or 1.5° tilt (it moves the hole pattern, not a shim), and redraw the six as one set before
+   ordering any.
+2. **The box programs, the deck and the hold-down are for the old box** (M-01, M-02, M-03, M-20, M-22). Run as
+   posted, the lid program bores the window about 15 mm off the beam and cuts latch holes the new lid doesn't need.
+   The deck's 5.5 mm stud holes can't pass the box's 3/8 in. studs. The Wiegmann has no holes in its back, and
+   its back feet run into the frame's corner brackets. The pressure relief, which is now the box's only vent (the
+   old box's door lifted at +22 mbar; this lid doesn't), doesn't fit the new lid where PR 506 draws it. With the
+   exhaust blocked and no relief, the floor would start to yield in 2 to 3 seconds. Redraw the deck before Jan 4,
+   with the T3 overflow cup's way out. Re-post the box programs from the delivered box, with the hold-down holes
+   and the relief and vent holes, before the box goes on the mill.
+3. **The f-theta lens may hit the used head's second mirror** (M-16, must-fix, ten minutes). The lens is designed
+   for a 20 mm-beam head and asks for 18.5 mm from the mirror's axis to its rim. This 25 mm head, as modeled, gives
+   14.1 mm, and a mirror big enough for a 25 mm beam reaches 2 to 5 mm below the rim's plane. Measure from the
+   lens seat to the mirror's lowest edge before the lens is first screwed in. If it is under about 22 mm, make a
+   threaded spacer ring.
+4. **Three Ø28 holes in the box with nothing to close them** (M-21, must-fix before the laser fires into the box).
+   The box programs bore the camera port in the lid and two light ports in the walls, while their windows and
+   seals are deferred and on no list. One looks down at the bed. Make three metal blanks with gaskets (an hour)
+   and leave the two port-block jobs off the Jan 6 queue.
+5. **The piston drive has no mechanical design, and the order still buys pieces for the stage it replaced** (M-07,
+   should-fix). FT-1 can't move its bed without the BYU-built drive, which has parts on the Jan 4 list but no
+   model, drawing or program. Meanwhile MK-15a, MK-15b and two screw rows for the dropped Zaber stage would be
+   bought on Jan 4, and MK-15c and the 84.6 mm rod cut from Jan 6, where PR 562's layout needs a rod about 160 mm
+   long. Drop those rows, decide the drive's layout before the rod is cut, and buy a classed pair of rails: the
+   unclassed pair on the list can tilt the T3 plate by several layers over a build.
+
+Next after these: two lathe programs that must not run as posted (P-01, P-02); the 80/20 order's missing cut
+list and the frame-stiffness decision (M-14, M-15); screws that bottom before they clamp (F-03a, F-03b), one of
+them on the plate that carries the scan head; nothing to stop the lid against the head (M-13); and the plate level
+(M-10).
+
+**Ratings after the comparison.** Must-fix (could hurt someone, damage the laser or head, or stop the machine):
+the "tap the housing" note (M-05, O-1), the lens and mirror measurement (M-16), the open ports (M-21), and lathe
+programs P-01 and P-02. Should-fix (a week or about $500): M-01 to M-05, M-07, M-08, M-10, M-11, M-13 to M-15,
+M-17, M-18, M-20, M-22, P-03, P-04, P-06, P-09 and P-10, F-01 to F-03b, F-05, O-3 to O-8. Later: everything else.
+Each must-fix and should-fix item names two ways it is known in its "How known" line. The comparison moved P-08
+from should-fix to later, and added M-22 and the classed rails (in M-07).
+
+**What has to happen, by when**
+
+| By | What | Findings |
+|---|---|---|
+| Today | strike "tap the housing or use its cover screws" and holes A from MK-09f | M-05, O-1 |
+| Dec 30, when the box and head are in hand | measure the box (wall gauge, the feet, whether the hinge pin pulls, lid flatness and offsets) and the head's entrance face, sockets and objective seat; measure the collimator | M-01, M-02, M-05, M-16, O-8 |
+| Before the Jan 4 orders | hold MK-09a, c, d, e, f, g and MK-02e until redrawn as one set with the tilt decided; redraw MK-01 (stud slots, the T3 cup's cut-out, PR 562's port), flat or machined; drop rows E1 (B0093), E1 alt, E1 (B0088), E6 (B0087), B0151, B0152, B0154, B0186, B0187; four screw rows: B0037 to M6 x 12 for a machined flange (M6 x 20 flat heads for a laser-cut one), B0183 to M3 x 25, the box's hold-down to M6 x 14, the stage's base screws to low-head M3 x 8; a classed rail pair for A08; the 80/20 cut list and the diagonals decision; the chiller planned on the floor. When the port blocks are made, they need 2-1/4 and 2-3/4 in. bar, not rows B0555 and B0556's 2 and 2-1/2 in. | M-01, M-03, M-05, M-07, M-08, M-14, M-15, M-17, M-18, M-20, F-03, F-13, P-06 |
+| Before the Jan 6 cuts | fix P-01 and P-02; put the collimator's measured diameter in MK-22b's program; hold MK-10a and MK-10c for the tilt, MK-06a for the drive's layout and its end callout; take MK-15c off the queue; leave MK-19b and MK-21a for later | P-01, P-02, O-8, M-07, M-10, M-17, M-21 |
+| Before the lens is first fitted (S1 optics, from Jan 8) | the mirror-to-seat measurement | M-16 |
+| Before the box is cut (S2, Jan 22) | re-post the six box programs from the measured box: hold-down holes, relief and vent holes (the relief moved 14 mm), PR 506's Ø6 rivet-nut holes for the lid switch at its new place, no latch cutouts, the glands' holes; a redrawn key bracket; a lid stop; three port blanks | M-01, M-02, M-04, M-12, M-13, M-21, M-22 |
+| Before the first purge (FT-0, Jan 26) | the relief fitted and proven with PR 506's own test | M-22 |
+| Before the laser fires into the box | the three port blanks in place | M-21 |
 
 ## What was audited, and at which commits
 
-Every branch head matched the commit named in the task.
+Every branch head matched the commit named in the task, when the audit started (Dec 28, 22:20 UTC) and again at
+01:50 UTC on Dec 29.
 
 | Topic | PR | Commit |
 |---|---|---|
@@ -19,8 +88,11 @@ Every branch head matched the commit named in the task.
 | Build modules (port plates, tall module) | 562 | 85ab455 |
 | Hopper | 511 | cc3a034 |
 | Gas monitoring and powder | 517 | 4395741 |
-| Wiring and gas | 506 | 2837a3a |
+| Wiring and gas (its `wiring/drawings/` read after the cold pass: M-04, M-12, M-22) | 506 | 2837a3a |
 | Power and safety | 500 | 7fdcf98 |
+| Procedures (read for P-07c, P-07d and the open items) | 505 | 59cf1d8 |
+| Commissioning marks (read for check 1) | 508 | c7437d4 |
+| Compared after the cold pass: the assumptions audit, the ablation study, the scan controller's system review | 561, 564, 653 | 7df1093, 1edb650, 43c39a4 |
 
 How the model was checked: the committed assembly `cad/out/ft-1.step` is from Dec 9 (113 parts) and no longer matches
 `cad/ft_model.py` (last changed Dec 17), so the current model was rebuilt from `ft_model.py` at 499a3a4 (599 parts,
@@ -66,11 +138,13 @@ If the box turns out to be 16 ga (1.5 mm) rather than 14 ga (1.9 mm), measured w
 Nothing on the Jan 4 order list depends on 1.9 against 1.5 mm. The lid's and floor's flatness as received matter more
 than the gauge.
 
-## Findings (cold, provisional ratings)
+## Findings
 
 Rating: must-fix = could hurt someone, damage the laser or head, or the machine can't work; should-fix = would cost a
 week or about $500; later = everything else. "How known": M = measured on the files, C = calculated, D = maker's data
-sheet or drawing, S = suspected.
+sheet or drawing, S = suspected. M-01 to M-21 were written cold. Their ratings stood after the comparison with the
+earlier reviews, except P-08 (now later). M-22 and the notes marked "added after the comparison" came from the
+comparison.
 
 ### M-01 The Wiegmann can't be bolted down the way the design holds the box (should-fix)
 
@@ -262,6 +336,15 @@ sheet or drawing, S = suspected.
   that length: FT-0's bought collar works on a longer rod, with 90 mm to the bench top. Then draw the plates and
   the bench opening.
 - **Who, by when.** Sterling decides; the rows before Jan 4; the rod's length before MK-06a is cut (the shop queue starts Jan 6).
+- **Added after the comparison (A, PR 561).** Two drive items this audit lacked, both A's, both open.
+  - *The rails (should-fix, at the Jan 4 order).* Row A08 buys an unclassed pair, "2 x MGN12 rail, 150 mm, with
+    2 x MGN12H carriage blocks", from a marketplace. A gives the plate's tilt change across 112 mm over a 15 mm
+    build as 20 to 25 µm for class C rails and 100 to 190 µm for unclassed ones (A `README.md` item 9, row STR-19):
+    up to six 30 µm layers of wedge on the T3 plate. Buy a classed pair from a rail maker on Jan 4, or give the
+    rail base a tilt adjustment, and run A's dial-indicator test before the first T3 build. How known: A's
+    recompute (R15b), and the order row, which states no class or maker.
+  - *Back-drive (later).* The bed's ~22 N against an unpowered threshold of 25, 45 or 85 N (row STR-18). Measure it
+    on the built drive and fit a brake only if it is under twice the weight, as A says.
 
 ### M-08 Jan 4 rows the box change makes wrong (should-fix, a few minutes each)
 
@@ -394,6 +477,13 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   as the tap test's expectation, judged by spot motion and test tracks. Say which in `fixturing.md` and the
   README.
 - **Who, by when.** Sterling, before the 80/20 cart is sent (Jan 4).
+- **Added after the comparison (A, PR 561, `recompute/R06-stiffness-requirement/`).** PR 562's rule keeps the mode
+  15 % or more from the pump's 28.75 Hz and the fans' 33.3 Hz. Those two bands cover every frequency from 24.4 to
+  38.3 Hz (28.75 x 0.85 to 33.3 x 1.15), so no frame this design can reach meets the rule: not the frame as drawn
+  (about 21 and 26 Hz), and not the diagonals (31.6 Hz). A's own conclusion is the way out: "build the T-slot frame
+  as drawn only if fans and pump stay off the frame and bench". The chiller isn't bought yet: plan it on the floor
+  beside the bench, on hoses, and soft-mount the fans. That doesn't settle the diagonals; it changes what the tap
+  test is judged against.
 
 ### M-15 The 80/20 order has no cut list (should-fix before Jan 4)
 
@@ -549,6 +639,10 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **Smallest fix.** Slots 2 mm long for the clamp's two M2 screws in wall A (MK-28a, MK-08a), set against a
   feeler on the block at assembly.
 - **Who, by when.** The hopper's author (PR 511), before the hopper walls are ordered (needed Jan 28).
+- **Added after the comparison (A, row POW-06).** The hopper's lips are specified 1.0 ± 0.15 mm above the powder
+  plane, and they hang from the same chain as the cord, so they can't hold that either. Let the adjustment move
+  the whole hopper: slots for the bracket's carriage screws or in the arm's notch, set with feelers on the well
+  top. Then set the cord on its own slots.
 
 ### M-20 The T3 bed's overflow cup can't come out, and the fix is in the deck plate that is ordered on Jan 4 (should-fix before MK-01 is ordered)
 
@@ -649,7 +743,7 @@ lines behind its top items. Ratings here are the lead run's.
 | P-04 | MK-22b collimator adapter | in setup C the 3.3 mm drill's holder meets the flange unless its nose is Ø28 or less | should-fix | helper's CAD intersection; line 27 read |
 | P-06 | port blocks | drawings and order rows have 2 in. and 2-1/2 in. bar; the programs need 2-1/4 and 2-3/4 in. | should-fix (order the right bar on Jan 4) | rows B0555, B0556 read; the lead run read the two programs' headers (`st25y/O21921`: 2.25 in. bar, `O22111`: 2.75 in.) against the fab pack's stock lines |
 | P-07 | MK-15c rod-end block | the clamp-screw hole is drilled Ø4.5 through both halves, so the far half can't be tapped M4 | later: the piece is probably obsolete (M-07) | line 38 of `haas/O11534` read |
-| P-08 | every drilled hole | drills run at up to 188 m/min, about ten times the library's own comment, long drills included | should-fix (set at the machine if not re-posted) | formula in `fab/tools.py` |
+| P-08 | every drilled hole | drills run at up to 188 m/min, about ten times the library's own comment, long drills included | later (re-rated after the comparison: R3 found 188 m/min safe for carbide drills in aluminum; it is too fast for high-speed steel and for long-series drills, and the shop sets speeds at the machine) | formula in `fab/tools.py` |
 | P-09, P-10 | all later setups | work offsets named from stock corners that are gone; one tool number meaning different tools | should-fix | helper's survey |
 
 The rest (P-05 and P-11 to P-34) are in `programs/findings.md`; none of them is on a piece that is bought on
@@ -869,6 +963,126 @@ and the deck spans to within 28 to 48 mm of the walls, which brings this down to
 (deck bending 0.9 µm per mbar, the floor's edge strip about 0.4 to 1). Rated later, with one rule and one check:
 never run with the port plate unbolted from the deck, and at commissioning put a dial indicator between the plate
 and the well top and change the box's pressure by 5 mbar.
+
+## Comparison with the earlier reviews
+
+Written after the cold findings were pushed. Sources, read in full by two helpers and by the lead runs. Every quote
+the labels below rest on was re-read in the files.
+
+- **RD:** the Dec 18 shop review, `shop/rubber-duck-dec18.md` (written Dec 19; "L" = its line numbers), with its
+  scripts and outputs in `shop/duck/`. **R3:** the round-3 fab review, `fab/review-r3.md` (Nov 28). R3 is about
+  round 2's FreeCAD mill programs, not PR 504's.
+- **A:** the assumptions audit, PR 561 (7df1093), `assumptions-audit/` (row ids are `assumptions.csv`'s).
+- **B:** the ablation study, PR 564 (1edb650), `ablation/`.
+- **S:** PR 653's system review (43c39a4), `control/scan-controller/study-rev-a1/review/system/`.
+
+Labels: **new**; **new (box change)** or **new (drive change)** for items that exist only because of those changes;
+**known, still open**; **known, fixed**; **partly** (the earlier review has part of it); **earlier conclusion
+wrong** (the side this audit thinks is right is named, with the evidence below).
+
+**No finding is "known, fixed".** The design files these reviews would change (`fab/out/pieces.json` of Dec 15,
+`cad/ft_model.py` of Dec 17, PR 504 and PR 562 of Dec 18) all predate RD, and none of the listed branches has moved
+since Dec 26. Every earlier ask in the mechanical scope that this audit touches is
+still open at 499a3a4 and the listed PR heads. The fixes that did go in are earlier reviews' own items: R3's
+program fixes (`fab/README.md` lines 467 to 475, except ramp entries and per-plate work-holding, which it marks
+not done), and the two 80/20 end-tap rows, which the Jan 4 list drops as RD asked (L1954).
+
+**The three parts open on Dec 19 are still open.** Port plate S (RD L745: "Port plate S isn't drawn"; RD asked
+for a drawing by Dec 28), the Kentek dump's stand and lens holder (RD L1164: "the stand (MK-31) and the lens holder
+aren't drawn"; asked for by Jan 6 and Jan 11, L1266 and L1299 to 1305), and the 1.5° head tilt (RD L615 to 626:
+"Make the head tilt a planned part, not a fallback"). None of the three is in `fab/out/pieces.json`,
+`cad/ft_model.py` or any PR head. They are rows 1, 7 and 8 of "Needed but not drawn".
+
+| Id | Label | Where the earlier review has it | Note |
+|---|---|---|---|
+| M-01 | new (box change) | none | A's and B's frame models hold the Saginaw on its four back screws (A `areas/STR-notes.md`: "box 15 kg on 4 x M6") |
+| M-02 | new (box change) | RD L350 to 352 (a fallback box: "Check the door and flange against the box's cutout drawing before ordering") | no review opened the box programs |
+| M-03 | new | none | RD's own list buys the four 3/8-16 nuts and MK-01 unremarked |
+| M-04 | new (box change); partly drawn in PR 506 | PR 506's slotted key bracket and sealed rivet nuts, for the Saginaw (M-04's note) | B's F1 would halve the switch's two screws: earlier conclusion wrong, below |
+| M-05 | new | none | RD's list buys MK-09a, MK-09d and MK-09f as drawn, and its arrival check of the head (L1811) measures no holes |
+| M-06 | partly; known, still open | RD L1164, L1246, L1392 (the dump, the tilt and the used stage as separate gaps); A row PW-16 (the used X-LSM150A in the firmware) | the box and the drive are new; `ft_model.py` still draws the EKSMA dump, the Zaber piston and the Saginaw |
+| M-07 | partly (drive change); known, still open | RD L745 to 746: "The tower, hanger and carriage-arm plates of the 120 mm drive aren't drawn either."; A row STR-17 (the drive's step precision) | RD's own list kept MK-15a, MK-15b, B0186 and B0187. A adds two drive items this audit lacked (below) |
+| M-08 | new (box change) | RD L781 to 782, for MK-01's row only | |
+| M-09 | partly | RD L743: "MK-07 as drawn can't seal that port." | that O51002 still cuts MK-07's holes is new |
+| M-10 | partly | A `recompute/R15b-screw-piston-precision/result.md`: "the plate must be leveled to the recoater at layer 1 (3-point adjustable plate or shimmed platen)" | A's cause is the rails' tilt, not the rod's end; neither says the design lacks the means. Still open: no jack, shim or spherical seat in `pieces.json` |
+| M-11 | known, still open | the fab pack's own note on MK-06c, "NOT RESOLVED (#363)" | not in RD, A or B; the web's strength is new |
+| M-12 | partly | A row GAS-02: "PR 535 says the diffuser and vent are not in the CAD" | the hole sizes, the programs and the glands are new; PR 506 places the vent and the relief (M-22) |
+| M-13 | new | none | B sets the lid aside as bought (B `README.md` lines 291 to 292) |
+| M-14 | earlier conclusion wrong (A, B) | A rows STR-03 and STR-04: 33.7 and 33.2 Hz, "as drawn"; B `results/structure/README.md`: "FT-1 is at 33 Hz as drawn." | both are the g4b variant with two portal diagonals, which the CAD and the order don't have (below). A adds the fan-and-pump rule (below) |
+| M-15 | partly | RD L1954 (the end taps only) | no review has a cut list |
+| M-16 | partly | RD L421 to 423: the same 4.4 mm (LINOS asks 23.0 mm from the Y mirror to the first lens surface, the head gives 18.6), used only for telecentricity | no review saw a risk to the mirror or asked for a measurement |
+| M-17 | known, still open; B's fix wrong | RD L537 to 541 and L615 to 626 (the same 5.2 and 7.8 mm; a CAD run "by FT-0 in the box, about Jan 26"); B `README.md` line 270: "Add a 1° tilt shim under the scan head" | RD's date falls after MK-09a's order and MK-10c's cut, so this audit moves the decision to Jan 4. B's shim can't make the rotation (below); RD L539 also rejects the shim, for the return it gives |
+| M-18 | partly | RD L619 to 621, L719 to 721 | RD took the flat rows as matching the drawings, and found such mismatches only in the Xometry files (MK-05, MK-26, MK-29b) |
+| M-19 | partly | A rows POW-27 and STR-21 (the cord's lowest point "depends on installation"); A row POW-06: "lips 1.0 ± 0.15 above the powder plane" | the missing adjustment and the ±0.4 mm stack are new. A's ±0.15 mm on the hopper's lips can't come from the same chain either: M-19's adjustment should move the whole hopper, lips and cord together, not the cord alone |
+| M-20 | partly; known, still open | PR 505's P-07c (its author found the trapped cup on Dec 17); A `recompute/R09-powder-per-build/result.md` (16.6 g a Ø40 build, 54 g a tensile build) | A has the amount, not the trapped cup |
+| M-21 | known, still open | PR 505 `procedures/README.md` section 4, item 14; B's candidate M2 would also drop the port windows (rows B0462, B0472, "one per port (camera, two lights)") | |
+| M-22 | new (box change) | A row GAS-23 and PR 506 `wiring/GAS.md` have the blocked-exhaust rise (0.23 s from +10 to +22 mbar; 52 mbar/s) | both assume the Saginaw door's corners lift at +22 mbar |
+| P-01 to P-07 | new | none (R3 reviewed round 2's programs; RD opens no program) | for P-07, R3 L145 lists the same hole only as a deep one |
+| P-08 | earlier conclusion differs, unresolved | R3 L99 and L389: "safe; feeds at 50-70 % of the charts' low end" (against charts for carbide and aluminum drills) | same 188 m/min in both. R3 is right for carbide drills, this audit for high-speed steel and for long-series drills at 18 to 33 diameters out; the shop's drills decide it. Re-rated later (it is set at the machine). R3's comment fix went in wrong: `fab/tools.py` line 56 now says "~ 19 m/min" where 60000/d rpm is 188 m/min |
+| P-09, P-10 | partly | R3 L173 and L316 to 318: "The G54 origin is the piece's model origin. It is outside the stock in 20 setups" | R3's fix (G54 from the stock's top front-left corner, `fab/README.md` line 472) is the convention that P-09 finds broken in the later setups, whose stock corners are gone |
+| F-01 to F-13 | new | none: no review has a slot depth, a screw length, a torque or a thread condition | B's H2 (aluminum standoffs for the Macor) keeps their length, so F-03b's screw would still bottom |
+| O-1, O-3, O-4, O-9 to O-13 | new | none | RD L1274 makes window-out power steps routine, so O-12 bites at S2 |
+| O-2 | partly | as M-16 | |
+| O-5 | known, still open | as M-17 | RD names three pieces to change; this audit counts eight |
+| O-6 | earlier conclusion wrong in part, both ways | RD L434 to 457 and `shop/duck/out/window_cone.json` (two pivots, the bought MK-02b's Ø88 bore "is" the limit at −0.84 mm); B `README.md` lines 80 to 81 and 114 (the window's 90 mm aperture is short of 94.6 mm) | RD is right about two pivots (this audit's cold check used one). RD and B used window heights 15.7 mm lower than the model has had since Dec 10 (commit 489e21c0). At the model's heights with two pivots, the holder's lower lip is the tightest opening over the T3 blanks, as this audit said, but with less margin than it said: +0.3 to +0.8 mm at k2 0.60 and −0.4 mm at 0.58 (`optics-fit/levels_check.py`). MK-02b clears by 1.9 mm and the window by 2.8 mm, so RD's and B's alarms about the bought window parts fall away |
+| O-7 | known, still open; RD's spacing wrong | RD L1158 to 1164: "the target must sit about 137 mm or more below the lens (draw it at 140), at z −17 or lower" | the same distances (137.2 against 136.4 mm), but z −17 is not reachable: a 114.3 mm Kentek standing on the deck on elbows has its face at about z 90 (O-7). RD had not read Kentek's drawing (its own words, L1164) |
+| O-8 | partly | A row LAS-04 (the collimator is "about 27 mm across" from photos) | the bore and the program's missing stop are new |
+| O-14 | partly | RD L1174 to 1188 (3.8 W on the rim at 400 W, centered; 20 W at 1 mm off; an Ø8 lens as the alternative) | already in "For the other audits" |
+| S (PR 653) | no overlap | | the system review has no mechanical finding. Two pass-ons: the board's PERMIT RESET button "is on no station" (its S4 and W7: a place on the station drawing), and "The enclosure must hold it passively" (rule LAS-13), which rests on the wall gauge (see "What depends on the unconfirmed wall thickness") |
+
+### What the earlier reviews have, in the mechanical scope, that this audit didn't
+
+| Item | Source | Its state | What this audit does with it |
+|---|---|---|---|
+| The relief and a blocked exhaust | A row GAS-23; PR 506 `wiring/GAS.md` section 3 | open, and made worse by the box change | **new finding M-22** (should-fix) |
+| The piston rails' tilt over a build | A `README.md` item 9 and row STR-19: "The screw piston's rails may tilt the plate by most of a layer over a build." (20 to 25 µm across 112 mm over 15 mm for class C, 100 to 190 µm unclassed) | open: Jan 4 row A08 buys an unclassed pair, "2 x MGN12 rail, 150 mm", from a marketplace | **added to M-07, should-fix at the Jan 4 order:** buy a classed pair from a rail maker (A's "fit H-class rails or a tilt adjustment"), or give the drive's rail base a tilt adjustment; A's dial-indicator test settles it |
+| The piston's back-drive | A row STR-18: the bed's ~22 N weight against an unpowered threshold of 25, 45 or 85 N, "so measure it and fit a brake only below 2x the weight" | open | added to M-07 as a check for the drive's design (later) |
+| Fans and pump against the frame's modes | A `recompute/R06-stiffness-requirement/result.md`: "build the T-slot frame as drawn only if fans and pump stay off the frame and bench"; PR 562's 15 % rule | open | **added to M-14.** No frame frequency from 24.4 to 38.3 Hz is 15 % clear of both the pump's 28.75 Hz and the fans' 33.3 Hz, so neither the frame as drawn (about 21 and 26 Hz) nor the diagonals (31.6 Hz) meet that rule. It is met by where the chiller and fans stand, not by the frame: the chiller isn't bought yet, so plan it on the floor beside the bench, on hoses, and soft-mount the fans |
+| The T3 hopper's capacity | A `README.md` item 7 and row POW-11 (198 g needed, about 175 g to the brim) | open: PR 511 makes only the Ø40's hopper taller | for the powder audit. One mechanical number for it: MK-28's rim is at z 95 above the powder plane and the cover-slide holder's underside at z 125.5, so the T3 hopper's walls have about 25 mm of room (`ft1_parts.json`, rebuilt model); at 30 x 57 mm inside, 10 to 15 mm more wall covers A's shortfall. MK-28's walls are on the Jan 4 outside-pieces list |
+| The hopper's lips | A row POW-06 | open | folded into M-19 (above) |
+| MK-05 discs: the uploaded STEP is Ø39.60 with plain holes, the drawing Ø39.80 with countersinks and a blasted top | RD L633 to 700 (verdict "change") | RD exported a corrected STEP; whether it reached Xometry isn't recorded | later for the fit (RD: the heater plate guides it, "the substrate only has to stay inside it"; about an hour of countersinking); the blast is for the optics audit |
+| B's swaps of the 80/20 cart (S1: eight base 30-2565 supports dropped) | B `results/structure/README.md` | not applied | tested by B on the g4b frame only: re-check on the frame that is ordered before taking it (M-14) |
+
+### Earlier conclusions this audit thinks are wrong
+
+1. **A and B: the frame "as drawn" is at 33 to 34 Hz.** All 25 stored runs, and both reviews, are variant g4b
+   (`front_lower_back_g4b`, with two portal diagonals). `cad/ft_model.py` line 162 builds g3, and the Jan 4 list has
+   no diagonal. This audit's beam model, which reproduces 33.7 Hz under the repo's assumptions, puts g3 at about 21
+   and 26 Hz on the bench (±4 Hz) (M-14). The number for the frame that is ordered is the tap test's.
+2. **B: "Add a 1° tilt shim under the scan head" (about $50).** The head hangs from the face of MK-09a, and the
+   tilt turns in that face's plane. A wedge between head and plate turns the head about an axis lying in the face,
+   so it can't make that rotation at all. The tilt has to be in MK-09a's hole pattern (M-17). RD L539 calls the
+   shim the wrong case for another reason: it leaves the lens axis 6 mm nearer the plate and returns 3.0 W.
+3. **B's F1: halve the screws on "low-load joints".** Its list includes the lid interlock switch's two M4 (row
+   B0438, two to one), the sealed port blocks' twelve nuts (B0461, to six), MK-22a's four M4 into the input stack
+   (B0488, to two) and the dump stand's one M6 (B0330, to half). A safety switch on one screw can turn and miss its
+   key, and Omron mounts the D4NS with two M4. A sealed block on half its screws loses its seal, and MK-22a carries
+   the head's input mirror block. Keep them all. Not applied: the Jan 4 list still has the full counts.
+4. **RD: the dump's target "at z −17 or lower".** Below the reach of a 114.3 mm dump standing on the deck (O-7).
+   The same spacing went into the design README's section 3.2, item 4.
+5. **RD: the bought MK-02b's Ø88 bore is the T3 blanks' limit, −0.84 mm (L457); B: the window's 90 mm aperture
+   is short.** Both used window heights 15.7 mm below the model's. At the model's heights they clear by 1.9 and
+   2.8 mm, and the unmade cover-slide holder is the limit (O-6).
+
+**This audit's own cold conclusions that the comparison corrected:** O-6's margin (1.5 to 2.5 mm with one pivot;
++0.3 to +0.8 mm with two); M-15's "B0024 has no part number" (the row is marked to drop); M-12's "say where it
+connects" (PR 506 does, M-22); M-04's "not drawn as a made piece" (PR 506 draws a slotted bracket for the
+Saginaw); the sealing table's unsealed lid-switch screws (PR 506 seals them with closed-end rivet nuts).
+
+### Numbers that differ
+
+| What | This audit | Earlier review | Why |
+|---|---|---|---|
+| First head-to-bed mode on the bench | about 21 and 26 Hz (g3, as drawn and ordered) | A 33.7 and 33.2 Hz; B 33.3 Hz | g4b against g3 (above) |
+| The same g4b frame at 10.37 kg | 21.3 (share 0.45) and 31.6 Hz | 24.5 (share 0.36) and 33.2 Hz (`analysis/out/fea/fixturing.md` line 253) | a beam model against the solid model; partly a bench-top mode crossing A's 0.5 share line. Agreement within the beam model's ±4 Hz |
+| Window stack heights | the model's: lid bore z 163.8 to 165.7, window 167.7 to 172.7 | RD and `shop/duck/`: z 148.1 to 150.0 and 152.0 to 157.0 | RD's from `process/out/ft1t3-optics.md`, older than commit 489e21c0 (Dec 10) |
+| Margin at the Ø92 holder, T3 blanks | +0.3 to +0.8 mm at k2 0.60 (after the comparison) | RD +0.33 mm at 0.60, −0.40 at 0.58 | now the same method; RD's own trace is the lower figure |
+| Return into the fiber's core, level and at 1° | 4.65 and 1.3 W (the design README's, V-coated slide) | B 4.1 and 1.1 W, 0.89 W with the wedge (uncoated slide, as bought) | different slides; for the optics audit |
+| Box mass in the frame models | the Wiegmann alone 10.7 kg (24 lb), about 22 kg dressed | A and B: "box 15" kg | the Saginaw's figure |
+| Deck | 9.53 ±0.43 mm rolled, as the order's file buys it | A: 10 mm (the drawing's faced plate) | M-18 |
+| Lid seal and lift | a poured polyurethane bead on a 6 mm land; 0.02 mm of sag between clamps at +50 mbar | A: a silicone sponge gasket on an 8 mm land; PR 506: corners lift at +22 mbar | the Saginaw's door |
+
+No torque, screw length, fit or clearance in this audit is contradicted: no earlier review has any.
 
 ## For the other audits
 
