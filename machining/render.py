@@ -650,7 +650,8 @@ class Renderer:
                              smooth_shading=True, specular=0.8, specular_power=40)
             a2 = pl.add_mesh(hm, color=MD.C["holder"], smooth_shading=True, specular=0.6, specular_power=30)
             a3 = pl.add_mesh(nose, color=MD.C["nose"], smooth_shading=True, specular=0.3)
-            a4 = pl.add_mesh(head, color=MD.C["head"], smooth_shading=False, specular=0.2)
+            # the head is see-through, so it doesn't hide the cut when the tool is on the camera's side
+            a4 = pl.add_mesh(head, color=MD.C["head"], smooth_shading=False, specular=0.2, opacity=0.22)
             for a in (a1, a2, a3, a4):
                 a.SetVisibility(False)
             self.tool_actors[tn] = (a1, a2, a3, a4)
