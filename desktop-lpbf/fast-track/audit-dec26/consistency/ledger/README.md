@@ -49,7 +49,8 @@ ledger topic is in [`dor.csv`](dor.csv).
   search of TEYU's product pages (search summaries, not page reads) shows the DN at 14.4 A on one table and 16.3 A
   on another, and 17.4 A on none.
 - **Smallest fix:** choose; set A06, A21 and L10w to the choice; ask Boss whether SKU 400019 ships as a DH or DI
-  and whether it is in stock; find $40 under the cap or accept it.
+  and whether it is in stock; find the money under the cap or accept it: $40 by `budget.py`, about $500 once the Dec 19 change lines on the
+  Jan 4 list are counted (`shop/out/jan4-totals.json`; corrected Dec 29).
 - **Who and when:** Sterling, by Jan 4. The list's own latest order day is Jan 6.
 
 ### L02. The ledger still orders the rev A board
@@ -99,8 +100,9 @@ ledger topic is in [`dor.csv`](dor.csv).
   need-by Dec 31, and a line that drops the loose plug. PR 500 `7fdcf98` `adds.csv` A494-7 and A494-8: a loose
   L6-20P plug on 3 m of 12/3 SJOOW, 12 AWG "so the laser's cord is protected by circuit A's 20 A breaker".
   PR 506 `2837a3a` `adds.csv` A49: a second loose L6-20P plug.
-- **What goes wrong:** the molded cord works only if the laser has an IEC C14 inlet, and no file says what inlet
-  it has. After PRs 500 and 506 merge, the plug is carried twice while the list drops it. The need-by has passed.
+- **What goes wrong:** the molded cord works only if the laser has an IEC C14 inlet. `parts.csv` L1 says it has
+  one, from the listing's photos; PR 500 says "a terminal block". Nobody has read the laser itself yet.
+  (Corrected Dec 29: this first said no file states the inlet.) After PRs 500 and 506 merge, the plug is carried twice while the list drops it. The need-by has passed.
 - **Which is current:** not decidable from the repo. It is decided by the laser's rear panel, due Dec 28.
 - **How I know:** measured on the files (three independent places). Not verified: the inlet.
 - **Smallest fix:** read the inlet on arrival; keep one cord line and delete the other two.
@@ -186,8 +188,9 @@ ledger topic is in [`dor.csv`](dor.csv).
 - **Place:** `budget-35k/adds.csv` A07 and A08 and the same rows of `shop/out/jan4.csv` (PR 294 `499a3a4`): a
   200 mm SFU1204 ball screw kit and two 150 mm MGN12 rails. PR 562 `85ab455` `adds.csv` A07 and A08: 250 mm and
   200 mm, "the 200 mm ... is too short for the tall build module's 120 mm stroke", the screw mounted flipped.
-- **What goes wrong:** the list orders the short parts. The screw kit has the piston's longest lead (8 to 12
-  working days), so a second order costs two weeks on the tall module.
+- **What goes wrong:** the list orders the short parts. By the list's own estimate the screw kit and rails are
+  2 to 5 working days away (`shop/out/jan4.csv` rows A07, A08), so a second order costs about a week on the tall
+  module. (Corrected Dec 29: this first gave 8 to 12 days, which is the motor cable's lead, row A14.)
 - **Which is current:** PR 562's, if the tall module stays in the plan. Inferred, not checked: the longer
   parts also fit the shallow modules.
 - **How I know:** measured on the files. Second, PR 562's design files agree with its ledger:

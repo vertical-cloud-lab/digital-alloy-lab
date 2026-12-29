@@ -289,8 +289,10 @@ named in its entry.
   - Bench: the Jan 4 list buys one (row B1) and PR 500's `install/bench-assembly.md` (`11a2923c`) is written for
     it; PR 562's `budget-35k/decisions.csv` (`f1e5007f`) uses the bench already in CB 154 and counts the saving.
 - **What goes wrong:** machining starts Jan 4-6 with no drawing for four pieces of the piston, and the frame,
-  bench, screw and rails are ordered Jan 4 for a layout that has not been chosen. The screw kit has the longest
-  lead of the piston's parts (8 to 12 working days), so a wrong length costs two weeks (L20).
+  bench, screw and rails are ordered Jan 4 for a layout that has not been chosen. By the list's own estimate the screw kit
+  and rails are 2 to 5 working days away, so a wrong length costs about a week and under $100 (L20; the cold
+  report said 8 to 12 days and two weeks, which is the motor cable's lead, not the screw's). The frame and the
+  bench are the lines that cannot be changed cheaply after Jan 4.
 - **How I know:** measured on the files. **Second check:** my own stack-up from catalog sizes
   ([`checks/piston_stack.py`](checks/piston_stack.py)): 208 mm between the box's underside and the bench top; the
   drive is about 293 mm long with the 200 mm screw and 343 mm with the 250 mm one, so it ends 85 or 135 mm under
@@ -310,7 +312,10 @@ named in its entry.
   body of `series.md`, `shop/order-now.md`); the CW-6000DN in the power budget, PR 500's `install/`, PR 506's
   wiring and PR 510's config; `README.md` section 3.2 "Water", which still puts the dump in the series loop.
 - **What goes wrong:** the list orders a chiller about $800 dearer than the budget carries, which fails the cap
-  by $40 on PR 294 alone (rerun of `budget.py`). TEYU's page gives 0.4 to 10.1 A for the DH and DI and 7.5 to
+  on PR 294 alone: by $40 on a rerun of `budget.py`, and by about $500 once the Dec 19 change lines are counted.
+  (The Jan 4 list's own totals, `shop/out/jan4-totals.json`, are $1,256 above the plan it started from, $798 of
+  that the chiller and its freight; `budget.py` reads `adds.csv`, which has none of those lines. The Dec 19 review
+  said "about $400 over". The cold report gave only the $40.) TEYU's page gives 0.4 to 10.1 A for the DH and DI and 7.5 to
   17.4 A for the DN: with the booster's 5.0 A, a DH or DI is 15.1 A on the 20 A circuit and a DN is 22.4 A. The
   booster and its dry-run relay are on no electrical list. At 45 psi a blocked laser line reaches about 3.4 to
   3.7 bar, at or over IPG's 3.5 bar limit.
@@ -458,7 +463,9 @@ sheet (the vendor's page refused the runner and a search found none).
   cuts and counts a line two PRs both cut once (PRs 517 and 562 both cut the same $680 of cylinder parts). By
   that estimate the merged plan has about $1,350 to spare; with five assembled boards about $1,200; with the
   CW-6000 and its freight about $400; and if the bench is bought as the Jan 4 list says, it is about $350
-  **over**. The Wiegmann box and the round 6 board are priced in no file.
+  **over**. The Wiegmann box and the round 6 board are priced in no file. Take about $460 off each of these
+  figures for the Dec 19 change lines that no `adds.csv` carries, unless they repeat lines the open PRs add
+  (not measured): about $900 to spare, about $0 with the CW-6000, about $750 over with the bench as well.
 - **Fix, who, when:** in [`merge/README.md`](merge/README.md); whoever merges; the cap result before Jan 4.
 
 ## Later
@@ -471,7 +478,7 @@ sheet (the vendor's page refused the runner and a search found none).
 | C-10 | Hopper MK-08: the list cuts PR 294's 35 mm walls; PR 511 (`cc3a034`) made them 60 mm with a dose factor of 2.0; PR 562 still says 30 cm³ and 1.8 | PR 511 | merge PR 511 before the list is regenerated |
 | C-11 | Leak test: PR 506 passes at 83 s from +5.0 to +3.0 in. w.c.; PR 510's monthly mark (5 mbar in 10 min) is 6 times tighter, so a box that just passes one fails the other ([`checks/decay_marks.py`](checks/decay_marks.py)) | PR 506 for commissioning | say the monthly mark is a trend check, or align them |
 | C-12 | PR 562's port, dowel holes and port plate S are in no file under `fab/` or `cad/`; PR 504 has lathe programs for parts the vendor made; PR 517 changes stock after PR 504 posted its programs | | draw the port in `fab/parts.py` before MK-01 is cut |
-| C-14 | Idle argon flow: 5 L/min in `config.py` on every control branch, 2 L/min in PR 506 (set by a needle valve) | PR 506 | set `idle_flow_Lpm = 2.0` |
+| C-14 | Idle argon flow: 5 L/min in `config.py` on every control branch, 2 L/min in PR 506 (set by a needle valve) | PR 506 for the valve; undecided for the cool-down | decide it: the assumptions audit reads 2 L/min (between scans) and 5 L/min (cool-down) as two settings, and PR 506 has no 5 L/min path |
 | C-17 | The as-bought machine is the `--now` flag on PR 510 only. PR 510's `Stages.piston` and PR 562's `Motion.drive` are two switches for one choice (20 mm of travel in one, 150 mm in the other); defaults everywhere are the Zaber stages that were not bought | PR 510's as-bought set | one switch, defaulting to what was bought |
 | C-18 | PR 498's fastener schedule: 25 of 126 joints are on replaced or box-specific parts (the Zaber piston, the Saginaw's hinges, latches and studs, the EKSMA dump, MK-07); none for their replacements | PR 294 | re-cut after C-01, C-04 and C-13 settle |
 | E-06 | The as-bought piston's two 24 V switches have no feed in PR 506's wire list, which has one spare terminal (the helper rated this should-fix; I lowered it: the consequence is suspected and is a day's work at most) | | two terminals in PR 506's wire list |

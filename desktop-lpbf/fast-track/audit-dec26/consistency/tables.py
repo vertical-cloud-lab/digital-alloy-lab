@@ -215,7 +215,7 @@ CON_C = [
      "PRs 294/508/510/556/562 control/ftctl/config.py", "5 L/min",
      "PR 506 wiring/GAS.md", "2 L/min, fixed by a needle valve",
      "PR 506", "the flow is set by hardware",
-     "later", "measured on the files", "", "set idle_flow_Lpm to 2.0", "PR 506's next pass", "later"),
+     "later", "measured on the files", "", "decide it: 2 L/min between scans and 5 L/min for the cool-down may be two settings (assumptions audit GAS-18); PR 506 has no 5 L/min path", "PR 506's next pass", "later"),
     ("C-15", "part", "MK-05 discs: countersinks",
      "PR 294 fab/parts.py line 1022 (fbc41e0a); fab/out/xometry/step/current/MK-05.step (0605bf17)", "three countersunk M2 holes (in the drawing and in the Dec 19 STEP)",
      "PR 294 budget-35k/bought.csv 'L8 + bed'", "the STEP the vendor has shows plain holes; order on hold since Dec 20",
