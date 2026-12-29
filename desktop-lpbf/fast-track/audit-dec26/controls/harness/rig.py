@@ -368,6 +368,10 @@ class Rig:
         self.xy2 = xy2
         self.beat_mod = beat_mod
         self.cfg = cfg or Config()
+        if os.environ.get("AUDIT_NOW_SET") == "1":        # --now-set: FT-1 as bought (PR 510's Config.now_set():
+            if not hasattr(self.cfg, "now_set"):          # the screw piston on its Teensy, the used X-LSM150A)
+                raise RuntimeError("--now-set needs PR 510's config: use --control /tmp/joined510")
+            self.cfg = self.cfg.now_set()
         self.prog = program
         self.out_dir = pathlib.Path(out_dir)
         self.clock = SimClock()
@@ -535,7 +539,7 @@ class Rig:
         if self.board.get("busy") and self.w.o2 > self.o2_max_scanning:
             self.o2_max_scanning = self.w.o2
         ax = self.w.axes
-        rec, pis = ax["recoater"].pos, ax["piston"].pos
+        rec, pis = ax["recoater"].pos, self.piston_mm()
         if self.p_scan is not None and self._rec_prev is not None and abs(rec - self._rec_prev) > 1e-9 and \
                 pis > self.p_scan + 0.005:
             if not self.proud or t1 - self.proud[-1][0] > 1.0:
@@ -547,6 +551,12 @@ class Rig:
                 if once:
                     self._hooks.remove(h)
                 fn(self)
+
+    def piston_mm(self):
+        """Where the platen really is, in mm. ftctl's simulated Zaber piston keeps mm in .pos; PR 510's screw piston
+        (hw/stepdir.py FakeController, the as-bought set) keeps pulses in .pos and the platen in .true_um."""
+        ax = self.w.axes["piston"]
+        return ax.true_um / 1000.0 if hasattr(ax, "true_um") else ax.pos
 
     def when(self, pred, fn, once=True):
         """Call fn(rig) at the first clock step where pred(rig) is true (a fault injected at a machine state)."""
@@ -608,7 +618,7 @@ class Rig:
             start()
             self.lists_started += 1
             self.t_list_start = self.clock.now()
-            self.p_scan = self.w.axes["piston"].pos
+            self.p_scan = self.piston_mm()
             self.list_log.append((round(self.clock.now(), 2), (self.sup.row or {}).get("layer"),
                                   round(self.p_scan, 3)))
         self.scan.start = started

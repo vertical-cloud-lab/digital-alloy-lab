@@ -1,0 +1,151 @@
+{
+ "result": "complete",
+ "fault": null,
+ "layers_requested": 202,
+ "layers_done": 202,
+ "states": [
+  "IDLE",
+  "PURGE",
+  "HEAT",
+  "HOME",
+  "READY",
+  "PLATE_STEP",
+  "SPREAD",
+  "SCAN",
+  "LOG",
+  "RECOAT_RETURN",
+  "DONE",
+  "COOLDOWN",
+  "VENT",
+  "SAFE_TO_OPEN",
+  "STOPPED"
+ ],
+ "times_s": {
+  "purge_s": 213.5,
+  "heat_s": 816.5,
+  "ready_from_start_s": 1030.0,
+  "home_s": 4.599999999995816,
+  "startup_s": 1043.6119999999983,
+  "build_s": 1914.5100000095586,
+  "cooldown_s": 2785.9999999999995,
+  "vent_s": 1134.0,
+  "total_s": 6878.589500009557
+ },
+ "warnings": [],
+ "sim": {
+  "argon_used_L": 1541.3,
+  "laser_on_s": 0.0,
+  "trace_cell_in_air_s": 0.0,
+  "final_o2_ppm": 195238.7,
+  "plate_max_C": 202.4928343501524
+ },
+ "sim_time_s": 6878.59,
+ "prompts": [
+  [
+   1035.064,
+   "safety_reset"
+  ],
+  [
+   1038.064,
+   "laser_start"
+  ],
+  [
+   1041.066,
+   "scan_reset"
+  ]
+ ],
+ "presses": [
+  1043.822
+ ],
+ "board": {
+  "gate_requested_s": 610.80588,
+  "gate_out_s": 610.80588,
+  "gate_blocked_s": 0.0,
+  "longest_gate_s": 0.05024,
+  "latch_clears": 1,
+  "resets": 0,
+  "gate_edges": 108057,
+  "aout_with_gate_off_s": 192.33481999999998,
+  "flash_writes": 0,
+  "peak_dac_gated": 41779,
+  "frames": 687853950
+ },
+ "board_events": [
+  [
+   0.0,
+   "boot",
+   0
+  ],
+  [
+   1043.8235,
+   "latch_set",
+   0
+  ],
+  [
+   1044.075,
+   "armed",
+   0
+  ],
+  [
+   2958.588,
+   "disarmed",
+   0
+  ],
+  [
+   5744.5895,
+   "latch_clear",
+   2
+  ]
+ ],
+ "board_events_lost": 0,
+ "packets": 24468,
+ "beat": {
+  "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+  "fed": 68783,
+  "withheld": 1,
+  "errors": 0,
+  "reopen_tries": 0,
+  "reopened": 0,
+  "worst_checkin_gap_s": 2.0,
+  "worst_checkin_gap_armed_s": 0.3050000000084765,
+  "worst_feed_gap_s": 0.1000000000003638,
+  "stale_s": 2.0,
+  "period_s": 0.1,
+  "lease_ms": 400
+ },
+ "pico": {
+  "boots": 1,
+  "falling_edges": 343911
+ },
+ "timers": {
+  "tw_sync_us": 30.0,
+  "tw_hb_ms": 5.0,
+  "tw_p2_ms": 250.0,
+  "t_dwell_ms": 100.0,
+  "t_boot_ms": 50.0
+ },
+ "driver_retries": 511,
+ "layers_run": {
+  "count": 202,
+  "first": 0,
+  "last": 499
+ },
+ "end": {
+  "piston_mm": 0.5,
+  "argon_used_L": 1541.3,
+  "lists_started": 202,
+  "o2_max_while_scanning_ppm": 155.5,
+  "recoater_moved_with_part_proud": []
+ },
+ "program": "build_first_coupons_15mm.npz",
+ "control": "/tmp/wt/pr556/desktop-lpbf/fast-track/control",
+ "wall_s": 87.8,
+ "args": {
+  "layers": 500,
+  "timers": "nom",
+  "jp2": false,
+  "flash": "written",
+  "bed": null,
+  "latency_ms": 1.0
+ }
+}

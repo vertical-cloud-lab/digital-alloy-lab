@@ -26,6 +26,11 @@ that script is the only documented join.
 - Real USB: enumeration, hubs, port names.
 - The real analyzer, laser and scan head. The plant is `ftctl`'s own simulator, so anything it gets wrong is wrong
   here too.
+- The Pi I/O node's own 5 s watchdog, unless a case asks for it: `ftctl`'s simulated node has none.
+  `faults.node_watchdog(rig)` adds it (the drop is applied at the next request), from what `pinode_check.py`
+  measured on the real class. Only `hang_heatup_node_watchdog` and `joined_hold_loop_hang_mid_node_watchdog` use it.
+- A pause of the supervisor has to sit inside one of its own calls (`rig.hang_loop` from a wrapped call). A pause
+  started from a clock hook is undone when the outer sleep returns, so it is not a pause.
 
 ## Rerun
 
@@ -36,10 +41,13 @@ P=/tmp/wt/pr556/desktop-lpbf/fast-track/process/out
 $PY run_build.py $P/build_first_coupons_15mm.npz full-coupons-pr556            # the committed build, all layers
 $PY run_build.py $P/build_first_coupons_15mm.npz new-board-pr556 --flash new --layers 0 1 2
 $PY scan_programs.py                                      # every layer of the four programs, Python and C rules
+$PY scan_programs_by_hand.py                              # the same count from the files' arrays alone
 $PY faults.py                                             # every fault case on PR 556 (about 5 min on 4 cores)
 $PY faults.py --timers fast --tag pr556-fast lid_open_mid usb_scan_mid       # the board's timer corners
 $PY faults.py --control /tmp/joined510 --tag joined       # the same cases on PR 510 joined with PR 556
 $PY restart.py                                            # crash, hold and restart cases
+$PY pinode_check.py                                       # the Pi I/O node's own classes on mock pins (25 s)
+$PY no_pct_vent.py                                        # PR 562's --no-pct mode with the vent valve stuck shut
 ```
 
 Each script writes to `out/`. A case name given on the command line runs only that case.
@@ -54,7 +62,11 @@ Each script writes to `out/`. A case name given on the command line runs only th
 | `scan_programs.py` | the committed scan programs against the firmware's list check |
 | `faults.py` | fault injection: USB, sensors, valves, crashes, interlocks, board faults |
 | `restart.py` | the same build killed or faulted, then started again (PR 556 alone, and PR 510 joined) |
+| `scan_programs_by_hand.py` | the same four programs counted from the files' own arrays, with no driver or firmware code |
+| `no_pct_vent.py` | PR 562's own supervisor and simulator, with and without the percent O₂ sensor, vent valve stuck shut (finding C-01's choice) |
+| `pinode_check.py` | `hw/pinode.py`'s server and client run end to end on gpiozero's mock pins, with stand-ins for the HATs and the SOLO controllers |
 | `out/scan-programs.md` | the table behind finding C-03 |
+| `out/pinode.json` | its 15 checks (findings C-14, C-24, C-25) |
 | `out/faults-pr556.md`, `-fast`, `-slow` | one row per fault case: when the gate last passed, what the supervisor did |
 | `out/restart.json` | the restart and hold cases |
 | `out/full-coupons-pr556.json`, `out/new-board-pr556.json` | the two refusals at the start of a run |

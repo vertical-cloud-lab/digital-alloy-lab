@@ -5883,6 +5883,308 @@
   }
  },
  {
+  "case": "joined_hold_loop_hang_mid_node_watchdog",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the supervisor's loop hangs for 30 s, 1.0 s into the 3rd list",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "HEAT_TIMEOUT",
+    "message": "plate 58.8 C, block 57.5 C after 2700 s",
+    "t": 3924.3395000000546
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1035.064,
+     "safety_reset"
+    ],
+    [
+     1038.064,
+     "laser_start"
+    ],
+    [
+     1041.066,
+     "scan_reset"
+    ],
+    [
+     1098.34,
+     "hold"
+    ],
+    [
+     1218.34,
+     "resume_key_off"
+    ],
+    [
+     1221.34,
+     "safety_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1048.15,
+     0,
+     15.47
+    ],
+    [
+     1057.48,
+     1,
+     15.44
+    ],
+    [
+     1067.06,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1035.1,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1038.1,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1041.1,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1044.1,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1044.1,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1044.2,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1047.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1052.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1052.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1053.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1053.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.5,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1061.5,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1061.5,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1063.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1063.1,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1066.8,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1098.3,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: the scan controller cut the list short (FAULT after 368570 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopped)"
+    ],
+    [
+     1098.3,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1098.3,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: the scan controller cut the list short (FAULT after 368570 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopp"
+    ],
+    [
+     1218.3,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1221.3,
+     "prompt",
+     "RESUME_RESET",
+     "Open: the key is off. Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1224.3,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1224.3,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1224.3,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1224.3,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     3924.3,
+     "fault",
+     "HEAT_TIMEOUT",
+     "plate 58.8 C, block 57.5 C after 2700 s"
+    ],
+    [
+     3924.3,
+     "state",
+     "SAFE_STOP",
+     "HEAT_TIMEOUT"
+    ],
+    [
+     3924.3,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 8.847299999999999,
+   "gate_out_s": 8.8463,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1507,
+   "aout_with_gate_off_s": 2.76559,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 392429450
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 8,
+   "latch_clears": 1
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 38960,
+   "withheld": 281,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 30.006000000001222,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.1000000000003638,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
   "case": "joined_scan_usb_mid_ended_resume",
   "control": "PR 510 joined with PR 556",
   "hold": false,

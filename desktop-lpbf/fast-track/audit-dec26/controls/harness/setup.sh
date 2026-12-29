@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Recreate what the audit's rig needs, from a clone of vertical-cloud-lab/digital-alloy-lab (issue 666, audit 7 of 8).
 # It reads the pull requests at the commits the audit used and changes nothing in them:
-#   - work trees of PR 556, PR 510 and PR 653 under /tmp/wt (only desktop-lpbf/fast-track is checked out),
+#   - work trees of PR 556, PR 510, PR 653 and PR 562 under /tmp/wt (only desktop-lpbf/fast-track is checked out),
 #   - a Python environment in /tmp/venv,
 #   - /tmp/rigbuild/librig.so: rig.c with PR 556's firmware core, compiled for this computer,
 #   - /tmp/joined510: PR 510's ftctl joined with PR 556's, made by PR 556's own tests/pr510_join.py.
@@ -15,6 +15,7 @@ declare -A HEADS=(
   [pr556]=6b4855a301330012117f0a473487f684f5bb51d6   # firmware, host driver, supervisor steps for the scan controller
   [pr510]=bda5bdc4b10640a3dc3d488ec1bd880942f4d211   # hold, resume, state file, stepper piston
   [pr653]=43c39a4ef7f65bf918864cceb0aa2072256bebb6   # the scan controller board, round 6 (design/spec.md)
+  [pr562]=85ab45593b01e49cfca1073aeed597a49a20014c   # build modules: the --no-pct mode (no_pct_vent.py only)
 )
 for name in "${!HEADS[@]}"; do
   sha=${HEADS[$name]}

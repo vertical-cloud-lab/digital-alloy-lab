@@ -8,6 +8,7 @@ Writes out/faults-<tag>.json (every case in full) and out/faults-<tag>.md (the t
 """
 import argparse
 import json
+import os
 import multiprocessing
 import pathlib
 import sys
@@ -307,6 +308,47 @@ def c_hang_between(r):
     r.hang = (2, None, f)
 
 
+def node_watchdog(r, limit_s=5.0):
+    """The Pi I/O node's own watchdog, which ftctl's simulated node does not have. In hw/pinode.py, 5 s with no
+    request drops HEAT_EN, VIBRATOR, LEDS and BLOWER, and the next request does not switch them back (measured on
+    the real class by pinode_check.py). Modeled here at the next request: if the last one is more than limit_s old,
+    the four outputs drop first."""
+    io = r.m.io
+    last = [r.clock.now()]
+
+    def wrap(name):
+        orig = getattr(io, name)
+
+        def f(*a, **k):
+            now = r.clock.now()
+            if now - last[0] > limit_s:
+                for n in ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER"):
+                    if io.out.get(n):
+                        io.out[n] = False
+                        r.note(f"the I/O node's watchdog dropped {n} ({now - last[0]:.1f} s with no request)")
+            last[0] = now
+            return orig(*a, **k)
+        setattr(io, name, f)
+    for n in ("snapshot", "set", "get", "temps", "analog", "heartbeat"):
+        wrap(n)
+
+
+def c_hang_heatup_node_watchdog(r):
+    node_watchdog(r)
+    pv = r.m.plate.pv
+    state = dict(done=False)
+    pred = in_state("HEAT", 120.0)
+
+    def pv_or_hang():                    # inside one of the loop's own calls: a hook on the clock is not a hang
+        if not state["done"] and pred(r):
+            state["done"] = True
+            mark(r, "the supervisor's loop hangs for 8 s during heat-up, before the board is armed; the I/O node's "
+                    "own 5 s watchdog is modeled (it drops HEAT_EN and does not restore it)")
+            r.hang_loop(8.0)
+        return pv()
+    r.m.plate.pv = pv_or_hang
+
+
 def c_core0_hang_mid(r):
     def f(r):
         mark(r, "the scan board's processor core 0 hangs (USB, the 1 ms checks), 1.0 s into the 3rd list")
@@ -372,6 +414,99 @@ def c_head_power_mid(r):
     def f(r):
         mark(r, "the scan head loses its 15 V supplies (STATUS reads all ones), 1.0 s into the 3rd list")
         r.head(False)
+    r.when(in_list(3, 1.0), f)
+
+
+def _laser_bit_off(r, bit):
+    orig = r.m.laser.status
+    r.m.laser.status = lambda: orig() & ~(1 << bit)
+
+
+def c_laser_modulation_off_start(r):
+    mark(r, "the laser is left out of modulation mode (status bit 12 reads 0 from the start): it would emit without "
+            "the gate")
+    _laser_bit_off(r, 12)
+
+
+def c_laser_analog_off_start(r):
+    mark(r, "the laser is left on its stored set point (status bit 4, analog power control, reads 0 from the start)")
+    _laser_bit_off(r, 4)
+
+
+def c_laser_analog_off_mid(r):
+    def f(r):
+        mark(r, "the laser drops out of analog power control (status bit 4 reads 0), 1.0 s into the 3rd list")
+        _laser_bit_off(r, 4)
+    r.when(in_list(3, 1.0), f)
+
+
+def _dead(obj, names, what):
+    """From now on these methods of a device raise, as its driver would with the cable out."""
+    def boom(*a, **k):
+        raise OSError(f"{what}: [Errno 5] Input/output error")
+    for n in names:
+        setattr(obj, n, boom)
+
+
+def c_laser_link_lost_mid(r):
+    def f(r):
+        mark(r, "the laser's serial link is lost (its USB adapter pulled), 1.0 s into the 3rd list: every request "
+                "to the laser fails from then on")
+        _dead(r.m.laser, ("status", "emission", "configure", "reset_errors"), "the laser's serial port")
+    r.when(in_list(3, 1.0), f)
+
+
+def c_recoater_link_lost_between(r):
+    def f(r):
+        mark(r, "the recoater stage's link is lost (its USB cable pulled) in the recoat after the 2nd list")
+        _dead(r.m.recoater, ("move_abs", "position", "busy", "stop", "flags", "home"), "the recoater stage's port")
+    r.when(between(2), f)
+
+
+def c_io_link_lost_mid(r):
+    def f(r):
+        mark(r, "the Pi I/O node stops answering (its process died or the link to it is lost), 1.0 s into the 3rd "
+                "list: every read and every output change fails; the outputs stay as they were")
+        _dead(r.m.io, ("snapshot", "temps", "analog", "get", "set", "heartbeat"), "the Pi I/O node")
+    r.when(in_list(3, 1.0), f)
+
+
+def c_heater_link_lost_mid(r):
+    def f(r):
+        mark(r, "the heaters' RS-485 link is lost (its USB adapter pulled), 1.0 s into the 3rd list: every request "
+                "to the two SOLO controllers fails")
+        for z in (r.m.plate, r.m.block):
+            _dead(z, ("pv", "set_sv", "run", "output_pct"), "the heaters' RS-485 port")
+    r.when(in_list(3, 1.0), f)
+
+
+def c_water_flow_lost_mid(r):
+    def f(r):
+        mark(r, "the scan head's cooling-water flow switch opens (WATER_OK falls), 1.0 s into the 3rd list")
+        r.w.water_ok = False
+    r.when(in_list(3, 1.0), f)
+
+
+def c_room_o2_low_mid(r):
+    def f(r):
+        mark(r, "the room O2 monitor reads 19.0 % and its relay opens (ROOM_O2_OK falls), 1.0 s into the 3rd list")
+        r.w.room_o2_pct = 19.0
+    r.when(in_list(3, 1.0), f)
+
+
+def c_laser_supply_lost_mid(r):
+    def f(r):
+        mark(r, "the laser's main supply drops with the interlock chain closed (LASER_PS_ACTIVE falls), 1.0 s into "
+                "the 3rd list")
+        r.w.laser_ps = False
+    r.when(in_list(3, 1.0), f)
+
+
+def c_laser_back_reflection_mid(r):
+    def f(r):
+        mark(r, "the laser raises its back-reflection status bit (STA bit 3; its Ready output falls), 1.0 s into the "
+                "3rd list")
+        r.w.laser_bits |= 1 << 3
     r.when(in_list(3, 1.0), f)
 
 
@@ -528,7 +663,7 @@ def result(r, s, name):
                       heaters_running=sorted(k for k, z in r.w.zones.items() if z.running),
                       plate_C=round(r.w.Tp, 1), o2_true_ppm=round(r.w.o2, 1), o2_reading_ppm=round(r.w.o2_reading, 1),
                       o2_pct_reading=round(r.w.o2_pct_reading, 3), o2_max_while_scanning_ppm=round(r.o2_max_scanning, 1),
-                      argon_used_L=round(r.w.argon_used_L, 1), piston_mm=round(r.w.axes["piston"].pos, 3),
+                      argon_used_L=round(r.w.argon_used_L, 1), piston_mm=round(r.piston_mm(), 3),
                       recoater_mm=round(r.w.axes["recoater"].pos, 3))
     row["board"] = b.measures()
     row["o2_events"] = [(round(e["t"], 1), e.get("code"), str(e.get("text", ""))[:140]) for e in r.log.events
@@ -548,7 +683,11 @@ def main():
     ap.add_argument("--restart", action="store_true")
     ap.add_argument("--timers", default="nom", help="the board's timers: nom, fast or slow (spec.md's simulated ranges)")
     ap.add_argument("--out", default=str(HERE / "out"))
+    ap.add_argument("--now-set", action="store_true",
+                    help="FT-1 as bought: PR 510's Config.now_set() (needs --control /tmp/joined510)")
     a = ap.parse_args()
+    if a.now_set:
+        os.environ["AUDIT_NOW_SET"] = "1"
     names = a.cases or list(CASES)
     long = passing_layers(a.control, 80)
     with multiprocessing.Pool(a.jobs) as pool:

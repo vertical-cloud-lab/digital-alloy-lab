@@ -1,0 +1,79 @@
+[
+ {
+  "case": "pct_ok",
+  "result": "complete",
+  "fault": null,
+  "message": "None",
+  "t_end_s": 4959.7,
+  "o2_true_ppm_at_end": 195239.0,
+  "plate_C": null,
+  "states": [
+   "COOLDOWN",
+   "VENT",
+   "SAFE_TO_OPEN",
+   "STOPPED"
+  ],
+  "notes": [
+   "trace O2 cell sampling at 1.49 %",
+   "O2 19.5 %, plate 42 C"
+  ]
+ },
+ {
+  "case": "pct_vent_stuck_shut",
+  "result": "fault",
+  "fault": "O2_TIMEOUT",
+  "message": "vent did not reach 19.5 % O2 in 3 h",
+  "t_end_s": 14625.7,
+  "o2_true_ppm_at_end": 10844.0,
+  "plate_C": null,
+  "states": [
+   "COOLDOWN",
+   "VENT",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "notes": [
+   "trace O2 cell sampling at 1.49 %"
+  ]
+ },
+ {
+  "case": "nopct_ok",
+  "result": "complete",
+  "fault": null,
+  "message": "None",
+  "t_end_s": 5605.7,
+  "o2_true_ppm_at_end": 205721.0,
+  "plate_C": null,
+  "states": [
+   "COOLDOWN",
+   "VENT",
+   "SAFE_TO_OPEN",
+   "STOPPED"
+  ],
+  "notes": [
+   "trace O2 cell sampling 103 s into the purge (no percent sensor: on time)",
+   "no percent sensor: venting 28 min, 1.5 x the slow-mixing time to 19.5 % at 10 L/min",
+   "timed vent, 28 min (no percent sensor), plate 37 C"
+  ]
+ },
+ {
+  "case": "nopct_vent_stuck_shut",
+  "result": "complete",
+  "fault": null,
+  "message": "None",
+  "t_end_s": 5605.7,
+  "o2_true_ppm_at_end": 2400.0,
+  "plate_C": null,
+  "states": [
+   "COOLDOWN",
+   "VENT",
+   "SAFE_TO_OPEN",
+   "STOPPED"
+  ],
+  "notes": [
+   "trace O2 cell sampling 103 s into the purge (no percent sensor: on time)",
+   "no percent sensor: venting 28 min, 1.5 x the slow-mixing time to 19.5 % at 10 L/min",
+   "timed vent, 28 min (no percent sensor), plate 37 C"
+  ]
+ }
+]

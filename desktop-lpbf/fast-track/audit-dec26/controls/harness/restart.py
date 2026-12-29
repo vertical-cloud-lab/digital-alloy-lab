@@ -10,6 +10,7 @@ out/restart.md.
 import argparse
 import dataclasses
 import json
+import os
 import multiprocessing
 import pathlib
 import sys
@@ -199,6 +200,8 @@ CASES = {
     "joined_hold_scan_usb_mid": lambda L: hold_case("joined_hold_scan_usb_mid", _scan_usb, _back, L),
     "joined_hold_loop_hang_mid": lambda L: hold_case("joined_hold_loop_hang_mid", _hang, _back, L),
     "joined_hold_board_restart_mid": lambda L: hold_case("joined_hold_board_restart_mid", _core0, _back, L),
+    "joined_hold_loop_hang_mid_node_watchdog": lambda L: hold_case(
+        "joined_hold_loop_hang_mid_node_watchdog", lambda r: (faults.node_watchdog(r), _hang(r)), _back, L),
     "joined_scan_usb_mid_ended_resume": lambda L: case("joined_scan_usb_mid_ended_resume", JOINED, False, _scan_usb, "resume", L),
     "joined_board_restart_mid_resume": lambda L: case("joined_board_restart_mid_resume", JOINED, False, _core0, "resume", L),
 }
@@ -217,15 +220,20 @@ def main():
     ap.add_argument("cases", nargs="*")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--out", default=str(HERE / "out"))
+    ap.add_argument("--now-set", action="store_true",
+                    help="FT-1 as bought: PR 510's Config.now_set(), on the joined cases only")
     a = ap.parse_args()
+    if a.now_set:
+        os.environ["AUDIT_NOW_SET"] = "1"
     layers = faults.passing_layers(PR556, 6)
-    names = a.cases or list(CASES)
+    names = a.cases or [n for n in CASES if not a.now_set or n.startswith("joined_")]
     with multiprocessing.Pool(a.jobs) as pool:
         rows = pool.map(run, [(n, layers) for n in names], chunksize=1)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if not a.cases:
-        (out / "restart.json").write_text(json.dumps(rows, indent=1, default=str) + "\n")
+        (out / ("restart-now.json" if a.now_set else "restart.json")).write_text(
+            json.dumps(rows, indent=1, default=str) + "\n")
     for r in rows:
         print("=====", r["case"])
         if "error" in r:

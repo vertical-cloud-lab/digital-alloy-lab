@@ -1,0 +1,643 @@
+{
+ "branches": {
+  "pr556": {
+   "subcommands": [
+    "simulate",
+    "envelope",
+    "info",
+    "study-dwell",
+    "plot",
+    "interlock",
+    "lasers"
+   ],
+   "flags": {
+    "simulate": [
+     "--bed",
+     "--envelope",
+     "--envelope-sha256",
+     "--fault",
+     "--height",
+     "--laser",
+     "--layers",
+     "--loop",
+     "--low-between-scans",
+     "--mode",
+     "--name",
+     "--no-finish",
+     "--no-startup",
+     "--no-vent",
+     "--out",
+     "--program",
+     "--seed",
+     "--speed",
+     "--state"
+    ],
+    "envelope": [
+     "--actions",
+     "--margin",
+     "--max-dwell",
+     "--max-mode",
+     "--out",
+     "--program",
+     "--signer"
+    ],
+    "info": [
+     "--layers",
+     "--program"
+    ],
+    "study-dwell": [
+     "--g-pb",
+     "--layers",
+     "--out",
+     "--program"
+    ],
+    "plot": [
+     "--height",
+     "--out",
+     "--program"
+    ],
+    "interlock": [
+     "--bought"
+    ],
+    "lasers": []
+   },
+   "machine_put_together_in": [
+    "hw/sim.py:569"
+   ],
+   "real_backends_instantiated_in": [
+    "hw/pinode.py:5: On the PC:   RemoteIoNode(host, 5055) and RemoteZone(node, \"plate\"), RemoteZone(node, \"blo",
+    "hw/pinode.py:281: zones = {\"plate\": SoloPid(a.rs485, 1, \"plate\"), \"block\": SoloPid(a.rs485, 2, \"block\")}",
+    "hw/pinode.py:282: node = PiIoNode(zones=zones)",
+    "hw/zaber.py:83: found[role] = ZaberAxis(dev.get_axis(1), role, *SPEC[role])"
+   ],
+   "commission_functions": [
+    "chain_proof_test",
+    "dose_calibration",
+    "dose_spread_test",
+    "focus_ladder",
+    "hot_piston_test",
+    "ladder_layer",
+    "layer_mass_g"
+   ]
+  },
+  "pr510": {
+   "subcommands": [
+    "simulate",
+    "resume",
+    "envelope",
+    "info",
+    "study-dwell",
+    "plot",
+    "interlock",
+    "lasers"
+   ],
+   "flags": {
+    "simulate": [
+     "--bed",
+     "--envelope",
+     "--envelope-sha256",
+     "--fault",
+     "--height",
+     "--hold",
+     "--laser",
+     "--layers",
+     "--loop",
+     "--low-between-scans",
+     "--mode",
+     "--name",
+     "--no-finish",
+     "--no-startup",
+     "--no-vent",
+     "--now",
+     "--out",
+     "--program",
+     "--recorder",
+     "--resume-after",
+     "--seed",
+     "--speed",
+     "--state",
+     "--ups"
+    ],
+    "resume": [
+     "--hold",
+     "--inspected",
+     "--name",
+     "--now",
+     "--out",
+     "--program",
+     "--recorder",
+     "--resume-after",
+     "--stop",
+     "--ups"
+    ],
+    "envelope": [
+     "--actions",
+     "--margin",
+     "--max-dwell",
+     "--max-mode",
+     "--out",
+     "--program",
+     "--signer"
+    ],
+    "info": [
+     "--layers",
+     "--program"
+    ],
+    "study-dwell": [
+     "--g-pb",
+     "--layers",
+     "--out",
+     "--program"
+    ],
+    "plot": [
+     "--height",
+     "--out",
+     "--program"
+    ],
+    "interlock": [
+     "--bought"
+    ],
+    "lasers": []
+   },
+   "machine_put_together_in": [
+    "hw/sim.py:796"
+   ],
+   "real_backends_instantiated_in": [
+    "hw/pinode.py:5: On the PC:   RemoteIoNode(host, 5055) and RemoteZone(node, \"plate\"), RemoteZone(node, \"blo",
+    "hw/pinode.py:422: self.node = RemoteIoNode(host, port, timeout=timeout)",
+    "hw/pinode.py:469: zones = {\"plate\": SoloPid(a.rs485, 1, \"plate\"), \"block\": SoloPid(a.rs485, 2, \"block\")}",
+    "hw/pinode.py:475: loop = None if a.no_loop_solo else SoloPid(a.rs485, LOOP_SOLO_ADDRESS, \"loop\").pv",
+    "hw/pinode.py:481: node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam, ups",
+    "hw/zaber.py:146: found[role] = ZaberAxis(dev.get_axis(1), role, *MODEL_SPEC.get(model, SPEC[role]), model=m"
+   ],
+   "commission_functions": [
+    "chain_proof_test",
+    "dose_calibration",
+    "dose_spread_test",
+    "dump_layer",
+    "focus_ladder",
+    "hot_piston_test",
+    "interlock_monitor_check",
+    "ladder_layer",
+    "laser_power_check",
+    "layer_mass_g",
+    "leak_test",
+    "monthly_checks",
+    "room_o2_bump_test",
+    "tc_tolerance_C",
+    "thermocouple_check"
+   ]
+  },
+  "pr508": {
+   "subcommands": [
+    "simulate",
+    "envelope",
+    "info",
+    "study-dwell",
+    "plot",
+    "interlock",
+    "lasers"
+   ],
+   "flags": {
+    "simulate": [
+     "--bed",
+     "--envelope",
+     "--envelope-sha256",
+     "--fault",
+     "--height",
+     "--laser",
+     "--layers",
+     "--loop",
+     "--low-between-scans",
+     "--mode",
+     "--name",
+     "--no-finish",
+     "--no-startup",
+     "--no-vent",
+     "--out",
+     "--program",
+     "--seed",
+     "--speed",
+     "--state"
+    ],
+    "envelope": [
+     "--actions",
+     "--margin",
+     "--max-dwell",
+     "--max-mode",
+     "--out",
+     "--program",
+     "--signer"
+    ],
+    "info": [
+     "--layers",
+     "--program"
+    ],
+    "study-dwell": [
+     "--g-pb",
+     "--layers",
+     "--out",
+     "--program"
+    ],
+    "plot": [
+     "--height",
+     "--out",
+     "--program"
+    ],
+    "interlock": [
+     "--bought"
+    ],
+    "lasers": []
+   },
+   "machine_put_together_in": [
+    "hw/sim.py:552"
+   ],
+   "real_backends_instantiated_in": [
+    "hw/pinode.py:5: On the PC:   RemoteIoNode(host, 5055) and RemoteZone(node, \"plate\"), RemoteZone(node, \"blo",
+    "hw/pinode.py:281: zones = {\"plate\": SoloPid(a.rs485, 1, \"plate\"), \"block\": SoloPid(a.rs485, 2, \"block\")}",
+    "hw/pinode.py:282: node = PiIoNode(zones=zones)",
+    "hw/zaber.py:83: found[role] = ZaberAxis(dev.get_axis(1), role, *SPEC[role])"
+   ],
+   "commission_functions": [
+    "_duty",
+    "_means",
+    "_steady",
+    "_table_W",
+    "_tau",
+    "boiling_point_C",
+    "bond_check",
+    "burned_grid_layer",
+    "calorimetric_power",
+    "chain_proof_test",
+    "coupon_density",
+    "coupon_verdict",
+    "crossflow_check",
+    "dose_calibration",
+    "dose_spread_test",
+    "drift_check",
+    "dump_circle_layer",
+    "e230_tolerance_C",
+    "field_fit",
+    "fixed_point_check",
+    "focus_ladder",
+    "gas_density",
+    "grid_points",
+    "grid_verdict",
+    "heater_cutout_test",
+    "hot_agreement",
+    "hot_piston_test",
+    "ladder_layer",
+    "ladder_table",
+    "layer_mass_g",
+    "lens_axis_action",
+    "modulation_depth",
+    "o2_step_response",
+    "o2_verdict",
+    "pad_layer",
+    "pad_verdict",
+    "pair_rise_K",
+    "power_ladder",
+    "power_uncertainty",
+    "rung1_fit",
+    "s1_field_verdict",
+    "slide_loss",
+    "step_response",
+    "step_response_verdict",
+    "table_model",
+    "tang_value",
+    "thermostat_bench_check",
+    "thermostat_proof_test",
+    "type_t_uV",
+    "warm_tip_check",
+    "water_density_g_cm3",
+    "zero_check"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06a-operating-sop.md",
+   "line": 89,
+   "quoted": "`chain_proof_test` asks you",
+   "asks": "daily proof test of the interlock chain",
+   "needs": "function:chain_proof_test",
+   "pr556": "function exists; no command runs it",
+   "pr510": "function exists; no command runs it",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06b-service.md",
+   "line": 90,
+   "quoted": "`chain_proof_test`",
+   "asks": "proof test after service",
+   "needs": "function:chain_proof_test",
+   "pr556": "function exists; no command runs it",
+   "pr510": "function exists; no command runs it",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06a-operating-sop.md",
+   "line": 121,
+   "quoted": "Start the build in `ftctl`",
+   "asks": "start a build on the machine",
+   "needs": "cli:build",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06a-operating-sop.md",
+   "line": 200,
+   "quoted": "has no command that runs the cool-down and vent",
+   "asks": "vent after a safe stop (the procedure says: no command, by hand)",
+   "needs": "cli:vent",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06a-operating-sop.md",
+   "line": 291,
+   "quoted": "resume from its state file",
+   "asks": "resume a build after a power cut",
+   "needs": "cli:resume",
+   "pr556": "no such subcommand",
+   "pr510": "subcommand exists",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06d-alignment.md",
+   "line": 149,
+   "quoted": "guide-beam squares and cali",
+   "asks": "A4: guide-beam squares and calibration grid",
+   "needs": "cli:lists",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06d-alignment.md",
+   "line": 193,
+   "quoted": "run the routine from `ftctl`",
+   "asks": "A7 to A16: run a commissioning routine",
+   "needs": "cli:commission",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06d-alignment.md",
+   "line": 211,
+   "quoted": "`ftctl` has no command for it yet",
+   "asks": "guide laser on and off (the procedure says: no command, use a serial terminal)",
+   "needs": "cli:guide",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06e-emission-light-signs.md",
+   "line": 89,
+   "quoted": "stop the build from `ftctl`",
+   "asks": "stop a build before its first layer",
+   "needs": "cli:stop",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/06f-lockout-tagout.md",
+   "line": 123,
+   "quoted": "recoater parked, from `ftctl`",
+   "asks": "lower the piston, park the recoater",
+   "needs": "cli:jog",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/07a-hopper-fill.md",
+   "line": 124,
+   "quoted": "with `ftctl`",
+   "asks": "move the hopper to its fill position",
+   "needs": "cli:jog",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/07c-cup-overflow-refill.md",
+   "line": 76,
+   "quoted": "from `ftctl`'s console",
+   "asks": "a manual dosing stroke",
+   "needs": "cli:jog",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/07d-substrate-disc.md",
+   "line": 56,
+   "quoted": "raise the piston** with `ftctl`",
+   "asks": "raise the piston",
+   "needs": "cli:jog",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/07d-substrate-disc.md",
+   "line": 85,
+   "quoted": "with `ftctl`",
+   "asks": "bring the disc level with the well top",
+   "needs": "cli:jog",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/07e-depowder.md",
+   "line": 83,
+   "quoted": "with `ftctl`",
+   "asks": "raise the piston to the top of its travel",
+   "needs": "cli:jog",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr505/desktop-lpbf/fast-track/procedures/08a-hepa-change.md",
+   "line": 145,
+   "quoted": "has no command yet to open a valve by hand",
+   "asks": "open one argon valve to bleed the line (the procedure says: no command)",
+   "needs": "cli:valve",
+   "pr556": "no such subcommand",
+   "pr510": "no such subcommand",
+   "pr508": "no such subcommand"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 130,
+   "quoted": "commission.chain_proof_test",
+   "asks": "chain proof",
+   "needs": "function:chain_proof_test",
+   "pr556": "function exists; no command runs it",
+   "pr510": "function exists; no command runs it",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 166,
+   "quoted": "thermostat_proof_test(sup, operate, read_probe_C)",
+   "asks": "check 3",
+   "needs": "function:thermostat_proof_test",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 288,
+   "quoted": "power_ladder(sup, read_dT, flow_Lpm)",
+   "asks": "check 5",
+   "needs": "function:power_ladder",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 31,
+   "quoted": "`power_recheck`",
+   "asks": "check 5, the monthly re-check",
+   "needs": "function:power_recheck",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "missing"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 341,
+   "quoted": "Run it with ftctl in S2",
+   "asks": "check 7, the burned grid",
+   "needs": "function:burned_grid_layer",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 614,
+   "quoted": "heater_cutout_test(sup, operate, test_C=100)",
+   "asks": "check 12",
+   "needs": "function:heater_cutout_test",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 656,
+   "quoted": "first_heat_stages(sup)",
+   "asks": "check 12a",
+   "needs": "function:first_heat_stages",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "missing"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 790,
+   "quoted": "pad_layer(cfg)",
+   "asks": "check 15",
+   "needs": "function:pad_layer",
+   "pr556": "missing",
+   "pr510": "missing",
+   "pr508": "function exists; no command runs it"
+  },
+  {
+   "file": "pr508/desktop-lpbf/fast-track/commissioning/README.md",
+   "line": 857,
+   "quoted": "python bom_full.py && python reconcile.py && python orders.py && python report.py",
+   "asks": "the one literal command line in the two documents (the BOM, not the machine)",
+   "needs": "files:bom-full",
+   "pr556": "scripts exist",
+   "pr510": "scripts exist",
+   "pr508": "scripts exist"
+  }
+ ],
+ "grid": {
+  "5 mm, 113": {
+   "crosses": 113,
+   "cross_on_the_axis": true,
+   "crosses_with_center_inside_15mm": 11,
+   "crosses_whose_arms_reach_inside_15mm": 12,
+   "nearest_cross_center_mm": 0.0,
+   "L_mark_legs": [
+    [
+     1.5,
+     -25.5,
+     1.5,
+     -28.5
+    ],
+    [
+     1.5,
+     -28.5,
+     3.0,
+     -28.5
+    ]
+   ],
+   "L_mark_distance_from_axis_mm": 2.121,
+   "power_W": 40.0,
+   "speed_mm_s": 500.0
+  },
+  "10 mm, 29": {
+   "crosses": 29,
+   "cross_on_the_axis": true,
+   "crosses_with_center_inside_15mm": 4,
+   "crosses_whose_arms_reach_inside_15mm": 4,
+   "nearest_cross_center_mm": 0.0,
+   "L_mark_legs": [
+    [
+     1.5,
+     -25.5,
+     1.5,
+     -28.5
+    ],
+    [
+     1.5,
+     -28.5,
+     3.0,
+     -28.5
+    ]
+   ],
+   "L_mark_distance_from_axis_mm": 2.121,
+   "power_W": 40.0,
+   "speed_mm_s": 500.0
+  },
+  "check grid": {
+   "crosses": 97,
+   "cross_on_the_axis": false,
+   "crosses_with_center_inside_15mm": 9,
+   "crosses_whose_arms_reach_inside_15mm": 9,
+   "nearest_cross_center_mm": 7.906,
+   "L_mark_legs": [
+    [
+     -6.0,
+     -18.0,
+     -6.0,
+     -21.0
+    ],
+    [
+     -6.0,
+     -21.0,
+     -4.5,
+     -21.0
+    ]
+   ],
+   "L_mark_distance_from_axis_mm": 10.062,
+   "power_W": 40.0,
+   "speed_mm_s": 500.0
+  }
+ }
+}
