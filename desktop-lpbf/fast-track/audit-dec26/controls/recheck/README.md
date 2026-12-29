@@ -120,3 +120,35 @@ Read in PR 508's `control/ftctl/commission.py` (c7437d4), with `Supervisor.wait_
 - So the command that C-04 asks for has to run each routine inside the supervisor's own safe stop (the scan
   stopped, EMOFF, the stages stopped), as `run()` does for a build. The routines cannot be called bare from a
   Python prompt with the laser armed.
+
+## The helpers' re-check of the other rows
+
+Two helpers, run at the same time, each re-read its rows against the files at the cited commits. Each was told not
+to use the rig, its outputs or the other helper folders, and to look hardest for wrong counts, wrong lines,
+overstated effects, cheaper fixes and inflated ratings. Helper A had C-01, C-02, C-03, C-04, C-14, C-26, C-05 and
+C-15. Helper B had C-06, C-07, C-16, C-19, C-23, C-27, C-28, C-29, C-35 and C-37. Neither found a wrong count. I
+checked every correction they proposed before taking it into `../README.md`, as the third column says.
+
+| Row | The helper's verdict | My check of the correction | What changed in the report |
+|---|---|---|---|
+| C-01 | Confirmed. B0444, B0445 and B0448 are connectors and a fitting, not sensors; `:288-289` is the room O₂ check | Read the cited lines | Place `:291-299`; the Jan 4 row names the parts for what they are |
+| C-02 | Corrected: "no Pico on a purchase list" is not literally true | No Pico in PR 294's `bought.csv` or `shop/out/jan4.csv`; PR 556's `bom-full.csv` B0579 and `xy2-100/bom.csv` X01 list three Pico 2 H "for firmware bring-up before the JLC boards arrive"; PR 649's bring-up `README.md` (lines 13-15, 38-40) needs a second Pico for its bench beat. The board's own Pico 2 is in round 6's JLCPCB assembly (C41407547), so it is not a gap | Wording; the cheaper fix (B0579 onto the Jan 4 list, plus one) |
+| C-03 | Counts confirmed (216, 298, 366 by three ways); the fix incomplete, and a cheaper path missed | PR 556's `xy2-100/README.md` §5.3 says the same: `RUN_SLOW`, "with sky-writing on, 8 layers are still refused, each for a zero-length mark". `backref.make_inward` (`:155-181`) splits hatch at the foot of the perpendicular from the axis; 298 - 216 = 82 layers come from those pieces | The fix now names `RUN_SLOW`, `make_inward`, sky-writing, and the JP2 case (84 or 242 T3 layers) |
+| C-04 | Confirmed; "thirteen steps" not recounted (the list is in a folder the helper was told not to use) | None needed | None |
+| C-14 | Confirmed; the effect probably understated | PR 506 `wiring/README.md:157`: "Each GPIO gets a 10 kΩ pull-up to 3.3 V"; `pinode.py:92` `pull_up=True`; the reset is active high in MCC's library | The effect is "likely" unless the HAT's own pull-down is under about 3 kΩ; the fix moves the pull-ups too |
+| C-26 | Confirmed (113 crosses, 12 inside 15 mm, 25 of 228 vectors, the L at 2.12 mm, the 15.6 mm drop radius right) | None needed | Wording: the supervisor checks per layer and per recipe; 69 to 78 % |
+| C-05 | Confirmed; the rating borderline | The way round it is SW2 with the controller's lid off | Re-rated later; the button stays on the Jan 4 list |
+| C-15 | Confirmed; a possible cheaper path (the bought 24DIA16 on PR 510's Modbus path) | Not checked | Noted as unchecked |
+| C-06 | Confirmed: `o2_pct` is judged only as a lost signal; the purge's "cell never rose" check runs once | None needed | None |
+| C-07 | Confirmed, with a nuance | PR 556 `supervisor.py:762` computes z from the absolute layer index, `:544` parks the blade before the rise; PR 510 `:785` goes to `layer_z(resume_layer)` | A smaller fix added |
+| C-16 | Confirmed, with corrections to (b) and to (d)'s fix, and a cheaper (a) | `WATER_OK` is checked whenever armed (`supervisor.py:319`, which I had read for C-38) | (a) the M20 gland first; (b) 22 or 23 of 31, with the swaps; (d) a spare MCC 128 channel, not the `WATER_OK` string |
+| C-19 | One overstatement ("it did not" go through); SCANLAB's figure could not be checked (the saved page is a challenge page) | "Not bought" is Sterling's fact in the hand-off. I fetched the manual's page 23 (hurrySCAN 10, Rev. 2.6 e): "The residual ripple of the power source should not exceed 10 mV" pp, "Only use a power supply with soft start", "±(15+1.5) V with a maximum current of 3 A per pole"; it says nothing about the order of switching on | Sources named; the quote re-read |
+| C-23 | Confirmed (Jan 4 + 7 to 10 working days = Jan 13 to 18; the head's window Jan 21 to 25) | None needed | None |
+| C-27 | Confirmed; "arguably must-fix" by the letter | IPG's general guide and io-list L-04 give CMOS to 24 V | A note: it becomes must-fix if the unboxing shows a lower limit |
+| C-28 | Confirmed (1.071 s and 6.468 s gates; all 14 lists refused) | None needed | None |
+| C-29 | Confirmed; the numbers reproduced on the real code (5.0372 s on, 5.3233 s and 6.4679 s gate) | None needed | None (35 against 36 corners a loop moves the share by 0.2 points) |
+| C-35 | Confirmed (`otActive()` at `:68`, the check only when `dir > 0` at `:85`, both stages homed at once) | None needed | None |
+| C-37 | Wrong line: `supervisor.py:742` is the envelope check | Read `:480-484` and `:740-743` | Place `:482-483` and `:508-512`; the argon figure's basis |
+
+No must-fix or should-fix row was found wrong in substance. One was re-rated down (C-05). One effect was made
+stronger (C-14), and three fixes were made smaller or more complete (C-03, C-07, C-16).
