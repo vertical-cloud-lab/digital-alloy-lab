@@ -344,12 +344,19 @@ named in its entry.
   | The door's inner face, 1 or 5 mm lower or 5 mm higher | MK-02e (cover-slide holder cover) and MK-10a (beam tube, long) | 1 mm for 1 mm: MK-02e = that height less 199.9 mm; MK-10a = 337.3 mm less that height and less the door's thickness |
   | | MK-19b and MK-20c (camera port block and wedges, both deferred) | 0.05 mm a mm |
   | The wall, 16 gauge (1.52 mm) in place of 1.905 mm | the old piston's four rods and riser (MK-06a-d, MK-15b), MK-10a, a target stand (MK-18a) | 0.4 mm |
+  | The rails' top 3 mm lower (a foot of that thickness between the box and the rails) | no made piece; three of the frame's cut-to-length rows: the two back posts (561.0 mm), the four support posts (148.0 mm), the two side diagonals (439.8 mm) | 1 mm for 1 mm on the posts (longer back posts, shorter support posts), 0.7 mm on the diagonals |
+  | The support rails moved under the feet's holes (9.50 in. apart in place of 10.50) | none built: `fab/parts.py` refuses. Its own check on the head's flange plate MK-09a fails (line 1591 on PR 504, 1553 on PR 294), because the gantry's posts and plates take their spacing from the rails | so the rails cannot simply move in; either they stay 10.50 in. apart with something between them and the feet, or the gantry is redrawn |
 
   So three made pieces have to wait for the box. Two wait for one measurement (number 3 in the list below):
   MK-02e, which the Jan 4 list buys cut outside (its row says it can wait until Jan 7), and MK-10a, which the shop
   keeps for January. The deck plate MK-01 is also bought cut outside (row B0150, also able to wait until Jan 7)
   and waits for the studs (number 6). Eight more move by 0.4 mm or less, and are either deferred or drawn for the
-  old piston. The other 68 do not depend on the box at all. Below 199.9 mm of door height the
+  old piston. The other 68 do not depend on the box at all.
+  **For the frame order** (Jan 4 list rows B0023 and B0376, 5 to 10 working days with one working day of slack):
+  eight of its cut lengths follow the feet's thickness (measurement 7), and the cross members' 236.7 mm follows
+  the rails' spacing. The frame's other cuts in the run (the four 580 mm rails, the front posts, the
+  cross-beams, the knee braces) do not change. The cabinet stand's and the table's cuts, on the same order row,
+  are not drawn by `fab/parts.py` and were not run. Below 199.9 mm of door height the
   cover-slide holder does not fit under the door at all; the catalog's 8.00 in. body with a door pan proud of it
   suggests more than that, but the drawing has no dimension for it.
   PR 294's own `fab/parts.py` still carries MK-02e as "NOT RESOLVED (#363)" with a program for a 10.9 mm cover;
@@ -823,7 +830,13 @@ Things outside "does the design agree with itself" that turned up on the way. No
   tools for the board's bring-up (a second Pico at least) are on no list.
 - **Gas:** C-07, C-11, C-14, C-26; the door-lift pressure is unknown for the Wiegmann.
 - **Shop and machining:** C-01 (with the list of which made parts wait on the box and which do not), C-04, C-12,
-  C-13, C-15, C-31.
+  C-13, C-15, C-31. **Three made pieces carry estimated hole patterns for the scan head:** `fab/parts.py` marks
+  "PATTERN EST." on MK-09a (the head's entrance face: "SCANLAB's drawing gives M6 screws and 6 h6 pins, no
+  positions ... drill to the drawing"), MK-09f (the far face: "no holes known there") and MK-22a (the mirror
+  block's back, "drawn from listing photos"). The Jan 4 list buys MK-09a and MK-09f cut outside, PR 504 has
+  programs for them, and the head's row on PR 505's receiving sheet has no step to measure those holes. The head
+  is in hand since Dec 28: measure them before these three are cut. Also: `fab/parts.py` still carries "NOT
+  RESOLVED (#363)" on the T3 bed's piston rod MK-06c (five overlapping notches), a rod drawn for the old piston.
 - **Schedule:** C-16; the board's lead time from a Jan 4 order (L02).
 - **Supervisor:** C-03, C-17, C-21, C-22, C-26; the tests pass on a full checkout. No single branch can run the
   machine as bought: PR 556's own note says "No command builds a real machine on this controller yet"
