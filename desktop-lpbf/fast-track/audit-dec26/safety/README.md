@@ -155,7 +155,8 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     full-power scan "with the relief pallet lifted by hand". That puts a hand and a face at an open bore in the
     lid while the laser emits. It now says: prop the pallet with a shim before the box is closed, do that part
     on a bare plate and not on powder, meter at arm's length, eyewear on, and the LSO approves how. This last
-    edit was checked by nobody but me. That makes four pieces of my advice that were unsafe as first written,
+    edit was checked by nobody but me. The same sweep added a caution to the deck's pointer check in F2 (a Class 2
+    pointer, the card read from the side). That makes four pieces of my advice that were unsafe as first written,
     one of them twice (corrections 4, 15, 20 and this one). Each asked a person to do something. Read the rest
     of my advice with that in mind, and have whoever will do a thing check it before doing it.
 
@@ -622,7 +623,8 @@ the door's edge when it arrives settles it.
    wipe (P-07e) has to reach it. The blast cabinet is the same open question as for the build plates (the Dec 18
    review, section 3). Black anodize is not a substitute: it is not a scatterer, and many black dyes pass 1070 nm.
    - **The check,** on the bench before the deck goes into the box: a red laser pointer straight down on the deck
-     and a card 200 mm above it. A distinct dot, or a streak shorter than about 60 mm, means the deck still needs
+     and a card 200 mm above it. (Use a Class 2 pointer, under 1 mW. Off a shiny deck the beam comes straight
+     back up, so read the card from the side and keep faces out of the line above the deck.) A distinct dot, or a streak shorter than about 60 mm, means the deck still needs
      the blast (red light scatters more than 1070 nm does, so the test errs toward passing; the 60 mm is twice the
      length at which the sooted lid just holds). The machine's own guide beam can't do this once the bed is in: the
      field limits keep it off the bare deck.
