@@ -825,8 +825,19 @@ Things seen on the way that belong to another of the eight audits. None is rated
 
 **Optics and process**
 - The lens is a 20 mm-beam design on a 25 mm head, 4.4 mm closer to the second mirror than its sheet asks (M-16).
-- The T3 blanks' far corners are at 0.989 of the head's typical field (±66 x ±102 mm at f 254, from SCANLAB's
-  0.52 and 0.80 rad): about 1 mm inside. Confirm the head's real field on the bench before the T3 bed is made.
+- SCANLAB's sheets say the hurrySCAN 25's two axes have different maximum scan angles (typically 0.52 and
+  0.80 rad in all) and that "the maximum image field is ellipse-shaped". `process/README.md` checks the T3 blanks
+  axis by axis (0.204 and 0.240 rad against 0.26 and 0.40) and finds 14 mm to spare on the tighter axis. Against
+  the ellipse (half-axes 66.1 and 101.8 mm at f 254.4) the blanks' far corners are at 0.989 of its radius: the
+  lens axis can be 0.9 mm off in x, or 1.9 mm further from the blanks in y, before a corner is outside
+  (`stacks/field_margin.py`). Which limit holds for a 5 mm beam in a 25 mm head is a bench question. Commissioning
+  check 1 (PR 508, c7437d4) drives the guide spot only to the Ø62.1 and Ø39.8 circles, passes a lens axis within
+  ±2 mm of (0, -30) and says "carry on" up to 5 mm. In S1, drive the spot to the T3 blanks' four corners before
+  the T3 bed is made. If the ellipse holds, set the head within ±0.5 mm in x: MK-09d slides along the cross-beams
+  for that; nothing adjusts y but screw clearance.
+- `ftctl`'s `Scan.field_angle_rad = 0.35` (PR 294, 556, 510 and 653 alike) is the hurrySCAN 20's typical angle in
+  SCANLAB's 2003 brochure; the same table gives the 25 ±0.26 and ±0.40 rad. Confirm this head's bits per radian
+  from its correction file or manual before K is trusted.
 - The cover-slide holder's Ø92 opening clips the T3 plate's corners if the lens's pivot is higher than the
   repo's 394 mm (O-6). LINOS's sheet gives no pivot height.
 - The Kentek's 150 W/cm²: peak or average, on the beam's cross-section or on the cone's surface? The answer

@@ -1,0 +1,23 @@
+{
+ "half_axes_mm": [
+  66.1,
+  101.8
+ ],
+ "far_corner_from_lens_axis": [
+  52.0,
+  61.0
+ ],
+ "sum_as_drawn": 0.977,
+ "allowed_shift_mm": {
+  "+x or -x": 0.94,
+  "-y (lens away from the blanks)": 1.89,
+  "+y (lens toward the blanks)": 30.0
+ },
+ "commissioning_pass_mark_mm": 2.0,
+ "sum_at_pass_mark": {
+  "x off by 2": 1.026,
+  "y off by -2": 1.001,
+  "both": 1.05
+ },
+ "corner_outside_by_mm_at_x_2": 1.06
+}
