@@ -55,8 +55,8 @@ def description(commit=None, notes=()):
          "the back, the pot sliding out to the left): opening the clamp, reaching in, sliding and lifting the pot, the "
          "carry to the stand, and the same frames backward to refit. What isn't solved is labeled on screen:",
          "- NOT WORKED OUT YET: the arm uses a different configuration for the lever, the pot and the carry, and the "
-         "moves between them aren't solved. They're shown as cross-fades, not motion; one happens while it holds the "
-         "pot.",
+         "moves between them aren't solved. They're shown as cross-fades, not motion; two happen while it holds a pot, "
+         "one each way.",
          "- BY HAND: capping the full pot (a second cap, gasket and toggle; no arm path for it yet), and putting the "
          "clean pot where the full one was set down, since the refit runs the solved frames backward from there.",
          "A bracket on the support holds the clamp's fixed half. The clamp's sizes are estimates until a bench test, "

@@ -2,7 +2,12 @@
 
 A 103 s simulation of the UR10e, bolted down at the base the folder chose in CB 154, changing the pot of the
 all-catalog cup (`robot/catalog/`), with the Dixon toggle clamp on the upper joint. It replaces the twist-collar
-cup's clip ([RFvjUSDNbbk](https://www.youtube.com/watch?v=RFvjUSDNbbk)). The YouTube link is in `out/youtube.json`.
+cup's clip ([RFvjUSDNbbk](https://www.youtube.com/watch?v=RFvjUSDNbbk)).
+
+**On YouTube (unlisted): [cgjIHmbLaeo](https://www.youtube.com/watch?v=cgjIHmbLaeo)**, uploaded 2026-12-29 from
+commit 295302d6; `out/youtube.json` keeps the description as uploaded. That description says one of the four
+changes of configuration happens while the arm holds a pot; it's two, one each way (the captions on screen are
+right). The upload token can't edit a description, so `upload_v.py` now has the corrected text for YouTube Studio.
 
 This folder only draws. The cup and the support come from `robot/catalog/` (`cad_k.py`, `params_k.py`). The support
 includes the bracket that holds the clamp's fixed half and the alarm thermocouple's leaf.
@@ -22,7 +27,7 @@ segment ends on the run's joint angles, to 0.5° (they agree to 0.01°).
 
 | On screen | What | Why |
 |---|---|---|
-| **NOT WORKED OUT YET** (cross-fade) | the arm changes configuration 4 times: lever → pot, lift → carry, and both again on the way back | the run solved the lever, pot and carry segments on different branches (the elbow flips), and not the moves between them. Lift → carry happens while it holds the pot, so it may need a regrip |
+| **NOT WORKED OUT YET** (cross-fade) | the arm changes configuration 4 times: lever → pot, lift → carry, and both again on the way back | the run solved the lever, pot and carry segments on different branches (the elbow flips), and not the moves between them. Two of them happen while it holds a pot (lift → carry going out, carry → pot coming back), so they may need a regrip |
 | **BY HAND** | capping the full pot: a second cap, gasket and toggle (the catalog README) | no arm path for it |
 | **BY HAND** | swapping the pots in the stand | the refit runs the carry backward from the nest the full pot was set in, so the clean pot has to be there; picking it from its own nest isn't solved |
 | **PROPOSED, NOT BUILT** | checking the clamp is closed | `clamp_ur.md`'s proposal: the arm's pose, its wrist force sensor feeling the snap, an inductive sensor at the front of the plate, the leak-up rate |
