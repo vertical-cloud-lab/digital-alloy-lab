@@ -191,7 +191,7 @@ reflection spread into a lobe (the angle is the lobe's 1/e² half-width; 14 gaug
 | Deck's reflection | Spot on the lid | Absorptance 0.45 | 0.60 | 0.80 (sooted) |
 |---|---|---|---|---|
 | mirror | Ø5 mm | starts to melt after 1 to 3 min, not through in 5 | 19-31 s | 6-9 s |
-| streak ±1° (a fine faced finish, my estimate) | 5 × 9 mm | holds, at the melting point | about 1 min | 12 s |
+| streak ±1° (a fine fly-cut finish, by the estimate below) | 5 × 9 mm | holds, at the melting point | about 1 min | 12 s |
 | streak ±2° | 5 × 15 mm | holds | starts to melt at 4 min | 32 s |
 | streak ±4° | 5 × 29 mm | holds | holds | holds (within 50 K) |
 | round ±2° | Ø15 mm | holds | holds | holds, just under melting |
@@ -204,6 +204,14 @@ with a build's condensate on it goes in 6 to 30 s at 14 gauge and 3 to 7 s at 16
 build plates takes the lid out of the question at any gauge.** Where the faced deck sits between those is not
 knowable from the files. The dust analysis lists the box's walls, the window ring and the cover slide as places where
 condensate collects (P-08b §3 row 7); the lid's underside lies between them.
+
+**Which way the finish pushes it** (*calculated*, a simple model of the feed marks,
+[`checks/deck_lay.py`](checks/deck_lay.py)). Taking the feed marks as a sine wave, the streak's half-width is about
+1,600 × Ra ÷ the marks' pitch, in degrees. At the drawing's ceiling (Ra 3.2 µm, marks 0.2 to 0.5 mm apart) that is
+±10° to ±26°, and the lid holds. A good fly-cut face (Ra 0.8 µm, marks 0.5 mm apart) gives about ±2.6°, and a fine
+one (Ra 0.4 µm) ±1.3°: the rows above where a sooted lid goes in seconds to minutes. "Ra 3.2" is a ceiling, not a
+target, and a careful machinist will beat it. Here the better the finish, the worse the guard. Real feed marks are
+not sine waves, so this gives the direction and not the number; the card test in the fix below gives the number.
 
 **What it takes to get there, so the risk is not overstated.** A lit beam has to stand on the bare deck:
 - by command, which needs both field limits (host and firmware) to fail: two faults;
@@ -866,6 +874,7 @@ are its own, on Dec 25):
 | [`checks/box_weight.py`](checks/box_weight.py) | which gauge fits the catalog weight | `out/box_weight.txt` |
 | [`checks/lid_lobe.py`](checks/lid_lobe.py) | a second model of the lid (thin plate in x and y), and the lid against the width of the deck's reflection | `out/lid_lobe.md` |
 | [`checks/vent.py`](checks/vent.py) | how much air the after-build vent moves as drawn | `out/vent.md` |
+| [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
 Helpers. Five helper agents, never more than two started by me at once: makers' data sheets
