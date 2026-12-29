@@ -233,10 +233,10 @@ findings; its report is summarized at the end.
   Jan 4 cable and its nine cores by pin. The scope check at stage S1 stays the test that settles it.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days, and the same 38
   again on Dec 29 at about 02:00 UTC (retry run; Digi-Key's API refused its token, but its web page showed 14 in
-  stock as 1866-5577-ND at about 02:55 UTC, with a 17-week standard lead time: a second source for two). `budget-35k/bought.csv` still
-  has the Dec 18 order as "pending" with no order e-mail, which matches Sterling's word that the two supplies are not
-  bought. Order from stock on Jan 4; a backorder would end stage S1. (The heater supply, the HRP-600-24, is
-  bought: the same file's row H2b, ordered Dec 18 and shipped Dec 21.)
+  stock as 1866-5577-ND at about 02:51 UTC, with a 17-week standard lead time: a second source for two).
+  `budget-35k/bought.csv` still has the Dec 18 order as "pending" with no order e-mail, which matches Sterling's
+  word that the two supplies are not bought. Order from stock on Jan 4; a backorder would end stage S1. (The heater
+  supply, the HRP-600-24, is bought: the same file's row H2b, ordered Dec 18 and shipped Dec 21.)
 - **Who and when:** the supplies and the four capacitors on the Jan 4 order; the set point and bond at cabinet
   wiring; the scope check at stage S1.
 - **Blind check:** agrees on the set point and the floating midpoint. With its own resistances (76.9 mΩ a loop,
