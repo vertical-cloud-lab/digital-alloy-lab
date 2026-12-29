@@ -1,7 +1,8 @@
 # FT-1 audit, Dec 26 (4 of 8): powder, gas and heat
 
 Issue [663](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/663). Report only: no design file, order
-or other PR was changed. Written 2026-12-28.
+or other PR was changed. Written 2026-12-28; "today" below means Dec 28, and clock times are UTC (the run
+crossed midnight UTC).
 
 **Status: complete.** The cold findings were written and pushed first (commit `26fa3fc7`); the four earlier reviews
 were opened only after that, and every finding now carries a label from that comparison (last column of the table,
@@ -531,9 +532,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **What goes wrong:** the gas panel PR 506 designed can't be built from the list that will be ordered. The Jan 4
   list has the regulator, the rotameter, the solenoid valves, the check valve and the filter. It does not have:
   - **the flow cap** (an O'Keefe No. 81 orifice, W11) and **the 40 psig line relief** (W12). Together they bound
-    the argon at 96.7 and 119 std L/min. The box relief is sized to pass that flow and no more (the list's own
-    relief line says "passes 119 L/min", `shop/out/jan4.csv:288`), and it is the most a stuck-open valve can send
-    into the room (G-1);
+    the argon at 96.7 and 119 std L/min. The box relief is sized on that cap (the list's own relief line says
+    "passes 119 L/min", `shop/out/jan4.csv:288`), and the cap is the most a stuck-open valve can send into the
+    room (G-1);
   - **the box pressure gauge** (a Dwyer Magnehelic 2010, W13) and its tap and line (W14). As bought it is the only
     reading of the box's pressure. The relief's proof test reads it (PR 506 `wiring/GAS.md:143-147`); the filter's
     change point is read on it until the filter has a gauge of its own (PR 505 59cf1d8
@@ -775,7 +776,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   plate S's boss").
 - **What goes wrong:** the Ø40 bed's rod enters through a Ø57 port in the deck and the box floor. The piece that
   seals that port has no drawing on any open branch (searched all thirteen today), and the shop programs on PR 504
-  cf54bf0 still cut the old MK-07, which cannot seal it. The date the Dec 19 review set for the drawing was today.
+  cf54bf0 still cut the old MK-07, which cannot seal it. The date the Dec 19 review set for the drawing was Dec 28.
   The box has also changed since (G-8), so the port's place in the floor has to be laid out on the Wiegmann.
 - **How I know:** read on the three files; searched the open branches for the piece (PR 562 and the Dec 19 review's
   own files are the only places that name it). I missed it in the cold pass: my reading of PR 562 stayed on the
@@ -848,7 +849,7 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   is done is (O-2).
 - **Altitude.** 85.6 kPa is used throughout; 86 L/min in the box is 73 std L/min.
 - **Flow cap and feed line.** The No. 81 orifice's 96.7 std L/min and the RMC-104's readings (184 and 45 SCFH)
-  reproduce.
+  reproduce. (The orifice itself is not on the Jan 4 list: G-9.)
 - **Blocked exhaust.** 52-53 mbar/s rise; the pallet relief's weight and lift reproduce.
 - **Ø40 powder budget (PR 511)** reproduces, and both Ø40 parks are over the block.
 - **Ø40 at 27 L/min:** the box near 8.5 mbar, 8 mbar of room for the filter, and a build is a quarter of a cylinder.
@@ -887,8 +888,9 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   lines, 15 cartridges against 20 for three modules); two argon cylinders and a two-cylinder header against EHS's
   rule (G-3); the Ø40 hopper's 35 mm walls (P-5); the deck's DXF still without the Ø57 port (`jan4.csv:119`); the
   hopper arm and carriage bracket rows name the X-LSM150B and X-LSM100B, not the bought X-LSM150A (`:347`, `:391`).
-  **The list does not take in the open PRs' `now` rows (G-9).** I checked PR 506's eight gas rows by hand: none
-  is on the list. By a rough match on budget row and part number, 14 more of PR 506's 31 `now` rows (cable,
+  **The list does not take in the open PRs' `now` rows (G-9).** I checked PR 506's eight gas rows by hand: seven
+  are not on the list at all, and the eighth, the needle valve, is there once where two are needed. By a rough
+  match on budget row and part number, 15 more of PR 506's 31 `now` rows (cable,
   glands, terminal blocks, DIN rail, the operator station's parts, the door switches, the Pi input board) are
   not on it under those ids either; I did not check those by hand, and the power reviewer's change file may
   carry some under other names. The same question applies to every open PR that adds rows.
@@ -928,14 +930,15 @@ RD's sections on the stage and on receiving. Two helpers read all four in full a
 line quoted below I then read myself. RD and SYS are not powder or gas reviews, so most of what follows is against
 AA and ABL.
 
-**Nothing is "known and fixed":** no finding below was closed by a commit on any branch head as of 23:37 UTC today.
+**Nothing is "known and fixed":** no finding below was closed by a commit on any branch head as of 00:42 UTC on Dec 29,
+when the heads were last checked.
 
 ### Earlier conclusions I think are wrong
 
 1. **"Read the O₂ analyzer on room air the day it lands"** (RD `:1815`, `:1890`). Wrong for a trace cell: it cannot
    show 20.9 %, and the maker says to keep the cell's valves shut until sample gas is ready (O-2 point 5). SYS noticed
    the conflict and left it "for the receiving sheet's owner" (`7-changes.md:233`); PR 505's receiving draft has the
-   right check. This one matters today, because the analyzer is due today.
+   right check. This one matters now, because the analyzer was due on Dec 28.
 2. **The exhaust goes to the building exhaust.** AA's recomputes were briefed that way (R07 `result.md:29`: "The
    86 L/min is exhausted through the HEPA to the building"; R12 `result.md:109`: "The machine exhaust goes to
    building exhaust"), and ABL's safety list and its check-valve case assume it (`candidates.csv`, rows X6 and G3:
@@ -1074,7 +1077,9 @@ not optional); the 19.5 % alarm point (AA C46); the argon needed for a Ø40 buil
 ## Branch heads read
 
 All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf98, 556 6b4855a, 510 bda5bdc,
-505 59cf1d8, 504 cf54bf0, 562 85ab455, 517 4395741, 498 fe653cc, 508 c7437d4, 511 cc3a034, 649 24ce205.
+505 59cf1d8, 504 cf54bf0, 562 85ab455, 517 4395741, 498 fe653cc, 508 c7437d4, 511 cc3a034, 649 24ce205. The issue
+gives no commit for PR 653; it was at 43c39a4e, and the two review branches were at 7df1093a (PR 561) and
+1edb6501 (PR 564). All sixteen were checked at the start, at 23:37 UTC and at 00:42 UTC on Dec 29, and none moved.
 
 ## Method
 
@@ -1083,7 +1088,7 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
   thinly in that pass and in full only in the second: PR 508's commissioning marks and PR 504's shop programs;
   what that changed is marked at G-7, H-1, G-8 and O-2. What the comparison added is
   marked "added after the comparison" where it sits, and is collected in "Compared with the earlier reviews".
-- **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with two exceptions. Each prints
+- **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with three exceptions. Each prints
   its inputs and where they were read. The exceptions, `supervisor_as_bought.py`, `hopper_stall_sim.py` and
   `cylinder_empty_sim.py`, run a branch's own supervisor in its own simulator, because O-1, G-2, P-1 and part of
   G-3 are claims about what that code does; the inputs changed (no percent sensor, the air the breather can pass,
