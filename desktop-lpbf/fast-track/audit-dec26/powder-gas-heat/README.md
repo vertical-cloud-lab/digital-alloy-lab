@@ -775,7 +775,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   body. The design's own gap list has that last part: "Not routed: the box-air and stage-body thermocouples"
   (`video/every-step/GAPS.md:158`), and its storyboard adds that the two "have no cable or gland in the list yet,
   and the stage body thermocouple has no part" (`video/every-step/ch4/STORYBOARD.md:60`). It does not say that the
-  other three were then deferred, or that the supervisor stops without them.
+  other three were then deferred, or that the supervisor stops without them. The stage's body is worth its own
+  reading: the design's FE has the stage take "the box air's temperature" (`analysis/out/fea/thermal.md:24`) and
+  does not mention the motor's own heat, and still argon carries about 30 % less heat off a warm body by natural
+  convection than air does ([`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py)), so the
+  body will sit some kelvin above the air (suspected: I have no figure for this stage's dissipation).
 - **How I know:** read on the files (I/O list, budget, parts list, order list and the code); then run. PR 510's
   supervisor with `now_set()` and PR 562's with `pct_fitted = False`, each in its own simulator with the four
   inputs open, stop at time zero with "thermocouple 'window' open", and do the same with any one of the four
@@ -1275,3 +1279,4 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py) | runs PR 510's supervisor with the bought stage stalled in a spreading stroke: how many scans fire before it notices |
 | [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when; and which argon valve a safe stop leaves open |
 | [`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py) | runs the supervisors of PR 510 and PR 562 with the Pi's four thermocouple inputs open, as they are with MON6 deferred |
+| [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
