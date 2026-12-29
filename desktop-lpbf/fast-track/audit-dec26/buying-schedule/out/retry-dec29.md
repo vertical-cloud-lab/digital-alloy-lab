@@ -197,3 +197,19 @@ page's own:
 
 Nothing has changed. The powder itself is not what holds B4. The hold is EHS's answer on where 22 lb of it may be
 kept.
+
+### 11. The items Sterling's note lists as not bought, read again 02:47 UTC
+
+| item (Sterling's note) | list line | the page's own text and flag, 02:47 UTC | price |
+|---|---|---|---|
+| the two 15 V scan-head supplies | 11 (HDR-150-15) | Digi-Key 19, Mouser 38 (the API read of section 7, 02:34 UTC) | $37.60 each |
+| chiller, CW-6000 (the pick, if Boss confirms a DH or DI) | 156 | Boss Laser: schema.org InStock, product JSON `available: true`; no count shown | $1,395.00 |
+| chiller, CW-5200 (the list's alternative) | 14 | Boss Laser: schema.org InStock, product JSON `available: true`; no count shown | $747.00 |
+| laser cord, L6-20P to C13 (held until Facilities answers) | 22 | L-com: "Available to Ship 71" | (not shown in the page text read) |
+| 80/20 frame: 30-3030 and 45-4545 profile | 79, 82 | 8020.net: schema.org InStock (no count) | per inch, as the list has it |
+| laser eyewear, LG1 | 212 | not read again: Thorlabs's page is a script-only shell from the runner. The first run read its storefront data at 22:40 UTC on Dec 28: 140 in stock | $217.47 |
+
+All five are in stock at the vendor the list names. What holds them is not stock. The cord waits on Facilities'
+receptacle type (B7), and the chiller waits on Boss's answer about SKU 400019 and on the cap decision (B9). The
+supplies are B8's decision between the HDR pair and the linear unit. The Boss pages also carry the words "Sold out"
+in their page text, but the structured data for the product says in stock. The first run read the same.
