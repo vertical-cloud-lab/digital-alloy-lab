@@ -1,5 +1,5 @@
 diff --git a/desktop-lpbf/fast-track/control/README.md b/desktop-lpbf/fast-track/control/README.md
-index 6b185467..15aff72b 100644
+index 6b185467c..15aff72bc 100644
 --- a/desktop-lpbf/fast-track/control/README.md
 +++ b/desktop-lpbf/fast-track/control/README.md
 @@ -148,12 +148,19 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
@@ -24,7 +24,7 @@ index 6b185467..15aff72b 100644
  | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
  | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`); or the Pico 2 controller's HEAD_STATUS fault or HEAD refusal | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
 diff --git a/desktop-lpbf/fast-track/control/ftctl/commission.py b/desktop-lpbf/fast-track/control/ftctl/commission.py
-index a05fb2b5..b32d316b 100644
+index a05fb2b59..b32d316ba 100644
 --- a/desktop-lpbf/fast-track/control/ftctl/commission.py
 +++ b/desktop-lpbf/fast-track/control/ftctl/commission.py
 @@ -177,12 +177,16 @@ def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
@@ -53,7 +53,7 @@ index a05fb2b5..b32d316b 100644
 +        sup.chain_test = False
      return out
 diff --git a/desktop-lpbf/fast-track/control/ftctl/supervisor.py b/desktop-lpbf/fast-track/control/ftctl/supervisor.py
-index ee02705b..6b621c46 100644
+index ee02705b7..6b621c46d 100644
 --- a/desktop-lpbf/fast-track/control/ftctl/supervisor.py
 +++ b/desktop-lpbf/fast-track/control/ftctl/supervisor.py
 @@ -33,7 +33,7 @@ from .field import check_layer as field_check_layer, check_program as field_chec
@@ -181,8 +181,82 @@ index ee02705b..6b621c46 100644
          self.m.piston.home(wait=False)
          self.m.recoater.home(wait=False)
          if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
+diff --git a/desktop-lpbf/fast-track/control/tests/pr510_join.py b/desktop-lpbf/fast-track/control/tests/pr510_join.py
+index 02f8d5834..429576eff 100644
+--- a/desktop-lpbf/fast-track/control/tests/pr510_join.py
++++ b/desktop-lpbf/fast-track/control/tests/pr510_join.py
+@@ -110,6 +110,55 @@ def _layer_body(ours: str, theirs: str) -> str:
+                          "_layer(): the list's end")
+ 
+ 
++# C-38 (the Dec 26 controls audit; PR 294's audit-fix branch): the lid and the E-stop count before the laser is armed.
++# Its four places in supervisor.py meet four of PR 510's changes. Each rule keeps both.
++def _c38_imports(ours: str, theirs: str) -> str:
++    """supervisor.py's imports: PR 510's stroke import, and LAYER from states for C-38's LID_STATES."""
++    return _replace_once(theirs, "from .states import S, StateMachine\n", "from .states import LAYER, S, StateMachine\n",
++                         "supervisor.py: the states import")
++
++
++def _c38_poll(ours: str, theirs: str) -> str:
++    """poll(): PR 510's power, chain-watch, dew and link checks, then C-38's lid and E-stop check."""
++    if "_check_lid_estop" not in ours:
++        raise JoinError("poll(): C-38's check is no longer this branch's side of the conflict")
++    return theirs + ours
++
++
++def _c38_move(ours: str, theirs: str) -> str:
++    """move(): PR 510's stroke sampling inside C-38's guard: the move is counted, the lid and the E-stop are asked about
++    before the stage is commanded, and a fault raised in the wait stops the stage."""
++    if "self.moving += 1" not in ours or "def done():" not in theirs:
++        raise JoinError("move(): the two sides are no longer the texts this rule was written for")
++    body = theirs.replace("            ax.stop()\n            raise Fault(Code.STAGE_FAULT",
++                          "            raise Fault(Code.STAGE_FAULT")
++    body = "".join(("    " + ln) if ln.strip() else ln for ln in body.splitlines(True))
++    return ("        self.moving += 1\n"
++            "        try:\n"
++            "            self.poll()                 # C-38: the lid and the E-stop are asked about before the stage is "
++            "commanded\n"
++            + body +
++            "        except Fault:                   # an overrun, or a fault raised inside the wait: this stage stops "
++            "here,\n"
++            "            try:                        # whoever catches the fault (run()'s safe stop, or a commissioning "
++            "routine)\n"
++            "                ax.stop()\n"
++            "            except Exception as e:                               # noqa: BLE001\n"
++            "                self.log.event(\"error\", \"MOVE_STOP\", f\"{ax.name}.stop: {e}\")\n"
++            "            raise\n"
++            "        finally:\n"
++            "            self.moving -= 1\n")
++
++
++def _c38_home(ours: str, theirs: str) -> str:
++    """home(): PR 510's resume-aware home, with C-38's poll between the state change and the first command."""
++    if "self.poll()" not in ours:
++        raise JoinError("home(): C-38's poll is no longer this branch's side of the conflict")
++    return _replace_once(theirs, '{z0:.3f} mm")\n',
++                         '{z0:.3f} mm")\n        self.poll()                     # C-38: the lid and the E-stop are '
++                         'asked about before the stages are commanded\n', "home(): the state change")
++
++
+ # sha256 (16 hex digits) of this branch's side of the two conflicts whose rules keep PR 510's side whole (_ours_is)
+ ARM_START_OURS = "514378f7abf45686"
+ LAYER_BODY_OURS = "e4430d07df6409c5"
+@@ -120,7 +169,12 @@ RESOLVE: Dict[str, List[Tuple[str, Callable[[str, str], str]]]] = {
+     "ftctl/logger.py": [('"scan_end"', _layer_fields)],
+     "ftctl/supervisor.py": [("Operator closes the chain (SAFETY RESET)", _arm_start),
+                             ('self.log.event("armed", "EMON"', _armed_event),
+-                            ("def _layer(self, k: int, first: bool)", _layer_body)],
++                            ("def _layer(self, k: int, first: bool)", _layer_body),
++                            ("from .states import LAYER, S, StateMachine", _c38_imports),
++                            ("self._check_lid_estop(t, s)", _c38_poll),
++                            ("self.moving += 1", _c38_move),
++                            ("# C-38: the lid and the E-stop are asked about before the stages are commanded",
++                             _c38_home)],
+ }
+ 
+ # file -> [(what and why, old text, new text)], applied after the merge. Each old text must be found exactly once.
 diff --git a/desktop-lpbf/fast-track/control/tests/test_faults.py b/desktop-lpbf/fast-track/control/tests/test_faults.py
-index 8e56db3e..f8bb7b44 100644
+index 8e56db3eb..f8bb7b44b 100644
 --- a/desktop-lpbf/fast-track/control/tests/test_faults.py
 +++ b/desktop-lpbf/fast-track/control/tests/test_faults.py
 @@ -42,6 +42,8 @@ def test_lid_opened_mid_scan(rig):
@@ -196,7 +270,7 @@ index 8e56db3e..f8bb7b44 100644
  
 diff --git a/desktop-lpbf/fast-track/control/tests/test_unarmed_stops.py b/desktop-lpbf/fast-track/control/tests/test_unarmed_stops.py
 new file mode 100644
-index 00000000..549253b8
+index 000000000..549253b8c
 --- /dev/null
 +++ b/desktop-lpbf/fast-track/control/tests/test_unarmed_stops.py
 @@ -0,0 +1,172 @@
@@ -372,3 +446,23 @@ index 00000000..549253b8
 +    out = commission.chain_proof_test(r.sup, operate=lambda dev, opened: setattr(r.w, attr[dev], not opened))
 +    assert [o["opened_chain"] for o in out] == [True] * 4
 +    assert r.sup.chain_test is False                  # the exemption ends with the test
+diff --git a/desktop-lpbf/fast-track/control/tests/test_xy2_pr510.py b/desktop-lpbf/fast-track/control/tests/test_xy2_pr510.py
+index c6185a91c..ed9ca297a 100644
+--- a/desktop-lpbf/fast-track/control/tests/test_xy2_pr510.py
++++ b/desktop-lpbf/fast-track/control/tests/test_xy2_pr510.py
+@@ -61,12 +61,13 @@ def left_clean(r, layers):
+ 
+ def test_s13_what_the_join_needed(joined):
+     """The three files git can't merge by itself, each conflict settled by a rule, and the changes to PR 510's own
+-    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4)."""
++    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4). supervisor.py's seven: three of
++    this branch's, and four of C-38's (the lid and the E-stop before arming)."""
+     done = joined[0]
+     assert done["commit"] == pr510_join.PR510
+     assert {"ftctl/hw/xy2.py", "ftctl/hw/beat.py", "ftctl/scanctl.py"} <= set(done["ours_only"])
+     assert {k: len(v) for k, v in done["conflicts"].items()} == {"ftctl/hw/sim.py": 1, "ftctl/logger.py": 1,
+-                                                                 "ftctl/supervisor.py": 3}
++                                                                 "ftctl/supervisor.py": 7}
+     assert len(done["extra"]) == sum(len(v) for v in pr510_join.EXTRA.values()) == 1
+     assert "ftctl/supervisor.py" in done["merged"] and "ftctl/hw/interfaces.py" in done["merged"]
+ 
