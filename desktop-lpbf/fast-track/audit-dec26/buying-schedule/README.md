@@ -63,8 +63,9 @@ What could not be checked:
 - **Prices that need a login, a quote or an upload:** Swagelok (7 lines), the local argon supplier, Boss Laser's
   freight, the cut pieces at SendCutSend and OSH Cut (34 lines, $1,644), and nine of the 39 lines with no vendor
   (four at McMaster-Carr, which shows stock but no price without a login, two kits with no part numbers, and
-  three with nothing to name; section 3.9). They are marked "not read" or "no price shown" in
-  `out/line-check.csv`, which still shows the no-vendor lines as the list has them.
+  three with nothing to name; section 3.9), with four more priced only from search snippets. They are marked
+  "not read" or "no price shown" in `out/line-check.csv`, which still shows the no-vendor lines as the list has
+  them.
 - **Whether the list was approved in ME Orders by Dec 23**, as its summary asks, and what has been bought since the
   ledger of Dec 22 beyond what Sterling's note says. The repo has no record after Dec 23.
 - **Whether two cancellations went through:** the backordered Saginaw box and the scan controller order that
@@ -367,7 +368,8 @@ as a vendor's own stock status can be confirmed.
 
 ### B9. Over the cap (should-fix)
 
-Section 5 has the arithmetic.
+- **Place:** the list's total with the ledger (`shop/out/jan4.csv`, `budget-35k/bought.csv`) against the cap
+  plan's $35,000, and the four open PRs' decision files. Section 5 has the arithmetic.
 
 - **What goes wrong:** as the list has it the plan is about $600 over. With what the machine needs and the list
   lacks (the powder, the open PRs' 35 lines for now, and prices as read on Dec 28 and 29) it is about $3,900
@@ -1347,7 +1349,7 @@ nine. So the order of work is a free choice that protects the returns, and the c
   say whether the "header" is soldered to a board or is a wire-to-wire mate, and the horizontal headers that
   pair with those plugs are out of stock at Digi-Key (one of them at Mouser too, 70 days).
 - **Gas and powder:** line 243 buys two cylinders and lines 322, 329-333 the header, with no hold; FT-1's first
-  cylinder is a third in the booth (B14). MSC's O-ring for the HEPA (line 97) is backordered with no date. The
+  cylinder is a third in the booth (B14). MSC's O-ring for the gland's face seal (line 97) is backordered with no date. The
   percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has no
   record (B9).
 
