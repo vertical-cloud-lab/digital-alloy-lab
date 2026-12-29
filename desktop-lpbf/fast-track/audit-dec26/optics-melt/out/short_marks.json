@@ -1,0 +1,16 @@
+{
+ "short_mark_limit_um": {
+  "hatch": 27.17391304347826,
+  "contour": 28.571428571428573
+ },
+ "layers_with_a_short_mark": {
+  "before": 72,
+  "after": 236,
+  "new_layers": 164
+ },
+ "short_marks": {
+  "before": 432,
+  "after": 772
+ },
+ "layers": 366
+}

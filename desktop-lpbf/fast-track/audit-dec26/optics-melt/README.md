@@ -66,9 +66,9 @@ paper, before first light. Nothing else in this topic touches an order or machin
   - **A single lens that collimated a bare fiber end.** The path from the port to the lens cell is about 104 mm
     (50 mm down to the fold mirror, 54 mm along the input axis), so such a lens has a focal length of roughly 100
     to 160 mm. That is an inference from the geometry, not a measurement. It brings a collimated 5 mm beam to a
-    focus 30 to 50 µm across, 100 to 160 mm later: inside the head, near the galvo mirrors. At 10 W that is 0.45
-    to 2.8 MW/cm² at the focus (`beam_chain.py`, `turret_lens`); the plan's first burn is at 50 W. A single lens
-    has no "infinity" setting for a collimated input.
+    focus 30 to 50 µm across, 100 to 160 mm later: inside the head, near the galvo mirrors. At 10 W that is 1.1
+    to 2.8 MW/cm² at the focus (`beam_chain.py`, `turret_lens`), and the laser cannot emit less than 40 W: 4 to
+    11 MW/cm². A single lens has no "infinity" setting for a collimated input.
   - **A two-lens focus adjuster or small beam expander.** It does have an afocal setting, but then the ring's
     position sets the divergence, and the beam after it is 5 mm times its magnification, so the 76 µm spot and
     every number built on it change.
@@ -688,7 +688,11 @@ paper, before first light. Nothing else in this topic touches an order or machin
     spacer under the head that `process/README.md` R3.1 suggests (F7).
 - **Scan controller and `ftctl`:**
   - F2's turned program has 811,753 vectors and up to 12,606 commands a layer, and PR 653's own review found the
-    turned T3 program refused on 242 of 366 layers for short marks. The same rule causes both.
+    turned T3 program refused for short marks on 242 of 366 layers, against 84 as committed, and did not trace
+    why. The cause is the cut: where the foot falls within about 27 µm of a vector's end, one half is a sliver
+    that the firmware's still-exposure rule (FW-5) refuses. My count of single marks under that length is 72
+    layers as committed and 236 turned, 340 new slivers in all (`short_marks.py`). `backref._turn` drops only
+    halves of exactly zero length; it should not cut within about 0.05 mm of an end.
   - F5 needs either a parked exposure or a marked Ø0.5 mm circle at S2, close to the firmware's short-mark,
     still-exposure and long-gate rules (FW-5).
   - F14: the calibration grid in PR 556's `fieldcal.py` needs the keep-out, and should go through the
@@ -818,9 +822,20 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `backreflect.py` | overlap of a returned beam with the fiber's mode for a flat and a curved reflecting surface; where a mirror-like return lands | numeric overlap equals the closed form (0.01246) |
 | `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
 | `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
+| `short_marks.py` | marks short enough to be refused as still exposures, per layer, before and after the inward rule | 72 and 236 layers against the 84 and 242 that PR 653's review reports with its fuller rule |
 | `seam_angles.py` | the hatch angles at which the inward rule's seam misses each gauge section, for the flat and the upright bars | the rule itself on generated hatches: 180, 69, 0 and 0 end pairs a layer at 0°, 30°, 53° and 127° |
 
 Run each with Python 3, numpy and scipy (matplotlib for the figure): `python <script>`; outputs go to `out/`.
+
+**An independent recount.** A helper that was given only the inputs (the build file, the rule's text, the beam and
+dump geometry) and told not to open this folder wrote its own code and returned the same numbers: 666,456 and
+811,753 vectors; 239, 149 and 106 layers and 13,811, 8,483 and 6,036 cut points in the three reduced sections,
+none as planned; the seam clear of all three for hatch angles from 39.4° to 140.6°, and from 48.5° to 131.5° with
+a 6 mm margin; a 76.25 µm spot and 3.880 mm Rayleigh range, 3.27 % growth at 1 mm; 1.11 and 2.83 MW/cm² at 10 W
+behind a 160 and a 100 mm lens; 2.36 mm at the dump lens, 26.6 mm and 144 W/cm² on the target; a 7.2 to 7.3 mm
+circle at the lens with 4.7 to 5.5 % of the power through it; 17 mW outside the aperture for the Ø0.5 mm circle
+and up to 0.26 W with the lens 0.5 mm off center. It also compared its turned program with the repo's own
+`make_inward`: identical.
 
 ## 8. Sources
 
