@@ -290,7 +290,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      opens the cell on a timer, 103 s into the purge (`control/ftctl/config.py:92-101`), so that it reads high
      and then falls, and accepts that "the cell saturates for a few minutes, which costs it a little life"; on
      the design's own three mixing cases the box is then at 1.0 %, 4.9 % or 12.9 %, and the cell sits above its
-     top range for 0, 1.9 or 9.0 min. With a percent sensor PR 510 bda5bdc opens it at 1.5 % (`config.py:37`),
+     top range for 0, 1.9 or 9.0 min. The 1.0 % case is the CFD's purge through the diffuser alone, and that is
+     not the purge as bought: with the purge valve open 8 of the 20 L/min enter through the nozzle, "so its
+     3.1 / 4.9 min is not the case as bought" (PR 506 2837a3a `wiring/GAS.md:189-192`). The machine will sit
+     nearer the middle case. With a percent sensor PR 510 bda5bdc opens it at 1.5 % (`config.py:37`),
      still 1.5 times the top range. The manual gives no recovery time after such an exposure, only that the time
      to a true reading grows with it (§7.1), so on the as-bought machine the purge's end waits on a cell that has
      just been over-ranged, with 20 L/min running.
@@ -384,17 +387,19 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   fume from the door top, or the filter has no room to load before it does. How fast it loads is not in the files: PR 517
   4395741 sets the change point by pressure and leaves any cap by mass or by builds to the dust hazard analysis
   (`gas-monitoring/README.md:340-342`), which has "grams of condensate a build (*estimate*)" (PR 505 59cf1d8
-  `procedures/08b-dust-hazard-analysis.md:142`). My estimate, added in the second pass, is a
-  rise of 0.5-5 mbar over one three-bar build in the middle case, and 0.1-50 mbar across the whole spread, against
-  the 1.5 mbar PR 517 allows on the T3 even with the bigger bores
-  ([`checks/filter_loading.py`](checks/filter_loading.py): a cake of 20-100 nm condensate on 0.10-0.20 m² of
-  element; suspected, not measured). On the Ø40 the 7.5 mbar allowed lasts tens to hundreds of coupon builds in all
-  but the worst case. So the T3 may need more filter area as well as bigger ports.
+  `procedures/08b-dust-hazard-analysis.md:142`). My estimate, added in the second pass, uses the design's own figure
+  for the media, 300-800 cm² (`fast_track.py:268`): at 86 L/min the rise is about 2 mbar per gram of fume in the
+  best case and 18 in the middle one, so one three-bar build (0.24-2.4 g) uses from a third of the 1.5 mbar that
+  PR 517 allows on the T3 to many times it ([`checks/filter_loading.py`](checks/filter_loading.py): a cake of
+  20-100 nm condensate; suspected, not measured, and the spread is two orders of magnitude). On the Ø40 it is
+  0.65-5.7 mbar per gram against 7.5 mbar allowed: from about ten coupon builds to a hundred. So the T3 probably
+  needs several times the filter area as well as bigger ports.
 - **How I know:** read on the files (the repo's own FLOW.md says so; PR 505's P-08a calls it "don't run"), and
   calculated from the listed bores ([`checks/gas_checks.py`](checks/gas_checks.py) §5: 20.3-21.7 mbar; the gas
   helper's rebuild gave 15.3-18.3 mbar, still without room). At 27 L/min the Ø40 sits near 8.5 mbar.
 - **Smallest fix:** a low-crack check valve (2 mbar or less; then the analyzer needs its pump, O-2) or a housing
-  with 3/4 in. ports; measure the clean element at 86 L/min on the bench; and re-set the relief after the Wiegmann
+  with 3/4 in. ports. PR 506 already prices the first: "If a ~0.03 psi check valve replaces the CB75, re-trim it
+  to 15 mbar" (`wiring/GAS.md:19, 150-153`). Then measure the clean element at 86 L/min on the bench; and re-set the relief after the Wiegmann
   door's proof test (G-8). Add the duct's drop (G-1). On the first builds, write down the box gauge at the build
   flow every half hour: that is the element's loading rate, and it decides whether one element or two in parallel
   (the parts list's own fallback, `parts.csv` G4) serves the T3. Measure the listed check valve's cracking pressure on the
