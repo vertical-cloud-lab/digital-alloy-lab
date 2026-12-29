@@ -177,12 +177,16 @@ def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
     operate(device, open) is the operator (or the simulation)."""
     sup.m.laser.emission(False)
     sup.armed = False                    # the chain is about to open on purpose
-    out = []
-    for dev in devices:
-        sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
-        operate(dev, True)
-        dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
-        operate(dev, False)
-        sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
-        out.append(dict(device=dev, opened_chain=dropped))
+    sup.chain_test = True                # and so are the lid and the E-stop: no lid or E-stop fault during the test
+    out = []                             # (Supervisor._check_lid_estop). Nothing here moves a stage
+    try:
+        for dev in devices:
+            sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
+            operate(dev, True)
+            dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
+            operate(dev, False)
+            sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
+            out.append(dict(device=dev, opened_chain=dropped))
+    finally:
+        sup.chain_test = False
     return out

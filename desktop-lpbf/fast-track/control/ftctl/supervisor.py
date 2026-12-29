@@ -33,7 +33,7 @@ from .field import check_layer as field_check_layer, check_program as field_chec
 from .hw.interfaces import Machine
 from .logger import BuildLog
 from .scanprog import ScanProgram
-from .states import S, StateMachine
+from .states import LAYER, S, StateMachine
 
 # IPG YLR STA bits (YLR-series user guide, interface commands): faults the supervisor acts on
 STA_FAULT_BITS = {1: "overheat", 6: "module disconnected", 19: "power supply failure", 24: "low temperature",
@@ -41,6 +41,15 @@ STA_FAULT_BITS = {1: "overheat", 6: "module disconnected", 19: "power supply fai
                   31: "average power too high"}
 STA_BACK_REFLECTION = 3
 STA_EMISSION = 2
+
+# The lid and the E-stop, armed or not (the Dec 26 controls audit, finding C-38). A person may be at the box whenever
+# its lid is open or the E-stop is in, and neither device takes the stages' 48 V away, so the program is what stops
+# them. From the purge to the end of the build the plate is heated and the stages move without warning: an open lid is
+# a fault in these states whatever else is true. It is one in any other state too while heat is commanded, the laser
+# is armed or a stage is being moved (Supervisor.move). In COOLDOWN and VENT the heaters are off and no stage is
+# commanded, so an open lid there is logged as a warning and the gas sequence runs on.
+LID_STATES = frozenset({S.PURGE, S.HEAT, S.HOME, S.READY, S.DONE} | LAYER)
+K1_PICKUP_S = 1.0       # the heater contactor's feedback (K1_ON) is not asked about for this long after HEAT_EN goes on
 
 
 MAX_PROPOSALS = 64                                  # more for one layer than a planner should send: none is considered
@@ -90,6 +99,9 @@ class Supervisor:
         self.armed = False
         self.heating = False
         self.scanning = False
+        self.moving = 0                 # stage moves this supervisor has commanded and is waiting on (move())
+        self.chain_test = False         # commission.chain_proof_test: the lid and the E-stop are opened on purpose
+        self._t_heat = -1e9             # when HEAT_EN last went on (K1_PICKUP_S)
         self.snap: dict = {}
         self.outputs = {}
         self.stop_request: Optional[str] = None
@@ -308,6 +320,8 @@ class Supervisor:
             raise Fault(Code.STRAY_BEAM, f"beam tube {s['beam_tube']:.1f} C", t)
         if s["box_air"] > th.box_air_fault_C:
             raise Fault(Code.BOX_AIR_HOT, f"box air {s['box_air']:.1f} C (stages rated 50 C)", t)
+        if not self.chain_test:         # C-38: the lid and the E-stop count before the laser is armed too
+            self._check_lid_estop(t, s)
         if self.armed:
             if not s["SAFETY_OK"]:
                 raise Fault(Code.INTERLOCK_OPEN, "safety relay open (lid, beam tube, E-stop, key or temperature "
@@ -336,6 +350,28 @@ class Supervisor:
         if t - self._t_flags >= 0.5:
             self._t_flags = t
             self._check_axes(t)
+
+    def _check_lid_estop(self, t, s):
+        """C-38: stop the stages and the heaters, and say which device did it, in every state in which the program
+        heats or moves anything (LID_STATES and the comment above it). Before this the chain was first asked about in
+        arm(), after the heat-up and the homing, and nothing read LID_CLOSED.
+
+        The lid has its own input. The E-stop has one only where the I/O list carries ESTOP_OK (PR 510); without it
+        an E-stop shows as the heater contactor off while heat is commanded (K1_ON: the E-stop's third contact), so
+        an E-stop pressed with the heaters off and the laser not armed is not seen here."""
+        state = self.sm.state
+        if not s["LID_CLOSED"]:
+            if state in LID_STATES or self.armed or self.heating or self.moving:
+                raise Fault(Code.INTERLOCK_OPEN, f"lid open (LID_CLOSED low) in {state.value}: the stages and the "
+                                                 "heaters are stopped", t)
+            self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is commanded")
+        if not s.get("ESTOP_OK", True):
+            raise Fault(Code.INTERLOCK_OPEN, f"E-stop pressed (ESTOP_OK low) in {state.value}: the stages and the "
+                                             "heaters are stopped", t)
+        if self.heating and not s["K1_ON"] and t - self._t_heat >= K1_PICKUP_S:
+            raise Fault(Code.INTERLOCK_OPEN, f"heater contactor K1 is off with heat commanded, in {state.value}: the "
+                                             "E-stop is pressed (its third contact), or K1 or its coil supply has "
+                                             "failed. The stages and the heaters are stopped", t)
 
     def _check_sta(self, t, sta: int, ready: bool = True):
         if sta & (1 << STA_BACK_REFLECTION):
@@ -384,11 +420,21 @@ class Supervisor:
         v = speed or getattr(ax, "vmax", 50.0)
         a = accel or getattr(ax, "amax", 500.0)
         planned = trapezoid_time(abs(target - ax.position()), v, a)
-        ax.move_abs(target, speed, accel, wait=False)
-        if not self.wait_until(lambda: not ax.busy(), planned + mo.move_timeout_margin_s):
-            ax.stop()
-            raise Fault(Code.STAGE_FAULT, f"{ax.name}: move to {target:.3f} mm overran {planned:.2f} s",
-                        self.clock.now())
+        self.moving += 1
+        try:
+            self.poll()                 # C-38: the lid and the E-stop are asked about before the stage is commanded
+            ax.move_abs(target, speed, accel, wait=False)
+            if not self.wait_until(lambda: not ax.busy(), planned + mo.move_timeout_margin_s):
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: move to {target:.3f} mm overran {planned:.2f} s",
+                            self.clock.now())
+        except Fault:                   # an overrun, or a fault raised inside the wait: this stage stops here,
+            try:                        # whoever catches the fault (run()'s safe stop, or a commissioning routine)
+                ax.stop()
+            except Exception as e:                               # noqa: BLE001
+                self.log.event("error", "MOVE_STOP", f"{ax.name}.stop: {e}")
+            raise
+        finally:
+            self.moving -= 1
         self._check_axes(self.clock.now())
         err = ax.position() - target
         if abs(err) > 0.05:
@@ -446,6 +492,8 @@ class Supervisor:
             z.set_sv(sp)
             z.run(on)
         self.set_out("HEAT_EN", on)
+        if on and not self.heating:
+            self._t_heat = self.clock.now()
         self.heating = on
         self.log.event("heaters", "ON" if on else "OFF")
 
@@ -461,6 +509,7 @@ class Supervisor:
         g, th, mo = self.cfg.gas, self.cfg.thermal, self.cfg.motion
         t0 = self.clock.now()
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
+        self.poll()                     # C-38: an open lid stops the run here, before the argon valve opens
         self.set_out("ARGON", True)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
@@ -524,6 +573,7 @@ class Supervisor:
         self.times["ready_from_start_s"] = self.clock.now() - t0
         t2 = self.clock.now()
         self.sm.go(S.HOME, "home both stages hot, then to the build start")
+        self.poll()                     # C-38: the lid and the E-stop are asked about before the stages are commanded
         self.m.piston.home(wait=False)
         self.m.recoater.home(wait=False)
         if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):

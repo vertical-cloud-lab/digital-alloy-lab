@@ -1,0 +1,88 @@
+{
+ "what": "Audit 7's own second check of C-38 (its recheck/c38_cli.py, unchanged), run on PR 294's control folder before and after the fix: the repository's simulator and its named faults lid_open and estop, at 600 s (the heat-up) and 1,031 s (the stages homing).",
+ "note": "After the fix the run ends at the fault's own time step, so the script has no later row to read a state from (state_at_fault null) and the travel after it is 0.",
+ "tests": {
+  "before": "177 passed, 1 failed (a README-table test that fails only in a copy outside the repository)",
+  "after": "188 passed: the 178 there were, and 10 new in control/tests/test_unarmed_stops.py"
+ },
+ "rows": [
+  {
+   "code": "before the fix (b8ebdb5e)",
+   "fault": "estop",
+   "t_fault_s": 1031.0,
+   "state_at_fault": "HOME",
+   "piston_travel_after_mm": 15.5,
+   "recoater_travel_after_mm": 28.658,
+   "plate_max_with_the_chain_open_C": 201.0,
+   "program_reacted_at_s": 1634.9,
+   "reaction": "INTERLOCK_OPEN",
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN"
+  },
+  {
+   "code": "before the fix (b8ebdb5e)",
+   "fault": "lid_open",
+   "t_fault_s": 600.0,
+   "state_at_fault": "HEAT",
+   "piston_travel_after_mm": 0.0,
+   "recoater_travel_after_mm": 0.0,
+   "plate_max_with_the_chain_open_C": 202.5,
+   "program_reacted_at_s": 1634.9,
+   "reaction": "INTERLOCK_OPEN",
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN"
+  },
+  {
+   "code": "before the fix (b8ebdb5e)",
+   "fault": "lid_open",
+   "t_fault_s": 1031.0,
+   "state_at_fault": "HOME",
+   "piston_travel_after_mm": 15.5,
+   "recoater_travel_after_mm": 28.658,
+   "plate_max_with_the_chain_open_C": 201.0,
+   "program_reacted_at_s": 1634.9,
+   "reaction": "INTERLOCK_OPEN",
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN"
+  },
+  {
+   "code": "after the fix",
+   "fault": "estop",
+   "t_fault_s": 1031.0,
+   "state_at_fault": null,
+   "piston_travel_after_mm": 0,
+   "recoater_travel_after_mm": 0,
+   "plate_max_with_the_chain_open_C": null,
+   "program_reacted_at_s": 1031.0,
+   "reaction": "INTERLOCK_OPEN",
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN"
+  },
+  {
+   "code": "after the fix",
+   "fault": "lid_open",
+   "t_fault_s": 600.0,
+   "state_at_fault": null,
+   "piston_travel_after_mm": 0,
+   "recoater_travel_after_mm": 0,
+   "plate_max_with_the_chain_open_C": null,
+   "program_reacted_at_s": 600.0,
+   "reaction": "INTERLOCK_OPEN",
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN"
+  },
+  {
+   "code": "after the fix",
+   "fault": "lid_open",
+   "t_fault_s": 1031.0,
+   "state_at_fault": null,
+   "piston_travel_after_mm": 0,
+   "recoater_travel_after_mm": 0,
+   "plate_max_with_the_chain_open_C": null,
+   "program_reacted_at_s": 1031.0,
+   "reaction": "INTERLOCK_OPEN",
+   "result": "fault",
+   "fault_code": "INTERLOCK_OPEN"
+  }
+ ]
+}

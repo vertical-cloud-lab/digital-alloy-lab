@@ -144,12 +144,19 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.
+- **The lid and the E-stop count before the laser is armed too** (the Dec 26 controls audit, C-38). An open lid is a
+  fault from the purge to the end of the build, and in any stage move outside a build (`Supervisor.move` asks before
+  it commands the stage, and stops it if the lid opens on the way). The log names the lid. An E-stop has no input of
+  its own on this I/O list: it shows as the heater contactor off while heat is commanded, so one pressed with the
+  heaters off and the laser not armed is not seen until `ESTOP_OK` is wired (PR 510; the check reads it when it is
+  there). In the cooldown and the vent the heaters are off and no stage is commanded, so an open lid is logged as a
+  warning and the gas sequence runs on. `commission.chain_proof_test` opens both on purpose and is exempt.
 
 ### 1.2 Faults (each has a test in `tests/test_faults.py`, the loop's in `tests/test_loop.py`)
 
 | Code | Detected by | The hardware acts on its own |
 |---|---|---|
-| INTERLOCK_OPEN | G9SE status output low | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low |
+| INTERLOCK_OPEN | while armed: G9SE status output low. Armed or not, from the purge to the end of the build and in any stage move: the lid's own input low (LID_CLOSED), or the heater contactor off with heat commanded (K1_ON: the E-stop's third contact). Tests in `tests/test_unarmed_stops.py` | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low. Nothing in hardware stops the stages: neither the lid nor the E-stop removes their 48 V |
 | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
