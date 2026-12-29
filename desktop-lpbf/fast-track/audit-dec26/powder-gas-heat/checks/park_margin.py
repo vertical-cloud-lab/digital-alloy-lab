@@ -42,7 +42,7 @@ t3_left_face = T3_PARKS[0] + T3_HOP_L / 2
 print(f"\nT3: the scanned rectangle's edge 2 mm over the bed is at x {edge:.1f}. At the lasing (right) park the hopper's")
 print(f"inner face is at x {t3_face:.1f} and the cord's inner edge at {t3_cord:.1f}: {t3_face - edge:.1f} and {t3_cord - edge:.1f} mm of margin.")
 print(f"At the left park the hopper's inner face is at x {t3_left_face:.1f}, which is {edge - abs(t3_left_face):.1f} mm inside the rectangle: the CAD")
-print("says so (\"the hopper overhangs the plate's end there, with the laser off\", cad/ft_checks.py:464-466). So on the")
+print("says so (\"the hopper overhangs the plate's end there, with the laser off\", cad/ft_checks.py:462-466). So on the")
 stroke = T3_PARKS[1] - T3_PARKS[0]
 clear_at = edge + T3_HOP_L / 2 + 2.0 + CORD_D / 2          # carriage position at which the cord is past the rectangle
 print(f"T3 a carriage that stops anywhere in the first {clear_at - T3_PARKS[0]:.0f} mm of its {stroke:.1f} mm stroke leaves the hopper or its cord")

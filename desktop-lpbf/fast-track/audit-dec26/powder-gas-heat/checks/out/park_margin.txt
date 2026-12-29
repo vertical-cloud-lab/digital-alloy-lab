@@ -14,6 +14,6 @@ build that uses the whole Ø30 area, and one that stops 1-2 mm short is inside t
 T3: the scanned rectangle's edge 2 mm over the bed is at x 51.9. At the lasing (right) park the hopper's
 inner face is at x 61.5 and the cord's inner edge at 58.0: 9.6 and 6.1 mm of margin.
 At the left park the hopper's inner face is at x -49.0, which is 2.9 mm inside the rectangle: the CAD
-says so ("the hopper overhangs the plate's end there, with the laser off", cad/ft_checks.py:464-466). So on the
+says so ("the hopper overhangs the plate's end there, with the laser off", cad/ft_checks.py:462-466). So on the
 T3 a carriage that stops anywhere in the first 134 mm of its 140.5 mm stroke leaves the hopper or its cord
 over the scanned rectangle; on the Ø40 both parks are clear, so only a stop between them does.

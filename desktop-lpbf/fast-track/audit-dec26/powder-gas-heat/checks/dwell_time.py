@@ -9,8 +9,8 @@ imports nothing from the repo.
 Inputs and where they were read (PR 294 499a3a4 unless noted):
 - plate stack 404 J/K, block 616 J/K, plate-to-block 2.0 W/K, plate loss 31.3 W and block loss 77.2 W at 200 C over
   165 K to 35 C box air, heaters 200 W + 200 W: PR 510 bda5bdc control/ftctl/config.py:121-133 (from the thermal FE).
-  My own flat-plate estimate of the plate's loss is 21-23 W for the top face alone (heat_checks.py), so 31 W with the
-  rod and edges is plausible.
+  My own flat-plate estimate of the top face's loss is 20-23 W (heat_checks.py section 6: 17.5 W by the sheet and 3-5 W
+  of radiation; the FE has 23.1 W for the top and edges), so 31 W with the rod and the rest is plausible.
 - 8,321 J delivered per layer, scan 34.3 s: analysis/out/fea/thermal_t3.md:95.
 - recoat 11.8 s on the bought X-LSM150A (26 mm/s), 5.6 s on the X-LSM150B: PR 562 85ab455 build-modules/README.md.
 - the rule: "next layer starts only when the plate is <= setpoint + this", dwell_band_K 5.0, block_offset_K 0.0,
@@ -111,8 +111,9 @@ def main():
     print("   A x 8,321 J (2.5/3.7/5.0 kJ), so its heat is a little higher, not lower.")
     print()
     print("4. Sensitivity: the plate loses less to the gas in a dwell, because the cross-flow drops to 5 L/min there")
-    print("   (my estimate: about 21 W of the 31 W is the 3 m/s sheet over the top face; still gas and radiation")
-    print("   leave roughly 11 W of that, so the dwell loss is about two thirds of the full-flow loss)")
+    print("   (my estimate: about 21 W of the 31 W leaves by the top face, 17.5 W of it carried by the 3 m/s sheet;")
+    print("   still gas and radiation leave roughly 11 W of that, so the dwell loss is about two thirds of the")
+    print("   full-flow loss; heat_checks.py section 6)")
     print("   dwell loss x  A     build h  layer s  dwell s  longest dwell s")
     for fac in (0.67, 0.50):
         for a in (0.30, 0.45, 0.60):

@@ -1,5 +1,5 @@
 PR 510 bda5bdc, now_set(): recoater X-LSM150A; parks x -31.1 and 35.5 mm; drift check every 5 layers, stop at 50 um
-The Ø40 plate is |x| <= 20 mm and the hopper's lasing park is the right one, so a hopper that stops more than about 10 mm short of it is over the scan field.
+The Ø40 plate is |x| <= 20 mm and the hopper's lasing park is the right one. A hopper that stops 6-7 mm or more short of it is in the path of a full Ø30 build's outermost vectors (park_margin.py).
 
 1. No stall (control):
   stall of 0 mm in layer 2's spread, drift check every 5 layers: 0 scan(s) fired with the hopper out of place (layers -; - mm); then complete after layer 9

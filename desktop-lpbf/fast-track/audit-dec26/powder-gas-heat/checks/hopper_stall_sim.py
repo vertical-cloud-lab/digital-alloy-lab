@@ -61,8 +61,8 @@ cfg = Config().for_state("FT-1", None).now_set()
 mo = cfg.motion
 print(f"PR 510 bda5bdc, now_set(): recoater {cfg.stages.recoater}; parks x {mo.park_left_x:g} and {mo.park_right_x:g} mm; "
       f"drift check every {cfg.rehome.every_layers} layers, stop at {cfg.rehome.stop_um:g} um")
-print("The Ø40 plate is |x| <= 20 mm and the hopper's lasing park is the right one, so a hopper that stops more than "
-      "about 10 mm short of it is over the scan field.\n")
+print("The Ø40 plate is |x| <= 20 mm and the hopper's lasing park is the right one. A hopper that stops 6-7 mm or more "
+      "short of it is in the path of a full Ø30 build's outermost vectors (park_margin.py).\n")
 print("1. No stall (control):")
 run(0.0, 2, cfg.rehome.every_layers)
 print("2. The blade catches mid-bed (the carriage ends 30 mm short), as configured:")

@@ -20,13 +20,14 @@ wrong and is corrected); its additions are marked "last pass".
 The five that matter most:
 
 1. **The argon has nowhere to go.** The exhaust ends at the filter's open port, in the room; no duct is drawn or
-   bought. At the T3's 86 L/min the powder enclosure would reach 19.5 % oxygen in about half an hour if its air
-   isn't fresh, and the room oxygen monitor is the only thing that stops it. That monitor is not yet ordered. Its
-   relay ships set the wrong way round for this wiring; PR 506 has a bench test that sets and checks it, but
-   nothing yet proves the whole shut-off (monitor, relay K4, both argon valves) on the machine before the first
-   argon. One short Ø40 run is not the danger (about 20.5 % at worst); the T3, a faulted build left flowing and
-   the atomizer's own argon are. Prove the shut-off on the machine before the first argon; draw the duct, or get
-   EHS's written OK, before the first aluminum build (G-1, must-fix).
+   bought. At the T3's 86 L/min the powder enclosure would reach 19.5 % oxygen in about half an hour if its air isn't
+   fresh, and the room oxygen monitor is the only thing that stops it. That monitor is not yet ordered. Its relay
+   ships set the wrong way round for this wiring; PR 506 has a bench test that sets and checks it, but nothing yet
+   proves the whole shut-off (monitor, relay K4, both argon valves) on the machine before the first argon. A few
+   layers of first tracks are not the danger (about 20.5 % at worst), but one full Ø40 coupon build would already end
+   at 18.9-19.5 % in an enclosure with no fresh air, and the T3, a faulted build left flowing and the atomizer's own
+   argon are worse. Prove the shut-off on the machine before the first argon; draw the duct, or get EHS's written OK,
+   before the first aluminum build (G-1, must-fix).
 2. **Nothing lets air in gently after a build, and the filter sits open to the room.** The vent valve opens onto a
    breather with no pump or air line behind it, so the box never reaches 19.5 % and the lid opens on argon and
    fresh soot. Run on the design's own simulator with the air the breather can pass, one supervisor times out
@@ -181,13 +182,16 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   outside air to hold 19.5 % at 86 L/min. The files don't say whether the dehumidifier's air is outside air (a
   dehumidifier normally returns the room's own air). The atomizer vents its argon into the same room, 15 L/min on
   average and up to 100 L/min while purging, "with no exhaust hookup" (`day0/cb154-facility.md`, "Argon"), so the two
-  together need about 50 CFM on average and 90 CFM during an atomizer purge. One short Ø40 run is not the danger: the
-  supervisor's simulated short run on the Ø40 (30 layers) uses about 0.7 m³ of argon in 83 min, which takes the
-  enclosure to about 20.5 % even with no fresh air at all. The T3, runs back to back, a faulted build left flowing
-  (G-3) and the atomizer's argon are. The room O₂ monitor (G-07, through K4) shuts both argon valves, so the likely
-  result is a build that stops, but it is the only barrier. The questions drafted for EHS ask about one cylinder
-  released at once (PR 505 `procedures/questions-ehs-lso.md`, EHS-O6: "about 17 %"); a T3 build with no duct puts two
-  and a half cylinders' worth into the same space, and no question asks where the running exhaust goes.
+  together need about 50 CFM on average and 90 CFM during an atomizer purge. A few layers of first tracks are not the
+  danger: the supervisor's simulated run on the Ø40 (3 layers) uses about 0.7 m³ of argon in 83 min, which takes the
+  enclosure to 20.4-20.5 % even with no fresh air at all. One full Ø40 coupon build is at the edge (corrected in the
+  last pass: I had written the simulated run as 30 layers and let it stand for a build): its 2.2-3.1 std m³ (G-3)
+  would end at 18.9-19.5 % with no fresh air, or 19.5-20.0 % with the low flow between scans, so even the Ø40 needs
+  its 14 CFM of outside air. The T3, runs back to back, a faulted build left flowing (G-3) and the atomizer's argon
+  are worse. The room O₂ monitor (G-07, through K4) shuts both argon valves, so the likely result is a build that
+  stops, but it is the only barrier. The questions drafted for EHS ask about one cylinder released at once (PR 505
+  `procedures/questions-ehs-lso.md`, EHS-O6: "about 17 %"); a T3 build with no duct puts two and a half cylinders'
+  worth into the same space, and no question asks where the running exhaust goes.
 - **The one barrier is proven on the bench and not on the machine (added in the second pass; corrected after a
   helper tested my "nothing does" statements).** The monitor is still to be ordered (PR 294 499a3a4
   `shop/out/jan4.csv:308`) and its test-gas kit is `later` (`budget-35k/decisions.csv:23`: "the OX-6 runs on its
@@ -218,14 +222,16 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   drop is in the numbers the relief was set on. The monitor's defaults are from its maker's user instructions
   (Macurco OX-6, read today from a distributor's copy).
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
-  pressure budget (G-4). Until then: no T3 flow, no runs back to back and no build left unattended, unless EHS
-  confirms the enclosure's outside-air rate in writing. The dust hazard analysis has a caution that belongs with the
-  duct: past a torn element it would carry fines to "where nobody cleans or watches"
-  (`08b-dust-hazard-analysis.md:215`), so the duct needs the filter's pressure-drop gauge (PR 517's G4b) and an owner.
-  On the monitor's first day: span it in clean air (the maker's "SPn" step, under three minutes; L-2) and run PR
-  506's bench test (relay to N.C., the maker's menu item "Arc"). Once it is wired, prove the rest of the chain
-  before any argon flows: pull the monitor's plug and see K4 drop and both valves shut, then lower the reading at
-  its sensor (EHS's test gas, or a hose of argon held at it) and see the same.
+  pressure budget (G-4). Until then: first tracks and short runs only (under about an hour of flow at the Ø40's 27
+  L/min, and not while the atomizer runs), no T3 flow, no runs back to back and no build left unattended, unless EHS
+  confirms the enclosure's outside-air rate in writing (14 CFM holds 19.5 % at the Ø40's flow and 43 CFM at the T3's,
+  before the atomizer's share). The dust hazard analysis has a caution that belongs with the duct: past a torn element
+  it would carry fines to "where nobody cleans or watches" (`08b-dust-hazard-analysis.md:215`), so the duct needs the
+  filter's pressure-drop gauge (PR 517's G4b) and an owner. On the monitor's first day: span it in clean air (the
+  maker's "SPn" step, under three minutes; L-2) and run PR 506's bench test (relay to N.C., the maker's menu item
+  "Arc"). Once it is wired, prove the rest of the chain before any argon flows: pull the monitor's plug and see K4
+  drop and both valves shut, then lower the reading at its sensor (EHS's test gas, or a hose of argon held at it) and
+  see the same.
 - **Who, when:** the gas thread draws it; Sterling asks Facilities and EHS. The tube and fittings go on the Jan 4
   order. The monitor's proof before the first argon; the duct, or EHS's written OK, before the first aluminum build
   and before any T3 flow.
@@ -454,10 +460,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   carry 15 and 1.6. Read after the cold set: the supervisor's own simulator gave 26.6 m³ in the box, about 22.4 std m³
   (PR 564 1edb6501 `ablation/results/recoat_control/README.md:26`), and the assumptions audit's recompute expected
   23.7 std m³ (PR 561 7df1093a `recompute/COMPARISON.md:36`). The supervisor's own simulated heat-up is shorter than
-  the 15-30 min I allowed (9.5 min on the T3, 13.6 min on the Ø40), which puts the total at the low end of my range.
-  That nothing notices an empty cylinder was then run: in PR 510's own simulator, with every argon flow set to zero
-  from one layer on and the supervisor not told, the build goes on scanning in still gas for 5 min (T3) to 15 min
-  (Ø40) until the simulated oxygen passes the 1,000 ppm start gate, holds for 10 min and ends in `O2_TIMEOUT`
+  the 15-30 min I allowed (9.5 min on the T3, 13.6 min on the Ø40;
+  [`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) §1 and §6), which puts the total at the low end
+  of my range. That nothing notices an empty cylinder was then run: in PR 510's own simulator, with every argon flow
+  set to zero from one layer on and the supervisor not told, the build goes on scanning in still gas for 5 min (T3) to
+  15 min (Ø40) until the simulated oxygen passes the 1,000 ppm start gate, holds for 10 min and ends in `O2_TIMEOUT`
   ([`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py)). The oxygen reading is the only thing that reacts,
   and on the machine that reading needs the box's pressure to push its sample (O-2), so the real delay is longer. The
   gas-flow and box-pressure checks exist only for the recirculating loop (`control/ftctl/supervisor.py:233-307`). The
@@ -490,12 +497,13 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   `procedures/08a-hepa-change.md:57-58, 78-81`), and the dust hazard analysis has "grams of condensate a build
   (*estimate*)" (`procedures/08b-dust-hazard-analysis.md:142`). (I first wrote that no file had a cap by builds; a
   helper found this one.) My estimate, added in the second pass, uses the design's own figure for the media, 300-800
-  cm² (`fast_track.py:268`): at 86 L/min the rise is about 2 mbar per gram of fume in the best case and 18 in the
-  middle one, so one three-bar build (0.24-2.4 g) uses from a third of the 1.5 mbar that PR 517 allows on the T3 to
-  many times it ([`checks/filter_loading.py`](checks/filter_loading.py): a cake of 20-100 nm condensate; suspected,
-  not measured, and the spread is two orders of magnitude). On the Ø40 it is 0.65-5.7 mbar per gram against 7.5 mbar
-  allowed: from about ten coupon builds to a hundred. So the T3 probably needs several times the filter area as well
-  as bigger ports.
+  cm² (`fast_track.py:268`): at 86 L/min the rise is about 2 mbar per gram of fume in the best case, 18 in the middle
+  one and over 200 in the worst, so one three-bar build (0.24-2.4 g) uses from a third of the 1.5 mbar that PR 517
+  allows on the T3 to many times it ([`checks/filter_loading.py`](checks/filter_loading.py): a cake of 20-100 nm
+  condensate; suspected, not measured, and the spread is two orders of magnitude). On the Ø40 it is 0.65 mbar per gram
+  in the best case, 5.7 in the middle one and 74 in the worst, against 7.5 mbar allowed and 0.02-0.4 g a coupon build:
+  from a few coupon builds to a few hundred. So the T3 probably needs several times the filter area as well as bigger
+  ports.
 - **How I know:** read on the files (the repo's own FLOW.md says so; PR 505's P-08a calls it "don't run"), and
   calculated from the listed bores ([`checks/gas_checks.py`](checks/gas_checks.py) §5: 20.3-21.7 mbar; the gas
   helper's rebuild gave 15.3-18.3 mbar, still without room). At 27 L/min the Ø40 sits near 8.5 mbar.
@@ -539,7 +547,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   it (86 becomes 96 to 106 L/min), toward G-4's pressure limit and G-7's pick-up band.
 - **How I know:** the maker's catalog sheet heads the 25GX "single stage regulator" and gives no number for the
   effect ("Excellent pressure regulation from full to empty cylinder"; Harris/Lincoln Electric sheet, read today);
-  calculated on typical supply-pressure effects of 0.5-1 psi per 100 psi
+  calculated over supply-pressure effects of 0.2-1.5 psi per 100 psi, about 1 being typical of a single-stage regulator
   ([`checks/gas_checks.py`](checks/gas_checks.py) §6). One search result gave 0.2 psi per 100 psi for this model, but
   no page I could open showed it. The size of the effect is therefore suspected, not measured.
 - **Why it is rated down:** a Ø40 build uses a quarter of a cylinder, so the drift within one build is a few
@@ -676,11 +684,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   511 cc3a034 `cad/ft_checks.py:478-484`). At bed height that puts the Ø40 hopper's lips and cord 6-7 mm outside the
   Ø30 build area's beam, and 1-2 mm outside the whole field's, at the supervisor's parks (PR 510 bda5bdc
   `control/ftctl/config.py:193`; [`checks/park_margin.py`](checks/park_margin.py), which reproduces the CAD's own
-  18.61 mm envelope and −31.6 mm park). So a carriage 7 mm or more short of its park is in the path of the
-  outermost vectors. The T3 is worse placed: its lasing park has the same 6 mm, and its other park is inside
-  the scanned rectangle by design ("the hopper overhangs the plate's end there, with the laser off",
-  `cad/ft_checks.py:462-466`), so a spreading stroke that stalls anywhere in its first 134 mm of 140.5 leaves the
-  hopper or its cord over the bars.
+  18.61 mm envelope and −31.6 mm park). So a carriage 6-7 mm or more short of its park is in the path of the outermost
+  vectors. The T3 is worse placed: its lasing park has the same 6 mm, and its other park is inside the scanned
+  rectangle by design ("the hopper overhangs the plate's end there, with the laser off", `cad/ft_checks.py:462-466`),
+  so a spreading stroke that stalls anywhere in its first 134 mm of 140.5 leaves the hopper or its cord over the bars.
 - **How I know:** maker's page (no encoder; read earlier today) and read on the code (nothing between `spread()`
   and `S.SCAN` reads a position sensor); the powder helper found the same independently. Then by running PR 510's
   supervisor in its own simulator with the carriage made to stop 30 mm short in one spreading stroke
@@ -1020,11 +1027,13 @@ to come back within +5 K with the block at the plate's set point (PR 510 bda5bdc
 my two-mass model gives **5.9 / 8.3 / 10.4 h of layers at absorptivity 0.30 / 0.45 / 0.60**, and 6-13 h if the plate
 loses less heat in the dwells, when the cross-flow drops to 5 L/min ([`checks/dwell_time.py`](checks/dwell_time.py)).
 With purge, heat-up, cool-down and vent that is a 10-12 hour day with two cylinder swaps in it. The fixed part of any
-build, from the supervisor's own simulated run, is about 1.3 h: 14-17 min to ready, 43-46 min of cooling to 60 °C at
-the idle flow, and a 19 min vent if the vent had air (G-2); my own estimate of the cooling, 50-80 min with the box at
-35-50 °C, is a little longer. Running the block 20 K under the plate brings the layers back to 4.7-6.1 h, as the FE
-and the assumptions audit both say; nobody has set it (`block_offset_K = 0.0`). The assumptions audit's "18.5 h" is
-too long, for a reason given in the comparison below.
+build, from the supervisor's own simulated run, is about 1.3 h: 13-17 min to ready, 43-46 min of cooling to 60 °C at
+the idle flow, and a 19 min vent if the vent had air (G-2)
+([`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) §1 and §6 print the supervisor's own phase times
+for both beds); my own one-lump estimate of the cooling, 60-86 min at the idle flow with the box at 35-50 °C, is
+longer ([`checks/heat_checks.py`](checks/heat_checks.py) §7). Running the block 20 K under the plate brings the layers
+back to 4.7-6.1 h, as the FE and the assumptions audit both say; nobody has set it (`block_offset_K = 0.0`). The
+assumptions audit's "18.5 h" is too long, for a reason given in the comparison below.
 
 With the laser's light counted, the box runs 37-42 °C if the fan
 cools every face as the repo assumes and 45-54 °C if it cools about half as well; the supervisor holds layers above
@@ -1089,8 +1098,10 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 
 ## Checked and found sound
 
-- **Heat balance of the T3 bed.** My flat-plate estimate of the plate's top loss (21 W) and gap conductance
-  (2.4 W/K) against the FE's 23 W and 2.0 W/K; heat capacities 409 and 614 J/K against 404 and 616; 8.3 kJ a layer.
+- **Heat balance of the T3 bed.** My flat-plate estimate of the loss from the plate's top face (20-23 W: 17.5 W by the
+  sheet, the rest radiation) and of the gap's conductance (2.5 W/K for an even 0.1 mm of argon) against the FE's 23 W
+  and 2.0 W/K; heat capacities 409 and 614 J/K against 404 and 616; 8.3 kJ a layer
+  ([`checks/heat_checks.py`](checks/heat_checks.py), top and §6).
 - **Heater supply.** Eight 50 W cartridges on the 600 W supply; holding duty 16 % (plate) and 39 % (block).
 - **The limit chain.** With its probe in the plate, the CN708 trips K2 in every single-relay fault (H-1's model).
 - **Purge time to the oxygen target.** At 20 L/min the box reaches 1,000 ppm somewhere between one volume of argon
@@ -1209,10 +1220,11 @@ when the heads were last checked.
    running state, not a fault.
 3. **"A three-bar build takes 18.5 h unless the block runs below the plate's set point"** (AA `README.md:80`, from
    R14). R14's model lets the plate lose heat only to the block. The plate also loses about 31 W to the gas and the
-   rod (the FE's figure; my own estimate for the top face alone is 21-23 W), which is free cooling once the laser is
-   heating it. With that loss counted my model gives 8.3 h at the default absorptivity, and it reproduces R14's
-   18.6 h when the loss is taken out ([`checks/dwell_time.py`](checks/dwell_time.py) §3). The supervisor's own
-   simulator gave 8.35 h (ABL `results/recoat_control/README.md:24`) and the design's coupled model 8.3-10.5 h (AA
+   rod (the FE's figure, 23 W of it from the top and edges; my own estimate for the top face is 20-23 W), which is
+   free cooling once the laser is heating it. With that loss counted my model gives 8.3 h at the default absorptivity
+   (§1 of [`checks/dwell_time.py`](checks/dwell_time.py), with the supervisor's 2.0 W/K across the gap; 7.8 h at R14's
+   2.5 W/K). With the loss taken out and R14's 2.5 W/K it gives 18.6 h, which is R14's 18.5 h (§3). The supervisor's
+   own simulator gave 8.35 h (ABL `results/recoat_control/README.md:24`) and the design's coupled model 8.3-10.5 h (AA
    `assumptions.csv:47`). R14's advice still holds: the block 20 K low is the way back to a 5-6 h build.
 4. **"Monitoring with no decision behind it … the exhaust percent-O₂ transmitter (M4) and the sample pump (M6)"**
    (ABL `README.md:210-211`, and "remove" at `:124`, `:126`). On the supervisor that drives the bought stages, three

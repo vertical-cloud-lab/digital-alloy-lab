@@ -30,3 +30,14 @@ plate stack 409 J/K (repo 404), block 614 J/K (repo 616)
    50A (E about 2.5 MPa): 0.12 N/mm, 7 N over the T3's 57 mm; drag 2-7 N at friction 0.3-1.0
    70A (E about 5.5 MPa): 0.27 N/mm, 15 N over the T3's 57 mm; drag 5-15 N at friction 0.3-1.0
    against a stage thrust capped near 10 N (PR 500's install note) or 0.6 of the run current (PR 510's config)
+
+6. The T3 plate's loss from its top face, and the gap to the block, by hand (against the FE's 23.1 W and 2.0 W/K)
+   Re 5742 (laminar), Nu 44.0, h 19.1 W/m2K over 57.1 cm2: 17.5 W by the sheet at 3 m/s
+   radiation to walls at 39 C: 2.6 W at emissivity 0.2, 3.9 W at emissivity 0.3, 5.3 W at emissivity 0.4
+   top face in all: 20-23 W (the FE: 23.1 W for the top and edges, 31.3 W with the rod and the rest)
+   gap to the block: 0.0252 W/mK x 326 mm x 30 mm / 0.1 mm = 2.46 W/K for an even 0.1 mm of argon all round (the FE: about 2.0, 2.06 as drawn)
+
+7. Cooling the T3 bed from 200 to 60 C with the heaters off: one lump, the FE's steady losses as the conductance
+   idle flow (the FE's 24.1 + 62.3 W at 200 C): time constant 32 min; 60 min with the box at 35 C, 65 min with the box at 39 C, 86 min with the box at 50 C
+   main flow (31.3 + 77.2 W): time constant 25 min; 48 min with the box at 35 C, 51 min with the box at 39 C, 68 min with the box at 50 C
+   the supervisor's own simulator: 43.0 min (T3) and 46.2 min (Ø40) at the idle flow (supervisor_as_bought.py)

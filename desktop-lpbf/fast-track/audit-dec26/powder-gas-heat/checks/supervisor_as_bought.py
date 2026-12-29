@@ -64,6 +64,9 @@ def run(cfg, percent_sensor_fitted, tag, world_vent_Lpm=None):
     t = getattr(sup, "times", {}) or {}
     if "vent_s" in t:
         print(f"  the vent took {t['vent_s'] / 60.0:.0f} min")
+    parts = [f"{k[:-2]} {v / 60.0:.1f}" for k, v in t.items() if k.endswith("_s") and isinstance(v, (int, float))]
+    if parts:
+        print(f"  the supervisor's own phase times, min: {', '.join(parts)}")
     return summ
 
 
@@ -108,3 +111,9 @@ if has_pct_flag:
 else:
     print("  (percent sensor simulated as fitted, default stages: the vent waits for 19.5 %)")
     run(Config().for_state("FT-1", None), True, "vent-real-air", world_vent_Lpm=AIR)
+
+print("\n6. The fixed part of a build on the T3 bed (percent sensor simulated, default stages; section 1 has the Ø40's):")
+try:
+    run(Config().for_state("FT-1", "t3"), True, "t3-default")
+except Exception as exc:                            # a branch with no T3 bed in its configuration
+    print(f"  this branch cannot be configured for the T3 bed: {type(exc).__name__}: {str(exc)[:120]}")

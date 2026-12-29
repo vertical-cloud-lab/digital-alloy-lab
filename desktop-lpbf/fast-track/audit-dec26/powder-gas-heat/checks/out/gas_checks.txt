@@ -10,6 +10,14 @@ T3 bed, 86 L/min: no fresh air -> 19.5 % O2 in 29 min, 18 % in 63 min; fresh air
     with 337 CFM of fresh air: 20.71 % O2 at steady state
 a 4.7 h T3 build with no fresh air would end at 10.8 % (the room monitor shuts the argon at 19.5 % long before: it is the one barrier)
 
+what a whole run's argon does to the same enclosure with no fresh air (1 std m3 = 1.199 m3 here):
+    first tracks, 3 layers on the Ø40 (the simulated run)    0.58- 0.69 std m3 -> ends at 20.4-20.5 %
+    Ø40 coupon build, 15 mm, main flow throughout            2.20- 3.10 std m3 -> ends at 18.9-19.5 %
+    Ø40 coupon build, 15 mm, low flow between scans          1.30- 2.20 std m3 -> ends at 19.5-20.0 %
+    T3, one bar, main flow throughout                       11.80-13.40 std m3 -> ends at 13.5-14.2 %
+    T3, three bars, main flow throughout                    22.10-23.70 std m3 -> ends at 9.7-10.2 %
+    so a few layers of first tracks leave the room at 20.4-20.5 %, and one full Ø40 coupon build ends at the alarm level or under it
+
 ====================================================================================================
 2. The end-of-build vent: what pushes air into the box?
 ====================================================================================================

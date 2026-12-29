@@ -9,6 +9,7 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   simulated time 82.6 min; layers done 3; laser on 3.35 s
   box oxygen at the end 195239 ppm (19.52 %); argon used 682.7 L; trace cell in air 0.0 s
   the vent took 19 min
+  the supervisor's own phase times, min: purge 3.6, heat 13.6, ready_from_start 17.2, home 0.1, startup 17.3, build 0.2, cooldown 46.2, vent 18.9, total 82.6
 
 2. now_set(), the simulator's percent sensor left in (what `simulate --now` runs):
   result: complete
@@ -17,6 +18,7 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   simulated time 82.9 min; layers done 3; laser on 3.35 s
   box oxygen at the end 195239 ppm (19.52 %); argon used 689.6 L; trace cell in air 0.0 s
   the vent took 19 min
+  the supervisor's own phase times, min: purge 3.6, heat 13.6, ready_from_start 17.2, home 0.2, startup 17.5, build 0.3, cooldown 46.2, vent 18.9, total 82.9
 
 3. now_set(), the percent input with nothing on it (the machine as bought):
   result: fault
@@ -24,6 +26,7 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   states: IDLE > PURGE > SAFE_STOP > STOPPED
   simulated time 0.0 min; layers done 0; laser on 0.0 s
   box oxygen at the end 209460 ppm (20.95 %); argon used 0.0 L; trace cell in air 0.0 s
+  the supervisor's own phase times, min: total 0.0
 
 4. This branch has no switch for 'no percent sensor'. Default stages, the input with nothing on it:
   result: fault
@@ -31,6 +34,7 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   states: IDLE > PURGE > SAFE_STOP > STOPPED
   simulated time 0.0 min; layers done 0; laser on 0.0 s
   box oxygen at the end 209460 ppm (20.95 %); argon used 0.0 L; trace cell in air 0.0 s
+  the supervisor's own phase times, min: total 0.0
 
 5. The vent, with the box given 0.13 L/min of air (what the breather can pass) and not the configured 10:
   (percent sensor simulated as fitted, default stages: the vent waits for 19.5 %)
@@ -39,6 +43,16 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_STOP > STOPPED
   simulated time 243.7 min; layers done 3; laser on 3.35 s
   box oxygen at the end 66943 ppm (6.69 %); argon used 682.7 L; trace cell in air 0.0 s
+  the supervisor's own phase times, min: purge 3.6, heat 13.6, ready_from_start 17.2, home 0.1, startup 17.3, build 0.2, cooldown 46.2, total 243.7
+
+6. The fixed part of a build on the T3 bed (percent sensor simulated, default stages; section 1 has the Ø40's):
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 75.6 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195283 ppm (19.53 %); argon used 1162.5 L; trace cell in air 0.0 s
+  the vent took 19 min
+  the supervisor's own phase times, min: purge 3.8, heat 9.5, ready_from_start 13.3, home 0.1, startup 13.5, build 0.3, cooldown 43.0, vent 18.9, total 75.6
 
 == PR 562 85ab455: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
 Config.now_set() (the bought screw piston and X-LSM150A): ABSENT
@@ -51,6 +65,7 @@ a 'percent sensor fitted' switch in the configuration: present
   simulated time 82.7 min; layers done 3; laser on 3.35 s
   box oxygen at the end 195239 ppm (19.52 %); argon used 683.2 L; trace cell in air 0.0 s
   the vent took 19 min
+  the supervisor's own phase times, min: purge 3.6, heat 13.6, ready_from_start 17.2, home 0.1, startup 17.3, build 0.2, cooldown 46.2, vent 18.9, total 82.7
 
 2. This branch has no now_set(): it cannot be told to drive the bought stages. Skipped.
 
@@ -61,6 +76,7 @@ a 'percent sensor fitted' switch in the configuration: present
   simulated time 93.4 min; layers done 3; laser on 3.35 s
   box oxygen at the end 205721 ppm (20.57 %); argon used 720.1 L; trace cell in air 0.0 s
   the vent took 28 min
+  the supervisor's own phase times, min: purge 3.6, heat 15.0, ready_from_start 18.5, home 0.1, startup 18.7, build 0.2, cooldown 46.2, vent 28.3, total 93.4
 
 5. The vent, with the box given 0.13 L/min of air (what the breather can pass) and not the configured 10:
   (no percent sensor: the supervisor's timed vent is 28 min)
@@ -70,6 +86,16 @@ a 'percent sensor fitted' switch in the configuration: present
   simulated time 93.4 min; layers done 3; laser on 3.35 s
   box oxygen at the end 12928 ppm (1.29 %); argon used 720.1 L; trace cell in air 0.0 s
   the vent took 28 min
+  the supervisor's own phase times, min: purge 3.6, heat 15.0, ready_from_start 18.5, home 0.1, startup 18.7, build 0.2, cooldown 46.2, vent 28.3, total 93.4
+
+6. The fixed part of a build on the T3 bed (percent sensor simulated, default stages; section 1 has the Ø40's):
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 75.7 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195283 ppm (19.53 %); argon used 1164.0 L; trace cell in air 0.0 s
+  the vent took 19 min
+  the supervisor's own phase times, min: purge 3.8, heat 9.5, ready_from_start 13.3, home 0.1, startup 13.5, build 0.3, cooldown 43.0, vent 18.9, total 75.7
 
 == PR 556 6b4855a: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
 Config.now_set() (the bought screw piston and X-LSM150A): ABSENT
@@ -82,6 +108,7 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   simulated time 82.6 min; layers done 3; laser on 3.35 s
   box oxygen at the end 195239 ppm (19.52 %); argon used 682.7 L; trace cell in air 0.0 s
   the vent took 19 min
+  the supervisor's own phase times, min: purge 3.6, heat 13.6, ready_from_start 17.2, home 0.1, startup 17.3, build 0.2, cooldown 46.2, vent 18.9, total 82.6
 
 2. This branch has no now_set(): it cannot be told to drive the bought stages. Skipped.
 
@@ -91,6 +118,7 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   states: IDLE > PURGE > SAFE_STOP > STOPPED
   simulated time 0.0 min; layers done 0; laser on 0.0 s
   box oxygen at the end 209460 ppm (20.95 %); argon used 0.0 L; trace cell in air 0.0 s
+  the supervisor's own phase times, min: total 0.0
 
 5. The vent, with the box given 0.13 L/min of air (what the breather can pass) and not the configured 10:
   (percent sensor simulated as fitted, default stages: the vent waits for 19.5 %)
@@ -99,3 +127,13 @@ a 'percent sensor fitted' switch in the configuration: ABSENT
   states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_STOP > STOPPED
   simulated time 243.7 min; layers done 3; laser on 3.35 s
   box oxygen at the end 66943 ppm (6.69 %); argon used 682.7 L; trace cell in air 0.0 s
+  the supervisor's own phase times, min: purge 3.6, heat 13.6, ready_from_start 17.2, home 0.1, startup 17.3, build 0.2, cooldown 46.2, total 243.7
+
+6. The fixed part of a build on the T3 bed (percent sensor simulated, default stages; section 1 has the Ø40's):
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 75.6 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195283 ppm (19.53 %); argon used 1162.5 L; trace cell in air 0.0 s
+  the vent took 19 min
+  the supervisor's own phase times, min: purge 3.8, heat 9.5, ready_from_start 13.3, home 0.1, startup 13.5, build 0.3, cooldown 43.0, vent 18.9, total 75.6

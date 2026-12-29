@@ -72,7 +72,7 @@ print("  the threshold shear rho*u*^2 does not depend on gas density, so Provo's
 print()
 print("the repo's CFD on the T3 nozzle (its numbers, quoted): peak shear 0.145-0.155 Pa, 0.4-0.7 % of the plate over 0.118 Pa.")
 print("  Against the low end of the cohesion range the picture differs: any particle from about 45 to 150 um has a")
-print(f"  threshold under 0.10 Pa at gamma 1.65e-4, and the Blasius estimate above gives 0.04-0.11 Pa over the whole plate.")
+print(f"  threshold under 0.10 Pa at gamma 1.65e-4, and the Blasius estimate above gives 0.040-0.115 Pa (0.04-0.12) over the whole plate.")
 print()
 # what the sheet does to a loose, freshly spread layer depends on the low-gamma tail; say what fraction of flow margin exists
 for target in (lo, tau_t(45e-6, 2670.0, 1.65e-4)[0], tau_t(63e-6, 2670.0, 3e-4)[0], hi):

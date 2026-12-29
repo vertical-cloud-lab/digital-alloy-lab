@@ -30,7 +30,7 @@ threshold shear (Pa) for a resting sphere, Shao and Lu (2000):
 
 the repo's CFD on the T3 nozzle (its numbers, quoted): peak shear 0.145-0.155 Pa, 0.4-0.7 % of the plate over 0.118 Pa.
   Against the low end of the cohesion range the picture differs: any particle from about 45 to 150 um has a
-  threshold under 0.10 Pa at gamma 1.65e-4, and the Blasius estimate above gives 0.04-0.11 Pa over the whole plate.
+  threshold under 0.10 Pa at gamma 1.65e-4, and the Blasius estimate above gives 0.040-0.115 Pa (0.04-0.12) over the whole plate.
 
   mid-plate Blasius shear reaches 0.053 Pa at 2.96 m/s core speed (85 L/min through the slot)
   mid-plate Blasius shear reaches 0.060 Pa at 3.22 m/s core speed (93 L/min through the slot)

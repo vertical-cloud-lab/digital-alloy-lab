@@ -38,6 +38,22 @@ for name, q_box in (("Ø40 bed, 27 L/min", 27.0), ("T3 bed, 86 L/min", 86.0)):
         print(f"    with {cfm} CFM of fresh air: {20.9 * qf / (qf + q_room):.2f} % O2 at steady state")
 print(f"a 4.7 h T3 build with no fresh air would end at {20.9 * math.exp(-86 * 4.7 * 60 / (V_ROOM * 1000)):.1f} % "
       "(the room monitor shuts the argon at 19.5 % long before: it is the one barrier)")
+# A whole run's argon, in the same enclosure with no fresh air at all (well mixed, the same volume of room air leaving).
+# The amounts are from argon_per_build.py (std m3, main flow throughout, then low flow between scans) and, for the
+# first-tracks run, from supervisor_as_bought.py (PR 510's own simulated 3-layer run on the Ø40: 689.6 L in 82.9 min;
+# the simulator does not say whether those are liters in the box or standard liters, so both are taken).
+TO_ROOM = 101325 / P_ROOM * T_ROOM / 294.26              # std m3 -> m3 at room conditions
+print(f"\nwhat a whole run's argon does to the same enclosure with no fresh air (1 std m3 = {TO_ROOM:.3f} m3 here):")
+for name, lo, hi in (("first tracks, 3 layers on the Ø40 (the simulated run)", 0.69 / TO_ROOM, 0.69),
+                     ("Ø40 coupon build, 15 mm, main flow throughout", 2.2, 3.1),
+                     ("Ø40 coupon build, 15 mm, low flow between scans", 1.3, 2.2),
+                     ("T3, one bar, main flow throughout", 11.8, 13.4),
+                     ("T3, three bars, main flow throughout", 22.1, 23.7)):
+    e = [20.9 * math.exp(-v * TO_ROOM / V_ROOM) for v in (lo, hi)]
+    rng = f"{e[0]:.1f} %" if lo == hi else f"{e[1]:.1f}-{e[0]:.1f} %"
+    print(f"    {name:55s} {lo:5.2f}-{hi:5.2f} std m3 -> ends at {rng}")
+print("    so a few layers of first tracks leave the room at 20.4-20.5 %, and one full Ø40 coupon build ends at the "
+      "alarm level or under it")
 
 # ---------------------------------------------------------------------------------------------------------------------
 head("2. The end-of-build vent: what pushes air into the box?")

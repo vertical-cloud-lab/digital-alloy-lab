@@ -36,8 +36,9 @@ Two-mass model: plate 404 J/K, block 616 J/K, gap 2.0 W/K, plate loss 31.3 W, bl
    A x 8,321 J (2.5/3.7/5.0 kJ), so its heat is a little higher, not lower.
 
 4. Sensitivity: the plate loses less to the gas in a dwell, because the cross-flow drops to 5 L/min there
-   (my estimate: about 21 W of the 31 W is the 3 m/s sheet over the top face; still gas and radiation
-   leave roughly 11 W of that, so the dwell loss is about two thirds of the full-flow loss)
+   (my estimate: about 21 W of the 31 W leaves by the top face, 17.5 W of it carried by the 3 m/s sheet;
+   still gas and radiation leave roughly 11 W of that, so the dwell loss is about two thirds of the
+   full-flow loss; heat_checks.py section 6)
    dwell loss x  A     build h  layer s  dwell s  longest dwell s
          0.67  0.30      6.3     61.7     15.6               16
          0.67  0.45      9.3     91.6     45.5               46
