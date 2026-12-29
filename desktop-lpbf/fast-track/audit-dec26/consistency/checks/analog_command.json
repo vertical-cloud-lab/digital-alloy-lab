@@ -1,0 +1,79 @@
+{
+ "laser": {
+  "model": "IPG YLR-400-SM-EOS (Feb 2015)",
+  "p_max_W": 400.0,
+  "analog_min_V": 1.0,
+  "analog_max_V": 10.0,
+  "min_setpoint_pct": 10.0,
+  "calibration": [
+   [
+    10.0,
+    40.0
+   ],
+   [
+    100.0,
+    400.0
+   ]
+  ]
+ },
+ "dac_max": 65535,
+ "rows": [
+  {
+   "P_W": 0.0,
+   "setpoint_pct": 0.0,
+   "volts": 0.0,
+   "code": 0
+  },
+  {
+   "P_W": 20.0,
+   "setpoint_pct": 10.0,
+   "volts": 1.0,
+   "code": 6554
+  },
+  {
+   "P_W": 40.0,
+   "setpoint_pct": 10.0,
+   "volts": 1.0,
+   "code": 6554
+  },
+  {
+   "P_W": 50.0,
+   "setpoint_pct": 12.5,
+   "volts": 1.25,
+   "code": 8192
+  },
+  {
+   "P_W": 150.0,
+   "setpoint_pct": 37.5,
+   "volts": 3.75,
+   "code": 24576
+  },
+  {
+   "P_W": 155.0,
+   "setpoint_pct": 38.75,
+   "volts": 3.875,
+   "code": 25395
+  },
+  {
+   "P_W": 255.0,
+   "setpoint_pct": 63.75,
+   "volts": 6.375,
+   "code": 41779
+  },
+  {
+   "P_W": 300.0,
+   "setpoint_pct": 75.0,
+   "volts": 7.5,
+   "code": 49151
+  },
+  {
+   "P_W": 400.0,
+   "setpoint_pct": 100.0,
+   "volts": 10.0,
+   "code": 65535
+  }
+ ],
+ "ceiling_code_in_default_limits": 49151,
+ "ceiling_as_volts": 7.5,
+ "ceiling_as_W": 300.0
+}

@@ -915,6 +915,15 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   ([`checks/flat_patterns.py`](checks/flat_patterns.py)).
 - **The laser's 40 W floor:** no committed program asks for less. The lowest settings are 50 W (rung 1), 155 W
   (rung 2) and 150 W (the contours of both builds), read from each program's own parameter sets (checked Dec 29).
+- **The analog power command, from watts to the laser's pin** (checked Dec 29, the last check run). IPG's guide
+  (24-pin table, pin 12) gives "Analog Input 1-10 VDC = 10 - 100% Setpoint", a 1 mA sink, with its own isolated
+  return. The board's spec on PR 653 gives 0 to 10 V on J3 from a 16-bit converter, held at 0 V unless the board
+  is armed. PR 556's supervisor sends 10 V x set point / 100: I ran its own code, and 50 W comes out as 1.25 V,
+  255 W as 6.375 V, and the 300 W ceiling as 7.5 V (code 49151 of 65535), which is the ceiling its limits block
+  carries ([`checks/analog_command.json`](checks/analog_command.json)). Two things to know, neither a
+  contradiction: a request under 40 W is sent as 40 W (the envelope check tests the raised value against the
+  region's band, and no committed program asks for less), and the guide is for the 24-pin interface, so the pin
+  on this laser's DA-15 is still to be read off the unit (E-12).
 - **The used recoater stage against the one the CAD draws:** Zaber's series page gives the X-LSM150A and the
   X-LSM150B the same travel (152.4 mm), weight (0.41 kg) and mounting interface; they differ in lead screw
   (0.6096 against 2.4384 mm a turn), so in speed, thrust and step size. PR 510's driver carries the A's figures
@@ -1120,12 +1129,12 @@ None is committed; each is cited by address, with a sha256 where a file was down
 
 | File | What |
 |---|---|
-| [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table (74 rows) |
+| [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table (75 rows) |
 | [`contradictions.md`](contradictions.md), `.csv` | every contradiction (90 rows), with which value is current, why, and how it stands against the earlier reviews |
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22) |
+| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent) |
 | [`earlier-reviews.md`](earlier-reviews.md), `.csv`, [`earlier_reviews.py`](earlier_reviews.py) | each finding against the four earlier reviews |
 | [`reviews/`](reviews/) | the two helpers' label tables and notes behind that comparison |
 | [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |
