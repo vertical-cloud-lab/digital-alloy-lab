@@ -371,8 +371,13 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   PR 562 (85ab455, `build-modules/README.md` lines 96 and 706) proposes a lower line in its place: a first
   head-to-bed mode of at least 25 Hz on a floor under 60 µm/s (33 Hz under 80 µm/s), and no such mode within 15 %
   of a fan or pump tone (the pump's 28.75 Hz, the fans' 33.3 Hz). It takes 33.7 Hz as the frame's value. The
-  frame as drawn and ordered would sit at about 21 Hz, under that line, and 26 Hz, within 10 % of the pump's tone.
-  So the diagonals decide whether the frame passes PR 562's own test, not only the older 60 Hz one.
+  frame as drawn and ordered would sit at about 21 Hz, under that line (the helper puts ±4 Hz on it, since the
+  bench top is modeled as a grillage), and 26 Hz, within 10 % of the pump's tone. With the two diagonals the
+  helper's model lifts the 26 Hz mode to 31.6 Hz on the bench; the fore-aft mode stays at 21 Hz, because it is
+  the bench top that bends, with less of it showing between head and bed (share 0.45 against 0.64). PR 562
+  would also use the bench already in the lab, which nobody has modeled. So the diagonals and the bench top
+  both bear on PR 562's own test, not only on the older 60 Hz one, and only a tap test on the real bench
+  settles it.
 - **How known.** M (variant names and the default read by the lead run), simulated (helper's model, joint and
   mass sweeps in `frame/results_cases.txt`).
 - **Smallest fix.** Either add the two diagonals to the Jan 4 cart (about 1.2 m of 30-3030 and four 30-4302; in
