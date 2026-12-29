@@ -23,10 +23,10 @@ still open" and the note says which part is new.
 | Rating | Rows | New | Known, still open | Known, partly fixed | Known and fixed |
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
-| Should-fix | 37 | 15 | 21 | 1 | 0 |
+| Should-fix | 38 | 16 | 21 | 1 | 0 |
 | Later | 46 | 23 | 17 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 98 | 44 | 46 | 8 | 0 |
+| All | 99 | 45 | 46 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -189,6 +189,10 @@ Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own dr
   current to the range in use. The assumptions audit's GAS-24 has the nearest item: the listed unit's range is
   unknown, and the 10,000 ppm range is good to ±100 ppm. It recommends a three-range unit without the range
   signal that unit needs.
+- **The relief's hole in the door (C-37, new; found Dec 29).** PR 506 places it "50 mm from the back edge" and
+  asks for it to be checked against the CAD before cutting. No review or branch ran that check. Run on the
+  repo's Saginaw model and on the Wiegmann's STEP, the hole lands on the door's gasket on both, and on the
+  Saginaw it removes the door's ground stud ([`checks/relief_hole_on_door.py`](checks/relief_hole_on_door.py)).
 
 ## Not checked
 

@@ -1,0 +1,124 @@
+{
+ "map": "world (X, Y) -> STEP (45 - Y, X + 28)",
+ "boxes": {
+  "Saginaw SCE-16EL1208SSLP (the repo's model, ef_saginaw.py)": {
+   "relief (36.5 mm hole, M36 nut)": {
+    "step_xy": [
+     -102.4,
+     -143.2
+    ],
+    "hole_edge_from_center_line_mm": 120.65,
+    "opening_half_width_mm": 120.65,
+    "gasket_bead_mm": [
+     114.55,
+     130.05
+    ],
+    "hole_into_gasket_bead_mm": 6.1,
+    "nut_into_gasket_bead_mm": 10.85,
+    "door_ground_stud_from_hole_center_mm": 5.21,
+    "hole_cuts": {
+     "gasket_mm3": 656.4,
+     "body_and_collar_mm3": 0.0,
+     "door_ground_stud_mm3": 395.9
+    },
+    "nut_overlaps": {
+     "gasket_mm3": 1112.3,
+     "body_and_collar_mm3": 32.7
+    }
+   },
+   "vent (14.6 mm hole, 3/4 in. nut)": {
+    "step_xy": [
+     -102.4,
+     143.2
+    ],
+    "hole_edge_from_center_line_mm": 109.7,
+    "opening_half_width_mm": 120.65,
+    "gasket_bead_mm": [
+     114.55,
+     130.05
+    ],
+    "hole_into_gasket_bead_mm": -4.85,
+    "nut_into_gasket_bead_mm": -2.62,
+    "door_ground_stud_from_hole_center_mm": 287.4,
+    "hole_cuts": {
+     "gasket_mm3": 0.0,
+     "body_and_collar_mm3": 0.0,
+     "door_ground_stud_mm3": 0.0
+    },
+    "nut_overlaps": {
+     "gasket_mm3": 0.0,
+     "body_and_collar_mm3": 0.0
+    }
+   }
+  },
+  "Wiegmann SSN4161208 (maker's STEP)": {
+   "relief (36.5 mm hole, M36 nut)": {
+    "step_xy": [
+     -102.4,
+     -143.2
+    ],
+    "hole_edge_from_center_line_mm": 120.65,
+    "door_edge_on_the_hinge_side_mm": 133.39,
+    "gasket_box_mm": {
+     "x": [
+      -131.51,
+      128.25
+     ],
+     "z": [
+      221.22,
+      227.57
+     ]
+    },
+    "hole_cuts": [
+     {
+      "part": "body",
+      "volume_mm3": 210.3
+     },
+     {
+      "part": "gasket",
+      "volume_mm3": 73.6
+     }
+    ],
+    "nut_overlaps": [
+     {
+      "part": "body",
+      "volume_mm3": 231.9
+     },
+     {
+      "part": "gasket",
+      "volume_mm3": 720.7
+     },
+     {
+      "part": "solid 8 (0.4 cm3; x -86.9..-78.3, y -133.7..-125.1, z 214.9..227.6)",
+      "volume_mm3": 55.3
+     }
+    ]
+   },
+   "vent (14.6 mm hole, 3/4 in. nut)": {
+    "step_xy": [
+     -102.4,
+     143.2
+    ],
+    "hole_edge_from_center_line_mm": 109.7,
+    "door_edge_on_the_hinge_side_mm": 133.39,
+    "gasket_box_mm": {
+     "x": [
+      -131.51,
+      128.25
+     ],
+     "z": [
+      221.22,
+      227.57
+     ]
+    },
+    "hole_cuts": [],
+    "nut_overlaps": []
+   }
+  }
+ },
+ "relief_flange_60mm": {
+  "reaches_from_center_line_mm": 132.4,
+  "saginaw_door_edge_mm": 149.99,
+  "wiegmann_door_edge_mm": 133.39
+ }
+}

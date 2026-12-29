@@ -41,7 +41,8 @@ machined as planned. The named changes:
    - Its door sits 0.8 mm lower, which changes the cover-slide holder cover and the long beam tube by that much.
 
    The hole list needs reconciling too: 15 of the 41 programmed features are for the camera and lights that were
-   deferred, and the four gas ports the gas design needs are in no program (C-01, C-20).
+   deferred, and the four gas ports the gas design needs are in no program. The one drawing that places the
+   relief's hole puts it on the door's gasket, on either box (C-01, C-20, C-37).
 2. **The piston that was chosen has no drawings and does not fit under the box.** The plan is a ball-screw piston
    built at BYU. The CAD and shop files still carry the Zaber stage that was not bought, the only fit check says
    the drive is too long for the space under the box (by 85 to 157 mm, depending on the screw), and nothing that
@@ -93,7 +94,7 @@ machined as planned. The named changes:
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord; a six-hole station with a PERMIT RESET button; the heartbeat's Pico, lead and a USB hub; drop the old piston's bracket pieces), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-14, C-28, C-29 |
 | By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change. Without it, a timer alone says the box is back at air before the lid opens, and nothing in the gas design moves or meters that air (C-35) | Sterling | C-26, C-35 |
 | Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made. Hold the cut-outside row for the deck plate MK-01 until its stud holes are the model's (it can wait until Jan 7); the cover MK-02e can be ordered and faced to the door's measured height. Put the larger-bore exhaust parts back on the list if the T3 bed is to run | Sterling | C-01, C-13, C-07 |
-| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs (the door program first), MK-01's stud holes and clamp cups, MK-02e and MK-10a from the Wiegmann's CAD file and the box itself, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-12 |
+| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs (the door program first), MK-01's stud holes and clamp cups, MK-02e and MK-10a from the Wiegmann's CAD file and the box itself, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports, with the relief moved off the door's gasket; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-37, C-12 |
 | Jan 4-7, the day the cut-outside rows are ordered | Export the cut files from the merged drawing source that day. The only committed file of the head-plate top flange MK-09d is 72 mm wide where the source draws 95 mm with a slot over the head's power plug | whoever places the rows | C-34 |
 | By Jan 6 (drawn) and Jan 11 (made) | The Kentek dump's stand and its lens holder, or buy Kentek's stand and make only the holder. The stand on PR 517 (MK-31) is for the EKSMA dump | Sterling says which; a CAD run on PR 294 | C-32 |
 | Before the beam tube MK-10a is cut (about Jan 7) | Regenerate its two lathe programs for the 4 in. tube the list buys, with a step that turns the outside down to 95.25 mm. They are written for a 3-3/4 in. tube that the suppliers do not stock | PR 504's next pass | C-33 |
@@ -463,6 +464,42 @@ named in its entry.
 - **Smallest fix:** one reconciled hole list (the table above) before the programs are regenerated for the
   Wiegmann; leave the camera and light ports uncut. **Who, when:** PR 504's next pass with PR 506's; before any
   box hole is cut.
+
+### C-37. The relief's hole, as PR 506 places it, lands on the door's gasket, on either box (found Dec 29)
+
+- **Place:** PR 506 (`2837a3a`) `wiring/GAS.md` section 3 (`beb60dba`): the relief goes "on the door's top, 50 mm
+  from the back edge and 60 mm from the left (estimate) ... Check it against the CAD before cutting".
+  `wiring/make_drawings.py` lines 458-468 and `wiring/drawings/README.md` "Box door, top face" (`4f87e99c`) draw it:
+  a Ø36.5 hole at (60.0, 254.8) from "the door's front-left corner". The rectangle that drawing calls the door is
+  406.4 x 304.8 mm, which is the box body's outline; the Saginaw's door is 393.7 x 295.3 mm. Against it: PR 294
+  (`499a3a4`) `cad/vendor/enclosure-frame/ef_saginaw.py` (`85ef3962`), the repo's model of the Saginaw from its
+  maker's STEP, and the Wiegmann's STEP.
+- **What goes wrong:** the check the text asks for has been run on no branch. I ran it
+  ([`checks/relief_hole_on_door.py`](checks/relief_hole_on_door.py)):
+
+  | | Saginaw (the repo's model) | Wiegmann (maker's STEP) |
+  |---|---|---|
+  | Hole's far edge, from the box's center line | 120.65 mm | 120.65 mm |
+  | Opening's edge (the collar's inner face) | 120.65 mm: the hole's edge is on it | 117.48 mm: the hole is 3.2 mm past it |
+  | Door's gasket bead starts at | 114.55 mm: the hole is 6.1 mm into it (656 mm³) | 118.81 mm on the hinge side: 1.8 mm into it |
+  | The relief's spigot and M36 nut under the door | the nut is 1,112 mm³ into the gasket and 33 mm³ into the collar | the spigot is 210 mm³ into the body's lip; the nut 232 mm³ into the lip and 721 mm³ into the gasket |
+  | Stud on the door's inner face | the door's ground stud is 5.2 mm from the hole's center: the hole removes it | a stud 24 mm from the hole's center sits under the nut |
+  | The vent's Ø14.6 hole, same drawing | clear (4.9 mm short of the bead) | clear |
+
+  Cut as drawn, the hole takes a bite about 27 mm long out of the door's seal on the only box, and the relief
+  cannot be fitted in it: its nut has nowhere to sit. A person who measures from the door's real front edge, as
+  the drawing says, lands 7.1 mm nearer the hinge still (the Saginaw's door stops 7.1 mm short of the body's
+  front face: `ef_saginaw.py` `door`). The relief is the box's only passive protection against a
+  blocked exhaust (PR 506: 52 mbar/s at 86 L/min), so the first purge waits for it.
+- **How I know:** simulated on the repo's own Saginaw model and on the maker's STEP of the Wiegmann. **Second
+  check:** by hand from `ef_saginaw.py`'s numbers, with no solid model: 152.4 − 50 + 18.25 = 120.65 mm, which is
+  half the 241.3 mm opening, and the bead starts at (244.6 − 15.5) / 2 = 114.55 mm. Two boxes from two makers'
+  files give the same answer.
+- **Smallest fix:** move the relief toward the door's middle, at least 15 mm on the Saginaw's numbers so that the
+  nut and a wrench clear the bead, and place it on the Wiegmann's door with the other door holes (C-01e, C-20). In
+  `make_drawings.py`, draw the door as the door, with its opening, gasket line and ground stud.
+- **Who, when:** PR 506's next pass with PR 504's; before any door hole is cut (Jan 4-6). This matters for the fix
+  C-20 asks for: adding PR 506's four gas ports to the programs at PR 506's places would cut this hole by machine.
 
 ### C-13, with C-04 and C-06. The piston drive is not drawn, does not fit, and nothing seals its rod
 
@@ -844,12 +881,13 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-91 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
-C-08, E-01, C-22 and C-27), 37 should-fix, 46 later. Each row gives both places, both values, which is current and
-why, and how it stands against the earlier reviews. Fourteen rows were added on Dec 29: nine from the comparison
+92 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
+C-08, E-01, C-22 and C-27), 38 should-fix, 46 later. Each row gives both places, both values, which is current and
+why, and how it stands against the earlier reviews. Fifteen rows were added on Dec 29: nine from the comparison
 (C-01f, C-26 to C-31), three from building every made piece on four branches and importing the committed STEP
-files (C-32 to C-34), one from following the transmitter's deferral into the gas design (C-35), and one from
-reading the trace oxygen analyzer's manual against the software's scale for it (C-36).
+files (C-32 to C-34), one from following the transmitter's deferral into the gas design (C-35), one from
+reading the trace oxygen analyzer's manual against the software's scale for it (C-36), and one from running the
+check PR 506 asks for on its relief hole (C-37).
 
 ## A safe merge order, and what each step raises
 
@@ -989,7 +1027,11 @@ Things outside "does the design agree with itself" that turned up on the way. No
   without pressure behind it. With the percent-oxygen transmitter deferred, a timer (19 min by hand in PR 505,
   28 min in PR 562's supervisor) is all that says the box is back at air. Please check this before the
   transmitter's deferral is relied on.
-- **Shop and machining:** C-01 (with the list of which made parts wait on the box and which do not), C-04, C-12,
+- **Shop and machining:** C-37 (the relief's hole on the door's gasket). PR 506 carries its own set of twenty
+  drawings (`wiring/drawings/`: the relief's body, pallet and cap, five gas-panel brackets, the lid switch's key
+  bracket, the beam-tube switch parts, two M3 taps added to the window ring MK-02, three cabinet drill plans)
+  outside `fab/parts.py`, the piece table and PR 504's programs; I did not check them one by one against the
+  shop's pieces. C-01 (with the list of which made parts wait on the box and which do not), C-04, C-12,
   C-13, C-15, C-31, and three from building every piece on four branches: the dump's stand and lens holder
   (C-32), the beam tube's programs against the tube that is bought (C-33), and the committed cut files against
   the drawing source (C-34). Only PRs 504, 511 and 517 change the drawing source; they change ten pieces between
@@ -1018,10 +1060,10 @@ and where the earlier review has it, is in [`earlier-reviews.md`](earlier-review
 | Rating | Rows | New | Known, still open | Known, partly fixed | Known and fixed |
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
-| Should-fix | 37 | 15 | 21 | 1 | 0 |
+| Should-fix | 38 | 16 | 21 | 1 | 0 |
 | Later | 46 | 23 | 17 | 6 | 0 |
 | Merge items M1 to M7 | 7 | 5 | 2 | 0 | 0 |
-| All | 98 | 44 | 46 | 8 | 0 |
+| All | 99 | 45 | 46 | 8 | 0 |
 
 Four of the box rows (C-01a, c, d and f) are counted as known on the strength of the Dec 12 chamber study, which
 is not one of the four reviews but had the Wiegmann's fit before any of them.
@@ -1032,7 +1074,8 @@ is not one of the four reviews but had the Wiegmann's fit before any of them.
   days. The reviews find the right things; the findings are not reaching the files, and none has an owner.
 - **What is new here** is mostly what only a comparison of branches shows: what the Wiegmann changes in the build
   folder (the door program's zero, the stud collars and the deck plate's holes, the frame's cuts if the feet stay:
-  C-01b, c, e), the three hole lists (C-20), what the merge does to ids and row numbers (M1,
+  C-01b, c, e), the three hole lists (C-20), the relief's hole on the door's gasket (C-37), the trace oxygen
+  analyzer's ranges against the software's one scale (C-36), what the merge does to ids and row numbers (M1,
   M2), the Jan 4 list against the open PRs (L02, L05 to L08), the chiller's model in the electrical files, and the
   300 W ceiling against the power check and the ladder programs (C-08e, C-21b).
 - **What the cold pass missed and the reviews had,** each checked at source before it went in: C-22 and C-27
@@ -1138,11 +1181,11 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | File | What |
 |---|---|
 | [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table (75 rows) |
-| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (91 rows), with which value is current, why, and how it stands against the earlier reviews |
+| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (92 rows), with which value is current, why, and how it stands against the earlier reviews |
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent); `analyzer_autorange` (C-36: what the supervisor reads from a three-range analyzer left on Auto) |
+| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent); `analyzer_autorange` (C-36: what the supervisor reads from a three-range analyzer left on Auto); `relief_hole_on_door` (C-37: PR 506's relief and vent holes against both boxes' gasket, collar and studs) |
 | [`earlier-reviews.md`](earlier-reviews.md), `.csv`, [`earlier_reviews.py`](earlier_reviews.py) | each finding against the four earlier reviews |
 | [`reviews/`](reviews/) | the two helpers' label tables and notes behind that comparison |
 | [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |

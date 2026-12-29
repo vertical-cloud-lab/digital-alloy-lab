@@ -92,6 +92,9 @@ OWN = {
              "range is good to +-100 ppm, and recommends a three-range unit. No review notes that a three-range unit "
              "changes range by itself and scales its current to the range in use, which the fixed scale in the "
              "software and the cable as drawn cannot follow. Found by reading the maker's manual."),
+    "C-37": ("new", "", "PR 506's own text asks for the check ('Check it against the CAD before cutting'). No review or "
+             "branch ran it. Found by intersecting the drawing's hole with the repo's Saginaw model and with the "
+             "Wiegmann's STEP (checks/relief_hole_on_door.py)."),
 }
 
 

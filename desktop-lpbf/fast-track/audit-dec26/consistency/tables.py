@@ -362,6 +362,18 @@ CON_C = [
      "the manual's own example (12 mA at 25, 250 or 2,500 ppm on a 0-50/500/5,000 unit) is the same statement in the maker's words; and the assumptions audit's row GAS-24 (Dec 17) already says the listed unit's range is unknown and that the 10,000 ppm range is good to +-100 ppm, without the range signal",
      "at the unboxing read the model's range code. If it has three ranges, take it off Auto (hold Alarm 1 and Alarm 3 until the top range shows) before it is wired, write that step into the receiving sheet and FT-0's procedure, and keep analyzer_range_ppm equal to the range that is set. If its top range is under 10,000 ppm, the 1,000 and 1,500 ppm limits and the valve's opening rule need rethinking with C-26. To use the lower ranges later, bring RNG1 to RNG3 back on three of the spare cores and scale by range. Also remove any jumper across terminals 12 and 13 (manual, section 2.2.4)",
      "Sterling or whoever unpacks the analyzer; PR 517's and PR 510's next pass for the text", "at the unboxing; before FT-0's purge (about Jan 12)"),
+    ("C-37", "dimension", "Where PR 506 puts the relief's hole in the door",
+     "PR 506 2837a3a wiring/GAS.md section 3 'Where' (beb60dba); wiring/make_drawings.py lines 458-468 and wiring/drawings/README.md 'Box door, top face' (4f87e99c)",
+     "a 36.5 mm hole 'on the door's top, 50 mm from the back edge and 60 mm from the left (estimate) ... Check it against the CAD before cutting'. The drawing's 'door' is a 406.4 x 304.8 mm rectangle, which is the box body's outline, and it calls its origin 'the door's front-left corner'",
+     "PR 294 499a3a4 cad/vendor/enclosure-frame/ef_saginaw.py (85ef3962): open, collar, gasket, gstud_door; and the Wiegmann's maker's STEP",
+     "Saginaw: the opening is 241.3 mm wide inside its collar, the door's gasket bead runs from 114.55 to 130.05 mm out from the center line, and the door's ground stud is at (-97.28, -144.15). Wiegmann: opening 234.96 mm wide, bead from 118.81 mm out on the hinge side",
+     "neither: the hole has to move toward the middle of the door, on either box",
+     "the check GAS.md asks for has been run on no branch. Run here: the hole's edge is 120.65 mm from the center line, which is the Saginaw collar's inner face to the hundredth and 6.1 mm into its gasket bead; the door's ground stud is 5.2 mm from the hole's center, so the hole removes it; the nut cannot seat. On the Wiegmann the hole's edge is 3.2 mm past the opening's lip and 1.8 mm into the bead, and the spigot and nut meet the lip, the bead and a stud on the door",
+     "should-fix",
+     "simulated: checks/relief_hole_on_door.py builds the hole, the spigot and the nut from PR 506's drawing and intersects them with the repo's own Saginaw model and with the Wiegmann's STEP. Saginaw: 656 mm3 of the gasket and 396 mm3 of the ground stud are inside the hole, and the nut is 1,112 mm3 into the gasket and 33 mm3 into the collar. Wiegmann: the spigot is 210 mm3 into the body's lip and 74 mm3 into the gasket, the nut 232 and 721 mm3. The vent's hole on the same drawing is clear on both boxes",
+     "calculated by hand from ef_saginaw.py's numbers, with no solid model: 152.4 - 50 + 18.25 = 120.65 mm, half the 241.3 mm opening; the bead starts at (244.6 - 15.5) / 2 = 114.55 mm. And two boxes, from two makers' files, give the same answer",
+     "move the relief toward the door's middle: at least 15 mm on the Saginaw's numbers, so that the nut and a wrench clear the bead; place it on the Wiegmann's door with the other door holes (C-01e, C-20). In make_drawings.py draw the door as the door, with its gasket line, opening and ground stud",
+     "PR 506's next pass, with PR 504's", "before any door hole is cut (Jan 4-6)"),
 ]
 
 
