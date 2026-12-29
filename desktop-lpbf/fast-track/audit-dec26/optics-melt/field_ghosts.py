@@ -265,6 +265,22 @@ def main():
         print(f"     {d:+5.1f} mm: " + "; ".join(f"{k_}: {v['W']:.2f} W at the {v['opening']}" for k_, v in row.items()))
     assert abs(res["clip_by_lid_height"]["+15.7 mm"]["model low, 0.575 / 0.457"]["W"]
                - res["by_stack"]["the CAD's stack (window 167.7-172.7)"]["clip_worst_W_at_255W"]["model low, 0.575 / 0.457"]["W"]) < 1e-9
+    # the stack as it is drawn and partly ordered for the CAD's lid (the slide holder's cover MK-02e is "26.6 tall"),
+    # on a lid that is lower by d: everything that hangs from the lid comes down with it, the slide and the holder's
+    # lip included; the beam tube's lower end follows
+    res["clip_as_ordered_on_a_lower_lid"] = {}
+    print("   the stack as ordered for the CAD's lid, on a lid lower by d: worst clip at 255 W")
+    for d in (0.0, 5.0, 10.0, 15.0, 20.0, 25.0):
+        ops = [(name, z0_, z1_, D, c) if name.startswith("lens collar") else
+               ((name, z0_ - d, z1_, D, c) if name == "beam tube" else (name, z0_ - d, z1_ - d, D, c))
+               for name, z0_, z1_, D, c in OPENINGS_CAD]
+        row = {}
+        for klabel, kx, ky in (("model high, 0.60 / 0.48", 0.48, 0.60), ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
+                               ("model low, 0.575 / 0.457", 0.457, 0.575)):
+            worst = max(clip(pts, kx, ky, openings=ops), key=lambda r: r["worst_fraction"])
+            row[klabel] = {"W": worst["worst_W"], "opening": worst["opening"]}
+        res["clip_as_ordered_on_a_lower_lid"][f"{d:.0f} mm lower"] = row
+        print(f"     {d:4.0f} mm lower: " + "; ".join(f"{k_}: {v['W']:.2f} W at the {v['opening']}" for k_, v in row.items()))
     # the ghost under a small circle (F5's dump exposure): it traces the same circle as the spot on the bed, so its
     # time average on the track's center line is P sqrt(2/pi) / (w0 x circumference), against 2 P / (pi w0^2) parked
     circle_d = 0.5

@@ -1122,6 +1122,92 @@
    }
   }
  },
+ "clip_as_ordered_on_a_lower_lid": {
+  "0 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 2.0691961210990538e-05,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 0.0031840760629928727,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 0.01272074638644727,
+    "opening": "cover-slide holder, under the slide"
+   }
+  },
+  "5 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 0.0029917571807213843,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 0.17567549128057458,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 0.5167332180024014,
+    "opening": "cover-slide holder, under the slide"
+   }
+  },
+  "10 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 0.22781022481686977,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 4.700473095865507,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 9.980831478832293,
+    "opening": "cover-slide holder, under the slide"
+   }
+  },
+  "15 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 7.175834606232454,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 49.25311820806599,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 75.23993447994962,
+    "opening": "cover-slide holder, under the slide"
+   }
+  },
+  "20 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 72.51640102501234,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 174.38265028752798,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 201.51519308329435,
+    "opening": "cover-slide holder, under the slide"
+   }
+  },
+  "25 mm lower": {
+   "model high, 0.60 / 0.48": {
+    "W": 208.83615216246665,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "per galvo, k_y 0.58 / k_x 0.463": {
+    "W": 248.70583604692155,
+    "opening": "cover-slide holder, under the slide"
+   },
+   "model low, 0.575 / 0.457": {
+    "W": 252.2311118124753,
+    "opening": "cover-slide holder, under the slide"
+   }
+  }
+ },
  "ghost_under_0p5mm_circle": {
   "kW_cm2_per_W_time_average": 1.3323443850472385,
   "times_less_than_parked": 32.8742800160723,
