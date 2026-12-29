@@ -1,8 +1,8 @@
 ## The retry's reads and checks (Dec 29, from 02:20 UTC)
 
 The first run of this audit stopped at 02:10 UTC on Dec 29, when its allowance ran out. A retry, run by a
-different model, picked up from its last commit (`93a4b383`). It changed none of the first run's findings. This
-file stores what the retry read and checked. Section 12 of the README says what follows from it.
+different model, picked up from its last commit (`93a4b383`). It changed no rating and not the readiness line.
+This file stores what the retry read and checked. Section 12 of the README says what follows from it.
 
 ### 1. Branch heads, read 02:25 UTC
 
@@ -46,8 +46,8 @@ Two hand checks of the scripts follow.
   $25,571.41. The list's own summary gives $25,571.46. The 39 lines with no vendor carry the text "(vendor to
   choose)", not an empty cell.
 - **The cap as the list has it.** The ledger's rows marked bought, rounded to $100: $8,500. Add the Wiegmann box
-  (estimate) $850, the list $25,571, the two HDR-150-15 $75 and round 6 $580. That gives $35,576, about $577 over
-  the cap, which matches `budget.md` to the dollar. The ledger's three rows not marked bought (the canceled board,
+  (estimate) $850, the list $25,571, the two HDR-150-15 $75 and round 6 $580. That gives $35,576, $576 over the
+  cap. `budget.md` gives $35,577; the dollar between them is rounding. The ledger's three rows not marked bought (the canceled board,
   the backordered Saginaw box and the pending pair of 15 V supplies) are left out, as `budget.md` leaves them out.
 
 ### 4. B15 checked again, 02:30 UTC
@@ -64,8 +64,8 @@ Both were posted after this audit's cold pass began. The report had not read the
 FT-1's buying:
 
 - **Chamber window (L8b):** Edmund has been asked for #29-606's lead time and for in-stock alternatives ("20-159,
-  or a 100 mm window with a YAG-BBAR or 1064 nm V-coat"). It has sent only an auto-reply. This is B16's "ask
-  Edmund", done before this audit's table said it was not.
+  or a 100 mm window with a YAG-BBAR or 1064 nm V-coat"). It has sent only an auto-reply. So B16's "ask
+  Edmund" had been done. The report's table, which goes by the repo's record, said it had not.
 - **O2 analyzer (G5) and its sample pump (G8):** the maker answered about the replacement sensor, the PMP-24 pump
   and a factory calibration. The lab's answers (target O2, sample pressure) are drafted and not sent. The
   comment does not summarize the maker's answer because of a confidentiality notice, and neither does this file.
