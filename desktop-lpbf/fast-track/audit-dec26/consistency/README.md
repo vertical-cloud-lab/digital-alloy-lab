@@ -1,6 +1,6 @@
 # FT-1 audit, Dec 26 (1 of 8): does the design agree with itself?
 
-Issue 660. Audited 2026-12-28 on PR 294 (`499a3a4`) and thirteen open branches, by merging them in a scratch
+Issue 660. Audited 2026-12-28 and 29 (UTC) on PR 294 (`499a3a4`) and thirteen open branches, by merging them in a scratch
 worktree under `/tmp` (nothing merged or pushed) and comparing every part, dimension, connector, wire, setpoint and
 price that two places state differently. Nothing here was measured on hardware. No design file, order or other PR
 was edited.
@@ -199,7 +199,7 @@ named in its entry.
   would have been refused.** Use 200 mm/s in 8 segments: five loops a gate is 49 ms, inside PR 505's 50 ms
   rule. In 12 segments five loops are about 54 ms, so use four. (Corrected Dec 29: the table's six-loop rows,
   58 to 65 ms, pass the controller but not PR 505's rule, and 65 ms is only 7 ms under the shortest board.)
-- **Three things the fix must also settle** (the first two came out of the comparison with the Dec 25 system
+- **Five things the fix must also settle** (the first two came out of the comparison with the Dec 25 system
   review and were then checked on the code; the cold report had the first one wrong):
   1. The limits block's S2 entry (`s2cal`, Ø62.1 mm) is also the field of the burned calibration grid
      (`default_limits()`, `xy2.py` lines 552 to 557). It can't shrink to Ø1 mm. The dump list needs its own limit:
@@ -230,7 +230,7 @@ named in its entry.
   run: PR 508's circle cut one loop a gate comes out at 40.68 ms on my list, the figure the system review got
   from the firmware's C core. PR 505's `procedures/README.md` item 21 says the same about version 1's gates, and
   PR 508 has not changed.
-- **Smallest fix:** one page that replaces all four: `dump_circle_layer()` at Ø0.5 mm, 200 mm/s, 8 to 12 segments
+- **Smallest fix:** one page that replaces all five: `dump_circle_layer()` at Ø0.5 mm, 200 mm/s, 8 to 12 segments
   and five loops a gate, with its own size limit; the limits-block step with JP1 and a named owner for steps over
   300 W; "park" reworded in PR 294's README; P-06d's A7 and A8 to match. Don't apply the system review's row C1
   (one loop of the Ø10 mm circle a gate): it was written without the Kentek. Also regenerate PR 508's calorimeter table at the flow measured on the day (it assumes 2 L/min; the
@@ -280,9 +280,10 @@ named in its entry.
   back-reflection protection nobody has confirmed (the question for IPG is written and not sent). Measured on the
   committed programs, by lit length nearer than 30 mm: 50 % of rung 1 (56 % of its length above 50 W, including
   400 W lines 17 mm from the axis), 48 % of rung 2, 45 % of the first coupons and 12 % of the T3 bars. None is
-  inside 15 mm, so every one passes the software's check. (Corrected Dec 29: I first gave 56, 48, 45 and 21 %,
-  which are the shares in whole vectors that cross the circle; 21 % of the T3 bars' length is in vectors that
-  would have to be split or moved. Recounted twice with separate code: mine by point sampling,
+  inside 15 mm, so every one passes the software's check. (Corrected Dec 29: I first gave 56, 48, 45 and 21 %.
+  The 56 counts only rung 1's sixteen lines above 50 W, nine of which are inside; the 21 is the share of the T3
+  bars' length in whole vectors that cross the circle, which would have to be split or moved. Recounted twice
+  with separate code: mine by point sampling,
   [`checks/keepout_share.py`](checks/keepout_share.py), and a helper's by closed-form clipping; they agree to
   0.1 %.) The tilt mount that would lift the rule is on no parts list, drawing or made-
   parts file (searched `parts.csv`, `fab/parts.py`, the Jan 4 list, `adds.csv`, `byu-built.csv`; the Jan 4 list
@@ -933,12 +934,13 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
 
 ## Could not check
 
-- Anything on hardware. The laser, head, analyzer and stage arrive today; the box about Dec 30.
+- Anything on hardware. The laser, head, analyzer and stage were due Dec 28; the box about Dec 30.
 - The Wiegmann box itself. Every dimension here is from its maker's STEP and catalog, not from the box (the five
   checks under C-01), and a STEP does not say whether the feet are welded.
 - The laser's inlet and connectors (listing photos only).
 - Vendor pages that refused the runner: Boss Laser (chiller stock and suffix), the input board's seller, IPG's
-  interface guide, Thorlabs' spec sheet for the eyewear.
+  own site (the YLR guide was read from a reseller's copy, and no public document for the EOS unit was found),
+  Thorlabs' spec sheet for the eyewear.
 - A careful hand merge of the ten scripts, so the merged cap total is my estimate, not a `budget.py` result.
 - Drawings and diagrams held as PDF, PNG or SVG; KiCad files (the board itself was out of scope).
 - PRs outside the list that also target PR 294: 484, 507, 535, 539, 540, 545, 548, 561, 563, 564, 620. PR 484
@@ -1080,7 +1082,8 @@ wrong. I checked each "partly" myself before changing the text.
 | 41 holes and two latch cutouts | 39 holes and two cutouts: 41 features | C-01e, C-20 |
 | The power check is written four ways; gate-on stretches of 49 to 65 ms; the shortest board is 75 ms | Five ways (PR 510's monthly check rasters a 10 mm square); 50 ms or less, as PR 505's rule says (49 ms is five loops in 8 segments); 71.9 ms by the round 6 circuit review | C-08b |
 | PR 556's parked-beam sentence is in section 5 of its README | Section 7, line 634; the function-generator gate test is `control/README.md` section 5 on every head | C-08f |
-| 56, 48, 45 and 21 % of the programs' lit length is inside 30 mm | 50, 48, 45 and 12 % by length inside the circle; the first figures counted whole vectors that cross it | C-22 |
+| 56, 48, 45 and 21 % of the programs' lit length is inside 30 mm | 50, 48, 45 and 12 % by length inside the circle. The 56 counted only rung 1's lines above 50 W; the 21 counted the T3 bars' whole vectors that cross it | C-22 |
+| Run as posted, the door program lands 15 mm off (my figure of 01:30 UTC, from the door's bounding box) | 15 to 23 mm: 15.4 mm if the edges are taken on the door's rolled lip, 22.5 mm on the returns above it (my own later probe of the STEP) | C-01e |
 | The gate's 11.0 to 13.6 V is in the board's spec; my arithmetic is the second check | The range is the round 6 circuit review's finding S1, which already has the same case and hold. The second check is IPG's guide, read twice | C-27 |
 | The exhaust line as ordered is the repo's "as drawn" line | It is a mix of bores: 18.7 and 20.2 mbar as ordered, 19.6 and 21.2 as drawn; both over the relief | C-07 |
 | Nothing sets or checks the head's ±15 V | The video storyboard does; the bring-up list and the procedures do not | E-04 |
@@ -1122,7 +1125,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | SCANLAB hurrySCAN 20-30 pin-out sheet | fetched (helper) | E-03 |
 | TEYU CW-6000 product page | fetched (helper) | E-14 |
 | Omron G9SE and D4NS, Thorlabs LG1 | search results only | E-01, L08, C-09 |
-| IPG YLR-Series user guide, P21-010106 rev. B (a reseller's copy) | fetched (helper) | C-27: the gate figures are the 24-pin interface's |
+| IPG YLR-Series user guide, P21-010106 rev. B (a reseller's copy, 190 pages, sha256 `02b754ee…e92d863b`) | fetched (helper); I read its 24-pin table myself on Dec 29 | C-27: the gate figures are the 24-pin interface's; E-01: the interlock's "Typical Response Time < 500 ms"; the analog input's scale |
 | SCANLAB hurrySCAN 10 manual, rev. 2.6 e, section 4.5 (a sibling head; third-party copy) | fetched (helper), not as a file | supply ripple, passed to the optics audit |
 
 ## Files
