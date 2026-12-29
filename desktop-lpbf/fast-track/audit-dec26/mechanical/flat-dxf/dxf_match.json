@@ -1,0 +1,982 @@
+{
+ "MK-01": {
+  "dxf_size": [
+   306.0,
+   245.0
+  ],
+  "fab_size": [
+   306.0,
+   245.0
+  ],
+  "fab_thickness": 10.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 27,
+  "matched": 27,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 20.0,
+    "at": [
+     181.0,
+     77.5
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-09a": {
+  "dxf_size": [
+   299.2,
+   100.0
+  ],
+  "fab_size": [
+   299.2,
+   100.0
+  ],
+  "fab_thickness": 12.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 12,
+  "matched": 2,
+  "fab_holes_not_in_dxf": [
+   {
+    "hole": "A",
+    "size": "M6",
+    "kind": "cbore",
+    "fab_at": [
+     40.0,
+     10.0
+    ],
+    "nearest_dxf": [
+     50.0,
+     10.0,
+     6.6
+    ],
+    "off_mm": 10.0
+   },
+   {
+    "hole": "A",
+    "size": "M6",
+    "kind": "cbore",
+    "fab_at": [
+     112.0,
+     10.0
+    ],
+    "nearest_dxf": [
+     100.0,
+     10.0,
+     6.6
+    ],
+    "off_mm": 12.0
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     10.0,
+     85.0
+    ],
+    "nearest_dxf": [
+     16.0,
+     78.0,
+     4.2
+    ],
+    "off_mm": 9.22
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     25.0,
+     85.0
+    ],
+    "nearest_dxf": [
+     35.25,
+     85.0,
+     5.5
+    ],
+    "off_mm": 10.25
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     274.2,
+     85.0
+    ],
+    "nearest_dxf": [
+     283.2,
+     78.0,
+     4.2
+    ],
+    "off_mm": 11.4
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     289.2,
+     85.0
+    ],
+    "nearest_dxf": [
+     283.2,
+     78.0,
+     4.2
+    ],
+    "off_mm": 9.22
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "csk",
+    "fab_at": [
+     35.25,
+     82.0
+    ],
+    "nearest_dxf": [
+     35.25,
+     85.0,
+     5.5
+    ],
+    "off_mm": 3.0
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "csk",
+    "fab_at": [
+     120.85,
+     82.0
+    ],
+    "nearest_dxf": [
+     120.85,
+     85.0,
+     5.5
+    ],
+    "off_mm": 3.0
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "csk",
+    "fab_at": [
+     157.85,
+     45.0
+    ],
+    "nearest_dxf": [
+     150.85,
+     45.0,
+     5.5
+    ],
+    "off_mm": 7.0
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "csk",
+    "fab_at": [
+     157.85,
+     85.0
+    ],
+    "nearest_dxf": [
+     150.85,
+     85.0,
+     5.5
+    ],
+    "off_mm": 7.0
+   }
+  ],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 6.6,
+    "at": [
+     50.0,
+     10.0
+    ]
+   },
+   {
+    "d": 6.6,
+    "at": [
+     100.0,
+     10.0
+    ]
+   },
+   {
+    "d": 52.0,
+    "at": [
+     75.45,
+     38.5
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     35.25,
+     45.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     120.85,
+     45.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     150.85,
+     45.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     16.0,
+     78.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     35.25,
+     85.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     16.0,
+     92.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     120.85,
+     85.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     150.85,
+     85.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     283.2,
+     78.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     283.2,
+     92.0
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": [
+   {
+    "hole": "D",
+    "n": 4,
+    "size": "M5",
+    "axis": "-y",
+    "what": "M5 x 10 deep thread, tap drill 4.20 x 12.0 - top flange MK-09d down into the plate's top e"
+   }
+  ]
+ },
+ "MK-09d": {
+  "dxf_size": [
+   72.0,
+   359.2
+  ],
+  "fab_size": [
+   95.0,
+   359.2
+  ],
+  "fab_thickness": 12.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 14,
+  "matched": 4,
+  "fab_holes_not_in_dxf": [
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     89.0,
+     70.0
+    ],
+    "nearest_dxf": [
+     64.5,
+     80.0,
+     5.5
+    ],
+    "off_mm": 26.46
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     89.0,
+     140.0
+    ],
+    "nearest_dxf": [
+     64.5,
+     140.0,
+     5.5
+    ],
+    "off_mm": 24.5
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     89.0,
+     220.0
+    ],
+    "nearest_dxf": [
+     64.5,
+     220.0,
+     5.5
+    ],
+    "off_mm": 24.5
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     89.0,
+     290.0
+    ],
+    "nearest_dxf": [
+     64.5,
+     290.0,
+     5.5
+    ],
+    "off_mm": 24.5
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     68.0,
+     65.25
+    ],
+    "nearest_dxf": [
+     64.5,
+     80.0,
+     5.5
+    ],
+    "off_mm": 15.16
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     68.0,
+     150.85
+    ],
+    "nearest_dxf": [
+     64.5,
+     140.0,
+     5.5
+    ],
+    "off_mm": 11.4
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     68.0,
+     187.85
+    ],
+    "nearest_dxf": [
+     64.5,
+     220.0,
+     5.5
+    ],
+    "off_mm": 32.34
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     43.0,
+     65.25
+    ],
+    "nearest_dxf": [
+     34.3,
+     65.25,
+     5.5
+    ],
+    "off_mm": 8.7
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     43.0,
+     150.85
+    ],
+    "nearest_dxf": [
+     34.3,
+     150.85,
+     5.5
+    ],
+    "off_mm": 8.7
+   },
+   {
+    "hole": "C",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     43.0,
+     187.85
+    ],
+    "nearest_dxf": [
+     34.3,
+     180.85,
+     5.5
+    ],
+    "off_mm": 11.17
+   }
+  ],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 5.5,
+    "at": [
+     19.3,
+     65.25
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     34.3,
+     65.25
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     19.3,
+     150.85
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     34.3,
+     150.85
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     64.5,
+     80.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     64.5,
+     140.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     19.3,
+     180.85
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     34.3,
+     180.85
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     64.5,
+     220.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     64.5,
+     290.0
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-09f": {
+  "dxf_size": [
+   299.2,
+   120.0
+  ],
+  "fab_size": [
+   299.2,
+   120.0
+  ],
+  "fab_thickness": 10.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 8,
+  "matched": 0,
+  "fab_holes_not_in_dxf": [
+   {
+    "hole": "A",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     40.97,
+     20.0
+    ],
+    "nearest_dxf": [
+     35.95,
+     20.0,
+     5.5
+    ],
+    "off_mm": 5.02
+   },
+   {
+    "hole": "A",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     40.97,
+     100.0
+    ],
+    "nearest_dxf": [
+     35.95,
+     100.0,
+     5.5
+    ],
+    "off_mm": 5.02
+   },
+   {
+    "hole": "A",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     150.97,
+     20.0
+    ],
+    "nearest_dxf": [
+     145.95,
+     20.0,
+     5.5
+    ],
+    "off_mm": 5.02
+   },
+   {
+    "hole": "A",
+    "size": "M5",
+    "kind": "cbore",
+    "fab_at": [
+     150.97,
+     100.0
+    ],
+    "nearest_dxf": [
+     145.95,
+     100.0,
+     5.5
+    ],
+    "off_mm": 5.02
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     10.0,
+     85.0
+    ],
+    "nearest_dxf": [
+     16.0,
+     78.0,
+     4.2
+    ],
+    "off_mm": 9.22
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     25.0,
+     85.0
+    ],
+    "nearest_dxf": [
+     16.0,
+     78.0,
+     4.2
+    ],
+    "off_mm": 11.4
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     274.2,
+     85.0
+    ],
+    "nearest_dxf": [
+     283.2,
+     78.0,
+     4.2
+    ],
+    "off_mm": 11.4
+   },
+   {
+    "hole": "B",
+    "size": "M5",
+    "kind": "tap",
+    "fab_at": [
+     289.2,
+     85.0
+    ],
+    "nearest_dxf": [
+     283.2,
+     78.0,
+     4.2
+    ],
+    "off_mm": 9.22
+   }
+  ],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 5.5,
+    "at": [
+     35.95,
+     20.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     145.95,
+     20.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     16.0,
+     78.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     16.0,
+     92.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     35.95,
+     100.0
+    ]
+   },
+   {
+    "d": 5.5,
+    "at": [
+     145.95,
+     100.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     283.2,
+     78.0
+    ]
+   },
+   {
+    "d": 4.2,
+    "at": [
+     283.2,
+     92.0
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-09e": {
+  "dxf_size": [
+   55.0,
+   100.0
+  ],
+  "fab_size": [
+   55.0,
+   100.0
+  ],
+  "fab_thickness": 7.94,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 0,
+  "matched": 0,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [],
+  "fab_holes_on_other_faces": [
+   {
+    "hole": "A",
+    "n": 2,
+    "size": "M5",
+    "axis": "-x",
+    "what": "M5 x 10 deep thread, tap drill 4.20 x 12.0 - from the flange plate (flat heads on the head"
+   },
+   {
+    "hole": "B",
+    "n": 2,
+    "size": "M5",
+    "axis": "-z",
+    "what": "M5 x 10 deep thread, tap drill 4.20 x 12.0 - from the top flange; 8 mm edge: tap straight"
+   }
+  ]
+ },
+ "MK-02c": {
+  "dxf_size": [
+   120.0,
+   120.0
+  ],
+  "fab_size": [
+   120.0,
+   120.0
+  ],
+  "fab_thickness": 6.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 12,
+  "matched": 12,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 120.0,
+    "at": [
+     60.0,
+     60.0
+    ]
+   },
+   {
+    "d": 90.0,
+    "at": [
+     60.0,
+     60.0
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-02e": {
+  "dxf_size": [
+   120.0,
+   120.0
+  ],
+  "fab_size": [
+   120.0,
+   120.0
+  ],
+  "fab_thickness": 26.62,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 4,
+  "matched": 4,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 120.0,
+    "at": [
+     60.0,
+     60.0
+    ]
+   },
+   {
+    "d": 92.0,
+    "at": [
+     60.0,
+     60.0
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-15a": {
+  "dxf_size": [
+   180.0,
+   296.7
+  ],
+  "fab_size": [
+   180.0,
+   296.7
+  ],
+  "fab_thickness": 10.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 8,
+  "matched": 8,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-18b": {
+  "dxf_size": [
+   80.0,
+   80.0
+  ],
+  "fab_size": [
+   80.0,
+   80.0
+  ],
+  "fab_thickness": 3.17,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 0,
+  "matched": 0,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [
+   {
+    "d": 3.4,
+    "at": [
+     16.0,
+     16.0
+    ]
+   },
+   {
+    "d": 3.4,
+    "at": [
+     64.0,
+     16.0
+    ]
+   },
+   {
+    "d": 3.4,
+    "at": [
+     16.0,
+     64.0
+    ]
+   },
+   {
+    "d": 3.4,
+    "at": [
+     64.0,
+     64.0
+    ]
+   }
+  ],
+  "fab_holes_on_other_faces": []
+ },
+ "MK-08d": {
+  "dxf_size": [
+   16.0,
+   69.0
+  ],
+  "fab_size": [
+   16.0,
+   68.21
+  ],
+  "fab_thickness": 8.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 1,
+  "matched": 1,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [],
+  "fab_holes_on_other_faces": [
+   {
+    "hole": "C",
+    "n": 2,
+    "size": "M3",
+    "axis": "+y",
+    "what": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall: M3 x 6 button heads from insid"
+   }
+  ]
+ },
+ "MK-28d": {
+  "dxf_size": [
+   16.0,
+   55.0
+  ],
+  "fab_size": [
+   16.0,
+   54.21
+  ],
+  "fab_thickness": 8.0,
+  "transform": {
+   "swap": 0,
+   "mx": 0,
+   "my": 0
+  },
+  "fab_face_holes": 1,
+  "matched": 1,
+  "fab_holes_not_in_dxf": [],
+  "dxf_circles_not_in_fab": [],
+  "fab_holes_on_other_faces": [
+   {
+    "hole": "C",
+    "n": 2,
+    "size": "M3",
+    "axis": "+y",
+    "what": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall: M3 x 6 button heads from insid"
+   }
+  ]
+ }
+}

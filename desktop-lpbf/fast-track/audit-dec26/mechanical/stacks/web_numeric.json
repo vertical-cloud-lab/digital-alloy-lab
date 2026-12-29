@@ -1,0 +1,13 @@
+{
+ "area_mm2": 9.34,
+ "centroid_from_axis_mm": 5.167,
+ "I_weak_mm4": 4.53,
+ "I_strong_mm4": 73.7,
+ "I_full_mm4": 578.5,
+ "weak_over_full": 0.0078,
+ "force_at_far_long_edge_for_0p02mm_N": 2.3,
+ "force_at_near_long_edge_for_0p02mm_N": 9.3,
+ "yield_force_at_far_long_edge_N": 15.8,
+ "yield_force_at_near_long_edge_N": 31.6,
+ "yield_force_at_plate_end_N": 54.7
+}

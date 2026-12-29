@@ -1,0 +1,3187 @@
+[
+ {
+  "pid": "MK-09e",
+  "vendor": "SendCutSend",
+  "item": "Head-plate gusset, full triangle (1)",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-09e.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -55.0,
+   0.0,
+   -3.97,
+   3.97,
+   0.0,
+   100.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-09e.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     55.0,
+     100.0
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     100.0,
+     55.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       -15.0,
+       0.0
+      ],
+      "nearest_dxf_circle_mm": null
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       -40.0,
+       0.0
+      ],
+      "nearest_dxf_circle_mm": null
+     }
+    ],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-02d",
+  "vendor": "SendCutSend",
+  "item": "Cover-slide holder base \u00d8120, \u00d892 opening (box; slide pocket \u00d8102.2)",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-02d-1.dxf",
+   "flat/out/dxf/MK-02d-2.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -60.0,
+   60.0,
+   -60.0,
+   60.0,
+   0.0,
+   5.6
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-02d-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     120.0,
+     120.0
+    ],
+    "n_circles": 6,
+    "circles": [
+     [
+      4.5,
+      4
+     ],
+     [
+      92.0,
+      1
+     ],
+     [
+      120.0,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     120.0,
+     120.0
+    ],
+    "fab_holes_found": 4,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 120.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "d": 92.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-02d-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     85.0,
+     119.7
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      4.5,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     120.0,
+     120.0
+    ],
+    "fab_holes_found": 4,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-18b",
+  "vendor": "SendCutSend",
+  "item": "Target plate 80 x 80 x 1/8 in., black anodized",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "fab/out/dxf/MK-18b.dxf",
+   "flat/out/dxf/MK-18b.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -40.0,
+   40.0,
+   -40.0,
+   40.0,
+   0.0,
+   3.17
+  ],
+  "fab_route": "sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-18b.dxf",
+    "last_change": "e9c3fe17 2026-12-10",
+    "size": [
+     80.0,
+     80.0
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      3.4,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     80.0,
+     80.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -24.0,
+       -24.0
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       -24.0,
+       24.0
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       24.0,
+       -24.0
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       24.0,
+       24.0
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-18b.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     80.0,
+     80.0
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      3.4,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     80.0,
+     80.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -24.0,
+       -24.0
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       24.0,
+       -24.0
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       -24.0,
+       24.0
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       24.0,
+       24.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-16",
+  "vendor": "SendCutSend",
+  "item": "Overflow cup",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-16-1.dxf",
+   "flat/out/dxf/MK-16-2.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   20.25,
+   30.75,
+   -24.75,
+   24.75,
+   0.0,
+   21.7
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-16-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     10.5,
+     49.5
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     49.5,
+     21.7
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-16-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     10.5,
+     49.5
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     49.5,
+     21.7
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-11a",
+  "vendor": "SendCutSend",
+  "item": "Slot nozzle 45 x 4",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-11a-1.dxf",
+   "flat/out/dxf/MK-11a-2.dxf",
+   "flat/out/dxf/MK-11a-3.dxf",
+   "flat/out/dxf/MK-11a-4.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -30.5,
+   30.5,
+   -52.0,
+   -27.0,
+   0.0,
+   12.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-11a-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     61.0,
+     25.0
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     61.0,
+     25.0
+    ],
+    "fab_holes_found": 2,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-11a-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     28.25,
+     25.0
+    ],
+    "n_circles": 1,
+    "circles": [
+     [
+      3.4,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     61.0,
+     25.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -27.0,
+       -33.5
+      ],
+      "nearest_dxf_circle_mm": 21.2
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       27.0,
+       -33.5
+      ],
+      "nearest_dxf_circle_mm": 32.8
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -5.75,
+       -33.5
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-11a-3.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     61.0,
+     25.0
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     61.0,
+     25.0
+    ],
+    "fab_holes_found": 2,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-11a-4.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     61.0,
+     25.0
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     61.0,
+     25.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -27.0,
+       -33.5
+      ],
+      "nearest_dxf_circle_mm": null
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       27.0,
+       -33.5
+      ],
+      "nearest_dxf_circle_mm": null
+     }
+    ],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-11b",
+  "vendor": "SendCutSend",
+  "item": "Exhaust collector",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-11b-1.dxf",
+   "flat/out/dxf/MK-11b-2.dxf",
+   "flat/out/dxf/MK-11b-3.dxf",
+   "flat/out/dxf/MK-11b-4.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -33.0,
+   33.0,
+   27.0,
+   48.0,
+   0.0,
+   14.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-11b-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     66.0,
+     21.0
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     66.0,
+     21.0
+    ],
+    "fab_holes_found": 2,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-11b-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     29.2,
+     21.0
+    ],
+    "n_circles": 1,
+    "circles": [
+     [
+      3.4,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     66.0,
+     21.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -29.5,
+       33.5
+      ],
+      "nearest_dxf_circle_mm": 22.2
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       29.5,
+       33.5
+      ],
+      "nearest_dxf_circle_mm": 36.8
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -7.3,
+       33.5
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-11b-3.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     66.0,
+     21.0
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     66.0,
+     21.0
+    ],
+    "fab_holes_found": 2,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-11b-4.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     66.0,
+     21.0
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     66.0,
+     21.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -29.5,
+       33.5
+      ],
+      "nearest_dxf_circle_mm": null
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       29.5,
+       33.5
+      ],
+      "nearest_dxf_circle_mm": null
+     }
+    ],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-09a",
+  "vendor": "OSH Cut",
+  "item": "Scan-head flange plate (on the head's entrance face, between the cross",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-09a.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -0.0,
+   299.2,
+   -0.0,
+   100.0,
+   0.0,
+   12.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [
+   "not here yet (the model's #348 cuts, MK-09 being #350's): the window for the head's DIGITAL_IN and POWER IN plugs (the gusset at y -15 overlaps its -y edge by 2"
+  ],
+  "files": [
+   {
+    "file": "MK-09a.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     299.2,
+     100.0
+    ],
+    "n_circles": 15,
+    "circles": [
+     [
+      4.2,
+      4
+     ],
+     [
+      5.5,
+      6
+     ],
+     [
+      6.6,
+      4
+     ],
+     [
+      52.0,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     299.2,
+     100.0
+    ],
+    "fab_holes_found": 2,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "A",
+      "size": "M6",
+      "kind": "cbore",
+      "at": [
+       40.0,
+       10.0
+      ],
+      "nearest_dxf_circle_mm": 10.0
+     },
+     {
+      "hole": "A",
+      "size": "M6",
+      "kind": "cbore",
+      "at": [
+       112.0,
+       10.0
+      ],
+      "nearest_dxf_circle_mm": 12.0
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       10.0,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 9.2
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       25.0,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 10.2
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       274.2,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 11.4
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       289.2,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 9.2
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "csk",
+      "at": [
+       35.25,
+       82.0
+      ],
+      "nearest_dxf_circle_mm": 3.0
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "csk",
+      "at": [
+       120.85,
+       82.0
+      ],
+      "nearest_dxf_circle_mm": 3.0
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "csk",
+      "at": [
+       157.85,
+       45.0
+      ],
+      "nearest_dxf_circle_mm": 7.0
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "csk",
+      "at": [
+       157.85,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 7.0
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 6.6,
+      "at": [
+       50.0,
+       10.0
+      ]
+     },
+     {
+      "d": 6.6,
+      "at": [
+       100.0,
+       10.0
+      ]
+     },
+     {
+      "d": 52.0,
+      "at": [
+       75.45,
+       38.5
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       35.25,
+       45.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       120.85,
+       45.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       150.85,
+       45.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       16.0,
+       78.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       35.25,
+       85.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       16.0,
+       92.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       120.85,
+       85.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       150.85,
+       85.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       283.2,
+       78.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       283.2,
+       92.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-09d",
+  "vendor": "OSH Cut",
+  "item": "Head-plate top flange on both cross-beams",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-09d.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -152.15,
+   -57.15,
+   -165.85,
+   193.35,
+   0.0,
+   12.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [
+   "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y -12.9 to 12.1 since #364, 1 mm wider on +y) and the notch at the"
+  ],
+  "files": [
+   {
+    "file": "MK-09d.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     72.0,
+     359.2
+    ],
+    "n_circles": 14,
+    "circles": [
+     [
+      5.5,
+      10
+     ],
+     [
+      6.6,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     359.2,
+     95.0
+    ],
+    "fab_holes_found": 4,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -63.15,
+       -95.85
+      ],
+      "nearest_dxf_circle_mm": 26.5
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -63.15,
+       -25.85
+      ],
+      "nearest_dxf_circle_mm": 24.5
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -63.15,
+       54.15
+      ],
+      "nearest_dxf_circle_mm": 24.5
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -63.15,
+       124.15
+      ],
+      "nearest_dxf_circle_mm": 24.5
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -84.15,
+       -100.6
+      ],
+      "nearest_dxf_circle_mm": 15.2
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -84.15,
+       -15.0
+      ],
+      "nearest_dxf_circle_mm": 11.4
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -84.15,
+       22.0
+      ],
+      "nearest_dxf_circle_mm": 32.3
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -109.15,
+       -100.6
+      ],
+      "nearest_dxf_circle_mm": 8.7
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -109.15,
+       -15.0
+      ],
+      "nearest_dxf_circle_mm": 8.7
+     },
+     {
+      "hole": "C",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       -109.15,
+       22.0
+      ],
+      "nearest_dxf_circle_mm": 11.2
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 5.5,
+      "at": [
+       -132.85,
+       -100.6
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -117.85,
+       -100.6
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -132.85,
+       -15.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -117.85,
+       -15.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -87.65,
+       -85.85
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -87.65,
+       -25.85
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -132.85,
+       15.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -117.85,
+       15.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -87.65,
+       54.15
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       -87.65,
+       124.15
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-09f",
+  "vendor": "OSH Cut",
+  "item": "Head far-side support plate, between both cross-beams (g3)",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-09f.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -0.0,
+   299.2,
+   -0.0,
+   120.0,
+   0.0,
+   10.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-09f.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     299.2,
+     120.0
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      4.2,
+      4
+     ],
+     [
+      5.5,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     299.2,
+     120.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "A",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       40.97,
+       20.0
+      ],
+      "nearest_dxf_circle_mm": 5.0
+     },
+     {
+      "hole": "A",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       40.97,
+       100.0
+      ],
+      "nearest_dxf_circle_mm": 5.0
+     },
+     {
+      "hole": "A",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       150.97,
+       20.0
+      ],
+      "nearest_dxf_circle_mm": 5.0
+     },
+     {
+      "hole": "A",
+      "size": "M5",
+      "kind": "cbore",
+      "at": [
+       150.97,
+       100.0
+      ],
+      "nearest_dxf_circle_mm": 5.0
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       10.0,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 9.2
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       25.0,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 11.4
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       274.2,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 11.4
+     },
+     {
+      "hole": "B",
+      "size": "M5",
+      "kind": "tap",
+      "at": [
+       289.2,
+       85.0
+      ],
+      "nearest_dxf_circle_mm": 9.2
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 5.5,
+      "at": [
+       35.95,
+       20.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       145.95,
+       20.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       16.0,
+       78.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       16.0,
+       92.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       35.95,
+       100.0
+      ]
+     },
+     {
+      "d": 5.5,
+      "at": [
+       145.95,
+       100.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       283.2,
+       78.0
+      ]
+     },
+     {
+      "d": 4.2,
+      "at": [
+       283.2,
+       92.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-02c",
+  "vendor": "OSH Cut",
+  "item": "Inner clamp ring \u00d8120 (box)",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-02c.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -60.0,
+   60.0,
+   -60.0,
+   60.0,
+   0.0,
+   6.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-02c.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     120.0,
+     120.0
+    ],
+    "n_circles": 14,
+    "circles": [
+     [
+      2.5,
+      8
+     ],
+     [
+      3.3,
+      4
+     ],
+     [
+      90.0,
+      1
+     ],
+     [
+      120.0,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     120.0,
+     120.0
+    ],
+    "fab_holes_found": 12,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 120.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "d": 90.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-02e",
+  "vendor": "OSH Cut",
+  "item": "Cover-slide holder cover \u00d8120 (box, 26.6 tall)",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-02e.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -60.0,
+   60.0,
+   -60.0,
+   60.0,
+   0.0,
+   26.62
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [
+   "NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], #350: Saginaw's STEP), so the cover reaching the clamp ring is 26."
+  ],
+  "files": [
+   {
+    "file": "MK-02e.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     120.0,
+     120.0
+    ],
+    "n_circles": 6,
+    "circles": [
+     [
+      4.5,
+      4
+     ],
+     [
+      92.0,
+      1
+     ],
+     [
+      120.0,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     120.0,
+     120.0
+    ],
+    "fab_holes_found": 4,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 120.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "d": 92.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-01",
+  "vendor": "OSH Cut",
+  "item": "Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",
+  "need_by": "2027-01-14",
+  "dxf": [
+   "flat/out/dxf/MK-01.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -181.0,
+   125.0,
+   -77.5,
+   167.5,
+   0.0,
+   10.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-01.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     306.0,
+     245.0
+    ],
+    "n_circles": 28,
+    "circles": [
+     [
+      2.5,
+      11
+     ],
+     [
+      3.4,
+      8
+     ],
+     [
+      4.2,
+      4
+     ],
+     [
+      5.5,
+      4
+     ],
+     [
+      20.0,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     306.0,
+     245.0
+    ],
+    "fab_holes_found": 27,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 20.0,
+      "at": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-15b",
+  "vendor": "SendCutSend",
+  "item": "Piston-stage riser",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-15b-1.dxf",
+   "flat/out/dxf/MK-15b-2.dxf",
+   "flat/out/dxf/MK-15b-3.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -32.0,
+   32.0,
+   -32.0,
+   32.0,
+   0.0,
+   20.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-15b-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     64.0,
+     64.0
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      5.5,
+      4
+     ],
+     [
+      6.6,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     64.0,
+     64.0
+    ],
+    "fab_holes_found": 8,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-15b-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     64.0,
+     64.0
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      4.2,
+      4
+     ],
+     [
+      5.0,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     64.0,
+     64.0
+    ],
+    "fab_holes_found": 8,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-15b-3.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     64.0,
+     64.0
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      5.5,
+      4
+     ],
+     [
+      6.6,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     64.0,
+     64.0
+    ],
+    "fab_holes_found": 8,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-15d",
+  "vendor": "SendCutSend",
+  "item": "AE sensor hold-down (MON5): bent sheet bridge over the sensor",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "fab/out/dxf/MK-15d.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -5.0,
+   5.0,
+   -6.0,
+   25.1,
+   0.0,
+   40.2
+  ],
+  "fab_route": "sheet: laser-cut and bent (SendCutSend)",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-15d.dxf",
+    "last_change": "e9c3fe17 2026-12-10",
+    "size": [
+     10.0,
+     76.61
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      3.4,
+      1
+     ],
+     [
+      4.5,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     40.2,
+     31.1
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       0.0,
+       -2.8
+      ]
+     },
+     {
+      "d": 4.5,
+      "at": [
+       0.0,
+       64.61
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-30",
+  "vendor": "SendCutSend",
+  "item": "T3 overflow cup (inside 7.4 x 58 x 20.7)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-30-1.dxf",
+   "flat/out/dxf/MK-30-2.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   55.3,
+   65.7,
+   -22.0,
+   39.0,
+   0.0,
+   21.7
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-30-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     10.4,
+     61.0
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     61.0,
+     21.7
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   },
+   {
+    "file": "MK-30-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     10.4,
+     61.0
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     61.0,
+     21.7
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-08d",
+  "vendor": "SendCutSend",
+  "item": "Hopper arm, \u00d840 (X-LSM150B, 68 long)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-08d.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -8.0,
+   8.0,
+   23.79,
+   92.0,
+   0.0,
+   8.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-08d.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     16.0,
+     69.0
+    ],
+    "n_circles": 1,
+    "circles": [
+     [
+      3.4,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     68.21,
+     16.0
+    ],
+    "fab_holes_found": 1,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-08a",
+  "vendor": "SendCutSend",
+  "item": "Hopper wall A (with both end walls)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "fab/out/dxf/MK-08a.dxf",
+   "flat/out/dxf/MK-08a.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -10.0,
+   10.0,
+   -23.79,
+   23.79,
+   1.0,
+   35.0
+  ],
+  "fab_route": "sheet: laser-cut and bent (SendCutSend)",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-08a.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     84.83,
+     39.06
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      2.4,
+      2
+     ],
+     [
+      2.5,
+      4
+     ],
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     47.58,
+     34.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       60.83,
+       11.27
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       68.83,
+       11.27
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -5.92,
+       -5.73
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -5.92,
+       3.27
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       70.75,
+       -5.73
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       70.75,
+       3.27
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       20.42,
+       -10.73
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       44.42,
+       -10.73
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-08a.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     84.83,
+     39.06
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      2.4,
+      2
+     ],
+     [
+      2.5,
+      4
+     ],
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     47.58,
+     34.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       60.83,
+       11.27
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       68.83,
+       11.27
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -5.92,
+       -5.73
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -5.92,
+       3.27
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       70.75,
+       -5.73
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       70.75,
+       3.27
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       20.42,
+       -10.73
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       44.42,
+       -10.73
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-08b",
+  "vendor": "SendCutSend",
+  "item": "Hopper wall B (with rivet flanges)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "fab/out/dxf/MK-08b.dxf",
+   "flat/out/dxf/MK-08b.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   0.75,
+   10.0,
+   -23.0,
+   23.0,
+   1.0,
+   35.0
+  ],
+  "fab_route": "sheet: laser-cut and bent (SendCutSend)",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-08b.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     54.81,
+     39.06
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      2.5,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     46.0,
+     34.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       -4.94
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       4.06
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       53.86,
+       -4.94
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       53.86,
+       4.06
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-08b.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     54.81,
+     39.06
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      2.5,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     46.0,
+     34.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       -4.94
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       4.06
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       53.86,
+       -4.94
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       53.86,
+       4.06
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-08c",
+  "vendor": "SendCutSend",
+  "item": "Cord clamp",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-08c-1.dxf",
+   "flat/out/dxf/MK-08c-2.dxf",
+   "flat/out/dxf/MK-08c-3.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   0.0,
+   4.0,
+   -23.0,
+   23.0,
+   1.5,
+   13.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-08c-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     46.0,
+     9.38
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      2.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     46.0,
+     11.5
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.4,
+      "at": [
+       8.0,
+       -16.62
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       38.0,
+       -16.62
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-08c-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     46.0,
+     8.9
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      1.66,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     46.0,
+     11.5
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 1.66,
+      "at": [
+       8.0,
+       -17.1
+      ]
+     },
+     {
+      "d": 1.66,
+      "at": [
+       38.0,
+       -17.1
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-08c-3.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     46.0,
+     9.38
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      2.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     46.0,
+     11.5
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.4,
+      "at": [
+       8.0,
+       -16.62
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       38.0,
+       -16.62
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-28a",
+  "vendor": "SendCutSend",
+  "item": "T3 hopper wall A (with both end walls)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "fab/out/dxf/MK-28a.dxf",
+   "flat/out/dxf/MK-28a.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -15.0,
+   15.0,
+   -29.29,
+   29.29,
+   1.0,
+   95.0
+  ],
+  "fab_route": "sheet: laser-cut and bent (SendCutSend)",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-28a.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     115.83,
+     96.83
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      2.4,
+      2
+     ],
+     [
+      2.5,
+      4
+     ],
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     94.0,
+     58.58
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       81.83,
+       63.54
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       89.83,
+       63.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -10.92,
+       10.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -10.92,
+       57.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       96.75,
+       10.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       96.75,
+       57.54
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       22.92,
+       8.54
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       62.92,
+       8.54
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-28a.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     115.83,
+     96.83
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      2.4,
+      2
+     ],
+     [
+      2.5,
+      4
+     ],
+     [
+      3.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     94.0,
+     58.58
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       81.83,
+       63.54
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       89.83,
+       63.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -10.92,
+       10.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       -10.92,
+       57.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       96.75,
+       10.54
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       96.75,
+       57.54
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       22.92,
+       8.54
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       62.92,
+       8.54
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-28b",
+  "vendor": "SendCutSend",
+  "item": "T3 hopper wall B (with rivet flanges)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "fab/out/dxf/MK-28b.dxf",
+   "flat/out/dxf/MK-28b.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   0.75,
+   15.0,
+   -28.5,
+   28.5,
+   1.0,
+   95.0
+  ],
+  "fab_route": "sheet: laser-cut and bent (SendCutSend)",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-28b.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     65.81,
+     96.83
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      2.5,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     94.0,
+     57.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       11.33
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       58.33
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       64.86,
+       11.33
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       64.86,
+       58.33
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-28b.dxf",
+    "last_change": "6981900f 2026-12-12",
+    "size": [
+     65.81,
+     96.83
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      2.5,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     94.0,
+     57.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       11.33
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       2.45,
+       58.33
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       64.86,
+       11.33
+      ]
+     },
+     {
+      "d": 2.5,
+      "at": [
+       64.86,
+       58.33
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-28c",
+  "vendor": "SendCutSend",
+  "item": "T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-28c-1.dxf",
+   "flat/out/dxf/MK-28c-2.dxf",
+   "flat/out/dxf/MK-28c-3.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -19.0,
+   -15.0,
+   -28.5,
+   28.5,
+   1.5,
+   42.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-28c-1.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     57.0,
+     39.38
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      2.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     57.0,
+     40.5
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.4,
+      "at": [
+       -10.5,
+       4.88
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       29.5,
+       4.88
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-28c-2.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     57.0,
+     38.9
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      1.66,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     57.0,
+     40.5
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 1.66,
+      "at": [
+       -10.5,
+       4.4
+      ]
+     },
+     {
+      "d": 1.66,
+      "at": [
+       29.5,
+       4.4
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-28c-3.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     57.0,
+     39.38
+    ],
+    "n_circles": 2,
+    "circles": [
+     [
+      2.4,
+      2
+     ]
+    ],
+    "fab_size_two_largest": [
+     57.0,
+     40.5
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 2.4,
+      "at": [
+       -10.5,
+       4.88
+      ]
+     },
+     {
+      "d": 2.4,
+      "at": [
+       29.5,
+       4.88
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-28d",
+  "vendor": "SendCutSend",
+  "item": "T3 hopper arm (54 long)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-28d.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -8.0,
+   8.0,
+   37.79,
+   92.0,
+   0.0,
+   8.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-28d.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     16.0,
+     55.0
+    ],
+    "n_circles": 1,
+    "circles": [
+     [
+      3.4,
+      1
+     ]
+    ],
+    "fab_size_two_largest": [
+     54.21,
+     16.0
+    ],
+    "fab_holes_found": 1,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-15a",
+  "vendor": "OSH Cut",
+  "item": "Piston-stage bracket plate",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-15a.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -90.0,
+   90.0,
+   -103.35,
+   193.35,
+   0.0,
+   10.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-15a.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     180.0,
+     296.7
+    ],
+    "n_circles": 8,
+    "circles": [
+     [
+      5.5,
+      4
+     ],
+     [
+      6.6,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     296.7,
+     180.0
+    ],
+    "fab_holes_found": 8,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-29d",
+  "vendor": "OSH Cut",
+  "item": "Hopper outlet inserts, 30 mm (2 blocks for the \u00d840 hopper)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-29d.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -9.01,
+   9.01,
+   -3.61,
+   3.61,
+   0.0,
+   7.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-29d.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     18.02,
+     7.21
+    ],
+    "n_circles": 0,
+    "circles": [],
+    "fab_size_two_largest": [
+     18.02,
+     7.22
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": []
+   }
+  ]
+ },
+ {
+  "pid": "MK-08e",
+  "vendor": "OSH Cut",
+  "item": "Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-08e.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -20.0,
+   20.0,
+   84.0,
+   124.0,
+   -31.7,
+   35.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-08e.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     40.0,
+     97.26
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      3.4,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     66.7,
+     40.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "A",
+      "size": "M3",
+      "kind": "tap",
+      "at": [
+       0.0,
+       88.0
+      ],
+      "nearest_dxf_circle_mm": 15.0
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -15.0,
+       101.0
+      ],
+      "nearest_dxf_circle_mm": 2.5
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -15.0,
+       121.0
+      ],
+      "nearest_dxf_circle_mm": 22.5
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       15.0,
+       101.0
+      ],
+      "nearest_dxf_circle_mm": 2.5
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       15.0,
+       121.0
+      ],
+      "nearest_dxf_circle_mm": 22.5
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -15.0,
+       98.5
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       -15.0,
+       88.5
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       15.0,
+       98.5
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       15.0,
+       88.5
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-12",
+  "vendor": "OSH Cut",
+  "item": "Stage shield, X-LSM150B (box) (217 long)",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "fab/out/dxf/MK-12.dxf",
+   "flat/out/dxf/MK-12.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -97.15,
+   119.65,
+   70.0,
+   131.0,
+   0.0,
+   29.91
+  ],
+  "fab_route": "sheet: laser-cut and bent (SendCutSend)",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-12.dxf",
+    "last_change": "e9c3fe17 2026-12-10",
+    "size": [
+     216.8,
+     90.39
+    ],
+    "n_circles": 3,
+    "circles": [
+     [
+      3.4,
+      3
+     ]
+    ],
+    "fab_size_two_largest": [
+     216.8,
+     61.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -85.0,
+       156.3
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       6.25,
+       156.3
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       97.5,
+       156.3
+      ]
+     }
+    ]
+   },
+   {
+    "file": "MK-12.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     216.8,
+     88.68
+    ],
+    "n_circles": 3,
+    "circles": [
+     [
+      3.4,
+      3
+     ]
+    ],
+    "fab_size_two_largest": [
+     216.8,
+     61.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -85.0,
+       153.68
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       6.25,
+       153.68
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       97.5,
+       153.68
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "pid": "MK-28e",
+  "vendor": "OSH Cut",
+  "item": "T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upri",
+  "need_by": "2027-01-28",
+  "dxf": [
+   "flat/out/dxf/MK-28e.dxf"
+  ],
+  "in_fab_pack": true,
+  "fab_bbox": [
+   -20.0,
+   20.0,
+   84.0,
+   124.0,
+   -31.7,
+   95.0
+  ],
+  "fab_route": "CNC mill",
+  "fab_notes_open": [],
+  "files": [
+   {
+    "file": "MK-28e.dxf",
+    "last_change": "58ae8410 2026-12-11",
+    "size": [
+     40.0,
+     157.26
+    ],
+    "n_circles": 4,
+    "circles": [
+     [
+      3.4,
+      4
+     ]
+    ],
+    "fab_size_two_largest": [
+     126.7,
+     40.0
+    ],
+    "fab_holes_found": 0,
+    "fab_holes_missing_in_dxf": [
+     {
+      "hole": "A",
+      "size": "M3",
+      "kind": "tap",
+      "at": [
+       0.0,
+       88.0
+      ],
+      "nearest_dxf_circle_mm": 15.0
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -15.0,
+       111.0
+      ],
+      "nearest_dxf_circle_mm": 12.5
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       -15.0,
+       121.0
+      ],
+      "nearest_dxf_circle_mm": 22.5
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       15.0,
+       111.0
+      ],
+      "nearest_dxf_circle_mm": 12.5
+     },
+     {
+      "hole": "B",
+      "size": "M3",
+      "kind": "cbore",
+      "at": [
+       15.0,
+       121.0
+      ],
+      "nearest_dxf_circle_mm": 22.5
+     }
+    ],
+    "dxf_circles_not_in_fab": [
+     {
+      "d": 3.4,
+      "at": [
+       -15.0,
+       98.5
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       -15.0,
+       88.5
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       15.0,
+       98.5
+      ]
+     },
+     {
+      "d": 3.4,
+      "at": [
+       15.0,
+       88.5
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

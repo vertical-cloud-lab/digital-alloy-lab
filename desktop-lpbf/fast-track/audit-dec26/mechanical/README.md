@@ -2,7 +2,7 @@
 
 Issue 661. Report only: nothing in the design, the orders or another PR was edited.
 
-**Status of this file: cold findings complete (2026-12-29, 00:35 UTC).** Everything below was written before
+**Status of this file: cold findings complete (2026-12-29, 00:36 UTC).** Everything below was written before
 opening the earlier reviews (`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`,
 `study-rev-a1/review/system/`). The comparison with those reviews, the last second-way confirmations, the five
 findings that matter most and the readiness line follow in later pushes.
@@ -153,10 +153,14 @@ sheet or drawing, S = suspected.
   the lid's edge is about 10 mm further in than the Saginaw door's (the lid's skirt is 17 mm inside the wall plane).
   The key bracket is not drawn as a made piece. A key that doesn't meet its switch means the lid interlock can't be
   commissioned.
-- **How known.** M (`box/wieg_swap2_out.txt`, section B), D.
+- **How known.** M (`box/wieg_swap2_out.txt`, section B), D. Second way: the maker's drawing puts the two
+  front clamps 3.38 in. from each end of the 16 in. wall, which is x 89.5 mm in the model's frame; the STEP's
+  bracket there is 57 mm wide (x 60.9 to 118.1) and the switch body starts at x 116.5.
 - **Smallest fix.** Move the switch about 10 mm along the wall, clear of the clamp bracket, and draw the key
   bracket for the Wiegmann's lid (its skirt is outside the seal, so the bracket can screw to the skirt without a
-  sealed hole). Check the key's entry radius against the continuous hinge's axis (6.9 mm inside the wall face).
+  sealed hole). Give the bracket slots: Omron's sheet for the D4NS wants the key within ±1 mm of the key hole
+  and a stop other than the switch, and this lid's closed height depends on how far its clamps squeeze the foam
+  gasket. The key swings on about 285 mm about the hinge pin, more than the straight key's 200 mm minimum.
 - **Who, by when.** The interlock's owner (PR 500 and the model), before the box is cut. Also passed to the safety
   audit.
 
@@ -270,7 +274,9 @@ the floor should be cut once, from port plate S's drawing. Fold into M-02's re-p
   zone within 0.01, faced in the same chucking", and give MK-04's and MK-25's socket floor "flat and parallel to
   the top face within 0.01". Add a leveling step to P-07d: steel shim leaves (0.02 to 0.10 mm) between the heater
   plate and the substrate at the low side, then repeat the check. For the T3 bed draw three jack screws or a
-  shim set; tolerance alone will not level a 112 mm plate from a 12.7 mm seat.
+  shim set; tolerance alone will not level a 112 mm plate from a 12.7 mm seat. MK-04 is already bought
+  (`budget-35k/bought.csv`, on hold since Dec 20): add the socket-floor callout if the order is still open, and
+  otherwise measure the floor on arrival and shim.
 - **Who, by when.** The fab pack's author for the two callouts, before Jan 6; the procedures' author for the shim
   step, before first tracks (Jan 28 on the Jan 4 list).
 
@@ -278,12 +284,13 @@ the floor should be cut once, from port plate S's drawing. Fold into M-02's re-p
 
 - **Place.** `fab/out/pieces.json` (499a3a4), MK-06c's own note: "NOT RESOLVED (#363): 5 notches 7 wide on a Ø12.7
   tube overlap ... together they open a 258 deg window 6.5 tall at the socket mouth and leave one 102 deg web".
-- **What this audit adds.** The web's section is 9.3 mm² with a second moment of 4.0 mm⁴ about its weak axis,
-  0.7 % of the whole tube's 578 mm⁴ (`stacks/plate_level.py`). The web is on the set screw's side, so the
-  plate's long edges rock: 3.7 N at a long edge moves that edge 0.02 mm, and 23 N there (or 54 N at an end of
-  the plate) yields the web (annealed 304, 205 MPa). A hand pressing on the plate to unscrew a substrate, or a
-  wiper rope that drags more on one side, is enough. The three-notch Ø40 rod (MK-06a) keeps 44 % of the tube's
-  stiffness and is fine.
+- **What this audit adds.** The web's section is 9.3 mm² with a second moment of 4.0 to 4.5 mm⁴ about its weak
+  axis, under 0.8 % of the whole tube's 578 mm⁴ (thin-arc formulas in `stacks/plate_level.py`; numeric
+  integration of the wall in `stacks/web_numeric.py`). The web is on the set screw's side, so the plate's long
+  edges rock, and the rod is 8.5 mm off the plate's center, so the far long edge has a 34 mm arm: 2.3 N there
+  moves that edge 0.02 mm, and 16 N there (32 N at the near edge, 55 N at an end of the plate) yields the web
+  (annealed 304, 205 MPa). A hand pressing on the plate to unscrew a substrate, or a wiper that drags more on
+  one side, is enough. The three-notch Ø40 rod (MK-06a) keeps 44 % of the tube's stiffness and is fine.
 - **Smallest fix.** Two or three wider shared windows with webs between them, or bring the T3 leads down outside
   the rod. Decide before MK-06c is cut; it is not among the Jan 6 cuts.
 - **Who, by when.** The T3 bed's owner, before the T3 rod is made.
@@ -423,6 +430,67 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   collar and tube would then be remade if the tilt is adopted.
 - **Who, by when.** Sterling, before Jan 4 (MK-09a's order) and Jan 6 (MK-10c).
 
+### M-18 Four plates on the Jan 4 list would be cut from Dec 11 files that the design has since left, and the screws on the list are for the other version of them (should-fix before the order)
+
+- **Place.** `shop/out/jan4.csv` (499a3a4), the 28 "outside pieces" rows (OSH Cut and SendCutSend, needed Jan 14
+  and Jan 28). `bom-full/bom-full.csv` rows B0027, B0057 and B0150 say what they buy: "OSH Cut's flat version
+  (laser-cut, tapped and countersunk as quoted) ... MK-09a.dxf". The files are `flat/out/dxf/` with their records
+  in `flat/out/flat_a.json` (commits c0aa1148 and 58ae8410 of Dec 11; the hopper's on Dec 12, 6981900f). The
+  drawings (`fab/drawings/`), the shop programs (PR 504, cf54bf0) and the fastener schedule (PR 498, fe653cc)
+  describe the machined versions of the same pieces.
+- **What goes wrong.** Each of these plates exists twice: a machined version (the drawing) and a laser-cut one
+  with its own thickness, countersinks in place of counterbores, and its own screws. The order buys the laser-cut
+  one. Its files were written between 03:49 and 04:27 UTC on Dec 11; the fab pack took in SCANLAB's drawing of
+  the head at 20:23 the same day (068300a3), and the flat files were not made again. Compared hole by hole
+  (`flat-dxf/dxf_match.py`, positions from the piece's lower-left corner):
+
+  | Piece | The order's file | The current fab pack | Result |
+  |---|---|---|---|
+  | MK-09a, head flange plate | Ø52 opening at (75.45, 38.5); head screws at (50, 10), (100, 10), (50, 70), (100, 70); 12.7 mm, countersunk, four square-nut windows in the top edge | opening at (75.97, 25.0), on the head's input axis; head screws at (40, 10), (112, 10), (50, 70), (100, 70); 12.0 mm, counterbored | **the opening is 13.5 mm too high**: its lower edge is 12.5 mm under the beam axis where the drawing gives 26, and the model passes the head's input turret through it. 2 of 12 holes agree. Neither pattern is SCANLAB's (M-05) |
+  | MK-09d, top flange | 72 x 359.2, 12.7 mm, 14 countersinks | 95 x 359.2, and still without its slot and notch (M-05) | 23 mm too narrow; 4 of 14 holes agree |
+  | MK-09f, far-side plate | head holes at x 35.95 and 145.95; 9.53 mm | x 40.97 and 150.97 | 0 of 8 agree (both are estimates, M-05) |
+  | MK-02e, cover-slide holder cover | a 9.53 mm ring for the "10.8 tall" design | 26.6 mm tall, "NOT RESOLVED (#363)" | the old part; `bom-full.csv`'s own note says "re-quote" |
+  | MK-08d and MK-28d, hopper arms | 69.0 and 55.0 mm long | 68.21 and 54.21 | 0.8 mm; later |
+  | MK-01, deck | all 27 holes agree, so it has the Saginaw's stud holes, with two hand counterbores for the Saginaw stud's base; rolled 9.53 ±0.43 mm plate, not faced | 10.00 ±0.05, faced | holes current, studs wrong for the Wiegmann (M-03) |
+  | MK-02c, MK-15a | 12 of 12 and 8 of 8 agree | | fine (MK-15a leaves the list with M-07) |
+
+  The screws follow neither version. The flat deck's record asks for eight M3 x 35 flat heads from below, the
+  flat MK-09a for four DIN 557 M5 square nuts, the flat MK-09d for M6 x 25 and M5 x 25 flat heads. None of those
+  is on the Jan 4 list, which buys the machined versions' socket heads (B0183, B0038). Both versions' standoff
+  screws bottom (F-03b), and on the 9.53 mm deck a countersunk M3 has no stock length that works: x 25 leaves
+  2.8 mm in the thread and x 30 bottoms by 1.8 mm in the 6 mm thread of well blocks that are already bought. The
+  flat MK-09d's M6 x 25 bottoms by 3.1 mm in the 9.17 mm slot (M6 x 20 flat heads fit). The order documents
+  (`jan4-doc.md`, `jan4-summary.md`, `shop/README.md`) give no file name, thickness or check for these rows, and
+  the carts date from Dec 11 and 12.
+- **How known.** M (ezdxf on the order's files against `fab/out/pieces.json`, with all eight rotations and
+  mirrors tried, `flat-dxf/dxf_match.json`). Second way: the flat route's own records, read without the
+  geometry (`flat_a.json`: MK-09d "flat_size_mm [72.0, 359.2]", MK-02e "10.8 tall", the screws above), and the
+  commit times.
+- **Smallest fix.** Keep MK-09a, MK-09d, MK-09f and MK-02e off the Jan 4 order until they are redrawn (M-05
+  once the head is measured, M-17, O-6); then make their files again from the model and compare them hole by
+  hole with the drawing before upload. MK-09a locates the head on two Ø6 pins, which a laser doesn't cut to
+  size: buy its outline and finish the head's holes at BYU from the measured head. For MK-01, choose flat or
+  machined, correct the stud holes (M-03), and let the screw rows follow the choice (counterbore the flat deck
+  from below as the drawing shows and use M3 x 25 socket heads). Put the file name and thickness in each row.
+- **Who, by when.** Sterling for flat or machined, piece by piece, before Jan 4; a CAD run for the files before
+  they are uploaded (the pieces are needed Jan 14).
+
+### M-19 The recoater blade's height can't be set (later; a slot before the hopper walls are ordered)
+
+- **Place.** `fab/out/pieces.json` (499a3a4), MK-28a to MK-28e and MK-08a to MK-08e; `cad/ft_model.py`, the cord
+  blade drawn with its underside on the powder plane.
+- **What goes wrong.** The 3 mm silicone cord's underside is drawn at the well block's top with nothing to
+  adjust it: the cord clamp sits on two M2 in plain holes, the bracket on M3 clearance holes, the arm in a
+  notch. From the deck up, the blade's height runs through the stage's carriage, a bent bracket, the arm, a bent
+  hopper wall and the clamp: about ±0.4 mm as a root sum of squares (±0.9 mm worst case; the bends are taken at
+  ±0.25 mm, an estimate), against a well top held to ±0.07 mm. A rolled deck that isn't faced (M-18) adds its
+  own bow along the stroke. Too high leaves a film of powder on the block; too low drags the cord over it.
+- **How known.** C and S (the lead run's own stack from the drawings' tolerances; no maker's tolerance for the
+  bends or the carriage's height was found).
+- **Smallest fix.** Slots 2 mm long for the clamp's two M2 screws in wall A (MK-28a, MK-08a), set against a
+  feeler on the block at assembly.
+- **Who, by when.** The hopper's author (PR 511), before the hopper walls are ordered (needed Jan 28).
+
 ### Shop programs (PR 504, cf54bf0)
 
 `programs/findings.md` holds the helper's cold audit of all 195 programs (34 items). The lead run re-read the raw
@@ -451,8 +519,8 @@ proof, 180 screws ray-cast for tool access. Ratings here are the lead run's.
 |---|---|---|---|---|
 | F-01 | deck on the studs | the same as M-03 | should-fix (M-03) | drawing and `pieces.json` read by the lead run |
 | F-02 | scan-head plates | the same as M-05 | should-fix (M-05) | fab notes read by the lead run |
-| F-03a | MK-09d's flange to the cross-beams, 4 x M6 x 20 into T-nuts (B0038) | 5.4 mm under the head leaves 14.6 mm for a slot 9.17 mm deep: the screw bottoms, the torque driver still clicks, and the plate that carries the scan head is not clamped | should-fix: buy M6 x 12 on Jan 4 | the lead run measured the slot on the model's profile (`box/slot30.py`, 9.17 mm) and did the sum from the drawing |
-| F-03b | well blocks on their Macor standoffs, 8 x M3 x 35 (B0183, B0188) | 6.6 mm of deck and 12.7 mm of Macor leave 15.7 mm for holes tapped 6 deep, drilled 8: the block is not clamped | should-fix: buy M3 x 25 on Jan 4 | MK-03's hole C read by the lead run: "M3 x 6 deep thread, tap drill 2.50 x 8.0" |
+| F-03a | MK-09d's flange to the cross-beams, 4 x M6 x 20 into T-nuts (B0038) | 5.4 mm under the head leaves 14.6 mm for a slot 9.17 mm deep: the screw bottoms, the torque driver still clicks, and the plate that carries the scan head is not clamped | should-fix: buy M6 x 12 on Jan 4 for the machined, counterbored flange; for the laser-cut one (12.7 mm, countersunk) M6 x 20 flat heads (M-18) | the lead run measured the slot on the model's profile (`box/slot30.py`, 9.17 mm) and did the sum from the drawing |
+| F-03b | well blocks on their Macor standoffs, 8 x M3 x 35 (B0183, B0188) | 6.6 mm of deck and 12.7 mm of Macor leave 15.7 mm for holes tapped 6 deep, drilled 8: the block is not clamped | should-fix: buy M3 x 25 on Jan 4 (5.7 mm in the thread with the machined deck's counterbore; the laser-cut deck needs the same counterbore, M-18) | MK-03's hole C read by the lead run: "M3 x 6 deep thread, tap drill 2.50 x 8.0" |
 | F-03c | X-VSR20A base, M6 x 30 | bottoms in the riser | drop with the stage (M-07) | |
 | F-05 | beam-tube switch on the lens collar | MK-10c and MK-10d have two M3 x 4 holes 12 mm apart, marked "(est.)"; Omron's sheet for the D4NS gives two M4 at 20 or 22 mm, a body 31 x 30 x 55 mm plus its head, and a key that must enter within ±1 mm. The model draws the switch as a 24 x 20 x 18 mm block and draws no key or key bracket on the tube's half-shell, and one switch on the +x side sees only the +x half | should-fix: leave holes A out of MK-10c's program (Jan 6) and draw the switch's mount and the key's bracket before S2 (Jan 22); two switches and two keys are on the Jan 4 list | Omron's data sheet read by the lead run; the repo's own lid-switch holes for the same part are Ø4.5 at 20 mm (PR 504, O51003) |
 | F-06, F-07 | thread condition and heated joints | the schedule assumes clean, dry threads while the list buys anti-seize and Loctite 243 (rated 180 °C, under the 200 °C bed); the Macor standoff joint loses preload hot | later; state the condition per joint | |
@@ -537,6 +605,9 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps |
 | MK-06a piston rod | no | not the box: the drive decides its length (M-07) and M-10 its end's squareness |
 | MK-15c rod-end block | no | for the Zaber stage: take it off the queue (M-07) |
+
+Not the box, but the same order: four of the plates bought outside would be cut from files of Dec 11 that no
+longer match the drawings (M-18).
 
 Pieces bought outside on Jan 4 that the box does change: MK-01 (M-03), the key bracket (M-04), and, by their
 places on the lid only, the window rings MK-02a to MK-02e (they fit: the Ø120 inner ring clears the gasket by
@@ -656,6 +727,9 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The plate zero is set cold; hot it is off by -0.02 to +0.18 mm (stacks table). The plate's level is not
   adjustable (M-10).
 - The used head's input turret holds a focusing lens of unknown function (the model's own label).
+- The model moves the used head's own input stack (base plate, turret, mirror block) 12 mm out, onto MK-09a's
+  outer face (`ft_model.py` lines 1160 to 1167), so the plate sits between the head and the optics that were
+  aligned to it, and their alignment then rests on MK-09a's holes, which are not drawn (M-05).
 - The used recoater stage (X-LSM150A) has no encoder and tops out at 26 mm/s.
 
 **Gas**
@@ -700,3 +774,6 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The shop's real tool holders, jaws and stock sizes behind the programs.
 - The Wiegmann's lid swing and the deck's path in were tested on the maker's STEP, not the delivered box.
 - Reflection paths through the f-theta lens's own elements.
+- The laser-cut files of the bent and stacked pieces (hopper walls, cord clamps, cups, nozzles, the stage
+  shield): compared by size only, not hole by hole (`flat-dxf/dxf_vs_fab.json`).
+- The carts themselves at OSH Cut and SendCutSend (which file and thickness each one holds).
