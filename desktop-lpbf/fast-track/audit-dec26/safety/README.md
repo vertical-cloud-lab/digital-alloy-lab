@@ -53,7 +53,9 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    compressed air). It agreed with all ten and applied them (correction 22). It also found every branch head still
    at the commit named in the request (03:20 UTC on Dec 29). An independent check of those edits
    ([`retry-check.md`](retry-check.md)) found four of them wrong as first applied, one unsafe by omission, and
-   three small points; I checked its evidence against the files and corrected all of them (correction 23).
+   three small points; I checked its evidence against the files and corrected all of them (correction 23). A
+   second check, of only those rewrites ([`retry-check2.md`](retry-check2.md)), found two still unsafe and one
+   short of PR 505's procedures; corrected too (correction 24), and not checked again.
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -215,6 +217,16 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     switch, not the laser's own; the hand bulb is dropped from the leak test. I checked the check's evidence
     against the files before applying it (`day0/safety-equipment.md` §1, P-06b §2, P-06f §4 and §6 and the
     wiring's breaker Q2). Read every instruction here as needing the check of whoever will do it.
+24. **A second check, of only the rewrites in correction 23** ([`retry-check2.md`](retry-check2.md)), found two
+    of them still unsafe and one short of PR 505's procedures. The survey's eyewear rule covered only powder
+    scans, so the bare-plate scan with the relief propped open, an opening several times over the eye limit, had
+    none once the dump's check passes; it now covers every scan with the pallet propped open. The fallback for a
+    box under vacuum gave a person a job at the machine "if the room's oxygen is low", where the procedure says
+    leave the room; it now says leave. The one-loop timing now releases the lockout before the timing, stops if
+    the test switch turns out not to be in series, and ends with P-06b §5 step 2's checks. Smaller: with a relief
+    after the regulator, the vent's orifice is sized at the relief's pressure; the ±15 V switch drops both rails
+    at once; the firmware stops one axis's data rather than freezing a position. I checked its evidence (P-06a
+    §9.2, P-06b §5 step 2, P-06f §5 and §6, `GAS.md`) and applied all of it. Nobody has checked these last edits.
 
 ## What was read, and at which commits
 
@@ -325,11 +337,15 @@ one-loop-failed case.
    first emission. Then time the light itself on the dump's photodiode by pressing the E-stop with the box closed.
    Give the test two pass marks: both loops, and one loop alone. Time the one-loop case by opening one loop on its
    own, not by jumpering the other: a test switch wired in series with that loop, fitted and removed under PR 505's
-   lockout for work on the chain (E1 and E2 locked, the LSO told first; P-06f §4). Keep the box closed and emission
-   off, and time it on PS Active, as test 6 does. A series opening defeats nothing: the relay can still open the
-   other loop. Do each loop in turn, write the switch's removal on the test sheet, then run the chain's proof
-   test. Never jumper a loop (P-06b §2: "Never jumper, bypass or tape a switch in the chain"). Without such a
-   switch, take the maker's 1,015 ms for the one-loop case (corrections 22 and 23). The safety relay's own share can be timed on the bench at any time,
+   lockout for work on the chain (E1 and E2, the argon closed and bled first, the LSO told; P-06f §4 and §5), with
+   the lockout released (P-06f §5 step 9) before the timing, since the timing needs the laser's supply on. Keep the
+   box closed and emission off, and time it on PS Active, as test 6 does. If PS Active does not drop when the test
+   switch opens, stop: the switch is not in series. Lock out again and take it out. A series opening defeats
+   nothing: the relay can still open the other loop. Do each loop in turn and write the switch's removal on the
+   test sheet; then, as P-06b §5 step 2 asks after work on the chain, run the chain's proof test, time the drop
+   with both loops, and check the emission light. Never jumper a loop (P-06b §2: "Never jumper, bypass or tape a
+   switch in the chain"). Without such a switch, take the maker's 1,015 ms for the one-loop case (corrections 22
+   to 24). The safety relay's own share can be timed on the bench at any time,
    with no laser.
 3. Decide the half-shells' fastening before they are machined on Jan 4-6, because the measurement comes after,
    and decide it together with PR 500's routes to its required performance level (a different matter from its §7),
@@ -922,9 +938,11 @@ lid that no longer vents itself, add "the box's gauge reads zero" before the cla
 gauge (a Magnehelic 2010, 0 to 25 mbar, PR 506) reads only upward, so it also shows zero on a box under vacuum,
 which a sealed box is after it cools (about 100 mbar under, above; after a power cut every valve is closed, fault
 row 23): if the lid resists, do not pry it. Once power is back, bring the box to room pressure with argon (the
-dwell flow refills it in about a minute) and only then vent with air as usual; letting the vent do it would pull
-about 2.8 L of air onto the condensate within seconds. If argon can't be used (the room's oxygen is low), open the
-vent only once the plate is under 60 °C, and keep hands off the lid while it equalizes (corrections 22 and 23). (2) The dust
+dwell flow refills it in about a minute; whether `ftctl` can open the dwell valve outside a build is not checked)
+and only then vent with air as usual; letting the vent do it would pull
+about 2.8 L of air onto the condensate within seconds. If argon can't be used (the cylinder is empty, or closed for a
+lockout), open the vent only once the plate is under 60 °C, and keep hands off the lid while it equalizes. If the
+room's oxygen is low, leave the room (P-06a §9.2): the sealed box can wait (corrections 22 to 24). (2) The dust
 analysis's scenario 2 (a deflagration in the box) describes a box "built for argon at +5 to +10 mbar behind a relief
 below +20 mbar" whose "door or window could fail toward the operator". That was written for the Saginaw. A clamped
 door holds more before it lets go, so the scenario's consequence should be read again for the Wiegmann; that is
@@ -969,8 +987,8 @@ draft puts the board's cables under a full lockout (P-06f §4) and keeps hands o
 guide-laser work (§6, 59cf1d8); and the head's ±15 V has no switch of its own, only breaker Q2 inside the cabinet
 (PR 506 `wiring/make_wiring.py`, 2837a3a). A break made with everything off shows only how the head starts up with
 no signal, not whether it holds its last position mid-run. So the live breaks need a means made for them, such as
-firmware that stops the clock or freezes one axis while the head runs, or a switch on the ±15 V outside the
-cabinet: PR 653's owner and the wiring run, before first light at power. During the test: guide laser only, with
+firmware that stops the clock or one axis's data while the head runs, or a two-pole switch outside the cabinet
+that drops both ±15 V rails at once: PR 653's owner and the wiring run, before first light at power. During the test: guide laser only, with
 the interlock loops open and the key out of the chain's key switch and in your pocket; look at the spot on a matte
 card on the deck, from the side, never into the lens or along the red beam (PR 505's `06d-alignment.md` §2 rules
 1, 5 and 7); and hold the lid open on a prop or stay, not by hand (F12). Never pull J2 or the head's supply plug
@@ -1020,9 +1038,10 @@ fraction of a bar. If it is a regulated feed off the room's compressed-air line 
 sheet) instead, fit a fixed orifice that passes no more than the vent's rate at the line's full 100 psi (about
 0.4 mm for 10 L/min of air, my estimate), so that no setting of the regulator or the flowmeter's valve can exceed
 it. An orifice sized at the regulator's setting covers a flowmeter set wrong but not a regulator turned up: the
-flow through it rises with the pressure behind it, about four times from 15 to 100 psig. Or size it at the
-regulator's setting and add a relief after the regulator, as the argon line has. Either way the orifice limits
-only the flow: with the exhaust blocked, the pallet is still the only pressure limit (corrections 22 and 23). Keep the flow at the slow rate the design
+flow through it rises with the pressure behind it, about four times from 15 to 100 psig. Or add a relief after the regulator,
+as the argon line has, and size the orifice at the relief's set pressure (as `GAS.md` sizes the argon line's cap
+at its 40 psig relief). Either way, and with the pump too, the orifice or the pump limits only the flow: with the
+exhaust blocked, the pallet is still the only pressure limit (corrections 22 to 24). Keep the flow at the slow rate the design
 intends: how fast air may meet fresh condensate is the dust analysis's number to set, and a faster vent is not a
 safer one. Then run the vent on the empty box at FT-0 and time it for real. **Who:** the gas run, and PR 505's owner for the SOP. **When:** before the first powder build.
 **Must-fix before the first powder build** (re-rated Dec 29; I first had it as should-fix, and the cold re-read
@@ -1249,7 +1268,8 @@ Two things for the LSO's packet:
    relief, with its pallet propped open, during a short scan on a bare blasted plate at the highest power the
    builds will use (not on powder: an open relief lets the box's argon out; and its fume leaves unfiltered beside
    the person with the meter, so stand clear of the cap). Until the survey at a power has passed, treat every
-   powder scan at that power or above as Class 4: everyone in the powder enclosure wears the eyewear, as at first
+   powder scan at that power or above, and every scan with the relief's pallet propped open at any power, as
+   Class 4: everyone in the powder enclosure wears the eyewear, as at first
    light, even after the dump's Class 1 check has passed (the design drops the eyewear once that check passes,
    `day0/safety-equipment.md` §1). Prop the pallet open with a shim before the box is closed and before any
    emission. Tie a flag to the shim, take it out with the key out of the chain's key switch and in your pocket
@@ -1263,7 +1283,8 @@ Two things for the LSO's packet:
    an eye with a straight view of the bed is several times over the limit, and on powder it would have let the
    argon out. The last safety read then checked it; the retry session added the shim's removal and the eyewear
    (correction 22), and the independent check of that edit put the survey back at the first scan on powder, and at
-   each power as it is first used, with the eyewear on until each passes (correction 23).)
+   each power as it is first used, with the eyewear on until each passes (correction 23), and for every scan with
+   the pallet propped open (correction 24).)
 2. **An open port bore is not Class 1.** With a straight view of the bed, an eye 0.35 m from the spot gets about
    40 mW/cm² of scattered light at 400 W, 8 times the limit, before any glint off the melt. The filters as drawn
    (optical density 5 or more at 1070 nm, by the maker's page; not read here) bring that to under a millionth of a
@@ -1592,7 +1613,8 @@ after its corrections ([`reread2.md`](reread2.md)), an independent model of the 
 ([`leak-check.md`](leak-check.md)), a fourth check of the final report, of the leak test's rewrite
 ([`final-check4.md`](final-check4.md)), and the last safety read of every instruction
 ([`safety-read.md`](safety-read.md), applied in the retry session); and one in the retry session, an independent
-check of its edits and of the parts of this file the last read had not reached ([`retry-check.md`](retry-check.md)).
+check of its edits and of the parts of this file the last read had not reached ([`retry-check.md`](retry-check.md)),
+and a second check of the rewrites that followed ([`retry-check2.md`](retry-check2.md)).
 Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
