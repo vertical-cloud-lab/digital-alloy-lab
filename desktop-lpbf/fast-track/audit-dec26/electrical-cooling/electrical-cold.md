@@ -515,6 +515,10 @@ from memory until I looked at the drawing. No design file and no earlier review 
 - **Every other bus carries what its supply can hold** (`elec_conductor_protection.py`): the ±15 V wiring
   (14 AWG, 9.0 to 11.5 A) runs at 54 to 59 °C in the duct and the head's cable, three 20 AWG cores a rail, at about
   35 °C; the 5 V feeds to the Pi (16 and 18 AWG) at 54 to 77 °C; the 24 V wiring as in E5.
+- **The heaters get about 23 V of the 24 V** (hand sum, with both zones on): 0.3 V in the cabinet's 12 AWG, 0.2 V
+  in F1 and the two contactor poles, up to 0.33 V in the solid-state relay (0.039 Ω at 8.35 A) and 0.14 V in
+  3 m of 1.5 mm² pair. That is 8 % less power than the nameplate, against 400 W fitted for 165 W held, and the
+  supply's trimmer can put it back.
 - **The AC side** (the same script). Every mains wire in the cabinet is 14 AWG. A UL 489 breaker may pass 135 %
   of its rating for up to an hour, so that is the test: behind the 6 A and 10 A branch breakers the wire stays
   under 65 °C in the duct; behind PR 500's 15 A main it reaches 68 °C at 15 A and 85 °C at 20 A. Behind the
