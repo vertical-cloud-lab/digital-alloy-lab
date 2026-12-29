@@ -230,9 +230,10 @@ review rates the host beat and the reset must-fix.
 A helper matched every finding against the four reviews and checked each quote word for word; I then read the
 passages behind the labels that matter.
 
-- **Count.** Of 45 items (E3 in three parts; L5 folded into E3), 19 are new, 22 are known and still open, and 4
-  turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2 and C10 each
-  holding one such point besides. None is known and fixed.
+- **Count.** Of 48 items (E3 in four parts and E8 in two; L5 folded into E3), 22 are new, 22 are known and still
+  open, and 4 turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2 and
+  C10 each holding one such point besides. None is known and fixed. The first run counted 45 items and 19 new; the
+  retry run added three new ones (E3's cable length, E8's box and frame, C12).
 - **Almost nothing the earlier reviews asked for has reached the design files.** PRs 500, 505, 506 and 510
   last changed on Dec 18. Apart from program changes on PR 556 and the board's silkscreen, the reviews' items
   are still open: no beat Pico, hub, coil diode, reset button or fused scan controller lead is on a list or a
