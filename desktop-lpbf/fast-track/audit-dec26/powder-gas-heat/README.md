@@ -1189,6 +1189,14 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
   this report's "nothing does X" statements, split its own job among four sub-agents, so six were running from
   about 00:33 to 00:36 UTC on Dec 29. My brief to it had not said "work alone". I stopped the four as soon as I
   saw them, told both helpers not to delegate, and used nothing from the four.
+- **References checked.** In the second pass a helper checked every file-and-line reference (210) and every
+  quotation from a repo file (about 165) against the branches. It found 14 line-number slips, one cited line
+  whose values differed (the rod seals' temperatures), 7 quotations that were not the file's exact words, one
+  quoted file that is not on disk (the MK-25 program; its setup sheet is cited now) and 3 plain claims that did
+  not hold as written; it marked nine more places unsure. All are corrected above, and I re-read each one that
+  changes meaning: O-1's "no screw piston" (PR 562 has the option and no driver), G-9's count of parts not yet
+  chosen (four, not two), and the comparison's "neither test is in the four reviews" (the assumptions audit
+  names PR 508's check 12). Makers' manuals, the arithmetic and the simulator results were outside its job.
 - **The comparison.** Two more helpers read the four earlier reviews end to end and returned a label and a line
   reference for each finding. I read the assumptions audit's notes, registers and recomputes, the ablation's
   results and the system review's analyzer items myself, and re-read every line that is quoted.
