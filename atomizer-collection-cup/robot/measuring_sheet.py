@@ -261,7 +261,7 @@ FIRST = [
     ("1", "Where the cooling hoses hang",
      "The water couplings are on the cone's right (S2). From the axis to their inner edge, their angle (S2's angles), "
      "and the lowest point below the KF face of the couplings and of each hose, and where each hose runs from "
-     "there. Photograph from below and from the front. The new cup's upper clamp sits <b>99-123 mm below the "
+     "there. Photograph from below and from the front. The new cup's upper clamp sits <b>101-125 mm below the "
      "face</b>, about 29 under the couplings' estimated lowest point; the hoses aren't modeled. <i>CAD now: r 62 at "
      "0&deg;, down to 70.</i>",
      "tape, calipers, protractor card",
@@ -325,7 +325,7 @@ MACHINE = [
     ("15", "A free chamber port (pressure switch)", "For the vented-chamber interlock (BOM line KR1): a spare 1/4 NPT "
      "or KF port on the chamber or its vent line.", "look, photo", blanks("where", "type and size"), "not known"),
     ("16", "Room for the toggle to open (left of the cone)", "Opening, its lever and free half sweep the cone's left "
-     "out to about 210 mm from the axis, from 140 in front to 125 behind, 95-125 under the KF face (S2). The "
+     "out to about 210 mm from the axis, from 140 in front to 125 behind, 95-130 under the KF face (S2). The "
      "closest thing there: distance, angle, what.", "tape", blanks("closest: r / angle", "what / height"),
      "nothing there"),
     ("17", "Melt rate, from a run log (at a desk)", "From a normal run's log or video: the alloy, the charge, and the "

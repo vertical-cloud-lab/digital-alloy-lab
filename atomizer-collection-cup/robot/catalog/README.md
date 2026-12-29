@@ -76,8 +76,8 @@ public page through a lab Pi, because Ideal Vacuum turns away the runner, and di
     ([`out/fit.md`](out/fit.md)).
 - **Both clamps clear the machine:**
   - The machine's KF clamp is unchanged, and the adapter clears the cone's side port by 16 mm.
-  - The upper clamp sits 109 mm below the cone's face, 29 mm under the couplings' estimated lowest point, and the
-    adapter clears the couplings by 24 mm.
+  - The upper clamp's band spans 101–125 mm below the cone's face, 29 mm under the couplings' estimated lowest
+    point, and the adapter clears the couplings by 24 mm.
   - What can't be checked yet is where the hoses hang (sheet item 1). Turn the toggle's lever and the lower clamp's
     wing nut away from them.
 - **The KF joint has a step to remove.** The adapter's 2 in tube has a 47.5 mm bore, against the cone's measured
