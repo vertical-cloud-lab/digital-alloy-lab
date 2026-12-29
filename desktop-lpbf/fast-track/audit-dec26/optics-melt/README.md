@@ -68,7 +68,7 @@ cost about a week or about $500. The rest is **later**.
 | F15 | later (cheap) | The back-reflection rule turns the hatch toward the lens axis but exempts contours, and every closed contour runs outward somewhere. By the design's own return table, scaled to the contour's 150 W, that is up to 7.4 W into the fiber's core on the flat bars and about 10 W on pads and coupons, against 2.6 W for the turned hatch; a 1° head tilt leaves five sixths of it. The table is a worst case over pool shapes, and my own estimate for a pool as deep as the contour's is far lower | Tensile blanks are machined on every face: build them without a contour. For coupons and pads, split each contour at the two points where it runs neither toward nor away from the lens axis, and run both halves toward the axis; then check contours like hatch | Recipe and `ftctl` owners; before the first pads. It also bears on F10's decision |
 
 Four findings touch the Jan 4 orders or the first machining: F10 (the head's mounting plates are on the list as
-drawn for a level head, and the lens collar is shop work from Jan 6), F13 (one small line to add), F7 (the window ring and flange order, on hold, and the slide holder's cover, already ordered, are for a lid height that the new box may not have) and F5 (the dump's lens on the Jan 4 list, A35, is the wrong focal length where the list puts it and too narrow where it would work, so hold that line; and PR 517's
+drawn for a level head, and the lens collar is shop work from Jan 6), F13 (one small line to add), F7 (the slide holder's cover, on the Jan 4 list at 26.6 mm, and the beam tube, shop work, follow a lid height that the new box may not have: hold the cover and the tube until the lid is read; the window ring and flange order, on hold, can go as drawn) and F5 (the dump's lens on the Jan 4 list, A35, is the wrong focal length where the list puts it and too narrow where it would work, so hold that line; and PR 517's
 shop plan would machine the stand of a dump that was not bought, on Jan 6-7, while the stand that is needed is
 not drawn). Two notes for whoever orders on Jan 4: the fallback window #29-605 is good enough to order (section 3),
 and the uncoated alternate #17-561 is not for full power (F8). Nothing else in this topic touches an order or
@@ -617,7 +617,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     the Jan 4 list has it (26.6 mm, for the CAD's lid), the slide and the holder's Ø92 lip come down with
     a lower lid, into a wider part of the scanned cone. With the lid 5 mm lower than the CAD's the far corners of
     bar 3 lose under 1 W of 255 W at that lip; 10 mm lower, 0.2 to 10 W; 15 mm lower, 7 to 75 W; 20 mm lower,
-    73 to 200 W (`field_ghosts.py`, "as ordered").
+    73 to 200 W (`field_ghosts.py`, the output named "as ordered").
   - With the 10.9 mm cover that its programs still make, the lip and the slide sit 15.7 mm higher on the same
     lid, and the flange's bore is the limit: under 0.1 W down to a lid 10 mm lower than the CAD's, 0.01 to 1.2 W
     at 15.7 mm lower (this is the optics note's stack), 0.1 to 8 W at 20 mm lower and 3 to 47 W at 25 mm lower
