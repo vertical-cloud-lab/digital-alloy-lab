@@ -301,6 +301,14 @@
   "red_focus_above_bed_mm": [
    5.08,
    16.14
+  ],
+  "gain_trimmed_in_red_error_at_bar3_far_corner_mm": [
+   0.71,
+   1.84
+  ],
+  "red_beam_nearer_the_lens_axis_at_the_dump_lens_mm": [
+   0.14,
+   0.36
   ]
  }
 }

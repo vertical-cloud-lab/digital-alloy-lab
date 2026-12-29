@@ -883,6 +883,20 @@
     "parked": 595.6781285296302
    }
   },
+  "with_0p5ms_lag": {
+   "100 mm/s": {
+    "traced_diameter_mm": 0.49029033784546006,
+    "times_less_than_parked": 32.23588371101268
+   },
+   "300 mm/s": {
+    "traced_diameter_mm": 0.42874646285627216,
+    "times_less_than_parked": 28.189462551675263
+   },
+   "1000 mm/s": {
+    "traced_diameter_mm": 0.22360679774997896,
+    "times_less_than_parked": 14.701824965460107
+   }
+  },
   "settling_time_ms": {
    "N-BK7": 0.704993992321722,
    "fused silica": 0.42866961384714763
@@ -892,5 +906,6 @@
    "300 mm/s": 0.25416305932839744,
    "1000 mm/s": 0.07624891779851924
   }
- }
+ },
+ "main_beam_on_the_lens_kW_cm2_at_400W": 4.074366543152521
 }

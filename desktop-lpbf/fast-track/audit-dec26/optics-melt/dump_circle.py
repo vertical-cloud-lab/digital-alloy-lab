@@ -142,7 +142,8 @@ def main():
                          "spot_center_y_at_target_mm": round(PARK_R * (L - H_LENS) * k / F, 2),
                          "spot_center_from_point_under_lens_mm": round(lean, 2),
                          "outside_target_if_coaxial_W": round(outside(lean), 1),
-                         "outside_if_coaxial_and_lens_0p5_off_W": round(outside(lean + 0.5 * steer), 1)})
+                         # the target sits under the lens, so it is 0.5 mm off the beam too
+                         "outside_if_coaxial_and_lens_0p5_off_W": round(outside(lean + 0.5 * steer + 0.5), 1)})
         stand[f"target {L:.0f} mm below the lens"] = {
             "spot_shift_on_target_per_mm_of_lens_decenter": round(steer, 2),
             "outside_target_W": {"centered": round(outside(0.0), 2), "lens 0.5 mm off": round(outside(0.5 * steer), 2),
@@ -188,6 +189,16 @@ def main():
             fit["cases"].append(row)
     res["fit_in_the_box"] = fit
 
+    # 7. what the dump's calorimeter resolves (F6): the water's rise, and the error of a ratio of two readings when
+    # the probes' difference is good to 0.03 K (PR 508's model) or 0.05 K (the design README)
+    cal = []
+    for power, flow in ((400.0, 4.5), (300.0, 4.5), (400.0, 2.0), (300.0, 2.0), (200.0, 0.94), (100.0, 0.94), (100.0, 4.5)):
+        rise = power / (flow / 60.0 * 4186.0)                    # K, water
+        cal.append({"power_W": power, "flow_L_min": flow, "rise_K": round(rise, 2),
+                    "ratio_error_pct_at_0p03K": round(100 * math.sqrt(2) * 0.03 / rise, 1),
+                    "ratio_error_pct_at_0p05K": round(100 * math.sqrt(2) * 0.05 / rise, 1)})
+    res["calorimeter"] = cal
+
     OUT.mkdir(exist_ok=True)
     (OUT / "dump_circle.json").write_text(json.dumps(res, indent=1) + "\n")
 
@@ -232,6 +243,10 @@ def main():
         else:
             line += ": no room for the lens above the mouth"
         print(line)
+
+    print("7. the calorimeter: rise, and the error of a ratio of two readings (probes good to 0.03 K / 0.05 K)")
+    for r in res["calorimeter"]:
+        print(f"   {r['power_W']:.0f} W at {r['flow_L_min']} L/min: {r['rise_K']} K; ratio to {r['ratio_error_pct_at_0p03K']} % / {r['ratio_error_pct_at_0p05K']} %")
 
 
 if __name__ == "__main__":

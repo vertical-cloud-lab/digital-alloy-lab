@@ -192,6 +192,16 @@ def main():
     settle = {name: (w0 * 1e-3) ** 2 / (4 * k_ / (rho * cp)) * 1e3 for name, k_, rho, cp in
               (("N-BK7", 1.11, 2510.0, 858.0), ("fused silica", 1.38, 2200.0, 740.0))}
     dwell = {f"{v} mm/s": 2 * w0 / v * 1e3 for v in (100, 300, 1000)}
+    # a first-order lag of 0.5 ms (SCANLAB's tracking error) shrinks the commanded circle: amplitude 1/sqrt(1+(w tau)^2)
+    traced = {}
+    for v in (100, 300, 1000):
+        shrink = 1 / math.sqrt(1 + (2 * v / circle_d * 0.5e-3) ** 2)
+        traced[f"{v} mm/s"] = {"traced_diameter_mm": circle_d * shrink, "times_less_than_parked": per_watt / ring_per_watt * shrink}
+    res["ghost_under_0p5mm_circle"]["with_0p5ms_lag"] = traced
+    res["main_beam_on_the_lens_kW_cm2_at_400W"] = 2 * 400.0 / (math.pi * (W_IN / 10) ** 2) / 1e3
+    print("     with a 0.5 ms lag the circle is traced at " + ", ".join(
+        f"Ø{t['traced_diameter_mm']:.2f} mm at {k_} ({t['times_less_than_parked']:.0f} times less than parked)" for k_, t in traced.items())
+        + f"; the main beam itself is {res['main_beam_on_the_lens_kW_cm2_at_400W']:.1f} kW/cm2 on the lens at 400 W")
     res["ghost_under_0p5mm_circle"]["settling_time_ms"] = settle
     res["ghost_under_0p5mm_circle"]["dwell_ms"] = dwell
     print("     a spot that size settles in " + ", ".join(f"{v:.2f} ms ({k_})" for k_, v in settle.items())

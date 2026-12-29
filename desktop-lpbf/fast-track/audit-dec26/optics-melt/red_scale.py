@@ -52,6 +52,9 @@ def index(glass, lam_um):
 
 
 LAYOUTS = ((2, 4), (4, 10), (6, 20), (3, 15), (8, 12), (5, 28))       # field_ghosts.py's six (d1, d2)
+CORNER_XY = (52.0, 61.0)            # T3 bar 3's far corner from the lens axis, along x and y, mm
+DUMP_LENS_H = 120.0                 # the dump lens above the bed, mm
+PARK_MM = 30.0                      # the dump's park point from the lens axis, along y, mm
 CROWNS = ("N-BK7 (crown)", "fused silica", "N-LAK22 (lanthanum crown)", "N-LAK8 (lanthanum crown)")
 FLINTS = ("N-SF6 (dense flint)", "N-SF11 (dense flint)")
 
@@ -96,6 +99,17 @@ def at_the_bed():
             rows[(g1, g2, red, d1, d2, axis)] = 100.0 * (bed_height(dist, f1 / p1, f2 / p2, sep, to_bed) / fg.F - 1.0)
         if g1 == g2:
             rows[(g1, g2, red, d1, d2, "focus")] = focus_below_group2(f1, f2, sep) - focus_below_group2(f1 / p1, f2 / p2, sep)
+            ex, ey = rows[(g1, g2, red, d1, d2, "x")], rows[(g1, g2, red, d1, d2, "y")]
+            rows[(g1, g2, red, d1, d2, "corner")] = math.hypot(CORNER_XY[0] * ex, CORNER_XY[1] * ey) / 100.0
+            # the red beam against the infrared one at the dump lens, 120 mm above the bed, aimed at the park point
+            # 30 mm along y from the lens axis: height there = height on the bed - 120 x slope
+            def at_height(q1, q2, h=DUMP_LENS_H):
+                h1 = d_y
+                u1 = 1.0 - h1 / (f1 / q1)
+                h2 = h1 + sep * u1
+                u2 = u1 - h2 / (f2 / q2)
+                return h2 + (to_bed - h) * u2
+            rows[(g1, g2, red, d1, d2, "dump lens")] = PARK_MM / fg.F * (at_height(1.0, 1.0) - at_height(p1, p2))
 
     def span(sel):
         v = [x for key, x in rows.items() if sel(key)]
@@ -112,6 +126,8 @@ def at_the_bed():
         "one_glass_all_pct": span(lambda q: xy(q) and q[0] == q[1]),
         "two_different_glasses_pct": span(lambda q: xy(q) and q[0] != q[1]),
         "red_focus_above_bed_mm": span(lambda q: q[5] == "focus"),
+        "gain_trimmed_in_red_error_at_bar3_far_corner_mm": span(lambda q: q[5] == "corner"),
+        "red_beam_nearer_the_lens_axis_at_the_dump_lens_mm": span(lambda q: q[5] == "dump lens"),
     }
 
 
@@ -150,8 +166,12 @@ def main():
     print(f"  crowns and silica {bed['crowns_and_silica_pct']} %, dense flints {bed['dense_flints_pct']} %, "
           f"two different glasses {bed['two_different_glasses_pct']} %")
     a, b = bed["one_glass_all_pct"]
+    c0, c1 = bed["gain_trimmed_in_red_error_at_bar3_far_corner_mm"]
     print(f"a gain trimmed until the red square is right is too big in the infrared by {-b} to {-a} %: "
-          f"{-far * b / 100:.1f} to {-far * a / 100:.1f} mm at bar 3's far corners ({far:.1f} mm from the lens axis)")
+          f"{c0} to {c1} mm at bar 3's far corner ({CORNER_XY[0]:.0f} mm along x and {CORNER_XY[1]:.0f} mm along y from the lens axis)")
+    d0, d1 = bed["red_beam_nearer_the_lens_axis_at_the_dump_lens_mm"]
+    print(f"at the dump lens ({DUMP_LENS_H:.0f} mm above the bed, park point {PARK_MM:.0f} mm from the lens axis) the red beam is "
+          f"{d0} to {d1} mm nearer the lens axis than the infrared beam")
 
 if __name__ == "__main__":
     main()
