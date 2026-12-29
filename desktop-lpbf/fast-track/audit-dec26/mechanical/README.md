@@ -166,6 +166,14 @@ sheet or drawing, S = suspected.
   gasket. The key swings on about 285 mm about the hinge pin, more than the straight key's 200 mm minimum.
 - **Who, by when.** The interlock's owner (PR 500 and the model), before the box is cut. Also passed to the safety
   audit.
+- **Added after the cold pass (PR 506's drawings).** PR 506 (2837a3a) does draw both ends for the Saginaw:
+  `wiring/drawings/lid-switch-key-bracket.dxf` (cut 30 wide from 1-1/2 in. angle, feet slotted 10 mm into
+  closed-end rivet nuts in the door's top, "drop 23.3, reach 40.1") and `lid-switch-wall-holes.dxf` (Ø6 for M4
+  closed-end rivet nuts, 20 apart). So the slots this finding asks for exist. On the Wiegmann the reach grows by
+  about 10 mm (the lid's skirt is 17.2 mm inside the wall plane, the Saginaw door's edge 7.1 mm), the drop
+  shrinks by 0.8 mm, and the switch and its rivet nuts move about 10 mm along the wall. The Jan 4 row S5 (B0428)
+  buys another bracket, 3 mm sheet from SendCutSend with no slots (`ef_safety.key_bracket`): buy or make PR 506's,
+  redrawn for the lid. PR 504's O51003 drills Ø4.5 where the rivet nuts need Ø6.
 
 ### M-05 The scan head's plates: a pattern that matches none of the maker's holes, and a callout to tap the head (must-fix for the callout, should-fix for the rest)
 
@@ -329,9 +337,10 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 |---|---|---|---|
 | Well-block leads, back wall at (x -95, z -10) | an M20 gland (`cad/ft_electrical.py` lines 999 to 1000) | O51004 cuts Ø16.0, as `ft_model.py` line 1402 still does | cut Ø20.5 |
 | Recoater and vibration-motor cables, back wall at (x -125.4, z 40) | the cables pass here through "a 2-hole insert"; the model draws no gland here, and draws a spare M16 gland at (x -120, z -32.7), where the wall has no hole | O51004 cuts Ø16.0 at (x -125.4, z 40) | put the M16 gland and its two-hole insert on the list for this hole; drop the spare or cut its hole |
-| Vent with a ball valve "through the top of the door" (G9, B0299) | on the Jan 4 list | none | place it on the Wiegmann's lid and add it |
-| Purge diffuser "low on one box wall" (G9, B0267) | on the Jan 4 list | none; not in the model | place it and add it |
-| Passive relief, "opens below +20 mbar" (E6, B0101) | on the Jan 4 list | none; no port in the model | say where it connects (a wall port or a tee outside) |
+| Vent with a ball valve "through the top of the door" (G9, B0299) | on the Jan 4 list; PR 506 (2837a3a) draws its Ø14.6 hole in the door's top (`wiring/drawings/door-top.dxf`, hole V). The cold pass missed PR 506's drawing | none | it fits the Wiegmann's lid where PR 506 has it (M-22): add it to the re-post |
+| Purge diffuser "low on one box wall" (G9, B0267) | on the Jan 4 list; PR 506 puts it on a 3/8 in. bulkhead union "low on the box's left wall", with no coordinates | none; not in the model | place it clear of the left wall's light port and of the deck, and add it |
+| Passive relief, "opens below +20 mbar" (E6, B0101) | the list buys a valve or bubbler; PR 506 replaces it with a dead-weight pallet relief on a Ø36.5 hole in the door's top (hole R) | none; not in the model | **M-22**: it is now the box's only vent, and on the Wiegmann's lid it has to move about 14 mm toward the front |
+| Lid interlock switch, two M4 | PR 506 draws Ø6 holes for M4 closed-end (sealed) rivet nuts (`lid-switch-wall-holes.dxf`) | O51003 drills Ø4.5 at the same places, for plain screws | use PR 506's sealed rivet nuts in the re-post, at the switch's new place (M-04) |
 | Box hold-down, 4 x M6 through pad and floor (M-01) | new | none | add |
 | Lid interlock key bracket, fan bracket's feet | S5 (B0428); E7 | none (PR 504's README says so) | add after the redraws |
 | Rod hole Ø20 and 4 x M5 (MK-07) | replaced by PR 562's Ø57 port and port plate S | O51002 still cuts MK-07's | M-09 |
@@ -590,6 +599,43 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **Who, by when.** Sterling for the choice, before the box programs are re-posted (M-02); whoever fits the box
   for the blanks, before S2 (Jan 22).
 
+### M-22 The relief is now the box's only way to vent, and where PR 506 draws it doesn't fit the Wiegmann's lid (should-fix; added after the comparison)
+
+- **Place.** PR 506 (2837a3a) `wiring/GAS.md` section 3 and `wiring/drawings/door-top.dxf`: a dead-weight pallet
+  relief set to 18.5 mbar, its M36 x 1.5 spigot through a Ø36.5 hole in the door's top at (60.0, 254.8) from the
+  door's front-left corner, a Ø60 flange on an FKM gasket outside and an M36 thin nut inside; the purge vent's
+  Ø14.6 hole at (346.4, 254.8). The section's upper limit, "+20 mbar ... the door's corners lift at +22", is the
+  Saginaw door's. PR 504's lid program O51001 (cf54bf0) cuts neither hole, and the model has neither part. The
+  Jan 4 list (499a3a4) still buys row E6 (B0101), "relief valve or oil bubbler (vendor to choose)", which PR 506
+  replaces with the pallet.
+- **What goes wrong.** The Saginaw's door was a relief of last resort: its corners lifted at +22 mbar. The
+  Wiegmann's lid is held by a continuous hinge and four clamps, and it doesn't lift (0.02 mm of sag between clamps
+  at +50 mbar against 2.3 mm of gasket squeeze, "Checked and found fine"). With the exhaust blocked (a valve left
+  shut after a leak test, or a loaded filter) and no working relief, the box rises 76 to 83 mbar/s at the gas line's
+  capped flow (114.6 L/min into 23 to 25 L of free volume; 57 to 62 mbar/s at the T3's 86 L/min). The 1.88 mm
+  floor, which carries the deck and so the bed's datum, starts to yield at about +190 mbar (Roark's
+  small-deflection figures, edges between simply supported and built in), and the lid's top at about +250 mbar:
+  **about 2 to 3 s after the box leaves +10 mbar, too fast for software.** If the box is 16 ga, first yield comes
+  at about +125 mbar. Membrane action puts the real permanent set somewhat higher, but still seconds away. And
+  placed where PR 506 draws it, on the Wiegmann's smaller lid, the relief doesn't fit: its Ø36.5 hole crosses the
+  gasket's inner edge by 1.8 mm, its inside nut overhangs the tub's lip by 8 to 12 mm (so the lid can't close on
+  it), and its Ø60 flange runs 1.7 mm onto the lid's edge bend, where its gasket can't seal. The vent fits, with
+  3.6 mm between its locknut and the gasket's edge.
+- **How known.** C and M (`box/relief_wiegmann.py`, output in `box/relief_wiegmann.json`: the pressure rise from
+  the box's inside volume, the yield from Roark table 11.4, and the holes placed on the maker's STEP in the model's
+  frame). Second way: PR 506's own model gives 52 mbar/s at 86 L/min ("so the relief has to be passive and on the
+  box itself"), against this audit's 57 to 62, and the assumptions audit (PR 561, row GAS-23) gives 0.23 s from +10
+  to +22 mbar, "too fast for software". Neither was written for a lid that can't lift.
+- **Smallest fix.** Keep PR 506's pallet relief and put its hole in the re-posted lid program (M-02), about 14 mm
+  toward the front of PR 506's place (world (−171, 133)): that leaves 3 mm between the nut and the gasket's edge and
+  3 mm between the flange and the end of the flat top, and nothing else is near (the camera port block ends at
+  x −120, y −25). Put the vent's hole in the same program where PR 506 has it, or 5 mm further forward for room.
+  Fit the relief, and prove it with PR 506's own test (exhaust capped, full flow, the box levels off under
+  +20 mbar), before the box is first purged. Whether the set point can now go higher than the door's old limit
+  is a question for the gas audit.
+- **Who, by when.** PR 506's author for the new place; the programs' author in the re-post (M-02), before the
+  box is cut (S2, Jan 22); whoever commissions the gas, before the first purge (FT-0, Jan 26).
+
 ### Shop programs (PR 504, cf54bf0)
 
 `programs/findings.md` holds the helper's cold audit of all 195 programs (34 items). The lead run re-read the raw
@@ -676,11 +722,11 @@ FT-1's parts Jan 28.
 | MK-02e in stock that exists, with screws that reach | O-6 | drawn, "NOT RESOLVED" in its own note | S2 |
 | Screws that keep MK-02c and the slide holder on the lid when the window flange is off | O-12 | not drawn | FT-0 |
 | MK-09a's window for the head's two sockets and its holes for the input stack; MK-09d's notch and slot | the fab notes say "not here yet" | drawn without them (M-05) | S1 |
-| Lid interlock key bracket for the Wiegmann's lid, and the switch's new place | S5 | drawn for the Saginaw (`ef_safety.key_bracket`), on the Jan 4 list (B0428) | S2 |
+| Lid interlock key bracket for the Wiegmann's lid, and the switch's new place | S5 | drawn for the Saginaw twice: `ef_safety.key_bracket` (on the Jan 4 list, B0428) and PR 506's slotted version (M-04) | S2 |
 | Deck clamp cups, 2, about 18.4 mm tall | hold MK-01 on the front studs | in the model only, 5.7 mm tall (M-03) | S2 |
 | Box hold-down: four holes through pad and floor, M6 x 14, the back feet's tabs sawn off | M-01 | not drawn | S2 |
 | Lid stop and prop | M-13 | not drawn | S2 |
-| Vent valve's port in the lid, purge diffuser's port in a wall, the relief's port | on the Jan 4 list with no hole anywhere (M-12) | not drawn | FT-0 |
+| Vent valve's port in the lid, purge diffuser's port in a wall, the relief's port | on the Jan 4 list with no hole in any program (M-12) | PR 506 draws the vent's and the relief's holes for the Saginaw door; the relief has to move for the Wiegmann (M-22); the diffuser has no place | the relief before the first purge (FT-0) |
 | M16 gland and two-hole insert at the recoater cable's hole | the model draws the gland elsewhere (M-12) | not drawn there | FT-1 |
 | Fan bracket's feet | the fan stands on a bent bracket behind the box; PR 504's README says its feet aren't drawn | not drawn | FT-0 |
 | Plate leveling shims, or jack screws for the T3 bed | M-10 | not drawn | FT-1 |
@@ -731,8 +777,8 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 | Box-air thermocouple's union (Swagelok SS-100-61BT), Ø5.16 | the same | the union is not on the Jan 4 list (the extra thermocouples are deferred): leave the hole out or plug it (M-21) |
 | Back-wall glands: M20 (well-block leads), M16 (recoater and motor cables) | IP68 glands; the M16 with a two-hole insert | M-12 for the holes. What the M20 closes on decides its leak: a round jacket seals; ten loose PTFE wires leave gaps (an estimated 2 to 10 L/min at +10 mbar). For the gas and wiring audits |
 | Dump water lines, 2 x M25 glands in the right wall | glands on the hoses at S2, blanking plugs from FT-0 | fine |
-| Lid switch's two M4 screws through the front wall | nothing drawn | add bonded washers or put the switch on a bracket outside the seal (M-04) |
-| Vent, purge diffuser and relief ports | not drawn (M-12) | open |
+| Lid switch's two M4 screws through the front wall | PR 506's M4 closed-end rivet nuts, which are sealed; PR 504's program drills Ø4.5 for plain screws. The cold pass missed PR 506's drawing | fine with PR 506's rivet nuts, if the re-post drills their Ø6 (M-04, M-12) |
+| Vent, purge diffuser and relief ports | PR 506 draws the relief's and the vent's holes for the Saginaw door; no program cuts them; the diffuser has no place | open until the re-post; the relief has to move to fit the lid (M-22) |
 | Lid ground stud, panel studs, feet | welded by the maker | fine; the feet's second holes are in the feet only, not through the tub (maker's STEP) |
 
 ## Checked and found fine
@@ -887,8 +933,12 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The M20 gland closes on ten loose PTFE wires: an estimated 2 to 10 L/min at +10 mbar unless the bundle is
   potted or sleeved.
 - The vent valve, the purge diffuser and the passive relief are on the Jan 4 list with no hole in any program
-  and no place in the model (M-12).
-- The lid switch's two M4 screws go through the front wall with no seal.
+  and no place in the model (M-12). PR 506 places the vent and a pallet relief on the door's top; on the
+  Wiegmann's lid the relief has to move about 14 mm (M-22). PR 506's relief window (shut while lasing, open under
+  +20 mbar because the Saginaw door's corners lifted at +22) no longer has that upper limit, and the relief is now
+  the box's only vent. The Jan 4 list still buys row B0101 (a valve or bubbler), which PR 506 replaces.
+- The lid switch's two M4 screws: PR 506 seals them with closed-end rivet nuts; PR 504's program drills Ø4.5,
+  too small for them.
 - The lid seals on the maker's poured-in-place polyurethane foam bead: a wash-down seal (NEMA 4X), with no
   leak rate given. What it leaks, and what the foam gives off into a low-oxygen box with a 200 °C bed, is not
   in the repo.
