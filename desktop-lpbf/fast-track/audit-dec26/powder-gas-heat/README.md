@@ -41,6 +41,10 @@ One more, which the Dec 19 review found and I did not find cold: **port plate S,
 around the Ø40 bed's rod, is still not drawn.** Its own date for the drawing was Dec 28, and without it the box has
 a Ø57 hole in its floor and cannot purge (E-1).
 
+And one for the order itself, found late: **eight small gas-panel parts that PR 506 designed are not on the Jan 4
+list**, among them the flow-cap orifice, the box pressure gauge and the valve that sets the main flow. They come
+to about $270, and the panel can't be built or the box relief proven without them (G-9).
+
 ## What to do, by date
 
 The same findings, sorted by when they bite. Each line names its finding below.
@@ -59,6 +63,10 @@ The same findings, sorted by when they bite. Each line names its finding below.
 
 **Before the Jan 4 order is approved**
 
+- **Add first, because the panel can't be built without them:** PR 506's eight gas-panel rows, which are on its
+  branch and not on the list: the flow-cap orifice, the 40 psig line relief, the box pressure gauge with its tap
+  and line, the main needle valve and its nipple, the purge branch's tee and ball valve, and stock for the pallet
+  relief in place of the list's "relief valve or oil bubbler" line (G-9).
 - **Add:** the exhaust duct's tube and fittings, once Facilities says where it goes (G-1); an air source for the
   vent, two ball valves and a thermocouple for the filter housing (G-2); for the analyzer a sample pump, a
   0.1-1 L/min rotameter, an in-line filter and its own port fitting (O-2); a pressure switch for the regulator's
@@ -116,6 +124,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-6 | later (was should-fix) | A single-stage regulator "locked" at 30 psig under a 40 psig relief | gas thread | when G1b is ordered | new |
 | G-7 | later (was should-fix) | The cross-flow's shear sits inside the powder pick-up band. The design already plans the test (PR 508's check 10); my "no test" was wrong | commissioning | first week with powder | known, open, also inside the design |
 | G-8 | should-fix | Wiegmann box: the relief setting, door clamps and port places came from the Saginaw | whoever receives it (Dec 30) | before any door or wall is drilled | new (the box changed after them) |
+| G-9 | should-fix | Eight gas-panel rows on PR 506 are not on the Jan 4 list: the flow cap, the line relief, the box pressure gauge and its tap, the main needle valve, the purge branch's valve, the pallet relief's stock | whoever keeps the Jan 4 list; gas thread | before the Jan 4 order is approved | new (second pass) |
 | P-1 | should-fix | Nothing confirms the hopper is at its park before a scan (stage without encoder) | supervisor thread; one sensor | before the first powder layer under the laser | cause known, open; consequence and fix new |
 | P-2 | should-fix | T3: one hopper fill is 1.0-1.2 times what the bed keeps; the overflow can't be emptied | hopper and fab threads | before MK-28 and MK-30 are ordered | known, open |
 | P-3 | should-fix | T3 lasing park puts the slit 8.5 mm past the end of the block | fab thread | before the T3 hopper is used; holes before machining | new |
@@ -513,6 +522,47 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   the Wiegmann's measured faces with the gas panel's holes added, and hold the six programs until then.
 - **Who, when:** whoever receives it about Dec 30; before door or wall drawings are released.
 
+### G-9. Eight gas-panel rows are on PR 506 and not on the Jan 4 list (should-fix; found in the second pass)
+
+- **Place:** PR 506 2837a3a `wiring/out/bom-rows.csv:12-16, 30, 39-40` (rows W11-W15, W29, W38 and W39, all
+  `now`; their budget rows A50-A54 and A64-A66 are in that branch's `budget-35k/adds.csv`); PR 294 499a3a4
+  `shop/out/jan4.csv` and `shop/jan4_list.py:3-8, 37` (the list is built from the base branch's plan rows, order
+  rows and `adds.csv`, then merges change files from three reviewers: "optics", "power", "cooling").
+- **What goes wrong:** the gas panel PR 506 designed can't be built from the list that will be ordered. The Jan 4
+  list has the regulator, the rotameter, the solenoid valves, the check valve and the filter. It does not have:
+  - **the flow cap** (an O'Keefe No. 81 orifice, W11) and **the 40 psig line relief** (W12). Together they bound
+    the argon at 96.7 and 119 std L/min. The box relief is sized to pass that flow and no more (the list's own
+    relief line says "passes 119 L/min", `shop/out/jan4.csv:288`), and it is the most a stuck-open valve can send
+    into the room (G-1);
+  - **the box pressure gauge** (a Dwyer Magnehelic 2010, W13) and its tap and line (W14). As bought it is the only
+    reading of the box's pressure. The relief's proof test reads it (PR 506 `wiring/GAS.md:143-147`); the filter's
+    change point is read on it until the filter has a gauge of its own (PR 505 59cf1d8
+    `procedures/08a-hepa-change.md:86`; PR 517 4395741 `gas-monitoring/README.md:324-326`); PR 517 puts the
+    pressure transmitter off because of it, and notes in passing that "the gauge isn't in this BOM" (`:40`); and
+    three fixes in this report lean on it (G-4, G-5, G-8);
+  - **the main needle valve** (W38, a second 7833K76; the list has one, `:302`, for the low-flow branch) and its
+    nipple (W39). PR 506's fallback without it is to set the flow on the regulator through the orifice
+    (`wiring/GAS.md:51-54`), but the orifice is not on the list either. With neither, the only adjustment for the
+    20, 27 or 86 L/min is the knob of a 0-145 psig regulator into an open line; the rotameter on the list is the
+    one without a valve (`parts.csv` G1b);
+  - **the purge branch's tee and ball valve** (W15);
+  - **stock for the BYU-built pallet relief** (W29). The list still carries the line it replaces, a "relief valve
+    or oil bubbler" with no maker and no part number (`:288`).
+
+  The cause is in how the list is made. The base branch's `adds.csv` stops at A41 (plus A70), and PR 506 numbers
+  its added lines A42-A66 on its own branch. The Dec 19 review's power reviewer carried some of PR 506's
+  electrical lines across by hand (`shop/jan4_list.py:338-340`); there was no gas reviewer (`:37`).
+- **How I know:** measured on the files, two ways. I searched the list for each part by name and by number: no
+  orifice, no pop or safety valve, no Magnehelic or manometer, one 7833K76, and one ball valve among the gas rows
+  (the door vent's). And I compared the two branches' `adds.csv` ids: A42-A66 exist only on PR 506.
+- **Smallest fix:** add the eight rows to the Jan 4 list and put W29's stock in place of line 288. Pick the two
+  parts PR 506 left "not chosen" (the line relief and the box tap). Confirm the orifice's part number and lead
+  time on the maker's sheet: PR 506 marks the number "inferred", because the maker's site did not answer its run.
+  By PR 506's own estimates the eight come to about $270. The cost of missing them is the gas panel waiting on an
+  orifice and a gauge in the week it is due, Jan 19. Count the tube fittings at the same time: PR 506 says the
+  re-plumbed panel's fittings "haven't been counted against G7's and G10's rows" (`wiring/GAS.md:292-294`).
+- **Who, when:** whoever keeps the Jan 4 list (Sterling), with the gas thread; before the list is approved.
+
 ### P-1. Nothing confirms the hopper is at its park before a scan (should-fix)
 
 - **Place:** PR 510 bda5bdc `control/ftctl/supervisor.py:1131-1167` (the layer loop: spread, then straight to
@@ -837,6 +887,19 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   lines, 15 cartridges against 20 for three modules); two argon cylinders and a two-cylinder header against EHS's
   rule (G-3); the Ø40 hopper's 35 mm walls (P-5); the deck's DXF still without the Ø57 port (`jan4.csv:119`); the
   hopper arm and carriage bracket rows name the X-LSM150B and X-LSM100B, not the bought X-LSM150A (`:347`, `:391`).
+  **The list does not take in the open PRs' `now` rows (G-9).** I checked PR 506's eight gas rows by hand: none
+  is on the list. By a rough match on budget row and part number, 14 more of PR 506's 31 `now` rows (cable,
+  glands, terminal blocks, DIN rail, the operator station's parts, the door switches, the Pi input board) are
+  not on it under those ids either; I did not check those by hand, and the power reviewer's change file may
+  carry some under other names. The same question applies to every open PR that adds rows.
+- **Safety functions:** PR 500 7fdcf98 `install/safety-pl.md` rates the laser's interlock chain (its five
+  functions, `:76-84`). The room-oxygen shut-off that G-1 leans on (the room monitor's relay, K4 and the two argon
+  valves) is not among them. I did not find one elsewhere: a search of the design branches for the standard's
+  number turns up laser-interlock documents.
+- **Shop:** the BYU-built pallet relief is drawn on PR 506 (`wiring/drawings/README.md:289-304`: a turned body
+  and a pallet, through a Ø36.5 hole in the door), and neither it nor the fan bracket's feet (E7) appears in the
+  base branch's shop queue or routes (`shop/out/queue.md`, `routes.csv`) or in PR 504's programs, which say the
+  feet and the door vent are not programmed (`shop/programs/README.md:53`). See G-8.
 - **Optics:** P-1's reflection off a stalled hopper toward the window and lens; silicone cord and RTV at 200 °C in a
   sealed box as a source of film on the cover slide.
 - **Mechanical and shop:** port plate S (E-1); the Wiegmann's collar studs and clear opening against the
@@ -948,8 +1011,11 @@ empty cylinder that nothing notices for 5-15 min (G-3, both run on PR 510's simu
 pressure resting on a reseller's listing (G-4; the ablation study's parts row repeats the same 0.1 psi); the order
 carrying one plate probe (H-1; the assumptions audit's CTL-19 takes the limit to be "on its own thermocouple");
 the room monitor's relay default and its missing test before the first argon (G-1; the assumptions audit read the
-same instructions for the set point and the mounting height, GAS-28 and GAS-29); and the box-hole programs being
-for the Saginaw, with the gas panel's holes in none of them (G-8).
+same instructions for the set point and the mounting height, GAS-28 and GAS-29); the box-hole programs being
+for the Saginaw, with the gas panel's holes in none of them (G-8); and the gas panel's eight rows that are on
+PR 506 and not on the Jan 4 list (G-9; the Dec 19 review knew that PR 506 numbers added lines of its own,
+`shop/rubber-duck-dec18.md:758`, and the assumptions audit's GAS-23 compares the flow cap's two values, but
+neither says the parts are missing from the order).
 
 **Two of my own cold statements were wrong, and the second pass found it.** PR 508 c7437d4's commissioning marks,
 which I had skimmed as laser checks, hold four checks in this topic: the analyzer's sample flow (check 9), the
@@ -1022,10 +1088,16 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
   `cylinder_empty_sim.py`, run a branch's own supervisor in its own simulator, because O-1, G-2, P-1 and part of
   G-3 are claims about what that code does; the inputs changed (no percent sensor, the air the breather can pass,
   a stalled carriage, an empty cylinder) are mine.
-- **A second way.** Two helper agents audited the powder side and the gas side separately and cold. Where their
+- **A second way.** Helper agents audited the powder side and the gas side separately and cold, and then
+  depowdering and the build modules, two at a time. Where their
   result and mine agree it is named as the second confirmation; where only one of us found something I re-read the
   files or the maker's sheet myself before listing it. Their ratings were not taken over: several "must-fix"
   proposals are should-fix here.
+- **Helpers, and one slip against the limit.** The issue allows two helpers at once, and two ran at a time through
+  the cold pass, the comparison and the start of the second pass. Then one second-pass helper, the one testing
+  this report's "nothing does X" statements, split its own job among four sub-agents, so six were running from
+  about 00:33 to 00:36 UTC on Dec 29. My brief to it had not said "work alone". I stopped the four as soon as I
+  saw them, told both helpers not to delegate, and used nothing from the four.
 - **The comparison.** Two more helpers read the four earlier reviews end to end and returned a label and a line
   reference for each finding. I read the assumptions audit's notes, registers and recomputes, the ablation's
   results and the system review's analyzer items myself, and re-read every line that is quoted.
