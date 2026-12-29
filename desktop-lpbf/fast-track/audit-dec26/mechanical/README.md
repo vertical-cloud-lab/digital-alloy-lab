@@ -768,7 +768,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   3.5 mm wall" of the half-shells. PR 500 (7fdcf98) `install/safety-pl.md` line 94 rests the beam tube's safety
   function on them: "both on a fixed bracket under the lens collar". The cold pass missed these two drawings and
   rated the switch's mount as not drawn (F-05).
-- **What goes wrong.** Two things.
+- **What goes wrong.** Three things.
   - *No material for the taps.* The lens axis is 20 mm in front of the tube's (`cad/ft_model.py`, 499a3a4:
     `axis_off` (0, -30), `win_t3` `tube_c` (0, -10)), so on the +y side the collar (radius 68 about the lens axis)
     reaches only 0.4 mm past the tube's outside, and what is left of its underside there is where the half-shells'
@@ -784,9 +784,12 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
     (`stacks/deck_entry.py`), and at 9.5° the lid's front edge is up only about 45 mm, so no plate change or hopper fill
     without taking the bracket off. A lid stopped on the bracket levers the collar, which is clamped on the lens,
     which is screwed into the used head's objective seat.
-  - Suspected, not checked: switch 2 (z 206.5 to 237.5) at the height of MK-10a's toggle clamps on the +y side (the
-    drawing itself says "check the toggle clamps' places before cutting"); the key arms' taps are in no drawing of
-    MK-10a, whose wall is 3.18 mm, not 3.5.
+  - *It sits on a toggle clamp.* MK-10a's +y toggle clamp is screwed across the +y seam at x ±20, z 222.6 and 238.6
+    (holes A in `fab/out/pieces.json`, 499a3a4), inside switch 2's height (z 206.5 to 237.5) and x range (-30 to 66).
+    In the arrangement whose dimensions fit (switches between the plate at y 72 and the tube), switch 2 starts at
+    y 42, 4 to 9 mm off the tube's surface, where the latch stands; how far the bought latch stands off was not
+    checked. The drawing itself says "check the toggle clamps' places before cutting". The key arms' taps are in
+    no drawing of MK-10a, whose wall is 3.18 mm, not 3.5.
 - **How known.** C and M: `stacks/tube_switch_swing.py` (exact segment tests in slices of constant x, output in
   `stacks/tube_switch_swing.json`), from the model's parameters and the hinge measured on the maker's STEP. Second
   way: the helper's separate point-sampled swing of the same bracket gave 8.25 to 16.25°, and its tap positions
