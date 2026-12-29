@@ -250,7 +250,7 @@ def band_mesh(tool: dict):
     band = box((-150, -k / 2, 0.0), (150, k / 2, 25.4))
     guides = box((62, -18, -6.0), (96, 18, 70.0)).merge(box((-96, -18, -6.0), (-62, 18, 70.0)))
     arm = box((-170, -40, 70.0), (170, 40, 130.0))
-    return band, guides.merge(arm)
+    return band, guides, arm
 
 
 def bandsaw_bed(bar_lo, bar_hi, grip_y):

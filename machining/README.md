@@ -65,6 +65,8 @@ and stick-outs before trusting a holder finding.
 ## Not simulated yet
 
 - the VF-4's rotary (A-axis indexing) and any setup that isn't axis-aligned;
+- more than one work offset in a program (G54-G59, as in the four-bracket program);
+- holds other than a vise or lathe jaws: soft jaws, the FX fixtures, a sheet on a board;
 - radial live tools at C angles other than 0, 90, 180 and 270, the Y axis's lead grooves (drawn, not checked
   against the jaws), threads (a single pass at the minor diameter), and the boring bar's body;
 - tool changes, spindle rotation and coolant (none are drawn).
@@ -78,4 +80,4 @@ and stick-outs before trusting a holder finding.
 
 Inputs are copies, so the test doesn't depend on the branches they came from. They are MK-22b's STEP from
 `fab/out/xometry/step/MK-22b-pr364.step` on `claude/desktop-lpbf-fast-track` at `499a3a40`, and the
-programs from PR 504's `shop/programs/` at its head.
+programs from PR 504's `shop/programs/` at `cf54bf05`. `EVERY-STEP-CLIPS.md` lists the every-step video's clips to replace.

@@ -429,7 +429,7 @@ class Job:
                                      program=op.spec.get("program"), findings=fs,
                                      removed_mm3=round(getattr(op, "removed_mm3", 0.0), 0),
                                      cycle_min=round(op.program.total_s / 60.0, 2) if op.program else None)
-            md.append(f"## {op.id}: {op.title} ({op.machine})")
+            md.append(f"## {op.id}: {op.title}" + ("" if op.machine.lower() in op.title.lower() else f" ({op.machine})"))
             md.append("")
             if op.spec.get("program"):
                 md.append(f"Program `{op.spec['program']}`, {op.program.total_s / 60:.2f} min as programmed.")
@@ -441,9 +441,12 @@ class Job:
             md.append("")
         md.append("## The finished part against the model")
         md.append("")
+        if self.part_mask is None:
+            md.append("Not checked: the job gives no model (`part_step`).")
+            md.append("")
         for name, label in (("left", "Material left on the part (thicker than "
                                       f"{self.spec.get('leftover_min_mm', 0.6)} mm)"),
-                            ("gouged", "Part material cut away")):
+                            ("gouged", "Part material cut away")) if self.part_mask is not None else ():
             cl = self.left.get(name, [])
             md.append(f"{label}: {len(cl)} region{'s' if len(cl) != 1 else ''}.")
             md.append("")
@@ -606,6 +609,7 @@ class Renderer:
                 self.path_actor = pl.add_mesh(pd, color=MD.C["path"], line_width=1.6)
         # tools and holders, one actor each, hidden until used
         self.tool_actors = {}
+        self.base_color = {}
         for tn, tl in op.tools.items():
             if M["kind"] == "lathe":
                 tm, hm, tur = MD.lathe_tool_mesh(tl)
@@ -617,12 +621,15 @@ class Renderer:
                 self.tool_actors[tn] = (a1, a2, a3)
                 continue
             if tl.get("shape") == "band":
-                tm, hm = MD.band_mesh(tl)
+                tm, gm, am = MD.band_mesh(tl)
                 a1 = pl.add_mesh(tm, color=MD.C["saw"], smooth_shading=False, specular=0.6)
-                a2 = pl.add_mesh(hm, color=MD.C["vise"], smooth_shading=False, specular=0.2)
-                for a in (a1, a2):
+                a2 = pl.add_mesh(gm, color=MD.C["vise"], smooth_shading=False, specular=0.2)
+                # the arm is see-through, so it doesn't hide the cut
+                a3 = pl.add_mesh(am, color=MD.C["vise"], smooth_shading=False, specular=0.2, opacity=0.22)
+                for a in (a1, a2, a3):
                     a.SetVisibility(False)
-                self.tool_actors[tn] = (a1, a2)
+                self.tool_actors[tn] = (a1, a2, a3)
+                self.base_color[tn] = MD.C["vise"]
                 continue
             tm = MD.tool_mesh(tl)
             hm, zg = MD.holder_mesh(op.holders[tn], tl.get("stickout", 40.0))
@@ -649,9 +656,7 @@ class Renderer:
         for i, a in enumerate(self.tool_actors[tn]):
             a.user_matrix = M
         col = MD.C["hit"] if hit else None
-        a1, a2 = self.tool_actors[tn][:2]
-        if self.tool_actors.get("_band") is None:
-            a2.prop.color = col or MD.C["holder"]
+        self.tool_actors[tn][1].prop.color = col or self.base_color.get(tn, MD.C["holder"])
 
     def update_stock(self, occ, dirty=None):
         st = self.stock_mesh(occ, dirty)
@@ -690,19 +695,29 @@ def hud(img, job: Job, op: Op, move, tnow, total, lapse, findings, flash=None, l
     d.text((36, 80), sub[:150], font=font(26), fill=dim)
     # program line
     d.rectangle((0, H - 118, W, H), fill=(255, 255, 255, 205))
-    if move is not None:
-        opname = (move.op or "").strip()
-        d.text((36, H - 108), f"OP: {opname}"[:120], font=font(26, True), fill=ink)
-        d.text((36, H - 66), f"line {move.line:>5}   {line_text}"[:118], font=font(26, mono=True), fill=ink)
     sh = total < 90
     tt = f"{tnow:5.1f} s of {total:.1f} s" if sh else f"{fmt_t(tnow)} of {fmt_t(total)}"
     lap = f"time-lapse ×{lapse:.0f}" if lapse >= 1.5 else (f"×{lapse:.1f}" if lapse >= 1 else f"slow ×{lapse:.1f}")
     right = f"machine time {tt}   {lap}"
-    tw = d.textlength(right, font=font(26))
-    d.text((W - 36 - tw, H - 108), right, font=font(26), fill=ink)
-    note = "machine, vise, holders, tools: approximate (makers' published sizes)"
-    tw = d.textlength(note, font=font(20))
-    d.text((W - 36 - tw, H - 62), note, font=font(20), fill=dim)
+    rw = d.textlength(right, font=font(26))
+    d.text((W - 36 - rw, H - 108), right, font=font(26), fill=ink)
+    kind = op.M.get("kind", "mill")
+    hold = {"lathe": "chuck, turret", "saw": "saw, bed"}.get(kind, "vise")
+    note = f"machine, {hold}, holders, tools: approximate (makers' published sizes)"
+    nw = d.textlength(note, font=font(20))
+    d.text((W - 36 - nw, H - 62), note, font=font(20), fill=dim)
+
+    def fit(s, f, room):            # trim to the room left of the right-hand text
+        if d.textlength(s, font=f) <= room:
+            return s
+        while s and d.textlength(s + "…", font=f) > room:
+            s = s[:-1]
+        return s.rstrip() + "…"
+    if move is not None:
+        opname = (move.op or "").strip()
+        d.text((36, H - 108), fit(f"OP: {opname}", font(26, True), W - 36 - rw - 72), font=font(26, True), fill=ink)
+        d.text((36, H - 66), fit(f"line {move.line:>5}   {line_text}", font(26, mono=True), W - 36 - nw - 72),
+               font=font(26, mono=True), fill=ink)
     # findings
     fails = [f for f in findings if f["level"] == "fail"]
     warns = [f for f in findings if f["level"] == "warn"]
@@ -953,7 +968,7 @@ def contact(shots, path: Path, cols=2):
     sheet = Image.new("RGB", (w * cols, h * rows), "white")
     for k, s in enumerate(shots):
         sheet.paste(Image.fromarray(s).resize((w, h)), ((k % cols) * w, (k // cols) * h))
-    sheet.save(path)
+    sheet.convert("RGB").save(path, quality=85)
 
 
 def main():
@@ -982,7 +997,7 @@ def main():
         if info is None:
             continue
         if a.stills:
-            contact(info.pop("shots"), job.out / f"stills_{op.id}.png")
+            contact(info.pop("shots"), job.out / f"stills_{op.id}.jpg")
         else:
             info.pop("shots", None)
         man[op.id] = info
@@ -990,7 +1005,7 @@ def main():
     if a.result and job.part_mask is not None:
         info = render_result(job, rnd, outd / f"{job.spec['part']}_result.mp4", stills=a.stills)
         if a.stills:
-            contact(info.pop("shots"), job.out / "stills_result.png")
+            contact(info.pop("shots"), job.out / "stills_result.jpg")
         else:
             info.pop("shots", None)
         man["result"] = info

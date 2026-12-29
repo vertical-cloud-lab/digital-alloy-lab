@@ -10,9 +10,5 @@ No problems found.
 
 ## The finished part against the model
 
-Material left on the part (thicker than 0.6 mm): 0 regions.
-
-
-Part material cut away: 0 regions.
-
+Not checked: the job gives no model (`part_step`).
 
