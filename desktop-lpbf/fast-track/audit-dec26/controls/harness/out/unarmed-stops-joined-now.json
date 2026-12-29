@@ -1,0 +1,151 @@
+[
+ {
+  "case": "lid in SPREAD",
+  "armed_when_it_happened": true,
+  "result": "fault",
+  "fault": "INTERLOCK_OPEN",
+  "message": "safety relay open: the lid is open",
+  "program_reacted_after_s": 0.1,
+  "recoater_moved_after_mm": 1.35,
+  "piston_moved_after_mm": 0.0,
+  "plate_C_when_it_happened": 200.9,
+  "plate_C_max_after": 200.9,
+  "heaters_on_when_it_happened": [
+   "block",
+   "plate"
+  ],
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SAFE_STOP",
+   "STOPPED"
+  ]
+ },
+ {
+  "case": "lid in HOME",
+  "armed_when_it_happened": false,
+  "result": "fault",
+  "fault": "INTERLOCK_OPEN",
+  "message": "operator prompt 'safety_reset' not answered in 600 s",
+  "program_reacted_after_s": 612.75,
+  "recoater_moved_after_mm": 53.48,
+  "piston_moved_after_mm": 7.525,
+  "plate_C_when_it_happened": 201.0,
+  "plate_C_max_after": 201.0,
+  "heaters_on_when_it_happened": [
+   "block",
+   "plate"
+  ],
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "SAFE_STOP",
+   "STOPPED"
+  ]
+ },
+ {
+  "case": "lid in HEAT",
+  "armed_when_it_happened": false,
+  "result": "fault",
+  "fault": "INTERLOCK_OPEN",
+  "message": "operator prompt 'safety_reset' not answered in 600 s",
+  "program_reacted_after_s": 1369.25,
+  "recoater_moved_after_mm": 54.05,
+  "piston_moved_after_mm": 7.5,
+  "plate_C_when_it_happened": 123.6,
+  "plate_C_max_after": 202.5,
+  "heaters_on_when_it_happened": [
+   "block",
+   "plate"
+  ],
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "SAFE_STOP",
+   "STOPPED"
+  ]
+ },
+ {
+  "case": "estop in SPREAD",
+  "armed_when_it_happened": true,
+  "result": "fault",
+  "fault": "INTERLOCK_OPEN",
+  "message": "safety relay open: no monitored contact is open and both the window ring and the beam tube are cool: a temperature switch that failed open, a channel mismatch l",
+  "program_reacted_after_s": 0.1,
+  "recoater_moved_after_mm": 1.35,
+  "piston_moved_after_mm": 0.0,
+  "plate_C_when_it_happened": 200.9,
+  "plate_C_max_after": 200.9,
+  "heaters_on_when_it_happened": [
+   "block",
+   "plate"
+  ],
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SAFE_STOP",
+   "STOPPED"
+  ]
+ },
+ {
+  "case": "estop in HOME",
+  "armed_when_it_happened": false,
+  "result": "fault",
+  "fault": "INTERLOCK_OPEN",
+  "message": "operator prompt 'safety_reset' not answered in 600 s",
+  "program_reacted_after_s": 612.75,
+  "recoater_moved_after_mm": 53.48,
+  "piston_moved_after_mm": 7.525,
+  "plate_C_when_it_happened": 201.0,
+  "plate_C_max_after": 201.0,
+  "heaters_on_when_it_happened": [
+   "block",
+   "plate"
+  ],
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "SAFE_STOP",
+   "STOPPED"
+  ]
+ },
+ {
+  "case": "estop in HEAT",
+  "armed_when_it_happened": false,
+  "result": "fault",
+  "fault": "HEAT_TIMEOUT",
+  "message": "plate 34.8 C, block 34.4 C after 2700 s",
+  "program_reacted_after_s": 2640.0,
+  "recoater_moved_after_mm": 0.0,
+  "piston_moved_after_mm": 0.0,
+  "plate_C_when_it_happened": 123.6,
+  "plate_C_max_after": 123.6,
+  "heaters_on_when_it_happened": [
+   "block",
+   "plate"
+  ],
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "SAFE_STOP",
+   "STOPPED"
+  ]
+ }
+]

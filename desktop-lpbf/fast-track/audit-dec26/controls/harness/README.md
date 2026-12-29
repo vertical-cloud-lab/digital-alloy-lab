@@ -61,6 +61,8 @@ $PY run_build.py $P/build_first_coupons_15mm.npz full-accepted-joined-now --acce
 $PY operator_stop.py                                      # Ctrl-C once and twice, PR 556
 $PY operator_stop.py --control /tmp/joined510 --tag joined-now --now-set
 $PY pct_trouble.py                                        # the exhaust O2 transmitter at its trouble signal
+$PY unarmed_stops.py                                      # the lid or the E-stop while the program is not armed
+$PY unarmed_stops.py --control /tmp/joined510 --tag joined-now --now-set
 $PY pinode_check.py                                       # the Pi I/O node's own classes on mock pins (25 s)
 $PY no_pct_vent.py                                        # PR 562's --no-pct mode with the vent valve stuck shut
 ```
@@ -88,6 +90,7 @@ Each script writes to `out/`. A case name given on the command line runs only th
 | `out/restart-now.json` | the 13 joined restart and hold cases on FT-1 as bought |
 | `out/full-accepted-*.json` | a build of every layer the controller accepts (202 layers, layer 0 to 499): PR 556, the join, the join as bought |
 | `operator_stop.py`, `out/operator-stop-*.json` | Ctrl-C once at four moments, and a second Ctrl-C inside the safe stop |
+| `unarmed_stops.py`, `out/unarmed-stops-*.json` | the lid opened or the E-stop pressed in a recoat (armed), in the start-up home and in the heat-up (not armed): finding C-38 |
 | `pct_trouble.py`, `out/pct-trouble-pr556.json` | the exhaust's percent O₂ transmitter at its 24 mA trouble signal, in the purge and at the vent (findings C-37, C-25) |
 | `out/full-coupons-pr556.json`, `out/new-board-pr556.json` | the two refusals at the start of a run |
 

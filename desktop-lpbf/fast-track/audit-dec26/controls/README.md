@@ -5,7 +5,8 @@ Issue 666, run on 2026-12-28. Report only: nothing outside this folder was chang
 **Is this part of FT-1 ready for the Jan 4 orders and machining? Ready after named changes.** The Jan 4 list needs
 the rows in "What to add to the Jan 4 list" below. Machining is not affected, except the cable entry in the scan
 controller's hood (C-16). The machine cannot run a build yet for software reasons that do not touch the orders
-(C-03, C-04).
+(C-03, C-04), and one software gap has to be closed before anyone works at the box with the stages under the
+program's control (C-38).
 
 ## The five findings that matter most
 
@@ -13,26 +14,28 @@ controller's hood (C-16). The machine cannot run a build yet for software reason
    the laser's gate can never open and the Pi cannot read its inputs: a second Pico and a powered USB hub for the
    host beat, the PERMIT RESET button, the Pi's input board and three shunt resistors. The program also stops in its
    first second without the exhaust's percent O₂ transmitter and four monitoring thermocouples, which the budget put
-   off. Buy them, or change the software (C-01, C-02, C-05, C-15). One check first: the transmitter picked for the
-   exhaust is a room oxygen monitor, and its manual does not show that it reads near zero, which the purge needs
-   (C-37, new).
+   off. Buy them, or change the software (C-01, C-02, C-05, C-15). Two things to settle with the same order. The
+   transmitter picked for the exhaust is a room oxygen monitor, and its manual does not show that it reads near
+   zero, which the purge needs (C-37, new). And the scan controller board is still not ordered: ordered on Jan 4 it
+   lands about Jan 13 to 18, after the plan's scanner checks and a few days before the used scan head's return
+   window closes (C-23), and the ±15 V supplies on the list are rated at 12 times the ripple SCANLAB asks for (C-19).
 2. **Two of the Pi's inputs are wired to pins that the analog HAT uses itself.** `LASER_EMISSION` and `LIMIT_OK` are
    on GPIO 16 and 20, the MCC 128's reset and interrupt lines. The likely result is no oxygen readings whenever the
    laser is not emitting. Move the two inputs in the pin map and the wire list before the input board is built
    (C-14, new).
-3. **The software that would run the machine does not exist as one program.** Three open branches each change the
-   supervisor (PR 510, PR 556, PR 562), no command builds the real machine, and none of the four committed scan
-   programs is accepted by the scan controller, the two first-light rungs included. The laser, scan head, analyzer
-   and stage are in the building now. One bench page on PR 556 still tells a person to burn a calibration grid with
-   a cross on the lens axis, which the project's own back-reflection rule forbids, and the controller accepts it
-   (C-03, C-04, C-07, C-26).
-4. **During a build nothing notices a trace oxygen reading that has stopped moving.** In simulation, an 80-layer
+3. **The software that would run the machine does not exist as one program, and what exists does not yet fit what
+   was bought.** Three open branches each change the supervisor (PR 510, PR 556, PR 562), and no command builds the
+   real machine. None of the four committed scan programs is accepted by the scan controller, the two first-light
+   rungs included. The piston's sketch reads the over-travel switch on the order the wrong way round, so the piston
+   cannot home. The laser, scan head, analyzer and stage are in the building now (C-03, C-04, C-07, C-35).
+4. **Two things at the bench can hurt a person or the used laser.** Before the laser is armed, the program ignores
+   an open lid and a pressed E-stop: in the runs here both stages finished their moves and the plate went on
+   heating, where the operating procedure says `ftctl` stops the stages (C-38, new). And one bench page on PR 556
+   still tells a person to burn a calibration grid with a cross on the lens axis, which the project's own
+   back-reflection rule forbids, and the controller accepts it (C-26).
+5. **During a build nothing notices a trace oxygen reading that has stopped moving.** In simulation, an 80-layer
    build with a 3 L/min air leak and a frozen analyzer ran to the end with the box at 2.1 % O₂. The first powder is
    AlSi10Mg and the cell is a used one. The percent sensor of finding 1 is the cross-check (C-06, new).
-5. **The scan controller board is not ordered, and the used scan head can only be tested with it.** Ordered on
-   Jan 4, the board lands about Jan 13 to 18, after the plan's Jan 11-12 scanner checks and a few days before the
-   head's return window closes (Jan 21-25). The ±15 V supplies the list would order are rated at 12 times the
-   ripple SCANLAB asks for (C-23, C-19).
 
 ## What to add to the Jan 4 list
 
@@ -99,6 +102,7 @@ work. **Should-fix:** would cost a week or about $500. **Later:** everything els
 | C-04 | No command runs the real machine, and the software as it would run is on three branches. PR 510 (hold, resume, the stepper piston), PR 556 (the scan controller) and PR 562 (`--no-pct`, build modules) all change `supervisor.py`, `hw/sim.py`, `hw/interfaces.py` and `faults.py` from the same base. Nothing writes the board's limits block either (`write_limits` has no caller outside the tests), and a board without one refuses to arm. Nothing opens the real stages: `open_piston` and `open_chain` have no caller. Thirteen steps of the procedures call for an `ftctl` command that does not exist: start a build, stop, jog, vent, the guide laser, each commissioning routine. | Known, open (PR 510 README §14; PR 556 `host-beat/README.md:109`; system review S13 and its spare-board list). New: PR 562 is a third copy, with 14 more conflicts; no tool for the limits block. | `control/ftctl/__main__.py` on every branch (`simulate`, `resume`, `envelope`, ...; `Machine(` only in `hw/sim.py`); `control/tests/pr510_join.py` (6b4855a) | Measured on the files, by me and separately by three helpers (`commissioning/lists-and-commands.md` §C lists the steps; `bring-up/kit-vs-round6.md` S3 the limits block). The PR 510 + PR 556 join (5 conflicts in 3 files) runs on my rig. `git merge-file` of PR 562 onto that join: 14 conflicts in 5 files. | Merge the three; then one `run` command that builds the machine from a ports file, with a dry run against the fakes, and one command each for the limits block, a jog, a stop and each commissioning routine | The control software thread, before `ftctl` drives its first device |
 | C-14 | `LASER_EMISSION` (GPIO 16) and `LIMIT_OK` (GPIO 20) are on the MCC 128's reset and interrupt pins. The file's header says the HATs use only GPIO 8-13 and 26. A field input pulled high on GPIO 16 can hold the HAT in reset, and the HAT drives GPIO 20 against the opto's transistor. | New (in none of the four earlier reviews) | `control/ftctl/hw/pinode.py:9,33` (499a3a4, 6b4855a), `:44` (bda5bdc); `control/io-list.csv` rows P-01, P-04; `wiring/out/wire-list.csv:144,148` (2837a3a) | MCC's library, read by me: `lib/mcc128.c` `#define RESET_GPIO 16`, `IRQ_GPIO 20`. MCC's electrical specification, p. 3, found by two helpers separately. The effect is suspected, not bench-tested; the clash is certain. | No pin is spare: every GPIO from 2 to 27 is claimed on every branch. GPIO 5 and 6 are claimed by two options at quantity 0 (the lit door sign's `SIGN_LIT` and the gas loop's `BLOWER`): move the two inputs there in `IN_PINS`, the io-list and PR 506's two wires if both options stay out. If the Laser Safety Officer asks for the lit sign, put one input on a spare MCC 128 channel through a divider, as the loop's two switches are. Then try it with the HAT on | The control software and wiring threads, before the Pi's input board is built |
 | C-26 | PR 556's bench page tells a person to burn a calibration grid that has a cross centered on the lens axis, and the scan controller accepts it. Of its 113 crosses at 40 W, 12 reach inside the 15 mm back-reflection keep-out, and the L mark is 2.1 mm from the axis. The keep-out is checked only in the supervisor's layer check; the driver's own `load_layer`, which the page uses, has no such check. | Known, open: PR 505 says "Not PR 556's grid" and uses PR 508's 73 crosses (`procedures/06d-alignment.md:156,269-270`). The page, the generator and the driver are unchanged, and the system review does not have it. | `control/xy2-100/calibration.md:50-58`, `control/ftctl/fieldcal.py:28-55`, `control/ftctl/hw/xy2.py:1360-1373`, `control/ftctl/supervisor.py:794` (6b4855a) | Run by a helper (`commissioning/lists-and-commands.md` K-01). By me, another way: distances from the axis by plain geometry (one node at 0.00 mm; 11 nodes and 25 of 228 vectors inside 15 mm), the repository's own `backref.check_layer` (it reports the 25), and the list through the driver's rules and the firmware's C check on the `s2cal` bed (both accept it). What 40 W returns from an anodized plate is not known; the repository's model for a polished plate on the axis is 69 % back into the fiber. | Drop the nodes within 15.6 mm of the axis in `fieldcal.grid_points` and move the L; run the keep-out check inside `Xy2Scan.load_layer` so that no caller can skip it; strike the snippet in `calibration.md` until then | The PR 556 thread, before any powered beam in S2 |
+| C-38 | Before the laser is armed, the program ignores an open lid and a pressed E-stop: the stages keep moving and the plate keeps heating. `SAFETY_OK` is checked only while armed, and nothing reads `LID_CLOSED`. The operating procedure says of the E-stop that "`ftctl` then safe-stops the stages", and the control README gives the reason the safe stop halts them: "a person may be at the lid". That holds in a build (0.1 s; the recoater ran on 2 mm). It does not hold while the stages home at start-up, in a resume's home, or in any commissioning move: with the E-stop pressed or the lid opened during the home, both stages finished their moves (the recoater 53 mm, the piston 7.75 mm) and the program said nothing for 10 minutes. With the lid opened in the heat-up at 124 °C, the plate went on to 202 °C and the stages then homed with the lid open. The E-stop does not cut the stages' 48 V supply, so only software can stop them; the Zaber stages push 25 N (recoater) and 100 N (piston) continuously, and the as-bought screw piston about 700 N at stall. This is not a laser hazard: the chain still opens the laser's interlock in hardware, and the E-stop's third contact still drops the heaters. | New | `control/ftctl/supervisor.py:313-316` (`if self.armed:`), `:556-558` (the first place the chain is asked about, with a 600 s wait), `:328-331` (oxygen is a fault only while scanning); `LID_CLOSED` appears only in `hw/interfaces.py:10`, `hw/pinode.py:34` and `hw/sim.py:520`; `control/README.md:149`, `:456` ("The E-stop does not cut mains"); `control/io-list.csv:53-54` (the stages' supply), all 6b4855a. `procedures/06a-operating-sop.md:236`, `procedures/07b-spill-response.md:20` (59cf1d8). `install/safety-pl.md:82` (the E-stop's third contact, 7fdcf98) | Run on the rig, six cases each on PR 556, on the join and on FT-1 as bought (`harness/unarmed_stops.py`, `harness/out/unarmed-stops-*.json`): the same result on all three. Read by me in the supervisor, the README, the I/O list and the two procedures. The simulator lets no air in when the lid opens; on the machine the oxygen would rise, and the read shows the program would not act on it either before it scans. The Zaber forces are the maker's (`datasheets/claims.csv:77-78`); the screw piston's is calculated in `piston/` | In every state: `LID_CLOSED` low stops both stages and the heaters and says why; a heater contactor that is off while heat is commanded (`K1_ON`, already wired) or PR 510's `ESTOP_OK` does the same. Until then, change the sentence in the two procedures. For the hardware side, see "For the other audits" | The control software thread (PR 556, PR 510) and the procedures thread (PR 505), before a stage is moved from `ftctl` with a person at the box |
 
 ### Should-fix
 
@@ -128,7 +132,7 @@ work. **Should-fix:** would cost a week or about $500. **Later:** everything els
 | C-12 | A vent valve stuck shut, or an argon valve stuck open, at the end of a build is reported after 3 h; the stuck-open case used about 5,500 L of argon by then. | New. For the gas audit |
 | C-13 | Loss of argon flow during a build is not detected unless the O₂ rises. | New. For the gas audit |
 | C-17 | After the scan board's USB device goes away and comes back, the running program cannot use it again: the driver opens its port once. A hold cannot be resumed; starting the program again resumes from the state file. The scan board and the Teensy also share the default port name `/dev/ttyACM0`. | New. Port names by serial number: known, open (system review F10) |
-| C-18 | Small parts and settings on no list or page: the 250 ohm shunts, the Pi's power pigtail, a clock battery, the Teensy's lead, the screw piston's 74AHCT125 buffer with the board it sits on and its four divider resistors, PR 510's rows R490-01 to 03, the Pi's boot settings, the IN4 terminal's "3.3-5 V only" label (`parts-ports/FINDINGS.md` F10 to F17; `piston/piston-firmware-vs-driver.md` L8). PR 506's wire list has no row for either stage: the 48 V feed, the piston's switches, its alarm line and its scale. | New, except the label (the Dec 23 machine-fit check) |
+| C-18 | Small parts and settings on no list or page: the 250 ohm shunts, the Pi's power pigtail, a clock battery, the Teensy's lead, the screw piston's 74AHCT125 buffer with the board it sits on and its four divider resistors, PR 510's rows R490-01 to 03, the Pi's boot settings, the IN4 terminal's "3.3-5 V only" label (`parts-ports/FINDINGS.md` F10 to F17; `piston/piston-firmware-vs-driver.md` L8). PR 506's wire list has no row for either stage: the 48 V feed, the piston's switches, its alarm line and its scale. The Pi's software install is not written as steps either: the control README has `pip install -r requirements.txt`, which the current Raspberry Pi OS refuses outside a virtual environment, and PR 510's `control/recovery.md` §7.0 starts the node with `/usr/bin/python3`, which would not see packages installed in one. Which OS release, which Python, and how `daqhats` is installed are not stated. | New, except the label (the Dec 23 machine-fit check) |
 | C-20 | The trace analyzer's settings are not written as bench steps. A three-range unit changes range by itself and its 4-20 mA is full scale on the range in use, while `pinode.py:37` reads one fixed 0 to 10,000 ppm scale. The relays' fail-safe switches are OFF from the factory. | Ranging: new. Fail-safe: known, open (system review W3, A5) |
 | C-21 | The default field scale uses 0.35 rad; SCANLAB's data sheet gives the hurrySCAN 25 0.26 and 0.40 rad. PR 556's bench steps measure the scale before any powered beam. | New |
 | C-22 | The laser fault mask includes status bit 6, "reserved" in IPG's April 2015 guide. If the 2015 unit sets it, every poll raises `LASER_FAULT`. Read `STA` on arrival. | New |
@@ -219,6 +223,12 @@ Simulated on the rig unless it says otherwise.
   parity bit; SYNC is low in the last bit; data change on the clock's rising edge. Whether the parity covers the
   control bits is a setting (`parity_data_only`). The default status mask asks for PowerOK and TempOK and not for
   the position bits, so a jump does not fault; SCANLAB asks for the laser off when PowerOK falls (p. 9).
+- **The control software runs on the Python a Pi ships with.** This runner has Python 3.14; Raspberry Pi OS has 3.11
+  (Bookworm) or 3.13 (Trixie). Every Python file of `ftctl`, its tests, the XY2-100 tools and the bring-up kit on
+  PR 556, PR 510, PR 562 and PR 508 compiles under both. The repo's own tests pass under both: PR 556's 615 (1
+  skipped) and PR 510's 301. That shows only that nothing in the code needs a newer Python; it is the repo's
+  tests agreeing with the repo. The audit's I/O node check gives the same 15 results under both. The install
+  steps on a Pi are a gap (C-18).
 - **Every timeout uses the monotonic clock** (read: `clock.py`, `hw/xy2.py`, `hw/pinode.py`, `hw/stepdir.py`,
   `hw/ylr_ac.py`), so a clock step when the Pi first reaches a time server cannot trip one.
 - **The screw piston's sketch and its host driver agree** (`piston/`, a helper's run of the sketch itself, built
@@ -280,7 +290,9 @@ on a stationary spot, not 8 J.
 
 ## For the other audits
 
-- **Power and safety:** the safety relay and the room O₂ monitor ask for a Class 2 supply and a protective device
+- **Power and safety:** C-38's hardware side: neither the lid nor the E-stop removes the stages' 48 V, so stopping
+  the stages rests on software, which is not a safety function. Decide whether the E-stop should drop that supply
+  (the as-bought piston pushes about 700 N). Also: the safety relay and the room O₂ monitor ask for a Class 2 supply and a protective device
   and sit unfused on the 10 A rail (`datasheets/CLAIMS.md` §2.1, §8.2). The head supply's 0 V is not bonded to PE
   in PR 506's wiring (§4.3). The stop times above. The laser cannot be fired before its eyewear, cooling and cord
   arrive; check that against its return window.
