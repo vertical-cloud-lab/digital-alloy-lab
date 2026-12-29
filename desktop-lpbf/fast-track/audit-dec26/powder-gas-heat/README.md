@@ -67,8 +67,9 @@ because it is the next deadline.
 5. **The Jan 4 list can't build the gas panel, and it buys for a T3 bed that isn't ready.** Eight gas-panel parts
    that PR 506 designed are missing: the flow-cap orifice, the 40 psig line relief, the box pressure gauge and its
    tap, the main needle valve and its nipple, the purge branch's valve, and stock for the pallet relief (about $270;
-   G-9). So are a second plate thermocouple for each bed (H-1) and a switch at the hopper's park, without which a
-   stall lets three to five scans fire onto the hopper (P-1). The list still orders the Ø40 hopper with 35 mm walls
+   G-9). So are a second plate thermocouple for each bed (H-1), a switch at the hopper's park, without which a
+   stall lets three to five scans fire onto the hopper (P-1), and a sealed crossing for the well block's nine leads
+   at the box's back wall, which as drawn fails the box's decay test (G-10, retry). The list still orders the Ø40 hopper with 35 mm walls
    (P-5), and a second cylinder and a two-cylinder header (about $680) that EHS's rule does not allow yet, for a
    T3 build that takes 2.5-2.9 cylinders and 8-10 hours of layers, runs its exhaust at 20-22 mbar against an
    18.5 mbar relief, and outlasts one hopper fill (G-3, G-4, P-2, T-1).
