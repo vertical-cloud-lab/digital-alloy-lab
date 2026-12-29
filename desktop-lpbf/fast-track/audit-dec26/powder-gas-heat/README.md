@@ -25,12 +25,15 @@ The five that matter most:
 2. **Nothing lets air in gently after a build, and the filter sits open to the room.** The vent valve opens onto a
    breather with no pump or air line behind it, so the box never reaches 19.5 % and the lid opens on argon and fresh
    soot. The filter's two shut-off valves are not bought. Fix both before the first aluminum build (G-2).
-3. **As bought, the machine cannot finish a purge.** No percent oxygen sensor is fitted, the supervisor branch that
-   drives the bought stages still waits for one, the trace analyzer's sample point is drawn in three places, it has no
-   pump, and its 4-20 mA signal changes scale with its range. Read the analyzer's label today, **keep its two valves
+3. **As bought, the machine cannot start, let alone finish a purge.** Two deferred buys stop every copy of the
+   supervisor at time zero: the percent oxygen sensor (the branch that drives the bought stages waits for one, and
+   the branch that doesn't can't drive them) and the Pi's four thermocouples, cut from the budget as extras
+   (window ring, beam tube, box air, stage). The trace analyzer's sample point is drawn in three places, it has no
+   pump, its 4-20 mA signal changes scale with its range, and nothing checks its reading before the first builds.
+   Read the analyzer's label today, **keep its two valves
    shut (the Dec 19 review's "read room air" step is wrong for a trace cell)**, **power it from its own AC cord
    until someone has checked it for a battery pack** (the wiring feeds 24 V to its battery terminals, which the
-   maker forbids on a unit that has one), and settle its plumbing before the Jan 4 order (O-1, O-2).
+   maker forbids on a unit that has one), and settle its plumbing before the Jan 4 order (O-1, H-2, O-2).
 4. **The T3 bed is not ready on three counts, and the Jan 4 list still buys for it.** A three-bar build takes 2.5-2.9
    cylinders as the machine will run, not 1.6, and is an 8-10 hour run; the exhaust as listed leaves no room under the
    relief at 86 L/min; and one hopper fill does not last the build while the overflow cannot be emptied. The list
@@ -1100,7 +1103,10 @@ same instructions for the set point and the mounting height, GAS-28 and GAS-29);
 for the Saginaw, with the gas panel's holes in none of them (G-8); and the gas panel's eight rows that are on
 PR 506 and not on the Jan 4 list (G-9; the Dec 19 review knew that PR 506 numbers added lines of its own,
 `shop/rubber-duck-dec18.md:758`, and the assumptions audit's GAS-23 compares the flow cap's two values, but
-neither says the parts are missing from the order).
+neither says the parts are missing from the order); the Pi's four thermocouples being deferred while every copy
+of the supervisor stops on an open one (H-2; the ablation study lists what each of those channels decides and
+takes the sensors as fitted, PR 564 1edb6501 `ablation/results/recoat_control/README.md:40`); and the span gas
+being `later` while PR 508's check 9 needs it (O-2 point 9; the assumptions audit counts on check 9 for day 0).
 
 **Two of my own cold statements were wrong, and the second pass found it.** PR 508 c7437d4's commissioning marks,
 which I had skimmed as laser checks, hold four checks in this topic: the analyzer's sample flow (check 9), the
