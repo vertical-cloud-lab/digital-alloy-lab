@@ -85,6 +85,7 @@ machined as planned. The named changes:
 | Now | Answer the machining vendor on the MK-05 discs: send the Dec 19 STEP (Ø39.80, with the countersinks) and say who blasts the top face. The order has been on hold since Dec 20 and the parts are needed Jan 6-7 | Sterling | C-15 |
 | Now (the laser arrived Dec 28) | Read the laser's power inlet and the collimator's label (5 or 7.5 mm beam), and photograph the rear connectors (interlock, reset, DA-15). They decide the cord, the breaker request, the mating plugs and which dump lens is ordered | Sterling | E-02, E-12, L04, C-08 |
 | Now, before the board or a function generator is connected to the laser | Measure the laser's gate input at its BNC (resistance, open-circuit voltage) and write it down; J3 stays unplugged until then | Sterling or whoever unpacks the laser | C-27 |
+| Now (the analyzer was due Dec 28) | Read the trace oxygen analyzer's range code off its label. If it has three ranges, take it off Auto and hold it on its top range before it is wired: the software reads its signal on one fixed scale | Sterling or whoever unpacks it | C-36 |
 | Now | Send IPG the back-reflection question with the serial number. The answer decides the 300 W ceiling, the 30 mm keep-out and whether the 400 W acceptance can run inside the return window | Sterling | C-08, C-21, C-22, C-16 |
 | About Dec 30, when the box lands | Check five things on it against its maker's CAD file (list under C-01): feet welded or bolted; the door's inner face above the floor with the clamps tight; the studs' thread and collar height; the gauge; the door's outline and the clamps' places | Sterling or a student | C-01 |
 | By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, eight frame cuts changed (support posts 3.2 mm shorter, back posts 3.2 mm longer, side diagonals 2.3 mm longer) and one new hole in each foot's overhang over the rail's T-slot | Sterling | C-01c |
@@ -809,6 +810,7 @@ sheet (the vendor's page refused the runner and a search found none).
 | C-33 | Beam tube MK-10a: PR 504's two lathe programs (`7e6c9989`) are for a 3-3/4 x 1/8 in. tube held in jaws bored 95.25; PR 517 (`31896bd4`) and the Jan 4 list (row B0564) say that tube is not stocked and buy a 4 x 1/4 in. one, "the OD turned to 95.25". On the tube that is bought, the program's first rapid (X97.25 Z1.0) ends 1.0 mm inside the sawn face, and no program turns the outside. Regenerating is not enough: the generator (`shop/programs/st25y.py` `mk10()`) fixes the outside at 3.75 in. for its moves and takes only the header's stock text from the drawing source | the 4 in. tube | add an OD-turning step to `mk10()`, then regenerate; for the shop audit |
 | C-34 | The committed cut files are records of quotes, not release files. Of the Jan 4 list's 28 cut-outside rows, 27 have a committed file that matches PR 294's drawing source (21 STEP files, six flat patterns); MK-09d's only file (Dec 11) is 72 mm wide where the source draws 95 mm, and PR 504 adds a slot over the head's power plug. Five more pieces have two committed files of different shape, and the hopper walls' two flat patterns go stale when PR 511 merges ([`checks/committed_geometry.py`](checks/committed_geometry.py), [`checks/flat_patterns.py`](checks/flat_patterns.py)) | PR 504's source | export from the merged source the day the rows are ordered; for the shop audit |
 | C-35 | The air vent before the lid opens, once the percent-oxygen transmitter is deferred: PR 562's supervisor waits 28 min and reports SAFE TO OPEN; PR 505's procedure says "at least" 19 min by hand, and leaves the time to EHS. Both assume 10 L/min of air "through the inlet filter". I found nothing that moves or meters that air: PR 506's gas design gives the vent one normally closed valve, the exhaust leaves through a check valve, and no pump, air supply, inlet filter or vent flowmeter is on any list. With the transmitter the supervisor would wait and stop on a time-out; with the timer it says safe whatever the box holds | neither | name what moves the air and meter it, or buy the transmitter (C-26); for the gas and safety audits |
+| C-36 | The trace oxygen analyzer's signal (found Dec 29). The software and PR 506's cable read its 4-20 mA on one fixed scale, 0 to 10,000 ppm (`control/ftctl/hw/pinode.py` `MA_CHANNELS`, PR 510; `config.py` `analyzer_range_ppm` on every control branch; `io-list.csv` G-05). PR 517 (`gas-monitoring/README.md` lines 376-380) expects "a three-range unit, most likely the 0-100/1,000/10,000 ppm" one, and "Builds run on its 0-1,000 ppm range". The maker's manual (Rev 4.0619, section 5.2.6): a three-range unit changes range by itself (factory default "Auto") and its current is full scale on whichever range is in use; "Without use of the TTL signals, the interface device cannot distinguish which range is in use". Read on the fixed scale, a true 500 ppm comes out as 5,000 ppm, and a layer could start only under a true 10 ppm ([`checks/analyzer_autorange.py`](checks/analyzer_autorange.py)). The error is always on the high side: no hazard, a purge that never ends. The 10,000 ppm in the files is the series' widest range from the data sheet; this unit's range code has not been read | neither until the label is read | at the unboxing read the range code; if it has three ranges, take it off Auto (hold Alarm 1 and Alarm 3 until the top range shows) before it is wired, and write that step into the receiving sheet and FT-0's procedure. If its top range is under 10,000 ppm, the 1,000 and 1,500 ppm limits need rethinking with C-26. Remove any jumper across terminals 12 and 13. For the gas audit |
 | E-06 | The as-bought piston's two 24 V switches have no feed in PR 506's wire list, which has one spare terminal (the helper rated this should-fix; I lowered it: the consequence is suspected and is a day's work at most) | | two terminals in PR 506's wire list |
 | E-07 to E-13 | one analog channel claimed twice after merge; RTC rows in the I/O list; heater bus sized two ways; heartbeat 10 or 20 Hz; a 5 V input between 24 V terminals; stale power-budget rows and no USB hub; three ground schemes for the head's link | see [`electrical/`](electrical/README.md) | |
 | L09 to L19, M3, M6 | breakers, balance, cylinder deferral worded twice, fallback card price, lockouts, frame hardware | see [`ledger/`](ledger/README.md) | |
@@ -842,11 +844,12 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-90 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
-C-08, E-01, C-22 and C-27), 37 should-fix, 45 later. Each row gives both places, both values, which is current and
-why, and how it stands against the earlier reviews. Thirteen rows were added on Dec 29: nine from the comparison
+91 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
+C-08, E-01, C-22 and C-27), 37 should-fix, 46 later. Each row gives both places, both values, which is current and
+why, and how it stands against the earlier reviews. Fourteen rows were added on Dec 29: nine from the comparison
 (C-01f, C-26 to C-31), three from building every made piece on four branches and importing the committed STEP
-files (C-32 to C-34), and one from following the transmitter's deferral into the gas design (C-35).
+files (C-32 to C-34), one from following the transmitter's deferral into the gas design (C-35), and one from
+reading the trace oxygen analyzer's manual against the software's scale for it (C-36).
 
 ## A safe merge order, and what each step raises
 
@@ -977,7 +980,8 @@ Things outside "does the design agree with itself" that turned up on the way. No
   as-bought machine drives the head from the board; Kentek's STEP model is on its product page, while the repo
   still waits for a drawing and has no stand or lens holder for it (C-32); the board's gate timer has not been tried on a train of gates (C-08), and the bench
   tools for the board's bring-up (a second Pico at least) are on no list.
-- **Gas:** C-07, C-11, C-14, C-26; the door's lift pressure has two repo figures for the Saginaw (22 and 85 mbar) and an estimate of about 345 mbar
+- **Gas:** C-07, C-11, C-14, C-26, and C-36 (the trace analyzer's range and its signal: read the range code on the
+  label and take a three-range unit off Auto before it is wired); the door's lift pressure has two repo figures for the Saginaw (22 and 85 mbar) and an estimate of about 345 mbar
   for the Wiegmann (C-01d). **The vent before the lid
   opens (C-35):** the control README, the I/O list, `config.py` and the procedures all let "air in through the
   inlet filter at ~10 L/min" after a build. PR 506's gas design has the vent valve (G-03, on a tee after the
@@ -1015,9 +1019,9 @@ and where the earlier review has it, is in [`earlier-reviews.md`](earlier-review
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 37 | 15 | 21 | 1 | 0 |
-| Later | 45 | 22 | 17 | 6 | 0 |
+| Later | 46 | 23 | 17 | 6 | 0 |
 | Merge items M1 to M7 | 7 | 5 | 2 | 0 | 0 |
-| All | 97 | 43 | 46 | 8 | 0 |
+| All | 98 | 44 | 46 | 8 | 0 |
 
 Four of the box rows (C-01a, c, d and f) are counted as known on the strength of the Dec 12 chamber study, which
 is not one of the four reviews but had the Wiegmann's fit before any of them.
@@ -1126,6 +1130,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | TEYU CW-6000 product page | fetched (helper) | E-14 |
 | Omron G9SE and D4NS, Thorlabs LG1 | search results only | E-01, L08, C-09 |
 | IPG YLR-Series user guide, P21-010106 rev. B (a reseller's copy, 190 pages, sha256 `02b754ee…e92d863b`) | fetched (helper); I read its 24-pin table myself on Dec 29 | C-27: the gate figures are the 24-pin interface's; E-01: the interlock's "Typical Response Time < 500 ms"; the analog input's scale |
+| Alpha Omega Instruments Series 3000 trace oxygen analyzer manual, Rev 4.0619 (`core.instrumart.com/assets/Alpha-Omega-Series-3000-Manual.pdf`, the address PR 517 cites; 71 pages, sha256 `81be100d…9940de43`) | downloaded on Dec 29 | C-36: sections 1.2, 1.5, 2.2.4, 5.2.6 and 5.2.6.1 |
 | SCANLAB hurrySCAN 10 manual, rev. 2.6 e, section 4.5 (a sibling head; third-party copy) | fetched (helper), not as a file | supply ripple, passed to the optics audit |
 
 ## Files
@@ -1133,11 +1138,11 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | File | What |
 |---|---|
 | [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table (75 rows) |
-| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (90 rows), with which value is current, why, and how it stands against the earlier reviews |
+| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (91 rows), with which value is current, why, and how it stands against the earlier reviews |
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent) |
+| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22); `analog_command` (the power command's scale, found consistent); `analyzer_autorange` (C-36: what the supervisor reads from a three-range analyzer left on Auto) |
 | [`earlier-reviews.md`](earlier-reviews.md), `.csv`, [`earlier_reviews.py`](earlier_reviews.py) | each finding against the four earlier reviews |
 | [`reviews/`](reviews/) | the two helpers' label tables and notes behind that comparison |
 | [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |

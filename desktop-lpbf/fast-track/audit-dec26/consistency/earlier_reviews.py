@@ -87,6 +87,11 @@ OWN = {
              "review names step/current/ only for MK-05."),
     "C-35": ("new", "", "PR 505 asks EHS how long the timed vent should be (question EHS-O4). No review or branch asks "
              "what moves or meters the air, or notes that PR 562's supervisor uses another time."),
+    "C-36": ("new", "assumptions-audit/areas/GAS.csv row GAS-24 (the nearest item)",
+             "The assumptions audit's GAS-24 (Dec 17) says the listed unit's range is unknown and that a 0-10,000 ppm "
+             "range is good to +-100 ppm, and recommends a three-range unit. No review notes that a three-range unit "
+             "changes range by itself and scales its current to the range in use, which the fixed scale in the "
+             "software and the cable as drawn cannot follow. Found by reading the maker's manual."),
 }
 
 

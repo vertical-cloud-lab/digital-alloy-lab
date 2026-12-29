@@ -24,9 +24,9 @@ still open" and the note says which part is new.
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 37 | 15 | 21 | 1 | 0 |
-| Later | 45 | 22 | 17 | 6 | 0 |
+| Later | 46 | 23 | 17 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 97 | 43 | 46 | 8 | 0 |
+| All | 98 | 44 | 46 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -183,6 +183,12 @@ Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own dr
   the transmitter's reading is 28 min in PR 562's supervisor and "at least" 19 min in PR 505's procedure, and
   both rest on 10 L/min of air that nothing in PR 506's gas design moves or meters. PR 505 asks EHS how long
   (question EHS-O4); nobody asks what pushes the air.
+- **The trace oxygen analyzer's signal (C-36, new; found Dec 29 by reading the maker's manual).** The software
+  and the cable read its 4-20 mA on one fixed 0 to 10,000 ppm scale; PR 517 expects a three-range unit and builds
+  "on its 0-1,000 ppm range". The maker's manual says a three-range unit changes range by itself and scales its
+  current to the range in use. The assumptions audit's GAS-24 has the nearest item: the listed unit's range is
+  unknown, and the 10,000 ppm range is good to ±100 ppm. It recommends a three-range unit without the range
+  signal that unit needs.
 
 ## Not checked
 

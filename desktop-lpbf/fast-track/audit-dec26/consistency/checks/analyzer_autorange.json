@@ -1,0 +1,381 @@
+{
+ "ranges_ppm": [
+  100.0,
+  1000.0,
+  10000.0
+ ],
+ "start_below_ppm": 1000.0,
+ "abort_above_ppm": 1500.0,
+ "cases": {
+  "steps down at 90 % of the lower range": {
+   "rows": [
+    {
+     "true_ppm": 9000,
+     "range_in_use_ppm": 10000.0,
+     "mA": 18.4,
+     "supervisor_reads_ppm": 9000,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 5000,
+     "range_in_use_ppm": 10000.0,
+     "mA": 12.0,
+     "supervisor_reads_ppm": 5000,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 2000,
+     "range_in_use_ppm": 10000.0,
+     "mA": 7.2,
+     "supervisor_reads_ppm": 2000,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 1500,
+     "range_in_use_ppm": 10000.0,
+     "mA": 6.4,
+     "supervisor_reads_ppm": 1500,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 1100,
+     "range_in_use_ppm": 10000.0,
+     "mA": 5.76,
+     "supervisor_reads_ppm": 1100,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": false
+    },
+    {
+     "true_ppm": 950,
+     "range_in_use_ppm": 10000.0,
+     "mA": 5.52,
+     "supervisor_reads_ppm": 950,
+     "times_high": 1.0,
+     "layer_may_start": true,
+     "abort": false
+    },
+    {
+     "true_ppm": 800,
+     "range_in_use_ppm": 1000.0,
+     "mA": 16.8,
+     "supervisor_reads_ppm": 8000,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 500,
+     "range_in_use_ppm": 1000.0,
+     "mA": 12.0,
+     "supervisor_reads_ppm": 5000,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 300,
+     "range_in_use_ppm": 1000.0,
+     "mA": 8.8,
+     "supervisor_reads_ppm": 3000,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 150,
+     "range_in_use_ppm": 1000.0,
+     "mA": 6.4,
+     "supervisor_reads_ppm": 1500,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 120,
+     "range_in_use_ppm": 1000.0,
+     "mA": 5.92,
+     "supervisor_reads_ppm": 1200,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": false
+    },
+    {
+     "true_ppm": 95,
+     "range_in_use_ppm": 1000.0,
+     "mA": 5.52,
+     "supervisor_reads_ppm": 950,
+     "times_high": 10.0,
+     "layer_may_start": true,
+     "abort": false
+    },
+    {
+     "true_ppm": 80,
+     "range_in_use_ppm": 100.0,
+     "mA": 16.8,
+     "supervisor_reads_ppm": 8000,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 50,
+     "range_in_use_ppm": 100.0,
+     "mA": 12.0,
+     "supervisor_reads_ppm": 5000,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 20,
+     "range_in_use_ppm": 100.0,
+     "mA": 7.2,
+     "supervisor_reads_ppm": 2000,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 12,
+     "range_in_use_ppm": 100.0,
+     "mA": 5.92,
+     "supervisor_reads_ppm": 1200,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": false
+    },
+    {
+     "true_ppm": 9,
+     "range_in_use_ppm": 100.0,
+     "mA": 5.44,
+     "supervisor_reads_ppm": 900,
+     "times_high": 100.0,
+     "layer_may_start": true,
+     "abort": false
+    },
+    {
+     "true_ppm": 5,
+     "range_in_use_ppm": 100.0,
+     "mA": 4.8,
+     "supervisor_reads_ppm": 500,
+     "times_high": 100.0,
+     "layer_may_start": true,
+     "abort": false
+    },
+    {
+     "true_ppm": 2,
+     "range_in_use_ppm": 100.0,
+     "mA": 4.32,
+     "supervisor_reads_ppm": 200,
+     "times_high": 100.0,
+     "layer_may_start": true,
+     "abort": false
+    }
+   ],
+   "true_ppm_bands_where_a_layer_may_start": [
+    [
+     900.5,
+     1000.0
+    ],
+    [
+     90.1,
+     100.0
+    ],
+    [
+     1.0,
+     10.0
+    ]
+   ]
+  },
+  "steps down at 100 % of the lower range": {
+   "rows": [
+    {
+     "true_ppm": 9000,
+     "range_in_use_ppm": 10000.0,
+     "mA": 18.4,
+     "supervisor_reads_ppm": 9000,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 5000,
+     "range_in_use_ppm": 10000.0,
+     "mA": 12.0,
+     "supervisor_reads_ppm": 5000,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 2000,
+     "range_in_use_ppm": 10000.0,
+     "mA": 7.2,
+     "supervisor_reads_ppm": 2000,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 1500,
+     "range_in_use_ppm": 10000.0,
+     "mA": 6.4,
+     "supervisor_reads_ppm": 1500,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 1100,
+     "range_in_use_ppm": 10000.0,
+     "mA": 5.76,
+     "supervisor_reads_ppm": 1100,
+     "times_high": 1.0,
+     "layer_may_start": false,
+     "abort": false
+    },
+    {
+     "true_ppm": 950,
+     "range_in_use_ppm": 1000.0,
+     "mA": 19.2,
+     "supervisor_reads_ppm": 9500,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 800,
+     "range_in_use_ppm": 1000.0,
+     "mA": 16.8,
+     "supervisor_reads_ppm": 8000,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 500,
+     "range_in_use_ppm": 1000.0,
+     "mA": 12.0,
+     "supervisor_reads_ppm": 5000,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 300,
+     "range_in_use_ppm": 1000.0,
+     "mA": 8.8,
+     "supervisor_reads_ppm": 3000,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 150,
+     "range_in_use_ppm": 1000.0,
+     "mA": 6.4,
+     "supervisor_reads_ppm": 1500,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 120,
+     "range_in_use_ppm": 1000.0,
+     "mA": 5.92,
+     "supervisor_reads_ppm": 1200,
+     "times_high": 10.0,
+     "layer_may_start": false,
+     "abort": false
+    },
+    {
+     "true_ppm": 95,
+     "range_in_use_ppm": 100.0,
+     "mA": 19.2,
+     "supervisor_reads_ppm": 9500,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 80,
+     "range_in_use_ppm": 100.0,
+     "mA": 16.8,
+     "supervisor_reads_ppm": 8000,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 50,
+     "range_in_use_ppm": 100.0,
+     "mA": 12.0,
+     "supervisor_reads_ppm": 5000,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 20,
+     "range_in_use_ppm": 100.0,
+     "mA": 7.2,
+     "supervisor_reads_ppm": 2000,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": true
+    },
+    {
+     "true_ppm": 12,
+     "range_in_use_ppm": 100.0,
+     "mA": 5.92,
+     "supervisor_reads_ppm": 1200,
+     "times_high": 100.0,
+     "layer_may_start": false,
+     "abort": false
+    },
+    {
+     "true_ppm": 9,
+     "range_in_use_ppm": 100.0,
+     "mA": 5.44,
+     "supervisor_reads_ppm": 900,
+     "times_high": 100.0,
+     "layer_may_start": true,
+     "abort": false
+    },
+    {
+     "true_ppm": 5,
+     "range_in_use_ppm": 100.0,
+     "mA": 4.8,
+     "supervisor_reads_ppm": 500,
+     "times_high": 100.0,
+     "layer_may_start": true,
+     "abort": false
+    },
+    {
+     "true_ppm": 2,
+     "range_in_use_ppm": 100.0,
+     "mA": 4.32,
+     "supervisor_reads_ppm": 200,
+     "times_high": 100.0,
+     "layer_may_start": true,
+     "abort": false
+    }
+   ],
+   "true_ppm_bands_where_a_layer_may_start": [
+    [
+     1.0,
+     10.0
+    ]
+   ]
+  }
+ }
+}
