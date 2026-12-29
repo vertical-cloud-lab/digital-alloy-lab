@@ -6,7 +6,7 @@ use (CHANGE, DROP, HOLD, ONLY IF, ADD), followed by the list line it refers to, 
 can take the rows one at a time.
 
     python3 proposed_changes.py <shop/out/jan4.csv> out/line-check.csv out/open-pr-lines.csv out/jan4-changes-audit8.csv \\
-        [out/no-vendor-sellers.csv]
+        [out/no-vendor-sellers.csv [out/in-stock-equals.csv]]
 
 Sources: the verdicts of checks/verdicts.csv as joined in out/line-check.csv (prices and stock read Dec 28, 2026),
 and the open PRs' adds that have no line on the list (out/open-pr-lines.csv). Standard library only.
@@ -16,6 +16,7 @@ import sys
 
 JAN4, LINECHECK, PRLINES, OUT = sys.argv[1:5]
 SELLERS = sys.argv[5] if len(sys.argv) > 5 else None
+EQUALS = sys.argv[6] if len(sys.argv) > 6 else None
 COLS = ["priority", "row", "vendor", "part_number", "qty", "item", "price_each_usd", "price_label", "need_by",
         "need_for", "note"]
 READ = "read Dec 28, 2026"
@@ -144,6 +145,33 @@ if SELLERS:
             base.update(cells)
             base["note"] = note
             rows.append({k: base.get(k, "") for k in COLS})
+
+# The backordered lines of B2: an in-stock equal for each, found by a helper on Dec 29 and re-read by the audit
+# (out/in-stock-equals.csv; only the rows marked recommended "yes" are used).
+if EQUALS:
+    have = {int(r["note"].split("(list line ")[1].split(",")[0].split(")")[0]): r for r in rows}
+    for e in csv.DictReader(open(EQUALS, newline="")):
+        i = int(e["list_line"])
+        rec = e.get("recommended", "").strip().lower()
+        if rec not in ("yes", "optional") or i not in have:
+            continue
+        r = have[i]
+        differs = " ".join(e["what_differs_from_the_listed_part"].split())
+        if rec == "optional":         # the listed part's own date is inside its slack: name the equal, change nothing
+            r["note"] = (r["note"].rstrip().rstrip(".") + f". Inside this line's slack only if that date holds. "
+                         f"In stock in its place: {e['candidate_part']}, {e['stock_text']} at ${e['price_usd']} on "
+                         f"Dec 29. It differs: {differs}")
+            continue
+        if "replaces this line" in r["note"]:      # a PR's replacement: the backorder text was the old part's
+            r["note"] = r["note"].split(" on Dec 28 the page read:")[0].rstrip(" .") + "."
+        how = e["how_read"] if "API" in e["how_read"] else f"{e['candidate_vendor']}'s page"
+        r.update(vendor=e["candidate_vendor"], part_number=e["candidate_part"], price_each_usd=e["price_usd"],
+                 price_label=f"{how}, read Dec 29, 2026: {e['stock_text']}")
+        qty = e["qty_to_order"].split()[0] if e["qty_to_order"].split() else ""
+        if qty.replace(".", "", 1).isdigit():
+            r["qty"] = qty            # the list's quantity cell is a number; the unit is in the note
+        r["note"] = (r["note"].rstrip().rstrip(".") + f". In-stock equal named here in place of {e['listed_part']}: "
+                     f"{e['candidate_part']} ({e['price_unit']}). It differs: {differs}")
 
 rows.sort(key=lambda r: int(r["note"].split("(list line ")[1].split(",")[0].split(")")[0]))
 

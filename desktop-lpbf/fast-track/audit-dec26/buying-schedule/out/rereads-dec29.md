@@ -49,3 +49,26 @@ The same three texts as on Dec 28 at 22:26 to 22:28 UTC (the helper) and 23:04 U
 So on this copy a purge cannot start or end, and the box cannot be declared safe to open, without the
 percent-range sensor. `--no-pct` does not appear anywhere in this copy; it is in PR 562's copy only
 (`control/ftctl/__main__.py` at `85ab455`, lines 72 and 211, with `control/tests/test_no_pct.py`).
+
+### The substitutes and the few-left parts, through the distributors' APIs, 01:11 UTC Dec 29
+
+From `out/dk-final-recheck.jsonl` and `out/mouser-final-recheck.jsonl` (`checks/dk_mouser_read.py`). Against the
+reads of Dec 28 only one count moved by more than the day's sales of a common part: the key switch's substitute
+went from 26 to 24 at Digi-Key.
+
+| part | for | Digi-Key | Mouser |
+|---|---|---|---|
+| Omega TC-T-NPT-U-72 | the power check's thermocouples (B19) | 3 at $102.73; maker's lead 4 weeks | not carried |
+| Omega TC-K-NPT-U-72 | the type K twin | 26 at $102.73 | not carried |
+| Mean Well HDR-150-15 | the head's ±15 V pair (B8) | 19 at $37.60; maker's lead 17 weeks | 38 |
+| Bel HCC15-3-AG | the linear ±15 V option | 235 at $326.52 | - |
+| Omron D4NS-4CF | PR 506's door switch | 139 at $96.91 | 36 |
+| Schneider XB5AG21 | the key switch's substitute (B1) | 24 at $90.41 | 27 |
+| Schneider ZBE101 | its contact blocks | 3,518 at $12.05 | 4,212 |
+| IDEC XW1E-BV404M-R / XW1E-BV402M-R | E-stops of the listed family, 4 NC and 2 NC | 603 at $60.27 / 423 at $50.65 | - |
+| IDEC XW1E-BV403M-R | the listed E-stop | 0; 27 weeks | 0; 149 days |
+| IDEC HW1K-2PB11 | the listed key switch | 0; 27 weeks | 0 |
+| IDEC FB3W-413Z / FB3W-512Z | the listed station box / PR 506's 5-hole box | 0; 27 weeks (both) | 0 (both) |
+| Phoenix 1757019 / 1803594 / 1803604 | the board's J1, J3 and J4 plugs | 56,724 / 33,375 / 1,583 | - |
+| FTDI US232R-100-BULK | the laser's USB to RS-232 cable | 631 at $26.80 | - |
+| Raspberry Pi SC1631 (Pico 2) | the heartbeat adapter and the bench list | 17,785 at $6.12 | - |

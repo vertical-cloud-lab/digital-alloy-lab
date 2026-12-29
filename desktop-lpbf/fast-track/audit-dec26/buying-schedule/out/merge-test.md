@@ -69,4 +69,4 @@ The builder takes a change only on a line that comes from the cap plan and that 
 | | lines | lines to buy | to buy |
 |---|---:|---:|---:|
 | rebuilt, before this file | 413 | 385 | $26,124.10 |
-| with this file merged as it stands (the 20 loose rows doubled) | 464 | 410 | $24,814.65 |
+| with this file merged as it stands (the 20 loose rows doubled) | 464 | 410 | $24,875.93 |

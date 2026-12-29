@@ -51,6 +51,7 @@ hardware.
 | Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
 | Can the office place each line as it is written? | every line to buy put under the first thing that would stop an order: a hold, no vendor, a file to upload, a vendor that does not sell that way, no part number, no stock, the wrong part (`checks/orderable.py`) | `out/orderable.md`, section 3.8 |
 | Is there a seller with stock for each line that names no vendor? | a helper's search on Dec 29 for one in-stock part at a named US seller for each of the 39 lines and the conditional line 9 (Digi-Key and Mouser through the APIs, the rest from pages or, for eight rows, search snippets); recounted against the list by `checks/no_vendor_sellers.py`; 13 of its API reads repeated by me, all matching | `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md`, `out/dk-no-vendor-recheck.jsonl`, `out/mouser-no-vendor-recheck.jsonl`, section 3.9 |
+| Is there an in-stock equal for each backordered line? | a helper's search of the same vendor's catalog on Dec 29 (all 65 ferrules of the category, the glands, cords and signal towers), then Digi-Key and Mouser through the APIs; each recommended part read again by me | `out/in-stock-equals.csv`, `out/vendor-notes-f.md`, B2 |
 | Does the committed list match its own inputs, and would this audit's change file merge? | the list's builder run unchanged in a temporary copy of the branch, then again with the change file as a fourth reviewer's file (`checks/merge_test.py`); nothing in the repo written | `out/merge-test.md`, section 3.6 |
 | Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
 | Do the shop's pieces and the assembly fit in the same people's hours? | each shop piece's hours (the design's own, `out/shop-hours.json`) and the eleven assembly steps leveled day by day against one pool of person-hours and the machines' hours (`checks/people_check.py`), and the same on the 2,000 sampled cases (`checks/people_mc.py`) | `out/people-check.md`, `out/people-mc.md`, B20, section 6 |
@@ -91,6 +92,11 @@ What could not be checked:
 
 No finding here is rated must-fix: nothing in the buying or the schedule can by itself hurt someone or damage
 the laser or the head. Seventeen are should-fix (each costs a week or about $500 if left), and three are later.
+Three come close to "the machine can't work" and are still rated should-fix, because what each costs if missed
+is days, not a redesign: the interlock station's parts (B1: the machine cannot go to full power without them,
+and substitutes are in stock), the powder (B4: six working days if it is found missing at the readiness check)
+and the percent-range O2 sensor (B18: the control program on the list's branch cannot purge without it, and
+another branch's copy can). If nobody acts on B1 at all it is 27 weeks, which is why it is first.
 Each should-fix was confirmed a second way, named in its entry and in section 7. For most the second way is
 independent of the first (another source, a hand calculation, another review's finding); for B2, B11 and B16 it
 is a second read of the same vendor's pages at a later time (stored in `out/rereads-dec29.md`), which is as far
@@ -150,7 +156,8 @@ as a vendor's own stock status can be confirmed.
   cannot be checked by a visitor. Sager has no key switch and quotes a 10-week factory
   lead. PR 506's door switch, Omron D4NS-4CF, is in stock: 139 at Digi-Key, 36 at Mouser, 4 at Sager.
 - **Smallest fix:** change three lines before the list is approved. Key switch: PR 506's pick, Schneider XB5AG21
-  with two ZBE101 contact blocks (in stock Dec 28: 26 at Digi-Key, 27 at Mouser, about $90 and $12 each). E-stop:
+  with two ZBE101 contact blocks (in stock Dec 28: 26 at Digi-Key, 27 at Mouser, about $90 and $12 each; 24 at
+  Digi-Key at 01:11 UTC on Dec 29, `out/rereads-dec29.md`). E-stop:
   the same IDEC family in stock, XW1E-BV404M-R (4 NC; 603 at Digi-Key, $60.27) or XW1E-BV402M-R (2 NC; 423,
   $50.65); the two of the listed part at Master Electronics are a second choice, since that stock rests on one
   read. Station box: name RS on the line and confirm stock on the day; PR 506
@@ -168,7 +175,8 @@ as a vendor's own stock status can be confirmed.
   at F0b, about Jan 22 in my model; waiting for Jan 29 moves first tracks by 5 working days. If the cabinet waits
   for its cord, ferrules and glands, 9.
 - **How I know:** read on AutomationDirect's pages Dec 28 (helper, `out/vendor-reads-a.csv`); simulated in
-  `checks/schedule_model.py` (the two "backorder" what-ifs).
+  `checks/schedule_model.py` (the two "backorder" what-ifs). The in-stock equals: the sellers' pages and
+  Digi-Key's API on Dec 29, by a helper and then by me.
 - **Second way:** I read all nine pages again myself at 00:55 UTC on Dec 29, two and a half hours after the
   helper: the same status and date on each (the contactor: "Backordered 180 more, earliest 1/29/2027", $120.00).
   The reads are stored in `out/rereads-dec29.md`. This is a second read of the same vendor, which is as far as a
@@ -178,8 +186,18 @@ as a vendor's own stock status can be confirmed.
   family's 18 A unit, **CWBS18-33-30C03** (24 VDC coil, the same 3 NO + 3 NC safety auxiliaries), showed "34
   Available" at $137.00 on Dec 28 and again on Dec 29, and the 9 A CWBS9-33-30C03 "50 Available" at $108.00 (my
   reads of both pages, `out/rereads-dec29.md`; the 25 A unit is backordered to Jan 29 too). The 18 A unit costs $34 more for the pair; the bed-heat audit should
-  confirm it for the heater bus. The glands and ferrules have many equals, and PR 500 already replaces the 14/3
-  cord with 12/3 (H11131203-1).
+  confirm it for the heater bus. For the other five (a helper's search of Dec 29, 01:09 to 01:16 UTC, each
+  recommended part then read again by me at 01:19 UTC; `out/in-stock-equals.csv`, `out/vendor-notes-f.md`):
+  - **the cord (185):** PR 500's 12/3, H11131203-1, reads "In Stock" at $2.04 a foot (20 ft minimum, $40.80).
+    No 14/3 cord of any jacket is in stock at AutomationDirect;
+  - **the glands (193, 194):** the same Bimed glands in light gray, BM-ENX-12-W ("131 Available") and
+    BM-ENX-13-W ("2 Available"), at the same prices; if the M25 pack is gone, BMBCX-E3 in plated brass
+    ("28 Available", $28.50);
+  - **the ferrules (189, 192):** AutomationDirect has no single-wire ferrule for 22, 20 or 12 AWG in stock (all
+    65 items of the category were read), so these go to Digi-Key: Weidmüller 9025770000 (22 AWG) and 9019190000
+    (12 AWG), 188,374 and 141,048 in stock, $9.22 and $11.13 a hundred ($41 and $50 for the 500 a pack holds);
+  - **the signal tower (260):** its Jan 19 date is inside the line's slack if it holds. If it slips,
+    LR4-302WJBW-RYG is the same tower with a buzzer, "13 Available" at $150.00 (+$47).
 - **Who:** whoever maintains the list, with Sterling's OK on K1 and K2. **By:** Jan 3.
 
 ### B3. The list leaves out the buys and cuts of four open PRs (should-fix)
@@ -950,6 +968,7 @@ In no total above:
 | a linear ±15 V supply in place of the HDR pair (B8) | +$250 |
 | the percent-range O2 sensor (B18) | +$554 |
 | Pico boards, USB lead, hub and RESET button parts (section 4; its RS-232 cable is already in the open PRs' row) | about +$75 |
+| the in-stock ferrules at Digi-Key if 500 of each are bought as the list's packs hold (100 of each cost $9 less than the list); the signal tower with a buzzer if the listed one slips (B2) | +$61; +$47 |
 | the bench, if no free one is found (it is $769 of the cuts above) | +$769 |
 | the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
 | the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
@@ -1309,7 +1328,10 @@ nine. So the order of work is a free choice that protects the returns, and the c
   2.0 K rise) should be redone for them. The laser's guarantee ends about Jan 27 and the power is measured inside
   it in about half the sampled cases at best (B7).
 - **Power and cabinet:** line 22's cord is 14 AWG, 15 A, on a circuit Facilities may fit at 20 A (the line's own
-  hold). PR 500's breakers (15 A two-pole and a 240 VAC series) are not the ones on the list. Line 185's text
+  hold). PR 500's 12/3 cord is 10.9 mm across: inside the M20 gland's 6 to 12 mm range by about 1 mm, and just
+  under the M25 gland's 11 mm lower limit. The gland pages say "Mounting hardware included" and name no
+  locknut (gray nuts BML-12 and BML-13 are in stock). The 22 AWG ferrule in stock is a true 0.34 mm² one: does
+  the lab's crimp tool take it (section 4 has no crimp tool on any list)? PR 500's breakers (15 A two-pole and a 240 VAC series) are not the ones on the list. Line 185's text
   calls SJOOW a 600 V cord; the page says 300 V. K1 and K2 may need to be the 18 A unit (B2).
 - **Scan controller and what connects to it:** the head's supply ripple (the system review's S9) decides a
   purchase this week (B8). If round 6 fails its bench list once, no order date gets the head driven by the
@@ -1488,6 +1510,16 @@ something first (section 3.8). `out/jan4-changes-audit8.csv` has the line change
 whoever rebuilds it: in a trial merge 127 of its 147 rows went in as they stand and 20 need a hand edit
 (section 3.6).
 
+**For the machining that starts Jan 4 to 6:** 117 EB opens on Jan 6 (`shop/break-plan.md`), and by the repo's
+record of Dec 22 none of the shop stock has been bought (the ledger has no stock row). By the list's own notes, stock ordered on Jan 4 is in hand
+between Jan 7 (McMaster-Carr, 7 lines) and Jan 13 (Speedy Metals, 22 of the 59 stock lines; Bolt Depot's
+fasteners Jan 12). So the first week of the term is CAM, the cabinet's rails and the few pieces whose stock
+comes first, and in the leveled plan the people have almost nothing to do on Jan 8 and 11. Nothing in this
+audit holds the CAM. Two things hold cutting: the gas panel's plate cannot be ordered as written (B11), and the
+Wiegmann box has to be measured before its cut piece is released (B6). Only a card order of the stock and the
+frame this week moves the first chips into the first week (section 6: two working days of first tracks with
+four people when everything else is on time).
+
 ## 11. Files
 
 | file | what |
@@ -1506,11 +1538,12 @@ whoever rebuilds it: in a trial merge 127 of its 147 rows went in as they stand 
 | `checks/orderable.py` | each line under the first thing that would stop the office placing it; `out/orderable.md` |
 | `checks/people_check.py`, `out/shop-hours.json` | the shop's pieces and the assembly leveled against one pool of people; `out/people-check.md`. The JSON is the design's own hours for each piece, dumped from the repo's piece table |
 | `checks/people_mc.py` | the sampled cases of `schedule_mc.py` leveled the same way, for four, three and two people; `out/people-mc.md` |
-| `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 |
+| `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 and 29 (`-recheck` files are the second reads) |
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
 | `checks/no_vendor_sellers.py`, `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md` | a seller for each line with no vendor (a helper's reads of Dec 29, with its notes), recounted against the list; `out/dk-no-vendor-recheck.jsonl` and `out/mouser-no-vendor-recheck.jsonl` are my own re-read of 13 of its rows |
 | `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (147 rows): a proposal, applied to nothing |
 | `checks/merge_test.py` | the list's builder run in a temporary copy: the committed list against a rebuild, and a trial merge of the change file; `out/merge-test.md` |
-| `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, and the lines of the control program behind B18 |
+| `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, and the last API read of the substitutes and the few-left parts |
+| `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |
 | `out/jlcpcb-notices.md` | the board factory's notices that bear on round 6's order and on a re-spin: titles, dates and the lines quoted |
