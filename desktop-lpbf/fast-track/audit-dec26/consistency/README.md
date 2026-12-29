@@ -1081,7 +1081,9 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   Wiegmann's hinge where the Dec 12 fit check puts it, the door and its window stack meet the collar at 25.9
   deg (25.4 on the Saginaw, where the model's own check finds 25 free and 26 blocked) and PR 506's bracket within
   0.3 deg of where they do on the Saginaw. The camera port, which the model says binds first, is off that
-  section and was not modeled.
+  section and was not modeled. It is one of the deferred camera's features, which C-20 says to leave uncut, so
+  on the machine as it will be built the window stack governs: the Wiegmann's door opens about 25.9 deg, above
+  the 21 the bed swap needs, once PR 506's switch bracket is out of its way (C-38).
 - PR 506's own twenty part drawings (`wiring/drawings/`) one by one against the shop's pieces. Checked: its
   door-top holes (C-37), its lid switch and key bracket (C-01e), and in the last pass the beam-tube switch
   bracket, the window ring's taps, the relief cap, the back panel's earth stud, the stack-light plate and the
