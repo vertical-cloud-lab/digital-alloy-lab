@@ -70,7 +70,8 @@ The same findings, sorted by when they bite. Each line names its finding below.
   relief in place of the list's "relief valve or oil bubbler" line (G-9).
 - **Add:** the exhaust duct's tube and fittings, once Facilities says where it goes (G-1); an air source for the
   vent, two ball valves and a thermocouple for the filter housing (G-2); for the analyzer a sample pump, a
-  0.1-1 L/min rotameter, an in-line filter and its own port fitting (O-2); a pressure switch for the regulator's
+  0.1-1 L/min rotameter, an in-line filter and its own port fitting, and the span gas with its regulator and
+  port unless the first builds are to run on an unchecked reading (O-2); a pressure switch for the regulator's
   outlet (G-3); a switch or inductive sensor for the hopper's park (P-1); a second plate thermocouple for each bed
   (H-1); the narrow tools, tray, gland cap, hose, oil and a spare filter element (D-1).
 - **Change:** the Ø40 hopper's walls to 60 mm (P-5); the screw and rails, if the piston is to take the tall module
@@ -118,7 +119,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-1 | must-fix | The exhaust ends in the room; no duct is drawn or bought; the room monitor, the one barrier, is not proven before the first argon | gas thread, Facilities, EHS | monitor proven before the first argon (about Jan 12); duct before the first aluminum build and any T3 flow | new; they assumed a duct (differs) |
 | G-2 | must-fix | End of build: the vent has no air source; the filter is open to the room and has no shut-off valves | gas thread | Jan 4 order; before the first aluminum build | new |
 | O-1 | must-fix | No supervisor branch can run a purge or a vent on the machine as bought | supervisor thread | before the first purge | known, open |
-| O-2 | should-fix (its power: must-fix if a battery pack is fitted) | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, a cell opened above its range at every start, and 24 V on its battery terminals | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
+| O-2 | should-fix (its power: must-fix if a battery pack is fitted) | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, a cell opened above its range at every start, 24 V on its battery terminals, and no span gas before the first builds | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
 | G-3 | should-fix | Argon per build against one cylinder; nothing detects the cylinder running out; the Jan 4 list orders a second cylinder and a header | Sterling with EHS; supervisor thread | before the Jan 4 order is approved; before any T3 build | known, open; my count is higher |
 | G-4 | should-fix | T3 exhaust as listed: 20-22 mbar at 86 L/min against an 18.5 mbar relief | gas thread | Jan 4 order | known, open |
 | G-5 | should-fix | Two hand valves nothing checks; the operating procedure has no step for them | procedures and gas threads | before the first build | new |
@@ -315,6 +316,20 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      batteries to explode" (manual p. 19). The repo doesn't record whether the used unit has the pack. If it
      does, run it from its own AC cord (its line-voltage jumper ships at 115 VAC, §5.1.1) or have the pack taken
      out, and never connect the 24 V. This point alone is a must-fix if a pack is fitted.
+  9. **Nothing checks the reading's accuracy before the first builds (found in the second pass).** The span
+     gas is `later`: "before G5's first scheduled span check, 2-3 months after it arrives" (PR 517 4395741
+     `parts.csv` G5b; `gas-monitoring/README.md:42`), and PR 517 says of its arrival checks that neither "gives
+     the reading's accuracy: that is G5b's job" (`:373-374`). PR 508 c7437d4's check 9 needs that gas and a span
+     port at commissioning (`commissioning/README.md:441-450`), the assumptions audit counts on check 9 for day 0
+     (PR 561 7df1093a `areas/CTL-notes.md:90`), and the Jan 4 list has no span gas. The span port "isn't chosen"
+     either (the same `parts.csv` row), and PR 506's gas documents name none. So the 1,000 ppm start rests on a
+     used cell of unknown age, and so does the first build's own decision rule: "O₂ under 1000 ppm throughout:
+     the process set is off … O₂ high or wandering: the vacuum cube (FT-1V) is the next step" (PR 508
+     `commissioning/README.md:907-909`). A cell near the end of its life reads low (how electrochemical oxygen
+     cells generally fail; this maker's manual does not say). One caution on the arrival check itself (my
+     reasoning, not the maker's text): a spent cell and a good one both read near zero on pure argon, so the
+     check only means something if the reading is seen to move, as it will when the line's own air passes the
+     cell in the first seconds.
 - **How I know:** maker's manual (rev 4.0619, §1.2, §1.4.11, §2.2.1, §2.2.3, §3.3, §3.3.1, §5.1.1, §5.1.2, §5.2.6,
   §5.2.7, §5.2.9, §7.1, p. 19 and Addendum 1, read today), the files quoted, and calculated ([`checks/gas_checks.py`](checks/gas_checks.py) §3, §4,
   §7; point 7's times are from PR 562's own `Gas` settings, worked by hand: time constants 0.56, 1.18 and
@@ -327,7 +342,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   outlet. Set SW6-1 on and wire the permit through 27-26. Span it at Provo's pressure. Open the cell no earlier
   than the slow-mixing time to its top range (11 min at 20 L/min), and let the rotameter on its outlet, not a high
   first reading, prove that it is sampling; or buy the percent sensor (G6) and open at 1 % or less (O-1 says what
-  G6 still needs).
+  G6 still needs). Decide the span gas before Jan 4: buy it with its regulator and a span port now (about $530 by
+  PR 517's figures, and its regulator "Typically ships in 2 weeks"), or write down that the first builds' oxygen
+  numbers are unchecked and take the span steps out of check 9.
 - **Who, when:** whoever unpacks it, today; the gas thread for the parts on Jan 4; the supervisor thread for the
   scale; the wiring thread for the relay contact.
 
@@ -715,10 +732,13 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      hopper mouth and a 7 mm overflow slot.
   2. **Not in the kit:** a closed tray long enough for the T3 plate on its rod; a cap for the gland, which is "an open
      hole to the piston below" once the T3 rod is out; an argon hose from a cylinder to the glove bag; the pint of
-     mineral oil for wipes; a spare HEPA element (the valves are in G-2); and a balance that reads 1 mg, which the
-     dose calibration and the weighing-out both need. PR 505's tool list and PR 517's parts list each name one
-     (two different models), PR 508's check 16 says "Nothing in parts.csv on this branch weighs to a milligram",
-     and the Jan 4 list has neither. Borrowing one would do.
+     mineral oil for wipes; and a spare HEPA element (the valves are in G-2).
+     **The balance is a loose end, not a missing part (corrected: I first listed it as not bought).** PR 517
+     4395741 counts on one "already in the lab", and accepts it if it "reads 0.01 g with 200 g on it"
+     (`parts.csv` P4; `budget-35k/decisions.csv:53`). PR 508 c7437d4's check 16 asks for more: "Needed: yes, one
+     that reads 1 mg" (`commissioning/README.md:795`), and PR 505's tool list names a third model. By PR 517's
+     own arithmetic ten strokes of the Ø40's dose read to 0.2 % at 1 mg, so to 2 % at 0.01 g. No file says which
+     balance the lab's is or what it reads. Find it, check it with a weight, and settle which mark applies.
   3. **Respirators.** The procedure wants NIOSH P100 on masks each wearer is fit-tested for; the fit test needs
      medical clearance and training first.
   4. **The vacuum.** It may only be used after its nameplate shows Class II Division 1 Group E and its maker accepts
