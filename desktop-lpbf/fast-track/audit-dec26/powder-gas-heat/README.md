@@ -520,6 +520,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   4. By default the full sheet stays on while the hopper doses and spreads (PR 510 bda5bdc `config.py:571`,
      `argon_low_between_scans = False`), when the fresh layer is at its loosest (the assumptions audit's point);
      the low flow through the recoat that would save argon (G-3) would also help here.
+  5. The survey half of check 10 needs a total-pressure tube with a 0.1 Pa micromanometer, or a thermal
+     anemometer calibrated for argon; PR 508 lists it "not priced" (`commissioning/README.md:935`) and it is on
+     no order. The blow test itself needs only a light and a camera.
 - **Smallest fix:** run PR 508's check 10 on the Ø40 in the first week with powder, and on the T3 before its flow
   is taken as fixed.
 - **Who, when:** commissioning; first week with powder.
