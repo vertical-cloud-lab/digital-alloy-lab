@@ -330,7 +330,10 @@ findings; its report is summarized at the end.
      beside it, and see whether both lines are fused (on 208 V both are live; PR 500 §2a already says to switch
      the laser off at the two-pole disconnect, never at its own switch alone).
   2. On Jan 4, order both molded cords, L6-20P to C13 and L6-15P to C13 (about $32 each). Either answer from
-     Facilities is then covered, for $32 more.
+     Facilities is then covered, for $32 more. *Added in the retry run:* the L6-20P cord is a stock part (the
+     change list's L-com PPA00017-6FT; Tripp Lite's P011-006 is another), but I found no L6-15P to C13 cord at
+     L-com, McMaster or Tripp Lite. A search summary shows one at Infinite Cables (10 ft, 14 AWG SJT, 15 A 250 V;
+     not read first-hand). Failing that, a field-wired L6-15P on a C13 cord with bare leads does the same job.
   3. If circuit A will not be live by about Jan 11: run the no-emission check (status, hours, alarms over RS-232,
      the guide beam) somewhere else. The Dec 19 shop review's way is another 208 or 240 V receptacle on campus for
      an hour; a 120 to 240 V step-up transformer of 500 VA or more (about $100) is a second way. Neither is for
