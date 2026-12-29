@@ -294,7 +294,7 @@ passages behind the labels that matter.
   | Circuit B's margin | Summed by hand from Mean Well's efficiencies and power factors, not in a script: about 8 A through the cabinet's plug at warm-up with the head at its peaks (PR 500: 8.5 A), and about 14 A with the PC and the stage supply at their largest inputs (PR 500: 14.0 A). That fits a 15 A or a 20 A circuit with nothing else on it, as PR 500 says |
   | GFCI and earth leakage on the laser's circuit | Open; PR 500 §4 asks for the measurement on day 1 |
   | Whether water must flow whenever the laser is powered | Open with IPG; E6's third step now says so |
-  | The head's bench test inside its own return window needs the two 15 V supplies | They are not bought. Mouser had 38 in stock on Dec 28; order on Jan 4 |
+  | The head's bench test inside its own return window needs the two 15 V supplies | They are not bought. Mouser had 38 in stock on Dec 28 and Digi-Key 14 on Dec 29; order on Jan 4 |
 
 ## 6. Checked and found fine
 
