@@ -20,11 +20,13 @@ regenerated before the cabinet is wired from it.
    The fix costs nothing: one thick wire from the heater supply's minus to earth. The wire list also draws an
    older heater bus than the power design, has no fuse on any heater, and the breaker itself has no place on the
    panel where it fits (E11).
-3. **The oxygen readings may not work as wired (E2 and S1).** Two signals sit on pins that the analog board
-   keeps for its own reset and interrupt, so the board may be held in reset whenever the laser is not emitting,
-   which is the whole purge. Separately, a wire is missing: the three oxygen instruments' supply current gets
-   home only through a USB cable's ground. Both fixes are free, and both must be made before the cabinet is
-   wired.
+3. **The oxygen instruments as wired (E13, must-fix as a check; E2 and S1).** The used trace analyzer is wired
+   for 24 V on the terminals its manual calls BAT+ and BAT-, and the manual warns that a battery pack, if the
+   unit has that option, can overcharge and explode on outside DC power. Look inside it before it is wired. Two
+   signals sit on pins that the analog board keeps for its own reset and interrupt, so the board may be held in
+   reset whenever the laser is not emitting, which is the whole purge. And a wire is missing: the oxygen
+   instruments' supply current gets home only through a USB cable's ground. All three fixes are free, and all
+   are needed before the cabinet is wired.
 4. **The used laser's 30 days are running, and three cheap steps decide whether it is tested safely in time
    (E6, C3, S5).** It landed Dec 28; the seller's window ends about Jan 27. Order both possible cords on Jan 4
    instead of holding the cord. Test its water circuit with 2 bar of air before any water goes in. Measure its
@@ -45,7 +47,7 @@ regenerated before the cabinet is wired from it.
   PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 517 `4395741`, PR 556 `6b4855a`, PR 649 `24ce205`, PR 653 `43c39a4`.
   Every head matched the commit named in the task; the task named no commit for PR 653.
 - **Cold first.** The three topic files were written and pushed before any earlier review was opened:
-  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 was added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
+  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 and E13 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
   [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
   done by a helper; I then checked their top five items myself (the "second look" at the end of each file).
 - **My own checks.** Fourteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
@@ -72,6 +74,7 @@ regenerated before the cabinet is wired from it.
 | Let the crate stand a day at room temperature, then hold 2 bar of dry air or nitrogen on the laser's water circuit for 15 minutes with a gauge. A falling gauge is a leak: tell the seller inside the window | C3 |
 | Ask IPG for the interface description and the water limits for this serial number (Sterling) | S5, C5 |
 | Plug nothing from the scan controller's J3 into the laser until the BNC input's current has been read against voltage, 0 to 5 V, from a bench supply limited to 10 mA | S5 |
+| Open the trace analyzer and look for a battery pack; read its model number against its manual. If it has one, take it out or run the analyzer from its own 115 VAC cord, not from the cabinet's 24 V | E13 |
 
 **On the Jan 4 order:**
 
@@ -127,8 +130,11 @@ fixed as a whole; three have a fixed part (S3's program, S4's prompt, L7's silks
 | E1 | A heater shorted to its sheath returns 28 to 36 A through two 18 AWG wires (`201-2`, `406-3`). They pass 160 °C in 30 to 60 s; F1 may take minutes to an hour. The drawn earth to the frame is a 20 AWG core | PR 506 `wiring/out/wire-list.csv`, `core-maps.csv` (2837a3a) | Measured on the wire list; Mean Well's sheet; a thermal transient and the adiabatic rule (`elec_heater_fault.py`). Second: the blind reader's own model gives 29 to 86 s to 160 °C | Bond the heater supply's minus to PE in 10 AWG; drop `406-3`; `201-2` in 14 AWG; 10 AWG bonds to the frame and box | PR 506's owner, before the cabinet is wired (Jan 5 to 7) | **new**. The missing frame bond alone is known, open |
 | S5 | The laser's real interface is undocumented. The scan controller's gate is a fixed 12 to 14 V; if this laser's BNC input is a clamped 5 V input, the first connection pushes tens of mA into it | Round 6 `design.py` J3, PR 653 (43c39a4); PR 649 `bring-up/CHECKLIST.md` (24ce205) | IPG's guide for the other generation (data sheet); suspected for this unit. Second: PR 649's checklist confirms the level and has no step that measures the laser first; the whole-machine review reached the same rule | Measure the BNC input from a supply limited to 10 mA before J3 is plugged in; ask IPG for this unit's interface | Sterling, this week; whoever first connects J3 | **known, open** |
 
+| E13 | The used trace analyzer is wired for 24 VDC on its terminals 29 and 30, which its maker calls BAT+ and BAT-. With the battery option fitted, the maker says outside DC power overcharges the pack, "which may cause the batteries to explode". Nobody has recorded whether this unit has the option | PR 506 `wiring/out/core-maps.csv`, cable `ao3000` cores 1, 2 (2837a3a); `control/io-list.csv` G-05 (bda5bdc) | Alpha Omega's manual, section 2.2.1 and page 19 (data sheet); the cores measured on the files; the option on this unit is unknown. Second: the passages re-read with a second extractor; the look inside the unit settles it | Look for a battery pack before wiring. If there is one, remove it or run the analyzer on its own AC cord | Whoever unpacks the analyzer, before the cabinet is wired (Jan 5 to 7) | **new** |
+
 Rating notes. C1 and S5 are must-fix because the part at risk is the laser and each fix is one written step;
-by likelihood alone either could be called should-fix. I rated E1 should-fix in the cold pass and raised it
+by likelihood alone either could be called should-fix. E13 is must-fix only as a check: it matters if this
+unit has the battery option, and a look inside takes two minutes. I rated E1 should-fix in the cold pass and raised it
 here: an unprotected conductor that passes 160 °C inside a duct with mains wiring is a fire risk, and the task's
 rule is "could hurt someone". I rated S5 should-fix in the cold pass too; the whole-machine review rates it
 must-fix as an arrival rule, and I agree.
@@ -179,7 +185,7 @@ review rates the host beat and the reset must-fix.
 A helper matched every finding against the four reviews and checked each quote word for word; I then read the
 passages behind the labels that matter.
 
-- **Count.** Of 39 items (E3 in three parts; L5 folded into E3), 13 are new, 22 are known and still open, and 4
+- **Count.** Of 40 items (E3 in three parts; L5 folded into E3), 14 are new, 22 are known and still open, and 4
   turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2 and C10 each
   holding one such point besides. None is known and fixed.
 - **Almost nothing the earlier reviews asked for has reached the design files.** PRs 500, 505, 506 and 510
@@ -318,8 +324,9 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
   emission-enable input is not wired.
 - **Powder safety and the process box.** Until each heater has its fuse, the heater leads inside the box are
   behind a 20 A breaker and a 36 A source (E4). The dump's tap-water hoses run into the box (C8).
-- **Gas and oxygen.** The trace analyzer's alarm relay is not fail-safe as shipped, and its instrument-fault
-  relay is not wired (L6). The three valves on the Jan 4 list take DIN plugs where PR 506 draws conduit (S2).
+- **Gas and oxygen.** The trace analyzer is a used unit with a 30-day return: power it on its own AC cord and
+  check its cell this week, after E13's look inside. Its alarm relay is not fail-safe as shipped, and its
+  instrument-fault relay is not wired (L6). The three valves on the Jan 4 list take DIN plugs where PR 506 draws conduit (S2).
 - **Firmware.** E2's pin moves need `pinode.py` and its tests. The fault text and `now_set()` describe the old
   cooling loop. The Pi's boot settings are in no file (E7). The head's STATUS is sampled 100 ns after the
   clock's edge, and the round trip sums to 126 to 290 ns from data sheets (suspected; see `scan-io-cold.md`).
@@ -338,7 +345,7 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
 
 | File | What it is |
 |---|---|
-| `electrical-cold.md` | E1 to E12 in full, with the blind reader's check |
+| `electrical-cold.md` | E1 to E13 in full, with the blind reader's check |
 | `cooling-cold.md` | C1 to C11 in full, with my second look at C1 to C5 |
 | `scan-io-cold.md` | S1 to S5 and L1 to L10 in full, with my second look at S1 to S5 |
 | `checks/elec_wirelist_check.py` | the wire list against the Pi's header, the HATs' pins and each source's current |

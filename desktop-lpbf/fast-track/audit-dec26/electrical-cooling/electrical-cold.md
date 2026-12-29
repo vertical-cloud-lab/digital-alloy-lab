@@ -11,7 +11,7 @@ PR 653 `43c39a4`. Every listed head matched the commit in the task.
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
 `elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`, `elec_head_filter_sim.py`. Makers' sheets read for this pass are listed at the end.
-E12 and five lines under "Checked and found right" were added after the comparison with the earlier reviews.
+E12, E13 and five lines under "Checked and found right" were added after the comparison with the earlier reviews.
 
 **Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
 cabinet's parts in hand about Jan 7 and the wiring step's late date at Jan 19, so the wire list's changes have a
@@ -182,7 +182,7 @@ findings; its report is summarized at the end.
   E1's fault in well under a second for any fault beyond it, because a 5 A fuse sees 28 to 36 A. Buy ceramic
   5 x 20 mm fuses (1,500 A breaking capacity) rated for DC: a glass 5 A fuse is only made to break 50 A (IEC
   60127-2: 35 A or ten times its rating), and the heater supply's output capacitors give more than its 36 A
-  limit for the first instant of a short.
+  limit for the first instant of a short (my estimate; Mean Well gives no figure).
 - **Who and when:** PR 506's owner with PR 500's, before wiring (Jan 5–7); the fuse terminals on the Jan 4 order.
 - **F1 also has no place that fits:** see E11. The heater supply has three −V and three +V screws (Mean Well's
   sheet), so E1's bond and the two zone returns each get their own.
@@ -367,6 +367,34 @@ suppressor on every coil", and S2 covers only the valves.
 - **Smallest fix:** two plug-in suppressors on the Jan 4 order, clipped onto K1 and K2.
 - **Who and when:** the Jan 4 list's owner; fitted at wiring.
 
+### E13. The trace analyzer is wired for 24 V on its battery terminals; if it has the battery option, its maker says the batteries may explode (must-fix, as a check before it is wired)
+
+Found late in the audit, after the comparison, while checking each instrument's supply against its maker's manual.
+No design file and no earlier review mentions it.
+
+- **Where:** PR 506 `wiring/out/core-maps.csv`, cable `ao3000`, cores 1 and 2: X3:36 (+24 V) to the analyzer's
+  terminal 29 and X3:41 to terminal 30 (2837a3a). `control/io-list.csv` row G-05 on PR 506 and PR 510 (bda5bdc):
+  "18-32 VDC supply (terminals 29/30)". The analyzer is the used Alpha Omega Series 3000 in
+  `budget-35k/bought.csv` (499a3a4).
+- **What goes wrong:** the maker's manual names terminals 29 and 30 BAT+ and BAT-, and says: "The battery option
+  should never be used when the analyzer is powered from a separate DC source. This will cause the batteries to
+  overcharge which may cause the batteries to explode." The battery pack (NiMH) is a factory option. This unit was
+  bought used, and no file says whether it has one. If it does, the wiring as drawn puts the cabinet's 24 V on
+  that pack for as long as the cabinet is on.
+- **How I know:** data sheet: Alpha Omega's instruction manual, rev. 4.0619, section 2.2.1 ("wire to terminals 29
+  (BAT+) and 30 (BAT-)") and the note under "Optional Battery Operation" on its page 19. Measured on the files:
+  the two cores. Whether this unit has the option is not known.
+- **Smallest fix:** before the analyzer is wired, read its model number against the manual's section 4.1 and swing
+  out its front panel to look for a battery pack. If there is one, take it out (a pack of that age may be leaking
+  as well), or leave cores 1 and 2 off and run the analyzer from 115 VAC on its own cord, which is how the maker
+  ships it. Write the answer into row G-05.
+- **Who and when:** whoever unpacks the analyzer, before the `ao3000` cable is connected (cabinet wiring, Jan 5 to
+  7; the first purge is Jan 12 to 13).
+- **Second confirmation:** the look inside the unit is the real one. On paper, the two passages were found again
+  with a second text extractor on the same file; I found no other edition of the manual to compare.
+- **Either way S1 changes a little:** on AC the analyzer's supply current leaves the 0V-AI group, and the stray
+  return of S1 falls to the two OX-6 transmitters' share.
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -476,6 +504,7 @@ pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere
 | MCC 128 and MCC 134 electrical specifications | https://mccdaq.github.io/daqhats/_static/esmcc128.pdf, https://mccdaq.github.io/daqhats/_static/esmcc134.pdf | "Raspberry Pi GPIO pins used" (Tables 8 and 5) |
 | Eaton FAZ-NA catalog (AutomationDirect's copy) | https://cdn.automationdirect.com/static/specs/eatonfazna.pdf | trip points, ambient derating, wire sizes, the note on ferrules |
 | AutomationDirect's drawings for FAZ-B20-1-NA-L-SP and CWBS12-33-30C03; Omron's G9SE data sheet (the dimension drawing) | https://cdn.automationdirect.com/static/drawings/2d/FAZ-B20-1-NA-L-SP.pdf, https://cdn.automationdirect.com/static/drawings/2d/CWBS12-33-30C03.pdf, https://www.farnell.com/datasheets/2548570.pdf | heights, widths and depths for E11 |
+| Alpha Omega Series 3000 instruction manual, rev. 4.0619, section 2.2.1 and page 19 | https://core.instrumart.com/assets/Alpha-Omega-Series-3000-Manual.pdf | the DC supply's terminals (BAT+, BAT-) and the warning on DC power with the battery option |
 | Phoenix UT 4-HESI (5X20), 3046032 | Mouser's API (stock, price); distributors' listings (pitch 6.2 mm, 6.3 A, to 6 mm²) | a fuse terminal for the heater legs |
 | WEG CWB contactors catalog (50041278), pages 7, 21 and 36 | https://static.weg.net/medias/downloadcenter/h10/h7f/WEG-CWB-contactors-50041278-en.pdf | the DC coil's power, the plug-in suppressors, DC-1 and DC-3 currents a pole |
 | Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) data sheet, a distributor's copy | https://asset.conrad.com/media10/add/160267/c1/-/en/000505475DS02/datasheet-505475-weidmueller-ssr-8937920000-01-a-switching-voltage-max-24-v-dc-1-pcs.pdf | optocoupler, control to load side spacing, the load side's free-wheeling diode |
