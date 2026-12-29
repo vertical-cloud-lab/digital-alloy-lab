@@ -13,8 +13,9 @@ names.
 
 ### 2. Every script rerun, 02:22 to 02:27 UTC
 
-Each script in `checks/` was run again into a scratch copy of this folder outside the checkout. The order and
-arguments were those in each script's header. Every output was then compared with the stored file.
+Each of the 17 analysis scripts in `checks/` was run again into a scratch copy of this folder outside the
+checkout. That is every script but the API reader, `dk_mouser_read.py`, whose reads are dated and cannot repeat.
+The order and arguments were those in each script's header. Every output was then compared with the stored file.
 
 | output | script | same bytes as stored |
 |---|---|---|
@@ -154,3 +155,31 @@ distributor's stock column and its price at quantity 1:
 
 RS's and Electro Sonic's own pages were not read. RS refused the runner and the rig on Dec 28. Buy from the
 distributor's page on the day and confirm the count there (B1).
+
+### 9. Does any vendor's order pass the card's $3,500 after this audit's changes? (02:50 UTC)
+
+The report checked the $3,500 limit only on the list as committed. There the largest order is AutomationDirect at
+$2,919.60. An order over $3,500 has to become a purchase order, which takes 5 to 15 office days
+(`shop/byu_orders.py`), and splitting it is not allowed. This audit's changes move lines between vendors: the
+ferrules go to Digi-Key, the 18 A contactors replace the 12 A pair, and the open PRs' adds come in. So the same
+question was asked of the trial merge.
+
+How: `checks/merge_test.py` was copied outside the checkout, and two lines were added that dump the merged list's
+per-vendor sums and the builder's own `over_3500` field. It was run on PR 294's head with
+`out/jan4-changes-audit8.csv`.
+
+| vendor | lines to buy, merged | merged | committed |
+|---|---:|---:|---:|
+| AutomationDirect | 48 | $3,116.54 | $2,919.60 |
+| Digi-Key | 45 | $2,920.16 | $1,388.80 |
+| 80/20 Inc. | 15 | $1,549.80 | $1,549.80 |
+| Brennan Industries | 7 | $1,287.24 | $1,072.64 |
+| McMaster-Carr | 28 | $1,226.92 | $847.32 |
+
+The builder's own check, `over_3500`, comes out empty. ME Orders' lines carry no sales tax, since BYU's exemption
+covers them (`budget-35k/README.md`), so no order on the list becomes a purchase order. But AutomationDirect is left
+with about $380 of room, before any shipping charge. Two things could push it over: a larger swap than the one in
+the change file (B2's brass M25 glands, if the 2 gray ones are gone, are $28.50 each), and any of the PRs' adds
+that the change file does not carry. When the list is rebuilt, run the builder's `over_3500` check before it goes
+to the office. The trial merge's 19 rows that need a hand edit are not AutomationDirect lines, so the
+AutomationDirect sum is not double-counted. The Digi-Key sum may include up to eight of them.

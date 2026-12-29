@@ -35,7 +35,7 @@ thing went wrong in running it: that helper started seven sub-agents of its own,
 helpers at once. I stopped them about five minutes later and narrowed its task; one unfinished batch of theirs
 (fifteen rows on the laser's area) is in its table, marked, and I re-checked the two rows of it used here.
 **Retry (Dec 29, from 02:20 UTC).** The first run stopped at 02:10 UTC when its allowance ran out. A retry, run by
-a different model, reran every script, which gave the stored outputs byte for byte, and checked the list's total
+a different model, reran the 17 analysis scripts, whose 20 outputs matched the stored files byte for byte, and checked the list's total
 and the cap by hand. It also read Sterling's two Dec 28 comments on PR 294, which came after the cold pass, and
 read Edmund's other Ø100 mm windows. That found an in-stock window whose coat covers 1070 nm (B16). Its changes
 are marked "retry" and summed up in section 12. It changed no rating and not the readiness line.
@@ -137,7 +137,7 @@ as a vendor's own stock status can be confirmed.
 | B6 | should-fix | The Wiegmann box replaced the Saginaw; six lines and one cut piece still assume the Saginaw | new | when the box lands (about Dec 30) |
 | B7 | should-fix | Facilities' 208 V receptacle has no date, and the laser's 30-day guarantee ends about Jan 27 | known and still open | ask this week |
 | B8 | should-fix | Round 6 and the head's ±15 V supply are not ordered; ordered Jan 4, the head is first driven one to five working days before its return window closes | known and still open; dates new | on a card by Dec 30 |
-| B9 | should-fix | Over the cap: about $600 as listed, about $3,900 with what the list lacks, and at the cap only with every cut the open PRs have decided | known, larger now | Jan 3 |
+| B9 | should-fix | Over the cap: about $600 as listed, about $3,900 with what the list lacks, and at the cap only with every cut the open PRs have decided plus the smaller chiller (retry: the chiller added here, as B9 itself has it) | known, larger now | Jan 3 |
 | B10 | should-fix | 39 lines have no vendor; eleven are for S1 steps, five of them at priority 1 | known and still open | Jan 3 |
 | B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | new | Jan 3 |
 | B14 | should-fix | FT-1's first argon cylinder is a third in the booth and waits on the industrial hygienist; nobody has a date | in two PRs' notes, on no gate list | ask this week |
@@ -1871,7 +1871,8 @@ hygrometer).
 5. **The plan is over the cap.** About $600 over as listed and about $3,900 over once the missing lines are in
    and the prices are the ones sellers showed. Every cut the open PRs decided, including a bench the lab may not
    have, brings it back to the cap with about $100 to spare and nothing for shipping, which is $650 to $1,400
-   more.
+   more. (Retry: that needs the smaller chiller too, the list's own CW-5200 alternative ($798), and the second
+   latch ($28). The open PRs' cuts alone leave it about $730 over before shipping, as section 5 and B9 have it.)
 
 One more thing to do this week that costs nothing: ask the laser's seller to count the 30-day guarantee from the
 first power-up. On these dates the laser's power is first measured within days of the guarantee's end at best.
