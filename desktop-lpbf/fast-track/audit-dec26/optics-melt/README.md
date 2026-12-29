@@ -1496,15 +1496,16 @@ report's figures. Every conclusion of F5 stands.
   (<https://hubbellcdn.com/salesdrawings/HWDSSN4161208-S.pdf>; Hubbell's server refuses the runner, so it was read
   through a lab Pi; not committed, as it is marked proprietary) gives an 8.00 in. tub depth and a 9.03 in. overall
   depth. Its section B-B shows the lid as a formed pan on a collar that rises from the tub's flange, like the
-  Saginaw's. Scaled off the drawing, the lid's top stands 1.03 to 1.08 in. (26 to 27 mm) above the tub's rim, and
-  the 9.03 in. is taken to the lid's top (the clamps' nuts are level with it). With about 1.9 mm of sheet in the back
-  and in the lid (14 ga, as the Saginaw's; the Wiegmann's gauge is not on the drawing), the lid's inner face comes
-  to about 223.5 to 226 mm above the inside floor: **0 to 3 mm under the CAD's 226.5 mm.** From the drawing only;
+  Saginaw's. Both the bottom view and section B-B are drawn to scale (the 9.03 in. scales to 9.03): measured on the
+  drawing's lines, the lid's top stands 1.03 in. (bottom view) to 1.08 in. (section B-B) above the tub's rim, 26 to
+  27 mm, where the Saginaw's door stands 27.1 mm proud of its flange. With about 1.9 mm of sheet in the back and in
+  the lid (14 ga, as the Saginaw's; the Wiegmann's gauge is not on the drawing), the lid's inner face comes to about
+  225.5 to 227 mm above the inside floor: **within about 1 mm of the CAD's 226.5 mm.** From the drawing only;
   the box (due about Dec 30) settles it.
 - **What follows:** this is the case in F7 where nothing clips: by F7's own sweep (`out/field_ghosts.json`) the
   slide holder's cover as listed (26.6 mm) takes at most 0.01 W of 255 W at the CAD's height and at most 0.5 W
-  5 mm lower (`clip_as_ordered_on_a_lower_lid`), so the drawing makes F7's costly branch unlikely. The dump's lens stays where F5 puts it for the CAD's height:
-  −12 mm, Ø8 or Ø9 mm, in the window's seat.
+  5 mm lower (`clip_as_ordered_on_a_lower_lid`), so the drawing makes F7's costly branch unlikely. The dump's
+  lens stays where F5 puts it for the CAD's height: −12 mm, Ø8 or Ø9 mm, in the window's seat.
 - **Smallest fix:** unchanged from F7: read the lid's inner face off the box the day it arrives and put it in the CAD
   before MK-02e is ordered and MK-10a is made. If it is within a few millimeters of 226.5 mm, order as drawn.
 - **Rating:** F7 stays should-fix until the box is measured; on the drawing, it is likely to close.
