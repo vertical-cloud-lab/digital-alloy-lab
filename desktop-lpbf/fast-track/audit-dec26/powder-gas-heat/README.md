@@ -19,7 +19,10 @@ another model took over from its pushed branch: it committed two checks the firs
 manual again from a fresh copy (O-2's power and range points hold word for word), worked G-1 a third way with a
 stepped model of its own ([`checks/room_o2_release.py`](checks/room_o2_release.py)), which also covers the releases
 the room alarm cannot stop, finished the numbers cross-check (see Method), and re-ranked the five below without
-changing a rating. What it added is marked "retry".
+changing a rating. A last sweep by a fresh helper (02:20-02:55) looked for anything every pass had missed and came
+back with three candidates; checked on the files, all three hold: G-10 (the well block's leads in a one-hole gland,
+should-fix), a supply hose on the floor upstream of the solenoids (added to G-1), and a chain row on the Jan 4 list
+whose part number is a 1,500 ft drum (L-16). What the retry added is marked "retry".
 
 ## The answer
 
@@ -104,9 +107,11 @@ The same findings, sorted by when they bite. Each line names its finding below.
   port unless the first builds are to run on an unchecked reading (O-2); a pressure switch for the regulator's outlet
   (G-3); a switch or inductive sensor for the hopper's park (P-1); a second plate thermocouple for each bed (H-1); the
   Pi's monitoring thermocouples, MON6 and C7, and one for the stage's body (H-2); the narrow tools, tray, gland cap,
-  hose, oil and a spare filter element (D-1).
+  hose, oil and a spare filter element (D-1); a multi-hole seal insert, or another sealed crossing, for the well
+  block's nine leads at the back wall (G-10).
 - **Change:** the Ø40 hopper's walls to 60 mm (P-5); the screw and rails, if the piston is to take the tall module
-  (M-1); for the T3, a low-crack check valve or a housing with 3/4 in. ports (G-4).
+  (M-1); for the T3, a low-crack check valve or a housing with 3/4 in. ports (G-4); the chain row, whose part
+  number is a 1,500 ft drum, to 6 ft cut or a per-foot part (L-16).
 - **Hold:** the second argon cylinder and the two-cylinder header until EHS answers (G-3); MK-28 and MK-30 as drawn
   (P-2); everything for the tall module (M-1).
 - **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
@@ -131,7 +136,8 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - MK-28 and MK-30's cup resized (MK-28 has only about 25 mm of height to gain under the cover-slide holder), or the
   T3 planned as one bar a build (P-2).
 - Two tapped holes in the T3 block's end face for a shelf under the lasing park (P-3).
-- No box hole cut from the Saginaw's programs (G-8).
+- No box hole cut from the Saginaw's programs (G-8), and the back wall's crossing for the well block's leads
+  settled before its hole is cut (G-10).
 
 **Before the first purge**
 
@@ -140,7 +146,9 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - The two hand valves in the operating procedure (G-5).
 - The limit controller's settings proven by a trip test (H-1; PR 508's check 12).
 - The room monitor spanned in clean air, its relay set, and its shut-off proven by pulling its plug (G-1, L-2).
-- EHS's answer on FT-1's own cylinder in the booth, and its place there settled (G-1, G-3).
+- EHS's answer on FT-1's own cylinder in the booth, and its place there settled (G-1, G-3), with the supply hose
+  run up off the floor, clear of the cylinder cart's path (G-1).
+- The decay test passed, with the back wall's lead crossing sealed (G-10).
 
 **Before the first powder layer under the laser:** the park switch read before every scan (P-1); the cord set with
 the bed at 200 °C (P-4); the cold blow test of the cross-flow over a spread layer (G-7; PR 508's check 10).
@@ -170,6 +178,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-7 | later (was should-fix) | The cross-flow's shear sits inside the powder pick-up band. The design already plans the test (PR 508's check 10); my "no test" was wrong | commissioning | first week with powder | known, open, also inside the design |
 | G-8 | should-fix | Wiegmann box: the relief setting, door clamps and port places came from the Saginaw | whoever receives it (Dec 30) | before any door or wall is drilled | new (the box changed after them) |
 | G-9 | should-fix | Eight gas-panel rows on PR 506 are not on the Jan 4 list: the flow cap, the line relief, the box pressure gauge and its tap, the main needle valve and its nipple, the purge branch's valve, the pallet relief's stock | whoever keeps the Jan 4 list; gas thread | before the Jan 4 order is approved | new (second pass) |
+| G-10 | should-fix | The well block's eight heater wires and its thermocouple lead cross the box's back wall loose, in a one-hole M20 gland: the gaps between the wires leak 2-10 times the decay test's pass mark | gas and wiring threads | Jan 4 order; before the back wall is drilled | new (retry) |
 | P-1 | should-fix | Nothing confirms the hopper is at its park before a scan (stage without encoder) | supervisor thread; one sensor | before the first powder layer under the laser | cause known, open; consequence and fix new |
 | P-2 | should-fix | T3: one hopper fill is 1.0-1.1 times what the bed keeps; the overflow can't be emptied | hopper and fab threads | before MK-28 and MK-30 are ordered | known, open |
 | P-3 | should-fix | T3 lasing park puts the slit 8.5 mm past the end of the block | fab thread | before the T3 hopper is used; holes before machining | new |
@@ -181,7 +190,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop | new |
 | E-1 | should-fix | Port plate S (the floor seal round the Ø40 rod) is not drawn; first tracks need it | CAD thread, then 117 EB | drawing now; made Jan 6-8 | from the Dec 19 review; known, open; **not found cold** |
 | T-1 | later | T3 build time: 4.7 h without dwell on the bought stage, about 8-10 h of layers as the supervisor is set, a 10-12 hour day | - | - | known, open; one earlier number differs |
-| L-1 to L-15 | later | See "Later" | - | - | four known, open (L-14, the build powder, is the design's own gap and AA's POW-15); rest new (L-13 is the design's own deferral) |
+| L-1 to L-16 | later | See "Later" | - | - | four known, open (L-14, the build powder, is the design's own gap and AA's POW-15); rest new (L-13 is the design's own deferral) |
 
 ### G-1. The exhaust ends in the room (must-fix)
 
@@ -242,7 +251,13 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   fails open passes "about 950 std L/min" through the 40 psig line relief (`wiring/GAS.md:85-87`). In that case my
   stepped model gives the enclosure under 19.5 % in 2.5 min, under 18 % in 7 and a low of 15.3 % with no outside air
   (16.6 % with 14 CFM). A faulted T3 build left flowing with the monitor not working ends at 15.7 % when its
-  cylinder runs out after two hours. None of these is a rating change, since G-1 is already must-fix; they say that
+  cylinder runs out after two hours. The line to the panel is also where a cut is most likely: PR 294's supply hose
+  (G10c, 12-1/2 ft of 1/4 in. EPDM) "lies on the floor in front of the stand and comes up behind the gas panel"
+  (`parts.csv`, G10c's notes; that is as drawn with the stand, and with S22's wall brackets in its place for now the
+  route is set at installation), where the cylinder cart runs at every change, and it sits after the 40 psig line
+  relief and ahead of the flow cap and both solenoids (PR 506 `wiring/GAS.md:28-30`). Cut there, the line passes
+  whatever the regulator's seat passes once it opens wide, the same order as the failed regulator (retry, from the
+  last sweep). None of these is a rating change, since G-1 is already must-fix; they say that
   the alarm's job, for a release upstream of the solenoids, is to make people leave, and that the question EHS will
   answer should carry the right figure.
 - **How I know:** read on the files (four places, quoted above), and calculated two ways
@@ -710,6 +725,41 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   (`wiring/GAS.md:292-294`).
 - **Who, when:** whoever keeps the Jan 4 list (Sterling), with the gas thread; before the list is approved.
 
+### G-10. The well block's leads cross the back wall loose, in a one-hole gland (should-fix; retry)
+
+- **Place:** PR 294 499a3a4 `cad/vendor/motion-powder/mp_leads.py:11, 19-21` (eight PTFE heater wires, Ø1.88, run
+  "from the splices to the back wall's M20 gland", laid "as a ring of eight wires round the thermocouple", with the
+  probe's TT-K-24 duplex lead in the middle; "the M20 gland holds the bundle at the wall"); `cad/ft_model.py:304-307`
+  (the leads "run along x -95 to their M20 gland in the back wall"); `bom-full/lines/electrical.csv:57` (the box's
+  back-wall gland for the well-block leads, H3, FT-0 and FT-1: a HUMMEL HSK-K M20, clamping 6-12 mm, one hole; the
+  substitute a Bimed BM-ENX-22-W). No branch has a multi-hole insert, a connector or a sheathed cable at that wall
+  (searched PRs 294, 506, 517 and 562).
+- **What goes wrong:** a one-hole gland seals on one round cable. Round nine loose conductors its insert closes on
+  the outside of the bundle, and the gaps between the wires stay open along its whole length. Counting only those
+  gaps, in the tightest pack there can be (every wire touching its neighbors, the insert filling every outer cusp),
+  the leak is 0.2-1.0 L/min at +10 mbar, two to ten times the decay test's pass mark of 0.1 L/min (PR 506 2837a3a
+  `wiring/GAS.md:23, 228-236`). Real gaps are larger, and the flow goes as the fourth power of a gap's size. So the
+  box fails its decay test as drawn, at the first commissioning step and for FT-0 as well. The design's own leak hunt
+  names "the glands of the box's back wall" (`GAS.md:253`), so the hunt finds it within the hour; the fix then
+  waits on a part. In service the same gaps pass 0.04-0.7 L/min at the +2 to +7 mbar dwell, against a 2 L/min dwell
+  flow, and they let air in whenever the box falls below the room, as in a power cut's cool-down (PR 505 59cf1d8
+  `procedures/08c-incident-plan.md`, row 11).
+- **How I know:** read on the files (the places above), and calculated
+  ([`checks/gland_bundle_leak.py`](checks/gland_bundle_leak.py): a gap between three touching Ø1.88 wires is
+  0.142 mm², 0.193 mm across hydraulically; laminar, Re 100-150; six to nine such gaps). A second way: the gland
+  makers sell single-entry glands for one cable and multi-entry glands or multi-hole inserts for several loose wires
+  (Lapp: multi-entries "are designed for inserting multiple cables or wires", single-entries are for feeding in "only
+  1 cable or 1 wire", [lapp.com](https://www.lapp.com/en/de/products/cable-glands/multi-entry-systems/c/113985);
+  and M20 inserts with several holes are stock items, for example Lapp 53320340, which element14 lists as "insert
+  gland M20 3x4"). The sweep helper's own estimate was 0.1-0.3 L/min.
+- **Smallest fix:** a sealed crossing for the nine conductors in the drawn M20 hole: a multi-hole seal insert with a
+  hole sized to each wire, or two glands with four- and five-hole inserts, or a short sheathed multicore at the wall
+  spliced inside the box. Tens of dollars, on the Jan 4 order. If it takes a second hole, put it in the Wiegmann's
+  new hole layout (G-8). Then run the decay test as planned.
+- **Who, when:** the gas and wiring threads; on the Jan 4 order, settled before the back wall is drilled. Rated
+  should-fix because a failed decay test and a wait for the part would cost about a week at commissioning, against
+  tens of dollars now.
+
 ### P-1. Nothing confirms the hopper is at its park before a scan (should-fix)
 
 - **Place:** PR 510 bda5bdc `control/ftctl/supervisor.py:1131-1167` (the layer loop: spread, then straight to
@@ -1142,6 +1192,14 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   film can make the contact read open now and then. That fails safe (the permit drops and the build stops), so it
   costs builds, not safety. A resistor across the input (about 1.2 kΩ, 1 W, for 20 mA) or a small signal relay
   closes it; decide when the permit is wired. None of the four reviews has it.
+- **L-16. The chain row on the Jan 4 list is a drum (retry, from the last sweep).** Row B6 (B0255) orders "Fastenal
+  SKU 44989", quantity 6 at $2.08, for 6 ft of 3/16 in. chain "cut to length" (PR 294 499a3a4 `shop/out/jan4.csv:306`).
+  The page that part number reads is titled "3/16" 800lb-WLL Grade 30 Proof Coil Chain Drum" and is headed $3,120,
+  for 1,500 ft; the $2.08 is its per-foot figure (`bom-full/reads.csv:809`, `bom-full/out/pass2-proposals.csv:62`),
+  and the row's own note says so. Ordered as written, the cart may hold six drums. The chain is each cylinder's second
+  restraint from the stand, and the stand itself is `later` (`parts.csv` G10b; S22's wall brackets strap each
+  cylinder at two heights on their own). Buy 6 ft cut at a branch counter, or a per-foot chain, or drop the row while
+  the stand waits. For the orders audit.
 
 ## Checked and found sound
 
@@ -1203,7 +1261,9 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **Orders:** the Jan 4 list against PR 562's substitutions (the 250 mm screw, 200 mm rails, the tall module's own
   lines, 15 cartridges against 20 for three modules); two argon cylinders and a two-cylinder header against EHS's
   rule (G-3); the Ø40 hopper's 35 mm walls (P-5); the deck's DXF still without the Ø57 port (`jan4.csv:119`); the
-  hopper arm and carriage bracket rows name the X-LSM150B and X-LSM100B, not the bought X-LSM150A (`:347`, `:391`).
+  hopper arm and carriage bracket rows name the X-LSM150B and X-LSM100B, not the bought X-LSM150A (`:347`, `:391`);
+  the chain row's part number is a 1,500 ft drum at $3,120, listed at its per-foot price with quantity 6 (L-16,
+  `:306`).
   **The list does not take in the open PRs' `now` rows (G-9).** I checked PR 506's eight gas rows by hand: seven
   are not on the list at all, and the eighth, the needle valve, is there once where two are needed. By a rough
   match on budget row and part number, 15 more of PR 506's 31 `now` rows (cable,
@@ -1231,7 +1291,7 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   deck; its continuous hinge, where the Saginaw's door hung on two concealed hinges with L-pins
   (`cad/out/progression.md:55`); the place of the floor port and the window ring on the new box; the T3 block lift
   needed to empty the cup.
-- **Wiring and power:** the heater block has no limit thermocouple of its own (the plate's covers it, with the block
+- **Wiring and power:** the well block's nine leads in one one-hole gland at the back wall (G-10); the heater block has no limit thermocouple of its own (the plate's covers it, with the block
   overshooting to about 270 °C); a spare input is needed for the park sensor and the argon pressure switch; the
   analyzer's alarm contact and fail-safe switch (O-2 point 6), the 5 mA its 10 A contact would switch into the scan
   controller's permit (L-15), and its supply (O-2 point 8: 24 V on the battery terminals); whether its 4-20 mA return (terminal 13, "AGND") is isolated from its supply's 0 V; the assumptions
@@ -1328,7 +1388,13 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 
 ### New (in none of the four)
 
-G-1 as the normal running state, G-2, G-5, G-6, G-8, P-3, P-4, H-1, M-1, most of D-1, and L-1, L-4, L-6, L-9 to L-13 and L-15 (the retry's).
+G-1 as the normal running state, G-2, G-5, G-6, G-8, G-10 (the retry's last sweep), P-3, P-4, H-1, M-1, most of D-1,
+and L-1, L-4, L-6, L-9 to L-13, L-15 and L-16 (the retry's). Where G-1's supply hose lies is new too (the last
+sweep): the assumptions audit has the break itself, a line broken ahead of the flow cap (GAS-32, and GAS-31's note
+that "a cylinder hose rupture can pass more than the cap before the orifice", PR 561 7df1093a `assumptions.csv:86`),
+though GAS-31's own scenario, "a supply hose off ... with the flow cap in place", puts the hose behind the cap, where
+PR 506's line order does not. I searched the four reviews for the hose's route, the back-wall gland and the chain
+row, and found none of the three.
 Several of these are known inside the design's own files, though not in the reviews: PR 505's procedures say the
 exhaust has no duct and that the filter's valves are "not in the design" (G-1, G-2); `cad/README.md:790-792` says the
 plate "needs a second hole and probe" (H-1); PR 562's README lists its own undrawn parts (M-1); PR 506 leaves "the
@@ -1520,6 +1586,7 @@ The retry checked the fourteen PR heads again at 02:01 UTC on Dec 29 (PR 653 sti
 | [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs; and the vent, the same sum backwards: how fast oxygen returns at the filter (G-2) |
 | [`checks/park_margin.py`](checks/park_margin.py) | how far short of its park the hopper can stop before it is in the beam's path (6-7 mm on the Ø40; on the T3 any stop in the first 134 mm of the stroke), for P-1 |
 | [`checks/room_o2_release.py`](checks/room_o2_release.py) | (retry) the enclosure's oxygen stepped in time with outside air in the same model, for G-1; a whole cylinder released (EHS-O6's sum corrected for Provo's pressure), a failed-open regulator, and a faulted T3 build left flowing |
+| [`checks/gland_bundle_leak.py`](checks/gland_bundle_leak.py) | (retry) the leak past nine loose conductors in a one-hole gland, counting only the gaps between touching wires, against the decay test's pass mark, for G-10 |
 
 Each script's printed output, as run for this report, is in [`checks/out/`](checks/out/) under the script's name
 (`gas_checks.py` → `out/gas_checks.txt`). The four that run a branch's supervisor take the path of that branch's

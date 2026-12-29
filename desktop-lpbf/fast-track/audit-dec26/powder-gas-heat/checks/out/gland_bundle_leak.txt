@@ -1,0 +1,12 @@
+One gap between three touching wires: area 0.142 mm2, hydraulic diameter 0.193 mm
+
+Leak at +10 mbar, L/min (pass mark 0.1):
+insert length, gaps      C = 64     C = 26     Re (C=26) 
+10 mm, 6 gaps            0.26       0.65       150       
+10 mm, 9 gaps            0.39       0.97       150       
+15 mm, 6 gaps            0.18       0.43       100       
+15 mm, 9 gaps            0.26       0.65       100       
+A single round channel 10 mm long passes the whole 0.1 L/min at Ø0.35 mm
+A single round channel 15 mm long passes the whole 0.1 L/min at Ø0.39 mm
+At +2 mbar dwell: 0.04-0.19 L/min, against the 2 L/min dwell flow
+At +7 mbar dwell: 0.12-0.68 L/min, against the 2 L/min dwell flow
