@@ -95,12 +95,12 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
   air the enclosure gets (G-1); EHS, how many cylinders a T3 build may bring in (G-3) and where 10 kg of aluminum
   powder may be kept, which is what its order waits on (L-14); medical clearance and respirator fit tests (D-1).
-- **The cap:** most of the adds are tens of dollars each. The larger ones, by the design's own estimates, are
-  G-9 (about $270), H-2 (about $290), the span gas (about $530) and D-1's kit ($400-700, my estimate). The base
-  budget has under $800 of room, and three open PRs have each counted that room for themselves ("For the other
-  audits", Orders), so they will not all fit as the budget stands. Holding the second cylinder and header gives
-  back about $680 by PR 517's figure. If only some can be bought, G-9 and H-2 come first: the gas panel can't be
-  built without the one, and the supervisor won't start without the other.
+- **The cap:** most of the adds are tens of dollars each. The larger ones, by the design's own estimates, are G-9
+  (about $270), H-2 (about $290), the span gas (about $530) and D-1's kit ($400-700, my estimate). The base budget has
+  under $800 of room, and three open PRs have each counted that room for themselves ("For the other audits", Orders),
+  so they will not all fit as the budget stands. Holding the second cylinder and header gives back about $650-680 (the
+  list's two rows; PR 517's figure). If only some can be bought, G-9 and H-2 come first: the gas panel can't be built
+  without the one, and the supervisor won't start without the other.
 
 **Before machining starts (Jan 4-6)**
 
