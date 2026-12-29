@@ -245,7 +245,10 @@ def main():
     # 7. what the dump's calorimeter resolves (F6): the water's rise, and the error of a ratio of two readings when
     # the probes' difference is good to 0.03 K (PR 508's model) or 0.05 K (the design README)
     cal = []
-    for power, flow in ((400.0, 4.5), (300.0, 4.5), (400.0, 2.0), (300.0, 2.0), (200.0, 0.94), (100.0, 0.94), (100.0, 4.5)):
+    # the last four rows: the tap-water line the Jan 4 list gives the dump (2.84 L/min) and its flow switch's set
+    # point (about 3 L/min, shop/out/jan4.csv row L11)
+    for power, flow in ((400.0, 4.5), (300.0, 4.5), (400.0, 2.0), (300.0, 2.0), (200.0, 0.94), (100.0, 0.94), (100.0, 4.5),
+                        (400.0, 2.84), (400.0, 3.0), (100.0, 3.0), (64.0, 3.0)):
         rise = power / (flow / 60.0 * 4186.0)                    # K, water
         cal.append({"power_W": power, "flow_L_min": flow, "rise_K": round(rise, 2),
                     "ratio_error_pct_at_0p03K": round(100 * math.sqrt(2) * 0.03 / rise, 1),

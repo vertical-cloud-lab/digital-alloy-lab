@@ -822,6 +822,34 @@
    "rise_K": 0.32,
    "ratio_error_pct_at_0p03K": 13.3,
    "ratio_error_pct_at_0p05K": 22.2
+  },
+  {
+   "power_W": 400.0,
+   "flow_L_min": 2.84,
+   "rise_K": 2.02,
+   "ratio_error_pct_at_0p03K": 2.1,
+   "ratio_error_pct_at_0p05K": 3.5
+  },
+  {
+   "power_W": 400.0,
+   "flow_L_min": 3.0,
+   "rise_K": 1.91,
+   "ratio_error_pct_at_0p03K": 2.2,
+   "ratio_error_pct_at_0p05K": 3.7
+  },
+  {
+   "power_W": 100.0,
+   "flow_L_min": 3.0,
+   "rise_K": 0.48,
+   "ratio_error_pct_at_0p03K": 8.9,
+   "ratio_error_pct_at_0p05K": 14.8
+  },
+  {
+   "power_W": 64.0,
+   "flow_L_min": 3.0,
+   "rise_K": 0.31,
+   "ratio_error_pct_at_0p03K": 13.9,
+   "ratio_error_pct_at_0p05K": 23.1
   }
  ]
 }
