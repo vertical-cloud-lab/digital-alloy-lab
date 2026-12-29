@@ -1,8 +1,8 @@
 """FT-1 safety audit (Dec 26), check 3: room oxygen when argon gets out.
 
 My own well-mixed model with fresh air: V dC/dt = Qv (C_air - C) - q C, C in percent O2 by volume, q the argon flow and
-Qv the fresh-air flow, both at room conditions. Provo is at about 1,390 m, where air is at about 0.86 atm: a standard
-liter of argon takes 1.19 L of room, and a cylinder's "9.5 m3" is about 11.3 m3 there. The repo's tables use standard
+Qv the fresh-air flow, both at room conditions. Provo is at about 1,390 m, where the standard atmosphere is 85.7 kPa
+(0.846 atm): a standard liter of argon takes 1.18 L of room, and a cylinder's "9.5 m3" is about 11.2 m3 there. The repo's tables use standard
 volumes, so its percentages are a little high. Well mixed is the kind case for a dense gas: argon is 1.38 times air's
 density and pools low when it leaks cold and slowly.
 
@@ -15,7 +15,8 @@ import math
 from pathlib import Path
 
 C_AIR = 20.9
-P_PROVO_ATM = 0.857          # standard atmosphere at 1,390 m
+P_PROVO_KPA = 85.7           # standard atmosphere at 1,390 m (the first version of this file used 0.857 atm, which
+P_PROVO_ATM = P_PROVO_KPA / 101.325   # was 85.7 kPa misread as atmospheres; 0.846 atm is right, a 1.3 % change)
 T_ROOM = 293.15
 T_STD = 294.26               # 70 F, the basis cylinder contents and "standard" flows are usually quoted on
 STD_TO_ROOM = (1.0 / P_PROVO_ATM) * (T_ROOM / T_STD)      # std L (70 F, 1 atm) -> L in the room
@@ -88,7 +89,7 @@ def main() -> None:
     for r in rows:
         md.append(f"| {r['source']} | {r['std_lpm']:g} ({r['room_lpm']:g}) | {r['space']} | {f(r['min_to_19p5'])} | {f(r['min_to_18'])} | "
                   f"{f(r['min_to_16'])} | {r['one_cylinder_lasts_min']:g} | {r['pct_after_one_cylinder']} ({r['pct_after_two_cylinders']}) | {r['fresh_air_to_hold_19p5_cfm']:g} |")
-    md += ["", f"One standard liter is {STD_TO_ROOM:.3f} L in the room (0.857 atm, 20 °C); one size-300 cylinder is "
+    md += ["", f"One standard liter is {STD_TO_ROOM:.3f} L in the room ({P_PROVO_KPA:g} kPa, 20 °C); one size-300 cylinder is "
                f"{CYL_STD_M3 * STD_TO_ROOM:.1f} m³ there. Times longer than the cylinder lasts need a second cylinder. "
                f"At Provo's pressure 20.9 % O₂ is what {20.9 * P_PROVO_ATM:.1f} % is at sea level, 19.5 % is {19.5 * P_PROVO_ATM:.1f} % "
                f"and 16 % is {16 * P_PROVO_ATM:.1f} %."]
