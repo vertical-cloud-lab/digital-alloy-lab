@@ -14,7 +14,7 @@ that valve opens onto a breather with nothing behind it; gas_checks.py section 2
 Usage (numpy and h5py on the path; nothing is written into the checkout):
   python supervisor_as_bought.py <path to a branch's desktop-lpbf/fast-track/control> <label>
 
-Run on 2026-12-28 against PR 510 bda5bdc and PR 562 85ab455; the output is in supervisor_as_bought.out.
+Run on 2026-12-28 against PR 510 bda5bdc and PR 562 85ab455; the output is in out/supervisor_as_bought.txt.
 """
 import copy
 import inspect

@@ -1,0 +1,38 @@
+argon in the box: rho 1.350 kg/m3, mu 2.32e-05 Pa s, nu 1.72e-05 m2/s (sea level would be rho 1.594)
+slot exit: 2.99 m/s mean, Re (2h) 1388: laminar to transitional; channel length 13 mm = 3.2 h, not developed
+
+wall shear under the sheet, by distance from the slot exit (the plate runs from 7 to 58 mm):
+  x mm   laminar (Blasius), U = U0  turbulent flat plate
+   7.0                    0.115 Pa              0.086 Pa
+  15.0                    0.078 Pa              0.074 Pa
+  25.0                    0.061 Pa              0.067 Pa
+  32.5                    0.053 Pa              0.063 Pa
+  45.0                    0.045 Pa              0.059 Pa
+  58.0                    0.040 Pa              0.056 Pa
+  (A boundary layer growing from the slot exit under a uniform 3 m/s core. The real sheet is a wall jet whose
+   core decays and whose exit profile is not uniform, so read these as the level, not the map. The turbulent
+   column is what a sheet left turbulent by the screens would give.)
+
+threshold shear (Pa) for a resting sphere, Shao and Lu (2000):
+  d um  AlSi10Mg g=1.65e-4    g=3e-4    g=5e-4    316L g=1.65e-4    g=3e-4    g=5e-4
+    15               0.140     0.251     0.415             0.150     0.260     0.424
+    20               0.108     0.191     0.314             0.121     0.204     0.327
+    30               0.077     0.133     0.215             0.096     0.152     0.234
+    45               0.060     0.096     0.151             0.088     0.125     0.180
+    63               0.053     0.079     0.118             0.093     0.119     0.158
+    80               0.051     0.072     0.103             0.102     0.123     0.154
+   100               0.053     0.069     0.094             0.116     0.133     0.157
+   150               0.062     0.073     0.089             0.157     0.168     0.185
+
+63 um AlSi10Mg: 0.053 Pa at gamma 1.65e-4 and 0.118 Pa at gamma 5e-4.
+  The repo's 0.053 Pa (README 3.4) and 0.118 Pa (FT-1T3) are these two ends, computed at sea-level density;
+  the threshold shear rho*u*^2 does not depend on gas density, so Provo's thinner argon does not move them.
+
+the repo's CFD on the T3 nozzle (its numbers, quoted): peak shear 0.145-0.155 Pa, 0.4-0.7 % of the plate over 0.118 Pa.
+  Against the low end of the cohesion range the picture differs: any particle from about 45 to 150 um has a
+  threshold under 0.10 Pa at gamma 1.65e-4, and the Blasius estimate above gives 0.04-0.11 Pa over the whole plate.
+
+  mid-plate Blasius shear reaches 0.053 Pa at 2.96 m/s core speed (85 L/min through the slot)
+  mid-plate Blasius shear reaches 0.060 Pa at 3.22 m/s core speed (93 L/min through the slot)
+  mid-plate Blasius shear reaches 0.079 Pa at 3.88 m/s core speed (112 L/min through the slot)
+  mid-plate Blasius shear reaches 0.118 Pa at 5.07 m/s core speed (146 L/min through the slot)

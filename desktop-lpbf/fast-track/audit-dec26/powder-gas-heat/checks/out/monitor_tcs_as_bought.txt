@@ -1,0 +1,65 @@
+== PR 510 bda5bdc: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
+configuration: now_set(), the simulated percent sensor left in, so the oxygen checks pass
+
+1. All six thermocouples present (the simulator's default):
+  open inputs: none
+  result: complete
+  faults: []
+  simulated time 82.9 min; layers done 3; argon used 689.6 L
+
+2. The four MCC 134 inputs with no probe on them (MON6 and C7 are `later`):
+  open inputs: window, beam_tube, box_air, stage
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'window' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+
+3. One at a time: which of the four stops the supervisor:
+  open inputs: window
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'window' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+  open inputs: beam_tube
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'beam_tube' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+  open inputs: box_air
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'box_air' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+  open inputs: stage
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'stage' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+
+== PR 562 85ab455: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
+configuration: pct_fitted = False
+
+1. All six thermocouples present (the simulator's default):
+  open inputs: none
+  result: complete
+  faults: []
+  simulated time 93.4 min; layers done 3; argon used 720.1 L
+
+2. The four MCC 134 inputs with no probe on them (MON6 and C7 are `later`):
+  open inputs: window, beam_tube, box_air, stage
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'window' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+
+3. One at a time: which of the four stops the supervisor:
+  open inputs: window
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'window' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+  open inputs: beam_tube
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'beam_tube' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+  open inputs: box_air
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'box_air' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L
+  open inputs: stage
+  result: fault
+  faults: {"code": "TC_OPEN", "message": "thermocouple 'stage' open", "t": 0.0}
+  simulated time 0.0 min; layers done 0; argon used 0.0 L

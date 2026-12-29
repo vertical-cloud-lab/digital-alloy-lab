@@ -1,0 +1,32 @@
+plate stack 409 J/K (repo 404), block 614 J/K (repo 616)
+
+1. What the one hardware limit (CN708 at 240 C, its thermocouple TC-L in the plate) catches
+  plate SSR shorted (200 W), block loop healthy: trips after 2.5 min with the plate at 240 and the block at 195 C; peaks 240 / 200 C
+  block SSR shorted (200 W), plate loop healthy: trips after 14.5 min with the plate at 240 and the block at 270 C; peaks 241 / 270 C
+  both shorted (400 W): trips after 1.9 min with the plate at 240 and the block at 224 C; peaks 240 / 224 C
+  the plate's PID thermocouple reads low (pulled out) and the limit's thermocouple shares its hole and comes out with it: no trip; the bed settles at plate 383 C, block 317 C
+  (software still has the block's own thermocouple, 225 C, if the Pi is alive.)
+  So the limit does its job only while its thermocouple stays in the plate, apart from the PID's.
+
+2. Cartridge Ø6 x 20, 50 W in a Ø6.1 hole: 13.3 W/cm2; across a concentric 50 um argon gap 255 K at full power (less where it touches), 99 K at the block's 39 % holding duty
+
+3. Box wall and gas temperature on the T3 bed with the laser's light counted (room 25 C)
+   outside area 0.536 m2; the repo's lumped box uses h = 20 W/m2K with the fan (hA 10.7) and 6 in still air (3.2)
+   layer time                         laser avg W      load W      h=20      h=12       h=6
+   46.0 s, no dwell, bought stage, A 0.3         181         184       42C       54C       82C
+   46.0 s, no dwell, bought stage, A 0.6         181         129       37C       45C       65C
+   54 s, +10 K rule, A 0.3                    154         165       40C       51C       76C
+   54 s, +10 K rule, A 0.6                    154         118       36C       43C       62C
+   108 s, +10 K rule, A 0.3                    77         111       35C       42C       59C
+   108 s, +10 K rule, A 0.6                    77          88       33C       39C       52C
+   the stage is rated 0-50 C (Zaber) and ftctl holds layers above 45 C box air: with the fan as the repo assumes
+   (h 20 on every face) a no-dwell build stays under it; at h 12 it does not. One thermocouple settles it.
+
+4. Growth between cold setting and 200 C
+   block top rises 165 um (40 mm of 6061, +175 K): the lips' 1.0 mm gap and a cord set tangent cold both close by that
+   plate in its bore: the 0.2 mm of clearance along 112 mm closes when the plate is 76 K hotter than the block; at +59 K (no dwell, A 0.6, the FE) 22 um a side is left
+
+5. A Ø3 silicone cord squeezed by the block's growth (Lindley's O-ring compression: F' = 1.25 D E (x/D)^1.5)
+   50A (E about 2.5 MPa): 0.12 N/mm, 7 N over the T3's 57 mm; drag 2-7 N at friction 0.3-1.0
+   70A (E about 5.5 MPa): 0.27 N/mm, 15 N over the T3's 57 mm; drag 5-15 N at friction 0.3-1.0
+   against a stage thrust capped near 10 N (PR 500's install note) or 0.6 of the run current (PR 510's config)

@@ -14,7 +14,7 @@ thing missing: the simulated percent sensor is left in on PR 510, and PR 562 run
 Usage (numpy and h5py on the path; nothing is written into the checkout):
   python monitor_tcs_as_bought.py <path to a branch's desktop-lpbf/fast-track/control> <label>
 
-Run on 2026-12-29 (UTC) against PR 510 bda5bdc and PR 562 85ab455; the output is in monitor_tcs_as_bought.out.
+Run on 2026-12-29 (UTC) against PR 510 bda5bdc and PR 562 85ab455; the output is in out/monitor_tcs_as_bought.txt.
 """
 import inspect
 import json

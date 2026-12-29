@@ -1,0 +1,84 @@
+
+====================================================================================================
+1. Where the argon goes: the powder enclosure's oxygen if the exhaust stays in the room
+====================================================================================================
+Ø40 bed, 27 L/min: no fresh air -> 19.5 % O2 in 93 min, 18 % in 200 min; fresh air to hold 19.5 %: 383 L/min = 14 CFM
+    with 50 CFM of fresh air: 20.50 % O2 at steady state
+    with 337 CFM of fresh air: 20.84 % O2 at steady state
+T3 bed, 86 L/min: no fresh air -> 19.5 % O2 in 29 min, 18 % in 63 min; fresh air to hold 19.5 %: 1219 L/min = 43 CFM
+    with 50 CFM of fresh air: 19.68 % O2 at steady state
+    with 337 CFM of fresh air: 20.71 % O2 at steady state
+a 4.7 h T3 build with no fresh air would end at 10.8 % (the room monitor shuts the argon at 19.5 % long before: it is the one barrier)
+
+====================================================================================================
+2. The end-of-build vent: what pushes air into the box?
+====================================================================================================
+argon 1.380, air 1.000 kg/m3 at Provo: a 0.2 m column gives 0.74 Pa
+that drives at most 0.13 L/min through the feed tube alone (no valve seat, breather or nozzle screens counted), and only with the door-top vent open as a second opening: 3.1 h a volume change
+with the door-top vent shut (as the procedure has it), diffusion up the feed tube: 0.008 cm3/min of O2
+the design's 10 L/min (config.py vent_flow_Lpm; io-list G-03) has no source: the vent never reaches 19.5 %
+
+====================================================================================================
+3. The trace analyzer's 4-20 mA against the supervisor's fixed 0-10,000 ppm scale
+====================================================================================================
+range code                   true 5000 ppm   true 1500 ppm    true 900 ppm    true 400 ppm     true 90 ppm     true 20 ppm
+Z (0-10,000)                         5,000           1,500             900             400              90              20   <- what ftctl reads, ppm, on Auto
+Y (0-100/1,000/10,000)               5,000           1,500           9,000           4,000           9,000           2,000   <- what ftctl reads, ppm, on Auto
+F (0-50/500/5,000)                  10,000           3,000           1,800           8,000           1,800           4,000   <- what ftctl reads, ppm, on Auto
+G (0-10/100/1,000)               OL (over)       OL (over)           9,000           4,000           9,000           2,000   <- what ftctl reads, ppm, on Auto
+start is < 1,000 ppm and the trip > 1,500 ppm: on Auto a three-range unit reads 9,000 at a true 900 (code Y),
+so the purge never ends or the build trips; codes F and G cannot show the purge's first minutes at all.
+
+====================================================================================================
+4. Sample flow to the analyzer, stage by stage (no pump: G8 is `later`)
+====================================================================================================
+dead volume from the collector to the cell (two 1/2 in. lines, the 3/4 in. stub, the valve body, 2 m of PTFE): 0.24 L
+  purge, door-top vent open (box 1.2-1.9 mbar; CB75 shut: the tap is a dead leg): 0.09-0.14 L/min; the line's own lag 107-169 s
+  dwell or idle at 5 L/min (box at the CB75's crack): 0.50-0.50 L/min; the line's own lag 29-29 s
+  lasing, Ø40 at 27 L/min: 0.53-0.62 L/min; the line's own lag 24-28 s
+  lasing, T3 at 86 L/min: 1.08-1.54 L/min; the line's own lag 10-14 s
+in the purge the sample is 0.09-0.14 L/min drawn from the collector at the floor, where the argon arrives first,
+so the reading leads the box average and the door's dish; a tee on the room side of the vent's ball valve
+(PR 506 GAS.md section 4) is at room pressure and open to room air once the valve shuts.
+
+====================================================================================================
+5. The T3 exhaust as listed for purchase, at 86 L/min, against the 18.5 mbar relief
+====================================================================================================
+  collector baffle, 25 holes Ø3 (zeta 2.6 on the hole velocity)              1.1 mbar
+  SS-810-6-6 reducing union, Ø7.1 bore, each line (K 1.5)                    3.1 mbar
+  3/8 in. stub in and out, each line (K 0.9)                                 1.3 mbar
+  1/2 in. x 0.035 line, 0.3-0.9 m, bends, bulkhead, reducer (K 4.5)          1.7 mbar
+  tee and 3/4 in. stub (K 2.2)                                               0.8 mbar
+  CB75 check valve: 6.9 mbar crack (a reseller's figure) + flow drop at Cv 5   9.2 mbar
+  HEPA housing 5169K72, two 1/2 in. ports on a 3/4 x 1/2 nipple (K 3.0)      2.4 mbar
+  HEPA element, clean (0.9-2.3 mbar, the repo estimate; not published)    0.9-2.3 mbar
+  box while lasing, clean filter: 20.3-21.7 mbar (the repo's line-by-line on the same parts: 21.3; its 'bigger bores' case: 14.9)
+  relief set at 18.5 mbar, lasing limit 16.5 (PR 506 GAS.md section 3): no room for the filter to load, or none at all
+  the same at 27 L/min (Ø40): about 8.5 mbar: fine
+
+====================================================================================================
+6. A single-stage regulator set to 30 psig and locked, with a 40 psig relief after it
+====================================================================================================
+  0.20 psi per 100 psi: outlet +5 psi by 200 psig; outlet 35 psig at 200 psig; choked needle-valve flow x1.12 by then
+  0.30 psi per 100 psi: outlet +7 psi by 200 psig; outlet 37 psig at 200 psig; choked needle-valve flow x1.17 by then
+  0.41 psi per 100 psi: outlet +10 psi by 200 psig; relief opens with 201 psig still in the cylinder; choked needle-valve flow x1.24 by then
+  0.60 psi per 100 psi: outlet +15 psi by 200 psig; relief opens with 973 psig still in the cylinder; choked needle-valve flow x1.24 by then
+  1.00 psi per 100 psi: outlet +24 psi by 200 psig; relief opens with 1,640 psig still in the cylinder; choked needle-valve flow x1.24 by then
+  1.50 psi per 100 psi: outlet +37 psi by 200 psig; relief opens with 1,973 psig still in the cylinder; choked needle-valve flow x1.24 by then
+  the build flow is set by a needle valve after this regulator and is choked, so it rises with the absolute
+  outlet pressure: 86 L/min set on a full cylinder becomes up to 106 L/min before the relief opens.
+
+====================================================================================================
+7. Fume on the filter, per T3 build (an estimate: no measurement exists)
+====================================================================================================
+  0.2% of the 119 g melted: 0.24 g of condensate; 10 mg/m3 = 0.3 mg/ft3 in the exhaust (the analyzer wants an in-line filter above 3 mg/ft3); 7 kJ if it all oxidized; 0.3 L of hydrogen if it all met water
+  0.6% of the 119 g melted: 0.71 g of condensate; 29 mg/m3 = 0.8 mg/ft3 in the exhaust (the analyzer wants an in-line filter above 3 mg/ft3); 22 kJ if it all oxidized; 0.9 L of hydrogen if it all met water
+  2.0% of the 119 g melted: 2.38 g of condensate; 98 mg/m3 = 2.8 mg/ft3 in the exhaust (the analyzer wants an in-line filter above 3 mg/ft3); 74 kJ if it all oxidized; 3.0 L of hydrogen if it all met water
+
+====================================================================================================
+8. Air held in the hopper's powder as an oxygen source after the purge (later item L-7)
+====================================================================================================
+  bed 5 cm deep: time constant 2.5 min; at 5 min it adds 34 ppm to 20 L/min
+  bed 5 cm deep: time constant 2.5 min; at 15 min it adds 0 ppm to 86 L/min
+  bed 9 cm deep: time constant 8.2 min; at 5 min it adds 42 ppm to 20 L/min
+  bed 9 cm deep: time constant 8.2 min; at 15 min it adds 3 ppm to 86 L/min

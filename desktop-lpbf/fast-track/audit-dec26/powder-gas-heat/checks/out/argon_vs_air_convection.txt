@@ -1,0 +1,8 @@
+film T (K)   Pr argon  Pr air   h argon / h air
+     310      0.667    0.706       0.70
+     320      0.668    0.704       0.70
+     330      0.668    0.703       0.70
+     350      0.668    0.700       0.70
+
+So for the same warm body, still argon carries about 30 % less heat by natural convection
+than still air. Radiation is unchanged, so the whole loss falls by less than that.

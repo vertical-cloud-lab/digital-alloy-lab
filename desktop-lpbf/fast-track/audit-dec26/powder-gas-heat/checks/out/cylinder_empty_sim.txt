@@ -1,0 +1,11 @@
+PR 510 bda5bdc, now_set(), once-through gas (loop False); oxygen start 1000 ppm, trip 1500 ppm; the simulator's leak floor 150 ppm at the build flow
+The scan program is the repo's synthetic 10 x 10 mm square (about a second of laser a layer), so the layers are short: read the minutes, not the layer counts, across to a real build.
+
+  Ø40: control, no fault injected: complete, 12 layers
+  Ø40: cylinder empty from layer 5: 102 more layers scanned with no argon flowing, over 14.9 min; then fault O2_TIMEOUT at 25.0 min ("hold timed out: O2 1575 ppm, box air 26.7 C"); simulated box oxygen at the last scan 1009 ppm
+  T3: control, no fault injected: complete, 12 layers
+  T3: cylinder empty from layer 5: 23 more layers scanned with no argon flowing, over 4.8 min; then fault O2_TIMEOUT at 15.0 min ("hold timed out: O2 2826 ppm, box air 30.9 C"); simulated box oxygen at the last scan 1022 ppm
+
+After a safe stop (the piston stalls in layer 3), the outputs the supervisor leaves:
+  Ø40: fault STAGE_FAULT; {'ARGON': True, 'ARGON_LOW': False, 'VENT': False}: 27 L/min keeps flowing until someone shuts it at the panel (a full cylinder lasts 6.4 h at that flow)
+  T3: fault STAGE_FAULT; {'ARGON': True, 'ARGON_LOW': False, 'VENT': False}: 86 L/min keeps flowing until someone shuts it at the panel (a full cylinder lasts 2.0 h at that flow)

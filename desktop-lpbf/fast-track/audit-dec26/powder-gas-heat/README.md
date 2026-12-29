@@ -9,7 +9,9 @@ were opened only after that, and every finding now carries a label from that com
 and the section "Compared with the earlier reviews"). A second pass then ran the supervisors' own simulators against
 the findings that are claims about code (O-1, G-2, P-1 and part of G-3) and read the makers' manuals for the
 analyzer, the limit controller, the room monitor, the stage's protocol and the filter housing; what it added is
-marked "second pass" where it sits.
+marked "second pass" where it sits. A last pass read each open PR's own "not done" list against the labels, wrote
+checks for the purge time and the hopper's parks, and tested my own fixes against the geometry (one, P-2's, was
+wrong and is corrected); its additions are marked "last pass".
 
 ## The answer
 
@@ -968,7 +970,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **What goes wrong:**
   1. **Powder.** 3,567 layers keep about 224 g in the bed and take about 360 g at the supervisor's dose. The hopper
      that is to hold "370 g" isn't drawn, and 100-135 g of overflow has no cup drawn and about 34 cm³ of room.
-     Refilling or emptying during a build is not allowed (P-2).
+     Refilling or emptying during a build is not allowed (P-2). Two things to check when MK-41 is drawn (last pass):
+     it crosses the plate under the cover-slide holder, 125.5 mm over the bed, and by my count its "about 275 cm3"
+     on a 40 × 46 mm foot (`budget-35k/adds.csv`, A51) needs the top widened to 75-95 mm and run up to within
+     10-25 mm of the holder; and 370 g on the same arm will not have the short hopper's 172 Hz first mode (P-5),
+     so its dose has to be measured, not carried over.
   2. **A hot tube in reach.** The tube under the box runs at 168-195 °C; its guard is a cost line, not a drawing.
   3. **The ring can grip the tube.** As the CAD draws port plate T (Ø52.1 over its whole length), the lands close on
      the tube at about 120 °C and are 0.08 mm tight at temperature. PR 562 relieves the bore only between the
@@ -1431,3 +1437,8 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
 | [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs; and the vent, the same sum backwards: how fast oxygen returns at the filter (G-2) |
 | [`checks/park_margin.py`](checks/park_margin.py) | how far short of its park the hopper can stop before it is in the beam's path (6-7 mm on the Ø40; on the T3 any stop in the first 134 mm of the stroke), for P-1 |
+
+Each script's printed output, as run for this report, is in [`checks/out/`](checks/out/) under the script's name
+(`gas_checks.py` → `out/gas_checks.txt`). The four that run a branch's supervisor take the path of that branch's
+`control/` folder as their argument and need numpy and h5py; the others need nothing but Python
+(`python3 checks/<name>.py`).

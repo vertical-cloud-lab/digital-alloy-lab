@@ -1,0 +1,18 @@
+vent alone: 1.9 mbar at the 20 L/min purge, 3.5 at 27, 35.4 at 86 L/min
+  (the repo counts the valve only: 1.2 mbar at 20 and 23 at 86; the fitting's 7.1 mm bore adds the rest)
+
+bed and feed                 exhaust flow drop at 86 L/min  box, mbar   out of the vent  through the HEPA
+O40 bed, 27 L/min                                8.0 mbar        3.5        27 L/min (100%)      -0 L/min
+O40 bed, 27 L/min                                4.0 mbar        3.5        27 L/min (100%)      -0 L/min
+O40 bed, 27 L/min                               12.7 mbar        3.5        27 L/min (100%)      -0 L/min
+T3 bed, 86 L/min                                 8.0 mbar        8.9        43 L/min ( 50%)      43 L/min
+T3 bed, 86 L/min                                 4.0 mbar        8.0        41 L/min ( 48%)      45 L/min
+T3 bed, 86 L/min                                12.7 mbar        9.8        45 L/min ( 52%)      41 L/min
+
+normal running for comparison (vent shut): box = crack + flow drop:
+  O40 bed, 27 L/min: 7.7 mbar
+  O40 bed, 27 L/min: 7.3 mbar
+  O40 bed, 27 L/min: 8.2 mbar
+  T3 bed, 86 L/min: 14.9 mbar
+  T3 bed, 86 L/min: 10.9 mbar
+  T3 bed, 86 L/min: 19.6 mbar

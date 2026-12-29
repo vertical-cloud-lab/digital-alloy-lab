@@ -1,0 +1,19 @@
+half-width of the scanned envelope, mm        at z 1.5    z 2    z 35    z 48    z 60
+  the whole Ø40 field                     20.05   20.04   19.01   18.61   18.24
+  the Ø30 build area                      15.07   15.06   14.46   14.22   14.00
+the CAD sets the left park 3 mm (plus half the hopper) outside the Ø40 envelope at the hopper's top:
+  top at z 48: left park -31.6 (the supervisor's table has -31.1)
+  top at z 60: left park -31.2 (the supervisor's table has -31.1)
+at the left park the hopper's inner face is 21.1 mm from the plate's center; at the right park the
+cord's inner edge is 22.0 mm from it. Margins at bed height:
+  to the whole Ø40 field's envelope: 1.1 mm (lips), 1.9 mm (cord)
+  to the Ø30 build area's envelope:  6.0 mm (lips), 6.9 mm (cord)
+so a carriage that stops 6-7 mm or more short of either park is in the path of the outermost vectors of a
+build that uses the whole Ø30 area, and one that stops 1-2 mm short is inside the full field's envelope.
+
+T3: the scanned rectangle's edge 2 mm over the bed is at x 51.9. At the lasing (right) park the hopper's
+inner face is at x 61.5 and the cord's inner edge at 58.0: 9.6 and 6.1 mm of margin.
+At the left park the hopper's inner face is at x -49.0, which is 2.9 mm inside the rectangle: the CAD
+says so ("the hopper overhangs the plate's end there, with the laser off", cad/ft_checks.py:464-466). So on the
+T3 a carriage that stops anywhere in the first 134 mm of its 140.5 mm stroke leaves the hopper or its cord
+over the scanned rectangle; on the Ø40 both parks are clear, so only a stop between them does.

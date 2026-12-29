@@ -1,0 +1,20 @@
+size-300 cylinder: 9.51 std m3 nameplate, 8.79 usable (to 8% left at 200 psig)
+one cylinder lasts 120 min at 86 L/min in the box (73.0 std L/min) and 6.4 h at 27 L/min
+
+build                                      layer s     h |           main flow throughout           |          low flow between scans         
+                                                         |       std m3   usable cylfits 1 cyl +30 % |       std m3   usable cylfits 1 cyl +30 %
+----------------------------------------------------------------------------------------------------------------------------------------------
+shallow Ø40, coupons, 15 mm (500 layers)       7.6   1.1 |    2.2-3.1     0.25-0.35             yes |    1.3-2.2     0.15-0.25             yes
+tall Ø40, three vertical bars, 107 mm         11.1  11.0 |   15.8-16.7    1.80-1.89              no |    7.7-8.5     0.88-0.97              no
+T3, one flat bar, 11 mm                       22.9   2.3 |   11.8-13.4    1.34-1.52              no |    7.3-8.9     0.83-1.02              no
+T3, three flat bars, 11 mm                    46.0   4.7 |   22.1-23.7    2.51-2.69              no |   17.6-19.2    2.01-2.19              no
+
+heat-up alone, at the main flow for 15-30 min: 27 L/min: 0.34-0.68 std m3; 86 L/min: 1.09-2.19 std m3
+
+The repo's own counts, for comparison:
+  PR 294 499a3a4 out/summary.md, README, budget-35k/t3.md; PR 517 4395741 gas-monitoring/README.md:
+     T3, three bars: 14.9-15.3 std m3, 'about 1.6 cylinders' (80 % of 4.1 h at 86 L/min, 2 L/min otherwise)
+  PR 562 85ab455 build-modules/README.md (26 mm/s recoater; no heat-up row; 9.5 std m3 a cylinder):
+     T3, three bars: 20.7-21.2 std m3 (2.2 cyl) main flow throughout; 15.8-16.3 (1.7) low flow between scans
+     T3, one bar:    10.7-11.2 (1.1-1.2);  5.8-6.3 (0.6-0.7)
+     tall Ø40:       14.8-14.9 (1.6);      5.9-6.0 (0.6)

@@ -1,0 +1,64 @@
+
+====================================================================================================
+1. The two ends: displacement and perfect mixing
+====================================================================================================
+gas volume: 23.19 L meshed by the design; the Wiegmann's empty shell is 24.16 L, so its gas volume
+is the same to within a liter once the block, hopper, stage and nozzle are in it.
+displacement with no mixing at all: one volume, 1.16-1.21 min
+  perfect mixing to 1.5 % (PR 510 opens the trace cell)   : 2.63 volumes,  3.1- 3.2 min
+  perfect mixing to 1 % (heaters allowed)                 : 3.04 volumes,  3.5- 3.7 min
+  perfect mixing to 1,000 ppm (laser may start)           : 5.34 volumes,  6.2- 6.5 min
+  perfect mixing to 100 ppm                               : 7.64 volumes,  8.9- 9.2 min
+the design's CFD (2.6-3.1 min to 1,000 ppm) sits between the two ends, as it should. Its nearest case to the
+purge as bought, 15 L/min through a low diffuser and 5 through the nozzle with a high vent, came out at the
+well-mixed time (results.md:622-624), so as bought expect about 6-7 min to 1,000 ppm, not 3.
+
+====================================================================================================
+2. The most a slow pocket can add to the time to 1,000 ppm (exact two-volume model, worst exchange rate)
+====================================================================================================
+no pocket: 6.2 min. For each pocket the exchange rate is swept from 0.0001 to 20 L/min and the worst is kept.
+  the pocket above the cover slide, 23.5 cm3 (the design's own, results.md:629)     : at most   6.2 min (+ 0.0), at 0.01 L/min of exchange
+  0.25 L                                                                            : at most   6.4 min (+ 0.2), at 0.07 L/min of exchange
+  0.5 L                                                                             : at most   6.7 min (+ 0.5), at 0.13 L/min of exchange
+  1.2 L (what the Saginaw's dished door held above a wall vent, results.md:45)      : at most   7.9 min (+ 1.7), at 0.23 L/min of exchange
+  2.0 L                                                                             : at most  10.1 min (+ 3.9), at 0.26 L/min of exchange
+so a pocket matters only if it trades about 1 % of the purge flow with the box: a tighter one holds its air
+but leaks too little to show, and a looser one is swept with the rest. Half a liter adds at most half a
+minute. The early 13-31 min allowance would need 2.8-7.7 L of such volume, and this box has no
+candidate that large: the block stands on 12.7 mm standoffs, so the bore under the platen is open to the box
+(PR 294 499a3a4 cad/ft_model.py:86), and the door's vent is at its top.
+
+====================================================================================================
+3. When the analyzer can say so, and what the purge costs
+====================================================================================================
+  CFD's diffuser-only purge (not as bought) : box at 1,000 ppm in 3.1 min; a true reading of it 4.9-5.9 min in; 0.08-0.10 std m3, 0.9%-1.1% of a cylinder
+  perfect mixing (expected as bought)       : box at 1,000 ppm in 6.2 min; a true reading of it 8.0-9.0 min in; 0.13-0.15 std m3, 1.5%-1.7% of a cylinder
+at 103 s, when PR 562's timer opens the cell, a well-mixed box is still at 4.8 % O2, 4.8 times the cell's top range;
+a well-mixed box is under the cell's 10,000 ppm top range after 3.5 min. With the sample taken at the check
+valve's tap (PR 517 4395741 PID.md:32), though, no timer setting keeps the cell in its range: the exhaust line
+does not flow during the purge (the check valve is shut), so the first 0.24 L the cell draws is that
+line's own content (0.22 L of it between the collector and the valve), which is air on a machine that
+stood open: 1.8-2.8 min of it at the purge's sample flow. A port on the box, or on the vent line ahead of
+its valve, has no such leg; so has a cell opened only after the vent is shut and the exhaust is flowing.
+
+So the purge time is not what limits FT-1: 3-7 min in the box, 5-9 min by a true reading, 1-2 % of a
+cylinder. What decides it on the machine is the reading (report: O-2), which this arithmetic cannot check.
+
+====================================================================================================
+4. The vent after a build: how fast the oxygen comes back where the soot is (report: G-2)
+====================================================================================================
+air in, L/min | box (and so the gas at the filter) reaches 0.1 %     1 %     5 %    10 %   19.5 % O2
+    10.0      |                                               1 s       7 s      38 s      91 s   6.3 min
+     3.0      |                                               2 s      23 s   2.1 min   5.0 min  20.9 min
+     1.0      |                                               7 s      68 s   6.3 min  15.1 min  62.7 min
+     0.3      |                                              22 s   3.8 min  21.1 min  50.3 min 209.0 min
+
+what a fresh layer of fume can take up (my estimate): a 3 nm oxide skin on 50 nm particles is
+   0.24 g of fume: 32% of the metal, 0.08 g, 2 kJ, 0.06 L of oxygen (0.3 L of air)
+   0.71 g of fume: 32% of the metal, 0.23 g, 7 kJ, 0.18 L of oxygen (0.9 L of air)
+   2.38 g of fume: 32% of the metal, 0.76 g, 24 kJ, 0.61 L of oxygen (2.9 L of air)
+so the air for the whole first oxidation arrives within the first minute at 10 L/min: the rate is then set by
+the soot, not by the supply. At 1 L/min the same oxygen takes ten times as long to arrive, and at the design's
+0.3 L/min the box needs about 3.5 h to reach 19.5 %. The vent's 10 L/min is an estimate with no basis given, and
+how far the vent passivates the filter is the dust hazard analysis's own gap (PR 505
+08b-dust-hazard-analysis.md:124). The uptake figures here are an estimate too: suspected, not measured.

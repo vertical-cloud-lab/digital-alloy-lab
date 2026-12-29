@@ -1,0 +1,38 @@
+== T3 bed: three 104 x 13 mm bars, 11 mm (367 layers) ==
+bore 5723 mm2, parts 4056 mm2 (71%); hopper 117 cm3 brimful, 110 cm3 filled to 5 mm under the rim (the CAD's own note: ~125 cm3)
+overflow slot 5 x 57 x 40 mm: 11.4 cm3 before it backs up to the block's top
+
+  apparent density 1.30: bed keeps 0.390 g a layer (1.75 x a bare layer's 0.223 g); 367 layers keep 143 g; one fill holds 143 g = 1.00 x the need
+                    dose  g/stroke  dose/need  367 layers, g  hopper empty at layer  overflow full at layer
+     1.8 x bare (PR 562)     0.402       1.03            147                    355          not before 367
+      2.0 x bare (ftctl)     0.446       1.14            164                    320                     262
+    0.60 g (DEM, 0.15 s)     0.600       1.54            220                    238                      71
+   0.85 g (config pulse)     0.850       2.18            312                    168                      32
+
+  apparent density 1.45: bed keeps 0.397 g a layer (1.60 x a bare layer's 0.249 g); 367 layers keep 146 g; one fill holds 159 g = 1.09 x the need
+                    dose  g/stroke  dose/need  367 layers, g  hopper empty at layer  overflow full at layer
+     1.8 x bare (PR 562)     0.448       1.13            164                    355                     326
+      2.0 x bare (ftctl)     0.498       1.25            183                    320                     164
+    0.60 g (DEM, 0.15 s)     0.600       1.51            220                    265                      82
+   0.85 g (config pulse)     0.850       2.14            312                    187                      37
+
+  the T3 hopper's top is at 95 mm and the cover-slide holder's lowest face at 125.5 mm over the bed, so a straight
+  raise has about 25 mm to use (5 mm left under the holder). The rim one fill would need, walls straight up:
+    at 1.30 g/cm3,     2.0 x bare (ftctl):  139 cm3 usable with 10 % in hand -> rim at  115 mm (fits)
+    at 1.30 g/cm3,   0.60 g (DEM, 0.15 s):  186 cm3 usable with 10 % in hand -> rim at  147 mm (does not fit under the holder)
+    at 1.30 g/cm3,  0.85 g (config pulse):  264 cm3 usable with 10 % in hand -> rim at  201 mm (does not fit under the holder)
+    at 1.45 g/cm3,     2.0 x bare (ftctl):  139 cm3 usable with 10 % in hand -> rim at  115 mm (fits)
+    at 1.45 g/cm3,   0.60 g (DEM, 0.15 s):  167 cm3 usable with 10 % in hand -> rim at  134 mm (does not fit under the holder)
+    at 1.45 g/cm3,  0.85 g (config pulse):  237 cm3 usable with 10 % in hand -> rim at  182 mm (does not fit under the holder)
+  so raising the walls is enough only if the dose is held near 2 x a bare layer; at the modeled pulses the extra
+  volume has to come from a longer or flared top, clear of the beam at the lasing park, or from one bar a build.
+
+== Ø40 bed: five coupons (30 % of the bore scanned), by hopper rim ==
+  rim 35 mm (PR 294 and the Jan 4 list): 20 cm3 usable, 25 g at 1.30; at 2.0 x bare (0.098 g, 1.52 x need) it feeds 259 layers = 7.8 mm
+  rim 35 mm (PR 294 and the Jan 4 list): 20 cm3 usable, 28 g at 1.45; at 2.0 x bare (0.109 g, 1.60 x need) it feeds 259 layers = 7.8 mm
+  rim 60 mm (PR 511): 38 cm3 usable, 49 g at 1.30; at 2.0 x bare (0.098 g, 1.52 x need) it feeds 501 layers = 15.0 mm
+  rim 60 mm (PR 511): 38 cm3 usable, 55 g at 1.45; at 2.0 x bare (0.109 g, 1.60 x need) it feeds 501 layers = 15.0 mm
+
+== Tall Ø40 module (PR 562 85ab455): three vertical bars, 107 mm, 3,567 layers ==
+  1.8 x bare: bed keeps 224 g, dosed 323 g, overflow 99 g = 71 cm3 (PR 562 plans a 370 g hopper and a cup, neither drawn)
+  2.0 x bare (ftctl): bed keeps 224 g, dosed 359 g, overflow 135 g = 96 cm3 (PR 562 plans a 370 g hopper and a cup, neither drawn)

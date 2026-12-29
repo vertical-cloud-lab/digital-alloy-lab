@@ -1,0 +1,101 @@
+== PR 510 bda5bdc: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
+Config.now_set() (the bought screw piston and X-LSM150A): present
+a 'percent sensor fitted' switch in the configuration: ABSENT
+
+1. The branch's default simulated machine (a percent sensor is simulated), its default stages:
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 82.6 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195239 ppm (19.52 %); argon used 682.7 L; trace cell in air 0.0 s
+  the vent took 19 min
+
+2. now_set(), the simulator's percent sensor left in (what `simulate --now` runs):
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 82.9 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195239 ppm (19.52 %); argon used 689.6 L; trace cell in air 0.0 s
+  the vent took 19 min
+
+3. now_set(), the percent input with nothing on it (the machine as bought):
+  result: fault
+  faults: {"code": "O2_HIGH", "message": "o2_pct signal lost (4-20 mA loop below 3.6 mA)", "t": 0.0}
+  states: IDLE > PURGE > SAFE_STOP > STOPPED
+  simulated time 0.0 min; layers done 0; laser on 0.0 s
+  box oxygen at the end 209460 ppm (20.95 %); argon used 0.0 L; trace cell in air 0.0 s
+
+4. This branch has no switch for 'no percent sensor'. Default stages, the input with nothing on it:
+  result: fault
+  faults: {"code": "O2_HIGH", "message": "o2_pct signal lost (4-20 mA loop below 3.6 mA)", "t": 0.0}
+  states: IDLE > PURGE > SAFE_STOP > STOPPED
+  simulated time 0.0 min; layers done 0; laser on 0.0 s
+  box oxygen at the end 209460 ppm (20.95 %); argon used 0.0 L; trace cell in air 0.0 s
+
+5. The vent, with the box given 0.13 L/min of air (what the breather can pass) and not the configured 10:
+  (percent sensor simulated as fitted, default stages: the vent waits for 19.5 %)
+  result: fault
+  faults: {"code": "O2_TIMEOUT", "message": "vent did not reach 19.5 % O2 in 3 h", "t": 14624.679999999986}
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_STOP > STOPPED
+  simulated time 243.7 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 66943 ppm (6.69 %); argon used 682.7 L; trace cell in air 0.0 s
+
+== PR 562 85ab455: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
+Config.now_set() (the bought screw piston and X-LSM150A): ABSENT
+a 'percent sensor fitted' switch in the configuration: present
+
+1. The branch's default simulated machine (a percent sensor is simulated), its default stages:
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 82.7 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195239 ppm (19.52 %); argon used 683.2 L; trace cell in air 0.0 s
+  the vent took 19 min
+
+2. This branch has no now_set(): it cannot be told to drive the bought stages. Skipped.
+
+4. Default stages, the branch's own switch set to 'no percent sensor', the input with nothing on it:
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 93.4 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 205721 ppm (20.57 %); argon used 720.1 L; trace cell in air 0.0 s
+  the vent took 28 min
+
+5. The vent, with the box given 0.13 L/min of air (what the breather can pass) and not the configured 10:
+  (no percent sensor: the supervisor's timed vent is 28 min)
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 93.4 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 12928 ppm (1.29 %); argon used 720.1 L; trace cell in air 0.0 s
+  the vent took 28 min
+
+== PR 556 6b4855a: control/ftctl, 3 layers of a synthetic scan program, Ø40 bed
+Config.now_set() (the bought screw piston and X-LSM150A): ABSENT
+a 'percent sensor fitted' switch in the configuration: ABSENT
+
+1. The branch's default simulated machine (a percent sensor is simulated), its default stages:
+  result: complete
+  faults: []
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_TO_OPEN > STOPPED
+  simulated time 82.6 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 195239 ppm (19.52 %); argon used 682.7 L; trace cell in air 0.0 s
+  the vent took 19 min
+
+2. This branch has no now_set(): it cannot be told to drive the bought stages. Skipped.
+
+4. This branch has no switch for 'no percent sensor'. Default stages, the input with nothing on it:
+  result: fault
+  faults: {"code": "O2_HIGH", "message": "o2_pct signal lost (4-20 mA loop below 3.6 mA)", "t": 0.0}
+  states: IDLE > PURGE > SAFE_STOP > STOPPED
+  simulated time 0.0 min; layers done 0; laser on 0.0 s
+  box oxygen at the end 209460 ppm (20.95 %); argon used 0.0 L; trace cell in air 0.0 s
+
+5. The vent, with the box given 0.13 L/min of air (what the breather can pass) and not the configured 10:
+  (percent sensor simulated as fitted, default stages: the vent waits for 19.5 %)
+  result: fault
+  faults: {"code": "O2_TIMEOUT", "message": "vent did not reach 19.5 % O2 in 3 h", "t": 14624.679999999986}
+  states: IDLE > PURGE > HEAT > HOME > READY > PLATE_STEP > SPREAD > SCAN > LOG > RECOAT_RETURN > DONE > COOLDOWN > VENT > SAFE_STOP > STOPPED
+  simulated time 243.7 min; layers done 3; laser on 3.35 s
+  box oxygen at the end 66943 ppm (6.69 %); argon used 682.7 L; trace cell in air 0.0 s

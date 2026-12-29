@@ -1,0 +1,53 @@
+T3 three-bar build, 367 layers, 8,321 J delivered per layer, scan 34.3 s
+Two-mass model: plate 404 J/K, block 616 J/K, gap 2.0 W/K, plate loss 31.3 W, block loss 77.2 W at 200 C
+
+1. The supervisor's rule as configured (PR 510: +5 K on the plate at layer start, block at set point)
+   stage      A     build h  layer s  dwell s  longest dwell s  peak plate C  peak block C
+   X-LSM150A  0.30      5.9     57.9     11.8               12           206           200
+   X-LSM150A  0.45      8.3     81.2     35.1               35           209           200
+   X-LSM150A  0.60     10.4    102.0     55.9               56           212           200
+   X-LSM150B  0.30      5.7     56.3     16.4               16           207           200
+   X-LSM150B  0.45      8.1     79.0     39.1               39           210           200
+   X-LSM150B  0.60     10.1     99.4     59.5               60           212           200
+   no dwell: 367 x (34.3 + 11.8) s = 4.7 h on the bought stage
+
+2. Other settings, bought stage
+   band K  block offset K  A     build h  layer s  dwell s
+      10               0  0.30      4.9     47.6      1.5
+      10               0  0.45      6.9     67.4     21.3
+      10               0  0.60      8.7     85.4     39.3
+       5             -20  0.30      4.7     46.1      0.0
+       5             -20  0.45      4.8     46.8      0.7
+       5             -20  0.60      6.1     60.0     13.9
+      10             -20  0.30      4.7     46.1      0.0
+      10             -20  0.45      4.7     46.1      0.0
+      10             -20  0.60      5.5     53.9      7.8
+
+3. Why R14's 18.5 h is too long: the same rule with the plate's own loss to the gas left out
+   (R14 lumps everything into one conductance against the block temperature, 2.5 W/K expected)
+   plate loss  gap W/K  A     build h  layer s  dwell s
+   left out    2.5      0.30     14.4    140.9     94.8
+   left out    2.5      0.45     18.6    182.4    136.3
+   left out    2.5      0.60     22.0    215.4    169.3
+   counted     2.5      0.30      5.6     55.1      9.0
+   counted     2.5      0.45      7.8     76.5     30.4
+   counted     2.5      0.60      9.7     95.3     49.2
+   R14 took the absorbed heat as f x 0.87 x 255 W x 34.6 s (2.3/3.5/4.6 kJ); this script uses
+   A x 8,321 J (2.5/3.7/5.0 kJ), so its heat is a little higher, not lower.
+
+4. Sensitivity: the plate loses less to the gas in a dwell, because the cross-flow drops to 5 L/min there
+   (my estimate: about 21 W of the 31 W is the 3 m/s sheet over the top face; still gas and radiation
+   leave roughly 11 W of that, so the dwell loss is about two thirds of the full-flow loss)
+   dwell loss x  A     build h  layer s  dwell s  longest dwell s
+         0.67  0.30      6.3     61.7     15.6               16
+         0.67  0.45      9.3     91.6     45.5               46
+         0.67  0.60     12.0    117.6     71.5               72
+         0.50  0.30      6.6     64.7     18.6               19
+         0.50  0.45     10.2     99.9     53.8               54
+         0.50  0.60     13.2    129.7     83.6               84
+
+5. Argon for the whole build at the configured rule (bought stage, main flow through recoat,
+   5 L/min in dwells as argon_low_in_dwell = True)
+   A 0.30: 4.7 h at 86 L/min + 1.2 h of dwell at 5 L/min = 24.6 m3 in the box = 20.8 std m3 (build only; purge, heat-up and cool-down are extra)
+   A 0.45: 4.7 h at 86 L/min + 3.6 h of dwell at 5 L/min = 25.3 m3 in the box = 21.4 std m3 (build only; purge, heat-up and cool-down are extra)
+   A 0.60: 4.7 h at 86 L/min + 5.7 h of dwell at 5 L/min = 26.0 m3 in the box = 21.9 std m3 (build only; purge, heat-up and cool-down are extra)

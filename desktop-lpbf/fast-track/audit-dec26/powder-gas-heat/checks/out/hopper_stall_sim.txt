@@ -1,0 +1,13 @@
+PR 510 bda5bdc, now_set(): recoater X-LSM150A; parks x -31.1 and 35.5 mm; drift check every 5 layers, stop at 50 um
+The Ø40 plate is |x| <= 20 mm and the hopper's lasing park is the right one, so a hopper that stops more than about 10 mm short of it is over the scan field.
+
+1. No stall (control):
+  stall of 0 mm in layer 2's spread, drift check every 5 layers: 0 scan(s) fired with the hopper out of place (layers -; - mm); then complete after layer 9
+2. The blade catches mid-bed (the carriage ends 30 mm short), as configured:
+  stall of 30 mm in layer 2's spread, drift check every 5 layers: 3 scan(s) fired with the hopper out of place (layers 2, 3, 4; 30.0, 30.0, 30.0 mm); then fault STROKE_LOAD after layer 5
+3. The same with the drift check every layer (the stop-gap this audit first proposed):
+  stall of 30 mm in layer 2's spread, drift check every 1 layers: 1 scan(s) fired with the hopper out of place (layers 2; 30.0 mm); then fault STROKE_LOAD after layer 3
+4. A small slip (20 full steps, 61 um: the repo's own `recoater_slip` case), as configured:
+  stall of 0.061 mm in layer 2's spread, drift check every 5 layers: 3 scan(s) fired with the hopper out of place (layers 2, 3, 4; 0.1, 0.1, 0.1 mm); then fault STROKE_LOAD after layer 5
+5. A stall in the first layer after a check (layer 5), as configured:
+  stall of 30 mm in layer 5's spread, drift check every 5 layers: 5 scan(s) fired with the hopper out of place (layers 5, 6, 7, 8, 9; 30.0, 30.0, 30.0, 30.0, 30.0 mm); then fault STROKE_LOAD after layer 10
