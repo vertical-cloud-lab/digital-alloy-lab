@@ -167,5 +167,21 @@
     "vectors_inside_30mm_pct": 0
    }
   }
+ },
+ "7_F2_cuts": {
+  "vectors_before": 666456,
+  "vectors_after_cutting": 811753,
+  "bar 1": {
+   "cuts": 58810,
+   "cuts_in_reduced_section": 13811
+  },
+  "bar 2": {
+   "cuts": 49066,
+   "cuts_in_reduced_section": 8483
+  },
+  "bar 3": {
+   "cuts": 37421,
+   "cuts_in_reduced_section": 6036
+  }
  }
 }

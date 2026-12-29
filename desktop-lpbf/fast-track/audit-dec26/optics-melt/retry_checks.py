@@ -131,6 +131,27 @@ for name in ("build_first_coupons_15mm", "build_t3_three_bars_11mm"):
                   for i, q in enumerate(meta["parts"]) if (d["part"] == i).any()}
 out["6_F10_builds_inside_30mm"] = f10b
 
+# 7. F2: where the inward-hatch rule cuts the T3 build's hatch lines. Model: a hatch line (kind 0) is cut at the foot of
+#    the perpendicular from the lens axis when that foot lies inside the line; count the feet inside each bar's
+#    machined reduced section (ASTM E8 sub-size flat: 32 mm long, 6 mm wide, centered on the 104 x 13 mm blank).
+d = np.load(PROG / "build_t3_three_bars_11mm.npz", allow_pickle=False)
+S = np.cumsum(d["seg_delta_um"].astype(np.int64), axis=0) / 1000.0
+meta = json.loads(str(d["meta"]))
+a, b = S[:, :2], S[:, 2:]
+ab = b - a
+L2 = (ab ** 2).sum(1)
+tt = np.where(L2 > 0, ((axis - a) * ab).sum(1) / np.where(L2 > 0, L2, 1.0), -1.0)
+foot = a + tt[:, None] * ab
+cut = (d["kind"] == 0) & (tt > 0) & (tt < 1)
+f2 = {"vectors_before": int(len(S)), "vectors_after_cutting": int(len(S) + cut.sum())}
+for i, q in enumerate(meta["parts"]):
+    m = cut & (d["part"] == i)
+    f = foot[m]
+    f2[q["name"]] = {"cuts": int(m.sum()),
+                     "cuts_in_reduced_section": int(((np.abs(f[:, 0] - q["cx"]) <= 16.0)
+                                                     & (np.abs(f[:, 1] - q["cy"]) <= 3.0)).sum())}
+out["7_F2_cuts"] = f2
+
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     (here / "out").mkdir(exist_ok=True)
