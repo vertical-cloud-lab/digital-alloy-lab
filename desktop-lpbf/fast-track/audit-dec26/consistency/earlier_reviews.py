@@ -21,8 +21,18 @@ WRONG = "earlier conclusion looks wrong"
 
 # id -> (label, where, note): my own labels. They replace the joined label for that id.
 OWN = {
-    "C-01b": ("new", "", "As corrected on Dec 28 (the deck plate's stud holes drawn two ways). No earlier review has it; "
-              "the Dec 19 review treated a same-size box as a drop-in."),
+    "C-01a": ("known, still open", "desktop-lpbf/pareto/chamber/README.md lines 76-83 and out/fit_checks.md (Dec 12): an "
+              "option study, not one of the four reviews", "None of the four reviews names the Wiegmann. The Dec 12 chamber "
+              "study fitted its maker's STEP into FT-1's model and named three changes; none is in a fast-track file. "
+              "The cold pass searched fast-track/ only and missed the study; the at-source recheck found it."),
+    "C-01b": ("new", "", "The deck plate's stud holes are drawn two ways, and the Wiegmann's collars stand 12.7 mm higher "
+              "(the maker's STEP, measured Dec 29). The chamber study says only to cut two studs flush."),
+    "C-01c": ("known, still open", "desktop-lpbf/pareto/chamber/README.md line 80 ('leave off its wall-mount feet') and "
+              "out/fit_checks.json (each foot clashes with a support rail)", "The study had the clash. New here: the back "
+              "has no holes, the feet look welded, and eight frame cuts change if they stay."),
+    "C-01d": ("known, still open", "desktop-lpbf/pareto/chamber/README.md lines 68-72, out/lid_fea.md (Dec 12)",
+              "The study estimates the Wiegmann's door at about 345 mbar and the Saginaw's at 85; PR 506's GAS.md uses 22 mbar "
+              "for the Saginaw. No review compares the two."),
     "C-21a": ("known, still open", "PR 556 control/xy2-100/README.md lines 387-391 (6b4855a3); system review S12, "
               "checks/refused_layers.json", "My count equals theirs to the layer (216 and 298 of 500; 242 of 366). "
               "PR 556's supervisor now stops such a program at the recipe check; the programs are unchanged."),
@@ -41,8 +51,9 @@ OWN = {
     "C-25": ("known, still open", "shop/rubber-duck-dec18.md section 2 (lines 434-449) and What to do 5 (line 613)",
              "The optics note carries the correction; cad/ft_checks.py does not."),
     # rows added Dec 29, after the comparison (the system review's items the cold pass lacked, checked at source)
-    "C-01f": ("new", "", "From my own run of fab/parts.py with the box's numbers changed "
-              "(checks/box_sensitivity.py). No earlier review names the Wiegmann."),
+    "C-01f": ("known, still open", "desktop-lpbf/pareto/chamber/README.md line 81 ('expect the window stack to sit about "
+              "0.5 mm lower')", "The study had the door's height. Which made parts follow it (MK-02e, MK-10a) is from my own "
+              "run of fab/parts.py (checks/box_sensitivity.py); my section of the STEP gives 0.83 mm."),
     "C-31": ("new", "", "PR 504 settled it on Dec 17 (shop/programs/README.md row 2.0078); PR 294's fab/parts.py "
              "still carries the unresolved note. Found by running both heads."),
     "C-26": ("known, still open", "system review (study-rev-a1/review/system/) and three branches' own notes: PR 505 "

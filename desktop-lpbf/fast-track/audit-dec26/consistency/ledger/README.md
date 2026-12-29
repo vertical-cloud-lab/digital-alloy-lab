@@ -1,5 +1,7 @@
 # The ledger: parts, quantities, vendors, prices and order status
 
+> **Corrections, Dec 29.** An at-source recheck changed five entries of this slice. L05: "no head names SSN4161208" holds only under `fast-track/`; the Dec 12 chamber study (`desktop-lpbf/pareto/chamber/`) names it and fits its maker's STEP into the model. L07: PR 517's five lines are the build powder, its freight, a bar, cans and isopropyl alcohol, not gas-monitoring parts. L02: the Dec 26 cancellation request is Sterling's fact; three PR 294 files say the earlier board order was canceled and refunded Dec 21. L01, L03, L04, L06: commit ids of five files. L03: the HRP-150-15 is also named, in an option study. The text below is as first written; the corrected rows are in [`../contradictions.csv`](../contradictions.csv) and the table of corrections in [`../README.md`](../README.md).
+
 Part of the Dec 26 consistency audit (issue 660), written cold. It covers `parts.csv`, `bom-full/`,
 `budget-35k/`, `shop/order-now.md`, the Jan 4 list in `shop/out/` and `shop/jan4-changes/`, `cooling/parts-loop.csv`
 and the ledgers the open PRs add, on PR 294 `499a3a4` and the thirteen PR heads named in

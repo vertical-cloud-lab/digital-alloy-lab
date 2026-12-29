@@ -18,9 +18,11 @@ P294 = "PR 294 claude/desktop-lpbf-fast-track"
 # topic, file, branch, commit, note
 DOR_C = [
     ("Process box: what is on order", "(not in the repo)", "", "",
-     "Wiegmann SSN4161208 (Sterling, Dec 26; maker's spec sheet and catalog pages E34-E35). No head names it."),
+     "Wiegmann SSN4161208 (Sterling, Dec 26; maker's spec sheet, catalog pages E34-E35 and STEP). No file under fast-track/ names it."),
+    ("Process box: the Wiegmann fitted into FT-1's model", "../pareto/chamber/README.md lines 76-83, out/fit_checks.md, out/fit_checks.json (option CH-04)", "every head (PR 294 499a3a4)", "48ec127e, 2eafb0ae (Dec 12)",
+     "Record for the fit: the maker's STEP in the Saginaw's place, with three changes named. An option study outside fast-track/; nothing in fast-track/ points to it. This audit's own measurement of the same STEP is checks/wiegmann_step.json (C-01)."),
     ("Process box: the geometry the design is drawn around", "cad/vendor/enclosure-frame/ef_saginaw.py", P294, "85ef3962 (Dec 10)",
-     "OUT OF DATE: Saginaw SCE-16EL1208SSLP, measured from Saginaw's STEP. Everything taken from it needs the Wiegmann's numbers (C-01)."),
+     "OUT OF DATE: Saginaw SCE-16EL1208SSLP, measured from Saginaw's STEP. By the Wiegmann's STEP the body, walls and stud pattern carry over; the door, the opening, the stud collars' height, the feet and the back's holes do not (C-01)."),
     ("Machine geometry (frame, deck, optics tower, hopper)", "cad/ft_model.py", P294, "755ca3e0 (Dec 17)",
      "Record, except three things it still draws that were not bought: the Saginaw box, the X-VSR20A piston and the EKSMA dump."),
     ("Made parts: drawings and STEP", "fab/parts.py -> fab/drawings/, fab/out/", P294, "fbc41e0a (Dec 15)",
@@ -28,7 +30,7 @@ DOR_C = [
     ("Outsourced machining order: geometry", "fab/out/xometry/step/current/", P294, "0605bf17 (Dec 19)",
      "Record: MK-05's STEP here has the countersinks the drawing shows. The vendor holds an older STEP (C-15)."),
     ("Shop programs (BYU-made parts)", "shop/programs/", "PR 504 claude/ft1-shop-programs-20261217", "cf54bf05 (Dec 18)",
-     "Record for the turned and milled parts BYU makes. Its six box programs are for the Saginaw (C-01). Its lathe programs for MK-02a/b, MK-04, MK-05 are for parts the vendor made (C-12)."),
+     "Record for the turned and milled parts BYU makes. Its six box programs are for the Saginaw: the door program would land 15.4 mm off on the Wiegmann's door (C-01e). Its lathe programs for MK-02a/b, MK-04, MK-05 are for parts the vendor made (C-12)."),
     ("Piston drive (as bought)", "budget-35k/README.md 'Motion'; ../pareto/byu-built/checks.md", P294, "154942fd (Dec 22); 5420a486 (Dec 14)",
      "Record for the choice and the parts list only. No drawing of any piece exists; the one fit check (PR 562 build-modules/cad/, 02ce8ab0) says it does not fit (C-13)."),
     ("Build modules, floor port, port plate S", "build-modules/README.md", "PR 562 claude/build-modules-20261217", "85ab4559 (Dec 18)",
@@ -72,13 +74,13 @@ DOR_C = [
     ("Supervisor (ftctl)", "control/ftctl/", "PR 294 + PR 510 + PR 556 + PR 562", "6c6b16b5 base; 25cc70dd; 6b4855a; fbe84319",
      "No single branch: PR 510 has the as-bought set (the --now flag), PR 556 the board's driver, PR 562 the modules. Defaults on all are the Zaber stages that were not bought (C-17)."),
     ("Build programs (ladder rungs, first coupons, T3 bars)", "process/out/*.npz", P294, "a2e3b226, 61826046 (Nov 27); 8309e62d (Dec 11)",
-     "Record for the geometry and settings, but NOT RUNNABLE on the scan controller as they are: its rules refuse all four (C-21), and about half of their length is inside the process README's 30 mm keep-out (C-22)."),
+     "Record for the geometry and settings, but NOT RUNNABLE on the scan controller as they are: its rules refuse all four (C-21), and about half of the lit length of the two ladder rungs and the coupons, and an eighth of the T3 bars', is inside the process README's 30 mm keep-out (C-22)."),
     ("Keep-out round the lens axis (back reflection)", "process/README.md section 2.2", P294, "bab8a046 (Dec 19)",
      "Record: 30 mm for every line above 50 W until the head is tilted. control/ftctl/config.py r_min_mm = 15.0 on all 14 heads is older and is what the software enforces (C-22)."),
     ("Cover slide coating", "process/out/ft1t3-optics.md against shop/out/jan4.csv row L8b", P294, "5aaa85fe; a308c8c4 (both Dec 19)",
      "NO RECORD: the optics note says V-coated, the order list buys uncoated and says the optics change file left it so (C-23)."),
     ("Deck plate MK-01: holes for the box's panel studs", "cad/ft_model.py lines 1326-1330 against fab/parts.py mk01()", P294, "755ca3e0 (Dec 17); fbc41e0a (Dec 15)",
-     "NO RECORD until the Wiegmann's studs are measured: the model has 18 mm holes round 3/8-16 collar studs with clamp cups, the shop file four 5.5 mm holes for #10 studs (C-01b)."),
+     "The model is the record: 18 mm holes round the front two collar studs under clamp cups, the back two cut flush. The shop file's four 5.5 mm holes for #10 studs fit neither box; the Wiegmann's collars stand 12.7 mm higher, so its cups are deeper (C-01b)."),
     ("Where the cooling flow switch goes", "shop/jan4-changes/cooling.csv row A40", P294, "af4cc85c (Dec 19)",
      "Record: on the laser's own line. control/io-list.csv H-03 and PR 506's water cable still put it in the head's return (C-24)."),
 ]
@@ -88,35 +90,36 @@ HDR = ["id", "kind", "topic", "place_a", "value_a", "place_b", "value_b", "curre
 
 CON_C = [
     ("C-01a", "part", "Process box model",
-     "PR 294 499a3a4 cad/vendor/enclosure-frame/ef_saginaw.py (85ef3962) and 137 files", "Saginaw SCE-16EL1208SSLP",
-     "Sterling's facts, Dec 26", "Wiegmann SSN4161208, ordered Dec 23",
-     "Wiegmann", "It is the box that will arrive; the Saginaw was backordered and cancellation requested",
-     "should-fix", "measured on the files (no head names SSN4161208)", "maker's spec sheet and catalog pages: clamps, hasp, external feet, continuous hinge, collar studs",
-     "measure the box on arrival (list in README) and re-derive what was taken from Saginaw's STEP", "Sterling; a follow-up run on PR 294", "before the frame is ordered (Jan 4) and before any box hole is cut"),
+     "PR 294 499a3a4 cad/vendor/enclosure-frame/ef_saginaw.py (85ef3962) and 116 files under fast-track/", "Saginaw SCE-16EL1208SSLP; no file under fast-track/ names the Wiegmann's part number",
+     "Sterling's facts, Dec 26; desktop-lpbf/pareto/chamber/README.md lines 14 and 76-83 and out/fit_checks.md (48ec127e and 2eafb0ae, Dec 12; the same on all 14 heads)", "Wiegmann SSN4161208, ordered Dec 23. The Dec 12 chamber study put its maker's STEP in the Saginaw's place in FT-1's model: it fits with three changes (cut two floor studs flush, leave off its feet, expect the window stack about 0.5 mm lower)",
+     "Wiegmann", "It is the box that will arrive. The study's three changes, and the four this audit adds (C-01b, c, e, f), are in no fast-track file, list or program. Corrected Dec 29, 01:30 UTC: this row first said no head names SSN4161208; that holds only under fast-track/ (found by the at-source recheck)",
+     "should-fix", "measured on the files; the maker's STEP measured by me (checks/wiegmann_step.py): the same 304.8 x 406.4 x 203.2 mm body, walls 1.88 mm (the model has 1.905), the same 184.15 x 285.75 mm stud pattern; a smaller door and opening, taller stud collars, four feet and no holes in the back", "the Dec 12 study measured the same STEP with its own code and agrees on the opening (235.0 x 336.6 mm against my 234.96 x 336.56) and on the two studs to cut; maker's catalog pages: clamps, hasp, external feet, continuous hinge, collar studs",
+     "carry the swap through fast-track before any box hole is cut (C-01b, c, e and f), and check five things on the box when it arrives (README)", "Sterling; a follow-up run on PR 294", "before the frame is ordered (Jan 4) and before any box hole is cut"),
     ("C-01b", "dimension", "Deck plate MK-01: the holes for the box's panel studs",
-     "PR 294 fab/parts.py (fbc41e0a); posted programs O10101 and O10102 on PR 504 (74ff6706)", "four 5.5 mm holes with 11 mm and 16 mm counterbores for '#10 panel studs' at 184.15 x 285.75 mm",
-     "PR 294 cad/ft_model.py lines 1326-1330 (755ca3e0), parts.csv E1 (154942fd), from Saginaw's STEP (ef_saginaw.py, 85ef3962)", "3/8-16 collar studs, collar 15.87 mm across and 12.7 mm tall: the front two cleared 18 mm under two turned clamp cups, the back two cut off flush; no clamp cup in fab/parts.py",
-     "neither until the Wiegmann's studs are measured", "For the Saginaw the model is right (it follows the maker's STEP). The Wiegmann's catalog puts its studs on the same pattern (0.88 in. inside the edges of a 13 x 9 in. panel: 285.5 x 183.9 mm) and gives no thread or collar. Corrected Dec 28, 23:54 UTC: this row first said the Wiegmann's studs are wider apart than the plate, a misreading of the drawing",
-     "later", "measured on the files; maker's catalog drawing (Section Y-Y, read on an enlarged render)", "the Saginaw's 11.25 x 7.25 in. is a 13 x 9 in. panel less 0.875 in. an edge: the same construction as the Wiegmann drawing's 0.88 TYP",
-     "measure the studs' thread, collar and height on arrival; then one version of MK-01's stud holes in fab/parts.py and the model, and the clamp cups as a made part if they stay", "Sterling measures; a follow-up run on PR 294 and PR 504", "before MK-01 is cut"),
+     "PR 294 fab/parts.py mk01() (fbc41e0a); posted programs O10101 and O10102 on PR 504 (74ff6706)", "four 5.5 mm holes with 11 mm and 16 mm counterbores for '#10 panel studs' at 184.15 x 285.75 mm",
+     "PR 294 cad/ft_model.py lines 1326-1330 and 1440-1456 (755ca3e0), from Saginaw's STEP (ef_saginaw.py, 85ef3962); the Wiegmann's STEP", "collar studs with an 8.4 mm neck and a 15.9 mm collar on both boxes (the model calls the Saginaw's 3/8-16): the front two cleared 18 mm under two turned clamp cups, the back two cut off flush. The collar's top is 12.7 mm off the floor on the Saginaw and 25.4 mm on the Wiegmann; no clamp cup is a made piece in fab/parts.py",
+     "the model's holes, with clamp cups 12.7 mm deeper for the Wiegmann", "Both makers' STEP files have the same kind of stud on the same pattern, so the shop file's 5.5 mm holes fit neither box. Corrected twice: Dec 28, 23:54 UTC (this row first said the Wiegmann's studs are wider apart than the plate, a misreading of the catalog drawing) and Dec 29 (it then said neither is current until the studs are measured; the maker's STEP gives them)",
+     "later", "measured on the files; the maker's STEP measured by me (checks/wiegmann_step.py): four studs at +-92.08 x +-142.88 mm, neck 8.38 mm, collar 15.88 mm with its top 25.40 mm above the inside floor, stud top 41.27 mm", "the Dec 12 chamber study's fit check of the same STEP puts the Wiegmann's four studs on the Saginaw's four positions (pareto/chamber/out/fit_checks.json: two clash with MK-01, two overlap the Saginaw's front studs)",
+     "in fab/parts.py give MK-01 the model's 18 mm holes at the front pair and none at the back pair, and add the two clamp cups as a made piece, 12.7 mm deeper than drawn; confirm the thread and the collar's height on the box", "a follow-up run on PR 294 and PR 504; Sterling checks the studs", "before MK-01 is cut (O10101, O10102)"),
     ("C-01c", "dimension", "How the box mounts to the frame",
      "PR 294 cad/ft_model.py rail_dy (755ca3e0); cad/README.md line 337 (c266f224); shop/out/jan4.csv B0042", "screwed through four holes in its back, 10.50 x 14.50 in.; rails 10.50 in. apart",
-     "Wiegmann catalog section E", "external feet, holes 9.50 in. apart across and 17.26 in. along; no back holes",
-     "Wiegmann (to measure)", "the frame is cut to length by the vendor and is on the Jan 4 list at priority 1",
-     "should-fix", "data sheet against the files", "calculated: the feet's holes sit 12.7 mm inside each rail's center line. Simulated (checks/box_sensitivity.py, added Dec 29): a foot 3 mm thick under the box changes eight of the frame's cut lengths (two back posts 561.0 to 564.0, four support posts 148.0 to 145.0, two side diagonals 439.8 to 442.0); moving the rails to 9.50 in. is refused by fab/parts.py's own check on the head flange plate MK-09a, because the gantry takes its spacing from the rails",
-     "measure the feet (pattern and thickness); keep the rails 10.50 in. apart with an adapter under the feet, or redraw the gantry; then set the eight cut lengths before the frame rows B0023 and B0376 are ordered", "Sterling; a follow-up run on PR 294", "Jan 4 (the frame has one working day of slack)"),
+     "Wiegmann catalog section E; the maker's STEP", "no holes in its back; four feet 3.18 mm thick under its corners, reaching 31.75 mm past each end, with slots 9.50 in. apart across",
+     "Wiegmann (to check on the box)", "the frame is cut to length by the vendor and is on the Jan 4 list at priority 1. The Dec 12 chamber study says 'leave off its wall-mount feet', but the STEP shows no screw hole in the back under them, so they look welded on",
+     "should-fix", "the maker's STEP measured by me (checks/wiegmann_step.py); data sheet against the files", "the Dec 12 study's fit check finds the same clash with its own code: each foot overlaps a support rail by 2,094 mm3 (pareto/chamber/out/fit_checks.json). Calculated: the feet lie on the rails, with their slots 12.7 mm inside each rail's center line. Simulated (checks/box_sensitivity.py): with a 3 mm foot under the box, eight of the frame's cut lengths change (two back posts 561.0 to 564.0, four support posts 148.0 to 145.0, two side diagonals 439.8 to 442.0); moving the rails to 9.50 in. is refused by fab/parts.py's own check on the head flange plate MK-09a",
+     "decide before the frame rows B0023 and B0376 are ordered: grind the feet off and drill the back on the Saginaw's 10.50 x 14.50 in. pattern (frame as drawn), or keep them, take 3.2 mm off the four support posts and fasten through the slots with a cross plate", "Sterling; a follow-up run on PR 294", "Jan 4 (the frame has one working day of slack)"),
     ("C-01d", "setpoint", "Door-lift pressure behind the relief window",
      "PR 506 2837a3a wiring/GAS.md section 3 (beb60dba)", "door corners lift at +22 mbar (FEA of the Saginaw door on two quarter-turn latches)",
-     "Wiegmann", "clamped door, lift pressure unknown",
-     "unknown", "no model of the Wiegmann door exists",
-     "later", "measured on the files", "", "pressure-test the closed box with the gauge before setting the relief", "PR 506's next pass", "S1 leak test"),
+     "desktop-lpbf/pareto/chamber/README.md lines 68-72 and out/lid_fea.md (Dec 12, on all heads)", "the Saginaw's door seals to about 85 mbar and the Wiegmann's, on four clamps, to about 345 mbar ('return depth and gauge ... assumed (15 mm, 14 ga)')",
+     "the Wiegmann's door lifts later than the Saginaw's; the figure is an estimate", "two models in the repo put the same Saginaw door at 22 and at 85 mbar; either way the relief (18.5 mbar) opens before the door, and four clamps hold more than two latches. Corrected Dec 29: this row first said no model of the Wiegmann's door exists",
+     "later", "measured on the files", "the maker's STEP: the door skin is 1.88 mm (the study assumed 14 gauge, 1.9 mm) on four clamps and a full-length hinge", "pressure-test the closed box with the gauge before setting the relief; say in GAS.md which door figure the relief is set under", "PR 506's next pass", "S1 leak test"),
     ("C-01e", "part", "Box hole programs",
-     "PR 504 cf54bf0 shop/programs/box_holes.py, box/O51001-O51006 (6c14cf4a)", "41 holes and two 20.12 mm latch cutouts located from the Saginaw's door return, latches and walls; lid switch on the latch-side wall",
-     "Wiegmann", "no latches; clamps and a hasp on that wall; rolled lip",
-     "none: to be regenerated", "the programs take their datums from features the Wiegmann lacks",
-     "should-fix", "measured on the files", "maker's catalog (clamps, hasp, rolled lip)", "mark the six programs do-not-run; regenerate from the measured box", "PR 504's next pass", "before any box hole is cut (Jan 4-6)"),
+     "PR 504 cf54bf0 shop/programs/box_holes.py, box/O51001-O51006, out/box.md (6c14cf4a)", "39 holes and two 20.12 mm latch cutouts. The door program O51001 takes its zero from the outside corner of the Saginaw's door (295.3 x 393.7 mm); the lid switch's holes follow the door's outer face, and its key the door's edge",
+     "the maker's STEP of the Wiegmann", "door 268.6 x 370.5 mm, no latches; two clamps and a hasp on the front rim and a clamp at each end; the body and walls the same size",
+     "none: to be regenerated", "run as posted from the Wiegmann door's corner, every door hole lands 11.6 mm and 10.1 mm (15.4 mm) from where the model wants it, the 94 mm window bore included. Corrected Dec 29: 39 holes and two cutouts, not 41 and two",
+     "should-fix", "calculated: checks/wiegmann_step.py maps PR 504's 41 features (out/box-holes.json) onto the maker's STEP: all 14 round door holes still fall inside the Wiegmann's smaller opening (the nearest 5.6 mm from its edge), the two latch cutouts have no use, the five floor holes miss the feet, and the 20 wall holes are on plain wall", "read from the programs' own setup notes (out/box.md, 'G54 for each setup'): the wall and floor programs zero on the body's outside faces, which are the same size on both boxes, but the floor's outside now carries feet 3.18 mm proud that reach 31.75 mm past each end, so the box cannot stand on its end as O51005 and O51006 ask, and 'Y0 the floor's outside' has to be taken on the sheet, not on a foot. On the STEP the lid switch's body (31 mm wide, ef_safety.py SW) overlaps the end of a clamp's bracket by 1.5 mm, and its key has 10.1 mm further to reach from the door's edge",
+     "mark the six programs do-not-run; regenerate them from the Wiegmann's STEP and the box itself, the door program first; move the lid switch a few millimeters toward the end wall", "PR 504's next pass", "before any box hole is cut (Jan 4-6)"),
     ("C-20", "part", "Which holes go in the box",
-     "PR 504 cf54bf0 shop/programs/out/box.md (6c14cf4a)", "41 holes: 15 of them the camera port, two light ports and their screws",
+     "PR 504 cf54bf0 shop/programs/out/box.md (6c14cf4a)", "41 features (39 holes and two latch cutouts): 15 of them the camera port, two light ports and their screws",
      "PR 294 budget-35k/decisions.csv (b3a2edb6), lean/README.md line 238; PR 506 2837a3a wiring/GAS.md (beb60dba)", "camera and lights deferred, 'the port places stay clear'; four gas ports (relief D36.5 and vent in the door's top, diffuser union low on the left wall, gauge tap high on the back wall) that are in no program",
      "PR 294's deferral and PR 506's ports", "nothing is bought to close a camera or light port; the gas design cannot work without its four",
      "should-fix", "measured on the files of four branches; counted on PR 504's table", "the deferral is stated twice on PR 294, and the Jan 4 list has no row for the port blocks MK-19b or MK-21a",
@@ -145,8 +148,8 @@ CON_C = [
      "should-fix", "measured on the files", "PR 562's own CAD note: a 141 x 117 mm opening in the bench top", "decide with C-13", "Sterling", "Jan 4"),
     ("C-07", "setpoint", "Box pressure on the T3 bed against the relief set point",
      "PR 506 wiring/GAS.md section 3 (beb60dba); PR 517 gas-monitoring/README.md 3.3 (82b4d09a)", "14.9 mbar lasing (16.5 with a loaded filter) with 'bigger bores'; relief 18.5 mbar",
-     "PR 294 shop/out/jan4.csv B0297/B0298/B0288/B0273 (a308c8c4); parts.csv G3b", "the as-drawn bores are what the list buys: 18.7 and 20.2 mbar by the repo's own model",
-     "the list (it is what will arrive)", "parts.csv G3b's note says the bigger-bore parts were dropped Dec 10",
+     "PR 294 shop/out/jan4.csv B0297/B0298/B0288/B0273 (a308c8c4); parts.csv G3b", "the list buys a mix of bores (the thin-wall 1/2 in. branch tube, with the 3/4 x 0.065 in. stub and the 1/2 in. filter housing as drawn): 18.7 and 20.2 mbar by the repo's own model, against 19.6 and 21.2 for its 'as drawn' case",
+     "the list (it is what will arrive)", "parts.csv G3b's note drops three of the bigger-bore parts (the 3/4 in. bulkhead, the 1 in. hose and its barb) on Dec 10. Corrected Dec 29: this row first called the ordered line 'as drawn'",
      "should-fix", "calculated: checks/exhaust_pressure.py runs the repo's model with the as-ordered bores", "independent estimate of the same line: 22.8 and 24.4 mbar; both over 18.5. PR 506 wiring/out/gas-calc.md and PR 505 procedures/08a-hepa-change.md say 'no window' and 'don't run' for the line as drawn; no PR's adds.csv has the larger parts",
      "put the bigger-bore exhaust parts on the list, or re-derive the relief for the line as ordered", "PR 506's next pass; Sterling for the order", "before the T3 bed runs; the D40 bed is not affected (8.5-8.8 mbar)"),
     ("C-08a", "procedure", "How full power is put into the dump at S2",
@@ -154,13 +157,13 @@ CON_C = [
      "PR 294 README.md section 3.2 item 4 (57e3c952); bought.csv L9", "Kentek ABD-2CNP: the beam goes through a D6 mm lens (clear aperture 5.4 mm), 'S2 fires no vectors into the dump'",
      "PR 294 for the dump; none for the pattern", "the Kentek is what was bought; the circle was written for the EKSMA's D66.3 mouth",
      "must-fix", "calculated: checks/dump_circle.py: 73-100 % of the power lands outside the lens's clear aperture, up to 18 kW/cm2", "Kentek's manual and page: beam on the target's center, 150 W/cm2 at most, expand with a negative lens; the README's own rim figures reproduced",
-     "one procedure for all: a D0.5 mm circle about the lens's center at 200 mm/s in 8 to 12 segments, five loops a gate (checks/dump_small_circle.py; accepted by PR 556's rules in checks/dump_circle_controller.py, where 100 mm/s is refused)", "PR 508's next pass, with PR 505's", "before the first power check (about Jan 13)"),
+     "one procedure for all: a D0.5 mm circle about the lens's center at 200 mm/s, five loops a gate in 8 segments (49 ms) or four in 12 (about 43 ms) (checks/dump_small_circle.py; accepted by PR 556's rules in checks/dump_circle_controller.py, where 100 mm/s is refused)", "PR 508's next pass, with PR 505's", "before the first power check (about Jan 13)"),
     ("C-08b", "setpoint", "Gate length during the power check",
-     "PR 508 section 5 and power_ladder(); PR 294 README 3.2; PR 510 bda5bdc control/README.md monthly check (bda5bdc4)", "5 s lists; a parked beam held on; '30 s each'",
-     "PR 653 43c39a4 control/scan-controller/design/spec.md P3 (5fa5b235); PR 556 6b4855a control/ftctl/hw/xy2.py default_limits() (6b4855a3)", "the board latches off after a gate-on stretch of about 100 ms (75-134 ms); the firmware refuses more than 67.77 ms on the S2 bed",
-     "the board and its firmware", "they are the hardware; PR 505's P-06d rule 13 already gates in 31 ms loops",
-     "must-fix", "measured on the files", "PR 505 59cf1d8 procedures/README.md item 21 says the same about PR 508",
-     "gate-on stretches of 49 to 65 ms with 0.63 ms between them (the laser is on 99 % of the time); bench-test the board's gate timer on such a train first (the system review's B4)", "PR 508's and PR 510's next pass", "before the first power check"),
+     "PR 508 section 5 and power_ladder(); PR 294 README 3.2; PR 510 bda5bdc control/README.md monthly check, line 1137 (bda5bdc4), and control/ftctl/commission.py dump_layer() lines 210-231 (6e381504)", "5 s lists; a parked beam held on; '30 s each' at 100, 200 and 350 W, which PR 510's code fires as a 10 x 10 mm raster of 10 mm lines at 200 mm/s (50 ms a line): a fifth pattern, sized for the EKSMA's mouth",
+     "PR 653 43c39a4 control/scan-controller/README.md line 120 and design/spec.md P3 (5fa5b235), study-rev-a1/round6-review/circuit/README.md lines 182 and 473 (43c39a4e); PR 556 6b4855a control/ftctl/hw/xy2.py default_limits() (6b4855a3)", "the board latches off after a gate-on stretch of about 100 ms (75-134 ms in its README; 71.9 ms at the shortest by the round 6 circuit review); the firmware refuses more than 67.77 ms on the S2 bed",
+     "the board and its firmware", "they are the hardware; PR 505's P-06d rule 13 already asks for gate-on segments of 50 ms or less",
+     "must-fix", "measured on the files", "PR 505 59cf1d8 procedures/README.md item 21 says the same about PR 508. A helper re-read every place at source on Dec 29 and found two things this row had missed: PR 510's raster, and the round 6 review's 71.9 ms",
+     "gate-on stretches of 50 ms or less, as PR 505's rule 13 says (five loops of the D0.5 mm circle in 8 segments are 49 ms), with 0.63 ms between them; bench-test the board's gate timer on such a train first (the system review's B4). Corrected Dec 29: this row first allowed 49 to 65 ms, which is over PR 505's rule and only 7 ms under the shortest board", "PR 508's and PR 510's next pass", "before the first power check"),
     ("C-08e", "setpoint", "Highest power the controller will send",
      "PR 508 commission.py Marks (ladder to 100 %, full_power_min_W 360); PR 294 README 3.2 (50, 100, 200, 400 W); PR 510 control/README.md (350 W monthly); config.py p_max_W 400 on every branch", "400 W",
      "PR 556 6b4855a control/ftctl/hw/xy2.py default_limits() line 523 (6b4855a3)", "300 W ceiling in the firmware's limits block, 'below 400 W until IPG says whether this laser has back-reflection protection'; a power code above it is refused",
@@ -168,7 +171,7 @@ CON_C = [
      "must-fix", "measured on the files", "PR 556 xy2-100/PROTOCOL.md rule 8 (POWER) and README FW-6 state the refusal",
      "a step in the power check: with the SERVICE jumper JP1 fitted, write a limits block with the ceiling the check needs, and set it back to 300 W before any build; name who decides on steps over 300 W before IPG answers", "PR 556's and PR 508's next pass", "before the first power check"),
     ("C-08f", "procedure", "Parked or moving beam on the dump",
-     "PR 294 README.md section 3.2 item 4 (57e3c952); PR 556 control/xy2-100/README.md section 5 (head parked, a function generator on the gate)", "park the beam on the lens",
+     "PR 294 README.md section 3.2 item 4 (57e3c952); PR 556 control/xy2-100/README.md section 7, line 634 (6b4855a3); control/README.md section 5 on all 14 heads (line 496 on PR 294)", "park the beam on the lens; 'power into the dump with the head parked. The gate comes from a function generator or the controller's gate output'; the gate tested from a function generator 'with the beam in the dump'",
      "PR 505 procedures/06d-alignment.md rule 10 (9fe69080); PR 556 xy2-100/PROTOCOL.md rules 5-7; PR 294 control/ftctl/backref.py (c1ef1772)", "'Never park the beam, on a plate or in the dump'; the firmware refuses a zero-length mark and anything under 100 mm/s",
      "moving (the firmware)", "a parked beam cannot be commanded through the board; a D0.5 mm circle stays inside the lens's centering tolerance",
      "must-fix", "measured on the files", "calculated: checks/dump_small_circle.py: 0.02 W on the rim centered, 0.4 W at 0.5 mm off, at 400 W",
@@ -193,8 +196,8 @@ CON_C = [
     ("C-22", "setpoint", "Keep-out round the lens axis (back reflection)",
      "PR 294 499a3a4 process/README.md section 2.2 (bab8a046)", "until the head is tilted, every line above 50 W goes 30 mm or more from the lens axis (4.1 W into the fiber's core at 16-20 mm, 0.9 W beyond 30 mm, at 400 W: the repo's model)",
      "control/ftctl/config.py BackReflection.r_min_mm on all 14 heads (PR 294 line 279, 6c6b16b5)", "15 mm; the committed programs sit 16 to 80 mm from the axis and pass",
-     "30 mm until a tilt is fitted", "the process README's rule is the later one (Dec 19) and was written for this reason; no tilt mount is on any list or drawing",
-     "must-fix", "measured on the files; calculated: 56 %, 48 %, 45 % and 21 % of the lit length of the four committed programs is nearer than 30 mm. The return power is the repo's model, not re-derived", "the Dec 19 review wrote the 30 mm rule and asked for the tilt as a planned part (shop/rubber-duck-dec18.md section 2, What to do 6); unchanged since",
+     "30 mm until a tilt is fitted", "the process README's rule is the later one (Dec 19) and was written for this reason; no tilt mount is on any list or drawing (the Jan 4 list has only a $40 angle gauge for 'FT-0 head tilt')",
+     "must-fix", "measured on the files; calculated, and recounted by a helper on Dec 29: of the lit length of the four committed programs, 50 % (rung 1; 56 % of its length above 50 W), 48 % (rung 2), 45 % (first coupons) and 12 % (T3 bars) lies nearer than 30 mm; none is nearer than 16.1 mm. Corrected Dec 29: this row first gave 56, 48, 45 and 21 %, which are the shares in whole vectors that cross the circle. The return power is the repo's model, not re-derived", "the Dec 19 review wrote the 30 mm rule and asked for the tilt as a planned part (shop/rubber-duck-dec18.md section 2, What to do 6); unchanged since",
      "set r_min_mm to 30 until a tilt is fitted and measured, re-lay the programs with C-21, send IPG the back-reflection question", "PR 556's or PR 510's next pass; the process folder's owner; Sterling for IPG", "before any track above 50 W (about Jan 20)"),
     ("C-23", "part", "Cover slide coating",
      "PR 294 499a3a4 shop/out/jan4.csv row L8b (B0096) (a308c8c4); parts.csv L8b", "two Esco P140040, uncoated",
@@ -275,10 +278,10 @@ CON_C = [
     # ---- added Dec 29 after the comparison with the earlier reviews; each checked at source and by a second way ----
     ("C-01f", "dimension", "Made parts whose size follows the box's door height",
      "PR 504 cf54bf0 fab/parts.py (7cc6aa68): MK-02e 26.6 mm tall, programs O10251 and O10252 (74ff6706); MK-10a 108.9 mm long, programs O11011, O11012 (74ff6706) and O31011 (c1ce8c4e). PR 294 shop/out/jan4.csv row B0057 (a308c8c4) buys MK-02e cut outside, '26.6 tall'", "both from the Saginaw's door, whose inner face is 226.52 mm above the inside floor (cad/vendor/enclosure-frame/ef_saginaw.py LID_IN, from Saginaw's STEP)",
-     "Wiegmann catalog pages E34-E35", "door height not published; the drawing shows a door pan proud of the 8.00 in. body, with no dimension",
-     "neither until the Wiegmann is measured", "MK-02e's height is the door's inner face above the inside floor less 199.9 mm; MK-10a's length is 337.3 mm less that height and less the door's thickness",
-     "should-fix", "simulated: checks/box_sensitivity.py builds all 79 pieces with the door 1 and 5 mm lower and 5 mm higher: MK-02e and MK-10a move millimeter for millimeter; the only other pieces that move are two for the deferred camera", "static read of fab/parts.py: mk02_box() and mk10_tube() are the functions that read L_BOX['roof_in'] and ['roof_out']; a 16 gauge wall moves only the old piston's rods and riser, the beam tube and a target stand, by 0.4 mm",
-     "hold the MK-02e row (it can wait to Jan 7 by its own note) and MK-10a's three programs until measurement 3 of C-01 is in ef_saginaw.py's place", "Sterling measures; PR 504's next pass", "before MK-02e is ordered or MK-10a is cut"),
+     "the maker's STEP of the Wiegmann; desktop-lpbf/pareto/chamber/out/fit_checks.md line 44 (2eafb0ae, Dec 12)", "door inner face 225.69 mm above the inside floor, 0.83 mm lower (my section through the door's center; its outer face is 0.88 mm lower). The Dec 12 study gives the outer face as 0.5 mm lower, from a bounding box. The STEP draws the gasket pressed 2.3 mm into the collar's lip, so the built height depends on the clamps",
+     "about 225.7 mm, to confirm on the box with the clamps tight", "MK-02e's height is the door's inner face above the inside floor less 199.9 mm; MK-10a's length is 337.3 mm less that height and less the door's thickness: about 25.8 mm and 109.7 mm for the Wiegmann. Corrected Dec 29: this row first said the door's height is not published and rated it should-fix; the maker's STEP gives it, and 0.8 mm is one facing cut on either part",
+     "later (was should-fix: the maker's STEP puts the change at 0.8 mm)", "simulated: checks/box_sensitivity.py builds all 79 pieces with the door 1 and 5 mm lower and 5 mm higher: MK-02e and MK-10a move millimeter for millimeter, and the only other pieces that move are two for the deferred camera. Measured: checks/wiegmann_step.py", "static read of fab/parts.py: mk02_box() and mk10_tube() are the functions that read L_BOX['roof_in'] and ['roof_out']; the Dec 12 study's own figure for the same door (0.5 mm lower). The STEP's walls are 1.88 mm, as modeled, so the 16 gauge case run earlier no longer applies",
+     "set LID_IN from the box (about 225.7 expected) before MK-02e's row is ordered and MK-10a is cut; either part can be faced to the measured height", "Sterling measures; PR 504's next pass", "before MK-02e is ordered or MK-10a is cut"),
     ("C-31", "dimension", "Cover-slide holder cover MK-02e: height, stock and screws",
      "PR 294 499a3a4 fab/parts.py (fbc41e0a)", "'NOT RESOLVED (#363)': 26.6 mm tall by the model, more than the 1/2 in. plate listed, the M4 x 25 no longer reach; 'the program and the hours are still for the 10.9 mm cover'",
      "PR 504 cf54bf0 fab/parts.py (7cc6aa68), shop/programs/README.md row 2.0078 (commit e2869e1b)", "settled: 26.6 mm from 1-1/4 in. plate faced both sides, M4 x 40 with a 2.5 mm spacer",
@@ -291,10 +294,10 @@ CON_C = [
      "should-fix", "measured on the files: pct_fitted is under control/ on PR 562 only, hw/xy2.py on PR 556 only, now_set() on PR 510 only (my count over 14 heads)", "three branches say so in their own words: PR 505 procedures/06a-operating-sop.md lines 124-126 (9fe69080) 'so it can't purge'; PR 562 build-modules/README.md lines 505-508 'FT-1 as bought could not have started a build'; PR 517 gas-monitoring/README.md line 371. A helper re-checked each quote at source",
      "at merge, port PR 562's Gas.pct_fitted onto the branch with hw/xy2.py and set it False in PR 510's now_set(); or put G6 back on the Jan 4 list", "whoever merges PRs 556, 510 and 562; Sterling if G6 is bought instead", "Jan 4 if buying; else before the first purge under the supervisor"),
     ("C-27", "connector", "The gate's level into the laser's MODULATION INPUT",
-     "PR 653 43c39a4 control/scan-controller/design/spec.md lines 128, 155, 169, 173 (5fa5b235)", "the board drives 12 V (11.0 to 13.6 V, unregulated) through 100 ohm, with a 15 V clamp",
+     "PR 653 43c39a4 control/scan-controller/design/spec.md lines 128, 155 and 173 (5fa5b235); study-rev-a1/round6-review/circuit/README.md finding S1, line 47 (43c39a4e)", "the board drives 12 V through 100 ohm from an unregulated isolated supply; 11.0 to 13.6 V by the round 6 circuit review, which says 'No file gives this laser's input level, threshold or resistance'",
      "PR 556 6b4855a control/xy2-100/README.md line 207 (6b4855a3); control/README.md section 5 on all 14 heads (line 496 on PR 294)", "'a 5 V CMOS inverter on the laser side'; the input's figures (5-24 V, 6 mA sink) are IPG's for a 24-pin connector this unit does not have, and its BNC input is 'to measure'",
      "12 V is what the board gives; the input is unknown until measured", "the laser arrived Dec 28 and no head records a reading",
-     "must-fix", "measured on the files of four branches. The hold exists only inside the board's review folders on PR 653 (review/installed/BENCH.md item 10, 'before J3 is plugged', b0213cbf; ROUNDS.md line 153); no receiving sheet (PR 505 procedures/01-receiving.md), bring-up list (PR 649) or procedure has it. The same bench list, 'do them in order', drives the laser's gate input from a function generator at 12 V in item 8, before item 10 measures it; and PR 505 procedures/06d-alignment.md rule 12 (9fe69080) says 'Never a function generator, a jumper or a wire on the laser's modulation input'", "calculated by me: if the input is a 50 ohm one, the board pushes 73 to 91 mA into it (its isolated supply is rated 83 mA) and 0.27 to 0.41 W into the termination; if it is a 5 V logic input, 54 to 80 mA flows in its clamp. IPG's YLR user guide, read by a helper: the 5-24 V figure is pin 15 of the 24-pin interface; the guide has no mention of EOS or BNC",
+     "must-fix", "measured on the files of four branches. The hold exists only inside the board's review folders on PR 653 (review/installed/BENCH.md item 10, 'before J3 is plugged', b0213cbf; ROUNDS.md line 153); no receiving sheet (PR 505 procedures/01-receiving.md), bring-up list (PR 649) or procedure has it. The same bench list, 'do them in order', drives the laser's gate input from a function generator at 12 V in item 8, before item 10 measures it; and PR 505 procedures/06d-alignment.md rule 12 (9fe69080) says 'Never a function generator, a jumper or a wire on the laser's modulation input'", "IPG's YLR user guide, read by two helpers independently: the 5-24 V figure is pin 15 of the 24-pin interface ('Modulation + Digital Input 5 to 24 VDC'); the guide has no mention of EOS or of a BNC. Calculated by me: into 50 ohm the board pushes 73 to 91 mA (its isolated supply is rated 83 mA) and 0.27 to 0.41 W into the termination; into a 5 V logic input, 54 to 80 mA flows in its clamp. That arithmetic is not an independent check: the round 6 circuit review's finding S1 has the same case (53 to 79 mA) and the same hold. What this row adds is that the hold is in no document the person connecting the laser will read, and that the bench list drives the input before it measures it",
      "one line where the person connecting the laser will read it (PR 505's receiving sheet and control/README.md section 5): J3 stays unplugged, and no generator goes on the input above 5 V, until the BNC's resistance and open-circuit voltage are written down. Put BENCH item 10 before item 8. Correct '5 V CMOS' to 12 V", "Sterling or whoever unpacks the laser; PR 505's and PR 653's next pass", "before the board or a generator is first connected to the laser"),
     ("C-28", "part", "PERMIT RESET: the button the software asks the operator to press",
      "PR 556 6b4855a control/ftctl/scanctl.py lines 227-228 (7a28119c); PR 505 59cf1d8 procedures/06a-operating-sop.md line 129 (9fe69080)", "'press PERMIT RESET at the station'; 'the scan controller board's panel button on J9'. Needed before every build, and again whenever a permit drops",
@@ -324,9 +327,9 @@ CON_C = [
      "later (for the safety audit)", "measured on the files", "", "rerun safety_kit.py at 400 W", "the owner of day0/", "before eyewear and the barrier are ordered (Jan 4)"),
     # ---- added Dec 29 from two more of my own runs: every piece built on four heads, and the committed STEP files against their source ----
     ("C-32", "part", "What holds the dump and its lens at S2",
-     "PR 517 4395741 fab/parts.py mk31() lines 3390-3468 (31896bd4, Dec 18), with a posted program fab/gcode/MK-31_B.ngc; PR 294 499a3a4 cad/ft_model.py lines 1346-1353 and cad/vendor/laser-optics/lo_parts.py dump_stand() (755ca3e0); shop/out/jan4.csv row B0330 (a308c8c4)", "a stand MK-31 (a D88.9 plate on three legs with an M6 boss) for the EKSMA 990-0820 dump, D80 x 140 with an M6 tap in its base; the Jan 4 list still buys its M6 x 30 screw",
+     "PR 517 4395741 fab/parts.py mk31() lines 3390-3468 (31896bd4, Dec 18), with a posted program fab/gcode/MK-31_B.ngc; PR 294 499a3a4 cad/ft_model.py lines 1346-1353 (755ca3e0) and cad/vendor/laser-optics/lo_parts.py dump_stand() (7dd2f8c8); shop/out/jan4.csv row B0330 (a308c8c4)", "a stand MK-31 (a D88.9 plate on three legs with an M6 boss) for the EKSMA 990-0820 dump, D80 x 140 with an M6 tap in its base; the Jan 4 list still buys its M6 x 30 screw",
      "PR 294 budget-35k/bought.csv row L9 (154942fd); README.md section 3.2 item 4 (57e3c952)", "the dump bought is Kentek's ABD-2CNP, sold without a stand, with a D6 mm lens (Edmund 21-027) held about 120 mm above the focal plane and centered on the beam",
-     "the Kentek; nothing is drawn to hold it or its lens", "the EKSMA was not bought, and MK-31 exists only on PR 517",
+     "the Kentek; nothing is drawn to hold it or its lens", "the EKSMA was not bought. The stand is in the CAD model and the BOM on every head; as a made piece with a program it exists only on PR 517",
      "should-fix", "simulated: checks/pieces_by_head.json: of the four heads whose drawing source differs, only PR 517 builds MK-31, from the EKSMA's dimensions (M.LO.EKS). Measured on the files: on all 14 heads no file under cad/ or fab/ names the Kentek", "Kentek's product page (read through the lab's browser rig): the body is 137.9 x 69.8 x 69.8 mm, 'No Stand', with four 4-40 holes on its front face and a stand sold separately; the page gives no mounting thread. The Dec 19 review says the same and set dates that have no work behind them yet (shop/rubber-duck-dec18.md lines 1164, 1266 and 1299: 'stand and holder not drawn', 'drawn by Jan 6, made by Jan 11')",
      "draw the Kentek's stand and the lens holder (the holder sets the lens within about 0.5 mm of the beam: checks/dump_small_circle.py), or buy Kentek's stand and make only the holder; drop MK-31's EKSMA version and screw row B0330 when PR 517 merges", "a CAD run on PR 294, after Sterling says which of the two", "drawn by Jan 6 and made by Jan 11, for the power check about Jan 13"),
     ("C-33", "part", "Beam tube MK-10a: the stock its lathe programs are written for",
@@ -364,9 +367,48 @@ OVERRIDE = {
 # Second checks the parent ran on a slice's row; appended to that row's second_check.
 SECOND = {
     "L08": "Mouser's API, read 2026-12-28 23:40 UTC (checks/vendor-stock-2026-12-28.csv): the list's key switch HW1K-2PB11 has 0 in stock and its 4-hole box FB3W-413Z 0 in stock with 189 days' lead; PR 506's key switch XB5AG21 has 27 in stock, its 5-hole box FB3W-512Z 0; both door switches are in stock",
-    "E-04": "Mean Well's HDR-150 spec sheet read directly by the parent: the 15 V model adjusts 13.5-18 V and its over-voltage protection acts at 18.8-22.5 V",
+    "E-04": "Mean Well's HDR-150 spec sheet read directly by the parent and again by a second helper: the 15 V model adjusts 13.5-18 V and its over-voltage protection acts at 18.8-22.5 V",
     "L03": "Mouser's API, 2026-12-28: HDR-150-15, 38 in stock",
 }
+
+
+# Corrections to the two slices' rows after the at-source recheck of Dec 29 (reviews/recheck-at-source.csv): each is
+# (id, field, text as the slice wrote it, corrected text). The slices' own files keep what was first written.
+PATCH = [
+    ("L01", "place_b", "(PR 294 499a3a4; a308c8c4, Dec 19); cooling/series.md header (1cef963d, Dec 19)",
+     "(PR 294 499a3a4; cooling.csv af4cc85c and jan4.csv a308c8c4, Dec 19); cooling/series.md header (57e3c952, Dec 19)"),
+    ("L02", "current", "Round 6 on PR 653, not ordered; the earlier order's cancellation was requested Dec 26",
+     "Round 6 on PR 653, not ordered. On the earlier order two statements differ: Sterling's facts say JLCPCB was asked on Dec 26 to cancel it; "
+     "bought.csv, budget-35k/README.md and shop/order-now.md on PR 294 say 'cancelled and refunded Dec 21'. Either way no board is on order"),
+    ("L02", "fix", "set bought.csv A30 to 'not ordered (rev A canceled)'",
+     "set bought.csv A30 to 'not ordered (rev A canceled)' with the date the refund was confirmed"),
+    ("L03", "place_b", "(PR 294 499a3a4; a308c8c4)", "(PR 294 499a3a4; jan4.csv a308c8c4, power.csv eb680683)"),
+    ("L03", "current", "the only other 15 V model named is the LRS-100-15 it was chosen over (parts.csv L6)",
+     "under fast-track/ the only other 15 V model named is the LRS-100-15 it was chosen over (parts.csv L6; an option study under pareto/controls/ also names the HRP-150-15)"),
+    ("L04", "place_a", "(PR 294 499a3a4; a308c8c4)", "(PR 294 499a3a4; jan4.csv a308c8c4, power.csv eb680683)"),
+    ("L05", "why", "The Saginaw part number is in 115 files on PR 294 (24 under cad/, 18 under bom-full/, 8 under shop/); Wiegmann is named in 2, as an untried candidate of another model (N412161208SSC)",
+     "Under fast-track/ the Saginaw part number is in 116 files on PR 294 (24 under cad/, 18 under bom-full/, 8 under shop/) and Wiegmann is named in 2, as an untried candidate of another model (N412161208SSC). "
+     "Outside it, the Dec 12 chamber and safety studies (desktop-lpbf/pareto/) name SSN4161208 in 16 files on every head and fit-check its maker's STEP (C-01a). Corrected Dec 29: the counts were first given without that scope"),
+    ("L05", "second_check", "none names SSN4161208; Wiegmann is named in 2 files on PRs 294, 649 and 653 and in none on the others)",
+     "none names SSN4161208 under fast-track/; Wiegmann is named there in 2 files on PRs 294, 649 and 653 and in none on the others)"),
+    ("L05", "second_check", "An estimate, not a maker's figure",
+     "An estimate, not a maker's figure; the maker's STEP agrees, with 1.88 mm walls (checks/wiegmann_step.json)"),
+    ("L06", "place_a", "(PR 294 499a3a4; last written a308c8c4, Dec 19 06:13 UTC)",
+     "(PR 294 499a3a4; jan4.csv last written a308c8c4, Dec 19 06:13 UTC; the summary and totals eb680683, 05:07; the document ef2f4339, 06:18)"),
+    ("L07", "value_b", "517's gas monitoring 5 (about $1,000)",
+     "517's powder lines 5 (the build powder, its hazmat freight, a bar, cans and isopropyl alcohol; about $1,000)"),
+    ("L07", "value_b", "506's wiring 23 (about $1,000)",
+     "506's wiring 23 (about $1,000; one of them, a third D4DS-K1 key, is one more of a part the list already carries)"),
+    ("E-04", "why", "16.5 V is the head limit, not a target; no step list has the check",
+     "16.5 V is the head limit, not a target. The check is in the every-step video storyboard on every head (video/every-step/ch4/STORYBOARD.md lines 24-25 and 106, 6b365f70: "
+     "'set each supply to about 15.3 volts', every pin metered with the head unplugged) and in none of the five step lists a builder works from. Corrected Dec 29: this row first said nothing sets or checks it"),
+    ("E-04", "fix", "add one line to the head power-up list", "copy the storyboard's two steps into the head power-up list and the bring-up list"),
+    ("E-14b", "value_a", "17.4 A, the CW-6000DN alone (87 % of 20 A); no row for the booster",
+     "17.4 A, the CW-6000DN alone (87 % of 20 A); no row for the booster on circuit C. Row F of the same file has the loop pump's 5.0 A on 'a 120 V receptacle with 5 A to spare, not B', "
+     "and the change list's A37 line allows either (corrected Dec 29: this row first said the budget has no row for the booster)"),
+    ("E-14b", "fix", "change circuit C row to the chiller plus the booster; correct 16.3 A to 17.4 A",
+     "say in both files whether the booster is on circuit C or on row F's receptacle, and name the relay that switches it; correct 16.3 A to 17.4 A"),
+]
 
 
 def norm_rating(r):
@@ -421,6 +463,14 @@ def main():
     con = [dict(zip(HDR, row)) for row in CON_C]
     for sl in ("ledger", "electrical"):
         con += read_csv(HERE / sl / "contradictions.csv")
+    done = set()
+    for r in con:
+        for i, (rid, field, old, new) in enumerate(PATCH):
+            if r["id"] == rid:
+                assert r[field].count(old) == 1, (rid, field, old[:60])
+                r[field] = r[field].replace(old, new)
+                done.add(i)
+    assert len(done) == len(PATCH), sorted(set(range(len(PATCH))) - done)
     for r in con:
         if r["id"] in OVERRIDE:
             r["rating"] = OVERRIDE[r["id"]]

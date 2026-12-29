@@ -1,0 +1,1214 @@
+{
+ "solids": 37,
+ "body": {
+  "x": [
+   -152.4,
+   152.4
+  ],
+  "y": [
+   -203.2,
+   203.2
+  ],
+  "z": [
+   -0.0,
+   223.55
+  ]
+ },
+ "door_pan": {
+  "x": [
+   -133.39,
+   135.18
+  ],
+  "y": [
+   -185.23,
+   185.23
+  ],
+  "z": [
+   207.23,
+   229.45
+  ]
+ },
+ "wall_mm": {
+  "back": 1.88,
+  "sides": [
+   1.88,
+   1.88
+  ],
+  "ends": [
+   1.88,
+   1.88
+  ],
+  "door_skin": 1.88,
+  "saginaw_model": 1.905
+ },
+ "opening": {
+  "x": [
+   -117.48,
+   117.48
+  ],
+  "y": [
+   -168.28,
+   168.28
+  ],
+  "size": [
+   234.96,
+   336.56
+  ],
+  "lip_top_z": 223.55,
+  "saginaw": [
+   241.3,
+   342.9
+  ]
+ },
+ "door": {
+  "size": [
+   268.57,
+   370.46
+  ],
+  "saginaw_size": [
+   295.28,
+   393.7
+  ],
+  "inner_face_z": 227.57,
+  "outer_face_z": 229.45,
+  "inner_face_above_inside_floor": 225.69,
+  "saginaw_LID_IN": 226.52,
+  "lower_than_saginaw_inner": 0.83,
+  "lower_than_saginaw_outer": 0.88,
+  "note": "the STEP draws the gasket 2.33 mm into the collar's lip, so the built height depends on how far the clamps compress it"
+ },
+ "studs": {
+  "each": [
+   {
+    "at": [
+     -92.07,
+     -142.88
+    ],
+    "diameters": [
+     8.38,
+     15.88
+    ],
+    "collar_top_above_floor": 25.4,
+    "top_above_floor": 41.27
+   },
+   {
+    "at": [
+     -92.07,
+     142.87
+    ],
+    "diameters": [
+     8.38,
+     15.88
+    ],
+    "collar_top_above_floor": 25.4,
+    "top_above_floor": 41.27
+   },
+   {
+    "at": [
+     92.08,
+     -142.88
+    ],
+    "diameters": [
+     8.38,
+     15.88
+    ],
+    "collar_top_above_floor": 25.4,
+    "top_above_floor": 41.27
+   },
+   {
+    "at": [
+     92.08,
+     142.88
+    ],
+    "diameters": [
+     8.38,
+     15.88
+    ],
+    "collar_top_above_floor": 25.4,
+    "top_above_floor": 41.27
+   }
+  ],
+  "pattern": [
+   184.14,
+   285.76
+  ],
+  "saginaw_pattern": [
+   184.15,
+   285.75
+  ],
+  "saginaw_collar_top": 12.7,
+  "saginaw_top": 28.57
+ },
+ "feet": {
+  "each": [
+   {
+    "x": [
+     95.25,
+     146.05
+    ],
+    "y": [
+     -234.95,
+     -171.45
+    ],
+    "z": [
+     -3.18,
+     -0.0
+    ]
+   },
+   {
+    "x": [
+     -146.05,
+     -95.25
+    ],
+    "y": [
+     171.45,
+     234.95
+    ],
+    "z": [
+     -3.18,
+     -0.0
+    ]
+   },
+   {
+    "x": [
+     -146.05,
+     -95.25
+    ],
+    "y": [
+     -234.95,
+     -171.45
+    ],
+    "z": [
+     -3.18,
+     -0.0
+    ]
+   },
+   {
+    "x": [
+     95.25,
+     146.05
+    ],
+    "y": [
+     171.45,
+     234.95
+    ],
+    "z": [
+     -3.18,
+     -0.0
+    ]
+   }
+  ],
+  "thickness": 3.18,
+  "holes": [
+   [
+    6.35,
+    111.91,
+    174.63
+   ],
+   [
+    6.35,
+    111.91,
+    231.77
+   ],
+   [
+    6.35,
+    129.39,
+    174.63
+   ],
+   [
+    6.35,
+    129.39,
+    231.77
+   ],
+   [
+    11.13,
+    120.65,
+    187.32
+   ],
+   [
+    11.13,
+    120.65,
+    187.33
+   ],
+   [
+    11.13,
+    120.65,
+    219.07
+   ],
+   [
+    11.13,
+    120.65,
+    219.08
+   ],
+   [
+    12.7,
+    101.6,
+    177.8
+   ],
+   [
+    12.7,
+    101.6,
+    228.6
+   ],
+   [
+    12.7,
+    139.7,
+    177.8
+   ],
+   [
+    12.7,
+    139.7,
+    228.6
+   ]
+  ],
+  "beyond_each_end": 31.75
+ },
+ "on_the_rim": [
+  {
+   "x": [
+    120.75,
+    140.09
+   ],
+   "y": [
+    -12.7,
+    12.7
+   ],
+   "z": [
+    203.2,
+    234.45
+   ]
+  },
+  {
+   "x": [
+    130.13,
+    146.3
+   ],
+   "y": [
+    -26.99,
+    26.99
+   ],
+   "z": [
+    209.79,
+    225.98
+   ]
+  },
+  {
+   "x": [
+    -131.51,
+    128.25
+   ],
+   "y": [
+    -178.31,
+    178.3
+   ],
+   "z": [
+    221.22,
+    227.57
+   ]
+  },
+  {
+   "x": [
+    -86.87,
+    -78.31
+   ],
+   "y": [
+    -133.66,
+    -125.1
+   ],
+   "z": [
+    214.87,
+    227.57
+   ]
+  },
+  {
+   "x": [
+    -148.72,
+    -129.93
+   ],
+   "y": [
+    -165.1,
+    165.1
+   ],
+   "z": [
+    205.11,
+    222.99
+   ]
+  },
+  {
+   "x": [
+    -147.07,
+    -144.02
+   ],
+   "y": [
+    -165.1,
+    165.1
+   ],
+   "z": [
+    206.76,
+    209.8
+   ]
+  },
+  {
+   "x": [
+    -148.72,
+    -120.15
+   ],
+   "y": [
+    -165.1,
+    165.1
+   ],
+   "z": [
+    203.2,
+    211.46
+   ]
+  },
+  {
+   "x": [
+    -15.88,
+    15.87
+   ],
+   "y": [
+    -211.09,
+    -183.31
+   ],
+   "z": [
+    203.44,
+    225.66
+   ]
+  },
+  {
+   "x": [
+    -6.6,
+    6.6
+   ],
+   "y": [
+    -204.95,
+    -191.74
+   ],
+   "z": [
+    206.61,
+    231.76
+   ]
+  },
+  {
+   "x": [
+    -6.35,
+    6.35
+   ],
+   "y": [
+    -204.69,
+    -191.99
+   ],
+   "z": [
+    222.26,
+    223.02
+   ]
+  },
+  {
+   "x": [
+    -7.02,
+    7.02
+   ],
+   "y": [
+    -205.37,
+    -191.32
+   ],
+   "z": [
+    218.1,
+    222.6
+   ]
+  },
+  {
+   "x": [
+    -28.58,
+    28.57
+   ],
+   "y": [
+    -204.3,
+    -170.95
+   ],
+   "z": [
+    202.57,
+    217.5
+   ]
+  },
+  {
+   "x": [
+    -15.88,
+    15.87
+   ],
+   "y": [
+    183.31,
+    211.09
+   ],
+   "z": [
+    203.44,
+    225.66
+   ]
+  },
+  {
+   "x": [
+    -6.6,
+    6.6
+   ],
+   "y": [
+    191.74,
+    204.95
+   ],
+   "z": [
+    206.61,
+    231.76
+   ]
+  },
+  {
+   "x": [
+    -6.35,
+    6.35
+   ],
+   "y": [
+    191.99,
+    204.69
+   ],
+   "z": [
+    222.26,
+    223.02
+   ]
+  },
+  {
+   "x": [
+    -7.02,
+    7.02
+   ],
+   "y": [
+    191.32,
+    205.37
+   ],
+   "z": [
+    218.1,
+    222.6
+   ]
+  },
+  {
+   "x": [
+    -28.58,
+    28.57
+   ],
+   "y": [
+    170.95,
+    204.3
+   ],
+   "z": [
+    202.56,
+    217.5
+   ]
+  },
+  {
+   "x": [
+    132.51,
+    160.29
+   ],
+   "y": [
+    -133.35,
+    -101.6
+   ],
+   "z": [
+    203.44,
+    225.66
+   ]
+  },
+  {
+   "x": [
+    140.94,
+    154.15
+   ],
+   "y": [
+    -124.08,
+    -110.87
+   ],
+   "z": [
+    206.61,
+    231.76
+   ]
+  },
+  {
+   "x": [
+    141.19,
+    153.89
+   ],
+   "y": [
+    -123.83,
+    -111.13
+   ],
+   "z": [
+    222.26,
+    223.02
+   ]
+  },
+  {
+   "x": [
+    140.52,
+    154.57
+   ],
+   "y": [
+    -124.5,
+    -110.45
+   ],
+   "z": [
+    218.1,
+    222.6
+   ]
+  },
+  {
+   "x": [
+    120.15,
+    153.5
+   ],
+   "y": [
+    -146.05,
+    -88.9
+   ],
+   "z": [
+    202.56,
+    217.5
+   ]
+  },
+  {
+   "x": [
+    132.51,
+    160.29
+   ],
+   "y": [
+    101.6,
+    133.35
+   ],
+   "z": [
+    203.44,
+    225.66
+   ]
+  },
+  {
+   "x": [
+    140.94,
+    154.15
+   ],
+   "y": [
+    110.87,
+    124.08
+   ],
+   "z": [
+    206.61,
+    231.76
+   ]
+  },
+  {
+   "x": [
+    141.19,
+    153.89
+   ],
+   "y": [
+    111.12,
+    123.82
+   ],
+   "z": [
+    222.26,
+    223.02
+   ]
+  },
+  {
+   "x": [
+    140.52,
+    154.57
+   ],
+   "y": [
+    110.45,
+    124.5
+   ],
+   "z": [
+    218.1,
+    222.6
+   ]
+  },
+  {
+   "x": [
+    120.15,
+    153.5
+   ],
+   "y": [
+    88.9,
+    146.05
+   ],
+   "z": [
+    202.56,
+    217.5
+   ]
+  }
+ ],
+ "back_holes": [
+  [
+   3.56,
+   150.82,
+   201.62
+  ]
+ ],
+ "door_datum": {
+  "saginaw_door_model": [
+   [
+    -224.85000000000002,
+    168.85000000000002
+   ],
+   [
+    -100.28999999999999,
+    194.99000000000004
+   ]
+  ],
+  "wiegmann_door_model": [
+   [
+    -213.23,
+    157.23
+   ],
+   [
+    -90.18,
+    178.39
+   ]
+  ],
+  "corner_shift_mm": [
+   11.62,
+   10.11
+  ],
+  "note": "O51001 takes its G54 from the door's corner; run from the Wiegmann door's corner, every door hole lands this far (x, y) from where the model wants it"
+ },
+ "pr504_holes": [
+  {
+   "face": "left",
+   "name": "3/8 in. feed bulkhead union (Brennan N2700-LN-06-06-SS)",
+   "d": 14.6,
+   "c": [
+    0.0,
+    -87.8,
+    8.0
+   ],
+   "below_wall_top_mm": 123.29,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "right",
+   "name": "M25 gland, the dump's water lines (E8)",
+   "d": 25.5,
+   "c": [
+    0.0,
+    0.0,
+    -33.7
+   ],
+   "below_wall_top_mm": 159.54,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "left",
+   "name": "light port (MK-21a, MON2)",
+   "d": 28.0,
+   "c": [
+    0.0,
+    0.0,
+    61.44
+   ],
+   "below_wall_top_mm": 63.15,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "right",
+   "name": "1/2 in. exhaust bulkhead union (Brennan N2700-LN-08-08-SS)",
+   "d": 19.5,
+   "c": [
+    0.0,
+    54.25,
+    8.5
+   ],
+   "below_wall_top_mm": 120.34,
+   "under_a_clamp_or_hasp_by_mm": 119.7,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "right",
+   "name": "M25 gland, the dump's water lines (E8)",
+   "d": 25.5,
+   "c": [
+    0.0,
+    115.0,
+    -33.7
+   ],
+   "below_wall_top_mm": 159.54,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "back",
+   "name": "1/2 in. exhaust bulkhead union (Brennan N2700-LN-08-08-SS)",
+   "d": 19.5,
+   "c": [
+    -170.0,
+    0.0,
+    8.5
+   ],
+   "below_wall_top_mm": 120.34,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "back",
+   "name": "M16 cable gland",
+   "d": 16.0,
+   "c": [
+    -125.4,
+    0.0,
+    40.0
+   ],
+   "below_wall_top_mm": 90.59,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "back",
+   "name": "M16 cable gland",
+   "d": 16.0,
+   "c": [
+    -95.0,
+    0.0,
+    -10.0
+   ],
+   "below_wall_top_mm": 140.59,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "light port (MK-21a, MON3)",
+   "d": 28.0,
+   "c": [
+    0.0,
+    0.0,
+    60.91
+   ],
+   "below_wall_top_mm": 63.68,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "back",
+   "name": "thermocouple union, 13/64 in. (box-air TC, Swagelok SS-100-61BT)",
+   "d": 5.16,
+   "c": [
+    110.0,
+    0.0,
+    30.0
+   ],
+   "below_wall_top_mm": 106.01,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "floor",
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "d": 5.5,
+   "c": [
+    -12.5,
+    -12.5,
+    0.0
+   ],
+   "verdict": "clear of the feet"
+  },
+  {
+   "face": "floor",
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "d": 5.5,
+   "c": [
+    -12.5,
+    12.5,
+    0.0
+   ],
+   "verdict": "clear of the feet"
+  },
+  {
+   "face": "floor",
+   "name": "rod hole (MK-07 gland under it)",
+   "d": 20.0,
+   "c": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "verdict": "clear of the feet"
+  },
+  {
+   "face": "floor",
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "d": 5.5,
+   "c": [
+    12.5,
+    -12.5,
+    0.0
+   ],
+   "verdict": "clear of the feet"
+  },
+  {
+   "face": "floor",
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "d": 5.5,
+   "c": [
+    12.5,
+    12.5,
+    0.0
+   ],
+   "verdict": "clear of the feet"
+  },
+  {
+   "face": "door",
+   "name": "camera port (MK-19b)",
+   "d": 28.0,
+   "c": [
+    -95.0,
+    -50.0,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 8.48,
+   "to_opening_edge_saginaw": 11.65,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window bore (MK-02a/b/c stack)",
+   "d": 94.0,
+   "c": [
+    0.0,
+    -6.5,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 18.98,
+   "to_opening_edge_saginaw": 22.15,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 0 de",
+   "d": 3.4,
+   "c": [
+    55.0,
+    -6.5,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 64.28,
+   "to_opening_edge_saginaw": 67.45,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 45 d",
+   "d": 3.4,
+   "c": [
+    38.89,
+    32.39,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 99.69,
+   "to_opening_edge_saginaw": 102.86,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 90 d",
+   "d": 3.4,
+   "c": [
+    0.0,
+    48.5,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 112.28,
+   "to_opening_edge_saginaw": 115.45,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 135 ",
+   "d": 3.4,
+   "c": [
+    -38.89,
+    32.39,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 103.17,
+   "to_opening_edge_saginaw": 106.34,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 180 ",
+   "d": 3.4,
+   "c": [
+    -55.0,
+    -6.5,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 64.28,
+   "to_opening_edge_saginaw": 67.45,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 225 ",
+   "d": 3.4,
+   "c": [
+    -38.89,
+    -45.39,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 25.39,
+   "to_opening_edge_saginaw": 28.56,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 270 ",
+   "d": 3.4,
+   "c": [
+    -0.0,
+    -61.5,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 9.28,
+   "to_opening_edge_saginaw": 12.45,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 315 ",
+   "d": 3.4,
+   "c": [
+    38.89,
+    -45.39,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 25.39,
+   "to_opening_edge_saginaw": 28.56,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "MK-19b M3, clearance (camera port block, 225 deg)",
+   "d": 3.4,
+   "c": [
+    -110.2,
+    -65.2,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 5.58,
+   "to_opening_edge_saginaw": 8.75,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "MK-19b M3, clearance (camera port block, 315 deg)",
+   "d": 3.4,
+   "c": [
+    -79.8,
+    -65.2,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 5.58,
+   "to_opening_edge_saginaw": 8.75,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "MK-19b M3, clearance (camera port block, 45 deg)",
+   "d": 3.4,
+   "c": [
+    -79.8,
+    -34.8,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 35.98,
+   "to_opening_edge_saginaw": 39.15,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "door",
+   "name": "MK-19b M3, clearance (camera port block, 135 deg)",
+   "d": 3.4,
+   "c": [
+    -110.2,
+    -34.8,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 35.98,
+   "to_opening_edge_saginaw": 39.15,
+   "verdict": "inside the opening; position must be re-referenced to the Wiegmann's door"
+  },
+  {
+   "face": "left",
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "d": 3.4,
+   "c": [
+    0.0,
+    -17.0,
+    44.44
+   ],
+   "below_wall_top_mm": 92.46,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "left",
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "d": 3.4,
+   "c": [
+    0.0,
+    -17.0,
+    78.44
+   ],
+   "below_wall_top_mm": 58.46,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "left",
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "d": 3.4,
+   "c": [
+    0.0,
+    17.0,
+    44.44
+   ],
+   "below_wall_top_mm": 92.46,
+   "under_a_clamp_or_hasp_by_mm": 91.82,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "left",
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "d": 3.4,
+   "c": [
+    0.0,
+    17.0,
+    78.44
+   ],
+   "below_wall_top_mm": 58.46,
+   "under_a_clamp_or_hasp_by_mm": 57.82,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "d": 3.4,
+   "c": [
+    -17.0,
+    0.0,
+    43.91
+   ],
+   "below_wall_top_mm": 92.99,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "d": 3.4,
+   "c": [
+    -17.0,
+    0.0,
+    77.91
+   ],
+   "below_wall_top_mm": 58.99,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "d": 3.4,
+   "c": [
+    17.0,
+    0.0,
+    43.91
+   ],
+   "below_wall_top_mm": 92.99,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "d": 3.4,
+   "c": [
+    17.0,
+    0.0,
+    77.91
+   ],
+   "below_wall_top_mm": 58.99,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "lid switch D4NS-2CF, M4 x 40 clearance (lower lobe)",
+   "d": 4.5,
+   "c": [
+    142.0,
+    0.0,
+    102.72
+   ],
+   "below_wall_top_mm": 33.62,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "front",
+   "name": "lid switch D4NS-2CF, M4 x 40 clearance (lower lobe)",
+   "d": 4.5,
+   "c": [
+    122.0,
+    0.0,
+    102.72
+   ],
+   "below_wall_top_mm": 33.62,
+   "under_a_clamp_or_hasp_by_mm": null,
+   "verdict": "wall is plain here; re-reference to the Wiegmann's walls"
+  },
+  {
+   "face": "door",
+   "name": "latch cutout, SCE-DLSBB moved to the door's corner (STEP y -160)",
+   "d": 20.12,
+   "c": [
+    -188.0,
+    -43.14,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": -1.78,
+   "to_opening_edge_saginaw": 1.39,
+   "verdict": "latch cutout: the Wiegmann has no latch"
+  },
+  {
+   "face": "door",
+   "name": "latch cutout, SCE-DLSBB moved to the door's corner (STEP y +120)",
+   "d": 20.12,
+   "c": [
+    92.0,
+    -43.14,
+    0.0
+   ],
+   "to_opening_edge_wiegmann": 19.28,
+   "to_opening_edge_saginaw": 22.45,
+   "verdict": "latch cutout: the Wiegmann has no latch"
+  }
+ ],
+ "pr504_summary": {
+  "left: wall is plain here; re-reference to the Wiegmann's walls": 6,
+  "right: wall is plain here; re-reference to the Wiegmann's walls": 3,
+  "back: wall is plain here; re-reference to the Wiegmann's walls": 4,
+  "front: wall is plain here; re-reference to the Wiegmann's walls": 7,
+  "floor: clear of the feet": 5,
+  "door: inside the opening; position must be re-referenced to the Wiegmann's door": 14,
+  "door: latch cutout: the Wiegmann has no latch": 2
+ }
+}

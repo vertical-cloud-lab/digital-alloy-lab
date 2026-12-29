@@ -6,16 +6,18 @@ price that two places state differently. Nothing here was measured on hardware. 
 was edited.
 
 **Is this part of FT-1 ready for the Jan 4 orders and machining? Ready after named changes.** No finding stops
-the orders outright. Of the 79 made pieces, three wait on the box's measurements and the ones drawn for the old
-piston wait on the piston's layout; the rest can be machined as planned. The named changes:
+the orders outright. Of the 79 made pieces, the deck plate has to be redrawn first (its stud holes fit neither box as
+the shop file draws them) and the ones drawn for the old piston wait on the piston's layout; the rest can be
+machined as planned. The named changes:
 
-- **Before ordering on Jan 4:** regenerate the list from a corrected ledger; measure the Wiegmann (about Dec 30)
-  and hold the frame's box rails and the cut-outside rows for the deck plate and the cover-slide holder cover
-  until its numbers are in; choose the piston's layout before the bench, screw and rails are ordered; read the
+- **Before ordering on Jan 4:** regenerate the list from a corrected ledger; decide whether the Wiegmann's feet
+  stay or come off before the frame is ordered (four posts are 3.2 mm shorter if they stay), and check five things
+  on the box when it lands (about Dec 30); choose the piston's layout before the bench, screw and rails are ordered; read the
   laser's inlet and its collimator's label before the cord and the dump lens are ordered; add the PERMIT RESET
   button and the heartbeat's parts; decide whether to buy the percent-oxygen transmitter or carry the software
   change that runs without it.
-- **Before machining (Jan 4-6):** cut no box hole, and no long beam tube, from today's programs; answer the
+- **Before machining (Jan 4-6):** cut no box hole from today's programs (the door program would land 15 mm off
+  on the Wiegmann's door), no deck plate with the shop file's stud holes and no long beam tube; answer the
   machining vendor on the MK-05 discs.
 - **Before the laser is first connected or fired (no order waits on these):** measure the laser's gate input
   before the board or a generator is plugged into it; write the one power check the dump, the board and the
@@ -24,31 +26,37 @@ piston wait on the piston's layout; the rest can be machined as planned. The nam
 
 ## The five findings that matter most
 
-1. **The box that is coming is not the box the machine is drawn around.** A Wiegmann SSN4161208 arrives about
-   Dec 30. Every branch still describes the Saginaw box. The Wiegmann closes with clamps instead of latches, stands
-   on outside feet instead of bolting through its back, and has a rolled lip and a door of another shape; its wall
-   thickness and its panel studs' thread are not published. The frame order, six shop programs (41 holes), the
-   beam tube's length and the pressure-relief window all take their numbers from the Saginaw, and the deck
-   plate's stud holes are drawn two ways. The hole list needs reconciling too: 15 of the 41 programmed
-   holes are for the camera and lights that were deferred, and the four gas ports the gas design needs are in no
-   program. Measure the box before ordering the frame's box rails or cutting any hole in it. Of the 79 made
-   pieces, only three have to wait for it: the deck plate (its stud holes), and the cover-slide holder cover and
-   the long beam tube (both follow the door's height millimeter for millimeter) (C-01, C-20).
+1. **The box that is coming is not the box the machine is drawn around, and nothing in the build folder says
+   so.** A Wiegmann SSN4161208 arrives about Dec 30; every file under `fast-track/` still describes the Saginaw.
+   The repo did fit this exact box into FT-1's model on Dec 12, from its maker's CAD file, in an option study
+   outside the build folder; I measured the same file again with my own code. The body, the wall (1.88 mm) and
+   the floor studs' positions are the same, so most of the design carries over. Four things do not:
+   - It has no holes in its back and stands on four feet that look welded on. The frame is drawn for a box
+     screwed through its back to rails 10.50 in. apart. Decide before the frame is ordered on Jan 4: the feet
+     come off, or the box rides 3.2 mm higher and four posts are cut 3.2 mm shorter.
+   - Its door is 27 mm narrower and 23 mm shorter and closes with clamps. The shop's door program measures from
+     the door's corner: run as posted, it bores the window 15 mm off the beam.
+   - Its floor studs' collars stand 25.4 mm high, not 12.7, and the shop file's deck plate has 5.5 mm stud holes
+     that fit neither box.
+   - Its door sits 0.8 mm lower, which changes the cover-slide holder cover and the long beam tube by that much.
+
+   The hole list needs reconciling too: 15 of the 41 programmed features are for the camera and lights that were
+   deferred, and the four gas ports the gas design needs are in no program (C-01, C-20).
 2. **The piston that was chosen has no drawings and does not fit under the box.** The plan is a ball-screw piston
    built at BYU. The CAD and shop files still carry the Zaber stage that was not bought, the only fit check says
    the drive is too long for the space under the box (by 85 to 157 mm, depending on the screw), and nothing that
    seals the rod where it leaves the box is on order. The bench, frame, screw and rail lines of the Jan 4 list all
    depend on how this is solved (C-13, C-04, C-06).
 3. **Nothing that fires the laser can run as written, and two of the plans could hurt the used laser.** The
-   first full-power check is written four ways. Two scan a 10 mm circle into the dump; the dump that was bought
-   takes the beam through a 6 mm lens, so that circle would put 73 to 100 % of the power on the lens's rim and
-   holder. The third parks the beam, which the scan controller refuses, and the controller caps power at 300 W,
-   below the 360 W pass mark. A version that fits all of them exists (a 0.5 mm circle at 200 mm/s, gated in
-   bursts of about 50 ms). The same controller refuses all four committed programs: both first-light ladder
+   first full-power check is written five ways. Two scan a 10 mm circle into the dump and one rasters a 10 mm
+   square; the dump that was bought takes the beam through a 6 mm lens, so the circle would put 73 to 100 % of
+   the power on the lens's rim and holder. Two park the beam, which the scan controller refuses, and the
+   controller caps power at 300 W, below the 360 W pass mark. A version that fits all of them exists (a 0.5 mm
+   circle at 200 mm/s, gated in bursts of 49 ms). The same controller refuses all four committed programs: both first-light ladder
    programs for power, and 216 to 298 of the first coupons' 500 layers. And the process plan keeps every line
    above 50 W at least 30 mm from the lens axis until the head is tilted, to keep reflected light out of the
-   laser's fiber, while the software enforces 15 mm: about half of what the committed programs burn is inside
-   the 30 mm. And nothing is drawn to hold the dump or its lens: the only stand in the repo is for the dump that
+   laser's fiber, while the software enforces 15 mm: about half of what the two ladder programs and the first
+   coupons burn, and an eighth of the T3 bars, is inside the 30 mm. And nothing is drawn to hold the dump or its lens: the only stand in the repo is for the dump that
    was not bought, and the stand and lens holder asked for on Dec 19 (drawn by Jan 6, made by Jan 11) are on no
    branch. The rest is writing and regenerating, due before the laser first runs at power (about Jan 13), with
    nothing to order unless the answer to the keep-out is a tilt mount (C-08, C-21, C-22, C-32).
@@ -66,8 +74,9 @@ piston wait on the piston's layout; the rest can be machined as planned. The nam
    "measure it before plugging in" is written only inside the board's review folders, and one bench list drives
    that input at 12 V two steps before it measures it (C-27). The Laser Safety Officer sheet gives a 20 ms stop
    time where the design's own safety path takes up to 515 ms, and 1,015 ms with one loop failed (known, on hold;
-   E-01). And no step sets or meters the head's ±15 V supplies before the head is plugged in: they trim up to
-   18 V, the head's limit is 16.5 V, and the supply's own over-voltage trip starts at 18.8 V (E-04).
+   E-01). And the step that sets and meters the head's ±15 V supplies before the head is plugged in is written
+   only in a video storyboard, not in the bring-up list or the procedures: the supplies trim up to 18 V, the
+   head's limit is 16.5 V, and the supply's own over-voltage trip starts at 18.8 V (E-04).
 
 ## What to do, by date
 
@@ -77,18 +86,19 @@ piston wait on the piston's layout; the rest can be machined as planned. The nam
 | Now (the laser arrived Dec 28) | Read the laser's power inlet and the collimator's label (5 or 7.5 mm beam), and photograph the rear connectors (interlock, reset, DA-15). They decide the cord, the breaker request, the mating plugs and which dump lens is ordered | Sterling | E-02, E-12, L04, C-08 |
 | Now, before the board or a function generator is connected to the laser | Measure the laser's gate input at its BNC (resistance, open-circuit voltage) and write it down; J3 stays unplugged until then | Sterling or whoever unpacks the laser | C-27 |
 | Now | Send IPG the back-reflection question with the serial number. The answer decides the 300 W ceiling, the 30 mm keep-out and whether the 400 W acceptance can run inside the return window | Sterling | C-08, C-21, C-22, C-16 |
-| About Dec 30, when the box lands | Measure it (list under C-01) before the frame is ordered or any hole is cut | Sterling or a student | C-01 |
+| About Dec 30, when the box lands | Check five things on it against its maker's CAD file (list under C-01): feet welded or bolted; the door's inner face above the floor with the clamps tight; the studs' thread and collar height; the gauge; the door's outline and the clamps' places | Sterling or a student | C-01 |
+| By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, the four support posts 3.2 mm shorter and a cross plate through the feet's slots | Sterling | C-01c |
 | By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord; a six-hole station with a PERMIT RESET button; the heartbeat's Pico, lead and a USB hub; drop the old piston's bracket pieces), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-14, C-28, C-29 |
 | By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change. Without it, a timer alone says the box is back at air before the lid opens, and nothing in the gas design moves or meters that air (C-35) | Sterling | C-26, C-35 |
-| Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made. Hold the cut-outside rows for the deck plate MK-01 and the cover MK-02e until the box's numbers are in their files (both can wait until Jan 7). Put the larger-bore exhaust parts back on the list if the T3 bed is to run | Sterling | C-01, C-13, C-07 |
-| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs, MK-01's hole pattern, MK-02e and MK-10a from the measured box, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-12 |
+| Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made. Hold the cut-outside row for the deck plate MK-01 until its stud holes are the model's (it can wait until Jan 7); the cover MK-02e can be ordered and faced to the door's measured height. Put the larger-bore exhaust parts back on the list if the T3 bed is to run | Sterling | C-01, C-13, C-07 |
+| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs (the door program first), MK-01's stud holes and clamp cups, MK-02e and MK-10a from the Wiegmann's CAD file and the box itself, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-12 |
 | Jan 4-7, the day the cut-outside rows are ordered | Export the cut files from the merged drawing source that day. The only committed file of the head-plate top flange MK-09d is 72 mm wide where the source draws 95 mm with a slot over the head's power plug | whoever places the rows | C-34 |
 | By Jan 6 (drawn) and Jan 11 (made) | The Kentek dump's stand and its lens holder, or buy Kentek's stand and make only the holder. The stand on PR 517 (MK-31) is for the EKSMA dump | Sterling says which; a CAD run on PR 294 | C-32 |
 | Before the beam tube MK-10a is cut (about Jan 7) | Regenerate its two lathe programs for the 4 in. tube the list buys, with a step that turns the outside down to 95.25 mm. They are written for a 3-3/4 in. tube that the suppliers do not stock | PR 504's next pass | C-33 |
 | Before the cabinet is wired (Jan 5-7) | Say which board carries the ten inputs; add the booster pump and its relay to the electrical lists | Sterling, PR 506's next pass | E-05, E-14 |
-| Before the head's first power-up (about Jan 8-12) | Add the ±15 V set-and-meter step to the bring-up list | PR 649's next pass | E-04 |
-| Before the first power check (about Jan 13) | Write the one power check the Kentek dump, the board and its firmware all allow: a Ø0.5 mm circle at 200 mm/s, five loops a gate (about 50 ms), with the JP1 step and a named owner for the steps over 300 W. Retire the 10 mm circle and the parked beam. Try the board's gate timer on a train of gates on the bench first | PR 508's next pass, with PR 505's and PR 556's | C-08 |
+| Before the head's first power-up (about Jan 8-12) | Copy the storyboard's ±15 V set-and-meter step into the bring-up list and the head's power-up procedure | PR 649's next pass | E-04 |
+| Before the first power check (about Jan 13) | Write the one power check the Kentek dump, the board and its firmware all allow: a Ø0.5 mm circle at 200 mm/s in 8 segments, five loops a gate (49 ms), with the JP1 step and a named owner for the steps over 300 W. Retire the 10 mm circle and the parked beam. Try the board's gate timer on a train of gates on the bench first | PR 508's next pass, with PR 505's and PR 556's | C-08 |
 | Before first light (about Jan 13) | Regenerate the four committed programs against the controller's limits. Set the keep-out to 30 mm until a tilt is fitted and measured, or draw the tilt mount | a follow-up run on `process/`; PR 556's or PR 510's next pass | C-21, C-22 |
 | By Jan 13 | Decide the cover slide: uncoated or V-coated | Sterling, with the optics audit's result | C-23 |
 | Before the sheet goes to the LSO | Replace 20 ms with 515 ms and 1,015 ms; correct the hazard distances (√2), the "/STOP in hardware" sentence and the kit sheet's 300 W | owner of `day0/` | E-01, C-30 |
@@ -132,20 +142,23 @@ named in its entry.
 
 ## Must-fix
 
-### C-08. The power check at S2 is written four ways, and none of them can run on the hardware that was bought
+### C-08. The power check at S2 is written five ways, and none of them can run on the hardware that was bought
 
 - **Rating:** must-fix before the first power check (about Jan 13). It holds no order.
-- **The four versions:**
+- **The five versions** (the fifth, and version 4's exact place, were found by the at-source recheck on Dec 29):
 
   | | Where | What it says |
   |---|---|---|
   | 1 | PR 508 (`c7437d4`) `commissioning/README.md` section 5 (`898f1489`); `control/ftctl/commission.py` `dump_circle_layer()` and `power_ladder()` (`b87f49fd`) | scan a Ø10 mm circle at the dump's center at 1000 mm/s, in lists 5 s long, from 10 to 100 % power, holds of 120 s or more; pass at 360 W or more. Written for the EKSMA dump (Ø66.3 mm mouth) |
   | 2 | PR 505 (`59cf1d8`) `procedures/06d-alignment.md` rules 10 and 13, tasks A7 and A8 (`9fe69080`) | the same Ø10 mm circle, one 31 ms loop a gate; "Never park the beam, on a plate or in the dump" |
   | 3 | PR 294 (`499a3a4`) `README.md` section 3.2 item 4 (`57e3c952`, Dec 19, the latest) and `budget-35k/bought.csv` row L9 | the dump that was bought is a Kentek ABD-2CNP, under 150 W/cm² on its target, so a Ø6 mm diverging lens (clear aperture 5.4 mm, on the Jan 4 list) sits about 120 mm above the focal plane; "Park the beam at the field's center ... S2 fires no vectors into the dump"; a "5-10 W shot of under 1 s" centers it |
-  | 4 | PR 556 (`6b4855a`) `control/xy2-100/README.md` section 5 (`6b4855a3`) | the gate's response is tested "with the beam in the dump", the head parked and a function generator on the gate |
+  | 4 | PR 556 (`6b4855a`) `control/xy2-100/README.md` section 7, line 634 (`6b4855a3`); `control/README.md` section 5 on every head (line 496 on PR 294) | "power into the dump with the head parked. The gate comes from a function generator or the controller's gate output"; the gate's response is tested from a function generator "with the beam in the dump" |
+  | 5 | PR 510 (`bda5bdc`) `control/README.md` line 1137 (`bda5bdc4`); `control/ftctl/commission.py` `dump_layer()` lines 210-231 (`6e381504`) | the monthly check: "100, 200 and 350 W into the calorimetric dump ..., 30 s each", fired as a 10 x 10 mm raster of 10 mm lines at 200 mm/s (50 ms a line), "so the beam never parks". It fits the gate timer, but not the Ø6 mm lens or the 300 W ceiling |
 - **What the hardware allows:**
   - The board (PR 653 `43c39a4`, `control/scan-controller/design/spec.md` permit P3, `5fa5b235`): a gate-on stretch
-    longer than about 100 ms (75 ms on the shortest board) latches the gate off until RESET.
+    longer than about 100 ms latches the gate off until RESET. The shortest board is 75 ms by its README (line
+    120) and 71.9 ms by the round 6 circuit review (`study-rev-a1/round6-review/circuit/README.md` lines 182 and
+    473, `43c39a4e`).
   - The board's firmware (PR 556 `control/ftctl/hw/xy2.py` `default_limits()`, `control/xy2-100/PROTOCOL.md` rules
     5 to 8 and 13, `6b4855a3`): it refuses a zero-length mark, a mark slower than 100 mm/s, a gate-on stretch over
     67.77 ms on the S2 bed, and any power over **300 W** ("below 400 W until IPG says whether this laser has
@@ -183,8 +196,9 @@ named in its entry.
   the whole gate-on time, so a slow circle of many corners fails. Between gates the laser is off for 0.63 ms, so
   it is on 99 % of the time and the meter reads the set power less 1 %.
   **This corrects the cold report (commit `4faf3e47`), which proposed 100 to 200 mm/s and about 60 ms; 100 mm/s
-  would have been refused.** Use 200 mm/s in 8 to 12 segments; five loops a gate is 49 ms, inside PR 505's 50 ms
-  rule.
+  would have been refused.** Use 200 mm/s in 8 segments: five loops a gate is 49 ms, inside PR 505's 50 ms
+  rule. In 12 segments five loops are about 54 ms, so use four. (Corrected Dec 29: the table's six-loop rows,
+  58 to 65 ms, pass the controller but not PR 505's rule, and 65 ms is only 7 ms under the shortest board.)
 - **Three things the fix must also settle** (the first two came out of the comparison with the Dec 25 system
   review and were then checked on the code; the cold report had the first one wrong):
   1. The limits block's S2 entry (`s2cal`, Ø62.1 mm) is also the field of the burned calibration grid
@@ -262,10 +276,13 @@ named in its entry.
   PR 294, `6c6b16b5`), which is what `backref.py` enforces.
 - **What goes wrong:** the software passes programs the process plan forbids, on a used laser whose
   back-reflection protection nobody has confirmed (the question for IPG is written and not sent). Measured on the
-  committed programs: 56 % of rung 1's lit length is nearer than 30 mm (including 400 W lines 17 mm from the
-  axis), 48 % of rung 2's, 45 % of the first coupons' and 21 % of the T3 bars'. None is inside 15 mm, so every
-  one passes the software's check. The tilt mount that would lift the rule is on no parts list, drawing or made-
-  parts file (searched `parts.csv`, `fab/parts.py`, the Jan 4 list, `adds.csv`, `byu-built.csv`).
+  committed programs, by lit length nearer than 30 mm: 50 % of rung 1 (56 % of its length above 50 W, including
+  400 W lines 17 mm from the axis), 48 % of rung 2, 45 % of the first coupons and 12 % of the T3 bars. None is
+  inside 15 mm, so every one passes the software's check. (Corrected Dec 29 after a helper's recount: I first
+  gave 56, 48, 45 and 21 %, which are the shares in whole vectors that cross the circle; 21 % of the T3 bars'
+  length is in vectors that would have to be split or moved.) The tilt mount that would lift the rule is on no parts list, drawing or made-
+  parts file (searched `parts.csv`, `fab/parts.py`, the Jan 4 list, `adds.csv`, `byu-built.csv`; the Jan 4 list
+  has only a $40 angle gauge for "FT-0 head tilt").
 - **How I know:** measured on the files (the two values; my own distance count on the four programs). The return
   powers are the repo's model (`analysis/optics/back-reflection/README.md` section 10.4, `98d11043`), which I did
   not re-derive; that study names the laser's fiber end as what is at risk. IPG's answer could lower the rating.
@@ -283,8 +300,10 @@ named in its entry.
 - **Rating:** must-fix before the board, or a function generator, is first connected to the laser. The laser
   arrived Dec 28, so that is now. It holds no order. Known since the Dec 25 system review and partly handled.
 - **Place, three statements of one signal:**
-  - PR 653 (`43c39a4`) `control/scan-controller/design/spec.md` lines 128, 155, 169 and 173 (`5fa5b235`): the gate
-    output at J3 is "12 V through 100 Ω", from an unregulated isolated supply ("~12-14 V"), behind a 15 V clamp.
+  - PR 653 (`43c39a4`) `control/scan-controller/design/spec.md` lines 128, 155 and 173 (`5fa5b235`): the gate
+    output at J3 is "12 V through 100 Ω", from an unregulated isolated supply ("~12-14 V"). The round 6 circuit
+    review on the same branch (`study-rev-a1/round6-review/circuit/README.md` finding S1, line 47, `43c39a4e`)
+    gives 11.0 to 13.6 V and says "No file gives this laser's input level, threshold or resistance".
   - PR 556 (`6b4855a`) `control/xy2-100/README.md` line 207 (`6b4855a3`): "the gate is a 5 V CMOS inverter on the
     laser side, to the BNC MODULATION INPUT".
   - `control/README.md` section 5 on all 14 heads (line 496 on PR 294): "5-24 V CMOS, 6 mA sink", with the
@@ -301,10 +320,13 @@ named in its entry.
     a wire on the laser's modulation input." `control/README.md` section 5 and BENCH item 8 both put one there.
 - **What goes wrong:** if this unit's BNC is a 50 Ω or a 5 V logic input, 12 V on it can damage the input of the
   used laser, on the first day the two are connected.
-- **How I know:** measured on the files of four branches (I read each line quoted). **Second check:** calculated:
-  into 50 Ω the board pushes 73 to 91 mA (its isolated supply is rated 83 mA) and puts 0.27 to 0.41 W in the
-  termination; into a 5 V logic input, 54 to 80 mA flows in the input's clamp. And IPG's YLR user guide, read by a
-  helper: the 5 to 24 V figure is pin 15 of the 24-pin interface, and the guide never mentions EOS or BNC.
+- **How I know:** measured on the files of four branches (I read each line quoted). **Second check:** IPG's YLR
+  user guide, read by two helpers independently: the 5 to 24 V figure is pin 15 of the 24-pin interface
+  ("Modulation + Digital Input 5 to 24 VDC"), and the guide never mentions EOS or a BNC. My own arithmetic (into
+  50 Ω the board pushes 73 to 91 mA, against its isolated supply's 83 mA rating, and 0.27 to 0.41 W into the
+  termination; into a 5 V logic input, 54 to 80 mA in the input's clamp) is **not** an independent check: the
+  round 6 circuit review's finding S1 has the same case (53 to 79 mA) and the same hold (corrected Dec 29). What
+  this finding adds to S1 is where the hold is missing, and the bench list's order.
 - **Smallest fix:** one line in the receiving sheet and in `control/README.md` section 5: J3 stays unplugged, and
   no generator goes on the input above 5 V, until the BNC's resistance and open-circuit voltage are written down.
   Put BENCH item 10 before item 8. Correct "5 V CMOS" to 12 V.
@@ -312,84 +334,103 @@ named in its entry.
 
 ## Should-fix
 
-### C-01. The box on order is not the box the design is drawn around
+### C-01. The box on order is not the box the design is drawn around (rewritten Dec 29)
 
-- **Place:** no head names SSN4161208. PR 294 names the Saginaw SCE-16EL1208SSLP in 137 files; its CAD is measured
-  from Saginaw's STEP (`cad/vendor/enclosure-frame/ef_saginaw.py`, `85ef3962`). `budget-35k/bought.csv` row E1
-  (`154942fd`) still says the Saginaw is backordered.
-- **What differs (maker's spec sheet and catalog pages E34-E35):** the Wiegmann's door is held by clamps and a
-  hasp, on a continuous hinge, with a rolled lip around the opening; it mounts on external feet. Its collar studs
-  are drawn 0.88 in. inside the edges of its 13 x 9 in. panel, which is 11.24 x 7.24 in. (285.5 x 183.9 mm): the
-  Saginaw's pattern (285.75 x 184.15 mm) to 0.3 mm. The Saginaw has two quarter-turn latches, concealed hinges, a
-  formed collar and four mounting holes through its back. Neither Wiegmann document gives the wall thickness or
-  the studs' thread and collar.
+- **Correction first (Dec 29, 01:30 UTC).** Until commit `e59ac72f` this section said that no head names the
+  Wiegmann, that its wall, door height and studs are not published, and that eight things had to be measured before
+  anything could be decided. I had searched `fast-track/` only. The repo's Dec 12 chamber study
+  (`../pareto/chamber/README.md` lines 14 and 76-83, `48ec127e`; `out/fit_checks.md` and `.json`, `2eafb0ae`; on
+  every head) put the maker's STEP of this exact box in the Saginaw's place in FT-1's model. The at-source recheck
+  found it. I then downloaded the same public STEP and measured it with my own code
+  ([`checks/wiegmann_step.py`](checks/wiegmann_step.py), results in
+  [`checks/wiegmann_step.json`](checks/wiegmann_step.json)). The finding stands, with numbers in place of
+  unknowns, one rating lowered (C-01f) and one conclusion of mine withdrawn (under "Against the earlier reviews").
+- **Place:** no file under `fast-track/` names SSN4161208, and PR 294 names the Saginaw SCE-16EL1208SSLP in 116
+  files there. Its CAD is measured from Saginaw's STEP (`cad/vendor/enclosure-frame/ef_saginaw.py`, `85ef3962`).
+  `budget-35k/bought.csv` row E1 (`154942fd`) still says the Saginaw is backordered. The chamber study's three
+  changes for the Wiegmann ("cut two of its four floor studs flush under the deck ...; leave off its wall-mount
+  feet; expect the window stack to sit about 0.5 mm lower") are in no fast-track file, list or program.
+- **The two boxes, from their makers' STEP files** (the Saginaw's as `ef_saginaw.py` records it; the Wiegmann's
+  measured by me):
+
+  | | Saginaw (the design) | Wiegmann (arriving) | Effect on FT-1 |
+  |---|---|---|---|
+  | Body | 304.8 x 406.4 x 203.2 mm | the same | none |
+  | Walls, back and door skin | 1.905 mm (0.075 in.) | 1.88 mm | none |
+  | Floor studs | four, 184.15 x 285.75 mm apart; neck Ø8.4, collar Ø15.9 with its top 12.7 mm above the floor; stud top 28.6 mm | the same pattern and diameters; collar top 25.4 mm; stud top 41.3 mm | the deck's clamp cups 12.7 mm deeper (C-01b) |
+  | Opening inside the collar | 241.3 x 342.9 mm | 235.0 x 336.6 mm | the deck goes in tilted, as before; every door hole still falls inside it |
+  | Door | 295.3 x 393.7 mm; two quarter-turn latches; concealed hinges | 268.6 x 370.5 mm; two clamps and a hasp on the front rim, a clamp at each end; continuous hinge | the door program's zero moves 11.6 and 10.1 mm (C-01e) |
+  | Door's inner face above the inside floor | 226.52 mm | 225.69 mm, with the gasket drawn pressed 2.3 mm | MK-02e 0.8 mm shorter, MK-10a 0.8 mm longer (C-01f) |
+  | Back | four mounting holes, 10.50 x 14.50 in. | no holes; four feet 3.18 mm thick, 50.8 x 63.5 mm, reaching 31.75 mm past each end, with slots 9.50 in. apart | how the box sits on the frame (C-01c) |
+
 - **What goes wrong, file by file:**
 
-  | What | File, branch, commit | Taken from the Saginaw | On the Wiegmann |
+  | What | File, branch, commit | Drawn for the Saginaw | On the Wiegmann |
   |---|---|---|---|
-  | Six box programs, 41 holes, two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, PR 504 (`6c14cf4a`) | datums on the door's return; 20.12 mm square cutouts for moved latches; lid switch on the latch-side wall | no latches; clamps and a hasp on that wall |
-  | Deck plate MK-01 | `fab/parts.py`, PR 294 (`fbc41e0a`), and the posted programs `O10101`, `O10102`, PR 504 (`74ff6706`) | four Ø5.5 holes with counterbores for "#10 panel studs". The model and the ledger disagree with that for the Saginaw itself: 3/8-16 collar studs, the front two cleared Ø18 under clamp cups, the back two cut off (`cad/ft_model.py` lines 1326-1330, `755ca3e0`; `parts.csv` E1). No clamp cup is in `fab/parts.py` | the same stud pattern by the catalog; thread, collar and height unknown, so neither version of the holes is known to fit (C-01b, corrected: see the note under this table) |
-  | Frame rails under the box | `cad/ft_model.py` `rail_dy` (`755ca3e0`); `cad/README.md` line 337 (`c266f224`); Jan 4 list rows B0023, B0376, B0042 | rails 10.50 in. apart under the back's four holes; M6 sealing washers for those screws | feet holes 9.50 in. apart and 17.26 in. along; no back holes |
-  | Beam tubes MK-10a/b | PR 504 lathe and rotary programs | length set by the door's height (door pan 27.1 mm proud) | door of another shape |
-  | Relief window | `wiring/GAS.md` section 3, PR 506 (`beb60dba`) | "the door's corners lift at +22" mbar: FEA of the Saginaw door on two latches | unknown |
+  | Six box programs: 39 holes and two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, `out/box.md`, PR 504 (`6c14cf4a`) | the door program zeroes on the outside corner of the door; two 20.12 mm cutouts for moved latches; the lid switch placed from the door's outer face | run as posted, every door hole lands 15.4 mm off, the Ø94 window bore included. The cutouts have no use. The lid switch's body overlaps the end of a clamp's bracket by 1.5 mm, and its key has 10.1 mm further to reach. The wall and floor programs zero on faces that are the same, but with the feet on the box cannot stand on its end as two of them ask (C-01e) |
+  | Deck plate MK-01 | `fab/parts.py` `mk01()`, PR 294 (`fbc41e0a`), and the posted programs `O10101`, `O10102`, PR 504 (`74ff6706`) | four Ø5.5 holes with counterbores for "#10 panel studs". The model has the studs Saginaw's STEP shows: the front two cleared Ø18 under clamp cups, the back two cut off (`cad/ft_model.py` lines 1326-1330 and 1440-1456, `755ca3e0`) | the same studs, so the shop file's holes fit neither box; the cups need 12.7 mm more depth and are not a made piece (C-01b) |
+  | Frame rails under the box | `cad/ft_model.py` `rail_dy` (`755ca3e0`); `cad/README.md` line 337 (`c266f224`); Jan 4 list rows B0023, B0376, B0042 | rails 10.50 in. apart under the back's four holes; M6 sealing washers for those screws | no back holes; the feet lie on the rails, their slots 12.7 mm inside the rails' center lines (C-01c) |
+  | Cover-slide holder cover MK-02e and beam tube MK-10a | `fab/parts.py` on PR 504 (`7cc6aa68`); programs `O10251`, `O10252`, `O11011`, `O11012` (`74ff6706`) and `O31011` (`c1ce8c4e`); Jan 4 list row B0057 buys MK-02e cut outside, "26.6 tall" | 26.6 mm tall and 108.9 mm long, from the door's inner face at 226.52 mm (`ef_saginaw.py` `LID_IN`) | about 25.8 mm and 109.7 mm (C-01f) |
+  | Relief window | `wiring/GAS.md` section 3, PR 506 (`beb60dba`) | "the door's corners lift at +22" mbar: FEA of the Saginaw door on two latches | higher: about 345 mbar by the chamber study's estimate, against 85 mbar for the Saginaw in that same model. Two repo models of one Saginaw door, 22 and 85 mbar; the relief at 18.5 mbar is under both (C-01d) |
   | Fasteners | `fasteners/schedule.csv`, PR 498 (`38c5f36b`) | joints HINGE, LATCH, STUD | none |
-  | Cover-slide holder cover MK-02e and beam tube MK-10a | `fab/parts.py` on PR 504 (`7cc6aa68`); programs `O10251`, `O10252`, `O11011`, `O11012` (`74ff6706`) and `O31011` (`c1ce8c4e`); Jan 4 list row B0057 buys MK-02e cut outside, "26.6 tall" | the door's inner face 226.52 mm above the inside floor (`ef_saginaw.py` `LID_IN`, from Saginaw's STEP) | not published. Each moves 1 mm for every 1 mm of door height (C-01f, below) |
   | Ledger | `parts.csv` E1, `bom-full.csv` B0093, Jan 4 list "E1", "E1 alt", second latch | a conditional re-order of the Saginaw, an alternative box at about $700, a latch | would order a second box and a latch for the wrong one (L05) |
-- **Correction (Dec 28, 23:54 UTC).** This report first said (commit `4faf3e47`) that the Wiegmann's studs are
-  about 256 x 358 mm apart, wider than the deck plate. That was my misreading of the catalog's drawing: its two
-  "0.88 TYP" dimensions run from the optional panel's edge to the stud's center line, not from the box's wall. The
-  pattern is the Saginaw's. What stands is smaller: the deck plate's stud holes are drawn two ways in PR 294, and
-  the Wiegmann's stud thread is unknown. C-01b is now rated later.
-- **Which made parts wait on the box, and which do not (added Dec 29, C-01f).** I ran the repo's own
-  `fab/parts.py` with the box's two numbers changed and compared all 79 pieces
-  ([`checks/box_sensitivity.py`](checks/box_sensitivity.py), on PR 504's head and on PR 294's):
+- **The frame (C-01c).** The Wiegmann's back has no holes on the STEP, under the feet or anywhere else, so the feet
+  are welded or bonded on, not screwed. The chamber study says to leave them off; that means grinding four
+  stainless feet off a new box and drilling its back on the Saginaw's 10.50 x 14.50 in. pattern. If they stay, the
+  box rides 3.18 mm higher on rails that are already in the right place under them. I ran the repo's own
+  `fab/parts.py` with the rails' top lowered by 3 mm ([`checks/box_sensitivity.py`](checks/box_sensitivity.py)):
+  no made piece changes, and three of the frame's cut-to-length rows do, eight cuts in all: the two back posts
+  (561.0 to 564.0 mm), the four support posts (148.0 to 145.0 mm) and the two side diagonals (439.8 to 442.0 mm).
+  Moving the rails in under the feet's slots (9.50 in. apart) is refused by `fab/parts.py` itself: its check on the
+  head's flange plate MK-09a fails (line 1591 on PR 504, 1553 on PR 294), because the gantry takes its spacing
+  from the rails. The frame's other cuts (the four 580 mm rails, the front posts, the cross-beams, the knee
+  braces) do not change. The cabinet stand's and the table's cuts, on the same order row, are not drawn by
+  `fab/parts.py` and were not run. The frame rows (B0023 and B0376) take 5 to 10 working days and have one
+  working day of slack.
+- **The door programs (C-01e).** I mapped PR 504's 41 features (`shop/programs/out/box-holes.json`) onto the
+  Wiegmann's STEP:
 
-  | Changed | Pieces that change | By how much |
+  | Face | Features | On the Wiegmann |
   |---|---|---|
-  | The door's inner face, 1 or 5 mm lower or 5 mm higher | MK-02e (cover-slide holder cover) and MK-10a (beam tube, long) | 1 mm for 1 mm: MK-02e = that height less 199.9 mm; MK-10a = 337.3 mm less that height and less the door's thickness |
-  | | MK-19b and MK-20c (camera port block and wedges, both deferred) | 0.05 mm a mm |
-  | The wall, 16 gauge (1.52 mm) in place of 1.905 mm | the old piston's four rods and riser (MK-06a-d, MK-15b), MK-10a, a target stand (MK-18a) | 0.4 mm |
-  | The rails' top 3 mm lower (a foot of that thickness between the box and the rails) | no made piece; three of the frame's cut-to-length rows: the two back posts (561.0 mm), the four support posts (148.0 mm), the two side diagonals (439.8 mm) | 1 mm for 1 mm on the posts (longer back posts, shorter support posts), 0.7 mm on the diagonals |
-  | The support rails moved under the feet's holes (9.50 in. apart in place of 10.50) | none built: `fab/parts.py` refuses. Its own check on the head's flange plate MK-09a fails (line 1591 on PR 504, 1553 on PR 294), because the gantry's posts and plates take their spacing from the rails | so the rails cannot simply move in; either they stay 10.50 in. apart with something between them and the feet, or the gantry is redrawn |
+  | Door (`O51001`) | 14 round holes, 2 latch cutouts | all 14 holes fall inside the smaller opening (the window bore by 19.0 mm, the nearest screw hole by 5.6 mm), but the program's zero is the door's corner, which is 11.6 mm and 10.1 mm from the Saginaw's. The cutouts have no use |
+  | Floor (`O51002`) | 5 | clear of the feet (C-04 and C-20 say which of them are still wanted) |
+  | Front, back, left, right (`O51003`-`O51006`) | 20 | plain wall at every one; the zero faces are the same size. The feet stand 3.18 mm proud of the floor's outside and reach past both ends |
 
-  So three made pieces have to wait for the box. Two wait for one measurement (number 3 in the list below):
-  MK-02e, which the Jan 4 list buys cut outside (its row says it can wait until Jan 7), and MK-10a, which the shop
-  keeps for January. The deck plate MK-01 is also bought cut outside (row B0150, also able to wait until Jan 7)
-  and waits for the studs (number 6). Eight more move by 0.4 mm or less, and are either deferred or drawn for the
-  old piston. The other 68 do not depend on the box at all.
-  **For the frame order** (Jan 4 list rows B0023 and B0376, 5 to 10 working days with one working day of slack):
-  eight of its cut lengths follow the feet's thickness (measurement 7), and the cross members' 236.7 mm follows
-  the rails' spacing. The frame's other cuts in the run (the four 580 mm rails, the front posts, the
-  cross-beams, the knee braces) do not change. The cabinet stand's and the table's cuts, on the same order row,
-  are not drawn by `fab/parts.py` and were not run. Below 199.9 mm of door height the
-  cover-slide holder does not fit under the door at all; the catalog's 8.00 in. body with a door pan proud of it
-  suggests more than that, but the drawing has no dimension for it.
-  PR 294's own `fab/parts.py` still carries MK-02e as "NOT RESOLVED (#363)" with a program for a 10.9 mm cover;
-  PR 504 settled it at 26.6 mm from thicker plate with longer screws (C-31), and is the current one.
-- **How I know:** measured on the files; the maker's two documents; the sensitivity run. **Second check:** the two
-  documents agree with each other and with a distributor's listing (clamps, 24 lb); the stud pattern was re-read on
-  an enlarged render of the catalog's Section Y-Y, and the Saginaw's own 11.25 x 7.25 in. is a 13 x 9 in. panel
-  less 0.875 in. an edge, which is the same construction. For C-01f, a static read of `fab/parts.py` gives the same
-  list: `mk02_box()` and `mk10_tube()` are the functions that read the door's levels.
-- **To measure when the box arrives, before anything is cut or the frame is ordered:**
-  1. wall and door thickness;
-  2. the opening: clear width and length inside the rolled lip, and the lip's height;
-  3. the door's inner face above the inside floor, closed on its gasket (226.5 mm on the Saginaw; it sets MK-02e
+- **The made pieces (C-01b, C-01f).** By the sensitivity run, a change in the door's height moves two pieces
+  millimeter for millimeter, MK-02e and MK-10a (and, by 0.05 mm a mm, two for the deferred camera); nothing else
+  among the 79 depends on the box's numbers that differ. At 0.8 mm, either part's last facing cut takes it up once
+  the door's height is read off the box, so C-01f is now rated later. The one piece that must change before it is
+  cut is the deck plate MK-01: its stud holes. PR 294's own `fab/parts.py` still carries MK-02e as "NOT RESOLVED
+  (#363)" with a program for a 10.9 mm cover; PR 504 settled it at 26.6 mm from thicker plate with longer screws
+  (C-31), and is the current one.
+- **Correction (Dec 28, 23:54 UTC), still standing.** The cold report (commit `4faf3e47`) said the Wiegmann's
+  studs are about 256 x 358 mm apart, wider than the deck plate. That was my misreading of the catalog's drawing.
+  The pattern is the Saginaw's, as the STEP confirms to 0.01 mm.
+- **How I know:** measured on the files; the maker's STEP, measured by sections and face geometry with my own
+  code; the maker's spec sheet and catalog pages E34-E35. **Second check:** the Dec 12 chamber study measured the
+  same STEP with other code. It agrees on the opening (235.0 x 336.6 mm), on the two studs under the deck, and on
+  the feet's clash with the support rails (2,094 mm³ each). It differs on the door: 0.5 mm lower on its outer
+  face, from a bounding box, against my 0.88 mm from a section through the door's center. A STEP is the maker's
+  drawing, not the box: the five checks below close that gap.
+- **To check on the box when it arrives** (five, in place of the earlier eight):
+  1. the feet: welded or screwed on, and their thickness (3.18 mm on the STEP);
+  2. the door's inner face above the inside floor with all four clamps tight (225.7 mm on the STEP; it sets MK-02e
      and MK-10a);
-  4. the clamps: how many, where, and the hasp;
-  5. the hinge side and its pin line;
-  6. the collar studs: thread, pattern and height;
-  7. the feet: hole pattern and thickness;
-  8. whether the floor and walls are flat where the holes go.
-- **Smallest fix:** those eight measurements into `cad/vendor/enclosure-frame/`, then regenerate MK-01's holes,
-  MK-02e, MK-10a, the six programs and the rail positions. Until then mark the six box programs and MK-10a's and
-  MK-02e's programs "do not run", and hold the Jan 4 list's rows for MK-01 and MK-02e.
-- **Who, when:** Sterling or a student measures (about Dec 30); a follow-up run on PR 294 and PR 504 redraws;
-  before the frame's box rails are ordered (Jan 4) and before any box hole is cut.
+  3. the floor studs: thread (the STEP draws an 8.4 mm neck, the same as the Saginaw's 3/8-16 studs; try a nut),
+     and the collar's height (25.4 mm);
+  4. the wall and door gauge (1.88 mm);
+  5. the door's outline and the clamps' places (268.6 x 370.5 mm; clamps 117.5 mm either side of the middle of
+     the front rim, one in the middle of each end), and whether the door and walls are flat where the holes go.
+- **Smallest fix:** a Wiegmann module beside `ef_saginaw.py` in `cad/vendor/enclosure-frame/`, built from the
+  maker's STEP as the chamber study did, then regenerate MK-01's stud holes and clamp cups, MK-02e, MK-10a, the
+  six programs and the box's mounting. Until then mark the six box programs and MK-01's two programs "do not
+  run".
+- **Who, when:** Sterling decides the feet by Jan 3 and checks the box about Dec 30; a follow-up run on PR 294 and
+  PR 504 redraws; before the frame is ordered (Jan 4) and before any box or deck hole is cut.
 
 ### C-20. The box's hole list: three branches, three lists
 
-- **Place:** PR 504 (`cf54bf0`) `shop/programs/out/box.md` (`6c14cf4a`): 41 holes in six programs, taken from PR
+- **Place:** PR 504 (`cf54bf0`) `shop/programs/out/box.md` (`6c14cf4a`): 41 features in six programs (39 holes and two latch cutouts), taken from PR
   294's CAD cuts. PR 294 `budget-35k/decisions.csv` (`b3a2edb6`) and `lean/README.md` line 238 (`4882863c`): the
   layer camera, the raking lights and their port windows and seals are deferred, "the port places stay clear".
   PR 506 (`2837a3a`) `wiring/GAS.md` sections 3 to 6 (`beb60dba`): four gas ports in the box. PR 562 (`85ab455`)
@@ -462,12 +503,15 @@ named in its entry.
   that the chiller and its freight; `budget.py` reads `adds.csv`, which has none of those lines. The Dec 19 review
   said "about $400 over". The cold report gave only the $40.) TEYU's page gives 0.4 to 10.1 A for the DH and DI and 7.5 to
   17.4 A for the DN: with the booster's 5.0 A, a DH or DI is 15.1 A on the 20 A circuit and a DN is 22.4 A. The
-  booster and its dry-run relay are on no electrical list. At 45 psi a blocked laser line reaches about 3.4 to
+  booster's motor has a row in the power budget, but not on circuit C: row F puts its 5.0 A on "a 120 V receptacle
+  with 5 A to spare, not B", and the Dec 19 change line A37 allows circuit C or that receptacle. No file chooses,
+  and the booster's dry-run relay is on no electrical list. (Corrected Dec 29: I first wrote that the booster is
+  on no electrical list.) At 45 psi a blocked laser line reaches about 3.4 to
   3.7 bar, at or over IPG's 3.5 bar limit.
 - **How I know:** measured on the files; TEYU's page (helper's read); calculated. **Second check:** two slices
   reached it independently from different files.
 - **Smallest fix:** write "DH or DI, not DN" on the order row; set A06, A21, A39 and L10w to the choice; one row
-  for the booster on circuit C. **Who, when:** Sterling, Jan 4. Detail: [`ledger/`](ledger/README.md) L01,
+  that says whether the booster is on circuit C or on row F's receptacle, with its relay. **Who, when:** Sterling, Jan 4. Detail: [`ledger/`](ledger/README.md) L01,
   [`electrical/`](electrical/README.md) E-14.
 
 ### L02 to L08, M7. The Jan 4 list has to be regenerated from a corrected ledger
@@ -479,9 +523,9 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
 | L02 | `adds.csv` and `bought.csv` A30: rev A board, "re-order pending" | round 6, `control/scan-controller/study-rev-a1/round6/order/` on PR 653 (`7cfebea4`); no ledger row or price | regenerating the list today adds a rev A line. Ordered Jan 4 at the ledger's own lead time, the board arrives about Jan 13-18, after its Jan 12 need-by |
 | L03 | 15 V supplies "pending"; a conditional line | not bought (Sterling) | a conditional line is easy to skip; the head's incoming test needs them inside its return window |
 | L04, E-02 | three laser cords on three branches (molded C13 cord; loose plug on 12/3 cord; a second loose plug) | decided by the laser's inlet, readable Dec 28 | PR 500's cord cannot plug into a C14 inlet; the molded 15 A cord sits behind a 20 A breaker |
-| L05 | Saginaw everywhere; a conditional re-order, an alternative box, a second latch | Wiegmann, ordered | a second box (about $700) and a latch for the wrong box |
+| L05 | Saginaw everywhere under `fast-track/`; a conditional re-order, an alternative box, a second latch | Wiegmann, ordered | a second box (about $700) and a latch for the wrong box |
 | L06, M7 | list written Dec 19 (`a308c8c4`), ledger Dec 22 (`154942fd`) | neither has Dec 23-26 | rerunning the list's own script changes it (414 to 413 lines) |
-| L07 | 50 of the 55 lines the open PRs add to "buy now" (about $3,000) are not on the list; 39 of 47 they removed still are | each PR's `adds.csv` | parts for wiring day, gas monitoring and the modules are not ordered. Among the lines still there: the old piston's cut-outside bracket and riser, MK-15a and MK-15b (rows B0151, B0152, about $160), which PR 562 removes |
+| L07 | 50 of the 55 lines the open PRs add to "buy now" (about $3,000) are not on the list; 39 of 47 they removed still are | each PR's `adds.csv` | parts for wiring day, the build powder and the modules are not ordered (corrected Dec 29: PR 517's five lines are the powder, its freight, a bar, cans and isopropyl alcohol, not gas-monitoring parts). Among the lines still there: the old piston's cut-outside bracket and riser, MK-15a and MK-15b (rows B0151, B0152, about $160), which PR 562 removes |
 | L08 | interlock station: 4-hole box, IDEC HW1K-2PB11 key switch, 2 x D4NS-2CF | PR 506 (`2837a3a`): 5-hole box with START, Schneider XB5AG21, 3 x D4NS-4CF | no hole for START, a key switch read at 27 weeks, two switches for three positions, G1/2 entries where the glands are M20 |
 | E-03 | head and laser cables on the order rows are for the RTC4 card | `shop/jan4-changes/power.csv` (`eb680683`) | wrong cables; POWER IN's mate must be a DE-9 female (SCANLAB's pin-out sheet) |
 
@@ -493,10 +537,14 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
   (`82b4d09a`) set the relief at 18.5 mbar (window 18.5 to 20) on the strength of "bigger bores": 14.9 mbar while
   lasing, 16.5 with a loaded filter. PR 294's Jan 4 list (`a308c8c4`) buys the smaller parts: a 3/4 x 0.065 in.
   main (B0298), a HEPA housing with 1/2 NPSC ports (B0288) and a reducer into it (B0273), and no 1 in. line.
-  `parts.csv` G3b's own note says the larger parts were dropped on Dec 10.
-- **What goes wrong:** at the T3 bed's 86 L/min the box sits at 18.7 mbar with a new filter and 20.2 loaded, so
+  `parts.csv` G3b's own note says three of the larger parts (the 3/4 in. bulkhead, the 1 in. hose and its barb)
+  were dropped on Dec 10. What the list buys is a mix: its thin-wall 1/2 in. branch tube is one of the larger-bore
+  parts.
+- **What goes wrong:** at the T3 bed's 86 L/min the box sits at 18.7 mbar with a new filter and 20.2 loaded (the
+  line as ordered; the repo's own "as drawn" case is 19.6 and 21.2), so
   the relief is open during every layer, argon goes to the room instead of the exhaust, and the pressure is at
-  the Saginaw door's lift point (unknown for the Wiegmann). The Ø40 bed at 27 L/min is not affected (8.5 to
+  the lift point PR 506 gives for the Saginaw's door (the Wiegmann's, on four clamps, is higher by the chamber
+  study's estimate: C-01d). The Ø40 bed at 27 L/min is not affected (8.5 to
   8.8 mbar), so first coupons can run.
 - **How I know:** calculated: [`checks/exhaust_pressure.py`](checks/exhaust_pressure.py) runs the repo's own
   `exhaust_budget()` with the bores as ordered. **Second check:** an independent estimate of the same line
@@ -538,18 +586,24 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
 - **Smallest fix:** one schedule; plan the laser's and head's acceptance tests on the bench, inside their windows,
   apart from the machine's build. **Who, when:** the schedule audit and Sterling; Jan 4.
 
-### E-04. Nothing sets or checks the head's ±15 V before it is plugged in
+### E-04. The step that sets and checks the head's ±15 V is only in a video storyboard
 
 - **Place:** `parts.csv` L6 (PR 294, `154942fd`): "adjustable 13.5-18 V, so 16.5 V is in range". No step in
   PR 506's bench tests, PR 649's bring-up, PR 505's procedures, PR 508's marks or `control/README.md` sets or
   meters the rails with the head's plug out (two searches by the helper).
+- **Corrected Dec 29.** This entry first said nothing sets or checks the rails. The every-step video storyboard
+  does, on every head: `video/every-step/ch4/STORYBOARD.md` lines 24-25 and 106 (`6b365f70`, Dec 17): "set each
+  supply to about 15.3 volts", then "read every pin with a meter on the live cable", head unplugged.
+  `cad/out/electrical.md` line 24 also says to set the supplies up by the cable's drop. The at-source recheck
+  found both; the first search had left the video folder out. A storyboard is not what a builder works from, so
+  the finding and its rating stand.
 - **What goes wrong:** the head's limit is 16.5 V a rail. A trimmer at the top of its range gives 18 V a rail.
   The head is used and has no spare. The supplies ship at 15 V, so this needs someone to turn the trimmer; hence
   should-fix, not must-fix.
 - **Second check (mine):** Mean Well's HDR-150 spec sheet, read directly: 15 V model adjusts 13.5 to 18 V, and its
   over-voltage protection acts at 18.8 to 22.5 V, so nothing in the supply stops a rail between 16.5 and 18 V.
   It also rates the 15 V model at 8.55 A on 115 V input (9.5 A is the 230 V figure), still over the head's 6 A.
-- **Smallest fix:** one line in the head's power-up list: plug out, set each supply to 15.0 to 15.5 V, meter the
+- **Smallest fix:** copy the storyboard's two steps into the head's power-up list: plug out, set each supply to 15.0 to 15.5 V (the storyboard's 15.3 V is inside that), meter the
   DE-9 (+15 V on 4, 0 V on 3, −15 V on 1), then plug in. **Who, when:** PR 649's next pass; before the head's
   first power-up.
 
@@ -694,8 +748,8 @@ sheet (the vendor's page refused the runner and a search found none).
   guarantee and the head's return window closing about Jan 27 (C-16), a week lost here is a week of the test
   time those windows allow.
 - **How I know:** simulated: I built every made piece from each branch's own `fab/parts.py`
-  ([`checks/pieces_by_head.json`](checks/pieces_by_head.json)). MK-31 exists only on PR 517 and takes its
-  dimensions from the EKSMA's entry (`M.LO.EKS`). **Second check:** on all 14 heads, no file under `cad/` or
+  ([`checks/pieces_by_head.json`](checks/pieces_by_head.json)). As a made piece MK-31 exists only on PR 517 (the stand
+  is in the CAD model and the BOM on every head), and it takes its dimensions from the EKSMA's entry (`M.LO.EKS`). **Second check:** on all 14 heads, no file under `cad/` or
   `fab/` names the Kentek; Kentek's product page gives the body's size, "No Stand", four 4-40 holes on the front
   face and a stand sold separately, and no mounting thread; and the Dec 19 review says the same in its own words
   ("the stand (MK-31) and the lens holder aren't drawn", `shop/rubber-duck-dec18.md` line 1164) and set the dates
@@ -719,7 +773,7 @@ sheet (the vendor's page refused the runner and a search found none).
   cuts and counts a line two PRs both cut once (PRs 517 and 562 both cut the same $680 of cylinder parts). By
   that estimate the merged plan has about $1,350 to spare; with five assembled boards about $1,200; with the
   CW-6000 and its freight about $400; and if the bench is bought as the Jan 4 list says, it is about $350
-  **over**. The Wiegmann box and the round 6 board are priced in no file. Take about $460 off each of these
+  **over**. The Wiegmann box and the round 6 board are priced in no ledger file. Take about $460 off each of these
   figures for the Dec 19 change lines that no `adds.csv` carries, unless they repeat lines the open PRs add
   (not measured): about $900 to spare, about $0 with the CW-6000, about $750 over with the bench as well.
 - **Fix, who, when:** in [`merge/README.md`](merge/README.md); whoever merges; the cap result before Jan 4.
@@ -728,6 +782,9 @@ sheet (the vendor's page refused the runner and a search found none).
 
 | Id | What | Current | Fix |
 |---|---|---|---|
+| C-01b | Deck plate MK-01's stud holes: the shop file has four Ø5.5 holes for "#10 panel studs"; the model, both makers' STEP files and the chamber study have Ø8.4 studs with Ø15.9 collars | the model's Ø18 holes at the front pair under clamp cups, the back pair cut flush; cups 12.7 mm deeper on the Wiegmann | redraw MK-01's holes in `fab/parts.py`, add the cups as a made piece, regenerate `O10101` and `O10102`, before MK-01 is cut (detail under C-01) |
+| C-01d | Door-lift pressure: PR 506 sets the relief under a 22 mbar lift for the Saginaw's door; the chamber study gives the same door 85 mbar and the Wiegmann's about 345 mbar | the Wiegmann's door lifts later; the figure is an estimate | pressure-test the closed box before setting the relief; say in `GAS.md` which figure it is set under |
+| C-01f | MK-02e (26.6 mm tall) and MK-10a (108.9 mm long) follow the door's inner face, 226.52 mm on the Saginaw | 225.69 mm on the Wiegmann's STEP: about 25.8 and 109.7 mm (was should-fix until the STEP was measured) | read the height off the box with the clamps tight, then face either part to it |
 | C-03 | Recoater speeds default to 40 and 104 mm/s; the stage that was bought tops out at 26 mm/s (Zaber's page). PR 510's as-bought setting clamps the spread, not the return | 26 mm/s | clamp `return_speed` too; rerun the layer-time figures |
 | C-05, L20 | Screw 200 mm and rails 150 mm on the list; PR 562 needs 250 and 200 for the tall module | PR 562's, if the tall module stays | decide with C-13 (should-fix there) |
 | C-09 | Eyewear: 3 pairs and ">950-1080 nm" (`parts.csv` S2) against 2 pairs and "950 - 1070 nm" (`execution-plan.md` line 232). The laser is 1070 ± 10 nm | 3 pairs; the band is for the safety audit | read Thorlabs' sheet before buying |
@@ -754,14 +811,14 @@ Counts of such mentions in the lines each branch added are in [`working-notes.md
 
 ## Design of record
 
-One table, 74 topics, in [`design-of-record.md`](design-of-record.md) (and `.csv`): topic, file, branch, commit,
+One table, 75 topics, in [`design-of-record.md`](design-of-record.md) (and `.csv`): topic, file, branch, commit,
 and a note where the record is itself out of date. In short:
 
 | Topic | Record |
 |---|---|
 | What was bought | `budget-35k/bought.csv`, PR 294 (`154942fd`), behind on four rows: box, board, 15 V supplies, arrival dates |
 | What to buy Jan 4 | `shop/out/jan4.csv` with `shop/jan4-changes/*.csv`, PR 294 (`a308c8c4`), to regenerate |
-| Process box | not in the repo: Wiegmann SSN4161208 |
+| Process box | Wiegmann SSN4161208: in no file under `fast-track/`; fitted into FT-1's model in `../pareto/chamber/out/fit_checks.md` (`2eafb0ae`, Dec 12) |
 | Geometry | `cad/ft_model.py`, PR 294 (`755ca3e0`), except the box, piston and dump |
 | Made parts | `fab/parts.py`, PR 294 (`fbc41e0a`); hopper on PR 511; shop programs on PR 504 |
 | Piston drive | the choice: `budget-35k/README.md`, PR 294. The drawing: none |
@@ -777,7 +834,7 @@ and a note where the record is itself out of date. In short:
 ## Contradictions
 
 90 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
-C-08, E-01, C-22 and C-27), 38 should-fix, 44 later. Each row gives both places, both values, which is current and
+C-08, E-01, C-22 and C-27), 37 should-fix, 45 later. Each row gives both places, both values, which is current and
 why, and how it stands against the earlier reviews. Thirteen rows were added on Dec 29: nine from the comparison
 (C-01f, C-26 to C-31), three from building every made piece on four branches and importing the committed STEP
 files (C-32 to C-34), and one from following the transmitter's deferral into the gas design (C-35).
@@ -854,7 +911,8 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
 ## Could not check
 
 - Anything on hardware. The laser, head, analyzer and stage arrive today; the box about Dec 30.
-- The Wiegmann's real dimensions beyond its catalog drawing, and its wall thickness.
+- The Wiegmann box itself. Every dimension here is from its maker's STEP and catalog, not from the box (the five
+  checks under C-01), and a STEP does not say whether the feet are welded.
 - The laser's inlet and connectors (listing photos only).
 - Vendor pages that refused the runner: Boss Laser (chiller stock and suffix), the input board's seller, IPG's
   interface guide, Thorlabs' spec sheet for the eyewear.
@@ -894,7 +952,8 @@ Things outside "does the design agree with itself" that turned up on the way. No
   as-bought machine drives the head from the board; Kentek's STEP model is on its product page, while the repo
   still waits for a drawing and has no stand or lens holder for it (C-32); the board's gate timer has not been tried on a train of gates (C-08), and the bench
   tools for the board's bring-up (a second Pico at least) are on no list.
-- **Gas:** C-07, C-11, C-14, C-26; the door-lift pressure is unknown for the Wiegmann. **The vent before the lid
+- **Gas:** C-07, C-11, C-14, C-26; the door's lift pressure has two repo figures for the Saginaw (22 and 85 mbar) and an estimate of about 345 mbar
+  for the Wiegmann (C-01d). **The vent before the lid
   opens (C-35):** the control README, the I/O list, `config.py` and the procedures all let "air in through the
   inlet filter at ~10 L/min" after a build. PR 506's gas design has the vent valve (G-03, on a tee after the
   argon flowmeter) and nothing that pushes or meters air through it, and the exhaust's check valve stays shut
@@ -930,17 +989,21 @@ and where the earlier review has it, is in [`earlier-reviews.md`](earlier-review
 | Rating | Rows | New | Known, still open | Known, partly fixed | Known and fixed |
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
-| Should-fix | 38 | 18 | 19 | 1 | 0 |
-| Later | 44 | 23 | 15 | 6 | 0 |
+| Should-fix | 37 | 15 | 21 | 1 | 0 |
+| Later | 45 | 22 | 17 | 6 | 0 |
 | Merge items M1 to M7 | 7 | 5 | 2 | 0 | 0 |
-| All | 97 | 47 | 42 | 8 | 0 |
+| All | 97 | 43 | 46 | 8 | 0 |
+
+Four of the box rows (C-01a, c, d and f) are counted as known on the strength of the Dec 12 chamber study, which
+is not one of the four reviews but had the Wiegmann's fit before any of them.
 
 - **Seven of the eight must-fix rows were already in an earlier review:** the power check (Dec 19 review), the
   Laser Safety Officer sheet (assumptions audit, Dec 18), the keep-out round the lens axis (Dec 19 review) and
   the gate's level (system review, Dec 25). On the first three nothing has moved on any head in nine or ten
   days. The reviews find the right things; the findings are not reaching the files, and none has an owner.
-- **What is new here** is mostly what only a comparison of branches shows: the Wiegmann box and the three hole
-  lists (C-01, C-20), which made parts follow the box (C-01f), what the merge does to ids and row numbers (M1,
+- **What is new here** is mostly what only a comparison of branches shows: what the Wiegmann changes in the build
+  folder (the door program's zero, the stud collars and the deck plate's holes, the frame's cuts if the feet stay:
+  C-01b, c, e), the three hole lists (C-20), what the merge does to ids and row numbers (M1,
   M2), the Jan 4 list against the open PRs (L02, L05 to L08), the chiller's model in the electrical files, and the
   300 W ceiling against the power check and the ladder programs (C-08e, C-21b).
 - **What the cold pass missed and the reviews had,** each checked at source before it went in: C-22 and C-27
@@ -949,8 +1012,11 @@ and where the earlier review has it, is in [`earlier-reviews.md`](earlier-review
 - **Earlier conclusions I think are wrong** (reasons in [`earlier-reviews.md`](earlier-reviews.md)):
   1. the system review's row C1, which keeps PR 508's Ø10 mm dump circle and cuts it into gates: it was written
      without the Kentek's lens, and that circle lands on the lens's rim. Do not apply it;
-  2. the Dec 19 review's "buy an in-stock 16 x 12 x 8 box" as a swap with no delay: the Wiegmann changes the
-     frame's rails, six programs, three made parts and the relief window's basis;
+  2. **withdrawn Dec 29:** I called the Dec 19 review's "buy an in-stock 16 x 12 x 8 box" wrong as a swap with no
+     delay. By the maker's STEP the body, walls and stud pattern are the same, and the Dec 12 chamber study had
+     already fitted this box into the model with three changes, which I had not found. The swap still leaves
+     work the review does not list (the feet, the door program, the stud collars: C-01), but that is a day or two
+     of redrawing, not a wrong conclusion;
   3. the Dec 19 review's parked beam and its 5 to 10 W centering shot: the scan controller refuses a parked
      beam, and the laser's floor is 40 W;
   4. the assumptions audit's "margin 2-3 weeks" before the laser's return window closes (CST-25): 0 to 5 days by
@@ -978,6 +1044,29 @@ Each was found by re-reading a source or by the comparison, and is marked where 
 | The transmitter's deferral is "consistent" | True of the ledgers only; the supervisor cannot purge without it (C-26) | the Dec 25 system review, then the code |
 | The first summary called PR 504's rod hole a wrong hole in the only box (C-04) | Its five floor holes fall inside PR 562's Ø57 port, so cutting them first does no harm | my own re-check before the cold report |
 
+**Corrections after the at-source recheck (Dec 29).** A helper re-read all 46 must-fix and should-fix rows at
+their sources, cold ([`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv)): 28 confirmed, 18 partly, none
+wrong. I checked each "partly" myself before changing the text.
+
+| What this report said | What is right | Row |
+|---|---|---|
+| No head names the Wiegmann; its wall, door height and studs are not published; no model of its door exists | True only under `fast-track/`. The Dec 12 chamber study fitted its maker's STEP into the model. I measured the same STEP: walls 1.88 mm, same stud pattern, door 0.83 mm lower, collars 12.7 mm taller, four feet, no back holes | C-01a, b, c, d, f; L05 |
+| The cover MK-02e and the beam tube MK-10a must wait for the box (should-fix) | They move 0.8 mm; either can be faced to the measured height. Now later | C-01f |
+| The deck plate's stud holes: neither version is current until the studs are measured | The model's version is right for both boxes (the same studs on both makers' STEP files); the shop file's Ø5.5 holes fit neither | C-01b |
+| The Dec 19 review's same-size box swap is a wrong conclusion | Withdrawn | earlier reviews, no. 2 |
+| 41 holes and two latch cutouts | 39 holes and two cutouts: 41 features | C-01e, C-20 |
+| The power check is written four ways; gate-on stretches of 49 to 65 ms; the shortest board is 75 ms | Five ways (PR 510's monthly check rasters a 10 mm square); 50 ms or less, as PR 505's rule says (49 ms is five loops in 8 segments); 71.9 ms by the round 6 circuit review | C-08b |
+| PR 556's parked-beam sentence is in section 5 of its README | Section 7, line 634; the function-generator gate test is `control/README.md` section 5 on every head | C-08f |
+| 56, 48, 45 and 21 % of the programs' lit length is inside 30 mm | 50, 48, 45 and 12 % by length inside the circle; the first figures counted whole vectors that cross it | C-22 |
+| The gate's 11.0 to 13.6 V is in the board's spec; my arithmetic is the second check | The range is the round 6 circuit review's finding S1, which already has the same case and hold. The second check is IPG's guide, read twice | C-27 |
+| The exhaust line as ordered is the repo's "as drawn" line | It is a mix of bores: 18.7 and 20.2 mbar as ordered, 19.6 and 21.2 as drawn; both over the relief | C-07 |
+| Nothing sets or checks the head's ±15 V | The video storyboard does; the bring-up list and the procedures do not | E-04 |
+| The power budget has no row for the booster pump | It has one (row F, another receptacle); none on circuit C, and no file chooses | E-14b |
+| PR 517 adds five gas-monitoring lines the list lacks | They are the build powder, its freight, a bar, cans and isopropyl alcohol | L07 |
+| The earlier board order's cancellation was requested Dec 26 | That is Sterling's fact; three PR 294 files say it was canceled and refunded Dec 21. The two statements differ | L02 |
+| MK-31 exists only on PR 517 | As a made piece; the stand is in the CAD model and the BOM on every head | C-32 |
+| Commit ids of five files | `cooling/series.md` `57e3c952`; `shop/jan4-changes/cooling.csv` `af4cc85c`; `shop/jan4-changes/power.csv`, `jan4-summary.md` and `jan4-totals.json` `eb680683`; `jan4-doc.md` `ef2f4339`; `cad/vendor/laser-optics/lo_parts.py` `7dd2f8c8` | L01, L03, L04, L06, C-32 |
+
 ## Cold rule
 
 The cold report is commit `4faf3e47` (Dec 28, 23:35 UTC). Everything in it was found and pushed before the
@@ -1002,6 +1091,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | Document | Read how | Used for |
 |---|---|---|
 | Wiegmann SSN4161208 spec sheet (`hubbellcdn.com/specsheet/SSN4161208.pdf`, sha256 `7a443444…864d1555`) and catalog section E, pages E34-E35 (sha256 `f575f873…45192601`) | downloaded | C-01 |
+| Wiegmann SSN4161208, the maker's STEP (`cdn.automationdirect.com/static/drawings/3d/step/ssn4161208.step`, 3.2 MB, sha256 `6d8ed7ee…9ab736384f`) | downloaded on Dec 29 and measured with `checks/wiegmann_step.py`; a vendor file, not committed | C-01 |
 | Qioptiq LINOS F-Theta-Ronar 4401-288-000-20 data sheet, V4 (sha256 `cb4dcfc3…5e7fbad1`) | downloaded | optics, C-08 |
 | Kentek ABD-2CNP product page and TRAP-IT manual (sha256 `916693b5…ca8655da`) | lab's browser rig (the site refuses the runner) | C-08, C-02 |
 | Mean Well HDR-150 spec sheet (`meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF`, sha256 `5566a589…add75c94`) | downloaded | E-04 |
@@ -1021,8 +1111,9 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts |
+| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it) |
 | [`earlier-reviews.md`](earlier-reviews.md), `.csv`, [`earlier_reviews.py`](earlier_reviews.py) | each finding against the four earlier reviews |
 | [`reviews/`](reviews/) | the two helpers' label tables and notes behind that comparison |
+| [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |
 | [`working-notes.md`](working-notes.md) | the cold notes as written, C-01 to C-18 |
 | [`tables.py`](tables.py) | builds the two tables from the three slices |

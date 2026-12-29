@@ -15,16 +15,18 @@ missed or got wrong. Their tables and notes are in [`reviews/`](reviews/); the j
 
 ## Counts
 
-A finding is "new" only if none of the four has it. Where a review had part of a finding, the label is "known,
+A finding is "new" only if none of the four has it. One exception, added Dec 29: four of the box rows (C-01a, c, d
+and f) are labeled known because the Dec 12 chamber study (`../pareto/chamber/`), which is not one of the four,
+had fitted the Wiegmann into the model; the cold pass had not found it. Where a review had part of a finding, the label is "known,
 still open" and the note says which part is new.
 
 | Rating | Rows | New | Known, still open | Known, partly fixed | Known and fixed |
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
-| Should-fix | 38 | 18 | 19 | 1 | 0 |
-| Later | 44 | 23 | 15 | 6 | 0 |
+| Should-fix | 37 | 15 | 21 | 1 | 0 |
+| Later | 45 | 22 | 17 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 97 | 47 | 42 | 8 | 0 |
+| All | 97 | 43 | 46 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -55,11 +57,14 @@ electrical files, and the 300 W ceiling against the power check and the ladder p
    ([`checks/dump_circle.py`](checks/dump_circle.py)); the Dec 19 review had already said so (its section 6,
    table row 2: "it would sweep the lens's rim and mount"). The controller does accept the list, as the review
    says; the list is wrong for the dump. Do not apply C1.
-2. **Dec 19 review: an in-stock box of the same size is a drop-in swap** (line 222: delay "0 if in hand by Wed
-   Jan 20"; What to do 5: "buy an in-stock 16 x 12 x 8 stainless NEMA 4X box on Jan 4"). The Wiegmann that was
-   then bought stands on outside feet where the frame expects four holes through its back, and closes with
-   clamps and a hasp where PR 504 put a lid switch and two latch cutouts (C-01). The swap costs the frame's
-   rails, six programs, the tube's length and the relief window's basis, not only the price.
+2. **Withdrawn on Dec 29.** I had called the Dec 19 review's same-size box swap wrong (line 222: delay "0 if in
+   hand by Wed Jan 20"; What to do 5: "buy an in-stock 16 x 12 x 8 stainless NEMA 4X box on Jan 4"). By the
+   Wiegmann's own STEP, which I measured on Dec 29 ([`checks/wiegmann_step.json`](checks/wiegmann_step.json)),
+   the body, the walls and the stud pattern are the Saginaw's, and the repo's Dec 12 chamber study
+   (`../pareto/chamber/`) had already fitted this box into FT-1's model with three changes. I had not found that
+   study: it is outside `fast-track/`, where I searched. The swap still leaves work the review does not list
+   (the feet and the frame, the door program's zero, the stud collars: C-01b, c and e), a day or two of
+   redrawing. That is an open item, not a wrong conclusion.
 3. **Dec 19 review: the parked-beam route for S2, and its 5 to 10 W centering shot** (summary row 6; section 6
    rows 9 and 10). Written before the scan controller board replaced the RTC card. Through the board a beam
    cannot be parked with the laser on: its firmware refuses a mark shorter than one bit and any run whose travel

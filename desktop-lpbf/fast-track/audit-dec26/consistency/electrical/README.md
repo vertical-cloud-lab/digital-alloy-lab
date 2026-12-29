@@ -1,5 +1,7 @@
 # FT-1 consistency audit, electrical slice (helper B)
 
+> **Corrections, Dec 29.** An at-source recheck changed two entries of this slice. E-04: the ±15 V set-and-meter step exists in the every-step video storyboard (`video/every-step/ch4/STORYBOARD.md` lines 24-25 and 106), though in no step list a builder works from. E-14b: the power budget does have a row for the booster pump's 5.0 A (row F, on another receptacle); what is missing is the choice between circuit C and that receptacle, and the relay. The text below is as first written; the corrected rows are in [`../contradictions.csv`](../contradictions.csv) and the table of corrections in [`../README.md`](../README.md).
+
 Scope: connectors, pins, wires, supplies, protective devices, I/O assignments and electrical or timing setpoints,
 compared across PR 294 (`499a3a4`) and PRs 506, 500, 556, 510, 562, 517, 505, 508, 649 and 653. The scan controller
 to be ordered (round 6, PR 653, `43c39a4`) is the fixed point: I audited what connects to it, not the board.
