@@ -1134,7 +1134,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
   - F10 is a decision for whoever owns MK-09 and MK-10: a level head, or a tilt that is drawn.
   - The box is now a Wiegmann in place of the Saginaw the CAD draws (from the request in issue 662; the repo at
     499a3a4 still has the Saginaw on order and a Wiegmann only as a fallback in `shop/out/jan4.csv`). At bar 3's far corners the clipping margin
-    moves about 0.2 mm for each millimeter the window stack sits higher or lower (my arithmetic from the cone), and
+    moves about 0.15 mm for each millimeter the window stack sits higher or lower (`field_ghosts.py`; a helper's own count agrees), and
     the design's optics note and the CAD disagree about that height by 15.7 mm at the same commit: the margin is
     negative at one and clear at the other (F7). Read the new box's lid height (the door's inner face above the
     inside floor) and door thickness off the part, and put them in the CAD, before MK-02b's bore and the beam
