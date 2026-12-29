@@ -192,6 +192,17 @@ week. It is not rated must-fix, because what the beam does to the blade and hopp
 not modeled. Smallest fix: `every_layers = 1` in `now_set()` for the first builds. To catch the blade before any
 scan, read a sensor at the right park before each list, or park the blade on its home side for the scan.
 
+## A could-not-check line corrected: SCANLAB's switch-on order
+
+The first run's report listed as unchecked whether the head tolerates XY2-100 frames while its ±15 V is off, and
+said the hurrySCAN 10 manual gives no switch-on order. Page 28 of that manual (Rev. 2.6 e, §5.5, "Safe Start-up and
+Shutdown Sequences", fetched by the retry) gives one: "(1) Turn on the controlling PC containing the RTC", "(2) Turn
+on the power supply for the scan head", "(3) Turn on the laser", and "When shutting down the system, turn off the
+components exactly in reverse order". The data-sheet helper had already quoted it (`../datasheets/CLAIMS.md` §4.3).
+So frames on the head's inputs before its supply is on is the order SCANLAB asks for, and the report now says so.
+Still open: what the head does with one rail up and the other not, since the two supplies start separately. The
+order is now a bench step in the report's scan head row, because PR 556's README and protocol do not give it.
+
 ## The helpers' re-check of the other rows
 
 Two helpers, run at the same time, each re-read its rows against the files at the cited commits. Each was told not

@@ -180,7 +180,7 @@ needs `ftctl` to drive anything.
 | Unit | Check, before it is joined to anything else | Finding |
 |---|---|---|
 | Laser (YLR-400-SM-EOS, 2015) | Find its RS-232 baud and port: the io-list itself says "EOS baud and port to check" (`control/io-list.csv` L-07). Read `STA` with no emission and look at bit 6, which IPG's 2015 guide calls reserved and `ftctl` treats as a fault. Measure the modulation input's level and load before J3 is ever plugged in. Note which pins carry Error/Ready, PS Active and emission | C-22, C-27, C-16c |
-| Scan head (hurrySCAN 25, 2003) | Do not plug it in until both ±15 V rails have been set with the head unplugged and scoped at its plug (the HDR's trimmer reaches 18 V; the head's limit is 16.5 V). Measure the field scale before any powered beam | C-19, C-21 |
+| Scan head (hurrySCAN 25, 2003) | Do not plug it in until both ±15 V rails have been set with the head unplugged and scoped at its plug (the HDR's trimmer reaches 18 V; the head's limit is 16.5 V). Measure the field scale before any powered beam. Switch on in SCANLAB's order: the controller, then the head's supplies, then the laser; off in reverse (hurrySCAN 10 manual §5.5, p. 28). PR 556's README and protocol do not give it yet (`datasheets/CLAIMS.md` §4.3) | C-19, C-21 |
 | Trace analyzer (Series 3000, used) | Read the range code, a letter in the model number on its label (manual §1.2), and set a fixed range on the front panel (§5.2.6.1); set `ftctl`'s scale to it. Remove any jumper across terminals 12 and 13: the manual says to short the 4-20 mA output when it is not used, so a used unit may arrive with it shorted, which `ftctl` reads as a lost signal (manual §2.2.4, p. 9). Set the alarm relays' fail-safe switches, which are off from the factory. Keep the cell out of room air | C-20 |
 | Used Zaber X-LSM150A | Connect it through the X-USBDC and read its firmware version. `ftctl`'s driver speaks Zaber's ASCII protocol at 115,200 baud, so if it does not answer, its last owner may have left it in Binary or at another baud; Zaber Launcher can switch it back (suspected; not seen on the unit). Run `detect_devices()` once with the Pi offline, or set a local device database | C-34 |
 
@@ -331,9 +331,13 @@ on a stationary spot, not 8 J.
   output's default and the DIP table on the unit.
 - What a real OX-6 does near 0 % oxygen and in dry gas (C-37), and when the head's status bits change against
   the clock: the firmware samples them 100 ns after each rising edge, and no page read gives the head's timing.
-- Whether the head tolerates XY2-100 signals on its inputs while its ±15 V is off. The board sends frames whenever
-  the Pi is on, and the planned first power-up closes the board's 24 V before the head's supplies. The hurrySCAN 10
-  manual gives no switch-on order (pp. 23 to 28, read here); the system review looked for one and found none.
+- What the 2003 head does with one of its two rails up and the other not yet: the two HDR supplies each start in
+  their own time, and the manual does not say (the system review, `study-rev-a1/review/system/1-interfaces.md:140-142`,
+  43c39a4). The order itself is settled. SCANLAB's manual for the same family says to turn on the controller, then
+  the scan head's supply, then the laser, and to turn them off "exactly in reverse order" (hurrySCAN 10, Rev. 2.6 e,
+  §5.5, p. 28; the data-sheet helper had it in `datasheets/CLAIMS.md` §4.3, and the retry read the page). So a
+  board that sends frames before the head's supplies are on follows SCANLAB's order. The first run's line here,
+  that the manual gives no switch-on order, was wrong.
 - MicroPython's flash layout against the firmware's limits sector (`bring-up/kit-vs-round6.md` L9, suspected).
 - PR 506's 22 or 23 rows against base-list equivalents, row by row (the retry's helper found the swaps listed in
   C-16, and did not finish the comparison).
