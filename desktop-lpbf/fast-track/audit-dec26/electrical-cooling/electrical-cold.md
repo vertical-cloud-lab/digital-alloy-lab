@@ -224,8 +224,9 @@ findings; its report is summarized at the end.
   a supply whose limit is 8 A or more stays in constant current. The Pi browns out, and the three 22 AWG wires run
   at 75 to 95 °C alone in air and 98 to 135 °C bundled in the duct (calculated), on the 105 °C wire that the Jan 4
   list names (row B0415; thinner 80 °C wire would reach 157 °C). Smallest fix: a 0.5 A fuse in `528-1`, or a series
-  resistor sized from the drivers' input current. The other 5 V wires are fine: a short inside the cabinet leaves
-  under 2.5 V, so the supply hiccups.
+  resistor sized from the drivers' input current. The trigger's field cable is a later purchase
+  (`field-cables.csv`: "later (MON2, MON3)"), so the fuse can go in with it. The other 5 V wires are fine: a short
+  inside the cabinet leaves under 2.5 V, so the supply hiccups.
 - **Smallest fix:** split X2's +24 V into four fused groups (the G9SE and station, the field valves and instruments,
   the door's controllers, the scan controller) with 2 to 4 A fuse terminals or an electronic 4-channel breaker.
 - **One branch should not wait:** the scan controller's 24 V lead (X4:31 to J1, 20 AWG). Rounds 5 and 6 of the
@@ -542,33 +543,37 @@ Found by the terminal check, after the comparison. No design file and no earlier
   defeats is the room's oxygen protection, and the fix is two names and a two-minute test. Someone weighing it
   by likelihood alone could fairly call it should-fix.
 
-### E16. Both oxygen monitors' current loops are drawn with three wires where the maker draws four (should-fix)
+### E16. The oxygen monitors' current loops are drawn with three wires where the maker draws four (later)
+
+I first rated this should-fix, for the exhaust monitor's cable. The exhaust monitor and its cable are a later
+purchase (`budget-35k/out/later.csv` row G6; PR 506 `wiring/README.md` §3.5), so on FT-1's first builds only the
+room monitor is there, and its cable has spare cores.
 
 - **Where:** `core-maps.csv`, cables `o2_room` and `o2_exh`, core 3 of each: one core to "OX-6 4-20 mA out", none
   to the output's minus terminal; the loop comes back on the supply's minus core (X3:39, X3:40).
-  `field-cables.csv`: `o2_exh` is a 4-core cable with every core used.
+  `field-cables.csv`: `o2_exh` is a 4-core cable with every core used, marked "later (G6)".
 - **What goes wrong:** the OX-6's output is a pair, marked "4-20mA + -", beside a power pair that takes AC or DC
   of either polarity. Macurco's one hookup drawing uses "four conductor cable": the output pair to the panel's
   two loop terminals and the power pair to its supply. A power input that takes either polarity has a rectifier
   behind it, so the output's minus is probably not the same point as either power terminal (inferred). With that
   terminal left open the reading may be right, offset, pegged or absent; the manual does not say and I can't.
-  The exhaust monitor's reading is what lets the heaters start (under 1 %) and the lid open (19.5 % or more);
-  the room monitor's reading backs its alarm relay (`io-list.csv` G-06 and G-07; `control/README.md`,
-  ROOM_O2_LOW). A reading pegged high would allow the lid.
+  The room monitor's reading backs its alarm relay in software (`control/README.md`, ROOM_O2_LOW: "its 4-20 mA
+  below 19.5 %, or that signal lost"); the relay itself is E15. Once the exhaust monitor is fitted, its reading
+  is what lets the heaters start (under 1 %) and the lid open (19.5 % or more) (`io-list.csv` G-06), and a
+  reading pegged high would allow the lid.
 - **How I know:** data sheet: the same manual, page 7 (rear view) and page 9 ("Typical connection to the Macurco
   DVP-120 Control Panel": "-1 LOOP", "+1 LOOP", "+24 VDC", "24 V RET"; "Transducer power connections are
   non-polarized"), read first-hand. Measured on the files. The effect on the reading: suspected.
-- **Smallest fix:** give each monitor's output minus its own core to the 0V-AI terminals (X3:39 and X3:40), so
-  that the 250 Ω shunt sits across the monitor's own pair. The room cable has six spare cores. The exhaust cable
-  has none: buy it as a 5-core, or cut it from the 12-core reel (on the Jan 4 order). When the monitors are in
-  hand, try the hookup on the bench with a milliammeter and a 250 Ω resistor: 17.4 mA in room air (the manual's
-  figure). Switch the 4-20 mA output on in the menu: the manual gives its default as off on page 5 and on on
-  page 11.
+- **Smallest fix:** give the room monitor's output minus its own core to X3:39, so that the 250 Ω shunt sits
+  across the monitor's own pair: the room cable has six spare cores. When the exhaust monitor is bought, buy its
+  cable with five cores, not four. When the room monitor is in hand, try the hookup on the bench with a
+  milliammeter and a 250 Ω resistor: 17.4 mA in room air (the manual's figure). Switch the 4-20 mA output on in
+  the menu: the manual gives its default as off on page 5 and on on page 11.
 - **Also from the manual:** "Connect the OX-6 to Class 2 power supply only." The cabinet's 24 V supply is 240 W,
-  which is not Class 2 (100 VA). A small fuse in each monitor's feed is the practical answer and belongs with
-  E5's branch fuses; a small Class 2 supply for the two monitors is the letter of it.
-- **Who and when:** the Jan 4 list's owner (the exhaust cable); whoever regenerates the wire list; a ten-minute
-  bench test when the monitors arrive.
+  which is not Class 2 (100 VA). A small fuse in the monitor's feed is the practical answer and belongs with
+  E5's branch fuses; a small Class 2 supply for the monitor is the letter of it.
+- **Who and when:** whoever regenerates the wire list; a ten-minute bench test when the monitor arrives (about
+  Jan 11); the cable when G6 is bought.
 - **Second confirmation:** two readers of the same pages; the bench test is the real one.
 
 ### E17. The stack light is drawn with one of its two power leads, and the other's inrush then goes through the laser's status outputs (should-fix)
@@ -765,7 +770,7 @@ path as well without being asked (a heater fault to earth returns through `406-3
 | Eaton FAZ-NA | 1-2 and 3-4; either feed direction | Eaton's catalog extract |
 | Waveshare USB TO RS485 | A+, B-, GND; its own 120 Ω ends the near end of the bus | Waveshare's page |
 
-**What does not:** the solid-state relays' outputs (E14); the room monitor's alarm contact (E15); both monitors'
+**What does not:** the solid-state relays' outputs (E14); the room monitor's alarm contact (E15); the monitors'
 current loops (E16); the stack light's second power lead (E17). The smaller points are in E18.
 
 **What could not be read first-hand:** which of A1 and A2 is plus on the Phoenix relays (its diode means a

@@ -16,7 +16,6 @@ Jan 4 order,the Jan 4 list's owner,"Two Raspberry Pi Picos, two USB leads and a 
 Jan 4 order,the enclosure's owner,"The scan controller's reset button, with an optocoupler and a cable if it goes at the station",S4,15,Decide the place first
 Jan 4 order,Sterling,"A second relief valve set to about 42 psi, a spare ball valve, a push button, a 3/8 in. spring check valve, a compound gauge for the booster's suction",C1 C2 C9,120,
 Jan 4 order,the Jan 4 list's owner,"Optional: two FAZ-D6 breakers; four low-ESR capacitors, 2,200 to 4,700 uF at 25 V or more",inrush E3,70,Hedges; not a catalog LC filter
-Jan 4 order,the Jan 4 list's owner,"Buy the exhaust oxygen monitor's cable with five cores, not four (or cut it from the 12-core reel), and two small fuses for the monitors' feeds",E16,15,The OX-6's current output is a pair; its maker draws four conductors and asks for a Class 2 supply
 before Jan 4,a run on the cooling thread,"One page for loop R: the order of every part, the fittings by part number, the three missing wire runs, the start-up order",C4,0,A first sketch is in cooling-cold.md under C4
 before wiring,PR 506's owner,Regenerate the wire list: PR 500's heater bus with a fuse a heater; the heater supply's minus to PE in 10 AWG; 201-2 in 14 AWG; drop 406-3,E1 E4,0,
 before wiring,PR 506's owner,"Add to the wire list: X3:39 to X2:7; X2:12 to PE; 10 AWG bonds from the PE stud to the frame, the box, the laser, the chiller and the head's mount; the scan box's PE strap; a fuse in the scan controller's 24 V lead; the two reverse diodes; the water string's three runs",S1 E3 E1 E8 E5 C4,0,PR 508's commissioning check 2 asks for 0.1 ohm or less to each of those parts before mains is landed
@@ -24,9 +23,9 @@ before wiring,PR 506 and PR 556,"Move LASER_EMISSION and LIMIT_OK off GPIO 16 an
 before wiring,PR 506's owner,Land bare stranded wire in the breakers' terminals,E10,0,
 before wiring,PR 506's owner,"Land the heater bus on terminal 2 (+) of each solid-state relay and take the heaters from terminal 1 (-): rows 403-1, 403-2, 404-1, 405-1 are the other way round",E14,0,"Crydom marks the output 1 (-), 2 (+)"
 before wiring,whoever wires the cabinet,"Before the heaters are connected: a 24 V lamp or a resistor as each relay's load, the SOLO's output off, and the lamp must be dark",E14,0,
-before wiring,PR 506's owner,"A 0.5 A fuse (or a series resistor) in wire 528-1, the LED trigger's 5 V",E5,5,
+before wiring,PR 506's owner,"A 0.5 A fuse (or a series resistor) in wire 528-1, the LED trigger's 5 V",E5,5,The trigger's field cable is a later purchase: the fuse can go in with it
 before wiring,PR 506's owner,"Name the room monitor's alarm cores ALARM A and ALARM B and add 'Arc = nC, alarm at 19.5 %' to the row; COM and NC exist only on the monitor's fan relay",E15,0,Must-fix as two names and one test
-before wiring,PR 506's owner,Give each oxygen monitor's 4-20 mA minus terminal its own core to X3:39 and X3:40,E16,0,The room cable has six spare cores; the exhaust cable has none
+before wiring,PR 506's owner,"Give the room oxygen monitor's 4-20 mA minus terminal its own core to X3:39 (the cable has six spare cores), and put a small fuse in the monitor's feed",E16,5,The exhaust monitor and its cable are a later purchase (G6): buy that cable with five cores
 before wiring,PR 506's owner,"Land the stack light's gray lead on the cable's spare core 4 to +24 V and yellow on core 5 to 0 V with a 1 A fuse; or drive the red and amber tiers from relays, not from the laser's outputs",E17,5,PATLITE: 0.7 A inrush through the signal line with the gray lead open
 before wiring,PR 506's owner,Name both legs and both colors of every thermocouple in the rows (US code: red is minus; IEC code: white is minus),E18,0,
 before drilling,PR 506's owner,Check each device's height against its bay on the back panel: F1 does not fit on rail C,E11,0,
@@ -39,5 +38,5 @@ commissioning,the person bringing up the laser,"At 10 % power into the dump, sto
 commissioning,the person bringing up the head,Scope both 15 V rails at the head's plug on the hardest jump pattern,E3,0,
 commissioning,whoever wires the cabinet,Before the heaters are connected: warm each thermocouple's junction by hand and see every reading rise,E18,0,A reversed thermocouple reads downward as it heats
 commissioning,whoever commissions the gas panel,Before the first argon: pull the room oxygen monitor's power plug and see K4 drop; bring the sensor under 19.5 % and see K4 drop at once,E15,0,The manual does not say what the alarm contact does without power
-commissioning,whoever commissions the gas panel,"On the bench, with a milliammeter and a 250 ohm resistor: each oxygen monitor reads 17.4 mA in room air on the hookup that will be used; switch its 4-20 mA output on in the menu",E16,0,
+commissioning,whoever commissions the gas panel,"On the bench, with a milliammeter and a 250 ohm resistor: the room oxygen monitor reads 17.4 mA in room air on the hookup that will be used; switch its 4-20 mA output on in the menu",E16,0,
 commissioning,whoever commissions the gas panel,Lock the trace analyzer to one range and write that range into io-list row G-05; check with the power off whether its terminals 13 and 30 are common,E18,0,Its current output follows the active range
