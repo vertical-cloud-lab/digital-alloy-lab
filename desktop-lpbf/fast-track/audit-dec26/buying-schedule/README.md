@@ -496,8 +496,8 @@ model: every day the stock is late, first tracks are a day late.
   4 h give 144 person-hours in the nine working days from Jan 12 to Jan 25. Leveled against one pool of people,
   first tracks is **Wed Jan 27**, two working days after the model's Jan 25, and every working day from Jan 12
   on is full. With three people it is Jan 29 (+4). With two it is **Mon Feb 8 (+10)**, and the first bars
-  **Fri Mar 5 (+16)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
-  four people and move the bars nine. Nothing in the repo records an answer from any of the four on their
+  **Wed Mar 3 (+14)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
+  four people and move the bars seven. Nothing in the repo records an answer from any of the four on their
   hours in the term.
 - **How I know:** simulated. `checks/people_check.py` levels each shop piece's CAM, machine and bench hours
   (`fab/out/hours.csv` as the Jan 4 plan routes them, dumped to `out/shop-hours.json`) and the eleven assembly
@@ -505,14 +505,14 @@ model: every day the stock is late, first tracks are a day late.
   dates; `out/people-check.md`. With no limit on people it gives Jan 22, so four people cost three working
   days against unlimited hands, one of them already inside the model's fixed shop days. The 2,000 sampled cases
   leveled the same way (`checks/people_mc.py`): with the buying fixed, two people in place of four cost about
-  six working days of first tracks and fifteen of the bars.
+  six working days of first tracks and fourteen of the bars.
 - **Second way:** by hand: 163 h at 16 h a day is 10.2 full working days for four people and 20.4 for two; 20.4
   working days from Jan 4 end on Feb 2 with no waiting for anything. And the repo's other planner
   (`fab/out/plan.md`, with older routes) has FT-0's pieces done on working day 5.9 with three people, 8.7 with
   two and 17.3 with one.
 - **Smallest fix:** ask each of the four for the hours they can give each week from Jan 6 to Feb 12, and put the
   answers in the plan in place of 4 h a day. If they come to less than about 12 person-hours a day, decide
-  before the list goes in which pieces to buy rather than make: T3's pieces are 73 of the shop's 151 hours and
+  before the list goes in which pieces to buy rather than make: T3's pieces are 66 of the shop's 144 hours and
   set the first bars, and a bought piece has to be on the Jan 4 list (and under the cap, B9).
 - **Who:** Sterling asks; the four answer. **By:** Jan 4, because it changes what is ordered.
 
@@ -901,7 +901,7 @@ inspected and its focal length checked with any collimated visible beam, without
 | the same, with the first order on a card Dec 29 | +11 | +9 |
 | Facilities' receptacle on Feb 8 | +14 | +12 |
 | the chamber window ordered with no ship date, landing Feb 8 | +11 | +9 |
-| two people at 4 h a class day in place of four, the shop and the assembly on one pool (B20) | +10 | +16 |
+| two people at 4 h a class day in place of four, the shop and the assembly on one pool (B20) | +10 | +14 |
 | the power check's thermocouples at the maker's 4 weeks, full power waiting for them | +9 | +7 |
 | AutomationDirect's backordered cabinet lines hold the cabinet | +9 | +7 |
 | the third-cylinder OK on Feb 1 | +8 | +6 |
@@ -910,7 +910,7 @@ inspected and its focal length checked with any collimated visible beam, without
 | safety contactors wait for Jan 29 | +5 | +3 |
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
 | high leads and hours | +5 | +12 |
-| three people in place of four (B20) | +4 | +3 |
+| three people in place of four (B20) | +4 | +2 |
 | round 6 ordered a week late; or Facilities on Jan 25; or the Laser Safety Officer or EHS 10 working days late; or the power check waiting for the flow sensor (Jan 28) | +4 | +2 |
 | four people as planned, but the shop and the assembly sharing them (B20) | +2 | 0 |
 | first ordering day Jan 5 | +1 | +1 |
@@ -976,8 +976,8 @@ and the people's hours take the place that freed.)
    schedule is replacing four assumed dates with real ones while there is still time to re-plan.
 4. **Get each student's hours for Jan 6 to Feb 12, and act on a shortfall before the list goes in** (B20). The
    plan needs four people at 4 h every class day. With the other actions taken, a third person short costs
-   about one working day of first tracks and three of the bars; two short cost about six of first tracks and
-   fifteen of the bars. The remedies are more hands, or buying T3's pieces rather than making them, and the
+   about one working day of first tracks and two of the bars; two short cost about six of first tracks and
+   fourteen of the bars. The remedies are more hands, or buying T3's pieces rather than making them, and the
    second has to be on the Jan 4 list.
 5. **Order round 6, the head's supply and the board's plugs on a card by Dec 30** (B8). This is insurance. It is
    worth almost nothing if the board passes, 3 working days in nearly every case where it fails once, and up to
@@ -999,11 +999,11 @@ and has the shop's pieces done a fixed number of days after the stock, as if the
 | people, at 4 h a class day | first tracks | against Jan 25 | first bars | against Feb 10 |
 |---|---|---:|---|---:|
 | four (the plan's assumption, not confirmed) | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
-| three | Fri Jan 29 | +4 | Tue Feb 16 | +3 |
-| two | Mon Feb 8 | +10 | Fri Mar 5 | +16 |
+| three | Fri Jan 29 | +4 | Fri Feb 12 | +2 |
+| two | Mon Feb 8 | +10 | Wed Mar 3 | +14 |
 | four, shop hours at each piece's high estimate | Thu Jan 28 | +3 | Thu Feb 11 | +1 |
-| four, shop hours at twice the estimate | Fri Jan 29 | +4 | Wed Feb 24 | +9 |
-| four, high assembly hours and high shop hours | Mon Feb 1 | +5 | Fri Feb 19 | +6 |
+| four, shop hours at twice the estimate | Fri Jan 29 | +4 | Mon Feb 22 | +7 |
+| four, high assembly hours and high shop hours | Mon Feb 1 | +5 | Thu Feb 18 | +5 |
 | four, each machine free only half the day | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
 | no limit on people | Fri Jan 22 | -1 | Fri Feb 5 | -3 |
 
@@ -1019,14 +1019,14 @@ the shop's hours drawn between the pieces' low and high estimates):
 | | people at 4 h | first tracks, middle (10th to 90th) | first bars, middle (10th to 90th) | later than the unleveled case, mean |
 |---|---|---|---|---:|
 | the five sampled actions all taken | four | Feb 1 (Jan 26 to Feb 9) | Feb 17 (Feb 10 to Feb 25) | +1.4 wd |
-| | three | Feb 2 (Jan 28 to Feb 11) | Feb 22 (Feb 16 to Mar 1) | +2.5 |
-| | two | Feb 9 (Feb 4 to Feb 17) | Mar 10 (Mar 3 to Mar 22) | +7.0 |
+| | three | Feb 2 (Jan 28 to Feb 11) | Feb 19 (Feb 16 to Mar 1) | +2.5 |
+| | two | Feb 9 (Feb 4 to Feb 17) | Mar 9 (Mar 2 to Mar 18) | +7.0 |
 | nothing changes before Jan 4 | four | Feb 16 (Feb 12 to Feb 19) | Mar 3 (Mar 1 to Mar 8) | +0.3 |
-| | two | Feb 19 (Feb 17 to Feb 26) | Mar 9 (Mar 4 to Mar 16) | +3.3 |
+| | two | Feb 19 (Feb 17 to Feb 26) | Mar 8 (Mar 3 to Mar 15) | +3.3 |
 
 With the buying fixed, four people cost a day or two against the dates of the table above, a third person short
-costs one more day of first tracks and three of the bars, and two short cost about a week of first tracks and
-three weeks of the bars. When something else holds the date (the thermocouples, an office), the people have
+costs one more day of first tracks and two of the bars, and two short cost about six working days of first
+tracks and fourteen of the bars. When something else holds the date (the thermocouples, an office), the people have
 time to catch up and cost less.
 
 ## 7. Second confirmations, in one place
@@ -1081,7 +1081,10 @@ time to catch up and cost less.
   boards on Dec 24, and on Dec 18 added 2 days to standard multilayer "bulk" orders; round 6's form asks for
   plugged vias, so only a second question from the factory about the four vias in U1's pad would run into the
   first (B8). U20 showed 130 in stock at JLCPCB on Dec 26 by the form's own read.
-- **Box and shop programs:** the Wiegmann's door closes with clamps and its wall is most likely 14 gauge (B6).
+- **Box and shop programs:** `shop/README.md` still sends the T3 well block's bore to wire EDM (6 to 16
+  working days) and the shop's piece table still mills the block here (7.3 hours), while `budget-35k/t3.md` and
+  the ledger have the block bought from Xometry on Dec 18 with the bore in its price. The people check above
+  counts it as bought. The Wiegmann's door closes with clamps and its wall is most likely 14 gauge (B6).
   Every program and drawing that takes the Saginaw's studs, latch positions, hinge side or wall thickness needs the
   box measured first. `bom-full/lines/bed-recoater-holes.csv` says four Ø5.5 holes for #10 studs where line 58
   buys 3/8-16 nuts for the same studs.

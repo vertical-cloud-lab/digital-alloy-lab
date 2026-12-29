@@ -7,8 +7,8 @@
 | nothing changes before Jan 4 | not shared (schedule_mc.py) | Tue Feb 16 | Fri Feb 12 to Thu Feb 18 | Wed Mar 3 | Mon Mar 1 to Fri Mar 5 | |
 | nothing changes before Jan 4 | 4 | Tue Feb 16 | Fri Feb 12 to Fri Feb 19 | Wed Mar 3 | Mon Mar 1 to Mon Mar 8 | +0.3 |
 | nothing changes before Jan 4 | 3 | Tue Feb 16 | Fri Feb 12 to Mon Feb 22 | Wed Mar 3 | Mon Mar 1 to Tue Mar 9 | +0.7 |
-| nothing changes before Jan 4 | 2 | Fri Feb 19 | Wed Feb 17 to Fri Feb 26 | Tue Mar 9 | Thu Mar 4 to Tue Mar 16 | +3.3 |
+| nothing changes before Jan 4 | 2 | Fri Feb 19 | Wed Feb 17 to Fri Feb 26 | Mon Mar 8 | Wed Mar 3 to Mon Mar 15 | +3.3 |
 | all five actions | not shared (schedule_mc.py) | Fri Jan 29 | Mon Jan 25 to Mon Feb 8 | Tue Feb 16 | Tue Feb 9 to Wed Feb 24 | |
 | all five actions | 4 | Mon Feb 1 | Tue Jan 26 to Tue Feb 9 | Wed Feb 17 | Wed Feb 10 to Thu Feb 25 | +1.4 |
-| all five actions | 3 | Tue Feb 2 | Thu Jan 28 to Thu Feb 11 | Mon Feb 22 | Tue Feb 16 to Mon Mar 1 | +2.5 |
-| all five actions | 2 | Tue Feb 9 | Thu Feb 4 to Wed Feb 17 | Wed Mar 10 | Wed Mar 3 to Mon Mar 22 | +7.0 |
+| all five actions | 3 | Tue Feb 2 | Thu Jan 28 to Thu Feb 11 | Fri Feb 19 | Tue Feb 16 to Mon Mar 1 | +2.5 |
+| all five actions | 2 | Tue Feb 9 | Thu Feb 4 to Wed Feb 17 | Tue Mar 9 | Tue Mar 2 to Thu Mar 18 | +7.0 |

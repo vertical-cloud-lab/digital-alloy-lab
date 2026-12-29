@@ -41,6 +41,11 @@ FT1_SHARE = 0.5      # share of the pool FT-1's upgrade takes between first trac
 
 def load(path):
     P = [p for p in json.load(open(path)) if p["state"] in STATE_ORDER]
+    for p in P:
+        # The repo's piece table still mills the T3 well block (MK-24) here. budget-35k/t3.md and the ledger have
+        # it bought from Xometry with its bore (MK-24-S, bought Dec 18): a bench step only, once it is in hand.
+        if p["pid"] == "MK-24":
+            p.update(kind="vendor", vendor="Xometry (T3 block)", steps=[["hand", 0.25]])
     rank = {"ST-25Y": 0, "VF-4": 1, "DM-1": 2, "H2D": 3, "Pro 404": 4}
 
     def key(p):
@@ -72,6 +77,8 @@ def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False,
     def vendor_in(p):
         if p["pid"] == "E1 box":
             return arr["box"]
+        if p["pid"] == "MK-24":
+            return arr["t3block"]
         if p["vendor"] == "Xometry":
             return arr["xometry"]
         if p["kind"] == "vendor":
