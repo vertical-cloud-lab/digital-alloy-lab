@@ -731,7 +731,7 @@ sheet (the vendor's page refused the runner and a search found none).
 | C-29 | The heartbeat's Pico, its USB lead and a hub are on no list; wire 851's source is "open" on PR 506; PR 505 still says nothing sends the beat | PR 556 (`c029c66c`) | add the three parts on Jan 4; see C-28 |
 | C-30a, b, c | The safety sheet's hazard distances (√2 short), its "/STOP ... in hardware" sentence, and the kit sheet computed for the 300 W laser | the 1/e form; the board's spec; 400 W | fix with E-01 (must-fix there) |
 | C-31 | MK-02e: PR 294's drawing source says "NOT RESOLVED", with a program for a 10.9 mm cover; PR 504 settled 26.6 mm from 1-1/4 in. plate with M4 x 40 | PR 504, for the Saginaw | merge PR 504 first; then C-01f |
-| C-33 | Beam tube MK-10a: PR 504's two lathe programs (`7e6c9989`) are for a 3-3/4 x 1/8 in. tube held in jaws bored 95.25; PR 517 (`31896bd4`) and the Jan 4 list (row B0564) say that tube is not stocked and buy a 4 x 1/4 in. one, "the OD turned to 95.25". On the tube that is bought, the program's first rapid (X97.25 Z1.0) ends 1.0 mm inside the sawn face, and no program turns the outside | the 4 in. tube | regenerate both programs with an OD-turning step; for the shop audit |
+| C-33 | Beam tube MK-10a: PR 504's two lathe programs (`7e6c9989`) are for a 3-3/4 x 1/8 in. tube held in jaws bored 95.25; PR 517 (`31896bd4`) and the Jan 4 list (row B0564) say that tube is not stocked and buy a 4 x 1/4 in. one, "the OD turned to 95.25". On the tube that is bought, the program's first rapid (X97.25 Z1.0) ends 1.0 mm inside the sawn face, and no program turns the outside. Regenerating is not enough: the generator (`shop/programs/st25y.py` `mk10()`) fixes the outside at 3.75 in. for its moves and takes only the header's stock text from the drawing source | the 4 in. tube | add an OD-turning step to `mk10()`, then regenerate; for the shop audit |
 | C-34 | The committed cut files are records of quotes, not release files. Of the Jan 4 list's 28 cut-outside rows, 27 have a committed file that matches the drawing source or only a flat pattern; MK-09d's only file (Dec 11) is 72 mm wide where the source draws 95 mm, and PR 504 adds a slot over the head's power plug. Five more pieces have two committed files of different shape ([`checks/committed_geometry.py`](checks/committed_geometry.py)) | PR 504's source | export from the merged source the day the rows are ordered; for the shop audit |
 | E-06 | The as-bought piston's two 24 V switches have no feed in PR 506's wire list, which has one spare terminal (the helper rated this should-fix; I lowered it: the consequence is suspected and is a day's work at most) | | two terminals in PR 506's wire list |
 | E-07 to E-13 | one analog channel claimed twice after merge; RTC rows in the I/O list; heater bus sized two ways; heartbeat 10 or 20 Hz; a 5 V input between 24 V terminals; stale power-budget rows and no USB hub; three ground schemes for the head's link | see [`electrical/`](electrical/README.md) | |
@@ -784,17 +784,17 @@ lists and how to resolve each kind are in [`merge/README.md`](merge/README.md).
 | 0 | PR 294 itself | | write the Dec 23-26 facts into its ledger first (box, board, 15 V supplies, chiller), or every later hand-merge of `budget-35k/README.md` carries the old ones |
 | 1 | 649 bring-up | 0 | written for rev A; add the ±15 V step (E-04) |
 | 2 | 653 scan controller | 0 | point ledger row A30 at `round6/order/` (L02); its note says heartbeat "10 Hz or more", the rest say 20 (E-10) |
-| 3 | 504 shop programs | 0 | six box programs are for the Saginaw (C-01); lathe programs for vendor-made parts (C-12); MK-07's program is the only rod seal (C-04) |
+| 3 | 504 shop programs | 0 | six box programs are for the Saginaw (C-01); lathe programs for vendor-made parts (C-12); MK-07's program is the only rod seal (C-04); it settles MK-02e and adds MK-09d's slot (C-31, C-34) |
 | 4 | 508 commissioning | 0 | the dump step and `dump_circle_layer()` (C-08); calorimeter flow; balance P4 added again by 517 (M6) |
 | 5 | 511 hopper | 1 (0 / 1: `parts.csv`) | regenerate the list's MK-08 rows (C-10) |
 | 6 | 498 fasteners | 12 (11 / 1) | 25 joints on replaced parts (C-18) |
 | 7 | 505 procedures | 16 (15 / 1: `budget-35k/README.md`) | names the CW-6000DN; its item 21 against PR 508 (C-08) |
 | 8 | 510 supervisor features | 0 | make the as-bought set the default (C-17); return speed (C-03); monthly leak mark (C-11) and 30 s gates (C-08); I/O rows for a module nobody has (E-05) |
 | 9 | 556 firmware | 14 (7 / 7) | RTC rows in the I/O list (E-08); the 0 V sentence (E-13) |
-| 10 | 562 build modules | 18 (6 / 12) | second piston switch (C-17); ids A40-A53 collide with 506 (M2); bench (C-06); screw length (L20); analog channel 6 (E-07) |
+| 10 | 562 build modules | 18 (6 / 12) | carry its no-transmitter change (`Gas.pct_fitted`) onto PR 556's driver and into PR 510's as-bought set (C-26); second piston switch (C-17); ids A40-A53 collide with 506 (M2); bench (C-06); screw length (L20); analog channel 6 (E-07) |
 | 11 | 506 wiring and gas | 13 (7 / 6) | relief window against the exhaust as ordered (C-07); interlock parts (L08); input board (E-05); laser cable map (E-12); idle flow (C-14) |
 | 12 | 500 power and safety | 21 (12 / 9) | board row A30 (L02); laser cord (E-02); circuit C and the booster (E-14); heater bus and breaker sizes for 506's wire list (E-09); the 515 ms against the LSO sheet (E-01) |
-| 13 | 517 gas monitoring, powder | 27 (17 / 10) | ids A32, A33 (M2); channel 6 (E-07); stock changed after PR 504's programs (C-12); cylinder decision twice (M3) |
+| 13 | 517 gas monitoring, powder | 27 (17 / 10) | ids A32, A33 (M2); channel 6 (E-07); the beam tube's stock changed after PR 504's programs, which then need an OD-turning step (C-33); its dump stand MK-31 is for the EKSMA dump (C-32); cylinder decision twice (M3) |
 | after | | 75 generated files | rerun the generators once; re-key the BOM row numbers (M1); hand-merge the ten scripts, run the control tests and the cap check (M4) |
 
 Totals: 122 conflicted file instances; 75 are generated files to rerun, 47 need a person. My own chained merge
@@ -822,6 +822,20 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   failures the merge slice saw come from its text-only checkout: without `process/out/build_*.npz` the tests fall
   back to a synthetic program (I reran them both ways).
 - **Kentek's figures** in PR 294's README (150 W/cm², 3/4 gpm above 200 W, 50 psi) match Kentek's page and manual.
+- **The drawing source after the merge:** git merges `fab/parts.py`, `fab/cam.py`, `fab/tools.py` and
+  `cad/ft_model.py` from PRs 504, 511 and 517 without a conflict, and the result builds: 80 made pieces in my
+  scratch merge of all 13 branches, each of the nine changed pieces identical to the one on the branch that
+  changed it, and the frame's cut list unchanged ([`checks/pieces_by_head.json`](checks/pieces_by_head.json)).
+  What does not follow by itself is everything generated from that source: programs, flat patterns, STEP files
+  and the list's rows (C-10, C-33, C-34).
+- **The laser's 40 W floor:** no committed program asks for less. The lowest settings are 50 W (rung 1), 155 W
+  (rung 2) and 150 W (the contours of both builds), read from each program's own parameter sets (checked Dec 29).
+- **The used recoater stage against the one the CAD draws:** Zaber's series page gives the X-LSM150A and the
+  X-LSM150B the same travel (152.4 mm), weight (0.41 kg) and mounting interface; they differ in lead screw
+  (0.6096 against 2.4384 mm a turn), so in speed, thrust and step size. PR 510's driver carries the A's figures
+  and takes its units from Zaber's library, and the stage's 48 V supply and USB lead are on the bought list
+  (checked Dec 29). The made parts named for the "X-LSM150B" are a naming matter only; the encoder version the
+  CAD names (-E03) may be longer at the motor end, which I did not check.
 
 ## Could not check
 
