@@ -736,7 +736,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      **The balance is a loose end, not a missing part (corrected: I first listed it as not bought).** PR 517
      4395741 counts on one "already in the lab", and accepts it if it "reads 0.01 g with 200 g on it"
      (`parts.csv` P4; `budget-35k/decisions.csv:53`). PR 508 c7437d4's check 16 asks for more: "Needed: yes, one
-     that reads 1 mg" (`commissioning/README.md:795`), and PR 505's tool list names a third model. By PR 517's
+     that reads 1 mg" (`commissioning/README.md:795`), and PR 505's tool list names a third model while its
+     README repeats PR 517's 0.01 g test (`procedures/README.md:104-108`). By PR 517's
      own arithmetic ten strokes of the Ø40's dose read to 0.2 % at 1 mg, so to 2 % at 0.01 g. No file says which
      balance the lab's is or what it reads. Find it, check it with a weight, and settle which mark applies.
   3. **Respirators.** The procedure wants NIOSH P100 on masks each wearer is fit-tested for; the fit test needs
@@ -746,8 +747,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      Plan January as brush only.
   5. **Drying.** The README's own rule is to dry the powder in a vacuum oven and load it dry. No oven is bought,
      whether a general-purpose one may dry aluminum powder at all is an open question to EHS (EHS-P7;
-     `07a-hopper-fill.md:23-31`), and the sieve is `later`, so first builds run on powder straight from the sealed
-     container and recovered powder is not re-used.
+     `07a-hopper-fill.md:23-31`). The sieve is to be the atomizer lab's own 63 µm one (PR 517 4395741
+     `parts.csv` P5, "already in the lab"), which last sieved bronze and has not been checked, and until it is
+     the procedure's rule is "No sieve, no reuse" (`07f-powder-reuse.md:35-44`). So first builds run on powder
+     straight from the sealed container, and recovered powder is kept and not re-used.
 - **How I know:** read on the procedures (quoted lines checked by me). The scoop's size is on the parts list's own
   row (PR 517 4395741 `parts.csv` S18, "scoop 3 x 8 in."); the dustpan's is from sellers' listings for the listed
   model (S19), found by the depowdering helper and again by my own search. The vacuum's rating is the helper's
