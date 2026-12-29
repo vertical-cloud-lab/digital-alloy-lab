@@ -229,7 +229,9 @@ named in its entry.
 - **Second check:** Kentek's own page and manual (read through the lab's browser rig): "Maximum power density
   rating 150 W/cm²", "Position the laser beam centerline within the TRAP-IT target center", "expand the beam size
   with a negative lens". My calculation reproduces the README's own rim figures for a parked beam (0.01 W centered,
-  0.1 W at 0.5 mm off). The firmware's rules were read from its code, apart from any procedure's text, and then
+  0.1 W at 0.5 mm off). Recomputed on Dec 29 with a separate grid integration
+  ([`checks/rim_share.py`](checks/rim_share.py)): 72.9 % of the power is outside the lens's clear aperture with the
+  beam 3.0 mm off the axis and 100 % at 5.0 mm. The firmware's rules were read from its code, apart from any procedure's text, and then
   run: PR 508's circle cut one loop a gate comes out at 40.68 ms on my list, the figure the system review got
   from the firmware's C core. PR 505's `procedures/README.md` item 21 says the same about version 1's gates, and
   PR 508 has not changed.

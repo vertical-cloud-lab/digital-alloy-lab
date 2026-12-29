@@ -1,0 +1,7 @@
+beam center 0.00 mm off the lens axis:   0.00 % outside the 2.7 mm clear radius; at 400 W    0.02 W
+beam center 0.25 mm off the lens axis:   0.01 % outside the 2.7 mm clear radius; at 400 W    0.03 W
+beam center 0.50 mm off the lens axis:   0.03 % outside the 2.7 mm clear radius; at 400 W    0.12 W
+beam center 3.00 mm off the lens axis:  72.85 % outside the 2.7 mm clear radius; at 400 W  291.38 W
+beam center 3.50 mm off the lens axis:  92.41 % outside the 2.7 mm clear radius; at 400 W  369.65 W
+beam center 4.00 mm off the lens axis:  98.81 % outside the 2.7 mm clear radius; at 400 W  395.24 W
+beam center 5.00 mm off the lens axis: 100.00 % outside the 2.7 mm clear radius; at 400 W  399.98 W
