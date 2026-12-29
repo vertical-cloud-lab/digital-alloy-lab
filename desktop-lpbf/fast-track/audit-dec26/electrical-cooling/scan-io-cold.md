@@ -309,6 +309,13 @@ and the board agree with each other, so nothing is wrong today; the list is just
 - **S1, confirmed.** Before reading this file I traced the same nodes by hand in the wire list (every wire on
   X2:5-8, X2:16 and X3:39-41, and nodes 201, 206, GND and 709) and found the same gap: nothing joins X2:16 or
   X3:39-41 to X2:5-8. The graph script was then rerun and gives the same path through the USB-RS485 adapter.
+  *Added later:* the same gap matters more in a fault. A short across one oxygen instrument's 24 V, at the
+  instrument or in its cable, returns the same way: wire `709-1` (22 AWG), the analog board's ground, the Pi and
+  the USB cable to the adapter. The 24 V supply gives 15 A for 3 s, or more for 2 s, before it shuts down (Mean
+  Well). Wire `709-1` survives that; a USB cable's 28 AWG ground wire would see about eight times what it
+  survives, and a 24 AWG one about 1.3 times (I²t against k²S², `checks/elec_conductor_protection.py`). The
+  cable's braid shares the current, and the board's traces are thinner still. With the wire from X3:39 to X2:7
+  in place, the fault current takes that wire instead.
 - **S2, confirmed by hand.** A 24 V, 10 W coil carries 0.417 A (57.6 Ω). If the contact gap holds about 300 V, the
   node sits at 24 - 300 = -276 V while the current decays: t = (L / R) ln(1 + 24 / 276), which is 0.43 ms for
   0.3 H and 1.45 ms for 1 H, with 276 V across R42 (16 W). If the gap held off altogether, 0.417 A through 4.7 kΩ

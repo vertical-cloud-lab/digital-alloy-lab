@@ -238,6 +238,49 @@ power-up order, the chiller's settings from C6). Then point the four branches at
 **A second confirmation.** Search the four branches for "booster", "Aquatrol" and "FS-380": I found them only in the
 files named above.
 
+**A first sketch, to start that page from** (added by the audit's lead after the comparison). This is the order
+that `checks/cooling_hydraulics.py` assumed, read from the change list's rows, with this audit's changes marked.
+It is not a design: every position needs the cooling thread's agreement, and the fittings are not chosen.
+
+```
+chiller OUT (Rp 1/2)
+   |
+   +-- compound gauge                                   [add: C9]
+   |
+ Y-strainer, 100 um
+   |
+   +----------------------------+
+   |                            |
+ Procon booster           spring check valve            [add: C2, only if the bench test shows a lockout]
+ (motor on the power            |
+  relay's switched outlet)      |
+   |                            |
+   +----------------------------+
+   |
+   +-- relief 1, set to 35 psi -------------> chiller IN
+   +-- relief 2, set to about 42 psi -------> chiller IN        [add: C1]
+   |
+   +-- needle valve -- spinner -- scan head -> chiller IN       (about 1 L/min)
+   |
+ gauge at the laser's INPUT (0-60 psi)
+   |
+ LASER
+   |
+ gauge at the laser's OUTPUT (0-60 psi)
+   |
+ flow switch (FS-380), then the flowmeter               [move: C5; the list says only "the laser's own line"]
+   |
+ chiller IN
+```
+
+`cooling/layouts.py` also names a back-pressure valve after the laser. Its own note says that is needed only on
+a chiller's own pump, so it is not in the sketch; no such valve is on the Jan 4 list.
+
+The water string, in the same way: +24 V, then the chiller's alarm contact (closed while healthy), then a tap to
+the power relay's control input, then the flow switch, then the WATER_OK input. A push button across the
+chiller's contact is C2's first cure. The relay's control return goes to 0 V. None of these three runs is in
+PR 506's cable list.
+
 ### C5 (should-fix). What tells the laser that its water has stopped
 
 **Place.** `shop/jan4-changes/cooling.csv` rows A40 and the flowmeter (499a3a4); PR 506 `wiring/out/wire-list.csv`
@@ -387,6 +430,12 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
 - **Circuit C** with a DH or DI and the booster: 15.1 A, and 17.6 A by the rule of 125 % of the larger motor plus
   the other, both under 20 A. If both motors start in the same instant they draw perhaps 60 to 90 A for a fraction
   of a second (*estimate*), under a 20 A breaker's instantaneous trip.
+- **The hose** (added by the audit's lead). Parker's catalog 4400, page A-38, read first-hand in a distributor's
+  copy: 801 Push-Lok in 3/8 in. (801-6) is rated 350 psi (2.4 MPa), water to 85 °C, smallest bend 75 mm, and is
+  "not recommended for applications where extreme pulsation is encountered" (a vane pump's flow is smooth). The
+  rating goes with Parker's own Push-Lok fittings (its 82 series): "No clamps or special tools are required".
+  Row A41 says "barbs and clamps" with no part numbers. A plain barb with a worm clamp does not carry Parker's
+  rating, and C1's stuck-relief cases put 4 to 17 bar on the hose: name the 82-series fittings on C4's page.
 - **Condensation.** A 22 °C set point is far above any dew point CB 154 will see in winter. The supervisor's
   warning when no room sensor is fitted is the right level for now.
 - **The head.** With the relief working, its branch never sees more than the relief's pressure, under SCANLAB's
@@ -446,6 +495,7 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
 - Marathon 4725 as listed by its seller: https://electricmotorwarehouse.com/4725-marathon-1-4-hp-carbonator-pump-motor-1800-1500-rpm-115v-48y-odp-frame-resilient-base/
 - Digital Loggers, IoT Relay FAQ: https://www.digital-loggers.com/iot2faqs.html
 - Aquatrol 55B-50, sellers' listings (search results; two pages refused the runner) for the 0 to 100 psi range.
+- Parker, catalog 4400 US, page A-38 (801 Push-Lok Plus), a distributor's copy: https://www.mecampbell.com/media/pdf/PARKHAE00175_A38spec.pdf
 
 ---
 

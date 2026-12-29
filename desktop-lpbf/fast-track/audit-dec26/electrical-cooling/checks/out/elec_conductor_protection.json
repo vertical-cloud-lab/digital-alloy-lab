@@ -1,0 +1,820 @@
+{
+ "anchors": [
+  {
+   "awg": 18,
+   "amps": 18,
+   "case": "free",
+   "table": "NEC 310.17",
+   "expected_C": 90,
+   "model_C": 81.0
+  },
+  {
+   "awg": 14,
+   "amps": 35,
+   "case": "free",
+   "table": "NEC 310.17",
+   "expected_C": 90,
+   "model_C": 94.0
+  },
+  {
+   "awg": 18,
+   "amps": 14,
+   "case": "duct",
+   "table": "NEC 310.16",
+   "expected_C": 90,
+   "model_C": 86.0
+  },
+  {
+   "awg": 14,
+   "amps": 25,
+   "case": "duct",
+   "table": "NEC 310.16",
+   "expected_C": 90,
+   "model_C": 91.0
+  }
+ ],
+ "cabinet_wires": {
+  "24 V (G1, SDR-240-24) | 18 AWG": {
+   "wires": [
+    "201-2",
+    "200-2",
+    "201-3",
+    "200-3",
+    "200-4",
+    "201-4",
+    "200-5",
+    "201-5",
+    "201-6",
+    "200-6",
+    "200-7",
+    "200-8",
+    "200-9",
+    "200-10",
+    "200-11",
+    "200-12",
+    "200-13",
+    "200-14",
+    "201-7",
+    "201-8",
+    "201-9",
+    "201-10",
+    "201-11",
+    "200-15",
+    "201-12",
+    "200-16",
+    "201-13",
+    "200-17",
+    "201-14",
+    "200-18",
+    "212-1",
+    "310-1",
+    "320-1",
+    "200-19",
+    "201-15",
+    "201-16",
+    "201-17",
+    "345-1",
+    "230-1",
+    "230-2",
+    "230-3",
+    "521-1",
+    "522-1",
+    "523-1",
+    "524-1",
+    "530-1",
+    "602-1",
+    "603-1",
+    "604-1",
+    "605-1",
+    "607-1",
+    "608-1",
+    "609-1",
+    "610-1",
+    "524-2",
+    "200-20",
+    "201-18"
+   ],
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "free_air_C": [
+    65.0,
+    65.0
+   ],
+   "duct_C": [
+    80.0,
+    80.0
+   ],
+   "bursts": [
+    {
+     "A": 15.0,
+     "s": 3.0,
+     "I2t": 675,
+     "k2S2": 8970,
+     "ratio": 0.08
+    },
+    {
+     "A": 20.0,
+     "s": 2.0,
+     "I2t": 800,
+     "k2S2": 8970,
+     "ratio": 0.09
+    }
+   ]
+  },
+  "24 V (G1, SDR-240-24) | 14 AWG": {
+   "wires": [
+    "200-1",
+    "201-1"
+   ],
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "free_air_C": [
+    52.0,
+    52.0
+   ],
+   "duct_C": [
+    58.0,
+    58.0
+   ],
+   "bursts": [
+    {
+     "A": 15.0,
+     "s": 3.0,
+     "I2t": 675,
+     "k2S2": 57305,
+     "ratio": 0.01
+    },
+    {
+     "A": 20.0,
+     "s": 2.0,
+     "I2t": 800,
+     "k2S2": 57305,
+     "ratio": 0.01
+    }
+   ]
+  },
+  "heater bus (G5, HRP-600-24) | 18 AWG": {
+   "wires": [
+    "406-3"
+   ],
+   "held_A": [
+    28.4,
+    36.5
+   ],
+   "free_air_C": [
+    179.0,
+    284.0
+   ],
+   "duct_C": [
+    295.0,
+    472.0
+   ],
+   "bursts": []
+  },
+  "heater bus (G5, HRP-600-24) | 12 AWG": {
+   "wires": [
+    "400-1",
+    "401-1",
+    "402-1",
+    "403-1",
+    "403-2",
+    "404-1",
+    "405-1",
+    "406-1",
+    "406-2"
+   ],
+   "held_A": [
+    28.4,
+    36.5
+   ],
+   "free_air_C": [
+    70.0,
+    85.0
+   ],
+   "duct_C": [
+    90.0,
+    119.0
+   ],
+   "bursts": []
+  },
+  "5 V (G4, HDR-60-5) | 22 AWG": {
+   "wires": [
+    "206-1",
+    "528-1",
+    "529-1",
+    "206-2"
+   ],
+   "held_A": [
+    6.8,
+    10.4
+   ],
+   "free_air_C": [
+    70.0,
+    104.0
+   ],
+   "duct_C": [
+    92.0,
+    157.0
+   ],
+   "bursts": []
+  },
+  "5 V (G4, HDR-60-5) | 18 AWG": {
+   "wires": [
+    "205-2",
+    "206-4",
+    "206-5"
+   ],
+   "held_A": [
+    6.8,
+    10.4
+   ],
+   "free_air_C": [
+    53.0,
+    63.0
+   ],
+   "duct_C": [
+    59.0,
+    77.0
+   ],
+   "bursts": []
+  },
+  "5 V (G4, HDR-60-5) | 16 AWG": {
+   "wires": [
+    "205-1",
+    "206-3"
+   ],
+   "held_A": [
+    6.8,
+    10.4
+   ],
+   "free_air_C": [
+    50.0,
+    56.0
+   ],
+   "duct_C": [
+    54.0,
+    64.0
+   ],
+   "bursts": []
+  },
+  "12 V (G6, DDR-30G-12) | 18 AWG": {
+   "wires": [
+    "525-1",
+    "526-1",
+    "527-1",
+    "527-2"
+   ],
+   "held_A": [
+    2.75,
+    3.75
+   ],
+   "free_air_C": [
+    46.0,
+    48.0
+   ],
+   "duct_C": [
+    48.0,
+    50.0
+   ],
+   "bursts": []
+  },
+  "+-15 V (G2, G3, HDR-150-15) | 14 AWG": {
+   "wires": [
+    "900-1",
+    "901-1",
+    "901-2",
+    "902-1"
+   ],
+   "held_A": [
+    9.0,
+    11.5
+   ],
+   "free_air_C": [
+    50.0,
+    53.0
+   ],
+   "duct_C": [
+    54.0,
+    59.0
+   ],
+   "bursts": []
+  }
+ },
+ "field_cables": {
+  "station": {
+   "cores": "18 x 20 AWG",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    59.0,
+    59.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "stack": {
+   "cores": "5 x 20 AWG",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    64.0,
+    64.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "laser_status": {
+   "cores": "12 x 20 AWG, shielded",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    60.0,
+    60.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "lid": {
+   "cores": "18 x 20 AWG",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    59.0,
+    59.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "o2_room": {
+   "cores": "12 x 20 AWG, shielded",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    60.0,
+    60.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "o2_exh": {
+   "cores": "4 x 20 AWG, shielded",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    64.0,
+    64.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "ao3000": {
+   "cores": "12 x 20 AWG, shielded",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    60.0,
+    60.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "water": {
+   "cores": "4 x 20 AWG, shielded",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    64.0,
+    64.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "scan_status": {
+   "cores": "12 x 20 AWG, shielded",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    60.0,
+    60.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "scan_24v": {
+   "cores": "5 x 20 AWG",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    64.0,
+    64.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3576,
+     "ratio": 0.19
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3576,
+     "ratio": 0.22
+    }
+   ]
+  },
+  "fan": {
+   "cores": "2 x 0.5 mm2",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    67.0,
+    67.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 3306,
+     "ratio": 0.2
+    },
+    {
+     "I2t": 800,
+     "k2S2": 3306,
+     "ratio": 0.24
+    }
+   ]
+  },
+  "valve_g01": {
+   "cores": "16/3 SJOOW",
+   "source": "24 V (G1, SDR-240-24)",
+   "held_A": [
+    11.0,
+    11.0
+   ],
+   "core_C": [
+    37.0,
+    37.0
+   ],
+   "bursts": [
+    {
+     "I2t": 675,
+     "k2S2": 22695,
+     "ratio": 0.03
+    },
+    {
+     "I2t": 800,
+     "k2S2": 22695,
+     "ratio": 0.04
+    }
+   ]
+  },
+  "led_trig": {
+   "cores": "2 x 0.75 mm2, shielded",
+   "source": "5 V (G4, HDR-60-5)",
+   "held_A": [
+    6.8,
+    10.4
+   ],
+   "core_C": [
+    35.0,
+    48.0
+   ],
+   "bursts": []
+  },
+  "pm15": {
+   "cores": "12 x 20 AWG, three cores a rail (the Jan 4 list's change)",
+   "source": "+-15 V (G2, G3, HDR-150-15)",
+   "held_A": [
+    9.0,
+    11.5
+   ],
+   "core_C": [
+    32.0,
+    36.0
+   ],
+   "bursts": []
+  },
+  "vibrator": {
+   "cores": "2 x 0.14 mm2",
+   "source": "12 V (G6, DDR-30G-12)",
+   "held_A": [
+    2.75,
+    3.75
+   ],
+   "core_C": [
+    38.0,
+    48.0
+   ],
+   "bursts": []
+  },
+  "heater": {
+   "cores": "4 x 1.5 mm2 heater pairs in a sleeve",
+   "source": "heater bus (G5, HRP-600-24)",
+   "held_A": [
+    28.4,
+    36.5
+   ],
+   "core_C": [
+    95.0,
+    152.0
+   ],
+   "bursts": []
+  }
+ },
+ "led_trigger_fault": {
+  "loop_ohm_cold": 0.313,
+  "rows": [
+   {
+    "limit_A": 6.8,
+    "wires": "wires cold (20 C)",
+    "loop_ohm": 0.313,
+    "volts_at_supply": 2.13,
+    "mode": "hiccup (under 2.5 V at the supply)"
+   },
+   {
+    "limit_A": 6.8,
+    "wires": "wires at 150 C",
+    "loop_ohm": 0.384,
+    "volts_at_supply": 2.61,
+    "mode": "constant current, held"
+   },
+   {
+    "limit_A": 8.0,
+    "wires": "wires cold (20 C)",
+    "loop_ohm": 0.313,
+    "volts_at_supply": 2.51,
+    "mode": "constant current, held"
+   },
+   {
+    "limit_A": 8.0,
+    "wires": "wires at 150 C",
+    "loop_ohm": 0.384,
+    "volts_at_supply": 3.07,
+    "mode": "constant current, held"
+   },
+   {
+    "limit_A": 9.0,
+    "wires": "wires cold (20 C)",
+    "loop_ohm": 0.313,
+    "volts_at_supply": 2.82,
+    "mode": "constant current, held"
+   },
+   {
+    "limit_A": 9.0,
+    "wires": "wires at 150 C",
+    "loop_ohm": 0.384,
+    "volts_at_supply": 3.45,
+    "mode": "constant current, held"
+   },
+   {
+    "limit_A": 10.4,
+    "wires": "wires cold (20 C)",
+    "loop_ohm": 0.313,
+    "volts_at_supply": 3.26,
+    "mode": "constant current, held"
+   },
+   {
+    "limit_A": 10.4,
+    "wires": "wires at 150 C",
+    "loop_ohm": 0.384,
+    "volts_at_supply": 3.99,
+    "mode": "constant current, held"
+   }
+  ],
+  "wire_22AWG_C": {
+   "6.8": [
+    70.0,
+    92.0
+   ],
+   "8.0": [
+    80.0,
+    110.0
+   ],
+   "9.0": [
+    89.0,
+    128.0
+   ],
+   "10.4": [
+    104.0,
+    157.0
+   ]
+  }
+ },
+ "s1_fault": {
+  "22 AWG wire 709-1": [
+   {
+    "A": 15.0,
+    "s": 3.0,
+    "I2t": 675,
+    "k2S2": 1403,
+    "ratio": 0.48
+   },
+   {
+    "A": 20.0,
+    "s": 2.0,
+    "I2t": 800,
+    "k2S2": 1403,
+    "ratio": 0.57
+   }
+  ],
+  "a USB cable's 28 AWG ground wire": [
+   {
+    "A": 15.0,
+    "s": 3.0,
+    "I2t": 675,
+    "k2S2": 87,
+    "ratio": 7.79
+   },
+   {
+    "A": 20.0,
+    "s": 2.0,
+    "I2t": 800,
+    "k2S2": 87,
+    "ratio": 9.24
+   }
+  ],
+  "a USB cable's 24 AWG ground wire": [
+   {
+    "A": 15.0,
+    "s": 3.0,
+    "I2t": 675,
+    "k2S2": 556,
+    "ratio": 1.21
+   },
+   {
+    "A": 20.0,
+    "s": 2.0,
+    "I2t": 800,
+    "k2S2": 556,
+    "ratio": 1.44
+   }
+  ]
+ },
+ "earth_core_20AWG": {
+  "100 % of 28.4 A": {
+   "A": 28.4,
+   "alone_C": 311.0,
+   "in_cable_C": 202.0
+  },
+  "100 % of 36.5 A": {
+   "A": 36.5,
+   "alone_C": 525.0,
+   "in_cable_C": 435.0
+  },
+  "70 % of 28.4 A": {
+   "A": 19.9,
+   "alone_C": 152.0,
+   "in_cable_C": 96.0
+  },
+  "70 % of 36.5 A": {
+   "A": 25.5,
+   "alone_C": 249.0,
+   "in_cable_C": 157.0
+  },
+  "40 % of 28.4 A": {
+   "A": 11.4,
+   "alone_C": 65.0,
+   "in_cable_C": 46.0
+  },
+  "40 % of 36.5 A": {
+   "A": 14.6,
+   "alone_C": 91.0,
+   "in_cable_C": 61.0
+  }
+ },
+ "retry_rms_A": {
+  "15 A, 2 s wait": 10.6,
+  "15 A, 5 s wait": 8.0,
+  "15 A, 10 s wait": 6.1,
+  "15 A, 30 s wait": 3.8,
+  "20 A, 2 s wait": 14.1,
+  "20 A, 5 s wait": 10.7,
+  "20 A, 10 s wait": 8.2,
+  "20 A, 30 s wait": 5.0
+ }
+}

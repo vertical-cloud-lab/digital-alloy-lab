@@ -10,8 +10,10 @@ PR 653 `43c39a4`. Every listed head matched the commit in the task.
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
-`elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`, `elec_head_filter_sim.py`. Makers' sheets read for this pass are listed at the end.
-E12, E13 and five lines under "Checked and found right" were added after the comparison with the earlier reviews.
+`elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`, `elec_head_filter_sim.py`,
+`elec_conductor_protection.py`. Makers' sheets read for this pass are listed at the end.
+E12, E13, E14 and several lines under "Checked and found right" were added after the comparison with the earlier
+reviews.
 
 **Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
 cabinet's parts in hand about Jan 7 and the wiring step's late date at Jan 19, so the wire list's changes have a
@@ -51,6 +53,13 @@ findings; its report is summarized at the end.
     to the frame and to the box.
   - If `201-2` burns open, the only paths left from PE to the control 0 V are USB grounds: the PC to the scan
     controller, and the Pi to the USB-RS485 adapter (see S1 in [`scan-io-cold.md`](scan-io-cold.md)).
+- **A third way, added later** (`elec_conductor_protection.py`): a different thermal model, with the cooling worked
+  out for each wire diameter and checked against four rows of the NEC's ampacity tables (it gives 81 to 94 °C
+  where the tables say 90 °C). It puts the 18 AWG wire at 180 to 280 °C alone in still air and 300 to 470 °C bundled
+  in the duct, at the supply's 28.4 to 36.5 A. The trunk's 20 AWG earth core, inside its jacket with the other
+  cores cold, settles at 200 to 435 °C if it takes all of the fault current, 96 to 157 °C at 70 % and 46 to 61 °C
+  at 40 %. So the "10 to 40 s" above is for a wire alone in air; inside the jacket it takes longer, and the end
+  state is the same unless the core carries less than about half.
 - **Who and when:** whoever regenerates the wire list (PR 506), before the cabinet is wired (Jan 5–7).
 - **Blind check:** agrees. It traced the same loop, got 28.35 to 36.45 A from Mean Well's sheet, and with its own
   thermal model put the 18 AWG wires past 105 °C in 13 to 25 s and past 160 °C in 29 to 86 s, alone in free air.
@@ -167,7 +176,7 @@ findings; its report is summarized at the end.
   K1 and K2 (`401-1`, `402-1`, twin ferrule at K2:2), and its README calls F1 "the heater fuse".
 - **What goes wrong:** the cabinet gets wired from the list. One contactor pole then carries 16.7 A and breaks it
   at every E-stop, and the 12 AWG lead ahead of F1 carries the supply's 36.5 A limit until F1 opens (172 °C after
-  an hour in the same model as E1). The pole's rating: PR 500 gives 18 A in DC-1, which I first repeated. WEG's
+  an hour in the same model as E1; 119 °C bundled in the kinder second model: over the wire's rating in both). The pole's rating: PR 500 gives 18 A in DC-1, which I first repeated. WEG's
   catalog (page 36) gives the CWB12 20 A a pole in DC-1 at 24 V; 18 A is its DC-3 figure. So one pole for both
   zones is at 84 % of its rating, not 93 %, and a pole a zone at 42 %.
 - **The heater legs stay open in both.** PR 500 says "the heater legs need a look" and passes it to the wiring run;
@@ -197,8 +206,23 @@ findings; its report is summarized at the end.
 - **Where:** PR 506 wire list, nodes 200 and 205: 101 conductors of 18 AWG or smaller leave X2 on an SDR-240-24 that
   holds 11 A continuously and 15 A for 3 s at a time, and the field cables carry it on 20 AWG cores.
 - **What goes wrong:** one shorted field cable or valve coil takes the whole 24 V bus down, the G9SE with it (which
-  is the safe direction), and the fault has to be found with the bus dead. At 15 A an 18 AWG wire in the duct reaches
-  about 160 °C in the same model; at 11 A, about 100 °C.
+  is the safe direction), and the fault has to be found with the bus dead.
+- **It is not a fire risk on the 24 V side** (added later; `elec_conductor_protection.py`, every wire and cable
+  core against what its supply can hold). Mean Well's sheet: the supply "works within 110 ~ 150% rated output
+  power for more than 3 seconds and then shut down", and limits and shuts down within 2 s above that. At the 11 A
+  it can hold for good, an 18 AWG wire runs at 65 °C alone and 80 °C bundled in the duct, and a 20 AWG cable core
+  at 59 to 67 °C. The 2 to 3 s bursts use a tenth to a quarter of what those wires survive (I²t against k²S²). If
+  the supply retries every few seconds into a dead short, the wires still stay near 100 °C. My first model, with a
+  fixed and harsher cooling figure, gave 100 °C at 11 A and 160 °C at 15 A; the supply does not hold 15 A.
+- **One 5 V branch does overheat.** The LED drivers' trigger leaves the cabinet on the Pi's own 5 V: wires `528-1`,
+  `529-1` and `206-2` (22 AWG), then 2 x 0.75 mm² to two BNC plugs. The Pi's supply (HDR-60-5) holds 6.8 to 10.4 A
+  into a fault for as long as 2.5 V is left at its terminals ("Constant current limiting", "Hiccup mode when
+  output voltage <50%"). A short at the far end of that cable is a loop of 0.31 Ω, which leaves 2.1 to 3.3 V: a
+  supply whose limit is 8 A or more stays in constant current. The Pi browns out, and the three 22 AWG wires run
+  at 80 to 104 °C alone in air and 110 to 157 °C bundled in the duct (calculated), on insulation that is rated
+  80 °C if it is ordinary hook-up wire. Smallest fix: a 0.5 A fuse in `528-1`, or a series resistor sized from the
+  drivers' input current. The other 5 V wires are fine: a short inside the cabinet leaves under 2.5 V, so the supply
+  hiccups.
 - **Smallest fix:** split X2's +24 V into four fused groups (the G9SE and station, the field valves and instruments,
   the door's controllers, the scan controller) with 2 to 4 A fuse terminals or an electronic 4-channel breaker.
 - **One branch should not wait:** the scan controller's 24 V lead (X4:31 to J1, 20 AWG). Rounds 5 and 6 of the
@@ -395,6 +419,38 @@ No design file and no earlier review mentions it.
 - **Either way S1 changes a little:** on AC the analyzer's supply current leaves the 0V-AI group, and the stray
   return of S1 falls to the two OX-6 transmitters' share.
 
+### E14. Both heater SSRs are drawn with their outputs reversed (should-fix)
+
+Found late, while reading each device's terminals off its maker's sheet. I had this down as "checked and right"
+from memory until I looked at the drawing. No design file and no earlier review mentions it.
+
+- **Where:** PR 506 `wiring/out/wire-list.csv` (2837a3a): `403-1` (K2:2 to SSR1:1, "heater bus -> SSR1 output +"),
+  `403-2` (K2:2 to SSR2:1), `404-1` (SSR1:2 to X3:1, "SSR1 output -> plate heaters +") and `405-1` (SSR2:2 to X3:9).
+  The list takes terminal 1 as the positive output.
+- **What the maker says:** on the Crydom D1D20 the output is terminal 1 (-) and terminal 2 (+); the input is
+  3 (+) and 4 (-). "Input and output polarity must be observed." With the relay between the supply and the load,
+  the maker's drawing puts the supply's + on terminal 2 and the load on terminal 1.
+- **What goes wrong:** the output is a MOSFET ("Mosfet Output", the sheet). A MOSFET connected backwards conducts
+  through its own diode whatever its gate does. Wired as the list says, both heater zones would be on at full
+  power, 200 W each, whenever K1 and K2 are closed, and neither SOLO could switch its zone off. The plate and the
+  block would climb past any set point until the supervisor's 225 °C soft limit opens K1 or the CN708 opens K2 at
+  240 °C. The limits are there for this, so nothing should be damaged. But the first heat-up overshoots by as much
+  as the set point was under 225 °C, the block's zone has only the software limit, and the natural diagnosis is
+  "the SSR has failed shorted": a re-order and a week, for two swapped wires a relay.
+- **How I know:** the terminals: data sheet, two editions with separate drawings (Sensata's current 1-DC sheet,
+  whose wiring diagram marks the relay "1 ... +2" and "4 ... +3"; Crydom's older sheet, "1 (-)", "2 (+)", "3 (+)",
+  "4 (-)"), each drawing rendered and read. The rows: measured on the wire list. The consequence: inferred from
+  the output type; the sheets do not describe a reversed output, so it is suspected until tried.
+- **Smallest fix (no cost):** in the wire list, land the heater bus on terminal 2 of each SSR and take the heaters
+  from terminal 1. At wiring, before the heaters are connected: a 24 V lamp or a resistor as the load, the SOLO's
+  output off, and the lamp must be dark.
+- **Who and when:** PR 506's owner when the list is regenerated; whoever wires the cabinet (Jan 5 to 7).
+- **Second confirmation:** the two editions agree; the lamp test is the real one. A helper is reading every other
+  device's terminals against its maker's sheet in the same way (see "The terminal check" below).
+- **Fine on the same part:** the control side (SOLO OUT1 + to terminal 3, - to terminal 4) is right. The SOLO's
+  14 V pulse gives the relay its 10 mA. Cartridge heaters are not the inductive load that the sheet wants a
+  diode on. The D1D20's surge rating is 42 A for 10 ms, so in E4's lead-to-lead short the relay is the weak part.
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -421,6 +477,11 @@ No design file and no earlier review mentions it.
   ±30 V powered and ±20 V unpowered; an open shunt would put at most the instruments' 24 V on one.
 - **The output modules do not tie the Pi's ground to the control 0 V.** Weidmüller's sheet for 8937920000 gives
   them an optocoupler, with more than 3 mm between control and load sides.
+- **Every other bus carries what its supply can hold** (`elec_conductor_protection.py`): the ±15 V wiring
+  (14 AWG, 9.0 to 11.5 A) runs at 54 to 59 °C in the duct and the head's cable, three 20 AWG cores a rail, at about
+  35 °C; the 5 V feeds to the Pi (16 and 18 AWG) at 54 to 77 °C; the 24 V wiring as in E5.
+- **The output modules switch on from the Pi's 3.3 V:** Weidmüller gives the cut-in at about 2 V. Their 5 V
+  auxiliary supply is allowed ±5 %, which E7's 5.15 to 5.20 V set point still meets.
 - **The thinnest field cable** is the vibrator's 0.14 mm² pair, which runs into the process box. It is fed from the
   12 V converter (a DDR-30G-12), which limits at 110 to 150 % of 2.5 A (Mean Well's sheet): at 3.75 A that pair
   runs about 30 to 40 K over its surroundings (estimate).
@@ -449,7 +510,8 @@ No design file and no earlier review mentions it.
 
 - The laser's own input fuse or breaker, its earth leakage and its inrush: nothing published; read or measure them
   on the unit (PR 500 §3 and §4 already ask for the measurements).
-- The contactors' and relays' coil suppression other than the valves' (S2): read off the parts.
+- The UPS (PR 500 `install/ups.md`): it is marked `later`, and FT-1 runs without it.
+- How long the 24 V supply waits between retries into a short: Mean Well does not say.
 - The hurrySCAN 25's own manual (the 10 mm head's was used for the supply limits).
 - The safety chain's wiring (G9SE, door and lid switches, the laser's interlock): left to the safety audit.
 
@@ -488,6 +550,13 @@ What it could not check: SCANLAB's ripple limit and grounding rule (no manual re
 pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere), and Eaton's plotted trip curve
 (it interpolated between the catalog's points).
 
+## The terminal check
+
+After E13 and E14, each bought device's terminals in the wire list are being read against its maker's own drawing:
+the SOLO controllers, the CN708, the contactors, the interface relays, the output modules, the supplies, the
+G9SE's supply side, the oxygen instruments, the analog boards and the breakers. The results go here when the
+check finishes; until then only E13 (the analyzer's supply terminals) and E14 (the SSRs' outputs) are done.
+
 ## Makers' sheets read for this pass
 
 | What | Source | What was read |
@@ -509,3 +578,5 @@ pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere
 | WEG CWB contactors catalog (50041278), pages 7, 21 and 36 | https://static.weg.net/medias/downloadcenter/h10/h7f/WEG-CWB-contactors-50041278-en.pdf | the DC coil's power, the plug-in suppressors, DC-1 and DC-3 currents a pole |
 | Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) data sheet, a distributor's copy | https://asset.conrad.com/media10/add/160267/c1/-/en/000505475DS02/datasheet-505475-weidmueller-ssr-8937920000-01-a-switching-voltage-max-24-v-dc-1-pcs.pdf | optocoupler, control to load side spacing, the load side's free-wheeling diode |
 | Mean Well DDR-30 spec | https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF | overload: 110 to 150 %, constant current |
+| Sensata (Crydom) 1-DC series data sheet, a distributor's copy; Crydom's older 1-DC sheet, a distributor's copy | https://www.farnell.com/datasheets/4427472.pdf, https://www.aptecelectronics.com/manuals/crydom_1dc.pdf | the wiring diagrams (output 1 -, 2 +; input 3 +, 4 -), "Mosfet Output", input current, surge current |
+| Mean Well SDR-240 and HDR-60 specs (again, for the overload text) | as above | what each supply does into a fault |

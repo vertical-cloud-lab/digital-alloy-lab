@@ -1,0 +1,33 @@
+when,who,action,finding,cost_usd_estimate,note
+this week,whoever unpacks the laser,"Read the laser's power inlet type, the rating of the fuse or breaker beside it, and whether both lines are fused; photograph every rear-panel connector and note its gender",E6 S5 L9,0,The DE-9 gender decides whether the head's power cable can be plugged into the laser's RS-232 port by mistake
+this week,whoever unpacks the laser,"After a day at room temperature, hold 2 bar of dry air or nitrogen on the laser's water circuit for 15 minutes with a gauge",C3,20,Two fittings for the laser's ports and a hand pump or regulated air; a falling gauge goes to the seller inside the 30 days
+this week,Sterling,Ask IPG for the interface description and the water limits for this serial number,S5 C5,0,
+this week,whoever first connects J3,"Measure the laser's BNC input, 0 to 5 V, from a bench supply limited to 10 mA, before anything from the scan controller's J3 is plugged in",S5,0,Must-fix as an arrival rule
+this week,whoever unpacks the analyzer,Open the trace analyzer and look for a battery pack; read its model number against the manual's section 4.1,E13,0,"Must-fix as a check: with a battery pack fitted, do not put the cabinet's 24 V on terminals 29 and 30"
+Jan 4 order,the Jan 4 list's owner,Merge the 'now' rows of PR 500 install/bom-rows.csv and PR 506 wiring/out/bom-rows.csv into the list and drop the base rows they replace,E9,1200,29 of 39 rows are missing; see checks/out/elec_orders_vs_design.txt
+Jan 4 order,the Jan 4 list's owner,"The heater breaker F1 (FAZ-B20-1-NA-L-SP) and 10 AWG wire in red, black and green/yellow",E9 E1 E4,60,
+Jan 4 order,the Jan 4 list's owner,"Nine fuse terminals for 5 x 20 mm fuses (Phoenix 3046032 or the like), ceramic fuses: 5 A for the heaters, 1 to 2 A for the scan controller's 24 V lead",E4 E5,90,
+Jan 4 order,Sterling,"Both molded laser cords, L6-20P to C13 and L6-15P to C13, once the inlet is confirmed",E6,64,
+Jan 4 order,the Jan 4 list's owner,The two HDR-150-15 from stock and two reverse diodes that a vendor stocks (Mouser does not list 15SQ045),E3,0,Already planned; 38 in stock at Mouser on Dec 28
+Jan 4 order,the Jan 4 list's owner,"Four valve plugs with a built-in suppressor, or four 1N4007",S2,30,
+Jan 4 order,the Jan 4 list's owner,Two WEG plug-in suppressors for K1 and K2,E12,20,
+Jan 4 order,the Jan 4 list's owner,"Two Raspberry Pi Picos, two USB leads and a powered USB hub",S3,40,Or move PR 556's row X01 onto the list
+Jan 4 order,the enclosure's owner,"The scan controller's reset button, with an optocoupler and a cable if it goes at the station",S4,15,Decide the place first
+Jan 4 order,Sterling,"A second relief valve set to about 42 psi, a spare ball valve, a push button, a 3/8 in. spring check valve, a compound gauge for the booster's suction",C1 C2 C9,120,
+Jan 4 order,the Jan 4 list's owner,"Optional: two FAZ-D6 breakers; four low-ESR capacitors, 2,200 to 4,700 uF at 25 V or more",inrush E3,70,Hedges; not a catalog LC filter
+before Jan 4,a run on the cooling thread,"One page for loop R: the order of every part, the fittings by part number, the three missing wire runs, the start-up order",C4,0,A first sketch is in cooling-cold.md under C4
+before wiring,PR 506's owner,Regenerate the wire list: PR 500's heater bus with a fuse a heater; the heater supply's minus to PE in 10 AWG; 201-2 in 14 AWG; drop 406-3,E1 E4,0,
+before wiring,PR 506's owner,"Add to the wire list: X3:39 to X2:7; X2:12 to PE; 10 AWG bonds from the PE stud to the frame, the box and the laser; the scan box's PE strap; a fuse in the scan controller's 24 V lead; the two reverse diodes; the water string's three runs",S1 E3 E1 E8 E5 C4,0,
+before wiring,PR 506 and PR 556,"Move LASER_EMISSION and LIMIT_OK off GPIO 16 and 20, in the wire list, io-list.csv, pinode.py and its tests",E2,0,A five-minute bench test on an MCC 128 shows the effect
+before wiring,PR 506's owner,Land bare stranded wire in the breakers' terminals,E10,0,
+before wiring,PR 506's owner,"Land the heater bus on terminal 2 (+) of each solid-state relay and take the heaters from terminal 1 (-): rows 403-1, 403-2, 404-1, 405-1 are the other way round",E14,0,"Crydom marks the output 1 (-), 2 (+)"
+before wiring,whoever wires the cabinet,"Before the heaters are connected: a 24 V lamp or a resistor as each relay's load, the SOLO's output off, and the lamp must be dark",E14,0,
+before wiring,PR 506's owner,"A 0.5 A fuse (or a series resistor) in wire 528-1, the LED trigger's 5 V",E5,5,
+before drilling,PR 506's owner,Check each device's height against its bay on the back panel: F1 does not fit on rail C,E11,0,
+before machining,the enclosure's owner,Put the reset button's or its cable's hole in the scan controller box's table; choose a status cable that fits the gland,S4 L1,0,
+commissioning,whoever wires the cabinet,Set each HDR-150-15 to 15.90 V and the Pi's supply to 5.15 to 5.20 V with a meter,E3 E7,0,
+commissioning,whoever commissions the loop,"Set the relief on a dummy loop, read the dead-head pressure, and connect the laser only if it is under 3.3 bar",C1,0,Must-fix
+commissioning,whoever commissions the loop,Test the booster's start in both power-up orders the day the chiller and booster arrive,C2,0,
+commissioning,whoever commissions the loop,Put the chiller in constant-temperature mode and set its alarm to 3 K over the set point,C6,0,
+commissioning,the person bringing up the laser,"At 10 % power into the dump, stop the booster and log which trip acts first",C5,0,
+commissioning,the person bringing up the head,Scope both 15 V rails at the head's plug on the hardest jump pattern,E3,0,

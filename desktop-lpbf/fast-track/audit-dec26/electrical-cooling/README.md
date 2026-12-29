@@ -19,7 +19,8 @@ regenerated before the cabinet is wired from it.
    through two 18 AWG wires that pass 160 °C in under a minute; the 20 A breaker may take minutes or never open.
    The fix costs nothing: one thick wire from the heater supply's minus to earth. The wire list also draws an
    older heater bus than the power design, has no fuse on any heater, and the breaker itself has no place on the
-   panel where it fits (E11).
+   panel where it fits (E11). And it lands the heater bus on the wrong output terminal of both solid-state relays
+   (E14): wired that way the heaters would stay on whatever their controllers do, until a limit trips.
 3. **The oxygen instruments as wired (E13, must-fix as a check; E2 and S1).** The used trace analyzer is wired
    for 24 V on the terminals its manual calls BAT+ and BAT-, and the manual warns that a battery pack, if the
    unit has that option, can overcharge and explode on outside DC power. Look inside it before it is wired. Two
@@ -47,13 +48,13 @@ regenerated before the cabinet is wired from it.
   PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 517 `4395741`, PR 556 `6b4855a`, PR 649 `24ce205`, PR 653 `43c39a4`.
   Every head matched the commit named in the task; the task named no commit for PR 653.
 - **Cold first.** The three topic files were written and pushed before any earlier review was opened:
-  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 and E13 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
+  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 to E14 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
   [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
   done by a helper; I then checked their top five items myself (the "second look" at the end of each file).
-- **My own checks.** Fourteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
+- **My own checks.** Fifteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
   tables and from makers' sheets, with nothing imported from the repo. Makers' sheets were read first-hand:
-  Mean Well, SCANLAB, MCC, Eaton, Omron, WEG, Weidmüller, Procon, Aquatrol, Gems, TEYU, IPG (a sibling laser),
-  Waveshare, Alpha Omega. None is committed here; each file lists its links.
+  Mean Well, SCANLAB, MCC, Eaton, Omron, WEG, Weidmüller, Crydom, Procon, Aquatrol, Gems, TEYU, Parker, IPG (a
+  sibling laser), Waveshare, Alpha Omega. None is committed here; each file lists its links.
 - **A second, independent way for each must-fix and should-fix.** For the electrical items, a second reader
   was given six questions and the design files, not my findings; it read the sheets and did its own sums, and
   agreed on all six (E1, E2, E3, E4, E6, S1). The others have a second calculation, a second search or a named
@@ -61,6 +62,9 @@ regenerated before the cabinet is wired from it.
 - **Then the earlier reviews.** The Dec 18 shop review (`shop/rubber-duck-dec18.md`), the assumptions audit
   (PR 561), the ablation study (PR 564) and the scan controller's reviews (PR 653) were opened only after the
   cold files were pushed. Every finding is labeled in section 4 and compared in section 5.
+- **After the comparison** I went on checking: each instrument's terminals against its maker's manual (which
+  found E13 and E14), a time-domain simulation of the head's supply rail, and a sweep of every conductor against
+  what its supply can hold.
 - **Ratings** follow the task. Must-fix: it could hurt someone, damage the laser or head, or the machine can't
   work. Should-fix: a week or about $500. Everything else is later.
 
@@ -99,8 +103,12 @@ regenerated before the cabinet is wired from it.
   E8);
 - one wire from X3:39 to X2:7 (S1) and one from X2:12 to PE (E3);
 - LASER_EMISSION and LIMIT_OK moved off GPIO 16 and 20, with `io-list.csv`, `pinode.py` and its tests (E2);
-- a fuse in the scan controller's 24 V lead (E5), bare wire in the breakers' terminals (E10), the two reverse
-  diodes, and the water string's three missing runs (C4).
+- the heater bus on terminal 2 of each solid-state relay and the heaters on terminal 1 (E14), with a lamp test
+  before the heaters are connected;
+- a fuse in the scan controller's 24 V lead and one in the LED trigger's 5 V wire (E5), bare wire in the breakers'
+  terminals (E10), the two reverse diodes, and the water string's three missing runs (C4).
+
+The same steps are in [`actions.csv`](actions.csv), one row each, for the run that combines the eight audits.
 
 **Before drilling or machining:**
 
@@ -148,7 +156,8 @@ must-fix as an arrival rule, and I agree.
 | E4 | The wire list draws the older heater bus: 12 AWG ahead of F1, both zones through one contactor pole (16.7 A of its 20 A), and no fuse on any heater | PR 500 `install/power.md` §1 (7fdcf98) against PR 506 wire list rows `400-1`, `401-1`, `402-1` (2837a3a) | Measured on the two files. Second: the blind reader lists the same five differences | Regenerate the list from PR 500; a 5 A fuse a heater | PR 506 with PR 500, before wiring; fuse terminals on Jan 4 | **new**. Leg protection alone is known, open |
 | E6 | The laser's cord is on hold, and it gates the laser's test inside the seller's 30 days | `shop/jan4-changes/power.csv` row "L1 (new)" (499a3a4); PR 500 §2a (7fdcf98) | Measured on the files; the cord's short-circuit and overload sums (`elec_laser_circuit.py`). Second: the blind reader's sums match (57,200 A²s; 68 °C at 20 A) | Read the inlet now; order both molded cords on Jan 4 | Sterling; Facilities for the breaker and receptacle | **known, open**. The Dec 18 review holds the cord until Facilities answers; I would order both now, for $32 more |
 | E9 | The Jan 4 list lacks 29 of the 39 "now" parts of PR 500 and PR 506 (about $1,200), and buys a 20 A main breaker where PR 500 changed it to 15 A | `shop/out/jan4.csv` (499a3a4) against PR 500 `install/bom-rows.csv` (7fdcf98) and PR 506 `wiring/out/bom-rows.csv` (2837a3a) | Measured: `elec_orders_vs_design.py`. Second: `git merge-base` shows neither branch is in PR 294, and a text search of the lists for the parts' names finds none | One run that merges the rows and drops the replaced ones | The Jan 4 list's owner, before Jan 4 | **new** |
-| S1 | The three oxygen instruments' 0 V and the Pi's ground have no wire to the control 0 V. About 0.5 to 0.7 A returns through the USB-RS485 adapter's ground; pull that plug and the instruments go off | PR 506 wire list nodes 201, 206, 709, 219; `terminals.csv` X2:16, X3:39-41 (2837a3a) | Measured: a graph of the wire list and bridges (`scanio_ground_graph.py`). Second: I traced the same nodes by hand first, and the blind reader found the same gap | One 18 AWG wire, X3:39 to X2:7 | PR 506's owner, before wiring | **new**, and **differs**: three reviews took the tie as drawn (wire 206's note says so; no row does it) |
+| E14 | Both heater SSRs are drawn with their outputs reversed: the heater bus lands on terminal 1, which the maker marks minus. A MOSFET relay wired backwards conducts whatever its input does, so both zones would heat at full power until the 225 °C soft limit or the 240 °C limit trips | PR 506 wire list rows `403-1`, `403-2`, `404-1`, `405-1` (2837a3a) | Crydom's sheet, two editions with separate drawings (data sheet); the rows measured on the file; the consequence inferred from the output type. Second: the two editions agree; a lamp test at wiring settles it | Swap the two output wires on each relay in the wire list; test with a lamp before the heaters are connected | PR 506's owner, before wiring (Jan 5 to 7) | **new** |
+| S1 | The three oxygen instruments' 0 V and the Pi's ground have no wire to the control 0 V. About 0.5 to 0.7 A returns through the USB-RS485 adapter's ground; pull that plug and the instruments go off. A short across one instrument's supply would send the 24 V supply's 15 A or more the same way, through the analog board, the Pi and a USB cable | PR 506 wire list nodes 201, 206, 709, 219; `terminals.csv` X2:16, X3:39-41 (2837a3a) | Measured: a graph of the wire list and bridges (`scanio_ground_graph.py`). Second: I traced the same nodes by hand first, and the blind reader found the same gap | One 18 AWG wire, X3:39 to X2:7 | PR 506's owner, before wiring | **new**, and **differs**: three reviews took the tie as drawn (wire 206's note says so; no row does it) |
 | S2 | The valve coils have no diodes. The scan controller's IN2 hangs on one coil's switched side and sees about -276 V for 0.4 to 1.5 ms at each switch-off, across a 200 V resistor | PR 506 wire `524-2` (2837a3a); round 6 `design.py` R42 (43c39a4) | Calculated (`scanio_coil_kick.py`); the valve's cut sheet. Second: my own hand sum gives the same figures, and rounds 5 and 6 of the board's review give 1.2 to 2.1 kV for the unclamped case | A suppressor plug or a diode on all four valves | PR 506's owner; Jan 4 list | **known, open**. One earlier line, "The input survives it", I think is wrong; the reviews ask for the diode at one valve |
 | S3 | Nothing on an order list makes the host beat, so the scan controller's permit can never set | PR 556 `control/xy2-100/host-beat/README.md` (6b4855a); `shop/out/jan4.csv` (499a3a4) | Measured: no list names a Pico or a hub. Second: PR 556's own row X01 is marked "not on the order list" | Two Picos, two leads, a powered hub on Jan 4 | The Jan 4 list's owner | **known, open** (the program part is fixed on PR 556) |
 | S4 | The scan controller's PERMIT RESET is inside a box under six screws; no button, hole or cable exists for it | PR 653 `enclosure/README.md`, round 6 `design.py` J9 (43c39a4); PR 556 `ftctl/scanctl.py` line 228 (6b4855a) | Measured on the files. Second: `ROUNDS.md` item 11 lists it as open | Decide the place (the board's review chose the station, through an optocoupler in the box), then add the hole, button and cable | The enclosure's owner, before the box is machined | **known, open** (the prompt is fixed). My cold fix, a button in the box's wall, was the option the review had turned down |
@@ -166,7 +175,7 @@ review rates the host beat and the reset must-fix.
 | ID | What | Smallest fix | Label |
 |---|---|---|---|
 | E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head. The LC filter that the earlier review asks for can push the head out of its voltage window: with 22 µH or more a rail, a 6 A pulse swings the head's supply by 1.3 V or more (simulated, `elec_head_filter_sim.py`) | Scope the rails at the head. If they are over 10 mVp-p, fit a 2,200 to 4,700 µF capacitor a rail at the head's end of the cable, with no inductor | **known, open** (rated should-fix by the whole-machine review). On the cure I **differ**: no inductor |
-| E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it | A 1 to 2 A fuse in that lead now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
+| E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it. On the 24 V side no wire overheats (the supply shuts down in 2 to 3 s over 11 A; checked wire by wire). On the 5 V side one branch does: a short on the LED trigger cable holds 8 to 10 A in three 22 AWG wires (110 to 157 °C in the duct) | A 1 to 2 A fuse in the scan controller's lead and a 0.5 A fuse in the trigger's wire `528-1` now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
 | E7 | The Pi 5 on a plain 5 V supply limits its USB ports and may throttle; its boot settings (`dtoverlay=spi0-1cs` and three more) are in no file | Set the supply to 5.15 to 5.20 V; one checked-in config file | **new** |
 | E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables | A 10 AWG bond between their earth studs | **differs**: the installed review accepts the lead's shield as the join |
 | E10 | The wire list puts ferrules on the breakers, which Eaton advises against | Bare stranded wire, to the leaflet's torque | **new** |
@@ -185,7 +194,7 @@ review rates the host beat and the reset must-fix.
 A helper matched every finding against the four reviews and checked each quote word for word; I then read the
 passages behind the labels that matter.
 
-- **Count.** Of 40 items (E3 in three parts; L5 folded into E3), 14 are new, 22 are known and still open, and 4
+- **Count.** Of 41 items (E3 in three parts; L5 folded into E3), 15 are new, 22 are known and still open, and 4
   turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2 and C10 each
   holding one such point besides. None is known and fixed.
 - **Almost nothing the earlier reviews asked for has reached the design files.** PRs 500, 505, 506 and 510
@@ -247,6 +256,12 @@ Electrical (details in `electrical-cold.md`):
   ground to the control 0 V.
 - The thinnest field cable, the vibrator's 0.14 mm² pair into the process box, is fed from the 12 V converter,
   which limits at 2.75 to 3.75 A (Mean Well). It runs about 30 to 40 K warm at that (estimate).
+- Every conductor against the most its supply can hold into a fault (`elec_conductor_protection.py`, a thermal
+  model checked against the NEC's ampacity tables): the 24 V wiring stays at 65 to 80 °C and its cable cores at
+  59 to 67 °C; the ±15 V wiring at 54 to 59 °C; the head's cable at about 35 °C. Only the heater bus's 18 AWG
+  bond (E1) and the LED trigger's 22 AWG wires (E5) come out over their ratings.
+- The output modules switch on from the Pi's 3.3 V (cut-in about 2 V, Weidmüller), and the solid-state relays'
+  control side is drawn the right way round and gets its 10 mA from the SOLO's 14 V pulse (Crydom).
 - The door is bonded, and the door's controllers clear what is behind them by 53 mm or more.
 - The cabinet's cord, plug and gland fit each other; the gland is at the top of its range.
 
@@ -256,8 +271,10 @@ Cooling (details in `cooling-cold.md`):
   every case swept; a blocked laser line reads 2.6 to 3.5 bar. The change from 45 to 35 psi was right.
 - The relief valve's size and kind, the flow switch's part and rating, the chiller's alarm contact (it opens on
   power loss, by TEYU's table), and circuit C's load (15.1 A with a 110 V CW-6000 and the booster).
-- The hose: Parker's 801 Push-Lok in 3/8 in. is rated 350 psi, ten times the working pressure and above the
-  17 bar worst case (the maker's published rating, read through a search summary).
+- The hose: Parker's 801 Push-Lok in 3/8 in. is rated 350 psi (2.4 MPa) and water to 85 °C (Parker's catalog 4400,
+  page A-38, read first-hand in a distributor's copy): ten times the working pressure and above the 17 bar worst
+  case. The rating is for Parker's own Push-Lok fittings (its 82 series), which take no clamps; row A41 says
+  "barbs and clamps" with no part numbers, so name the fittings on C4's page. The smallest bend is 75 mm.
 - Condensation: a 22 °C set point is far above any winter dew point in the room.
 - The head: its branch never sees more than the relief's pressure, and losing its flow costs drift, not damage.
 
@@ -309,6 +326,9 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
   recorded in the files.
 - **The safety chain's wiring** (the G9SE, the door and lid switches, the laser's interlock): left to the
   safety audit.
+- **The UPS** (PR 500 `install/ups.md`): marked `later`; FT-1 runs without it.
+- **What a reversed D1D20 really does** (E14) and **how long the 24 V supply waits between retries**: neither
+  maker says.
 - Nothing here was measured on hardware. Every "calculated" figure is a model with stated inputs.
 
 ## 8. For the other audits
@@ -345,7 +365,8 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
 
 | File | What it is |
 |---|---|
-| `electrical-cold.md` | E1 to E13 in full, with the blind reader's check |
+| `electrical-cold.md` | E1 to E14 in full, with the blind reader's check |
+| `actions.csv` | section 3 as a table: when, who, what, which finding, a cost estimate |
 | `cooling-cold.md` | C1 to C11 in full, with my second look at C1 to C5 |
 | `scan-io-cold.md` | S1 to S5 and L1 to L10 in full, with my second look at S1 to S5 |
 | `checks/elec_wirelist_check.py` | the wire list against the Pi's header, the HATs' pins and each source's current |
@@ -356,6 +377,7 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
 | `checks/elec_node_pieces.py` | the wire list's nodes and the Pi's signals against `ftctl` |
 | `checks/elec_orders_vs_design.py` | the "now" parts of PR 500 and PR 506 against the Jan 4 list |
 | `checks/elec_cabinet_layout.py` | room above and below each device on the back panel |
+| `checks/elec_conductor_protection.py` | every wire and cable core against the most its supply holds into a fault |
 | `checks/scanio_pinmap.py`, `scanio_ground_graph.py`, `scanio_coil_kick.py` | the head's connector, the 0 V graph, the coil's kick |
 | `checks/cooling_hydraulics.py`, `cooling_thermal_circuit.py`, `cooling_second_look.py` | the loop's pressures and flows; warm-up times and circuit C; the hand checks of C1 |
 | `checks/out/` | each script's saved output |
