@@ -13,7 +13,9 @@ controller's hood (C-16). The machine cannot run a build yet for software reason
    the laser's gate can never open and the Pi cannot read its inputs: a second Pico and a powered USB hub for the
    host beat, the PERMIT RESET button, the Pi's input board and three shunt resistors. The program also stops in its
    first second without the exhaust's percent O₂ transmitter and four monitoring thermocouples, which the budget put
-   off. Buy them, or change the software (C-01, C-02, C-05, C-15).
+   off. Buy them, or change the software (C-01, C-02, C-05, C-15). One check first: the transmitter picked for the
+   exhaust is a room oxygen monitor, and its manual does not show that it reads near zero, which the purge needs
+   (C-37, new).
 2. **Two of the Pi's inputs are wired to pins that the analog HAT uses itself.** `LASER_EMISSION` and `LIMIT_OK` are
    on GPIO 16 and 20, the MCC 128's reset and interrupt lines. The likely result is no oxygen readings whenever the
    laser is not emitting. Move the two inputs in the pin map and the wire list before the input board is built
@@ -36,7 +38,7 @@ controller's hood (C-16). The machine cannot run a build yet for software reason
 
 | Add | Why | Finding |
 |---|---|---|
-| One Macurco OX-6 for the exhaust (G6, row B0493), or the decision to run without it | `ftctl` cannot start without it on PR 556 or PR 510; it is also the only check on the trace cell, and the only check that the box has really been vented before the lid opens | C-01, C-06 |
+| One Macurco OX-6 for the exhaust (G6, row B0493), once it is known to read near zero (C-37), or the decision to run without it | `ftctl` cannot start without it on PR 556 or PR 510; it is also the only check on the trace cell, and the only check that the box has really been vented before the lid opens | C-01, C-06, C-37 |
 | The monitoring thermocouples (MON6: B0491, B0492, with B0444, B0445, B0448) and a part for the "stage" channel, or a software switch | `ftctl` stops at its first reading with any of the four open | C-01 |
 | One Raspberry Pi Pico 2 with headers, a USB lead, and two cores to J4 pins 4 and 5 | the host beat for the board's permit | C-02 |
 | A mains-powered USB hub, seven ports | six USB serial devices, four ports on the Pi | C-02 |
@@ -59,9 +61,10 @@ Prices are left out on purpose; every part is small except the OX-6 (about $550 
   gate chain that I wrote from `scan-controller/design/spec.md` §3 and §3a, stepped in 0.5 µs cells, and `ftctl`'s
   own simulated plant. It is not the repository's test rig.
 - **Runs:** full builds from power-up to shutdown; every layer of the four committed scan programs through the
-  driver's rules, the firmware's C check, and a third count from the files' own arrays; 56 fault cases on PR 556
-  and the same 56 on PR 510 joined with PR 556, 8 of them also at the board's timer corners; 15 crash, hold and
-  restart cases.
+  driver's rules, the firmware's C check, and a third count from the files' own arrays; 56 fault cases on PR 556,
+  the same 56 on PR 510 joined with PR 556, and the same 56 on that join set up as FT-1 was bought (PR 510's
+  `now_set()`: the screw piston's driver, the used recoater stage, no camera); 8 of them also at the board's timer
+  corners; 15 crash, hold and restart cases, 13 of them again on the as-bought set.
 - **The Pi I/O node's own code** (`harness/pinode_check.py`, 15 checks): the real server and client classes on mock
   pins, with stand-ins for the two HATs and the two SOLO controllers.
 - **Five helpers, two at a time, each working alone and without opening the earlier reviews:** every signal against
@@ -112,12 +115,13 @@ work. **Should-fix:** would cost a week or about $500. **Later:** everything els
 | C-28 | The lists for the first emission into the dump and for the power ladder are refused whole: 14 of 14 for a gate held 1.07 to 6.47 s against the 67.77 ms limit, and the ladder's 320, 360 and 400 W steps for the 300 W ceiling. So the laser's own acceptance mark, 360 W or more at 100 %, cannot be measured through the board as the code stands. | The gate time: known, open (system review item 5, C1 to C4; PR 505 `06d-alignment.md:152-153`). The ceiling against the 360 W mark: new. | `control/ftctl/commission.py:540-549,679,204` (c7437d4); `control/ftctl/hw/xy2.py:547` (6b4855a) | Run by a helper through the driver's rules and the firmware's C check, which agree in all 512 cases (`commissioning/lists-results.md`). The same ceiling refuses rungs 1 and 2 in my own count from the files (C-03). | One loop of the circle per gate (the helper's what-if list is accepted: 159 gates of 33 to 41 ms). Decide how the 360 W mark is measured: a second limits block for the dump steps, or a ceiling per bed | The commissioning thread (PR 508) with PR 556, before the laser's first emission |
 | C-29 | The power ladder would read 5.5 to 28 % high. It divides the measured heat by a laser-on time that leaves out the polygon delays, and the controller keeps the gate on through them. A laser giving 280 to 341 W would pass the 360 W mark, and builds would then run that much under their recipe. | New | `control/ftctl/scanprog.py:179-188` (`layer_time`: `t` gets the polygon delay, `seq` does not); `control/ftctl/commission.py:607-611,685-687` (c7437d4); `control/ftctl/hw/xy2.py:667` (6b4855a) | Run by a helper: the gate-on time of the built list against the planned one, 5.323 s against 5.037 s with the default timing and 6.468 s with the committed programs' (`commissioning/lists-and-commands.md` §B). Read by me in `layer_time`, and checked by hand: 36 corners a loop at 50 or 250 µs on a 31.7 ms loop is 5.7 % or 28 %. | Take the on-time from the driver's own run (`scan.last_run`) or the controller's report; or a polygon delay of 0 for the dump lists | The commissioning thread (PR 508), before the ladder is used to accept the laser |
 | C-35 | The screw piston cannot home with the over-travel switch that is on the order, and its sketch does not read that switch during a home. (a) The Jan 4 list changes the switch to the normally closed DW-AS-624-M8-001, so that a cut cable reads as tripped. The sketch takes "pin high" as "at over-travel" and has no polarity setting. A normally closed switch is high everywhere except at the top, so the home's back-off, its first upward move, stops with error 2, and every later move is refused. (b) The switch is read only when the sketch believes it is moving up. Both search passes of a home are "down", so if the motor turns the wrong way (the sketch's sign, the driver's SW5 or the coil order) the platen is driven up past the switch into the top stop until the driver alarms, while the supervisor homes the recoater at the same time. | New. The Dec 18 shop review asked for the normally closed switch; the sketch was not changed with it. | `control/firmware/steppiston/steppiston.ino:68` (`otActive()`), `:85` (`dir > 0 && otActive()`), PR 510 `control/io-list.csv` M-25 ("PNP NO"), all bda5bdc; `shop/out/jan4.csv:382` (row A12, 499a3a4); `control/ftctl/supervisor.py:790-797` (both stages homed together, bda5bdc) | Run by a helper: the sketch itself, built for the host and driven by PR 510's own `StepDirAxis` (`piston/piston-firmware-vs-driver.md` M1, S1): with the normally closed switch the home ends with error 2 and the next move gets `ER alarm latched`; with the motor reversed the screw passed the switch and pushed on the stop until the alarm. Read by me in the sketch and the order row. The force is calculated: 52 N·cm on a 4 mm ball screw is about 700 N at stall. Where the top stop sits against the deck was not checked. | An `OT_ACTIVE_HIGH` setting beside `HOME_ACTIVE_HIGH` (0 for the normally closed part), and stop on the switch in either direction while a home is running. Correct M-25. Keep the order as it is | The piston's firmware thread (PR 510), before the piston's first home with the motor on the screw. (a) alone would show at the first home and is one line; (b) is the reason for the rating: bent blade, arm or platen parts would be remade outside |
+| C-37 | Nothing shows that the exhaust's percent O₂ transmitter (G6, a Macurco OX-6) reads near zero, and the program cannot purge unless it does. The OX-6 is a room oxygen-deficiency monitor. Its manual tests it at 17 % and 20.9 %, lists the trouble codes "t01 Sensor missing" and "t100 Under range" without saying when they occur, gives no accuracy, and asks for 10 to 90 % humidity, where the exhaust is dry argon. In a trouble condition its loop goes to 24 mA, which `ftctl` reads as 25.8 %. The trace cell's valve opens only when G6 reads under 1.5 %, so a unit that faults near zero means no build: each try runs the purge for an hour and 1,600 L of argon, then `O2_TIMEOUT`. | New | `control/ftctl/config.py:37` (`trace_open_below_pct = 1.5`), `control/ftctl/supervisor.py:742`, `control/ftctl/hw/pinode.py:47-52` (6b4855a); `bom-full/order-rows.md:392` (G6 is an OX-6, row B0493); `shop/out/jan4.csv:308` (the room unit, on the Jan 4 list) | The maker's manual (Macurco OX-6 User Instructions, Rev 02.13.2015, pp. 4, 5, 13, 14, 16 to 20): the trouble signal, the error codes, the 17.0 % test gas, the clean-air calibration, the humidity range. Run on the rig: with the transmitter at its trouble signal from the start, PR 556 ended with `O2_TIMEOUT` at 3,600 s with the box truly at 152 ppm and the trace cell never opened (`harness/out/pct-trouble-pr556.json`). Whether a real OX-6 faults near zero is not known: suspected, to be settled with the unit. | Before a second OX-6 is bought for the exhaust: ask the maker what the unit does at 0 % oxygen, or flush the room unit with argon the day it lands and watch its loop (about 4 mA is a pass, 24 mA is a fail). If it fails, G6 needs a transmitter specified down to 0 %, or the run without it (PR 562's `--no-pct`, with C-01's caveat) | Sterling (a question to the maker; this run contacts no vendor), before G6 is ordered; the gas thread for the choice |
 
 ### Later
 
 | # | Finding | Label |
 |---|---|---|
-| C-08 | When the control program dies, the laser stays with emission enabled (the board blocks the gate within 219 ms), the argon keeps flowing at the build flow, and nothing tells a person. The heaters stop only if the Pi's I/O node is a separate process (its 5 s watchdog). Simulated, `kill_mid_hold`. | New. For the gas audit |
+| C-08 | When the control program dies, the laser stays with emission enabled (the board blocks the gate within 219 ms), the argon keeps flowing at the build flow, and nothing tells a person. The heaters stop only if the Pi's I/O node is a separate process (its 5 s watchdog). Simulated, `kill_mid_hold`. Two everyday ways to get there: a terminal that closes or a `kill` (the program handles Ctrl-C and nothing else, so SIGHUP and SIGTERM end it with no stop), and a second Ctrl-C. One Ctrl-C is a clean safe stop at every moment tried. A second one that lands in the first steps of that stop ends the program part-way: in 3 of 14 timings the laser was left with emission enabled and both heater zones on at 200 °C (`harness/operator_stop.py`; the gate was already closed in every case). Fix: ignore Ctrl-C once the safe stop has begun, and send SIGTERM and SIGHUP to the same stop. | New. For the gas audit |
 | C-09 | One 50 ms opening of the analyzer's relay, a 3 s dropout of the beat Pico's USB, or one supervisor call longer than about 2.4 s ends the build on PR 556 alone. With PR 510's hold enabled (off by default) the same cases held and resumed, with a RESET press each time. | Known, open (system review F21) |
 | C-10 | The scan head's status and the laser's control mode are first required at arming, after the purge and heat-up (17 minutes and about 450 L of argon in the plant model). Both can be read before the purge. | New |
 | C-11 | A frozen plate thermocouple is noticed only by the 4 h cool-down timeout. The CN708 limit still trips on a real over-temperature (58 s, simulated). | New |
@@ -129,7 +133,7 @@ work. **Should-fix:** would cost a week or about $500. **Later:** everything els
 | C-21 | The default field scale uses 0.35 rad; SCANLAB's data sheet gives the hurrySCAN 25 0.26 and 0.40 rad. PR 556's bench steps measure the scale before any powered beam. | New |
 | C-22 | The laser fault mask includes status bit 6, "reserved" in IPG's April 2015 guide. If the 2015 unit sets it, every poll raises `LASER_FAULT`. Read `STA` on arrival. | New |
 | C-24 | With the heaters' RS-485 link dead, the safe stop leaves the heat enable on. `heaters(False)` writes to the two SOLO controllers first and raises there, so `HEAT_EN` is never dropped. The heat goes off only when the program has exited and the I/O node's own watchdog runs out, 5.2 s later (measured on its class). Simulated (`heater_link_lost_mid`) and run on the real server and client classes (`harness/pinode_check.py`). Fix: drop `HEAT_EN` first, each zone in its own try (`control/ftctl/supervisor.py:445-450`, 6b4855a). | New |
-| C-25 | The MCC 134's over-range and common-mode readings (-8888 and -7777 in MCC's `mcc134.h`) pass as temperatures. `pinode.py:141` turns only -9999 into "no reading" (found by the data-sheet helper, `datasheets/CLAIMS.md` §7.2, and by my run of the real class), so a channel with a common-mode error reads as very cold: the window, beam-tube and box-air limits cannot trip and `TC_OPEN` is not raised. MCC says the error "occurs when thermocouples attached to the board are at different voltages". Fix: treat anything at or under -7000 as no reading, and buy insulated-junction thermocouples (they are not on a list yet, C-01). | New |
+| C-25 | The MCC 134's over-range and common-mode readings (-8888 and -7777 in MCC's `mcc134.h`) pass as temperatures. `pinode.py:141` turns only -9999 into "no reading" (found by the data-sheet helper, `datasheets/CLAIMS.md` §7.2, and by my run of the real class), so a channel with a common-mode error reads as very cold: the window, beam-tube and box-air limits cannot trip and `TC_OPEN` is not raised. MCC says the error "occurs when thermocouples attached to the board are at different voltages". Fix: treat anything at or under -7000 as no reading, and buy insulated-junction thermocouples (they are not on a list yet, C-01). The 4-20 mA inputs have the same gap at the top: a current over 20.5 mA is capped and scaled, so the OX-6's trouble signal of 24 mA reads as 25.8 % oxygen (`datasheets/CLAIMS.md` §8.1; `harness/pinode_check.py`). At the vent that passes for air: with the transmitter in trouble the program showed "safe to open" one second into the vent, with the box at 0.18 % O₂ (`harness/pct_trouble.py`). Fix: no reading above about 21 mA. | New |
 | C-30 | The I/O node's watchdog drops the heat enable after 5 s without a request, and nothing puts it back: the supervisor logs `K1_ON` and never compares it with what it commanded. Simulated with the watchdog added to the rig: an 8 s pause in heat-up runs on to the 45-minute heat-up timeout (`HEAT_TIMEOUT`, about 1,290 L of argon used); with PR 510's hold on, a 30 s pause mid-build holds and then cannot resume (the same timeout), where the same case without the watchdog resumed. Fix: when `HEAT_EN` is commanded and `K1_ON` reads off, set it again and log it, or fault at once with that text. | New |
 | C-31 | The bring-up kit's text is rev A's. A good round 6 board reads 0 Ω where step B expects "about 1 kΩ or more" (U20 pins 5 and 6 are both `GND_L` now), and the list then says to set the board aside. Three more lines name removed or changed parts. The corrections are four lines in `study-rev-a1/ROUNDS.md:232` on another branch (`bring-up/kit-vs-round6.md` S1, with twelve smaller items; checked by me on both files). Fix them in the kit before the boards arrive. | Known, open (PR 653's own notes); the kit on PR 649 is unchanged |
 | C-32 | When a device's link is lost mid-build the stop is clean but the message is not: a lost laser, stage or heater link ends as `INTERNAL_ERROR: unexpected: OSError(...)`. With the laser's link lost the stop cannot send EMOFF, so the laser stays with emission enabled behind a blocked gate, and nothing says so (`laser_link_lost_mid`). | New |
@@ -146,7 +150,9 @@ Simulated on the rig unless it says otherwise.
   time asked for came out, and the longest single gate was 50.24 ms against the board's shortest limit of 75.3 ms.
 - **A build over the coupon program's whole height runs to the end** when only the accepted layers are asked for:
   202 layers from layer 0 to layer 499, 15 mm of piston travel, 611 s of gate asked for and all of it passed, no
-  recoater move over a proud part (`harness/out/full-accepted-pr556.json`).
+  recoater move over a proud part (`harness/out/full-accepted-pr556.json`). The same build on FT-1 as bought also
+  runs to the end: its layers take 15.5 s where the Zaber pair's take 9.5 s, so the 202 layers need 52 minutes in
+  place of 32 and 2,094 L of argon in place of 1,541 L (`harness/out/full-accepted-joined-now.json`).
 - **A new board with no limits block is refused in the first second**, with a message that names the bench step.
 - **The board blocked the gate every time one of its own inputs or the program failed.** Time from the cause to the
   gate output going low for the last time, at the board's fast, nominal and slow timer corners:
@@ -175,6 +181,11 @@ Simulated on the rig unless it says otherwise.
   the same way on the join as on PR 556 alone. The one that differs is a loss of cooling-water flow: PR 510's
   default set has a chilled-water loop whose relay K6 sits in the safety chain, so the interlock stops it in 0.5 ms,
   where PR 556 stops it in software in 0.27 s.
+- **FT-1 as bought behaves the same.** On the join set up with the screw piston and the used recoater stage, 55 of
+  the 56 fault cases end with the same result and fault as on PR 556 alone, with the same gate times, and the 13
+  restart and hold cases end as on the default join. The one that differs is the argon valve stuck shut: the
+  slower layers give the oxygen time to reach its limit, and the build stops at layer 60 with `O2_TIMEOUT` where the
+  faster build ran its 80 layers to the end (C-13). The time-based cases stop after fewer layers for the same reason.
 - **The analyzer losing power, the scan head losing its supplies, the board losing its laser-side supply, the
   percent sensor frozen, and the analyzer's relay welded closed with a leak were all caught.**
 - **The Pi's own interlock inputs stop a build within 0.27 s:** cooling-water flow lost, the room O₂ monitor's
@@ -199,6 +210,17 @@ Simulated on the rig unless it says otherwise.
 - **The other commissioning lists are accepted and stay out of the keep-out** (`commissioning/lists-results.md`):
   the focus ladder, PR 508's two burned grids and its pads, PR 510's 100 W and 200 W rasters. The driver's rules
   and the firmware's C check agree in all 512 cases.
+- **One Ctrl-C is a clean stop** at four moments (heat-up, in a list, in a recoat, cool-down), on PR 556 and on
+  the as-bought join: the gate closes within 0.5 ms in a list, emission and both heater zones go off, and the argon
+  is left on (`harness/out/operator-stop-*.json`). The exception is a second press (C-08).
+- **The XY2-100 frame the firmware sends matches SCANLAB's description** (read in `xy2_core.c:337-355` and
+  `xy2_100.pio`, 6b4855a, against the hurrySCAN 10 manual p. 7, "Every 10 µs, three 20-bit words (3 control bits,
+  16 data bits, 1 parity bit)"): 15 PIO cycles a bit at 30 MHz is 2 MHz; the word is 0, 0, 1, 16 data bits and a
+  parity bit; SYNC is low in the last bit; data change on the clock's rising edge. Whether the parity covers the
+  control bits is a setting (`parity_data_only`). The default status mask asks for PowerOK and TempOK and not for
+  the position bits, so a jump does not fault; SCANLAB asks for the laser off when PowerOK falls (p. 9).
+- **Every timeout uses the monotonic clock** (read: `clock.py`, `hw/xy2.py`, `hw/pinode.py`, `hw/stepdir.py`,
+  `hw/ylr_ac.py`), so a clock step when the Pi first reaches a time server cannot trip one.
 - **The screw piston's sketch and its host driver agree** (`piston/`, a helper's run of the sketch itself, built
   for the host, against PR 510's own driver over a pseudo-terminal): every command and reply; 1 µm a pulse, and
   500 layers of 30 pulses with the count, the screw and the target equal at every layer; pulses 10 µs high and at
@@ -251,6 +273,8 @@ on a stationary spot, not 8 J.
 - The screw piston on hardware. Its sketch was built for the host, not with Teensyduino, and the driver's V4.1
   manual could not be fetched (the maker's 2019 data sheet for the same driver was read). Confirm the alarm
   output's default and the DIP table on the unit.
+- What a real OX-6 does near 0 % oxygen and in dry gas (C-37), and when the head's status bits change against
+  the clock: the firmware samples them 100 ns after each rising edge, and no page read gives the head's timing.
 - MicroPython's flash layout against the firmware's limits sector (`bring-up/kit-vs-round6.md` L9, suspected).
 - PR 506's 23 rows against base-list equivalents, row by row.
 

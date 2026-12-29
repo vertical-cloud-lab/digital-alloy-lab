@@ -1,0 +1,3639 @@
+[
+ {
+  "case": "ctrl_c_heatup",
+  "injected": "Ctrl-C, 60 s into the heat-up",
+  "t_injected": 273.964,
+  "result": "fault",
+  "layers_done": 0,
+  "lists_started": 0,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 273.9645
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 274.0,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": false,
+   "g9se": false,
+   "heaters_running": [],
+   "plate_C": 123.6,
+   "o2_true_ppm": 642.3,
+   "o2_reading_ppm": 687.0,
+   "o2_pct_reading": 0.066,
+   "o2_max_while_scanning_ppm": 0.0,
+   "argon_used_L": 101.2,
+   "piston_mm": 8.0,
+   "recoater_mm": 60.0
+  },
+  "board": {
+   "gate_requested_s": 0.0,
+   "gate_out_s": 0.0,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.0,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 0,
+   "aout_with_gate_off_s": 0.0,
+   "flash_writes": 0,
+   "peak_dac_gated": 0,
+   "frames": 27416450
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 2739,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5000000000000009,
+   "worst_checkin_gap_armed_s": 0.0,
+   "worst_feed_gap_s": 0.10000000000002274,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    273.9645,
+    "INJECT: Ctrl-C, 60 s into the heat-up"
+   ]
+  ],
+  "second_after_ms": null,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    5.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 2739 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins wi"
+   ],
+   [
+    5.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    5.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_mid",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list",
+  "t_injected": 1089.662,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 1089.6615000000315
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [
+   "DEW_POINT_UNCHECKED"
+  ],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961750
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list"
+   ]
+  ],
+  "second_after_ms": null,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ],
+   [
+    6.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 10894 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins w"
+   ],
+   [
+    6.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    6.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_between",
+  "injected": "Ctrl-C during the recoat after the 2nd list",
+  "t_injected": 1077.276,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 2,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 1077.2755000000293
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [
+   "DEW_POINT_UNCHECKED"
+  ],
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1077.3,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.8,
+   "o2_true_ppm": 154.9,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 462.6,
+   "piston_mm": 15.44,
+   "recoater_mm": 146.448
+  },
+  "board": {
+   "gate_requested_s": 6.0569999999999995,
+   "gate_out_s": 6.0569999999999995,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1007,
+   "aout_with_gate_off_s": 1.8719999999999999,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 107727550
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10770,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1077.2755,
+    "INJECT: Ctrl-C during the recoat after the 2nd list"
+   ]
+  ],
+  "second_after_ms": null,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "list",
+    "END",
+    "layer 1"
+   ],
+   [
+    0.0,
+    "state",
+    "LOG",
+    ""
+   ],
+   [
+    0.0,
+    "state",
+    "RECOAT_RETURN",
+    ""
+   ],
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    5.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 10770 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins w"
+   ],
+   [
+    5.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    5.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_cooldown",
+  "injected": "Ctrl-C, 60 s into the cool-down",
+  "t_injected": 1202.74,
+  "result": "fault",
+  "layers_done": 6,
+  "lists_started": 6,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 1202.7395000000975
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "DONE",
+   "COOLDOWN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [
+   "DEW_POINT_UNCHECKED"
+  ],
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1202.7,
+   "outputs_on": [
+    "ARGON_LOW",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 195.9,
+   "o2_true_ppm": 199.1,
+   "o2_reading_ppm": 189.8,
+   "o2_pct_reading": 0.019,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 497.1,
+   "piston_mm": 15.02,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 18.176,
+   "gate_out_s": 18.176,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 3249,
+   "aout_with_gate_off_s": 5.77386,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 120293950
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 12027,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 2.0,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1202.7395,
+    "INJECT: Ctrl-C, 60 s into the cool-down"
+   ]
+  ],
+  "second_after_ms": null,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    5.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 12027 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins w"
+   ],
+   [
+    5.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    5.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON_LOW",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_01",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961250
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.662,
+    "second Ctrl-C, 0.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 0.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_02",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961300
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.6625,
+    "second Ctrl-C, 1 ms after the first"
+   ]
+  ],
+  "second_after_ms": 1.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_03",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961350
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.663,
+    "second Ctrl-C, 1.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 1.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_04",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961400
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.6635,
+    "second Ctrl-C, 2 ms after the first"
+   ]
+  ],
+  "second_after_ms": 2.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_05",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961450
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.664,
+    "second Ctrl-C, 2.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 2.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_06",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961500
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.6645,
+    "second Ctrl-C, 3 ms after the first"
+   ]
+  ],
+  "second_after_ms": 3.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_07",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961550
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.665,
+    "second Ctrl-C, 3.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 3.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_08",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961600
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.6655,
+    "second Ctrl-C, 4 ms after the first"
+   ]
+  ],
+  "second_after_ms": 4.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_09",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961650
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.666,
+    "second Ctrl-C, 4.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 4.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_10",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961700
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.6665,
+    "second Ctrl-C, 5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 5.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_11",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961750
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ],
+   [
+    1089.667,
+    "second Ctrl-C, 5.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 5.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_12",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 1089.6615000000315
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [
+   "DEW_POINT_UNCHECKED"
+  ],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961750
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ]
+  ],
+  "second_after_ms": 6.0,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ],
+   [
+    6.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 10894 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins w"
+   ],
+   [
+    6.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    6.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_13",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 1089.6615000000315
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [
+   "DEW_POINT_UNCHECKED"
+  ],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961750
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ]
+  ],
+  "second_after_ms": 6.5,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ],
+   [
+    6.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 10894 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins w"
+   ],
+   [
+    6.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    6.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_mid_14",
+  "injected": "Ctrl-C, 1.0 s into the 3rd list, and again",
+  "t_injected": 1089.662,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 1089.6615000000315
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [
+   "DEW_POINT_UNCHECKED"
+  ],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    7
+   ],
+   [
+    0.5,
+    "fw_fault",
+    7
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 1089.7,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.7,
+   "o2_true_ppm": 154.7,
+   "o2_reading_ppm": 154.9,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.3,
+   "argon_used_L": 468.1,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 108961750
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10894,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1043.2145,
+    "prompt: safety_reset"
+   ],
+   [
+    1046.2145,
+    "prompt: laser_start"
+   ],
+   [
+    1049.2165,
+    "prompt: scan_reset"
+   ],
+   [
+    1051.9725,
+    "operator presses the board's RESET"
+   ],
+   [
+    1089.6615,
+    "INJECT: Ctrl-C, 1.0 s into the 3rd list, and again"
+   ]
+  ],
+  "second_after_ms": 7.0,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    3.0,
+    "list",
+    "REPORT",
+    "layer 2: the controller's report: STOP, 100670 of 398005 frames, gate on in 76225, longest gate 8.59 ms"
+   ],
+   [
+    6.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 10894 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins w"
+   ],
+   [
+    6.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    6.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_heatup_01",
+  "injected": "Ctrl-C, 60 s into the heat-up, and again",
+  "t_injected": 273.964,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 0,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 274.0,
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": false,
+   "g9se": false,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "plate_C": 123.6,
+   "o2_true_ppm": 642.3,
+   "o2_reading_ppm": 687.0,
+   "o2_pct_reading": 0.066,
+   "o2_max_while_scanning_ppm": 0.0,
+   "argon_used_L": 101.2,
+   "piston_mm": 8.0,
+   "recoater_mm": 60.0
+  },
+  "board": {
+   "gate_requested_s": 0.0,
+   "gate_out_s": 0.0,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.0,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 0,
+   "aout_with_gate_off_s": 0.0,
+   "flash_writes": 0,
+   "peak_dac_gated": 0,
+   "frames": 27416450
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 2739,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5000000000000009,
+   "worst_checkin_gap_armed_s": 0.0,
+   "worst_feed_gap_s": 0.10000000000002274,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    273.9645,
+    "INJECT: Ctrl-C, 60 s into the heat-up, and again"
+   ],
+   [
+    273.965,
+    "second Ctrl-C, 0.5 ms after the first"
+   ]
+  ],
+  "second_after_ms": 0.5,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_heatup_04",
+  "injected": "Ctrl-C, 60 s into the heat-up, and again",
+  "t_injected": 273.964,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 0,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 274.0,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": false,
+   "g9se": false,
+   "heaters_running": [],
+   "plate_C": 123.6,
+   "o2_true_ppm": 642.3,
+   "o2_reading_ppm": 687.0,
+   "o2_pct_reading": 0.066,
+   "o2_max_while_scanning_ppm": 0.0,
+   "argon_used_L": 101.2,
+   "piston_mm": 8.0,
+   "recoater_mm": 60.0
+  },
+  "board": {
+   "gate_requested_s": 0.0,
+   "gate_out_s": 0.0,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.0,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 0,
+   "aout_with_gate_off_s": 0.0,
+   "flash_writes": 0,
+   "peak_dac_gated": 0,
+   "frames": 27416450
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 2739,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5000000000000009,
+   "worst_checkin_gap_armed_s": 0.0,
+   "worst_feed_gap_s": 0.10000000000002274,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    273.9645,
+    "INJECT: Ctrl-C, 60 s into the heat-up, and again"
+   ],
+   [
+    273.967,
+    "second Ctrl-C, 2 ms after the first"
+   ]
+  ],
+  "second_after_ms": 2.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_heatup_08",
+  "injected": "Ctrl-C, 60 s into the heat-up, and again",
+  "t_injected": 273.964,
+  "result": "program ended in the safe stop",
+  "layers_done": null,
+  "lists_started": 0,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 274.0,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": false,
+   "g9se": false,
+   "heaters_running": [],
+   "plate_C": 123.6,
+   "o2_true_ppm": 642.3,
+   "o2_reading_ppm": 687.0,
+   "o2_pct_reading": 0.066,
+   "o2_max_while_scanning_ppm": 0.0,
+   "argon_used_L": 101.2,
+   "piston_mm": 8.0,
+   "recoater_mm": 60.0
+  },
+  "board": {
+   "gate_requested_s": 0.0,
+   "gate_out_s": 0.0,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.0,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 0,
+   "aout_with_gate_off_s": 0.0,
+   "flash_writes": 0,
+   "peak_dac_gated": 0,
+   "frames": 27416450
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 2739,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5000000000000009,
+   "worst_checkin_gap_armed_s": 0.0,
+   "worst_feed_gap_s": 0.10000000000002274,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    273.9645,
+    "INJECT: Ctrl-C, 60 s into the heat-up, and again"
+   ],
+   [
+    273.969,
+    "second Ctrl-C, 4 ms after the first"
+   ]
+  ],
+  "second_after_ms": 4.0,
+  "escaped_at": [
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 448, in sleep",
+   "    plain(dt)",
+   "    ~~~~~^^^^",
+   "  File \"/tmp/joined510/ftctl/clock.py\", line 60, in sleep",
+   "    fn(t0, t1)",
+   "    ~~^^^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/rig.py\", line 571, in _advance",
+   "    fn(self)",
+   "    ~~^^^^^^",
+   "  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/audit-dec26/controls/harness/operator_stop.py\", line 44, in again",
+   "    raise KeyboardInterrupt()",
+   "KeyboardInterrupt"
+  ],
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ },
+ {
+  "case": "ctrl_c_twice_heatup_12",
+  "injected": "Ctrl-C, 60 s into the heat-up, and again",
+  "t_injected": 273.964,
+  "result": "fault",
+  "layers_done": 0,
+  "lists_started": 0,
+  "fault": {
+   "code": "OPERATOR_STOP",
+   "message": "Ctrl-C",
+   "t": 273.9645
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 0.0,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.0,
+  "board_events_after": [],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "STOPPED",
+   "resets": 0,
+   "last_cause": [],
+   "latch_clears": 0
+  },
+  "end": {
+   "t": 274.0,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": false,
+   "g9se": false,
+   "heaters_running": [],
+   "plate_C": 123.6,
+   "o2_true_ppm": 642.3,
+   "o2_reading_ppm": 687.0,
+   "o2_pct_reading": 0.066,
+   "o2_max_while_scanning_ppm": 0.0,
+   "argon_used_L": 101.2,
+   "piston_mm": 8.0,
+   "recoater_mm": 60.0
+  },
+  "board": {
+   "gate_requested_s": 0.0,
+   "gate_out_s": 0.0,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.0,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 0,
+   "aout_with_gate_off_s": 0.0,
+   "flash_writes": 0,
+   "peak_dac_gated": 0,
+   "frames": 27416450
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 2739,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5000000000000009,
+   "worst_checkin_gap_armed_s": 0.0,
+   "worst_feed_gap_s": 0.10000000000002274,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    273.9645,
+    "INJECT: Ctrl-C, 60 s into the heat-up, and again"
+   ]
+  ],
+  "second_after_ms": 6.0,
+  "escaped_at": null,
+  "safe_stop_events": [
+   [
+    0.0,
+    "fault",
+    "OPERATOR_STOP",
+    "Ctrl-C"
+   ],
+   [
+    2.0,
+    "heaters",
+    "OFF",
+    ""
+   ],
+   [
+    5.0,
+    "scan",
+    "HOST_BEAT",
+    "the host beat up to here: 2739 feeds, 1 periods withheld, 0 not sent; the longest gap between two check-ins wi"
+   ],
+   [
+    5.0,
+    "state",
+    "SAFE_STOP",
+    "OPERATOR_STOP"
+   ],
+   [
+    5.0,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ],
+  "after_30_s": {
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "heaters_running": [],
+   "heater_set_points": {
+    "plate": 200.0,
+    "block": 200.0
+   },
+   "board": {
+    "latch": 0,
+    "armed": 0
+   }
+  }
+ }
+]

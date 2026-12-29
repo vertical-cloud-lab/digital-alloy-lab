@@ -1,0 +1,157 @@
+[
+ {
+  "case": "purge",
+  "result": "fault",
+  "fault": "O2_TIMEOUT",
+  "message": "purge did not reach 1000 ppm in 3600 s (at 10000 ppm)",
+  "layers_done": 0,
+  "states": [
+   "IDLE",
+   "PURGE",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "t_end_s": 3600.5,
+  "argon_used_L": 1598.0,
+  "o2_true_ppm_at_end": 152.0,
+  "trace_reading_ppm_at_end": 10000.0,
+  "outputs_on": [
+   "ARGON"
+  ],
+  "events": [
+   [
+    0.5,
+    "state",
+    "PURGE",
+    "argon on, purge to 1000 ppm"
+   ],
+   [
+    3600.5,
+    "fault",
+    "O2_TIMEOUT",
+    "purge did not reach 1000 ppm in 3600 s (at 10000 ppm)"
+   ],
+   [
+    3600.5,
+    "state",
+    "SAFE_STOP",
+    "O2_TIMEOUT"
+   ],
+   [
+    3600.5,
+    "state",
+    "STOPPED",
+    "safe"
+   ]
+  ]
+ },
+ {
+  "case": "vent",
+  "result": "complete",
+  "fault": null,
+  "message": null,
+  "layers_done": 6,
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "DONE",
+   "COOLDOWN",
+   "VENT",
+   "SAFE_TO_OPEN",
+   "STOPPED"
+  ],
+  "t_end_s": 3871.8,
+  "argon_used_L": 703.5,
+  "o2_true_ppm_at_end": 1771.2,
+  "trace_reading_ppm_at_end": 784.6,
+  "outputs_on": [
+   "BEACON",
+   "VENT"
+  ],
+  "events": [
+   [
+    1085.8,
+    "state",
+    "SCAN",
+    ""
+   ],
+   [
+    1090.2,
+    "state",
+    "LOG",
+    ""
+   ],
+   [
+    1090.2,
+    "state",
+    "RECOAT_RETURN",
+    ""
+   ],
+   [
+    1091.7,
+    "state",
+    "PLATE_STEP",
+    "z = 15.020 mm"
+   ],
+   [
+    1091.9,
+    "state",
+    "SPREAD",
+    ""
+   ],
+   [
+    1095.5,
+    "state",
+    "SCAN",
+    ""
+   ],
+   [
+    1099.8,
+    "state",
+    "LOG",
+    ""
+   ],
+   [
+    1099.8,
+    "state",
+    "DONE",
+    "all layers scanned"
+   ],
+   [
+    1099.8,
+    "state",
+    "COOLDOWN",
+    "heaters off, argon at the idle flow until the plate < 60 C"
+   ],
+   [
+    3869.8,
+    "state",
+    "VENT",
+    "argon off, trace cell isolated, air in slowly through the inlet filter"
+   ],
+   [
+    3871.8,
+    "state",
+    "SAFE_TO_OPEN",
+    "O2 25.8 %, plate 60 C"
+   ],
+   [
+    3871.8,
+    "state",
+    "STOPPED",
+    ""
+   ]
+  ],
+  "t_trouble_s": 3870.8,
+  "o2_true_ppm_at_trouble": 1401.9,
+  "safe_to_open_after_s": 1.0
+ }
+]

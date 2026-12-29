@@ -31,6 +31,13 @@ that script is the only documented join.
   measured on the real class. Only `hang_heatup_node_watchdog` and `joined_hold_loop_hang_mid_node_watchdog` use it.
 - A pause of the supervisor has to sit inside one of its own calls (`rig.hang_loop` from a wrapped call). A pause
   started from a clock hook is undone when the outer sleep returns, so it is not a pause.
+- The driver's reply timeout (0.25 s) is wall-clock time, and the rest of the rig runs on a simulated clock. When
+  the board model has to catch up a long simulated interval inside one read, the driver gives up on a reply that was
+  on its way and sends the request again: 511 of 24,468 requests in the full-height build. A repeated request is
+  allowed by the protocol (EXECUTE is asked about, not repeated), and the count is in each build's summary as
+  `driver_retries`. It says nothing about the real link.
+- `--now-set` (FT-1 as bought) uses PR 510's `Config().now_set()`: the real `StepDirAxis` driver on the repository's
+  own model of the Teensy (`FakeController`), not on the sketch. `../piston/` runs the sketch itself.
 
 ## Rerun
 
@@ -46,6 +53,14 @@ $PY faults.py                                             # every fault case on 
 $PY faults.py --timers fast --tag pr556-fast lid_open_mid usb_scan_mid       # the board's timer corners
 $PY faults.py --control /tmp/joined510 --tag joined       # the same cases on PR 510 joined with PR 556
 $PY restart.py                                            # crash, hold and restart cases
+# FT-1 as bought (PR 510's now_set(): the screw piston, the used recoater stage), on the joined copy
+$PY faults.py --control /tmp/joined510 --tag joined-now --now-set
+$PY restart.py --now-set
+$PY run_build.py $P/build_first_coupons_15mm.npz full-accepted-pr556 --accepted          # every accepted layer
+$PY run_build.py $P/build_first_coupons_15mm.npz full-accepted-joined-now --accepted --now-set --control /tmp/joined510
+$PY operator_stop.py                                      # Ctrl-C once and twice, PR 556
+$PY operator_stop.py --control /tmp/joined510 --tag joined-now --now-set
+$PY pct_trouble.py                                        # the exhaust O2 transmitter at its trouble signal
 $PY pinode_check.py                                       # the Pi I/O node's own classes on mock pins (25 s)
 $PY no_pct_vent.py                                        # PR 562's --no-pct mode with the vent valve stuck shut
 ```
@@ -69,6 +84,11 @@ Each script writes to `out/`. A case name given on the command line runs only th
 | `out/pinode.json` | its 15 checks (findings C-14, C-24, C-25) |
 | `out/faults-pr556.md`, `-fast`, `-slow` | one row per fault case: when the gate last passed, what the supervisor did |
 | `out/restart.json` | the restart and hold cases |
+| `out/faults-joined.md`, `out/faults-joined-now.md` | the same 56 cases on PR 510 joined with PR 556: its default stage set, and FT-1 as bought |
+| `out/restart-now.json` | the 13 joined restart and hold cases on FT-1 as bought |
+| `out/full-accepted-*.json` | a build of every layer the controller accepts (202 layers, layer 0 to 499): PR 556, the join, the join as bought |
+| `operator_stop.py`, `out/operator-stop-*.json` | Ctrl-C once at four moments, and a second Ctrl-C inside the safe stop |
+| `pct_trouble.py`, `out/pct-trouble-pr556.json` | the exhaust's percent O₂ transmitter at its 24 mA trouble signal, in the purge and at the vent (findings C-37, C-25) |
 | `out/full-coupons-pr556.json`, `out/new-board-pr556.json` | the two refusals at the start of a run |
 
 ## Reading a fault row

@@ -1,6 +1,7 @@
 # FT-1 audit Dec 26, 7 of 8: controls and software. Cold findings
 
-Issue 666. Written 2026-12-28, 23:30 UTC, and added to until 23:45 UTC, **before** opening the earlier reviews (`shop/rubber-duck-dec18.md`,
+Issue 666. Written 2026-12-28, committed at 23:23 UTC (559af7c1) and added to until 23:34 UTC (b67b395d; this line
+first gave 23:30 and 23:45, which ran ahead of the clock), **before** opening the earlier reviews (`shop/rubber-duck-dec18.md`,
 `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`). Nothing here has been compared with them yet; the
 comparison and the final ratings go in `README.md` beside this file. Where a design document on a listed branch
 already says the same thing, the finding says so.

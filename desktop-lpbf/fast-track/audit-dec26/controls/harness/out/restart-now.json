@@ -1,0 +1,6320 @@
+[
+ {
+  "case": "joined_kill_mid_resume",
+  "control": "PR 510 joined with PR 556",
+  "hold": false,
+  "injected": "the control program is killed 1 s into list 3",
+  "first": {
+   "result": "killed",
+   "fault": null,
+   "layers_done": 0,
+   "states": null,
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.7,
+     "fault",
+     "INTERNAL_ERROR",
+     "unexpected: ProcessKilled()"
+    ]
+   ]
+  },
+  "state_file_after_first": {
+   "status": "running",
+   "layers": [
+    2,
+    5,
+    10,
+    15
+   ],
+   "next_layer": 2,
+   "fault": null
+  },
+  "machine_before_restart": {
+   "t": 1689.662,
+   "latch": 0,
+   "armed": 0,
+   "fault": 1,
+   "busy": 0,
+   "hw_arm": 1,
+   "p2": 0,
+   "gate": 0,
+   "outputs": {
+    "ARGON": true,
+    "TRACE_SAMPLE": true
+   },
+   "g9se": true,
+   "emission": true,
+   "o2": 152.1,
+   "o2_reading": 152.1,
+   "Tp": 151.4
+  },
+  "axes_before_restart": {
+   "piston": 15410,
+   "recoater": 146.45
+  },
+  "resumed_from_layer": 2,
+  "second": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 4,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1689.875,
+     "resume_key_off"
+    ],
+    [
+     1692.875,
+     "safety_reset"
+    ],
+    [
+     2093.275,
+     "laser_start"
+    ],
+    [
+     2096.277,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     2104.91,
+     2,
+     15.41
+    ],
+    [
+     2121.4,
+     5,
+     15.32
+    ],
+    [
+     2137.93,
+     10,
+     15.17
+    ],
+    [
+     2154.51,
+     15,
+     15.02
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     1689.7,
+     "hold",
+     "RESUME_FROM_STATE",
+     "layers 2-15 from the state file; layer 2 is redone from its spread"
+    ],
+    [
+     1689.7,
+     "warning",
+     "SCAN_OLD_FAULT",
+     "the scan controller held a fault from before this run: fault HOST_TIMEOUT. Its cause is gone: cleared at connect"
+    ],
+    [
+     1689.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1692.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1695.9,
+     "hold",
+     "RESUME",
+     "layer 2: the chain closed by hand at the machine"
+    ],
+    [
+     1695.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1785.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     2076.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     2093.3,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     2093.3,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     2096.3,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     2099.3,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     2099.3,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     2099.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2104.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2108.9,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2108.9,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2115.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     2115.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2121.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2125.4,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2125.4,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2132.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     2132.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2137.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2142.0,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2142.0,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2148.8,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     2149.0,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2154.5,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2158.5,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2158.5,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     2158.5,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4940.5,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     6074.5,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     6074.5,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 19.101589999999998,
+   "gate_out_s": 19.101589999999998,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3400,
+   "aout_with_gate_off_s": 6.07116,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 607446500
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0
+  }
+ },
+ {
+  "case": "joined_kill_between_resume",
+  "control": "PR 510 joined with PR 556",
+  "hold": false,
+  "injected": "the control program is killed during the recoat after list 2",
+  "first": {
+   "result": "killed",
+   "fault": null,
+   "layers_done": 0,
+   "states": null,
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1077.3,
+     "fault",
+     "INTERNAL_ERROR",
+     "unexpected: ProcessKilled()"
+    ]
+   ]
+  },
+  "state_file_after_first": {
+   "status": "running",
+   "layers": [
+    2,
+    5,
+    10,
+    15
+   ],
+   "next_layer": 2,
+   "fault": null
+  },
+  "machine_before_restart": {
+   "t": 1677.326,
+   "latch": 0,
+   "armed": 0,
+   "fault": 1,
+   "busy": 0,
+   "hw_arm": 1,
+   "p2": 0,
+   "gate": 0,
+   "outputs": {
+    "ARGON": true,
+    "TRACE_SAMPLE": true
+   },
+   "g9se": true,
+   "emission": true,
+   "o2": 152.1,
+   "o2_reading": 152.1,
+   "Tp": 151.4
+  },
+  "axes_before_restart": {
+   "piston": 15440,
+   "recoater": 5.95
+  },
+  "resumed_from_layer": 2,
+  "second": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 4,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1677.539,
+     "resume_key_off"
+    ],
+    [
+     1680.539,
+     "safety_reset"
+    ],
+    [
+     2082.589,
+     "laser_start"
+    ],
+    [
+     2085.591,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     2094.23,
+     2,
+     15.409
+    ],
+    [
+     2110.96,
+     5,
+     15.319
+    ],
+    [
+     2127.59,
+     10,
+     15.169
+    ],
+    [
+     2144.42,
+     15,
+     15.019
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     1677.3,
+     "hold",
+     "RESUME_FROM_STATE",
+     "layers 2-15 from the state file; layer 2 is redone from its spread"
+    ],
+    [
+     1677.3,
+     "warning",
+     "SCAN_OLD_FAULT",
+     "the scan controller held a fault from before this run: fault HOST_TIMEOUT. Its cause is gone: cleared at connect"
+    ],
+    [
+     1677.5,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1680.5,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1683.5,
+     "hold",
+     "RESUME",
+     "layer 2: the chain closed by hand at the machine"
+    ],
+    [
+     1683.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1773.5,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     2066.0,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     2082.6,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     2082.6,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     2085.6,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     2088.6,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     2088.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     2088.7,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2094.2,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2098.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2098.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2105.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     2105.2,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2110.7,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2115.1,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2115.1,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2121.9,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     2122.1,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2127.6,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2131.7,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2131.7,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2138.4,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     2138.6,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2144.1,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2148.4,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2148.4,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     2148.4,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4930.4,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     6064.4,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     6064.4,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 18.176,
+   "gate_out_s": 18.176,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3249,
+   "aout_with_gate_off_s": 5.77386,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 606436450
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0
+  }
+ },
+ {
+  "case": "joined_pi_power_mid_resume",
+  "control": "PR 510 joined with PR 556",
+  "hold": false,
+  "injected": "the control program is killed 1 s into list 3",
+  "first": {
+   "result": "killed",
+   "fault": null,
+   "layers_done": 0,
+   "states": null,
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.7,
+     "fault",
+     "INTERNAL_ERROR",
+     "unexpected: ProcessKilled()"
+    ]
+   ]
+  },
+  "state_file_after_first": {
+   "status": "running",
+   "layers": [
+    2,
+    5,
+    10,
+    15
+   ],
+   "next_layer": 2,
+   "fault": null
+  },
+  "machine_before_restart": {
+   "t": 1689.662,
+   "latch": 0,
+   "armed": 0,
+   "fault": 8,
+   "busy": 0,
+   "hw_arm": 1,
+   "p2": 0,
+   "gate": 0,
+   "outputs": {},
+   "g9se": true,
+   "emission": true,
+   "o2": 728.3,
+   "o2_reading": 154.9,
+   "Tp": 151.0
+  },
+  "axes_before_restart": {
+   "piston": 15410,
+   "recoater": 146.45
+  },
+  "resumed_from_layer": 2,
+  "second": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 4,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1689.875,
+     "resume_key_off"
+    ],
+    [
+     1692.875,
+     "safety_reset"
+    ],
+    [
+     2095.275,
+     "laser_start"
+    ],
+    [
+     2098.277,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     2106.92,
+     2,
+     15.411
+    ],
+    [
+     2123.4,
+     5,
+     15.321
+    ],
+    [
+     2139.93,
+     10,
+     15.171
+    ],
+    [
+     2156.51,
+     15,
+     15.021
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     1689.7,
+     "hold",
+     "RESUME_FROM_STATE",
+     "layers 2-15 from the state file; layer 2 is redone from its spread"
+    ],
+    [
+     1689.7,
+     "warning",
+     "SCAN_OLD_FAULT",
+     "the scan controller held a fault from before this run: fault PERMIT (the sample valve shut). Its cause is still there, so it stays latched: arming clears it, or names it "
+    ],
+    [
+     1689.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1692.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1695.9,
+     "hold",
+     "RESUME",
+     "layer 2: the chain closed by hand at the machine"
+    ],
+    [
+     1695.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1785.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     2078.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     2095.3,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     2095.3,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     2098.3,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     2101.3,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     2101.3,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     2101.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2106.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2110.9,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2110.9,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2117.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     2117.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2123.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2127.5,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2127.5,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2134.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     2134.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2139.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2144.0,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2144.0,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2150.8,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     2151.0,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2156.5,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2160.5,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2160.5,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     2160.5,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4942.5,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     6076.5,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     6076.5,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 18.939249999999998,
+   "gate_out_s": 18.93825,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3362,
+   "aout_with_gate_off_s": 6.0165,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 607646700
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0
+  }
+ },
+ {
+  "case": "joined_lid_mid_ended_resume",
+  "control": "PR 510 joined with PR 556",
+  "hold": false,
+  "injected": "the lid is opened, 1.0 s into the 3rd list",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "INTERLOCK_OPEN",
+    "message": "layer 2: the scan controller cut the list short (FAULT after 100670 of 398005 frames); the layer is not complete: fault INTERLOCK",
+    "t": 1089.8855000000342
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.9,
+     "fault",
+     "INTERLOCK_OPEN",
+     "layer 2: the scan controller cut the list short (FAULT after 100670 of 398005 frames); the layer is not complete: fault INTERLOCK"
+    ],
+    [
+     1089.9,
+     "state",
+     "SAFE_STOP",
+     "INTERLOCK_OPEN"
+    ],
+    [
+     1089.9,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "state_file_after_first": {
+   "status": "ended",
+   "layers": [
+    2,
+    5,
+    10,
+    15
+   ],
+   "next_layer": 2,
+   "fault": {
+    "code": "INTERLOCK_OPEN",
+    "message": "layer 2: the scan controller cut the list short (FAULT after 100670 of 398005 frames); the layer is not complete: fault INTERLOCK",
+    "final": false,
+    "inspect": false
+   }
+  },
+  "machine_before_restart": {
+   "t": 1689.891,
+   "latch": 0,
+   "armed": 0,
+   "fault": 2,
+   "busy": 0,
+   "hw_arm": 1,
+   "p2": 0,
+   "gate": 0,
+   "outputs": {
+    "ARGON": true,
+    "TRACE_SAMPLE": true
+   },
+   "g9se": false,
+   "emission": false,
+   "o2": 152.1,
+   "o2_reading": 152.1,
+   "Tp": 151.0
+  },
+  "axes_before_restart": {
+   "piston": 15410,
+   "recoater": 146.45
+  },
+  "resumed_from_layer": 2,
+  "second": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 4,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1690.003,
+     "safety_reset"
+    ],
+    [
+     2205.403,
+     "laser_start"
+    ],
+    [
+     2208.405,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     2217.3,
+     2,
+     15.409
+    ],
+    [
+     2234.03,
+     5,
+     15.319
+    ],
+    [
+     2250.71,
+     10,
+     15.169
+    ],
+    [
+     2267.54,
+     15,
+     15.019
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     1689.9,
+     "hold",
+     "RESUME_FROM_STATE",
+     "layers 2-15 from the state file; layer 2 is redone from its spread"
+    ],
+    [
+     1689.9,
+     "warning",
+     "SCAN_OLD_FAULT",
+     "the scan controller held a fault from before this run: fault INTERLOCK. Its cause is still there, so it stays latched: arming clears it, or names it with the laser still "
+    ],
+    [
+     1690.0,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1693.0,
+     "hold",
+     "RESUME",
+     "layer 2: the chain closed by hand at the machine"
+    ],
+    [
+     1693.0,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1783.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     2189.0,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     2205.4,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     2205.4,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     2208.4,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     2211.4,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     2211.4,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     2211.5,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2217.0,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2221.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2221.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2228.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     2228.2,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2233.7,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2238.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2238.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2245.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     2245.2,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2250.7,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2254.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2254.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2261.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     2261.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2267.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2271.5,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2271.5,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     2271.5,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     5041.5,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     6175.5,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     6175.5,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 18.93825,
+   "gate_out_s": 18.93825,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3362,
+   "aout_with_gate_off_s": 6.015499999999999,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 617548450
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0
+  }
+ },
+ {
+  "case": "joined_hold_lid_mid",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the lid is opened, 1.0 s into the 3rd list",
+  "first": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 6,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1089.888,
+     "hold"
+    ],
+    [
+     1209.888,
+     "safety_reset"
+    ],
+    [
+     1251.887,
+     "laser_start"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ],
+    [
+     1260.77,
+     2,
+     15.41
+    ],
+    [
+     1277.5,
+     5,
+     15.32
+    ],
+    [
+     1294.08,
+     10,
+     15.17
+    ],
+    [
+     1310.91,
+     15,
+     15.02
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.9,
+     "fault",
+     "INTERLOCK_OPEN",
+     "layer 2: the scan controller cut the list short (FAULT after 100670 of 398005 frames); the layer is not complete: fault INTERLOCK"
+    ],
+    [
+     1089.9,
+     "state",
+     "HELD",
+     "INTERLOCK_OPEN on layer 2"
+    ],
+    [
+     1089.9,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: the scan controller cut the list short (FAULT after 100670 of 398005 frames); the layer is not complete: fault INTERLOCK. Clear the cause,"
+    ],
+    [
+     1209.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1212.9,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 123 s, the chain closed by hand"
+    ],
+    [
+     1212.9,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1212.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1212.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1212.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1251.9,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1254.9,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1254.9,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1255.0,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1260.5,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1264.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1264.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1271.5,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     1271.7,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1277.2,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1281.6,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1281.6,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1288.4,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     1288.6,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1294.1,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1298.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1298.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1304.9,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     1305.1,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1310.6,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1314.9,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1314.9,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     1314.9,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4090.9,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     5224.9,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     5224.9,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 18.93825,
+   "gate_out_s": 18.93825,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 3362,
+   "aout_with_gate_off_s": 6.015499999999999,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 522485950
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0,
+   "latch_clears": 1
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 52246,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 2.0000000000004547,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_hold_relay_glitch_mid",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the analyzer's relay opens for 50 ms, 1.0 s into the 3rd list",
+  "first": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 6,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1089.888,
+     "hold"
+    ],
+    [
+     1209.888,
+     "resume_key_off"
+    ],
+    [
+     1212.888,
+     "safety_reset"
+    ],
+    [
+     1254.887,
+     "laser_start"
+    ],
+    [
+     1257.889,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ],
+    [
+     1266.78,
+     2,
+     15.41
+    ],
+    [
+     1283.51,
+     5,
+     15.32
+    ],
+    [
+     1300.19,
+     10,
+     15.17
+    ],
+    [
+     1317.02,
+     15,
+     15.02
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.9,
+     "fault",
+     "O2_HIGH",
+     "layer 2: the scan controller cut the list short (FAULT after 100770 of 398005 frames); the layer is not complete: fault PERMIT (the O2 analyzer's relay opened)"
+    ],
+    [
+     1089.9,
+     "state",
+     "HELD",
+     "O2_HIGH on layer 2"
+    ],
+    [
+     1089.9,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: the scan controller cut the list short (FAULT after 100770 of 398005 frames); the layer is not complete: fault PERMIT (the O2 analyzer's r"
+    ],
+    [
+     1209.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1212.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1215.9,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1215.9,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1215.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1215.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1215.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1254.9,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1257.9,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1260.9,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1260.9,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1261.0,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1266.5,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1270.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1270.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1277.5,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     1277.7,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1283.2,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1287.7,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1287.7,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1294.5,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     1294.7,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1300.2,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1304.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1304.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1311.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     1311.2,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1316.7,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1321.0,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1321.0,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     1321.0,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4097.0,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     5231.0,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     5231.0,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 18.939249999999998,
+   "gate_out_s": 18.93825,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3362,
+   "aout_with_gate_off_s": 6.0165,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 523096950
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0,
+   "latch_clears": 2
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 52307,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 2.0,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_hold_beat_glitch_mid",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the beat Pico's port drops for 3 s and comes back, 1.0 s into the 3rd list",
+  "first": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 6,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1089.938,
+     "hold"
+    ],
+    [
+     1209.938,
+     "resume_key_off"
+    ],
+    [
+     1212.938,
+     "safety_reset"
+    ],
+    [
+     1254.937,
+     "laser_start"
+    ],
+    [
+     1257.939,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ],
+    [
+     1266.83,
+     2,
+     15.41
+    ],
+    [
+     1283.56,
+     5,
+     15.32
+    ],
+    [
+     1300.24,
+     10,
+     15.17
+    ],
+    [
+     1317.07,
+     15,
+     15.02
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.9,
+     "fault",
+     "RTC_ERROR",
+     "the scan controller stopped the list: fault PERMIT (the host beat stopped)"
+    ],
+    [
+     1089.9,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1089.9,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: the scan controller stopped the list: fault PERMIT (the host beat stopped). Clear the cause, look at the last frame, then resume (python -m ftctl r"
+    ],
+    [
+     1209.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1212.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1215.9,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1215.9,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1215.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1215.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1215.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1254.9,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1257.9,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1261.0,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1261.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1261.1,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1266.6,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1270.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1270.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1277.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     1277.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1283.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1287.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1287.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1294.5,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     1294.7,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1300.2,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1304.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1304.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1311.1,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     1311.3,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1316.8,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1321.1,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1321.1,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     1321.1,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4097.1,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     5231.1,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     5231.1,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 19.116339999999997,
+   "gate_out_s": 19.116339999999997,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3402,
+   "aout_with_gate_off_s": 6.07641,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 523101950
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0,
+   "latch_clears": 2
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 52276,
+   "withheld": 1,
+   "errors": 32,
+   "reopen_tries": 4,
+   "reopened": 1,
+   "worst_checkin_gap_s": 2.0000000000002274,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 3.2999999999999545,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_hold_scan_usb_mid",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the scan board's USB cable is pulled, 1.0 s into the 3rd list (put back before the resume)",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "RTC_ERROR",
+    "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a new device now)",
+    "t": 1404.0119999999804
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1089.662,
+     "hold"
+    ],
+    [
+     1209.662,
+     "resume_key_off"
+    ],
+    [
+     1212.662,
+     "safety_reset"
+    ],
+    [
+     1254.662,
+     "laser_start"
+    ],
+    [
+     1257.662,
+     "hold"
+    ],
+    [
+     1377.662,
+     "resume_key_off"
+    ],
+    [
+     1380.662,
+     "safety_reset"
+    ],
+    [
+     1401.012,
+     "laser_start"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.7,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the scan board's cable is out)"
+    ],
+    [
+     1089.7,
+     "error",
+     "HOLD_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the scan board's cable is out)"
+    ],
+    [
+     1089.7,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1089.7,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the scan board's cable is out). Clear t"
+    ],
+    [
+     1209.7,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1212.7,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1215.7,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1215.7,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1215.7,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1215.7,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1215.7,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1254.7,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1257.7,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a new device now)"
+    ],
+    [
+     1257.7,
+     "error",
+     "HOLD_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a new device now)"
+    ],
+    [
+     1257.7,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1257.7,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a new "
+    ],
+    [
+     1377.7,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1380.7,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1383.7,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1383.7,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1383.7,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1383.7,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1383.7,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1401.0,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1404.0,
+     "warning",
+     "HOLD_LIMIT",
+     "layer 2 has been held 2 time(s): RTC_ERROR ends the build"
+    ],
+    [
+     1404.0,
+     "fault",
+     "RTC_ERROR",
+     "scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a new device now)"
+    ],
+    [
+     1404.0,
+     "error",
+     "SAFE_STOP_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a new device now)"
+    ],
+    [
+     1404.0,
+     "warning",
+     "SCAN_DISARM",
+     "the scan controller was not disarmed: Xy2Error(\"the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device was unplugged and is a"
+    ],
+    [
+     1404.0,
+     "state",
+     "SAFE_STOP",
+     "RTC_ERROR"
+    ],
+    [
+     1404.0,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 6.98259,
+   "gate_out_s": 6.98259,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 0,
+   "gate_edges": 1158,
+   "aout_with_gate_off_s": 2.1693,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 140396200
+  },
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": 1,
+   "latch_clears": 0
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 14037,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 1.0,
+   "worst_checkin_gap_armed_s": 1.0,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_hold_loop_hang_mid",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the supervisor's loop hangs for 30 s, 1.0 s into the 3rd list",
+  "first": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 6,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1119.94,
+     "hold"
+    ],
+    [
+     1239.94,
+     "resume_key_off"
+    ],
+    [
+     1242.94,
+     "safety_reset"
+    ],
+    [
+     1284.939,
+     "laser_start"
+    ],
+    [
+     1287.941,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ],
+    [
+     1296.83,
+     2,
+     15.41
+    ],
+    [
+     1313.56,
+     5,
+     15.32
+    ],
+    [
+     1330.14,
+     10,
+     15.17
+    ],
+    [
+     1346.97,
+     15,
+     15.02
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1119.9,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: the scan controller cut the list short (FAULT after 368570 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopped)"
+    ],
+    [
+     1119.9,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1119.9,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: the scan controller cut the list short (FAULT after 368570 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopp"
+    ],
+    [
+     1239.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1242.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1245.9,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1245.9,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1245.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1245.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1245.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1284.9,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1287.9,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1291.0,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1291.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1291.1,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1296.6,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1300.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1300.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1307.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     1307.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1313.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1317.7,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1317.7,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1324.4,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     1324.6,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1330.1,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1334.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1334.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1341.0,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     1341.2,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1346.7,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1351.0,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1351.0,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     1351.0,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     4127.0,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     5261.0,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     5261.0,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 20.9663,
+   "gate_out_s": 20.9653,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3749,
+   "aout_with_gate_off_s": 6.66745,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 526091950
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0,
+   "latch_clears": 2
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 52327,
+   "withheld": 281,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 30.006000000001222,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_hold_board_restart_mid",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the scan board's core 0 hangs 1.0 s into the 3rd list: its watchdog restarts the board",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "RTC_ERROR",
+    "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)",
+    "t": 1404.1164999999812
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1089.767,
+     "hold"
+    ],
+    [
+     1209.767,
+     "resume_key_off"
+    ],
+    [
+     1212.767,
+     "safety_reset"
+    ],
+    [
+     1254.766,
+     "laser_start"
+    ],
+    [
+     1257.766,
+     "hold"
+    ],
+    [
+     1377.766,
+     "resume_key_off"
+    ],
+    [
+     1380.766,
+     "safety_reset"
+    ],
+    [
+     1401.116,
+     "laser_start"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.8,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1089.8,
+     "error",
+     "HOLD_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1089.8,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1089.8,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1209.8,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1212.8,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1215.8,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1215.8,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1215.8,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1215.8,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1215.8,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1254.8,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1257.8,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1257.8,
+     "error",
+     "HOLD_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1257.8,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1257.8,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated"
+    ],
+    [
+     1377.8,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1380.8,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1383.8,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1383.8,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1383.8,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1383.8,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1383.8,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     1401.1,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1404.1,
+     "warning",
+     "HOLD_LIMIT",
+     "layer 2 has been held 2 time(s): RTC_ERROR ends the build"
+    ],
+    [
+     1404.1,
+     "fault",
+     "RTC_ERROR",
+     "scan card: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1404.1,
+     "error",
+     "SAFE_STOP_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1404.1,
+     "warning",
+     "SCAN_DISARM",
+     "the scan controller was not disarmed: Xy2Error(\"the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enume"
+    ],
+    [
+     1404.1,
+     "state",
+     "SAFE_STOP",
+     "RTC_ERROR"
+    ],
+    [
+     1404.1,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 6.89696,
+   "gate_out_s": 6.821969999999999,
+   "gate_blocked_s": 0.07499,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 0,
+   "resets": 2,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1149199999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 31415548
+  },
+  "board_end": {
+   "latch": 1,
+   "armed": 0,
+   "fault": 4,
+   "latch_clears": 0
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 14038,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 1.0,
+   "worst_checkin_gap_armed_s": 1.0,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_hold_loop_hang_mid_node_watchdog",
+  "control": "PR 510 joined with PR 556",
+  "hold": true,
+  "injected": "the supervisor's loop hangs for 30 s, 1.0 s into the 3rd list",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "HEAT_TIMEOUT",
+    "message": "plate 58.8 C, block 57.6 C after 2700 s",
+    "t": 3945.939500000035
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "HELD",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ],
+    [
+     1119.94,
+     "hold"
+    ],
+    [
+     1239.94,
+     "resume_key_off"
+    ],
+    [
+     1242.94,
+     "safety_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1119.9,
+     "fault",
+     "RTC_ERROR",
+     "layer 2: the scan controller cut the list short (FAULT after 368570 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopped)"
+    ],
+    [
+     1119.9,
+     "state",
+     "HELD",
+     "RTC_ERROR on layer 2"
+    ],
+    [
+     1119.9,
+     "prompt",
+     "HOLD",
+     "build held on layer 2: layer 2: the scan controller cut the list short (FAULT after 368570 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopp"
+    ],
+    [
+     1239.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1242.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1245.9,
+     "hold",
+     "RESUME",
+     "layer 2: resumed after 126 s, the chain closed by hand"
+    ],
+    [
+     1245.9,
+     "hold",
+     "RESUMING",
+     "layer 2: purge, heat, home hot, LASER START by hand, then the layer"
+    ],
+    [
+     1245.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1245.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     3945.9,
+     "fault",
+     "HEAT_TIMEOUT",
+     "plate 58.8 C, block 57.6 C after 2700 s"
+    ],
+    [
+     3945.9,
+     "state",
+     "SAFE_STOP",
+     "HEAT_TIMEOUT"
+    ],
+    [
+     3945.9,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 8.847299999999999,
+   "gate_out_s": 8.8463,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1507,
+   "aout_with_gate_off_s": 2.76559,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 394589450
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 8,
+   "latch_clears": 1
+  },
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 39176,
+   "withheld": 281,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 30.006000000001222,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000673026,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  }
+ },
+ {
+  "case": "joined_scan_usb_mid_ended_resume",
+  "control": "PR 510 joined with PR 556",
+  "hold": false,
+  "injected": "the scan board's USB cable is pulled, 1.0 s into the 3rd list (put back before the resume)",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "RTC_ERROR",
+    "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the scan board's cable is out)",
+    "t": 1089.6620000000316
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.7,
+     "fault",
+     "RTC_ERROR",
+     "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the scan board's cable is out)"
+    ],
+    [
+     1089.7,
+     "error",
+     "SAFE_STOP_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the scan board's cable is out)"
+    ],
+    [
+     1089.7,
+     "warning",
+     "SCAN_REPORT",
+     "layer 2: the scan controller's report of the list that was cut was not read: Xy2Error(\"the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output e"
+    ],
+    [
+     1089.7,
+     "warning",
+     "SCAN_DISARM",
+     "the scan controller was not disarmed: Xy2Error(\"the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the scan board's cable is out)\")"
+    ],
+    [
+     1089.7,
+     "state",
+     "SAFE_STOP",
+     "RTC_ERROR"
+    ],
+    [
+     1089.7,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "state_file_after_first": {
+   "status": "ended",
+   "layers": [
+    2,
+    5,
+    10,
+    15
+   ],
+   "next_layer": 2,
+   "fault": {
+    "code": "RTC_ERROR",
+    "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the scan board's cable is out)",
+    "final": false,
+    "inspect": false
+   }
+  },
+  "machine_before_restart": {
+   "t": 1689.662,
+   "latch": 0,
+   "armed": 0,
+   "fault": 1,
+   "busy": 0,
+   "hw_arm": 1,
+   "p2": 0,
+   "gate": 0,
+   "outputs": {
+    "ARGON": true,
+    "TRACE_SAMPLE": true
+   },
+   "g9se": true,
+   "emission": false,
+   "o2": 152.1,
+   "o2_reading": 152.1,
+   "Tp": 151.0
+  },
+  "axes_before_restart": {
+   "piston": 15410,
+   "recoater": 146.45
+  },
+  "resumed_from_layer": 2,
+  "second": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 4,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1689.774,
+     "resume_key_off"
+    ],
+    [
+     1692.774,
+     "safety_reset"
+    ],
+    [
+     2209.174,
+     "laser_start"
+    ],
+    [
+     2212.176,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     2220.81,
+     2,
+     15.411
+    ],
+    [
+     2237.29,
+     5,
+     15.321
+    ],
+    [
+     2253.83,
+     10,
+     15.171
+    ],
+    [
+     2270.41,
+     15,
+     15.021
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     1689.7,
+     "hold",
+     "RESUME_FROM_STATE",
+     "layers 2-15 from the state file; layer 2 is redone from its spread"
+    ],
+    [
+     1689.7,
+     "warning",
+     "SCAN_OLD_FAULT",
+     "the scan controller held a fault from before this run: fault HOST_TIMEOUT. Its cause is gone: cleared at connect"
+    ],
+    [
+     1689.8,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1692.8,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1695.8,
+     "hold",
+     "RESUME",
+     "layer 2: the chain closed by hand at the machine"
+    ],
+    [
+     1695.8,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1785.8,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     2192.8,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     2209.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     2209.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     2212.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     2215.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     2215.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     2215.3,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2220.8,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2224.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2224.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2231.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     2231.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2237.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2241.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2241.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2248.1,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     2248.3,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2253.8,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2257.9,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2257.9,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2264.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     2264.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2270.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2274.4,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2274.4,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     2274.4,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     5044.4,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     6178.4,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     6178.4,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 19.101589999999998,
+   "gate_out_s": 19.101589999999998,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 0,
+   "gate_edges": 3400,
+   "aout_with_gate_off_s": 6.07116,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 617836400
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0
+  }
+ },
+ {
+  "case": "joined_board_restart_mid_resume",
+  "control": "PR 510 joined with PR 556",
+  "hold": false,
+  "injected": "the scan board's core 0 hangs 1.0 s into the 3rd list: its watchdog restarts the board",
+  "first": {
+   "result": "fault",
+   "fault": {
+    "code": "RTC_ERROR",
+    "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)",
+    "t": 1089.7665000000325
+   },
+   "layers_done": 2,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "SAFE_STOP",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1043.214,
+     "safety_reset"
+    ],
+    [
+     1046.214,
+     "laser_start"
+    ],
+    [
+     1049.216,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     1058.15,
+     0,
+     15.47
+    ],
+    [
+     1073.28,
+     1,
+     15.44
+    ],
+    [
+     1088.66,
+     2,
+     15.41
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     0.5,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     214.0,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     1030.5,
+     "state",
+     "HOME",
+     "home both stages hot, then to the build start"
+    ],
+    [
+     1043.2,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     1043.2,
+     "prompt",
+     "safety_reset",
+     "Close the lid, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1046.2,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     1049.2,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     1052.2,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     1052.2,
+     "state",
+     "PLATE_STEP",
+     "z = 15.470 mm"
+    ],
+    [
+     1052.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1057.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1062.2,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1067.6,
+     "state",
+     "PLATE_STEP",
+     "z = 15.440 mm"
+    ],
+    [
+     1067.8,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1073.3,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     1077.3,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     1082.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     1082.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     1088.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     1089.8,
+     "fault",
+     "RTC_ERROR",
+     "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1089.8,
+     "error",
+     "SAFE_STOP_STEP",
+     "scan.stop: the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enumerated)"
+    ],
+    [
+     1089.8,
+     "warning",
+     "SCAN_REPORT",
+     "layer 2: the scan controller's report of the list that was cut was not read: Xy2Error(\"the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output e"
+    ],
+    [
+     1089.8,
+     "warning",
+     "SCAN_DISARM",
+     "the scan controller was not disarmed: Xy2Error(\"the scan controller's port /dev/ttyACM0 failed on a write: [Errno 5] Input/output error (the device restarted and re-enume"
+    ],
+    [
+     1089.8,
+     "state",
+     "SAFE_STOP",
+     "RTC_ERROR"
+    ],
+    [
+     1089.8,
+     "state",
+     "STOPPED",
+     "safe"
+    ]
+   ]
+  },
+  "state_file_after_first": {
+   "status": "ended",
+   "layers": [
+    2,
+    5,
+    10,
+    15
+   ],
+   "next_layer": 2,
+   "fault": {
+    "code": "RTC_ERROR",
+    "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)",
+    "final": false,
+    "inspect": false
+   }
+  },
+  "machine_before_restart": {
+   "t": 1689.767,
+   "latch": 0,
+   "armed": 0,
+   "fault": 4,
+   "busy": 0,
+   "hw_arm": 1,
+   "p2": 0,
+   "gate": 0,
+   "outputs": {
+    "ARGON": true,
+    "TRACE_SAMPLE": true
+   },
+   "g9se": true,
+   "emission": false,
+   "o2": 152.1,
+   "o2_reading": 152.1,
+   "Tp": 151.0
+  },
+  "axes_before_restart": {
+   "piston": 15410,
+   "recoater": 146.45
+  },
+  "resumed_from_layer": 2,
+  "second": {
+   "result": "complete",
+   "fault": null,
+   "layers_done": 4,
+   "states": [
+    "IDLE",
+    "PURGE",
+    "HEAT",
+    "HOME",
+    "READY",
+    "PLATE_STEP",
+    "SPREAD",
+    "SCAN",
+    "LOG",
+    "RECOAT_RETURN",
+    "DONE",
+    "COOLDOWN",
+    "VENT",
+    "SAFE_TO_OPEN",
+    "STOPPED"
+   ],
+   "prompts": [
+    [
+     1689.879,
+     "resume_key_off"
+    ],
+    [
+     1692.879,
+     "safety_reset"
+    ],
+    [
+     2209.279,
+     "laser_start"
+    ],
+    [
+     2212.281,
+     "scan_reset"
+    ]
+   ],
+   "lists": [
+    [
+     2220.92,
+     2,
+     15.411
+    ],
+    [
+     2237.65,
+     5,
+     15.321
+    ],
+    [
+     2254.28,
+     10,
+     15.171
+    ],
+    [
+     2271.11,
+     15,
+     15.021
+    ]
+   ],
+   "recoater_moved_with_part_proud": [],
+   "warnings": [
+    "DEW_POINT_UNCHECKED"
+   ],
+   "events": [
+    [
+     1689.8,
+     "hold",
+     "RESUME_FROM_STATE",
+     "layers 2-15 from the state file; layer 2 is redone from its spread"
+    ],
+    [
+     1689.8,
+     "warning",
+     "SCAN_OLD_FAULT",
+     "the scan controller held a fault from before this run: fault WATCHDOG_RESET. Its cause is gone: cleared at connect"
+    ],
+    [
+     1689.9,
+     "prompt",
+     "RESUME_KEY_OFF",
+     "resume of layer 2: at the machine, turn the key off (the chain and the laser's supply drop) and on again"
+    ],
+    [
+     1692.9,
+     "prompt",
+     "RESUME_RESET",
+     "Close the lid and the beam tube, turn the key on, press SAFETY RESET"
+    ],
+    [
+     1695.9,
+     "hold",
+     "RESUME",
+     "layer 2: the chain closed by hand at the machine"
+    ],
+    [
+     1695.9,
+     "state",
+     "PURGE",
+     "argon on, purge to 1000 ppm"
+    ],
+    [
+     1785.9,
+     "state",
+     "HEAT",
+     "plate and block to 200 C"
+    ],
+    [
+     2192.9,
+     "state",
+     "HOME",
+     "home both stages hot, then the piston to layer 2's height, 15.410 mm"
+    ],
+    [
+     2209.3,
+     "warning",
+     "DEW_POINT_UNCHECKED",
+     "no room sensor (the SHT45 is a later line): the room's dew point against the cooling water isn't checked. Read the room's hygrometer before a build in humid weather"
+    ],
+    [
+     2209.3,
+     "prompt",
+     "laser_start",
+     "Press LASER START"
+    ],
+    [
+     2212.3,
+     "prompt",
+     "scan_reset",
+     "arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board). Press it only when you know why the permit is off"
+    ],
+    [
+     2215.3,
+     "state",
+     "READY",
+     "armed"
+    ],
+    [
+     2215.3,
+     "state",
+     "PLATE_STEP",
+     "z = 15.410 mm"
+    ],
+    [
+     2215.4,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2220.9,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2224.9,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2224.9,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2231.7,
+     "state",
+     "PLATE_STEP",
+     "z = 15.320 mm"
+    ],
+    [
+     2231.9,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2237.4,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2241.8,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2241.8,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2248.5,
+     "state",
+     "PLATE_STEP",
+     "z = 15.170 mm"
+    ],
+    [
+     2248.7,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2254.2,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2258.4,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2258.4,
+     "state",
+     "RECOAT_RETURN",
+     ""
+    ],
+    [
+     2265.1,
+     "state",
+     "PLATE_STEP",
+     "z = 15.020 mm"
+    ],
+    [
+     2265.3,
+     "state",
+     "SPREAD",
+     ""
+    ],
+    [
+     2270.8,
+     "state",
+     "SCAN",
+     ""
+    ],
+    [
+     2275.1,
+     "state",
+     "LOG",
+     ""
+    ],
+    [
+     2275.1,
+     "state",
+     "DONE",
+     "all layers scanned"
+    ],
+    [
+     2275.1,
+     "state",
+     "COOLDOWN",
+     "heaters off, argon at the idle flow until the plate < 60 C"
+    ],
+    [
+     5045.1,
+     "state",
+     "VENT",
+     "argon off, trace cell isolated, air in slowly through the inlet filter"
+    ],
+    [
+     6179.1,
+     "state",
+     "SAFE_TO_OPEN",
+     "O2 19.5 %, plate 42 C"
+    ],
+    [
+     6179.1,
+     "state",
+     "STOPPED",
+     ""
+    ]
+   ]
+  },
+  "board": {
+   "gate_requested_s": 19.01596,
+   "gate_out_s": 18.94097,
+   "gate_blocked_s": 0.07499,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 2,
+   "resets": 2,
+   "gate_edges": 3362,
+   "aout_with_gate_off_s": 6.01678,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 508914348
+  },
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": 0
+  }
+ }
+]
