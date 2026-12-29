@@ -49,7 +49,19 @@ for d in (0.5, 1.0, 2.0, 10.0):
                              rim_W_at_400W=round(400 * rim, 3), rim_share=round(rim, 5),
                              loop_ms=round(1e3 * loop_s, 2), whole_loops_in_one_gate=loops,
                              speed_ok=v >= SPEED_FLOOR, fits_gate=loops >= 1))
-out = dict(beam_at_lens_mm=round(2 * w, 2), gate_limit_ms_s2=1e3 * GATE_S2, board_min_ms=1e3 * BOARD_MIN, rows=rows)
+# The collimator's beam is 5 mm or 7.5 mm (read from its label at the unboxing). Everything above assumes 5 mm.
+# The Jan 4 list carries a conditional 9 mm lens (Edmund 21-029, row "A35 alt") for the 7.5 mm case; its clear
+# aperture is taken here as 90 % of its diameter, as the 6 mm lens's is (an assumption, not read from its sheet).
+collimator = []
+for beam_in in (5.0, 7.5):
+    wb = beam_in * H / EFL / 2
+    for lens, ca in (("6 mm lens (21-027), clear 5.4 mm", 5.4), ("9 mm lens (21-029), clear 8.1 mm assumed", 8.1)):
+        for d, centering in ((0.0, 0.0), (0.5, 0.0), (0.5, 0.5)):
+            rim = share_outside(d / 2 + centering, ca / 2, wb)
+            collimator.append(dict(collimator_beam_mm=beam_in, beam_at_lens_mm=round(2 * wb, 2), lens=lens,
+                                   circle_d_mm=d, centering_error_mm=centering, rim_W_at_400W=round(400 * rim, 3)))
+out = dict(beam_at_lens_mm=round(2 * w, 2), gate_limit_ms_s2=1e3 * GATE_S2, board_min_ms=1e3 * BOARD_MIN, rows=rows,
+           collimator=collimator)
 open(__file__.replace(".py", ".json"), "w").write(json.dumps(out, indent=1) + "\n")
 print("beam at the lens %.2f mm" % (2 * w))
 print("d_mm  center_err  rim W at 400 W   loop ms at 100/200/1000 mm/s (loops in one 67.77 ms gate)")
@@ -58,3 +70,7 @@ for d in (0.5, 1.0, 2.0, 10.0):
         sel = [r for r in rows if r["circle_d_mm"] == d and r["centering_error_mm"] == c]
         print("%4.1f  %4.1f  %10.3f   " % (d, c, sel[0]["rim_W_at_400W"]) +
               "  ".join("%.1f (%d)" % (r["loop_ms"], r["whole_loops_in_one_gate"]) for r in sel))
+print("collimator  lens                                   circle  center_err  rim W at 400 W")
+for c in collimator:
+    print("%4.1f mm     %-38s %4.1f    %4.1f      %8.3f" % (c["collimator_beam_mm"], c["lens"], c["circle_d_mm"],
+                                                            c["centering_error_mm"], c["rim_W_at_400W"]))

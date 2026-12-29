@@ -164,6 +164,14 @@ named in its entry.
      timer has not been tried with on the bench (the system review's B4, still open; PR 649's checklist has no
      such step). If the timer mishandles it the result is a dark trip, not a hazard. Do that bench step before
      this check.
+  4. The collimator. Every rim figure above assumes IPG's 5 mm beam. If the label reads 7.5 mm, the Ø6 mm lens
+     takes 3.8 W on its rim with the beam centered and still, and 4.5 to 11.6 W with the small circle; the list's
+     conditional Ø9 mm lens (row "A35 alt") brings the circle back to 0.02 to 0.1 W (calculated in
+     `checks/dump_small_circle.py`, the Ø9 lens's clear aperture taken as 90 % of its diameter). The Dec 19 review
+     has the same condition. Read the label before the lens is ordered on Jan 4.
+  5. One ladder. The steps are written three ways: 50, 100, 200, 400 W (PR 294's README), 10 to 100 % in ten
+     steps and back down (PR 508), and 10, 25, 50 % (PR 505's receiving procedure). The centering shot is
+     "5 to 10 W for under 1 s", below the laser's 40 W floor: the same energy is two to four 60 ms gates at 40 W.
 - **How I know:** calculated ([`checks/dump_circle.py`](checks/dump_circle.py), lens data from the makers' sheets)
   and measured on the files of five branches.
 - **Second check:** Kentek's own page and manual (read through the lab's browser rig): "Maximum power density
@@ -194,6 +202,33 @@ named in its entry.
 - **Smallest fix:** in `lso_numbers.py`, 515 ms (206 J) and a row for 1,015 ms (406 J); label the board's 1 ms
   gate row "not a safety function". **Who:** the owner of `day0/` on PR 294. Detail:
   [`electrical/README.md`](electrical/README.md), E-01.
+
+### C-22. The keep-out round the lens axis is 30 mm in the process plan and 15 mm in the software (found in the comparison)
+
+- **Rating:** must-fix before the first track above 50 W (FT-0, about Jan 20 or later). It holds no order, unless
+  the fix chosen is the head's tilt mount, which is a made part. Known since Dec 19 and still open.
+- **Place:** PR 294 (`499a3a4`) `process/README.md` section 2.2 (`bab8a046`): "Until the head is tilted ... every
+  line above 50 W goes 30 mm or more from the lens axis", because "With the head level a melt pool returns 4.1 W
+  into the fiber's core at 16–20 mm from the axis and 0.9 W beyond 30 mm, at 400 W", and "Re-lay the rung programs
+  to suit". Against it: `control/ftctl/config.py` `BackReflection.r_min_mm = 15.0` on all 14 heads (line 279 on
+  PR 294, `6c6b16b5`), which is what `backref.py` enforces.
+- **What goes wrong:** the software passes programs the process plan forbids, on a used laser whose
+  back-reflection protection nobody has confirmed (the question for IPG is written and not sent). Measured on the
+  committed programs: 56 % of rung 1's lit length is nearer than 30 mm (including 400 W lines 17 mm from the
+  axis), 48 % of rung 2's, 45 % of the first coupons' and 21 % of the T3 bars'. None is inside 15 mm, so every
+  one passes the software's check. The tilt mount that would lift the rule is on no parts list, drawing or made-
+  parts file (searched `parts.csv`, `fab/parts.py`, the Jan 4 list, `adds.csv`, `byu-built.csv`).
+- **How I know:** measured on the files (the two values; my own distance count on the four programs). The return
+  powers are the repo's model (`analysis/optics/back-reflection/README.md` section 10.4, `98d11043`), which I did
+  not re-derive; that study names the laser's fiber end as what is at risk. IPG's answer could lower the rating.
+- **Second check:** the Dec 19 review wrote the 30 mm rule into the process README itself and asked for the tilt
+  to be "a planned part, not a fallback" (`shop/rubber-duck-dec18.md` section 2, What to do 6); nothing on the
+  heads has moved since.
+- **Smallest fix:** set `r_min_mm` to 30 until a tilt is fitted and measured (one line; the supervisor then
+  refuses the near half of the plate), and re-lay the four programs with C-21. Or draw and make the tilt mount.
+  Send IPG the question with the serial number now that the laser is in hand.
+- **Who, when:** PR 556's or PR 510's next pass for the limit; the process folder's owner for the programs;
+  Sterling for IPG. Before any track above 50 W.
 
 ## Should-fix
 
@@ -372,8 +407,13 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
   three Ø2.4 holes, and `fab/parts.py` line 1022 (`fbc41e0a`) draws the same: "M2 x 4 flat head ISO 10642; heads
   0.1-0.2 below the top". The discs' top is the powder plane, so the countersinks are needed. The vendor holds an
   older STEP. The repo does not say whether the vendor was answered.
+- **Added after the comparison:** the Dec 19 review counted three differences on these discs, not one
+  (`shop/rubber-duck-dec18.md` section 3). I re-parsed the Dec 19 STEP: it is Ø39.80 (one cylinder of radius
+  19.9 mm) where the vendor's copy measured 39.60, and it has the countersinks. The third difference is not in
+  any STEP: the drawing asks for a glass-bead blasted top face and the quote's finish is "Standard". So the answer
+  to the vendor has three parts, and the blast is either added to the quote or done at BYU.
 - **How I know:** I parsed the STEP. **Second check:** the drawing's source agrees with it.
-- **Smallest fix:** send the Dec 19 STEP. **Who, when:** Sterling, now.
+- **Smallest fix:** send the Dec 19 STEP and say which finish the top face gets. **Who, when:** Sterling, now.
 
 ### C-16. Two schedules, and the return windows on the used laser and head
 
@@ -419,6 +459,21 @@ not settled which board the interlock inputs land on, and if it is the BYU-built
 lines that are not on the list (L07). **Fix:** read the bought board when it lands and write its job into
 `bought.csv`. **Who, when:** Sterling and PR 506's next pass; Jan 5. I could not find the bought board's data
 sheet (the vendor's page refused the runner and a search found none).
+
+### C-23. The cover slide: the list buys uncoated, the optics note says V-coated (found in the comparison)
+
+- **Place:** PR 294 `shop/out/jan4.csv` row "L8b (B0096)" (`a308c8c4`, Dec 19) and `parts.csv` L8b: two Esco
+  P140040 slides, "uncoated", with the note "the optics reviewer's change file leaves it as the plan has it".
+  Against it: `process/out/ft1t3-optics.md` (`5aaa85fe`, the same day): "Use a V-coated slide".
+- **What goes wrong:** an uncoated slide reflects 3.4 % a face: 13.5 W a face at 400 W, and 6 % less power at the
+  plate than the process settings assume (stack transmission 0.915 against 0.975 in the note's own table). The
+  note puts the ghost at 590 kW/cm² where it focuses, against 44 kW/cm² with a V-coat.
+- **Which is current:** undecided. The assumptions audit marked it inconsistent (LAS-10); the Dec 19 review
+  simulated with the uncoated slide and left the order alone. The list's own slack lets this wait until Jan 13.
+- **How I know:** measured on the files. **Second check:** calculated: fused silica at 1070 nm (n 1.4496) reflects
+  ((n − 1)/(n + 1))² = 3.37 % a face, which is 13.5 W of 400 W and 6.6 % for the two faces.
+- **Smallest fix:** decide it with the optics audit's result; if V-coated, change the row before it is ordered.
+- **Who, when:** Sterling, by Jan 13 (the row's own latest approval day).
 
 ### C-21. The controller refuses the committed build programs (found after the cold report)
 
@@ -514,8 +569,8 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-73 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
-C-08, and E-01), 36 should-fix, 31 later. Each row gives both places, both values, which is current and why.
+77 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 7 must-fix rows (five facets of
+C-08, E-01 and C-22), 37 should-fix, 33 later. Each row gives both places, both values, which is current and why.
 
 ## A safe merge order, and what each step raises
 

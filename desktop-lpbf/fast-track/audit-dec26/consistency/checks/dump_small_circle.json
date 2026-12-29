@@ -267,5 +267,103 @@
    "speed_ok": true,
    "fits_gate": true
   }
+ ],
+ "collimator": [
+  {
+   "collimator_beam_mm": 5.0,
+   "beam_at_lens_mm": 2.36,
+   "lens": "6 mm lens (21-027), clear 5.4 mm",
+   "circle_d_mm": 0.0,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 0.011
+  },
+  {
+   "collimator_beam_mm": 5.0,
+   "beam_at_lens_mm": 2.36,
+   "lens": "6 mm lens (21-027), clear 5.4 mm",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 0.024
+  },
+  {
+   "collimator_beam_mm": 5.0,
+   "beam_at_lens_mm": 2.36,
+   "lens": "6 mm lens (21-027), clear 5.4 mm",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.5,
+   "rim_W_at_400W": 0.375
+  },
+  {
+   "collimator_beam_mm": 5.0,
+   "beam_at_lens_mm": 2.36,
+   "lens": "9 mm lens (21-029), clear 8.1 mm assumed",
+   "circle_d_mm": 0.0,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 0.0
+  },
+  {
+   "collimator_beam_mm": 5.0,
+   "beam_at_lens_mm": 2.36,
+   "lens": "9 mm lens (21-029), clear 8.1 mm assumed",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 0.0
+  },
+  {
+   "collimator_beam_mm": 5.0,
+   "beam_at_lens_mm": 2.36,
+   "lens": "9 mm lens (21-029), clear 8.1 mm assumed",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.5,
+   "rim_W_at_400W": 0.0
+  },
+  {
+   "collimator_beam_mm": 7.5,
+   "beam_at_lens_mm": 3.54,
+   "lens": "6 mm lens (21-027), clear 5.4 mm",
+   "circle_d_mm": 0.0,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 3.795
+  },
+  {
+   "collimator_beam_mm": 7.5,
+   "beam_at_lens_mm": 3.54,
+   "lens": "6 mm lens (21-027), clear 5.4 mm",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 4.515
+  },
+  {
+   "collimator_beam_mm": 7.5,
+   "beam_at_lens_mm": 3.54,
+   "lens": "6 mm lens (21-027), clear 5.4 mm",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.5,
+   "rim_W_at_400W": 11.616
+  },
+  {
+   "collimator_beam_mm": 7.5,
+   "beam_at_lens_mm": 3.54,
+   "lens": "9 mm lens (21-029), clear 8.1 mm assumed",
+   "circle_d_mm": 0.0,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 0.011
+  },
+  {
+   "collimator_beam_mm": 7.5,
+   "beam_at_lens_mm": 3.54,
+   "lens": "9 mm lens (21-029), clear 8.1 mm assumed",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.0,
+   "rim_W_at_400W": 0.016
+  },
+  {
+   "collimator_beam_mm": 7.5,
+   "beam_at_lens_mm": 3.54,
+   "lens": "9 mm lens (21-029), clear 8.1 mm assumed",
+   "circle_d_mm": 0.5,
+   "centering_error_mm": 0.5,
+   "rim_W_at_400W": 0.094
+  }
  ]
 }
