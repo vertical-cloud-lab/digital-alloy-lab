@@ -493,11 +493,139 @@ from memory until I looked at the drawing. No design file and no earlier review 
   from terminal 1. At wiring, before the heaters are connected: a 24 V lamp or a resistor as the load, the SOLO's
   output off, and the lamp must be dark.
 - **Who and when:** PR 506's owner when the list is regenerated; whoever wires the cabinet (Jan 5 to 7).
-- **Second confirmation:** the two editions agree; the lamp test is the real one. A helper is reading every other
-  device's terminals against its maker's sheet in the same way (see "The terminal check" below).
+- **Second confirmation:** the two editions agree; the lamp test is the real one. A second reader, given the
+  relays' rows and not this finding, reached the same result from the maker's sheet and from Crydom's
+  installation sheet for DC relays ("1 (-)", "2 (+)" for all but the DC60 series); see "The terminal check"
+  below. It adds two things: reversed, each relay makes 6 to 8 W in its diode, not the 3 W its heat sink was
+  sized for; and the rows to change are lines 382 to 385 of `wiring/make_wiring.py`, with the X3 texts at lines
+  186 and 190.
 - **Fine on the same part:** the control side (SOLO OUT1 + to terminal 3, - to terminal 4) is right. The SOLO's
   14 V pulse gives the relay its 10 mA. Cartridge heaters are not the inductive load that the sheet wants a
   diode on. The D1D20's surge rating is 42 A for 10 ms, so in E4's lead-to-lead short the relay is the weak part.
+
+### E15. The room oxygen monitor's alarm contact is named for terminals that only its fan relay has (must-fix, as two names and one test before the first argon)
+
+Found by the terminal check, after the comparison. No design file and no earlier review mentions it.
+
+- **Where:** PR 506 `wiring/out/core-maps.csv`, cable `o2_room`, cores 4 and 5 (2837a3a): X3:37 (+24 V) to "alarm
+  relay 1 COM", and X3:45 (to K4's coil) to "alarm relay 1 NC (closed = O2 OK)". `control/io-list.csv` rows G-07
+  and G-08: "alarm relay NC in K4's coil circuit".
+- **What goes wrong:** K4 is the argon permit. It holds both argon valves open only while the room's monitor says
+  the air is good. The Macurco OX-6 has two relays:
+  - the **alarm** relay has two terminals, marked ALARM A and B. It has no COM and no NC. Whether it is open or
+    closed while the air is good is a menu setting ("Arc": normally open by default, or normally closed);
+  - the **fan** relay has the three terminals marked NO, COM and NC. By default it acts at 20.2 % after a
+    3 minute delay.
+
+  Someone wiring from the core map finds "COM" and "NC" only on the fan relay. A changeover relay's NC side is
+  closed when the monitor has no power, so a dead or unplugged monitor would hold the argon permit in, and a real
+  alarm would act three minutes late. Wired to ALARM A and B at the default setting, K4 never pulls in, which
+  someone will notice and correct. Set to normally closed it should open on an alarm and on loss of power, but
+  the manual does not say what the contact does with the monitor unpowered.
+- **How I know:** data sheet: Macurco's OX-6 user instructions, read first-hand: the rear view on page 7 (one plug
+  marked "4-20mA + -" and "Power AC or DC", the other "ALARM A B" and "FAN NO COM NC"); page 6 ("The alarm relay
+  can be configured to normally open (default) (N.O.) or normally closed (N.C.)"); page 7 ("The dry contact, SPDT
+  fan relay has three terminals"); the defaults on pages 10 and 11. Measured on the files: the two cores' names.
+  The alarm contact's state without power: not known.
+- **Smallest fix (no cost):** name the two far ends "ALARM A" and "ALARM B", and add "Arc = nC, alarm at 19.5 %"
+  to the row. Before the first argon, with the monitor set and wired: pull its power plug and see K4 drop; then
+  bring the sensor under 19.5 % (breath, or the bump gas) and see K4 drop at once, not after a delay. Put that
+  test in the commissioning chapter: PR 508 times the monitor's response, not this. The monitor also opens the
+  contact for 10 s at every power-up (its "Power Up Test"), which is harmless here.
+- **Who and when:** whoever regenerates the wire list; the commissioner, before the first argon (about Jan 12).
+- **Second confirmation:** the terminal check's reader found it in the manual; I then read the same pages and
+  the rear-view drawing myself. The pull-the-plug test is the real one.
+- **Why must-fix:** the core map's own note asks for a fail-safe setting and says to check the manual, so a
+  careful installer gets this right. But the names point at the one contact that is not fail-safe, what it
+  defeats is the room's oxygen protection, and the fix is two names and a two-minute test. Someone weighing it
+  by likelihood alone could fairly call it should-fix.
+
+### E16. Both oxygen monitors' current loops are drawn with three wires where the maker draws four (should-fix)
+
+- **Where:** `core-maps.csv`, cables `o2_room` and `o2_exh`, core 3 of each: one core to "OX-6 4-20 mA out", none
+  to the output's minus terminal; the loop comes back on the supply's minus core (X3:39, X3:40).
+  `field-cables.csv`: `o2_exh` is a 4-core cable with every core used.
+- **What goes wrong:** the OX-6's output is a pair, marked "4-20mA + -", beside a power pair that takes AC or DC
+  of either polarity. Macurco's one hookup drawing uses "four conductor cable": the output pair to the panel's
+  two loop terminals and the power pair to its supply. A power input that takes either polarity has a rectifier
+  behind it, so the output's minus is probably not the same point as either power terminal (inferred). With that
+  terminal left open the reading may be right, offset, pegged or absent; the manual does not say and I can't.
+  The exhaust monitor's reading is what lets the heaters start (under 1 %) and the lid open (19.5 % or more);
+  the room monitor's reading backs its alarm relay (`io-list.csv` G-06 and G-07; `control/README.md`,
+  ROOM_O2_LOW). A reading pegged high would allow the lid.
+- **How I know:** data sheet: the same manual, page 7 (rear view) and page 9 ("Typical connection to the Macurco
+  DVP-120 Control Panel": "-1 LOOP", "+1 LOOP", "+24 VDC", "24 V RET"; "Transducer power connections are
+  non-polarized"), read first-hand. Measured on the files. The effect on the reading: suspected.
+- **Smallest fix:** give each monitor's output minus its own core to the 0V-AI terminals (X3:39 and X3:40), so
+  that the 250 Ω shunt sits across the monitor's own pair. The room cable has six spare cores. The exhaust cable
+  has none: buy it as a 5-core, or cut it from the 12-core reel (on the Jan 4 order). When the monitors are in
+  hand, try the hookup on the bench with a milliammeter and a 250 Ω resistor: 17.4 mA in room air (the manual's
+  figure). Switch the 4-20 mA output on in the menu: the manual gives its default as off on page 5 and on on
+  page 11.
+- **Also from the manual:** "Connect the OX-6 to Class 2 power supply only." The cabinet's 24 V supply is 240 W,
+  which is not Class 2 (100 VA). A small fuse in each monitor's feed is the practical answer and belongs with
+  E5's branch fuses; a small Class 2 supply for the two monitors is the letter of it.
+- **Who and when:** the Jan 4 list's owner (the exhaust cable); whoever regenerates the wire list; a ten-minute
+  bench test when the monitors arrive.
+- **Second confirmation:** two readers of the same pages; the bench test is the real one.
+
+### E17. The stack light is drawn with one of its two power leads, and the other's inrush then goes through the laser's status outputs (should-fix)
+
+- **Where:** `core-maps.csv`, cable `stack`: core 1, X4:19 (the laser's "emission on" output) to the red tier;
+  core 2, X4:18 (its "power supply active" output) to amber; core 3, X4:21 to green; core 5, X4:20 "common" to
+  "the tower's power lead (yellow or gray: check PATLITE's manual...)"; core 4 spare.
+- **What goes wrong:** PATLITE's LR tower has two power leads, gray and yellow, and every wiring drawing in its
+  catalog connects both: yellow through a 1 A fuse to one pole of the supply, gray to the other pole, the one the
+  signal contacts switch. Its table of contact ratings carries this note: "An inrush current of 0.7A flows
+  through the signal line when the Gray power source line is disconnected. Be sure to select an external contact
+  which can withstand the capacity." Here two of the signal lines are driven directly by the used laser's status
+  outputs, which the core map itself rates at 100 mA. Each time the laser lights a tier, that output would pass
+  up to 0.7 A for up to 0.5 ms.
+- **How I know:** data sheet: PATLITE's LR series catalog, page 10 (the wiring drawings and the "External Contact
+  Capacity" table), read first-hand; AutomationDirect's LR4 sheet shows the same leads. Measured on the core map.
+  Whether the laser's outputs would survive it is not known: its interface is undocumented (S5).
+- **Smallest fix (no cost):** land gray on the spare core 4, to +24 V, and yellow on core 5, to 0 V, with
+  PATLITE's 1 A fuse. For a used laser with unknown outputs it is better still to drive the red and amber tiers
+  from two interface relays or from the Pi, so that each laser output carries one small load. The row's load
+  estimate also needs correcting: it gives the "emission on" output's three loads as "about 25 mA in all", and
+  the red tier alone is 40 mA (PATLITE's table, and the `stack` row). This joins S5's rule: nothing is connected
+  to the laser's interface until that interface has been measured.
+- **Who and when:** whoever regenerates the wire list; before the `stack` cable is connected at X4.
+- **Second confirmation:** two readers of PATLITE's page; I rendered and read the drawing and the table's note.
+
+### E18. Smaller points from the terminal check (later)
+
+- **Thermocouple legs and colors.** No row names a thermocouple's minus terminal (SOLO 5, CN708 2, the MCC 134's
+  CHxL). The harness pairs are listed as "yellow/red", the US color code for type K, in which **red is the
+  minus leg**; the extensions to the MCC 134 are listed as "green", the IEC code (green plus, white minus). Two
+  codes on one machine, one of them with red as minus, is how a thermocouple gets landed backwards. A reversed
+  thermocouple reads downward as it heats, so its controller would drive to full power, and a reversed limit
+  thermocouple would never trip. Name both legs and both colors in the rows, and before the heaters are
+  connected warm each junction by hand and see every reading rise.
+- **Three relay contacts carry less than their maker's minimum.** Phoenix gives the PLC-RSC-24DC/21 a "Minimum
+  switching voltage 12 V AC/DC" and "Min. switching current 10 mA". `528-1` and `529-1` (KA7) switch the LED
+  drivers' 5 V trigger; `331-1` and `332-1` (K3) close a logic-level stop input; `230-3` (KA2) feeds an input
+  of about 5 mA. A power contact that only ever carries logic current can stop conducting after months. The
+  same family has gold-contact inserts.
+- **K1 and K2's auxiliary contacts** feed inputs of about 4.9 mA (`609-1`, `605-1`); WEG gives their reliable
+  minimum as 17 V and 5 mA. A 2.2 kΩ input resistor on those two channels (about 10 mA) puts them inside it.
+- **The output modules' names.** The wire list's IN+, IN-, 5V, +24V, 0V and OUT are, on the Weidmüller part,
+  TTL, 0 V, +5 V DC (control side) and +24 V DC, 0 V, 14 (load side). The function is right. The maker's symbol
+  shows a cross-connection point only on the control side's 0 V and the load side's +24 V, so the "bridged U1-U8"
+  links for 5 V and the load side's 0 V may have to be wires.
+- **The trace analyzer's output follows its range.** Its manual: three-range analyzers autorange, and "Without use
+  of the TTL signals, the interface device cannot distinguish which range is in use". The I/O list reads the
+  loop as 0 to 10,000 ppm and no range terminal is wired. Lock the analyzer to one range (the manual's own
+  advice for a data logger) and write the range into row G-05. The core map also joins the analyzer's analog
+  ground (13) and its BAT- (30) at X3:41; the manual does not say whether they are common inside. A continuity
+  check with the power off answers it.
+- **F1's rating on DC.** Eaton's own table gives 48 VDC to the FAZ-NA; for the "-NA-L" part that PR 500 names the
+  48 VDC figure is on the seller's cut sheet only. Read it off the breaker's label.
+- **Spare screws.** The HRP-600 has three -V and three +V screws and the HDR-60 two of each, so the twin
+  ferrules drawn at G5 and G4 are not needed. Both, and the SSRs, have barrier screws, which want ring or fork
+  terminals where the list gives 4 mm² ferrules.
+- **The CN708's relay** is rated on AC only ("16A @ 240 VAC resistive"). It breaks K2's coil, 0.24 A at 24 VDC:
+  one more reason for E12's suppressor.
 
 ## Checked and found right
 
@@ -612,10 +740,37 @@ pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere
 
 ## The terminal check
 
-After E13 and E14, each bought device's terminals in the wire list are being read against its maker's own drawing:
-the SOLO controllers, the CN708, the contactors, the interface relays, the output modules, the supplies, the
-G9SE's supply side, the oxygen instruments, the analog boards and the breakers. The results go here when the
-check finishes; until then only E13 (the analyzer's supply terminals) and E14 (the SSRs' outputs) are done.
+After E13 and E14 a helper read each bought device's terminals in the wire list against the maker's own
+document, rendering each drawing and reading it. It was given the solid-state relays' rows without E14. I then
+read the pages behind every mismatch myself. Its working report is not committed; the documents are in the table
+below.
+
+**It found E14 on its own**, from Sensata's sheet and from Crydom's installation sheet, and it followed E1's fault
+path as well without being asked (a heater fault to earth returns through `406-3` and `201-2`).
+
+**What matches the makers' drawings:**
+
+| Device | Terminals as the wire list has them | Maker's document |
+|---|---|---|
+| SOLO SL4848-VR-D (both) | OUT1 minus on 1 and plus on 2; thermocouple plus on 4; RS-485 DATA- on 9 and DATA+ on 10; supply 0 V on 11 and +V on 12 | AutomationDirect's SOLO manual, chapter 2, pages 2-10 and 2-11 |
+| Omega CN708 | probe plus on 1; supply on 7 and 8, either way round; relay COM on 10 and NO on 11, closed while healthy with c3 = No | Omega M-4628 |
+| WEG CWBS12-33-30C03 | coil A1 and A2 (no polarity); poles 1-2; auxiliary 13-14 is a built-in NO | WEG 50070878, page 13 |
+| Phoenix PLC-RSC-24DC/21 | 11 common, 12 NC, 14 NO | Phoenix's catalog extract for 2966171 |
+| Mean Well SDR-240, HDR-150, HDR-60, HRP-600, DDR-30 | every input and output terminal as named | each spec sheet's mechanical drawing |
+| Omron G9SE-201 | A1 plus, A2 minus; T33 to +24 V with T31 and T32 for manual reset; X1 is a 100 mA PNP output carrying about 28 mA | Omron's data sheet |
+| Alpha Omega 3000, current output | 12 is the output, 13 analog ground | its manual, section 2.2.4 |
+| MCC 128, MCC 134 | CH0 to CH2 with AGND in single-ended mode, which `pinode.py` sets; CH2 and CH3 are pairs | MCC's electrical specifications |
+| Eaton FAZ-NA | 1-2 and 3-4; either feed direction | Eaton's catalog extract |
+| Waveshare USB TO RS485 | A+, B-, GND; its own 120 Ω ends the near end of the bus | Waveshare's page |
+
+**What does not:** the solid-state relays' outputs (E14); the room monitor's alarm contact (E15); both monitors'
+current loops (E16); the stack light's second power lead (E17). The smaller points are in E18.
+
+**What could not be read first-hand:** which of A1 and A2 is plus on the Phoenix relays (its diode means a
+reversed coil simply does not pick up, which the first I/O test shows); the OX-6's alarm contact with the
+monitor unpowered, and whether its output minus is common with a power terminal; the Alpha Omega's largest loop
+resistance; Eaton's own DC rating for the "-NA-L" breaker; what a D1D20 does reversed (inferred from the
+maker's equivalent circuit); which screw on the Weidmüller module carries which name.
 
 ## Makers' sheets read for this pass
 
@@ -638,6 +793,13 @@ check finishes; until then only E13 (the analyzer's supply terminals) and E14 (t
 | WEG CWB contactors catalog (50041278), pages 7, 21 and 36 | https://static.weg.net/medias/downloadcenter/h10/h7f/WEG-CWB-contactors-50041278-en.pdf | the DC coil's power, the plug-in suppressors, DC-1 and DC-3 currents a pole |
 | Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) data sheet, a distributor's copy | https://asset.conrad.com/media10/add/160267/c1/-/en/000505475DS02/datasheet-505475-weidmueller-ssr-8937920000-01-a-switching-voltage-max-24-v-dc-1-pcs.pdf | optocoupler, control to load side spacing, the load side's free-wheeling diode |
 | Mean Well DDR-30 spec | https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF | overload: 110 to 150 %, constant current |
+| Macurco OX-6 user instructions (20 pages) | https://www.gasdetectorsusa.com/gdusa/download/Macurco_OX6_UserManual.pdf | the two plugs' markings, the alarm and fan relays, the four-conductor hookup, "Class 2 power supply only", the defaults |
+| PATLITE LR series catalog, page 10 | https://www.farnell.com/datasheets/2182563.pdf | the two power leads, the wiring drawings, the 0.7 A inrush note |
+| AutomationDirect SOLO manual, chapter 2 | https://cdn.automationdirect.com/static/manuals/solocontrolm/ch2.pdf | the SL4848-VR terminal drawing, the DC models' supply terminals |
+| Omega CN708 manual, M-4628 | https://assets.omega.com/manuals/M4628.pdf | the wiring diagram, parameters c2, c3 and r3, the relay's rating |
+| WEG CWBS safety contactors catalog (50070878) | https://static.weg.net/medias/downloadcenter/h43/h0c/WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf | terminal numbering, DC-1 rating, the auxiliary contacts' minimum load |
+| Phoenix Contact catalog extracts for 2966171 and 2961105 | https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/2966171.pdf | contact numbering, minimum switching load, the coil's diodes |
+| Crydom installation sheet for DC-output panel relays | a distributor's copy, read in the terminal check | "1 (-)", "2 (+)" for generic DC relays |
 | MCC DAQ HAT documentation: installing boards, and the MCC 134's best practices | https://mccdaq.github.io/daqhats/hardware.html, https://mccdaq.github.io/daqhats/overview.html | the address jumpers, "There must always be a board at address 0", wiring before stacking, the thermocouple board farthest from the Pi |
 | Raspberry Pi documentation, frequency management and thermal control (its source file) | https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc | throttling from 80 °C, the Pi 5's fan options |
 | Sensata (Crydom) 1-DC series data sheet, a distributor's copy; Crydom's older 1-DC sheet, a distributor's copy | https://www.farnell.com/datasheets/4427472.pdf, https://www.aptecelectronics.com/manuals/crydom_1dc.pdf | the wiring diagrams (output 1 -, 2 +; input 3 +, 4 -), "Mosfet Output", input current, surge current |

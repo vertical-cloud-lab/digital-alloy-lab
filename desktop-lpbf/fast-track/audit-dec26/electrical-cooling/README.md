@@ -21,12 +21,16 @@ regenerated before the cabinet is wired from it.
    older heater bus than the power design, has no fuse on any heater, and the breaker itself has no place on the
    panel where it fits (E11). And it lands the heater bus on the wrong output terminal of both solid-state relays
    (E14): wired that way the heaters would stay on whatever their controllers do, until a limit trips.
-3. **The oxygen instruments as wired (E13, must-fix as a check; E2 and S1).** The used trace analyzer is wired
-   for 24 V on the terminals its manual calls BAT+ and BAT-, and the manual warns that a battery pack, if the
-   unit has that option, can overcharge and explode on outside DC power. Look inside it before it is wired. Two
-   signals sit on pins that the analog board keeps for its own reset and interrupt, so the board may be held in
-   reset whenever the laser is not emitting, which is the whole purge. And a wire is missing: the oxygen
-   instruments' supply current gets home only through a USB cable's ground. All three fixes are free, and all
+3. **The oxygen instruments as wired (E13 and E15, must-fix as checks; E2, S1 and E16).** The used trace
+   analyzer is wired for 24 V on the terminals its manual calls BAT+ and BAT-, and the manual warns that a
+   battery pack, if the unit has that option, can overcharge and explode on outside DC power. Look inside it
+   before it is wired. The room monitor's alarm contact, the one that shuts the argon off, is named in the wiring
+   for terminals that only the monitor's other relay has; wired there, a dead monitor would read "air is good".
+   Rename two wire ends, and before the first argon pull the monitor's plug and watch the argon permit drop.
+   Two signals sit on pins that the analog board keeps for its own reset and interrupt, so the board may be held
+   in reset whenever the laser is not emitting, which is the whole purge. A wire is missing: the oxygen
+   instruments' supply current gets home only through a USB cable's ground. And both oxygen monitors' current
+   loops are drawn with three wires where their maker draws four. Every fix is free or one cable core, and all
    are needed before the cabinet is wired.
 4. **The used laser's 30 days are running, and three cheap steps decide whether it is tested safely in time
    (E6, C3, S5).** It landed Dec 28; the seller's window ends about Jan 27. Order both possible cords on Jan 4
@@ -51,7 +55,7 @@ regenerated before the cabinet is wired from it.
   PR 653 `43c39a4`. Every head matched the commit named in the task; the task named no commit for PR 653.
   PRs 498, 504, 511 and 562 (fasteners, shop programs, hopper, build modules) hold nothing in this topic.
 - **Cold first.** The three topic files were written and pushed before any earlier review was opened:
-  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 to E14 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
+  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 to E18 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
   [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
   done by a helper; I then checked their top five items myself (the "second look" at the end of each file).
 - **My own checks.** Fifteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
@@ -65,9 +69,11 @@ regenerated before the cabinet is wired from it.
 - **Then the earlier reviews.** The Dec 18 shop review (`shop/rubber-duck-dec18.md`), the assumptions audit
   (PR 561), the ablation study (PR 564) and the scan controller's reviews (PR 653) were opened only after the
   cold files were pushed. Every finding is labeled in section 4 and compared in section 5.
-- **After the comparison** I went on checking: each instrument's terminals against its maker's manual (which
-  found E13 and E14), a time-domain simulation of the head's supply rail, and a sweep of every conductor against
-  what its supply can hold.
+- **After the comparison** I went on checking: each instrument's supply against its maker's manual (which found
+  E13 and E14), a time-domain simulation of the head's supply rail, and a sweep of every conductor against what
+  its supply can hold. A helper then read every other bought device's terminals in the wire list against its
+  maker's drawing, with the solid-state relays given to it blind: it found E14 again on its own, and E15 to E18.
+  I read the pages behind each of those myself.
 - **Ratings** follow the task. Must-fix: it could hurt someone, damage the laser or head, or the machine can't
   work. Should-fix: a week or about $500. Everything else is later.
 
@@ -90,6 +96,7 @@ regenerated before the cabinet is wired from it.
 | Merge the "now" rows of PR 500 `install/bom-rows.csv` and PR 506 `wiring/out/bom-rows.csv` into the list, and drop the base rows they replace (the 20 A main breaker, the 12-core station cable, the 4-hole station box, the Modbus input board) | E9 |
 | The heater breaker F1 (FAZ-B20-1-NA-L-SP) and 10 AWG wire in red, black and green/yellow | E9, E1, E4 |
 | A second thermocouple for the plate (type K, ungrounded, like the first): the wire list has one for the plate's controller and one for the limit controller, and the list buys one. About $45 | E9 |
+| The exhaust oxygen monitor's cable with five cores, not four (or cut it from the 12-core reel), and two small fuses for the monitors' feeds | E16 |
 | Nine fuse terminals with 5 x 20 mm fuses (Phoenix UT 4-HESI (5X20), 3046032, or the like): eight at 5 A for the heaters, one at 1 to 2 A for the scan controller's 24 V lead | E4, E5 |
 | Both molded laser cords, L6-20P to C13 and L6-15P to C13, once the inlet is confirmed | E6 |
 | The two HDR-150-15 from stock, with their two reverse diodes | E3 |
@@ -110,7 +117,10 @@ regenerated before the cabinet is wired from it.
 - the heater bus on terminal 2 of each solid-state relay and the heaters on terminal 1 (E14), with a lamp test
   before the heaters are connected;
 - a fuse in the scan controller's 24 V lead and one in the LED trigger's 5 V wire (E5), bare wire in the breakers'
-  terminals (E10), the two reverse diodes, and the water string's three missing runs (C4).
+  terminals (E10), the two reverse diodes, and the water string's three missing runs (C4);
+- the room monitor's alarm cores named "ALARM A" and "ALARM B", with "Arc = nC" in the row (E15); a fourth core
+  for each oxygen monitor's current loop (E16); the stack light's gray lead on the cable's spare core to +24 V
+  (E17); and both legs and colors of every thermocouple (E18).
 
 The same steps are in [`actions.csv`](actions.csv), one row each, for the run that combines the eight audits.
 
@@ -125,7 +135,9 @@ The same steps are in [`actions.csv`](actions.csv), one row each, for the run th
 goes to 18 V; the head's limit is 16.5 V), and the Pi's supply to 5.15 to 5.20 V (E3, E7); set the relief on a
 dummy loop and read the dead-head pressure before the laser is connected (C1); test the booster's start in both
 power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at 10 % power into the dump, stop
-the booster and log which trip acts first (C5); scope both rails at the head's plug (E3).
+the booster and log which trip acts first (C5); scope both rails at the head's plug (E3). Before the first argon,
+pull the room oxygen monitor's power plug and see the argon permit (K4) drop (E15). Before the heaters are
+connected, do E14's lamp test and warm each thermocouple by hand to see its reading rise (E18).
 
 ## 4. Every finding, with its label against the earlier reviews
 
@@ -143,10 +155,13 @@ fixed as a whole; three have a fixed part (S3's program, S4's prompt, L7's silks
 | S5 | The laser's real interface is undocumented. The scan controller's gate is a fixed 12 to 14 V; if this laser's BNC input is a clamped 5 V input, the first connection pushes tens of mA into it | Round 6 `design.py` J3, PR 653 (43c39a4); PR 649 `bring-up/CHECKLIST.md` (24ce205) | IPG's guide for the other generation (data sheet); suspected for this unit. Second: PR 649's checklist confirms the level and has no step that measures the laser first; the whole-machine review reached the same rule | Measure the BNC input from a supply limited to 10 mA before J3 is plugged in; ask IPG for this unit's interface | Sterling, this week; whoever first connects J3 | **known, open** |
 
 | E13 | The used trace analyzer is wired for 24 VDC on its terminals 29 and 30, which its maker calls BAT+ and BAT-. With the battery option fitted, the maker says outside DC power overcharges the pack, "which may cause the batteries to explode". Nobody has recorded whether this unit has the option | PR 506 `wiring/out/core-maps.csv`, cable `ao3000` cores 1, 2 (2837a3a); `control/io-list.csv` G-05 (bda5bdc) | Alpha Omega's manual, section 2.2.1 and page 19 (data sheet); the cores measured on the files; the option on this unit is unknown. Second: the passages re-read with a second extractor; the look inside the unit settles it | Look for a battery pack before wiring. If there is one, remove it or run the analyzer on its own AC cord | Whoever unpacks the analyzer, before the cabinet is wired (Jan 5 to 7) | **new** |
+| E15 | The room oxygen monitor's alarm contact, which holds the argon permit K4, is named "alarm relay 1 COM" and "NC" in the core map. The OX-6's alarm relay has two terminals, A and B, set open or closed in a menu; COM and NC exist only on its fan relay, which acts later (3 minutes, by default) and whose NC side stays closed when the monitor has no power | PR 506 `wiring/out/core-maps.csv`, cable `o2_room` cores 4, 5; `control/io-list.csv` G-07, G-08 (2837a3a) | Macurco's user instructions, pages 5 to 7 and 10 to 12 (data sheet); the names measured on the files; the contact's state without power is not in the manual. Second: found by the terminal check's reader, then read again by me | Name the cores "ALARM A" and "ALARM B" and add "Arc = nC"; before the first argon, pull the monitor's plug and see K4 drop | Whoever regenerates the wire list; the commissioner, before the first argon (about Jan 12) | **new** |
 
 Rating notes. C1 and S5 are must-fix because the part at risk is the laser and each fix is one written step;
 by likelihood alone either could be called should-fix. E13 is must-fix only as a check: it matters if this
-unit has the battery option, and a look inside takes two minutes. I rated E1 should-fix in the cold pass and raised it
+unit has the battery option, and a look inside takes two minutes. E15 is must-fix in the same way: the design
+means the contact to be fail-safe and says to check the manual, but the names lead to the contact that is not,
+and what it guards is the room's air. I rated E1 should-fix in the cold pass and raised it
 here: an unprotected conductor that passes 160 °C inside a duct with mains wiring is a fire risk, and the task's
 rule is "could hurt someone". I rated S5 should-fix in the cold pass too; the whole-machine review rates it
 must-fix as an arrival rule, and I agree.
@@ -161,6 +176,8 @@ must-fix as an arrival rule, and I agree.
 | E6 | The laser's cord is on hold, and it gates the laser's test inside the seller's 30 days | `shop/jan4-changes/power.csv` row "L1 (new)" (499a3a4); PR 500 §2a (7fdcf98) | Measured on the files; the cord's short-circuit and overload sums (`elec_laser_circuit.py`). Second: the blind reader's sums match (57,200 A²s; 68 °C at 20 A) | Read the inlet now; order both molded cords on Jan 4 | Sterling; Facilities for the breaker and receptacle | **known, open**. The Dec 18 review holds the cord until Facilities answers; I would order both now, for $32 more |
 | E9 | The Jan 4 list lacks 29 of the 39 "now" parts of PR 500 and PR 506 (about $1,200), and buys a 20 A main breaker where PR 500 changed it to 15 A | `shop/out/jan4.csv` (499a3a4) against PR 500 `install/bom-rows.csv` (7fdcf98) and PR 506 `wiring/out/bom-rows.csv` (2837a3a) | Measured: `elec_orders_vs_design.py`. Second: `git merge-base` shows neither branch is in PR 294, and a text search of the lists for the parts' names finds none | One run that merges the rows and drops the replaced ones | The Jan 4 list's owner, before Jan 4 | **new** |
 | E14 | Both heater SSRs are drawn with their outputs reversed: the heater bus lands on terminal 1, which the maker marks minus. A MOSFET relay wired backwards conducts whatever its input does, so both zones would heat at full power until the 225 °C soft limit or the 240 °C limit trips | PR 506 wire list rows `403-1`, `403-2`, `404-1`, `405-1` (2837a3a) | Crydom's sheet, two editions with separate drawings (data sheet); the rows measured on the file; the consequence inferred from the output type. Second: the two editions agree; a lamp test at wiring settles it | Swap the two output wires on each relay in the wire list; test with a lamp before the heaters are connected | PR 506's owner, before wiring (Jan 5 to 7) | **new** |
+| E16 | Both OX-6 oxygen monitors' current loops are drawn with three wires: the output's minus terminal is not landed, and the loop returns on the supply's minus core. The maker draws four conductors and a power input that takes either polarity, so the two minus points are probably not the same. The exhaust monitor's reading is what allows the heaters to start and the lid to open | PR 506 `core-maps.csv`, cables `o2_room` and `o2_exh`, core 3; `field-cables.csv` (2837a3a) | Macurco's user instructions, pages 7 and 9 (data sheet); measured on the files; the effect on the reading is suspected. Second: two readers of the same pages; a bench test with a milliammeter settles it | A fourth core to each monitor's output minus; the exhaust cable as a 5-core on Jan 4 | The Jan 4 list's owner; whoever regenerates the wire list | **new** |
+| E17 | The stack light is drawn with one of its two power leads. PATLITE: with the gray lead open, "An inrush current of 0.7A flows through the signal line". Two of the signal lines are the used laser's status outputs, rated 100 mA in the core map | PR 506 `core-maps.csv`, cable `stack` (2837a3a) | PATLITE's LR catalog, page 10 (data sheet); measured on the core map; whether the laser's outputs survive it is unknown. Second: two readers of the same page | Gray on the spare core to +24 V, yellow to 0 V with a 1 A fuse; or drive the two tiers from relays | Whoever regenerates the wire list, before the cable is connected | **new** |
 | S1 | The three oxygen instruments' 0 V and the Pi's ground have no wire to the control 0 V. About 0.5 to 0.7 A returns through the USB-RS485 adapter's ground; pull that plug and the instruments go off. A short across one instrument's supply would send the 24 V supply's 15 A or more the same way, through the analog board, the Pi and a USB cable | PR 506 wire list nodes 201, 206, 709, 219; `terminals.csv` X2:16, X3:39-41 (2837a3a) | Measured: a graph of the wire list and bridges (`scanio_ground_graph.py`). Second: I traced the same nodes by hand first, and the blind reader found the same gap | One 18 AWG wire, X3:39 to X2:7 | PR 506's owner, before wiring | **new**, and **differs**: three reviews took the tie as drawn (wire 206's note says so; no row does it) |
 | S2 | The valve coils have no diodes. The scan controller's IN2 hangs on one coil's switched side and sees about -276 V for 0.4 to 1.5 ms at each switch-off, across a 200 V resistor | PR 506 wire `524-2` (2837a3a); round 6 `design.py` R42 (43c39a4) | Calculated (`scanio_coil_kick.py`); the valve's cut sheet. Second: my own hand sum gives the same figures, and rounds 5 and 6 of the board's review give 1.2 to 2.1 kV for the unclamped case | A suppressor plug or a diode on all four valves | PR 506's owner; Jan 4 list | **known, open**. One earlier line, "The input survives it", I think is wrong; the reviews ask for the diode at one valve |
 | S3 | Nothing on an order list makes the host beat, so the scan controller's permit can never set | PR 556 `control/xy2-100/host-beat/README.md` (6b4855a); `shop/out/jan4.csv` (499a3a4) | Measured: no list names a Pico or a hub. Second: PR 556's own row X01 is marked "not on the order list" | Two Picos, two leads, a powered hub on Jan 4 | The Jan 4 list's owner | **known, open** (the program part is fixed on PR 556) |
@@ -185,6 +202,7 @@ review rates the host beat and the reset must-fix.
 | E10 | The wire list puts ferrules on the breakers, which Eaton advises against | Bare stranded wire, to the leaflet's torque | **new** |
 | E11 | F1 does not fit on rail C (2.6 mm into the heater supply, 1.8 mm into the duct); K1's and K2's lower terminals are 11.6 mm above the heater supply; the G9SE fills its bay | Check each device's height in PR 506's next pass, before the panel is drilled | **differs**: the Dec 18 review's "The cabinet's layout holds them" was a check along the rails |
 | E12 | K1's and K2's 24 VDC coils (5.8 W each, WEG's catalog) are switched off by small relay contacts with no suppressor: contact wear and noise beside the controllers' wiring | Two of WEG's plug-in suppressors on the Jan 4 order | **known, open** (the installed review asks for one on every coil) |
+| E18 | Smaller points from the terminal check: no row names a thermocouple's minus leg, and the machine mixes the US color code (red is minus) with the IEC one; three relay contacts and two contactor auxiliaries carry less than their makers' minimum current; the output modules' terminal names are not the part's; the trace analyzer's current output follows its range, and nothing tells the Pi which range; F1's DC rating is on the seller's sheet only | Name both legs and colors, and warm each thermocouple by hand before the heaters are connected; lock the analyzer to one range | **new** |
 | L1 to L10 | The status cable is too thick for its gland; the laser harness is undrawn; a second 0 V to PE bond at the board; one head plug's gender open; the analyzer's alarm relay is not fail-safe as shipped; a 5 V input on a 24 V strip; the USB lead's route; two DE-9 plugs that can be swapped; no I/O list rows for the board's edge | see `scan-io-cold.md` | L10 **new**; the others **known, open** (L7's silkscreen is fixed; on L3 the installed review would keep the 0 Ω link and write the second bond down, which is as good) |
 | C6 | With default settings the chiller's own alarm comes 7 to 11 minutes after it stops chilling; the water passes 25 °C in 2 to 3.4 | Constant-temperature mode; alarm at 3 K over | **new** |
 | C7 | The CW-6000 at the chosen seller may be a 220 V unit or sold out | Order only on the seller's word for voltage, current and pump | **known, open** |
@@ -198,7 +216,7 @@ review rates the host beat and the reset must-fix.
 A helper matched every finding against the four reviews and checked each quote word for word; I then read the
 passages behind the labels that matter.
 
-- **Count.** Of 41 items (E3 in three parts; L5 folded into E3), 15 are new, 22 are known and still open, and 4
+- **Count.** Of 45 items (E3 in three parts; L5 folded into E3), 19 are new, 22 are known and still open, and 4
   turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2 and C10 each
   holding one such point besides. None is known and fixed.
 - **Almost nothing the earlier reviews asked for has reached the design files.** PRs 500, 505, 506 and 510
@@ -267,6 +285,10 @@ Electrical (details in `electrical-cold.md`):
   ratings.
 - The output modules switch on from the Pi's 3.3 V (cut-in about 2 V, Weidmüller), and the solid-state relays'
   control side is drawn the right way round and gets its 10 mA from the SOLO's 14 V pulse (Crydom).
+- Every other bought device's terminals, read against its maker's drawing: the two SOLO controllers, the CN708,
+  the contactors, the interface relays' contacts, all six supplies, the G9SE's supply and reset terminals, the
+  trace analyzer's current output, both analog boards, the breakers and the RS-485 adapter all match the wire
+  list (the table under "The terminal check" in `electrical-cold.md`).
 - The door is bonded, and the door's controllers clear what is behind them by 53 mm or more.
 - The cabinet's cord, plug and gland fit each other; the gland is at the top of its range.
 
@@ -334,6 +356,10 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
 - **The UPS** (PR 500 `install/ups.md`): marked `later`; FT-1 runs without it.
 - **What a reversed D1D20 really does** (E14) and **how long the 24 V supply waits between retries**: neither
   maker says.
+- **From the terminal check:** what the OX-6's alarm contact does with the monitor unpowered, and whether its
+  output minus is common with a power terminal (E15, E16: two bench tests); which of A1 and A2 is plus on the
+  Phoenix relays (their site refused the runner; a wrong guess shows at the first I/O test and harms nothing);
+  Eaton's own DC rating for the "-NA-L" breaker; the trace analyzer's largest loop resistance.
 - Nothing here was measured on hardware. Every "calculated" figure is a model with stated inputs.
 
 ## 8. For the other audits
@@ -355,7 +381,11 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
   By my estimate the copper is within about 10 K of the air around it at that distance, so it turns on the
   air's temperature beside the block: measure it in the first heat, or use PTFE sleeves. A sleeve that
   softens there bares a splice next to earthed metal, which is E1's fault.
-- **Gas and oxygen.** The trace analyzer is a used unit with a 30-day return: power it on its own AC cord and
+- **Gas and oxygen.** The room monitor's alarm contact and its power-loss test (E15) and both monitors' current
+  loops (E16) are in this report because they are wiring; the chain they belong to is yours. The trace
+  analyzer's current output follows whichever of its ranges is active, and nothing tells the Pi which: lock it
+  to one range (E18). The OX-6's maker asks for a Class 2 supply, and the cabinet's 24 V is not one (E16).
+  The trace analyzer is a used unit with a 30-day return: power it on its own AC cord and
   check its cell this week, after E13's look inside. Its alarm relay is not fail-safe as shipped, and its
   instrument-fault relay is not wired (L6). The three valves on the Jan 4 list take DIN plugs where PR 506 draws conduit (S2).
 - **Firmware.** E2's pin moves need `pinode.py` and its tests. The fault text and `now_set()` describe the old
@@ -378,7 +408,7 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
 
 | File | What it is |
 |---|---|
-| `electrical-cold.md` | E1 to E14 in full, with the blind reader's check |
+| `electrical-cold.md` | E1 to E18 in full, with the blind reader's check and the terminal check |
 | `actions.csv` | section 3 as a table: when, who, what, which finding, a cost estimate |
 | `cooling-cold.md` | C1 to C11 in full, with my second look at C1 to C5 |
 | `scan-io-cold.md` | S1 to S5 and L1 to L10 in full, with my second look at S1 to S5 |
