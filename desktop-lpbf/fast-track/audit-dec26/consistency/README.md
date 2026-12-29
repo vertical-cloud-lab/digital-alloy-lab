@@ -1112,7 +1112,10 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
 Things outside "does the design agree with itself" that turned up on the way. None is rated here.
 
 - **Safety:** E-01 and the three other statements in the same package (C-30a to c); eyewear band against a
-  1070 ± 10 nm laser, and 2 or 3 pairs (C-09); a back-reflection focus 56 mm under the f-theta if anything flat
+  1070 ± 10 nm laser, and 2 or 3 pairs (C-09; the retry run found that the two repo bands are two Thorlabs
+  documents: the LG1 spec sheet, as a search engine quotes rev K of 2018 (the file did not open), gives OD 7+ for
+  >950-1080 nm and 5+ for >1080-1090 nm, and Thorlabs' selection guide gives 950-1070 nm at OD 7+. The laser's
+  band reaches the sheet's 1080 nm edge, so read the current sheet before buying); a back-reflection focus 56 mm under the f-theta if anything flat
   sits in the converging beam (C-08); the board's gate is not a safety function and the sheet should say so;
   `control/README.md` line 495 assumes performance level d where PR 500's `install/safety-pl.md` line 19 says the
   lid, beam-tube and E-stop functions reach c as drawn; the PERMIT RESET question to the LSO (C-28).
