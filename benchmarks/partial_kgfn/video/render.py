@@ -892,7 +892,7 @@ class S5(Scene):
         # re-tuned, leaves almost none of the regret the methods end with (orc/RESULTS.md)
         self.why1 = cv.text(80, 610, "Regret, ×10⁻³", weight="semibold", alpha=0)
         self.why = []
-        for k, (a, b) in enumerate((("best starting powder, re-tuned", "≤ 0.4"), ("pKGFN at 24 passes", "3.5"),
+        for k, (a, b) in enumerate((("best starting powder, tuned", "≤ 0.4"), ("pKGFN at 24 passes", "3.5"),
                                     ("EIFN at 24 passes", "5.4"))):
             y = 672 + 60 * k
             self.why.append((cv.text(80, y, a, alpha=0), cv.text(900, y, b, ha="right", alpha=0)))

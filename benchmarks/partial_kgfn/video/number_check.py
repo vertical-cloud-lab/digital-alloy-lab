@@ -492,7 +492,7 @@ check("s5", "on screen", "Roughly 97\u201399% with a full search", "a rough extr
       on_screen("Roughly 97\u201399% with a full search"), True, "the Dec 25 check's qualifier for the 99%")
 bp = POWDER["best_design_powder_regret"]
 gs = RS["geo"]["eifn_sab"]["regret_refined"]
-check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d710\u207b\u00b3: best starting powder, re-tuned \u2264 0.4, "
+check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d710\u207b\u00b3: best starting powder, tuned \u2264 0.4, "
       "pKGFN at 24 passes 3.5, EIFN at 24 passes 5.4\u201d",
       f"best design powder, process re-tuned: max {bp['max'] * 1e3:.2f}, median {bp['median'] * 1e3:.2f} (\u00d71e-3); "
       f"geometric means at 24: pKGFN (a) {ga['24'][0] * 1e3:.2f}, EIFN {gs['24'][0] * 1e3:.2f}",
@@ -500,7 +500,7 @@ check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d7
       + cite("RESULTS.md", "16 design powders is within 0.4e-3 of the optimum") + "; "
       + cite("RESULTS.md", "against final regrets of 3.5e-3 for pKGFN (a) and 5.4e-3 for EIFN"),
       spoken("s5_why", "on these functions, composition and powder barely matter")
-      and on_screen('("best starting powder, re-tuned", "\u2264 0.4")') and on_screen('("pKGFN at 24 passes", "3.5")')
+      and on_screen('("best starting powder, tuned", "\u2264 0.4")') and on_screen('("pKGFN at 24 passes", "3.5")')
       and on_screen('("EIFN at 24 passes", "5.4")') and on_screen("Regret, \u00d710\u207b\u00b3"),
       bp["max"] <= 0.4e-3 and f"{ga['24'][0] * 1e3:.1f}" == "3.5" and f"{gs['24'][0] * 1e3:.1f}" == "5.4")
 check("s5", "both", "that also makes reusing powder look free, which may not hold for real alloys / "

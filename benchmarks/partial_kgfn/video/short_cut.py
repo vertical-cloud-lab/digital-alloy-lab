@@ -86,7 +86,7 @@ def check() -> int:
     import difflib
     import numpy as np
     from faster_whisper import WhisperModel
-    from .transcript_check import KNOWN, words
+    from .transcript_check import KNOWN, KNOWN_HEARD, KNOWN_LINE, words
     sr = 16000
     out = BUILD / "pkgfn_campaigns_short.mp4"
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(out), "-vn", "-ac", "1", "-ar", str(sr),
@@ -106,13 +106,19 @@ def check() -> int:
            for ln in sc["lines"]}
     line = {ln["id"]: ln for sc in json.loads((HERE / "timeline.json").read_text())["scenes"] for ln in sc["lines"]}
     s_w, h_w = [w for i in ids for w in words(sub[i])], words(text)
+    s_id = [i for i in ids for _ in words(sub[i])]      # the line each script word comes from
     sm = difflib.SequenceMatcher(None, s_w, h_w, autojunk=False)
     diffs, n_err, unexplained = [], 0, 0
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
             continue
         n_err += max(i2 - i1, j2 - j1)
-        note = next((v for k, v in KNOWN.items() if k in s_w[i1:i2]), None)
+        note = next((v for (lid, k), v in KNOWN_LINE.items()
+                     if any(lid == s_id[i] and k == s_w[i] for i in range(i1, i2))), None)
+        if note is None:
+            note = next((v for k, v in KNOWN.items() if k in s_w[i1:i2]), None)
+        if note is None and i1 == i2:
+            note = next((v for k, v in KNOWN_HEARD.items() if k in h_w[j1:j2]), None)
         unexplained += note is None
         diffs.append((" ".join(s_w[i1:i2]) or "∅", " ".join(h_w[j1:j2]) or "∅", note or "**to check**"))
 

@@ -9,7 +9,8 @@ scene changes), and checks each box against the 1920x1080 frame and against ever
 Boxes are matplotlib's line boxes, which include the font's full ascent and descent, so two lines
 stacked at body spacing can touch by a few pixels while their letters stay apart. A pair that
 overlaps by at most 8 px vertically, between two lines stacked one above the other, is listed as
-"line boxes touch"; anything else is an overlap to fix. Writes ``frame_check.md`` with the
+"line boxes touch"; anything else is an overlap to fix. Two texts on the same line with less than
+20 px between them are listed as "too close", also to fix. Writes ``frame_check.md`` with the
 results and the record of the visual check below (frames from the finished MP4s, looked at by eye).
 """
 
@@ -27,6 +28,7 @@ import matplotlib.text as mtext  # noqa: E402
 from benchmarks.partial_kgfn.video import render as R  # noqa: E402
 
 TOUCH_PX = 8
+GAP_PX = 20      # least space between two texts side by side on one line
 # what was looked at by eye, from the finished files (update when the video changes)
 VISUAL = """\
 ## Visual check, from the finished files
@@ -86,6 +88,8 @@ def check_scene(sid: str, cues: R.Cues, data: dict, step: float) -> dict:
                     stacked = abs((p[3] + p[5]) - (q[3] + q[5])) / 2 > 20
                     kind = "line boxes touch" if (h <= TOUCH_PX and stacked) else "overlap"
                     pairs[(*sorted((p[0], q[0])), kind)].append((t, h))
+                elif h > 0.5 * min(p[5] - p[3], q[5] - q[3]) and -w < GAP_PX:
+                    pairs[(*sorted((p[0], q[0])), "too close")].append((t, -w))
     R.plt.close(sc.cv.fig)
     return {"T": T, "frames": n, "pairs": pairs, "offs": offs}
 
@@ -103,11 +107,13 @@ def main() -> int:
     for sid in a.scenes:
         r = check_scene(sid, R.Cues(by_id[sid]), data, a.step)
         n_touch = sum(k[2] == "line boxes touch" for k in r["pairs"])
-        n_over = sum(k[2] == "overlap" for k in r["pairs"])
+        n_over = sum(k[2] != "line boxes touch" for k in r["pairs"])
         bad += n_over + len(r["offs"])
         rows.append(f"| {sid} | {r['T']:.1f} | {r['frames']} | {len(r['offs'])} | {n_over} | {n_touch} |")
         for (p, q, kind), v in sorted(r["pairs"].items(), key=lambda kv: kv[1][0][0]):
             detail.append(f"| {sid} | {v[0][0]:.1f}–{v[-1][0]:.1f} | {kind} | {max(h for _, h in v):.0f} | "
+                          f"{p.replace('|', '/')} | {q.replace('|', '/')} |" if kind != "too close" else
+                          f"| {sid} | {v[0][0]:.1f}–{v[-1][0]:.1f} | {kind} | {min(g for _, g in v):.0f} | "
                           f"{p.replace('|', '/')} | {q.replace('|', '/')} |")
         for s, ts in r["offs"].items():
             detail.append(f"| {sid} | {ts[0]:.1f}–{ts[-1]:.1f} | off the frame | | {s} | |")
@@ -119,12 +125,14 @@ def main() -> int:
            "1920x1080 frame and against every other text drawn in the same frame. Line boxes include "
            "the font's full ascent and descent, so lines stacked at body spacing can touch by a few "
            f"pixels with their letters apart: those (at most {TOUCH_PX} px, one line above the other) are "
-           "listed as \"line boxes touch\" and were looked at on stills.", "",
+           "listed as \"line boxes touch\" and were looked at on stills. Two texts side by side on one line "
+           f"with less than {GAP_PX} px between them count as \"too close\", and as a problem.", "",
            f"**{bad} overlap(s) or text(s) off the frame.**", "",
-           "| scene | length (s) | frames checked | texts off the frame | overlaps | line boxes touch |",
+           "| scene | length (s) | frames checked | texts off the frame | overlaps or too close | line boxes touch |",
            "|---|---|---|---|---|---|", *rows, ""]
     if detail:
-        out += ["Every pair flagged, with the time range in the scene (s) and the largest vertical overlap (px):", "",
+        out += ["Every pair flagged, with the time range in the scene (s) and the largest vertical overlap (px; "
+                "for \"too close\", the smallest gap between them):", "",
                 "| scene | time in scene (s) | kind | px | text | text |", "|---|---|---|---|---|---|", *detail, ""]
     out += [VISUAL]
     (R.HERE / "frame_check.md").write_text("\n".join(out))
