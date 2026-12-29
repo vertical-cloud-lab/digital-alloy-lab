@@ -188,6 +188,14 @@ def main():
         ring, still = R_face * 400.0 * ring_per_watt, R_face * 400.0 * per_watt
         res["ghost_under_0p5mm_circle"]["at_400W_kW_cm2"][label] = {"circle": ring, "parked": still}
         print(f"     {label:24s}: {ring:5.1f} kW/cm2 on the circle, {still:5.0f} parked")
+    # how long a spot that small takes to settle (w0^2 / 4 alpha), against the beam's dwell on it (2 w0 / v)
+    settle = {name: (w0 * 1e-3) ** 2 / (4 * k_ / (rho * cp)) * 1e3 for name, k_, rho, cp in
+              (("N-BK7", 1.11, 2510.0, 858.0), ("fused silica", 1.38, 2200.0, 740.0))}
+    dwell = {f"{v} mm/s": 2 * w0 / v * 1e3 for v in (100, 300, 1000)}
+    res["ghost_under_0p5mm_circle"]["settling_time_ms"] = settle
+    res["ghost_under_0p5mm_circle"]["dwell_ms"] = dwell
+    print("     a spot that size settles in " + ", ".join(f"{v:.2f} ms ({k_})" for k_, v in settle.items())
+          + "; the beam dwells " + ", ".join(f"{v:.2f} ms at {k_}" for k_, v in dwell.items()))
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "field_ghosts.json").write_text(json.dumps(res, indent=1))
 
