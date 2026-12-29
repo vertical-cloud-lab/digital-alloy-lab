@@ -21,7 +21,8 @@ P = 400.0            # W, YLR-400-SM-EOS nominal CW output (parts.csv L1)
 M2 = 1.1             # IPG single-mode, M^2 < 1.1
 D_COL = 5e-3         # m, IPG's standard collimated beam (README section 3.2; 73-76 um spot at f = 254 mm)
 F_FT = 0.254         # m, LINOS F-Theta-Ronar 4401-288-000-20
-BARE_DIV = 0.140     # rad full angle, bare fibre output, as PR 266 assumed for an IPG QBH (only if the collimator is off)
+BARE_DIV = 0.140     # rad full angle at 1/e^2 (86 % of the power), bare fiber output: PR 266's figure for an IPG QBH
+                     # (safety_calcs.py, "rad full angle, 86 %"); it matters only if the collimator is off
 R_SPEC = 0.9         # specular reflectance of bare Al at 1070 nm (assumed, as PR 266 and process/README.md)
 
 # Stop time of the safety path (FT-1 audit 5 F1, audit 1 E-01; the sheet used to say 20 ms, the relay alone).
@@ -82,10 +83,11 @@ def main():
         ("NHZ, direct beam through the f-theta, from the focus", f"{nohd_gauss(P, 2 * th):.0f} m",
          f"{2 * th * 1e3:.1f} mrad full angle at 1/e², {2 * th / SQRT2 * 1e3:.1f} mrad at 1/e"),
         ("NHZ, specular off a bare Al plate (R 0.9)", f"{nohd_gauss(R_SPEC * P, 2 * th):.0f} m", "from the focus, same angles"),
-        ("NHZ, bare fibre end (collimator off)", f"{nohd(P, BARE_DIV):.0f} m", "140 mrad full angle (PR 266's assumption)"),
+        ("NHZ, bare fiber end (collimator off)", f"{nohd_gauss(P, BARE_DIV):.0f} m",
+         f"{BARE_DIV * 1e3:.0f} mrad full angle at 1/e² (PR 266's figure), {BARE_DIV / SQRT2 * 1e3:.0f} mrad at 1/e"),
     ]
-    for rho in (0.1, 0.5):
-        rows.append((f"NHZ, diffuse off powder (rho {rho})", f"{math.sqrt(rho * P / (PI * MPE_EYE)) / 100:.2f} m", "Lambertian, normal viewing"))
+    for rho, what in ((0.1, "powder (rho 0.1)"), (0.5, "powder (rho 0.5)"), (1.0, "any surface (rho 1, the upper bound)")):
+        rows.append((f"NHZ, diffuse off {what}", f"{math.sqrt(rho * P / (PI * MPE_EYE)) / 100:.2f} m", "Lambertian, normal viewing"))
     for lab, pw in (("Eyewear OD, direct 400 W", P), ("Eyewear OD, specular 0.9 x 400 W", R_SPEC * P),
                     ("Eyewear OD, 40 W (ftctl's 10 % floor; no step runs it with the box open)", 40.0),
                     ("Eyewear OD, 4 W (1 %)", 4.0)):

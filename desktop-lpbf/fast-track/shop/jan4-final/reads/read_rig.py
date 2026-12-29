@@ -13,9 +13,10 @@ One page at a time, and at least 2 to 4 s between two pages of the same seller. 
 CAPTCHA or a login wall stops that seller: one screenshot is kept under /tmp/rig-shots/ and the seller's other
 lines are written as "not read".
 
-The lines read are those of status BUY, HOLD, ONLY IF or PICK that have a link and no read of today in
-`shop/out/jan4-final.csv` (the rows `read_pages.py` wrote as "not read"). Digi-Key and Mouser are left to
-`read_dk_mouser.py`.
+The lines read are those of status BUY, HOLD, ONLY IF or PICK that have a link and no read of today (Dec 29, or
+$RIG_TODAY) in `shop/out/jan4-final.csv`: the rows `read_pages.py` wrote as "not read". Digi-Key and Mouser are
+left to `read_dk_mouser.py`. A page that is not of one part (a dead link, a search with no result, a catalog
+filter, a policy page) is written as "not read" with the reason, so the line does not claim a read.
 
 `rig.csv` has the columns of `pages.csv` and the same rule for a price: it is written only when the page is of the
 part the line names and the price is within 30 % of the list's; otherwise the line keeps its price and the stock
@@ -47,7 +48,7 @@ TODAY = os.environ.get("RIG_TODAY", "2026-12-29")      # the day of the reads th
 CHECK_TITLE = re.compile(r"just a moment|attention required|access denied|pardon our interruption|robot check|"
                          r"security check|human verification|are you a human|vercel security checkpoint|"
                          r"access to this page has been denied|request unsuccessful|bot verification|"
-                         r"verify your identity|captcha|403 forbidden|request blocked|blocked", re.I)
+                         r"verify your identity|captcha|403 forbidden|request blocked", re.I)
 CHECK_BODY = re.compile(r"verify(ing)? (that )?you are (a )?human|press (&|and) hold|are you a robot|unusual traffic|"
                         r"checking your browser|enable javascript and cookies to continue|captcha|"
                         r"access denied|you have been blocked|request unsuccessful|not a robot|"
@@ -278,7 +279,8 @@ def read_fastenal(t, r, d):
             i += 1
         else:
             i += 1
-    return dict(prices=prices, stock=stock, lead="; ".join(lead), match=match,
+    pack = (prices[0][0], f"sold as a {m.group(2)} for ${prices[0][0]:,.2f}") if m.group(3) else None
+    return dict(prices=prices, stock=stock, lead="; ".join(lead), match=match, pack=pack,
                 extra=", ".join(f"${v:,.2f}{u}" for v, u in prices))
 
 
@@ -348,7 +350,9 @@ def read_msc(t, r, d):
     seg = seg[:seg.find("Add to List")] if "Add to List" in seg else seg[:200]
     ls = [x.strip() for x in seg.split("\n") if x.strip() and not re.match(
         r"Enter |Apply|Disclaimer|Lead times are estimates|Item cut", x.strip())]
-    return dict(prices=prices, stock=ls[0] if ls else "", lead="; ".join(ls[1:3]), match=match,
+    pack = (fnum(m.group(3)), f"sold in multiples of {mult.group(1)} (${fnum(m.group(3)):,.2f} for the least order)") \
+        if mult and len(prices) > 1 else None
+    return dict(prices=prices, stock=ls[0] if ls else "", lead="; ".join(ls[1:3]), match=match, pack=pack,
                 extra=", ".join(f"${v:,.2f}{u}" for v, u in prices))
 
 
@@ -357,6 +361,11 @@ def read_speedy(t, r, d):
     name = name.group(1).strip() if name else ""
     base = re.search(r"Base Price:\s*\n?\$([\d,.]+)", t)
     cuts = [(fnum(v), f" for {n} in.") for n, v in re.findall(r'(?m)^(\d+)"\n[^\n]*\n[\d.]+ lbs\nPrice: \$([\d,.]+)', t)]
+    plates = [(fnum(v), f" for a {a} x {b} in. plate") for a, b, v in re.findall(
+        r'(?m)^(\d+)"x(\d+)" Plate\n[^\n]*\n[\d.]+ lbs\nPrice: \$([\d,.]+)', t)]
+    if plates and not (base or cuts):               # a plate page: the sizes it stocks, each with a price
+        return dict(prices=plates, stock="no stock text on the page (an order form is shown for every size)",
+                    match=False, name=name, extra=", ".join(f"${v:,.2f}{u}" for v, u in plates))
     want = re.search(r"\((\d+) in\.\)", r["part_number"])
     if want:
         prices = [c for c in cuts if c[1] == f" for {want.group(1)} in."]
@@ -369,8 +378,7 @@ def read_speedy(t, r, d):
         return dict(prices=[], stock="no price on the page (a list of sizes, not one size)" if "Now In:" in t else
                     "no price on the page", match=False, name=name)
     return dict(prices=prices, stock="no stock text on the page (an order form is shown for every length)",
-                match=is_part(r["part_number"], d["final_url"], name), name=name, extra=extra,
-                other=[c for c in cuts if c not in prices])
+                match=is_part(r["part_number"], d["final_url"], name), name=name, extra=extra)
 
 
 def read_thorlabs(t, r, d):
@@ -425,7 +433,7 @@ TEXT_RULES = {  # host: (price, stock, lead) regexes on the page's text; {pn} is
     "omc-stepperonline.com": (r"(?m)^{pn}\n(?:[^\n$]*\n){{0,7}}\$([\d,.]+)", r"(?m)^{pn}\n(In Stock|Out of Stock)$", ""),
     "winford.com": (r"(?m)^{pn}\t[^\n]*?\$([\d,.]+)", r"(All of the above items are normally stocked)", ""),
     "l-com.com": (r"{pn}\nAvailable to Ship\n[\d,]+\n(?:[^\n$]*\n){{0,3}}\$([\d,.]+)", r"(Available to Ship\n[\d,]+)", ""),
-    "gemssensors.com": ("", "", r"Lead time:\n([^\n]+)"),
+    "gemssensors.com": ("", "", r"(Lead time:\n[^\n]+)"),
     "conrad.com": ("", r"(\d[\d,.]* (?:meter|pieces?) in stock)", r"(Dispatches on [^\n]+)"),
 }
 
@@ -455,8 +463,8 @@ def read_generic(t, r, d):
         out["said"] = f"the page shows € {eur.group(1)} ({eur.group(2).strip(' .')}), not a dollar price"
     rule = TEXT_RULES.get(d["host"])
     if rule:
-        tok = [w for w in tokens(pn)] or [pn]
-        for w in tok:
+        flag = out["stock"]                         # the structured data's flag, kept in brackets after the page's text
+        for w in tokens(pn) or [pn]:
             px, sx, lx = (x.format(pn=re.escape(w)) if x else "" for x in rule)
             m = re.search(px, t) if px else None
             if m and not out["prices"]:
@@ -464,10 +472,10 @@ def read_generic(t, r, d):
                 out["match"] = True if "{pn}" in rule[0] else out["match"]
             m = re.search(sx, t) if sx else None
             if m:
-                out["stock"] = " ".join(m.group(1).split()) + (f" ({out['stock']})" if out["stock"] else "")
+                out["stock"] = " ".join(m.group(1).split()) + (f" ({flag})" if flag else "")
             m = re.search(lx, t) if lx else None
             if m and not out["lead"]:
-                out["lead"] = m.group(1).strip()
+                out["lead"] = " ".join(m.group(1).split())
             if out["prices"]:
                 break
     return out
@@ -499,7 +507,7 @@ def row_for(r, d):
     if d["status"] == 404 or d["final_url"].rstrip("/").endswith("/404"):
         out["note"] = "dead link: the page answered HTTP 404"
         return out
-    if re.search(r"\b0 results\b|no results found", t, re.I):
+    if re.search(r"search|[?&]q=", d["final_url"], re.I) and re.search(r"\b0 results\b|no results found", t, re.I):
         out["note"] = "dead link: the seller's search finds nothing for the part number"
         return out
     if "/policies/" in d["final_url"]:
@@ -519,7 +527,8 @@ def row_for(r, d):
     if match and near:
         best = min(near, key=lambda p: abs(p[0] - old))
         out["price_each_usd"] = f"{best[0]:.2f}"
-        out["_unit"] = best[1]
+        if g.get("pack") and abs(best[0] - g["pack"][0]) > 0.005 * best[0]:
+            stock += "; " + g["pack"][1]            # the price taken is the unit price: the page sells a pack
     elif ps:
         shown = ", ".join(f"${v:,.2f}{u}" for v, u in ps[:4])
         why = "the page's part number was not matched" if not match else "a pack, length or variant may differ"
@@ -531,7 +540,6 @@ def row_for(r, d):
     name = g.get("name") or d["title"]
     out.update(how=HOW, stock=stock, lead=g.get("lead", ""),
                note=(name.strip()[:110] + (f" | {g['extra']}" if g.get("extra") else "")).strip(" |"))
-    out["_old"], out["_ps"] = old, ps
     return out
 
 
@@ -597,7 +605,7 @@ def look(urls, show=r"\$\s?\d|in stock|out of stock|backorder|ships|deliver|lead
         browser = pw.chromium.connect_over_cdp(CDP)
         ctx = browser.contexts[0]
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
-        for n, url in enumerate(urls):
+        for url in urls:
             h = host(url)
             if h in stopped:
                 print(f"== {url}\n   not opened: the seller was stopped")
