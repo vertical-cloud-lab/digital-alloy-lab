@@ -318,13 +318,23 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   case).
 - **What goes wrong:** the relief's 18.5 mbar setting stands on an exhaust that isn't the one on the list. With the
   listed parts the box runs at 20-22 mbar at 86 L/min with a clean filter, so the relief lifts and vents unfiltered
-  fume from the door top, or the filter has no room to load before it does.
+  fume from the door top, or the filter has no room to load before it does. How fast it loads is not in the files: PR 517
+  4395741 sets the change point by pressure and leaves any cap by mass or by builds to the dust hazard analysis
+  (`gas-monitoring/README.md:340-342`), which has "grams of condensate a build (*estimate*)" (PR 505 59cf1d8
+  `procedures/08b-dust-hazard-analysis.md:142`). My estimate, added in the second pass, is a
+  rise of 0.5-5 mbar over one three-bar build in the middle case, and 0.1-50 mbar across the whole spread, against
+  the 1.5 mbar PR 517 allows on the T3 even with the bigger bores
+  ([`checks/filter_loading.py`](checks/filter_loading.py): a cake of 20-100 nm condensate on 0.10-0.20 m² of
+  element; suspected, not measured). On the Ø40 the 7.5 mbar allowed lasts tens to hundreds of coupon builds in all
+  but the worst case. So the T3 may need more filter area as well as bigger ports.
 - **How I know:** read on the files (the repo's own FLOW.md says so; PR 505's P-08a calls it "don't run"), and
   calculated from the listed bores ([`checks/gas_checks.py`](checks/gas_checks.py) §5: 20.3-21.7 mbar; the gas
   helper's rebuild gave 15.3-18.3 mbar, still without room). At 27 L/min the Ø40 sits near 8.5 mbar.
 - **Smallest fix:** a low-crack check valve (2 mbar or less; then the analyzer needs its pump, O-2) or a housing
   with 3/4 in. ports; measure the clean element at 86 L/min on the bench; and re-set the relief after the Wiegmann
-  door's proof test (G-8). Add the duct's drop (G-1). Measure the listed check valve's cracking pressure on the
+  door's proof test (G-8). Add the duct's drop (G-1). On the first builds, write down the box gauge at the build
+  flow every half hour: that is the element's loading rate, and it decides whether one element or two in parallel
+  (the parts list's own fallback, `parts.csv` G4) serves the T3. Measure the listed check valve's cracking pressure on the
   bench when it arrives: the 6.9 mbar (0.1 psi) is a reseller's listing (`FLOW.md:63`; I read the same figure on
   that listing today), the maker's catalog table gives none, and it is a third of the T3's budget and most of the
   Ø40's. It is a compressor check valve with a spring, so a higher figure would not be a surprise, and its flow
@@ -917,6 +927,7 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 | [`checks/heat_checks.py`](checks/heat_checks.py) | heater faults against the limit, cartridge gap, box temperature, growth at the blade |
 | [`checks/dwell_time.py`](checks/dwell_time.py) | T3 build time under the supervisor's dwell rule, and why the earlier 18.5 h is too long |
 | [`checks/powder_balance.py`](checks/powder_balance.py) | one hopper fill against a T3 and a Ø40 build |
+| [`checks/filter_loading.py`](checks/filter_loading.py) | how fast fume uses up the filter element's allowed rise (an estimate with a wide spread) |
 | [`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) | runs the supervisors of PR 510, 556 and 562 with no percent sensor, and their vents with the air the breather can pass |
 | [`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py) | runs PR 510's supervisor with the bought stage stalled in a spreading stroke: how many scans fire before it notices |
 | [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when; and which argon valve a safe stop leaves open |
