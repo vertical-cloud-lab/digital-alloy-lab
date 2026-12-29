@@ -563,30 +563,42 @@ class Renderer:
         pl.clear_actors()
         pl.add_light  # keep lights
         M = op.M
-        actors = {}
+        # a maker's model (`models` in the op) replaces the built meshes it names; the checks keep the built boxes
+        gone = {k for m in op.spec.get("models", []) for k in m.get("replaces", [])}
+
+        def add(k, m, **kw):
+            if k not in gone:
+                pl.add_mesh(m, color=MD.C.get(k, "#888888"), **kw)
         if M["kind"] == "mill":
             c = np.asarray(op.hold.get("center", (0, 0)), float)
             tb = MD.mill_table(op.machine, op.z_table, center=tuple(c))
             for k, m in tb.items():
-                pl.add_mesh(m, color=MD.C[k], smooth_shading=False, specular=0.25, specular_power=20)
+                add(k, m, smooth_shading=False, specular=0.25, specular_power=20)
             for k, m in MD.mill_enclosure(op.z_table, center=tuple(c), machine=op.machine).items():
-                pl.add_mesh(m, color=MD.C[k], smooth_shading=False, ambient=0.15)
+                add(k, m, smooth_shading=False, ambient=0.15)
         if M["kind"] == "lathe":
             j = op.hold.get("jaws")
             if j:
                 for k, m in MD.lathe_chuck(j["face_z"], j["r_in"]).items():
-                    pl.add_mesh(m, color=MD.C[k], smooth_shading=True, specular=0.3)
-            way = MD.box((-60, 260, -500), (420, 270, 300))
-            pl.add_mesh(way, color=MD.C["sheet"], ambient=0.15)
+                    add(k, m, smooth_shading=True, specular=0.3)
+            add("sheet", MD.box((-60, 260, -500), (420, 270, 300)), ambient=0.15)
         if M["kind"] == "saw":
             rest = op.spec.get("bar_rest")
             if rest:
                 pl.add_mesh(MD.box(rest["lo"], rest["hi"]), color=MD.C["stock"], smooth_shading=False, specular=0.4)
                 bed = MD.bandsaw_bed(rest["lo"], rest["hi"], (rest["lo"][1] + 40, rest["hi"][1] - 10))
                 for k, m in bed.items():
-                    pl.add_mesh(m, color=MD.C[k], smooth_shading=False, specular=0.25)
+                    add(k, m, smooth_shading=False, specular=0.25)
         for k, m in op.meshes.items():
-            pl.add_mesh(m, color=MD.C.get(k, "#888888"), smooth_shading=False, specular=0.35, specular_power=25)
+            add(k, m, smooth_shading=False, specular=0.35, specular_power=25)
+        for spec in op.spec.get("models", []):
+            path = (self.job.dir / spec["path"]).resolve()
+            mesh = step_mesh(path) if path.suffix.lower() in (".step", ".stp") else pv.read(str(path))
+            mesh = mesh.scale(spec.get("scale", 1.0), inplace=False)
+            if "transform" in spec:
+                mesh = mesh.transform(np.asarray(spec["transform"], float), inplace=False)
+            pl.add_mesh(mesh, color=MD.C.get(spec.get("color", "vise"), spec.get("color")), smooth_shading=True,
+                        specular=0.3)
         T = np.eye(4)
         T[:3, :3] = op.R
         T[:3, 3] = op.t
@@ -704,6 +716,9 @@ def hud(img, job: Job, op: Op, move, tnow, total, lapse, findings, flash=None, l
     kind = op.M.get("kind", "mill")
     hold = {"lathe": "chuck, turret", "saw": "saw, bed"}.get(kind, "vise")
     note = f"machine, {hold}, holders, tools: approximate (makers' published sizes)"
+    if op.spec.get("models"):
+        note = "makers' CAD: " + ", ".join(m.get("label", Path(m["path"]).stem) for m in op.spec["models"]) + \
+               "; the rest approximate"
     nw = d.textlength(note, font=font(20))
     d.text((W - 36 - nw, H - 62), note, font=font(20), fill=dim)
 

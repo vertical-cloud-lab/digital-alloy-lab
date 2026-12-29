@@ -28,6 +28,10 @@ The material carries over from op to op. For each op it gives:
 - `holders`: the holder per tool, from `tooling.HOLDERS`. By default an end mill gets an end-mill holder and
   anything else an ER32 collet chuck;
 - `keep` (optional): the box that leaves the op, such as the blank off the bar;
+- `models` (optional): makers' meshes (STL, or STEP) drawn instead of the built ones they `replace`, each with
+  `path` (under `vendor-cache/`, never committed here), `replaces` (such as `["vise", "jaw"]`), `label`,
+  and optional `scale` and 4 × 4 `transform` into the setup frame. The checks still use the built boxes, so make
+  sure the two agree;
 - `camera` (optional).
 
 `features` names regions of the part, so the leftover list can say "the slot" instead of giving coordinates.
@@ -59,8 +63,8 @@ None of these are makers' CAD yet, and every frame says so. The sources were rea
 | Tools | the program's diameter, stick-out and flute length. Flutes are drawn, not modeled |
 | Bandsaw | no make recorded: a generic horizontal saw |
 
-To use a maker's model, mesh it into `vendor-cache/` and point the job at it. Measure the shop's real holders
-and stick-outs before trusting a holder finding.
+To use a maker's model, put it in `vendor-cache/` and list it in the op's `models`. Measure the shop's real
+holders and stick-outs before trusting a holder finding.
 
 ## Not simulated yet
 

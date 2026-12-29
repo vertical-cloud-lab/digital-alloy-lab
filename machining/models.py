@@ -1,8 +1,8 @@
 """3-D models of the machines, workholding, holders and tools, built from the makers' published dimensions.
 
 None of these are the makers' own CAD: each says so on screen ("approximate"). The numbers and their sources are in
-MACHINES, VISES and tooling.HOLDERS; README.md lists the sources. To use a maker's model instead, put its mesh in
-the job (`"mesh"` with a path under vendor-cache/) and it replaces the built one.
+MACHINES, VISES and tooling.HOLDERS; README.md lists the sources. To draw a maker's model instead, list it in the
+op's `models` (README.md, "The job file"): it replaces the built meshes it names.
 """
 from __future__ import annotations
 
