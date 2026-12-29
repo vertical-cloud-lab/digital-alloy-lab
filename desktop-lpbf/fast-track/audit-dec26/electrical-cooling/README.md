@@ -35,11 +35,11 @@ ground studs). The wire list has to be regenerated before the cabinet is wired f
    instruments' supply current gets home only through a USB cable's ground. Every one of these fixes is free,
    and all are needed before the cabinet is wired.
 4. **The used laser's 30 days are running, and three cheap steps decide whether it is tested safely in time
-   (E6, C3, S5).** It was due Dec 28, so the seller's 30 days from delivery end about Jan 27 to 30. Order both possible cords on Jan 4
-   instead of holding the cord. Test its water circuit with 2 bar of air before any water goes in. Measure its
-   modulation input before the scan controller's 12 V gate is ever plugged into it. Its first test at power also
-   waits for the chiller and the loop's parts, which the Jan 4 list puts in hand about Jan 12: a week's slip
-   there moves that test into the window's last days.
+   (E6, C3, S5).** It was due Dec 28, so the seller's 30 days from delivery end about Jan 27 to 30. Order both
+   possible cords on Jan 4 instead of holding the cord. Test its water circuit with 2 bar of air before any water
+   goes in. Measure its modulation input before the scan controller's 12 V gate is ever plugged into it. Its
+   first test at power also waits for the chiller and the loop's parts, which the Jan 4 list puts in hand about
+   Jan 12: a week's slip there moves that test into the window's last days.
 5. **The Jan 4 order list and the cooling loop are not what will be built (E9 and C4).** The list is made from
    the base branch and lacks 29 of the 39 parts that the install and wiring branches mark "now", among them the
    heater breaker, the terminal blocks for the laser's and scan controller's signals, the Pi's input board and
@@ -58,8 +58,9 @@ ground studs). The wire list has to be regenerated before the cabinet is wired f
   PR 653 `43c39a4`. Every head matched the commit named in the task; the task named no commit for PR 653.
   PRs 498, 504, 511 and 562 (fasteners, shop programs, hopper, build modules) hold nothing in this topic.
 - **Cold first.** The three topic files were written and pushed before any earlier review was opened:
-  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 to E18 were added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11; C12 and the joint table [`cooling-joints.md`](cooling-joints.md) came in the retry run) and
-  [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
+  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 to E18 were added afterwards),
+  [`cooling-cold.md`](cooling-cold.md) (C1 to C11; C12 and the joint table [`cooling-joints.md`](cooling-joints.md)
+  came in the retry run) and [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
   done by a helper; I then checked their top five items myself (the "second look" at the end of each file).
 - **My own checks.** Sixteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
   tables and from makers' sheets, with nothing imported from the repo. Makers' sheets were read first-hand:
@@ -71,15 +72,15 @@ ground studs). The wire list has to be regenerated before the cabinet is wired f
   was given six questions and the design files, not my findings; it read the sheets and did its own sums, and
   agreed on all six (E1, E2, E3, E4, E6, S1). The others have a second calculation, a second search or a named
   bench test in the table below.
-- **Then the earlier reviews.** The Dec 18 shop review (`shop/rubber-duck-dec18.md`; written Dec 19, so some
-  files call it the Dec 19 review), the assumptions audit
-  (PR 561), the ablation study (PR 564) and the scan controller's reviews (PR 653) were opened only after the
-  cold files were pushed. Every finding is labeled in section 4 and compared in section 5.
+- **Then the earlier reviews.** The Dec 18 shop review (`shop/rubber-duck-dec18.md`; written Dec 19, so some files
+  call it the Dec 19 review), the assumptions audit (PR 561), the ablation study (PR 564) and the scan controller's
+  reviews (PR 653) were opened only after the cold files were pushed. Every finding is labeled in section 4 and
+  compared in section 5.
 - **After the comparison** I went on checking: each instrument's supply against its maker's manual (which found
-  E13), the solid-state relays' terminals against their maker's sheet (which found E14), a time-domain simulation of the head's supply rail, and a sweep of every conductor against what
-  its supply can hold. A helper then read every other bought device's terminals in the wire list against its
-  maker's drawing, with the solid-state relays given to it blind: it found E14 again on its own, and E15 to E18.
-  I read the pages behind each of those myself.
+  E13), the solid-state relays' terminals against their maker's sheet (which found E14), a time-domain simulation
+  of the head's supply rail, and a sweep of every conductor against what its supply can hold. A helper then read
+  every other bought device's terminals in the wire list against its maker's drawing, with the solid-state relays
+  given to it blind: it found E14 again on its own, and E15 to E18. I read the pages behind each of those myself.
 - **The retry run (Dec 29, from 01:10 UTC)** picked up from the first run's last commit (dcaffcd). It finished
   the head cable's length sweep that the first run had left uncommitted, which changed E3's fix, and then sized
   that fix: four capacitors of about 2,200 µF, two a rail, with their ripple current, the supplies' start-up into
@@ -159,16 +160,15 @@ The same steps are in [`actions.csv`](actions.csv), one row each, for the run th
   hinge, and one on the door for the braid's other end (E8). Its other hole tables were drawn for the Saginaw
   door: passed to the shop audit (section 8).
 
-**At commissioning:** set each HDR-150-15 to 15.90 V with a meter before the head is plugged in (its trimmer
-goes to 18 V; the head's limit is 16.5 V), and the Pi's supply to 5.15 to 5.20 V (E3, E7); set the relief on a
-dummy loop, read the dead-head pressure, and connect the laser only if it reads under 3.3 bar (C1); test the booster's start in both
-power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at 10 % power into the dump, stop
-the booster and log which trip acts first (C5); scope both rails at the head's plug (E3). Before the first argon,
-pull the room oxygen monitor's power plug and see the argon permit (K4) drop, then bring its sensor under 19.5 %
-and see K4 drop at once (E15); on the bench, switch the room monitor's 4-20 mA output on in its menu and see its loop read about 17.4 mA in room
-air (E16);
-lock the trace analyzer to one range, write it into row G-05, and check with the power off whether its terminals
-13 and 30 are common (E18). Before the heaters are
+**At commissioning:** set each HDR-150-15 to 15.90 V with a meter before the head is plugged in (its trimmer goes
+to 18 V; the head's limit is 16.5 V), and the Pi's supply to 5.15 to 5.20 V (E3, E7); set the relief on a dummy
+loop, read the dead-head pressure, and connect the laser only if it reads under 3.3 bar (C1); test the booster's
+start in both power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at 10 % power into the
+dump, stop the booster and log which trip acts first (C5); scope both rails at the head's plug (E3). Before the
+first argon, pull the room oxygen monitor's power plug and see the argon permit (K4) drop, then bring its sensor
+under 19.5 % and see K4 drop at once (E15); on the bench, switch the room monitor's 4-20 mA output on in its menu
+and see its loop read about 17.4 mA in room air (E16); lock the trace analyzer to one range, write it into row
+G-05, and check with the power off whether its terminals 13 and 30 are common (E18). Before the heaters are
 connected, do E14's lamp test and warm each thermocouple by hand to see its reading rise (E18). In PR 508's bond
 check, measure every frame section that carries a bonded part, not only the one with the lug, as its check 2
 already asks (E8). In the first hour at power, log the head's TEMPOK and the marks' drift (C12).
