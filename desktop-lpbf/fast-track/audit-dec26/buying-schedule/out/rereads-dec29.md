@@ -72,3 +72,20 @@ went from 26 to 24 at Digi-Key.
 | Phoenix 1757019 / 1803594 / 1803604 | the board's J1, J3 and J4 plugs | 56,724 / 33,375 / 1,583 | - |
 | FTDI US232R-100-BULK | the laser's USB to RS-232 cable | 631 at $26.80 | - |
 | Raspberry Pi SC1631 (Pico 2) | the heartbeat adapter and the bench list | 17,785 at $6.12 | - |
+
+### The last read before the final report, 02:08 to 02:10 UTC Dec 29
+
+The same parts through the distributors' APIs (`out/dk-last-recheck.jsonl`, `out/mouser-last-recheck.jsonl`, read
+02:08:21 to 02:08:39 UTC), compared field by field with the 01:11 UTC read: stock, price, lead and status are the
+same on all 18 Digi-Key parts and all 8 Mouser parts, except the Pico 2's stock (17,785 to 17,773). The power
+check's thermocouple is still at 3, the key switch's substitute at 24 and the head's supply at 19 and 38.
+
+Five pages fetched again from the runner at 02:09 UTC, the same texts as at 00:55 to 00:56 UTC:
+
+| part | the page's stock text | price |
+|---|---|---|
+| Edmund #29-606 (line 227) | "Contact Us" where the count goes | $905.00 |
+| Edmund #29-605 (line 20) | "1 In Stock" | $905.00 |
+| Edmund #17-561 (line 21) | "11 In Stock" | $595.00 |
+| AutomationDirect CWBS12-33-30C03 (line 317) | "Backordered 180 more, earliest 1/29/2027" | $120.00 |
+| AutomationDirect CWBS18-33-30C03 (the 18 A unit) | "34 Available" | $137.00 |

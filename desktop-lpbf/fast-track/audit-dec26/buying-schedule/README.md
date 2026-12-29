@@ -137,7 +137,7 @@ as a vendor's own stock status can be confirmed.
 | B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | new | Jan 3 |
 | B14 | should-fix | FT-1's first argon cylinder is a third in the booth and waits on the industrial hygienist; nobody has a date | in two PRs' notes, on no gate list | ask this week |
 | B16 | should-fix | The chamber window on the list has no stock and no ship date; its fallback is the last unit | a watch item, now triggered | this week |
-| B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14 | known and still open | this week |
+| B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14; three possible answers would cost weeks and are in no plan | known and still open | this week |
 | B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 |
 | B19 | should-fix | The two thermocouples of the laser's power check are made to order in four weeks, and its flow sensor takes 20 days; the list gives both 3 to 10 working days | new | Dec 30 on a card, or Jan 3 on the list |
 | B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's term hours are confirmed (two students have confirmed days in the break only); with the shop and the assembly on one pool of people, first tracks is 1 working day later with four people, 3 with three and 9 with two | known and still open; the leveled dates are new | Jan 4 |
@@ -1434,17 +1434,17 @@ lines can be ordered at all on Jan 4 (B11) and that the office places them first
 of this report on Dec 29 found that an earlier wording here, "nothing by itself with four people", was not
 what the check gives once the frame is in the set; the case is now a stored row.)
 
-**Every card order above assumes the card has room (last pass).** The Dec 19 review opens with "Purchasing over
-the break is by card only and the card is nearly used up", and asked Sterling to ask the department's Finance
-Business Partner on Dec 21 when the card's monthly cycle closes, and for a higher limit or the department
-custodian's card. No answer is on record, and Sterling's note for this audit gives Jan 4 as the next ordering
-day. The card orders this report asks for by Dec 30 are small: round 6 and what connects to it, $725 with the
-HDR pair or $975 with the linear supply (B8); the two thermocouples, $100 (B19); and the in-stock window, $905,
-only if Edmund gives no date (B16). That is about $900 to $2,100 with tax. If no card can take them, they go in
-on Jan 4 with the rest. The fifth action is then lost (the board's base case is a Jan 4 order already), and the
-thermocouples and the window become swaps on the list, at the risk that the three probes and the one window are
-gone by then. So the first question of the week is to the Finance Business Partner: is there room for about
-$2,100 before Jan 4, on this card or the custodian's?
+**Every card order above assumes the card has room (last pass).** The Dec 19 review opens with "Purchasing over the
+break is by card only and the card is nearly used up", and asked Sterling to ask the department's Finance Business
+Partner on Dec 21 when the card's monthly cycle closes, and for a higher limit or the department custodian's card.
+No answer is on record, and Sterling's note for this audit gives Jan 4 as the next ordering day. The card orders
+this report asks for by Dec 30 are small: round 6 and what connects to it, $725 with the HDR pair or $975 with the
+linear supply (B8); the two thermocouples, $205 at Digi-Key (B19); and the in-stock window, $905, only if Edmund
+gives no date (B16). That is about $1,000 to $2,250 with tax. If no card can take them, they go in on Jan 4 with the
+rest. The fifth action is then lost (the board's base case is a Jan 4 order already), and the thermocouples and the
+window become swaps on the list, at the risk that the three probes and the one window are gone by then. So the first
+question of the week is to the Finance Business Partner: is there room for about $2,250 before Jan 4, on this card
+or the custodian's?
 
 ### The same path when the shop and the assembly share people (fourth pass)
 
@@ -1827,7 +1827,9 @@ hygrometer).
    counts on four students giving 4 hours on every class day from Jan 6 and being signed off on the shop's
    machines in the first week; neither is confirmed. With two students, first tracks is nine working days later
    (Feb 5) and the first bars three weeks later. Once the buying is
-   fixed, these people set the date of first tracks, not any vendor.
+   fixed, these people set the date of first tracks, not any vendor. The unsent requests also carry the only
+   questions on the path whose worst answer is weeks: whether the machine needs a field evaluation or a dust
+   hazard analysis before any powder work, and whether the closed box is accepted as Class 1 with no barrier.
 4. **The board that drives the scan head is not ordered, and neither is the head's power supply.** Order both
    this week on a card, if the card has room: the Dec 19 review said it was nearly used up, and no answer is on
    record (section 6). Waiting for Jan 4 leaves as little as one day before the head's return window closes.
@@ -1847,7 +1849,7 @@ last working day before the list is due):
 
 | by | who | what | finding |
 |---|---|---|---|
-| Wed Dec 30 | Sterling | ask the department's Finance Business Partner whether the card has room for this week's orders (about $900 to $2,100), or whether the custodian's card can place them | section 6; B8, B16, B19 |
+| Wed Dec 30 | Sterling | ask the department's Finance Business Partner whether the card has room for this week's orders (about $1,000 to $2,250), or whether the custodian's card can place them | section 6; B8, B16, B19 |
 | Wed Dec 30 | Sterling, on a card | order round 6; choose and order the head's ±15 V supply; with them the board's three plugs, the DB-25 connectors, two Pico 2 boards and the laser's USB to RS-232 cable | B8 |
 | Wed Dec 30 | Sterling, on a card | the two type T thermocouples for the power check, from Digi-Key while it shows three | B19 |
 | Wed Dec 30 | Sterling | ask Facilities for the receptacle's day and type; ask the laser's seller to count the guarantee from first power-up | B7 |
@@ -1909,7 +1911,7 @@ when everything else is on time).
 | `checks/no_vendor_sellers.py`, `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md` | a seller for each line with no vendor (a helper's reads of Dec 29, with its notes), recounted against the list; `out/dk-no-vendor-recheck.jsonl` and `out/mouser-no-vendor-recheck.jsonl` are my own re-read of 13 of its rows |
 | `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (154 rows): a proposal, applied to nothing |
 | `checks/merge_test.py` | the list's builder run in a temporary copy: the committed list against a rebuild, and a trial merge of the change file; `out/merge-test.md` |
-| `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, and the last API read of the substitutes and the few-left parts |
+| `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, the API read of the substitutes and the few-left parts at 01:11 UTC, and a last read of both at 02:08 to 02:10 UTC (nothing moved but one count) |
 | `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |
 | `checks/sample_line.py`, `out/sample-line.md`, `out/sample-pump.md` | the flow the box's pressure would push through the trace analyzer's sample line (an estimate), and the maker's and one seller's lines behind it (last pass) |
 | `out/coverage-dec19-review.md` | a helper's table of the Dec 19 review's 98 items against this report (last pass); the ten gaps it found are in section 9 |
