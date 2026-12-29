@@ -142,6 +142,9 @@
 | the same OK on Mon Feb 1 | Thu Feb 4 (+8) | Tue Feb 16 (+8) | Fri Feb 19 (+6) |
 | the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4) | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Thu Feb 18 (+5) |
 | the Laser Safety Officer and EHS all answer on Mon Feb 1 | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Thu Feb 18 (+5) |
+| EHS or the Fire Marshal asks for a field evaluation or a dust hazard analysis before any powder work (the assumptions audit: 'weeks'): powder work allowed three weeks after the assumed date (Thu Feb 4) | Thu Feb 4 (+8) | Tue Feb 16 (+8) | Fri Feb 19 (+6) |
+| the same, six weeks after the assumed date (Thu Feb 25) | Thu Feb 25 (+22) | Mon Mar 8 (+22) | Thu Mar 11 (+20) |
+| the Laser Safety Officer asks for a barrier before first light (the assumptions audit: 4.6 weeks for the barrier, 23 working days after the assumed dates) | Thu Feb 18 (+17) | Mon Mar 1 (+17) | Thu Mar 4 (+15) |
 | the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28) | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
 | the interlock station's parts are caught a week late and re-ordered Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | the power check's thermocouples come at their maker's lead (made to order, 4 weeks: ordered Jan 4-5, in hand about Thu Feb 4) and full power waits for them | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |

@@ -680,6 +680,33 @@
    "d_bars": 5
   },
   {
+   "change": "EHS or the Fire Marshal asks for a field evaluation or a dust hazard analysis before any powder work (the assumptions audit: 'weeks'): powder work allowed three weeks after the assumed date (Thu Feb 4)",
+   "tracks": "2027-02-04",
+   "coupons": "2027-02-16",
+   "bars": "2027-02-19",
+   "d_tracks": 8,
+   "d_coupons": 8,
+   "d_bars": 6
+  },
+  {
+   "change": "the same, six weeks after the assumed date (Thu Feb 25)",
+   "tracks": "2027-02-25",
+   "coupons": "2027-03-08",
+   "bars": "2027-03-11",
+   "d_tracks": 22,
+   "d_coupons": 22,
+   "d_bars": 20
+  },
+  {
+   "change": "the Laser Safety Officer asks for a barrier before first light (the assumptions audit: 4.6 weeks for the barrier, 23 working days after the assumed dates)",
+   "tracks": "2027-02-18",
+   "coupons": "2027-03-01",
+   "bars": "2027-03-04",
+   "d_tracks": 17,
+   "d_coupons": 17,
+   "d_bars": 15
+  },
+  {
    "change": "the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28)",
    "tracks": "2027-02-09",
    "coupons": "2027-02-19",

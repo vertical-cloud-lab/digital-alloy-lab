@@ -28,7 +28,12 @@ function for what a first run needs, and the plan's own files for what they say 
 B21, which the cold pass and the comparison with the earlier reviews had both missed; it is marked "last pass".
 The same pass read the cap plan's rows of things put off or counted as owned, one by one (the sample pump in B18,
 the fallback card in B8), and had a helper compare the Dec 19 review with this report item by item; the ten gaps
-that could cost a week or about $500 were each checked and taken in (section 9, last part).
+that could cost a week or about $500 were each checked and taken in (section 9, last part). A second helper did
+the same for the other three reviews within a narrower scope; twelve items came in from it, among them the
+approvals whose worst case is weeks (B17) and one correction of a cut I had counted without its condition. One
+thing went wrong in running it: that helper started seven sub-agents of its own, over this run's limit of two
+helpers at once. I stopped them about five minutes later and narrowed its task; one unfinished batch of theirs
+(fifteen rows on the laser's area) is in its table, marked, and I re-checked the two rows of it used here.
 
 **In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
 are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
@@ -406,6 +411,12 @@ as a vendor's own stock status can be confirmed.
   stop, which a first order a week late would meet (two more working days on top of the week). Card orders
   pay sales tax where the vendor collects it (7.45 %; the office's orders are exempt, `budget-35k/README.md`):
   under $50 on this order.
+- **The head's bench test has to be written for a board that is not armed (last pass, from the system review's
+  item A8).** Running a list needs the board armed, and arming needs 24 V on three inputs, the heartbeat, a RESET
+  press and a limits block loaded; single steps to a point work unarmed. So the test inside the head's return
+  window is either written with single steps, or the bench set has three 24 V jumpers and the heartbeat adapter
+  (the Pico on this order). Nobody is named to write or run it, and the assumptions audit put the controller's
+  bench time at 20 to 40 hours to first traces (CTL-10), which is in nobody's hours (B20).
 - **The fallback for a failed board is tied to a date the board can no longer meet (last pass).** The cap plan
   keeps a used RTC4 card and a Windows PC as the fallback (`budget-35k/decisions.csv`, rows L5b and C1), bought
   "only if the scan controller board (A30) misses its Jan 12 bench gate", with "about a week" to find and ship a
@@ -547,6 +558,10 @@ as a vendor's own stock status can be confirmed.
 - **Second way:** I fetched both pages myself at 23:04 UTC by a different route, and all three again at 00:56 UTC
   on Dec 29 (stored in `out/rereads-dec29.md`): the same stock texts, "Contact Us" and "1 In Stock", both at
   $905.00, and "11 In Stock" for the uncoated window.
+- **A simplification in my model (found in the last pass):** it asks for the window at S2's full-power step. The
+  list's own note on line 227 says S2's parked power steps "don't need it: run them with the window and slide
+  out", so the window is first needed a step later, when FT-0 goes into the box. That changes no base date; a late
+  window would cost one working day more than the 11 shown here.
 - **Smallest fix:** this week, ask Edmund for #29-606's ship date. With no date in hand, buy #29-605 on a card
   while it shows stock, and settle its coat first (see section 8: its band ends at 1050 nm). **Who:** Sterling,
   with the optics audit on the coat. **By:** Dec 30.
@@ -574,6 +589,19 @@ as a vendor's own stock status can be confirmed.
   and fit tests can be booked with the answers. Ask the officer in the same message for the days on which S2 can
   be witnessed: the Dec 19 review's S2 table has the chain's proof test "witnessed by the LSO" and the power ramp
   with the officer present, and no day is booked. **Who:** Sterling. **By:** Dec 30.
+- **Three possible answers that no plan has sized (last pass, from the assumptions audit's rows).** The drafted
+  request to EHS asks "whether a UL 2011 field evaluation is needed" and whether laser melting in a closed machine
+  needs a hot-work permit (`day0/README.md`, section 2). The assumptions audit calls this "the one safety approval
+  with no engineering workaround", says the Fire Marshal's office "has no recorded contact at all", and sizes a yes
+  as "weeks and unknown cost; FT-1 cannot run powder until it passes" (EHS-33). A full dust hazard analysis before
+  powder would also be "weeks" (EHS-17). And the Laser Safety Officer has not accepted Class 1 with no barrier: a
+  curtain is $2,000 to $3,000 with no delay, a barrier $3,720 to $4,500 and 4.6 weeks, a lit sign $500 (EHS-01,
+  EHS-12, EHS-16). In my model, powder work allowed three weeks later than assumed moves first tracks 8 working
+  days, six weeks later 22, and a barrier before first light 17 (`out/schedule.md`). None of these is likely
+  enough to plan around, and all three are reasons the requests should go on Dec 30 and not after the list: they
+  are the only items on the path whose worst case is measured in weeks and that money cannot shorten. PR 505's
+  drafts carry more questions for the officer (the system review names LSO-L4, L5, L7 and O5); this audit did not
+  read PR 505, and they belong in the same message.
 
 ### B18. The percent-range O2 sensor is on no list (should-fix; added after the cold pass)
 
@@ -688,6 +716,9 @@ as a vendor's own stock status can be confirmed.
   T3's pieces is quoted, the Xometry manifest needs the fix the Dec 19 review asked for: it still pairs the flat
   study's model with the as-drawn drawing for MK-26 (the T3 bed's plates) and MK-29b
   (`analysis/outsourcing/xometry/fast_track_manifest.py`), the same mismatch that put the MK-05 order on hold.
+- **A second estimate of the assembly hours (last pass):** the ablation study puts assembly and commissioning at
+  134 h as drawn (90 h for its lean set), against the 101 h used here. That is inside the 73 to 158 h range my
+  sampled cases draw from, and at four people it is about two working days.
 - **The same people have to be signed off on the machines (last pass).** The shop's pieces are CNC work on
   three Haas machines. `shop/break-plan.md` plans "Haas sign-offs from Jan 6", asks two of the students "Which
   117 EB machines are you signed off on?" and the shop "Can a lab assistant sign [them] off on the Haas machines
@@ -1100,9 +1131,12 @@ Cuts that a file in the repo has already decided, none applied to the list:
 With shipping, tax and tariffs on what is then left to buy, that is $35,650 to $36,400: **over by about $650 to
 $1,400.** The ablation study (PR 564) offers four more cuts, $478 in all (eight of the ten 80/20 supports of line
 74, the exhaust check valve and its two fittings, aluminum for the Macor standoffs, some screws); with those the
-range is $150 to $900 over. Leaving the Gems flow sensor for later (B19) would take off another $205, and buying
-the no-vendor lines' tape, wire, sleeving, tube and paper in smaller packs from another seller up to $180
-(section 3.9).
+range is $150 to $900 over. One of the four should not be taken for first tracks (corrected in the last pass): the
+study drops the check valve ($183) only "once the door seam passes a leak test", and without it the box sits at the
+exhaust's pressure and not at +5 to +10 mbar, which is what pushes the trace analyzer's sample (B18). Without that
+cut the four are $295 and the range is $350 to $1,100 over. Leaving the Gems flow sensor for later (B19) would take
+off another $205, and buying the no-vendor lines' tape, wire, sleeving, tube and paper in smaller packs from another
+seller up to $180 (section 3.9).
 
 In no total above:
 
@@ -1119,6 +1153,10 @@ In no total above:
 | a used stage that fails after its return window, or whose import fee is not paid when asked (the Dec 19 review) | about $1,500 lost; a new stage is about $3,000 |
 | duties on the used stage above the ledger's figure, and on its supply and cable (the Dec 19 review's estimate) | about +$70 to $110 |
 | the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
+| a curtain or a barrier, or a lit sign, if the Laser Safety Officer does not accept the closed box as Class 1 (the assumptions audit; B17) | +$2,000 to $4,500; +$500 |
+| the eyewash, first-aid and bump-test kits the cap plan puts off, if EHS asks for them (the assumptions audit, EHS-32) | +$1,131 |
+| a V-coated cover slide in place of the uncoated one on line 228, if the optics audit wants the slide its analyses assumed (the assumptions audit, LAS-10) | +$200 to $400 (its estimate) |
+| an isolator, if IPG says the laser has no back-reflection protection (the assumptions audit, LAS-18) | $5,000 to $15,000 (its estimate) |
 | the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
 | either cancellation failing (section 1) | +$600 or +$700 |
 | the estimates nobody has read (section 3.6): 32 lines, about $2,300; the 44 that could be read ran 60 % over | not known |
@@ -1202,6 +1240,9 @@ parts (B1), the safety contactors (B2: 5 working days past their float) and the 
 | Laser Safety Officer: guide-beam work | S1 checks | Jan 11 | 7 | request not sent; the numbers sheet is on hold (B17) |
 | Laser Safety Officer: registration and procedure | full power | Jan 13 | 6 | the same |
 | EHS: powder work | first tracks | Jan 14 | 6 | request not sent (B17) |
+| EHS, and the Fire Marshal's office through it: whether the machine needs a UL 2011 field evaluation, a hot-work permit or a full dust hazard analysis | any powder work | "not required" | none if the answer is no; weeks if yes | in the drafted request, which is not sent; the Fire Marshal's office has no contact on record (B17) |
+| Laser Safety Officer: that the closed box is Class 1 with no barrier | first light | accepted | none if accepted; a barrier is 4.6 weeks | not put to the officer (B17) |
+| Laser Safety Officer: a day to witness S2's chain test and power ramp | full power | - | - | no day booked (B17) |
 | EHS: where 22 lb of powder may be kept and delivered | the powder order | before ordering | - | not asked (B4) |
 | industrial hygienist: a third cylinder in the booth | the purge; the O2 analyzer's test | not in the plan | 6 | not asked on record (B14) |
 | industrial hygienist: a fourth cylinder, manifolded | three-bar builds | by Jan 25 | - | not asked on record (B14) |
@@ -1229,6 +1270,8 @@ the ledger and one photo, so none of this work has a record of being done or sta
 | the head's tilted mount (1.5°); until it is fitted, the rule that keeps tracks 30 mm from the lens axis | FT-0's first track | by FT-0 in the box | the mount is not drawn; the rule is written (`process/README.md`, "Until the head is tilted"; an earlier wording here said it was not); MK-02d and MK-02e are on the list as drawn |
 | a blasted disc | FT-0's first melt pool | Dec 23, for the question to the shop | B21 |
 | IPG's answer on back-reflection protection for this laser's serial number | FT-0's first melt pool | sent the day the label is read | "not sent" by the review; the laser was due Dec 28 |
+| scan programs that pass the controller's rules (the system review's F13: the committed programs are refused, and a build on this path ends after a few layers) | first coupons and the bars | open on Dec 25 | not checked at PR 294's head; PR 556 has the early check, not the programs |
+| the head's bench test written for an unarmed board, and somebody to run the board's bench list (the system review's A8 and B-1 to B-7) | the head's return window | before the board lands | nobody named (B8) |
 
 Read in the review's tables and "What to do" lists (`shop/rubber-duck-dec18.md`, sections 2 to 4) and checked
 against the branch's files and its commit log since Dec 19. Not checked: whether PRs 505 and 508 carry any of it.
@@ -1275,6 +1318,8 @@ inspected and its focal length checked with any collimated visible beam, without
 | AutomationDirect's backordered cabinet lines hold the cabinet | +9 | +7 |
 | the third-cylinder OK on Feb 1 | +8 | +6 |
 | the Laser Safety Officer (and EHS) answer on Feb 1 | +7 | +5 |
+| EHS or the Fire Marshal asks for a field evaluation or a dust hazard analysis first: powder work three weeks after the assumed date; six weeks (B17) | +8; +22 | +6; +20 |
+| the Laser Safety Officer asks for a barrier before first light (4.6 weeks by the assumptions audit) (B17) | +17 | +15 |
 | powder never added | +6 | +4 |
 | the substrate discs' bead blast found missing when FT-0 goes into the box, or at the readiness check (B21) | +4 | +2 |
 | the trace analyzer's sample pump found necessary at the first purge, with a pump from stock in 1 to 5 working days (B18) | +4 | +2 |
@@ -1362,7 +1407,9 @@ and the people's hours take the place that freed.)
    about the guarantee. With the buying fixed, Facilities sets first tracks in about half the cases and the
    Laser Safety Officer in a third; a receptacle on Jan 25 costs 4 days and one on Feb 8 costs 14; answers on
    Feb 1 cost 7 to 8. Sending on Dec 30 instead of Jan 4 is by itself only one working day: what protects the
-   schedule is replacing four assumed dates with real ones while there is still time to re-plan.
+   schedule is replacing four assumed dates with real ones while there is still time to re-plan. The same
+   requests carry the three answers whose worst case is weeks, not days: a field evaluation or a dust hazard
+   analysis before powder (8 to 22 working days in my what-ifs) and a barrier before first light (17); B17.
 4. **Get each student's hours for Jan 6 to Feb 12, and act on a shortfall before the list goes in** (B20). The plan
    needs four people at 4 h every class day. With the other actions taken, three people in place of four cost about
    one working day of first tracks and two of the bars; two in place of four cost about six of first tracks and
@@ -1580,6 +1627,16 @@ nearly free choice that protects the returns, and the count of people is not.
   cylinder is a third in the booth (B14). MSC's O-ring for the gland's face seal (line 97) is backordered with no
   date. The percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has
   no record (B9).
+- **Optics (from the item-by-item comparison, last pass):** line 228 buys two uncoated cover slides, and its note
+  says the optics reviewer's change file leaves it so; the assumptions audit found that the back-reflection and
+  optics analyses assume a V-coated slide (uncoated: 6 % less power at the plate and a 13.5 W ghost in the tube;
+  "Decide before ordering"). And the ablation study asks for the T3 scan cone to be checked against the window's
+  90 mm clear aperture ("Below k = 0.72, use a window with at least 95 mm of clear aperture or trim the T3
+  field"): that bears on either window of B16 before $905 is spent.
+- **Powder (from the item-by-item comparison, last pass):** the assumptions audit found a commercial 20 to 63 µm
+  AlSi10Mg lot that "gave NO flow in the Hall and Carney funnels", and asks for a Carney funnel check when the
+  powder lands; if the bought lot does not flow, the 1.5 mm slit hopper needs a wider slit or the piston feed. No
+  funnel is on any list. First tracks spread by hand and do not need the hopper; the first coupons do.
 - **Controls and the recoater (from the item-by-item comparison, last pass):** the control program on the list's
   branch still names the planned recoater stage and passes a speed and an acceleration with every move
   (`control/ftctl/config.py`, `control/ftctl/hw/zaber.py`). The Dec 19 review found that the used stage's firmware
@@ -1719,6 +1776,37 @@ whether an approval through Jan 3 still makes Jan 4 (section 6 assumes it does; 
 holes in the box's wall, the PTB2 plugs that were tied to a reorder that did not happen ($10), and the cooling
 loop's day of building and commissioning, which my network counts as a purchase and not as a step.
 
+### The other three reviews, item by item (last pass)
+
+A second helper did the same for the assumptions audit, the system review and the ablation study
+(`out/coverage-other-reviews.md`), limited to items that name something to buy or make, a lead, an approval or a
+dated decision, or a step whose failure costs about a week or about $500. Its read was partial, and its file says
+where: one of the assumptions audit's eight areas (the laser's) is covered only by an unfinished batch of fifteen
+rows, and the other areas were filtered by keyword. Within that, 92 rows: 48 covered, 26 partly, 18 not. I
+checked the ones below against the reviews' own lines before taking them in; all are "known and still open"
+except the two marked as corrections of mine.
+
+| the review's item | what this report had | where it is now |
+|---|---|---|
+| a UL 2011 field evaluation, a hot-work permit or a full dust hazard analysis may be required, and nobody has asked (the assumptions audit, EHS-33, EHS-17): "weeks" | the unsent request to EHS, without this | B17; section 6 (approvals table, what-ifs: 8 and 22 working days) |
+| the Laser Safety Officer may not accept Class 1 with no barrier: $2,000 to $4,500, and 4.6 weeks for a barrier (EHS-01, EHS-12, EHS-16) | the unsent request and its float | B17; sections 5 and 6 (a what-if: 17 working days) |
+| the committed scan programs are refused by the controller (the system review, S12 and F13) | nothing | section 6, the table of uncounted work |
+| the head's bench test needs single steps, or jumpers and the heartbeat (the system review, A8) | the dates only | B8; section 6 |
+| the cover slide on line 228 is uncoated and the analyses assume V-coated (LAS-10) | nothing | sections 5 and 8 |
+| the bought powder may not flow through the hopper's slit, and no funnel is on any list (POW-14) | the powder's purchase only | section 8 |
+| the check-valve cut holds only after a leak test, and the valve gives the box its pressure (the ablation study, G3) | the cut counted with no condition | section 5: **a correction of mine** |
+| the cost if IPG says the laser has no back-reflection protection (LAS-18) | the unsent question | section 5 |
+| the T3 scan cone against the window's 90 mm clear aperture (the ablation study) | nothing | section 8 |
+| PR 505's own questions to the Laser Safety Officer (the system review) | "not checked" | B17 |
+| the eyewash, first-aid and bump-test kits the cap plan puts off ($1,131 if EHS asks; EHS-32) | nothing | section 5 |
+| the ablation study's 134 h of assembly against the 101 h used here | nothing | B20 |
+| the window is not needed for S2's power steps (the list's own note on line 227, found while checking these) | the model asks for it at S2 | B16: **a simplification of mine**, one working day on a late window |
+
+Left as they are: the PL d relays ($143 to $286, if the officer asks), a three-bar build that may run past one
+attended day, hoppers that hold less than a build doses (PR 562's taller hopper is in section 4), argon refills
+as a running cost, and several instruments for day-one checks that cost under $50 each (a clamp meter, a
+hygrometer).
+
 ## 10. The five findings that matter most
 
 1. **Parts on the list that cannot be had in time.** The interlock station's key switch, E-stop and box are out of
@@ -1763,7 +1851,7 @@ last working day before the list is due):
 | Wed Dec 30 | Sterling, on a card | order round 6; choose and order the head's ±15 V supply; with them the board's three plugs, the DB-25 connectors, two Pico 2 boards and the laser's USB to RS-232 cable | B8 |
 | Wed Dec 30 | Sterling, on a card | the two type T thermocouples for the power check, from Digi-Key while it shows three | B19 |
 | Wed Dec 30 | Sterling | ask Facilities for the receptacle's day and type; ask the laser's seller to count the guarantee from first power-up | B7 |
-| Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time; ask EHS about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
+| Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time, with the Class 1 question, PR 505's questions and a request for a day to witness S2; send EHS the drafted request, which holds the field-evaluation, hot-work and dust-analysis questions, and ask about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
 | Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat | B16 |
 | Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
 | Wed Dec 30 | Sterling | answer Xometry's hold on the five bought pieces (the Dec 19 review has the reply and a corrected model ready); released after Jan 11, each day moves first tracks a day | section 6 |
@@ -1825,4 +1913,5 @@ when everything else is on time).
 | `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |
 | `checks/sample_line.py`, `out/sample-line.md`, `out/sample-pump.md` | the flow the box's pressure would push through the trace analyzer's sample line (an estimate), and the maker's and one seller's lines behind it (last pass) |
 | `out/coverage-dec19-review.md` | a helper's table of the Dec 19 review's 98 items against this report (last pass); the ten gaps it found are in section 9 |
+| `out/coverage-other-reviews.md` | the same for the assumptions audit, the system review and the ablation study (92 rows; partial, as its own header says) |
 | `out/jlcpcb-notices.md` | the board factory's notices that bear on round 6's order and on a re-spin: titles, dates and the lines quoted |

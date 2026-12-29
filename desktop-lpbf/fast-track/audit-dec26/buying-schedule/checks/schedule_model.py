@@ -531,6 +531,17 @@ WHATIFS = [
     ("the Laser Safety Officer and EHS all answer on Mon Feb 1",
      dict(gates={"GATE-LSO-guide": D(2027, 2, 1), "GATE-LSO-power": D(2027, 2, 1), "GATE-EHS": D(2027, 2, 1),
                  "FAC-208V": D(2027, 1, 11)})),
+    ("EHS or the Fire Marshal asks for a field evaluation or a dust hazard analysis before any powder work (the "
+     "assumptions audit: 'weeks'): powder work allowed three weeks after the assumed date (Thu Feb 4)",
+     dict(gates={"GATE-LSO-guide": D(2027, 1, 11), "GATE-LSO-power": D(2027, 1, 13), "GATE-EHS": D(2027, 2, 4),
+                 "FAC-208V": D(2027, 1, 11)})),
+    ("the same, six weeks after the assumed date (Thu Feb 25)",
+     dict(gates={"GATE-LSO-guide": D(2027, 1, 11), "GATE-LSO-power": D(2027, 1, 13), "GATE-EHS": D(2027, 2, 25),
+                 "FAC-208V": D(2027, 1, 11)})),
+    ("the Laser Safety Officer asks for a barrier before first light (the assumptions audit: 4.6 weeks for the "
+     "barrier, 23 working days after the assumed dates)",
+     dict(gates={"GATE-LSO-guide": add_wd(D(2027, 1, 11), 23), "GATE-LSO-power": add_wd(D(2027, 1, 13), 23),
+                 "GATE-EHS": D(2027, 1, 14), "FAC-208V": D(2027, 1, 11)})),
     ("the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28)",
      dict(late={"l8b": D(2027, 2, 8)})),
     ("the interlock station's parts are caught a week late and re-ordered Mon Jan 11",
