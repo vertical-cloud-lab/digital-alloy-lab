@@ -823,12 +823,14 @@ class S4(Scene):
         # markers and the card
         t_in = {"A16": q.kw("s4_lead16", "near its peak"), "A24": q.s("s4_lead24"), "R16": q.kw("s4_reuse", "level"),
                 "R24": q.kw("s4_reuse24", "by twenty"), "BAND": q.s("s4_sure")}
-        t_out = {"A16": t_in["A24"], "A24": t_re, "R16": t_in["R24"], "R24": t_in["BAND"], "BAND": 1e9}
+        # the first part's lines and card are gone by 0.1 s before the reuse part's voice, where the short cuts in
+        t_x = q.e("s4_count") + 0.15
+        t_out = {"A16": t_in["A24"], "A24": t_x, "R16": t_in["R24"], "R24": t_in["BAND"], "BAND": 1e9}
         for key, (br, tx) in self.marks.items():
             a = ease(t, t_in[key], 0.5) * (1 - (dim if key[0] == "A" else 0.0))
             set_alpha([br, tx], a)
             tx.get_bbox_patch().set_alpha(0.85 * a)
-        self.card_box.set_alpha(max(ease(t, t_in["A16"], 0.4) * (1 - ease(t, t_re - 0.35, 0.35)),
+        self.card_box.set_alpha(max(ease(t, t_in["A16"], 0.4) * (1 - ease(t, t_x - 0.35, 0.35)),
                                     ease(t, t_in["R16"], 0.4)))
         for key, (hd, sb, sax, arts, l1, l2) in self.cards.items():
             a = ease(t, t_in[key], 0.35) * (1 - ease(t, t_out[key] - 0.35, 0.35))
@@ -840,7 +842,7 @@ class S4(Scene):
             for ln in sax.lines:
                 ln.set_alpha(a)
         for txt, spec in self.lines1:
-            txt.set_alpha(ease(t, self.cue(spec), 0.5) * (1 - ease(t, t_re, 0.5)))
+            txt.set_alpha(ease(t, self.cue(spec), 0.5) * (1 - ease(t, t_x - 0.35, 0.35)))
         for txt, spec in self.lines2:
             txt.set_alpha(ease(t, self.cue(spec), 0.5))
 

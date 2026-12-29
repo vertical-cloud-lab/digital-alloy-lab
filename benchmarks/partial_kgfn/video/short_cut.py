@@ -28,7 +28,8 @@ XF = 0.4      # the dip through white between pieces (s): the first piece fades 
 # piece's first and last frames are held, so each voice starts after the dip and pauses at a cut.
 PIECES = [("s0_question", "s0_synthetic", 0.2, 0.24, 0.3, 0.5),   # the question; the functions are synthetic
           ("s4_methods", "s4_lead24", 0.2, 0.24, 0.2, 0.3),       # pKGFN against EIFN with a new powder each pass
-          ("s4_reuse", "s4_takeaway", 0.2, 0.24, 0.2, 0.3),       # EIFN that reuses powder: how much is left, how sure
+          ("s4_reuse", "s4_takeaway", 0.1, 0.24, 0.2, 0.3),       # EIFN that reuses powder (head 0.1: after the
+                                                                   # first part's lines have faded in the main video)
           ("s7_end", "s7_end", 0.2, 0.9, 0.2, 0.0)]               # where the data and code are
 
 

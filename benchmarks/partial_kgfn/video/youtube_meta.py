@@ -39,7 +39,7 @@ TITLE_SHORT = "Which experiment next? pKGFN against EIFN, short version (updated
 OLD_MAIN = "https://www.youtube.com/watch?v=Jq9rzjOhwKQ"
 OLD_SHORT = "https://www.youtube.com/watch?v=Nnsntk9Onf4"
 WHY = ("because an audit of the write-ups and new runs in which EIFN reuses powder changed some results: "
-       "about half of pKGFN's lead over EIFN came from not remaking powder, and the single best-fit (MAP) "
+       "much of pKGFN's lead over EIFN came from not remaking powder, and the single best-fit (MAP) "
        "model trails by 2.5 times with BoTorch's current priors, not 4.9.")
 
 # scene -> chapter title; scene 7 (9 s, under YouTube's 10 s minimum) joins scene 6's chapter

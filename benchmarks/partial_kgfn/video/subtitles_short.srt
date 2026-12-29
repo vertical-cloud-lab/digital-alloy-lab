@@ -68,50 +68,50 @@ At the full budget it is 1.5 times,
 better on 31 of 48 seeds.
 
 15
-00:00:58,596 --> 00:01:03,916
+00:00:58,496 --> 00:01:03,816
 But EIFN paid for a new powder every pass.
 Let it reuse its 16 starting powders,
 
 16
-00:01:03,916 --> 00:01:08,762
+00:01:03,816 --> 00:01:08,662
 at $750 a pass,
 and the two are level at 16 passes.
 
 17
-00:01:09,012 --> 00:01:14,659
+00:01:08,912 --> 00:01:14,559
 Then it stops improving, and by 24,
 pKGFN is about 1.5 times lower.
 
 18
-00:01:14,909 --> 00:01:20,569
+00:01:14,809 --> 00:01:20,469
 Over 12 to 24 passes, the test
 fixed in advance gives 1.35 times,
 
 19
-00:01:20,569 --> 00:01:25,649
+00:01:20,469 --> 00:01:25,549
 p = 0.04. With a simpler way
 of picking the best guess,
 
 20
-00:01:25,649 --> 00:01:30,016
+00:01:25,549 --> 00:01:29,916
 or against an EIFN that may also make
 new powder, it is not significant.
 
 21
-00:01:30,266 --> 00:01:35,326
+00:01:30,166 --> 00:01:35,226
 So on this network, where powder barely
 matters, much of pKGFN's lead came from
 
 22
-00:01:35,326 --> 00:01:40,319
+00:01:35,226 --> 00:01:40,219
 not remaking it. Partial evaluations
 add a smaller gain, late in the budget.
 
 23
-00:01:41,229 --> 00:01:42,769
+00:01:41,129 --> 00:01:42,669
 The data are on Zenodo,
 
 24
-00:01:42,769 --> 00:01:47,181
+00:01:42,669 --> 00:01:47,081
 and the code and write-ups
 are in pull requests 381 and 468.
