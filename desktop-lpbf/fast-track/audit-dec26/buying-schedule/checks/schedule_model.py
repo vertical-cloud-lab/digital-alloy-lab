@@ -451,7 +451,7 @@ WHATIFS = [
                                              "ad_rails", "ad_cab", "c2", "c3c4", "c5", "l6", "l7", "cord")})),
     ("the safety contactors K1 and K2 wait for AutomationDirect's backorder (read Dec 28: earliest Jan 29)",
      dict(late={"h2b": D(2027, 1, 29)})),
-    ("AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet",
+    ("AutomationDirect's backordered cabinet lines (cord, wire ferrules, glands: earliest Jan 20-29) hold the cabinet",
      dict(late={"ad_cab": D(2027, 1, 29)})),
     ("T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day",
      dict(one_cylinder=False, hygienist=D(2027, 2, 1))),

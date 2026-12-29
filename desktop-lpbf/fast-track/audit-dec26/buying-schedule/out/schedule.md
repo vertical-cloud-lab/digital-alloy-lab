@@ -124,7 +124,7 @@
 | the whole Dec 29 card basket: stock, flat pieces, frame, cabinet, +-15 V supplies, cables, round 6 | Thu Jan 21 (-2) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |
 | that basket, and Facilities' 208 V receptacle not until Mon Jan 25 | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | the safety contactors K1 and K2 wait for AutomationDirect's backorder (read Dec 28: earliest Jan 29) | Mon Feb 1 (+5) | Wed Feb 10 (+5) | Tue Feb 16 (+3) |
-| AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |
+| AutomationDirect's backordered cabinet lines (cord, wire ferrules, glands: earliest Jan 20-29) hold the cabinet | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |
 | T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 17 (+4) |
 | T3 bars wait for the header: the hygienist answers Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |

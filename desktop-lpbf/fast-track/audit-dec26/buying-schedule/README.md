@@ -9,7 +9,10 @@ PR was changed.
 any earlier review was opened. The earlier reviews were then read, the findings labeled against them (section 9),
 and four findings corrected or added; each change from the cold version is marked "after the cold pass" (commit
 `df53c94d`, 23:20 UTC). A third pass read the vendor pages that refuse the runner through the lab's browser rig,
-ran the schedule under uncertainty, and added B19; its changes are marked "third pass".
+ran the schedule under uncertainty, and added B19; its changes are marked "third pass". A fourth pass (Dec 29,
+from 23:50 UTC) checked my own schedule model against the people it assumes and against the calendar: it added
+B20, re-ranked the five actions, and corrected two things of mine (the model had not made the shop and the
+assembly share people, and its calendar had left out Presidents' Day); its changes are marked "fourth pass".
 
 **In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
 are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
@@ -122,10 +125,10 @@ Each should-fix was confirmed a second, independent way; the second way is named
 
 - **Place:** lines 317 (two WEG CWBS12-33-30C03 safety contactors, K1 and K2: earliest Jan 29), 260 (PATLITE
   signal tower: Jan 19), 185 (14/3 SJOOW cord: Jan 29), 193 and 194 (M20 and M25 cable glands: Jan 20), 189 and
-  192 (wire: Jan 26), 123 (DN-LA100 tags: Jan 15), 124 (DN-G10-10: delayed to Dec 30).
+  192 (wire ferrules for 22 and 12 AWG: Jan 26), 123 (DN-LA100 tags: Jan 15), 124 (DN-G10-10: delayed to Dec 30).
 - **What goes wrong:** the list gives each "lead 1-2" or "2-4 working days". K1 and K2 are needed for the bed heat
   at F0b, about Jan 22 in my model; waiting for Jan 29 moves first tracks by 5 working days. If the cabinet waits
-  for its cord, wire and glands, 9.
+  for its cord, ferrules and glands, 9.
 - **How I know:** read on AutomationDirect's pages Dec 28 (helper, `out/vendor-reads-a.csv`); simulated in
   `checks/schedule_model.py` (the two "backorder" what-ifs).
 - **Second way:** I re-read the contactor's page myself in a separate fetch: "Backordered", "180 more, earliest
@@ -134,7 +137,7 @@ Each should-fix was confirmed a second, independent way; the second way is named
   family's 18 A unit, **CWBS18-33-30C03** (24 VDC coil, the same 3 NO + 3 NC safety auxiliaries), showed "34
   Available" at $137.00 on Dec 28, and the 9 A CWBS9-33-30C03 "50 Available" at $108.00 (my reads of both pages;
   the 25 A unit is backordered to Jan 29 too). The 18 A unit costs $34 more for the pair; the bed-heat audit should
-  confirm it for the heater bus. The glands and wire have many equals; PR 500 already replaces the 14/3 cord with
+  confirm it for the heater bus. The glands and ferrules have many equals; PR 500 already replaces the 14/3 cord with
   12/3 (H11131203-1) and PR 506 defers the tags.
 - **Who:** whoever maintains the list, with Sterling's OK on K1 and K2. **By:** Jan 3.
 
@@ -674,7 +677,7 @@ From `out/list-vs-bom.md` (`checks/list_vs_bom.py`); measured on the files, noth
 
 From `out/lead-check.md` (`checks/lead_check.py`): the lead in each line's note against the lead text read from
 its vendor on Dec 28, for every line where the page gave one. Fifteen lines showed a lead longer than the list's
-high lead. Seven are late for their step on the list's own dates: the 14/3 cord and two wire lines of the cabinet
+high lead. Seven are late for their step on the list's own dates: the 14/3 cord and two ferrule lines of the cabinet
 (B2), the power check's thermocouples and flow sensor and the bed's probe (B19), and line 379, ten 3/32 in.
 stainless blind rivets that Fastenal "ships from the manufacturer within 63 days" where the list has 2 to 5
 working days (a stock item elsewhere; B12). The safety contactors land exactly on their slack (B2). The other
@@ -723,6 +726,7 @@ the office one at a time during the first week of the term (B13), which is when 
 | an anemometer, borrowed | the T3 bed's 86 L/min checks ("none is in the BOM") | none | `budget-35k/t3.md` |
 | a two-channel oscilloscope and a current-limited bench supply, if the lab still has neither | the board's bench list | not priced | PR 653's review (B-7) |
 | black anodizing of the camera and light port blocks (MK-19b, MK-21a), by an outside finisher | stray light at the monitoring ports; the plan counts the blocks done without it and asks "Is it OK to anodize MK-19b and MK-21a after first tracks?" | not priced, no finisher named (`shop/README.md`: "not on the list") | `shop/break-plan.md` |
+| a ferrule crimping tool, if the lab has none | the cabinet's wiring (lines 189 to 192 buy four sizes of wire ferrules) | $25 to $40 | no file says the lab owns one |
 | a line for shipping, tax and tariffs | the cap | $850 to $1,700 | section 5 |
 | dates and answers from people | the path | none | section 6 |
 
@@ -875,6 +879,7 @@ parts (B1), the safety contactors (B2: 5 working days past their float) and the 
 | Boss Laser: which CW-6000 it ships | the chiller choice | before ordering | 6 | no answer on record (B5) |
 | Xometry: the question on MK-05's countersinks | the window stack and Ø40 bed | off hold Jan 4 | 5 | on hold since Dec 20 in the ledger |
 | the board's bench gate | S1 checks | Jan 20 | 0 to 1 | round 6 not ordered (B8) |
+| the four students: hours they can give each week, Jan 6 to Feb 12 | every step and every shop piece | four people at 4 h each class day | none: one person short costs 1 to 2 working days of first tracks, two short 6 or more | the plan's own "to confirm"; no answer on record (B20) |
 | the laser's seller: the guarantee counted from first power-up, or extended | the power check | not in the plan | - | not asked on record (B7) |
 
 **Return and guarantee windows against the first real test of each used part:**
@@ -969,7 +974,7 @@ others) and the single what-ifs. (Fourth pass: the two "ask" actions of the earl
 and the people's hours take the place that freed.)
 
 1. **Swap what is not in stock before the list is approved** (B1, B2, B16, B19): the key switch, the E-stop, the
-   station box, the two safety contactors, the cabinet's cord, wire and glands, the power check's two
+   station box, the two safety contactors, the cabinet's cord, ferrules and glands, the power check's two
    thermocouples and the chamber window. 4 to 5 working days on average and up to 9; one at a time, 9 for the
    thermocouples, 5 for the contactors, 9 for the cabinet lines, 11 for the window, and the whole schedule for
    the IDEC parts if nobody chases them. Every substitute named in section 2 was in stock on Dec 28.
