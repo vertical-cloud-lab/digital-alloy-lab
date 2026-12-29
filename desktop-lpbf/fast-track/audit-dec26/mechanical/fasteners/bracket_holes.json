@@ -1,0 +1,39 @@
+{
+ "bracket_holes_from_the_beam_face_mm": [
+  14.76,
+  29.76
+ ],
+ "bracket_leg_on_the_plate_mm": 38.1,
+ "MK-09a": {
+  "plate_length_mm": 299.2,
+  "taps_from_the_near_end_mm": [
+   10.0,
+   25.0
+  ],
+  "taps_from_the_far_end_mm": [
+   10.0,
+   25.0
+  ],
+  "miss_mm": [
+   4.76,
+   4.76
+  ]
+ },
+ "MK-09f": {
+  "plate_length_mm": 299.2,
+  "taps_from_the_near_end_mm": [
+   10.0,
+   25.0
+  ],
+  "taps_from_the_far_end_mm": [
+   10.0,
+   25.0
+  ],
+  "miss_mm": [
+   4.76,
+   4.76
+  ]
+ },
+ "overlap_with_the_gusset_at_y_-100.6_mm": 6.82,
+ "overlap_with_the_gusset_at_y_-15.0_mm": 0.0
+}

@@ -190,11 +190,23 @@ sheet or drawing, S = suspected.
     plug or notch for the collimator adapter.
   - On this unit the maker's M6 holes "sit under the input stack's base plate" (the fab pack's words), so the
     plate, the base plate and the screws' length have to be settled together, on the head.
+  - *The set doesn't bolt together.* The angle brackets MK-09c have their two M5 holes 14.76 and 29.76 mm from
+    the face that lies on the cross-beam; the taps they screw into on MK-09a and MK-09f are 10 and 25 mm from
+    the plate's end, which is that same face: 4.76 mm apart, the angle's own thickness, against 0.25 mm of
+    play in a Ø5.5 hole. The bracket's 38.1 mm leg also overlaps the gusset at y -100.6 by 6.8 mm. The flat
+    route wrote both down on Dec 11 (`flat/out/flat_a.json`, MK-09a and MK-09c: its "holes at 14.8 / 29.8 from
+    its corner never met the plate's 10 / 25") and solved them in its own version of the set; the fab pack
+    was not changed. The Jan 4 list then buys a mix: MK-09a, MK-09d, MK-09e and MK-09f in the laser-cut
+    version, MK-09c and MK-09g in the machined one. The laser-cut plates' bracket taps are 16 mm from the end
+    and 7 mm above and below the beam's center line, for a different bracket; the laser-cut MK-09d's gusset
+    holes are 25 and 40 mm out where the machined MK-09g's taps are 15 and 40 mm out (M-18).
 - **How known.** D (SCANLAB's sheet, read by the lead run and by the helper independently), M (`pieces.json`), C.
+  The brackets: M (hole tables of MK-09c, MK-09a and MK-09f in `pieces.json`), and the flat route's own note.
 - **Smallest fix.** Strike "tap the housing or use its cover screws" and holes A from MK-09f today: make it a
   plain steady, or pick up the two M6 the maker provides in the bottom face 18 mm from the far side. The head
   arrived Dec 28: measure the entrance face (the three M6, their depth, the two pin holes, the sockets, what the
-  input stack's base plate covers) and redraw MK-09a, MK-09d and MK-09f before they are ordered.
+  input stack's base plate covers) and redraw MK-09a, MK-09c, MK-09d, MK-09e, MK-09f and MK-09g as one set, in
+  one version, before any of them is ordered.
 - **Who, by when.** Whoever unpacks the head (measure, Dec 28 to 30); the fab pack's author (redraw) before Jan 4.
 
 ### M-06 The model and the drawings are not the machine being bought (later, but it hides the items above)
@@ -254,7 +266,7 @@ sheet or drawing, S = suspected.
 | outside pieces (B0150) MK-01 | deck plate | change holes F first (M-03); its row already asks for PR 562's Ø57 port |
 | G9 (B0299) | vent valve through the top of the door | its hole is in no program; place it on the smaller lid |
 | outside pieces (B0154) MK-15d | the acoustic-emission sensor's hold-down | not the box: drop it. The sensor is deferred (`budget-35k/README.md`, row 6) and the block it screws to belongs to the stage that was dropped (M-07) |
-| outside pieces: MK-09a, MK-09d, MK-09f, MK-02e | head plates and the cover-slide holder's cover | not the box: hold until redrawn (M-18) |
+| outside pieces and cnc-compare rows: MK-09a, MK-09c, MK-09d, MK-09e, MK-09f, MK-09g, and MK-02e | the scan head's six support pieces, and the cover-slide holder's cover | not the box: hold until redrawn as one set (M-05, M-18) |
 
 ### M-09 The floor program cuts the old gland's holes (later)
 
@@ -468,6 +480,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   | MK-01, deck | all 27 holes agree, so it has the Saginaw's stud holes, with two hand counterbores for the Saginaw stud's base; rolled 9.53 ±0.43 mm plate, not faced | 10.00 ±0.05, faced | holes as the fab pack's, studs wrong for the Wiegmann (M-03). The order row's own note says "CHANGE before ordering: add PR 562's Ø57 port with its 4 tapped and 2 dowel holes, and PR 484's ten M5 holes, to MK-01's DXF": the file has none of them (a Ø20 rod hole, four M5 taps) |
   | MK-02c, MK-15a | 12 of 12 and 8 of 8 agree | | fine (MK-15a leaves the list with M-07) |
 
+  The head's six support pieces are bought as a mix of the two versions and don't meet each other (M-05).
   The screws follow neither version. The flat deck's record asks for eight M3 x 35 flat heads from below, the
   flat MK-09a for four DIN 557 M5 square nuts, the flat MK-09d for M6 x 25 and M5 x 25 flat heads. None of those
   is on the Jan 4 list, which buys the machined versions' socket heads (B0183, B0037). Both versions' standoff
