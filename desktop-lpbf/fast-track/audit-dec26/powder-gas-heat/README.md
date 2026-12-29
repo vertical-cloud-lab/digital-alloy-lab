@@ -82,8 +82,14 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - **Hold:** the second argon cylinder and the two-cylinder header until EHS answers (G-3); MK-28 and MK-30 as drawn
   (P-2); everything for the tall module (M-1).
 - **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
-  air the enclosure gets (G-1); EHS, how many cylinders a T3 build may bring in (G-3); medical clearance and
-  respirator fit tests (D-1).
+  air the enclosure gets (G-1); EHS, how many cylinders a T3 build may bring in (G-3) and where 10 kg of aluminum
+  powder may be kept, which is what its order waits on (L-14); medical clearance and respirator fit tests (D-1).
+- **The cap:** most of the adds are tens of dollars each. The larger ones, by the design's own estimates, are
+  G-9 (about $270), H-2 (about $290), the span gas (about $530) and D-1's kit ($400-700, my estimate). The base
+  budget has under $800 of room, and three open PRs have each counted that room for themselves ("For the other
+  audits", Orders), so they will not all fit as the budget stands. Holding the second cylinder and header gives
+  back about $680 by PR 517's figure. If only some can be bought, G-9 and H-2 come first: the gas panel can't be
+  built without the one, and the supervisor won't start without the other.
 
 **Before machining starts (Jan 4-6)**
 
@@ -141,7 +147,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop | new |
 | E-1 | should-fix | Port plate S (the floor seal round the Ø40 rod) is not drawn; first tracks need it | CAD thread, then 117 EB | drawing now; made Jan 6-8 | from the Dec 19 review; known, open; **not found cold** |
 | T-1 | later | T3 build time: 4.7 h without dwell on the bought stage, about 8-10 h as the supervisor is set | - | - | known, open; one earlier number differs |
-| L-1 to L-13 | later | See "Later" | - | - | three known, open; rest new (L-13 is the design's own deferral) |
+| L-1 to L-14 | later | See "Later" | - | - | four known, open (L-14, the build powder, is the design's own gap and AA's POW-15); rest new (L-13 is the design's own deferral) |
 
 ### G-1. The exhaust ends in the room (must-fix)
 
@@ -723,6 +729,15 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   hand; and a second plate probe for each bed on the Jan 4 order (each plate's leads are potted in its own rod, so
   the two beds do not share), ungrounded like the others: the maker's sheet for the 24 V model says "Use ungrounded
   thermocouples only". A two-element probe in the one hole is the fallback, and weaker.
+- **The plug is a third place that comes up one short (the design's own gap; added in the second pass).** The T3
+  bed's leads end in a 10-way terminal block on the rod-end block (PR 294 499a3a4 `bom-full/lines/electrical.csv:96`,
+  "exact part number needed … not chosen"): eight heater wires and one thermocouple pair. The design's gap list
+  says so itself: "Open: the T3 plate's limit thermocouple" (`video/every-step/GAPS.md:155`; the storyboard's
+  words are "Which one the limit reads on T3 has to be settled", `video/every-step/ch4/STORYBOARD.md:54`). PR 562
+  85ab455 replaces that block with a module plug that has two type K connectors
+  (`build-modules/README.md:411-415`) and gives each module "a thermocouple for each zone" (`:70`); it does not say
+  which connector is the limit's. So the second probe needs a third thermocouple pair at the plug as well as a
+  second hole, on whichever plug is built.
 - **The limit's proof test exists, and needs the probe the order lacks (corrected in the second pass).** I first
   wrote that no file tests the trip. That was wrong: PR 508 c7437d4 `commissioning/README.md:38, 579-616` (check 12)
   proves the cut-out at a lowered set point, "CN708 set to 100 °C trips K2 at 100 ± 5 °C on its own probe", with
@@ -757,7 +772,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   first sign of a fouled cover slide); and the beam tube (60 °C, a stray beam). Bimetal switches at 75 °C in the
   interlock chain back up the last two (`shop/out/jan4.csv:250`). Nothing backs up the box air. MON6 covers three
   of the four (two stick-on patches and a box-air probe); I found no part on any list for the fourth, the stage's
-  body.
+  body. The design's own gap list has that last part: "Not routed: the box-air and stage-body thermocouples"
+  (`video/every-step/GAPS.md:158`), and its storyboard adds that the two "have no cable or gland in the list yet,
+  and the stage body thermocouple has no part" (`video/every-step/ch4/STORYBOARD.md:60`). It does not say that the
+  other three were then deferred, or that the supervisor stops without them.
 - **How I know:** read on the files (I/O list, budget, parts list, order list and the code); then run. PR 510's
   supervisor with `now_set()` and PR 562's with `pct_fitted = False`, each in its own simulator with the four
   inputs open, stop at time zero with "thermocouple 'window' open", and do the same with any one of the four
@@ -925,6 +943,19 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   then the slot is cleaned at each turnaround (`:26`). On the T3, P-3's spill lands beside that slot. I would put the
   brush on the Jan 4 order: a jammed used stage is a week or more to replace (suspected). None of the four
   reviews has it.
+- **L-14. The build powder is on no list that will be ordered from (the design's own gap; second pass).** The
+  design's gap list has the row "Not on any order list: the build powder" (PR 294 499a3a4
+  `video/every-step/GAPS.md:41`). PR 517 4395741 answers it on its own branch: 10 kg of AlSi10Mg, 20-63 µm, `now`
+  (`parts.csv` P2), held in its order list's "wait" group "on one decision: where EHS lets 22 lb of aluminum powder
+  be kept" (`supply/README.md:31-32`; `bom-full/order-rows.csv:347`). The base branch has no powder row, and the
+  Jan 4 list has none (0 rows for the powder, its maker or its seller, though the glove bag, the scoop and the
+  extinguisher are on it). The assumptions audit has the same gap: "P2 exists only on PR 517's branch … no powder,
+  no first coupons" (AA `assumptions.csv:158`, POW-15). PR 517 read the powder as in stock and "in hand about a
+  week after it is ordered" (`supply/README.md:112-113`), so a late order costs little by itself. What takes time
+  is EHS's answer: 10 kg is over the 5 lb at which, as PR 517 cites the dust standard, a notice to the emergency
+  response agency and a written emergency plan are due (`:109-110`). Rated later for that reason. Smallest fix:
+  send EHS the storage question with the others (Sterling; this audit contacted no one), and put the powder on the
+  list as a held row so that it is not forgotten.
 
 ## Checked and found sound
 
@@ -981,7 +1012,12 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   match on budget row and part number, 15 more of PR 506's 31 `now` rows (cable,
   glands, terminal blocks, DIN rail, the operator station's parts, the door switches, the Pi input board) are
   not on it under those ids either; I did not check those by hand, and the power reviewer's change file may
-  carry some under other names. The same question applies to every open PR that adds rows.
+  carry some under other names. The same question applies to every open PR that adds rows; the build powder on
+  PR 517 is one (L-14). **Each open PR also counts the $35,000 cap alone.** The base budget leaves about $760-790
+  under it (PR 294 499a3a4 `budget-35k/README.md:20, 140`, two figures $29 apart); PR 506's own copy leaves $4
+  (2837a3a `budget-35k/README.md:16`), PR 517's $43 (4395741, `:16`) and PR 500's $71 (7fdcf98, `:16`), each with
+  its own adds on its own branch. I did not reconcile them. Merged together they may not fit, and every add this
+  report asks for needs room under the same cap.
 - **Safety functions:** PR 500 7fdcf98 `install/safety-pl.md` rates the laser's interlock chain (its five
   functions, `:76-84`). The room-oxygen shut-off that G-1 leans on (the room monitor's relay, K4 and the two argon
   valves) is not among them. I did not find one elsewhere: a search of the design branches for the standard's
@@ -1087,6 +1123,7 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 | L-3 | RD `:1557-1560` (the current cap, a bench acceptance step: "stalls between 5 and 20 N") | none |
 | L-5 | ABL `README.md:67` (keep the camera in the `later` plan: "without it, lost builds go up 3.2 a year") | none |
 | L-7, L-8 | AA R07 `result.md:61` (powder releases gas for hours), R14 `result.md:51` (the plate's growth closes the gap) | numbers |
+| L-14 | AA POW-15 (`assumptions.csv:158`: "P2 exists only on PR 517's branch"); the design's own gap list (`video/every-step/GAPS.md:41`) | the Jan 4 list has no powder row either; the order waits on a storage answer from EHS |
 
 ### New (in none of the four)
 
@@ -1110,6 +1147,13 @@ neither says the parts are missing from the order); the Pi's four thermocouples 
 of the supervisor stops on an open one (H-2; the ablation study lists what each of those channels decides and
 takes the sensors as fitted, PR 564 1edb6501 `ablation/results/recoat_control/README.md:40`); and the span gas
 being `later` while PR 508's check 9 needs it (O-2 point 9; the assumptions audit counts on check 9 for day 0).
+
+Last, I read the design's own gap list against the findings (PR 294 499a3a4 `video/every-step/GAPS.md`: every
+"gap" banner of the build video, by chapter). The open PRs answer most of its rows on gas, powder and heat by
+beat number: PR 505's procedures, PR 508's checks, PR 517's supply rows and PR 500's heater fuse. Three of its
+rows were not in this report and now are: the build powder on no order list (L-14, which AA's POW-15 also has),
+the T3 plug that passes one thermocouple where the plate needs two (added to H-1), and the box-air and
+stage-body thermocouples with no cable, gland or, for the stage, part (added to H-2, which it knew in part).
 
 **Two of my own cold statements were wrong, and the second pass found it.** PR 508 c7437d4's commissioning marks,
 which I had skimmed as laser checks, hold four checks in this topic: the analyzer's sample flow (check 9), the
