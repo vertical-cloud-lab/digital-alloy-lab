@@ -135,29 +135,34 @@ independent of the first (another source, a hand calculation, another review's f
 is a second read of the same vendor's pages at a later time (stored in `out/rereads-dec29.md`), which is as far
 as a vendor's own stock status can be confirmed.
 
-| id | rating | finding | against the earlier reviews | fix by |
-|---|---|---|---|---|
-| B1 | should-fix | Three interlock-station parts on the list are out of stock at the distributors, with a 27-week factory lead | key switch and box known, still on the list; E-stop new | before the list is approved (Jan 3) |
-| B2 | should-fix | Seven AutomationDirect lines are backordered to Jan 19-29, the line for the two safety contactors among them; one more to Jan 15, and one is due back Dec 30 | new | Jan 3 |
-| B3 | should-fix | The list leaves out the buys and cuts of four open PRs, 39 lines in all | id clash known; the missing lines new | Jan 3 |
-| B4 | should-fix | The build powder is on no list | known and still open | Jan 3 |
-| B5 | should-fix | Seventeen lines would be ordered as written although their own notes, or a decision elsewhere in the repo, say not to | known in prose, still open in the CSV | Jan 3 |
-| B6 | should-fix | The Wiegmann box replaced the Saginaw; six lines and one cut piece still assume the Saginaw | new | when the box lands (about Dec 30) |
-| B7 | should-fix | Facilities' 208 V receptacle has no date, and the laser's 30-day guarantee ends about Jan 27 | known and still open | ask this week |
-| B8 | should-fix | Round 6 and the head's ±15 V supply are not ordered; ordered Jan 4, the head is first driven one to five working days before its return window closes | known and still open; dates new | on a card by Dec 30 |
-| B9 | should-fix | Over the cap: about $600 as listed, about $3,900 with what the list lacks, and at the cap only with every cut the open PRs have decided plus the smaller chiller (retry: the chiller added here, as B9 itself has it) | known, larger now | Jan 3 |
-| B10 | should-fix | 39 lines have no vendor; eleven are for S1 steps, five of them at priority 1 | known and still open | Jan 3 |
-| B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | new | Jan 3 |
-| B14 | should-fix | FT-1's first argon cylinder is a third in the booth and waits on the industrial hygienist; nobody has a date | in two PRs' notes, on no gate list | ask this week |
-| B16 | should-fix | The chamber window on the list has no stock and no ship date; its fallback is the last unit | a watch item, now triggered | this week |
-| B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14; three possible answers would cost weeks and are in no plan | known and still open | this week |
-| B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 |
-| B19 | should-fix | The two thermocouples of the laser's power check are made to order in four weeks, and its flow sensor takes 20 days; the list gives both 3 to 10 working days | new | Dec 30 on a card, or Jan 3 on the list |
-| B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's term hours are confirmed (two students have confirmed days in the break only); with the shop and the assembly on one pool of people, first tracks is 1 working day later with four people, 3 with three and 9 with two | known and still open; the leveled dates are new | Jan 4 |
-| B21 | should-fix | What the shop plan itself calls "not on the list, still needed" has no line and no answer on record: a way to glass-bead blast the substrate discs before the first melt pool, and the gauges for the shop's checks ($985) | known and still open (the blast); the gauges new | ask the shop this week; on the list by Jan 3 |
-| B12 | later | Wrong parts, pack sizes and changed prices on smaller lines (section 3.3) | new | with the order |
-| B13 | later | The office would place orders with 66 named vendors on one day | new | with the order |
-| B15 | later | `scripts/vendor_api.py digikey` fails with the Digi-Key id and secret as they are stored for the job; they work once trimmed | new | any time |
+The last column names the commit behind each finding: PR 294's head for the list and the plan, and the head of
+each other PR the finding reads. These are the commits the issue names, except PR 653's, which the issue does
+not name: `43c39a4` was its head at every read. None had moved when the retry checked them (section 12). B15
+is about a script on `main`.
+
+| id | rating | finding | against the earlier reviews | fix by | commits read |
+|---|---|---|---|---|---|
+| B1 | should-fix | Three interlock-station parts on the list are out of stock at the distributors, with a 27-week factory lead | key switch and box known, still on the list; E-stop new | before the list is approved (Jan 3) | PR 294 `499a3a4`; PR 506 `2837a3a` |
+| B2 | should-fix | Seven AutomationDirect lines are backordered to Jan 19-29, the line for the two safety contactors among them; one more to Jan 15, and one is due back Dec 30 | new | Jan 3 | PR 294 `499a3a4`; PRs 500 `7fdcf98`, 506 `2837a3a` |
+| B3 | should-fix | The list leaves out the buys and cuts of four open PRs, 39 lines in all | id clash known; the missing lines new | Jan 3 | PR 294 `499a3a4`; PRs 506 `2837a3a`, 500 `7fdcf98`, 562 `85ab455`, 517 `4395741` |
+| B4 | should-fix | The build powder is on no list | known and still open | Jan 3 | PR 294 `499a3a4`; PR 517 `4395741` |
+| B5 | should-fix | Seventeen lines would be ordered as written although their own notes, or a decision elsewhere in the repo, say not to | known in prose, still open in the CSV | Jan 3 | PR 294 `499a3a4`; PRs 562 `85ab455`, 517 `4395741` |
+| B6 | should-fix | The Wiegmann box replaced the Saginaw; six lines and one cut piece still assume the Saginaw | new | when the box lands (about Dec 30) | PR 294 `499a3a4` |
+| B7 | should-fix | Facilities' 208 V receptacle has no date, and the laser's 30-day guarantee ends about Jan 27 | known and still open | ask this week | PR 294 `499a3a4` |
+| B8 | should-fix | Round 6 and the head's ±15 V supply are not ordered; ordered Jan 4, the head is first driven one to five working days before its return window closes | known and still open; dates new | on a card by Dec 30 | PR 294 `499a3a4`; PR 653 `43c39a4`; PR 506 `2837a3a` |
+| B9 | should-fix | Over the cap: about $600 as listed, about $3,900 with what the list lacks, and at the cap only with every cut the open PRs have decided plus the smaller chiller (retry: the chiller added here, as B9 itself has it) | known, larger now | Jan 3 | PR 294 `499a3a4`; PRs 506 `2837a3a`, 500 `7fdcf98`, 562 `85ab455`, 517 `4395741` |
+| B10 | should-fix | 39 lines have no vendor; eleven are for S1 steps, five of them at priority 1 | known and still open | Jan 3 | PR 294 `499a3a4` |
+| B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | new | Jan 3 | PR 294 `499a3a4` |
+| B14 | should-fix | FT-1's first argon cylinder is a third in the booth and waits on the industrial hygienist; nobody has a date | in two PRs' notes, on no gate list | ask this week | PR 294 `499a3a4`; PRs 517 `4395741`, 562 `85ab455` |
+| B16 | should-fix | The chamber window on the list has no stock and no ship date; its fallback is the last unit | a watch item, now triggered | this week | PR 294 `499a3a4` |
+| B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14; three possible answers would cost weeks and are in no plan | known and still open | this week | PR 294 `499a3a4` (PR 505 not read) |
+| B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 | PR 294 `499a3a4`; PRs 562 `85ab455`, 653 `43c39a4` |
+| B19 | should-fix | The two thermocouples of the laser's power check are made to order in four weeks, and its flow sensor takes 20 days; the list gives both 3 to 10 working days | new | Dec 30 on a card, or Jan 3 on the list | PR 294 `499a3a4`; PR 562 `85ab455` |
+| B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's term hours are confirmed (two students have confirmed days in the break only); with the shop and the assembly on one pool of people, first tracks is 1 working day later with four people, 3 with three and 9 with two | known and still open; the leveled dates are new | Jan 4 | PR 294 `499a3a4` |
+| B21 | should-fix | What the shop plan itself calls "not on the list, still needed" has no line and no answer on record: a way to glass-bead blast the substrate discs before the first melt pool, and the gauges for the shop's checks ($985) | known and still open (the blast); the gauges new | ask the shop this week; on the list by Jan 3 | PR 294 `499a3a4` |
+| B12 | later | Wrong parts, pack sizes and changed prices on smaller lines (section 3.3) | new | with the order | PR 294 `499a3a4` |
+| B13 | later | The office would place orders with 66 named vendors on one day | new | with the order | PR 294 `499a3a4` |
+| B15 | later | `scripts/vendor_api.py digikey` fails with the Digi-Key id and secret as they are stored for the job; they work once trimmed | new | any time | `scripts/vendor_api.py` on `main`, last changed in `4ad3f8c2` (the same at `main`'s `4e7123c9`) |
 
 ### B1. Three interlock-station parts cannot be had from the distributors (should-fix)
 
