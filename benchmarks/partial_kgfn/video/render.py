@@ -874,7 +874,7 @@ class S5(Scene):
         self.all1 = cv.text(80, 610, "All 48 runs: 6,044 of 6,100", weight="semibold", alpha=0)
         self.all2 = cv.text(80, 680, "screened compositions stopped", alpha=0)
         self.all3 = cv.text(80, 750, "at CALPHAD: 99%", alpha=0)
-        self.all4 = cv.text(80, 820, "97–99% with a full search (rough estimate)", color=TEXT2, alpha=0)
+        self.all4 = cv.text(80, 820, "Roughly 97–99% with a full search", color=TEXT2, alpha=0)
         # why stopping there is right on these functions: the best starting powder, with the process
         # re-tuned, leaves almost none of the regret the methods end with (orc/RESULTS.md)
         self.why1 = cv.text(80, 610, "Regret, ×10⁻³", weight="semibold", alpha=0)
@@ -944,8 +944,9 @@ class S5(Scene):
         # compositions screened so far, and the one atomized
         b_now = self.batch_of_step[k - 1] if k > 0 else 0
         ns = sum(c["b"] <= b_now for c in self.comps)
-        summary = ease(t, q.s("s5_all") - 0.2, 0.5)
-        grid_a = 1 - summary
+        # the grid out, then the summary in (they share the same lines)
+        summary = ease(t, q.s("s5_all") - 0.35, 0.4)
+        grid_a = 1 - ease(t, q.s("s5_all") - 0.75, 0.3)
         self.comp_hdr.set_text(f"Compositions screened: {ns}")
         self.comp_hdr.set_alpha(grid_a)
         atom = None
@@ -964,7 +965,7 @@ class S5(Scene):
         # one block out, then the next in (they share the same lines)
         a1 = summary * (1 - ease(t, q.s("s5_why") - 0.55, 0.3))
         set_alpha([self.all1, self.all2, self.all3], a1)
-        self.all4.set_alpha(ease(t, q.kw("s5_all", "ninety-nine"), 0.5) * a1)
+        self.all4.set_alpha(ease(t, q.s("s5_all") + 1.2, 0.5) * a1)   # the 99% is on screen from the start
         a2 = ease(t, q.s("s5_why") - 0.2, 0.35)
         set_alpha([self.why1] + [o for pair in self.why for o in pair], a2)
         self.why4.set_alpha(ease(t, q.kw("s5_why", "That also makes"), 0.4))

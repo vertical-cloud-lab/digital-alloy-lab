@@ -426,9 +426,9 @@ check("s5", "both", "6,044 of 6,100 stopped at CALPHAD: 99%",
       spoken("s5_all", "6,044 of 6,100 screened compositions stopped at CALPHAD: 99 percent")
       and on_screen("All 48 runs: 6,044 of 6,100") and on_screen("at CALPHAD: 99%"),
       (cal["not_continued"], cal["made"]) == (6044, 6100) and f"{cal['not_continued_share']:.0%}" == "99%")
-check("s5", "on screen", "97\u201399% with a full search (rough estimate)", "a rough extrapolation from 7 states",
+check("s5", "on screen", "Roughly 97\u201399% with a full search", "a rough extrapolation from 7 states",
       cite("RESULTS.md", "97 to 99% by a rough extrapolation"),
-      on_screen("97\u201399% with a full search (rough estimate)"), True, "the Dec 25 check's qualifier for the 99%")
+      on_screen("Roughly 97\u201399% with a full search"), True, "the Dec 25 check's qualifier for the 99%")
 bp = POWDER["best_design_powder_regret"]
 gs = RS["geo"]["eifn_sab"]["regret_refined"]
 check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d710\u207b\u00b3: best starting powder \u2264 0.4, "

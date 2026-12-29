@@ -2,7 +2,9 @@
 
 Every number the video says or shows, against its committed source. Written by
 [`number_check.py`](number_check.py) from `orc/results_pkgfn/summary.json`,
-`orc/results_followup/summary.json`, the write-ups and `data/video_data.json` (which
+`orc/results_followup/summary.json`, `orc/results_reuse/summary.json` (PR 468's reuse arms and
+random search), the audit's outputs at `645d0ad` (read from git), the write-ups and
+`data/video_data.json` (which
 [`data_prep.py`](data_prep.py) recomputes from the committed runs with the analyses' own
 functions). A row passes only if the text is really in the narration or on screen (looked up in
 `narration.json` and `render.py`) and agrees with the source.
@@ -61,7 +63,7 @@ functions). A row passes only if the text is really in the narration or on scree
 | 48 | s5 | on screen | final box totals (spend, count) | $134 ×134, $300 ×1, $15,400 ×154, $4,100 ×41, $500 ×10, $2,000 ×10, $3,000 ×10 | run file `spend`, `n_eval` (render.py adds up the steps) | yes |
 | 49 | s5 | on screen | budget spent: 24.2 of 24 passes (at the end) | last step ends at 24.1998, starts at 23.91 (the run's last step (a $300 tensile test) starts inside the budget and ends past it; the regret curves are read at 24, before it, as in the tables) | run file `history` | yes |
 | 50 | s5 | both | 6,044 of 6,100 stopped at CALPHAD: 99% | 6,044 of 6,100 = 99.08% | results_pkgfn/summary.json `spend.pkgfn_long.calphad`; RESULTS.md line 1180: “6044 of the 6100” | yes |
-| 51 | s5 | on screen | 97–99% with a full search (rough estimate) | a rough extrapolation from 7 states (the Dec 25 check's qualifier for the 99%) | RESULTS.md line 41: “97 to 99% by a rough extrapolation” | yes |
+| 51 | s5 | on screen | Roughly 97–99% with a full search | a rough extrapolation from 7 states (the Dec 25 check's qualifier for the 99%) | RESULTS.md line 41: “97 to 99% by a rough extrapolation” | yes |
 | 52 | s5 | both | composition and powder barely matter / “Regret, ×10⁻³: best starting powder ≤ 0.4, pKGFN at 24 passes 3.5, EIFN at 24 passes 5.4” | best design powder, process re-tuned: max 0.36, median 0.12 (×1e-3); geometric means at 24: pKGFN (a) 3.52, EIFN 5.42 | audit/check_powder_value.json at 645d0ad; results_reuse/summary.json `geo`; RESULTS.md line 1196: “16 design powders is within 0.4e-3 of the optimum”; RESULTS.md line 1197: “against final regrets of 3.5e-3 for pKGFN (a) and 5.4e-3 for EIFN” | yes |
 | 53 | s5 | both | that also makes reusing powder look free, which may not hold for real alloys / “So reusing powder looks free here” | $301 of each EIFN pass buys a new powder, which buys almost nothing here | MCMC_DIMENSION.md line 184: “which buys almost nothing on this problem”; MCMC_DIMENSION.md line 1185: “Staged screening on a problem where composition matters, and real CALPHAD data” | yes |
 | 54 | s5 | both | on this seed, EIFN ends lower; pKGFN better on 31 of the 48 | seed 21 at 24: pKGFN 7.0e-03, EIFN 3.9e-03; 31 of 48 | run files (`regret_refined`, read at 24 as `value_at` does); results_pkgfn/summary.json `lead_16_to_24[24]` | yes |

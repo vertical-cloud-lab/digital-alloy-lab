@@ -10,7 +10,7 @@ cannot skip or repeat a sentence the way it can over five minutes at once, and a
 fall outside its subtitle times shows up as missing words. Writes ``transcript_whisper.json``.
 
 ``compare`` aligns each line's transcript with its subtitle text (difflib over normalized words:
-lowercase, no punctuation, numbers as digits, ``%`` as "percent", the voice's spellings of
+lowercase, no punctuation, numbers as digits, ``%`` as "percent", ``=`` as "equals", the voice's spellings of
 CALPHAD and SAAS as the terms) and writes ``transcript_check.md``, with every difference and a
 note where the difference is Whisper's rather than the narration's.
 """
@@ -33,7 +33,8 @@ WORDNUM = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five
            "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12",
            "sixteen": "16", "twenty": "20"}
 # the same word, spelled the way the voice says it or the way Whisper writes it
-SAME = {"calfad": "calphad", "cal": "calphad", "sas": "saas", "sass": "saas"}
+SAME = {"calfad": "calphad", "cal": "calphad", "sas": "saas", "sass": "saas", "bowtorchs": "botorchs",
+        "bowtorch": "botorch"}
 # differences that are Whisper's, not the narration's (each was checked against the line's audio)
 KNOWN = {
     "aligned": "Whisper writes the merged d-d of “aligned draws” as “align” or “a line”",
@@ -44,6 +45,11 @@ KNOWN = {
     "pending": "Whisper wrote “MC pending points” as “MC PendingPoints”, one word",
     "points": "“best points so far”: the plural s runs into the s of “so”",
 }
+# the same for one line only, where the word is too common to explain everywhere
+KNOWN_LINE = {
+    ("s4_reuse", "a"): "the voice says the short “a” of “for a new powder” (it is in the line's phonemes, "
+                       "and Whisper medium.en hears it at 1.52–1.60 s into the line); small.en leaves it out",
+}
 # the same for a word Whisper heard that the subtitle text leaves out (an insertion)
 KNOWN_HEARD = {
     "dollar": "the voice says “one dollar” for $1, as the script's spoken text has it, and Whisper wrote the word out",
@@ -52,7 +58,7 @@ KNOWN_HEARD = {
 
 def words(s: str) -> list[str]:
     s = s.lower().replace("’", "").replace("'", "")  # its and it's sound the same
-    s = s.replace("%", " percent").replace("–", " ").replace("—", " ").replace("-", " ")
+    s = s.replace("%", " percent").replace("=", " equals ").replace("–", " ").replace("—", " ").replace("-", " ")
     s = re.sub(r"(?<=\d),(?=\d{3})", "", s)          # 6,044 -> 6044
     s = s.replace("$", "")
     s = re.sub(r"[^\w\s.]", " ", s)                   # keep decimal points for now
@@ -97,7 +103,9 @@ def compare() -> int:
                 n_err += max(i2 - i1, j2 - j1)
                 a, b = " ".join(s_w[i1:i2]) or "∅", " ".join(h_w[j1:j2]) or "∅"
                 diffs.append(f"{a} → {b}")
-                note = next((v for k, v in KNOWN.items() if k in s_w[i1:i2]), None)
+                note = next((v for (lid, k), v in KNOWN_LINE.items() if lid == ln["id"] and k in s_w[i1:i2]), None)
+                if note is None:
+                    note = next((v for k, v in KNOWN.items() if k in s_w[i1:i2]), None)
                 if note is None and i1 == i2:
                     note = next((v for k, v in KNOWN_HEARD.items() if k in h_w[j1:j2]), None)
                 if note is None:
@@ -114,7 +122,7 @@ def compare() -> int:
            f"subtitle times with {src['pad_s']} s either side, against the line's subtitle text. Written by",
            "[`transcript_check.py`](transcript_check.py); the raw transcript is",
            "[`transcript_whisper.json`](transcript_whisper.json). Both sides are normalized before the",
-           "comparison: lowercase, no punctuation, numbers as digits, `%` as “percent”, and the voice's",
+           "comparison: lowercase, no punctuation, numbers as digits, `%` as “percent”, `=` as “equals”, and the voice's",
            "spellings of CALPHAD (“cal-fad”) and SAAS (“sass”) as the terms.", "",
            f"**{n_words - n_err} of {n_words} script words heard as written ({acc:.1%}). {with_diff} of {len(rows)} lines "
            f"differ at all; {unexplained} difference(s) not explained in the note column.**", "",
