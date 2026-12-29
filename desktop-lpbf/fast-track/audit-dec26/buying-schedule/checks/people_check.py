@@ -50,10 +50,14 @@ def load(path):
 
 
 def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False, cam_done=False, mach_cap=7.0,
-          asm_case=1, model_kw=None):
-    """Return dict(tracks, coupons, bars, pieces={state: first day usable}, steps={key: (start, done)})."""
-    r = sm.run(**(model_kw or {}))
+          asm_case=1, model_kw=None, r=None):
+    """Return dict(tracks, coupons, bars, pieces={state: first day usable}, steps={key: (start, done)}).
+    r: a result of schedule_model.run() to take the arrivals and gates from (else it is run with model_kw)."""
+    if r is None:
+        r = sm.run(**(model_kw or {}))
     arr, gates = r["arr"], r["gates"]
+    powder_missing = r["p"].get("powder_missing")
+    powder_late = [None]
     left = {}
     for p in P:
         f = (p["high"] if shop_high else 1.0) * shop_factor
@@ -141,12 +145,20 @@ def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False,
                     continue
                 if any(a not in asm_done or asm_done[a] >= d for a in s["after"]):
                     continue
-                if any(arr[x] > d for x in s["parts"]):
+                if any(arr[x] > d for x in s["parts"] if not (x == "powder" and powder_missing)):
                     continue
                 if any(sm.on_or_after(gates[g]) > d for g in s["gates"]):
                     continue
                 if s["pieces"] and state_avail.get(s["pieces"], END) > d:
                     continue
+                if k == "F0c" and powder_missing:
+                    # as in schedule_model.py: found missing at the readiness check, ordered the next working day
+                    if powder_late[0] is None:
+                        lead = sm.PURCHASES["powder"]["lead"]
+                        mid = lead[1] if len(lead) == 3 else -(-(lead[0] + lead[1]) // 2)
+                        powder_late[0] = sm.add_wd(d, 1 + mid)
+                    if d < powder_late[0]:
+                        continue
                 if budget - spent <= 0.01:
                     break
                 x = min(asm_left[k], budget - spent)
@@ -177,7 +189,7 @@ def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False,
         if tracks and "FT-1" in state_avail and "FT-1T3" in state_avail:
             break
         d += dt.timedelta(days=1)
-    c = (model_kw or {}).get("case", 1)
+    c = r["p"].get("case", 1)
     out = dict(tracks=tracks, pieces=dict(state_avail), steps={k: (asm_start.get(k), asm_done.get(k)) for k in asm_left},
                used=used_log)
     if tracks and "FT-1" in state_avail:
