@@ -35,10 +35,18 @@ thing went wrong in running it: that helper started seven sub-agents of its own,
 helpers at once. I stopped them about five minutes later and narrowed its task; one unfinished batch of theirs
 (fifteen rows on the laser's area) is in its table, marked, and I re-checked the two rows of it used here.
 **Retry (Dec 29, from 02:20 UTC).** The first run stopped at 02:10 UTC when its allowance ran out. A retry, run by
-a different model, reran the 17 analysis scripts, whose 20 outputs matched the stored files byte for byte, and checked the list's total
-and the cap by hand. It also read Sterling's two Dec 28 comments on PR 294, which came after the cold pass, and
-read Edmund's other Ø100 mm windows. That found an in-stock window whose coat covers 1070 nm (B16). Its changes
-are marked "retry" and summed up in section 12. It changed no rating and not the readiness line.
+a different model, did the following:
+- It reran the 17 analysis scripts, whose 20 outputs matched the stored files byte for byte, and checked the list's
+  total and the cap by hand.
+- It read Sterling's two Dec 28 comments on PR 294, which came after the cold pass, and Edmund's other Ø100 mm
+  windows. That found an in-stock window whose specified coat band includes 1070 nm (B16).
+- It read the stock behind the swaps, the powder and the not-bought items again.
+- It checked that no vendor's order passes $3,500 once this audit's changes are in.
+- It had a helper that had not seen its working check the final comment against these files. Two slips the helper
+  found were in this report too, and are corrected here (section 10 item 5 and the B9 row: the cap is reached only
+  with the smaller chiller as well).
+
+Its changes are marked "retry" and summed up in section 12. It changed no rating and not the readiness line.
 
 **In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
 are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
