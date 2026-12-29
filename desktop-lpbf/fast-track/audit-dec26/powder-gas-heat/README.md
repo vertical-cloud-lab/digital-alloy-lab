@@ -73,7 +73,7 @@ The same findings, sorted by when they bite. Each line names its finding below.
   0.1-1 L/min rotameter, an in-line filter and its own port fitting, and the span gas with its regulator and
   port unless the first builds are to run on an unchecked reading (O-2); a pressure switch for the regulator's
   outlet (G-3); a switch or inductive sensor for the hopper's park (P-1); a second plate thermocouple for each bed
-  (H-1); the narrow tools, tray, gland cap, hose, oil and a spare filter element (D-1).
+  (H-1); the Pi's monitoring thermocouples, MON6 and C7, and one for the stage's body (H-2); the narrow tools, tray, gland cap, hose, oil and a spare filter element (D-1).
 - **Change:** the Ø40 hopper's walls to 60 mm (P-5); the screw and rails, if the piston is to take the tall module
   (M-1); for the T3, a low-crack check valve or a housing with 3/4 in. ports (G-4).
 - **Hold:** the second argon cylinder and the two-cylinder header until EHS answers (G-3); MK-28 and MK-30 as drawn
@@ -133,6 +133,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | P-4 | should-fix | Blade and lips are set cold and run 0.17 mm closer hot; the clamp has no adjustment | fab thread; commissioning | Jan 4 (slots); first hot spread | new; an earlier thrust margin differs |
 | P-5 | should-fix | The Jan 4 list orders the Ø40 hopper with 35 mm walls; PR 511's 60 mm are not on it | fab thread | Jan 4 | known, open |
 | H-1 | should-fix | The heater plates have one thermocouple hole, and the order one plate probe, for two thermocouples | fab thread | before MK-25 is machined; MK-04 by hand | new |
+| H-2 | should-fix | The Pi's four thermocouples (window ring, beam tube, box air, stage) are deferred, and every copy of the supervisor stops at time zero without them; the box-air limit that protects the stages has no sensor | Sterling (order); supervisor thread | Jan 4 order; before the supervisor first runs on the machine | new (second pass) |
 | D-1 | should-fix | Between builds: tools and parts the procedures call for that are not bought, don't fit, or need lead time | Sterling; procedures thread | Jan 4 order; fit tests booked now | two parts known, open; rest new |
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop | new |
 | E-1 | should-fix | Port plate S (the floor seal round the Ø40 rod) is not drawn; first tracks need it | CAD thread, then 117 EB | drawing now; made Jan 6-8 | from the Dec 19 review; known, open; **not found cold** |
@@ -246,6 +247,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   HEPA's discharge, not identified yet" (PR 517 4395741 `parts.csv`, row G6; the assumptions audit's GAS-27 says
   the same), and once the exhaust is ducted (G-1) it has to sit in that duct.
 - **Who, when:** the supervisor thread; before the first purge. Passed to the firmware and supervisor audits too.
+- **A second thing stops every copy at time zero (found in the second pass):** the Pi's four thermocouples are
+  deferred, and the supervisor faults on an open one. See H-2.
 
 ### O-2. The trace analyzer as plumbed and scaled (should-fix; every part of it is cheap)
 
@@ -365,7 +368,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   PR 562's "fits one cylinder" for the tall Ø40 and the one-bar T3 holds only with that switch on, and
   not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
-  analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop.
+  analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop, once
+  it is fitted (H-2).
   The design's own detection is planned and `later`: cylinder transducers with an "Enough argon" check before a
   build and a "Low cylinder" warning, and a box-pressure transmitter with a "Box under room" warning (PR 517
   4395741 `gas-monitoring/README.md:36-41, 244-253`; they are proposals, "`ftctl` isn't changed here"). Until then
@@ -719,6 +723,40 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   the cold junction at room temperature). The sheet gives ±1 % of full scale, so 240 means 230-250 °C. The
   model comes in °C and °F versions: read the label.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
+
+### H-2. The four thermocouples the supervisor reads on the Pi are not bought (should-fix; found in the second pass)
+
+- **Place:** PR 294 499a3a4 `control/io-list.csv:70` (row P-02, the Pi's thermocouple board: "window ring (ch 0),
+  beam tube (1), box air (2), stage body (3)"); `budget-35k/README.md:262, 290` and `decisions.csv:8, 10` (MON6
+  and C7 deferred until "after first coupons": "No extra box-air and plate-surface thermocouples (C3 still reads
+  the bed's own)"); `parts.csv` MON6 and C7 (`later`); `shop/out/jan4.csv:166` (the board itself is on the list,
+  and no thermocouple for it). PR 510 bda5bdc `control/ftctl/hw/pinode.py:57, 65, 280` (an input with no probe
+  reads −9999 and becomes NaN), `supervisor.py:355-357` (`TC_OPEN` on a NaN in any of six), `config.py:109-114`
+  (the limits the four feed), `:595-605` (`now_set()` switches off the camera, the recorder, the room sensor, the
+  contact monitors and the UPS, and not these). The same check is in every copy: PR 556 6b4855a
+  `supervisor.py:297-299`, PR 562 85ab455 `:298-300`, PR 508 c7437d4 `:295-297`.
+- **What goes wrong:** the budget cut these as extras beside "the bed's own". They are not extras. The bed's own
+  thermocouples go to the two PID controllers and the limit controller; the Pi's board reads only these four.
+  With nothing on its inputs every one reads open, and every copy of the supervisor stops at time zero with
+  `TC_OPEN`. The four also carry three limits that nothing else carries in software: the box air, which protects
+  the stages (hold at 45 °C, fault at 50 °C, against a 0-50 °C rating); the window ring (fault at 65 °C, the
+  first sign of a fouled cover slide); and the beam tube (60 °C, a stray beam). Bimetal switches at 75 °C in the
+  interlock chain back up the last two (`shop/out/jan4.csv:250`). Nothing backs up the box air. MON6 covers three
+  of the four (two stick-on patches and a box-air probe); I found no part on any list for the fourth, the stage's
+  body.
+- **How I know:** read on the files (I/O list, budget, parts list, order list and the code); then run. PR 510's
+  supervisor with `now_set()` and PR 562's with `pct_fitted = False`, each in its own simulator with the four
+  inputs open, stop at time zero with "thermocouple 'window' open", and do the same with any one of the four
+  open alone ([`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py)). The simulator supplies all
+  six thermocouples by default, which is why the repo's own runs pass.
+- **Why should-fix and not must-fix:** the machine cannot start without them, but it stops loudly at the first
+  start and the fix is small. It would become a hazard to the used stage if the four were made optional in
+  software to get going: the box runs at 37-54 °C by my estimate (T-1), around the stage's limit.
+- **Smallest fix:** put MON6 and C7 back on the Jan 4 order (about $290 by the budget's own figure). For the
+  fourth input either add one more thermocouple for the stage's body, or have the supervisor read the stage's own
+  driver temperature in its place (the stage reports it; see "In the earlier reviews" below).
+- **Who, when:** Sterling for the order (Jan 4); the supervisor thread for the fourth input; before the
+  supervisor is first run on the machine.
 
 ### D-1. Between builds: what the procedures need that isn't bought, doesn't fit, or takes time (should-fix)
 
@@ -1092,7 +1130,8 @@ Each was checked against today's branch heads.
   compared** (ABL `README.md:85-87`). Open; ABL's fix is a trip at 50 °C. T-1's box temperature is the same concern:
   my own lumped box gives 52-82 °C in still air and 33-42 °C with the fan ([`checks/heat_checks.py`](checks/heat_checks.py)
   §3), which brackets ABL's figure, and the design's README has 39 °C and 71 °C (`README.md:445`). The fan is on
-  the Jan 4 list, and a stopped fan is caught by the box-air limit (hold at 45 °C, fault at 50 °C). A trip on the
+  the Jan 4 list, and a stopped fan is caught by the box-air limit (hold at 45 °C, fault at 50 °C), once its
+  thermocouple is bought (H-2). A trip on the
   stage itself needs no thermocouple: the stage reports its own driver temperature (`driver.temperature`,
   read-only, with the warning flag WT; maker's protocol manual, read today; its rating of 0 to 50 °C is on the
   maker's page). Later.
@@ -1123,11 +1162,12 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
   thinly in that pass and in full only in the second: PR 508's commissioning marks and PR 504's shop programs;
   what that changed is marked at G-7, H-1, G-8 and O-2. What the comparison added is
   marked "added after the comparison" where it sits, and is collected in "Compared with the earlier reviews".
-- **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with three exceptions. Each prints
-  its inputs and where they were read. The exceptions, `supervisor_as_bought.py`, `hopper_stall_sim.py` and
-  `cylinder_empty_sim.py`, run a branch's own supervisor in its own simulator, because O-1, G-2, P-1 and part of
-  G-3 are claims about what that code does; the inputs changed (no percent sensor, the air the breather can pass,
-  a stalled carriage, an empty cylinder) are mine.
+- **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with four exceptions. Each prints
+  its inputs and where they were read. The exceptions, `supervisor_as_bought.py`, `hopper_stall_sim.py`,
+  `cylinder_empty_sim.py` and `monitor_tcs_as_bought.py`, run a branch's own supervisor in its own simulator,
+  because O-1, G-2, P-1, H-2 and part of G-3 are claims about what that code does; the inputs changed (no percent
+  sensor, the air the breather can pass, a stalled carriage, an empty cylinder, four thermocouple inputs with
+  no probe) are mine.
 - **A second way.** Helper agents audited the powder side and the gas side separately and cold, and then
   depowdering and the build modules, two at a time. Where their
   result and mine agree it is named as the second confirmation; where only one of us found something I re-read the
@@ -1162,3 +1202,4 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) | runs the supervisors of PR 510, 556 and 562 with no percent sensor, and their vents with the air the breather can pass |
 | [`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py) | runs PR 510's supervisor with the bought stage stalled in a spreading stroke: how many scans fire before it notices |
 | [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when; and which argon valve a safe stop leaves open |
+| [`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py) | runs the supervisors of PR 510 and PR 562 with the Pi's four thermocouple inputs open, as they are with MON6 deferred |
