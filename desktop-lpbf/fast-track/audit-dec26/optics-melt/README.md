@@ -1486,45 +1486,37 @@ report's figures. Every conclusion of F5 stands.
   watts/cm²", fittings on 1/4 in. BSPP, 50 psi at most, and 0.94, 2.83 and 5.67 L/min for up to 200, 500 and
   1,000 W. As the report says.
 
-### 9.2 New: the Wiegmann's lid is probably about 20 to 24 mm lower than the CAD's (F7, and with it F5)
+### 9.2 The Wiegmann's lid: its drawing puts it at about the CAD's height (F7)
 
-- **Place:** `cad/out/checks.md` and `cad/ft_model.py` at 499a3a4 (the lid's inner face 226.5 mm above the box's
-  floor, from the Saginaw's 8 in. body on a 25 mm formed collar); the box that was bought is the Wiegmann SSN4161208.
+- **Place:** `cad/out/checks.md`, `cad/ft_model.py` and `cad/vendor/enclosure-frame/ef_saginaw.py` at 499a3a4: the
+  lid's inner face 226.5 mm above the box's floor, measured on Saginaw's STEP (an 8 in. body, a formed collar 18 mm
+  off the flange, and a door that "stands 27.1 mm proud of the flange"). The box that was bought is the Wiegmann
+  SSN4161208.
 - **What the maker's drawing shows:** Wiegmann's sales drawing HWDSSN4161208-S
   (<https://hubbellcdn.com/salesdrawings/HWDSSN4161208-S.pdf>; Hubbell's server refuses the runner, so it was read
-  through a lab Pi; not committed, it is marked proprietary) gives an 8.00 in. tub depth and a 9.03 in. overall depth
-  with the lid and its four clamps. The lid is drawn as a flat cover on the tub's rim with a foam-in-place gasket and
-  no collar, so its inner face is about 8.00 in. above the tub's outer bottom: about 203 mm, plus the gasket, less the
-  floor's thickness. Neither of those is dimensioned. That puts the lid's inner face about 20 to 24 mm below the
-  CAD's 226.5 mm. **Suspected, from the drawing; the box (due about Dec 30) settles it.**
-- **What follows, from F7's own sweep** (section 2, F7) and the retry's script:
-  - **MK-02e at 26.6 mm, as on the Jan 4 list, would not work in this box.** With it, the holder's lip takes 73 to
-    202 W of 255 W at bar 3's far corners on a lid 20 mm below the CAD's, and 209 to 252 W at 25 mm below
-    (`out/field_ghosts.json`, `clip_as_ordered_on_a_lower_lid`). By F7's rule (1 mm less cover for each millimeter
-    the lid is lower) the cover that keeps the slide at z 130 is about 3 to 7 mm tall, if the holder's design allows
-    a cover that short. Holding MK-02e on Jan 4 (F7's fix) is now the expected case, not a precaution.
-  - **The window flange's Ø88 bore (MK-02b) clips there even with the right cover:** 0.2 to 11 W at 20.7 mm below
-    the CAD's lid and 3.8 to 57 W at 25.7 mm below (`clip_by_lid_height`, rows −5 and −10 mm from the optics
-    note's stack; the three rows are the three galvo models). That is the branch of F7 where the Dec 18 review's
-    answer (trim the blanks, or open the bore) applies. The box is due about Dec 30, before the Jan 4 orders, so
-    waiting costs nothing: release the held ring and flange order only after the beam cone is run at the measured
-    lid height, with the bore opened if it clips, or accept trimmed blanks.
-  - **The beam tube (MK-10a) gets about 20 to 24 mm longer.**
-  - **F5's dump lens:** with the window's seat 20 to 24 mm lower and the dump where it was, a −12 mm lens in the
-    seat is 1.8 to 2.1 times Kentek's limit at 400 W and a −9 mm lens 1.04 to 1.22 times; a −6 mm lens is 0.48 to
-    0.56 (`out/retry_checks.json`, section 5, by the retry's thin-lens model). This is F5's own statement that the
-    lens follows the lid's height ("10 mm lower [than the optics note] only −6 mm does"), now with a likely height.
-- **Second check:** the watts above are the first run's own committed sweep (`field_ghosts.py`, whose 15 and 20 mm
-  rows a helper recounted in the first run), read at the rows that bracket the Wiegmann's likely height; the retry
-  did not trace the cone again. The height itself rests on the maker's drawing only.
-- **Smallest fix:** unchanged from F7: read the lid's inner face off the box the day it arrives, put it in the CAD and
-  run the cone again before MK-02e, MK-02a and MK-02b are ordered and MK-10a is made. Expect a cover a few
-  millimeters tall, a larger bore in MK-02b (or trimmed blanks), a longer tube and the −6 mm dump lens.
-- **Rating:** F7 stays should-fix. The drawing makes its costly branch the likely one.
+  through a lab Pi; not committed, as it is marked proprietary) gives an 8.00 in. tub depth and a 9.03 in. overall
+  depth. Its section B-B shows the lid as a formed pan on a collar that rises from the tub's flange, like the
+  Saginaw's. Scaled off the drawing, the lid's top stands 1.03 to 1.08 in. (26 to 27 mm) above the tub's rim, and
+  the 9.03 in. is taken to the lid's top (the clamps' nuts are level with it). With about 1.9 mm of sheet in the back
+  and in the lid (14 ga, as the Saginaw's; the Wiegmann's gauge is not on the drawing), the lid's inner face comes
+  to about 223.5 to 226 mm above the inside floor: **0 to 3 mm under the CAD's 226.5 mm.** From the drawing only;
+  the box (due about Dec 30) settles it.
+- **What follows:** this is the case in F7 where nothing clips: by F7's own sweep (`out/field_ghosts.json`) the
+  slide holder's cover as listed (26.6 mm) takes at most 0.01 W of 255 W at the CAD's height and at most 0.5 W
+  5 mm lower (`clip_as_ordered_on_a_lower_lid`), so the drawing makes F7's costly branch unlikely. The dump's lens stays where F5 puts it for the CAD's height:
+  −12 mm, Ø8 or Ø9 mm, in the window's seat.
+- **Smallest fix:** unchanged from F7: read the lid's inner face off the box the day it arrives and put it in the CAD
+  before MK-02e is ordered and MK-10a is made. If it is within a few millimeters of 226.5 mm, order as drawn.
+- **Rating:** F7 stays should-fix until the box is measured; on the drawing, it is likely to close.
+- **Correction:** the first version of this section (77bdeef4, 6273fb9f) said the lid was probably 20 to 24 mm
+  lower. That came from reading the drawing's text, which gives the tub's depth but not the collar. The section
+  view, read at 03:36 UTC, shows the collar. The retry's comment on issue 662 was corrected at the same time.
 
 ### 9.3 For the other audits, from the Wiegmann's drawing
 
-- **Frame and box:** the lid is 14.19 × 10.38 in. on a 16.00 × 12.00 in. tub, so the opening is smaller than the
-  tub: check that the deck, the build module and anything else put in through the top fits the opening. The lid
-  hangs on a 13 in. continuous hinge with four hold-down clamps and a hasp, and the tub has four external mounting
-  feet. The wall thickness is not on the drawing; the listed 24 lb suggests sheet about 2 mm thick (an estimate).
+- **Frame and box:** the lid is 14.19 × 10.38 in. on a 16.00 × 12.00 in. tub, on a collar like the Saginaw's
+  (whose opening is 9.50 × 13.50 in. in the CAD): check the Wiegmann's opening against the deck and the build
+  module. It hangs on a 13 in. continuous hinge, where the Saginaw has two concealed hinges, so check the door's
+  swing against the beam tube's lens collar again (the CAD opens the Saginaw's door 21° and notes that at 26° its
+  camera port meets the collar). Four hold-down clamps and a hasp; four external mounting feet. The wall thickness
+  is not on the drawing; the listed 24 lb suggests sheet about 2 mm thick (an estimate).
