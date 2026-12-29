@@ -97,7 +97,7 @@ Prices are left out on purpose; every part is small except the OX-6 (about $550 
   from the committed copy, the rig's new-board case and the I/O node check gave their committed results.
 - **Nothing was measured on hardware.** Every "simulated" below means the rig above.
 
-Branch heads used, none moved since the hand-off (checked again on Dec 29 at 01:23 UTC): PR 294 499a3a4, PR 556 6b4855a, PR 510 bda5bdc, PR 653 43c39a4
+Branch heads used, none moved since the hand-off (checked again on Dec 29 at 02:07 UTC): PR 294 499a3a4, PR 556 6b4855a, PR 510 bda5bdc, PR 653 43c39a4
 (none was listed), PR 649 24ce205, PR 506 2837a3a, PR 505 59cf1d8, PR 508 c7437d4, PR 562 85ab455, PR 517 4395741,
 PR 500 7fdcf98. Earlier reviews read afterwards: `shop/rubber-duck-dec18.md` (499a3a4), `assumptions-audit/`
 (PR 561, 7df1093), `ablation/` (PR 564, 1edb650), `study-rev-a1/review/system/` (PR 653, 43c39a4). Paths below are
