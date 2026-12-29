@@ -1,7 +1,7 @@
 {
- "lines": 504,
+ "lines": 505,
  "count": {
-  "BUY": 348,
+  "BUY": 349,
   "ONLY IF": 26,
   "HOLD": 60,
   "PICK": 30,
@@ -9,7 +9,7 @@
   "STOCK": 11
  },
  "goods_usd": {
-  "BUY": 19254.82,
+  "BUY": 19278.33,
   "ONLY IF": 9534.1,
   "HOLD": 6393.78,
   "PICK": 2153.97,
@@ -18,9 +18,9 @@
  },
  "carts": 58,
  "a8_new_lines": 39,
- "ops": 184,
- "live_reads": 359,
- "buy_reread_today": 306,
+ "ops": 185,
+ "live_reads": 360,
+ "buy_reread_today": 307,
  "buy_read_by_audit8": 12,
  "buy_no_read": 30,
  "buy_no_seller": 8,
@@ -56,7 +56,7 @@
   "LulzBot": 160.0,
   "MSC Industrial Supply": 678.05,
   "McMaster-Carr": 1333.29,
-  "Motion": 15.4,
+  "Motion": 38.91,
   "Mouser": 249.14,
   "No seller named yet": 100.8,
   "O'Keefe Controls": 30.0,

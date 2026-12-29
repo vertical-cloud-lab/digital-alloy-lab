@@ -2,9 +2,9 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 348 lines, about $19,250 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- **To buy: 349 lines, about $19,280 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
 - Not in the carts: 26 conditional lines ($9,530), 60 on hold ($6,390), 30 with no orderable part yet ($2,150, estimates), 29 dropped and 11 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 306 of the lines to buy were re-read on Dec 29-30; 12 carry audit 8's read of Dec 28-29; 30 have no read (made pieces, estimates and lines with no seller).
+- Stock, price and lead: 307 of the lines to buy were re-read on Dec 29-30; 12 carry audit 8's read of Dec 28-29; 30 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
@@ -54,6 +54,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Alcobra Metals](#alcobra-metals) | 1 | $42 | Jan 15 |
 | [Staples](#staples) | 1 | $41 | Jan 14 |
 | [Pexco](#pexco) | 1 | $40 | Jan 8 |
+| [Motion](#motion) | 2 | $39 | Jan 4 |
 | [Woodcraft](#woodcraft) | 2 | $34 | Jan 7 |
 | [117 EB (made here)](#117-eb-made-here) | 1 | $30 | Jan 4 |
 | [O'Keefe Controls](#okeefe-controls) | 1 | $30 | Jan 4 |
@@ -61,7 +62,6 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [SafetySign.com](#safetysigncom) | 1 | $20 | Jan 21 |
 | [DirectMaterial](#directmaterial) | 1 | $19 | Jan 7 |
 | [Clarion Safety Systems](#clarion-safety-systems) | 1 | $17 | Jan 7 |
-| [Motion](#motion) | 1 | $15 | Jan 15 |
 | [RS](#rs) | 2 | $15 | Jan 4 |
 | [Winford Engineering](#winford-engineering) | 1 | $14 | Jan 7 |
 | [Target](#target) | 1 | $12 | Jan 8 |
@@ -639,10 +639,11 @@ Not in this cart yet:
 
 ## Motion
 
-1 lines, about $15.
+2 lines, about $39.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
+| [06174378](https://www.motion.com/products/sku/06174378) | 1 | $24 | $24 | Jan 4 | MK-22b, the collimator adapter (S… | Two-piece clamp collar, 35 mm bore, 57 mm OD, 15 mm wide, steel, black oxide, 2 x M6 x 16… `MK22B-COLLAR` | In Stock; Factory Order (shipping time may vary, Motion rep will advi… (the seller's page (browser rig), Dec 29) |
 | [11743702](https://www.motion.com/products/sku/11743702) | 1 | $15.40 | $15 | Jan 15 | 117 EB's stock (pieces for FT-1's… | Woven wire cloth, 304 stainless, 100 x 100 mesh, 0.0045 in. (0.114 mm) wire, 12 x 12 in. `L340` | InStock; 'Get estimated arrival date' (needs a ZIP code) (the seller's page (browser rig), Dec 29) |
 
 ## Mouser
