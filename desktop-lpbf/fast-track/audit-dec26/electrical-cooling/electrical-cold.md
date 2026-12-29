@@ -510,7 +510,11 @@ No design file and no earlier review mentions it.
 - **Who and when:** whoever unpacks the analyzer, before the `ao3000` cable is connected (cabinet wiring, Jan 5 to
   7; the first purge is Jan 12 to 13).
 - **Second confirmation:** the look inside the unit is the real one. On paper, the two passages were found again
-  with a second text extractor on the same file; I found no other edition of the manual to compare.
+  with a second text extractor on the same file; I found no other edition of the manual to compare. *Retry run
+  (Dec 29):* read again, word for word, in section 2.2.1 ("If the primary power to the instrument is direct
+  current (DC), wire to terminals 29 (BAT+) and 30 (BAT-). Please see cautionary note on page 19 regarding battery
+  operation") and on page 19. The manual gives the DC input as 18 to 32 VDC, so the cabinet's 24 V is the maker's
+  own way to power it; only the battery option makes it dangerous.
 - **Either way S1 changes a little:** on AC the analyzer's supply current leaves the 0V-AI group, and the stray
   return of S1 falls to the two OX-6 transmitters' share.
 
@@ -584,7 +588,12 @@ Found by the terminal check, after the comparison. No design file and no earlier
   contact for 10 s at every power-up (its "Power Up Test"), which is harmless here.
 - **Who and when:** whoever regenerates the wire list; the commissioner, before the first argon (about Jan 12).
 - **Second confirmation:** the terminal check's reader found it in the manual; I then read the same pages and
-  the rear-view drawing myself. The pull-the-plug test is the real one.
+  the rear-view drawing myself. The pull-the-plug test is the real one. *A third read, in the retry run (Dec 29),
+  from a separate copy of Macurco's user instructions:* "There are two terminals for the dry alarm relay contacts,
+  again with no polarity preference", "configured to normally open (default) (N.O.) or normally closed (N.C.)";
+  "The dry contact, SPDT fan relay has three terminals. The common (COM.), normally open (N.O.) and the normally
+  closed (N.C.)"; only the fan relay has a delay setting (default 3 minutes); and "any internal detector problem
+  will cause the fan & alarm relay to activate". Neither copy says what the alarm contact does with no power.
 - **Why must-fix:** the core map's own note asks for a fail-safe setting and says to check the manual, so a
   careful installer gets this right. But the names point at the one contact that is not fail-safe, what it
   defeats is the room's oxygen protection, and the fix is two names and a two-minute test. Someone weighing it
