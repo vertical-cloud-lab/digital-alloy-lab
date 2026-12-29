@@ -32,6 +32,7 @@ chamber window with no ship date; it leaves out the powder and 39 lines from ope
 | Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
 | Can the office place each line as it is written? | every line to buy put under the first thing that would stop an order: a hold, no vendor, a file to upload, a vendor that does not sell that way, no part number, no stock, the wrong part (`checks/orderable.py`) | `out/orderable.md`, section 3.8 |
 | Is there a seller with stock for each line that names no vendor? | a helper's search on Dec 29 for one in-stock part at a named US seller for each of the 39 lines and the conditional line 9 (Digi-Key and Mouser through the APIs, the rest from pages); recounted against the list by `checks/no_vendor_sellers.py`; 13 of its API reads repeated by me, all matching | `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md`, `out/dk-no-vendor-recheck.jsonl`, `out/mouser-no-vendor-recheck.jsonl`, section 3.9 |
+| Does the committed list match its own inputs, and would this audit's change file merge? | the list's builder run unchanged in a temporary copy of the branch, then again with the change file as a fourth reviewer's file (`checks/merge_test.py`); nothing in the repo written | `out/merge-test.md`, section 3.6 |
 | Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
 | Do the shop's pieces and the assembly fit in the same people's hours? | each shop piece's hours (the design's own, `out/shop-hours.json`) and the eleven assembly steps leveled day by day against one pool of person-hours and the machines' hours (`checks/people_check.py`), and the same on the 2,000 sampled cases (`checks/people_mc.py`) | `out/people-check.md`, `out/people-mc.md`, B20, section 6 |
 | How much do the dates lean on what is not known, and what is each action worth? | the same network run 2,000 times with leads, hours and the offices' answer times sampled, each action switched on and off on the same draws (`checks/schedule_mc.py`) | `out/schedule-mc.md`, section 6 |
@@ -264,7 +265,8 @@ Each should-fix was confirmed a second, independent way; the second way is named
 
 - **Place:** `budget-35k/bought.csv` rows A30 ("re-order pending") and L6 ("pending"); list line 11 (the two
   HDR-150-15, still "only if the Dec 18 order did not go through"); round 6 on PR 653 (`43c39a4`), "nothing is
-  ordered". Sterling's note: neither is bought.
+  ordered". Sterling's note: neither is bought. The committed list has no line for the board; rebuilt today
+  from the branch's own files it gets one, for rev A at priority 4 (section 3.6).
 - **What goes wrong:**
   - The list's dates assume the board lands Jan 4-7 and passes its bench gate Jan 12. Ordered Jan 4, round 6 is
     in hand about Jan 15 and through its bench list about Jan 20, so the scan head is first driven on Jan 20,
@@ -695,6 +697,19 @@ From `out/list-vs-bom.md` (`checks/list_vs_bom.py`); measured on the files, noth
 - **Small orders:** of the 66 named vendors, 35 have a single line, and 15 have a whole order under $50 (11 of
   them under $25, $130 in all). For most of those the shipping will cost more than the part, and each is one
   more order for the office (B13). Moving them to a vendor already on the list would cut both.
+- **Rebuilt from its own inputs (fourth pass).** `checks/merge_test.py` runs the list's builder, unchanged, in
+  a temporary copy of the branch (`out/merge-test.md`). The committed list was built on Dec 19, and the ledger
+  and the cap plan's rows were updated on Dec 22, so a rebuild today is not the committed list: 413 lines and
+  $26,124 to buy, against 414 and $25,571. The rebuild loses the two conditional lines for parts the ledger now
+  has as bought (C3's input board and RS-485 adapter). And it gains the scan controller board as a line to buy:
+  rev A, from the canceled order's files, $553, at priority 4. Whoever rebuilds the list to merge any change
+  file will therefore get the old board on it at the lowest priority; that line has to become round 6 at
+  priority 1 (B8). New: a search of the earlier reviews found no mention of it.
+- **How this audit's change file merges (fourth pass).** The same script puts `out/jan4-changes-audit8.csv` in
+  the copy as a fourth reviewer's file and runs the builder again. All 147 rows are read without an error. 96
+  change the line they name, 31 are adds and become new lines as meant, and 20 name a line the builder does not
+  take as a target (a line another reviewer's file added, an alternative, or a line no longer on the rebuilt
+  list), so it adds them beside the old line. Those 20 need a hand edit; `out/merge-test.md` lists them.
 
 ### 3.7 The list's leads against the leads the pages showed (third pass)
 
@@ -1312,7 +1327,8 @@ the office skips them, and (d) the cuts of section 5. Round 6 and the head's sup
 all, and the requests of finding 3 should go out this week, the question to the four students among them. As it
 stands, about half the list by value (233 of 384 lines) can be placed as written; the other 151 lines each need
 something first (section 3.8). `out/jan4-changes-audit8.csv` has the line changes in the list's own columns, for
-whoever rebuilds it.
+whoever rebuilds it: in a trial merge 127 of its 147 rows went in as they stand and 20 need a hand edit
+(section 3.6).
 
 ## 11. Files
 
@@ -1337,3 +1353,4 @@ whoever rebuilds it.
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
 | `checks/no_vendor_sellers.py`, `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md` | a seller for each line with no vendor (a helper's reads of Dec 29, with its notes), recounted against the list; `out/dk-no-vendor-recheck.jsonl` and `out/mouser-no-vendor-recheck.jsonl` are my own re-read of 13 of its rows |
 | `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (147 rows): a proposal, applied to nothing |
+| `checks/merge_test.py` | the list's builder run in a temporary copy: the committed list against a rebuild, and a trial merge of the change file; `out/merge-test.md` |
