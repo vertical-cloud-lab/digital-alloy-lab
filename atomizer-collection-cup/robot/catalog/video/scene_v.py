@@ -154,9 +154,22 @@ def stand_nests(c):
     return dict(full=(cx + t[0], cy + t[1], z), clean=(cx - t[0], cy - t[1], z))
 
 
+def nest_yaw():
+    """How far (deg, about z) a pot is turned when the solved carry sets it in the stand: the flange turns from the
+    grip (clamp_ur_path.json's first pot frame) to the set-down (its last carry frame), and the pot with it."""
+    import ur_reach_r as U
+    d = json.loads((CAT / "out" / "clamp_ur_path.json").read_text())["options"]["dixon_L2"]
+    R0 = U.fk(np.radians(d["pot"]["q_deg"][0]))[-1][:3, :3]
+    R1 = U.fk(np.radians(d["carry"]["q_deg"][-1]))[-1][:3, :3]
+    Rr = R1 @ R0.T
+    return math.degrees(math.atan2(Rr[1, 0], Rr[0, 0]))
+
+
 def stand_meshes(c):
-    """A plate with two ring nests for the catalog pot, on a post to the floor. Drawn for the video: the twist-collar
-    cell's stand (params_r.POT_STAND, 170 mm pitch, its plate at nest_z) with rings sized for the 3 in clamp's band."""
+    """A plate with two nests for the catalog pot, on a post to the floor. Drawn for the video (the stand for this pot
+    isn't designed): the twist-collar cell's stand (params_r.POT_STAND, 170 mm pitch, its plate at nest_z), each nest
+    a low ring round the lower clamp's band, open where the clamp's hinge lug comes down to the band's bottom (its
+    0 deg, turned by nest_yaw(), as every pot in the stand is)."""
     import pyvista as pv
     cx, cy = c["stand_center"]
     zt = c["nest_z"]
@@ -165,11 +178,10 @@ def stand_meshes(c):
     plate = pv.Box((-w / 2, w / 2, -dd / 2, dd / 2, zt - t, zt)).rotate_z(a - 90.0, point=(0, 0, 0))
     plate = plate.translate((cx, cy, 0.0))
     out = [plate]
+    yaw = math.radians(nest_yaw())
     for key, (x, y, _z) in stand_nests(c).items():
-        # a low locating ring round the lower clamp's band (Ø112): 3 mm tall, under the clamp's lug and hinge
-        ring = pv.CylinderStructured(center=(x, y, zt + 1.5), direction=(0, 0, 1), radius=[58.5, 66.0], height=3.0,
-                                     theta_resolution=72, z_resolution=2).extract_surface().triangulate()
-        out.append(ring)
+        ring = band_arc(58.5, 66.0, yaw + math.radians(22.0), yaw + math.radians(338.0), zt, zt + 3.0)
+        out.append(ring.translate((x, y, 0.0), inplace=False))
     out.append(pv.Box((cx - 30, cx + 30, cy - 30, cy + 30, ZF, zt - t)))
     return out
 
@@ -212,7 +224,7 @@ def band_arc(r0, r1, a0, a1, z0, z1, n=None):
     import pyvista as pv
     n = n or max(6, int(abs(a1 - a0) / math.radians(4.0)) + 1)
     R_, TH, Z = np.meshgrid([r0, r1], np.linspace(a0, a1, n), [z0, z1], indexing="ij")
-    return pv.StructuredGrid(R_ * np.cos(TH), R_ * np.sin(TH), Z).extract_surface().triangulate()
+    return pv.StructuredGrid(R_ * np.cos(TH), R_ * np.sin(TH), Z).extract_surface(algorithm="dataset_surface").triangulate()
 
 
 def _plan_box(p, ang, lx, ly, z0, z1):

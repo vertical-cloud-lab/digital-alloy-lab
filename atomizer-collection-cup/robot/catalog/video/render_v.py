@@ -217,14 +217,16 @@ def compose(img_l, img_r, st):
     d.text((x, y0 + 104), st.get("why", ""), font=font(size), fill=(205, 208, 214))
     # 3-D callouts (already projected to the views' pixels): a dot on the point, a leader and a label
     for key, x_off in (("callouts_px", 0), ("callouts_close_px", VW_L)):
-        for (ax, ay), (lx, ly), txt in st.get(key, []):
+        for (ax, ay), (lx, ly), txt, *pinned in st.get(key, []):
             fl = font(26, True)
             tw = d.textlength(txt, font=fl)
             ax, lx = ax + x_off, lx + x_off
             ay, ly = ay + HEAD, ly + HEAD
-            d.line([(ax, ay), (lx, ly + 15)], fill=(40, 40, 40), width=3)
+            # a pinned label's box starts at its position; others sit on the side away from the point
+            x0 = lx if (lx >= ax or (pinned and pinned[0])) else lx - tw - 14
+            ex = x0 + tw / 2 if (pinned and pinned[0]) else lx
+            d.line([(ax, ay), (ex, ly + 15)], fill=(40, 40, 40), width=3)
             d.ellipse([ax - 6, ay - 6, ax + 6, ay + 6], fill=(40, 40, 40))
-            x0 = lx if lx >= ax else lx - tw - 14
             d.rounded_rectangle([x0 - 6, ly - 4, x0 + tw + 8, ly + 34], radius=8, fill=(255, 255, 255),
                                 outline=(40, 40, 40), width=2)
             d.text((x0, ly), txt, font=fl, fill=(30, 30, 30))
@@ -249,9 +251,16 @@ def compose(img_l, img_r, st):
 
 
 def callouts_px(pl, items):
-    """[(point px, label px, text)] for callouts given as (xyz, (dx, dy) label offset in px, text)."""
+    """[(point px, label px, text, pinned)] for callouts given as (xyz, (dx, dy), text): the label offset from the
+    point in px, or ("at", x, y), a label pinned at a place in the view (for labels on things that move)."""
     pts = project(pl, [p for p, _, _ in items])
-    return [((x, y), (x + dx, y + dy), t) for (x, y), (_, (dx, dy), t) in zip(pts, items)]
+    out = []
+    for (x, y), (_, off, t) in zip(pts, items):
+        if off[0] == "at":
+            out.append(((x, y), (off[1], off[2]), t, True))
+        else:
+            out.append(((x, y), (x + off[0], y + off[1]), t, False))
+    return out
 
 
 def project(pl, pts):

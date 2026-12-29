@@ -121,14 +121,15 @@ class Story:
         c = S.cell()
         self.cell = c
         nests = S.stand_nests(c)
-        self.nest_full = Tr(*nests["full"])
-        self.nest_clean = Tr(*nests["clean"])
+        self.yaw = S.nest_yaw()        # the clean pot waits turned as the carry sets the full one down
+        self.nest_full = Tr(*nests["full"]) @ S.Rz(self.yaw)
+        self.nest_clean = Tr(*nests["clean"]) @ S.Rz(self.yaw)
         self.state = dict(q=np.zeros(6), gap=GAP_LEVER, pot=I4.copy(), clean=self.nest_clean.copy(),
                           clamp=np.zeros(3), cap=None, cap_on=None, cap_rel=I4.copy(), hand_spec=None, hand=None,
                           caption="", why="", badge=None, step=None, close_title="Close-up: the upper clamp",
                           focus=np.array([-30.0, -30.0, K.Z_UPPER_JOINT - 20.0]), dist=700.0, callouts=[],
                           callouts_close=[],
-                          grasps={}, held=[], contacts=[])
+                          grasps={}, held=[], contacts=[], label_spec=None)
         self.frames = []
 
     @staticmethod
@@ -148,6 +149,9 @@ class Story:
                 st["cap"] = st[st["cap_on"]] @ st["cap_rel"]
             spec = st.get("hand_spec")
             st["hand"] = [(st[key] @ off, kind) for key, kind, off in spec] if spec else None
+            lab = st.get("label_spec")             # close-up labels that follow the pots
+            if lab:
+                st["callouts_close"] = [((st[key] @ np.array([0.0, 0.0, z, 1.0]))[:3], d, txt) for key, z, d, txt in lab]
             self.frames.append(st)
         self.state = self._copy(self.frames[-1])
         for k in ("q2", "gap2", "xf"):
@@ -316,7 +320,8 @@ def build():
     pts_carry = [tool_point(q) for q in qc]
     sb.state["q"] = ql[0].copy()
     sb.state["clamp"] = states[0].copy()
-    sb.state["contacts"] = [("full pot", "adapter"), ("full pot", "upper clamp")]
+    rest_clean = [("clean pot", "stand 0"), ("clean pot", "stand 2")]
+    sb.state["contacts"] = [("full pot", "adapter"), ("full pot", "upper clamp")] + rest_clean
 
     # ---- opening card and orientation
     sb.state["panel"] = ("A fixed UR10e changes the catalog collection cup",
@@ -354,8 +359,8 @@ def build():
     def drop(t, st, par):
         st["clamp"] = par
         st["pot"] = Tr(0, 0, -K.DROP * ease(min(1.0, t * 1.6)))
+    sb.state["contacts"] = [("full pot", "support: slide top (UHMW)"), ("full pot", "upper clamp")] + rest_clean
     sb.track(T_lever, states[8:12], 2.4, q_end=ql[11], extra=drop)
-    sb.state["contacts"] = [("full pot", "support: slide top (UHMW)"), ("full pot", "upper clamp")]
     sb.state["callouts_close"] = [((-60.0, 0.0, K.Z_LOWEST - K.DROP), (-40, 70), "pot rests on the plate")]
     sb.hold(1.4)
     sb.state["callouts_close"] = []
@@ -363,8 +368,8 @@ def build():
             badge="arm", step=(2, N))
     sb.track(T_lever, states[11:21], 4.0, q_end=ql[20], focus=(-60.0, 10.0, zc - 25.0),
              extra=lambda t, st, par: st.update(clamp=par, contacts=[("full pot", "support: slide top (UHMW)")]
-                                                + ([("full pot", "upper clamp")] if par[2] < 30 else [])))
-    sb.state["contacts"] = [("full pot", "support: slide top (UHMW)")]
+                                                + ([("full pot", "upper clamp")] if par[2] < 30 else []) + rest_clean))
+    sb.state["contacts"] = [("full pot", "support: slide top (UHMW)")] + rest_clean
     sb.move(0.6, gap=30.0)
 
     # ---- 3. take it out
@@ -380,8 +385,8 @@ def build():
     sb.text("Slide it 160 mm out to the left, then lift it", "It slides on the support's UHMW top (about 7 N)",
             badge="arm", step=(3, N))
     sb.track(T_pot, pts_pot[0:7], 3.6, q_end=qp[6], by_length=True, follow="tool",
-             extra=lambda t, st, par: st.update(contacts=[("full pot", "support: slide top (UHMW)")]))
-    sb.state["contacts"] = []
+             extra=lambda t, st, par: st.update(contacts=[("full pot", "support: slide top (UHMW)")] + rest_clean))
+    sb.state["contacts"] = list(rest_clean)
     sb.track(T_pot, pts_pot[6:11], 2.2, q_end=qp[10], by_length=True, follow="tool")
     sb.text("Change configuration again, holding the pot", "Not solved: it may have to set the pot down and regrip",
             badge="unsolved", step=(3, N))
@@ -397,8 +402,8 @@ def build():
     top_cap = K.Z_FA + 24.0
     sb.state["cap"] = sb.state["pot"] @ sb.state["cap_rel"]
     sb.state["hand_spec"] = hands_on(sb.state, "cap", side, top_cap, K.Z_UPPER_JOINT + 4.0, 55.0)
+    sb.state["contacts"] = [("cap", "full pot")] + rest_clean
     sb.move(2.6, cap_rel=I4.copy(), focus=tool_point(qc[4]) + np.array([0.0, 0.0, 30.0]))
-    sb.state["contacts"] = [("cap", "full pot")]
     sb.hold(0.6)
     sb.state["hand_spec"] = None
     sb.hold(0.3)
@@ -407,10 +412,12 @@ def build():
     sb.text("Set it on the stand: round the base and down", "The solved carry ends with the pot in its nest",
             badge="arm", step=(5, N), close_title="Close-up: following the pot")
     sb.track(T_pot, pts_carry[4:23], 6.5, q_end=qc[22], by_length=True, follow="tool")
-    sb.state["contacts"] = [("cap", "full pot"), ("full pot", "stand 1"), ("full pot", "stand 0")]
+    sb.state["contacts"] = [("cap", "full pot"), ("full pot", "stand 1"), ("full pot", "stand 0")] + rest_clean
     sb.release("pot")
-    sb.text("Set it on the stand: let go", "", badge="arm", step=(5, N), close_title="Close-up: the stand")
-    sb.move(0.8, gap=GAP_OPEN)
+    sb.state["close_title"] = "Close-up: the stand"
+    sb.state["label_spec"] = [("pot", K.Z_FA + 30.0, ("at", 40, 40), "full pot, capped"),
+                              ("clean", K.Z_FA, ("at", 560, 40), "clean pot")]
+    sb.move(1.0, gap=GAP_OPEN)
 
     # ---- 6. bring a clean pot: a person swaps the pots in the stand, then the arm takes the clean one back
     A = sb.state["pot"].copy()
@@ -418,10 +425,10 @@ def build():
     far = approach(pts_carry[22])
     sb.text("Bring a clean pot: a person swaps the pots", "The arm's way back starts where it set the full pot down",
             badge="person", step=(6, N))
-    # the clean pot waits turned as the full pot was set down, so it reaches the cone as the full one left it
+    # the clean pot waited turned as the full pot is set down (Story.yaw), so it reaches the cone as the full one left
     yaw = math.degrees(math.atan2(A[1, 0], A[0, 0]))
-    Bt = Tr(*B[:3, 3]) @ S.Rz(yaw)
-    sb.state["clean"] = Bt.copy()
+    assert abs((yaw - sb.yaw + 180.0) % 360.0 - 180.0) < 0.01, (yaw, sb.yaw)
+    Bt = B.copy()
     up = 10.0
     lift = np.array([0.0, 0.0, up])
 
@@ -447,6 +454,7 @@ def build():
     sb.text("Grip the clean pot and carry it back", "The same solved path, backward", badge="arm", step=(6, N),
             close_title="Close-up: following the pot")
     sb.move(0.8, gap=GAP_POT, dist=700.0)
+    sb.state["label_spec"], sb.state["callouts_close"] = None, []
     sb.grasp("clean")
     sb.state["contacts"] = [("cap", "full pot"), ("full pot", "stand 2"), ("full pot", "stand 0")]
     sb.track(T_pot, pts_carry[22::-1], 8.0, q_end=qc[0], by_length=True, follow="tool")

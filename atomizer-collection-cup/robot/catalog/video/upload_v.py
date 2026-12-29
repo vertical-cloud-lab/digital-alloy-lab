@@ -21,16 +21,18 @@ OLD = "https://www.youtube.com/watch?v=RFvjUSDNbbk"
 
 
 def chapters():
+    """A timestamp at each new caption (the steps and their parts), with the badge when it isn't the arm's."""
     import storyboard_v as SB
     seq = SB.build()
     out, last = [], None
+    tag = {"person": " (by hand)", "unsolved": " (not worked out yet)", "proposed": " (proposed)"}
     for i, st in enumerate(seq):
-        key = (st.get("step"), st.get("caption"))
-        if st.get("step") and key[0] != (last[0] if last else None):
-            out.append((i / SB.FPS, f"{st['step'][0]}. {st['caption']}" + (
-                {"person": " (by hand)", "unsolved": " (not worked out yet)"}.get(st.get("badge"), ""))))
-        last = key
-    return [(0.0, "The cell and the cup")] + out, len(seq) / SB.FPS
+        cap = st["panel"][0] if st.get("panel") else st.get("caption", "")
+        if cap and cap != last:
+            step = f"{st['step'][0]}. " if st.get("step") else ""
+            out.append((i / SB.FPS, step + cap + tag.get(st.get("badge"), "")))
+        last = cap
+    return out, len(seq) / SB.FPS
 
 
 def stamp(t):
@@ -44,17 +46,26 @@ def description(commit=None, notes=()):
                                       text=True).stdout.strip()
     tree = (f"https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/{commit}/atomizer-collection-cup/robot/"
             "catalog")
-    L = ["Simulation, not a test. A UR10e bolted down beside the gas atomizer in CB 154 changes the pot of the "
-         "all-catalog collection cup: an Ideal Vacuum KF-50 to 3 in tri-clamp adapter that stays on the cone, and a "
-         "pot made of a 3 x 4 in tri-clamp spool with an end cap. A plate under the pot holds it while the clamp is open.",
+    L = ["Simulation, not a recording. A UR10e on a fixed pedestal beside the gas atomizer in CB 154 changes the pot "
+         "of the all-catalog collection cup. An Ideal Vacuum KF-50 to 3 in tri-clamp adapter stays on the cone; the pot "
+         "is a 3 x 4 in tri-clamp spool with an end cap, hung on a Dixon toggle clamp. A plate under the pot catches it "
+         "when the clamp opens.",
          "",
-         "The arm only moves where its path has been solved at the chosen base (450 mm left of the cone, 1.05 m in "
-         "front). Steps that aren't solved yet are labeled on screen: BY HAND or NOT WORKED OUT YET.", ""]
+         "The arm moves only along the path solved in robot/catalog/clamp_ur.py for this layout (the clamp's hinge at "
+         "the back, the pot sliding out to the left): opening the clamp, reaching in, sliding and lifting the pot, the "
+         "carry to the stand, and the same frames backward to refit. What isn't solved is labeled on screen:",
+         "- NOT WORKED OUT YET: the arm uses a different configuration for the lever, the pot and the carry, and the "
+         "moves between them aren't solved. They're shown as cross-fades, not motion; one happens while it holds the "
+         "pot.",
+         "- BY HAND: capping the full pot (no cap the arm can fit is designed yet), and putting the clean pot where "
+         "the full one was set down, since the refit runs the solved frames backward from there.",
+         "The bracket that holds the clamp's fixed half isn't designed, and the clamp's sizes are estimates until a "
+         "bench test.", ""]
     L += list(notes) + ([""] if notes else [])
     L += ["Please leave timestamped comments.", ""]
     L += [f"{stamp(t)} {txt}" for t, txt in ch]
     L += ["", f"Replaces the twist-collar version: {OLD}",
-          f"CAD, analysis and the script that made this: {tree}"]
+          f"CAD, analysis and the scripts that made this: {tree}"]
     return "\n".join(L), dur
 
 
