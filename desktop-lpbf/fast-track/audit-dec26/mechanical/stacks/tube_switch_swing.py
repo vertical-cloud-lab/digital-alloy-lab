@@ -11,8 +11,9 @@ Inputs, all from 499a3a4 unless named:
   at r 58"; switch 1 body z 246.5 to 277.5, x -66 to 30; switch 2 body z 206.5 to 237.5, x -30 to 66; bodies 30 deep
   (Omron D4NS: 31 x 30 x 55 plus the head);
 - the Wiegmann's hinge pin at world (y, z) = (190.55, 143.70) (`stacks/stacks.py`: 6.85 mm inside the back wall's
-  outside, 208.28 above the floor's outside, maker's STEP), the lid's top at z 164.87 over x -213.23 to 157.23 and
-  y -90.18 to 178.39 (the maker's STEP in the model's frame), the window ring and flange Ø120 about (0, -6.5) with
+  outside, 208.28 above the floor's outside, maker's STEP), the lid's top at z 164.87 over x -207.55 to 151.55 and
+  y -84.51 to 177.77 (the maker's STEP sectioned 1 mm under the top, in the model's frame; the skirt's straight
+  faces are at y -85.13 and x -208.18, and a flare at its bottom edge reaches y -90.18 and x -213.23), the window ring and flange Ø120 about (0, -6.5) with
   their top at z 178.37, the flange's spigot Ø91 about (0, -10) with its top at z 181.37 (the half-shells are off
   before the lid opens, so the spigot is bare).
 Run: python tube_switch_swing.py  (no inputs; writes tube_switch_swing.json beside itself)
@@ -51,7 +52,7 @@ def ring_range(x, cx, cy, r):
 
 FACES = [("window ring and flange top, Ø120", 178.37, lambda x: ring_range(x, 0.0, -6.5, 60.0)),
          ("flange spigot top, Ø91", 181.37, lambda x: ring_range(x, 0.0, -10.0, 45.5)),
-         ("lid top", 164.87, lambda x: (-90.18, 178.39) if -213.23 <= x <= 157.23 else None)]
+         ("lid top", 164.87, lambda x: (-84.51, 177.77) if -207.55 <= x <= 151.55 else None)]
 
 
 def rot(y, z, a):
@@ -118,7 +119,7 @@ out["without_bracket_first_contact_deg"] = "23.5 (the camera on the lid against 
 
 def front_rise(a_deg):
     """height the lid's top front edge rises at a_deg"""
-    y, z = rot(-90.18, 164.87, math.radians(a_deg))
+    y, z = rot(-84.51, 164.87, math.radians(a_deg))
     return round(z - 164.87, 1)
 
 

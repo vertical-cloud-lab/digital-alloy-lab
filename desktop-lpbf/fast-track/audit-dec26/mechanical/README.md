@@ -5,9 +5,10 @@ Issue 661. Report only: nothing in the design, the orders or another PR was edit
 **Status of this file: complete (2026-12-29, about 03:00 UTC).** The cold findings (M-01 to M-21 and the program,
 fastener and optics tables) were written and pushed before the earlier reviews were opened (00:36 UTC). The
 comparison with those reviews, and what it added (M-22, and notes marked "added after the comparison"), came
-after. Then a helper swept PRs 517, 562, 506, 500, 511, 505, 508 and 649 again for mechanical geometry the cold pass
-had missed; what held up when the lead run checked it is M-23 and the notes marked "added after the sweep". The first run of this audit ran out of allowance at 01:43 UTC; a retry on another model finished it from
-the same branch.
+after. Then a helper swept PRs 517, 562, 506, 500, 511, 505, 508 and 649 again for mechanical geometry the cold
+pass had missed; what held up when the lead run checked it is M-23 and the notes marked "added after the sweep".
+The first run of this audit ran out of allowance at 01:43 UTC; a retry on another model finished it from the same
+branch.
 
 ## Summary
 
@@ -28,7 +29,7 @@ the Macor standoffs can go ahead now.
    decide the 0°, 1° or 1.5° tilt (it moves the hole pattern, not a shim), and redraw the six as one set before
    ordering any.
 2. **The box programs, the deck and the hold-down are for the old box** (M-01, M-02, M-03, M-20, M-22). Run as
-   posted, the lid program bores the window about 15 mm off the beam and cuts latch holes the new lid doesn't need.
+   posted, the lid program bores the window 15 to 23 mm off the beam and cuts latch holes the new lid doesn't need.
    The deck's 5.5 mm stud holes can't pass the box's 3/8 in. studs. The Wiegmann has no holes in its back, and
    its back feet run into the frame's corner brackets. The pressure relief, which is now the box's only vent (the
    old box's door lifted at +22 mbar; this lid doesn't), doesn't fit the new lid where PR 506 draws it. With the
@@ -116,7 +117,7 @@ spec sheet, and the maker's STEP model. The files themselves are not committed; 
 | Wall | 0.075 in. (14 ga), from the maker's STEP | **not stated** on the drawing or the spec sheet. STEP: 1.88 mm tub and lid. STEP volume 1.331 x 10⁶ mm³ = 23.5 lb at 8.0 g/cm³ against the catalog's 24 lb; a 16 ga box of the same shape would be about 19.5 lb. The distributor's catalog page for this family (which lists SSN4161208) says "Fabricated from 14-gauge type 304 or 316L stainless steel". So 14 ga (1.9 mm) is likely; confirm with calipers | STEP, spec sheet, distributor's catalog |
 | Clear opening | 241.3 x 342.9 mm | **235.0 x 336.6 mm** (9.25 x 13.25 in.), inside an upturned lip | STEP |
 | Depth, floor to lid's inner skin | 226.5 mm | 225.7 mm (**0.8 mm lower**). Outside, floor to lid: 229.5 mm, which is the 9.03 in. the distributor's catalog table gives this part number | STEP, catalog |
-| Lid | 295 x 394 mm pan, concealed hinges, one quarter-turn latch through the door | 263.7 x 360.4 mm pan (10.38 x 14.19 in.) with a 22 mm skirt, continuous 13 in. hinge on one long side, **four screw-down clamps** (one per short end, two on the other long side) and a hasp, all outside the seal | drawing, STEP |
+| Lid | 295 x 394 mm pan, concealed hinges, one quarter-turn latch through the door | 263.7 x 360.4 mm pan (10.38 x 14.19 in.) with a 22 mm skirt, whose bottom edge flares 5 mm further out at the front and both ends (STEP sectioned, `box/lid_section.py`), continuous 13 in. hinge on one long side, **four screw-down clamps** (one per short end, two on the other long side) and a hasp, all outside the seal | drawing, STEP |
 | Gasket | strip on the door | foam-in-place bead, modeled 12.7 wide x 6.4 tall, on the lip's 6 mm land; the catalog says "poured-in-place polyurethane gasket" | drawing, STEP, catalog |
 | Back panel studs | 4 x 3/8-16 on 7.25 x 11.25 in., collar seat 12.7 mm above the floor | 4 x 3/8-16 x 5/8 collar studs on the same 7.25 x 11.25 in., collar Ø15.9, **seat 25.4 mm above the floor** ("1.00 I/S"), stud top 41.3 mm | drawing, STEP |
 | Mounting | four Ø11.1 holes through the back on 10.50 x 14.50 in. | **no holes in the back.** Four stainless feet, 3.2 mm thick, 50.8 wide, under the corners and sticking out 31.75 mm (the STEP; the drawing says 0.63 in. to the hole) past each short end, Ø11.1 holes on 9.50 x 17.25 in.; each foot has a second Ø11.1 hole 15.9 mm inside the end wall (probably its plug weld) | drawing, STEP |
@@ -182,7 +183,9 @@ comparison.
 - **Place.** PR 504 (cf54bf0) `shop/programs/out/box.md` and `haas/O51001` to `O51006`.
 - **What goes wrong.** Their G54 datums are the Saginaw door's return edges and wall outsides. The Wiegmann's lid is
   264 x 360 mm against 295 x 394 mm and sits offset on the tub, so run as posted O51001 would bore the Ø94 window
-  about 15 mm off the beam axis (11.6 mm and 10.1 mm in the two directions), and it would cut the two 20.1 mm square
+  15 to 23 mm off the beam axis: 11.6 and 10.1 mm in the two directions if the datums are picked up on the flare at
+  the skirt's bottom edge, 16.7 and 15.2 mm if on its straight faces (`box/lid_section.py`, the maker's STEP
+  sectioned; checked again after the comparison). It would cut the two 20.1 mm square
   latch cutouts through a lid that needs none (the Wiegmann's clamps are outside the seal). The front wall's lid
   switch holes (X 353.2 and 373.2) land on a clamp bracket (M-04). The floor program has no holes for holding the
   box down (M-01). Hole positions that are dimensioned from the box's center (rod hole, port plate, the deck's
@@ -225,7 +228,12 @@ comparison.
 - **One redraw, four changes.** MK-01's order row already holds it for PR 562's Ø57 port (with four tapped and
   two dowel holes) and PR 484's ten M5 holes; at 499a3a4 neither is in the drawing or the order's file (M-18).
   The stud slots here and the T3 cup's cut-out (M-20) belong in the same redraw.
-- **Added after the sweep of the other PRs.** PR 562 (85ab455) `build-modules/README.md` line 397 decides the other way: "MK-01 is ordered as drawn. BYU's shop cuts the port in January, in the deck and in the box floor." That route works too, if the same BYU job also opens the four stud holes into slots and moves the cut-out's edge for the T3 cup (M-20), before the deck first goes into the box; the cups still have to be made. What doesn't work is the deck going out as drawn and coming back to be fitted as drawn: it can't go onto the studs. Either way, Sterling picks one route before Jan 4 and the other document follows.
+- **Added after the sweep of the other PRs.** PR 562 (85ab455) `build-modules/README.md` line 397 decides the other
+  way: "MK-01 is ordered as drawn. BYU's shop cuts the port in January, in the deck and in the box floor." That route
+  works too, if the same BYU job also opens the four stud holes into slots and moves the cut-out's edge for the T3 cup
+  (M-20), before the deck first goes into the box; the cups still have to be made. What doesn't work is the deck going
+  out as drawn and coming back to be fitted as drawn: it can't go onto the studs. Either way, Sterling picks one route
+  before Jan 4 and the other document follows.
 
 ### M-04 The lid interlock switch lands on a lid clamp, and its key bracket has to change (should-fix)
 
@@ -233,7 +241,9 @@ comparison.
   L-bracket on the door"; PR 504 (cf54bf0) O51003's two switch holes.
 - **What goes wrong.** With the Wiegmann, the switch body on the front wall overlaps one of the two front clamp
   brackets (1.3 mm³, touching), the key's L-bracket passes 3.1 mm from that bracket and 2.7 mm from the gasket, and
-  the lid's edge is about 10 mm further in than the Saginaw door's (the lid's skirt is 17 mm inside the wall plane).
+  the lid's edge is 10 to 16 mm further in than the Saginaw door's (a flare at the bottom of the lid's skirt is
+  17.2 mm inside the wall plane, the skirt's straight face 22.3 mm and the top's edge 22.9 mm; the door's edge was
+  7.1 mm; `box/lid_section.py`, re-measured after the comparison).
   The key bracket is not drawn as a made piece. A key that doesn't meet its switch means the lid interlock can't be
   commissioned.
 - **How known.** M (`box/wieg_swap2_out.txt`, section B), D. Second way: the maker's drawing puts the two
@@ -250,8 +260,9 @@ comparison.
   `wiring/drawings/lid-switch-key-bracket.dxf` (cut 30 wide from 1-1/2 in. angle, feet slotted 10 mm into
   closed-end rivet nuts in the door's top, "drop 23.3, reach 40.1") and `lid-switch-wall-holes.dxf` (Ø6 for M4
   closed-end rivet nuts, 20 apart). So the slots this finding asks for exist. On the Wiegmann the reach grows by
-  about 10 mm (the lid's skirt is 17.2 mm inside the wall plane, the Saginaw door's edge 7.1 mm), the drop
-  shrinks by 0.8 mm, and the switch and its rivet nuts move about 10 mm along the wall. The Jan 4 row S5 (B0428)
+  about 16 mm (the lid's top edge is 22.9 mm inside the wall plane, the Saginaw door's edge 7.1 mm; the first push
+  said 10 mm, measured to the flare at the skirt's bottom), more than the feet's 10 mm slots, and the bracket's leg
+  has to clear that flare. The drop shrinks by 0.8 mm, and the switch and its rivet nuts move about 10 mm along the wall. The Jan 4 row S5 (B0428)
   buys another bracket, 3 mm sheet from SendCutSend with no slots (`ef_safety.key_bracket`): buy or make PR 506's,
   redrawn for the lid. PR 504's O51003 drills Ø4.5 where the rivet nuts need Ø6.
 
@@ -461,7 +472,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **Added after the sweep of the other PRs.** PR 505 (59cf1d8) `procedures/07a-hopper-fill.md` step 3 (also 07e
   step 1 and 06a step 7) tells the operator to "undo the two quarter-turn latches, and raise the lid. It swings free
   to 25°, its front edge about 12 cm up": the Saginaw's door. On the Wiegmann there are four screw clamps, the first
-  contact is at 23.5° with the front edge 110 mm up, and with PR 506's tube-switch bracket fitted it is 8.4 to
+  contact is at 23.5° with the front edge about 108 mm up, and with PR 506's tube-switch bracket fitted it is 8.4 to
   16.2° (M-23). Passed to the procedures audit.
 
 ### M-14 The frame stiffness the documents call "as drawn" is for a frame that is neither drawn nor ordered (should-fix: decide before the 80/20 order)
@@ -770,7 +781,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
     lid meets them at **8.4 to 16.2°**. In the one arrangement whose dimensions fit together (taps 58 mm from the
     tube's axis, plate at y 72, switches between it and the tube and clear of it), the flange's spigot meets switch
     2 at 9.5°. Without the bracket the first contact is at 23.5° (M-13). Under 12° the deck can't come out
-    (`stacks/deck_entry.py`), and at 9.5° the lid's front edge is up only 46 mm, so no plate change or hopper fill
+    (`stacks/deck_entry.py`), and at 9.5° the lid's front edge is up only about 45 mm, so no plate change or hopper fill
     without taking the bracket off. A lid stopped on the bracket levers the collar, which is clamped on the lens,
     which is screwed into the used head's objective seat.
   - Suspected, not checked: switch 2 (z 206.5 to 237.5) at the height of MK-10a's toggle clamps on the +y side (the
@@ -897,7 +908,7 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 
 | Piece | Depends on the box? | With the Wiegmann |
 |---|---|---|
-| The box's six faces (O51001 to O51006) | yes | **don't run them** (M-02): re-post from the Wiegmann, with M-12's holes, the hold-down holes and no latch cutouts. Wall and floor positions measured from wall faces still land right; the lid's don't (about 15 mm off) |
+| The box's six faces (O51001 to O51006) | yes | **don't run them** (M-02): re-post from the Wiegmann, with M-12's holes, the hold-down holes and no latch cutouts. Wall and floor positions measured from wall faces still land right; the lid's don't (15 to 23 mm off) |
 | MK-10a beam tube, center section | yes, by its length | the lid's top is 0.85 mm lower against the powder plane, which the collar's slide on the lens takes up; the feet's 3.18 mm doesn't change it (box, bed and head rise together). As drawn the tube butts at both ends and leaves the head only 4 mm of downward focus travel (O-9): cut it about 105 mm, or leave the last facing cut until the real lid is measured. The tilt decision changes its top end (M-17). Program P-02 must be fixed first in any case |
 | MK-10c lens collar | no | the box doesn't change it, but three other things do: the tilt decision moves its spigot 5.0 or 7.5 mm (M-17), its switch holes are wrong (F-05: leave them out), and its two set screws are on one side (O-10). Hold it until the tilt is decided |
 | MK-22b collimator adapter | no | unchanged by the box. Measure the collimator first and put its diameter in the program (O-8); program P-04 |
