@@ -414,6 +414,15 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
   still on.
 - Ask Facilities for a duplex receptacle on circuit C: the chiller and the power relay each have a plug.
 
+### C12 (later, added in the retry run). The head's water is a fifth of SCANLAB's typical flow
+
+SCANLAB's series sheet gives the 20 to 30 mm heads "typical water requirements 5 l/min at ∆p < 0.1 bar, p < 4 bar"
+(*sheet*); loop R gives the head about 1 L/min through its needle valve (row A41, 499a3a4), on purpose, so that the
+laser keeps its 3.5 L/min. At FT-1's power that warms the head's water by under 1 K (*estimate*), so it costs no
+damage and little drift. The smallest fix is to write the choice and SCANLAB's figure on C4's page, and to log
+TEMPOK and the marks' drift through the first hour at power. The details, and the mirrors' air cooling that loop R
+does not provide, are under "The head's water against SCANLAB's own sheet" below. **New.**
+
 ## Checked and found fine
 
 - **The operating point.** My own model puts the laser at 3.6 to 5.9 L/min and 1.7 to 2.6 bar, with the relief

@@ -1,6 +1,8 @@
 # FT-1 audit, Dec 26 round, 6 of 8: electrical and cooling
 
-Written 2026-12-28 for issue 665. Report only: no design file, order list or other branch was changed.
+Written 2026-12-28 and 29 for issue 665: the first run stopped at about 01:00 UTC when its allowance ran out, and
+a retry run carried on from its last commit (section 2). Report only: no design file, order list or other branch
+was changed.
 
 **The one-line answer: ready after named changes.** The Jan 4 order can go once the list is merged with the
 install and wiring branches and about a dozen small lines are added (section 3). Two hole tables need a look
@@ -73,6 +75,12 @@ regenerated before the cabinet is wired from it.
   its supply can hold. A helper then read every other bought device's terminals in the wire list against its
   maker's drawing, with the solid-state relays given to it blind: it found E14 again on its own, and E15 to E18.
   I read the pages behind each of those myself.
+- **The retry run (Dec 29, from 01:10 UTC)** picked up from the first run's last commit (dcaffcd). It finished
+  the head cable's length sweep that the first run had left uncommitted, which changed E3's fix; read SCANLAB's
+  series sheet for the head's water (new note under the cooling's checked items, and C1's 4 bar for the head is
+  now the maker's figure); checked the booster's power relay, a mains dropout, the new process box's bonding (E8)
+  and the swapped DE-9 (L9); re-read every branch head (none had moved); and ran two helpers, one on every water
+  joint of loop R and one on the report's consistency, whose results I checked before using them.
 - **Ratings** follow the task. Must-fix: it could hurt someone, damage the laser or head, or the machine can't
   work. Should-fix: a week or about $500. Everything else is later.
 
@@ -82,7 +90,7 @@ regenerated before the cabinet is wired from it.
 
 | Step | Why |
 |---|---|
-| Read the laser's power inlet (a C14?), the rating of the fuse or breaker beside it, and whether both lines are fused. Photograph every connector on its rear panel and note each one's gender | E6, S5, L9 |
+| Read the laser's power inlet (a C14?), the rating of the fuse or breaker beside it, and whether both lines are fused. Photograph every connector on its rear panel and note each one's gender. If its RS-232 port is a DE-9 plug, label the head's ±15 V cable and the RS-232 lead before either is made up: once E3's bond is in, a swap shorts the head's supply through the laser's signal ground | E6, S5, L9 |
 | Let the crate stand a day at room temperature, then hold 2 bar of dry air or nitrogen on the laser's water circuit for 15 minutes with a gauge. A falling gauge is a leak: tell the seller inside the window | C3 |
 | Ask IPG for the interface description and the water limits for this serial number (Sterling) | S5, C5 |
 | Plug nothing from the scan controller's J3 into the laser until the BNC input's current has been read against voltage, 0 to 5 V, from a bench supply limited to 10 mA | S5 |
@@ -131,6 +139,9 @@ The same steps are in [`actions.csv`](actions.csv), one row each, for the run th
   (E11).
 - The scan controller's box: the hole for the reset button or its cable (S4), and a status cable that fits its
   gland (L1).
+- The process box (the Wiegmann SSN4161208 due about Dec 30): look for ground studs when it is unpacked; if there
+  are none, a bond-bolt hole on the shell and two for a braid across the hinge go into its hole table (E8). Its
+  other hole tables were drawn for the Saginaw door: passed to the shop audit (section 8).
 
 **At commissioning:** set each HDR-150-15 to 15.90 V with a meter before the head is plugged in (its trimmer
 goes to 18 V; the head's limit is 16.5 V), and the Pi's supply to 5.15 to 5.20 V (E3, E7); set the relief on a
@@ -138,7 +149,9 @@ dummy loop and read the dead-head pressure before the laser is connected (C1); t
 power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at 10 % power into the dump, stop
 the booster and log which trip acts first (C5); scope both rails at the head's plug (E3). Before the first argon,
 pull the room oxygen monitor's power plug and see the argon permit (K4) drop (E15). Before the heaters are
-connected, do E14's lamp test and warm each thermocouple by hand to see its reading rise (E18).
+connected, do E14's lamp test and warm each thermocouple by hand to see its reading rise (E18). In PR 508's bond
+check, measure every frame member that carries a powered device, not only the one with the lug (E8). In the first
+hour at power, log the head's TEMPOK and the marks' drift (C12).
 
 ## 4. Every finding, with its label against the earlier reviews
 
@@ -198,7 +211,7 @@ review rates the host beat and the reset must-fix.
 | E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head. The LC filter that the earlier review asks for can push the head out of its voltage window: with 22 µH or more a rail, a 6 A pulse swings the head's supply by 1.3 V or more (simulated, `elec_head_filter_sim.py`) | Scope the rails at the head. The capacitors that E3's set point now needs at the head's end also take the switching ripple to about 2 to 5 mVp-p; no inductor | **known, open** (rated should-fix by the whole-machine review). On the cure I **differ**: no inductor |
 | E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it. On the 24 V side no wire overheats (the supply shuts down in 2 to 3 s over 11 A; checked wire by wire). On the 5 V side one branch can: a short on the LED trigger cable holds 8 to 10 A in three 22 AWG wires (98 to 135 °C in the duct, on 105 °C wire) | A 1 to 2 A fuse in the scan controller's lead and a 0.5 A fuse in the trigger's wire `528-1` now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
 | E7 | The Pi 5 on a plain 5 V supply limits its USB ports and may throttle; its boot settings (`dtoverlay=spi0-1cs` and three more) are in no file | Set the supply to 5.15 to 5.20 V; one checked-in config file | **new** |
-| E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables. PR 508's own commissioning check 2 (c7437d4) asks for 0.1 Ω or less from the cabinet's PE bar to the frame, the box, the laser, the chiller and the scan head before mains is landed; as PR 506 draws it, the box, the laser and the chiller would fail it | 10 AWG bonds from the cabinet's PE stud to each, made before that check | **differs**: the installed review accepts the lead's shield as the join |
+| E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables. PR 508's own commissioning check 2 (c7437d4) asks for 0.1 Ω or less from the cabinet's PE bar to the frame, the box, the laser, the chiller and the scan head before mains is landed; as PR 506 draws it, the box, the laser and the chiller would fail it. Added Dec 29: the new Wiegmann box's sheet lists no ground stud, and its door (the top, with the relief, vent and window) bonds only through a hinge and a gasket; the 80/20 frame is anodized | 10 AWG bonds from the cabinet's PE stud to each, made before that check; on the Wiegmann box, a bond bolt on the shell and a braid across the hinge in its hole table before machining, unless it arrives with studs; serrated T-nuts or star washers on the frame | **differs**: the installed review accepts the lead's shield as the join. The box and frame parts: **new** |
 | E10 | The wire list puts ferrules on the breakers, which Eaton advises against | Bare stranded wire, to the leaflet's torque | **new** |
 | E11 | F1 does not fit on rail C (2.6 mm into the heater supply, 1.8 mm into the duct); K1's and K2's lower terminals are 11.6 mm above the heater supply; the G9SE fills its bay | Check each device's height in PR 506's next pass, before the panel is drilled | **differs**: the Dec 18 review's "The cabinet's layout holds them" was a check along the rails |
 | E12 | K1's and K2's 24 VDC coils (5.8 W each, WEG's catalog) are switched off by small relay contacts with no suppressor: contact wear and noise beside the controllers' wiring | Two of WEG's plug-in suppressors on the Jan 4 order | **known, open** (the installed review asks for one on every coil) |
@@ -211,6 +224,7 @@ review rates the host beat and the reset must-fix.
 | C9 | The booster draws 9 L/min through the chiller's pump; the CW-5200's smallest pump leaves the suction at Procon's limit | A compound gauge on the suction; ask which pump | **new** |
 | C10 | Water chemistry is undecided, and the pump's carbon fines go to the flow switch and laser | Read both manuals before the first fill; a filter after the pump | **known, open**. The Dec 18 review's strainer "which also guards the laser" is on the suction side, ahead of the pump: **differs** |
 | C11 | Small data corrections (the power relay's input is 3.3 to 48 V by its maker, not 3 to 60 V) | Correct the rows | **differs**, trivially |
+| C12 | The head gets about 1 L/min of water; SCANLAB's series sheet gives 5 L/min as typical, and under 4 bar (added Dec 29). Under 1 K of warming at FT-1's power (estimate); the 4 bar is what C1's stuck relief would exceed at the head unless its needle valve is on the inlet side | Write the choice on C4's page; log TEMPOK and drift in the first hour at power; needle valve on the head's inlet side | **new** |
 
 ## 5. Compared with the earlier reviews
 
@@ -374,6 +388,12 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
   of them could give that zone its own hardware stop. I did not design it. From the earlier
   reviews, not checked by me: 0 V on the laser's analog line may be 10 % power, and the hardware
   emission-enable input is not wired.
+- **Shop programs and the process box (added Dec 29).** The Wiegmann SSN4161208 has screw clamps, welded seams and
+  external feet by its maker's sheet, which gives no gauge or ground stud. Every process-box hole table I met is
+  drawn for the Saginaw door: PR 506's `drawings/door-top.dxf` (the relief and the purge vent, "the Saginaw door,
+  0.075 in. 304", origin at its front-left corner, the latch side), and the back wall's glands for the heater, the
+  vibrator and the box-air probe (`field-cables.csv`). Re-check each against the box that arrives before any of
+  them is cut.
 - **Powder safety and the process box.** Until each heater has its fuse, the heater leads inside the box are
   behind a 20 A breaker and a 36 A source (E4). The dump's tap-water hoses run into the box (C8). The well
   block's eight heater leads are spliced inside the box, about 215 mm from the cartridges, under polyolefin

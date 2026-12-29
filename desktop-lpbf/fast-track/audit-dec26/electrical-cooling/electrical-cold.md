@@ -181,7 +181,11 @@ findings; its report is summarized at the end.
   takes the supply's dip on a 6 A step as 0.35 V, scaled from Mean Well's worst figure; the time-domain model
   (`elec_head_filter_sim.py`) tunes the supply to the middle of Mean Well's figures, and adds the cable's
   inductance. So two separate models agree that with PR 506's lengths the window for the set point is 30 mV wide
-  or shut, and that a capacitor at the head's end opens it to about 0.4 V. How much the head's own input
+  or shut, and that a capacitor at the head's end opens it to about 0.4 V. The blind reader's wider window (15.8
+  to 16.2 V on its own 97 mΩ loop, contacts included) leaves out the supply's own dip on a load step; with Mean
+  Well's dip added (0.25 to 0.35 V), its resistances give 15.99 to 16.09 V at best and nothing at worst, the same
+  answer by a third set of inputs. Everything here rests on that dip being real at the head's terminals, which is
+  what the scope check at S1 measures. How much the head's own input
   capacitors already do is unknown (470 µF inside the head takes back only about 25 mV of the dip in the same
   model, on the 2.4 m cable). The low side is position error on the hardest jumps, not harm to the head; the high side, 16.5 V, is
   the one that protects it, which is why the fix is not "set it higher". So: **the four capacitors move from a
@@ -365,6 +369,11 @@ findings; its report is summarized at the end.
   holes to the box's hole table before it is machined (Jan 4 to 6). A 10 AWG bond and a braid strap are a few
   dollars. Rated later; for the shop audit, every box hole table is drawn for the Saginaw door (0.075 in., quarter-
   turn latches, origin at its front-left corner), and the Wiegmann box has clamps and an unconfirmed wall.
+- **The frame is anodized** (added in the retry run). The scan-head frame is 80/20 30-3030 and 45-4545 (`parts.csv`
+  E4), whose standard finish is clear anodizing, an insulator. The frame's 10 AWG bond needs a lug on a serrated
+  T-nut or a star washer that cuts through it, and the joints between members are not bonds. The head's mount has
+  its own bond in E1's list, which is the right answer for anything powered on the frame. Measure each member that
+  carries a powered device in PR 508's check 2, not only the one with the lug (later).
 
 ### E9. The Jan 4 list is built on the base branch, and it lacks the parts the install and wiring branches call for (should-fix)
 
