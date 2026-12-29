@@ -95,6 +95,10 @@ KF-50 only for 1.5 and 2 in tri-clamp ($46, $52).
 
 ## The two baskets, delivered
 
+These baskets use the request's starting list (McMaster's cap and two wing-nut clamps). `BOM.md` has since moved
+the cap and the clamps to MRO Supply (one wing-nut clamp and two toggles, lines K3-K5), so against it Dernord saves
+the spool's $55.00, plus about $5 if its wing-nut clamp replaces K4.
+
 The cone, the McMaster box (cap, liner tube, and the gaskets that are bought new either way), the A&N ring and the
 Speedy Metals bar are the same four parcels in both baskets. None of those sites shows shipping before checkout, and
 McMaster adds it to the invoice, so it cancels out of the comparison.

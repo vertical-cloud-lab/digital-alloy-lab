@@ -178,9 +178,13 @@ list prices, read 2026-12-28 unless marked otherwise. Nothing was ordered or quo
 | **Robot only** (and runs with nobody watching) | $925.45 | vented-chamber interlock ($360), the support's UHMW plate and 6061 for its post, V stop and bracket, the closed-check sensor, the alarm and cool-check thermocouples, the meter and buzzer box, a bonding cable; fingertips and the pedestal from the shop, not priced |
 | Optional | $6,612.86 | the puck and liners ($81), two FKM gaskets and the MKS clamp for the bench test, Snoop, a tool changer pair ($1,244) and a second 2F-85 ($5,240) |
 
-- **Cheaper:** with the eBay spool ($31.31, material and wall not stated) the must-have group is $339.96. Other
-  surplus finds are a lot of ten Dixon-type toggles at about $16 each, and a $6.18 end cap. No used KF-50 to 3 in
-  adapter turned up.
+- **Cheaper:** with the eBay spool ($31.31, material and wall not stated) the must-have group is $339.96. Dernord's
+  new 3 × 4 in spool (DER2267) is $74.99 delivered to Provo, $55 under Zoro's, once Dernord confirms in writing
+  that 4 in is face to face and the bore is at least 72.9 mm. Other surplus finds are a lot of ten Dixon-type
+  toggles at about $16 each, and a $6.18 end cap. No used KF-50 to 3 in adapter turned up.
+  [`used-parts.md`](used-parts.md) has the whole search: the sites that turned the Pi away (eBay on 12-29, Amazon,
+  Zoro), eBay searches ready for a person, what to check before buying used, and two ideas not recommended now (a
+  two-piece cone, and a surplus half nipple with a welded bottom).
 - **What the lab may already have** (spare clamps, seal rings and end plates, not yet confirmed as KF-50, sheet
   item 5):
   - A standard-bore KF-50 centering ring replaces line K8.
@@ -311,6 +315,7 @@ closed-check sensor's place follows from item 1.
 | [`thermal_k.py`](thermal_k.py) | the 18 thermal cases on the folder's FEA: `out/thermal/summary.{json,md}` and the gasket depths |
 | [`clamp_ur.py`](clamp_ur.py) | the UR10e and the lever clamps: `out/clamp_ur.{json,md}`, `out/clamp_ur_path.json`, `out/img/clamp_ur_*.png` |
 | [`bom_k.py`](bom_k.py) | the parts list: [`BOM.md`](BOM.md) |
+| [`used-parts.md`](used-parts.md) | used, surplus and low-cost sources, read through the CubXL Pi on 2026-12-29 |
 | [`drawings_k.py`](drawings_k.py) | the drawings: [`drawings/catalog_cup_drawings.pdf`](drawings/catalog_cup_drawings.pdf) |
 | [`video/`](video/README.md) | the UR10e changing the pot, from the solved paths (another session's work on this branch) |
 

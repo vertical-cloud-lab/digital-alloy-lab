@@ -58,6 +58,7 @@ The shot-tolerant inserts, bench-test extras and robot extras.
 ## Used, surplus and cheaper sources (read 2026-12-28; listings change daily)
 
 - **eBay 3 in x 100 mm spool**, new, $31.31 with free shipping, last one ([listing](https://www.ebay.com/itm/306867828560)). It saves $99, but the material and wall aren't stated. Check them, and that the ferrules are 3.58 in, before it goes on the machine. At 100 mm it's 1.6 mm shorter, so 1.6 mm more room under the pot and 7 cm³ less inside.
+- **Dernord 3 x 4 in spool** (DER2267), new, $19.99 plus $55.00 FedEx to Provo (read 2026-12-29): $74.99 delivered, $55 under Zoro's. Get it in writing first that the 4 in is face to face and the bore is at least 72.9 mm; Dernord states neither. A Dernord wing-nut clamp (DER020, $13.99) can ride in the same box in place of K4. `used-parts.md` has the whole search, including eBay searches for a person to run.
 - **eBay lot of ten Dixon-type 13MHLA300 toggles**, new/open box, $162.49 or best offer ([listing](https://www.ebay.com/itm/126851344334)): about $16 each, if spares for later are wanted.
 - **Austin Surplus 3 in end cap** (Tri-Clover 16AMP-3-304), new without packaging, $6.18, one in stock ([listing](https://asisurplus.com/tri-clover-16amp-3-304-solid-end-cap-ss-304-3-clamp/)).
 - **ZerksPlus gaskets** at $0.99 each (PTFE one left, FKM three): clearance prices.
