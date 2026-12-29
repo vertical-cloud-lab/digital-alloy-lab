@@ -409,20 +409,21 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
   analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop, once it is
   fitted (H-2). The design's own detection is planned and `later`: cylinder transducers with an "Enough argon" check
-  before a build and a "Low cylinder" warning, and a box-pressure transmitter with a "Box under room" warning (PR 517
-  4395741 `gas-monitoring/README.md:36-41, 241-253`; they are proposals, "`ftctl` isn't changed here"). Until then the
-  stand-in is that "the operator reads the 25GX regulator's inlet gauge before each build" (`:39`), which covers a
-  build that fits in one cylinder and not one that needs two swaps. Two smaller things in the same budget: the Jan 4
-  list orders two cylinders (`shop/out/jan4.csv:243`) and a two-cylinder header (`:332`, Harris 9103310, needed "by
-  first tracks"; the second cylinder and the header are about $650 together), while `budget-35k/t3.md` says to ask EHS
-  before a second one is bought, EHS's rule says "not manifolded", and PR 562 85ab455 puts both `later`, "after the
-  industrial hygienist's OK" (`build-modules/README.md:775`), as does PR 517 4395741, which adds that FT-1's first
-  cylinder "is already a third in CB 154, pending EHS" (`budget-35k/decisions.csv:43`). The base budget's fallback is
-  one swap "at about 60 % of the build" (`budget-35k/t3.md:138-139`) where the count gives two; and each glove-bag
-  purge for a hopper fill or a filter change takes up to 0.84 std m³ from the same cylinder (PR 505
-  `procedures/07a-hopper-fill.md:44-46`). With up to three bag sessions a build (fill, unload, sieve) that is as much
-  argon as a shallow Ø40 build itself, so the README's "about 2–4 builds per size-300 cylinder" (`:951`) becomes about
-  two.
+  before a build and a "Low cylinder" warning, (the gap list's "Not in the design yet: transducers on the manifold and
+  an automatic changeover", PR 294 `video/every-step/GAPS.md:306`), and a box-pressure transmitter with a "Box under
+  room" warning (PR 517 4395741 `gas-monitoring/README.md:36-41, 241-253`; they are proposals, "`ftctl` isn't changed
+  here"). Until then the stand-in is that "the operator reads the 25GX regulator's inlet gauge before each build"
+  (`:39`), which covers a build that fits in one cylinder and not one that needs two swaps. Two smaller things in the
+  same budget: the Jan 4 list orders two cylinders (`shop/out/jan4.csv:243`) and a two-cylinder header (`:332`, Harris
+  9103310, needed "by first tracks"; the second cylinder and the header are about $650 together), while
+  `budget-35k/t3.md` says to ask EHS before a second one is bought, EHS's rule says "not manifolded", and PR 562
+  85ab455 puts both `later`, "after the industrial hygienist's OK" (`build-modules/README.md:775`), as does PR 517
+  4395741, which adds that FT-1's first cylinder "is already a third in CB 154, pending EHS"
+  (`budget-35k/decisions.csv:43`). The base budget's fallback is one swap "at about 60 % of the build"
+  (`budget-35k/t3.md:138-139`) where the count gives two; and each glove-bag purge for a hopper fill or a filter
+  change takes up to 0.84 std m³ from the same cylinder (PR 505 `procedures/07a-hopper-fill.md:44-46`). With up to
+  three bag sessions a build (fill, unload, sieve) that is as much argon as a shallow Ø40 build itself, so the
+  README's "about 2–4 builds per size-300 cylinder" (`:951`) becomes about two.
 - **How I know:** calculated ([`checks/argon_per_build.py`](checks/argon_per_build.py); with the supervisor's dwell
   rule, [`checks/dwell_time.py`](checks/dwell_time.py) §5 gives 20.8-21.9 std m³ for the layers alone); two helpers'
   separate counts gave 19.9-22.3 and 21.2 std m³ (2.3-2.5 cylinders) for the same case; PR 562's own table gives
@@ -571,10 +572,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   lip on three sides of door and all sides of enclosure opening", "Doors are sealed with poured-in-place
   polyurethane gasket", "Collar studs provided for mounting optional subpanels", four screw clamps, a continuous
   hinge.
-- **What follows:** the wall is 1.9 mm nominal (measure it). The door is held on all four sides, so its lift
-  pressure is probably well above 22 mbar, which would give G-4 its room, but nobody has computed or tested it. The
-  vent's and relief's places were laid out on the other door and have to clear the lip, clamps and hasp. The gasket
-  is poured in, so "swap the gasket first" is no longer a quick fix for a slow purge.
+- **What follows:** the wall is 1.9 mm nominal (measure it). The door is held on all four sides, so its lift pressure
+  is probably well above 22 mbar, which would give G-4 its room, but nobody has computed or tested it. The vent's and
+  relief's places were laid out on the other door (PR 506 2837a3a `wiring/drawings/README.md:319-328`: "material: the
+  Saginaw door, 0.075 in. 304", with the note "check both against the CAD before cutting") and have to clear the lip,
+  clamps and hasp. The gasket is poured in, so "swap the gasket first" is no longer a quick fix for a slow purge.
 - **The shop programs are for the old box (added in the second pass).** PR 504 cf54bf0 holds six mill programs
   for the box's 41 holes, placed from the Saginaw's solids: "The box (parts.csv E1) is Saginaw's
   SCE-16EL1208SSLP, bought" (`shop/programs/box_holes.py:5`; the table is `shop/programs/out/box.md`). They
@@ -606,9 +608,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   - **the box pressure gauge** (a Dwyer Magnehelic 2010, W13) and its tap and line (W14). As bought it is the only
     reading of the box's pressure. The relief's proof test reads it (PR 506 `wiring/GAS.md:143-147`); the filter's
     change point is read on it until the filter has a gauge of its own (PR 505 59cf1d8
-    `procedures/08a-hepa-change.md:86`; PR 517 4395741 `gas-monitoring/README.md:324-326`); PR 517 puts the
-    pressure transmitter off because of it, and notes in passing that "the gauge isn't in this BOM" (`:40`); and
-    three fixes in this report lean on it (G-4, G-5, G-8);
+    `procedures/08a-hepa-change.md:86`; PR 517 4395741 `gas-monitoring/README.md:324-326`); PR 517 puts the pressure
+    transmitter off because of it, and notes in passing that "the gauge isn't in this BOM" (`:40`); the design's gap
+    list had asked for it ("Not in the BOM: a box pressure gauge", PR 294 `video/every-step/GAPS.md:241`), PR 506
+    answered, and the answer did not reach the list; and three fixes in this report lean on it (G-4, G-5, G-8);
   - **the main needle valve** (W38, a second 7833K76; the list has one, `:302`, for the low-flow branch) and its
     nipple (W39). PR 506's fallback without it is to set the flow on the regulator through the orifice
     (`wiring/GAS.md:51-54`), but the orifice is not on the list either. With neither, the only adjustment for the
@@ -858,7 +861,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      bronze dustpan is 9 in. wide and 12 in. long and the scoop is 3 × 8 in. against an 80 mm block, a 20 × 46 mm
      hopper mouth and a 7 mm overflow slot. The tool list does have a narrow funnel for the hopper (12 mm stem, to be
      borrowed, `tools-and-supplies.csv:6`) and the Jan 4 list a stiff spatula (`shop/out/jan4.csv:370`); what is still
-     missing is a pan and a scoop narrow enough for the block, the slot and the deck.
+     missing is a pan and a scoop narrow enough for the block, the slot and the deck. The design's gap list says why
+     nobody has caught this: "Not run on FT-1: the hand-operations and interference check" (PR 294 499a3a4
+     `video/every-step/GAPS.md:85`).
   2. **Not in the kit:** a closed tray long enough for the T3 plate on its rod; a cap for the gland, which is "an open
      hole to the piston below" once the T3 rod is out; and an argon hose from a cylinder to the glove bag. **Listed
      and not bought:** the pint of mineral oil for wipes (`tools-and-supplies.csv:14`, to come from the lab's stock,
