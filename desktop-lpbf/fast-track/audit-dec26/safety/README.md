@@ -936,7 +936,8 @@ and do PR 653's ten-minute guide-beam test of where the mirrors point with the c
 Until then, keep full power off the first builds. **Not an order item.** How to do that test safely (the last
 safety read's caution, correction 22, with PR 653's own rule added): guide beam only, with the laser's interlock
 loops open for the whole test (once the chain is wired, the open lid does that; before, no jumpers); nobody looks
-into the lens or along the red beam: watch its spot on a matte card on the deck, from the side. Make each break
+into the lens or along the red beam: watch its spot on a matte card on the deck, from the side (PR 505's alignment
+draft already says both: `06d-alignment.md` §2 rules 1 and 7, and §6 step 1, 59cf1d8). Make each break
 with the head's supply off (power down, open the plug or the pair, power up again): PR 653's own operating rules
 have the head's supply off before J2 is unplugged (row A7 of its `review/system/7-changes.md`, 43c39a4), so that
 the board survives it. Take the ±15 V away by switching it off at its supply, not by pulling its plug live.
@@ -1080,7 +1081,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | The 40 psig line relief (already on the buy list as W12, make not chosen): pick one with a stated flow and a threaded outlet, and decide where that outlet points or where the cylinder stands. A failed regulator vents there, upstream of every valve: up to about 950 std L/min by PR 506's model figure, which is 19.5 % in about 2 minutes in a closed enclosure | F4, fault 24 | no change, or a little more for the threaded outlet |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
 | A second relief for the box (a 1/2 in. check valve cracking at 1/3 to 1/2 psi whose maker gives its flow at 60 mbar, or a shop-made oil-filled seal leg with a trap that keeps its oil out of a cooling box), only if the clamped lid proves tight at 60 mbar | F5 | under $60 |
-| For the lid leak test: a small aquarium air pump and 2 m of clear tube of 10 mm bore or more (check 6 under "When the box arrives") | F5 | under $30 |
+| For the lid leak test: a small aquarium air pump and 2 m of clear tube of 10 mm bore or more (check 6 under "When the box arrives"). Both are sold locally; have them before the box's first fitting is in, so that the test does not wait for the Jan 4 order and nobody reaches for the cylinder instead (added in the retry session) | F5 | under $30 |
 | The box-pressure transmitter PR 517 chose and the $35,000 build deferred (G6b) | F5, faults 14 and 36 | $250 to $490 (PR 517's estimate, from another model's price of $255) |
 
 **Machining.**
@@ -1281,8 +1282,9 @@ more undone: a welded contact leaves the switch's other channel working, a key l
 is not among the seven because it needs row 2's act as well, and because whether a freed key stays in the head
 is not known. Two small things shorten the time it could stay hidden: a paint mark across each key screw at
 assembly, looked at when the shells come off (it shows a screw that has turned, not an arm that has come off its
-shell or a broken key), and the proof test opening each half-shell on its own (with emission off, as the test's code already does:
-`chain_proof_test` turns emission off first and reads the relay, not the light), which PR 500 already asks for and
+shell or a broken key), and the proof test opening each half-shell on its own (with emission off, as the test's code and PR 505's operating
+procedure already have it: `chain_proof_test` turns emission off first and reads the relay, not the light; the SOP's
+step is "The chain's proof test, with the laser off"), which PR 500 already asks for and
 which finds all three causes at the next daily test. Neither makes the guard safe by itself: F1's gap (no lock,
 up to 515 ms) is the same with or without them. Row 19 is the worst of the undetected ones (the laser fired
 into air: a fire or deflagration in the closed box). It is not among the seven because, by my reading, it needs
