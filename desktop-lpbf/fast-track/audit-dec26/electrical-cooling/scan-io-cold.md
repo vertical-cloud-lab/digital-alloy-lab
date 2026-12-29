@@ -229,6 +229,19 @@ PR 506 has no row for this cable.
 The ±15 V cable ends in a DE-9 socket. If the laser's RS-232 port is a DE-9 plug, that cable fits it and puts
 +15 V on the port's ground pin. Tag both ends.
 
+*Added in the retry run (Dec 29), worked pin by pin:* on a DE-9 plug wired as usual for RS-232, pin 5 is signal
+ground, 2 receive, 3 transmit, 4 DTR, 7 RTS. The head's cable has +15 V on 4, 5 and 9, the midpoint on 3, 7 and 8,
+and -15 V on 1, 2 and 6 (SCANLAB's sheet). Most of that an RS-232 port survives: ±15 V on its inputs is inside the
+standard's ±25 V, and its drivers are short-circuit proof. Pin 5 is the problem. Once E3's bond ties the midpoint
+to PE, and if the laser ties its signal ground to its chassis (usual, not known for this unit), +15 V on pin 5 is
+a short from the head's supply through the laser's signal ground to PE, at the supply's overload current (9 to
+11.5 A, Mean Well's 105 to 135 %) until it drops into hiccup. Without E3's bond there is no return and nothing
+flows, so the bond E3 asks for is what turns this mistake into a fault inside the used laser. It is still rated
+later, because it takes a mistake with a cable that runs to the gantry, and the laser's port may be a socket,
+which the head's cable cannot enter (the change list hedges both ways: a straight extension and a null-modem
+adapter). But read the laser's DE-9 gender on arrival (it is already step 1 of this week's list) and, if it is a
+plug, label both cables before either is made up.
+
 ### L10. The I/O list has no rows for the scan controller's edge (later)
 
 `control/io-list.csv` (PR 510 and PR 556) has no rows for J4's three status inputs, the beat or J1's feed. PR 506

@@ -354,6 +354,17 @@ findings; its report is summarized at the end.
   bonds are made first: 10 AWG
   green/yellow, ring lugs and star washers, to the frame, the box, the laser, the chiller and the head's mount.
   None of these is in the wire list or on an order list.
+- **The new process box** (added in the retry run, Dec 29). Sterling ordered a Wiegmann SSN4161208 on Dec 23 in
+  place of the Saginaw box. Wiegmann's own sheet gives a single door with clamps, continuously welded 304 seams and
+  external mounting feet, 24 lb; it lists no ground stud and no gauge (*sheet*). PR 508's check 2 wants the box
+  shell, its door and lid each at 0.1 Ω or less from the cabinet's PE bar. The door is the box's top as the box
+  is laid on its back, and it carries the relief, the purge vent, the window ring and the camera port (PR 506
+  `drawings/door-top.dxf`). A hinge and a gasket are not a bond. So the box needs a bond point on its shell and a
+  short braid across the hinge, each a through-bolt (M6 or 1/4 in.) with a star washer under a ring lug, unless the
+  box arrives with studs. Look for studs when it is unpacked (about Dec 30), and if there are none, add the two
+  holes to the box's hole table before it is machined (Jan 4 to 6). A 10 AWG bond and a braid strap are a few
+  dollars. Rated later; for the shop audit, every box hole table is drawn for the Saginaw door (0.075 in., quarter-
+  turn latches, origin at its front-left corner), and the Wiegmann box has clamps and an unconfirmed wall.
 
 ### E9. The Jan 4 list is built on the base branch, and it lacks the parts the install and wiring branches call for (should-fix)
 

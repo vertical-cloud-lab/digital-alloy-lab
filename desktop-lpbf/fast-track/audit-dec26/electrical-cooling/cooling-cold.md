@@ -448,6 +448,30 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
   return's pressure; on the outlet side the head sees all of it. Row A41 does not say which side. Put it on the
   inlet side, as the sketch under C4 has it, with no valve in the head's return, and say so on C4's page.
   Losing the head's flow costs drift, not damage, at 400 W (*estimate*).
+- **The head's water against SCANLAB's own sheet** (added in the retry run, Dec 29). SCANLAB's hurrySCAN series
+  data sheet, read first-hand: the 20, 25 and 30 mm heads have water connections "for the entrance aperture,
+  electronics and galvanometer scanners" as standard, with "typical water requirements 5 l/min at ∆p < 0.1 bar,
+  p < 4 bar", and air cooling of the mirrors, "20 l/min at ∆p < 2 bar, clean, filtered air" (*sheet*). So the 4 bar
+  limit above is now the maker's figure, not the repo's, and C1's stuck-relief cases (4 to 9 bar at the head's tee)
+  exceed it unless the needle valve is on the head's inlet side. Loop R gives the head about 1 L/min, a fifth of the
+  typical figure, on purpose: the booster makes 9 L/min in all, and the laser needs 3.5 or more of it. The heat
+  the head's water carries at FT-1's power is tens of watts (the servo amplifiers on ±15 V, and stray light on the
+  aperture), so 1 L/min warms it by under 1 K (*estimate*: 50 W at 1 L/min is 0.7 K); the head's own drift figures
+  are 15 µrad/K and 25 ppm/K. Later: write the 1 L/min choice and SCANLAB's 5 L/min on C4's page, and log TEMPOK
+  and the marks' drift through the first hour at power. Loop R gives the mirrors no air, which SCANLAB lists for the
+  20 to 30 mm heads; at 400 W on the mirrors' coatings that is unlikely to matter (*estimate*), but if the purge
+  gas or the room's air is ever piped to the head's air port, it must be clean and dry. Label: **new** (the flow
+  and the air); the 4 bar limit was known.
+- **The booster's power relay** (added in the retry run). The Digital Loggers IoT Relay II's own sheet: "The durable
+  SPDT control relay is rated at 30/40A, 400,000 operations at 12A resistive"; "Multiple AC loads of up to 12 Amps
+  total"; a 12 A thermal breaker; a C14 inlet with a 16 AWG cord for 12 A (*sheet*). The 5.0 A, 1/4 hp motor is
+  inside that, and its starting current (several times 5 A for a fraction of a second, *estimate*) is under the
+  contacts' 30/40 A. Nothing else is planned on its switched outlets.
+- **A short mains dropout** (added in the retry run). The three circuits are separate. If only circuit C drops, the
+  water stops with the laser still powered: that is C5 (the flow switch acts only through software while armed). If
+  circuit B drops, the safety chain opens and the laser's enable goes with it, and the G9SE wants a manual reset
+  after. If everything drops and comes back, the chiller restarts by itself and the booster's start depends on the
+  order the chiller and the 24 V return in: that is C2. Nothing new beyond C2 and C5.
 - **IPG's numbers.** The YLR-1000-K sheet I read has the same form as the sheet the repo cites: tap or DI water,
   21/22/25 °C "always above dew point", 1.5 to 3.5 bar, a minimum flow.
 
@@ -467,7 +491,8 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
   not read the other's sheet. Table F sweeps the strainer.
 - **How much leaks past a stopped Procon's vanes** at about 1 bar. (Its dry-run limit, two minutes, I did read:
   the repo has it right.)
-- **SCANLAB's water data for the hurrySCAN 25** (flow, pressure, materials) and **Kentek's sheet** for the dump.
+- **SCANLAB's water data for the hurrySCAN 25**: the series sheet's flow and pressure are now read (above, retry
+  run); the wetted materials are still not. **Kentek's sheet** for the dump.
 - **Where the hoses run** relative to the cabinet and the laser's rear panel: no loop R route exists in the CAD.
 - **The Dec 19 review's section 5**, by the rule of the cold pass. It may hold loop R's missing details.
 
@@ -492,6 +517,9 @@ recover most of the 0.2 to 0.3 bar lost there, and a chiller with the larger pum
 - Procon, pumps catalog (three rules, relief valves, Series 3, capacities and horsepower, piping layout): https://www.acomee.com.mx/catalogos/catalogosp/PROCON-PRODUCTS%20PUMPS%20CATALOG.pdf
 - NESLAB, "PD Pump Systems" service manual (internal and external relief valves on a Procon pump): https://mmrc.caltech.edu/Procon/Procon%20pump.pdf
 - Aquatrol, Series 55: https://www.aquatrol.com/series-55
+- SCANLAB, hurrySCAN series data sheet ("06_hurrySCAN"; the technical table's power, water and air requirements
+  and footnote 9): read in the retry run from a distributor's copy (Laser 2000) of SCANLAB's own sheet
+- Digital Loggers, IoT Relay II spec sheet (2022): https://www.digital-loggers.com/iot2Spec.pdf
 - Aquatrol, 2014 catalog, pages 14 to 16 (liquid relief valves; Series 51 and 55 dimensions, ordering and water capacity): https://www.mmcontrol.com/aquatrol/pdf/2014-Catalog.pdf
 - Taylor Valve (Aquatrol), brass valve booklet, pages 4 and 5 (Series 69 uses and liquid capacity): https://taylorvalve.com/wp-content/uploads/2026/04/BrassBooklet-Web.pdf
 - Gems Sensors, FS-380 series catalog page G-8: https://static.chipdip.ru/lib/176/DOC029176902.pdf
