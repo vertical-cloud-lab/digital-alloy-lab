@@ -295,6 +295,13 @@ findings; its report is summarized at the end.
   not be accessible once additional boards are installed above it": the analog board's five wires (`701-1`,
   `702-1`, `703-1`, `709-1`, `206-5`) and its three shunts go on before the thermocouple board does. PR 510's
   `control/recovery.md` already has the step that reads the boards' EEPROMs.
+- **The Pi is bought as a bare board** (added later; row B0358, with no cooler on any list). Raspberry Pi's
+  documentation: "When the core temperature is between 80°C and 85°C, the Arm cores will be progressively
+  throttled back", and for the Pi 5 it says to use one of its two fan options. Under two stacked boards, in
+  cabinet air at 41 to 53 °C, expect throttling; MCC also asks for a steady airflow over the thermocouple
+  board. The Active Cooler costs about $5: check that it clears the analog board above it before buying, or
+  aim the cabinet's fan at the stack. Log the CPU temperature in the first heated run, as the heat line below
+  says.
 - **Who and when:** the Pi's image (PR 510 or PR 556), at cabinet wiring.
 
 ### E8. The laser and the cabinet are earthed through two different circuits (later)
@@ -631,5 +638,7 @@ check finishes; until then only E13 (the analyzer's supply terminals) and E14 (t
 | WEG CWB contactors catalog (50041278), pages 7, 21 and 36 | https://static.weg.net/medias/downloadcenter/h10/h7f/WEG-CWB-contactors-50041278-en.pdf | the DC coil's power, the plug-in suppressors, DC-1 and DC-3 currents a pole |
 | Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) data sheet, a distributor's copy | https://asset.conrad.com/media10/add/160267/c1/-/en/000505475DS02/datasheet-505475-weidmueller-ssr-8937920000-01-a-switching-voltage-max-24-v-dc-1-pcs.pdf | optocoupler, control to load side spacing, the load side's free-wheeling diode |
 | Mean Well DDR-30 spec | https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF | overload: 110 to 150 %, constant current |
+| MCC DAQ HAT documentation: installing boards, and the MCC 134's best practices | https://mccdaq.github.io/daqhats/hardware.html, https://mccdaq.github.io/daqhats/overview.html | the address jumpers, "There must always be a board at address 0", wiring before stacking, the thermocouple board farthest from the Pi |
+| Raspberry Pi documentation, frequency management and thermal control (its source file) | https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc | throttling from 80 °C, the Pi 5's fan options |
 | Sensata (Crydom) 1-DC series data sheet, a distributor's copy; Crydom's older 1-DC sheet, a distributor's copy | https://www.farnell.com/datasheets/4427472.pdf, https://www.aptecelectronics.com/manuals/crydom_1dc.pdf | the wiring diagrams (output 1 -, 2 +; input 3 +, 4 -), "Mosfet Output", input current, surge current |
 | Mean Well SDR-240 and HDR-60 specs (again, for the overload text) | as above | what each supply does into a fault |
