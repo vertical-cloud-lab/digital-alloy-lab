@@ -109,6 +109,11 @@ findings; its report is summarized at the end.
   library, found without my notes. It also could not find the HAT's own pull-down or the IRQ pin's idle level, so
   the effect stays "suspected". A five-minute bench test settles it before the opto board is built: with the
   MCC 128 on a Pi, pull GPIO 16 to 3.3 V through 10 kΩ and see whether the board still answers.
+- **Read again in the retry run (Dec 29):** in the library, `mcc128_enter_bootloader` sets GPIO 16 low and resets
+  the board's micro with 1 ms pulses high, waiting for GPIO 20 to go low; nothing else in the library touches
+  either pin. So the reset is active high, which is why a line held high is the risk, and the IRQ is an output of
+  the HAT, so LIMIT_OK on GPIO 20 meets a driven line. MCC's MCC 134 sheet lists no reset or IRQ pins, so the
+  thermocouple board is not affected; only the analog board, which reads the oxygen instruments, is.
 - **Also on these pins (later):** GPIO 2 and 3 carry the Pi's fixed 1.8 kΩ pull-ups, so those two optos must sink
   1.4 to 1.8 mA where the LTV-847's guaranteed 2.4 mA is at 5 V across it, not saturated. If WATER_OK or LID_CLOSED
   reads "not OK" with the input on, halve that channel's 4.7 kΩ input resistor. The error is in the safe direction.
