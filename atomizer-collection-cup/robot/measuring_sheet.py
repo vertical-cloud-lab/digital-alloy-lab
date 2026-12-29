@@ -1,13 +1,15 @@
-"""The measuring sheet for the twist-collar cup and a fixed UR10e: one Letter page, front and back.
+"""The measuring sheet for the all-catalog cup (robot/catalog/) and a fixed UR10e: one Letter page, front and back.
 
     python robot/measuring_sheet.py     # writes robot/measuring_sheet.pdf and robot/out/img/measuring_sheet_p{1,2}.png
 
 It lays the sheet out as HTML, with sketches drawn here in matplotlib (SVG), and prints it with headless Chrome. The
-sketches are schematic: the sizes on them are what the CAD assumes now (params_r.py), not measurements.
+sketches are schematic: the cup's sizes on them are the catalog parts' (catalog/params_k.py), and the machine's are
+what the CAD assumes now (params_r.py), not measurements.
 
-The order is the order someone would take them standing at the machine: the two that could change the design first,
-then the cone and the frame around it, then the room around the atomizer for the arm's fixed base, and last the
-stock-cup items that only matter for repairing it (optional).
+The order is the order someone would take them standing at the machine: the four that come before ordering first
+(the hoses, the cone's height, the room at the floor, the centering ring), then the cone and the frame around it,
+then the room around the atomizer for the arm's fixed base, and last the stock-cup items that only matter for
+repairing it (optional). The twist collar's version of this sheet (not the current plan) is at commit 4b624328.
 """
 
 import io
@@ -27,7 +29,9 @@ from matplotlib.patches import Circle, FancyArrowPatch, Polygon, Rectangle  # no
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "catalog"))
 import params as P  # noqa: E402
+import params_k as K  # noqa: E402
 import params_r as R  # noqa: E402
 
 OUT_PDF = HERE / "measuring_sheet.pdf"
@@ -36,6 +40,11 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.6, "svg.fontty
 RED = "#c0392b"
 BLUE = "#1f5fa8"
 GRAY = "#888888"
+BRASS = "#a86a1c"
+S = K.SUPPORT
+R_FL = K.TC.flange_od / 2                     # 45.45: a 3 in tri-clamp ferrule
+R_TUBE = K.SPOOL["od"] / 2                    # 38.1
+R_BAND = K.CLAMP3["od"] / 2                   # 56: the clamp's band
 
 
 def _svg(fig):
@@ -58,7 +67,28 @@ def _tag(ax, xy, text, color=RED, **kw):
             bbox=dict(boxstyle="round,pad=0.18", fc=color, ec="none"), **kw)
 
 
+
 # --------------------------------------------------------------------------------------------- sketches
+def _stack(ax, y0=0.0, dz=0.0, ls="-", alpha=1.0):
+    """The catalog cup in side view (catalog/params_k.py): the adapter, the two clamps' bands, the spool and the cap."""
+    C = K.CONE
+    z0 = K.Z_KF_FACE + dz
+    zl, zn, zc, zf_ = z0 - C["kf_lip"], z0 - C["neck_len"], z0 - C["cone_end"], K.Z_FA + dz
+    rk, rn = C["kf_od"] / 2, C["neck_od"] / 2
+    prof = [(rk, z0), (rk, zl), (rn, zl), (rn, zn), (R_TUBE, zc), (R_TUBE, zf_ + 6.0), (R_FL, zf_ + 6.0), (R_FL, zf_)]
+    pts = [(y0 - r, z) for r, z in prof] + [(y0 + r, z) for r, z in prof[::-1]]
+    kw = dict(lw=0.6, ls=ls, alpha=alpha, zorder=3)
+    ax.add_patch(Polygon(pts, closed=True, fc="#d5d9de", ec="k", **kw))
+    st, sb = K.Z_SPOOL_TOP + dz, K.Z_SPOOL_BOT + dz
+    ax.add_patch(Rectangle((y0 - R_TUBE, sb), 2 * R_TUBE, st - sb, fc="#e4e7ea", ec="k", **kw))
+    for z in (st - 6.0, sb):
+        ax.add_patch(Rectangle((y0 - R_FL, z), 2 * R_FL, 6.0, fc="#d5d9de", ec="k", **kw))
+    ax.add_patch(Rectangle((y0 - R_FL, K.Z_CAP_BOT + dz), 2 * R_FL, K.CAP["t"], fc="#d5d9de", ec="k", **kw))
+    for zj in (K.Z_UPPER_JOINT, K.Z_LOWER_JOINT):
+        ax.add_patch(Rectangle((y0 - R_BAND, zj + dz - K.CLAMP3["w"] / 2), 2 * R_BAND, K.CLAMP3["w"], fc="#ecd9b0",
+                               ec=BRASS, lw=0.6, ls=ls, alpha=alpha, zorder=4))
+
+
 def sketch_side():
     """Side view from the operator's right: the operator on the left, the machine on the right."""
     zf = P.Z_FLOOR                                   # -238: floor, from the KF joint's mid-plane
@@ -66,8 +96,8 @@ def sketch_side():
     ax.set_aspect("equal")
     ax.axis("off")
     # floor and the mat
-    ax.add_patch(Rectangle((-640, zf - 18), 980, 18, fc="#d9d4c7", ec="none", zorder=1))
-    ax.plot([-640, 340], [zf, zf], color="k", lw=0.8, zorder=2)
+    ax.add_patch(Rectangle((-470, zf - 18), 810, 18, fc="#d9d4c7", ec="none", zorder=1))
+    ax.plot([-470, 340], [zf, zf], color="k", lw=0.8, zorder=2)
     # chamber (estimated) and blue cabinet
     ax.add_patch(Rectangle((-120, 176), 460, 120, fc="#e9ecef", ec="k", lw=0.6, zorder=1))
     ax.text(110, 236, "atomization chamber\n(front face estimated)", ha="center", va="center", fontsize=6)
@@ -79,94 +109,99 @@ def sketch_side():
             (37.9, 10), (37.9, 0)]
     ax.add_patch(Polygon(cone, closed=True, fc="#c8ccd2", ec="k", lw=0.6, zorder=3))
     ax.text(48, 70, "cone", fontsize=6.2, va="center")
-    ax.plot([-60, 60], [-2, -2], color=BLUE, lw=1.4, zorder=4)
-    ax.annotate("KF face (bottom of the\ncone's flange)", (-38, -2), (-470, 55), fontsize=6, color=BLUE,
+    ax.plot([-60, 60], [-2, -2], color=BLUE, lw=1.4, zorder=5)
+    ax.annotate("KF face (bottom of the\ncone's flange)", (-38, -2), (-455, 55), fontsize=6, color=BLUE,
                 arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6), va="center")
-    # the new pot: seated (solid outline) and slid out (dashed)
-    def pot(y0, dz, ls, alpha):
-        top, bot = R.POT["z_top"] + dz, R.POT["z_bot"] + dz
-        ax.add_patch(Rectangle((y0 - 38.1, bot), 76.2, top - bot, fc="none", ec="k", lw=0.7, ls=ls, alpha=alpha, zorder=3))
-        ax.add_patch(Rectangle((y0 - 55.5, R.COL["z_bot"] + dz), 111, R.COL["h"], fc="none", ec="#a86a1c", lw=0.7,
-                               ls=ls, alpha=alpha, zorder=3))
-    pot(0, 0, "-", 0.55)
-    pot(R.PULL_OUT_Y, -R.DROP, "--", 0.8)
-    ax.text(R.PULL_OUT_Y - 62, -77, "new pot,\nslid out\n260 mm", ha="right", va="center", fontsize=5.6, color="#555")
-    ax.text(0, -150, "pot\nseated", ha="center", va="center", fontsize=5.8, color="#555")
-    # 14: the lid station, raised in front of the cone (fork and lid; the post stands 240 mm to the left)
-    ls_ = R.LID_STATION
-    zt = ls_["z"] - 40.0
-    ax.add_patch(Rectangle((ls_["y"] - 85, zt), 170, 27, fc="none", ec="#6c3483", lw=0.7, ls="--", zorder=3))
-    ax.add_patch(Rectangle((ls_["y"] - 20, zf), 40, zt - zf, fc="none", ec="#6c3483", lw=0.5, ls=":", zorder=3))
-    _tag(ax, (ls_["y"] - 120, zt + 14), "14", color="#6c3483")
+    # the new cup, seated, and the robot's support plate under it
+    _stack(ax)
+    ax.add_patch(Rectangle((-S["half_w"], zf), 2 * S["half_w"], K.Z_LOWEST - K.DROP - zf, fc="#f3f0e6", ec="k",
+                           lw=0.5, zorder=6))
+    ax.text(-62, -160, "new cup\n(catalog)", ha="right", va="center", fontsize=5.8, color="#555")
+    _tag(ax, (96, zf + 22), "6")
+    ax.text(110, zf + 22, "support plate (robot)", fontsize=5.4, ha="left", va="center", color=RED)
+    # 1: the couplings are on the near side of the cone (estimated), the hoses hang from them
+    c = R.MACHINE["couplings"]
+    ax.add_patch(Rectangle((-c["y_half"], c["z_bot"]), 2 * c["y_half"], c["z_top"] - c["z_bot"], fc="none", ec="#2c7fb8",
+                           lw=0.8, ls="--", zorder=7))
+    zc_ = (c["z_top"] + c["z_bot"]) / 2 - 8
+    _tag(ax, (-c["y_half"] - 22, zc_), "1")
+    ax.text(-c["y_half"] - 36, zc_, "couplings and hoses\n(on your side)", fontsize=5.4, ha="right", va="center",
+            color=RED)
     # the axis and Mark A
     ax.plot([0, 0], [zf, 200], color=GRAY, lw=0.5, ls=(0, (6, 3, 1, 3)), zorder=2)
-    ax.plot([0], [zf], marker="^", color=RED, ms=6, zorder=7)
+    ax.plot([0], [zf], marker="^", color=RED, ms=6, zorder=8)
     ax.text(25, zf - 30, "Mark A", color=RED, ha="left", va="center", fontsize=6.2, fontweight="bold")
-    # 1: clear room forward at three depths under the KF face
-    for k, d in enumerate((30, 120, 210)):
-        z = -2 - d
-        _arrow(ax, (0, z), (-470, z))
-        ax.text(-478, z, f"{d} under", fontsize=5.8, ha="right", va="center", color=RED)
-    _tag(ax, (-560, -77), "1")
-    # 2: floor to the KF face at the axis, and the level along the slide-out path
-    _arrow(ax, (75, zf), (75, -2), color=BLUE)
-    _tag(ax, (75, -125), "2a", color=BLUE)
-    ax.add_patch(Rectangle((-600, zf), 600, 9, fc="#f1c40f", ec="k", lw=0.5, zorder=5))
-    _tag(ax, (-330, zf - 30), "2b level on the floor, 0-600 forward", color=BLUE)
-    # 10, 11: the chamber's front and the cabinet's front
+    # 2: floor to the KF face at the axis, and the floor's flatness across Mark A
+    _arrow(ax, (100, zf), (100, -2), color=BLUE)
+    _tag(ax, (100, -150), "2a", color=BLUE)
+    ax.plot([-2, 100], [-2, -2], color=BLUE, lw=0.5, ls=":", zorder=4)
+    ax.add_patch(Rectangle((-300, zf - 10), 400, 8, fc="#f1c40f", ec="k", lw=0.5, zorder=5))
+    _tag(ax, (-460, zf - 30), "2b level across Mark A", color=BLUE, ha="left")
+    # 3: clear room at the floor, forward (by hand)
+    _arrow(ax, (-R_BAND, zf + 45), (-200, zf + 45))
+    _tag(ax, (-222, zf + 45), "3")
+    ax.text(-242, zf + 45, "clear at the floor: ~170\nforward by hand; the\nrobot's way is to the left",
+            fontsize=5.4, ha="right", va="center", color=RED)
+    # 11, 12: the chamber's front and the cabinet's front
     _arrow(ax, (0, 186), (-120, 186), color="#6c3483")
-    _tag(ax, (-60, 205), "10", color="#6c3483")
+    _tag(ax, (-60, 205), "11", color="#6c3483")
     _arrow(ax, (0, cab_z - 12), (165, cab_z - 12), color="#6c3483")
-    _tag(ax, (120, cab_z - 30), "11", color="#6c3483")
-    ax.text(-640, 300, "← operator (front)", fontsize=6.2, va="center")
+    _tag(ax, (132, cab_z + 10), "12", color="#6c3483")
+    ax.text(-465, 300, "← operator (front)", fontsize=6.2, va="center")
     ax.text(340, 300, "back →", fontsize=6.2, va="center", ha="right")
-    ax.set_xlim(-650, 345)
+    ax.set_xlim(-475, 345)
     ax.set_ylim(zf - 48, 310)
     return _svg(fig)
 
 
 def sketch_below():
     """Plan around the cone, seen from above (the operator at the bottom). Angles: 0 = right, 90 = back."""
-    fig, ax = plt.subplots(figsize=(2.45, 3.0))
+    fig, ax = plt.subplots(figsize=(3.2, 3.3))
     ax.set_aspect("equal")
     ax.axis("off")
     c = R.MACHINE["couplings"]
-    # slide-out lane and its width
-    ax.add_patch(Rectangle((-55.5, -320), 111, 320, fc="#fdebd0", ec="none", zorder=1))
-    ax.plot([-55.5, -55.5], [-320, 0], color="#a86a1c", lw=0.5, ls=":")
-    ax.plot([55.5, 55.5], [-320, 0], color="#a86a1c", lw=0.5, ls=":")
-    ax.text(0, -170, "lane the\npot slides\nout along", fontsize=5.6, ha="center", va="center", color="#7d4a10")
-    _arrow(ax, (-55.5, -300), (55.5, -300))
-    _tag(ax, (0, -300), "1")
-    ax.text(0, -345, "operator (front)", fontsize=6, ha="center", va="center")
-    # the cone's flange, the collar's circle, the couplings, the side port
-    ax.add_patch(Circle((0, 0), 75.89 / 2, fc="#c8ccd2", ec="k", lw=0.6, zorder=2))
-    ax.add_patch(Circle((0, 0), 111 / 2, fc="none", ec="#a86a1c", lw=0.7, ls="--", zorder=2))
+    # the robot's support plate and its post; the pot slid out on it
+    ax.add_patch(Rectangle((S["x0"], -S["half_w"]), S["x1"] - S["x0"], 2 * S["half_w"], fc="#f3f0e6", ec="k", lw=0.5,
+                           zorder=1))
+    px, py = S["post"][:2]
+    ax.add_patch(Rectangle((S["post_x"] - px / 2, -py / 2), px, py, fc="0.6", ec="k", lw=0.4, zorder=2))
+    ax.add_patch(Circle((-160, 0), R_BAND, fc="none", ec=GRAY, lw=0.6, ls=":", zorder=2))
+    ax.text(-160, -26, "pot slid out\n(robot)", fontsize=5.0, ha="center", va="center", color="#555")
+    _tag(ax, (S["x0"] + 22, S["half_w"] - 16), "6")
+    _tag(ax, (S["x0"] + 22, -S["half_w"] + 16), "3")
+    ax.text(S["x0"] + 4, -S["half_w"] - 11, "support plate (robot): 225 left to 80 right, 152 wide", fontsize=5.0,
+            ha="left", va="center", color=RED)
+    # 16: where the toggle's lever and free half sweep when it opens (clamp_ur.py)
+    ax.add_patch(Rectangle((-210, -140), 210, 265, fc="none", ec="#6c3483", lw=0.7, ls="--", zorder=3))
+    _tag(ax, (-190, 108), "16", color="#6c3483")
+    ax.text(-172, 108, "toggle opens here", fontsize=5.0, ha="left", va="center", color="#6c3483")
+    # the cone's flange, the clamp's band, the couplings, the side port
+    ax.add_patch(Circle((0, 0), R_BAND, fc="#ecd9b0", ec=BRASS, lw=0.6, zorder=4))
+    ax.add_patch(Circle((0, 0), 75.89 / 2, fc="#c8ccd2", ec="k", lw=0.6, zorder=5))
+    ax.plot([0], [62], marker="s", ms=3.0, color="k", zorder=6)
+    ax.text(8, 64, "hinge", fontsize=5.0, ha="left", va="bottom")
+    ax.plot([-8, -83], [-59, -59], color="k", lw=2.0, solid_capstyle="round", zorder=6)
+    ax.text(-90, -59, "lever", fontsize=5.0, ha="right", va="center")
     ax.add_patch(Rectangle((c["r_in"], -c["y_half"]), c["x_extent"], 2 * c["y_half"], fc="#9fc5e8", ec="k", lw=0.5,
-                           zorder=2))
-    ax.text(c["r_in"] + 15, c["y_half"] + 6, "water\ncouplings", fontsize=5.6, ha="center", va="bottom")
-    _tag(ax, (c["r_in"] + 15, -c["y_half"] - 16), "3")
-    ax.add_patch(FancyArrowPatch((0, 0), (-50, 42), arrowstyle="-|>", mutation_scale=6, lw=0.8, color="k", zorder=4))
-    ax.text(-56, 50, "side port\n(angle?)", fontsize=5.6, ha="right", va="bottom")
-    _tag(ax, (-66, 28), "4")
-    for a, lab in ((0, "0°"), (90, "90° (back)"), (180, "180°")):
-        r = 135 if a != 0 else 125
-        ax.text(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), lab, fontsize=5.6, ha="center",
-                va="center", color=GRAY)
-    # the rest, roughly where they are (none of these places is measured)
-    _tag(ax, (0, 100), "16")
-    ax.text(-16, 100, "behind", fontsize=5.4, ha="right", va="center", color=RED)
-    _tag(ax, (-82, -40), "17")
-    ax.text(-198, -95, "\u2190 12 left rail\n    (~390 left)", fontsize=5.4, ha="left", va="center", color=RED)
-    ax.text(198, -95, "12 right rail \u2192\n(~330 right)    ", fontsize=5.4, ha="right", va="center", color=RED)
-    ax.text(-198, 120, "\u2190 13 tower\n    (left; where?)", fontsize=5.4, ha="left", va="center", color=RED)
-    ls_ = R.LID_STATION
-    ax.add_patch(Rectangle((-90, ls_["y"] - 85), 180, 170, fc="none", ec="#6c3483", lw=0.7, ls="--", zorder=3))
-    ax.text(-198, ls_["y"] - 40, "\u2190 post\n    240 left", fontsize=5.2, ha="left", va="center", color="#6c3483")
-    _tag(ax, (148, -232), "14", color="#6c3483")
-    ax.text(150, -262, "lid station\n(raised)", fontsize=5.2, ha="center", va="center", color="#6c3483")
-    ax.set_xlim(-200, 200)
-    ax.set_ylim(-360, 160)
+                           zorder=5))
+    ax.text(c["r_in"] + 15, c["y_half"] + 6, "water\ncouplings", fontsize=5.4, ha="center", va="bottom")
+    _tag(ax, (c["r_in"] + 15, -c["y_half"] - 16), "1")
+    ax.add_patch(FancyArrowPatch((0, 0), (-50, 42), arrowstyle="-|>", mutation_scale=6, lw=0.8, color="k", zorder=7))
+    ax.text(-58, 50, "side port\n(angle?)", fontsize=5.2, ha="right", va="bottom", zorder=7)
+    _tag(ax, (-60, 30), "7")
+    # 3: forward by hand
+    _arrow(ax, (0, -R_BAND), (0, -170))
+    ax.text(6, -165, "~170 by hand", fontsize=5.0, ha="left", va="center", color=RED)
+    for a, lab in ((0, "0°"), (90, "90° (back)")):
+        r = 130 if a else 125
+        ax.text(r * math.cos(math.radians(a)) + (12 if a == 0 else 40), r * math.sin(math.radians(a)), lab,
+                fontsize=5.4, ha="center", va="center", color=GRAY)
+    ax.text(-238, -138, "← 13 left rail\n    (~390 left)", fontsize=5.2, ha="left", va="center", color=RED)
+    ax.text(198, -138, "13 right rail →\n(~330 right)    ", fontsize=5.2, ha="right", va="center", color=RED)
+    ax.text(-238, 150, "← 14 tower (left; where?)", fontsize=5.2, ha="left", va="center", color=RED)
+    ax.text(0, -192, "operator (front)", fontsize=6, ha="center", va="center")
+    ax.set_xlim(-240, 200)
+    ax.set_ylim(-200, 165)
     return _svg(fig)
 
 
@@ -174,7 +209,7 @@ def sketch_room():
     """Plan of the floor in front of the atomizer: where the fixed arm's base would go (estimates, not measured).
 
     The spots and footprints come from fixed_base_r.py's study (out/fixed_base.json): its pick on the left, and the
-    same spot on the right as the fallback.
+    same spot on the right as the fallback. The support plate under the cone is the catalog cup's (params_k.SUPPORT).
     """
     import json
     fb = json.loads((HERE / "out" / "fixed_base.json").read_text())
@@ -189,10 +224,9 @@ def sketch_room():
     ax.text(380, 360, "atomizer\n(size estimated)", ha="center", va="center", fontsize=5.6)
     ax.plot([0], [0], marker="o", ms=3.2, color=RED, zorder=5)
     ax.text(70, 50, "A", fontsize=6.6, color=RED, va="bottom", ha="left", fontweight="bold")
-    # the pot's lane and the lid station
-    ax.add_patch(Rectangle((-60, R.PULL_OUT_Y), 120, -R.PULL_OUT_Y, fc="#fdebd0", ec="none", zorder=2))
-    ax.add_patch(Rectangle((-90, R.LID_STATION["y"] - 85), 180, 170, fc="none", ec="#6c3483", lw=0.6, ls="--",
-                           zorder=3))
+    # the support plate under the cone (the pot slides out to the left on it)
+    ax.add_patch(Rectangle((S["x0"], -S["half_w"]), S["x1"] - S["x0"], 2 * S["half_w"], fc="#fdebd0", ec=BRASS,
+                           lw=0.5, zorder=2))
     for c, lab, col, ls in ((pick, "1st", BLUE, "-"), (alt, "2nd", GRAY, "--")):
         (x0, y0, x1, y1) = c["footprints"][0][1]
         bx, by = c["base_mm"][:2]
@@ -222,77 +256,81 @@ def blanks(*labels):
     return "".join(f'<span class="bl"><i>{lab}</i></span>' for lab in labels)
 
 
+
 FIRST = [
-    ("1", "Clear room in front of the cone",
-     "The new pot drops 18.5 mm and slides straight forward until its center is 260 mm in front of the cone's center. "
-     "It is 111 mm wide at its collar, so it needs a clear lane about <b>320 mm forward of the axis</b>. A photo "
-     "suggests only about 160 mm is clear. Measure from the axis (38 mm behind the flange's front edge) forward to the "
-     "first thing in the way, at the three depths below the KF face in sketch S1. Name what it is and give its top "
-     "and bottom height. Then the lane's width at each depth: left and right edge from the axis. Photograph the "
-     "hoses and anything in the lane, with the tape in view. If it is low (hoses on the floor), its height matters: "
-     "the pot can rise over something under about 65 mm.",
-     "tape, square",
-     blanks("30 under: forward / what", "120 under: forward / what", "210 under: forward / what",
-            "lane width L / R at 30 / 120 / 210")),
-    ("2", "Floor height and flatness",
-     "<b>2a</b> (cup off): tape from the floor straight up to the KF face at Mark A. <b>2b</b>: lay the level on the "
-     "floor from Mark A straight forward (sketch S1). Write the largest gap under it (feeler gauges) and where, and "
-     "how much the floor rises or falls over the 600 mm. Note any mat, tape, drain or cable cover within 400 mm of "
-     "A, with its thickness. The pot's bottom clears the floor by only <b>7.5 mm</b> while it slides out.",
+    ("1", "Where the cooling hoses hang",
+     "The water couplings are on the cone's right (S2). From the axis to their inner edge, their angle (S2's angles), "
+     "and the lowest point below the KF face of the couplings and of each hose, and where each hose runs from "
+     "there. Photograph from below and from the front. The new cup's upper clamp sits <b>99-123 mm below the "
+     "face</b>, about 29 under the couplings' estimated lowest point; the hoses aren't modeled. <i>CAD now: r 62 at "
+     "0&deg;, down to 70.</i>",
+     "tape, calipers, protractor card",
+     blanks("couplings: inner edge r / angle / lowest", "each hose: lowest under face / r / angle",
+            "where they run (photo no.)")),
+    ("2", "The cone's face height, and the floor's flatness",
+     "<b>2a</b> (cup off): tape from the floor straight up to the KF face at Mark A. The design takes 240 (a photo "
+     "suggests 244); the new cup fits down to about <b>236</b>. <b>2b</b>: lay the level on the floor across Mark "
+     "A, left-right and front-back (S1). Write the largest gap under it (feeler gauges) and where, and any mat, tape "
+     "or cable cover within 400 mm of A, with its thickness.",
      "tape, 600 mm level, feeler gauges",
-     blanks("2a floor to KF face", "2b largest gap / where", "rise (+) or fall (-) over 600", "mat or edges")),
+     blanks("2a floor to KF face", "2b left-right: largest gap / where", "2b front-back: largest gap / where",
+            "mat or edges, thickness")),
+    ("3", "Clear room at the floor",
+     "<b>By hand</b> the pot drops 12 mm to the floor and slides out on its lower clamp (112 across): it needs about "
+     "<b>170 mm</b> clear from the axis, forward or to a side (a photo suggests about 160 forward). <b>For the "
+     "robot</b> the support plate covers the floor from <b>225 mm left of the axis to 80 right, 152 wide</b> (S2), "
+     "and the arm reaches in from the front left. From Mark A, forward, left and right: the first thing in the way "
+     "below the KF face, how far and how high.",
+     "tape, square",
+     blanks("forward: distance / what / height", "left: distance / what / height",
+            "right: distance / what / height", "plate's area (S2): clear? / what's on it")),
+    ("4", "The centering ring's bore (next time the cup is off)",
+     "Take the ring out; calipers on its bore and its O-ring's section. A bore under 48.88 leaves a step inside the "
+     "cone, and a standard ring (BOM line K8) replaces it. <i>CAD now: 49.4-50; the photo suggests about 44.</i>",
+     "calipers", blanks("bore / O-ring section", "stamp")),
 ]
 
 MACHINE = [
-    ("3", "Water couplings and hoses (right of the cone)",
-     "From the cone's neck to the couplings' inner edge; their angle around the axis (S2's angles, seen from above); "
-     "their lowest point below the KF face. The collar clears them by 6.5 mm.",
-     "calipers, protractor card, photo from below", blanks("inner edge r", "angle", "lowest, under face"),
-     "r 62-66 at 0°, down to 70"),
-    ("4", "Side port on the cone's neck", "Its angle around the axis, from a photo from below with the protractor "
-     "card on the flange. The KF clamp's wing nut goes away from it and from the couplings.",
-     "protractor card", blanks("angle"), "not known"),
-    ("5", "The KF clamp", "Read its stamped size. Calipers across it at the hinge and at the wing nut.",
-     "calipers", blanks("stamp", "width at hinge", "width at nut"), "26.4 wide"),
-    ("6", "Cone flange OD at three angles", "Calipers across the flange at 0°, 60° and 120°.",
-     "calipers", blanks("0°", "60°", "120°"), "75.89"),
-    ("7", "Centering ring (next time the cup is off)", "Take the ring out. Calipers on its bore and on its O-ring's "
-     "thickness. A bore under 48.88 leaves a step inside the cone.", "calipers", blanks("bore", "O-ring section"),
-     "49.4-50; photo ~44"),
-    ("8", "Is the KF face level, and does it come back to the same place?",
-     "Clamp a KF blank on the face and set the level on it, front-back and left-right. Then a dial indicator on a "
-     "magnetic base on the frame, touching the flange's edge and then its face: swing the cone out and latch it back "
-     "five times, and write the spread of the readings. The robot needs ±2 mm and ±1°.",
-     "level, KF blank, dial indicator", blanks("level F-B / L-R", "spread at edge", "spread at face"),
+    ("5", "Spare KF blanks, clamps and rings in the cabinet", "Are they KF-50? Read the stamps; calipers on a flange "
+     "OD (KF-50: 75) and on a ring's bore.", "calipers", blanks("stamps", "flange OD / ring bore"), "not known"),
+    ("6", "How the support can be fixed down (robot only)", "The plate (S2; drawings sheet 3) must not move when the "
+     "arm slides the pot (7 N) or closes the toggle (44 N). Screw it to the floor (F4), or tie it to a rail (13) or "
+     "the frame? Anything under it: a drain, a cable cover?", "tape, look",
+     blanks("floor under the cone", "anchors OK? / or tie to what"), "not known"),
+    ("7", "Side port on the cone's neck", "Its angle around the axis (a photo from below with the protractor card on "
+     "the flange), and how far it sticks out.", "protractor card", blanks("angle / sticks out"), "not known"),
+    ("8", "The KF clamp", "Read its stamped size; calipers across it at the hinge and at the wing nut.", "calipers",
+     blanks("stamp", "width at hinge / at nut"), "26.4 wide"),
+    ("9", "Is the KF face level, and does it come back to the same place?",
+     "The level on a KF blank clamped to the face, front-back and left-right. Then a dial indicator on a magnetic "
+     "base on the frame, on the flange's edge and then its face: swing the cone out and back five times and write "
+     "the spread. The robot needs ±2 mm and ±1°.",
+     "level, KF blank, dial indicator", blanks("level F-B / L-R", "spread at edge / at face"),
      "assumed level, ±2 mm"),
-    ("9", "The cone's swing-out path", "Which way it swings. Tape a 111 mm cardboard ring around the cup (or a "
-     "stand-in) 40-75 mm under the KF face and swing slowly: does it touch anything, and how close?",
-     "cardboard ring, tape", blanks("direction", "closest / to what"), "not known"),
-    ("10", "The chamber's front face and its underside", "Horizontally from the axis to the chamber's front face, "
-     "and up from the KF face to its underside (S1). The arm's elbow passes under it.", "tape, square",
+    ("10", "The cone's swing-out path, with the new cup on", "Which way it swings. The new cup hangs to 228 mm under "
+     "the face (12 above the floor), 112 across. Swing slowly with a cardboard tube that size taped under the face: "
+     "what does it touch, or how close?", "cardboard tube, tape", blanks("direction", "closest / to what"),
+     "not known"),
+    ("11", "The chamber's front face and its underside", "Horizontally from the axis to the chamber's front face, "
+     "and up from the KF face to its underside (S1). The arm's wrist passes under it.", "tape, square",
      blanks("front, ahead of axis", "underside, above face"), "120 ahead; 176 above"),
-    ("11", "The blue cabinet behind the pot", "From the axis back to its front face, and its underside above the "
+    ("12", "The blue cabinet behind the pot", "From the axis back to its front face, and its underside above the "
      "floor (S1).", "tape", blanks("front, behind axis", "underside above floor"), "165 behind; 175 up"),
-    ("12", "The base rails on either side", "Each rail's center from the axis (left and right), its top and bottom "
+    ("13", "The base rails on either side", "Each rail's center from the axis (left and right), its top and bottom "
      "above the floor, and how far in front of the axis it ends.", "tape",
      blanks("left x", "right x", "top / bottom", "front end"), "-388 / +326; 110-175 up; 150 ahead"),
-    ("13", "The ultrasonic tower and its cable (left side)", "From the axis to the tower, left and forward or back; "
-     "the height of the cable's lowest loop above the floor.", "tape", blanks("left", "fwd / back", "cable low point"),
-     "\"left\" only"),
-    ("14", "Room for the lid station (S1, S2)", "A fixed stand will hold the lid in front of the cone, so the pot "
-     "is closed within seconds of leaving it. With a lid in it, it sits 120-210 mm above the KF face, 175-345 mm in front of the "
-     "axis and 180 mm wide, on a post 240 mm left of the axis, down to a 200 × 200 mm foot. Is that space free? "
-     "Anything on the chamber's front or the cone's latches near it?", "tape",
-     blanks("free? / in the way", "foot: anchor or weight?"), "nothing there"),
-    ("15", "A free chamber port (pressure switch)", "A spare 1/4 NPT or KF port on the chamber or its vent line.",
-     "look, photo", blanks("where", "type and size"), "not known"),
-    ("16", "Mount behind the pot (thermocouple bracket)", "The nearest frame member behind the pot, 190-210 mm "
-     "below the KF face: distance from the axis and what it is.", "tape", blanks("distance", "what"), "not known"),
-    ("17", "Mount for the locked sensor (left of the cone)", "The nearest frame member on the left, 45-75 mm below "
-     "the KF face: distance from the axis and what it is. The sensor sits 3 mm off the collar (r 55.5).", "tape",
-     blanks("distance", "what"), "not known"),
-    ("18", "Spare KF blanks and clamps in the cabinet", "Are they KF-50? Read the stamps; calipers on a flange OD.",
-     "calipers", blanks("stamps", "flange OD"), "not known"),
+    ("14", "The ultrasonic tower and its cable (left side)", "From the axis to the tower, left and forward or back; "
+     "the cable's lowest loop above the floor. The robot works on the left.", "tape",
+     blanks("left", "fwd / back", "cable low point"), "\"left\" only"),
+    ("15", "A free chamber port (pressure switch)", "For the vented-chamber interlock (BOM line KR1): a spare 1/4 NPT "
+     "or KF port on the chamber or its vent line.", "look, photo", blanks("where", "type and size"), "not known"),
+    ("16", "Room for the toggle to open (left of the cone)", "Opening, its lever and free half sweep the cone's left "
+     "out to about 210 mm from the axis, from 140 in front to 125 behind, 95-125 under the KF face (S2). The "
+     "closest thing there: distance, angle, what.", "tape", blanks("closest: r / angle", "what / height"),
+     "nothing there"),
+    ("17", "Melt rate, from a run log (at a desk)", "From a normal run's log or video: the alloy, the charge, and the "
+     "time from opening the sealing rod to the crucible running empty. The stop rule needs it (50 g in 30 s is "
+     "1.7 g/s).", "run log", blanks("run / alloy / charge (g)", "pour time (s) / g/s"), "not known"),
 ]
 
 BASE = [
@@ -345,7 +383,7 @@ OPTIONAL = [
 def table_first():
     rows = []
     for n, title, how, tool, bl in FIRST:
-        rows.append(f'<tr class="big"><td class="n">{n}</td><td><b>{title}.</b> {how}</td><td class="tool">{tool}</td>'
+        rows.append(f'<tr class="big"><td class="n">{n}</td><td><b>{title}{'' if title.endswith('?') else '.'}</b> {how}</td><td class="tool">{tool}</td>'
                     f'<td class="blk">{bl}</td></tr>')
     return ('<table class="t"><colgroup><col style="width:4%"><col style="width:52%"><col style="width:10%">'
             '<col style="width:34%"></colgroup><tr><th>#</th><th>What, and how</th><th>Tool</th>'
@@ -355,7 +393,7 @@ def table_first():
 def table_machine(items):
     rows = []
     for n, title, how, tool, bl, now in items:
-        rows.append(f'<tr><td class="n">{n}</td><td><b>{title}.</b> {how}</td><td class="tool">{tool}</td>'
+        rows.append(f'<tr><td class="n">{n}</td><td><b>{title}{'' if title.endswith('?') else '.'}</b> {how}</td><td class="tool">{tool}</td>'
                     f'<td class="blk">{bl}</td><td class="now">{now}</td></tr>')
     return ('<table class="t"><colgroup><col style="width:4%"><col style="width:46%"><col style="width:11%">'
             '<col style="width:27%"><col style="width:12%"></colgroup><tr><th>#</th><th>What, and how</th>'
@@ -365,7 +403,7 @@ def table_machine(items):
 def table_base():
     rows = []
     for n, title, how, tool, bl in BASE:
-        rows.append(f'<tr><td class="n">{n}</td><td><b>{title}.</b> {how}</td><td class="tool">{tool}</td>'
+        rows.append(f'<tr><td class="n">{n}</td><td><b>{title}{'' if title.endswith('?') else '.'}</b> {how}</td><td class="tool">{tool}</td>'
                     f'<td class="blk">{bl}</td></tr>')
     return ('<table class="t"><colgroup><col style="width:4%"><col style="width:51%"><col style="width:10%">'
             '<col style="width:35%"></colgroup><tr><th>#</th><th>What, and how</th><th>Tool</th>'
@@ -415,14 +453,15 @@ table.opt td { padding: 2.5px 3px; }
 """
 
 
-def html():
+
+def html(split=9):
     s1, s2, s3 = sketch_side(), sketch_below(), sketch_room()
     first = table_first()
-    m1, m2 = table_machine(MACHINE[:10]), table_machine(MACHINE[10:])
+    m1, m2 = table_machine(MACHINE[:split]), table_machine(MACHINE[split:])
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<h1>Atomizer collection cup: measuring sheet for the twist-collar cup and a fixed UR10e</h1>
+<h1>Atomizer collection cup: measuring sheet for the all-catalog cup and a fixed UR10e</h1>
 <div class="sub">CB 154, the AMAZEMET rePowder. For <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647">PR 647</a>
-(issue 646). Bring the filled sheet and the photos back to the PR. Distances in mm unless marked.</div>
+(issue 646); the cup is in <code>robot/catalog/</code>. Bring the filled sheet and the photos back to the PR. Distances in mm unless marked.</div>
 <div class="fields"><span>Date:</span><span>Measured by:</span><span>Stock cup on or off:</span><span>Photos saved to:</span></div>
 <div class="row">
 <div class="box" style="flex:1.05">
@@ -432,24 +471,25 @@ def html():
 never use compressed air near it (metal powder). Wear nitrile gloves.</li>
 <li><b>Words.</b> <i>The cone</i> is the steel funnel under the chamber; the collection cup hangs from the flange at
 its bottom. <i>The KF face</i> is that flange's flat bottom face. <i>The axis</i> is the cone's center line.
-<i>Front</i> is where you stand to work at the cup; <i>left</i> and <i>right</i> are as you face it.</li>
+<i>Front</i> is where you stand to work at the cup; <i>left</i> and <i>right</i> are as you face it. <i>The new
+cup</i> is a catalog adapter, a 4 in spool and a cap, joined by two 3 in clamps (drawings sheet 1).</li>
 <li><b>Mark A.</b> Hold a square or a plumb line at the front edge of the cone's flange and mark the floor under it
 with tape. Mark A (the floor under the axis) is 38 mm behind that mark. Measure floor distances from A.</li>
 <li><b>Photograph every reading</b> with the tape or calipers in the picture.</li>
 <li><b>Tools:</b> 5 m metric tape, 150 mm calipers, feeler gauges, 600 mm level, square, plumb line, dial indicator
 on a magnetic base, protractor card, multimeter, flashlight, stud finder, phone.</li>
 </ul></div>
-<div class="fig" style="flex:1.4">{s1}<b>S1</b> Side view from the right. The pot's sizes are the design's.</div>
+<div class="fig" style="flex:1.4">{s1}<b>S1</b> Side view from the right. The cup's sizes are the catalog parts'.</div>
 </div>
-<h2>First: the two that could change the design</h2>
+<h2>First: the four to measure before ordering</h2>
 {first}
 <h2>At the cone and the frame, in order</h2>
 {m1}
 <div class="pb"></div>
 {m2}
 <div class="row" style="margin-top:3px">
-<div class="fig" style="flex:1">{s2}<b>S2</b> Around the cone, seen from above. Angles: 0&deg; right, 90&deg; back.</div>
-<div style="flex:2.45">
+<div class="fig" style="flex:1.4">{s2}<b>S2</b> Around the cone, seen from above. Angles: 0&deg; right, 90&deg; back.</div>
+<div style="flex:2.2">
 <h2 class="blue" style="margin-top:0">For the fixed arm (the arm is bolted down; nothing drives away)</h2>
 {table_base()}
 </div></div>
@@ -458,11 +498,12 @@ on a magnetic base, protractor card, multimeter, flashlight, stud finder, phone.
 <h2 class="gray">Optional: only for repairing the stock cup</h2>
 {table_optional()}
 </div>
-<div class="fig" style="flex:1.3">{s3}<b>S3</b> Floor in front of the atomizer (schematic): the arm's pedestal, parked arm and pot stand, first and second choice.</div>
+<div class="fig" style="flex:1.3">{s3}<b>S3</b> Floor in front of the atomizer (schematic): the support plate under the cone, the arm's pedestal, parked arm and pot stand, first and second choice.</div>
 </div>
 <div class="small">Generated by <code>atomizer-collection-cup/robot/measuring_sheet.py</code>. "CAD now" is what the design
-assumes (<code>params_r.py</code>); the README's table of 28 says why each matters, and its "Sheet" column maps
-its numbers to these.</div>
+assumes (<code>catalog/params_k.py</code> for the cup, <code>params_r.py</code> for the machine);
+<code>robot/catalog/README.md</code> says why each matters. The twist collar's version of this sheet (not the
+current plan) is at commit 4b624328.</div>
 </body></html>"""
 
 

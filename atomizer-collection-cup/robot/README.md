@@ -124,7 +124,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`structural_r.py`](structural_r.py) | the folder's structural FEA (`../analysis/structural.py`) of the pot and of the adapter, with those temperatures, in [`out/structural_r.md`](out/structural_r.md) |
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
 | [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar, lid, and the lid station and pot stand, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
-| [`measuring_sheet.py`](measuring_sheet.py) | the printable sheet for the measurements below, [`measuring_sheet.pdf`](measuring_sheet.pdf) |
+| [`measuring_sheet.py`](measuring_sheet.py) | the printable sheet, [`measuring_sheet.pdf`](measuring_sheet.pdf), now for the catalog cup (items 1–17, F1–F7, O1–O8); the twist collar's version is at commit 4b624328 |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
 | [`vendor_research.md`](vendor_research.md) | the catalog search behind the concept table: clamps, couplings, latches, actuators, grippers and sensors, with links and how each price was read |
@@ -633,7 +633,7 @@ The largest lines are:
 refer to the twist collar's version of the sheet: `git show 4b624328:atomizer-collection-cup/robot/measuring_sheet.pdf`.*
 
 **To take them, print the twist collar's [`measuring_sheet.pdf`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4b624328/atomizer-collection-cup/robot/measuring_sheet.pdf)** (one Letter page, front and back, made by
-[`measuring_sheet.py`](measuring_sheet.py)). It puts the two that could change the design first (the clear room in
+`measuring_sheet.py` as it was at that commit). It puts the two that could change the design first (the clear room in
 front of the cone, and the floor), then the rest in the order you meet them at the machine, then what a fixed arm's
 base needs (items F1–F7, which replace 24 and 25 below), and last the stock-cup items, marked optional.
 

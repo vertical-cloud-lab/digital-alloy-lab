@@ -317,6 +317,7 @@ closed-check sensor's place follows from item 1.
 | [`bom_k.py`](bom_k.py) | the parts list: [`BOM.md`](BOM.md) |
 | [`used-parts.md`](used-parts.md) | used, surplus and low-cost sources, read through the CubXL Pi on 2026-12-29 |
 | [`drawings_k.py`](drawings_k.py) | the drawings: [`drawings/catalog_cup_drawings.pdf`](drawings/catalog_cup_drawings.pdf) |
+| [`../measuring_sheet.py`](../measuring_sheet.py) | the measuring sheet, one Letter page front and back: [`../measuring_sheet.pdf`](../measuring_sheet.pdf) |
 | [`video/`](video/README.md) | the UR10e changing the pot, from the solved paths (another session's work on this branch) |
 
 ```bash
@@ -325,4 +326,5 @@ python robot/catalog/thermal_k.py      # 18 FEA cases (CalculiX; about 40 min on
 python robot/catalog/clamp_ur.py       # the arm and the clamps (about 90 s)
 python robot/catalog/bom_k.py          # BOM.md
 python robot/catalog/drawings_k.py     # the drawings
+python robot/measuring_sheet.py        # the measuring sheet (headless Chrome)
 ```
