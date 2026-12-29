@@ -75,7 +75,31 @@
   "saginaw_LID_IN": 226.52,
   "lower_than_saginaw_inner": 0.83,
   "lower_than_saginaw_outer": 0.88,
-  "note": "the STEP draws the gasket 2.33 mm into the collar's lip, so the built height depends on how far the clamps compress it"
+  "note": "the STEP draws the gasket 2.33 mm into the collar's lip, so the built height depends on how far the clamps compress it",
+  "at_the_returns": {
+   "x": [
+    -133.39,
+    130.13
+   ],
+   "y": [
+    -180.18,
+    180.18
+   ],
+   "size": [
+    263.52,
+    360.36
+   ]
+  },
+  "gasket_bead_x_at_mid_length": [
+   [
+    -131.51,
+    -118.81
+   ],
+   [
+    115.55,
+    128.25
+   ]
+  ]
  },
  "studs": {
   "each": [
@@ -661,7 +685,7 @@
     194.99000000000004
    ]
   ],
-  "wiegmann_door_model": [
+  "wiegmann_door_model_over_the_lip": [
    [
     -213.23,
     157.23
@@ -671,11 +695,27 @@
     178.39
    ]
   ],
-  "corner_shift_mm": [
-   11.62,
-   10.11
+  "wiegmann_door_model_at_the_returns": [
+   [
+    -208.18,
+    152.18
+   ],
+   [
+    -85.13,
+    178.39
+   ]
   ],
-  "note": "O51001 takes its G54 from the door's corner; run from the Wiegmann door's corner, every door hole lands this far (x, y) from where the model wants it"
+  "corner_shift_mm_on_the_lip": [
+   11.62,
+   10.11,
+   15.4
+  ],
+  "corner_shift_mm_on_the_returns": [
+   16.67,
+   15.16,
+   22.53
+  ],
+  "note": "O51001 takes its G54 from the outside of the door's returns at one corner; run from the Wiegmann door's corner, every door hole lands this far (x, y, total) from where the model wants it. Two cases: the edge taken on the rolled lip, or on the return above it"
  },
  "pr504_holes": [
   {

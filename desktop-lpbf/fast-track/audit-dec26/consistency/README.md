@@ -16,8 +16,8 @@ machined as planned. The named changes:
   laser's inlet and its collimator's label before the cord and the dump lens are ordered; add the PERMIT RESET
   button and the heartbeat's parts; decide whether to buy the percent-oxygen transmitter or carry the software
   change that runs without it.
-- **Before machining (Jan 4-6):** cut no box hole from today's programs (the door program would land 15 mm off
-  on the Wiegmann's door), no deck plate with the shop file's stud holes and no long beam tube; answer the
+- **Before machining (Jan 4-6):** cut no box hole from today's programs (the door program would land 15 to 23 mm
+  off on the Wiegmann's door), no deck plate with the shop file's stud holes and no long beam tube; answer the
   machining vendor on the MK-05 discs.
 - **Before the laser is first connected or fired (no order waits on these):** measure the laser's gate input
   before the board or a generator is plugged into it; write the one power check the dump, the board and the
@@ -34,8 +34,8 @@ machined as planned. The named changes:
    - It has no holes in its back and stands on four feet that look welded on. The frame is drawn for a box
      screwed through its back to rails 10.50 in. apart. Decide before the frame is ordered on Jan 4: the feet
      come off, or the box rides 3.2 mm higher and eight of the frame's cuts change by 2 to 3 mm.
-   - Its door is 27 mm narrower and 23 mm shorter and closes with clamps. The shop's door program measures from
-     the door's corner: run as posted, it bores the window 15 mm off the beam.
+   - Its door is about 30 mm smaller each way and closes with clamps. The shop's door program measures from the
+     door's corner: run as posted, it bores the window 15 to 23 mm off the beam.
    - Its floor studs' collars stand 25.4 mm high, not 12.7, and the shop file's deck plate has 5.5 mm stud holes
      that fit neither box.
    - Its door sits 0.8 mm lower, which changes the cover-slide holder cover and the long beam tube by that much.
@@ -363,7 +363,7 @@ named in its entry.
   | Walls, back and door skin | 1.905 mm (0.075 in.) | 1.88 mm | none |
   | Floor studs | four, 184.15 x 285.75 mm apart; neck Ø8.4, collar Ø15.9 with its top 12.7 mm above the floor; stud top 28.6 mm | the same pattern and diameters; collar top 25.4 mm; stud top 41.3 mm | the deck's clamp cups 12.7 mm deeper (C-01b) |
   | Opening inside the collar | 241.3 x 342.9 mm | 235.0 x 336.6 mm | the deck goes in tilted, as before; every door hole still falls inside it |
-  | Door | 295.3 x 393.7 mm; two quarter-turn latches; concealed hinges | 268.6 x 370.5 mm; two clamps and a hasp on the front rim, a clamp at each end; continuous hinge | the door program's zero moves 11.6 and 10.1 mm (C-01e) |
+  | Door | 295.3 x 393.7 mm; two quarter-turn latches; concealed hinges | 263.5 x 360.4 mm at its returns, 268.6 x 370.5 mm over the rolled lip on three sides; two clamps and a hasp on the front rim, a clamp at each end; continuous hinge | the door program's zero moves 12 to 17 mm one way and 10 to 15 mm the other (C-01e) |
   | Door's inner face above the inside floor | 226.52 mm | 225.69 mm, with the gasket drawn pressed 2.3 mm | MK-02e 0.8 mm shorter, MK-10a 0.8 mm longer (C-01f) |
   | Back | four mounting holes, 10.50 x 14.50 in. | no holes; four feet 3.18 mm thick, 50.8 x 63.5 mm, reaching 31.75 mm past each end, with slots 9.50 in. apart | how the box sits on the frame (C-01c) |
 
@@ -371,7 +371,7 @@ named in its entry.
 
   | What | File, branch, commit | Drawn for the Saginaw | On the Wiegmann |
   |---|---|---|---|
-  | Six box programs: 39 holes and two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, `out/box.md`, PR 504 (`6c14cf4a`) | the door program zeroes on the outside corner of the door; two 20.12 mm cutouts for moved latches; the lid switch placed from the door's outer face | run as posted, every door hole lands 15.4 mm off, the Ø94 window bore included. The cutouts have no use. The lid switch's body overlaps the end of a clamp's bracket by 1.5 mm, and its key has 10.1 mm further to reach. The wall and floor programs zero on faces that are the same, but with the feet on the box cannot stand on its end as two of them ask (C-01e) |
+  | Six box programs: 39 holes and two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, `out/box.md`, PR 504 (`6c14cf4a`) | the door program zeroes on the outside corner of the door; two 20.12 mm cutouts for moved latches; the lid switch placed from the door's outer face | run as posted, every door hole lands 15 to 23 mm off, the Ø94 window bore included. The cutouts have no use. The lid switch's body overlaps the end of a clamp's bracket by 1.5 mm, and its key has 10 to 15 mm further to reach. The wall and floor programs zero on faces that are the same, but with the feet on the box cannot stand on its end as two of them ask (C-01e) |
   | Deck plate MK-01 | `fab/parts.py` `mk01()`, PR 294 (`fbc41e0a`), and the posted programs `O10101`, `O10102`, PR 504 (`74ff6706`) | four Ø5.5 holes with counterbores for "#10 panel studs". The model has the studs Saginaw's STEP shows: the front two cleared Ø18 under clamp cups, the back two cut off (`cad/ft_model.py` lines 1326-1330 and 1440-1456, `755ca3e0`) | the same studs, so the shop file's holes fit neither box; the cups need 12.7 mm more depth and are not a made piece (C-01b) |
   | Frame rails under the box | `cad/ft_model.py` `rail_dy` (`755ca3e0`); `cad/README.md` line 337 (`c266f224`); Jan 4 list rows B0023, B0376, B0042 | rails 10.50 in. apart under the back's four holes; M6 sealing washers for those screws | no back holes; the feet lie on the rails, their slots 12.7 mm inside the rails' center lines (C-01c) |
   | Cover-slide holder cover MK-02e and beam tube MK-10a | `fab/parts.py` on PR 504 (`7cc6aa68`); programs `O10251`, `O10252`, `O11011`, `O11012` (`74ff6706`) and `O31011` (`c1ce8c4e`); Jan 4 list row B0057 buys MK-02e cut outside, "26.6 tall" | 26.6 mm tall and 108.9 mm long, from the door's inner face at 226.52 mm (`ef_saginaw.py` `LID_IN`) | about 25.8 mm and 109.7 mm (C-01f) |
@@ -396,7 +396,7 @@ named in its entry.
 
   | Face | Features | On the Wiegmann |
   |---|---|---|
-  | Door (`O51001`) | 14 round holes, 2 latch cutouts | all 14 holes fall inside the smaller opening (the window bore by 19.0 mm, the nearest screw hole by 5.6 mm), but the program's zero is the door's corner, which is 11.6 mm and 10.1 mm from the Saginaw's. The cutouts have no use |
+  | Door (`O51001`) | 14 round holes, 2 latch cutouts | all 14 holes fall inside the smaller opening (the window bore by 19.0 mm, the nearest screw hole by 5.6 mm), but the program's zero is the outside of the door's returns at one corner. On the Wiegmann that corner is 11.6 and 10.1 mm from the Saginaw's if the edges are taken on the rolled lip at the foot of the returns (15.4 mm in all), and 16.7 and 15.2 mm if taken on the returns above it (22.5 mm). The window's inner ring clears the door's gasket bead by 4.1 mm. The cutouts have no use |
   | Floor (`O51002`) | 5 | clear of the feet (C-04 and C-20 say which of them are still wanted) |
   | Front, back, left, right (`O51003`-`O51006`) | 20 | plain wall at every one; the zero faces are the same size. The feet stand 3.18 mm proud of the floor's outside and reach past both ends |
 
@@ -423,7 +423,7 @@ named in its entry.
   3. the floor studs: thread (the STEP draws an 8.4 mm neck, the same as the Saginaw's 3/8-16 studs; try a nut),
      and the collar's height (25.4 mm);
   4. the wall and door gauge (1.88 mm);
-  5. the door's outline and the clamps' places (268.6 x 370.5 mm; clamps 117.5 mm either side of the middle of
+  5. the door's outline and the clamps' places (263.5 x 360.4 mm at the returns; clamps 117.5 mm either side of the middle of
      the front rim, one in the middle of each end), and whether the door and walls are flat where the holes go.
 - **Smallest fix:** a Wiegmann module beside `ef_saginaw.py` in `cad/vendor/enclosure-frame/`, built from the
   maker's STEP as the chamber study did, then regenerate MK-01's stud holes and clamp cups, MK-02e, MK-10a, the
@@ -1095,7 +1095,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | Document | Read how | Used for |
 |---|---|---|
 | Wiegmann SSN4161208 spec sheet (`hubbellcdn.com/specsheet/SSN4161208.pdf`, sha256 `7a443444…864d1555`) and catalog section E, pages E34-E35 (sha256 `f575f873…45192601`) | downloaded | C-01 |
-| Wiegmann SSN4161208, the maker's STEP (`cdn.automationdirect.com/static/drawings/3d/step/ssn4161208.step`, 3.2 MB, sha256 `6d8ed7ee…9ab736384f`) | downloaded on Dec 29 and measured with `checks/wiegmann_step.py`; a vendor file, not committed | C-01 |
+| Wiegmann SSN4161208, the maker's STEP (`cdn.automationdirect.com/static/drawings/3d/step/ssn4161208.step`, 3.2 MB, sha256 `6d8ed7ee…b736384f`) | downloaded on Dec 29 and measured with `checks/wiegmann_step.py`; a vendor file, not committed | C-01 |
 | Qioptiq LINOS F-Theta-Ronar 4401-288-000-20 data sheet, V4 (sha256 `cb4dcfc3…5e7fbad1`) | downloaded | optics, C-08 |
 | Kentek ABD-2CNP product page and TRAP-IT manual (sha256 `916693b5…ca8655da`) | lab's browser rig (the site refuses the runner) | C-08, C-02 |
 | Mean Well HDR-150 spec sheet (`meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF`, sha256 `5566a589…add75c94`) | downloaded | E-04 |

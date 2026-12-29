@@ -111,12 +111,28 @@ def main():
     # ---- PR 504's holes against it ----
     H = json.load(open(holes_json))
     sag_door = (H["box"]["door_x"], H["box"]["door_y"])
-    wieg_door_model = ([XC - D["y"][1], XC + D["y"][1]], [YC - D["x"][1], YC - D["x"][0]])
+    # The door's bounding box takes in the rolled lip at the foot of its returns on three sides. The returns
+    # themselves, 7.5 mm under the skin, are where an edge finder touches if it is set higher than the lip.
+    zr = skin[-1][0] - 7.5
+    rx = probe(door, (-170, 0, zr), (170, 0, zr))
+    ry = probe(door, (0, -220, zr), (0, 220, zr))
+    ret = dict(x=[rx[0][0], rx[-1][1]], y=[ry[0][0], ry[-1][1]])
+    res["door"]["at_the_returns"] = dict(x=ret["x"], y=ret["y"], size=[round(ret["x"][1] - ret["x"][0], 2), round(ret["y"][1] - ret["y"][0], 2)])
+    gasket = [s_ for s_ in S if abs(s_.BoundingBox().zmax - skin[-1][0]) < 0.02 and s_.BoundingBox().xlen > 200][0]
+    res["door"]["gasket_bead_x_at_mid_length"] = probe(gasket, (-170, 0, skin[-1][0] - 3.5), (170, 0, skin[-1][0] - 3.5))
+    lip = ([XC - D["y"][1], XC + D["y"][1]], [YC - D["x"][1], YC - D["x"][0]])
+    rtn = ([XC - ret["y"][1], XC + ret["y"][1]], [YC - ret["x"][1], YC - ret["x"][0]])
+    def shift(m):
+        dx, dy = m[0][0] - sag_door[0][0], m[1][0] - sag_door[1][0]
+        return [round(dx, 2), round(dy, 2), round((dx * dx + dy * dy) ** 0.5, 2)]
+    wieg_door_model = lip
     res["door_datum"] = dict(
-        saginaw_door_model=sag_door, wiegmann_door_model=[[round(v, 2) for v in a] for a in wieg_door_model],
-        corner_shift_mm=[round(wieg_door_model[0][0] - sag_door[0][0], 2), round(wieg_door_model[1][0] - sag_door[1][0], 2)],
-        note="O51001 takes its G54 from the door's corner; run from the Wiegmann door's corner, every door hole lands this "
-             "far (x, y) from where the model wants it")
+        saginaw_door_model=sag_door, wiegmann_door_model_over_the_lip=[[round(v, 2) for v in a] for a in lip],
+        wiegmann_door_model_at_the_returns=[[round(v, 2) for v in a] for a in rtn],
+        corner_shift_mm_on_the_lip=shift(lip), corner_shift_mm_on_the_returns=shift(rtn),
+        note="O51001 takes its G54 from the outside of the door's returns at one corner; run from the Wiegmann door's "
+             "corner, every door hole lands this far (x, y, total) from where the model wants it. Two cases: the edge "
+             "taken on the rolled lip, or on the return above it")
     rows = []
     wo = dict(x=[XC - oy[1], XC - oy[0]], y=[YC - ox[1], YC - ox[0]])              # the opening in the model frame
     so = dict(x=[XC - SAG["opening"][1] / 2, XC + SAG["opening"][1] / 2], y=[YC - SAG["opening"][0] / 2, YC + SAG["opening"][0] / 2])
