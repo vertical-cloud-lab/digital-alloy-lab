@@ -93,9 +93,11 @@ sheet or drawing, S = suspected.
   M6 x 16 reaches 9.44 mm and bottoms before it clamps.) Then carry +3.18 mm through everything that is fixed to the frame but meets
   the box: the head's height (the cross-beams slide on the posts, so it is set at assembly), the beam tube's length
   between the lens and the lid, and PR 562's drive hanger on the support rails against the port plate in the floor.
-  If the feet turn out to be bolted rather than welded, take them off and nothing changes.
+  If the feet turn out to be bolted rather than welded, take them off and nothing changes. The other way to
+  take up the 3.18 mm is in the 80/20 cut list (M-15): support posts 3.18 mm shorter, which keeps every height
+  in the model, including S1's target.
 - **Who, by when.** Whoever owns the box programs and the frame (Sterling to decide), before the 80/20 cut list goes
-  out on Jan 4 (no cut length changes with this fix) and before the box is cut.
+  out on Jan 4 (see M-15 for the one cut length that may change) and before the box is cut.
 
 ### M-02 The six box programs are written for the Saginaw and must not be run on the Wiegmann (should-fix)
 
@@ -199,8 +201,8 @@ sheet or drawing, S = suspected.
   X-VSR20A on MK-15a/b. PR 562 (85ab455) `build-modules/cad/README.md`: "The drive does not fit as planned"
   (the motor hangs 157 mm under the bench top; a 141 x 117 mm opening in the bench top is needed), and its README
   lists "the tower, hanger and carriage-arm plates" under "Not done yet".
-- **What goes wrong.** FT-1 can't lower its bed without this drive, and first tracks with a moving bed are planned
-  for about Jan 11 to 14. Its parts are on the order list, but it has no place in FT-1's model, no drawing and no
+- **What goes wrong.** FT-1 can't lower its bed without this drive, and the Jan 4 list wants FT-1's parts in by Jan 28
+  (`budget-35k/README.md` still says Jan 11). Its parts are on the order list, but it has no place in FT-1's model, no drawing and no
   program, and where it hangs (support rails, bench opening) is settled only in PR 562's fit study. Meanwhile the
   pieces drawn for the bought stage go ahead: MK-15a and MK-15b would be bought on Jan 4, and MK-15c and MK-06a
   cut from Jan 6. PR 562's layout clamps the rod with its end 182 mm under the powder plane; the model's rod ends
@@ -212,7 +214,7 @@ sheet or drawing, S = suspected.
   Decide the drive's layout (issue 435's stage or PR 562's interface) before MK-06a is cut, and cut the rod to
   that length: FT-0's bought collar works on a longer rod, with 90 mm to the bench top. Then draw the plates and
   the bench opening.
-- **Who, by when.** Sterling decides; the rows before Jan 4; the rod's length before Jan 6 to 8.
+- **Who, by when.** Sterling decides; the rows before Jan 4; the rod's length before MK-06a is cut (the shop queue starts Jan 6).
 
 ### M-08 Jan 4 rows the box change makes wrong (should-fix, a few minutes each)
 
@@ -258,7 +260,7 @@ the floor should be cut once, from port plate S's drawing. Fold into M-02's re-p
   plate and the substrate at the low side, then repeat the check. For the T3 bed draw three jack screws or a
   shim set; tolerance alone will not level a 112 mm plate from a 12.7 mm seat.
 - **Who, by when.** The fab pack's author for the two callouts, before Jan 6; the procedures' author for the shim
-  step, before first tracks (about Jan 11).
+  step, before first tracks (Jan 28 on the Jan 4 list).
 
 ### M-11 The T3 rod's lead window leaves one thin web (should-fix before MK-06c is cut; the fab pack already flags it)
 
@@ -305,7 +307,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
 - **Smallest fix.** A stop that holds the lid at about 20°: a short chain or a folding stay from the lid's skirt
   to the tub's outside (both are outside the seal on the Wiegmann, so no sealed hole), which also carries the
   lid while it is open. Fit it before the box first goes under the head.
-- **Who, by when.** Whoever fits the box (S2, about Jan 6). Also passed to the safety audit.
+- **Who, by when.** Whoever fits the box (S2: Jan 22 on the Jan 4 list). Also passed to the safety audit.
 
 ### M-14 The frame stiffness the documents call "as drawn" is for a frame that is neither drawn nor ordered (should-fix: decide before the 80/20 order)
 
@@ -341,9 +343,16 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   two back posts follow the box's underside, which the Wiegmann's feet raise by 3.18 mm (M-01).
 - **How known.** M (rows read by the lead run; lengths measured on the built model by the helper and equal to
   the rows' totals: 5,286.9 + 2,933 + 1,855.0 + 2,444.5 = 12,519.4 mm).
-- **Smallest fix.** Put the piece list on the order. Keep the support posts at 148.0 mm and carry the 3.18 mm
-  upward, as in M-01 (it uses 3.2 of the 10.1 mm the cross-beams can still rise), so the frame stays right
-  whichever box or feet end up on it; or cut them at 144.8 mm so the powder plane stays where the model has it.
+- **Smallest fix.** Put the piece list on the order, and decide the box's height first. Two ways:
+  - *Cut the four support posts at 144.8 mm and the two back posts at 564.2 mm.* The box's floor, the powder
+    plane and everything in the model keep their heights: the head, the beam tube, PR 562's drive, and the S1
+    target stand (the deck lies on the support rails in S1, and MK-18a's 51.43 mm height puts the target at the
+    powder plane). Needs the feet's thickness measured on the box (due about Dec 30) before the cart is sent.
+  - *Keep 148.0 mm and carry the 3.18 mm upward* (M-01). Nothing depends on the box arriving, but every
+    frame-mounted height shifts: the cross-beams go up 3.2 of the 10.1 mm they can still rise, the S1 target
+    stand has to be 3.2 mm taller (it is printed, so that is easy, but S1's focus is wrong without it), and the
+    drive's hanger moves against the port plate.
+
   Either way, cut the four gantry posts about 25 mm long: it is free now and keeps room for focus and the head's
   tilt. Row B2 (B0024), the M12 end tap, has no part number (80/20's option is 45-7053), and there are no spare
   brackets, pivots or 45 degree supports on the list.
@@ -387,14 +396,16 @@ proof, 180 screws ray-cast for tool access. Ratings here are the lead run's.
 ## Needed but not drawn
 
 "Drawn" means a made-piece entry in `fab/out/pieces.json` with a drawing in `fab/drawings/` (499a3a4, plus PR 517
-and PR 562 where named).
+and PR 562 where named). "Needed for" uses the Jan 4 list's need dates (`shop/out/jan4.csv`): S1 optics Jan 8 to 20,
+S1 frame Jan 19, S2 box and interlocks Jan 22, S2 full power Jan 25, FT-0 in the box Jan 26, first tracks and
+FT-1's parts Jan 28.
 
 | Piece | Why it is needed | State | Needed for |
 |---|---|---|---|
-| Port plate S, with its boss and rod seal (PR 562, 85ab455) | closes the Ø57 port in the floor round the rod; replaces MK-07 | not drawn; "Owner and drawing needed by Dec 28" on the Jan 4 list; no order row | FT-0 (Jan 7) |
-| Piston drive: base plate, nut-to-platen carrier, motor bracket, rail base (PR 294's budget); tower, hanger and carriage-arm plates (PR 562's layout) | moves the bed | not drawn; PR 562 says "Not done yet"; its stock row (A15) "doesn't make the CAD's 31 mm rail bases" | FT-1 (Jan 11) |
+| Port plate S, with its boss and rod seal (PR 562, 85ab455) | closes the Ø57 port in the floor round the rod; replaces MK-07 | not drawn; "Owner and drawing needed by Dec 28" on the Jan 4 list; no order row | FT-0 in the box |
+| Piston drive: base plate, nut-to-platen carrier, motor bracket, rail base (PR 294's budget); tower, hanger and carriage-arm plates (PR 562's layout) | moves the bed | not drawn; PR 562 says "Not done yet"; its stock row (A15) "doesn't make the CAD's 31 mm rail bases" | FT-1 |
 | Rod clamp for the new drive, and the rod "potted at its top" (PR 562) | MK-15c is for the Zaber stage's platform | not drawn | FT-1 |
-| The opening in the bench top, 141 x 117 mm (PR 562) | the drive's motor hangs 157 mm under the bench top | in no drawing or procedure; cut before the frame is anchored | S1 (Jan 4) |
+| The opening in the bench top, 141 x 117 mm (PR 562) | the drive's motor hangs 157 mm under the bench top | in no drawing or procedure; cut before the frame is anchored | S1 frame |
 | Seat for the acoustic-emission sensor (MON5) | it sat on the old rod-end block | not drawn (PR 562) | FT-1 |
 | MK-40's overflow slot, cup and heater holes; the MK-41 hopper; the Ø25 liner (PR 562's tall module) | the tall module | not drawn (PR 562) | after FT-1 |
 | Kentek dump's stand and the holder for its diverging lens | MK-31 (PR 517, 4395741) is drawn for the EKSMA dump, which was not bought | not drawn | S2 full power |
@@ -409,6 +420,7 @@ and PR 562 where named).
 | M16 gland and two-hole insert at the recoater cable's hole | the model draws the gland elsewhere (M-12) | not drawn there | FT-1 |
 | Fan bracket's feet | the fan stands on a bent bracket behind the box; PR 504's README says its feet aren't drawn | not drawn | FT-0 |
 | Plate leveling shims, or jack screws for the T3 bed | M-10 | not drawn | FT-1 |
+| S1 target stand MK-18a (printed) and FT-0's lead bracket MK-17b, moved to new holes | MK-18a screws into the deck's four M5 gland taps at (±12.5, ±12.5); PR 562's Ø57 port removes them. MK-17b screws into MK-07, which is no longer made | drawn for holes that will not exist; redraw on the port's four M5 and two dowels, and on port plate S | S1 checks (Jan 21); FT-0 |
 | Holding fixtures FX-2 and FX-3's details (clamping the tube halves at the second seam) | programs P-03 | drawn, incomplete | shop |
 | A mechanical assembly procedure | no file gives the order or the alignment steps (below) | not written | S1 |
 
