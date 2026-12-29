@@ -84,9 +84,17 @@ commits in the README's table. Line numbers are the helper's, from the README at
 | F1, the one-loop timing | yes | the README's own F1 item 2: the relay opens both loops together, so timing one loop alone means holding the other closed | the jumper named as a deliberate defeat: the LSO approves it, mains locked out, tagged, box closed, out and recorded before anything else; or take the maker's 1,015 ms |
 | The proof test's laser state | yes, and the code already does it | `control/ftctl/commission.py`, `chain_proof_test` (bda5bdc, the same at 6b4855a and 499a3a4): its docstring says "with the laser off", and its first line is `sup.m.laser.emission(False)`. PR 505's operating SOP (`06a-operating-sop.md` line 89, 59cf1d8): "The chain's proof test, with the laser off" | "(with emission off, as the test's code and PR 505's operating procedure already have it)" |
 
+**Four of these rows were wrong as first applied** (the survey, F1, F6 and F11), and two small ones (the box
+under vacuum, "the key"), as an independent check found ([`retry-check.md`](retry-check.md)). The "Now in the
+README" column above records what was first applied; the README's correction 23 says what replaced it: the survey
+at the first scan on powder and at each power as it is first used, with eyewear until each passes; the one-loop
+timing with a test switch in series, never a jumper; the guide-beam test's live breaks left to a means made for
+them; the vent's orifice sized at the line's full pressure; argon, not the air vent, to bring up a box under
+vacuum; the chain's key switch; and no hand bulb.
+
 Of the helper's six differences between the README and the comment: the cylinder is fixed by the first row; the
 README now asks to see both argon valves close, as the comment did; F4 in the README now says which enclosure it
-means and where a duct should end. The final comment recommends the pump and not the hand bulb, says "an air
+means and where a duct should end. The final comment recommends the pump and not the hand bulb (and the README now does too), says "an air
 mover" with the orifice caution, and gives the pallet-lifting step's new wording only by pointing to the README.
 
 What this table does not cover: of the helper's own "Not reached" list above, the retry session opened PR 653's
