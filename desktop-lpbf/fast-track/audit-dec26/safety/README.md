@@ -1011,6 +1011,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | The 40 psig line relief (already on the buy list as W12, make not chosen): pick one with a stated flow and a threaded outlet, and decide where that outlet points or where the cylinder stands. A failed regulator vents there, upstream of every valve: up to about 950 std L/min by PR 506's model figure, which is 19.5 % in about 2 minutes in a closed enclosure | F4, fault 24 | no change, or a little more for the threaded outlet |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
 | A second relief for the box (a 1/2 in. check valve cracking at 1/3 to 1/2 psi whose maker gives its flow at 60 mbar, or a shop-made oil-filled seal leg with a trap that keeps its oil out of a cooling box), only if the clamped lid proves tight at 60 mbar | F5 | under $60 |
+| For the lid leak test: a small aquarium air pump and 2 m of clear tube of 10 mm bore or more (check 6 under "When the box arrives") | F5 | under $30 |
 | The box-pressure transmitter PR 517 chose and the $35,000 build deferred (G6b) | F5, faults 14 and 36 | $250 to $490 (PR 517's estimate, from another model's price of $255) |
 
 **Machining.**
