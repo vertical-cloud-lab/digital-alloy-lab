@@ -6,6 +6,11 @@
 > re-derive its scene (the parts on the deck) myself. Paths are repo paths at 499a3a4 unless a PR is named.
 > What it found against my check is acted on in [`README.md`](README.md): the stale lid height, the x limit, the
 > stainless parts in reach, and the gasket.
+>
+> **One label below is wrong** (found by the second re-read, [`reread2.md`](reread2.md), row 2): case C3 is called
+> "the README's power-step setup". The README's S2 layout takes out the window and the cover slide and keeps the
+> holder in, so the direct beam's reach at S2 is case C1's. C3's numbers stand for what they are: the stack with
+> the glass and the holder out. My own check carried the same wrong label, and both are corrected in the README.
 
 # FT-1 direct-beam reach: independent check
 

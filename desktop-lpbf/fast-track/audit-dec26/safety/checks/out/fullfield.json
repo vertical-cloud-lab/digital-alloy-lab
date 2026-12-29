@@ -274,7 +274,7 @@
     "past_deck_front_edge_mm": 7.959177358490564
    }
   ],
-  "C: holder, clamp ring, slide and window out (the S2 power steps as described)": [
+  "C: holder, clamp ring, slide and window out (nothing left in the stack; the README's own S2 layout keeps the holder in)": [
    {
     "bed": "T3 bed",
     "k": 0.58,

@@ -142,7 +142,7 @@ def classify(p, k, holder_fitted):
 CASES = {
     "A: holder and window fitted (every build)": (("holder", "ring", "door", "tube"), True, True),
     "B: cover-slide holder off, window in": (("ring", "door", "tube"), True, False),
-    "C: holder, clamp ring, slide and window out (the S2 power steps as described)": (("door", "tube"), False, False),
+    "C: holder, clamp ring, slide and window out (nothing left in the stack; the README's own S2 layout keeps the holder in)": (("door", "tube"), False, False),
 }
 res = {"box_inner": BOX, "deck": DECK, "beds": BEDS, "cases": {}}
 xs = np.arange(-HEAD[0], HEAD[0] + 0.01, 1.0)

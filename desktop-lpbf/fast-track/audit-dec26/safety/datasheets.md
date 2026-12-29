@@ -500,3 +500,22 @@ current manual may differ; this is the newest one found.
 
 Not in the manual: what either relay's contact does with the power off; the standing current with the alarm relay
 set to N.C.; the kind of oxygen cell; any word on altitude or air pressure; a response time; anything about argon.
+
+## Two standards, checked in the fifth pass (for F1)
+
+Read by the audit's main session on Dec 29, 2026.
+
+| Standard | What it says | Source | Read how |
+|---|---|---|---|
+| ISO 14119:2013, clause 4.2, "Principles of guard interlocking without guard locking" | "When guard interlocking function without guard locking is used, the guard can be opened at any time regardless of the function of the machine." "The access time shall be longer than the overall system stopping performance." | a standards store's free preview of the standard (its first pages, through clause 4.3): `https://cdn.standards.iteh.ai/samples/45291/2ccb8a5584d84afe8ec324cbf6f99ce4/ISO-14119-2013.pdf` | at first hand, from the preview's text |
+| ISO 14119:2013, definitions 3.21 and 3.22 | Overall system stopping performance: "time interval between the stop command given by opening the guard and the termination of the hazardous machine function". Access time: "time taken by a person to reach the hazard zone after initiation of the stop command by the interlocking device, as calculated on the basis of an approach speed of the body or part of the body"; "For the selection of the approach speed and the calculation, see ISO 13855." | the same preview | at first hand |
+| ISO 13855, approach speeds | 2,000 mm/s for a hand, 1,600 mm/s for walking; with K = 2,000 mm/s, if the distance comes out over 500 mm, 1,600 mm/s may be used | Pilz's published summary of the standard: `https://www.pilz.com/en-INT/support/law-standards-norms/iso-standards/efficiency-guards/safety-distance` | second hand, from a search extract of that page; the standard itself was not read |
+
+Not found in the preview: the slow-release ("delay") fastener that F1 offers as one of three choices. That part of
+F1 is from memory of the standard and of its predecessor, EN 1088, and should be read before it is relied on. The
+preview is of the 2013 edition; a 2024 edition exists and was not read.
+
+Applied to FT-1's beam tube: the half-shells are a guard interlocked without guard locking. The stopping
+performance by the makers' figures is up to 515 ms. The access time is about 75 ms (150 mm at 2,000 mm/s; the
+150 mm is my estimate). So clause 4.2 is not met as drawn, unless the laser's measured stop is far shorter than its
+maker's bound.
