@@ -1,0 +1,57 @@
+{
+ "block_feet_against_deck": {
+  "O40 block (MK-03), taps at (+-33, +-33)": {
+   "radius_mm": 46.7,
+   "dT_100K": {
+    "shift_mm": 0.11,
+    "screw_bending_MPa_if_nothing_slides": 409.0
+   },
+   "dT_150K": {
+    "shift_mm": 0.165,
+    "screw_bending_MPa_if_nothing_slides": 614.0
+   }
+  },
+  "T3 block (MK-24), standoffs at x +-48, y -31.5 / +48.5": {
+   "radius_mm": 62.6,
+   "dT_100K": {
+    "shift_mm": 0.148,
+    "screw_bending_MPa_if_nothing_slides": 548.0
+   },
+   "dT_150K": {
+    "shift_mm": 0.221,
+    "screw_bending_MPa_if_nothing_slides": 823.0
+   }
+  },
+  "shift_at_which_an_M3_yields_mm": 0.121,
+  "friction_available_per_standoff_N": {
+   "cold preload 660 N, mu 0.3-0.5": [
+    198,
+    330
+   ],
+   "hot preload 260-460 N (fasteners helper F-07)": [
+    78,
+    230
+   ]
+  },
+  "force_to_bend_one_screw_0.15mm_N": 77.0
+ },
+ "plate_zero_hot_against_cold": {
+  "well_top_rise_mm": 0.182,
+  "rod 76.6 mm at mean +50 K": {
+   "plate_top_rise_mm": 0.16,
+   "plate_minus_well_mm": -0.022
+  },
+  "rod 76.6 mm at mean +100 K": {
+   "plate_top_rise_mm": 0.226,
+   "plate_minus_well_mm": 0.044
+  },
+  "rod 152.0 mm at mean +50 K": {
+   "plate_top_rise_mm": 0.225,
+   "plate_minus_well_mm": 0.043
+  },
+  "rod 152.0 mm at mean +100 K": {
+   "plate_top_rise_mm": 0.356,
+   "plate_minus_well_mm": 0.175
+  }
+ }
+}

@@ -2,7 +2,7 @@
 
 Issue 661. Report only: nothing in the design, the orders or another PR was edited.
 
-**Status of this file: cold findings, third push (2026-12-29, 00:05 UTC).** Written before opening the earlier
+**Status of this file: cold findings, fourth batch (2026-12-29, 00:05 UTC).** Written before opening the earlier
 reviews (`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`).
 Ratings are provisional until each must-fix and should-fix has a second, independent confirmation; the optics
 hardware's fits and the comparison with the earlier reviews follow in later pushes.
@@ -37,7 +37,7 @@ spec sheet, and the maker's STEP model. The files themselves are not committed; 
 | | Saginaw SCE-16EL1208SSLP (the design's box) | Wiegmann SSN4161208 | Source |
 |---|---|---|---|
 | Body | 16 x 12 x 8 in., 304 stainless | 16.00 x 12.00 x 8.00 in., 304 stainless, seams continuously welded, no knockouts | drawing, spec sheet |
-| Wall | 0.075 in. (14 ga), from the maker's STEP | **not stated** on the drawing or the spec sheet. STEP: 1.88 mm tub and lid. STEP volume 1.331 x 10⁶ mm³ = 23.5 lb at 8.0 g/cm³ against the catalog's 24 lb; a 16 ga box of the same shape would be about 19.5 lb. Distributor listings say 14 ga. So 14 ga (1.9 mm) is likely but unconfirmed | STEP, spec sheet |
+| Wall | 0.075 in. (14 ga), from the maker's STEP | **not stated** on the drawing or the spec sheet. STEP: 1.88 mm tub and lid. STEP volume 1.331 x 10⁶ mm³ = 23.5 lb at 8.0 g/cm³ against the catalog's 24 lb; a 16 ga box of the same shape would be about 19.5 lb. The distributor's catalog page for this family (which lists SSN4161208) says "Fabricated from 14-gauge type 304 or 316L stainless steel". So 14 ga (1.9 mm) is likely; confirm with calipers | STEP, spec sheet, distributor's catalog |
 | Clear opening | 241.3 x 342.9 mm | **235.0 x 336.6 mm** (9.25 x 13.25 in.), inside an upturned lip | STEP |
 | Depth, floor to lid's inner skin | 226.5 mm | 225.7 mm (**0.8 mm lower**) | STEP |
 | Lid | 295 x 394 mm pan, concealed hinges, one quarter-turn latch through the door | 263.7 x 360.4 mm pan (10.38 x 14.19 in.) with a 22 mm skirt, continuous 13 in. hinge on one long side, **four screw-down clamps** (one per short end, two on the other long side) and a hasp, all outside the seal | drawing, STEP |
@@ -114,6 +114,10 @@ sheet or drawing, S = suspected.
   (lid offsets 0.72, 0.91 and 0.59 in. on the drawing are reference dimensions).
 - **Who, by when.** The programs' author (a Claude run on PR 504) once the box is measured, about Dec 30; before
   the box goes on the VF-4.
+- **To confirm on the box.** Whether the lid comes off. The Saginaw's door lifted off its L-pins, and O51001 is
+  written for a loose door lying on the table. The Wiegmann has a continuous hinge with a Ø3 pin 330 mm long (the
+  maker's STEP); the catalog says "pull hinge pin to remove doors" for other families and nothing for this one. If
+  the pin is staked, the lid is cut on the box, opened flat and supported, and that is a different setup.
 
 ### M-03 The deck plate's stud holes fit neither box (should-fix)
 
@@ -478,6 +482,10 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 | Lid opening under the lens | touches the lens collar at 24.7°; slot 99.5 mm (23.9° and 96 mm on the feet with the head not raised) | everything inside is reached through that slot; cramped but workable |
 | Deck in and out | path found at any lid angle from 12°, about 1 mm under the cover-slide holder | fine with the head in place; take the cover-slide holder off first |
 | Rod side stiffness (1/2 in. x 0.035 in. 304 tube) | 0.1 mm of offset between the drive's clamp and the bore costs 55 N at 85 mm free length, 13 N at 137 mm | the drive's travel must be parallel to the bore within 5 mrad for the shallow bed (20 mm stroke) and 0.8 mrad for PR 562's 120 mm stroke: give the drive's hanger slots and an alignment step |
+| Plate level against the well top | the rod's end at its drawn limit tilts the plate 3.9 mrad; the level check allows 1.3 mrad (Ø40) and 0.36 mrad (T3) | M-10: tighten the rod-end callout and add a shim step |
+| Heated block on its Macor standoffs (`stacks/thermal.py`) | at 200 °C the block's feet move 0.11 to 0.22 mm outward against the deck; an M3 held square at both ends yields at 0.12 mm, and friction at the standoffs (80 to 330 N) is more than the 77 N it takes to bend one | later: the screws bend near yield every heat-up and the preload relaxes. Let the feet slide (disc springs under the heads, Ø4 holes in the deck) and re-check the bore's centering on the plate hot |
+| Plate zero, cold against hot (`stacks/thermal.py`) | the well top rises 0.18 mm on its block; the plate rises 0.16 to 0.36 mm on its rod and stack, so a zero set cold is off by -0.02 to +0.18 mm hot (one to six layers), more with PR 562's longer rod | later: P-07d sets the zero cold; set or correct it at temperature at commissioning. For the process audit too |
+| Piston thrust against the rod-to-plate joint | the bought motor and screw (0.52 N·m, 4 mm lead) push about 0.7 kN; the plate hangs on one M3 dog point through a 0.89 mm wall, 1.75 mm from the tube's end (about 0.7 to 1 kN to tear out) | later, with M-07: set the driver's current so a jammed plate stalls the motor under about 300 N, and guard the gap between the rod clamp and the port plate |
 
 ## Assembly order
 

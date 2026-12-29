@@ -1,0 +1,236 @@
+{
+ "holder": [
+  {
+   "beam": 5.0,
+   "H": 394.3,
+   "tilt": 0.0,
+   "drawn \u00d892 at (0,-3) / plate": 1.9,
+   "drawn \u00d892 at (0,-3) / blanks": 5.2,
+   "redraw \u00d894 at (0,-5) / plate": 2.7,
+   "redraw \u00d894 at (0,-5) / blanks": 6.0,
+   "best center y": -3.75,
+   "smallest dia with 2 mm": 91.6
+  },
+  {
+   "beam": 5.0,
+   "H": 394.3,
+   "tilt": 1.0,
+   "drawn \u00d892 at (0,-3) / plate": 0.9,
+   "drawn \u00d892 at (0,-3) / blanks": 4.3,
+   "redraw \u00d894 at (0,-5) / plate": 2.8,
+   "redraw \u00d894 at (0,-5) / blanks": 6.1,
+   "best center y": -6.0,
+   "smallest dia with 2 mm": 91.6
+  },
+  {
+   "beam": 5.0,
+   "H": 394.3,
+   "tilt": 1.5,
+   "drawn \u00d892 at (0,-3) / plate": 0.4,
+   "drawn \u00d892 at (0,-3) / blanks": 3.8,
+   "redraw \u00d894 at (0,-5) / plate": 2.3,
+   "redraw \u00d894 at (0,-5) / blanks": 5.7,
+   "best center y": -7.0,
+   "smallest dia with 2 mm": 91.6
+  },
+  {
+   "beam": 5.0,
+   "H": 460.0,
+   "tilt": 0.0,
+   "drawn \u00d892 at (0,-3) / plate": -1.0,
+   "drawn \u00d892 at (0,-3) / blanks": 2.5,
+   "redraw \u00d894 at (0,-5) / plate": -0.9,
+   "redraw \u00d894 at (0,-5) / blanks": 2.7,
+   "best center y": -2.0,
+   "smallest dia with 2 mm": 97.2
+  },
+  {
+   "beam": 5.0,
+   "H": 460.0,
+   "tilt": 1.0,
+   "drawn \u00d892 at (0,-3) / plate": -1.1,
+   "drawn \u00d892 at (0,-3) / blanks": 2.5,
+   "redraw \u00d894 at (0,-5) / plate": 0.1,
+   "redraw \u00d894 at (0,-5) / blanks": 3.6,
+   "best center y": -4.25,
+   "smallest dia with 2 mm": 97.2
+  },
+  {
+   "beam": 5.0,
+   "H": 460.0,
+   "tilt": 1.5,
+   "drawn \u00d892 at (0,-3) / plate": -1.6,
+   "drawn \u00d892 at (0,-3) / blanks": 2.0,
+   "redraw \u00d894 at (0,-5) / plate": 0.3,
+   "redraw \u00d894 at (0,-5) / blanks": 3.8,
+   "best center y": -5.25,
+   "smallest dia with 2 mm": 97.2
+  },
+  {
+   "beam": 7.5,
+   "H": 394.3,
+   "tilt": 0.0,
+   "drawn \u00d892 at (0,-3) / plate": 1.0,
+   "drawn \u00d892 at (0,-3) / blanks": 4.3,
+   "redraw \u00d894 at (0,-5) / plate": 1.7,
+   "redraw \u00d894 at (0,-5) / blanks": 5.1,
+   "best center y": -3.75,
+   "smallest dia with 2 mm": 93.4
+  },
+  {
+   "beam": 7.5,
+   "H": 394.3,
+   "tilt": 1.0,
+   "drawn \u00d892 at (0,-3) / plate": -0.0,
+   "drawn \u00d892 at (0,-3) / blanks": 3.3,
+   "redraw \u00d894 at (0,-5) / plate": 1.9,
+   "redraw \u00d894 at (0,-5) / blanks": 5.2,
+   "best center y": -6.0,
+   "smallest dia with 2 mm": 93.5
+  },
+  {
+   "beam": 7.5,
+   "H": 394.3,
+   "tilt": 1.5,
+   "drawn \u00d892 at (0,-3) / plate": -0.5,
+   "drawn \u00d892 at (0,-3) / blanks": 2.8,
+   "redraw \u00d894 at (0,-5) / plate": 1.4,
+   "redraw \u00d894 at (0,-5) / blanks": 4.7,
+   "best center y": -7.0,
+   "smallest dia with 2 mm": 93.5
+  },
+  {
+   "beam": 7.5,
+   "H": 460.0,
+   "tilt": 0.0,
+   "drawn \u00d892 at (0,-3) / plate": -1.9,
+   "drawn \u00d892 at (0,-3) / blanks": 1.6,
+   "redraw \u00d894 at (0,-5) / plate": -1.8,
+   "redraw \u00d894 at (0,-5) / blanks": 1.7,
+   "best center y": -2.0,
+   "smallest dia with 2 mm": 99.0
+  },
+  {
+   "beam": 7.5,
+   "H": 460.0,
+   "tilt": 1.0,
+   "drawn \u00d892 at (0,-3) / plate": -2.0,
+   "drawn \u00d892 at (0,-3) / blanks": 1.5,
+   "redraw \u00d894 at (0,-5) / plate": -0.9,
+   "redraw \u00d894 at (0,-5) / blanks": 2.7,
+   "best center y": -4.25,
+   "smallest dia with 2 mm": 99.1
+  },
+  {
+   "beam": 7.5,
+   "H": 460.0,
+   "tilt": 1.5,
+   "drawn \u00d892 at (0,-3) / plate": -2.5,
+   "drawn \u00d892 at (0,-3) / blanks": 1.1,
+   "redraw \u00d894 at (0,-5) / plate": -0.6,
+   "redraw \u00d894 at (0,-5) / blanks": 2.9,
+   "best center y": -5.25,
+   "smallest dia with 2 mm": 99.1
+  }
+ ],
+ "lid_lens_off": {
+  "layer camera and wedge (bbox)": [
+   23.5,
+   "input mirror block"
+  ],
+  "camera post (bbox)": [
+   28.0,
+   "input mirror block"
+  ],
+  "layer camera lens (bbox)": [
+   34.25,
+   "gussets MK-09e/g (bbox)"
+  ],
+  "lid pan": [
+   41.75,
+   "scan head"
+  ],
+  "camera port ring (MK-19)": [
+   42.0,
+   "gussets MK-09e/g (bbox)"
+  ],
+  "window ring and flange \u00d8120 (MK-02a/b)": [
+   43.75,
+   "scan head"
+  ]
+ },
+ "frame_shift": [
+  [
+   1.2,
+   3.0,
+   48,
+   "Head far-side support plate, between both cross-beams (MK-09",
+   11,
+   "Gantry braces: a diagonal per side, two "
+  ],
+  [
+   16.2,
+   18.0,
+   48,
+   "Head far-side support plate, between both cross-beams (MK-09",
+   12,
+   "Brace pivots: 80/20 14014 (8), both ends"
+  ],
+  [
+   11.1,
+   11.2,
+   48,
+   "Head far-side support plate, between both cross-beams (MK-09",
+   13,
+   "Brace pivot screws: M8 x 25 SHCS into th"
+  ],
+  [
+   17.3,
+   17.3,
+   49,
+   "Far-side support angle brackets (MK-09)",
+   12,
+   "Brace pivots: 80/20 14014 (8), both ends"
+  ],
+  [
+   11.1,
+   14.1,
+   85,
+   "Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, i",
+   11,
+   "Gantry braces: a diagonal per side, two "
+  ],
+  [
+   9.4,
+   11.4,
+   85,
+   "Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, i",
+   12,
+   "Brace pivots: 80/20 14014 (8), both ends"
+  ],
+  [
+   17.9,
+   19.6,
+   85,
+   "Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, i",
+   13,
+   "Brace pivot screws: M8 x 25 SHCS into th"
+  ],
+  [
+   19.0,
+   21.8,
+   86,
+   "Photodiode branch fold mirror: Thorlabs MRA25-P01, protected",
+   11,
+   "Gantry braces: a diagonal per side, two "
+  ],
+  [
+   16.7,
+   18.9,
+   86,
+   "Photodiode branch fold mirror: Thorlabs MRA25-P01, protected",
+   12,
+   "Brace pivots: 80/20 14014 (8), both ends"
+  ]
+ ]
+}
