@@ -6,6 +6,7 @@ this week,whoever first connects J3,"Measure the laser's BNC input, 0 to 5 V, fr
 this week,whoever unpacks the analyzer,Open the trace analyzer and look for a battery pack; read its model number against the manual's section 4.1,E13,0,"Must-fix as a check: with a battery pack fitted, do not put the cabinet's 24 V on terminals 29 and 30"
 Jan 4 order,the Jan 4 list's owner,Merge the 'now' rows of PR 500 install/bom-rows.csv and PR 506 wiring/out/bom-rows.csv into the list and drop the base rows they replace,E9,1200,29 of 39 rows are missing; see checks/out/elec_orders_vs_design.txt
 Jan 4 order,the Jan 4 list's owner,"The heater breaker F1 (FAZ-B20-1-NA-L-SP) and 10 AWG wire in red, black and green/yellow",E9 E1 E4,60,
+Jan 4 order,the Jan 4 list's owner,"A second plate thermocouple (type K, ungrounded): one for the plate's controller and one for the limit controller",E9,45,"parts.csv H3 says three thermocouples; the list buys one for the plate (B0201, not chosen) and one for the block (B0202)"
 Jan 4 order,the Jan 4 list's owner,"Nine fuse terminals for 5 x 20 mm fuses (Phoenix 3046032 or the like), ceramic fuses: 5 A for the heaters, 1 to 2 A for the scan controller's 24 V lead",E4 E5,90,
 Jan 4 order,Sterling,"Both molded laser cords, L6-20P to C13 and L6-15P to C13, once the inlet is confirmed",E6,64,
 Jan 4 order,the Jan 4 list's owner,The two HDR-150-15 from stock and two reverse diodes that a vendor stocks (Mouser does not list 15SQ045),E3,0,Already planned; 38 in stock at Mouser on Dec 28

@@ -340,6 +340,14 @@ findings; its report is summarized at the end.
     L602018-1.
   - **The safety parts** differ too (a 4-hole station box against a 5-hole, two D4NS-2CF against three D4NS-4CF, a
     key switch, a START button): for the safety audit.
+  - **One plate thermocouple** (added later; not among the 29). PR 506's wire list (`TC-P`, `TC-L`, `TC-B`) and
+    I/O list (row T-05) have three ungrounded type K thermocouples: one in the plate for its controller, a second
+    in the plate for the limit controller, and one in the block. `parts.csv` H3 says three. The Jan 4 list buys
+    two: the block's (B0202, an Omega KMTXL-062U-6, ungrounded) and one for the plate (B0201, "not chosen", with
+    no junction type). With one short, either the limit controller has no sensor, or one thermocouple is shared
+    by two instruments, and then the limit hangs on the same sensor as the control it backs up. Buy two plate
+    probes, ungrounded as the I/O list says (about $45 more). Counted two ways: the rows of `shop/out/jan4.csv`
+    (499a3a4) and of `bom-full/bom-full.csv` on PR 506.
 
   Each one missed on Jan 4 waits for Jan 11.
 - **How I know:** measured on the files, two ways. `elec_orders_vs_design.py` looks every "now" part number of

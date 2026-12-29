@@ -87,6 +87,7 @@ regenerated before the cabinet is wired from it.
 |---|---|
 | Merge the "now" rows of PR 500 `install/bom-rows.csv` and PR 506 `wiring/out/bom-rows.csv` into the list, and drop the base rows they replace (the 20 A main breaker, the 12-core station cable, the 4-hole station box, the Modbus input board) | E9 |
 | The heater breaker F1 (FAZ-B20-1-NA-L-SP) and 10 AWG wire in red, black and green/yellow | E9, E1, E4 |
+| A second thermocouple for the plate (type K, ungrounded, like the first): the wire list has one for the plate's controller and one for the limit controller, and the list buys one. About $45 | E9 |
 | Nine fuse terminals with 5 x 20 mm fuses (Phoenix UT 4-HESI (5X20), 3046032, or the like): eight at 5 A for the heaters, one at 1 to 2 A for the scan controller's 24 V lead | E4, E5 |
 | Both molded laser cords, L6-20P to C13 and L6-15P to C13, once the inlet is confirmed | E6 |
 | The two HDR-150-15 from stock, with their two reverse diodes | E3 |
