@@ -51,8 +51,9 @@ What I read for this check, separately from the runs:
 So nothing in hardware stops the stages when the E-stop is pressed or the lid is opened, and the software notices
 only once it has finished homing and asks for SAFETY RESET. The forces involved are a pinch or crush hazard to a
 hand in the box, not a laser hazard. Zaber gives 25 N continuous for the X-LSM150B recoater and 100 N for the
-X-VSR20A piston of PR 556's default set (`../datasheets/claims.csv:77-78`). I did not check the thrust of the used
-X-LSM150A that was bought for the recoater. The as-bought screw piston is about 700 N at stall (calculated in
+X-VSR20A piston of PR 556's default set (`../datasheets/claims.csv:77-78`). The used X-LSM150A that was bought for the
+recoater is also 25 N ("Maximum Continuous Thrust: 25 N", Zaber's product page, read 2026-12-29; PR 510's
+simulator uses the same, `control/ftctl/hw/sim.py:789`, bda5bdc). The as-bought screw piston is about 700 N at stall (calculated in
 `../piston/`). The fix is still small: stop both
 stages and the heat on `LID_CLOSED` low or `K1_ON` off in every state, and correct the sentence in PR 505's
 procedures until then.
