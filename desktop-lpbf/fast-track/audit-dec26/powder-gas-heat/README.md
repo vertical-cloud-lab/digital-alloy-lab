@@ -1178,6 +1178,9 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - The Wiegmann's clear opening and stud pattern (the drawing's dimensions aren't labeled as such).
 - The CFD was not re-run; no CAD binaries were opened; nothing was tested on hardware.
 - The fume mass per build is an estimate from typical losses, not a measurement.
+- The retry did not re-run the four checks that drive a branch's supervisor (their saved outputs were used), found
+  no maker's figure for the exhaust check valve's cracking pressure either (distributors give 0.1 psi, one says
+  under 3), and could not learn from the repo whether the analyzer, laser and stage arrived on Dec 28.
 
 ## For the other audits
 
