@@ -182,13 +182,14 @@ findings; its report is summarized at the end.
   is the one the Jan 4 list buys (row B0044, A3092012-1, 12 × 20 AWG, three cores a rail). Both of my checks,
   with each length:
 
-  | Conductors, +15 V rail, out and back | Loop | Static sum: set points that keep 15.0 to 16.5 V | Time-domain model, nothing at the head | Time-domain model, 2,200 µF at the head's end |
-  |---|---|---|---|---|
-  | the change list: 2.4 m of cable | 53 mΩ | 15.83 to 15.99 V | 15.78 to 16.07 V | 15.67 to 16.17 V |
-  | PR 506 as routed: 2.53 m and 2.26 m of panel wire | 75 mΩ | 15.96 to 15.99 V | none (15.90 V gives 14.86 to 16.44 V) | 15.78 to 16.21 V |
-  | PR 506's 3.0 m cut used whole, and the panel wire | 85 mΩ | none | none (14.76 to 16.47 V) | 15.83 to 16.23 V |
+  | Conductors, +15 V rail, out and back | Loop | Static sum: set points that keep 15.0 to 16.5 V | Time-domain model, nothing at the head | Time-domain model, 2,200 µF at the head's end | Time-domain model, two 2,200 µF a rail (the fix as ordered) |
+  |---|---|---|---|---|---|
+  | the change list: 2.4 m of cable | 53 mΩ | 15.83 to 15.99 V | 15.78 to 16.07 V | 15.67 to 16.17 V | 15.62 to 16.24 V |
+  | PR 506 as routed: 2.53 m and 2.26 m of panel wire | 75 mΩ | 15.96 to 15.99 V | none (15.90 V gives 14.86 to 16.44 V) | 15.78 to 16.21 V | 15.71 to 16.29 V |
+  | PR 506's 3.0 m cut used whole, and the panel wire | 85 mΩ | none | none (14.76 to 16.47 V) | 15.83 to 16.23 V | 15.75 to 16.30 V |
 
-  Contacts and terminal screws are not counted; they add a few mΩ more. (L5 in the scan controller pass had
+  The last column was added in the retry run, after the fix became two capacitors a rail (a third case in both
+  scripts). Contacts and terminal screws are not counted; they add a few mΩ more. (L5 in the scan controller pass had
   already used these lengths, in a static sum without the supply's dip.) The independent re-check
   `elec_head_statespace_recheck.py` (a state-space model with Runge-Kutta steps and its own tuning loop, written in
   the retry run) gives the same windows within 0.01 V. It also shows the other side: with nothing at the head, the
@@ -198,7 +199,7 @@ findings; its report is summarized at the end.
   takes the supply's dip on a 6 A step as 0.35 V, scaled from Mean Well's worst figure; the time-domain model
   (`elec_head_filter_sim.py`) tunes the supply to the middle of Mean Well's figures, and adds the cable's
   inductance. So two separate models agree that with PR 506's lengths the window for the set point is 30 mV wide
-  or shut, and that a capacitor at the head's end opens it to about 0.4 V. The blind reader's wider window (15.8
+  or shut, and that a capacitor at the head's end opens it to about 0.4 V (two a rail, as ordered: about 0.6 V). The blind reader's wider window (15.8
   to 16.2 V on its own 97 mΩ loop, contacts included) leaves out the supply's own dip on a load step; with Mean
   Well's dip added (0.25 to 0.35 V), its resistances give 15.99 to 16.09 V at best and nothing at worst, the same
   answer by a third set of inputs. Everything here rests on that dip being real at the head's terminals, which is
@@ -209,7 +210,7 @@ findings; its report is summarized at the end.
   hedge to part of E3's fix** (2,200 to 4,700 µF a rail in all, 25 V or more, low ESR, from each rail to GND at
   the head's end of the cable, in a small box or on the gantry beside the head; about $10 on the Jan 4 order). Fit
   them two a rail, in parallel: four of about 2,200 µF. In the model's hardest case, a 1 kHz burst of 6 A pulses at half duty, the capacitor on each
-  rail carries 2.0 to 2.3 A rms and 4.5 to 4.9 A at its peak (the last section of
+  rail carries 2.0 to 2.3 A rms and 4.5 to 4.9 A at its peak (the capacitor-current section of
   `elec_head_statespace_recheck.py`). That is about what one typical 2,200 µF, 25 V part is rated for at 100 kHz,
   and less is allowed at 1 kHz (*estimate*; read the chosen part's sheet), so two a rail halve each one's share.
   **Mind the polarity on the −15 V rail:** there the capacitor's plus lead goes to GND and its minus lead to

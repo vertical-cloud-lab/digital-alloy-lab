@@ -248,7 +248,9 @@ def main():
     print("\nThe cable's real length (contacts and terminals not counted; they add a few mohm more)")
     res["by_cable_length"] = []
     for name, r_c, l_c in lengths:
-        for what, ch in (("nothing at the head", None), ("2200 uF at the head's end", (2200e-6, 0.030))):
+        # The third case (added in the retry run) is the fix as ordered: two 2200 uF a rail in parallel.
+        for what, ch in (("nothing at the head", None), ("2200 uF at the head's end", (2200e-6, 0.030)),
+                         ("two 2200 uF a rail (4400 uF)", (4400e-6, 0.015))):
             lows, highs = [], []
             for load, t_end in ((pulse(3e-3, 1e-3), 9e-3), (burst(3e-3), 18e-3)):
                 net, h = build(ls, rp, None, ch, cable=(r_c, l_c))

@@ -13,3 +13,8 @@ The head-end capacitor's own current during the 1 kHz burst of 6 A pulses (the h
    PR 506 as routed    4700 uF, 20 mohm: 2.30 A rms, 4.85 A peak
    PR 506 3.0 m cut    2200 uF, 30 mohm: 2.07 A rms, 4.60 A peak
    PR 506 3.0 m cut    4700 uF, 20 mohm: 2.34 A rms, 4.91 A peak
+
+The fix as ordered: two 2,200 uF a rail in parallel at the head's end (4,400 uF, 15 mohm):
+change list 2.4 m  4400 uF at head  loop  53.3 mohm: lowest  -460 mV, highest  +94 mV; 15.90 V -> 15.28 to 16.15 V; set point window 15.62 to 16.24 V
+PR 506 as routed   4400 uF at head  loop  74.9 mohm: lowest  -557 mV, highest  +52 mV; 15.90 V -> 15.18 to 16.11 V; set point window 15.71 to 16.28 V
+PR 506 3.0 m cut   4400 uF at head  loop  85.3 mohm: lowest  -597 mV, highest  +33 mV; 15.90 V -> 15.14 to 16.09 V; set point window 15.76 to 16.30 V

@@ -296,6 +296,22 @@
    ]
   },
   {
+   "cable": "the change list: 2.4 m of cable, no panel wires",
+   "at_head": "two 2200 uF a rail (4400 uF)",
+   "loop_mohm": 53.3,
+   "loop_uH": 1.68,
+   "lowest_mV": -460,
+   "highest_mV": 94,
+   "head_at_15p90": [
+    15.28,
+    16.15
+   ],
+   "set_point_window_V": [
+    15.62,
+    16.24
+   ]
+  },
+  {
    "cable": "PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel",
    "at_head": "nothing at the head",
    "loop_mohm": 74.9,
@@ -328,6 +344,22 @@
    ]
   },
   {
+   "cable": "PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel",
+   "at_head": "two 2200 uF a rail (4400 uF)",
+   "loop_mohm": 74.9,
+   "loop_uH": 2.9,
+   "lowest_mV": -557,
+   "highest_mV": 52,
+   "head_at_15p90": [
+    15.18,
+    16.11
+   ],
+   "set_point_window_V": [
+    15.71,
+    16.29
+   ]
+  },
+  {
    "cable": "PR 506's cut length used whole: 3.0 m of cable and the panel wires",
    "at_head": "nothing at the head",
    "loop_mohm": 85.3,
@@ -357,6 +389,22 @@
    "set_point_window_V": [
     15.83,
     16.23
+   ]
+  },
+  {
+   "cable": "PR 506's cut length used whole: 3.0 m of cable and the panel wires",
+   "at_head": "two 2200 uF a rail (4400 uF)",
+   "loop_mohm": 85.3,
+   "loop_uH": 3.23,
+   "lowest_mV": -597,
+   "highest_mV": 33,
+   "head_at_15p90": [
+    15.14,
+    16.09
+   ],
+   "set_point_window_V": [
+    15.75,
+    16.3
    ]
   }
  ]

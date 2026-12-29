@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Independent re-check of E3's time-domain result, written in the retry run (Dec 29).
 
-Run:  python3 elec_head_statespace_recheck.py > out/elec_head_statespace_recheck.txt   (pure Python, about 25 s)
+Run:  python3 elec_head_statespace_recheck.py > out/elec_head_statespace_recheck.txt   (pure Python, about 30 s)
 
-The last section (added later the same night) prints what the head-end capacitor itself carries, for choosing
-its ripple-current rating.
+The last two sections (added later the same night) print what the head-end capacitor itself carries, for
+choosing its ripple-current rating, and the set-point window with the fix as ordered: two 2,200 uF a rail in
+parallel (4,400 uF at 15 mohm).
 
 The same circuit as elec_head_filter_sim.py (an ideal source behind Ls || Rp with a 2,000 uF, 15 mohm output
 capacitor; the cable's R and L; a 0.5 A rest load with 6 A pulses on 50 us edges, one 1 ms pulse and a burst of
@@ -137,3 +138,16 @@ for name, rc, lc in cases:
     for cap in ((2200e-6, 0.030), (4700e-6, 0.020)):
         rms, pk = cap_current(ls, rp, rc, lc, cap)
         print(f"   {name:18s} {cap[0]*1e6:5.0f} uF, {cap[1]*1e3:2.0f} mohm: {rms:.2f} A rms, {pk:.2f} A peak")
+
+# ---- added later still: the fix as ordered, two 2,200 uF a rail in parallel (4,400 uF at 15 mohm) ----
+print("\nThe fix as ordered: two 2,200 uF a rail in parallel at the head's end (4,400 uF, 15 mohm):")
+for name, rc, lc in cases:
+    head = (4400e-6, 0.015)
+    lows, highs = [], []
+    for lf, tend in ((lambda t: load(t, 3e-3, 1e-3), 9e-3), (lambda t: burst(t, 3e-3), 18e-3)):
+        a, b = simulate(ls, rp, rc, lc, head, lf, tend)
+        lows.append(a); highs.append(b)
+    low, high = min(lows), max(highs)
+    v_lo = (15.0 - low) / 0.99; v_hi = (16.5 - high) / 1.01
+    print(f"{name:18s} 4400 uF at head  loop {rc*1e3:5.1f} mohm: lowest {1e3*low:+5.0f} mV, highest {1e3*high:+4.0f} mV;"
+          f" 15.90 V -> {15.9*0.99+low:.2f} to {15.9*1.01+high:.2f} V; set point window {v_lo:.2f} to {v_hi:.2f} V")
