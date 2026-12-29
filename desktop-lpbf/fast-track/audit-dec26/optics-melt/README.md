@@ -442,7 +442,9 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
 - **How I know:** calculated (`dump_circle.py`, with the lens geometry of `beam_chain.py`); the mismatch is read
   from the files. The fit in the box is the dump's length from the distributor's drawing against the CAD's own
   levels (`dump_circle.py` block 6); a second way to the same height is the design's EKSMA, 140 mm tall on a
-  28 mm stand "so its top stays under the cover-slide holder". The distributor's data sheet lists the -2CNP as
+  28 mm stand "so its top stays under the cover-slide holder". The CAD's roof is the Saginaw box's
+  (`levels()`: "the door's inner face"); the Wiegmann's inside depth may differ by a few millimeters, and the
+  window, the holder and these heights move with it. The distributor's data sheet lists the -2CNP as
   "2\" Beam Dump, Water-cooled, No Post" with a 2 in. aperture. The slant agrees with the review's own crossing
   (8.5 mm in 120 mm is 4.05°). The limits are confirmed a
   second way in Kentek's own manual (TRAP-IT operation manual, rev. 04/23, read directly): 2.00 in. target,
