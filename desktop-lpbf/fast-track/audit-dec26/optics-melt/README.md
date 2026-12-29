@@ -4,9 +4,10 @@ Asked in [issue 662](https://github.com/vertical-cloud-lab/digital-alloy-lab/iss
 laser, the hurrySCAN 25, the f = 254 mm f-theta lens, the window stack and the beam dump make three dense sub-size
 tensile bars, and what in this part of FT-1 could damage the laser or the head, hurt someone or cost a week?
 
-- **Audited:** PR 294's head `499a3a4` (`desktop-lpbf/fast-track/`), with PR 508 `c7437d4` (commissioning), PR 556
-  `6b4855a` (the scan controller's firmware and field calibration), PR 562 `85ab455` (build modules) and PR 653
-  `43c39a4` (scan controller) where they change this topic. All five heads were at the commits the request lists.
+- **Audited:** PR 294's head `499a3a4` (`desktop-lpbf/fast-track/`), with PR 505 `59cf1d8` (written procedures),
+  PR 508 `c7437d4` (commissioning), PR 556 `6b4855a` (the scan controller's firmware and field calibration), PR 562
+  `85ab455` (build modules) and PR 653 `43c39a4` (scan controller) where they change this topic. All six heads
+  were at the commits the request lists.
 - **Findings F1 to F11 were written cold,** before I opened the earlier reviews (`shop/rubber-duck-dec18.md`,
   `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`); that version is commits `af26180a` and
   `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
@@ -37,7 +38,7 @@ cost about a week or about $500. The rest is **later**.
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
 | F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 2.9 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build | Commissioning owner; before S1 |
 | F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design records that in one row of `control/io-list.csv` and nowhere else: no filter, regulator, tube, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the head's AIR port to the Jan 4 list (filter, regulator, flowmeter, tube), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
-| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's version of the same step leaves those crosses out, but ends in SCANLAB's correXion, which the custom controller cannot use | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
+| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, but end in SCANLAB's correXion, which the custom controller cannot use | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
 
 Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
 F13 (one small line to add). F1 and F14 are the two that could damage the used laser or head; both are fixed on
@@ -52,10 +53,14 @@ paper, before first light. Nothing else in this topic touches an order or machin
   `cad/vendor/laser-optics/FIDELITY.md` row "hurrySCAN input stack": a focusing turret (sleeve Ø54, brass focus ring,
   lock ring) with a Ø32 lens cell, between the 45° mirror block and the head's entrance. `process/README.md` §6: "The
   head's adjustable input lens must be set to infinity (collimated) for the LINOS lens, or it moves the focus."
-  - That sentence is all the design says about it. The measure-on-arrival list (`README.md` lines 1279-1332) does
-    not name it, nor do PR 508's 17 checks (c7437d4). The CAD and the BOM inventory keep the "hurrySCAN turret's
-    lens cell" in the beam path in every build state (`bom-full/out/inventory.csv`), and `bom-full/gaps.md` lists
-    the turret and its lens cell as open, drawn from listing photos.
+  - On PR 294 that sentence is all the design says about it. The measure-on-arrival list (`README.md` lines
+    1279-1332) does not name it, nor do PR 508's 17 checks (c7437d4). The CAD and the BOM inventory keep the
+    "hurrySCAN turret's lens cell" in the beam path in every build state (`bom-full/out/inventory.csv`), and
+    `bom-full/gaps.md` lists the turret and its lens cell as open, drawn from listing photos.
+  - PR 505's alignment procedure (59cf1d8, `procedures/06d-alignment.md`) does list it, as task A3: "The head's
+    input lens set to infinity (collimated)", with the guide laser, pass mark "as SCANLAB's manual sets it (gap:
+    the method isn't written down; the head came without its manual); A9 confirms it". It treats a wrong setting
+    as a moved focus only, and A9 is the ±1 mm focus ladder, which cannot see it (F3).
 - **What goes wrong:** FT-1 mounts IPG's own collimator on the mirror block's port, so a collimated 5 mm beam goes
   through whatever is in that turret. What is in it is not known. Two cases:
   - **A single lens that collimated a bare fiber end.** The path from the port to the lens cell is about 104 mm
@@ -168,7 +173,9 @@ paper, before first light. Nothing else in this topic touches an order or machin
 
 - **Place:** `control/ftctl/commission.py::focus_ladder` (499a3a4; unchanged on PRs 508, 556, 562, 649 and 653):
   `dz_mm=(-1.0, -0.5, 0.0, 0.5, 1.0)`. `control/README.md` §5: "one line per plate height from -1 to +1 mm". PR 508's
-  17 checks (c7437d4) have no focus pass mark.
+  17 checks (c7437d4) have no focus pass mark. PR 505's alignment procedure (59cf1d8) makes this ladder its task
+  A9 and leans on it three times: it "confirms" the head's input lens (A3), "finds the real focus" for the head's
+  height (A6), and is the re-check after any beam-path service (A16).
 - **What goes wrong:** with a 5 mm beam the spot is 76 µm and the Rayleigh range 3.88 mm. Across ±1 mm the spot
   grows 3.3 %, and a burned line's width changes by about 2 µm in 100. The ladder shows five lines that look the
   same wherever the focus is within several millimeters.
@@ -257,13 +264,16 @@ paper, before first light. Nothing else in this topic touches an order or machin
 
 ### F5. No S2 power-ladder procedure fits the dump that was bought (should-fix)
 
-- **Place:** three documents that do not agree.
+- **Place:** four documents that do not agree.
   - PR 508, `commissioning/README.md` §5 and `control/ftctl/commission.py::dump_circle_layer` (c7437d4): "Scan a
     closed Ø10 mm circle at the dump's center, continuously, at 1000 mm/s ... This spreads the heat on the absorbing
     cone ... read in EKSMA's manual".
   - `fast-track/README.md` (499a3a4) lines 722-760: the dump is Kentek's TRAP-IT ABD-2CNP (2 in. target, under
     150 W/cm²) behind Edmund's #21-027 lens (Ø6 mm, 5.4 mm clear aperture), "centered to ±0.5 mm". "Park the beam at
     the field's center: the lens is 6 mm across, so S2 fires no vectors into the dump."
+  - PR 505, `procedures/06d-alignment.md` tasks A7 and A8 (59cf1d8): the first emission and the power ladder go
+    into "the water-cooled dump (L9) on its stand", the beam circling "PR 508's Ø10 mm circle at (0, 0), 1000 mm/s",
+    and its rule 10 is "Never park the beam, on a plate or in the dump". No lens is mentioned.
   - `control/ftctl/config.py` `FIELDS` still sizes S2's field for the EKSMA's Ø66.3 aperture, and the supervisor
     refuses any mark slower than 100 mm/s, which a parked beam is.
 - **What goes wrong:**
@@ -289,7 +299,7 @@ paper, before first light. Nothing else in this topic touches an order or machin
   power density level". The same page says the rating "can increase up to 500 watts/cm2" with an external chiller
   "based on settings", so the target likely has real margin above 150; the design should not count on it without
   Kentek's settings.
-- **Smallest fix:** one procedure, written into PR 508 and `commission.py`.
+- **Smallest fix:** one procedure, written into PR 508, PR 505's A7 and A8, and `commission.py`.
   - Through the lens, either a Ø0.5 mm circle at 100 mm/s or more (0.02 W outside the lens's clear aperture, 0.3 W
     with the lens 0.5 mm off center; above the speed floor), or a parked dump exposure that the supervisor allows
     at S2 only.
@@ -350,7 +360,8 @@ paper, before first light. Nothing else in this topic touches an order or machin
   - A 3 to 5 mm spacer would now put the 52.6 mm ghost on the X mirror and lower k by 0.012 to 0.020, toward the
     cliff above. So leave the spacer out.
 - **Fix:** measure k along both axes at S2 and act on it as the review's action 4 says (blanks fine as drawn from
-  k 0.62; trimmed to x ±50 below it). My cold draft suggested re-boring MK-02b to Ø90; the review is right that
+  k 0.62; trimmed to x ±50 below it). PR 505's task A12 measures k with crosses along y only; add two along x (for
+  example at (±40, 0)), because the X mirror's k is the lower one and sets the clip at the bars' ends. My cold draft suggested re-boring MK-02b to Ø90; the review is right that
   this alone does not help, because the beam tube is Ø88 on the same center.
 
 ### F8. A ghost focus inside the lens (later)
@@ -565,12 +576,16 @@ paper, before first light. Nothing else in this topic touches an order or machin
 
   - PR 508's text is explicit: it leaves out the eight crosses "whose arms would reach into the 15 mm keep-out"
     and says "No mark at the lens axis itself ... it is the center of the keep-out". My count agrees with its
-    eight and its four.
+    eight and its four. PR 505's alignment procedure (59cf1d8) says the same in its rule 9, "No vector within
+    15 mm of (0, −30) ... a cross's arms included", and its task A11 burns PR 508's 73 crosses. So two of the
+    three documents have it right, and the third is the one that ships with the controller.
   - PR 556's grid goes to the controller directly (`card.load_layer`), not through the supervisor, so the
     keep-out is never checked. The controller's own field check (FW-7) is the bed's box, not the keep-out.
-  - PR 508's version cannot simply be used instead: its acceptance step hands the measurements to SCANLAB's
-    correXion pro to write an RTC correction file. With the custom controller, the table comes from PR 556's
-    `fieldcal`. So the version an operator will reach for is the one with the cross on the axis.
+  - PR 508's and PR 505's versions cannot simply be used instead: their acceptance step hands the measurements to
+    SCANLAB's correXion pro to write an RTC correction file. With the custom controller, the table comes from PR
+    556's `fieldcal`, and `calibration.md` is the only place that says how. So the version an operator will reach
+    for is the one with the cross on the axis, and the only thing between it and the laser is a person checking
+    113 crosses by eye against rule 9.
 - **How much comes back.** On the axis the beam meets the plate square on, at focus, which is the one geometry
   where a flat surface sends the beam back along its own path.
   - The design's own study, quoted in `control/ftctl/backref.py` (499a3a4): "a polished plate returns 274-311 W
@@ -600,8 +615,8 @@ paper, before first light. Nothing else in this topic touches an order or machin
     no build scans there.
   - Burn the grid through the supervisor's release checks (`cfg.for_state("S2")`), so that a wrong offset or a
     changed grid is refused and not burned.
-  - Make check 7 and `calibration.md` one procedure, with one grid, one power and one pass mark (they differ in
-    all three: 73 crosses at 50 W and ±50 µm against 113 at 40 W and ±75 µm).
+  - Make check 7, PR 505's A11 and `calibration.md` one procedure, with one grid, one power and one pass mark
+    (they differ in all three: 73 crosses at 50 W and ±50 µm against 113 at 40 W and ±75 µm).
   - The same holds for the larger grid that F12 asks for before a T3 build.
 - **Who, when:** the `ftctl` owner (PR 556) and the commissioning owner (PR 508); before the grid is burned at S2.
 
@@ -687,14 +702,15 @@ paper, before first light. Nothing else in this topic touches an order or machin
 
 Read after the cold pass was pushed: `shop/rubber-duck-dec18.md` with `shop/duck/` and `shop/jan4-changes/`
 (499a3a4; called "the Dec 18 review" above), `assumptions-audit/` (PR 561, 7df1093), `ablation/` (PR 564, 1edb650)
-and `study-rev-a1/review/system/` (PR 653, 43c39a4). A helper read all 2,292 lines of the Dec 18 review against my
+and `study-rev-a1/review/system/` (PR 653, 43c39a4). PR 505's written procedures (59cf1d8) are not a review, but
+I read its alignment procedure only after the cold pass too, and it changes two labels (F1 and F14). A helper read all 2,292 lines of the Dec 18 review against my
 findings; I read the passages it pointed to myself before writing this.
 
 ### 6.1 Each finding, labeled
 
 | # | Label | Where an earlier review has it | What is new here, or still open |
 |---|---|---|---|
-| F1 | **new** | Nowhere. The Dec 18 review has no word on the turret or its lens, and the questions drafted for SCANLAB do not ask | All of it |
+| F1 | **new** as a hazard; the setting is a listed gap | No review has it. PR 505's alignment procedure lists "the head's input lens set to infinity" as task A3 with its method a gap; the Dec 18 review has no word on the turret, and the questions drafted for SCANLAB do not ask | That the lens may focus inside the head, that a single lens has no infinity setting, the pass mark, and that A3's confirming test (the ±1 mm ladder) cannot see it |
 | F2 | **new** (the seam); the rule is known | The Dec 18 review §2: the inward hatch "has to stay on". PR 653's system review (its F12, F13): the turned T3 program is refused on 242 of 366 layers, "I did not trace why" | Where the cut ends land, the unmelted gap, and the hatch angles that steer the seam out of the gauge sections |
 | F3 | **new** | Nowhere. `process/README.md` names a ladder on a tilted plate for rung 1, with no routine and no pass mark | All of it |
 | F4 | **new** to the fast-track reviews; known in the parent design | `desktop-lpbf/optics.md` flagged the lens's own heating; PR 561's thermal-lens rows (C04) cover the window and slide only; the Dec 18 review has nothing | The size while hatching, the maker's "optical glass" listing, the measurement to make |
@@ -707,7 +723,7 @@ findings; I read the passages it pointed to myself before writing this.
 | F11 | **new** | Nowhere | All of it |
 | F12 | **partly known** | The Dec 18 review §6 notes that the guide beam is red and the lens's lateral color unpublished, for centering the dump lens | Its size, and what it does to check 1's scale mark |
 | F13 | **new** | The requirement is in `control/io-list.csv`; no review noticed that nothing supplies it | All of it |
-| F14 | **new** (known and fixed in PR 508's own text, undone on PR 556) | PR 508's check 7 leaves the keep-out crosses out. PR 653's system review ran PR 508's 9 × 9 grid through the controller and did not look at PR 556's | That the controller's own grid has the cross, and that PR 508's version ends in a SCANLAB tool the custom controller cannot use |
+| F14 | **new** (the rule is known and kept in PRs 505 and 508, and broken on PR 556) | PR 508's check 7 and PR 505's rule 9 leave the keep-out crosses out. PR 653's system review ran PR 508's 9 × 9 grid through the controller and did not look at PR 556's | That the controller's own grid has the cross, and that the other two versions end in a SCANLAB tool the custom controller cannot use |
 
 ### 6.2 Earlier conclusions I think are wrong, or not supported
 
