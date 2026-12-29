@@ -1,0 +1,55 @@
+{
+ "what": "Audit 3's own check of F14 (its pr556_grid_run.py, unchanged) on PR 556's control folder at 6b4855a3, before and after patches/pr-556/0001-calibration-grid-keep-out.patch: the grid as calibration.md step 2 builds it, asked of the supervisor's back-reflection rule and loaded to the simulated controller on the s2cal bed.",
+ "tests": {
+  "before": "586 passed, 25 skipped (PR 556's control tests in a copy holding only control/ and process/out)",
+  "after": "612 passed, 1 skipped (the same tests in a full checkout with the patch, 2 of them new)"
+ },
+ "before": {
+  "lens_axis_mm": [
+   0.0,
+   -30.0
+  ],
+  "keepout_mm": 15.0,
+  "grid_points": 113,
+  "marks": 228,
+  "power_W": [
+   40.0
+  ],
+  "speed_mm_s": [
+   500.0
+  ],
+  "marks_inside_keepout": 25,
+  "nearest_mm": 0.0,
+  "supervisor_check_errors": [
+   "layer 0: 25 of 228 vectors within 15 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-0.60, -30.00) -> (0.60, -30.00) mm"
+  ],
+  "controller": {
+   "accepted": true,
+   "marks_loaded": 228,
+   "list_time_s": 0.867
+  }
+ },
+ "after": {
+  "lens_axis_mm": [
+   0.0,
+   -30.0
+  ],
+  "keepout_mm": 15.0,
+  "grid_points": 101,
+  "marks": 204,
+  "power_W": [
+   40.0
+  ],
+  "speed_mm_s": [
+   500.0
+  ],
+  "marks_inside_keepout": 0,
+  "nearest_mm": 15.243359209832983,
+  "supervisor_check_errors": [],
+  "controller": {
+   "accepted": true,
+   "marks_loaded": 204,
+   "list_time_s": 0.785
+  }
+ }
+}
