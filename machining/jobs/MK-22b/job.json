@@ -1,0 +1,151 @@
+{
+ "part": "MK-22b",
+ "title": "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
+ "part_step": "inputs/MK-22b-pr364.step",
+ "stock": {
+  "lo": [
+   -44.45,
+   -44.45,
+   -2.0
+  ],
+  "hi": [
+   44.45,
+   44.45,
+   38.0
+  ],
+  "material": "6061-T6511 bar 3-1/2 x 3-1/2 in. (88.9 square), sawn 40 long"
+ },
+ "res": 0.25,
+ "leftover_min_mm": 0.6,
+ "features": [
+  {
+   "name": "the 1.5 mm slot (no program cuts it: the route saws it after the mill)",
+   "lo": [
+    12.0,
+    -1.0,
+    9.0
+   ],
+   "hi": [
+    30.0,
+    1.0,
+    36.5
+   ]
+  },
+  {
+   "name": "the M4 clamp-screw thread (tapped by hand)",
+   "lo": [
+    21.0,
+    -7.0,
+    19.0
+   ],
+   "hi": [
+    27.0,
+    7.0,
+    25.0
+   ]
+  }
+ ],
+ "ops": [
+  {
+   "id": "A",
+   "title": "setup A: plate face up",
+   "machine": "DM-1",
+   "program": "inputs/O12221_MK-22b_A.nc",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "hold": {
+    "vise": "DX6",
+    "clamp": "y",
+    "faces": [
+     -44.45,
+     44.45
+    ],
+    "jaw_top": -12.0,
+    "parallels_top": -38.0
+   }
+  },
+  {
+   "id": "B",
+   "title": "setup B: sleeve end up",
+   "machine": "DM-1",
+   "program": "inputs/O12222_MK-22b_B.nc",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "hold": {
+    "vise": "DX6",
+    "clamp": "y",
+    "faces": [
+     -42.0,
+     42.0
+    ],
+    "jaw_top": 6.5,
+    "parallels_top": 0.0,
+    "parallels_inset": 0.5,
+    "parallels_t": 3.0
+   }
+  },
+  {
+   "id": "C",
+   "title": "setup C: boss side up",
+   "machine": "DM-1",
+   "program": "inputs/O12223_MK-22b_C.nc",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "hold": {
+    "vise": "DX6",
+    "clamp": "x",
+    "faces": [
+     -42.0,
+     42.0
+    ],
+    "jaw_top": 14.77,
+    "parallels_top": -42.0
+   }
+  }
+ ]
+}

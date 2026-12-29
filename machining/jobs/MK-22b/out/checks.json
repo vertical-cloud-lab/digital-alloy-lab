@@ -1,0 +1,126 @@
+{
+ "part": "MK-22b",
+ "res_mm": 0.25,
+ "ops": {
+  "A": {
+   "title": "setup A: plate face up",
+   "machine": "DM-1",
+   "program": "inputs/O12221_MK-22b_A.nc",
+   "findings": [],
+   "removed_mm3": 23833.0,
+   "cycle_min": 1.1
+  },
+  "B": {
+   "title": "setup B: sleeve end up",
+   "machine": "DM-1",
+   "program": "inputs/O12222_MK-22b_B.nc",
+   "findings": [
+    {
+     "level": "warn",
+     "kind": "fixture",
+     "tool": 11,
+     "lines": [
+      8370
+     ],
+     "text": "T11 4.50 mm drill passes 1.2 mm from the parallel (line 8370)"
+    },
+    {
+     "level": "warn",
+     "kind": "fixture",
+     "tool": 2,
+     "lines": [
+      5581
+     ],
+     "text": "T2 1/2 in. [12.7 mm] 3-flute carbide end mill passes 1.5 mm from the fixed jaw (line 5581)"
+    },
+    {
+     "level": "warn",
+     "kind": "fixture",
+     "tool": 2,
+     "lines": [
+      5536
+     ],
+     "text": "T2 1/2 in. [12.7 mm] 3-flute carbide end mill passes 1.5 mm from the moving jaw (line 5536)"
+    }
+   ],
+   "removed_mm3": 215186.0,
+   "cycle_min": 8.66
+  },
+  "C": {
+   "title": "setup C: boss side up",
+   "machine": "DM-1",
+   "program": "inputs/O12223_MK-22b_C.nc",
+   "findings": [
+    {
+     "level": "fail",
+     "kind": "holder",
+     "tool": 11,
+     "lines": [
+      27
+     ],
+     "text": "T11 3.30 mm drill: the holder (CAT40 ER32 collet chuck) meets the part, 3908 mm\u00b3 over 3 moves, line 27"
+    },
+    {
+     "level": "fail",
+     "kind": "rapid: holder",
+     "tool": 11,
+     "lines": [
+      27
+     ],
+     "text": "T11 3.30 mm drill: the holder meets the part during a rapid, 5688 mm\u00b3 over 5 moves, line 27"
+    }
+   ],
+   "removed_mm3": 146.0,
+   "cycle_min": 0.06
+  }
+ },
+ "leftover": {
+  "left": [
+   {
+    "volume_mm3": 589.0,
+    "thickness_mm": 1.5,
+    "lo": [
+     13.5,
+     -0.7,
+     10.0
+    ],
+    "hi": [
+     29.0,
+     0.8,
+     36.0
+    ]
+   },
+   {
+    "volume_mm3": 100.4,
+    "thickness_mm": 1.41,
+    "lo": [
+     19.3,
+     -8.5,
+     8.0
+    ],
+    "hi": [
+     23.8,
+     -6.0,
+     36.0
+    ]
+   },
+   {
+    "volume_mm3": 89.6,
+    "thickness_mm": 1.12,
+    "lo": [
+     19.3,
+     6.0,
+     8.0
+    ],
+    "hi": [
+     23.3,
+     8.5,
+     36.0
+    ]
+   }
+  ],
+  "gouged": []
+ },
+ "part_volume_mm3": 76883.0,
+ "final_volume_mm3": 77675.0
+}
