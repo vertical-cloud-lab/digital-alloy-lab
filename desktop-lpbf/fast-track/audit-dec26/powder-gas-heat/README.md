@@ -278,7 +278,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   as it is on the machine as bought ([`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py)): PR 510 with
   `now_set()` and PR 556 both stop at time zero with `O2_HIGH`, "o2_pct signal lost (4-20 mA loop below 3.6 mA)",
   having used no argon; PR 562 with `pct_fitted = False` runs a build through, and has no `now_set()`. The repo's own
-  `simulate --now` passes only because the simulator supplies the sensor that was not bought.
+  `simulate --now` passes only because the simulator supplies the sensor that was not bought. PR 510 also says of
+  itself "No command runs a build on the machine yet": a `run` command that builds the supervisor from the real
+  backends "is still to write" (`control/README.md:1159-1161`).
 - **Smallest fix:** one branch with `now_set()`, `pct_fitted = False` and the scan driver together, run end to end
   on the simulator with the bought set; or buy the percent sensor (G6) on Jan 4. The software route is the quicker
   one: G6 is a second room monitor, a diffusion sensor, and on the exhaust it "needs a flow cap or a hood over the
@@ -347,7 +349,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      nearer the middle case. With a percent sensor PR 510 bda5bdc opens it at 1.5 % (`config.py:37`),
      still 1.5 times the top range. The manual gives no recovery time after such an exposure, only that the time
      to a true reading grows with it (§7.1), so on the as-bought machine the purge's end waits on a cell that has
-     just been over-ranged, with 20 L/min running.
+     just been over-ranged, with 20 L/min running. And no timer setting avoids it while the sample is taken at the
+     check valve's tap: the exhaust line does not flow during the purge, so the first 0.24 L the cell draws is
+     that line's own content, air on a machine that stood open, for 1.8-2.8 min at the purge's sample flow
+     ([`checks/purge_time.py`](checks/purge_time.py) §3).
   8. **Its power (new; found in the second pass; check before it is first powered from the cabinet).** The
      wiring feeds the analyzer 24 V DC on terminals 29 and 30 (PR 506 2837a3a `wiring/make_wiring.py:205, 720`;
      `control/io-list.csv:60`). The maker labels those terminals BAT+ and BAT− (§2.2.1) and sells a built-in NiMH
@@ -380,8 +385,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   Lock the range by hand on the top range (A1 + A3 keys) and set `analyzer_range_ppm` to it. Give the analyzer its own
   port high on the box or on the vent line ahead of the ball valve, with an in-line filter, and a small pump with a
   0.1-1 L/min rotameter on its outlet. Set SW6-1 on and wire the permit through 27-26. Span it at Provo's pressure.
-  Open the cell no earlier than the slow-mixing time to its top range (11 min at 20 L/min), and let the rotameter on
-  its outlet, not a high first reading, prove that it is sampling; or buy the percent sensor (G6) and open at 1 % or
+  Open the cell no earlier than the slow-mixing time to its top range (11 min at 20 L/min), which helps only once the
+  port is off the exhaust line (point 7), and let the rotameter on its outlet, not a high first reading, prove that
+  it is sampling; or buy the percent sensor (G6) and open at 1 % or
   less (O-1 says what G6 still needs). Decide the span gas before Jan 4: buy it with its regulator and a span port now
   (about $530 by PR 517's figures, and its regulator "Typically ships in 2 weeks"), or write down that the first
   builds' oxygen numbers are unchecked and take the span steps out of check 9.
@@ -1032,8 +1038,14 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   (2.4 W/K) against the FE's 23 W and 2.0 W/K; heat capacities 409 and 614 J/K against 404 and 616; 8.3 kJ a layer.
 - **Heater supply.** Eight 50 W cartridges on the 600 W supply; holding duty 16 % (plate) and 39 % (block).
 - **The limit chain.** With its probe in the plate, the CN708 trips K2 in every single-relay fault (H-1's model).
-- **Purge arithmetic.** Perfect mixing: 6.3 min to 1,000 ppm at 20 L/min; the time is not the problem, knowing it
-  is done is (O-2).
+- **Purge time to the oxygen target.** At 20 L/min the box reaches 1,000 ppm somewhere between one volume of argon
+  (1.2 min, pure displacement) and 5.3 volumes (6.2-6.5 min, perfect mixing). The design's CFD gives 2.6-3.1 min
+  with all the flow through the low diffuser. As bought 8 of the 20 L/min enter through the nozzle, and the CFD's
+  nearest case to that came out at the well-mixed time, so expect 6-7 min. A slow pocket cannot stretch it far: at
+  its worst exchange rate half a liter adds half a minute, and the early 13-31 min allowance would need 2.8-7.7 L of
+  pocket, which this box does not have (the block stands on standoffs, so the bore under the platen is open to
+  the box). A purge costs 1-2 % of a cylinder. So the time is not the problem; knowing that it is done is (O-2)
+  ([`checks/purge_time.py`](checks/purge_time.py)).
 - **Altitude.** 85.6 kPa is used throughout; 86 L/min in the box is 73 std L/min.
 - **Flow cap and feed line.** The No. 81 orifice's 96.7 std L/min and the RMC-104's readings (184 and 45 SCFH)
   reproduce. (The orifice itself is not on the Jan 4 list: G-9.)
@@ -1368,3 +1380,4 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when; and which argon valve a safe stop leaves open |
 | [`checks/monitor_tcs_as_bought.py`](checks/monitor_tcs_as_bought.py) | runs the supervisors of PR 510 and PR 562 with the Pi's four thermocouple inputs open, as they are with MON6 deferred |
 | [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
+| [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs |
