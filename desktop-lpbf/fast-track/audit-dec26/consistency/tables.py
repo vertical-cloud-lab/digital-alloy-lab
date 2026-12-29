@@ -460,6 +460,18 @@ CON_C = [
      "the first attempt's helper found 11 mm from the same files with its own code (checks/pr506_drawings_helper.csv, row 8); the retry run recomputed it from PR 294's and PR 506's constants",
      "move the camera's gland where no rail runs and no nut meets another: for example u about 400, w 100 (clear of both rails, 55 mm from the nearest gland), or the right side above its top row; correct the basis note. Or leave the hole uncut while the camera is deferred",
      "PR 506's next pass", "before the cabinet's bottom is drilled"),
+    ("C-45", "dimension", "The scan-head frame's cut lengths: the parts list's text against the model-generated BOM",
+     "PR 294 499a3a4 parts.csv E4 (252ca988, Dec 17; the same on PRs 498, 504, 517, 562), copied into shop/out/order-now.csv and budget-35k/out/order-now-cap.csv; cad/vendor/enclosure-frame/FIDELITY.md line 138 (c19d190c)",
+     "'30-3030 5.34 m in 16 pieces ... 45-4545 2.64 m in 4 posts (2 x 760, 2 x 561 mm)'; FIDELITY.md: front posts 760, back 561, 'side diagonals 576 mm at 60.4 deg'",
+     "PR 294 499a3a4 bom-full/lines/frame.csv lines 4 and 8 (77009bd0, Dec 17), counted from the model (cad/ft_model.py lines 984-986: the front posts stand on #409's 5/8 in. foot plates)",
+     "front posts 2 x 753.2 ('on B2's foot plates') and back 2 x 561.0 = 2,628.4 mm, the Jan 4 list's 2,629 (B0023); the 16 pieces of 30-3030 total 5,286.9 mm, the side diagonals 389.6 and 439.8. The Jan 4 list's merged 30-3030 row (B0376, 12,520 mm, 30 cuts) names only the cabinet stand's four lengths; the other 26 are in the BOM lines' count notes",
+     "the BOM lines (generated from the model after #409)",
+     "the 760 and 576 are #350's, before the foot plates and the braced gantry; a front post cut to 760 is 6.8 mm long, which a saw fixes, but an order placed from the parts list's text has no lengths for the other pieces",
+     "later (take the 80/20 cut list from the BOM lines after the feet decision, C-01c)",
+     "read on the files",
+     "the arithmetic: 2 x 753.2 + 2 x 561.0 = 2,628.4, the quantity the list orders, against 2,642 for 760 and 561; the 30 cuts of B0377 are the BOM lines' 16 + 6 + 4 + 4 pieces; the retry run's own geometry of the cabinet table gives the BOM's 369.9, 688, 197.1, 168.5 and 61.6",
+     "send 80/20 the per-piece lengths from bom-full/lines/frame.csv and electrical.csv (with C-01c's eight changes if the feet stay) and correct parts.csv E4 and FIDELITY.md",
+     "whoever places the 80/20 order (with C-01c)", "Jan 4"),
 ]
 
 

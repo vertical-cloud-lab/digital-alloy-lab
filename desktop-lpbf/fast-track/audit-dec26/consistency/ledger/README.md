@@ -251,6 +251,8 @@ M1 in [`../merge/README.md`](../merge/README.md). Both change what the ledger sa
   chiller and the Wiegmann box come from search listings only.
 - The merged plan against the cap: `budget.py` needs a hand merge first.
 - The 80/20 cut list, fastener counts and the made parts' quotes, beyond the rows that differ between branches.
+  (The retry run later read the cut list: the BOM lines carry all 30 lengths of 30-3030 and the four posts;
+  `parts.csv` E4's text is stale, C-45.)
 - Whether any `parts.csv` price has moved since it was read; nothing was re-read.
 - Cold rule: `shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/` and
   `study-rev-a1/review/system/` were not opened. `cooling/series.md`'s header and the Jan 4 change files quote

@@ -4,7 +4,7 @@ Issue 660. Audited 2026-12-28 and 29 (UTC) on PR 294 (`499a3a4`) and thirteen op
 worktree under `/tmp` (nothing merged or pushed) and comparing every part, dimension, connector, wire, setpoint and
 price that two places state differently. Nothing here was measured on hardware. No design file, order or other PR
 was edited. The first run stopped at 02:27 UTC on Dec 29 when its allowance ran out; a retry run carried on from
-its last push, and what it added or corrected is marked "retry run" (C-16, C-38 to C-44, the nine PRs outside the
+its last push, and what it added or corrected is marked "retry run" (C-16, C-38 to C-45, the nine PRs outside the
 list, three design-of-record commits).
 
 **Is this part of FT-1 ready for the Jan 4 orders and machining? Ready after named changes.** No finding stops
@@ -101,7 +101,7 @@ machined as planned. The named changes:
 | By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord; a six-hole station with a PERMIT RESET button; the heartbeat's Pico, lead and a USB hub; drop the old piston's bracket pieces), then regenerate the Jan 4 list; replace the stack-light plate's file (B0429) with PR 506's | whoever keeps the ledger | L01-L08, E-14, C-28, C-29, C-42 |
 | By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change. Without it, a timer alone says the box is back at air before the lid opens, and nothing in the gas design moves or meters that air (C-35) | Sterling | C-26, C-35 |
-| Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made. Hold the cut-outside row for the deck plate MK-01 until its stud holes are the model's (it can wait until Jan 7); the cover MK-02e can be ordered and faced to the door's measured height. Put the larger-bore exhaust parts back on the list if the T3 bed is to run | Sterling | C-01, C-13, C-07 |
+| Jan 4 | Order; send 80/20 the per-piece lengths from the BOM lines, not `parts.csv`'s E4 text (C-45). Hold the frame's box rails, the bench and the screw and rails if their decision is not made. Hold the cut-outside row for the deck plate MK-01 until its stud holes are the model's (it can wait until Jan 7); the cover MK-02e can be ordered and faced to the door's measured height. Put the larger-bore exhaust parts back on the list if the T3 bed is to run | Sterling | C-01, C-13, C-07, C-45 |
 | Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs (the door program first), MK-01's stud holes and clamp cups, MK-02e and MK-10a from the Wiegmann's CAD file and the box itself, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports, with the relief moved off the door's gasket; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-37, C-12 |
 | Jan 4-7, the day the cut-outside rows are ordered | Export the cut files from the merged drawing source that day. The only committed file of the head-plate top flange MK-09d is 72 mm wide where the source draws 95 mm with a slot over the head's power plug | whoever places the rows | C-34 |
 | By Jan 6 (drawn) and Jan 11 (made) | The Kentek dump's stand and its lens holder, or buy Kentek's stand and make only the holder. The stand on PR 517 (MK-31) is for the EKSMA dump | Sterling says which; a CAD run on PR 294 | C-32 |
@@ -898,6 +898,7 @@ sheet (the vendor's page refused the runner and a search found none).
 | C-42 | The stack-light plate: the Jan 4 list's B0429 has D4 stud holes, a D12 cable hole and D6.6 for an M6 into the post; PR 506's has D3.4, D13 (PATLITE's hole is D12.5), D13 for an M12 into the post's tapped 10 mm core and a dowel. PR 506 does not change B0429 | PR 506's plate | replace B0429's file before the Jan 4 order; add the back-right post's M12 tap to the frame's cut list |
 | C-43 | The UPS's second cord: PR 500 (`install/ups.md` lines 153-155, 264-265) says its gland and X0 belong to PR 506's wiring; PR 506 assigns all 11 glands, adds one for the camera and none for the cord | neither | a twelfth gland and X0 in PR 506's lists, or a spare named in PR 500 |
 | C-44 | The camera's new M32 gland hole in the cabinet's bottom (PR 506: u 575, w 100, "clear of ... the stand") lands 11.25 mm over the cabinet table's right rail, whose top is 30 mm under the bottom (`cad/ft_electrical.py` `TABLE`, PR 294): no M32 gland fits there. The helper's 25 mm shift puts its nut on the stack light's gland | the model's table | move the hole (for example u about 400, w 100, clear of both rails) or leave it uncut while the camera is deferred |
+| C-45 | The scan-head frame's cut lengths: `parts.csv` E4 (on five heads) and `FIDELITY.md` give the posts as 2 x 760 and 2 x 561 mm and the 30-3030 as 5.34 m; the model-generated BOM lines give 2 x 753.2 (the front posts stand on #409's foot plates) and 2 x 561.0, the 2,629 mm the list orders, and 5,286.9 mm. The Jan 4 list's merged 30-3030 row names only the cabinet stand's four lengths of its 30 cuts | the BOM lines | send 80/20 the per-piece lengths from `bom-full/lines/` (with C-01c's eight changes if the feet stay); correct E4 |
 | E-06 | The as-bought piston's two 24 V switches have no feed in PR 506's wire list, which has one spare terminal (the helper rated this should-fix; I lowered it: the consequence is suspected and is a day's work at most) | | two terminals in PR 506's wire list |
 | E-07 to E-13 | one analog channel claimed twice after merge; RTC rows in the I/O list; heater bus sized two ways; heartbeat 10 or 20 Hz; a 5 V input between 24 V terminals; stale power-budget rows and no USB hub; three ground schemes for the head's link | see [`electrical/`](electrical/README.md) | |
 | L09 to L19, M3, M6 | breakers, balance, cylinder deferral worded twice, fallback card price, lockouts, frame hardware | see [`ledger/`](ledger/README.md) | |
@@ -931,16 +932,17 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-99 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
-C-08, E-01, C-22 and C-27), 38 should-fix, 53 later. Each row gives both places, both values, which is current and
-why, and how it stands against the earlier reviews. Twenty-two rows were added on Dec 29: nine from the comparison
+100 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 8 must-fix rows (five facets of
+C-08, E-01, C-22 and C-27), 38 should-fix, 54 later. Each row gives both places, both values, which is current and
+why, and how it stands against the earlier reviews. Twenty-three rows were added on Dec 29: nine from the comparison
 (C-01f, C-26 to C-31), three from building every made piece on four branches and importing the committed STEP
 files (C-32 to C-34), one from following the transmitter's deferral into the gas design (C-35), one from
 reading the trace oxygen analyzer's manual against the software's scale for it (C-36), and one from running the
 check PR 506 asks for on its relief hole (C-37), and seven from checking PR 506's own part drawings against
 the model (C-38 to C-44: found by the first attempt's last helper, re-checked by the retry run with its own
 arithmetic, [`checks/pr506_drawings.py`](checks/pr506_drawings.py) and, for C-44, the cabinet's and the table's
-coordinates in `cad/ft_electrical.py`; all later).
+coordinates in `cad/ft_electrical.py`; all later), and one from reading the frame's cut lengths against the
+model-generated BOM (C-45, later).
 
 ## A safe merge order, and what each step raises
 
@@ -1183,9 +1185,9 @@ and where the earlier review has it, is in [`earlier-reviews.md`](earlier-review
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 38 | 16 | 21 | 1 | 0 |
-| Later | 53 | 30 | 17 | 6 | 0 |
+| Later | 54 | 31 | 17 | 6 | 0 |
 | Merge items M1 to M7 | 7 | 5 | 2 | 0 | 0 |
-| All | 106 | 52 | 46 | 8 | 0 |
+| All | 107 | 53 | 46 | 8 | 0 |
 
 Four of the box rows (C-01a, c, d and f) are counted as known on the strength of the Dec 12 chamber study, which
 is not one of the four reviews but had the Wiegmann's fit before any of them.
@@ -1316,7 +1318,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | File | What |
 |---|---|
 | [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table (75 rows) |
-| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (99 rows), with which value is current, why, and how it stands against the earlier reviews |
+| [`contradictions.md`](contradictions.md), `.csv` | every contradiction (100 rows), with which value is current, why, and how it stands against the earlier reviews |
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |

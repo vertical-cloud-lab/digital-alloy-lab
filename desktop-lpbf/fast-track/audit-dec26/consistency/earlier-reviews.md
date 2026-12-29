@@ -24,9 +24,9 @@ still open" and the note says which part is new.
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 38 | 16 | 21 | 1 | 0 |
-| Later | 53 | 30 | 17 | 6 | 0 |
+| Later | 54 | 31 | 17 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 106 | 52 | 46 | 8 | 0 |
+| All | 107 | 53 | 46 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -208,6 +208,8 @@ Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own dr
   list's stack-light plate is the old hole set (C-42); and PR 500 and PR 506 each leave the UPS's gland to the
   other (C-43); the camera's new gland hole in the cabinet's bottom lands on the cabinet table's rail (C-44). All
   later ([`checks/pr506_drawings.py`](checks/pr506_drawings.py)).
+- **The frame's cut lengths (C-45, new; retry run).** No review compares `parts.csv`'s E4 text (posts 2 x 760
+  and 2 x 561 mm) with the model-generated BOM (2 x 753.2 and 2 x 561.0), which is what the Jan 4 list orders. Later.
 
 ## Not checked
 
