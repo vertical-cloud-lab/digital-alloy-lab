@@ -40,7 +40,8 @@ Words used below, for a reader new to the design:
   so a lower k means a wider cone of beam positions at the window.
 - **MK-** numbers are the made parts in the CAD and shop lists: MK-02b the window flange, MK-09 the scan head's
   mounting plates, MK-10 the beam tube with its lens collar (MK-10c), MK-18b the anodized calibration plate,
-  MK-31 the dump's stand. **NIR II** is Edmund's broadband anti-reflection coating on the window.
+  MK-31 the dump's stand. **NIR II** is Edmund's broadband anti-reflection coating on the window. **A35** is the
+  Jan 4 order list's line for the dump's diverging lens.
 
 ## 1. Findings
 
@@ -53,7 +54,7 @@ cost about a week or about $500. The rest is **later**.
 | F2 | **should-fix** | The supervisor's default back-reflection rule cuts each hatch line at the point nearest the lens axis and runs both halves toward it. On the T3 flat bars that puts 6,000 to 14,000 pairs of vector ends, with no overlap and no sky writing, inside each bar's reduced section, the 32 × 6 mm waist that is machined into the blank and holds the 25 mm gauge length ("gauge section" below). As planned there are none | For tensile builds, hatch only at 50° to 60° either side of the bar's axis (30° to 60° for upright bars): the seam then misses every gauge section, with no code change. For coupons, overlap the halves and retune the off delay; section one seam before any tensile build | Commissioning owner before the first pads (PR 508's check 15, where the nominal pad sits on the seam); recipe and `ftctl` owners before the first tensile build (late January). It touches no order |
 | F3 | **should-fix** | The first-light focus ladder steps the plate ±1 mm. The beam's Rayleigh range is 3.88 mm, so the spot changes 3 % across the whole ladder: it cannot find the focus. No commissioning check has a focus pass mark or a hot-against-cold focus test | Ladder from −8 to +8 mm in 1 mm steps (or one line on a plate tilted 10°); pass mark ±1 mm; repeat after 5 min of hatching at 255 W | Commissioning (PR 508) owner; before S2 |
 | F4 | **should-fix** | The f-theta lens's own heating is not in the fast-track plan. Its glass and CW rating are not published. For crown glass my model gives 0.3 to 1.5 Rayleigh ranges of focus shift while hatching at 255 W, astigmatic and changing within a layer, and 6 to 20 mm for a beam parked at 400 W | Measure it: F3's hot-against-cold ladder at S2. Buy nothing until it is measured. The CAD already lets the head go about 4 mm down and 20 mm up with the beam tube closed | Commissioning owner at S2 |
-| F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts more than 94 % of the power on the lens's rim and holder, and without the lens it is five to nine times Kentek's 150 W/cm². The README says to park the beam instead, which the supervisor's 100 mm/s floor refuses. The stand and the lens holder for the Kentek are drawn nowhere, and PR 517's shop plan still makes the EKSMA's stand on Jan 6-7 | One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only); the target 140 to 155 mm below the lens, with its center on the slanted beam (about 10 mm toward +y from the point under the lens); a burn-paper check of the spot first. Draw the Kentek's stand and lens holder that way, and leave PR 517's MK-31 unmade | Commissioning owner, by the Dec 30 decision on how S2 runs; CAD and fab owners for the stand and holder, before the shop's first day (Jan 6) |
+| F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought, and the README's lens layout does not fit the box. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts more than 94 % of the power on the lens's rim and holder, and without the lens it is five to nine times Kentek's 150 W/cm². The README parks the beam instead, which the supervisor's 100 mm/s floor refuses, and it draws the dump as a flat target 137 mm or more below the lens. The dump is a cylinder 114 mm long (138 mm with its fittings) that stands on the deck: the beam meets its absorber about 47 mm under the lens at about 930 W/cm², six times Kentek's limit, so the lens on the Jan 4 list (A35, f = −12 mm) is the wrong focal length. The stand and the lens holder for the Kentek are drawn nowhere, and PR 517's shop plan still makes the EKSMA's stand on Jan 6-7 | Measure the dump when it arrives and lay it out in the box before A35 is ordered: a lens of about −6 mm with the slide holder out, and elbows under the dump, meet the limit. One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only), with a burn-paper check of the spot first. Draw the Kentek's stand and lens holder, and leave PR 517's MK-31 unmade | Whoever orders on Jan 4 (the lens); commissioning owner, by the Dec 30 decision on how S2 runs; CAD and fab owners for the stand and holder, before the shop's first day (Jan 6) |
 | F6 | later (cheap) | A 255 W command puts 221 to 237 W on the powder. Until the laser's power table is measured, a command is watts at the laser, and the lens, mirrors, window and slide take 10 to 13 % of it. Once the table is measured (under the lens, with the window and slide out), the window and the uncoated slide still take 7 to 8.5 % | Command each recipe's power divided by the stack's transmission: 0.92 to 0.93 by calculation (uncoated slide 0.934, window 0.98 to 0.994). The dump can confirm it only to about ±2.5 to 5.5 %, from readings at 300 W or more with the window and slide in and out, on F5's small circle (PR 508's check 4 takes the second reading only when the laser reads low) | Recipe owner; before the first coupons |
 | F7 | later | At the far corners of bar 3 the beam grazes the window flange's Ø88 bore. With k from the data sheet (0.58 to 0.60 along y) the clip is anywhere from under 1 W to 18 W at 400 W (the Dec 18 review's ray trace), and it climbs steeply below that | Measure k along x and y at S2 before any T3 build, as the Dec 18 review says; leave out the 3 to 5 mm spacer under the head that an older note suggests | Commissioning owner; before T3 (February) |
 | F8 | later | The window's lower-face ghost comes to a focus 4 mm inside the lens's last surface, over half of bar 1, and stays in one place whenever a beam is parked under the window. With the window's NIR II coat it is 31 to 112 kW/cm² at 255 W; with the uncoated alternate window it is 380 to 600 | Never run above about 100 W with the uncoated alternate (#17-561); park a beam only with the window and slide out, as the README says (F5's small circle spreads the ghost 33 times and may keep them in); look at the lens's protective glass after the first full-power hour | Whoever orders on Jan 4; operator |
@@ -66,9 +67,9 @@ cost about a week or about $500. The rest is **later**.
 | F15 | later (cheap) | The back-reflection rule turns the hatch toward the lens axis but exempts contours, and every closed contour runs outward somewhere. By the design's own return table, scaled to the contour's 150 W, that is up to 7.4 W into the fiber's core on the flat bars and about 10 W on pads and coupons, against 2.6 W for the turned hatch; a 1° head tilt leaves five sixths of it. The table is a worst case over pool shapes, and my own estimate for a pool as deep as the contour's is far lower | Tensile blanks are machined on every face: build them without a contour. For coupons and pads, split each contour at the two points where it runs neither toward nor away from the lens axis, and run both halves toward the axis; then check contours like hatch | Recipe and `ftctl` owners; before the first pads. It also bears on F10's decision |
 
 Three findings touch the Jan 4 orders or the first machining: F10 (the head's mounting plates are on the list as
-drawn for a level head, and the lens collar is shop work from Jan 6), F13 (one small line to add) and F5 (PR 517's
-shop plan would machine the stand of a dump that was not bought, on Jan 6-7, and the stand that is needed is not
-drawn). Two notes for whoever orders on Jan 4: the fallback window #29-605 is good enough to order (section 3),
+drawn for a level head, and the lens collar is shop work from Jan 6), F13 (one small line to add) and F5 (the dump's lens on the Jan 4 list, A35, is the wrong focal length for the room the box has; and PR 517's
+shop plan would machine the stand of a dump that was not bought, on Jan 6-7, while the stand that is needed is
+not drawn). Two notes for whoever orders on Jan 4: the fallback window #29-605 is good enough to order (section 3),
 and the uncoated alternate #17-561 is not for full power (F8). Nothing else in this topic touches an order or
 machining.
 
@@ -358,7 +359,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     center section shorter then. Nothing changes before machining.
 - **Who, when:** the commissioning owner at S2.
 
-### F5. No S2 power-ladder procedure fits the dump that was bought (should-fix)
+### F5. No S2 power-ladder procedure fits the dump that was bought, and its lens layout does not fit the box (should-fix)
 
 - **Place:** four documents that do not agree.
   - PR 508, `commissioning/README.md` §5 and `control/ftctl/commission.py::dump_circle_layer` (c7437d4): "Scan a
@@ -380,9 +381,29 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     holder for its Ø6 mm lens in `cad/` or `fab/` on any of 16 PR heads, the 14 the request lists and the two earlier-review PRs, 561 and 564 (searched for
     Kentek, TRAP-IT, ABD-2CNP, 21-027 and "lens holder"). The Dec 18 review wanted both drawn by Jan 6 and made
     by Jan 11.
+  - The lens is on the Jan 4 list: `shop/out/jan4.csv` (499a3a4), line A35, Edmund #21-027, for "S2 full power
+    (S2b)".
 - **What goes wrong:**
   - S2 cannot start without the Kentek's stand and the lens holder, and if PR 517 is merged as it is, the shop's
     plan makes the EKSMA's stand in their place.
+  - **The README's lens layout does not fit the box.** It treats the dump as a flat 2 in. target "137 mm or more
+    below the lens", with the lens at h = 120 mm: a target 17 to 20 mm below the powder plane. The 2 in. is the
+    mouth of a cylinder. The drawing that Kentek's distributor Laser Components publishes for the ABD-2C (the
+    -2CNP is the same head with "No Post") gives a body Ø69.8 × 114.3 mm, 137.9 mm long with the two water
+    fittings on its back. The enclosure's floor is 62.7 mm below the powder plane and the deck 52.7 mm
+    (`cad/ft_model.py`, `levels()`), so the lens is 173 mm above the deck, and the dump stands mouth up on that
+    deck with its fittings under it.
+    - With 28 mm under the dump for elbow fittings (the height of the EKSMA's stand), the mouth is 30 mm under the
+      lens. The beam's center meets the tip of the absorber's inner cone about 47 mm under the lens, where the
+      beam is 10.5 mm across: about 930 W/cm² at 400 W, six times Kentek's 150. The limit is reached at 64 W.
+    - With the slide holder out and the lens at h = 140 mm, the README's other case: 16.5 mm and about
+      380 W/cm², 2.5 times the limit, reached at 160 W.
+    - With the straight fittings Kentek supplies and 25 mm to bend the tubes, the mouth is 10 mm under the lens.
+    - The cone's tip is about 16 mm inside the mouth and the absorber's deepest point about 83 mm: both are
+      scaled from the drawing's hidden lines, not dimensioned. Even counted to the deepest point, the lens at
+      h = 120 is 113 mm above it, short of 137.
+    - The lens A35 (#21-027, f = −12 mm) is on the Jan 4 list. In this box it is the wrong focal length: a 26 mm
+      beam at the cone's tip needs about −4.5 mm with the holder in, or −7.5 mm with it out.
   - Run as PR 508 writes it with the lens in: at the lens's height the Ø10 mm circle is still 7.2 to 7.8 mm across,
     on a lens with a 5.4 mm clear aperture. Only 1.5 to 5.5 % of the power goes through the lens; the rest lands on its
     rim and holder in a 2.4 mm spot, 18 kW/cm². (My cold draft said "never touches": I had left out the cone's
@@ -392,29 +413,28 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     1,350 on its center line) and 17 to 26 kW/cm² as the beam passes, against 150. Lower down the beam is smaller and it is worse. The Dec 18 review left this
     check "not done"; it settles the choice: without the lens the circling setup is five to nine times Kentek's
     limit.
-  - Parked through the lens, as the README says, the design's own figure is 150 W/cm² at the center (mine 144). If
+  - Parked through the lens onto a flat target 140 mm below it, as the README has it, the design's own figure is
+    150 W/cm² at the center (mine 144). If
     the focus sits 10 mm high the spot shrinks to 24 mm and the peak is 175 W/cm²; 20 mm high gives 216. F4 says a
     parked 400 W beam can do that by itself. And the supervisor will not run it.
   - 1 mm off center, the lens's edge takes 1.4 W; 0.5 mm off, 0.1 W.
-  - The stand has to follow the beam's slant, and no document says where the target goes. Parked at (0, 0) the
-    beam is 30 mm from the lens axis and leans 3.9 to 4.1° from the vertical (k 0.575 to 0.60; 5.4° at k 0.80,
-    the top of the Dec 18 review's range). The review puts the lens where the beam crosses h = 120 mm
-    ("y −8.5 to −11.3"), and then only "the target 137 mm or more below the lens". On a target 140 mm lower the
-    beam's center is 9.5 to 9.9 mm (up to 13.2 mm) farther along +y than the lens. A stand drawn with the target
-    straight under the lens leaves 6 to 7 W (up to 20 W) of the 400 W outside the 2 in. target.
-  - The lens also steers the beam. A lens 0.5 mm off the beam, the README's tolerance, moves the spot 5.7 mm on
-    the target (140/12.24 = 11.4 mm per millimeter at the lens). With the target centered on the beam that is
-    1.4 W outside; with a target straight under the lens and the two errors the same way it is 35 to 39 W. What
-    misses the target lands at under 50 W/cm² on whatever surrounds it (Kentek's drawing is not in the repo),
-    and it may not be counted by the calorimetric check, which the README expects to be good to about 4 %.
+  - The stand also has to follow the beam's slant. Parked at (0, 0) the beam is 30 mm from the lens axis and leans
+    3.9 to 4.1° from the vertical (k 0.575 to 0.60; 5.4° at k 0.80, the top of the Dec 18 review's range). The
+    review puts the lens where the beam crosses h = 120 mm ("y −8.5 to −11.3") and gives no offset for the
+    dump: over the 47 to 67 mm from the lens to the cone's tip the beam's center moves 3 to 6 mm farther
+    along +y. The lens steers it too: 0.5 mm off the beam, the README's tolerance, turns the beam 2.3°, another
+    2 to 3 mm at the tip. Neither loses power at the Ø50.8 mm mouth, where the beam is under 14 mm across.
+    (For a flat target 140 mm below the lens, as the README has it, the same two effects would put 6 to 39 W
+    outside the target; `dump_circle.py` block 5 keeps that case.)
   - The README's centering shot is "5-10 W ... of under 1 s". The laser's floor is 40 W
     (`control/README.md`: "`Laser.setpoint_pct` never goes below its 10 % minimum"; IPG's sheet: "power tunability
     10-100 %"), so that shot is 40 W or a gated average.
 - **How I know:** calculated (`dump_circle.py`, with the lens geometry of `beam_chain.py`); the mismatch is read
-  from the files. The slant agrees with the review's own crossing (8.5 mm in 120 mm is 4.05°); the steering is
-  worked two ways in the script (the lens's deflection, and the image of the focus), and the power outside the
-  target was repeated by summing the beam over a grid (5.9, 6.8 and 38.7 W against the script's 5.8, 6.8 and
-  38.6). Confirmed a
+  from the files. The fit in the box is the dump's length from the distributor's drawing against the CAD's own
+  levels (`dump_circle.py` block 6); a second way to the same height is the design's EKSMA, 140 mm tall on a
+  28 mm stand "so its top stays under the cover-slide holder". The distributor's data sheet lists the -2CNP as
+  "2\" Beam Dump, Water-cooled, No Post" with a 2 in. aperture. The slant agrees with the review's own crossing
+  (8.5 mm in 120 mm is 4.05°). The limits are confirmed a
   second way in Kentek's own manual (TRAP-IT operation manual, rev. 04/23, read directly): 2.00 in. target,
   "1000 watts", "150 watts/cm2", and "we recommend users expand the beam size with a negative lens to lower the
   power density level". The same page says the rating "can increase up to 500 watts/cm2" with an external chiller
@@ -431,19 +451,27 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     falls by less: a spot that small settles in 0.4 to 0.7 ms, and at 100 mm/s the beam dwells on it 0.8 ms. So run
     the circle at several hundred mm/s. On those numbers the window and slide can stay in with the circle. The
     README's rule, window and slide out, stays the safe choice, and a parked exposure needs it.
-  - Draw the target 140 to 155 mm below the lens, with its center on the slanted beam: about 10 mm toward +y from
-    the point under the lens (9.5 to 14.6 mm over the two distances and the range of k). Better, give the target
-    ±5 mm of travel along y and set it on the guide beam after the lens is set. At 140 mm the peak is 144 W/cm²,
-    with 0.3 W outside the target when centered and 1.4 W with the lens 0.5 mm off; at 155 mm it is 120 W/cm²,
-    0.9 W and 3.9 W.
-  - Before each ladder, a gated shot at the 40 W floor onto burn paper at the target: the mark should be 26 mm or
-    more across and centered on the target within about 4 mm.
+  - Measure the dump when it arrives (it was due Dec 28 to 31) and lay it out in the box before the lens A35 is
+    ordered on Jan 4. Kentek's own drawing of the -2CNP is still the document to read; the Dec 18 review already
+    said "Read Kentek's drawing first".
+  - Choose the lens for the drop that exists. With the slide holder out, the lens at h = 140 mm and elbows under
+    the dump, a lens of about −6 mm focal length gives a 32 mm beam at the cone's tip (about 100 W/cm² at 400 W).
+    With the holder in, −6 mm still leaves about 260 W/cm². Until the lens is right, #21-027 holds the dump to
+    64 W (holder in) or 160 W (holder out) at Kentek's limit.
+  - Put elbows on the dump's 1/4 in. BSPP ports in place of the straight fittings, and keep the stand under it as
+    low as they allow: every millimeter under the dump comes off the beam's drop.
+  - Set the dump on the beam, not under the lens: 3 to 6 mm toward +y at the cone's tip, with a few millimeters
+    of travel, checked with the guide beam.
+  - Before each ladder, a gated shot at the 40 W floor onto burn paper over the dump's mouth: the mark should be
+    centered in the mouth, and of the size the layout predicts.
   - Reset S2's field in `config.py` to the lens.
   - Draw the Kentek's stand and the lens holder (with the ±0.5 mm centering that the README asks for), and do not
-    machine PR 517's MK-31. A holder that sits level needs none of the README's 2 to 3° lens tilt: the beam
-    already meets it 3.9 to 4.1° off square. A tilt toward the lens axis would undo that.
-- **Who, when:** the commissioning owner for the procedure; the CAD and fab owners for the stand and holder,
-  before the shop's first day (Jan 6). `shop/jan4-changes/optics.csv` says the S2 method is picked by Dec 30.
+    machine PR 517's MK-31. The dump's front face has tapped holes for accessories (4-40 on a 57.1 mm circle, by
+    the same drawing), which could carry the lens holder. A holder that sits level needs none of the README's 2
+    to 3° lens tilt: the beam already meets it 3.9 to 4.1° off square. A tilt toward the lens axis would undo
+    that.
+- **Who, when:** the commissioning owner for the procedure; whoever orders on Jan 4 for the lens A35; the CAD and
+  fab owners for the stand and holder, before the shop's first day (Jan 6). `shop/jan4-changes/optics.csv` says the S2 method is picked by Dec 30.
 
 ### F6. Power on the powder is 7 to 13 % under the command (later, cheap)
 
@@ -925,9 +953,9 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
 - Focus shift through 6 mm of fused silica: 1.861 mm. Off axis it is 0.07 mm astigmatic at 10°: negligible.
 - Irradiance on the window and slide at 400 W: 11 to 16 kW/cm², about 1,300 to 1,600 W/cm. Fine for clean fused
   silica.
-- The dump lens's geometry: virtual source 13.6 mm above the lens, a 26.6 mm spot and 144 W/cm² at 140 mm
+- The dump lens's arithmetic: virtual source 13.6 mm above the lens, a 26.6 mm spot and 144 W/cm² at 140 mm
   (`dump_circle.py`), as the Dec 18 review's table has it. The README's 26.1 mm and 150 W/cm² belong to 137 mm
-  (section 6.2, item 6).
+  (section 6.2, item 6). The arithmetic is right; the 140 mm does not exist in the box (F5).
 - The dump lens's own reflections (at most 1 W a face at 400 W): with the flat face up, the ghost comes to a focus
   120 mm above the lens, in the air about 60 mm under the f-theta's nose; with the concave face up it spreads
   into a cone of more than ±20°. The Dec 18 review's `shop/duck/dump_lens.py` puts about 1 mW of it in the
@@ -1031,6 +1059,8 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
   - SCANLAB's water figures for the head are 5 L/min at under 0.1 bar of drop and no more than 4 bar. Kentek's for
     the dump are 2.83 L/min at 201 to 500 W and no more than 50 psi. The laser and the head's aperture need water
     before first light, and the chiller is not bought.
+  - The dump's two ports are on its back, which faces down in the box, and are 1/4 in. BSPP (parallel thread) by
+    the distributor's drawing. F5 asks for elbows there in place of the supplied straight fittings.
   - `README.md` §3.2 and `cooling/README.md` should say the same thing about series or parallel flow.
 - **Powder and recoating:** powder lying over melted metal is about 60 µm deep, and the flat bars cover 71 % of
   the T3 plate. So a T3 layer takes about 290 mm³ of loose powder, where the plate's area times the 30 µm step
@@ -1038,8 +1068,8 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
 - **Gas:** size the argon for the README's 5.5 to 11.0 h for three flat bars (the plate's heat sets the layer
   time), not for the 4.1 to 5.4 h of scanning and recoating. F2's extra scan time comes out of the dwell.
 - **Fab and shop:** PR 517's MK-31 is the EKSMA dump's stand; the Kentek's stand and its lens holder are not
-  drawn (F5). When they are, the target's center goes about 10 mm toward +y from the point under the lens, with
-  some travel, because the beam leans 4° there. The head plates (MK-09) and the lens collar (MK-10c) wait on the tilt decision (F10).
+  drawn (F5). When they are, start from the dump's real body (Ø69.8 × 114.3 mm, 137.9 mm with the fittings on
+  its back, an 8-32 thread in its side) and the 173 mm between the dump lens and the deck. The head plates (MK-09) and the lens collar (MK-10c) wait on the tilt decision (F10).
 - **Safety:** the head's mirror air (F13) leaves the head at 20 L/min, above the box and inside the powder
   enclosure. Check that against the room's rule on compressed air near powder. The collimator-to-head path and the
   dump on its stand have to be inside the enclosure that the Class 1 claim covers. A dump target that
@@ -1064,7 +1094,7 @@ findings; I read the passages it pointed to myself before writing this.
 | F2 | **new** (the seam); the rule is known | The Dec 18 review §2: the inward hatch "has to stay on". PR 653's system review (its finding S12, and rows F12 and F13 of its own fix list, which are not this report's F12 and F13): the turned T3 program is refused on 242 of 366 layers, "I did not trace why" | Where the cut ends land, the unmelted gap, and the hatch angles that steer the seam out of the gauge sections |
 | F3 | **new** | Nowhere. `process/README.md` names a ladder on a tilted plate for rung 1, with no routine and no pass mark | All of it |
 | F4 | **new** to the fast-track reviews; known in the parent design | `desktop-lpbf/optics.md` flagged the lens's own heating; PR 561's thermal-lens rows (C04) cover the window and slide only; the Dec 18 review has nothing | The size while hatching, the maker's "optical glass" listing, the measurement to make |
-| F5 | **known and still open** | The Dec 18 review §6: "ftctl can't run S2 as written", two ladders on two PRs, pick one setup by Dec 30; PR 653's review C1: the dump circle's lists are refused | The check the review left "not done" (circling without the lens is five to nine times Kentek's limit), Kentek's manual, the 40 W floor, and that PR 517's shop plan still makes the EKSMA's stand while the Kentek's stand and lens holder are not drawn |
+| F5 | **known and still open**; the fit in the box is **new** | The Dec 18 review §6: "ftctl can't run S2 as written", two ladders on two PRs, pick one setup by Dec 30, and "Kentek's drawing isn't in hand"; PR 653's review C1: the dump circle's lists are refused | The check the review left "not done" (circling without the lens is five to nine times Kentek's limit), Kentek's manual, the 40 W floor, that PR 517's shop plan still makes the EKSMA's stand while the Kentek's stand and lens holder are not drawn, and, from the distributor's drawing, that the README's lens layout does not fit the box |
 | F6 | **known and still open** | PR 561 (PW-01, PW-17, C01): "255 W at the powder" is 293 W at the laser; the Dec 18 review §6 for what the dump reads | The two cases, before and after the table is measured. PR 561's pass mark "about 0.87 of set at the plate" is right only for the first |
 | F7 | **known and still open** | The Dec 18 review §2 (actions 4 and 5), PR 564 | Only the stale spacer note. My clipping numbers are the cruder ones; the review's stand |
 | F8 | **known and fixed** | The Dec 18 review §2 and §6; the README now runs S2's parked power steps with the window and slide out, and PR 508's checks 4 and 13 circle the beam | Only that for the near bar the focus is in the glass, and the 100 W limit for the uncoated alternate window. My earlier label, "open for one check", was wrong: check 13 does not park the beam |
@@ -1201,6 +1231,13 @@ Makers' documents, each read directly in the maker's own file (or an archived co
 - Edmund Optics product pages for #29-606 and #21-027 and Edmund's typical-transmission files for NIR II and NIR I
   on fused silica (the pages read by a helper; the two files' numbers read by me).
 - Kentek "TRAP-IT Laser Beam Dumps Operation Manual", rev. 04/23 (archived copy).
+- Laser Components (Kentek's distributor), drawing "LC-ABD-2C" (12/23, V6) and data sheet "Laser beam dumps"
+  (12/23, V6), read directly:
+  <https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/kentek/beam-dumps/lc-abd-2c-beam-dumps-drawing.pdf>,
+  <https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/kentek/beam-dumps/laser-beam-dumps.pdf>.
+  The drawing gives the body (Ø2.75 × 4.50 in., 5.43 in. with fittings, Ø2.00 in. aperture), the 150 W/cm²
+  limit, the 1/4 in. BSPP ports and the flows; the data sheet lists the -2CNP as the same dump with no post.
+  Kentek's own drawing of the ABD-2CNP was not found.
 - SCHOTT N-BK7 data sheet (internal transmittance at 1,060 nm; read by a helper).
 - EOS's material data sheet for AlSi10Mg on the M 290 (2017; as-built strength of horizontal bars; read by a
   helper).

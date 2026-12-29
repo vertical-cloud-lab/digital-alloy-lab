@@ -33,6 +33,14 @@ TARGET_R = 25.4                # Kentek's 2 in. target, radius, mm
 K_RANGE = (0.457, 0.48, 0.575, 0.60)       # X mirror low, high; Y mirror low, high (field_ghosts.py)
 LIMIT = 150.0                  # W/cm2, Kentek
 PARK_R = 30.0                  # the park point (0, 0) is 30 mm from the lens axis (0, -30), mm
+# the box at S2 (cad/ft_model.py levels(), 499a3a4) and the dump's body (Laser Components' drawing of Kentek's ABD-2C;
+# the -2CNP is the same head without its post). Depths inside the mouth are scaled from that drawing's hidden lines.
+DECK_TOP = -52.7               # deck top, mm above the powder plane (floor -62.7, 10 mm deck)
+HOLDER_LIP = 125.5             # cover-slide holder's lower lip
+BODY_LEN = 114.3               # 4.50 in.
+BODY_WITH_FITTINGS = 137.9     # 5.43 in.
+TIP_DEPTH = 16.4               # tip of the inner cone below the mouth (scaled, about)
+GROOVE_DEPTH = 83.0            # deepest point of the absorber below the mouth (scaled, about)
 
 
 def w0_zr():
@@ -143,6 +151,43 @@ def main():
             "by_k": rows}
     res["stand_and_slant"] = stand
 
+    # 6. does the README's layout fit the box? The dump stands mouth up on the deck, with room under it for its fittings
+    def beam_d(h_lens, f_lens, L):
+        """1/e2 beam diameter L mm below a diverging lens h_lens above the focus."""
+        s_img = 1 / (1 / f_lens + 1 / h_lens)
+        return 2 * w_at(h_lens) * (L - s_img) / (-s_img)
+
+    def f_for(h_lens, L, d_target):
+        """Focal length that makes the beam d_target across L below the lens."""
+        src = L / (d_target / (2 * w_at(h_lens)) - 1.0)          # virtual source above the lens
+        return -src * h_lens / (h_lens + src)
+
+    d_limit = 2 * math.sqrt(2 * P / (math.pi * LIMIT)) * 10       # beam diameter whose peak is the limit, mm
+    assert abs(peak(P, d_limit / 2) - LIMIT) < 1e-9
+    assert abs(f_for(H_LENS, 137.0, beam_d(H_LENS, F_LENS, 137.0)) - F_LENS) < 1e-9          # f_for inverts beam_d
+    fit = {"lens_to_deck_mm": {"lens at h 120": H_LENS - DECK_TOP, "lens at h 140": 140.0 - DECK_TOP},
+           "readme_needs_below_lens_mm": {"lens at h 120": 137.0, "lens at h 140": 114.0},
+           "dump_body_mm": BODY_LEN, "dump_with_fittings_mm": BODY_WITH_FITTINGS,
+           "beam_diameter_for_the_limit_mm": round(d_limit, 1), "cases": []}
+    for h_lens, holder in ((H_LENS, "holder in"), (140.0, "holder out")):
+        for under, how in ((28.0, "elbows, 28 mm under the dump (the EKSMA stand's height)"),
+                           (BODY_WITH_FITTINGS - BODY_LEN + 25.0, "the supplied straight fittings and a 25 mm tube bend")):
+            mouth = DECK_TOP + under + BODY_LEN
+            to_tip, to_groove = h_lens - mouth + TIP_DEPTH, h_lens - mouth + GROOVE_DEPTH
+            row = {"lens_h_mm": h_lens, "slide_holder": holder, "under_the_dump": how, "mouth_z_mm": round(mouth, 1),
+                   "lens_to_mouth_mm": round(h_lens - mouth, 1), "lens_to_cone_tip_mm": round(to_tip, 1),
+                   "lens_to_groove_mm": round(to_groove, 1)}
+            if h_lens - mouth > 5.0:
+                d = beam_d(h_lens, F_LENS, to_tip)
+                row.update({"beam_at_tip_mm": round(d, 1), "peak_at_tip_W_cm2": round(peak(P, d / 2)),
+                            "times_the_limit": round(peak(P, d / 2) / LIMIT, 1),
+                            "power_at_the_limit_W": round(P * LIMIT / peak(P, d / 2)),
+                            "focal_length_for_the_limit_mm": round(f_for(h_lens, to_tip, d_limit), 1),
+                            "beam_at_tip_with_f_minus_6_mm": round(beam_d(h_lens, -6.0, to_tip), 1),
+                            "peak_with_f_minus_6_W_cm2": round(peak(P, beam_d(h_lens, -6.0, to_tip) / 2))})
+            fit["cases"].append(row)
+    res["fit_in_the_box"] = fit
+
     OUT.mkdir(exist_ok=True)
     (OUT / "dump_circle.json").write_text(json.dumps(res, indent=1) + "\n")
 
@@ -172,6 +217,21 @@ def main():
             print(f"     k {r['k']}: beam leans {r['lean_deg']} deg; lens at y {r['lens_center_y_mm']}, spot center at y {r['spot_center_y_at_target_mm']}, "
                   f"{r['spot_center_from_point_under_lens_mm']} mm from the point under the lens; target straight under the lens: "
                   f"{r['outside_target_if_coaxial_W']} W outside, {r['outside_if_coaxial_and_lens_0p5_off_W']} W with the lens also 0.5 mm off")
+
+    ft = res["fit_in_the_box"]
+    print(f"6. fit in the box: lens to deck {ft['lens_to_deck_mm']}; the README needs {ft['readme_needs_below_lens_mm']} below the lens; "
+          f"the dump is {ft['dump_body_mm']} mm long, {ft['dump_with_fittings_mm']} with fittings; {ft['beam_diameter_for_the_limit_mm']} mm beam for {LIMIT:.0f} W/cm2")
+    for r in ft["cases"]:
+        line = (f"   lens at h {r['lens_h_mm']:.0f} ({r['slide_holder']}), {r['under_the_dump']}: mouth at z {r['mouth_z_mm']}, "
+                f"{r['lens_to_mouth_mm']} mm under the lens")
+        if "beam_at_tip_mm" in r:
+            line += (f"; cone tip {r['lens_to_cone_tip_mm']} mm under the lens: beam {r['beam_at_tip_mm']} mm, {r['peak_at_tip_W_cm2']} W/cm2 "
+                     f"({r['times_the_limit']} x the limit; the limit is reached at {r['power_at_the_limit_W']} W); a lens of "
+                     f"{r['focal_length_for_the_limit_mm']} mm would meet it; f -6 mm gives {r['beam_at_tip_with_f_minus_6_mm']} mm, "
+                     f"{r['peak_with_f_minus_6_W_cm2']} W/cm2")
+        else:
+            line += ": no room for the lens above the mouth"
+        print(line)
 
 
 if __name__ == "__main__":
