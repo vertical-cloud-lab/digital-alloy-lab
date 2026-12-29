@@ -39,14 +39,15 @@ TITLE_SHORT = "Which experiment next? pKGFN against EIFN, short version (updated
 OLD_MAIN = "https://www.youtube.com/watch?v=Jq9rzjOhwKQ"
 OLD_SHORT = "https://www.youtube.com/watch?v=Nnsntk9Onf4"
 WHY = ("because an audit of the write-ups and new runs in which EIFN reuses powder changed some results: "
-       "much of pKGFN's lead over EIFN came from not remaking powder, and the single best-fit (MAP) "
-       "model trails by 2.5 times with BoTorch's current priors, not 4.9.")
+       "on this test network, where powder barely matters, much of pKGFN's lead over EIFN came from not "
+       "remaking powder, and a single best-fit (MAP) model with BoTorch's current priors ends with 2.5 times "
+       "the regret of the full SAAS fit, not 4.9 times.")
 
 # scene -> chapter title; scene 7 (9 s, under YouTube's 10 s minimum) joins scene 6's chapter
 CHAPTERS = {"s0": "Which experiment next?", "s1": "1. The problem", "s2": "2. Carrying the uncertainty",
             "s3": "3. Batches", "s4": "4. pKGFN against EIFN", "s5": "5. Where the money goes",
             "s6": "6. What to use now, and the data"}
-SHORT_CHAPTERS = ["The question", "pKGFN against EIFN", "EIFN that reuses powder, and the data"]
+SHORT_CHAPTERS = ["The question", "pKGFN against EIFN", "EIFN that reuses powder"]
 
 
 def mmss(t: float) -> str:

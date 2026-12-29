@@ -222,97 +222,97 @@
   {
    "id": "s4_sure",
    "start": 251.142,
-   "end": 266.249,
-   "text": "Over 12 to 24 passes, the test fixed in advance gives 1.35 times, p equals 0.04. With a simpler way of picking the best guess, or against an EIFN that may also make new powder, it is not significant."
+   "end": 267.306,
+   "text": "Over 12 to 24 passes, the test fixed in advance gives 1.35 times, p equals 0.04. With a simpler way of picking the best guess, it is not significant, and against an EIFN that may also make new powder, it is borderline."
   },
   {
    "id": "s4_takeaway",
-   "start": 266.499,
-   "end": 276.552,
+   "start": 267.556,
+   "end": 277.61,
    "text": "So, on this network, where powder barely matters, much of PKGFN's lead came from not remaking it. Partial evaluations add a smaller gain, late in the budget."
   },
   {
    "id": "s4_d",
-   "start": 277.102,
-   "end": 281.207,
+   "start": 278.16,
+   "end": 282.265,
    "text": "The cheaper median model version only matches reuse-only EIFN."
   },
   {
    "id": "s5_seed",
-   "start": 282.307,
-   "end": 288.754,
+   "start": 283.365,
+   "end": 289.811,
    "text": "Here is one saved campaign, step by step. Seed 21, picked because its spending is closest to the average."
   },
   {
    "id": "s5_flash",
-   "start": 289.004,
-   "end": 295.515,
+   "start": 290.061,
+   "end": 296.572,
    "text": "Each flash is one experiment. Most of the money goes to single tracks and pads on the 16 starting powders."
   },
   {
    "id": "s5_screen",
-   "start": 297.765,
-   "end": 303.295,
+   "start": 298.822,
+   "end": 304.353,
    "text": "About every third step, PKGFN screens a new composition for $1, then moves on."
   },
   {
    "id": "s5_count",
-   "start": 304.545,
-   "end": 310.775,
+   "start": 305.603,
+   "end": 311.832,
    "text": "This run screened 134 compositions and atomized one, which got as far as single tracks."
   },
   {
    "id": "s5_all",
-   "start": 311.825,
-   "end": 320.619,
+   "start": 312.882,
+   "end": 321.676,
    "text": "Across all 48 runs, 6,044 of 6,100 screen compositions stopped at CALFAD, 99%."
   },
   {
    "id": "s5_why",
-   "start": 320.869,
-   "end": 330.254,
+   "start": 321.926,
+   "end": 331.312,
    "text": "That is the right call here. On these functions, composition and powder barely matter. That also makes reusing powder look free, which may not hold for real alloys."
   },
   {
    "id": "s5_seedresult",
-   "start": 330.504,
-   "end": 336.108,
+   "start": 331.562,
+   "end": 337.166,
    "text": "On this seed, EIFN ends lower. PKGFN was better on 31 of the 48."
   },
   {
    "id": "s6_now",
-   "start": 337.208,
-   "end": 338.388,
+   "start": 338.266,
+   "end": 339.445,
    "text": "So, what to use now?"
   },
   {
    "id": "s6_draws",
-   "start": 338.638,
-   "end": 343.154,
+   "start": 339.695,
+   "end": 344.211,
    "text": "Carry the SAS draws aligned and keep the full SAS fit, at least on this network."
   },
   {
    "id": "s6_batches",
-   "start": 343.404,
-   "end": 351.968,
+   "start": 344.461,
+   "end": 353.026,
    "text": "For batches, MC pending points started near the best points are the simple default. On the four node problem, fantasy models paid off at 12 or more."
   },
   {
    "id": "s6_partial",
-   "start": 352.218,
-   "end": 360.681,
+   "start": 353.276,
+   "end": 361.739,
    "text": "On this network, reuse powder. Partial evaluations then add a smaller late gain at about 10 times the running time on twice the cores."
   },
   {
    "id": "s6_open",
-   "start": 361.231,
-   "end": 370.429,
+   "start": 362.289,
+   "end": 371.486,
    "text": "Still open, whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes PKGFN's lead."
   },
   {
    "id": "s7_end",
-   "start": 371.529,
-   "end": 377.481,
+   "start": 372.586,
+   "end": 378.538,
    "text": "The data are on Zenodo, and the code and write-ups are in pull, requests 381 and 468."
   }
  ]

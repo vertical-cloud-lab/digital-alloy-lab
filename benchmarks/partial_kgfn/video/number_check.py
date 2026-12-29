@@ -307,13 +307,17 @@ for n in ("16", "24"):
           f"{iv(c)}, {pval(c['p'])}, {c['a_better']} of {c['n']}",
           f"results_pkgfn/summary.json `lead_16_to_24[{n}]`",
           True, iv(v) == iv(c) and pval(v["p"]) == pval(c["p"]) and (v["a_better"], v["n"]) == (c["a_better"], c["n"]))
-check("s4", "both", "at the full budget it is 1.5 times, better on 31 of 48 seeds / \u201c1.5\u00d7\u201d, "
-      "\u201cAt 24 passes: 1.5\u00d7 lower\u201d",
+check("s4", "both", "at the full budget it is 1.5 times, better on 31 of 48 seeds / \u201c1.54\u00d7\u201d, "
+      "\u201cAt 24 passes: 1.54\u00d7 lower\u201d",
       f"ratio {L['ratio_24']:.3f}; {L['24']['a_better']} of {L['24']['n']}",
       "results_pkgfn/summary.json `lead_16_to_24`; " + cite("RESULTS.md", "better on 31 of 48 seeds"),
       spoken("s4_lead24", "At the full budget it is 1.5 times, better on 31 of 48 seeds")
-      and on_screen("At 24 passes: 1.5\u00d7 lower") and on_screen('"1.5\u00d7"'),
-      f"{L['ratio_24']:.1f}" == "1.5" and L["24"]["a_better"] == 31 and L["24"]["n"] == 48)
+      and on_screen("At 24 passes: 1.54\u00d7 lower") and on_screen('"1.54\u00d7"'),
+      f"{L['ratio_24']:.1f}" == "1.5" and f"{L['ratio_24']:.2f}" == "1.54" and L["24"]["a_better"] == 31
+      and L["24"]["n"] == 48,
+      "shown to two decimals on screen, so that at 24 it reads level with the 1.55\u00d7 against EIFN that "
+      "reuses powder (the two EIFN arms are level at 24: +0.00 [-0.13, +0.13] in results_reuse/tables.md); "
+      "the voice rounds to 1.5 (second claims review)")
 Pc = PKS["paired"]["pkgfn_long - eifn_c (regret_recommended)"]["24"]
 check("s4", "both", "against issue 343's own EIFN runs, 1.3 times, and not significant / "
       "\u201cIssue 343's own EIFN runs, on its score: 1.3\u00d7 at 24, p = 0.21\u201d",
@@ -387,22 +391,23 @@ check("s4", "both", "with a simpler way of picking the best guess, not significa
       f"C's rule, 12-24: {iv(Rc)}, p = {Rc['p']:.3f}, ratio {Rc['ratio']:.3f}",
       "results_reuse/summary.json `band[pkgfn_long-reuse][regret_recommended]`; "
       + cite("results_reuse/tables.md", "-0.10 [-0.22, +0.03], p 0.13, 29/19 of 48, 1.25x"),
-      spoken("s4_sure", "With a simpler way of picking the best guess, or against an EIFN that may also make new powder, "
-             "it is not significant")
+      spoken("s4_sure", "With a simpler way of picking the best guess, it is not significant")
       and on_screen("Simpler pick of the best guess: 1.25\u00d7, p = 0.13, not significant"),
       Rc["lo"] < 0 < Rc["hi"] and f"{Rc['ratio']:.2f}" == "1.25" and f"{Rc['p']:.2f}" == "0.13")
 Ch = RS["band"]["pkgfn_long-choice"]["regret_refined"]
-check("s4", "both", "or against an EIFN that may also make new powder, it is not significant / "
-      "\u201cEIFN that may also make new powder: 1.36\u00d7, p = 0.06, not significant\u201d",
+check("s4", "both", "against an EIFN that may also make new powder, it is borderline / "
+      "\u201cEIFN that may also make new powder: 1.36\u00d7, p = 0.06, borderline\u201d",
       f"refined, 12-24: {iv(Ch)}, p = {Ch['p']:.3f}, ratio {Ch['ratio']:.3f}, {Ch['a_better']}/{Ch['b_better']}",
       "results_reuse/summary.json `band[pkgfn_long-choice][regret_refined]`; "
       + cite("results_reuse/tables.md", "| pKGFN (a) - EIFN, reuse or new | -0.13 [-0.27, -0.00], p 0.06, 25/23 of 48, 1.36x |")
       + "; " + cite("MCMC_DIMENSION.md", "lower than it (p = 0.06)"),
-      spoken("s4_sure", "or against an EIFN that may also make new powder, it is not significant")
-      and on_screen("EIFN that may also make new powder: 1.36\u00d7, p = 0.06, not significant"),
-      f"{Ch['ratio']:.2f}" == "1.36" and f"{Ch['p']:.2f}" == "0.06",
+      spoken("s4_sure", "and against an EIFN that may also make new powder, it is borderline")
+      and on_screen("EIFN that may also make new powder: 1.36\u00d7, p = 0.06, borderline"),
+      f"{Ch['ratio']:.2f}" == "1.36" and f"{Ch['p']:.2f}" == "0.06" and Ch["hi"] < 0 and Ch["p"] > 0.05,
       "PR 468's other reuse arm, which both write-ups give next to the main test (claims review); its interval "
-      "touches 0 and p = 0.06 by C's rule too")
+      "just excludes 0 (" + cite("RESULTS.md", "-0.13 [-0.27, -0.003]") + ") while the sign-flip p is 0.06, and "
+      "the write-ups give no verdict, so the video calls it borderline rather than not significant (second "
+      "claims review); by C's rule it is -0.13 [-0.26, +0.00], p 0.06")
 Ms = RS["main"]["pkgfn_minus_eifn_sab"]
 check("s4", "both", "much of pKGFN's lead came from not remaking powder",
       f"12-24 band: {Ms['ratio']:.2f}\u00d7 against new-powder EIFN, {M_['ratio']:.2f}\u00d7 against reuse-only; "
@@ -475,9 +480,10 @@ check("s5", "on screen", "Step 360 of 360", f"{len(steps)} steps; sum of n_eval 
 fin = ", ".join(f"${v:,.0f} \u00d7{n}" for v, n in zip(sp, ne))
 check("s5", "on screen", "final box totals (spend, count)", fin, "run file `spend`, `n_eval` (render.py adds up the steps)",
       True, all(abs(sp[i] - ne[i] * costs[i]) < 1e-9 for i in range(7)))
-check("s5", "on screen", f"budget spent: {steps[-1]['x']:.1f} of 24 passes (at the end)",
+check("s5", "on screen", f"budget spent: {steps[-1]['x']:.1f} of 24 passes \u00b7 scored at 24 (at the end)",
       f"last step ends at {steps[-1]['x']:.4f}, starts at {(steps[-1]['cost'] - costs[R.GROUPS.index(steps[-1]['g'])]) / full - 16:.2f}",
-      "run file `history`", True, steps[-1]["x"] > 24 > (steps[-1]["cost"] - 300) / full - 16,
+      "run file `history`", on_screen('" \u00b7 scored at 24" if x > 24.05'),
+      steps[-1]["x"] > 24.05 and 24 > (steps[-1]["cost"] - 300) / full - 16,
       "the run's last step (a $300 tensile test) starts inside the budget and ends past it; the regret curves "
       "are read at 24, before it, as in the tables")
 cal = PKS["spend"]["pkgfn_long"]["calphad"]
@@ -492,17 +498,19 @@ check("s5", "on screen", "Roughly 97\u201399% with a full search", "a rough extr
       on_screen("Roughly 97\u201399% with a full search"), True, "the Dec 25 check's qualifier for the 99%")
 bp = POWDER["best_design_powder_regret"]
 gs = RS["geo"]["eifn_sab"]["regret_refined"]
-check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d710\u207b\u00b3: best starting powder, tuned \u2264 0.4, "
-      "pKGFN at 24 passes 3.5, EIFN at 24 passes 5.4\u201d",
+check("s5", "both", "composition and powder barely matter / \u201cAll 48 runs, regret \u00d710\u207b\u00b3: best starting powder, "
+      "tuned \u2264 0.4, pKGFN at 24, geometric mean 3.5, EIFN at 24, geometric mean 5.4\u201d",
       f"best design powder, process re-tuned: max {bp['max'] * 1e3:.2f}, median {bp['median'] * 1e3:.2f} (\u00d71e-3); "
       f"geometric means at 24: pKGFN (a) {ga['24'][0] * 1e3:.2f}, EIFN {gs['24'][0] * 1e3:.2f}",
       f"audit/check_powder_value.json at {AUDIT}; results_reuse/summary.json `geo`; "
       + cite("RESULTS.md", "16 design powders is within 0.4e-3 of the optimum") + "; "
       + cite("RESULTS.md", "against final regrets of 3.5e-3 for pKGFN (a) and 5.4e-3 for EIFN"),
       spoken("s5_why", "on these functions, composition and powder barely matter")
-      and on_screen('("best starting powder, tuned", "\u2264 0.4")') and on_screen('("pKGFN at 24 passes", "3.5")')
-      and on_screen('("EIFN at 24 passes", "5.4")') and on_screen("Regret, \u00d710\u207b\u00b3"),
-      bp["max"] <= 0.4e-3 and f"{ga['24'][0] * 1e3:.1f}" == "3.5" and f"{gs['24'][0] * 1e3:.1f}" == "5.4")
+      and on_screen('("best starting powder, tuned", "\u2264 0.4")') and on_screen('("pKGFN at 24, geometric mean", "3.5")')
+      and on_screen('("EIFN at 24, geometric mean", "5.4")') and on_screen("All 48 runs, regret \u00d710\u207b\u00b3"),
+      bp["max"] <= 0.4e-3 and f"{ga['24'][0] * 1e3:.1f}" == "3.5" and f"{gs['24'][0] * 1e3:.1f}" == "5.4",
+      "the header says all 48 runs, so the block is not read as seed 21's (which ends with EIFN lower) "
+      "(second claims review); the best starting powder's value is the largest over the 48 runs")
 check("s5", "both", "that also makes reusing powder look free, which may not hold for real alloys / "
       "\u201cSo reusing powder looks free here\u201d", "$301 of each EIFN pass buys a new powder, which buys almost nothing here",
       cite("MCMC_DIMENSION.md", "which buys almost nothing on this problem") + "; "

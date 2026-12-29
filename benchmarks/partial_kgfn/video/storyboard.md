@@ -1,6 +1,6 @@
 # Storyboard: "Which experiment next?" (issues 343 and 464)
 
-A narrated tour, 6 minutes 20 seconds, of the two benchmark campaigns on the lab's LPBF network: issue 343
+A narrated tour, 6 minutes 21 seconds, of the two benchmark campaigns on the lab's LPBF network: issue 343
 ([PR 381](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381)) and issue 464
 ([PR 468](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/468)). It is for the lab
 and for collaborators who know Bayesian optimization but not this work. Every result in it comes
@@ -10,7 +10,7 @@ stays in the lower right corner from then on.
 This is the second cut (December 28-29, 2026). It corrects the first from the
 [audit at `645d0ad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/645d0ad/benchmarks/partial_kgfn/AUDIT.md)
 and adds PR 468's powder-reuse runs ([`orc/results_reuse/`](../orc/results_reuse/tables.md)), and then
-from a fresh check of every claim against both; "Second cut" below lists what changed. The finished videos are on the lab's YouTube channel, unlisted: the
+from two separate checks of every claim against both; "Second cut" below lists what changed. The finished videos are on the lab's YouTube channel, unlisted: the
 [main video](MAIN_URL) and the [short version](SHORT_URL). The uploaded files are
 [`pkgfn_campaigns.mp4`](pkgfn_campaigns.mp4) (MAIN_MB MB) and
 [`pkgfn_campaigns_short.mp4`](pkgfn_campaigns_short.mp4) (SHORT_MB MB), and their titles and
@@ -61,10 +61,10 @@ its line, or in a legend, so color is never the only cue.
 | 1 | 0:16–1:00 | 1. The problem | The network appears faint, and each box is outlined as it is named (CALPHAD $1, powder $300, tracks $100, pads $100, thermal $50, density $200, tensile $300). A brace marks "One full pass: $1,051". A model glyph appears in each box, with a "Schematic" tag, and a dot runs downstream along the arrows. Then the goal (yield strength inside the process window) and a regret diagram. | costs, as above |
 | 2 | 1:00–2:06 | 2. Carrying the uncertainty | A schematic labeled "Schematic, not data": one model per box, then 8 MCMC draws per box. The narration says issue 343 compared five ways to carry the draws, (a) to (e), and that two are shown. Option (a) is an orange thread that cycles through draw *i* in every box; option (d) keeps the violet median. Then section C's EIFN runs on the LPBF network (q = 1, 48 seeds): one thin line per seed, and thick geometric means for (a), (d) and the MAP GP, named at their ends. The MAP GP is the audit's rerun with BoTorch's current default priors (48 seeds, same design and budget); the first cut drew the pre-0.12 priors and said 4.9×. Result lines with intervals: (a) against (d) 1.6×; under it, in gray, the same pair on the model's own best guess, the score a lab can act on (1.4× over the last third, p = 0.08, not significant, as the narration says); against the MAP GP 2.5× (the audit's interval). The four-node result (no clear difference, with its interval) is in gray. The narration says these runs are scored by the true value of the best point tried, as the chart's title does. | `orc/results_followup` C (`c_lpbf`): `regret_best_observed`, paired at cost 42,040 (24 full evaluations); the MAP GP from `audit/map_rerun_raw/lpbf/eifn/q1/pending_map_dimscaled_seed*.json` at `645d0ad`, read from git |
 | 3 | 2:06–2:56 | 3. Batches | A schematic of experiments in three lanes, some still running at "now", and a "next pick?" slot. Two cards: MC pending points and fantasy models. Then the paired per-seed differences, pending minus fantasy (four-node Manu, EIFN, cost 2240): one dot per seed, with the 95% interval and the mean. The rows are q = 8 on seeds 0–47 (the first look), q = 8 on seeds 48–95 (the confirmation test, fixed before the results: not confirmed), q = 12 and q = 24, with the seeds that favor fantasy models (27 and 37 of 48). A bold line gives the LPBF result for q = 2, 4 and 8. | `followup_analyze`: `OLD`/`OLD2` (q = 8, seeds 0–47), `a_q8`, `b_qlarge`; LPBF numbers from `results_followup/summary.json` `C.batch` |
-| 4 | 2:56–4:41 | 4. pKGFN against EIFN | The chain again. EIFN lights every box at once ($1,051 a pass, with a new powder). pKGFN lights one box at a time, and these are seed 21's real first choices. Then all 48 seeds over the full budget, each scored by its current best guess (the refined recommendation, so a line can rise as well as fall): thin per-seed lines, with the geometric means drawn left to right as the budget is spent, and random search as a dotted reference that barely improves. A legend on the right, and one card under it that steps through the comparisons as they are spoken: its dot strip, interval, p and seed count. First against new-powder EIFN: clear from about 12 passes on, near its peak at 16 (1.9×), and 1.5× at 24, with a gray line saying that over the first 5 passes C's rule puts EIFN ahead, issue 343's own EIFN runs at 1.3× (p = 0.21, by C's rule, the only score those runs have), and the qualifier that pKGFN searched 16 candidates per group. pKGFN measures the melt pool far more often: 172 measurements to EIFN's 40, since a full pass costs about as much as 10 single tracks. Then new-powder EIFN dims and EIFN that reuses its 16 starting powders ($750 a pass) is drawn: level at 16, 1.55× lower at 24, and over 12 to 24 (the test fixed in advance, shaded) 1.35×, p = 0.04; by C's rule 1.25×, p = 0.13, and against PR 468's EIFN that may also make a new powder 1.36×, p = 0.06, neither significant. The takeaway: on this network, where powder barely matters, much of the lead came from not remaking powder (over 12 to 24, 1.73× against new-powder EIFN, 1.35× against reuse-only), and partial evaluations add a smaller, late gain. Last, (d)'s dashed line (47 seeds at 24): level with reuse-only EIFN, in ¼ of (a)'s time on ½ its cores. | `orc/results_pkgfn` arms `pkgfn_long`, `pkgfn_d_long`, `eifn_sab`; `orc/results_reuse` (`reuse_analyze.arms`) arms `reuse` and `random`; `value_at` on a 0.05-pass grid; `lead_16_to_24`; `reuse_analyze.band` |
-| 5 | 4:41–5:36 | 5. Where the money goes | Seed 21 replayed, all 360 steps, ending as the narration gives its count. Each box flashes when chosen, and shows its running spend and count. There is a step counter and the budget spent. A square appears for each composition the run screened (134), and the one it atomized turns blue. Beside it, seed 21's regret for pKGFN (a) and EIFN. Then the 48-run summary (6,044 of 6,100 stopped at CALPHAD; 97–99% with a full candidate search, a rough estimate), why that is right here (the best starting powder, with the process re-tuned, leaves at most 0.4×10⁻³ of regret, against 3.5×10⁻³ and 5.4×10⁻³ at the end for pKGFN and EIFN), so reusing powder looks free here, which may not hold for real alloys; and an honest end: EIFN ends lower on this seed, though pKGFN is better on 31 of 48. | the seed-21 run file (`history`, `records`, `spend`, `n_eval`); `results_pkgfn/summary.json` `spend`; `audit/check_powder_value.json` at `645d0ad`; `results_reuse/summary.json` `geo` |
-| 6 | 5:36–6:11 | 6. What to use now | Two lists: what to use now (aligned SAAS draws and the full SAAS fit; MC pending points with `sample_around_best`, fantasy models at 12 or more, on the four-node problem; on the LPBF network, reuse powder, and pKGFN (a) adds a smaller, late gain at about 10 times reuse-only EIFN's running time, on 2 cores to its 1), and what is still open (whether screening and new powders pay off where composition matters, as with real alloys; whether a fuller candidate search changes pKGFN's lead). | `MCMC_DIMENSION.md` recommendations 1, 2, 3, 5 and 9, and its open questions; `orc/RESULTS.md` compute |
-| 7 | 6:11–6:20 | Data and code | The Zenodo concept DOI, the two PRs, the repository, the audit's commit (`645d0ad`, which holds scene 2's MAP runs), how the video was made, and that the drawings marked Schematic are not data. | |
+| 4 | 2:56–4:42 | 4. pKGFN against EIFN | The chain again. EIFN lights every box at once ($1,051 a pass, with a new powder). pKGFN lights one box at a time, and these are seed 21's real first choices. Then all 48 seeds over the full budget, each scored by its current best guess (the refined recommendation, so a line can rise as well as fall): thin per-seed lines, with the geometric means drawn left to right as the budget is spent, and random search as a dotted reference that barely improves. A legend on the right, and one card under it that steps through the comparisons as they are spoken: its dot strip, interval, p and seed count. First against new-powder EIFN: clear from about 12 passes on, near its peak at 16 (1.9×), and 1.5× at 24 (shown as 1.54×, so that it reads level with the 1.55× against reuse-only EIFN that replaces it there), with a gray line saying that over the first 5 passes C's rule puts EIFN ahead, issue 343's own EIFN runs at 1.3× (p = 0.21, by C's rule, the only score those runs have), and the qualifier that pKGFN searched 16 candidates per group. pKGFN measures the melt pool far more often: 172 measurements to EIFN's 40, since a full pass costs about as much as 10 single tracks. Then new-powder EIFN dims and EIFN that reuses its 16 starting powders ($750 a pass) is drawn: level at 16, 1.55× lower at 24, and over 12 to 24 (the test fixed in advance, shaded) 1.35×, p = 0.04; by C's rule 1.25×, p = 0.13, not significant, and against PR 468's EIFN that may also make a new powder 1.36×, p = 0.06, borderline (its interval just excludes 0). The takeaway: on this network, where powder barely matters, much of the lead came from not remaking powder (over 12 to 24, 1.73× against new-powder EIFN, 1.35× against reuse-only), and partial evaluations add a smaller, late gain. Last, (d)'s dashed line (47 seeds at 24): level with reuse-only EIFN, in ¼ of (a)'s time on ½ its cores. | `orc/results_pkgfn` arms `pkgfn_long`, `pkgfn_d_long`, `eifn_sab`; `orc/results_reuse` (`reuse_analyze.arms`) arms `reuse` and `random`; `value_at` on a 0.05-pass grid; `lead_16_to_24`; `reuse_analyze.band` |
+| 5 | 4:42–5:37 | 5. Where the money goes | Seed 21 replayed, all 360 steps, ending as the narration gives its count. Each box flashes when chosen, and shows its running spend and count. There is a step counter and the budget spent (at the end, "24.2 of 24 passes · scored at 24"). A square appears for each composition the run screened (134), and the one it atomized turns blue. Beside it, seed 21's regret for pKGFN (a) and EIFN. Then the 48-run summary (6,044 of 6,100 stopped at CALPHAD; 97–99% with a full candidate search, a rough estimate), why that is right here (a block headed "All 48 runs": the best starting powder, with the process re-tuned, leaves at most 0.4×10⁻³ of regret, against geometric means of 3.5×10⁻³ and 5.4×10⁻³ at 24 for pKGFN and EIFN), so reusing powder looks free here, which may not hold for real alloys; and an honest end: EIFN ends lower on this seed, though pKGFN is better on 31 of 48. | the seed-21 run file (`history`, `records`, `spend`, `n_eval`); `results_pkgfn/summary.json` `spend`; `audit/check_powder_value.json` at `645d0ad`; `results_reuse/summary.json` `geo` |
+| 6 | 5:37–6:12 | 6. What to use now | Two lists: what to use now (aligned SAAS draws and the full SAAS fit, on the LPBF network; MC pending points with `sample_around_best`, fantasy models at 12 or more, on the four-node problem; on the LPBF network, reuse powder, and pKGFN (a) adds a smaller, late gain at about 10 times reuse-only EIFN's running time, on 2 cores to its 1), and what is still open (whether screening and new powders pay off where composition matters, as with real alloys; whether a fuller candidate search changes pKGFN's lead). | `MCMC_DIMENSION.md` recommendations 1, 2, 3, 5 and 9, and its open questions; `orc/RESULTS.md` compute |
+| 7 | 6:12–6:21 | Data and code | The Zenodo concept DOI, the two PRs, the repository, the audit's commit (`645d0ad`, which holds scene 2's MAP runs), how the video was made, and that the drawings marked Schematic are not data. | |
 
 ## The step-by-step campaign: which seed, and why
 
@@ -74,8 +74,8 @@ That run is **seed 21** (distance 0.049; the next are seeds 38, 36 and 22 at 0.0
 0.069). The rule looks only at how a run spends, not at how well it does. Seed 21's final refined
 regret ranks 35th of 48 (7.0×10⁻³ against a median of 4.1×10⁻³), and on this seed EIFN ends lower
 (3.9×10⁻³). The narration says so. The run's last step, a $300 tensile test, starts at 23.9
-passes and ends at 24.2, so the counter ends at "24.2 of 24 passes". The regret curves, like the
-tables, are read at 24, before that step.
+passes and ends at 24.2, so the counter ends at "24.2 of 24 passes · scored at 24": the regret
+curves, like the tables, are read at 24, before that step.
 
 ## What is schematic
 
@@ -85,23 +85,25 @@ per-seed curves are the step functions the analyses use (`analyze.step_at`,
 `pkgfn_analyze.value_at`), not smoothed. The vertical jitter of the dots in the strips is only
 for legibility, from a fixed seed, and their horizontal positions are exact.
 
-## Short version (1:48)
+## Short version (1:49)
 
-[`short_cut.py`](short_cut.py) cuts a 108-second version from the finished video. It adds no new
+[`short_cut.py`](short_cut.py) cuts a 109-second version from the finished video. It adds no new
 pictures or narration: it takes whole narration lines, so every frame and word in it passed the
-main video's checks. It keeps four pieces:
+main video's checks. It keeps three pieces:
 
 | short | from | lines |
 |---|---|---|
 | 0:00–0:15 | scene 0 | the question, and the notice that the functions are synthetic |
-| 0:15–0:58 | scene 4 | how the two methods buy experiments, the same start and budget, random search, and pKGFN's lead over new-powder EIFN (1.9× at 16, 1.5× at 24) |
-| 0:58–1:40 | scene 4 | EIFN that reuses powder (level at 16, about 1.5× at 24, 1.35× over 12–24 with p = 0.04, not significant by C's rule or against EIFN that may also make new powder), and the takeaway, with its reason: powder barely matters on this network |
-| 1:40–1:48 | scene 7 | where the data and code are |
+| 0:15–1:04 | scene 4 | how the two methods buy experiments, the same start and budget, random search, pKGFN's lead over new-powder EIFN (1.9× at 16, 1.5× at 24), and over issue 343's own EIFN runs (1.3×, not significant) |
+| 1:04–1:49 | scene 4 | EIFN that reuses powder (level at 16, about 1.5× at 24, 1.35× over 12–24 with p = 0.04, not significant by C's rule, borderline against EIFN that may also make new powder), and the takeaway, with its reason: powder barely matters on this network |
 
-It leaves out scenes 1, 2, 3, 5 and 6, and three lines of scene 4: issue 343's own EIFN runs (1.3×,
-on screen in the second piece's last seconds), the melt-pool count, and the median model. The
-full-budget line (1.5× at 24 against new-powder EIFN) is in, so that the reuse result's 1.5× at 24
-is not read as the lead shrinking. The pieces are joined by a 0.4 s dip through white (0.2 s out, 0.2 s in), like the main video's scene changes.
+It leaves out scenes 1, 2, 3, 5, 6 and 7, and two lines of scene 4: the melt-pool count and the
+median model. The full-budget line (1.5× at 24 against new-powder EIFN) is in, so that the reuse
+result's 1.5× at 24 is not read as the lead shrinking, and so is issue 343's own EIFN runs (1.3×,
+not significant), since the audit asks for both EIFN arms wherever the 1.5× is quoted. To keep it
+near 1:45, it ends on the takeaway, and the data and code links are in its description rather than
+on an end card. The pieces are joined by a 0.4 s dip through white (0.2 s out, 0.2 s in), like the
+main video's scene changes, and the last fades out to white.
 The sound is cut only in the pauses between lines, and the first and last frames of a piece are
 held for the pauses at a cut.
 Scene titles keep their numbers (4), which say where each piece sits in the full video. The
@@ -138,4 +140,13 @@ check, with the sound measured in each dip, is [`transcript_check_short.md`](tra
   scene 6 gives the running time with the cores it ran on, scene 7 adds the audit's commit, scene 1's
   drawings are tagged "Schematic", and the corner label reads "Synthetic test functions, not lab
   data", which is also true of the four-node test problem.
-- **The short version** has the same corrections and the powder-reuse result, at 1:48.
+- **After a second, separate check** (December 29): the short adds issue 343's own EIFN runs (1.3×,
+  not significant) next to the 1.5×, and ends on the takeaway. Scene 5's regret block is headed "All
+  48 runs" and its pKGFN and EIFN rows say geometric mean, since it sat beside seed 21's chart, where
+  EIFN ends lower; its counter ends "scored at 24". The comparison with EIFN that may also make a new
+  powder is called borderline rather than not significant (its interval just excludes 0, p = 0.06).
+  The marker and card at 24 against new-powder EIFN show 1.54×, so that the switch to reuse-only
+  EIFN's 1.55× there doesn't read as the lead growing. Scene 6's first item says it is for the LPBF
+  network. The YouTube text says the powder result is for this network, where powder barely matters,
+  and that the MAP model is compared with the full SAAS fit.
+- **The short version** has the same corrections and the powder-reuse result, at 1:49.

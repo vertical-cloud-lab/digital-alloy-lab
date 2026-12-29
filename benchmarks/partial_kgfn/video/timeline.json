@@ -220,7 +220,7 @@
    "id": "s4",
    "chapter": "4. pKGFN against EIFN",
    "start": 176.423,
-   "end": 281.807,
+   "end": 282.865,
    "lines": [
     {
      "id": "s4_methods",
@@ -295,21 +295,21 @@
     {
      "id": "s4_sure",
      "start": 251.142,
-     "end": 266.249,
-     "sub": "Over 12 to 24 passes, the test fixed in advance gives 1.35 times, p = 0.04. With a simpler way of picking the best guess, or against an EIFN that may also make new powder, it is not significant.",
-     "say": "Over twelve to twenty-four passes, the test fixed in advance gives one point three five times, p equals zero point zero four. With a simpler way of picking the best guess, or against an E-I-F-N that may also make new powder, it is not significant."
+     "end": 267.306,
+     "sub": "Over 12 to 24 passes, the test fixed in advance gives 1.35 times, p = 0.04. With a simpler way of picking the best guess, it is not significant, and against an EIFN that may also make new powder, it is borderline.",
+     "say": "Over twelve to twenty-four passes, the test fixed in advance gives one point three five times, p equals zero point zero four. With a simpler way of picking the best guess, it is not significant, and against an E-I-F-N that may also make new powder, it is borderline."
     },
     {
      "id": "s4_takeaway",
-     "start": 266.499,
-     "end": 276.552,
+     "start": 267.556,
+     "end": 277.61,
      "sub": "So on this network, where powder barely matters, much of pKGFN's lead came from not remaking it. Partial evaluations add a smaller gain, late in the budget.",
      "say": "So on this network, where powder barely matters, much of P-K-G-F-N's lead came from not remaking it. Partial evaluations add a smaller gain, late in the budget."
     },
     {
      "id": "s4_d",
-     "start": 277.102,
-     "end": 281.207,
+     "start": 278.16,
+     "end": 282.265,
      "sub": "The cheaper median-model version only matches reuse-only EIFN.",
      "say": "The cheaper median-model version only matches reuse-only E-I-F-N."
     }
@@ -318,55 +318,55 @@
   {
    "id": "s5",
    "chapter": "5. Where the money goes",
-   "start": 281.807,
-   "end": 336.708,
+   "start": 282.865,
+   "end": 337.766,
    "lines": [
     {
      "id": "s5_seed",
-     "start": 282.307,
-     "end": 288.754,
+     "start": 283.365,
+     "end": 289.811,
      "sub": "Here is one saved campaign, step by step: seed 21, picked because its spending is closest to the average.",
      "say": "Here is one saved campaign, step by step: seed twenty-one, picked because its spending is closest to the average."
     },
     {
      "id": "s5_flash",
-     "start": 289.004,
-     "end": 295.515,
+     "start": 290.061,
+     "end": 296.572,
      "sub": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders.",
      "say": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders."
     },
     {
      "id": "s5_screen",
-     "start": 297.765,
-     "end": 303.295,
+     "start": 298.822,
+     "end": 304.353,
      "sub": "About every third step, pKGFN screens a new composition for $1, then moves on.",
      "say": "About every third step, P-K-G-F-N screens a new composition for one dollar, then moves on."
     },
     {
      "id": "s5_count",
-     "start": 304.545,
-     "end": 310.775,
+     "start": 305.603,
+     "end": 311.832,
      "sub": "This run screened 134 compositions and atomized one, which got as far as single tracks.",
      "say": "This run screened a hundred and thirty-four compositions and atomized one, which got as far as single tracks."
     },
     {
      "id": "s5_all",
-     "start": 311.825,
-     "end": 320.619,
+     "start": 312.882,
+     "end": 321.676,
      "sub": "Across all 48 runs, 6,044 of 6,100 screened compositions stopped at CALPHAD: 99 percent.",
      "say": "Across all forty-eight runs, six thousand and forty-four of six thousand one hundred screened compositions stopped at Cal-fad: ninety-nine percent."
     },
     {
      "id": "s5_why",
-     "start": 320.869,
-     "end": 330.254,
+     "start": 321.926,
+     "end": 331.312,
      "sub": "That is the right call here: on these functions, composition and powder barely matter. That also makes reusing powder look free, which may not hold for real alloys.",
      "say": "That is the right call here: on these functions, composition and powder barely matter. That also makes reusing powder look free, which may not hold for real alloys."
     },
     {
      "id": "s5_seedresult",
-     "start": 330.504,
-     "end": 336.108,
+     "start": 331.562,
+     "end": 337.166,
      "sub": "On this seed, EIFN ends lower. pKGFN was better on 31 of the 48.",
      "say": "On this seed, E-I-F-N ends lower. P-K-G-F-N was better on thirty-one of the forty-eight."
     }
@@ -375,41 +375,41 @@
   {
    "id": "s6",
    "chapter": "6. What to use now",
-   "start": 336.708,
-   "end": 371.029,
+   "start": 337.766,
+   "end": 372.086,
    "lines": [
     {
      "id": "s6_now",
-     "start": 337.208,
-     "end": 338.388,
+     "start": 338.266,
+     "end": 339.445,
      "sub": "So, what to use now.",
      "say": "So, what to use now."
     },
     {
      "id": "s6_draws",
-     "start": 338.638,
-     "end": 343.154,
+     "start": 339.695,
+     "end": 344.211,
      "sub": "Carry the SAAS draws aligned, and keep the full SAAS fit, at least on this network.",
      "say": "Carry the sass draws aligned, and keep the full sass fit, at least on this network."
     },
     {
      "id": "s6_batches",
-     "start": 343.404,
-     "end": 351.968,
+     "start": 344.461,
+     "end": 353.026,
      "sub": "For batches, MC pending points started near the best points are the simple default; on the four-node problem, fantasy models paid off at 12 or more.",
      "say": "For batches, M-C pending points started near the best points are the simple default; on the four-node problem, fantasy models paid off at twelve or more."
     },
     {
      "id": "s6_partial",
-     "start": 352.218,
-     "end": 360.681,
+     "start": 353.276,
+     "end": 361.739,
      "sub": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the running time, on twice the cores.",
      "say": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about ten times the running time, on twice the cores."
     },
     {
      "id": "s6_open",
-     "start": 361.231,
-     "end": 370.429,
+     "start": 362.289,
+     "end": 371.486,
      "sub": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes pKGFN's lead.",
      "say": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes P-K-G-F-N's lead."
     }
@@ -418,18 +418,18 @@
   {
    "id": "s7",
    "chapter": "Data and code",
-   "start": 371.029,
-   "end": 380.081,
+   "start": 372.086,
+   "end": 381.138,
    "lines": [
     {
      "id": "s7_end",
-     "start": 371.529,
-     "end": 377.481,
+     "start": 372.586,
+     "end": 378.538,
      "sub": "The data are on Zenodo, and the code and write-ups are in pull requests 381 and 468.",
      "say": "The data are on Zenodo, and the code and write-ups are in pull requests three eighty-one and four sixty-eight."
     }
    ]
   }
  ],
- "duration": 380.081
+ "duration": 381.138
 }

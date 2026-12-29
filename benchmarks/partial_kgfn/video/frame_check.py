@@ -34,11 +34,11 @@ VISUAL = """\
 ## Visual check, from the finished files
 
 Frames were cut from the finished `pkgfn_campaigns.mp4` with ffmpeg: one every 4 s from 1 s
-(95 frames), one 0.6 s either side of each of the 7 scene changes, and the last frame, 110 in all,
+(96 frames), one 0.6 s either side of each of the 7 scene changes, and the last frame, 111 in all,
 looked at as 3x3 contact sheets and, where anything looked close, at full size. After each fix
-below, the frames of the scene it touched were cut again from the new file and looked at. The short
-version was checked the same way: one frame every 4 s from 1 s, one 0.3 s either side of each of
-its 3 joins, and the last frame (34 frames).
+below, the frames of the scenes it touched were cut again from the new file and looked at. The
+short version was checked the same way: one frame every 4 s from 1 s, one 0.3 s either side of each
+of its 2 joins, and two in its closing fade (34 frames).
 
 - No text overlaps another text, a curve or a box, and no text is cut off at the frame's edges.
 - Problems found and fixed (December 29):
@@ -57,6 +57,10 @@ its 3 joins, and the last frame (34 frames).
     the melt-pool counts) were still fading out for about 0.7 s after the dip, though the short
     leaves those lines out. In the main video they now fade as the line before ends, and the short's
     piece starts 0.1 s later in the main video, after they are gone.
+- After the second claims review, scenes 4 to 6 were rendered again (scenes 0 to 3 and 7 are the
+  same files) and their frames, and every frame of the new short, were cut and looked at: the new
+  texts (scene 4's 1.54× and "borderline", scene 5's "All 48 runs" block and "scored at 24", scene
+  6's "(LPBF network)") fit, touch nothing, and the short's new ending fades out on the takeaway.
 """
 
 

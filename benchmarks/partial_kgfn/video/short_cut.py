@@ -27,10 +27,13 @@ XF = 0.4      # the dip through white between pieces (s): the first piece fades 
 # 0.25 s keeps the neighboring lines' words and captions out. Lead and hold are the seconds the
 # piece's first and last frames are held, so each voice starts after the dip and pauses at a cut.
 PIECES = [("s0_question", "s0_synthetic", 0.2, 0.24, 0.3, 0.5),   # the question; the functions are synthetic
-          ("s4_methods", "s4_lead24", 0.2, 0.24, 0.2, 0.3),       # pKGFN against EIFN with a new powder each pass
-          ("s4_reuse", "s4_takeaway", 0.1, 0.24, 0.2, 0.3),       # EIFN that reuses powder (head 0.1: after the
-                                                                   # first part's lines have faded in the main video)
-          ("s7_end", "s7_end", 0.2, 0.9, 0.2, 0.0)]               # where the data and code are
+          ("s4_methods", "s4_343", 0.2, 0.24, 0.2, 0.3),          # pKGFN against EIFN with a new powder each pass,
+                                                                   # and against issue 343's own EIFN runs (the audit:
+                                                                   # quote both EIFN arms where the 1.5x is quoted)
+          ("s4_reuse", "s4_takeaway", 0.1, 0.4, 0.2, 0.9)]        # EIFN that reuses powder (head 0.1: after the
+                                                                   # first part's lines have faded in the main video);
+                                                                   # it ends on the takeaway, and the description
+                                                                   # carries the data and code links
 
 
 def srt_time(t: float) -> str:

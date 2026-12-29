@@ -636,7 +636,7 @@ class S4(Scene):
 
     # the card on the right steps through the comparisons as the narration gives them
     CARD = [("A16", "paired_a_eifn", "16", "At 16 passes: 1.9× lower", "than EIFN, new powder", "ei_a"),
-            ("A24", "paired_a_eifn", "24", "At 24 passes: 1.5× lower", "than EIFN, new powder", "ei_a"),
+            ("A24", "paired_a_eifn", "24", "At 24 passes: 1.54× lower", "than EIFN, new powder", "ei_a"),
             ("R16", "paired_a_reuse", "16", "At 16 passes: level", "with EIFN, reuse", "ei_r"),
             ("R24", "paired_a_reuse", "24", "At 24 passes: 1.55× lower", "than EIFN, reuse", "ei_r"),
             ("BAND", "band_a_reuse", "regret_refined", "Passes 12–24: 1.35× lower", "than EIFN, reuse (main test)", "ei_r")]
@@ -691,7 +691,7 @@ class S4(Scene):
                                 alpha=0, zorder=9)
         # markers at 16 and 24: against new-powder EIFN, then against reuse
         self.marks = {}
-        for key, other, n, lab in (("A16", "eifn_sab", 16, "1.9×"), ("A24", "eifn_sab", 24, "1.5×"),
+        for key, other, n, lab in (("A16", "eifn_sab", 16, "1.9×"), ("A24", "eifn_sab", 24, "1.54×"),
                                    ("R16", "reuse", 16, "level"), ("R24", "reuse", 24, "1.55×")):
             i = int(np.argmin(np.abs(g - n)))
             ya, yo = self.thick["pkgfn_long"][0][i], self.thick[other][0][i]
@@ -743,8 +743,8 @@ class S4(Scene):
         self.lines2 = [
             (cv.text(110, S[0], "Simpler pick of the best guess: 1.25×, p = 0.13, not significant", alpha=0),
              ("kw", "s4_sure", "With a simpler", 0.0)),
-            (cv.text(110, S[1], "EIFN that may also make new powder: 1.36×, p = 0.06, not significant", alpha=0),
-             ("kw", "s4_sure", "or against", 0.0)),
+            (cv.text(110, S[1], "EIFN that may also make new powder: 1.36×, p = 0.06, borderline", alpha=0),
+             ("kw", "s4_sure", "and against", 0.0)),
             (cv.text(110, S[2], "Much of the lead came from not remaking powder (12–24: 1.73× → 1.35×)", weight="semibold",
                      alpha=0), ("s", "s4_takeaway", None, 0.0)),
             (cv.text(110, S[3], "Partial evaluations add a smaller gain, late in the budget", alpha=0),
@@ -892,10 +892,10 @@ class S5(Scene):
         self.all4 = cv.text(80, 820, "Roughly 97–99% with a full search", color=TEXT2, alpha=0)
         # why stopping there is right on these functions: the best starting powder, with the process
         # re-tuned, leaves almost none of the regret the methods end with (orc/RESULTS.md)
-        self.why1 = cv.text(80, 610, "Regret, ×10⁻³", weight="semibold", alpha=0)
+        self.why1 = cv.text(80, 610, "All 48 runs, regret ×10⁻³", weight="semibold", alpha=0)
         self.why = []
-        for k, (a, b) in enumerate((("best starting powder, tuned", "≤ 0.4"), ("pKGFN at 24 passes", "3.5"),
-                                    ("EIFN at 24 passes", "5.4"))):
+        for k, (a, b) in enumerate((("best starting powder, tuned", "≤ 0.4"), ("pKGFN at 24, geometric mean", "3.5"),
+                                    ("EIFN at 24, geometric mean", "5.4"))):
             y = 672 + 60 * k
             self.why.append((cv.text(80, y, a, alpha=0), cv.text(900, y, b, ha="right", alpha=0)))
         self.why4 = cv.text(80, 855, "So reusing powder looks free here", weight="semibold", alpha=0)
@@ -955,7 +955,8 @@ class S5(Scene):
             self.counts[i].set_text(f"×{self.cnt[k, i]}")
         x = self.x_of_step[k - 1] if k > 0 else 0.0
         self.stepl.set_text(f"Step {k} of {self.n}")
-        self.budl.set_text(f"budget spent: {max(x, 0):.1f} of 24 passes")
+        # every run ends just past the budget; regret is read at 24 (nothing past it is credited)
+        self.budl.set_text(f"budget spent: {max(x, 0):.1f} of 24 passes" + (" · scored at 24" if x > 24.05 else ""))
         # compositions screened so far, and the one atomized
         b_now = self.batch_of_step[k - 1] if k > 0 else 0
         ns = sum(c["b"] <= b_now for c in self.comps)
@@ -995,7 +996,7 @@ class S6(Scene):
         self.items = []
         y = 190
         self.h1 = cv.text(80, y, "Use now", weight="semibold", size=40)
-        rows = [("s6_draws", ["Carry the SAAS draws aligned (a); keep the full SAAS fit"]),
+        rows = [("s6_draws", ["Carry the SAAS draws aligned (a); keep the full SAAS fit (LPBF network)"]),
                 ("s6_batches", ["Batches: MC pending points with sample_around_best;",
                                 "fantasy models at 12 or more (on the four-node problem)"]),
                 ("s6_partial", ["LPBF network: reuse powder; pKGFN (a) adds a smaller,",

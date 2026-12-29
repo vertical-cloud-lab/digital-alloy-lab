@@ -9,12 +9,12 @@ when the steps cost
 anywhere from $1 to $300?
 
 3
-00:00:06,827 --> 00:00:11,247
+00:00:06,827 --> 00:00:11,267
 One thing first. Every result here
 comes from synthetic test functions,
 
 4
-00:00:11,247 --> 00:00:14,300
+00:00:11,267 --> 00:00:14,300
 most of them shaped like our network,
 not from lab data.
 
@@ -302,144 +302,144 @@ Then it stops improving, and by 24,
 pKGFN is about 1.5 times lower.
 
 63
-00:04:11,142 --> 00:04:16,802
-Over 12 to 24 passes, the test
-fixed in advance gives 1.35 times,
+00:04:11,142 --> 00:04:19,562
+Over 12 to 24 passes, the test fixed
+in advance gives 1.35 times, p = 0.04.
 
 64
-00:04:16,802 --> 00:04:21,882
-p = 0.04. With a simpler way
-of picking the best guess,
+00:04:19,562 --> 00:04:23,282
+With a simpler way of picking
+the best guess, it is not significant,
 
 65
-00:04:21,882 --> 00:04:26,249
-or against an EIFN that may also make
-new powder, it is not significant.
+00:04:23,282 --> 00:04:27,306
+and against an EIFN that may also
+make new powder, it is borderline.
 
 66
-00:04:26,499 --> 00:04:31,559
+00:04:27,556 --> 00:04:32,596
 So on this network, where powder barely
 matters, much of pKGFN's lead came from
 
 67
-00:04:31,559 --> 00:04:36,552
+00:04:32,596 --> 00:04:37,610
 not remaking it. Partial evaluations
 add a smaller gain, late in the budget.
 
 68
-00:04:37,102 --> 00:04:41,207
+00:04:38,160 --> 00:04:42,265
 The cheaper median-model version
 only matches reuse-only EIFN.
 
 69
-00:04:42,307 --> 00:04:46,327
+00:04:43,365 --> 00:04:47,385
 Here is one saved campaign,
 step by step: seed 21,
 
 70
-00:04:46,327 --> 00:04:48,754
+00:04:47,385 --> 00:04:49,811
 picked because its spending
 is closest to the average.
 
 71
-00:04:49,004 --> 00:04:51,264
+00:04:50,061 --> 00:04:52,321
 Each flash is one experiment.
 
 72
-00:04:51,264 --> 00:04:55,515
+00:04:52,321 --> 00:04:56,572
 Most of the money goes to single tracks
 and pads, on the 16 starting powders.
 
 73
-00:04:57,765 --> 00:05:03,295
+00:04:58,822 --> 00:05:04,353
 About every third step, pKGFN screens
 a new composition for $1, then moves on.
 
 74
-00:05:04,545 --> 00:05:08,965
+00:05:05,603 --> 00:05:10,023
 This run screened
 134 compositions and atomized one,
 
 75
-00:05:08,965 --> 00:05:10,775
+00:05:10,023 --> 00:05:11,832
 which got as far as single tracks.
 
 76
-00:05:11,825 --> 00:05:13,415
+00:05:12,882 --> 00:05:14,472
 Across all 48 runs,
 
 77
-00:05:13,415 --> 00:05:20,619
+00:05:14,472 --> 00:05:21,676
 6,044 of 6,100 screened compositions
 stopped at CALPHAD: 99 percent.
 
 78
-00:05:20,869 --> 00:05:23,649
+00:05:21,926 --> 00:05:24,706
 That is the right call here:
 on these functions,
 
 79
-00:05:23,649 --> 00:05:25,949
+00:05:24,706 --> 00:05:27,006
 composition and powder barely matter.
 
 80
-00:05:25,949 --> 00:05:30,254
+00:05:27,006 --> 00:05:31,312
 That also makes reusing powder look free,
 which may not hold for real alloys.
 
 81
-00:05:30,504 --> 00:05:36,108
+00:05:31,562 --> 00:05:37,166
 On this seed, EIFN ends lower.
 pKGFN was better on 31 of the 48.
 
 82
-00:05:37,208 --> 00:05:38,388
+00:05:38,266 --> 00:05:39,445
 So, what to use now.
 
 83
-00:05:38,638 --> 00:05:40,038
+00:05:39,695 --> 00:05:41,095
 Carry the SAAS draws aligned,
 
 84
-00:05:40,038 --> 00:05:43,154
+00:05:41,095 --> 00:05:44,211
 and keep the full SAAS fit,
 at least on this network.
 
 85
-00:05:43,404 --> 00:05:47,304
+00:05:44,461 --> 00:05:48,361
 For batches, MC pending points started
 near the best points are the simple
 
 86
-00:05:47,304 --> 00:05:51,968
+00:05:48,361 --> 00:05:53,026
 default; on the four-node problem,
 fantasy models paid off at 12 or more.
 
 87
-00:05:52,218 --> 00:05:56,478
+00:05:53,276 --> 00:05:57,536
 On this network, reuse powder.
 Partial evaluations then add a smaller,
 
 88
-00:05:56,478 --> 00:06:00,681
+00:05:57,536 --> 00:06:01,739
 late gain, at about 10 times
 the running time, on twice the cores.
 
 89
-00:06:01,231 --> 00:06:05,711
+00:06:02,289 --> 00:06:06,789
 Still open: whether screening and new
 powders pay off where composition matters,
 
 90
-00:06:05,711 --> 00:06:10,429
+00:06:06,789 --> 00:06:11,486
 as with real alloys, and whether
 a fuller search changes pKGFN's lead.
 
 91
-00:06:11,529 --> 00:06:13,069
+00:06:12,586 --> 00:06:14,126
 The data are on Zenodo,
 
 92
-00:06:13,069 --> 00:06:17,481
+00:06:14,126 --> 00:06:18,538
 and the code and write-ups
 are in pull requests 381 and 468.
