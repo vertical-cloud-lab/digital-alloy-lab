@@ -164,6 +164,33 @@ findings; its report is summarized at the end.
   own input capacitors may already do this (470 µF inside it gives 6 to 9 mV in the same model). The same run
   is a second, separate confirmation of the set point: from 15.31 V the head's lowest is 14.54 V; from 16.1 V
   its highest is 16.53 V.
+- **With the lengths PR 506 draws, the set point alone no longer holds the window (added in the retry run, Dec 29).**
+  Everything above uses the change list's 2.4 m of cable and nothing else. PR 506 (2837a3a) routes the cable at
+  2.53 m and cuts it at 3.0 m (`field-cables.csv`, row `pm15`), and its wire list adds 14 AWG panel wires from each
+  supply to the terminal strip X2: `900-1` (G2 +V to X2:9) is 1.14 m and `901-1` (G2 −V to X2:11) 1.12 m. The cable
+  is the one the Jan 4 list buys (row L6 B0044, A3092012-1, 12 × 20 AWG, three cores a rail). Both of my checks,
+  with each length:
+
+  | Conductors, +15 V rail, out and back | Loop | Static sum: set points that keep 15.0 to 16.5 V | Time-domain model, nothing at the head | Time-domain model, 2,200 µF at the head's end |
+  |---|---|---|---|---|
+  | the change list: 2.4 m of cable | 53 mΩ | 15.83 to 15.99 V | 15.78 to 16.07 V | 15.67 to 16.17 V |
+  | PR 506 as routed: 2.53 m and 2.26 m of panel wire | 75 mΩ | 15.96 to 15.99 V | none (15.90 V gives 14.86 to 16.44 V) | 15.78 to 16.21 V |
+  | PR 506's 3.0 m cut used whole, and the panel wire | 85 mΩ | none | none (14.76 to 16.47 V) | 15.83 to 16.23 V |
+
+  Contacts and terminal screws are not counted; they add a few mΩ more. The static sum (`elec_head_supply.py`)
+  takes the supply's dip on a 6 A step as 0.35 V, scaled from Mean Well's worst figure; the time-domain model
+  (`elec_head_filter_sim.py`) tunes the supply to the middle of Mean Well's figures, and adds the cable's
+  inductance. So two separate models agree that with PR 506's lengths the window for the set point is 30 mV wide
+  or shut, and that a capacitor at the head's end opens it to about 0.4 V. How much the head's own input
+  capacitors already do is unknown (470 µF inside the head takes back only about 25 mV of the dip in the same
+  model, on the 2.4 m cable). The low side is position error on the hardest jumps, not harm to the head; the high side, 16.5 V, is
+  the one that protects it, which is why the fix is not "set it higher". So: **the four capacitors move from a
+  hedge to part of E3's fix** (2,200 to 4,700 µF, 25 V or more, low ESR, one from each rail to GND at the head's
+  end of the cable, in a small box or on the gantry beside the head; about $10 on the Jan 4 order), and PR 506's
+  next pass should shorten `900-1`, `901-1`, `901-2` and `902-1` if the panel allows (each 0.5 m saved is about
+  4 mΩ). PR 506's row `pm15` also still names "3 × 1.5 mm² + shield", has no core map, and a 1.5 mm² core does
+  not fit a D-sub's solder cup (the change list's own reason for its change); the regenerated list should name the
+  Jan 4 cable and its nine cores by pin. The scope check at S1 stays the test that settles it.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
   on Jan 4; a backorder would end S1.
 - **Who and when:** the order goes as planned on Jan 4; the set point and bond at cabinet wiring; the scope check at S1.

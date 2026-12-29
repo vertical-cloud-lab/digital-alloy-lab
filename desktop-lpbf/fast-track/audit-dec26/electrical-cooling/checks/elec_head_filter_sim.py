@@ -115,8 +115,10 @@ class Net:
         return out
 
 
-def build(ls, rp, filt=None, c_head=None, cout=2000e-6, esr_out=0.015):
-    """Return (net, head node). filt = (L, r, C, esr) at the cabinet; c_head = (C, esr) at the head."""
+def build(ls, rp, filt=None, c_head=None, cout=2000e-6, esr_out=0.015, cable=None):
+    """Return (net, head node). filt = (L, r, C, esr) at the cabinet; c_head = (C, esr) at the head;
+    cable = (R, L) out and back, in place of the change list's 2.4 m."""
+    r_cable, l_cable = cable if cable else (R_CABLE, L_CABLE)
     net = Net(2)                                   # node 2 = A, the supply's terminal
     net.ind(1, 2, ls)
     net.res(1, 2, rp)
@@ -129,7 +131,7 @@ def build(ls, rp, filt=None, c_head=None, cout=2000e-6, esr_out=0.015):
         net.cap(b, cf, esrf, 0.0)
         nxt = b
     h = net.n + 1; net.n = h
-    net.ind(nxt, h, L_CABLE, R_CABLE)
+    net.ind(nxt, h, l_cable, r_cable)
     if c_head:
         net.cap(h, c_head[0], c_head[1], 0.0)
     else:
@@ -228,6 +230,40 @@ def main():
             row["spread_V"], "; ".join("set %s V -> %.2f to %.2f V %s" % (k, f["min_V"], f["max_V"], "fits" if f["ok"] else "OUT")
                                        for k, f in fits.items())))
     res["cases"] = rows
+
+    # ---- the cable's real length ---------------------------------------------------------------------------------
+    # The change list's 2.4 m is one of three lengths in the files. PR 506's field-cables.csv routes the cable at
+    # 2.53 m and cuts 3.0 m, and its wire list adds 14 AWG panel wires between each supply and the terminal strip
+    # (900-1 1.14 m and 901-1 1.12 m for the +15 V rail). 14 AWG is 8.28 mohm/m; loose panel wires about 1 uH/m.
+    # The cable is the Jan 4 list's A3092012-1 (12 x 20 AWG, three cores a rail); PR 506's row pm15 still says
+    # 3 x 1.5 mm2, which would be worse again (see elec_head_supply.py).
+    R14, PANEL = 0.00828, 1.14 + 1.12
+    lengths = [
+        ("the change list: 2.4 m of cable, no panel wires", 2 * R20 * 2.4 / 3, 0.7e-6 * 2.4),
+        ("PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel", 2 * R20 * 2.53 / 3 + R14 * PANEL,
+         0.7e-6 * 2.53 + 1.0e-6 * PANEL / 2),
+        ("PR 506's cut length used whole: 3.0 m of cable and the panel wires", 2 * R20 * 3.0 / 3 + R14 * PANEL,
+         0.7e-6 * 3.0 + 1.0e-6 * PANEL / 2),
+    ]
+    print("\nThe cable's real length (contacts and terminals not counted; they add a few mohm more)")
+    res["by_cable_length"] = []
+    for name, r_c, l_c in lengths:
+        for what, ch in (("nothing at the head", None), ("2200 uF at the head's end", (2200e-6, 0.030))):
+            lows, highs = [], []
+            for load, t_end in ((pulse(3e-3, 1e-3), 9e-3), (burst(3e-3), 18e-3)):
+                net, h = build(ls, rp, None, ch, cable=(r_c, l_c))
+                v = net.run(0.0, h, load, t_end, h)
+                lows.append(v[int(3e-3 / DT):].min()); highs.append(v[int(3e-3 / DT):].max())
+            low, high = min(lows), max(highs)
+            v_lo = (V_MIN - low) / 0.99            # lowest set point that keeps the head at 15.0 V
+            v_hi = (V_MAX - high) / 1.01           # highest set point that keeps it at 16.5 V
+            row = dict(cable=name, at_head=what, loop_mohm=round(1e3 * r_c, 1), loop_uH=round(1e6 * l_c, 2),
+                       lowest_mV=round(1e3 * low), highest_mV=round(1e3 * high),
+                       head_at_15p90=[round(15.9 * 0.99 + low, 2), round(15.9 * 1.01 + high, 2)],
+                       set_point_window_V=[round(v_lo, 2), round(v_hi, 2)])
+            res["by_cable_length"].append(row)
+            print("   %-70s %-26s %5.1f mohm: lowest %+5.0f mV; set 15.90 V -> %.2f to %.2f V; set point may be %.2f to %.2f V"
+                  % (name, what, 1e3 * r_c, 1e3 * low, row["head_at_15p90"][0], row["head_at_15p90"][1], v_lo, v_hi))
     if out_path:
         json.dump(res, open(out_path, "w"), indent=1)
 

@@ -261,5 +261,103 @@
    },
    "window_left_V": 0.654
   }
+ ],
+ "by_cable_length": [
+  {
+   "cable": "the change list: 2.4 m of cable, no panel wires",
+   "at_head": "nothing at the head",
+   "loop_mohm": 53.3,
+   "loop_uH": 1.68,
+   "lowest_mV": -621,
+   "highest_mV": 272,
+   "head_at_15p90": [
+    15.12,
+    16.33
+   ],
+   "set_point_window_V": [
+    15.78,
+    16.07
+   ]
+  },
+  {
+   "cable": "the change list: 2.4 m of cable, no panel wires",
+   "at_head": "2200 uF at the head's end",
+   "loop_mohm": 53.3,
+   "loop_uH": 1.68,
+   "lowest_mV": -514,
+   "highest_mV": 164,
+   "head_at_15p90": [
+    15.23,
+    16.22
+   ],
+   "set_point_window_V": [
+    15.67,
+    16.17
+   ]
+  },
+  {
+   "cable": "PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel",
+   "at_head": "nothing at the head",
+   "loop_mohm": 74.9,
+   "loop_uH": 2.9,
+   "lowest_mV": -885,
+   "highest_mV": 379,
+   "head_at_15p90": [
+    14.86,
+    16.44
+   ],
+   "set_point_window_V": [
+    16.05,
+    15.96
+   ]
+  },
+  {
+   "cable": "PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel",
+   "at_head": "2200 uF at the head's end",
+   "loop_mohm": 74.9,
+   "loop_uH": 2.9,
+   "lowest_mV": -624,
+   "highest_mV": 128,
+   "head_at_15p90": [
+    15.12,
+    16.19
+   ],
+   "set_point_window_V": [
+    15.78,
+    16.21
+   ]
+  },
+  {
+   "cable": "PR 506's cut length used whole: 3.0 m of cable and the panel wires",
+   "at_head": "nothing at the head",
+   "loop_mohm": 85.3,
+   "loop_uH": 3.23,
+   "lowest_mV": -983,
+   "highest_mV": 410,
+   "head_at_15p90": [
+    14.76,
+    16.47
+   ],
+   "set_point_window_V": [
+    16.14,
+    15.93
+   ]
+  },
+  {
+   "cable": "PR 506's cut length used whole: 3.0 m of cable and the panel wires",
+   "at_head": "2200 uF at the head's end",
+   "loop_mohm": 85.3,
+   "loop_uH": 3.23,
+   "lowest_mV": -675,
+   "highest_mV": 110,
+   "head_at_15p90": [
+    15.07,
+    16.17
+   ],
+   "set_point_window_V": [
+    15.83,
+    16.23
+   ]
+  }
  ]
 }

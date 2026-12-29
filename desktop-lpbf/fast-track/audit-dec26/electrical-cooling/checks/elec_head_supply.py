@@ -43,6 +43,29 @@ for vset in (15.0, 15.31, 15.6, 15.9, 16.0, 16.2):
 res["window"] = dict(cable_ohm_per_rail_and_return=round(r_rail + r_gnd, 4), drop_at_6A_V=round(drop, 3),
                      dynamic_dip_V=round(dyn_dip, 3), by_set_point=window)
 
+# The cable's real length. 2.4 m is the change list's figure. PR 506's field-cables.csv routes the cable at 2.53 m
+# and cuts 3.0 m, and its wire list adds 14 AWG panel wires from each supply to the terminal strip (900-1 1.14 m,
+# 901-1 1.12 m for the +15 V rail). The same worst-case sum (1 % each way, the cable's drop, the supply's dip)
+# for each, as the lowest and highest set point that keeps the head between 15.0 and 16.5 V.
+# The cable is the one the Jan 4 list buys (row L6 B0044: AutomationDirect A3092012-1, 12 x 20 AWG, three cores a
+# rail and three for GND). PR 506's field-cables.csv row pm15 still names "3 x 1.5 mm2 + shield", with no core map;
+# one 1.5 mm2 core a conductor would be about 13.3 mohm/m (class 5), so worse again, and it does not fit a D-sub's
+# solder cup, which is why the change list replaced the 16 AWG cable.
+R14AWG, PANEL_M = 0.00828, 1.14 + 1.12
+by_cable = {}
+for name, r_loop in (("change list: 2.4 m of cable", 2 * R20AWG * 2.4 / 3),
+                     ("PR 506 as routed: 2.53 m of cable + 2.26 m of 14 AWG in the panel", 2 * R20AWG * 2.53 / 3 + R14AWG * PANEL_M),
+                     ("PR 506's cut length used whole: 3.0 m + the panel wires", 2 * R20AWG * 3.0 / 3 + R14AWG * PANEL_M)):
+    d = I_PEAK * r_loop
+    lo = (V_MIN + d + dyn_dip) / 0.99
+    hi = (V_MAX - dyn_over) / 1.01
+    by_cable[name] = dict(loop_mohm=round(1e3 * r_loop, 1), drop_at_6A_V=round(d, 3),
+                          head_min_at_15p90_V=round(15.90 * 0.99 - d - dyn_dip, 2),
+                          head_max_at_15p90_V=round(15.90 * 1.01 + dyn_over, 2),
+                          set_point_min_V=round(lo, 2), set_point_max_V=round(hi, 2),
+                          window_open=lo <= hi)
+res["window"]["by_cable_length"] = by_cable
+
 # ---- 2. ripple at the head ---------------------------------------------------------------------------------------
 RIPPLE_SPEC, RIPPLE_MEAS, LIMIT = 0.120, 0.084, 0.010      # Vp-p
 res["ripple"] = dict(supply_spec_mVpp=120, supply_measured_mVpp=84, scanlab_limit_mVpp=10,

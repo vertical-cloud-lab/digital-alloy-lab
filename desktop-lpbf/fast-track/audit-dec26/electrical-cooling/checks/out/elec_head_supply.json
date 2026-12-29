@@ -40,6 +40,35 @@
     "below_15": false,
     "above_16_5": true
    }
+  },
+  "by_cable_length": {
+   "change list: 2.4 m of cable": {
+    "loop_mohm": 53.3,
+    "drop_at_6A_V": 0.32,
+    "head_min_at_15p90_V": 15.07,
+    "head_max_at_15p90_V": 16.41,
+    "set_point_min_V": 15.83,
+    "set_point_max_V": 15.99,
+    "window_open": true
+   },
+   "PR 506 as routed: 2.53 m of cable + 2.26 m of 14 AWG in the panel": {
+    "loop_mohm": 74.9,
+    "drop_at_6A_V": 0.449,
+    "head_min_at_15p90_V": 14.94,
+    "head_max_at_15p90_V": 16.41,
+    "set_point_min_V": 15.96,
+    "set_point_max_V": 15.99,
+    "window_open": true
+   },
+   "PR 506's cut length used whole: 3.0 m + the panel wires": {
+    "loop_mohm": 85.3,
+    "drop_at_6A_V": 0.512,
+    "head_min_at_15p90_V": 14.88,
+    "head_max_at_15p90_V": 16.41,
+    "set_point_min_V": 16.03,
+    "set_point_max_V": 15.99,
+    "window_open": false
+   }
   }
  },
  "ripple": {

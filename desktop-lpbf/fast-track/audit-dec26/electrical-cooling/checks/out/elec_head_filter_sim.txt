@@ -40,3 +40,11 @@ no inductor: 4700 uF at the head's end of the cable
    one 1 ms pulse       lowest  -447 mV, highest   +79 mV (rest -25 mV)
    ten pulses at 1 kHz  lowest  -379 mV, highest   +45 mV (rest -25 mV)
    spread 0.53 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.29 to 16.14 V fits; set 16.0 V -> 15.39 to 16.24 V fits; set 16.1 V -> 15.49 to 16.34 V fits
+
+The cable's real length (contacts and terminals not counted; they add a few mohm more)
+   the change list: 2.4 m of cable, no panel wires                        nothing at the head         53.3 mohm: lowest  -621 mV; set 15.90 V -> 15.12 to 16.33 V; set point may be 15.78 to 16.07 V
+   the change list: 2.4 m of cable, no panel wires                        2200 uF at the head's end   53.3 mohm: lowest  -514 mV; set 15.90 V -> 15.23 to 16.22 V; set point may be 15.67 to 16.17 V
+   PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel    nothing at the head         74.9 mohm: lowest  -885 mV; set 15.90 V -> 14.86 to 16.44 V; set point may be 16.05 to 15.96 V
+   PR 506 as routed: 2.53 m of cable and 2.26 m of 14 AWG in the panel    2200 uF at the head's end   74.9 mohm: lowest  -624 mV; set 15.90 V -> 15.12 to 16.19 V; set point may be 15.78 to 16.21 V
+   PR 506's cut length used whole: 3.0 m of cable and the panel wires     nothing at the head         85.3 mohm: lowest  -983 mV; set 15.90 V -> 14.76 to 16.47 V; set point may be 16.14 to 15.93 V
+   PR 506's cut length used whole: 3.0 m of cable and the panel wires     2200 uF at the head's end   85.3 mohm: lowest  -675 mV; set 15.90 V -> 15.07 to 16.17 V; set point may be 15.83 to 16.23 V
