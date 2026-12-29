@@ -37,7 +37,7 @@ cost about a week or about $500. The rest is **later**.
 | F10 | **should-fix** | The head tilt is still undecided. The README calls 1° a proposal, the Dec 18 review asked for 1.5° as a planned part, and the CAD has none. Meanwhile the head's mounting plates (MK-09) are on the Jan 4 list as drawn for a level head, and the lens collar (MK-10) cannot follow a tilted lens: the nose moves 5 to 8 mm in a sleeve with 0.7 mm of clearance | Decide before the Jan 4 order. Tilt: slot the MK-09 plates 9 mm before ordering and hold the collar. Level: say so, order as drawn, and state which back-reflection rule the first builds run under | Sterling and the CAD owner; before the Jan 4 order |
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
 | F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 2.9 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build | Commissioning owner; before S1 |
-| F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design records that in one row of `control/io-list.csv` and nowhere else: no filter, regulator, tube, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the head's AIR port to the Jan 4 list (filter, regulator, flowmeter, tube), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
+| F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design has the requirement in its I/O list, a hose drawn from the head to a free end marked "the air supply", and the tubing on the Jan 4 list. Nothing is at the other end: no source, filter, regulator, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the Jan 4 list (coalescing filter, regulator, flowmeter, fitting), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
 | F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, but end in SCANLAB's correXion, which the custom controller cannot use | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
 
 Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
@@ -531,13 +531,21 @@ paper, before first light. Nothing else in this topic touches an order or machin
   burned grid. Before any T3 build, burn a grid over the T3 field on a larger plate (MK-18b is 80 × 80 mm; the
   bars span 104 mm), leaving the keep-out clear (F14).
 
-### F13. The scan head's mirror air is on the I/O list and nowhere else (should-fix)
+### F13. The scan head's mirror air has a hose and no supply (should-fix)
 
 - **Place:** `control/io-list.csv` row H-04 (499a3a4): "Mirror air, compressed air, clean dry air, 20 L/min at dp
-  < 2 bar, push-in fitting, lab air or N2 through a filter-regulator". Nothing supplies it: I found no air source,
-  filter-regulator, tube or flow check in `parts.csv`, `shop/jan4-changes/`, `shop/order-now.md`, the README, the
-  cooling README or PR 508's 17 checks. `parts.csv` L3 and the README's arrival check 5 quote the head as "rated to
-  1500 W at 1064 nm".
+  < 2 bar, push-in fitting, lab air or N2 through a filter-regulator".
+  - What the design has: the hose. `cad/ft_electrical.py` routes a "Head purge air hose, Ø6 PU" from the head's
+    push-in "under the bench to the chiller and the air supply", where it stops at a free end, and
+    `shop/out/jan4.csv` has the 6 mm tubing for "the head's cooling water in and out, and its purge air". The
+    every-step video's chapter 4 says "Where the water and air come from is chapter 5"; chapter 5 covers the water
+    only.
+  - What it lacks: the supply. I found no air source, filter-regulator, flowmeter or flow check in `parts.csv`,
+    `shop/out/jan4.csv`, `shop/order-now.md`, the README, the cooling README, PR 508's 17 checks or PR 505's
+    procedures, and none on any other PR head the request lists (searched for the words mirror air, purge air,
+    compressed air, lab air, shop air and filter-regulator).
+  - `parts.csv` L3 and the README's arrival check 5 quote the head as "rated to 1500 W at 1064 nm", without the
+    condition.
 - **The maker's documents** (read directly):
   - SCANLAB's hurrySCAN 20/25 data sheet of 08/2003, the year this head was tested: "water cooling of the entrance
     aperture, electronics and galvanometer scanners, supplemented by air cooling of the deflection mirrors. This
@@ -558,8 +566,8 @@ paper, before first light. Nothing else in this topic touches an order or machin
 - **How I know:** read in the two SCANLAB documents and in the design's own I/O list; the temperature rise is my
   estimate, not a measurement.
 - **Smallest fix:** CB 154 has compressed air (`day0/cb154-facility.md`: an airline was added for the vacuum), so
-  put a branch for the head's AIR port on the Jan 4 list: a coalescing, oil-removing filter, a regulator set under
-  2 bar, a small flowmeter and tube to the head's push-in (roughly $100 to $200, my estimate). Argon from the
+  put the other end of the hose on the Jan 4 list: a coalescing, oil-removing filter, a regulator set under
+  2 bar, a small flowmeter and the fitting to the room's line (roughly $100 to $200, my estimate). Argon from the
   cylinder is not a substitute: 20 L/min is more than a cylinder per long build. Add a flow check to the S1 or S2
   checks, and when the head is open for F1, note each mirror's coating.
 - **Who, when:** Sterling for the Jan 4 list; the cooling and commissioning owners before S2.
@@ -699,7 +707,9 @@ paper, before first light. Nothing else in this topic touches an order or machin
   the T3 plate. So a T3 layer takes about 290 mm³ of loose powder, where the plate's area times the 30 µm step
   gives 171 mm³. Published layer depths run 1.7 to 5.5 times the step. Check the dose factor against that.
 - **Gas:** with F2's extra scan time, three flat bars take 5.4 h at PR 562's recoat time, not 4.6 h.
-- **Safety:** the collimator-to-head path and the dump's stand are inside the Class 1 claim. A dump target that
+- **Safety:** the head's mirror air (F13) leaves the head at 20 L/min, above the box and inside the powder
+  enclosure. Check that against the room's rule on compressed air near powder. The collimator-to-head path and the
+  dump's stand are inside the Class 1 claim. A dump target that
   fails (F5) reflects inside the closed box. With F1's lens in place the beam leaving the head is not the beam the
   enclosure was checked for.
 - **Build modules (PR 562):** the upright bars' top runs about 85 to 95 K above the plate by my fin estimate (PR 562
@@ -729,7 +739,7 @@ findings; I read the passages it pointed to myself before writing this.
 | F10 | **known and still open** | The Dec 18 review §2, action 6: "Make the head tilt a planned part"; PR 564 (O2) | The date clash with the Jan 4 list, and that the collar is clamped on the lens |
 | F11 | **new** | Nowhere | All of it |
 | F12 | **partly known** | The Dec 18 review §6 notes that the guide beam is red and the lens's lateral color unpublished, for centering the dump lens | Its size, and what it does to check 1's scale mark |
-| F13 | **new** | The requirement is in `control/io-list.csv`; no review noticed that nothing supplies it | All of it |
+| F13 | **new** | The requirement is in `control/io-list.csv` and the hose is drawn; PR 653's review evidence quotes the requirement; no review noticed that nothing supplies it | The missing supply, the maker's condition on the 1,500 W rating, the size of the effect |
 | F14 | **new** (the rule is known and kept in PRs 505 and 508, and broken on PR 556) | PR 508's check 7 and PR 505's rule 9 leave the keep-out crosses out. PR 653's system review ran PR 508's 9 × 9 grid through the controller and did not look at PR 556's | That the controller's own grid has the cross, and that the other two versions end in a SCANLAB tool the custom controller cannot use |
 
 ### 6.2 Earlier conclusions I think are wrong, or not supported
