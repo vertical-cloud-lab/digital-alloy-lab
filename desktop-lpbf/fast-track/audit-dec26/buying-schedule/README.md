@@ -64,6 +64,7 @@ ledger" is `budget-35k/bought.csv`, and "the cap" is $35,000 of hardware.
 | Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
 | Do the shop's pieces and the assembly fit in the same people's hours? | each shop piece's hours (the design's own, `out/shop-hours.json`) and the eleven assembly steps leveled day by day against one pool of person-hours and the machines' hours (`checks/people_check.py`), and the same on the 2,000 sampled cases (`checks/people_mc.py`) | `out/people-check.md`, `out/people-mc.md`, B20, section 6 |
 | Does the plan itself name things that are needed and on no list? (last pass) | a search of the list by function (34 kinds of thing a first run needs: a sieve, a regulator, wipes, fuses, a blast cabinet and so on), and a search of the shop plan, the README, the cap plan and the BOM for "not on the list", "still needed", "not in the BOM" and "borrow" | B21, section 4 |
+| Does the cap plan put off or count as owned anything the first runs need sooner? (last pass) | the 20 "later", 5 "owned by the lab" and 6 "drop" rows of `budget-35k/decisions.csv` read one by one against the steps to first tracks; for the trace analyzer's sample pump, the maker's manual, one seller's page and my own estimate of the flow (`checks/sample_line.py`) | B18, B9; `out/sample-pump.md`, `out/sample-line.md` |
 | How much do the dates lean on what is not known, and what is each action worth? | the same network run 2,000 times with leads, hours and the offices' answer times sampled, each action switched on and off on the same draws (`checks/schedule_mc.py`) | `out/schedule-mc.md`, section 6 |
 
 Line numbers below are lines of `shop/out/jan4.csv` at `499a3a4` (the header is line 1).
@@ -397,6 +398,17 @@ as a vendor's own stock status can be confirmed.
   stop, which a first order a week late would meet (two more working days on top of the week). Card orders
   pay sales tax where the vendor collects it (7.45 %; the office's orders are exempt, `budget-35k/README.md`):
   under $50 on this order.
+- **The fallback for a failed board is tied to a date the board can no longer meet (last pass).** The cap plan
+  keeps a used RTC4 card and a Windows PC as the fallback (`budget-35k/decisions.csv`, rows L5b and C1), bought
+  "only if the scan controller board (A30) misses its Jan 12 bench gate", with "about a week" to find and ship a
+  card ($400 on a listing of Dec 11) and a $415 PC or a borrowed one. With round 6 not ordered, the board reaches
+  the bench about Jan 15 at the earliest, so read as written the rule fires on Jan 12 whatever the board does.
+  Nobody has re-dated it, and no listing for a card has been read since Dec 11. In my model the card, ordered the
+  day after a failed bench list and taking 5 to 10 working days to arrive and 2 to fit (assumed), costs first
+  tracks 9 working days against the re-spin's 13 (`out/schedule.md`). Whether the control program's RTC4 path has
+  ever driven a head is for the controls audit. Re-date the trigger to the end of the bench list, look once for
+  a card and a PC with the right slot before then, and decide which of the two the fallback is. **Who:** Sterling,
+  with the controls audit. **By:** Jan 8.
 - **Who:** Sterling. **By:** Dec 30.
 
 ### B9. Over the cap (should-fix)
@@ -571,6 +583,28 @@ as a vendor's own stock status can be confirmed.
   system review on Dec 25).
 - **Smallest fix:** buy it with the room monitor (same part, same seller), or name the program copy that runs
   without it. **Who:** Sterling, with the controls audit. **By:** Jan 3.
+- **The trace analyzer's sample pump is deferred the same way, on a lead that is wrong (last pass; a check this
+  week, not a purchase).** The same file defers the pump (row G8: "only if the box can't push the trace analyzer's
+  sample", and then "the analyzer reads late until the pump is bought (1-5 days)"). Three things say the "if" is
+  close. The maker's manual (Rev 4.0619, specifications and section 5.2.7) asks for 0.1 to 1.5 psig at the inlet
+  and 0.5 to 1.0 L/min, and says "If the sample pressure is insufficient to move the gas through the sensor
+  housing, a sample pump may be required". The box runs at 0.07 to 0.15 psig (`control/README.md`). And the loop
+  study on this branch says outright that the box's pressure can't feed the sample (`analysis/argon/README.md`,
+  3.1); the blower it uses instead is on no list. My own estimate (`checks/sample_line.py`,
+  `out/sample-line.md`): the 25 ft sample line of list line 234 takes 2.3 to 4.7 mbar at the maker's flow, so the
+  inlet sees its 6.9 mbar only with the box at the top of its range, and the box alone would push about 0.27 to
+  0.54 L/min. That is at or under the maker's 0.5 and inside the 0.2 to 1.2 slpm that the manual's addendum 3
+  suggests, so the analyzer will probably read, slowly. It is not certain: the estimate assumes how the analyzer's
+  own flow path behaves, and the used unit's options are not known. What is wrong is the lead. The one seller's
+  page read for the named pump (PMP-24, $791.00) says "Usually ships in 6-8 weeks" (Dec 29), not 1 to 5 days. In
+  my model a pump from stock, found necessary at the first purge, costs first tracks 4 working days; nobody would
+  wait the 36 that the maker's pump would cost (`out/schedule.md`). **Smallest fix:** when the analyzer is
+  unpacked, read whether it has the manual's flow meter and pump options (3FLM, 3PMP); a fitted pump closes the
+  question. If it has none, read its flow at 5 to 10 mbar with the first inert gas on hand, and keep the sample
+  line short (5 ft in place of 25 ft gives about a quarter more flow). Under about 0.2 L/min, choose a pump then
+  (the gas audit's choice: the maker's at 6 to 8 weeks, or a small diaphragm pump from stock) and not at the first
+  purge. **Who:** a student, with Sterling. **By:** Jan 8. The manual's lines and the seller's are in
+  `out/sample-pump.md`.
 
 ### B19. The power check's thermocouples are made to order (should-fix; added in the third pass)
 
@@ -983,6 +1017,7 @@ new rows, and the rows it already had for lines 23, 24 and 27, which now carry t
 | USB to RS-232 cable for the laser | the Pi's serial link to the laser | $27 | PR 506 (A48); 631 in stock |
 | a powered USB hub | six USB serial devices on the Pi's four ports | about $30 | PR 653's review (P4) |
 | the percent-range O2 sensor, or a decision to run without it | the purge (B18) | $554 | PR 653's review, S8 |
+| the trace analyzer's sample pump, if the box's 5 to 10 mbar cannot push the sample | the purge's trace reading (B18) | $791 at the one seller read, "Usually ships in 6-8 weeks" (Dec 29); a stock diaphragm pump not priced | `budget-35k/decisions.csv` G8 ("only if", "1-5 days"); `out/sample-pump.md` |
 | 18-core station cable, terminal blocks, START button, key switch and box that are in stock, third door switch | the interlock station | about $570 (about $80 more than the lines they replace) | PR 506 |
 | a PERMIT RESET button and its optocoupler, resistor and diode | the station (the system review's S4) | about $30 | PR 653's review (P5) |
 | flow-cap orifice, 40 psig relief, box pressure gauge and tap, purge branch | the gas panel | about $195 | PR 506 |
@@ -1062,6 +1097,7 @@ In no total above:
 |---|---|
 | a linear ±15 V supply in place of the HDR pair (B8) | +$250 |
 | the percent-range O2 sensor (B18) | +$554 |
+| the trace analyzer's sample pump, if the bench check says it is needed (B18) | +$791 for the maker's |
 | Pico boards, USB lead, hub and RESET button parts (section 4; its RS-232 cable is already in the open PRs' row) | about +$75 |
 | the in-stock ferrules at Digi-Key if 500 of each are bought as the list's packs hold (100 of each cost $9 less than the list); the signal tower with a buzzer if the listed one slips (B2) | +$61; +$47 |
 | the bench, if no free one is found (it is $769 of the cuts above) | +$769 |
@@ -1225,6 +1261,8 @@ inspected and its focal length checked with any collimated visible beam, without
 | the Laser Safety Officer (and EHS) answer on Feb 1 | +7 | +5 |
 | powder never added | +6 | +4 |
 | the substrate discs' bead blast found missing when FT-0 goes into the box, or at the readiness check (B21) | +4 | +2 |
+| the trace analyzer's sample pump found necessary at the first purge, with a pump from stock in 1 to 5 working days (B18) | +4 | +2 |
+| round 6 fails its bench list once and a used RTC4 card is bought in place of a re-spin (5 to 10 working days to arrive, 2 to fit; assumed) (B8) | +9 | +7 |
 | safety contactors wait for Jan 29 | +5 | +3 |
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
 | high leads and hours | +5 | +12 |
@@ -1430,7 +1468,7 @@ nearly free choice that protects the returns, and the count of people is not.
 | B14 | `t3.md` and two PRs' decision notes | schedule model; the two PRs cite different comments |
 | B16 | helper's read of Edmund's pages | my own fetches 36 minutes and two and a half hours later, the second stored in `out/rereads-dec29.md` (the same vendor at a later time) |
 | B17 | `day0/README.md` | Sterling's note; the Dec 19 review; schedule model |
-| B18 | the decisions row and a search of the list; the program's code read on PR 294's head (`out/rereads-dec29.md`) | two earlier reviews' runs of the program |
+| B18 | the decisions row and a search of the list; the program's code read on PR 294's head (`out/rereads-dec29.md`). The sample pump: the maker's manual and the repo's two statements | two earlier reviews' runs of the program. The sample pump: my own calculation of the line's drop and the flow (`out/sample-line.md`) |
 | B19 | the makers' pages through the rig | Digi-Key's API: the same 4-week maker's lead, and its own stock of the part |
 | B20 | day-by-day leveling of the shop's and the assembly's hours against one pool of people | by hand: 163 h against 16 or 8 person-hours a day; the repo's other planner (`fab/out/plan.md`) by number of people |
 | B21 | a search of the list, the ledger, the cap plan and the BOM's order rows; the shop plan's and the README's own text | the Dec 19 review's own finding and its "not counted" list; `tooling-bom.csv`'s flags; search-snippet prices |
@@ -1514,6 +1552,12 @@ nearly free choice that protects the returns, and the count of people is not.
   cylinder is a third in the booth (B14). MSC's O-ring for the gland's face seal (line 97) is backordered with no
   date. The percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has
   no record (B9).
+- **Gas (from B18, last pass):** the trace analyzer's sample is pushed by the box alone on the plan as bought (no
+  blower, no pump). The maker asks for 0.1 psig at the inlet; the box gives 0.07 to 0.15, less 2.3 to 4.7 mbar in
+  25 ft of 1/4 in. tube at the maker's flow. I estimate 0.27 to 0.54 L/min, without the G-04 valve's orifice, which
+  the list does not state (a 3/64 in. orifice would take about 3 mbar more at 1 L/min). Does the purge's timing
+  (the cell's 90 s of sampling, the 3.4 min to 1000 ppm at the exhaust) hold at a quarter to a half of the flow it
+  assumed? And which pump, if one is needed: the maker's is 6 to 8 weeks at the one seller read.
 
 ## 9. Compared with the earlier reviews
 
@@ -1545,6 +1589,8 @@ controller (PR 653, `study-rev-a1/review/system/`).
 | B16 | a watch item, now triggered | the Dec 19 review ("watch #29-606's ship date"); the list's own rule | no stock or date on Dec 28; one unit of the fallback left |
 | B17 | known and still open | the Dec 19 review ("nothing in day0/ has been sent"; send by Dec 21); the assumptions audit (CST-20) | still unsent on Dec 28 by the repo's record; the float |
 | B18 | known and still open | the system review (S8); the procedures thread | it is on no list; stock; the cap |
+| B8, the fallback card | known and still open | the cap plan (rows L5b and C1, which cite `control/xy2-100/README.md` and Sterling's follow-up of Dec 19) | its trigger date (Jan 12) is before the board can arrive; a what-if: 9 working days against the re-spin's 13 |
+| B18, the sample pump | known and still open | `control/README.md` ("a sample pump may be needed"); the loop study ("which the box's pressure can't"); the cap plan defers it | the lead: 6 to 8 weeks at the one seller read against the plan's "1-5 days"; an estimate of the flow; a check that can be made when the analyzer is unpacked |
 | B19 | new | the plan's own files mark both lines "estimate: not read" (Omega's site refused the earlier readers too) | the leads, the prices, what they do to the power check and the guarantee, and the stocked source |
 | B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +1 working day with four people (+2 with the used parts tested first), +3 with three, +9 with two; no answer on anyone's hours, or on the machine sign-offs, in the repo |
 | B21 the blast | known and still open | `shop/README.md` ("not on the list, still needed"); the Dec 19 review (section 3: ask the shop lead by Dec 23, or add a cabinet to the Jan 4 list) | still no line and no answer on Dec 28; 4 working days if found at FT-0; prices; the Xometry route. Missed by this audit's cold pass and by its first comparison with the reviews |
@@ -1653,6 +1699,7 @@ last working day before the list is due):
 | Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time; ask EHS about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
 | Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat | B16 |
 | about Dec 30 | whoever unpacks it | measure the Wiegmann box (studs, holes, door edge, wall) | B6 |
+| about Dec 30, and by Jan 8 | whoever unpacks it, then a student | read whether the trace analyzer has a pump and a flow meter fitted; if it has no pump, read its flow at 5 to 10 mbar with the first inert gas on hand | B18 |
 | Sun Jan 3 | Sterling | decide: which open PRs' picks stand, the cuts for the cap, the chiller, the O2 sensor, the bench and the vacuum's nameplate | B3, B9, B5, B18 |
 | Sun Jan 3 | the list's maintainer (a `@claude` run can do it) | rebuild the list with the PRs' adds and cuts, the powder, the in-stock swaps for the station and the seven backordered AutomationDirect lines, sellers on the no-vendor lines, the held lines marked, the Wiegmann's lines, and round 6 in place of the rev A board the rebuild brings back | B1, B2, B3, B4, B5, B6, B10, B11, section 3.6 |
 | Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
@@ -1706,4 +1753,5 @@ when everything else is on time).
 | `checks/merge_test.py` | the list's builder run in a temporary copy: the committed list against a rebuild, and a trial merge of the change file; `out/merge-test.md` |
 | `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, and the last API read of the substitutes and the few-left parts |
 | `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |
+| `checks/sample_line.py`, `out/sample-line.md`, `out/sample-pump.md` | the flow the box's pressure would push through the trace analyzer's sample line (an estimate), and the maker's and one seller's lines behind it (last pass) |
 | `out/jlcpcb-notices.md` | the board factory's notices that bear on round 6's order and on a re-spin: titles, dates and the lines quoted |

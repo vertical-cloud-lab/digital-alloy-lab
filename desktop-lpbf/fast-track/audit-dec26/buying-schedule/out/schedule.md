@@ -107,6 +107,7 @@
 | round 6 on a card Dec 29 fails once and is re-ordered three working days later | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
 | round 6 ordered Jan 11 (a week late) fails once: the re-spin meets the factory's new-year stop | Tue Feb 23 (+20) | Thu Mar 4 (+20) | Tue Mar 9 (+18) |
 | round 6 (ordered Jan 4) fails once, and the re-spin needs a part on pre-order | Fri Mar 5 (+28) | Tue Mar 16 (+28) | Fri Mar 19 (+26) |
+| round 6 fails its bench list once and the cap plan's fallback is taken in place of a re-spin: a used RTC4 card ordered the next working day (5-10 working days to find and ship, 2 to fit; assumed, no listing read) | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |
 | round 6 on a card Dec 29 fails once, and the re-spin needs a part on pre-order | Fri Mar 5 (+28) | Tue Mar 16 (+28) | Fri Mar 19 (+26) |
 | 80/20 and Unistrut on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | 80/20, bench, cabinet (AutomationDirect, C2-C5) on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
@@ -126,6 +127,8 @@
 | the same sign-offs not until Fri Jan 22 | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Mon Feb 22 (+7) |
 | the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next working day, 2-5 working days, assumed) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | the same, found at first tracks' readiness check | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
+| the trace analyzer's sample pump is found necessary at the first purge; a pump from stock (1-5 working days, the cap plan's figure) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
+| the same, with the maker's pump at the one seller's 'Usually ships in 6-8 weeks' (read Dec 29) | Wed Mar 17 (+36) | Fri Mar 26 (+36) | Wed Mar 31 (+34) |
 | shop stock and flat pieces on a card Tue Dec 29 | Fri Jan 22 (-1) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |
 | stock, flat pieces, 80/20, Unistrut and round 6 on a card Tue Dec 29 | Thu Jan 21 (-2) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |
 | the whole Dec 29 card basket: stock, flat pieces, frame, cabinet, +-15 V supplies, cables, round 6 | Thu Jan 21 (-2) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |

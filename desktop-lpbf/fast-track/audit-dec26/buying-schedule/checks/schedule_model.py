@@ -208,6 +208,10 @@ BASE = dict(
                                    # "a blast cabinet, not on the list") is found missing: "F0a" when FT-0 goes into
                                    # the box, "F0c" at first tracks' readiness check. A cabinet is ordered the next
                                    # working day at BLAST_LEAD, and the discs are blasted the day it lands
+    pump_late=None,                # the trace analyzer's sample pump (budget-35k/decisions.csv row G8, deferred "only
+                                   # if the box can't push the sample") is found necessary on the first day of the
+                                   # purge step (F0b): (low, middle, high) working days for one to arrive, ordered the
+                                   # next working day. None: the box's pressure is enough
 )
 BLAST_LEAD = (2, 3, 5)             # working days for a benchtop cabinet and beads to arrive (assumed)
 
@@ -271,7 +275,16 @@ def run(**kw):
     board_in = add_wd(p["board_order"], pick(p["board_lead"]))
     gates["GATE-board"] = add_wd(board_in, pick(p["board_bench"]))
     board_note = f"round 6 ordered {p['board_order']:%b %-d}, in hand {board_in:%b %-d}, bench list done"
-    if p["respin"]:
+    if p["respin"] and p["respin"].get("card"):
+        # the cap plan's fallback in place of a re-spin (budget-35k/decisions.csv rows L5b and C1): a used RTC4 card
+        # ordered the working day after the failed bench list, card=(low, middle, high) working days to find and
+        # ship it, then setup working days to fit it to a PC and the program. Assumed; no listing was read
+        order2 = add_wd(gates["GATE-board"], 1)
+        card_in = add_wd(order2, p["respin"]["card"][c])
+        gates["GATE-board"] = add_wd(card_in, p["respin"].get("setup", 2))
+        board_note = (f"round 6 ordered {p['board_order']:%b %-d} fails its bench list; a used RTC4 card ordered "
+                      f"{order2:%b %-d}, in hand {card_in:%b %-d}, fitted and driving the head")
+    elif p["respin"]:
         order2 = add_wd(gates["GATE-board"], p["respin"].get("fix", 3))
         in_holiday = (add_wd(order2, JLC_PRODUCTION) >= on_or_after(CNY[0] - dt.timedelta(days=2))
                       and order2 <= CNY[1])
@@ -330,6 +343,11 @@ def run(**kw):
             if blasted > done[s["key"]]:
                 done[s["key"]] = blasted
                 setby[s["key"]].insert(0, (blasted, "the substrate discs' bead blast, found missing on the step's first day"))
+        if p["pump_late"] and s["key"] == "F0b":
+            fitted = add_wd(st, 1 + p["pump_late"][c])
+            if fitted > done[s["key"]]:
+                done[s["key"]] = fitted
+                setby[s["key"]].insert(0, (fitted, "the trace analyzer's sample pump, found necessary at the first purge"))
     tracks = done["F0c"]
     if p["powder_missing"]:
         # found missing at the readiness check the day before first tracks; ordered the next working day
@@ -435,6 +453,9 @@ WHATIFS = [
      dict(board_order=D(2027, 1, 11), respin=dict(fix=3))),
     ("round 6 (ordered Jan 4) fails once, and the re-spin needs a part on pre-order",
      dict(respin=dict(fix=3, held=True))),
+    ("round 6 fails its bench list once and the cap plan's fallback is taken in place of a re-spin: a used RTC4 card "
+     "ordered the next working day (5-10 working days to find and ship, 2 to fit; assumed, no listing read)",
+     dict(respin=dict(card=(5, 7, 10)))),
     ("round 6 on a card Dec 29 fails once, and the re-spin needs a part on pre-order",
      dict(board_order=D(2026, 12, 29), respin=dict(fix=3, held=True))),
     ("80/20 and Unistrut on a card Tue Dec 29", dict(card={"8020": D(2026, 12, 29), "c6b": D(2026, 12, 29),
@@ -474,6 +495,10 @@ WHATIFS = [
     ("the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next "
      "working day, 2-5 working days, assumed)", dict(blast_missing="F0a")),
     ("the same, found at first tracks' readiness check", dict(blast_missing="F0c")),
+    ("the trace analyzer's sample pump is found necessary at the first purge; a pump from stock (1-5 working days, "
+     "the cap plan's figure)", dict(pump_late=(1, 3, 5))),
+    ("the same, with the maker's pump at the one seller's 'Usually ships in 6-8 weeks' (read Dec 29)",
+     dict(pump_late=(30, 35, 40))),
     ("shop stock and flat pieces on a card Tue Dec 29", dict(card={"stock": D(2026, 12, 29),
                                                                   "flat": D(2026, 12, 29)})),
     ("stock, flat pieces, 80/20, Unistrut and round 6 on a card Tue Dec 29",

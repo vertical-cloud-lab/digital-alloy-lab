@@ -365,6 +365,15 @@
    "d_bars": 26
   },
   {
+   "change": "round 6 fails its bench list once and the cap plan's fallback is taken in place of a re-spin: a used RTC4 card ordered the next working day (5-10 working days to find and ship, 2 to fit; assumed, no listing read)",
+   "tracks": "2027-02-05",
+   "coupons": "2027-02-17",
+   "bars": "2027-02-22",
+   "d_tracks": 9,
+   "d_coupons": 9,
+   "d_bars": 7
+  },
+  {
    "change": "round 6 on a card Dec 29 fails once, and the re-spin needs a part on pre-order",
    "tracks": "2027-03-05",
    "coupons": "2027-03-16",
@@ -534,6 +543,24 @@
    "d_tracks": 4,
    "d_coupons": 4,
    "d_bars": 2
+  },
+  {
+   "change": "the trace analyzer's sample pump is found necessary at the first purge; a pump from stock (1-5 working days, the cap plan's figure)",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "the same, with the maker's pump at the one seller's 'Usually ships in 6-8 weeks' (read Dec 29)",
+   "tracks": "2027-03-17",
+   "coupons": "2027-03-26",
+   "bars": "2027-03-31",
+   "d_tracks": 36,
+   "d_coupons": 36,
+   "d_bars": 34
   },
   {
    "change": "shop stock and flat pieces on a card Tue Dec 29",
