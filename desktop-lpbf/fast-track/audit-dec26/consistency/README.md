@@ -415,6 +415,37 @@ lines that are not on the list (L07). **Fix:** read the bought board when it lan
 `bought.csv`. **Who, when:** Sterling and PR 506's next pass; Jan 5. I could not find the bought board's data
 sheet (the vendor's page refused the runner and a search found none).
 
+### C-21. The controller refuses the committed build programs (found after the cold report)
+
+- **Place:** PR 294 (`499a3a4`) `process/out/build_first_coupons_15mm.npz` (`61826046`),
+  `build_t3_three_bars_11mm.npz` (`8309e62d`), `rung1_bare_plate.npz` and `rung2_single_tracks.npz` (`a2e3b226`),
+  against PR 556 (`6b4855a`) `control/ftctl/hw/xy2.py` `default_limits()` and `check_list()` (`6b4855a3`).
+- **What I ran** ([`checks/programs_vs_controller.py`](checks/programs_vs_controller.py), every layer through the
+  host's copy of the controller's rules, as stored and as the supervisor hands it over):
+
+  | Program | Layers refused, as stored | As handed over | Rule |
+  |---|---|---|---|
+  | First coupons, Ø40 bed | 216 of 500 | 298 of 500 | `RUN_SLOW` (marks about 20 µm long), 4 `MARK_SHORT` |
+  | T3 bars, default limits block | 366 of 366 | 366 of 366 | `GATE_LONG` until the board's time is measured with JP2 fitted |
+  | T3 bars, JP2 fitted and measured | 84 of 366 | 242 of 366 | `RUN_SLOW`, `MARK_SHORT` |
+  | Ladder rung 1, bare plate | 1 of 1 | 1 of 1 | `POWER`: four of its 18 settings are 400 W |
+  | Ladder rung 2, single tracks | 1 of 1 | 1 of 1 | `POWER`: ten of its 25 settings are 305 or 355 W |
+- **What goes wrong:** on the controller that will run them, none of the four committed programs runs as it is.
+  The first two are known: PR 556's own README says the coupon program "needs fixing before first light on this
+  path", and its supervisor now stops such a program at the recipe check. The two ladder programs are new: they
+  were made on Nov 27 for a 400 W ceiling, PR 294's own table still passes them
+  (`control/custom-control/out/program_limits.csv`: 400 W and 355 W, 0 layers failed), and PR 556's ceiling is
+  300 W until IPG answers on back-reflection protection. The ladder is the first thing run after the power
+  check, so this meets the same undecided question as C-08.
+- **How I know:** simulated on the files (no hardware). **Second check:** my counts for the first three rows equal
+  PR 556's README (216; 298 and 242) and the system review's `checks/refused_layers.json` to the layer; the
+  ladder's powers were read from the programs' own settings and agree with PR 294's table.
+- **Smallest fix:** regenerate the four programs against PR 556's limits (no marks under the speed floor's
+  length, ladder settings at or under the ceiling), and run this check in the process folder's tests. Decide the
+  ceiling with C-08's owner.
+- **Who, when:** a follow-up run on PR 294's `process/` after PR 556 merges; before first light (about Jan 13).
+  It holds no order.
+
 ### M1, M2, M4. What the merge breaks without a git conflict
 
 - **M1:** the BOM's row numbers shift when the PRs' lines are merged (578 to 617 rows), and 362 of the 381 row
@@ -476,8 +507,8 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-71 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
-C-08, and E-01), 34 should-fix, 31 later. Each row gives both places, both values, which is current and why.
+73 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
+C-08, and E-01), 36 should-fix, 31 later. Each row gives both places, both values, which is current and why.
 
 ## A safe merge order, and what each step raises
 

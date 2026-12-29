@@ -1,0 +1,153 @@
+[
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "board": "default block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77000000000001,
+  "as_stored": {
+   "layers": 500,
+   "refused": 216,
+   "by_rule": {
+    "RUN_SLOW": 212,
+    "MARK_SHORT": 4
+   },
+   "first_layer_refused": {
+    "RUN_SLOW": 3,
+    "MARK_SHORT": 102
+   }
+  },
+  "as_the_supervisor_hands_it_over": {
+   "layers": 500,
+   "refused": 298,
+   "by_rule": {
+    "RUN_SLOW": 294,
+    "MARK_SHORT": 4
+   },
+   "first_layer_refused": {
+    "RUN_SLOW": 3,
+    "MARK_SHORT": 102
+   }
+  },
+  "hatch_vectors_turned": 134354
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "board": "default block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77000000000001,
+  "as_stored": {
+   "layers": 1,
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer_refused": {
+    "POWER": 0
+   }
+  },
+  "as_the_supervisor_hands_it_over": {
+   "layers": 1,
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer_refused": {
+    "POWER": 0
+   }
+  },
+  "hatch_vectors_turned": 18
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "board": "default block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77000000000001,
+  "as_stored": {
+   "layers": 1,
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer_refused": {
+    "POWER": 0
+   }
+  },
+  "as_the_supervisor_hands_it_over": {
+   "layers": 1,
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer_refused": {
+    "POWER": 0
+   }
+  },
+  "hatch_vectors_turned": 25
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "board": "default block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77000000000001,
+  "as_stored": {
+   "layers": 366,
+   "refused": 366,
+   "by_rule": {
+    "GATE_LONG": 282,
+    "RUN_SLOW": 72,
+    "MARK_SHORT": 12
+   },
+   "first_layer_refused": {
+    "GATE_LONG": 0,
+    "RUN_SLOW": 8,
+    "MARK_SHORT": 18
+   }
+  },
+  "as_the_supervisor_hands_it_over": {
+   "layers": 366,
+   "refused": 366,
+   "by_rule": {
+    "GATE_LONG": 215,
+    "RUN_SLOW": 133,
+    "MARK_SHORT": 18
+   },
+   "first_layer_refused": {
+    "GATE_LONG": 0,
+    "RUN_SLOW": 2,
+    "MARK_SHORT": 18
+   }
+  },
+  "hatch_vectors_turned": 403462
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "board": "JP2 fitted, measured 0.43 s",
+  "gate_on_max_ms": 300.00000000000006,
+  "as_stored": {
+   "layers": 366,
+   "refused": 84,
+   "by_rule": {
+    "RUN_SLOW": 72,
+    "MARK_SHORT": 12
+   },
+   "first_layer_refused": {
+    "RUN_SLOW": 8,
+    "MARK_SHORT": 18
+   }
+  },
+  "as_the_supervisor_hands_it_over": {
+   "layers": 366,
+   "refused": 242,
+   "by_rule": {
+    "RUN_SLOW": 212,
+    "MARK_SHORT": 30
+   },
+   "first_layer_refused": {
+    "RUN_SLOW": 1,
+    "MARK_SHORT": 12
+   }
+  },
+  "hatch_vectors_turned": 403462
+ }
+]
