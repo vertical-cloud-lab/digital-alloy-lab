@@ -358,6 +358,16 @@
    "at_plate_for_255W": 238.026407151897,
    "at_plate_for_400W": 373.37475631670117
   },
+  "f-theta at its data-sheet floor (> 96 %); NIR II typical, 0.28 % a face (Edmund's file: 99.44 % through both faces); uncoated slide": {
+   "T": 0.8780696656867084,
+   "at_plate_for_255W": 223.90776475011066,
+   "at_plate_for_400W": 351.2278662746834
+  },
+  "f-theta at its data-sheet floor (> 96 %); NIR II typical, 0.28 % a face (Edmund's file: 99.44 % through both faces); V-coated slide": {
+   "T": 0.9356874912789136,
+   "at_plate_for_255W": 238.60031027612297,
+   "at_plate_for_400W": 374.27499651156546
+  },
   "f-theta at 98.5 %; NIR II at its 1.0 % a face limit; uncoated slide": {
    "T": 0.887973123353838,
    "at_plate_for_255W": 226.4331464552287,
@@ -377,6 +387,16 @@
    "T": 0.9577451431561215,
    "at_plate_for_255W": 244.22501150481096,
    "at_plate_for_400W": 383.0980572624486
+  },
+  "f-theta at 98.5 %; NIR II typical, 0.28 % a face (Edmund's file: 99.44 % through both faces); uncoated slide": {
+   "T": 0.9009360632306332,
+   "at_plate_for_255W": 229.73869612381148,
+   "at_plate_for_400W": 360.3744252922533
+  },
+  "f-theta at 98.5 %; NIR II typical, 0.28 % a face (Edmund's file: 99.44 % through both faces); V-coated slide": {
+   "T": 0.9600543530309688,
+   "at_plate_for_255W": 244.81386002289705,
+   "at_plate_for_400W": 384.0217412123875
   }
  },
  "glass": {

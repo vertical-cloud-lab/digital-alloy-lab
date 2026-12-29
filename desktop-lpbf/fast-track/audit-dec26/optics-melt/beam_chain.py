@@ -163,7 +163,8 @@ def power_budget():
     cases = {}
     mirrors = 0.995 ** 3                 # 45 deg input mirror and two galvo mirrors, 99.5 % each (estimate)
     for lens_T, lens_nm in ((0.96, "f-theta at its data-sheet floor (> 96 %)"), (0.985, "f-theta at 98.5 %")):
-        for win_R, win_nm in ((0.010, "NIR II at its 1.0 % a face limit"), (0.004, "NIR II at 0.4 % a face")):
+        for win_R, win_nm in ((0.010, "NIR II at its 1.0 % a face limit"), (0.004, "NIR II at 0.4 % a face"),
+                              (0.0028, "NIR II typical, 0.28 % a face (Edmund's file: 99.44 % through both faces)")):
             for sl_R, sl_nm in ((0.0337, "uncoated slide"), (0.0025, "V-coated slide")):
                 T = mirrors * lens_T * (1 - win_R) ** 2 * (1 - sl_R) ** 2
                 cases[f"{lens_nm}; {win_nm}; {sl_nm}"] = dict(T=T, at_plate_for_255W=255 * T, at_plate_for_400W=400 * T)

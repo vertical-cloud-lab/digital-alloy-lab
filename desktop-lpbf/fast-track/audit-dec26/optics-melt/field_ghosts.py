@@ -131,7 +131,8 @@ def main():
     pts, names = blank_points()
     res["clip"] = {}
     print("\n2. worst clipped power over the three blanks at 255 W (and share of blank area over 0.1 %)")
-    for label, kx, ky in (("design, one k 0.58", 0.58, 0.58), ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
+    for label, kx, ky in (("design, one k 0.58", 0.58, 0.58), ("model high, 0.60 / 0.48", 0.48, 0.60),
+                          ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
                           ("model low, 0.575 / 0.457", 0.457, 0.575), ("lower, 0.55 / 0.43", 0.43, 0.55),
                           ("much lower, 0.50 / 0.38", 0.38, 0.50), ("CAD pivot, 0.645 / 0.528", 0.528, 0.645)):
         rows = clip(pts, kx, ky)
@@ -170,9 +171,9 @@ def main():
         print(f"   share of each blank whose window ghost focuses inside a Ø{2 * R:.0f} exit aperture: "
               + ", ".join(f"{k} {100 * v:.0f} %" for k, v in sh.items()))
         res[f"share_inside_exit_aperture_R{R:.0f}"] = sh
-    for label, R_face, P in (("NIR II at its 1 % limit, 255 W", 0.01, 255.0), ("NIR II typical 0.25 %, 255 W", 0.0025, 255.0),
+    for label, R_face, P in (("NIR II at its 1 % limit, 255 W", 0.01, 255.0), ("NIR II typical 0.28 % (Edmund's file), 255 W", 0.0028, 255.0),
                              ("uncoated window, 255 W", 0.034, 255.0), ("uncoated window, 400 W", 0.034, 400.0),
-                             ("NIR II 1 %, 300 W parked (commissioning check 13)", 0.01, 300.0)):
+                             ("NIR II 1 %, 300 W, beam held still (no procedure does this)", 0.01, 300.0)):
         Pg = R_face * P
         print(f"   {label:52s}: {Pg:5.2f} W a face -> {Pg * per_watt:6.0f} kW/cm2, {Pg / (2 * w0 / 10):5.0f} W/cm at focus")
     (HERE / "out").mkdir(exist_ok=True)

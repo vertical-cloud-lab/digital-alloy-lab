@@ -12,14 +12,35 @@ tensile bars, and what in this part of FT-1 could damage the laser or the head, 
   change no finding. Every head the request names with a commit was still
   at that commit when last checked (Dec 29, 01:16 UTC).
 - **Findings F1 to F11 were written cold,** before I opened the earlier reviews (`shop/rubber-duck-dec18.md`,
-  `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`); that version is commits `af26180a` and
-  `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
+  called "the Dec 18 review" below, `assumptions-audit/`, `ablation/` and `study-rev-a1/review/system/`); that
+  version is commits `af26180a` and `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
   reading them. Design files that already carry an earlier review's outcome (for example
   `shop/jan4-changes/optics.csv`) count as the design.
 - **Nothing was measured on hardware.** The laser, head and stage were due the day this was written. Every number
   below is calculated or simulated by the scripts in this folder, read from a file at a named commit, or read from a
   maker's data sheet. Each finding says which.
 - **Report only.** No design file, order or other PR was changed.
+- **Three passes by helpers,** each checked by me before I used it: an independent recount from the inputs only
+  (section 7), "the citation check" of every file citation against its commit, and a consistency check of this
+  report against its own saved outputs.
+
+Words used below, for a reader new to the design:
+
+- **FT-1** is the fast-track machine; **FT-0** is its first half, without the stages. **S1** and **S2** are the
+  design's first two build states: in S1 only the guide laser runs, and S2 is the first with the main laser on,
+  into the dump and onto test plates in the closed box. **T3** is the larger bed and build for three sub-size
+  tensile bars; **the Ø40** is the 40 mm round plate the first coupons are built on. A **rung** is one step of
+  the design's ladder of first tests (rung 1 a bare plate, rung 2 single tracks). **CB 154** is the room.
+- **`ftctl`** is the machine's control software (`control/ftctl/`); its **supervisor** checks every layer before
+  the scan controller gets it. **Sky writing** means keeping the mirrors moving past the ends of a vector with
+  the laser off, so that the laser switches at full speed; this scan path does not have it.
+- **The keep-out** is the 15 mm circle around the lens axis, at machine (0, −30), in which `ftctl` refuses any
+  mark, because a flat surface there sends the beam back into the fiber.
+- **k** is the design's telecentricity number: the scanned beam pivots about a point 254.4/k mm above the bed,
+  so a lower k means a wider cone of beam positions at the window.
+- **MK-** numbers are the made parts in the CAD and shop lists: MK-02b the window flange, MK-09 the scan head's
+  mounting plates, MK-10 the beam tube with its lens collar (MK-10c), MK-18b the anodized calibration plate,
+  MK-31 the dump's stand. **NIR II** is Edmund's broadband anti-reflection coating on the window.
 
 ## 1. Findings
 
@@ -29,26 +50,33 @@ cost about a week or about $500. The rest is **later**.
 | # | Rating | What goes wrong | Smallest fix | Who, by when |
 |---|---|---|---|---|
 | F1 | **must-fix** | The used head's input turret holds a lens of unknown focal length, between the collimator and the galvo mirrors. The design's notes know it ("check with the guide laser that the beam leaves it collimated, or take the lens out"), but no step that someone will run has the method or a pass mark: PR 505's task says "set to infinity" and lists the method as a gap. A lens that once collimated a bare fiber's cone would focus the IPG collimator's 5 mm beam inside the head | Before anything above the guide laser: look into the turret and take the lens cell out (or measure it). Pass mark with the guide beam: about 5 mm across at the head's exit and still about 5 mm one meter on | Whoever unpacks the head; before S1's alignment, and written into the arrival checks now |
-| F2 | **should-fix** | The supervisor's default back-reflection rule cuts each hatch line at the point nearest the lens axis and runs both halves toward it. On the T3 flat bars that puts 6,000 to 14,000 pairs of vector ends, with no overlap and no sky writing, inside each machined gauge section. As planned there are none | For tensile builds, hatch only at 50° to 60° either side of the bar's axis (30° to 60° for upright bars): the seam then misses every gauge section, with no code change. For coupons, overlap the halves and retune the off delay; section one seam before any tensile build | Commissioning owner before the first pads (PR 508's check 15, where the nominal pad sits on the seam); recipe and `ftctl` owners before the first tensile build (late January). It touches no order |
+| F2 | **should-fix** | The supervisor's default back-reflection rule cuts each hatch line at the point nearest the lens axis and runs both halves toward it. On the T3 flat bars that puts 6,000 to 14,000 pairs of vector ends, with no overlap and no sky writing, inside each bar's reduced section, the 32 × 6 mm waist that is machined into the blank and holds the 25 mm gauge length ("gauge section" below). As planned there are none | For tensile builds, hatch only at 50° to 60° either side of the bar's axis (30° to 60° for upright bars): the seam then misses every gauge section, with no code change. For coupons, overlap the halves and retune the off delay; section one seam before any tensile build | Commissioning owner before the first pads (PR 508's check 15, where the nominal pad sits on the seam); recipe and `ftctl` owners before the first tensile build (late January). It touches no order |
 | F3 | **should-fix** | The first-light focus ladder steps the plate ±1 mm. The beam's Rayleigh range is 3.88 mm, so the spot changes 3 % across the whole ladder: it cannot find the focus. No commissioning check has a focus pass mark or a hot-against-cold focus test | Ladder from −8 to +8 mm in 1 mm steps (or one line on a plate tilted 10°); pass mark ±1 mm; repeat after 5 min of hatching at 255 W | Commissioning (PR 508) owner; before S2 |
 | F4 | **should-fix** | The f-theta lens's own heating is not in the fast-track plan. Its glass and CW rating are not published. For crown glass my model gives 0.3 to 1.5 Rayleigh ranges of focus shift while hatching at 255 W, astigmatic and changing within a layer, and 6 to 20 mm for a beam parked at 400 W | Measure it: F3's hot-against-cold ladder at S2. Buy nothing until it is measured. The CAD already lets the head go about 4 mm down and 20 mm up with the beam tube closed | Commissioning owner at S2 |
-| F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts 94 to 98 % of the power on the lens's rim and holder, and without the lens it is about five times Kentek's 150 W/cm². The README says to park the beam instead, which the supervisor's 100 mm/s floor refuses. The stand and the lens holder for the Kentek are drawn nowhere, and PR 517's shop plan still makes the EKSMA's stand on Jan 6-7 | One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only); the target 155 mm below the lens (120 W/cm²); a burn-paper check of the spot first | Commissioning owner; by the Dec 30 decision on how S2 runs |
-| F6 | later (cheap) | A 255 W command puts 221 to 237 W on the powder. Until the power table is measured it is the laser's own scale, and the lens, mirrors, window and slide take 10 to 13 %. Once it is measured (under the lens, with the window and slide out) the window and the uncoated slide still take 7 to 9 % | Measure the stack's transmission once (the dump's reading with the window and slide in and out; PR 508's check 4 does that only when the laser reads low) and command power divided by it | Recipe owner; before the first coupons |
+| F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts more than 94 % of the power on the lens's rim and holder, and without the lens it is about five times Kentek's 150 W/cm². The README says to park the beam instead, which the supervisor's 100 mm/s floor refuses. The stand and the lens holder for the Kentek are drawn nowhere, and PR 517's shop plan still makes the EKSMA's stand on Jan 6-7 | One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only); the target 155 mm below the lens (120 W/cm²); a burn-paper check of the spot first. Draw the Kentek's stand and lens holder, and leave PR 517's MK-31 unmade | Commissioning owner, by the Dec 30 decision on how S2 runs; CAD and fab owners for the stand and holder, before the shop's first day (Jan 6) |
+| F6 | later (cheap) | A 255 W command puts 221 to 237 W on the powder. Until the laser's power table is measured, a command is watts at the laser, and the lens, mirrors, window and slide take 10 to 13 % of it. Once the table is measured (under the lens, with the window and slide out), the window and the uncoated slide still take 7 to 9 % | Measure the stack's transmission once, at 100 W or less: the dump's reading with the window and slide in, divided by the reading with them out (PR 508's check 4 takes the second reading only when the laser reads low). Then command each recipe's power divided by that ratio | Recipe owner; before the first coupons |
 | F7 | later | At the far corners of bar 3 the beam grazes the window flange's Ø88 bore. With k from the data sheet (0.58 to 0.60 along y) the clip is anywhere from under 1 W to 18 W at 400 W (the Dec 18 review's ray trace), and it climbs steeply below that | Measure k along x and y at S2 before any T3 build, as the Dec 18 review says; leave out the 3 to 5 mm spacer under the head that an older note suggests | Commissioning owner; before T3 (February) |
-| F8 | later | The window's lower-face ghost comes to a focus 4 mm inside the lens's last surface, over half of bar 1, and stays in one place whenever a beam is parked under the window. With the NIR II coat it is 28 to 131 kW/cm²; with the uncoated alternate window it is 380 to 600 | Never run above about 100 W with the uncoated alternate (#17-561); look at the lens's protective glass after the first full-power hour | Whoever orders on Jan 4; operator |
+| F8 | later | The window's lower-face ghost comes to a focus 4 mm inside the lens's last surface, over half of bar 1, and stays in one place whenever a beam is parked under the window. With the window's NIR II coat it is 31 to 112 kW/cm² at 255 W; with the uncoated alternate window it is 380 to 600 | Never run above about 100 W with the uncoated alternate (#17-561); look at the lens's protective glass after the first full-power hour | Whoever orders on Jan 4; operator |
 | F9 | later | Starting set: I found no reason to change it. My own Eagar-Tsai model reproduces the design's pool (177 µm wide against the design's 176, 83 µm deep, lack-of-fusion sum 0.45). The margin is thin only when F4 and F6 add up on a cold plate | Keep the coupon matrix; add one coupon at 0.9 times power | Recipe owner |
-| F10 | **should-fix** | The head tilt is still undecided. The README calls 1° a proposal, the Dec 18 review asked for 1.5° as a planned part, and the CAD has none. Meanwhile the head's mounting plates (MK-09) are on the Jan 4 list as drawn for a level head, and the lens collar (MK-10) cannot follow a tilted lens: the nose moves 5 to 8 mm in a sleeve with 0.7 mm of clearance | Decide before the Jan 4 order. Tilt: slot the MK-09 plates 9 mm before ordering and hold the collar. Level: say so, order as drawn, and state which back-reflection rule the first builds run under | Sterling and the CAD owner; before the Jan 4 order |
+| F10 | **should-fix** | The head tilt is still undecided. The README calls 1° a proposal, the Dec 18 review asked for 1.5° as a planned part, and the CAD has none. Meanwhile the head's mounting plates (MK-09) are on the Jan 4 list as drawn for a level head, and the lens collar (MK-10c) is clamped on the lens and joins a tube that is fixed to the box: the lens's nose moves 5 to 8 mm, and that joint has 0.5 mm of play | Decide before the Jan 4 order. Tilt: slot the MK-09 plates 9 mm before ordering and hold the collar. Level: say so, order as drawn, and state which back-reflection rule the first builds run under | Sterling and the CAD owner; before the Jan 4 order |
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
-| F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 3.2 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build (PR 556's notes already ask for that one) | Commissioning owner; before S1 |
+| F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 3.2 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign, the lens axis and a first rough scale; take the scale that counts from the burned grid (check 7), and burn one over the T3 field before a T3 build (PR 556's notes already ask for that one) | Commissioning owner; before S1 |
 | F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design has the requirement in its I/O list, a hose drawn from the head to a free end marked "the air supply", and the tubing on the Jan 4 list. Nothing is at the other end: no source, filter, regulator, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the Jan 4 list (coalescing filter, regulator, flowmeter, fitting), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
-| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, and its orientation mark 2 to 5 mm from the axis, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, and PR 505 says in a clause not to use PR 556's grid for this reason; but both end in SCANLAB's correXion, which the custom controller cannot use, and the code and its document are unchanged | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
-| F15 | later (cheap) | The back-reflection rule turns the hatch toward the lens axis but exempts contours, and every closed contour runs outward somewhere. By the design's own return table, scaled to the contour's 150 W, that is up to 7.4 W into the fiber's core on the flat bars and about 10 W on pads and coupons, against 2.6 W for the turned hatch; a 1° head tilt leaves five sixths of it. The table is a worst case over pool shapes, and my own estimate for a pool as deep as the contour's is far lower | Tensile blanks are machined on every face: build them without a contour. For coupons and pads, split each contour where it runs tangent to the lens axis and run both halves toward the axis; then check contours like hatch | Recipe and `ftctl` owners; before the first pads. It also bears on F10's decision |
+| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, and its orientation mark 2 to 5 mm from the axis, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, and PR 505 says in a clause not to use PR 556's grid for this reason; but both end in SCANLAB's correXion, which the custom controller cannot use, and the code and its document are unchanged | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), move the orientation mark to the side away from the lens axis, and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
+| F15 | later (cheap) | The back-reflection rule turns the hatch toward the lens axis but exempts contours, and every closed contour runs outward somewhere. By the design's own return table, scaled to the contour's 150 W, that is up to 7.4 W into the fiber's core on the flat bars and about 10 W on pads and coupons, against 2.6 W for the turned hatch; a 1° head tilt leaves five sixths of it. The table is a worst case over pool shapes, and my own estimate for a pool as deep as the contour's is far lower | Tensile blanks are machined on every face: build them without a contour. For coupons and pads, split each contour at the two points where it runs neither toward nor away from the lens axis, and run both halves toward the axis; then check contours like hatch | Recipe and `ftctl` owners; before the first pads. It also bears on F10's decision |
 
-Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
-F13 (one small line to add). F1 and F14 are the two that could damage the used laser or head; both are fixed on
-paper, before first light. Neither is a discovery: the design's notes already say to check the input lens (F1),
-and PR 505's alignment procedure already says not to burn PR 556's grid (F14). Both are still open where it
-counts, in the step or the code that someone will run. Nothing else in this topic touches an order or machining.
+Three findings touch the Jan 4 orders or the first machining: F10 (the head's mounting plates are on the list as
+drawn for a level head, and the lens collar is shop work from Jan 6), F13 (one small line to add) and F5 (PR 517's
+shop plan would machine the stand of a dump that was not bought, on Jan 6-7, and the stand that is needed is not
+drawn). Two notes for whoever orders on Jan 4: the fallback window #29-605 is good enough to order (section 3),
+and the uncoated alternate #17-561 is not for full power (F8). Nothing else in this topic touches an order or
+machining.
+
+F1 and F14 are the two clearest ways to damage the used laser or head. Both can be closed on paper, and have to
+be before first light. Neither is a discovery: the design's notes already say to check the input lens (F1), and
+PR 505's alignment procedure already says not to burn PR 556's grid (F14). Both are still open where it counts,
+in the step or the code that someone will run. F15 would join them if the design's own table of returned light
+is taken at face value; my own estimate is far lower, which is why it is rated later.
 
 ## 2. Each finding
 
@@ -59,14 +87,14 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   `cad/vendor/laser-optics/FIDELITY.md` row "hurrySCAN input stack": a focusing turret (sleeve Ø54, brass focus ring,
   lock ring) with a Ø32 lens cell, between the 45° mirror block and the head's entrance. `process/README.md` §6: "The
   head's adjustable input lens must be set to infinity (collimated) for the LINOS lens, or it moves the focus."
-  - The design's notes on PR 294 know about it in three more places (found by the citation check, after my cold
-    pass):
+  - The design's notes on PR 294 know about it in three more passages (found by the citation check, after my
+    cold pass):
     - `desktop-lpbf/pareto/process/README.md` lines 686-688: "The fast track keeps the hurrySCAN's input stack,
       whose turret holds "an adjustable focusing input lens" (parts.csv L3, with no focal length given), so check
       with the guide laser that the beam leaves it collimated, or take the lens out."
     - `day0/safety-equipment.md` §2: the arrival notes "check the head's input lens with the guide laser".
-    - `process/README.md` §6: "On arrival, run only what needs no beam: the head's status, the mirror positions
-      and the input lens's setting."
+    - the same §6 of `process/README.md`: "On arrival, run only what needs no beam: the head's status, the
+      mirror positions and the input lens's setting."
   - So the check, and the fix below, are already the design's intent. What is missing is a step that someone will
     run: the measure-on-arrival list (`README.md` §3.10a, lines 1279-1306) does not name the lens, nor do PR 508's
     checks (c7437d4), and PR 505's receiving procedure checks only that the input stack is there. The CAD and the BOM inventory keep the
@@ -94,8 +122,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   emission is 40 W at the least, so a wrong guess is found on a mirror or in the f-theta lens.
 - **How I know:** calculated two ways (the Gaussian chain in `beam_chain.py`, and thin-lens conjugates by hand: a
   collimated beam through a lens of focal length f_t, d before the f-theta's front principal plane, shifts the
-  focus by about −f²/(f_t − d)). That an optic is there is from two sources: the seller's words, and the
-  reconstruction from the listing's photos. SCANLAB's 2003 data sheet says the entrance has "a fine-pitched thread
+  focus by −F²/(F + f_t − d), with F the f-theta's 254.4 mm and d about 300 mm, my estimate of that path). That an optic is there is from two sources: the seller's words, and the
+  reconstruction from the listing's photos. SCANLAB's 08/2003 data sheet says the entrance has "a fine-pitched thread
   for attaching focusing lenses and apertures", so a lens there is an ordinary fitting. What it is, is unknown,
   which is the finding.
 - **Smallest fix:** add to the arrival checks, before the collimator goes on: open the turret and note what is in
@@ -122,7 +150,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     | bar 2 | 354 | 149 (41 %) | 8,483 | 0 |
     | bar 3 | 288 | 106 (29 %) | 6,036 | 0 |
 
-    As planned, every hatch end lies in the 3.5 mm of stock that machining removes.
+    As planned, every hatch end lies in the 3.5 mm of stock that machining removes. Inside the 25 mm gauge
+    length itself the seam falls on 197, 118 and 82 layers.
 
     ![Vector-end pairs per mm² on the three flat bars with the hatch turned inward, summed over 366 layers](img/inward-seam-t3.png)
 
@@ -135,21 +164,22 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     hatch vectors in each are cut at mid-pad (`pads_seam.py`). Pad B is the nominal set. Check 15 then sections
     pad B "across the hatch at mid-pad", which is the plane of the seam, and asks for 95 % of its area continuous.
     Depending on how the head settles at a vector's end (the table below), the seam leaves from nothing to 6 % of
-    the pad bare, and its end craters lie in the cut either way. The check's rule "if B fails and A passes" would
+    the pad bare, and its end craters lie in the cut either way. The check's rule "If B fails and A passes" would
     then carry the wrong hatch spacing to the coupons. Hatched 22° or more from X, no pad is cut.
-  - This scan path has RTC-style delays and no sky writing (PR 653's `firmware-requirements.md` FW-14: 250 µs on,
+  - This scan path has gate delays of the kind SCANLAB's RTC cards use, and no sky writing (PR 653's `firmware-requirements.md` FW-14: 250 µs on,
     500 µs off). I simulated the melt at a vector's end with the mirror lagging the command by the head's 0.5 ms
     tracking error (`seam_melt.py`: a transient Gaussian source on a half-space, conduction only). How this head
     settles when the command stops is not published, so the committed case is run with three servo models that
-    all lag 0.5 ms at constant speed:
+    all lag 0.5 ms at constant speed (SCANLAB's 08/2003 sheet gives the 25's tracking error as 0.50 ms; its
+    06/2002 sheet gives it as under 3 mrad at 5 rad/s, which is under 0.6 ms):
 
     | Case | Melting stops short of the cut | Unmelted between the two halves | Deepest melt near the end |
     |---|---:|---:|---:|
     | as committed (off delay 0.5 ms), first-order lag, 255 W on the powder | 0.15 mm | 0.30 mm | 100 µm (steady: 80) |
     | as committed, second-order servo (critically damped) | 0.09 mm | 0.18 mm | 96 µm |
     | as committed, pure delay (the ideal servo) | passes it by 0.06 mm | none | 80 µm |
-    | first-order, the same at 221 W | 0.16 mm | 0.32 mm | 92 µm (72) |
-    | first-order, a 0.7 ms lag (worn galvos), delays scaled with it | 0.24 mm | 0.48 mm | 104 µm |
+    | first-order, the same at 221 W | 0.16 mm | 0.31 mm | 92 µm (72) |
+    | first-order, a 0.7 ms lag (worn galvos), the off delay scaled with it | 0.24 mm | 0.47 mm | 104 µm |
     | first-order, a 0.7 ms lag, delays left as committed | 0.35 mm | 0.70 mm | 96 µm |
     | first-order, off delay 1.0 ms | passes it by 0.02 mm | none | 120 µm |
     | second-order, off delay 1.0 ms | passes it by 0.07 mm | none | 120 µm |
@@ -221,7 +251,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - **How I know:** calculated from w(z) = w0·√(1 + (z/z_R)²), and from a threshold model of a burned line's width.
   Confirmed a second way from published tolerances: melt penetration falls off beyond ±0.3 Rayleigh ranges
   ([Reijonen et al. 2024](https://doi.org/10.1016/j.addma.2024.104180), abstract), which is ±1.2 mm here, and 316L
-  density held to +0.6 and dropped to 98.2 % at +1.0 with the focus above the bed
+  density held at 99.6 to 99.8 % with the focus up to 0.6 Rayleigh ranges above the bed and dropped to 98.2 % at 1.0
   ([Thiel et al. 2015](https://www.wlt.de/lim/Proceedings2015/Stick/PDF/Contribution257_final.pdf), read off its
   figure). So the focus has to be known to about a millimeter, and a ±1 mm ladder cannot show it.
   - Simulated a third way (`ladder_resolution.py`): each line's width read with a random error, the focus fitted
@@ -236,9 +266,12 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     | −6 to +6 mm in 2 mm steps, 7 lines | ±0.10 to 0.33 mm | ±0.16 to 0.52 mm | ±0.32 to 1.21 mm |
 
     The committed ladder only works in the best case of all: a mark that follows the beam's width, read to ±3 µm,
-    with the focus already inside the ladder (then 95 % of trials land within 0.8 mm).
+    with the focus already inside the ladder (then 95 % of trials land within 0.8 mm; the 1.7 mm spread in that
+    cell comes from the few trials that run off to the search limit). The 17-line ladder puts 95 % of trials
+    within 0.65 mm when the widths are read to ±5 µm, and within 1.25 mm at ±10 µm: read the widths under a
+    microscope, not by eye.
 - **Smallest fix:** `dz_mm = range(-8, 9)`, or one line on a plate tilted 10° if the plate cannot rise 8 mm; fit
-  width² against z; pass if the fitted focus is within ±1 mm of the powder plane (the spot is then within 3.5 %),
+  width² against z; pass if the fitted focus is within ±1 mm of the powder plane (the spot is then within 3.3 %),
   and move the head otherwise. Run it twice: cold, and straight after five minutes of hatching at 255 W into a
   sacrificial plate. A second ladder at 400 W tells F4's size. Run it with the window and the slide in: the two
   move the focus 1.86 mm, half a Rayleigh range.
@@ -274,14 +307,16 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     not describe this lens, whose glass absorbs in its bulk, about 0.1 % per cm for a crown glass.
   - The literature answer behind that section
     (`desktop-lpbf/analysis/optics/back-reflection/edison/sim-damage/answer.md`) was asked about "the
-    fused-silica f-theta lens used in the described system", and already says that "the allowable input power,
+    fused-silica f-theta lens used in the described system", and already says that "The allowable input power,
     absorption, thermal-focus shift, and coating LIDT must be obtained from the lens manufacturer". Nobody has
     asked the maker.
 - **What goes wrong:** absorbed power makes each element a weak extra lens. In units of the Rayleigh range the shift
   is C × G, where C = χ·P_abs/(κ·M²·λ) depends only on the glass and the absorbed power, and G only on how the beam
-  moves over the element (0.5 for a parked beam).
+  moves over the element (0.5 for a parked beam). χ is the glass's change of optical path with temperature
+  (dn/dT plus the bulge of its faces) and κ its thermal conductivity.
   - G, from my own heat-flow solver (`thermal_lens.py`; it returns 0.499 for a parked beam, the known 0.5): on the
-    lens's front element 0.13 to 0.18 averaged over a layer and up to 0.24, along y, because the beam's center moves
+    lens's front element 0.10 to 0.18 averaged over a layer (0.13 and 0.18 for the flat bars at the two hatch
+    angles, 0.10 for upright bars, 0.17 for cubes) and up to 0.24 at its peak, along y, because the beam's center moves
     over only about 20 × 3 mm of that element. On the window and slide it is under 0.03.
   - In millimeters, for a 255 W hatch and a 5 mm beam (`thermal_lens_cases.py`; whole-lens absorption put at the
     front element, so the upper end of each family):
@@ -303,8 +338,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   ranges against the parent design's 3.6 to 3.7. Not measured. The glass type is unknown, which is why this is a
   test and not a purchase. Confirmed a second way from measurements in the literature:
   - single thin lenses under a 5 mm beam shift the focus by D·P/(M²·λ) Rayleigh ranges, with D = 1.5 to 1.9 ×
-    10⁻⁶ mm/W for N-BK7 and 0.55 for fused silica ([Faas et al. 2018](https://doi.org/10.1364/OE.26.026020)). That
-    is 0.33 to 0.42 Rayleigh ranges per N-BK7 element at 255 W parked. My model gives 1.7 × 10⁻⁶ for one such
+    10⁻⁶ mm/W for N-BK7 and 0.55 × 10⁻⁶ mm/W for fused silica ([Faas et al. 2018](https://doi.org/10.1364/OE.26.026020)). That
+    is 0.33 to 0.41 Rayleigh ranges per N-BK7 element at 255 W parked. My model gives 1.7 × 10⁻⁶ for one such
     element, and the lens has three or four (my inference from the seven back-reflex foci its sheet lists);
   - N-BK7 absorbs 0.12 % per cm at 1,060 nm, 60 times fused silica
     ([Bonhoff et al. 2017](https://www.wlt.de/lim/Proceedings2017/Data/PDF/Contribution31_final.pdf)); SCHOTT's own
@@ -342,14 +377,14 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     (3.7 h, `shop/order-now.md`, `shop/break-plan.md`). That is the stand for the EKSMA dump, which was not
     bought. PR 294's head does not have MK-31 in the January shop list, and says "The stand and the lens holder
     are redrawn once Kentek's drawing is in hand" (`README.md` lines 770-771). I found no stand for the Kentek and no
-    holder for its Ø6 mm lens in `cad/` or `fab/` on any of the 16 PR heads the request lists (searched for
+    holder for its Ø6 mm lens in `cad/` or `fab/` on any of 16 PR heads, the 14 the request lists and the two earlier-review PRs, 561 and 564 (searched for
     Kentek, TRAP-IT, ABD-2CNP, 21-027 and "lens holder"). The Dec 18 review wanted both drawn by Jan 6 and made
     by Jan 11.
 - **What goes wrong:**
   - S2 cannot start without the Kentek's stand and the lens holder, and if PR 517 is merged as it is, the shop's
     plan makes the EKSMA's stand in their place.
   - Run as PR 508 writes it with the lens in: at the lens's height the Ø10 mm circle is still 7.2 to 7.8 mm across,
-    on a lens with a 5.4 mm clear aperture. Only 2 to 6 % of the power goes through the lens; the rest lands on its
+    on a lens with a 5.4 mm clear aperture. Only 1.5 to 5.5 % of the power goes through the lens; the rest lands on its
     rim and holder in a 2.4 mm spot, 18 kW/cm². (My cold draft said "never touches": I had left out the cone's
     convergence, which the Dec 18 review has right.)
   - With the lens out, and the target 100 to 125 mm above the focus where the beam is widest (2.0 to 2.5 mm), the
@@ -358,13 +393,14 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     check "not done"; it settles the choice: without the lens the circling setup is about five times Kentek's
     limit.
   - Parked through the lens, as the README says, the design's own figure is 150 W/cm² at the center (mine 144). If
-    the focus sits 10 mm high the spot shrinks to 24 mm and the peak is 174 W/cm²; 20 mm high gives 216. F4 says a
+    the focus sits 10 mm high the spot shrinks to 24 mm and the peak is 175 W/cm²; 20 mm high gives 216. F4 says a
     parked 400 W beam can do that by itself. And the supervisor will not run it.
   - 1 mm off center, the lens's edge takes 1.4 W; 0.5 mm off, 0.1 W.
   - The README's centering shot is "5-10 W ... of under 1 s". The laser's floor is 40 W
     (`control/README.md`: "`Laser.setpoint_pct` never goes below its 10 % minimum"; IPG's sheet: "power tunability
     10-100 %"), so that shot is 40 W or a gated average.
-- **How I know:** calculated (`beam_chain.py`, dump section); the mismatch is read from the files. Confirmed a
+- **How I know:** calculated (`dump_circle.py`, with the lens geometry of `beam_chain.py`); the mismatch is read
+  from the files. Confirmed a
   second way in Kentek's own manual (TRAP-IT operation manual, rev. 04/23, read directly): 2.00 in. target,
   "1000 watts", "150 watts/cm2", and "we recommend users expand the beam size with a negative lens to lower the
   power density level". The same page says the rating "can increase up to 500 watts/cm2" with an external chiller
@@ -389,9 +425,9 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   calorimetric check on arrival; linear until then". `fast-track/README.md` §3.2: the power steps run "with the
   window and the cover slide out". `shop/out/jan4.csv`: the cover slides on the Jan 4 list are uncoated (Esco
   P140040). `process/README.md`: the 255 W starting set.
-- **Numbers** (`beam_chain.py`, power budget): lens 0.96 to 0.985, three mirrors 0.995 each, window 0.98 to 0.994,
-  uncoated slide 0.932.
-  - Before the table is measured, a 255 W command is 255 W at the laser: 221 to 229 W on the powder (346 to 360 W
+- **Numbers** (`beam_chain.py`, power budget): lens 0.96 to 0.985, three mirrors 0.995 each, window 0.980 to 0.994
+  (1.0 % a face at the coat's limit, 0.28 % in Edmund's typical file), uncoated slide 0.934.
+  - Before the table is measured, a 255 W command is 255 W at the laser: 221 to 230 W on the powder (346 to 360 W
     of 400 W).
   - After it is measured at the dump, under the lens, a 255 W command is 255 W there, and the window and slide
     leave 233 to 237 W. The dump itself reads 0.5 to 4 % low (the Dec 18 review's estimate), which pushes the true
@@ -402,12 +438,13 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - **Fix:** measure the stack's transmission once, as the dump's reading with the window and slide in and with them
   out, and put it in the laser's calibration, so that a recipe's watts mean watts on the powder. PR 508's check 4
   takes the reading without them only "if it fails" (under 360 W at 100 %); its check 13 compares a used slide
-  with a new one, which is a different number.
+  with a new one, which is a different number. Take both readings at 100 W or less: the ratio does not need full
+  power, and a beam held nearly still under the window holds F8's ghost in one place inside the lens.
 
 ### F7. Clipping at the window flange depends on k to ±0.03 (later)
 
 - **Place:** `process/out/ft1t3-optics.md` §2 (499a3a4), which already notes that the two galvos have different k.
-- **Check of k:** a two-group thin-lens model pinned to the data sheet (EFL 254.4, back focal length 299.1, flange
+- **Check of k:** a two-group thin-lens model pinned to the data sheet (effective focal length 254.4, back focal length 299.1, flange
   focal length 344.8) and the head's mirror positions gives k = 0.575 to 0.597 for the Y mirror and 0.457 to 0.480
   for the X mirror (`field_ghosts.py`). So 0.58 to 0.60, the low end of the design's range, is the value to design
   to, not the CAD's 0.645. The Dec 18 review reached 0.60 (0.56 to 0.83 possible) by a different route, scaling
@@ -416,7 +453,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 
   | k along y / along x | My paraxial model, at 255 W | The Dec 18 review's two-pivot ray trace, at 400 W |
   |---|---:|---:|
-  | 0.60 / 0.48 | under 0.4 W | 0.7 W (2w edge 0.84 mm past the bore) |
+  | 0.60 / 0.48 | under 0.1 W | 0.7 W (the beam's 1/e² edge 0.84 mm past the bore) |
   | 0.58 / 0.46 | 0.4 W | 18 W (1.78 mm past) |
   | 0.575 / 0.457 | 1.2 W | |
   | 0.55 / 0.43 | 37 W | |
@@ -427,9 +464,9 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   - Bars 1 and 2 clip nothing in either model. What is clipped lands on the flange's bore inside the closed tube,
     at the grip ends of bar 3; it is a loss of a few percent of power there, not a hazard.
 - **One more input to k.** `process/README.md` §5 item 4 (lines 737-738) still lists "Possibly a 3–5 mm spacer
-  under the head (lens ghost, §1.5)", to move the lens's own ghost foci off the mirrors (its R3.1 says CAD v2's
+  under the head (lens ghost, §1.5)", to move the lens's own ghost foci off the mirrors (its review note R3.1 says CAD v2's
   estimate "already amounts to" that spacer). Both predate the mirror heights read from SCANLAB's drawing
-  (`process/optics_v2.py`, #364: the Y mirror 18.6 mm before the lens's first surface, the X mirror 48.5 mm).
+  (`process/optics_v2.py`, issue 364: the Y mirror 18.6 mm before the lens's first surface, the X mirror 48.5 mm).
   - With those heights the nearest ghosts are 1.0 mm from the Y mirror (the one LINOS lists at 19.6 mm) and 4.1 mm
     from the X mirror (52.6 mm). By the design's own scaling that is about 1.9 kW/cm² per watt of ghost on the Y
     mirror, and a ghost is 0.6 to 1.3 W at 255 W (0.25 to 0.5 % a surface): no more than the main beam's own
@@ -452,19 +489,24 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   slide's at 261.9 and 263.2. These match the design's 305.3, 312.2 and "z ≈ 262". The lens's last optical surface
   is at 301.0, so the window's ghosts focus 4 and 11 mm inside the lens, almost straight above the spot being
   scanned. For 50 % of bar 1 (and 4 % of bar 2) that point is inside a Ø70 exit aperture.
-- **Size:** 44 kW/cm² per watt of ghost. NIR II at its 1 % limit, 255 W: 112 kW/cm². Typical 0.25 %: 28. The uncoated
+- **Size:** 44 kW/cm² per watt of ghost. NIR II at its 1 % limit, 255 W: 112 kW/cm². Typical 0.28 % (Edmund's file): 31. The uncoated
   alternate window: 380 at 255 W, 596 at 400 W. A beam parked at 300 W with the stack in would be 131 kW/cm², held
   still. No procedure does that now: the README's parked dump step runs with the window and slide out, and PR
   508's checks 4 and 13 circle the beam (Ø10 mm at 1000 mm/s, "never parking the beam"), so the ghost circles
-  with it. (An earlier version of this report said check 13 parks the beam. It does not.)
+  with it. (An earlier version of this report said check 13 parks the beam. It does not.) The reading that F6
+  asks for, with the window and slide in, would be the one step that holds a beam nearly still under the window;
+  at 100 W it is 44 kW/cm² at the coat's limit.
 - **Why only "later":** the design already tells the operator to look at the lens's nose after the first full-power
   build, and warns against the uncoated window. I add only that for the near bar the focus is in the glass, not on
   the metal, and that a parked beam would hold it in one place.
 
 ### F9. The starting set (later)
 
-- **Check:** my own Eagar-Tsai integral (`melt.py`; it returns 1,445.7 K against 1,446.9 K for a point source, and
-  177 µm, 83 µm, 0.45 and 22 with the design's inputs, against the design's 176, 83, 0.45 and 22).
+- **Check:** my own Eagar-Tsai integral (`melt.py`; it returns 1,445.7 K against 1,446.9 K for a point source, and,
+  with the design's inputs, a pool 177 µm wide and 83 µm deep, a lack-of-fusion sum of 0.45 and a normalized
+  enthalpy of 22, against the design's 176, 83, 0.45 and 22). The lack-of-fusion sum is Tang's criterion,
+  (hatch/width)² + (layer/depth)², which fails above 1; the normalized enthalpy is King's, with keyholing above
+  about 30.
 - **Sensitivity** (hatch 0.10 mm, layer 30 µm, 1.25 m/s, plate 200 °C, absorptivity 0.20 as calibrated):
 
   | Case | Width, depth, µm | Lack-of-fusion sum (fails above 1) |
@@ -474,7 +516,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   | 221 W, one Rayleigh range off (F4) | 169, 72 | 0.52 |
   | 221 W, two off | 186, 63 | 0.51 |
   | 221 W, plate at 25 °C | 130, 57 | 0.87 |
-  | 244 W, 290 °C (top of an upright bar) | 203, 97 | 0.34 |
+  | 244 W (the most the optics can pass, with V-coated slides), 290 °C (top of an upright bar): the keyhole side | 203, 97 | 0.34 |
 
   - Charging all the latent heat at the pool's edge, a deliberately harsh variant, the nominal case goes to
     114 × 47 µm and 1.18. The 0.20 absorptivity is a fitted number that already hides latent heat, so the margin
@@ -503,10 +545,10 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     of my model's pool, the lack-of-fusion sum is 0.53, and 0.64 at the low end of the scatter.
   - Keyholing: the design's own normalized enthalpy is 22 against its threshold of 30, and the published keyhole
     set above is at 436 J/m, more than twice FT-1's.
-- **Published layer depths** say the same and more: 49.5 µm calculated for a 30 µm step (Spierings 2009), and 4
+- **Published layer depths** say the same and more: 49.5 µm calculated for a 30 µm step (Spierings 2009), 4
   to 5.5 times the step measured ([Wischeropp et al. 2019](https://doi.org/10.1016/j.addma.2019.04.019),
-  abstract).
-- **If the collimator turns out to be the 7.5 mm one** (it is affixed, so "use the 5 mm beam" in
+  abstract), and 191 µm for a 40 µm step ([Jansen et al. 2021](https://doi.org/10.1016/j.jmatprotec.2021.117305)).
+- **If the collimator turns out to be the 7.5 mm one** (it is affixed, so "Use the 5 mm beam" in
   `process/README.md` is not a choice): the spot is 51 µm and the hatch is at 4,350 to 4,670 W per mm of spot,
   near the top of the published window, where the design's own notes call the window "a thin band". Running
   1.9 mm out of focus gives back the 76 µm spot and every number above, at the price of a focus tolerance set by
@@ -530,7 +572,11 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   ([Van Cauwenbergh et al. 2021](https://doi.org/10.1038/s41598-021-85047-2)), against 250 and 435 MPa without
   plate heating in the same study (EOS's data sheet gives 270 and 460, plate temperature not stated). An upright
   bar spends 10 h at 200 to 290 °C. So a sound FT-1 bar will test well under the data-sheet figures; that is the
-  plate temperature, not porosity.
+  plate temperature, not porosity. A second study measured about 100 HV after 10 h of printing on a 200 °C plate,
+  past peak hardness ([Bosio et al. 2021](https://doi.org/10.1007/s11837-020-04523-8)).
+- **The one addition to the coupon matrix:** a coupon at 0.9 times the nominal power (230 W commanded). Until
+  F6 is measured the powder may already be getting 221 W for a 255 W command, so this coupon shows whether
+  density holds one more step down, on the lack-of-fusion side.
 
 ### F10. The head tilt is still undecided, and the parts it changes are on the Jan 4 list as drawn (should-fix)
 
@@ -570,7 +616,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     section included (16 to 29 mm from the axis).
   - And the interim rule is prose only. `ftctl`'s keep-out is 15 mm at any power. The committed rung programs have
     9 of 18 lines (`process/out/rung1_bare_plate.npz`) and 12 of 25 (`rung2_single_tracks.npz`) nearer than 30 mm
-    (measured on the files; the notes say "re-lay the rung programs to suit", and nobody has). PR 508's pads,
+    (measured on the files; the notes say "Re-lay the rung programs to suit", and nobody has). PR 508's pads,
     written the day before the rule, put their front row 24.5 mm from the axis at 255 W. In the committed
     first-coupons build (`build_first_coupons_15mm.npz`) cubes A and B sit just outside the line (30.2 mm), but
     cube C lies wholly inside it (18.2 mm at its nearest) and so do 98 % of the vectors of the two small cubes
@@ -601,7 +647,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     costs nothing at the cutter), and hold the collar (MK-10c) until its off-center bore is drawn. The tube's
     center section and the window stack do not change. PR 504's programs for those parts are then posted again.
   - If FT-1 starts level: say so in the README and the process notes, order as drawn, and state which rule the
-    first builds run under (the 30 mm rule, or the level-head figures accepted with the status bit watched). If it
+    first builds run under (the 30 mm rule, or the level-head figures accepted with the laser's back-reflection status bit watched). If it
     is the 30 mm rule, put it in `ftctl` (a second radius for marks above 50 W) and re-lay the rung programs and
     PR 508's pads behind it.
 - **Who, when:** Sterling decides; the CAD owner slots the plates. Before the Jan 4 order.
@@ -611,7 +657,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - **Place:** `process/README.md` (499a3a4): contour 150 W at 0.8 m/s, offset 0.08 mm.
 - **Check:** with F6's losses the contour has 130 to 139 W on the powder: 163 to 174 J/m and 1,710 to 1,830 W per
   mm of beam diameter. My model gives a 134 × 59 µm pool at 130 W. The published floor is 2,000 W/mm (Leis 2021), and a contour at 194 J/m left an
-  open lack-of-fusion defect and Ra 9 µm in Van der Rest 2025.
+  open lack-of-fusion defect and Ra 9 µm in Van der Rest 2025 (the same energy per length as that paper's dense
+  hatch: a contour has no neighboring track to close what it leaves).
 - **Effect:** none on machined bars. On 10 mm coupons weighed for density, open pores at the skin lower the reading.
 - **Fix:** one coupon with a 200 W contour, run toward the lens axis (F15), and judge density on a polished
   section as well as by weighing.
@@ -631,27 +678,29 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - **How I know:** calculated; the glass is not published, so the range is the finding. Marking software carries a
   separate scale setting for the red pointer for this reason.
 - **A second reason the first square can be off.** The design's scale, 368.6 bits per mm, assumes that the head's
-  full range is ±0.35 rad (`process/README.md` line 252). That is SCANLAB's typical angle for the hurrySCAN 20.
+  full range is ±0.35 rad (`process/README.md` line 252). That is SCANLAB's typical angle for the hurrySCAN 20 (the same notes use
+  ±0.26 and ±0.40 rad for the angle range, so the design has both).
   For the 25 its sheets (as archived in 2003, 2005 and 2012, read directly) give ±0.26 rad for scanner 1 and
   ±0.40 rad for scanner 2, and none gives the angle per bit. So the first S1 square may be off by 10 % or more,
-  and not equally in x and y. That is the unknown calibration, not a failed head; check 1 should say so, and say
-  to set the scale from the square and repeat before judging the ±2 %.
+  and not equally in x and y. That is the unknown calibration, not a failed head. Check 1 should say so: set a
+  first scale from the red square, which takes out this unknown but still reads 1.5 to 3.2 % small, and leave the
+  ±2 % judgment to the burned grid.
 - **The grid does not reach the bars either.** Check 7's grid covers ±20 mm and PR 556's a 60 mm circle, and PR
   556's table is flat outside what was measured. PR 556's `calibration.md` §4 says so itself ("The T3 plate's
   blanks span x ±52 mm, past both") and asks for the remedy: "For T3: repeat the procedure on a sacrificial plate
   in FT-1 (Ø120.3 field)". What I add is the size of what is left until then. With no correction, two galvo mirrors and an ideal f-theta lens
   put the far corners of bar 3 0.50 mm long in x and 0.86 mm short in y (0.11 and 0.41 mm on bar 1;
-  `grid_keepout.py`): each blank comes out bowed toward the lens axis by 0.4 to 0.9 mm at its ends, and about 1 %
-  long. The 13 mm blanks can take that, with little to spare at the grips.
-- **Fix:** in check 1 use the guide beam for axes, sign and the lens axis only. Take the scale from check 7's
-  burned grid. Before any T3 build, burn the grid over the T3 field as PR 556's `calibration.md` §4 already asks.
+  `grid_keepout.py`): each blank comes out bowed toward the lens axis by 0.4 to 0.9 mm at its ends, and 0.2 to 1 %
+  long (bar 1 to bar 3). The 13 mm blanks can take that, with little to spare at the grips.
+- **Fix:** in check 1 use the guide beam for axes, sign, the lens axis and a first rough scale. Take the scale
+  that counts from check 7's burned grid. Before any T3 build, burn the grid over the T3 field as PR 556's `calibration.md` §4 already asks.
   That step has no plate yet (MK-18b is 80 × 80 mm; the bars span 104 mm) and is in no T3 checklist; the
   keep-out has to stay clear in it too (F14).
 
 ### F13. The scan head's mirror air has a hose and no supply (should-fix)
 
-- **Place:** `control/io-list.csv` row H-04 (499a3a4): "Mirror air, compressed air, clean dry air, 20 L/min at dp
-  < 2 bar, push-in fitting, lab air or N2 through a filter-regulator".
+- **Place:** `control/io-list.csv` row H-04 (499a3a4), "Mirror air": compressed air, "clean dry air, 20 L/min at dp
+  < 2 bar", a push-in fitting, from "lab air or N2 through a filter-regulator".
   - What the design has: the hose. `cad/ft_electrical.py` routes a "Head purge air hose, Ø6 PU" from the head's
     push-in "under the bench to the chiller and the air supply", where it stops at a free end, and
     `shop/out/jan4.csv` has the 6 mm tubing for "the head's cooling water in and out, and its purge air". The
@@ -659,13 +708,14 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     only.
   - What it lacks: the supply. I found no air source, filter-regulator, flowmeter or flow check in `parts.csv`,
     `shop/out/jan4.csv`, `shop/order-now.md`, the README, the cooling README, PR 508's checks or PR 505's
-    procedures, and none on any other PR head the request lists (searched for the words mirror air, purge air,
+    procedures, and none on any of the other 15 heads, the request's and PRs 561 and 564 (searched for the words mirror air, purge air,
     compressed air, lab air, shop air and filter-regulator).
   - `parts.csv` L3 ("1064 nm, rated to 1500 W") and the README's arrival check 5 ("rated to 1500 W at 1064 nm")
     quote the rating without the condition.
-  - Two earlier reviews have the requirement in passing and neither acts on it: PR 561's assumptions audit
+  - Three earlier reviews have the requirement in passing and none acts on it: PR 561's assumptions audit
     records the rating's conditions (LAS-24: "standard system, 100 % duty, air cooling") and marks it confirmed;
-    the Dec 18 review quotes "20 L/min of clean air as typical" in its row on cooling for a guide-beam check.
+    the Dec 18 review quotes "20 L/min of clean air as typical" in its row on cooling for a guide-beam check;
+    and the evidence file of PR 653's system review quotes the requirement.
 - **The maker's documents** (read directly):
   - SCANLAB's hurrySCAN 20/25 data sheet of 08/2003, the year this head was tested: "water cooling of the entrance
     aperture, electronics and galvanometer scanners, supplemented by air cooling of the deflection mirrors. This
@@ -750,7 +800,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     20 % absorbed, 740 °C at 30 %, 1,210 °C at 50 %; the alloys melt near 600 °C), and a melt surface that shallow
     is smooth and nearly flat. The procedure's own aim, "the anodizing should whiten without a deep cut", is tuned
     on the second plate, so nobody knows yet which side of melting the mark is on.
-  - Each arm is 1.2 mm at 500 mm/s: the beam is on the axis for about 5 ms.
+  - Each arm is 1.2 mm at 500 mm/s, 2.4 ms: the cross's two arms hold the beam within 0.6 mm of the axis for
+    about 5 ms.
 - **What it could cost.** IPG's user guide names the fault, "the back reflected power exceeded the preinstalled
   maximal applicable level", with the advice to check that "there are no surfaces, which can lead to the high
   level of back reflection", and its warranty terms list "back reflection" among the causes of damage they
@@ -802,8 +853,9 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   - So by the design's own table, once the hatch is turned, the contour is the largest return in every layer, and
     the tilt that F10 is about barely touches it.
 - **How much to believe the table.** It is a worst case "over depth 1-20 um, width 40-60 um" (the file's note): its worst pools are
-  1 µm deep, nearly flat mirrors. A flat facet that faces the lens returns everything; a curved one returns
-  1/(1 + (z_R/R_c)²) of it, which is 7 % at a 1.2 mm radius of curvature (the table's 29 W) and 0.01 % at the
+  1 µm deep, nearly flat mirrors. A flat facet that faces the lens returns everything it reflects; a curved one returns
+  1/(1 + (z_R/R_c)²) of that. With a pool that reflects 85 %, that is 7 % of the beam at a 1.2 mm radius of
+  curvature (the table's 29 W of 400) and 0.01 % at the
   40 µm that a pool 59 µm deep and 134 µm wide has (my model's contour pool, `melt.py`). On that estimate the
   real return is well under 0.1 W, for the contour and for the hatch alike. I cannot check that on hardware, and
   the study says a rippled pool can return more.
@@ -816,8 +868,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - **Smallest fix:**
   - The tensile blanks are machined on every face, so a contour does nothing for them: build flat and upright
     blanks without one. That also removes F11 from the tensile builds.
-  - For pads and coupons, split each contour at the two points where it runs tangent to the lens axis and run
-    both halves toward the axis, as `make_inward` does for hatch; then drop the exemption and check contours like
+  - For pads and coupons, split each contour at the two points where it runs neither toward nor away from the lens
+    axis, and run both halves toward the axis, as `make_inward` does for hatch; then drop the exemption and check contours like
     hatch. A square pad's contour then has two starts at its far corner and two ends at its near corner.
   - Until then, watch the laser's back-reflection status bit on the first pads (PR 508's check 15 already asks
     for "STA bit 3 clear" during the scan): a trip on the contour and not on the hatch is this.
@@ -830,10 +882,13 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - Focus shift through 6 mm of fused silica: 1.861 mm. Off axis it is 0.07 mm astigmatic at 10°: negligible.
 - Irradiance on the window and slide at 400 W: 11 to 16 kW/cm², about 1,300 to 1,600 W/cm. Fine for clean fused
   silica.
-- The dump lens's geometry: virtual source 13.6 mm above the lens, 26.6 mm spot at 140 mm. Matches the design.
-- Spot ellipticity and field flatness over the bars: the chief ray is at most 8° off vertical, about 1 %.
-- The scan speed: SCANLAB's 2003 sheet lists 0.8 m/s marking and 5.0 m/s positioning as "typical speeds" at
-  f = 163 mm. Scaled to f = 254.4 mm that is 1.25 and 7.8 m/s, so the 1.25 m/s hatch is exactly the head's typical
+- The dump lens's geometry: virtual source 13.6 mm above the lens, a 26.6 mm spot and 144 W/cm² at 140 mm
+  (`dump_circle.py`), as the Dec 18 review's table has it. The README's 26.1 mm and 150 W/cm² belong to 137 mm
+  (section 6.2, item 6).
+- Spot ellipticity and field flatness over the bars: the chief ray is at most 10° off vertical (8° along y and
+  5° along x at bar 3's far corners), which stretches the spot by about 1.5 %.
+- The scan speed: SCANLAB's 08/2003 sheet lists 0.8 m/s marking and 5.0 m/s positioning for the 25 under
+  "Typical Speeds", at f = 163 mm (its 06/2002 sheet for the 25 gives 1 and 6 m/s). Scaled to f = 254.4 mm that is 1.25 and 7.8 m/s, so the 1.25 m/s hatch is exactly the head's typical
   marking speed, and 7 m/s jumps are under its positioning speed.
 - Light returned into the fiber (`backreflect.py`, my own overlap integral, which equals its closed form): a
   mirror-like surface returns under 4 % of what it reflects into the core at 5 mm from the lens axis and under
@@ -851,8 +906,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   laid upwind of the last, as `process/README.md` line 648 asks. Read from the build file's own metadata and
   layer tables, not from the notes.
 - The laser's 40 W floor against the committed programs: the lowest power in any of the four programs in
-  `process/out/` is 50 W (rung 1), and PR 508's routines (focus ladder, crosses, dump circle, pads) command 50 W or
-  more. The only steps under the floor are the "5-10 W" centering shots in the README and the Dec 18 review (F5).
+  `process/out/` is 50 W (rung 1), and PR 508's focus ladder, crosses and pads command 50 W or
+  more; its power ladder starts at the floor itself (10 %). The only steps under the floor are the "5-10 W" centering shots in the README and the Dec 18 review (F5).
 - The laser's heat against the build time: 8.2 kJ a layer on the flat bars by my count of the build file, the
   design's 8.3 kJ; its 54 to 108 s layers and 5.5 to 11.0 h follow (F9).
 - The collimator's mount and the fiber's route: the adapter (MK-22b, a slit sleeve bored to the collimator's
@@ -860,12 +915,12 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   IPG's bend radius (`cad/ft_model.py`, `shop/order-now.md`). Nothing to add.
 - The laser's collimator: IPG's sheet gives a 5 mm affixed collimator as standard up to 400 W, with 2.5 and 7.5 mm
   options, and power tunable from 10 to 100 %. The design's 5 or 7.5 mm branches and its 40 W floor match.
-- The window and lens coatings: Edmund lists #29-606 as NIR II on Corning 7980 fused silica, at most 1.0 %
+- The window's and the dump lens's coatings: Edmund lists #29-606 as NIR II on Corning 7980 fused silica, at most 1.0 %
   reflected per face from 800 to 1,550 nm, and its typical-transmission file for a 3 mm NIR II window gives
   99.44 % through both faces at 1,070 nm; #21-027 is a 1,064 nm V-coat, under 0.25 %, on the same glass. Both match the design's figures.
 - The fallback window, #29-605 (NIR I), which the Jan 4 list takes if #29-606 has no ship date
   (`shop/jan4-changes/optics.csv`: "NIR I's band ends near 1050 nm and its reflectance at 1070 nm isn't given (ask
-  Edmund)"). Edmund's own typical-transmission file for NIR I on a 3 mm fused-silica window (read directly) gives
+  Edmund, out/questions-dec19.md)"). Edmund's own typical-transmission file for NIR I on a 3 mm fused-silica window (read directly) gives
   98.85 % at 1,070 nm, 98.90 % at 1,064 nm and 99.05 % at 1,050 nm. That is about 0.6 % a face at 1,070 nm: twice
   NIR II's typical 0.28 %, and inside the 1.0 % a face that NIR II guarantees and the design's ghost figures
   already allow for. It costs 0.6 % more of the beam. Typical data, not a guarantee, but enough to order on if it
@@ -881,10 +936,11 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - The galvo mirrors' coatings, their absorption and SCANLAB's power limit without mirror air: not published.
 - SCANLAB's definitions of "marking speed", and what the head's PowerOK and TempOK lines trip on: not found in any
   SCANLAB document I could open. The 2003-era manual was not found.
-- Any specification for the "-EOS" variant of the laser: none is published.
+- Any specification for the "-EOS" variant of the laser (it is a YLR-400-SM-EOS): none is published.
 - The head's angle per bit (its XY2-100 scale): not in any SCANLAB sheet I could open (F12). S1's guide-beam
-  square measures it.
-- Residual stress and bow of the 104 mm flat bars on the plate.
+  square gives it to within the red light's 1.5 to 3.2 %, and the burned grid gives it exactly.
+- Residual stress and bow of the 104 mm flat bars on the plate. Published cantilevers showed no obvious deflection
+  on a 200 °C plate (Bosio et al. 2021), which is encouraging but is not this geometry.
 - The seam model (`seam_melt.py`) is conduction only, with assumed servo models (first-order, second-order, pure
   delay). It brackets the gap between none and 0.3 mm, and says nothing about pores; only the delay pattern and a
   sectioned coupon do that.
@@ -930,12 +986,12 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   the T3 plate. So a T3 layer takes about 290 mm³ of loose powder, where the plate's area times the 30 µm step
   gives 171 mm³. Published layer depths run 1.7 to 5.5 times the step. Check the dose factor against that.
 - **Gas:** size the argon for the README's 5.5 to 11.0 h for three flat bars (the plate's heat sets the layer
-  time), not for the 4.1 to 4.6 h of scanning and recoating. F2's extra scan time comes out of the dwell.
+  time), not for the 4.1 to 5.4 h of scanning and recoating. F2's extra scan time comes out of the dwell.
 - **Fab and shop:** PR 517's MK-31 is the EKSMA dump's stand; the Kentek's stand and its lens holder are not
   drawn (F5). The head plates (MK-09) and the lens collar (MK-10c) wait on the tilt decision (F10).
 - **Safety:** the head's mirror air (F13) leaves the head at 20 L/min, above the box and inside the powder
   enclosure. Check that against the room's rule on compressed air near powder. The collimator-to-head path and the
-  dump's stand are inside the Class 1 claim. A dump target that
+  dump on its stand have to be inside the enclosure that the Class 1 claim covers. A dump target that
   fails (F5) reflects inside the closed box. With F1's lens in place the beam leaving the head is not the beam the
   enclosure was checked for.
 - **Build modules (PR 562):** the upright bars' top runs about 85 to 95 K above the plate by my fin estimate (PR 562
@@ -954,10 +1010,10 @@ findings; I read the passages it pointed to myself before writing this.
 | # | Label | Where an earlier review has it | What is new here, or still open |
 |---|---|---|---|
 | F1 | **known and still open** (I first labeled it new; the citation check found the design's notes) | No review has it, but the design does: the Pareto process notes say to "check with the guide laser that the beam leaves it collimated, or take the lens out", `process/README.md` §6 lists "the input lens's setting" among the arrival checks, and PR 505's alignment procedure has it as task A3 with its method a gap. The Dec 18 review has no word on the turret, and the questions drafted for SCANLAB do not ask | The size of the hazard (a focus inside the head at the 40 W floor), that a single lens has no infinity setting, a pass mark, and that A3's confirming test (the ±1 mm ladder) cannot see it |
-| F2 | **new** (the seam); the rule is known | The Dec 18 review §2: the inward hatch "has to stay on". PR 653's system review (finding S12; its fix rows F12 and F13): the turned T3 program is refused on 242 of 366 layers, "I did not trace why" | Where the cut ends land, the unmelted gap, and the hatch angles that steer the seam out of the gauge sections |
+| F2 | **new** (the seam); the rule is known | The Dec 18 review §2: the inward hatch "has to stay on". PR 653's system review (its finding S12, and rows F12 and F13 of its own fix list, which are not this report's F12 and F13): the turned T3 program is refused on 242 of 366 layers, "I did not trace why" | Where the cut ends land, the unmelted gap, and the hatch angles that steer the seam out of the gauge sections |
 | F3 | **new** | Nowhere. `process/README.md` names a ladder on a tilted plate for rung 1, with no routine and no pass mark | All of it |
 | F4 | **new** to the fast-track reviews; known in the parent design | `desktop-lpbf/optics.md` flagged the lens's own heating; PR 561's thermal-lens rows (C04) cover the window and slide only; the Dec 18 review has nothing | The size while hatching, the maker's "optical glass" listing, the measurement to make |
-| F5 | **known and still open** | The Dec 18 review §6: "ftctl can't run S2 as written", two ladders on two PRs, pick one setup by Dec 30; PR 653's review C1: the dump circle's lists are refused | The check the review left "not done" (circling without the lens is about five times Kentek's limit), Kentek's manual, the 40 W floor |
+| F5 | **known and still open** | The Dec 18 review §6: "ftctl can't run S2 as written", two ladders on two PRs, pick one setup by Dec 30; PR 653's review C1: the dump circle's lists are refused | The check the review left "not done" (circling without the lens is about five times Kentek's limit), Kentek's manual, the 40 W floor, and that PR 517's shop plan still makes the EKSMA's stand while the Kentek's stand and lens holder are not drawn |
 | F6 | **known and still open** | PR 561 (PW-01, PW-17, C01): "255 W at the powder" is 293 W at the laser; the Dec 18 review §6 for what the dump reads | The two cases, before and after the table is measured. PR 561's pass mark "about 0.87 of set at the plate" is right only for the first |
 | F7 | **known and still open** | The Dec 18 review §2 (actions 4 and 5), PR 564 | Only the stale spacer note. My clipping numbers are the cruder ones; the review's stand |
 | F8 | **known and fixed** | The Dec 18 review §2 and §6; the README now runs S2's parked power steps with the window and slide out, and PR 508's checks 4 and 13 circle the beam | Only that for the near bar the focus is in the glass, and the 100 W limit for the uncoated alternate window. My earlier label, "open for one check", was wrong: check 13 does not park the beam |
@@ -984,8 +1040,8 @@ findings; I read the passages it pointed to myself before writing this.
    - What follows from it: PR 561's day-0 measurement 8 has the pass mark "effective layer 66 µm or less". A
      normal bed at 45 % packing reads 67 µm and would fail it. The measurement is worth making for the powder
      dose; the pass mark should go.
-2. **PR 561, C59: the 1.75 and 2.5 m/s rungs "are beyond the rated speed".** SCANLAB's 2003 sheet lists 0.8 m/s at
-   f = 163 mm under "Typical speeds", next to writing-quality figures in characters per second. It is not a rating,
+2. **PR 561, C59: the 1.75 and 2.5 m/s rungs "are beyond the rated speed".** SCANLAB's 08/2003 sheet lists 0.8 m/s at
+   f = 163 mm under "Typical Speeds", next to writing-quality figures in characters per second. It is not a rating,
    and I found no SCANLAB limit on marking speed. What does grow with speed is the lag: 0.5 ms is 1.25 mm at
    2.5 m/s, so on a 9 mm track only the middle third is at speed. Judge the fast rungs there. Overstated, not
    wrong in spirit.
@@ -1015,9 +1071,10 @@ Listed so the combined audit sees them; I did not re-derive these.
 - The question to IPG about back-reflection protection for this serial number is written and not sent.
 - The T3 window (#29-606) is on the Jan 4 list only on condition of a ship date; the cover-slide holder's bore
   decision (due Dec 22) fell to its default, as drawn.
-- Two different power ladders: the README's and PR 563's (50, 100, 200, 400 W; 10, 25, 50 %) against PR 508's
-  (10 to 100 % in 10 % steps). PR 505 carries both, one in A8 and one in its P-01 (part of F5).
-- The dump lens has no CW rating; the review's "inspect and wipe the lens before each step" is in no procedure.
+- Two different power ladders, as the Dec 18 review records them: the README's (50, 100, 200 and 400 W) and the
+  10, 25 and 50 % of PR 563's test T-L1 (a PR I did not read), against PR 508's (10 to 100 % in 10 % steps).
+  PR 505 carries both, one in its task A8 and one in its receiving procedure P-01 (part of F5).
+- The dump lens has no CW rating; the review's "Inspect and wipe the lens before each step" is in no procedure.
 
 ### 6.4 What I changed in sections 1 to 5 after reading the earlier reviews and the makers' documents
 
@@ -1031,8 +1088,11 @@ Listed so the combined audit sees them; I did not re-derive these.
 - F7: the review's ray-traced clipping replaces mine as the figure to use; the Ø90 re-bore suggestion is withdrawn.
 - F10: rewritten around the Jan 4 list and the collar; my claim that the cone runs out of margin in the tube is
   withdrawn.
-- F12 and F13 are new since the cold pass, from the makers' documents. F14 and F15 are new since the cold pass too: F14 from
+- F12 and F13 were added after the cold pass, from the makers' documents, and so were F14 and F15: F14 from
   checking how the custom controller corrects the field, F15 from asking what the direction rule leaves out.
+- After the citation check: F1 and F14 relabeled known and still open; F8 relabeled known and fixed (check 13
+  does not park the beam).
+- F5: the missing stand and lens holder for the Kentek added, with PR 517's plan for the EKSMA's stand.
 
 ## 7. The checks
 
@@ -1051,7 +1111,8 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `contour_return.py` | walks the contours of the committed T3 build in 1 mm pieces and applies the design's own table of return against scan direction, scaled to each vector's power | the turned hatch comes out at 90° or more from outward everywhere, and at the study's own 4.1 W scaled to 255 W |
 | `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
 | `pr556_grid_run.py` | runs PR 556's own grid (its code, not mine, from an extracted copy of the branch) through its own supervisor rule and its own simulated controller | the supervisor's rule refuses 25 of 228 marks; the controller accepts all 228, as PR 556's own test asserts |
-| `ladder_resolution.py` | Monte Carlo of a focus ladder: line widths read with an error, the focus fitted; the committed ladder against two wider ones | the 3.3 % width change over ±1 mm equals the hand value |
+| `ladder_resolution.py` | Monte Carlo of a focus ladder: line widths read with an error, the focus fitted; the committed ladder against two wider ones | none beyond the 3.3 % width change over ±1 mm, which it prints and which equals the hand value |
+| `dump_circle.py` | the S2 power check against the Kentek dump and its Ø6 mm lens: PR 508's Ø10 mm circle with the lens in and out, the README's parked beam, a Ø0.5 mm circle, and what the lens's edge takes off center | a centered beam through the aperture equals the closed form |
 | `build_file_checks.py` | three readings of the committed build files: each part's distance from the lens axis against the 15 mm keep-out and the interim 30 mm rule; the laser energy a T3 layer puts into the plate and the layer time the design's heat figure then allows; where hatch ends sit against the contour's path | 666,456 vectors, as the other scripts and the repo's table give; 8,206 J a layer against the design's 8.3 kJ |
 | `red_scale.py` | how much shorter a lens made for 1,064 nm is in the guide laser's red, for six glasses and three guide wavelengths | each dispersion formula returns the catalog index n_d to 1e-5 |
 | `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
@@ -1060,6 +1121,8 @@ Listed so the combined audit sees them; I did not re-derive these.
 
 Run each with Python 3, numpy and scipy (matplotlib for the figure): `python <script>`; outputs go to `out/`.
 `pr556_grid_run.py` also needs a copy of PR 556's `control/` folder; its header says how to make one.
+A few figures are printed by a script and not saved under `out/` (F8's ghost irradiances, `field_ghosts.py`).
+Hand arithmetic from saved values is marked "my arithmetic" or "my estimate" where it appears.
 
 **An independent recount.** A helper that was given only the inputs (the build file, the rule's text, the beam and
 dump geometry) and told not to open this folder wrote its own code and returned the same numbers: 666,456 and
@@ -1067,7 +1130,8 @@ dump geometry) and told not to open this folder wrote its own code and returned 
 none as planned; the seam clear of all three for hatch angles from 39.4° to 140.6°, and from 48.5° to 131.5° with
 a 6 mm margin; a 76.25 µm spot and 3.880 mm Rayleigh range, 3.27 % growth at 1 mm; 1.11 and 2.83 MW/cm² at 10 W
 behind a 160 and a 100 mm lens; 2.36 mm at the dump lens, 26.6 mm and 144 W/cm² on the target; a 7.2 to 7.3 mm
-circle at the lens with 4.7 to 5.5 % of the power through it; 17 mW outside the aperture for the Ø0.5 mm circle
+circle at the lens with 4.7 to 5.5 % of the power through it (for the Y mirror's k of 0.58 to 0.60; F5's 7.2 to
+7.8 mm and 1.5 to 5.5 % also cover the X mirror's 0.46 to 0.48); 17 mW outside the aperture for the Ø0.5 mm circle
 and up to 0.26 W with the lens 0.5 mm off center. It also compared its turned program with the repo's own
 `make_inward`: identical.
 
@@ -1087,6 +1151,8 @@ Makers' documents, each read directly in the maker's own file (or an archived co
   on fused silica (the pages read by a helper; the two files' numbers read by me).
 - Kentek "TRAP-IT Laser Beam Dumps Operation Manual", rev. 04/23 (archived copy).
 - SCHOTT N-BK7 data sheet (internal transmittance at 1,060 nm; read by a helper).
+- EOS's material data sheet for AlSi10Mg on the M 290 (2017; as-built strength of horizontal bars; read by a
+  helper).
 
 Papers (the helper that searched them read each in full text unless marked):
 

@@ -1,0 +1,124 @@
+{
+ "circle_10mm_lens_in": {
+  "beam_diameter_at_lens_mm": 2.36,
+  "peak_on_rim_kW_cm2": 18.3,
+  "by_k": [
+   {
+    "k": 0.457,
+    "circle_diameter_at_lens_mm": 7.84,
+    "share_through_lens_pct": 1.5,
+    "share_on_rim_and_holder_pct": 98.5
+   },
+   {
+    "k": 0.48,
+    "circle_diameter_at_lens_mm": 7.74,
+    "share_through_lens_pct": 1.9,
+    "share_on_rim_and_holder_pct": 98.1
+   },
+   {
+    "k": 0.575,
+    "circle_diameter_at_lens_mm": 7.29,
+    "share_through_lens_pct": 4.5,
+    "share_on_rim_and_holder_pct": 95.5
+   },
+   {
+    "k": 0.6,
+    "circle_diameter_at_lens_mm": 7.17,
+    "share_through_lens_pct": 5.5,
+    "share_on_rim_and_holder_pct": 94.5
+   }
+  ]
+ },
+ "circle_10mm_lens_out": [
+  {
+   "target_above_focus_mm": 100.0,
+   "k": 0.457,
+   "beam_diameter_mm": 1.97,
+   "circle_diameter_mm": 8.2,
+   "track_area_cm2": 0.51,
+   "mean_over_track_W_cm2": 789,
+   "peak_as_beam_passes_kW_cm2": 26.3
+  },
+  {
+   "target_above_focus_mm": 100.0,
+   "k": 0.6,
+   "beam_diameter_mm": 1.97,
+   "circle_diameter_mm": 7.64,
+   "track_area_cm2": 0.47,
+   "mean_over_track_W_cm2": 847,
+   "peak_as_beam_passes_kW_cm2": 26.3
+  },
+  {
+   "target_above_focus_mm": 125.0,
+   "k": 0.457,
+   "beam_diameter_mm": 2.46,
+   "circle_diameter_mm": 7.75,
+   "track_area_cm2": 0.6,
+   "mean_over_track_W_cm2": 668,
+   "peak_as_beam_passes_kW_cm2": 16.9
+  },
+  {
+   "target_above_focus_mm": 125.0,
+   "k": 0.6,
+   "beam_diameter_mm": 2.46,
+   "circle_diameter_mm": 7.05,
+   "track_area_cm2": 0.54,
+   "mean_over_track_W_cm2": 735,
+   "peak_as_beam_passes_kW_cm2": 16.9
+  }
+ ],
+ "parked_through_lens": [
+  {
+   "case": "as drawn, target 140 below",
+   "virtual_source_above_lens_mm": 13.6,
+   "spot_diameter_mm": 26.6,
+   "peak_W_cm2": 144.0,
+   "outside_target_W": 0.27
+  },
+  {
+   "case": "target 137 below",
+   "virtual_source_above_lens_mm": 13.6,
+   "spot_diameter_mm": 26.1,
+   "peak_W_cm2": 149.8,
+   "outside_target_W": 0.2
+  },
+  {
+   "case": "focus 10 mm high",
+   "virtual_source_above_lens_mm": 13.8,
+   "spot_diameter_mm": 24.2,
+   "peak_W_cm2": 174.6,
+   "outside_target_W": 0.06
+  },
+  {
+   "case": "focus 20 mm high",
+   "virtual_source_above_lens_mm": 13.9,
+   "spot_diameter_mm": 21.7,
+   "peak_W_cm2": 216.1,
+   "outside_target_W": 0.01
+  },
+  {
+   "case": "target 155 below",
+   "virtual_source_above_lens_mm": 13.6,
+   "spot_diameter_mm": 29.2,
+   "peak_W_cm2": 119.5,
+   "outside_target_W": 0.94
+  }
+ ],
+ "outside_clear_aperture_W": {
+  "parked, 0.0 mm off center": 0.011,
+  "parked, 0.5 mm off center": 0.095,
+  "parked, 1.0 mm off center": 1.362
+ },
+ "circle_0p5mm": {
+  "k 0.457": {
+   "circle_radius_at_lens_mm": 0.196,
+   "lens_centered_W": 0.019,
+   "lens_0.5mm_off_W": 0.283
+  },
+  "k 0.6": {
+   "circle_radius_at_lens_mm": 0.179,
+   "lens_centered_W": 0.017,
+   "lens_0.5mm_off_W": 0.258
+  }
+ }
+}
