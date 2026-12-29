@@ -74,6 +74,35 @@ def main():
             print(f"| {label} | {ppl} | {F(back(statistics.median(t)))} | {F(back(pct(t, .1)))} to "
                   f"{F(back(pct(t, .9)))} | {F(back(statistics.median(b)))} | {F(back(pct(b, .1)))} to "
                   f"{F(back(pct(b, .9)))} | {more:+.1f} |")
+    # What this week's card orders are worth once people are shared: the other four sampled actions taken, and
+    # (a) nothing more on a card, (b) the shop stock, flat pieces and frame (schedule_mc.py's own action), (c) those
+    # plus the bench, its anchors, the cabinet's parts and the laser's cord.
+    wide = ("bench", "anchors", "ad_rails", "ad_cab", "c2", "c3c4", "c5", "cord")
+    rows = {ppl: {"b": [], "c": [], "tb": [], "tc": []} for ppl in (4, 3, 2)}
+    for w, f in zip(worlds, factors):
+        variants = {}
+        variants["a"] = mc["evaluate"](w, set(mc["ALL"]) - {"stock"})
+        variants["b"] = mc["evaluate"](w, set(mc["ALL"]))
+        pw = dict(variants["b"]["p"])
+        pw["card"] = {**pw["card"], **{k: mc["CARD_DAY"] for k in wide}}
+        variants["c"] = sm.run(**pw)
+        for ppl in rows:
+            t = {}
+            for key, r in variants.items():
+                t[key] = min(day(pc.level(P, people=ppl, rule=rule, shop_factor=f, r=r)["tracks"])
+                             for rule in ("shop", "asm"))
+            rows[ppl]["b"].append(t["a"] - t["b"])
+            rows[ppl]["c"].append(t["a"] - t["c"])
+    print("\n### What this week's card orders are worth with people shared\n")
+    print("The other four sampled actions taken. Working days of first tracks saved against no stock, flat pieces or "
+          "frame on a card (mean; share of draws in which first tracks moves earlier).\n")
+    print("| people at 4 h | shop stock, flat pieces and frame on a card Dec 29 | those plus the bench, the "
+          "cabinet's parts and the laser's cord |")
+    print("|---|---|---|")
+    for ppl, d in rows.items():
+        sb = sum(1 for x in d["b"] if x > 0) / len(d["b"])
+        sc = sum(1 for x in d["c"] if x > 0) / len(d["c"])
+        print(f"| {ppl} | {statistics.mean(d['b']):.1f}; {sb:.0%} | {statistics.mean(d['c']):.1f}; {sc:.0%} |")
     mc["restore"]()
 
 

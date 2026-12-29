@@ -12,3 +12,13 @@
 | all five actions | 4 | Mon Feb 1 | Tue Jan 26 to Tue Feb 9 | Wed Feb 17 | Wed Feb 10 to Thu Feb 25 | +1.4 |
 | all five actions | 3 | Tue Feb 2 | Thu Jan 28 to Thu Feb 11 | Fri Feb 19 | Tue Feb 16 to Mon Mar 1 | +2.5 |
 | all five actions | 2 | Tue Feb 9 | Thu Feb 4 to Wed Feb 17 | Tue Mar 9 | Tue Mar 2 to Thu Mar 18 | +7.0 |
+
+### What this week's card orders are worth with people shared
+
+The other four sampled actions taken. Working days of first tracks saved against no stock, flat pieces or frame on a card (mean; share of draws in which first tracks moves earlier).
+
+| people at 4 h | shop stock, flat pieces and frame on a card Dec 29 | those plus the bench, the cabinet's parts and the laser's cord |
+|---|---|---|
+| 4 | 0.2; 14% | 0.3; 16% |
+| 3 | 0.4; 26% | 0.5; 29% |
+| 2 | 0.8; 54% | 0.9; 54% |

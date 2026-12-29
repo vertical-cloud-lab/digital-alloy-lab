@@ -808,7 +808,13 @@ Dec 24 and 25, Dec 31, Jan 1, Mon Jan 18 and Mon Feb 15.
 | first coupons | Wed Feb 3 | Wed Jan 27 | Tue Feb 16 | Mon Feb 8 |
 | first tensile bars | Wed Feb 10 | Fri Jan 29 | Mon Mar 1 | not given |
 
-My model and the repo's agree within three working days, built separately.
+My model and the repo's agree within three working days, built separately. The gap has two known parts. The
+base has every order with its vendor on Mon Jan 4, which needs the corrected list approved in ME Orders before
+the office opens that day; the list's own notes say "if placed Jan 5" (approved on the 4th, placed a day later),
+which is one working day on every date. And the base does not make the shop and the assembly share people
+(B20, and the last subsection), which is two more. With both, my model gives first tracks Thu Jan 28 and first
+coupons Mon Feb 8, the repo's middle case to the day. So approving the corrected list by Sun Jan 3 is itself
+worth a working day.
 
 **If nothing changes before Jan 4** (the station's parts caught and re-ordered a week late, the contactors on
 Jan 29, the power check's thermocouples on Feb 4, the powder found missing at the readiness check, Facilities on
@@ -986,8 +992,9 @@ and the people's hours take the place that freed.)
 
 Not in the five: putting the shop stock, flat pieces and frame on a card this week. In the single-date model it
 gains 2 working days, because the stock is the zero-float input; in the sampled cases it gains a fifth of a day
-on average, because an approval or Facilities usually sets the date instead; once the people are counted it
-gains nothing (below); and it costs about $320 in sales tax. What does matter for the stock is that its lines
+on average, because an approval or Facilities usually sets the date instead; with the people counted it gains
+nothing by itself with four people, and two working days if the bench and the cabinet's parts go on the card
+too (below); and it costs about $320 in sales tax, or $600 to $900 with the bench and the cabinet's parts. What does matter for the stock is that its lines
 can be ordered at all on Jan 4 (B11) and that the office places them first (B13).
 
 ### The same path when the shop and the assembly share people (fourth pass)
@@ -1008,10 +1015,16 @@ and has the shop's pieces done a fixed number of days after the stock, as if the
 | no limit on people | Fri Jan 22 | -1 | Fri Feb 5 | -3 |
 
 So read the base as **first tracks Jan 27 with four people who each give 4 h on every class day**. The machines
-are not the limit (half days cost nothing); the people are. With the stock, the flat pieces and round 6 on a
-card this week the model alone says Jan 22, but with four people it is still Jan 27: buying early does not help
-once the people are the limit, which is one more reason the card orders are not among the five actions. After
-first tracks the check gives FT-1's upgrade half the pool (assumed) and the shop the rest.
+are not the limit (half days cost nothing); the people are. After first tracks the check gives FT-1's upgrade
+half the pool (assumed) and the shop the rest.
+
+Card orders this week help less than the model alone says. With the stock, the flat pieces and round 6 on a
+card it says Jan 22, but with four people it is still Jan 27, because the frame and the cabinet still land in
+the second week of term. Put the frame, the bench and the cabinet's parts on the card as well and first tracks
+comes back to Jan 25: the gain is work moved into Jan 6 to 11, when the plan has people and nothing to build.
+In the sampled cases that is worth 0.2 to 0.3 working days on average with four people and 0.8 to 0.9 with two
+(`out/people-mc.md`), because an office or Facilities usually holds the date instead. So the card orders stay
+out of the five, and matter most if the people turn out to be short.
 
 The sampled cases, leveled the same way (`checks/people_mc.py`, `out/people-mc.md`; the same 2,000 draws, with
 the shop's hours drawn between the pieces' low and high estimates):
