@@ -54,8 +54,8 @@ The same findings, sorted by when they bite. Each line names its finding below.
   cap (P-1, L-3).
 - **Limit controller (bought Dec 18):** its label: °C or °F, and the 24 V model (H-1).
 - **Wiegmann box (about Dec 30):** measure the wall, the clear opening and the studs; proof-test the door before
-  anything is drilled; lay out the vent, the relief, the window ring and the floor port on this box, not the
-  Saginaw (G-8, E-1).
+  anything is drilled; lay out every hole again on this box, with the vent, the relief, the gauge's tap and the
+  analyzer's port added. The six hole programs on PR 504 are for the Saginaw (G-8, E-1).
 
 **Before the Jan 4 order is approved**
 
@@ -79,18 +79,18 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - Slots in the cord clamp (P-4).
 - MK-28's walls and MK-30's cup resized, or the T3 planned as one bar a build (P-2).
 - Two tapped holes in the T3 block's end face for a shelf under the lasing park (P-3).
-- No door or wall drawing released from the Saginaw's layout (G-8).
+- No box hole cut from the Saginaw's programs (G-8).
 
 **Before the first purge**
 
 - One supervisor branch that runs the bought set end to end (O-1), with the analyzer's range locked and its scale
   set (O-2), a safe stop that drops to the idle flow and a hold when the supply is lost (G-3).
 - The two hand valves in the operating procedure (G-5).
-- The limit controller's settings proven by a trip test (H-1).
+- The limit controller's settings proven by a trip test (H-1; PR 508's check 12).
 - The room monitor spanned in clean air, its relay set, and its shut-off proven by pulling its plug (G-1, L-2).
 
 **Before the first powder layer under the laser:** the park switch read before every scan (P-1); the cord set with
-the bed at 200 °C (P-4); the cold test of the cross-flow over a spread layer (G-7).
+the bed at 200 °C (P-4); the cold blow test of the cross-flow over a spread layer (G-7; PR 508's check 10).
 
 **Before the first aluminum build:** the duct, or EHS's written OK (G-1); air for the vent and the filter's two
 valves (G-2); the between-build kit and the fit tests (D-1).
@@ -114,7 +114,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-4 | should-fix | T3 exhaust as listed: 20-22 mbar at 86 L/min against an 18.5 mbar relief | gas thread | Jan 4 order | known, open |
 | G-5 | should-fix | Two hand valves nothing checks; the operating procedure has no step for them | procedures and gas threads | before the first build | new |
 | G-6 | later (was should-fix) | A single-stage regulator "locked" at 30 psig under a 40 psig relief | gas thread | when G1b is ordered | new |
-| G-7 | should-fix | The cross-flow's shear sits inside the powder pick-up band, and no test looks | commissioning | first week with powder | known, open |
+| G-7 | later (was should-fix) | The cross-flow's shear sits inside the powder pick-up band. The design already plans the test (PR 508's check 10); my "no test" was wrong | commissioning | first week with powder | known, open, also inside the design |
 | G-8 | should-fix | Wiegmann box: the relief setting, door clamps and port places came from the Saginaw | whoever receives it (Dec 30) | before any door or wall is drilled | new (the box changed after them) |
 | P-1 | should-fix | Nothing confirms the hopper is at its park before a scan (stage without encoder) | supervisor thread; one sensor | before the first powder layer under the laser | cause known, open; consequence and fix new |
 | P-2 | should-fix | T3: one hopper fill is 1.0-1.2 times what the bed keeps; the overflow can't be emptied | hopper and fab threads | before MK-28 and MK-30 are ordered | known, open |
@@ -252,7 +252,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      valve is shut below 6.9 mbar) and draws from the collector at the floor, where the argon arrives first. A tee
      on the room side of the vent's ball valve is at room pressure and breathes room air once the valve shuts.
   3. **Sample flow.** The maker asks for 0.5-1.0 L/min at 0.1-1.5 psig. The box gives 1-2 mbar in the purge
-     (about 0.1 L/min, and a 2-3 min lag) and 6.9 mbar in dwells. The pump (G8) is `later`.
+     (about 0.1 L/min, and a 2-3 min lag) and 6.9 mbar in dwells. The pump (G8) is `later`. PR 508 c7437d4's
+     commissioning check 9 measures this flow, with a pass mark of 0.5-1.0 L/min "at the box's +5 mbar", and
+     says of the pump "expect to need it" (`commissioning/README.md:447-448, 474-475`). So the design expects
+     the result; the test comes after the Jan 4 order, and it is taken at the build's pressure, not the purge's.
   4. **Dust and air.** The tap is ahead of the HEPA; the maker wants an in-line filter above 3 mg/ft³, and my
      estimate is 0.3-2.8. Only the inlet has a solenoid; the maker's outlet valve is closed by hand, or the cell
      sits in room air between builds.
@@ -439,24 +442,35 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   about 4 psi, fit a two-stage regulator or a small line regulator before any T3 build.
 - **Who, when:** the gas thread; when G1b is ordered and at the first purge.
 
-### G-7. The cross-flow sits inside the pick-up band and nothing tests it (should-fix: half an hour)
+### G-7. The cross-flow sits inside the pick-up band (later; was should-fix: the design already plans the test)
 
+- **A correction first.** My cold finding said that nothing tests this, and that the CFD was held against the top
+  of the band only. Both were wrong. The base branch's coupled model has the whole band and says "a 10-minute blow
+  test settles it" (PR 294 499a3a4 `analysis/coupled/README.md:35`; `README.md:1517-1519`), and PR 508 c7437d4
+  writes the test out with its pass mark: a velocity survey, then a 10-minute blow over one spread layer,
+  photographed under raking light (`commissioning/README.md:481-531`, check 10). I had skimmed PR 508 as laser
+  checks and read it in full only in the second pass. This is the design's own open question with a planned test,
+  so the rating drops to later.
 - **Place:** PR 294 499a3a4 `README.md` §3.4 (0.053 Pa threshold for the Ø40) and §FT-1T3 (0.118 Pa for the T3),
-  `analysis/out/cfd/ft1t3.md`; PR 510 bda5bdc `control/ftctl/commission.py` (no routine runs gas over a spread
-  layer).
-- **What goes wrong:** the two thresholds are the two ends of one uncertain number (the powder's cohesion in Shao
-  and Lu's formula). The T3's computed shear, 0.10-0.155 Pa, is over the low end everywhere and over the high end
-  near the nozzle; the Ø40's 0.055 Pa is at the low end. The CFD was compared only with the high end. If the sheet
-  lifts powder, bars near the nozzle lose their layer. Raising the flow to 102 L/min for the far bar, as the README
-  suggests, makes this worse.
+  `analysis/out/cfd/ft1t3.md`, `analysis/coupled/README.md:35`; PR 508 c7437d4 `commissioning/README.md:481-531`;
+  PR 510 bda5bdc `control/ftctl/commission.py` (the branch that drives the bought stages has no such routine).
+- **What can go wrong:** the two thresholds are the two ends of one uncertain number (the powder's cohesion in Shao
+  and Lu's formula). The T3's computed shear, 0.10-0.155 Pa, is over the low end everywhere and at the high end
+  near the nozzle; the Ø40's 0.055 Pa is at the low end. If the sheet lifts powder, bars near the nozzle lose their
+  layer.
 - **How I know:** calculated ([`checks/crossflow_pickup.py`](checks/crossflow_pickup.py): flat-plate shear
   0.04-0.12 Pa over the plate at 86 L/min, thresholds 0.053-0.118 Pa); the gas helper's separate estimate gave the
-  same band.
-- **Smallest fix:** a cold test: spread two or three layers, run the build flow for 5 min with the lid shut, open
-  and photograph at a low angle. Do it on the Ø40 first. The assumptions audit lists the same test in steps of flow
-  (its "blow test"), and its recompute adds a point I did not have cold: by default the full sheet stays on while
-  the hopper doses and spreads (PR 510 bda5bdc `config.py:571`, `argon_low_between_scans = False`), when the fresh
-  layer is at its loosest; the low flow through the recoat that would save argon (G-3) would also help here.
+  same band; the design's coupled model and the assumptions audit's recompute reach the same place by CFD.
+- **What is still open:**
+  1. The test's scoring (`crossflow_check`) is on PR 508's copy of the supervisor, a fourth copy (O-1).
+  2. Its fallback is to "lower the flow in 10 % steps until it doesn't" move powder. On the T3 that trades against
+     catching the fume; the assumptions audit's recompute puts the onset at 66 L/min and the best flow at 60-70.
+  3. Raising the flow to 102 L/min for the far bar, as the README suggests, goes further into the band.
+  4. By default the full sheet stays on while the hopper doses and spreads (PR 510 bda5bdc `config.py:571`,
+     `argon_low_between_scans = False`), when the fresh layer is at its loosest (the assumptions audit's point);
+     the low flow through the recoat that would save argon (G-3) would also help here.
+- **Smallest fix:** run PR 508's check 10 on the Ø40 in the first week with powder, and on the T3 before its flow
+  is taken as fixed.
 - **Who, when:** commissioning; first week with powder.
 
 ### G-8. What the gas design took from the Saginaw box (should-fix: a week if the door is drilled from the old layout)
@@ -472,9 +486,20 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   pressure is probably well above 22 mbar, which would give G-4 its room, but nobody has computed or tested it. The
   vent's and relief's places were laid out on the other door and have to clear the lip, clamps and hasp. The gasket
   is poured in, so "swap the gasket first" is no longer a quick fix for a slow purge.
-- **How I know:** maker's sheet (read by me and, separately, by the gas helper from the cut sheet and drawing).
+- **The shop programs are for the old box (added in the second pass).** PR 504 cf54bf0 holds six mill programs
+  for the box's 41 holes, placed from the Saginaw's solids: "The box (parts.csv E1) is Saginaw's
+  SCE-16EL1208SSLP, bought" (`shop/programs/box_holes.py:5`; the table is `shop/programs/out/box.md`). They
+  include two cut-outs for the Saginaw's latches and the Ø20 rod hole for the old gland (E-1). The gas panel's
+  own holes are in none of them: "Not programmed, because nothing defines them yet: … G9's door vent (not
+  designed), and the box's relief valve and pressure transmitter (not chosen)" (`box_holes.py:25-27`), although
+  PR 506 designs the vent and the relief and PR 517 picks the transmitter. So every hole in the Wiegmann has to
+  be laid out again, and the vent, the relief, the gauge's tap and the analyzer's port (O-2) are in no program
+  for either box.
+- **How I know:** maker's sheet (read by me and, separately, by the gas helper from the cut sheet and drawing);
+  PR 504's program header and hole table, read today.
 - **Smallest fix:** when it arrives, measure the wall, the clear opening and the stud pattern; proof-test the door at
-  1.5 times the relief with the decay test before drilling anything; then set the relief.
+  1.5 times the relief with the decay test before drilling anything; then set the relief. Re-run the hole map on
+  the Wiegmann's measured faces with the gas panel's holes added, and hold the six programs until then.
 - **Who, when:** whoever receives it about Dec 30; before door or wall drawings are released.
 
 ### P-1. Nothing confirms the hopper is at its park before a scan (should-fix)
@@ -594,16 +619,19 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   hand; and a second plate probe for each bed on the Jan 4 order (each plate's leads are potted in its own rod, so
   the two beds do not share), ungrounded like the others: the maker's sheet for the 24 V model says "Use ungrounded
   thermocouples only". A two-element probe in the one hole is the fallback, and weaker.
-- **And prove the limit once it is wired.** No file sets the limit controller's parameters or tests its trip; the
-  I/O list's one cell has the latch and the break action, and the monthly check reads its display by hand
-  (PR 510 bda5bdc `control/ftctl/commission.py:377-380`). The maker's sheet (Bulletin E-90-CN700, read today)
-  lists what has to be right: `d0` Hi, `r3` hoL, `c2` Off (relay off on an open probe), `c3` No (relay off in
-  alarm and with power off), and `P5` tch for type K. `P5` matters most: left on type J, a type K probe at a true
-  240 °C reads about 185 °C and the trip comes near 315 °C (from the two types' tables: 9.75 mV and 13.0 mV at
-  240 °C, with the cold junction at room temperature). The sheet gives ±1 % of full scale, so 240 means
-  230-250 °C. The test is ten minutes: with the bed at
-  100 °C set `SP` to 90, see K2 drop and stay dropped until RST, then set 240 and cap `r2`. The model comes in °C
-  and °F versions: read the label.
+- **The limit's proof test exists, and needs the probe the order lacks (corrected in the second pass).** I first
+  wrote that no file tests the trip. That was wrong: PR 508 c7437d4 `commissioning/README.md:38, 579-616` (check 12)
+  proves the cut-out at a lowered set point, "CN708 set to 100 °C trips K2 at 100 ± 5 °C on its own probe", with
+  the latch and the manual reset, and has the operator photograph "setpoint, the latch, the sensor type"; its
+  check 11 asks that "the plate, block and limit probes agree within ±5 K" at 200 °C (`:566-568`). Both assume
+  the third probe and the second hole. The base branch's own monthly check only reads the display by hand
+  (PR 510 bda5bdc `control/ftctl/commission.py:377-380`), and PR 508's `heater_cutout_test` sits on its own copy
+  of the supervisor (O-1). What the maker's sheet adds (Bulletin E-90-CN700, read today) is the list for that
+  photograph: `d0` Hi, `r3` hoL, `c2` Off (relay off on an open probe), `c3` No (relay off in alarm and with
+  power off), and `P5` tch for type K. `P5` matters most: left on type J, a type K probe at a true 240 °C reads
+  about 185 °C and the trip comes near 315 °C (from the two types' tables: 9.75 mV and 13.0 mV at 240 °C, with
+  the cold junction at room temperature). The sheet gives ±1 % of full scale, so 240 means 230-250 °C. The
+  model comes in °C and °F versions: read the label.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
 
 ### D-1. Between builds: what the procedures need that isn't bought, doesn't fit, or takes time (should-fix)
@@ -618,7 +646,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      hopper mouth and a 7 mm overflow slot.
   2. **Not in the kit:** a closed tray long enough for the T3 plate on its rod; a cap for the gland, which is "an open
      hole to the piston below" once the T3 rod is out; an argon hose from a cylinder to the glove bag; the pint of
-     mineral oil for wipes; a spare HEPA element (the valves are in G-2).
+     mineral oil for wipes; a spare HEPA element (the valves are in G-2); and a balance that reads 1 mg, which the
+     dose calibration and the weighing-out both need. PR 505's tool list and PR 517's parts list each name one
+     (two different models), PR 508's check 16 says "Nothing in parts.csv on this branch weighs to a milligram",
+     and the Jan 4 list has neither. Borrowing one would do.
   3. **Respirators.** The procedure wants NIOSH P100 on masks each wearer is fit-tested for; the fit test needs
      medical clearance and training first.
   4. **The vacuum.** It may only be used after its nameplate shows Class II Division 1 Group E and its maker accepts
@@ -718,7 +749,8 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   X-LSM150A peaks at 55 N on the maker's page, which at the 97.5 mm arm is over the 4 N·m rating. The current cap
   covers it if thrust follows current: measure the stall force at acceptance.
 - **L-4. Vibration motor.** Its maker's sheet gives −20 to 60 °C; it rides a hopper over a 200 °C bed, and the Jan 4
-  list has no seller for it. Buy three and put a thermocouple on it in the first hot run.
+  list names its maker as the vendor with an assumed lead time (`parts.csv` M3: "seller not read"). Buy three and
+  put a thermocouple on it in the first hot run.
 - **L-5. No way to see a layer.** The camera is `later` and the box has no viewing window (the design's own gap). On
   a first-of-its-kind doser this will cost time; any fixed camera through a port would do.
 - **L-6. Cartridges.** 13.3 W/cm² in a Ø6.1 hole: about 250 K across the gap at full power, 100 K at the holding
@@ -872,7 +904,7 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 | O-2 | AA GAS-24 (range unknown, "the listing's range was not read"), GAS-26 (sample pressure); SYS `1-interfaces.md:93` (relay, contact, set point and fail-safe open; the fault relay not wired), `5-software.md:128-133` (relay and supervisor both at 1,500 ppm) | the Auto range and the analog scale; three sample points; in-line filter; outlet valve by hand; the maker's contact table |
 | G-3 | AA `README.md:18` ("a three-bar T3 build needs 1.6-3 cylinders"; FT-1's cylinder is a third), GAS-18 to GAS-20, EHS-19; R07 expects 23.7 std m³ | 22-24 std m³ on the bought stage; two swaps; nothing detects an empty cylinder; the Jan 4 list orders the header |
 | G-4 | AA GAS-23 ("the relief window is +15 to +20 mbar … measure the element before the first build") | the listed parts give 20-22 mbar before the element loads; the relief was set on the "bigger bores" case |
-| G-7 | AA `README.md:58` ("A cross-flow of 86 L/min is above the lift onset for AlSi10Mg"), GAS-14, R08 (onset 66 L/min, 52-83; best 60-70) | agrees, by a different route (flat-plate shear against the same threshold law) |
+| G-7 | AA `README.md:58` ("A cross-flow of 86 L/min is above the lift onset for AlSi10Mg"), GAS-14, R08 (onset 66 L/min, 52-83; best 60-70); and inside the design: the coupled model's Q3 and PR 508's check 10 | agrees, by a different route (flat-plate shear against the same threshold law). My cold "no test looks" was wrong; rated down to later |
 | P-1 | RD `:1391` ("none: a stall loses steps with no flag"), `:1435` (the drift check "is FT-1's only stand-in for the missing encoder") | the scan starts with no check at all for up to five layers; one switch closes it |
 | P-2 | AA `README.md:72` ("The T3 hopper is short"), POW-11, R09 (198 g fed against about 175 g; overflow 54 g, about 39 cm³) | R09's remedy, "plan a mid-build refill", is what PR 505's procedure rules out; the cup cannot come out |
 | P-5 | AA POW-05 (`assumptions.csv:148`: 27.5 g usable against 33 or 50 g; "the 60 mm rim fixes it") | the Jan 4 list still orders the 35 mm walls |
@@ -896,10 +928,17 @@ new: the analyzer's cell opened above its range and the 24 V on its battery term
 and PR 562 know the first, no file has the second); a safe stop that leaves the main argon valve open, and an
 empty cylinder that nothing notices for 5-15 min (G-3, both run on PR 510's simulator); the check valve's cracking
 pressure resting on a reseller's listing (G-4; the ablation study's parts row repeats the same 0.1 psi); the order
-carrying one plate probe, and the limit controller's settings and trip never being tested (H-1; the assumptions
-audit's CTL-19 takes the limit to be "on its own thermocouple"); and the room monitor's relay default and its
-missing test before the first argon (G-1; the assumptions audit read the same instructions for the set point and
-the mounting height, GAS-28 and GAS-29).
+carrying one plate probe (H-1; the assumptions audit's CTL-19 takes the limit to be "on its own thermocouple");
+the room monitor's relay default and its missing test before the first argon (G-1; the assumptions audit read the
+same instructions for the set point and the mounting height, GAS-28 and GAS-29); and the box-hole programs being
+for the Saginaw, with the gas panel's holes in none of them (G-8).
+
+**Two of my own cold statements were wrong, and the second pass found it.** PR 508 c7437d4's commissioning marks,
+which I had skimmed as laser checks, hold four checks in this topic: the analyzer's sample flow (check 9), the
+cross-flow survey and blow test (check 10), the thermocouples (check 11) and the limit controller's trip test
+(check 12). So "nothing tests the cross-flow" (G-7, now rated later) and "no file tests the limit's trip" (H-1,
+corrected in place) did not hold. Neither is in the four reviews; both are the design's own plan, on a branch that
+is not merged.
 One earlier result makes P-3 worse: AA's recompute finds the DEM's cohesion 5-10 times too high, so its "stops when
 the vibrator stops" leans optimistic (`recompute/COMPARISON.md:59-60`), and P-3 is the one place where nothing but
 that arch holds the powder.
@@ -956,7 +995,9 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 ## Method
 
 - **Cold first.** Every finding except E-1 was written from the design's own files, makers' sheets and my own
-  arithmetic, and pushed (commit `26fa3fc7`) before any earlier review was opened. What the comparison added is
+  arithmetic, and pushed (commit `26fa3fc7`) before any earlier review was opened. Two branches were read too
+  thinly in that pass and in full only in the second: PR 508's commissioning marks and PR 504's shop programs;
+  what that changed is marked at G-7, H-1, G-8 and O-2. What the comparison added is
   marked "added after the comparison" where it sits, and is collected in "Compared with the earlier reviews".
 - **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with two exceptions. Each prints
   its inputs and where they were read. The exceptions, `supervisor_as_bought.py`, `hopper_stall_sim.py` and
