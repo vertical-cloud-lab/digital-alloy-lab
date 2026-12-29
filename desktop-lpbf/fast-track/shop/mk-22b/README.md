@@ -1,141 +1,166 @@
 # MK-22b collimator adapter: shop folder
 
-> [!WARNING]
-> **Being redrawn (Dec 29).** Sterling asked for a plain round sleeve, sawn across both walls and closed by a
-> bought two-piece clamp collar, in place of the side boss, the cross-drilled M4 and setup C below. Don't cut from this
-> version; the redraw replaces this folder.
+The first FT-1 part 117 EB cuts. Michael Keyes (`keyesmic000`) programs it in Mastercam 2026 from the STEP and the
+drawing here. **He looks the drawing over before anything is cut** (Sterling's ask, Dec 29). The G-code elsewhere in
+the repo is for the old piece and is not to be used (see [Older files](#older-files-not-this-piece)). What comes after
+this part is in [`../cut-order.md`](../cut-order.md).
 
-The first FT-1 part 117 EB cuts. Michael Keyes (keyesmic000) programs it in Mastercam 2026 from the STEP and the
-drawing here. The G-code elsewhere in the repo is reference only (see [Traps](#traps)). What comes after it is in
-[`../cut-order.md`](../cut-order.md).
+**Redrawn Dec 29.** As Sterling asked on PR 294: a plain round sleeve, one straight saw cut across both walls, and a
+bought two-piece clamp collar. The side boss, the cross-drilled M4 clamp screw and setup C are gone. That leaves two
+mill setups and one saw cut. The 84 mm flange, the Ø18 beam hole, and the bore and M4 holes as blanks are unchanged.
 
 **State, Dec 29: two dimensions are still blanks.** Setup A can be cut now. The bore's finish pass and holes A
 wait for the two numbers.
 
 | File | What it is |
 |---|---|
-| [`MK-22b.pdf`](MK-22b.pdf) | The drawing: one letter page, 1:1, with Blank A and Blank B marked in yellow |
-| [`MK-22b.step`](MK-22b.step) | The finished piece, slit included: 84 x 84 x 36 mm, 208 g. Its bore (Ø27.10) and holes A (70.00 apart) are placeholders until the blanks are filled |
-| [`mk22b.py`](mk22b.py) | Makes both, and `checks.json` |
+| [`MK-22b.pdf`](MK-22b.pdf) | The drawing: one letter page at 1:1, with Blank A and Blank B marked in yellow and the collar drawn in phantom |
+| [`MK-22b.step`](MK-22b.step) | The finished piece, saw cut included: 84 x 84 x 36 mm, 169 g. Its bore (Ø27.03) and holes A (70.00 apart) are placeholders until the blanks are filled |
+| [`mk22b.py`](mk22b.py) | Makes both, plus `checks.json` |
+| [`sleeve_fea.py`](sleeve_fea.py), [`fea.json`](fea.json) | CalculiX model of the sawn sleeve under the collar, which sets the screw torque |
 | [`checks.json`](checks.json) | The numbers behind this page |
 
-Part frame, as on the drawing: z 0 is the face on the input plate (datum A), the sleeve points up, the bore is the
-z axis, the clamp boss points to +x.
+Part frame, as on the drawing: z 0 is the face on the input plate (datum A), the sleeve points up, and the bore is
+the z axis. x runs along the input stack, away from the scan head. The saw cut lies in the plane y = 0.
 
 ## The two blanks
 
 | | Measuring sheet row | What is measured | With | What it sets |
 |---|---|---|---|---|
-| **Blank A** | L8 | The collimator barrel's diameter where MK-22b clamps it, at three places. Use the largest | micrometer, 0.02 mm | The bore: A + 0.10 mm, +0.05/0 |
+| **Blank A** | L8 | The collimator barrel's diameter where MK-22b clamps it, at three places. Use the largest | micrometer, **0.01 mm** | The bore: A + 0.03 mm, +0.02/0. Also the collar torque |
 | **Blank B** | H1 | The input plate's four M4 holes, center to center across the port: along x, along y, and the thread's depth | calipers, 0.05 mm | Holes A's spacing each way; the screws' length |
 
-The sheet is [`measuring-sheet.md`](../../audit-dec26/fixes/measuring-sheet.md). x is the way the clamp boss
-points: along the input stack, away from the scan head.
-
-When the numbers come, edit **lines 14 and 15 of `mk22b.py`**, for example:
+The sheet is [`measuring-sheet.md`](../../audit-dec26/fixes/measuring-sheet.md). When the numbers come, edit
+**lines 19 and 20 of `mk22b.py`**, for example:
 
 ```python
 BLANK_A = 27.38
 BLANK_B = (70.10, 69.90, 7.0)
 ```
 
-then run `python3 mk22b.py` in this folder (once before that: `python3 -m pip install cadquery matplotlib`). It
-rewrites the drawing, the STEP and `checks.json`, reads the STEP back against the drawing's numbers, and stops if
-a number is outside what this part can take (A outside 25.6 to 29.5 mm, a spacing outside 66 to 74 mm). Either
-blank can be filled before the other.
+Then run `python3 mk22b.py` in this folder (first, once: `python3 -m pip install cadquery matplotlib`). It rewrites
+the drawing, the STEP and `checks.json`, reads the STEP back against the drawing's numbers, and checks that the cut
+leaves two fingers above z 10 and one ring below. It stops if a number is outside what the part can take (A outside
+25.6 to 29.5 mm, a spacing outside 66 to 74 mm). Either blank can be filled before the other.
 
 ## Stock
 
-- 6061-T6511 square bar, 3-1/2 in. (88.9 mm), sawn 40 mm long: 2.45 mm a side over the flange and 2 mm to face
-  off each end. Any 6061 block that cleans up to 86 x 86 x 38 mm does as well.
-- **Spare length (audit 2, P-19).** The Jan 4 list buys 2 in. of this bar (line L042 of
-  [`jan4-final.csv`](../out/jan4-final.csv)). That is one blank, with no second try at a bore cut to a measured
-  fit. Order **4 in. (101.6 mm)**: two blanks and 21 mm for the saw cut and squaring, about $25 more.
-- That bar goes on the Jan 4 order and is due by Jan 13 on the list's schedule. To cut on Jan 6, use an offcut
-  from 117 EB's rack.
+- 6061-T6511 square bar, 3-1/2 in. (88.9 mm), sawn 40 mm long. That leaves 2.45 mm a side over the flange and 2 mm
+  to face off each end. Any 6061 block that cleans up to 86 x 86 x 38 mm also works.
+- The Jan 4 list buys **4 in.** of this bar (line L042, raised from 2 in. by audit 2, P-19). That is two blanks, so
+  there is a second try at a bore cut to a measured fit.
+- The collar is on the Jan 4 list too (Motion). It isn't needed to cut the part, only to fit it.
 
 ## Setups
 
 **A. Plate face up.**
 - Hold: vise, the blank on parallels, jaws on the bar's sides, 12 mm or more standing above the jaws.
-- Zero: X and Y on the bar's center, Z on the faced top (datum A).
-- Cut: face to clean up (2 mm nominal). The 84.0 x 84.0 outline with R4 corners, 8.5 deep. The Ø18 beam hole,
-  3.5 deep (0.5 past the lip, so the bore breaks into it cleanly).
-- Tools: face mill or 1/2 in. end mill.
-- Before unclamping: 84.0 ±0.1 both ways (setups B and C hold on these edges); the face cleaned up all over.
+- Zero: X and Y on the bar's center. Z on the faced top (datum A).
+- Cut: face it clean (2 mm nominal, flat within 0.02). Mill the 84.0 x 84.0 outline with R4 corners, 10 deep. Bore
+  the Ø18 beam hole 3.5 deep (0.5 past the lip, so the bore breaks into it cleanly). Holes A can be drilled here,
+  Ø4.5 and 12 deep, once Blank B is in; they come through when setup B clears the stock.
+- Before unclamping, check 84.0 ±0.1 both ways (setup B holds on these edges) and that the face has cleaned up all
+  over.
 
 **B. Sleeve end up.**
-- Hold: flip it. Datum A down on parallels, jaws on the flange's edges. There is only 8 mm of edge, and the raw
-  bar above it overhangs the jaws by 2.45 mm a side until it is cut away. So the jaw tops must stay below the
-  flange's upper face: soft jaws with a 7 mm step, or parallels that leave 6 to 7 mm in the jaws. Light radial cuts.
-- Zero: X and Y on the same center as A (the bar's raw sides are still there to probe). Z 0 on the parallels' top.
-- Cut: face to 36.0. The Ø42 sleeve and the boss, down to the flange (z 8.0). Rough the bore to Ø25.0 or less.
-  **Stop** ([below](#the-stop-before-the-bore-audit-2-o-8)). Finish the bore. Drill holes A to Blank B.
-- Tools: 1/2 in. end mill; a boring head, or an end mill on a wear offset; Ø4.5 drill.
-- Before unclamping: the bore's diameter at the top, the middle and near the lip, and its depth (33.0); 36.0 and
-  8.0; holes A's spacing both ways. Once the part is out, the bore can't be picked up as truly again.
+- Hold: flip it. Datum A goes down on parallels, jaws on the flange's edges. There is only 8 mm of edge, and the raw
+  bar above it overhangs the jaws by 2.45 mm a side until it is cut away. Keep the jaw tops below the flange's upper
+  face: soft jaws with a 7 mm step, or parallels that leave 6 to 7 mm in the jaws. Take light radial cuts.
+- Zero: X and Y on the same center as setup A (probe the outline). Z 0 on top of the parallels.
+- Cut: face to 36.0. Mill the Ø35.00 −0.02/−0.06 sleeve down to the flange (z 8.0); it is the collar's seat.
+  Rough the bore to Ø25.0 or less, down to the lip (3.0 above A). **Stop**
+  ([below](#the-stop-before-the-bore-audit-2-o-8)). Finish the bore to the lip and keep the lip's face clean, since
+  it sets the collimator's angle. Break the bore's top edge 0.3 to 0.5. Drill holes A to Blank B if setup A didn't.
+- Tools: 1/2 in. end mill, a boring head, and a Ø4.5 drill.
+- Before unclamping, measure the bore's diameter at the top, the middle and near the lip, and its depth (33.0).
+  Also check 36.0, 8.0 and the sleeve's diameter. Once the part is out, the bore can't be picked up as truly again.
 
-**C. Boss side (+y) up.**
-- Hold: the flange on edge, jaws on its two x edges, the sleeve level, a jack under the sleeve.
-- Zero: X midway between the jaws (the hole is 24.0 from there toward the boss's end, and 5.0 in from that end).
-  Y from datum A, now a vertical face (the hole is 22.0 from it). Z on the boss's top face.
-- Cut: spot. Ø3.3 through both halves (12 mm). Tap M4 x 0.7 through. Open the top half to Ø4.5, 5.4 deep.
-  Then the slit, last: in this setup a 1.5 mm (or 1/16 in.) slitting saw lies in the slit's plane, 6.0 below the
-  boss's top face. Cut from the sleeve's open end to 10.0 from datum A, and keep the saw off the bore's far wall.
-  A bandsaw afterwards also does.
-- Tools: every one must pass the rule below.
-- Before unclamping: an M4 x 12 passes the top half freely and threads into the lower half; the slit is through
-  into the bore along its whole length. Then deburr the slit and the bore by hand.
+**Saw cut, last.**
+- One straight cut in the plane y = 0, through both walls, from the open end down to **10.0 above datum A (+0.5/0)**,
+  which is 2 mm above the flange.
+- On the vertical bandsaw, stand the part on a flange edge with the sleeve's axis horizontal along the feed and the
+  cut line on the blade. Clamp it to an angle plate or in a vise on the saw table, and set a stop block so the blade
+  stops at 10.0. Kerf: whatever the blade cuts, 1.0 to 1.6 mm. Check that the blade stays clear of the flange.
+- Deburr the cut's faces and the bore by hand, and blow out the chips. Nothing may stand proud inside the bore.
 
-## Setup C tool rule (audit 2, P-04)
-
-Confirmed here from the solid (`checks.json`, `setup_c_holder_P04`). In setup C the flange is a wall 14.0 mm from
-the hole's axis (22.0 − 8.0) that stands 36.0 mm above the boss's top face (42.0 − 6.0). The Ø3.3 drill ends
-13.5 mm below that face. The reference program's 42 mm stick-out puts the holder's nose 7.5 mm below the flange's
-edge: a Ø28 nose touches the flange (0.00 mm), Ø34 cuts 294 mm³ into it, Ø24 clears by 2.0 mm.
-
-**Rule: for every tool in setup C, either the nose is no wider than Ø24, or the stick-out is at least
-36 + its depth below the boss's top face + 3 mm.**
-
-| Tool | Depth below the boss's top face | Minimum stick-out with a nose over Ø24 |
-|---|---|---|
-| Ø3.3 drill, through | 13.5 mm | **53 mm** (36.0 + 13.5 + 3.0 = 52.5) |
-| Ø4.5 drill, top half | 6.8 mm | 46 mm |
-| spot drill | 2 mm | 41 mm |
-| M4 tap, if tapped in the machine | about 17 mm | 56 mm |
-
-A jobber Ø3.3 drill is 65 mm long, so at 53 mm only 12 mm is in the collet. Use a long-series drill (about
-106 mm), or a slim holder: an ER11 nut is about Ø19 and an ER16 mini nut about Ø22 (nominal sizes: measure
-yours). A standard ER16 nut is about Ø28 and touches.
+There is no setup C, so audit 2's holder rule P-04 no longer applies.
 
 ## The stop before the bore (audit 2, O-8)
 
-The reference program bores Ø27.10 in one go with no pause. In your program:
-
-1. Rough the bore no larger than **Ø25.0**. By the photo the barrel is 25.6 mm at the least.
+1. Rough the bore no larger than **Ø25.0**. By the photo, the barrel is at least 25.6 mm.
 2. **Program stop here.** Go on only with a drawing that shows a number at Blank A.
-3. Finish to **row L8's largest reading + 0.10 mm, tolerance +0.05/0**, on a boring head or a wear offset: cut
-   0.2 mm under, measure, then take the last pass. Aim at the low end.
-4. Measure it before unclamping (setup B).
+3. Finish to **row L8's largest reading + 0.03 mm, tolerance +0.02/0**, on a boring head: cut 0.2 mm under, measure,
+   then take the last pass.
+4. Measure it before unclamping.
 
-The fit: the collimator must slide in by hand and rest on the lip. It can't come to the shop (it is fixed to the
-laser's fiber), so the bore is made to the number, and it is never pressed in. The slit clamp takes up the
-clearance: 0.15 mm on diameter closes the 1.5 mm slit by 0.47 mm for about 370 N, against about 2,500 N from the
-M4 at 2 N·m (a free-ring estimate; the 2 mm left under the slit makes it stiffer, hence the low end). Audit 2's
-optics helper suggests + 0.03 to 0.05 mm. That is closer than a micrometer reading and a bore that can't be tried
-on the barrel allow, so the drawing's + 0.10 stays.
+**Why the fit changed.** The collimator must slide in by hand and rest on the lip. It can't come to the shop
+because it is fixed to the laser's fiber, so the bore is made to the number and never pressed. The old drawing's
++0.10 (+0.05/0) was set for an M4 across a 1.5 mm slit. A collar closing a sleeve sawn into two fingers is far
+stiffer. [`sleeve_fea.py`](sleeve_fea.py) gives about 96 kN of squeeze per millimeter a finger closes. With the old
+fit, the collar would need 4 to 6 kN per finger just to reach the barrel, with 150 to 225 MPa at the finger's root,
+before it gripped at all. At +0.03 (+0.02/0), a sliding fit like H7/f7 and the low end of what audit 2's optics
+helper suggested, that falls to 1 to 2 kN. It needs a 0.01 mm micrometer on the barrel (row L8 now says so) and a
+boring head on the bore.
 
-## Traps
+If the collimator won't go in by hand, don't force it. Open the bore 0.01 mm at a time: indicate the bore true
+again, or lap it by hand.
 
-- **Wrong file with the right name.** `flat/out/step-machined/MK-22b.step` is an older piece, an
-  80 x 67.5 x 25.4 mm clamp block with a Ø40.1 bore. `fab/out/xometry/step/MK-22b-pr364.step` is this piece with
-  the placeholder bore and holes; it differs from the STEP here by a 0.01 mm sliver on the lip.
-- **The reference programs are unproven.** `fab/gcode/MK-22b_A.ngc`, `_B.ngc`, `_C.ngc`, and their Haas posts
-  O12221 to O12223 on PR 504, have no stop before the bore (O-8) and the holder problem above (P-04). Setups B
-  and C give G54 from stock corners that are cut away by then, which puts setup C's Z 0 2.45 mm low and its
-  R plane 0.45 mm inside the boss (P-09). The beam hole and the bore meet at exactly z 3.00 (P-21). The bore is
-  interpolated with no cutter compensation (P-23). Every drill runs at 8,100 rpm (P-08).
-- **Row L8 also asks for the barrel's length and front face.** The bore assumes one straight diameter for 33 mm
-  back from a flat front face. If the barrel has a cap, a thread or a step there, stop and say so.
-- **Row H1.** The drawing assumes the four holes sit on the plate's two axes through the port. If they don't,
-  stop and say so.
+## The collar and its torque
+
+| | |
+|---|---|
+| Collar | **Climax Metal Products GM2C-35-B**: steel, black oxide, two-piece, 35 mm bore, 57 mm OD, 15 mm wide, two M6 x 16 socket head screws supplied (the maker's equal of Ruland's MSP-35-F). Read live at Motion on Dec 29: in stock, about $25 |
+| Where | Its split on the saw cut, its top face flush with the sleeve's end (z 21 to 36) |
+| Clearance | 3.0 mm radially and 9 mm axially from the M4 heads on the Ø70 circle. A 3 mm hex key straight down onto an M4 head clears it by 4.8 mm. The collar's 5 mm key comes in from the side, about 17 mm above the flange |
+| Torque | **By the barrel diameter (Blank A), from `fea.json`**: 25.6 mm, set 1.75 N·m, never over 2.5; 27.0 mm, set 1.5, never over 2.25; 29.5 mm, set 1.25, never over 1.5. `mk22b.py` interpolates and prints the figure on the drawing once A is in |
+| Tool | A torque screwdriver covering 1 to 3 N·m with a 5 mm hex bit. It isn't on the Jan 4 list, so check 117 EB first |
+
+Each figure is much less than the collar's own seating torque, which is a figure for gripping a solid shaft. Fitting
+it:
+
+1. Screw MK-22b to the input plate with its four M4s, collar off.
+2. Slip the collar over the sleeve, loose, with its split on the cut and its top flush with the sleeve's end.
+3. Slide the collimator in until its front face sits on the lip. Hold it down there.
+4. Bring the two screws up together in 0.25 N·m steps to the set torque. Check that the collar's two split gaps
+   match within 0.1 mm.
+5. Clamp the fiber cable to the frame within 300 mm of the collimator.
+
+**What the check says** (`checks.json` → `grip`, `fea.json`; CalculiX, linear, a quarter of the piece, the collar
+half taken as a rigid ring free to rock):
+
+- **It closes.** At 1.5 N·m on a 27.0 barrel, each finger is squeezed with about 2.5 kN: enough to close the
+  loosest bore and still press 333 N on the barrel. The finger's body is then at about 90 MPa, a third of 6061-T6's
+  yield. The never-over figure keeps it under half of yield. The cut's square end is a stress raiser, about 2.5
+  times the body in the model, so don't go past the never-over figure.
+- **Evenly, as far as a split sleeve can.** The two fingers close by the same amount if the two screws come up
+  together. Along the collar's 15 mm, the top closes about 1.46 times as much as the bottom, so the grip starts on
+  two lines at the sleeve's open end (the middle of each finger, on ±y) and spreads down. Full-length contact would
+  take 3.4 to 5.7 N·m, past the limit, and isn't needed.
+- **It holds the collimator and its fiber.** 333 N per finger at a friction of 0.15 resists about 100 N along the
+  barrel and 1.35 N·m of twist. That is twice a 50 N snag on the fiber cable. The clamp is on the barrel's front 33
+  mm, and nothing touches the fiber or its boot.
+- **It keeps it square to the plate.** The lip sets the angle: its face is cut with the bore and is parallel to A
+  within 0.02. If the face did not sit, the bore's clearance alone would let the collimator lean at most 1.5 mrad,
+  which moves the field 0.38 mm at f 254. The calibration grid takes that out.
+
+## For the look-over (Michael Keyes)
+
+- The saw cut: is the bandsaw with a stop block the right way to make a 26 mm deep cut through both walls in 117 EB,
+  or would you rather do it another way? It has to be one straight cut, stopping 2 mm above the flange.
+- The bore at +0.03 (+0.02/0) on a boring head, and the sleeve at Ø35.00 −0.02/−0.06: are those comfortable on your
+  machine?
+- Holding setup B by the 8 mm flange edge.
+- Anything on the drawing that would make you stop.
+
+## Older files (not this piece)
+
+All of these show the boss-and-M4 design or the clamp block before it. They are marked or listed as superseded;
+don't cut from them.
+
+- `../../fab/out/xometry/step/MK-22b-pr364.step`, `../../fab/drawings/MK-22b.pdf`, `../../fab/gcode/MK-22b_A.ngc`,
+  `_B.ngc`, `_C.ngc`, and MK-22b's section of `../../fab/out/setup-sheets.md`: the boss-and-M4 piece (PR 364).
+- The Haas posts O12221 to O12223 on PR 504: the same piece. That PR's branch isn't this one, so they are only
+  listed here.
+- `../../flat/out/step-machined/MK-22b.step`: the 80 x 67.5 x 25.4 mm clamp block from before PR 364.
+- `../../cad/vendor/laser-optics/lo_parts.py` `collimator_adapter()` (and `out/lo-collimator_adapter.step`):
+  the assembly model's copy, redrawn to the sleeve and collar here (see that file).

@@ -1,17 +1,31 @@
 {
  "made_by": "shop/mk-22b/mk22b.py",
  "date": "2026-12-29",
+ "design": "plain round sleeve, one saw cut across both walls, bought two-piece clamp collar (Sterling, Dec 29)",
  "blanks": {
   "A": "open",
   "B": "open"
  },
  "numbers_used": {
   "barrel_mm": 27.0,
-  "bore_mm": 27.1,
+  "bore_mm": 27.03,
   "bore_tolerance_mm": [
-   0.05,
+   0.02,
    0.0
   ],
+  "sleeve_mm": [
+   35.0,
+   -0.02,
+   -0.06
+  ],
+  "saw_cut": {
+   "plane": "y = 0",
+   "ends_at_z_mm": 10.0,
+   "kerf_mm": [
+    1.0,
+    1.6
+   ]
+  },
   "holes_a_spacing_mm": [
    70.0,
    70.0
@@ -23,7 +37,7 @@
  },
  "step": {
   "file": "MK-22b.step",
-  "bytes": 34475,
+  "bytes": 33412,
   "read_back": {
    "bbox": [
     -42.0,
@@ -33,7 +47,7 @@
     0.0,
     36.0
    ],
-   "volume_mm3": 76877.6,
+   "volume_mm3": 62757.6,
    "cylinders": {
     "D18.000 along z": [
      [
@@ -41,22 +55,16 @@
       0.0
      ]
     ],
-    "D27.100 along z": [
+    "D27.030 along z": [
      [
       0.0,
       0.0
      ]
     ],
-    "D3.300 along y": [
+    "D35.000 along z": [
      [
-      24.0,
-      22.0
-     ]
-    ],
-    "D4.500 along y": [
-     [
-      24.0,
-      22.0
+      0.0,
+      0.0
      ]
     ],
     "D4.500 along z": [
@@ -74,12 +82,6 @@
      ],
      [
       35.0,
-      0.0
-     ]
-    ],
-    "D42.000 along z": [
-     [
-      0.0,
       0.0
      ]
     ],
@@ -104,241 +106,156 @@
    }
   },
   "matches_the_drawing": true,
-  "mass_g": 207.6
+  "mass_g": 169.4
  },
  "drawing": {
   "file": "MK-22b.pdf",
   "pages": 1,
-  "bytes": 58531
+  "bytes": 62881
+ },
+ "saw_cut": {
+  "pieces_at_z_20": 2,
+  "pieces_at_z_30": 2,
+  "pieces_at_z_9": 1,
+  "ok": true,
+  "note": "two fingers above the cut's end (z 10.0), one ring below it"
+ },
+ "collar_fit": {
+  "collar": {
+   "name": "Climax GM2C-35-B",
+   "bore": 35.0,
+   "od": 57.0,
+   "width": 15.0,
+   "screws": "2 x M6 x 16 socket head (supplied)",
+   "screw_x": 23.0
+  },
+  "sits_at_z_mm": [
+   21.0,
+   36.0
+  ],
+  "sleeve_od_mm": "35.00 -0.02/-0.06 in the collar's 35.0 bore",
+  "to_flange_top_mm": 13.0,
+  "to_m4_heads_mm": 9.49,
+  "to_m4_heads_radially_mm": 3.0,
+  "to_a_3mm_key_straight_down_mm": 4.77,
+  "m4_heads_above_flange_top_mm": 4.0,
+  "collar_bottom_above_m4_heads_mm": 9.0,
+  "collar_screws": "along y, at x about +-23, 28.5 above A; a 5 mm key comes in from the side over the flange, 18 mm above its top face",
+  "order": "M4 screws first (collar off), then the collar, then the collimator; the M4 heads stay reachable with the collar on, so the adapter can come off the plate without loosening the collimator"
+ },
+ "grip": {
+  "model": "sleeve_fea.py (CalculiX, linear, a quarter of the piece, the collar half as a rigid ring free to rock)",
+  "nearest_run_barrel_mm": 27.0,
+  "radial_clearance_mm": [
+   0.015,
+   0.025
+  ],
+  "finger_stiffness": "96 kN of squeeze per mm the crown closes, mid-band",
+  "torque": {
+   "set_Nm": 1.5,
+   "never_over_Nm": 2.25,
+   "hold_needs_Nm": 1.46,
+   "body_limit_Nm": 2.3,
+   "rule": "set = what the loosest bore needs to hold, rounded up to 0.25 N m; never over = where the finger's body reaches 140 MPa (half of yield), rounded down; interpolate on the barrel diameter (mk22b.py does)",
+   "table": [
+    {
+     "barrel_mm": 25.6,
+     "first_touch_Nm": [
+      0.85,
+      1.41
+     ],
+     "hold_needs_Nm": 1.66,
+     "body_limit_Nm": 2.66,
+     "set_Nm": 1.75,
+     "never_over_Nm": 2.5
+    },
+    {
+     "barrel_mm": 27.0,
+     "first_touch_Nm": [
+      0.73,
+      1.21
+     ],
+     "hold_needs_Nm": 1.46,
+     "body_limit_Nm": 2.3,
+     "set_Nm": 1.5,
+     "never_over_Nm": 2.25
+    },
+    {
+     "barrel_mm": 29.5,
+     "first_touch_Nm": [
+      0.51,
+      0.84
+     ],
+     "hold_needs_Nm": 1.09,
+     "body_limit_Nm": 1.54,
+     "set_Nm": 1.25,
+     "never_over_Nm": 1.5
+    }
+   ],
+   "tool": "a torque screwdriver covering 1 to 3 N m with a 5 mm hex bit (not on the Jan 4 list: check 117 EB first)"
+  },
+  "holds": {
+   "contact_each_finger_N": 333,
+   "axial_N": 100,
+   "against": "the fiber cable snagged with 50 N, safety 2, friction 0.15; clamp the cable to the frame within 300 mm of the collimator so a pull on it stops there",
+   "turning_Nm": 1.35,
+   "fiber": "the clamp is on the barrel's front 33 mm; nothing touches the fiber or its boot"
+  },
+  "evenness": {
+   "fingers": "the two fingers close the same (symmetry), as long as the two screws are brought up together in steps; check the collar's two split gaps match within 0.1 mm",
+   "along_the_band": "free to rock, the band's top closes 1.46 x its bottom: the grip starts on the two crown lines (the middle of each finger, on +-y) at the sleeve's open end and spreads down as the screws come up; full-length contact would take 3.4/5.7 N m, past the limit, and is not needed",
+   "around": "the crowns close, the edges at the cut hardly move (0.0018 against 0.0122 mm at 1 kN): the barrel is held on two lines along y and kept within the clearance along x"
+  },
+  "square": {
+   "how": "push the collimator down until its front face sits on the lip, and hold it there while the screws come up: the lip face (parallel to A within 0.02, cut with the bore) sets its angle",
+   "loose_fit_tilt_mrad": 1.52,
+   "note": "if the face did not sit, the bore's clearance alone would let it lean at most this much over the 33 mm the bore holds it; at the work plane that moves the field by f x tilt (0.38 mm at f 254), which the calibration grid takes out"
+  },
+  "stress": {
+   "per_kN_of_squeeze_MPa": {
+    "finger_body": 36.6,
+    "saw_cut_root": 92.5,
+    "band": 57.1,
+    "flange": 34.2
+   },
+   "at_set_torque_finger_body_MPa": 92,
+   "note": "the saw cut's square end is a stress raiser (the model's sharp corner reads about 2.5 x the body); the torque limit keeps the body at half of yield so that corner stays near yield at worst, in a part clamped a few times"
+  }
  },
  "stock": {
   "bar_mm": 88.9,
   "sawn_mm": 40.0,
   "over_the_flange_a_side_mm": 2.45,
   "to_face_each_end_mm": 2.0,
-  "on_the_jan4_list": "line L042: 2 in. (50.8 mm), one blank",
-  "asked_for": "4 in. (101.6 mm): two 40 mm blanks and 21.6 mm for the saw cut and squaring"
+  "on_the_jan4_list": "line L042: 4 in. (audit 2, P-19): two 40 mm blanks and 21.6 mm for the saw and squaring"
  },
- "setup_c_holder_P04": {
-  "hole_axis_to_flange_face_mm": 14.0,
-  "flange_edge_above_boss_top_mm": 36.0,
-  "reference_program": {
-   "tool": "3.3 mm jobber drill",
-   "stick_out": 42.0,
-   "tip_y": -7.49
-  },
-  "tip_below_boss_top_mm": 13.49,
-  "nose_below_flange_edge_mm": 7.49,
-  "largest_nose_dia_that_misses_mm": 28.0,
-  "rule": {
-   "max_dia_near_the_tip_mm": 24.0,
-   "radial_clearance_mm": 2.0,
-   "axial_clearance_mm": 3.0,
-   "formula": "slim length from the tip >= 36.0 + depth below the boss's top face + 3.0",
-   "slim_length_for_the_3p3_drill_mm": 52.5
-  },
-  "cases": [
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 19.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 4.5,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 22.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 3.0,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 24.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 2.0,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 28.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 0.0,
-    "overlap_mm3": 0.0,
-    "verdict": "touches"
-   },
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 34.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 0.0,
-    "overlap_mm3": 294.4,
-    "verdict": "hits"
-   },
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 42.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 0.0,
-    "overlap_mm3": 1136.7,
-    "verdict": "hits"
-   },
-   {
-    "stick_out_mm": 42.0,
-    "nose_dia_mm": 50.0,
-    "nose_at_part_y": 34.51,
-    "gap_mm": 0.0,
-    "overlap_mm3": 1988.2,
-    "verdict": "hits"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 19.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 4.53,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 22.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 3.04,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 24.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 2.06,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 28.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 0.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 34.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 0.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 42.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 0.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 50.0,
-    "nose_dia_mm": 50.0,
-    "nose_at_part_y": 42.51,
-    "gap_mm": 0.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 19.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 7.11,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 22.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 6.27,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 24.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 5.86,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 28.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 5.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 34.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 5.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 42.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 5.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   },
-   {
-    "stick_out_mm": 55.0,
-    "nose_dia_mm": 50.0,
-    "nose_at_part_y": 47.51,
-    "gap_mm": 5.51,
-    "overlap_mm3": 0.0,
-    "verdict": "clear"
-   }
-  ]
- },
+ "setup_c_holder_P04": "moot: setup C (the cross-drilled M4) is gone with the redraw",
  "bore_stop_O8": {
   "rough_no_larger_than_mm": 25.0,
   "photo_band_mm": [
    25.6,
    29.5
   ],
-  "finish_to": "row L8's largest reading + 0.10, +0.05/0",
-  "clamp": {
-   "wall_mm": 7.45,
-   "slit_long_mm": 26.0,
-   "stiffness_N_per_mm": 785,
-   "loosest_fit_on_dia_mm": 0.15,
-   "slit_closes_by_mm": 0.47,
-   "slit_width_mm": 1.5,
-   "force_to_close_N": 370,
-   "m4_preload_at_2Nm_N": 2500,
-   "note": "free-ring estimate; the 2 mm left under the slit stiffens the lower end, so the grip is at the sleeve's open end"
-  }
+  "finish_to": "row L8's largest reading + 0.03, +0.02/0"
  },
- "same_piece_as_the_fab_pack": {
+ "older_files": {
   "fab_parts_py": {
    "volume_mm3": 76874.4,
-   "only_in_one_mm3": 3.223,
-   "where": "x -13.55 to 13.55, y -13.55 to 13.55, z 2.99 to 3.00",
-   "note": "the fab pack models the bore 0.01 mm into the lip; here the lip is 3.00"
+   "only_in_one_mm3": 14314.14,
+   "where": "x -21.00 to 29.00, y -21.00 to 21.00, z 2.99 to 36.00",
+   "note": "the boss-and-M4 piece (PR 364): superseded by this one"
   },
   "fab_out_xometry_step_MK-22b-pr364": {
+   "bbox": [
+    -42.0,
+    42.0,
+    -42.0,
+    42.0,
+    0.0,
+    36.0
+   ],
    "volume_mm3": 76874.4,
-   "only_in_one_mm3": 3.223,
-   "where": "x -13.55 to 13.55, y -13.55 to 13.55, z 2.99 to 3.00",
-   "note": "the fab pack models the bore 0.01 mm into the lip; here the lip is 3.00"
+   "note": "the boss-and-M4 piece (PR 364): superseded by this one"
   },
   "flat_out_step-machined_MK-22b": {
    "bbox": [
@@ -350,14 +267,7 @@
     25.4
    ],
    "volume_mm3": 97262.1,
-   "cylinders": [
-    "D11.000 along y",
-    "D40.100 along z",
-    "D5.500 along x",
-    "D6.600 along y",
-    "D9.500 along x"
-   ],
-   "note": "an older piece under the same number (a clamp block with a 40.1 mm bore): not this part"
+   "note": "the clamp block from before PR 364: superseded twice"
   }
  }
 }

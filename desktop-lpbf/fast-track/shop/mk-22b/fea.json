@@ -1,0 +1,373 @@
+{
+ "made_by": "shop/mk-22b/sleeve_fea.py",
+ "solver": "This is Version 2.21",
+ "mesher": "gmsh 5.0.0",
+ "model": "Needs gmsh (pip install gmsh; on a bare Ubuntu runner also apt install libglu1-mesa) and CalculiX (apt install calculix-ccx). Linear and elastic, no contact: the collimator is not in the model. What it answers:",
+ "band_mm": [
+  21.0,
+  36.0
+ ],
+ "saw": {
+  "width_mm": 1.5,
+  "stops_at_z_mm": 10.0
+ },
+ "material": {
+  "E_MPa": 68900.0,
+  "nu": 0.33,
+  "yield_MPa": 276.0
+ },
+ "mesh_size_mm": [
+  0.9,
+  3.0
+ ],
+ "bore": {
+  "over_barrel_mm": 0.03,
+  "tolerance_mm": [
+   0.02,
+   0.0
+  ]
+ },
+ "holding": {
+  "fiber_pull_N": 50.0,
+  "friction": 0.15,
+  "safety": 2.0,
+  "contact_each_finger_N": 333
+ },
+ "torque_rule": {
+  "K": 0.2,
+  "screw_mm": 6.0,
+  "screws": 2,
+  "squeeze_per_finger": "2 x screw tension"
+ },
+ "barrels": [
+  {
+   "barrel_mm": 25.6,
+   "bore_mm": 25.63,
+   "wall_mm": 4.685,
+   "mesh": {
+    "nodes": 50999,
+    "tets": 31958,
+    "quarter_volume_mm3": 16308.2
+   },
+   "case_A_one_kN_per_finger_free_to_rock": {
+    "band_mid_closes_mm": 0.00895,
+    "band_tilt_rad": 0.000221,
+    "crown_closure_mm": {
+     "crown_bottom": 0.00708,
+     "crown_middle": 0.00887,
+     "crown_top": 0.01044,
+     "cut_edge_top": 0.00161,
+     "crown_at_saw_root": 0.00142
+    },
+    "top_over_bottom": 1.47,
+    "mises_MPa_per_kN": {
+     "finger_body": 31.6,
+     "saw_cut_root": 79.8,
+     "band": 53.4,
+     "flange": 31.8
+    },
+    "note": "saw_cut_root is the sharp corner where the cut stops, singular in a linear model: read it as a stress-concentration flag, not a number; band includes the rigid tie's edge"
+   },
+   "clearances": {
+    "0.015": {
+     "radial_clearance_mm": 0.015,
+     "held_square": {
+      "squeeze_N": 2448,
+      "moment_Nmm": -31209
+     },
+     "stiffness_symmetry_residual": -0.0,
+     "first_touch": {
+      "squeeze_per_finger_N": 1415,
+      "screw_N": 707,
+      "torque_Nm": 0.85
+     },
+     "contact_force_per_extra_N_of_squeeze": 0.801,
+     "hold": {
+      "contact_each_finger_N": 333,
+      "squeeze_per_finger_N": 1831,
+      "screw_N": 915,
+      "torque_Nm": 1.1,
+      "finger_body_MPa": 58,
+      "saw_cut_root_flag_MPa": 146
+     },
+     "full_length_contact": {
+      "squeeze_per_finger_N": 6609,
+      "screw_N": 3304,
+      "torque_Nm": 3.97,
+      "finger_body_MPa": 209
+     },
+     "body_limit": {
+      "MPa": 140.0,
+      "squeeze_per_finger_N": 4430,
+      "torque_Nm": 2.66
+     }
+    },
+    "0.025": {
+     "radial_clearance_mm": 0.025,
+     "held_square": {
+      "squeeze_N": 4080,
+      "moment_Nmm": -52015
+     },
+     "stiffness_symmetry_residual": 0.0,
+     "first_touch": {
+      "squeeze_per_finger_N": 2358,
+      "screw_N": 1179,
+      "torque_Nm": 1.41
+     },
+     "contact_force_per_extra_N_of_squeeze": 0.801,
+     "hold": {
+      "contact_each_finger_N": 333,
+      "squeeze_per_finger_N": 2774,
+      "screw_N": 1387,
+      "torque_Nm": 1.66,
+      "finger_body_MPa": 88,
+      "saw_cut_root_flag_MPa": 221
+     },
+     "full_length_contact": {
+      "squeeze_per_finger_N": 11015,
+      "screw_N": 5507,
+      "torque_Nm": 6.61,
+      "finger_body_MPa": 348
+     },
+     "body_limit": {
+      "MPa": 140.0,
+      "squeeze_per_finger_N": 4430,
+      "torque_Nm": 2.66
+     }
+    }
+   }
+  },
+  {
+   "barrel_mm": 27.0,
+   "bore_mm": 27.03,
+   "wall_mm": 3.985,
+   "mesh": {
+    "nodes": 48307,
+    "tets": 29906,
+    "quarter_volume_mm3": 15844.1
+   },
+   "case_A_one_kN_per_finger_free_to_rock": {
+    "band_mid_closes_mm": 0.01048,
+    "band_tilt_rad": 0.000258,
+    "crown_closure_mm": {
+     "crown_bottom": 0.00836,
+     "crown_middle": 0.01037,
+     "crown_top": 0.01223,
+     "cut_edge_top": 0.00182,
+     "crown_at_saw_root": 0.00155
+    },
+    "top_over_bottom": 1.46,
+    "mises_MPa_per_kN": {
+     "finger_body": 36.6,
+     "saw_cut_root": 92.5,
+     "band": 57.1,
+     "flange": 34.2
+    },
+    "note": "saw_cut_root is the sharp corner where the cut stops, singular in a linear model: read it as a stress-concentration flag, not a number; band includes the rigid tie's edge"
+   },
+   "clearances": {
+    "0.015": {
+     "radial_clearance_mm": 0.015,
+     "held_square": {
+      "squeeze_N": 2100,
+      "moment_Nmm": -27205
+     },
+     "stiffness_symmetry_residual": 0.0,
+     "first_touch": {
+      "squeeze_per_finger_N": 1209,
+      "screw_N": 604,
+      "torque_Nm": 0.73
+     },
+     "contact_force_per_extra_N_of_squeeze": 0.803,
+     "hold": {
+      "contact_each_finger_N": 333,
+      "squeeze_per_finger_N": 1624,
+      "screw_N": 812,
+      "torque_Nm": 0.97,
+      "finger_body_MPa": 59,
+      "saw_cut_root_flag_MPa": 150
+     },
+     "full_length_contact": {
+      "squeeze_per_finger_N": 5728,
+      "screw_N": 2864,
+      "torque_Nm": 3.44,
+      "finger_body_MPa": 210
+     },
+     "body_limit": {
+      "MPa": 140.0,
+      "squeeze_per_finger_N": 3825,
+      "torque_Nm": 2.3
+     }
+    },
+    "0.025": {
+     "radial_clearance_mm": 0.025,
+     "held_square": {
+      "squeeze_N": 3501,
+      "moment_Nmm": -45342
+     },
+     "stiffness_symmetry_residual": 0.0,
+     "first_touch": {
+      "squeeze_per_finger_N": 2015,
+      "screw_N": 1007,
+      "torque_Nm": 1.21
+     },
+     "contact_force_per_extra_N_of_squeeze": 0.803,
+     "hold": {
+      "contact_each_finger_N": 333,
+      "squeeze_per_finger_N": 2430,
+      "screw_N": 1215,
+      "torque_Nm": 1.46,
+      "finger_body_MPa": 89,
+      "saw_cut_root_flag_MPa": 225
+     },
+     "full_length_contact": {
+      "squeeze_per_finger_N": 9546,
+      "screw_N": 4773,
+      "torque_Nm": 5.73,
+      "finger_body_MPa": 349
+     },
+     "body_limit": {
+      "MPa": 140.0,
+      "squeeze_per_finger_N": 3825,
+      "torque_Nm": 2.3
+     }
+    }
+   }
+  },
+  {
+   "barrel_mm": 29.5,
+   "bore_mm": 29.53,
+   "wall_mm": 2.735,
+   "mesh": {
+    "nodes": 41631,
+    "tets": 24871,
+    "quarter_volume_mm3": 14952.3
+   },
+   "case_A_one_kN_per_finger_free_to_rock": {
+    "band_mid_closes_mm": 0.01508,
+    "band_tilt_rad": 0.000365,
+    "crown_closure_mm": {
+     "crown_bottom": 0.01214,
+     "crown_middle": 0.01493,
+     "crown_top": 0.01755,
+     "cut_edge_top": 0.00254,
+     "crown_at_saw_root": 0.00189
+    },
+    "top_over_bottom": 1.45,
+    "mises_MPa_per_kN": {
+     "finger_body": 54.5,
+     "saw_cut_root": 129.0,
+     "band": 77.8,
+     "flange": 47.8
+    },
+    "note": "saw_cut_root is the sharp corner where the cut stops, singular in a linear model: read it as a stress-concentration flag, not a number; band includes the rigid tie's edge"
+   },
+   "clearances": {
+    "0.015": {
+     "radial_clearance_mm": 0.015,
+     "held_square": {
+      "squeeze_N": 1469,
+      "moment_Nmm": -19559
+     },
+     "stiffness_symmetry_residual": 0.0,
+     "first_touch": {
+      "squeeze_per_finger_N": 842,
+      "screw_N": 421,
+      "torque_Nm": 0.51
+     },
+     "contact_force_per_extra_N_of_squeeze": 0.806,
+     "hold": {
+      "contact_each_finger_N": 333,
+      "squeeze_per_finger_N": 1255,
+      "screw_N": 628,
+      "torque_Nm": 0.75,
+      "finger_body_MPa": 68,
+      "saw_cut_root_flag_MPa": 162
+     },
+     "full_length_contact": {
+      "squeeze_per_finger_N": 4077,
+      "screw_N": 2038,
+      "torque_Nm": 2.45,
+      "finger_body_MPa": 222
+     },
+     "body_limit": {
+      "MPa": 140.0,
+      "squeeze_per_finger_N": 2569,
+      "torque_Nm": 1.54
+     }
+    },
+    "0.025": {
+     "radial_clearance_mm": 0.025,
+     "held_square": {
+      "squeeze_N": 2448,
+      "moment_Nmm": -32598
+     },
+     "stiffness_symmetry_residual": -0.0,
+     "first_touch": {
+      "squeeze_per_finger_N": 1403,
+      "screw_N": 702,
+      "torque_Nm": 0.84
+     },
+     "contact_force_per_extra_N_of_squeeze": 0.806,
+     "hold": {
+      "contact_each_finger_N": 333,
+      "squeeze_per_finger_N": 1817,
+      "screw_N": 908,
+      "torque_Nm": 1.09,
+      "finger_body_MPa": 99,
+      "saw_cut_root_flag_MPa": 234
+     },
+     "full_length_contact": {
+      "squeeze_per_finger_N": 6794,
+      "screw_N": 3397,
+      "torque_Nm": 4.08,
+      "finger_body_MPa": 370
+     },
+     "body_limit": {
+      "MPa": 140.0,
+      "squeeze_per_finger_N": 2569,
+      "torque_Nm": 1.54
+     }
+    }
+   }
+  }
+ ],
+ "torque": {
+  "rule": "set = what the loosest bore needs to hold, rounded up to 0.25 N m; never over = where the finger's body reaches 140 MPa (half of yield), rounded down; interpolate on the barrel diameter (mk22b.py does)",
+  "by_barrel": [
+   {
+    "barrel_mm": 25.6,
+    "first_touch_Nm": [
+     0.85,
+     1.41
+    ],
+    "hold_needs_Nm": 1.66,
+    "body_limit_Nm": 2.66,
+    "set_Nm": 1.75,
+    "never_over_Nm": 2.5
+   },
+   {
+    "barrel_mm": 27.0,
+    "first_touch_Nm": [
+     0.73,
+     1.21
+    ],
+    "hold_needs_Nm": 1.46,
+    "body_limit_Nm": 2.3,
+    "set_Nm": 1.5,
+    "never_over_Nm": 2.25
+   },
+   {
+    "barrel_mm": 29.5,
+    "first_touch_Nm": [
+     0.51,
+     0.84
+    ],
+    "hold_needs_Nm": 1.09,
+    "body_limit_Nm": 1.54,
+    "set_Nm": 1.25,
+    "never_over_Nm": 1.5
+   }
+  ]
+ }
+}
