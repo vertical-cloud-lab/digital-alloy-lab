@@ -1,0 +1,53 @@
+{
+ "what": "desktop-lpbf/pareto/chamber/sim/fit_checks.py wiegmann <SSN4161208.STEP>, rerun on the scratch merge of all 13 branches (never pushed) with the maker's STEP downloaded on 2026-12-29 (sha256 6d8ed7ee...b736384f); compared with the committed record of 2026-12-12 (2eafb0ae). The worktree's output file was restored afterwards.",
+ "committed_utc": "2026-12-12 08:25",
+ "rerun_utc": "2026-12-29 01:42",
+ "solids": [
+  37,
+  37
+ ],
+ "door_top_z": [
+  165.2,
+  165.2
+ ],
+ "opening_same": true,
+ "lists": {
+  "clashes": {
+   "committed": 3,
+   "rerun": 3,
+   "differing": []
+  },
+  "clashes_with_gantry": {
+   "committed": 10,
+   "rerun": 10,
+   "differing": []
+  },
+  "saginaw_studs": {
+   "committed": 4,
+   "rerun": 4,
+   "differing": []
+  },
+  "window_stack": {
+   "committed": 1,
+   "rerun": 1,
+   "differing": []
+  },
+  "through_wall_parts": {
+   "committed": 14,
+   "rerun": 14,
+   "differing": [
+    {
+     "pair": "('Wiegmann SSN4161208 body (891.9 cm3)', 'Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland')",
+     "committed": 1.8,
+     "rerun": 2.2
+    }
+   ]
+  },
+  "beam": {
+   "committed": 2,
+   "rerun": 2,
+   "differing": []
+  }
+ },
+ "note": "The script leaves out every part whose name starts 'Lid interlock' (its skip_names), so the lid switch against the clamps is tested separately in lid_switch_vs_clamps.py."
+}

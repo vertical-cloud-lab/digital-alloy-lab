@@ -1,0 +1,80 @@
+{
+ "roof_out_saginaw": 165.725,
+ "switch_at": [
+  132.0,
+  -107.4
+ ],
+ "parts": [
+  {
+   "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry ",
+   "bbox": {
+    "x": [
+     116.5,
+     147.5
+    ],
+    "y": [
+     -138.0,
+     -107.4
+    ],
+    "z": [
+     38.72,
+     143.72
+    ]
+   },
+   "hits": [
+    {
+     "wiegmann": "solid 36 (4.0 cm3), x 61..118 z 138..153",
+     "volume_mm3": 3.0
+    }
+   ],
+   "nearest": [
+    {
+     "box_gap_mm": -0.0,
+     "wiegmann": "body"
+    },
+    {
+     "box_gap_mm": 11.15,
+     "wiegmann": "solid 32 (4.7 cm3), x 74..105 z 139..161"
+    },
+    {
+     "box_gap_mm": 17.22,
+     "wiegmann": "door pan"
+    }
+   ]
+  },
+  {
+   "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the doo",
+   "bbox": {
+    "x": [
+     117.0,
+     147.0
+    ],
+    "y": [
+     -116.4,
+     -74.3
+    ],
+    "z": [
+     117.47,
+     168.72
+    ]
+   },
+   "hits": [],
+   "nearest": [
+    {
+     "box_gap_mm": -33.1,
+     "wiegmann": "body"
+    },
+    {
+     "box_gap_mm": -15.88,
+     "wiegmann": "door pan"
+    },
+    {
+     "box_gap_mm": -8.95,
+     "wiegmann": "solid 7 (85.2 cm3), x -206..150 z 157..163"
+    }
+   ]
+  }
+ ],
+ "wiegmann_door_front_edge_y": -90.18,
+ "wiegmann_door_outer_face_z": 164.85
+}

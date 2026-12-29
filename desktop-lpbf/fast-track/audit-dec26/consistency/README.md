@@ -87,7 +87,7 @@ machined as planned. The named changes:
 | Now, before the board or a function generator is connected to the laser | Measure the laser's gate input at its BNC (resistance, open-circuit voltage) and write it down; J3 stays unplugged until then | Sterling or whoever unpacks the laser | C-27 |
 | Now | Send IPG the back-reflection question with the serial number. The answer decides the 300 W ceiling, the 30 mm keep-out and whether the 400 W acceptance can run inside the return window | Sterling | C-08, C-21, C-22, C-16 |
 | About Dec 30, when the box lands | Check five things on it against its maker's CAD file (list under C-01): feet welded or bolted; the door's inner face above the floor with the clamps tight; the studs' thread and collar height; the gauge; the door's outline and the clamps' places | Sterling or a student | C-01 |
-| By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, eight frame cuts changed (support posts 3.2 mm shorter, back posts 3.2 mm longer, side diagonals 2.3 mm longer) and a cross plate through the feet's slots | Sterling | C-01c |
+| By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, eight frame cuts changed (support posts 3.2 mm shorter, back posts 3.2 mm longer, side diagonals 2.3 mm longer) and one new hole in each foot's overhang over the rail's T-slot | Sterling | C-01c |
 | By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord; a six-hole station with a PERMIT RESET button; the heartbeat's Pico, lead and a USB hub; drop the old piston's bracket pieces), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-14, C-28, C-29 |
 | By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change. Without it, a timer alone says the box is back at air before the lid opens, and nothing in the gas design moves or meters that air (C-35) | Sterling | C-26, C-35 |
@@ -371,7 +371,7 @@ named in its entry.
 
   | What | File, branch, commit | Drawn for the Saginaw | On the Wiegmann |
   |---|---|---|---|
-  | Six box programs: 39 holes and two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, `out/box.md`, PR 504 (`6c14cf4a`) | the door program zeroes on the outside corner of the door; two 20.12 mm cutouts for moved latches; the lid switch placed from the door's outer face | run as posted, every door hole lands 15 to 23 mm off, the Ø94 window bore included. The cutouts have no use. The lid switch's body overlaps the end of a clamp's bracket by 1.5 mm, and its key has 10 to 15 mm further to reach. The wall and floor programs zero on faces that are the same, but with the feet on the box cannot stand on its end as two of them ask (C-01e) |
+  | Six box programs: 39 holes and two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, `out/box.md`, PR 504 (`6c14cf4a`) | the door program zeroes on the outside corner of the door; two 20.12 mm cutouts for moved latches; the lid switch placed from the door's outer face | run as posted, every door hole lands 15 to 23 mm off, the Ø94 window bore included. The cutouts have no use. The lid switch overlaps the end of a clamp's bracket (3.0 mm³, 1.5 mm along the wall: [`checks/lid_switch_vs_clamps.py`](checks/lid_switch_vs_clamps.py)), and its key's bracket has 11 to 16 mm of door under it in place of 26 mm. The wall and floor programs zero on faces that are the same, but with the feet on the box cannot stand on its end as two of them ask (C-01e) |
   | Deck plate MK-01 | `fab/parts.py` `mk01()`, PR 294 (`fbc41e0a`), and the posted programs `O10101`, `O10102`, PR 504 (`74ff6706`) | four Ø5.5 holes with counterbores for "#10 panel studs". The model has the studs Saginaw's STEP shows: the front two cleared Ø18 under clamp cups, the back two cut off (`cad/ft_model.py` lines 1326-1330 and 1440-1456, `755ca3e0`) | the same studs, so the shop file's holes fit neither box; the cups need 12.7 mm more depth and are not a made piece (C-01b) |
   | Frame rails under the box | `cad/ft_model.py` `rail_dy` (`755ca3e0`); `cad/README.md` line 337 (`c266f224`); Jan 4 list rows B0023, B0376, B0042 | rails 10.50 in. apart under the back's four holes; M6 sealing washers for those screws | no back holes; the feet lie on the rails, their slots 12.7 mm inside the rails' center lines (C-01c) |
   | Cover-slide holder cover MK-02e and beam tube MK-10a | `fab/parts.py` on PR 504 (`7cc6aa68`); programs `O10251`, `O10252`, `O11011`, `O11012` (`74ff6706`) and `O31011` (`c1ce8c4e`); Jan 4 list row B0057 buys MK-02e cut outside, "26.6 tall" | 26.6 mm tall and 108.9 mm long, from the door's inner face at 226.52 mm (`ef_saginaw.py` `LID_IN`) | about 25.8 mm and 109.7 mm (C-01f) |
@@ -381,7 +381,11 @@ named in its entry.
 - **The frame (C-01c).** The Wiegmann's back has no holes on the STEP, under the feet or anywhere else, so the feet
   are welded or bonded on, not screwed. The chamber study says to leave them off; that means grinding four
   stainless feet off a new box and drilling its back on the Saginaw's 10.50 x 14.50 in. pattern. If they stay, the
-  box rides 3.18 mm higher on rails that are already in the right place under them. I ran the repo's own
+  box rides 3.18 mm higher on rails that are already under them: the rails are 30 mm wide, 580 mm long and
+  centered 133.35 mm out (`cad/ft_model.py` lines 959-965), and each foot spans 95.25 to 146.05 mm out and reaches
+  31.75 mm past the box's end. The feet's own slots are 12.7 mm inboard of the rails' T-slots, so one new hole in
+  each foot's overhang, over the T-slot, would hold the box down with no hole in the box itself (calculated from
+  the STEP and the model; not drawn anywhere). I ran the repo's own
   `fab/parts.py` with the rails' top lowered by 3 mm ([`checks/box_sensitivity.py`](checks/box_sensitivity.py)):
   no made piece changes, and three of the frame's cut-to-length rows do, eight cuts in all: the two back posts
   (561.0 to 564.0 mm), the four support posts (148.0 to 145.0 mm) and the two side diagonals (439.8 to 442.0 mm).
@@ -899,6 +903,12 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   changed it, and the frame's cut list unchanged ([`checks/pieces_by_head.json`](checks/pieces_by_head.json)).
   What does not follow by itself is everything generated from that source: programs, flat patterns, STEP files
   and the list's rows (C-10, C-33, C-34).
+- **The Dec 12 fit of the Wiegmann still holds on today's design.** I reran the chamber study's fit check on my
+  scratch merge of all 13 branches, with the STEP I downloaded: the same 37 solids, the same opening, and the same
+  clash lists as the committed Dec 12 record, to one cable's 0.4 mm³
+  ([`checks/fit_check_rerun.json`](checks/fit_check_rerun.json)). So nothing drawn since Dec 12, on any branch,
+  adds a clash with this box. That script leaves the lid switch out; I tested it separately, and it touches a
+  clamp's bracket (C-01e).
 - **Generated files against their own source, branch by branch:** on PRs 294, 504 and 517 all nine committed
   flat patterns and every row of the committed piece table (`fab/out/pieces.json`) match what that branch's
   source draws. PR 511 is the exception: it changed the hopper walls and regenerated neither
@@ -1115,7 +1125,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it) |
+| [`checks/`](checks/) | my own calculations and runs, each with its output: `exhaust_pressure` (C-07), `dump_circle` and `dump_small_circle` (C-08: power on the dump lens's rim), `dump_circle_controller` (C-08: which circles PR 556's rules accept), `programs_vs_controller` (C-21), `box_sensitivity` (C-01f: which made parts and frame cuts follow the box), `pieces_by_head.json` (every made piece built from four branches' own source and compared: C-10, C-31, C-32, C-33), `committed_geometry` (C-34: the 67 committed STEP files against the pieces built from source), `flat_patterns` (C-34, C-10: the committed flat patterns and piece table against the source), `piston_stack` (C-13), `decay_marks` (C-11), `merged_cap` (M4), and Mouser's stock for the contested parts; `wiegmann_step` (C-01: the maker's STEP of the Wiegmann measured, and PR 504's 41 box features tested against it); `lid_switch_vs_clamps` (C-01e) and `fit_check_rerun` (the Dec 12 fit check rerun on the scratch merge); `keepout_share` (C-22) |
 | [`earlier-reviews.md`](earlier-reviews.md), `.csv`, [`earlier_reviews.py`](earlier_reviews.py) | each finding against the four earlier reviews |
 | [`reviews/`](reviews/) | the two helpers' label tables and notes behind that comparison |
 | [`reviews/recheck-at-source.csv`](reviews/recheck-at-source.csv) | a third helper's cold re-read of every must-fix and should-fix row at its source (Dec 29): verdict, what differs, evidence |
