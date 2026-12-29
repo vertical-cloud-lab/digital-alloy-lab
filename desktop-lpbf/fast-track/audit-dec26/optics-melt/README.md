@@ -25,7 +25,7 @@ cost about a week or about $500. The rest is **later**.
 | # | Rating | What goes wrong | Smallest fix | Who, by when |
 |---|---|---|---|---|
 | F1 | **must-fix** | The used head's input turret holds a lens of unknown focal length, between the collimator and the galvo mirrors. The plan's only word on it is "set to infinity". A lens that once collimated a bare fiber's cone would focus the IPG collimator's 5 mm beam inside the head | Before anything above the guide laser: look into the turret and take the lens cell out (or measure it). Pass mark with the guide beam: about 5 mm across at the head's exit and still about 5 mm one meter on | Whoever unpacks the head; before S1's alignment, and written into the arrival checks now |
-| F2 | **should-fix** | The supervisor's default back-reflection rule cuts each hatch line at the point nearest the lens axis and runs both halves toward it. On the T3 flat bars that puts 6,000 to 14,000 pairs of vector ends, with no overlap and no sky writing, inside each machined gauge section. As planned there are none | For tensile builds, hatch only at 50° to 60° either side of the bar's axis (30° to 60° for upright bars): the seam then misses every gauge section, with no code change. For coupons, overlap the halves and retune the off delay; section one seam before any tensile build | Recipe and `ftctl` owners; before the first tensile build (late January). It touches no order |
+| F2 | **should-fix** | The supervisor's default back-reflection rule cuts each hatch line at the point nearest the lens axis and runs both halves toward it. On the T3 flat bars that puts 6,000 to 14,000 pairs of vector ends, with no overlap and no sky writing, inside each machined gauge section. As planned there are none | For tensile builds, hatch only at 50° to 60° either side of the bar's axis (30° to 60° for upright bars): the seam then misses every gauge section, with no code change. For coupons, overlap the halves and retune the off delay; section one seam before any tensile build | Commissioning owner before the first pads (PR 508's check 15, where the nominal pad sits on the seam); recipe and `ftctl` owners before the first tensile build (late January). It touches no order |
 | F3 | **should-fix** | The first-light focus ladder steps the plate ±1 mm. The beam's Rayleigh range is 3.88 mm, so the spot changes 3 % across the whole ladder: it cannot find the focus. No commissioning check has a focus pass mark or a hot-against-cold focus test | Ladder from −8 to +8 mm in 1 mm steps (or one line on a plate tilted 10°); pass mark ±1 mm; repeat after 5 min of hatching at 255 W | Commissioning (PR 508) owner; before S2 |
 | F4 | **should-fix** | The f-theta lens's own heating is not in the fast-track plan. Its glass and CW rating are not published. For crown glass my model gives 0.3 to 1.5 Rayleigh ranges of focus shift while hatching at 255 W, astigmatic and changing within a layer, and 6 to 20 mm for a beam parked at 400 W | Measure it: F3's hot-against-cold ladder at S2. Buy nothing until it is measured. The CAD already lets the head go about 4 mm down and 20 mm up with the beam tube closed | Commissioning owner at S2 |
 | F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts 94 to 98 % of the power on the lens's rim and holder, and without the lens it is about five times Kentek's 150 W/cm². The README says to park the beam instead, which the supervisor's 100 mm/s floor refuses | One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only); the target 155 mm below the lens (120 W/cm²); a burn-paper check of the spot first | Commissioning owner; by the Dec 30 decision on how S2 runs |
@@ -107,6 +107,12 @@ paper, before first light. Nothing else in this topic touches an order or machin
     the axis, takes the most (`seam_figure.py`).
   - For three upright blanks on the Ø40 (PR 562's first tensile build, my own placement) the seam crosses each 6 × 6 mm
     gauge cross-section on 11 to 12 % of layers, about 120 of the 1,067 layers in the reduced section.
+  - It reaches commissioning first. PR 508's check 15 (c7437d4, `commission.pad_layer`) melts six 5 × 5 mm pads
+    hatched along X and turned inward. Pads B and E sit at x = 0, straight in front of the lens axis, so all 50
+    hatch vectors in each are cut at mid-pad (`pads_seam.py`). Pad B is the nominal set. Check 15 then sections
+    pad B "across the hatch at mid-pad", which is the plane of the seam, and asks for 95 % of its area continuous;
+    the seam alone leaves 6 % bare. The check's rule "if B fails and A passes" would then carry the wrong hatch
+    spacing to the coupons. Hatched 22° or more from X, no pad is cut.
   - This scan path has RTC-style delays and no sky writing (PR 653's `firmware-requirements.md` FW-14: 250 µs on,
     500 µs off). I simulated the melt at a vector's end with the mirror lagging the command by the head's 0.5 ms
     tracking error (`seam_melt.py`: a transient Gaussian source on a half-space, conduction only):
@@ -148,13 +154,15 @@ paper, before first light. Nothing else in this topic touches an order or machin
     avoids it: in `_turn`, run each half about 0.15 mm past the cut, and set the off delay from the measured lag
     (or ramp the power down over the last 0.2 mm, the remedy in Martin 2019). Then section one coupon through a
     seam before any tensile build.
+  - Commissioning pads (PR 508's check 15): hatch them 30° or more from X, or move the middle column off x = 0.
   - Keep the rule on. The design's own return study finds 16 to 26 W into the fiber's core with scan directions
     unrestricted (`shop/rubber-duck-dec18.md` §2), so dropping it is not the fix. My cold draft offered that as an
     option; I withdrew it after reading that study.
   - A way to recognize it: on the density cubes the seam crosses a cube on roughly one layer in eight. Pores lying
     along lines that point at the lens axis are this seam, not the parameter set.
-- **Who, when:** the recipe owner for the angles, the `ftctl` owner for the ends. Before the first tensile build;
-  the list-size effect matters to the scan controller now.
+- **Who, when:** the commissioning owner for the pads, before check 15 (the first melt on powder); the recipe
+  owner for the angles and the `ftctl` owner for the ends, before the first tensile build. The list-size effect
+  matters to the scan controller now.
 
 ### F3. The focus ladder cannot find the focus (should-fix)
 
@@ -776,6 +784,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `published_sets.py` | energy per length, per volume and per spot diameter for the plan and for published AlSi10Mg sets; defocus at which the plan leaves the published window | none needed: arithmetic |
 | `backreflect.py` | overlap of a returned beam with the fiber's mode for a flat and a curved reflecting surface; where a mirror-like return lands | numeric overlap equals the closed form (0.01246) |
 | `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
+| `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
 | `seam_angles.py` | the hatch angles at which the inward rule's seam misses each gauge section, for the flat and the upright bars | the rule itself on generated hatches: 180, 69, 0 and 0 end pairs a layer at 0°, 30°, 53° and 127° |
 
 Run each with Python 3, numpy and scipy (matplotlib for the figure): `python <script>`; outputs go to `out/`.
