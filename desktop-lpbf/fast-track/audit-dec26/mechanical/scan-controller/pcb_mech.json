@@ -1,0 +1,452 @@
+{
+"study-rev-a1/round4/scan-controller.kicad_pcb": {
+"edge_bbox": [
+-6.75,
+-5.4,
+166.0,
+100.0
+],
+"parts": [
+{
+"lib": "Module:RaspberryPi_Pico_SMD",
+"ref": "A1",
+"x": 139.2,
+"y": 15.5,
+"rot": -90.0
+},
+{
+"lib": "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+"ref": "J1",
+"x": 147.96,
+"y": 90.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+"ref": "J2",
+"x": 53.62,
+"y": 87.9,
+"rot": 0.0
+},
+{
+"lib": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+"ref": "J3",
+"x": 93.285,
+"y": 92.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+"ref": "J4",
+"x": 120.88,
+"y": 92.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+"ref": "J6",
+"x": 14.0,
+"y": 15.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+"ref": "J7",
+"x": 83.3625,
+"y": 18.95,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "J9",
+"x": 53.75,
+"y": 33.125,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "JP1",
+"x": 160.79,
+"y": 29.5,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "JP2",
+"x": 90.15,
+"y": 27.25,
+"rot": -90.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH1",
+"x": 5.0,
+"y": 5.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH2",
+"x": 5.0,
+"y": 93.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH3",
+"x": 161.0,
+"y": 93.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH4",
+"x": 106.0,
+"y": 5.0,
+"rot": 0.0
+},
+{
+"lib": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+"ref": "SW2",
+"x": 60.0,
+"y": 35.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
+"ref": "U1",
+"x": 152.0,
+"y": 37.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+"ref": "U10",
+"x": 66.0,
+"y": 13.0,
+"rot": 0.0
+},
+{
+"lib": "Package_TO_SOT_SMD:SOT-23-5",
+"ref": "U11",
+"x": 78.0,
+"y": 18.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+"ref": "U12",
+"x": 66.0,
+"y": 23.0,
+"rot": 0.0
+},
+{
+"lib": "Package_TO_SOT_SMD:SOT-23-5",
+"ref": "U13",
+"x": 88.0,
+"y": 18.0,
+"rot": 0.0
+}
+]
+},
+"study-rev-a1/round6/scan-controller.kicad_pcb": {
+"edge_bbox": [
+-6.75,
+-5.4,
+166.0,
+100.0
+],
+"parts": [
+{
+"lib": "Module:RaspberryPi_Pico_SMD",
+"ref": "A1",
+"x": 139.2,
+"y": 15.5,
+"rot": -90.0
+},
+{
+"lib": "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+"ref": "J1",
+"x": 147.96,
+"y": 90.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+"ref": "J2",
+"x": 53.62,
+"y": 87.9,
+"rot": 0.0
+},
+{
+"lib": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+"ref": "J3",
+"x": 93.285,
+"y": 92.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+"ref": "J4",
+"x": 120.88,
+"y": 92.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+"ref": "J6",
+"x": 14.0,
+"y": 15.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+"ref": "J7",
+"x": 83.3625,
+"y": 18.95,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "J9",
+"x": 53.75,
+"y": 33.125,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "JP1",
+"x": 160.79,
+"y": 29.5,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "JP2",
+"x": 90.15,
+"y": 27.25,
+"rot": -90.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH1",
+"x": 5.0,
+"y": 5.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH2",
+"x": 5.0,
+"y": 93.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH3",
+"x": 161.0,
+"y": 93.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH4",
+"x": 106.0,
+"y": 5.0,
+"rot": 0.0
+},
+{
+"lib": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+"ref": "SW2",
+"x": 60.0,
+"y": 35.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
+"ref": "U1",
+"x": 152.0,
+"y": 37.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+"ref": "U10",
+"x": 66.0,
+"y": 13.0,
+"rot": 0.0
+},
+{
+"lib": "Package_TO_SOT_SMD:SOT-23-5",
+"ref": "U11",
+"x": 78.0,
+"y": 18.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+"ref": "U12",
+"x": 66.0,
+"y": 23.0,
+"rot": 0.0
+},
+{
+"lib": "Package_TO_SOT_SMD:SOT-23-5",
+"ref": "U13",
+"x": 88.0,
+"y": 18.0,
+"rot": 0.0
+}
+]
+},
+"kicad/scan-controller.kicad_pcb": {
+"edge_bbox": [
+-6.75,
+-5.4,
+166.0,
+100.0
+],
+"parts": [
+{
+"lib": "Module:RaspberryPi_Pico_SMD",
+"ref": "A1",
+"x": 139.2,
+"y": 15.5,
+"rot": -90.0
+},
+{
+"lib": "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+"ref": "J1",
+"x": 147.96,
+"y": 90.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+"ref": "J2",
+"x": 53.62,
+"y": 87.9,
+"rot": 0.0
+},
+{
+"lib": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+"ref": "J3",
+"x": 93.285,
+"y": 92.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+"ref": "J4",
+"x": 120.88,
+"y": 92.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+"ref": "J6",
+"x": 14.0,
+"y": 15.0,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+"ref": "J7",
+"x": 83.3625,
+"y": 18.95,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "J9",
+"x": 53.75,
+"y": 33.125,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "JP1",
+"x": 160.79,
+"y": 29.5,
+"rot": 0.0
+},
+{
+"lib": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"ref": "JP2",
+"x": 90.15,
+"y": 27.25,
+"rot": -90.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH1",
+"x": 5.0,
+"y": 5.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH2",
+"x": 5.0,
+"y": 93.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH3",
+"x": 161.0,
+"y": 93.0,
+"rot": 0.0
+},
+{
+"lib": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+"ref": "MH4",
+"x": 106.0,
+"y": 5.0,
+"rot": 0.0
+},
+{
+"lib": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+"ref": "SW2",
+"x": 60.0,
+"y": 35.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
+"ref": "U1",
+"x": 152.0,
+"y": 37.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+"ref": "U10",
+"x": 66.0,
+"y": 13.0,
+"rot": 0.0
+},
+{
+"lib": "Package_TO_SOT_SMD:SOT-23-5",
+"ref": "U11",
+"x": 78.0,
+"y": 18.0,
+"rot": 0.0
+},
+{
+"lib": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+"ref": "U12",
+"x": 66.0,
+"y": 23.0,
+"rot": 0.0
+},
+{
+"lib": "Package_TO_SOT_SMD:SOT-23-5",
+"ref": "U13",
+"x": 88.0,
+"y": 18.0,
+"rot": 0.0
+}
+]
+}
+}

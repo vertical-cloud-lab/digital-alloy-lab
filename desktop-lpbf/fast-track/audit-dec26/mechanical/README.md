@@ -129,6 +129,7 @@ If the box turns out to be 16 ga (1.5 mm) rather than 14 ga (1.9 mm), measured w
 | Every level measured from the inside floor (deck, bed, rod, port plate) | as modeled | 0.4 mm shift of the floor against the outside, inside heights unchanged because the deck sits on the inside floor | none; the head's height is set at assembly |
 | Screw and gland grip through a wall (window ring's 8 x M3, bulkheads, glands, sealing washers) | as modeled (the Saginaw's wall was the same) | 0.4 mm less grip: inside the washers' and gaskets' range | none |
 | Floor and lid stiffness under the purge pressure (plate stiffness goes with thickness cubed) | lid center 0.08 to 0.27 mm at +10 mbar, 0.4 to 1.3 mm at +50 mbar; floor 0.14 to 0.47 and 0.7 to 2.3 mm | about twice that (1.9³/1.5³ = 2.0): lid 0.75 to 2.5 mm at +50 mbar | none at the working +10 mbar. Give the beam tube 1 to 1.5 mm of end gap either way (O-9), and 2 mm if the box is 16 ga (`stacks/stacks.py`) |
+| Overpressure with the exhaust blocked (M-22, added after the comparison) | the floor starts to yield at about +190 mbar, the lid at +250, 2 to 3 s after +10 mbar at the capped flow | about +125 and +160 mbar; the floor about 1.5 s after +10 mbar | none beyond M-22: the relief protects either gauge, if it is fitted and proven before the first purge |
 | Window stack on the lid: the lid skin carries the Ø120 rings and the beam tube's lower half | reference | half the stiffness; a tilted window moves the beam little | none: the rings stiffen the skin where they sit |
 | Stalled-beam burn-through margin of the walls and lid | reference | thinner wall, shorter time | **for the safety audit** (not rated here) |
 | Tapping into the wall (if any thread is cut straight into sheet) | 1.9 mm gives under two M4 threads | less | none found drawn; use nuts or rivet nuts |
@@ -913,6 +914,11 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
   "to reach the slots' centers", but the number it starts from is already the center, so the eight taps sit at
   the +x ends of the slots and the stage's 2.75 mm of slide is all toward +x. Move them 1.4 mm toward -x if the
   deck is redrawn (M-03).
+- The scan controller's round 6 (PR 653, 43c39a4, `study-rev-a1/round6/`), the round to be ordered, fits the
+  enclosure designed for it. Its outline, four mounting holes, connectors J1 to J9, Pico and button sit where
+  round 4's do, and where the routed board's do in `kicad/`, which the Hammond 1590D design (`enclosure/`) was
+  checked against: 20 of 20 positions equal (`scan-controller/pcb_mech.py`, run on the three `.kicad_pcb` files).
+  So the box's cutouts, standoffs and cables carry over. The board itself was not reviewed.
 - The process fiber has a drawn route with supports on the Jan 4 list, bent at 145 mm against the 100 mm
   (unstressed) and 200 mm (stressed) the README cites from IPG's user guide; the guide itself was not read here.
 
