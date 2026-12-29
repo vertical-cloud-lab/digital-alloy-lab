@@ -39,6 +39,7 @@ cost about a week or about $500. The rest is **later**.
 | F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 2.9 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build | Commissioning owner; before S1 |
 | F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design has the requirement in its I/O list, a hose drawn from the head to a free end marked "the air supply", and the tubing on the Jan 4 list. Nothing is at the other end: no source, filter, regulator, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the Jan 4 list (coalescing filter, regulator, flowmeter, fitting), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
 | F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, but end in SCANLAB's correXion, which the custom controller cannot use | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
+| F15 | later (cheap) | The back-reflection rule turns the hatch toward the lens axis but exempts contours, and every closed contour runs outward somewhere. By the design's own return table, scaled to the contour's 150 W, that is up to 7.4 W into the fiber's core on the flat bars and about 10 W on pads and coupons, against 2.6 W for the turned hatch; a 1° head tilt leaves five sixths of it. The table is a worst case over pool shapes, and my own estimate for a pool as deep as the contour's is far lower | Tensile blanks are machined on every face: build them without a contour. For coupons and pads, split each contour where it runs tangent to the lens axis and run both halves toward the axis; then check contours like hatch | Recipe and `ftctl` owners; before the first pads. It also bears on F10's decision |
 
 Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
 F13 (one small line to add). F1 and F14 are the two that could damage the used laser or head; both are fixed on
@@ -487,6 +488,9 @@ paper, before first light. Nothing else in this topic touches an order or machin
     when "the back reflected power exceeded the preinstalled maximal applicable level". So nobody knows yet whether
     4 W is a damaged laser, a stopped build or nothing; the question to IPG is written and, per the review, not
     sent.
+  - One more input to the decision: the tilt does little for scans that run outward (the study's own column:
+    29 W level, 24 W at 1°), and contours are exempt from the direction rule. By the same table the contour
+    returns more than the hatch with or without the tilt (F15), and running contours inward costs nothing.
 - **How I know:** read on the files; the 5.2 mm is trigonometry and matches the README. Confirmed a second way on
   the CAD's own numbers: the tube's lower counterbore is Ø92 on a Ø91 spigot (0.5 mm radial play) and both
   spigots are 3 mm long, so a collar that moves 5.2 mm sideways or leans 1.5 mm across its Ø88 cannot seat.
@@ -507,7 +511,8 @@ paper, before first light. Nothing else in this topic touches an order or machin
   mm of beam diameter. My model gives a 134 × 59 µm pool at 130 W. The published floor is 2,000 W/mm (Leis 2021), and a contour at 194 J/m left an
   open lack-of-fusion defect and Ra 9 µm in Van der Rest 2025.
 - **Effect:** none on machined bars. On 10 mm coupons weighed for density, open pores at the skin lower the reading.
-- **Fix:** one coupon with a 200 W contour, and judge density on a polished section as well as by weighing.
+- **Fix:** one coupon with a 200 W contour, run toward the lens axis (F15), and judge density on a polished
+  section as well as by weighing.
 
 ### F12. S1 reads the field's scale in red light (later)
 
@@ -609,12 +614,14 @@ paper, before first light. Nothing else in this topic touches an order or machin
   - My overlap model (`backreflect.py`, `grid_keepout.py`): a mirror-like flat spot on the axis returns all it
     reflects into the core. The cross at (0, −25), 4.4 mm away at its nearest, returns about 2 % (7 % at most);
     the other ten under 0.3 %. So the hazard is one cross, and to a much smaller degree a second.
-  - Is the spot mirror-like? Anodized sheet is not: its roughness scatters the return, and scattered light
-    couples of the order of 0.01 % into the core (my estimate from the mode's solid angle). But the mark melts the metal
-    under the anodize if a quarter or more of the 40 W is absorbed (peak 500 °C at 20 % absorbed, 740 °C at 30 %,
-    1,210 °C at 50 %; the alloys melt near 600 °C), and a melt surface is smooth. The procedure's own aim, "the
-    anodizing should whiten without a deep cut", is tuned on the second plate, so nobody knows yet which side of
-    melting the mark is on.
+  - Is the spot mirror-like? That depends on the sheet's roughness inside the 76 µm spot, which nobody has
+    measured. The coherent share of a reflection is exp(−(4πσ/λ)²): 0.4 % at 0.2 µm rms, a quarter at 0.1 µm,
+    70 % at 0.05 µm. Black dye absorbs little at 1,070 nm. What is scattered couples of the order of 0.01 % into
+    the core (my estimate from the mode's solid angle).
+  - The mark also melts the metal under the anodize if a quarter or more of the 40 W is absorbed (peak 500 °C at
+    20 % absorbed, 740 °C at 30 %, 1,210 °C at 50 %; the alloys melt near 600 °C), and a melt surface that shallow
+    is smooth and nearly flat. The procedure's own aim, "the anodizing should whiten without a deep cut", is tuned
+    on the second plate, so nobody knows yet which side of melting the mark is on.
   - Each arm is 1.2 mm at 500 mm/s: the beam is on the axis for about 5 ms.
 - **What it could cost.** IPG's user guide names the fault, "the back reflected power exceeded the preinstalled
   maximal applicable level", with the advice to check that "there are no surfaces, which can lead to the high
@@ -634,6 +641,52 @@ paper, before first light. Nothing else in this topic touches an order or machin
     (they differ in all three: 73 crosses at 50 W and ±50 µm against 113 at 40 W and ±75 µm).
   - The same holds for the larger grid that F12 asks for before a T3 build.
 - **Who, when:** the `ftctl` owner (PR 556) and the commissioning owner (PR 508); before the grid is burned at S2.
+
+### F15. Contours are exempt from the back-reflection rule (later, cheap)
+
+- **Place:** `control/ftctl/backref.py` (499a3a4), module docstring and `violations`: "Contours (kind 1) are
+  exempt: a closed loop must point outward somewhere." The design's return study,
+  `desktop-lpbf/analysis/optics/back-reflection/README.md` §10.4 and `out/pool_direction.json`, gives the worst
+  return into the fiber's core at 400 W against the angle between the scan direction and straight outward: 29 W
+  straight outward, 4.1 W from 90° on, over the blanks. Its tilt table has a column "Core, any hatch direction":
+  29 W with the head level, 24 W at 1°, 9.3 W at 3°. Neither the study nor any review says what the exempt
+  contours return.
+- **What it adds up to,** using the study's own table scaled to each vector's power (`contour_return.py`; the
+  table is the design's, the walk over the committed T3 file is mine):
+
+  | | Worst return into the core | Where |
+  |---|---:|---|
+  | hatch, turned inward, 255 W | 2.6 W | 16 to 20 mm from the axis; 0.6 W beyond 30 mm |
+  | contours of the three flat bars, 150 W | 7.4 W | bar 1's long side, 24° from straight outward |
+  | a contour that runs straight outward, 150 W | 9.7 to 10.8 W | 16 to 40 mm from the axis: every pad, cube and upright bar on the Ø40 has such a stretch |
+  | the same with the head tilted 1° | about 9 W | the study's "any hatch direction" column, scaled |
+
+  - On the flat bars the contours spend 0.05 s a layer above the hatch's worst and 0.02 s above 4.1 W, of 0.88 s
+    of contour.
+  - So by the design's own table, once the hatch is turned, the contour is the largest return in every layer, and
+    the tilt that F10 is about barely touches it.
+- **How much to believe the table.** It is a worst case "over depth 1-20 µm, width 40-60 µm": its worst pools are
+  1 µm deep, nearly flat mirrors. A flat facet that faces the lens returns everything; a curved one returns
+  1/(1 + (z_R/R_c)²) of it, which is 7 % at a 1.2 mm radius of curvature (the table's 29 W) and 0.01 % at the
+  40 µm that a pool 59 µm deep and 134 µm wide has (my model's contour pool, `melt.py`). On that estimate the
+  real return is well under 0.1 W, for the contour and for the hatch alike. I cannot check that on hardware, and
+  the study says a rippled pool can return more.
+  - Either way the rule is inconsistent with itself: if the table is the yardstick that justifies turning the
+    hatch and tilting the head, the contour breaks it by a factor of three to four; if it is not, neither is
+    needed for the reason given.
+- **How I know:** the exemption is read in the code; the watts are the design's own table applied to the committed
+  build with my code; the second estimate is my overlap formula (`backreflect.py`), which is the same physics
+  with a realistic curvature. Suspected, not measured.
+- **Smallest fix:**
+  - The tensile blanks are machined on every face, so a contour does nothing for them: build flat and upright
+    blanks without one. That also removes F11 from the tensile builds.
+  - For pads and coupons, split each contour at the two points where it runs tangent to the lens axis and run
+    both halves toward the axis, as `make_inward` does for hatch; then drop the exemption and check contours like
+    hatch. A square pad's contour then has two starts at its far corner and two ends at its near corner.
+  - Until then, watch the laser's back-reflection status bit on the first pads (PR 508's check 15 already asks
+    for "STA bit 3 clear" during the scan): a trip on the contour and not on the hatch is this.
+- **Who, when:** the recipe owner (no contour on blanks) and the `ftctl` owner (contours inward); before the
+  first pads.
 
 ## 3. Checked and found fine
 
@@ -745,6 +798,7 @@ findings; I read the passages it pointed to myself before writing this.
 | F12 | **partly known** | The Dec 18 review §6 notes that the guide beam is red and the lens's lateral color unpublished, for centering the dump lens | Its size, and what it does to check 1's scale mark |
 | F13 | **new** | The requirement is in `control/io-list.csv` and the hose is drawn; PR 653's review evidence quotes the requirement; no review noticed that nothing supplies it | The missing supply, the maker's condition on the 1,500 W rating, the size of the effect |
 | F14 | **new** (the rule is known and kept in PRs 505 and 508, and broken on PR 556) | PR 508's check 7 and PR 505's rule 9 leave the keep-out crosses out. PR 653's system review ran PR 508's 9 × 9 grid through the controller and did not look at PR 556's | That the controller's own grid has the cross, and that the other two versions end in a SCANLAB tool the custom controller cannot use |
+| F15 | **new** | The exemption is written in `backref.py`; the return study has an "any hatch direction" column; no review applies it to the contours | All of it |
 
 ### 6.2 Earlier conclusions I think are wrong, or not supported
 
@@ -772,8 +826,9 @@ findings; I read the passages it pointed to myself before writing this.
    collar is clamped on the lens body, so it moves with the nose (F10). Not wrong as an intent; it needs a new
    collar that the action does not list.
 5. **The Dec 18 review §2: 4.1 W into the core "against a 1 W estimate".** The 1 W is a fiber-fuse estimate from
-   the return study's notes, not a figure from IPG, and IPG's guide describes a factory-set trip. The comparison
-   is not supported either way until IPG answers (F10).
+   the return study's notes, not a figure from IPG, and IPG's guide describes a factory-set trip. The 4.1 W is
+   the worst over pool shapes that include pools 1 µm deep, and it leaves out the contours, which by the same
+   table return more (F15). The comparison is not supported either way until IPG answers (F10).
 6. **The Dec 18 review §6 and the README: the dump's target "drawn at 140" with "26.1 mm, 150 W/cm²".** Those two
    numbers belong to 137 mm; at 140 mm the review's own table and my calculation give 26.6 mm and 144 W/cm². A
    slip, with no consequence.
@@ -803,8 +858,8 @@ Listed so the combined audit sees them; I did not re-derive these.
 - F7: the review's ray-traced clipping replaces mine as the figure to use; the Ø90 re-bore suggestion is withdrawn.
 - F10: rewritten around the Jan 4 list and the collar; my claim that the cone runs out of margin in the tube is
   withdrawn.
-- F12 and F13 are new since the cold pass, from the makers' documents. F14 is new since the cold pass too, found
-  when I checked how the custom controller corrects the field.
+- F12 and F13 are new since the cold pass, from the makers' documents. F14 and F15 are new since the cold pass too: F14 from
+  checking how the custom controller corrects the field, F15 from asking what the direction rule leaves out.
 
 ## 7. The checks
 
@@ -820,6 +875,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `seam_figure.py` | draws `img/inward-seam-t3.png` from `inward_seam.py`'s counts | none |
 | `published_sets.py` | energy per length, per volume and per spot diameter for the plan and for published AlSi10Mg sets; defocus at which the plan leaves the published window | none needed: arithmetic |
 | `backreflect.py` | overlap of a returned beam with the fiber's mode for a flat and a curved reflecting surface; where a mirror-like return lands | numeric overlap equals the closed form (0.01246) |
+| `contour_return.py` | walks the contours of the committed T3 build in 1 mm pieces and applies the design's own table of return against scan direction, scaled to each vector's power | the turned hatch comes out at 90° or more from outward everywhere, and at the study's own 4.1 W scaled to 255 W |
 | `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
 | `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
 | `short_marks.py` | marks short enough to be refused as still exposures, per layer, before and after the inward rule | 72 and 236 layers against the 84 and 242 that PR 653's review reports with its fuller rule |
