@@ -38,7 +38,7 @@ cost about a week or about $500. The rest is **later**.
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
 | F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 2.9 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build (PR 556's notes already ask for that one) | Commissioning owner; before S1 |
 | F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design has the requirement in its I/O list, a hose drawn from the head to a free end marked "the air supply", and the tubing on the Jan 4 list. Nothing is at the other end: no source, filter, regulator, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the Jan 4 list (coalescing filter, regulator, flowmeter, fitting), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
-| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, and PR 505 says in a clause not to use PR 556's grid for this reason; but both end in SCANLAB's correXion, which the custom controller cannot use, and the code and its document are unchanged | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
+| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py` and `calibration.md`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, and its orientation mark 2 to 5 mm from the axis, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's and PR 505's versions of the same step leave those crosses out, and PR 505 says in a clause not to use PR 556's grid for this reason; but both end in SCANLAB's correXion, which the custom controller cannot use, and the code and its document are unchanged | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7, PR 505's A11 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
 | F15 | later (cheap) | The back-reflection rule turns the hatch toward the lens axis but exempts contours, and every closed contour runs outward somewhere. By the design's own return table, scaled to the contour's 150 W, that is up to 7.4 W into the fiber's core on the flat bars and about 10 W on pads and coupons, against 2.6 W for the turned hatch; a 1° head tilt leaves five sixths of it. The table is a worst case over pool shapes, and my own estimate for a pool as deep as the contour's is far lower | Tensile blanks are machined on every face: build them without a contour. For coupons and pads, split each contour where it runs tangent to the lens axis and run both halves toward the axis; then check contours like hatch | Recipe and `ftctl` owners; before the first pads. It also bears on F10's decision |
 
 Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
@@ -664,6 +664,12 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     counted, before I had read that clause (the citation check found it). So the hazard is known to the
     procedure's author, two of the three documents have it right, and the third is the one that ships with the
     controller.
+  - The grid's orientation mark is nearer still. `grid_layer` draws an "L" 1.5 mm up and right of "the
+    lowest-left point", which it finds by sorting on y and then x. `calibration.md` calls that "the corner
+    cross", but in a round grid the lowest point is the bottom node, which is the cross on the lens axis. So the
+    L (4.5 mm of marking, 9 ms at 500 mm/s) lies 2.1 to 4.7 mm from the axis, where my overlap model puts a
+    mirror-like return at 17 to 31 % of what is reflected, averaged along the mark, and 38 to 54 % at its corner
+    (`grid_keepout.py`). PR 505's count of 12 points does not include it.
   - PR 556's grid goes to the controller directly (`card.load_layer`), not through the supervisor, so the
     keep-out is never checked. The controller's own field check (FW-7) is the bed's box, not the keep-out.
   - PR 508's and PR 505's versions cannot simply be used instead: their acceptance step hands the measurements to
@@ -679,7 +685,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     to 17 W.
   - My overlap model (`backreflect.py`, `grid_keepout.py`): a mirror-like flat spot on the axis returns all it
     reflects into the core. The cross at (0, −25), 4.4 mm away at its nearest, returns about 2 % (7 % at most);
-    the other ten under 0.3 %. So the hazard is one cross, and to a much smaller degree a second.
+    the other ten under 0.3 %. So the hazard is one cross and the orientation mark beside it, and to a much
+    smaller degree a second cross.
   - Is the spot mirror-like? That depends on the sheet's roughness inside the 76 µm spot, which nobody has
     measured. The coherent share of a reflection is exp(−(4πσ/λ)²): 0.4 % at 0.2 µm rms, a quarter at 0.1 µm,
     70 % at 0.05 µm. Black dye absorbs little at 1,070 nm. What is scattered couples of the order of 0.01 % into
@@ -702,6 +709,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   - In `fieldcal.grid_points`, drop every cross whose arms come within `BackReflection.r_min_mm` of the lens axis,
     in the grid and in the check grid. The fit does not need them: it returns the axis from the other points, and
     no build scans there.
+  - Put the orientation L beside a cross on the side away from the lens axis (+y). Dropping the crosses alone is
+    not enough: the lowest point left is then (−15, −25), and its L would still reach 13.7 mm from the axis, inside the keep-out.
   - Burn the grid through the supervisor's release checks (`cfg.for_state("S2")`), so that a wrong offset or a
     changed grid is refused and not burned.
   - Make check 7, PR 505's A11 and `calibration.md` one procedure, with one grid, one power and one pass mark

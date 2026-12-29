@@ -238,6 +238,24 @@
    }
   ]
  },
+ "pr556_L_mark": {
+  "lowest_left_node_mm": [
+   0.0,
+   -30.0
+  ],
+  "corner_mm": [
+   1.5,
+   -28.5
+  ],
+  "length_mm": 4.5,
+  "time_ms_at_500_mm_s": 9.0,
+  "nearest_to_axis_mm": 2.1213203435596424,
+  "farthest_from_axis_mm": 4.743416490252569,
+  "core_share_y_at_nearest": 0.379526065769695,
+  "core_share_x_at_nearest": 0.5393542329220833,
+  "core_share_y_mean": 0.1714946362811667,
+  "core_share_x_mean": 0.30628121329937336
+ },
  "pr508_grid_all81": {
   "grid": "PR 508, all 81 (before leaving any out)",
   "crosses": 81,

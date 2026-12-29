@@ -98,6 +98,22 @@ c556 = circle_grid(5.0, 55.0, shift=2.5)
 out["pr556_grid"] = report("PR 556 fieldcal.grid_points(5, 60)", g556, 0.6, 40.0)
 out["pr556_check"] = report("PR 556 check grid (5, 55) + 2.5", c556, 0.6, 40.0)
 
+# PR 556's orientation mark: fieldcal.grid_layer(mark_origin=True) draws an L "beside the lowest-left point", found as
+# the first point when sorted by y, then x. In a circular grid that is the bottom node, not a corner.
+order = np.lexsort((g556[:, 0], g556[:, 1]))
+x0, y0 = g556[order[0]]
+ox, oy = x0 + 1.5, y0 + 1.5
+L_segs = [((ox, oy + 3.0), (ox, oy)), ((ox, oy), (ox + 1.5, oy))]
+L_pts = np.array([np.array(a) + t * (np.array(b) - np.array(a)) for a, b in L_segs for t in np.linspace(0, 1, 301)])
+L_r = np.hypot(*(L_pts - AXIS).T)
+out["pr556_L_mark"] = dict(lowest_left_node_mm=[float(x0), float(y0)], corner_mm=[float(ox), float(oy)],
+                           length_mm=4.5, time_ms_at_500_mm_s=4.5 / 500 * 1e3,
+                           nearest_to_axis_mm=float(L_r.min()), farthest_from_axis_mm=float(L_r.max()),
+                           core_share_y_at_nearest=core_share_flat(float(L_r.min()), K_Y),
+                           core_share_x_at_nearest=core_share_flat(float(L_r.min()), K_X),
+                           core_share_y_mean=float(np.mean([core_share_flat(r, K_Y) for r in L_r])),
+                           core_share_x_mean=float(np.mean([core_share_flat(r, K_X) for r in L_r])))
+
 # PR 508: 9 x 9 over +-20, the eight named crosses left out; the check grid 8 x 8 at +-17.5, the four at y = -17.5 left out
 g508 = square_grid(20.0, 5.0)
 left_out = {(x, -20.0) for x in (-10.0, -5.0, 0.0, 5.0, 10.0)} | {(x, -15.0) for x in (-5.0, 0.0, 5.0)}
@@ -150,6 +166,7 @@ for k in ("pr556_grid", "pr556_check", "pr508_grid_all81", "pr508_grid", "pr508_
     for row in r["rows"][:12]:
         print(f"    node {row['node_mm']}, arm nearest {row['nearest_mm']} mm: flat-mirror core share "
               f"{row['core_share_y']:.2e} (y) to {row['core_share_x']:.2e} (x)")
+print("PR 556 L mark:", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in out["pr556_L_mark"].items()})
 print("peak surface temperature, C:", out["peak_surface_C"])
 print("self-check, stationary rise K:", out["self_check_stationary_K"])
 for k, v in dist.items():
