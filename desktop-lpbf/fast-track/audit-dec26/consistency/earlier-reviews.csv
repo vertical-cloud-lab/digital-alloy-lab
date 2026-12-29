@@ -98,3 +98,9 @@ C-34,new,,From my own import of the 67 committed STEP files (checks/committed_ge
 C-35,new,,"PR 505 asks EHS how long the timed vent should be (question EHS-O4). No review or branch asks what moves or meters the air, or notes that PR 562's supervisor uses another time."
 C-36,new,assumptions-audit/areas/GAS.csv row GAS-24 (the nearest item),"The assumptions audit's GAS-24 (Dec 17) says the listed unit's range is unknown and that a 0-10,000 ppm range is good to +-100 ppm, and recommends a three-range unit. No review notes that a three-range unit changes range by itself and scales its current to the range in use, which the fixed scale in the software and the cable as drawn cannot follow. Found by reading the maker's manual."
 C-37,new,,PR 506's own text asks for the check ('Check it against the CAD before cutting'). No review or branch ran it. Found by intersecting the drawing's hole with the repo's Saginaw model and with the Wiegmann's STEP (checks/relief_hole_on_door.py).
+C-38,new,"study-rev-a1/review/system/evidence/other_ends.md line 327 (the switch count only, which is L08)",No review places the beam-tube switches or checks the door's swing against anything PR 506 hangs under the collar. Found by PR 506's drawings against the model (checks/pr506_drawings.py).
+C-39,new,assumptions-audit/areas/CTL.csv row CTL-18 (the 67L075 as a part only),No review checks where the window ring's two switches sit.
+C-40,new,,Internal to PR 506's drawings; no review reads them.
+C-41,new,"study-rev-a1/review/system/evidence/other_ends.md lines 113 and 842 ('PE stud' against 'PE bar', a naming question)",No review places the PE stud against the panel's studs.
+C-42,new,,No review compares the list's B0429 with PR 506's plate.
+C-43,new,,No review notes that PR 500 leaves the UPS's gland to PR 506 and PR 506 leaves it to others.

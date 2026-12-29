@@ -95,6 +95,19 @@ OWN = {
     "C-37": ("new", "", "PR 506's own text asks for the check ('Check it against the CAD before cutting'). No review or "
              "branch ran it. Found by intersecting the drawing's hole with the repo's Saginaw model and with the "
              "Wiegmann's STEP (checks/relief_hole_on_door.py)."),
+    # Added Dec 29 by the retry run. Searched the four reviews for the bracket, the half-shells' switches, the door's
+    # swing, the 67L075 seats, the relief cap, the PE stud, the stack light and the UPS's gland: the reviews count
+    # the switches (L08) and list the 67L075 as a part (assumptions audit CTL-18), and none places them.
+    "C-38": ("new", "study-rev-a1/review/system/evidence/other_ends.md line 327 (the switch count only, which is L08)",
+             "No review places the beam-tube switches or checks the door's swing against anything PR 506 hangs under "
+             "the collar. Found by PR 506's drawings against the model (checks/pr506_drawings.py)."),
+    "C-39": ("new", "assumptions-audit/areas/CTL.csv row CTL-18 (the 67L075 as a part only)",
+             "No review checks where the window ring's two switches sit."),
+    "C-40": ("new", "", "Internal to PR 506's drawings; no review reads them."),
+    "C-41": ("new", "study-rev-a1/review/system/evidence/other_ends.md lines 113 and 842 ('PE stud' against 'PE bar', a "
+             "naming question)", "No review places the PE stud against the panel's studs."),
+    "C-42": ("new", "", "No review compares the list's B0429 with PR 506's plate."),
+    "C-43": ("new", "", "No review notes that PR 500 leaves the UPS's gland to PR 506 and PR 506 leaves it to others."),
 }
 
 

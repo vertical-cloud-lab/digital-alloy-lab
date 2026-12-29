@@ -24,9 +24,9 @@ still open" and the note says which part is new.
 |---|---|---|---|---|---|
 | Must-fix | 8 | 1 | 6 | 1 | 0 |
 | Should-fix | 38 | 16 | 21 | 1 | 0 |
-| Later | 46 | 23 | 17 | 6 | 0 |
+| Later | 52 | 29 | 17 | 6 | 0 |
 | Merge items M1 to M7 (in [`merge/`](merge/README.md)) | 7 | 5 | 2 | 0 | 0 |
-| All | 99 | 45 | 46 | 8 | 0 |
+| All | 105 | 51 | 46 | 8 | 0 |
 
 One row also carries "an earlier fix for it looks wrong" (C-08a, below).
 
@@ -193,6 +193,14 @@ Checks I wrote on Dec 29 while the helpers worked, all runs of the repo's own dr
   asks for it to be checked against the CAD before cutting. No review or branch ran that check. Run on the
   repo's Saginaw model and on the Wiegmann's STEP, the hole lands on the door's gasket on both, and on the
   Saginaw it removes the door's ground stud ([`checks/relief_hole_on_door.py`](checks/relief_hole_on_door.py)).
+- **PR 506's own drawings against the model (C-38 to C-43, new; found Dec 29 by the retry run, from the first
+  attempt's last helper, each re-checked).** The reviews count the beam-tube switches (L08) and list the window
+  ring's 67L075 switches as a part (the assumptions audit's CTL-18); none places them. The switch bracket that
+  PR 506 hangs under the lens collar stops the door at 8 to 10 deg of the 21 the bed swap needs, and its taps
+  land in air or in the beam bore (C-38); the window ring's two taps are under the flange (C-39); the relief
+  cap's screw holes are wider than its wall (C-40); the earth stud sits in the panel's own stud hole (C-41); the
+  list's stack-light plate is the old hole set (C-42); and PR 500 and PR 506 each leave the UPS's gland to the
+  other (C-43). All later ([`checks/pr506_drawings.py`](checks/pr506_drawings.py)).
 
 ## Not checked
 

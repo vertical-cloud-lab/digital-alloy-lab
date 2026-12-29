@@ -1,0 +1,35 @@
+C-38a. The bracket's two M4 holes against the lens collar MK-10c (plan view, world x, y)
+  lens axis (0.0, -30.0), tube axis (0.0, -10.0); collar rim r 68.0 about the lens axis; the floor's tube bore r 40.00 about the tube axis
+  at x = +-15: metal runs from y 27.08 (bore's edge) to y 36.32 (rim): a band 9.24 mm wide
+  r 58 about the tube axis (the drawing's own frame): hole at y 46.03; r 58.00 from the tube axis, r 77.49 from the lens axis: in the air, 9.49 mm outside the rim
+  r 58 about the lens axis (the collar's center): hole at y 26.03; r 39.02 from the tube axis, r 58.00 from the lens axis: in the bore, 0.98 mm inside its edge
+  a hole in the middle of the band would be at y 31.70 (r 44.32 from the tube axis); the bend line then sits at y 57.70
+  the collar floor's underside is at z 288.09; the drawing's 'underside z 285' is the spigot's lower end (285.09)
+
+C-38b. The opening door against the bracket (section at x = 0, which every piece below spans)
+  window ring and flange D120 about y -6.5: +y edge at y 53.5; the bed swap opens the door to 21 deg
+  Saginaw (the model): hinge axis (y 188.0, z 154.6), door top z 165.725, door from y -100.29 to 194.99
+    plate where the drawing puts it (r 58 about the tube axis) (bend at y 72.0): first contact: plate 16.3 deg; switch 2 (lower) 9.4 deg; switch 1 (upper) 23.0 deg
+    plate if r 58 is about the lens axis (bend at y 52.0): first contact: plate 8.6 deg; switch 2 (lower) 8.25 deg; switch 1 (upper) 20.65 deg
+    plate with the holes moved into the collar's metal (bend at y 57.7): first contact: plate 8.95 deg; switch 2 (lower) 8.55 deg; switch 1 (upper) 21.3 deg
+    the door's highest point at 21 deg, by 10 mm band of y: y 30-40: z 244.8, y 40-50: z 241.0, y 50-60: z 237.1, y 60-70: z 230.1, y 70-80: z 226.2, y 80-90: z 207.9
+    (check: the door's front edge rises 102.6 mm at 21 deg)
+    no bracket, the door and its window stack alone against the collar: collar floor 25.4 deg; collar spigot, front wall 26.1 deg; collar spigot, back wall 32.15 deg
+  Wiegmann (maker's STEP, placed as the Dec 12 fit check places it): hinge axis (y 190.55, z 143.68), door top z 164.854, door from y -90.18 to 178.39
+    plate where the drawing puts it (r 58 about the tube axis) (bend at y 72.0): first contact: plate 16.15 deg; switch 2 (lower) 9.45 deg; switch 1 (upper) 22.7 deg
+    plate if r 58 is about the lens axis (bend at y 52.0): first contact: plate 8.75 deg; switch 2 (lower) 8.4 deg; switch 1 (upper) 20.4 deg
+    plate with the holes moved into the collar's metal (bend at y 57.7): first contact: plate 9.1 deg; switch 2 (lower) 8.65 deg; switch 1 (upper) 21.0 deg
+    the door's highest point at 21 deg, by 10 mm band of y: y 30-40: z 245.6, y 40-50: z 241.8, y 50-60: z 237.9, y 60-70: z 230.9, y 70-80: z 227.0, y 80-90: z 208.8
+    (check: the door's front edge rises 99.2 mm at 21 deg)
+    no bracket, the door and its window stack alone against the collar: collar floor 26.15 deg; collar spigot, front wall 25.85 deg; collar spigot, back wall 31.55 deg
+
+C-39. The window ring's two M3 taps for the temperature switches (PR 506 ts-window-ring)
+  ring D120, flange D120: the annulus 'outside the retaining flange' is 0.0 mm wide
+  tap at 210 deg, r 54 about the window center: (x -46.8, y -33.5): under the flange (r 54 < 60); on the flange's top it would stand 4.8 mm outside the half-shells' D95, on the side the half-shells slide off (+-x)
+  tap at 330 deg, r 54 about the window center: (x 46.8, y -33.5): under the flange (r 54 < 60); on the flange's top it would stand 4.8 mm outside the half-shells' D95, on the side the half-shells slide off (+-x)
+
+C-40. The relief cap's screw holes (PR 506 relief-cap; relief-body's 3 x M3 on D52)
+  cup D56, wall 3 thick: r 25 to 28; holes D3.4 at r 26: r 24.3 to 27.7: the hole is wider than the wall and opens 0.7 mm into the cup; the drawing shows no flange to take the screws
+
+C-41. The back panel's earth stud E1 against the panel's own mounting studs
+  panel stud at panel (21.46, 21.46) (all four are 21.46 from both edges); E1 at (20.0, 20.0): 2.06 mm apart; E1's D4.2 drill reaches 4.16 mm from the stud's center, inside the panel's own D12.7 stud hole (r 6.35) and under its D18.9 flange nut
