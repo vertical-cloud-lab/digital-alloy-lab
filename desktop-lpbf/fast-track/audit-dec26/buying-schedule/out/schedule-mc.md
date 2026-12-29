@@ -40,16 +40,16 @@ What the chain to first tracks starts from (with no action the missing powder th
 | laser at full power by Jan 27 | 0% | 48% |
 | trace O2 analyzer read on argon in the box by Jan 27 | 56% | 59% |
 
-### B. The board fails its bench list once; the re-spin runs at the factory's holiday pace
+### B. The board fails its bench list once and is re-ordered three working days later
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
-| no action before Jan 4 | Fri Feb 26 | Mon Feb 22 to Wed Mar 3 | Fri Mar 12 | Tue Mar 9 to Thu Mar 18 |
-| all five actions | Tue Feb 16 | Fri Feb 5 to Fri Feb 19 | Tue Mar 2 | Tue Feb 23 to Mon Mar 8 |
+| no action before Jan 4 | Wed Feb 24 | Thu Feb 18 to Wed Mar 3 | Wed Mar 10 | Fri Mar 5 to Thu Mar 18 |
+| all five actions | Thu Feb 11 | Fri Feb 5 to Wed Feb 17 | Fri Feb 26 | Tue Feb 23 to Thu Mar 4 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|
-| round 6, the head's supply and its cables on a card Dec 29 | 2.7; 2 to 4 | 2.8; 2 to 4 | 99% |
+| round 6, the head's supply and its cables on a card Dec 29 | 2.4; 2 to 4 | 2.4; 2 to 4 | 98% |
 | in-stock substitutes for the station's parts, the contactors and the power check's thermocouples before the list is approved | 0.0; 0 to 0 | 0.0; 0 to 0 | 2% |
 | requests to the Laser Safety Officer, EHS and the industrial hygienist sent Dec 30, not Jan 4 | 0.0; 0 to 0 | 0.0; 0 to 0 | 1% |
 | the powder on the list | 6.0; 5 to 7 | 6.0; 5 to 7 | 100% |
@@ -59,8 +59,8 @@ What the chain to first tracks starts from (with no action the missing powder th
 
 | what sets first tracks | share of draws, no action | share of draws, all five actions |
 |---|---|---|
-| the scan controller board | 99% | 96% |
-| Facilities' 208 V receptacle | 0% | 4% |
+| the scan controller board | 98% | 96% |
+| Facilities' 208 V receptacle | 1% | 4% |
 | the Laser Safety Officer | 0% | 0% |
 | the power check's thermocouples | 0% | 0% |
 
@@ -73,18 +73,18 @@ What the chain to first tracks starts from (with no action the missing powder th
 | laser at full power by Jan 27 | 0% | 0% |
 | trace O2 analyzer read on argon in the box by Jan 27 | 56% | 59% |
 
-### C. The board fails once and a re-spin ordered into the holiday is held to the first day back
+### C. The board fails once and the re-spin needs a part on pre-order (not taken in around the factory's new-year holiday)
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
 | no action before Jan 4 | Tue Mar 16 | Fri Mar 12 to Thu Mar 18 | Wed Mar 31 | Fri Mar 26 to Fri Apr 2 |
-| all five actions | Mon Mar 8 | Fri Feb 5 to Wed Mar 10 | Mon Mar 22 | Tue Feb 23 to Thu Mar 25 |
+| all five actions | Mon Mar 8 | Mon Feb 22 to Wed Mar 10 | Tue Mar 23 | Tue Mar 9 to Thu Mar 25 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|
-| round 6, the head's supply and its cables on a card Dec 29 | 7.4; 0 to 18 | 7.4; 0 to 18 | 45% |
-| in-stock substitutes for the station's parts, the contactors and the power check's thermocouples before the list is approved | 0.0; 0 to 0 | 0.0; 0 to 0 | 2% |
-| requests to the Laser Safety Officer, EHS and the industrial hygienist sent Dec 30, not Jan 4 | 0.0; 0 to 0 | 0.0; 0 to 0 | 1% |
+| round 6, the head's supply and its cables on a card Dec 29 | 1.5; 0 to 8 | 1.5; 0 to 8 | 18% |
+| in-stock substitutes for the station's parts, the contactors and the power check's thermocouples before the list is approved | 0.0; 0 to 0 | 0.0; 0 to 0 | 0% |
+| requests to the Laser Safety Officer, EHS and the industrial hygienist sent Dec 30, not Jan 4 | 0.0; 0 to 0 | 0.0; 0 to 0 | 0% |
 | the powder on the list | 6.0; 5 to 7 | 6.0; 5 to 7 | 100% |
 | shop stock, flat pieces and the frame on a card Dec 29 | 0.0; 0 to 0 | 0.0; 0 to 0 | 0% |
 
@@ -92,10 +92,7 @@ What the chain to first tracks starts from (with no action the missing powder th
 
 | what sets first tracks | share of draws, no action | share of draws, all five actions |
 |---|---|---|
-| the scan controller board | 99% | 96% |
-| Facilities' 208 V receptacle | 0% | 4% |
-| the Laser Safety Officer | 0% | 0% |
-| the power check's thermocouples | 0% | 0% |
+| the scan controller board | 100% | 100% |
 
 | used part's window | inside it with no action | inside it with all five |
 |---|---|---|

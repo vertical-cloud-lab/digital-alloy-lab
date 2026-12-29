@@ -230,7 +230,7 @@
    "d_bars": 12
   },
   {
-   "change": "office places 25 vendor orders a day, in the list's order (72 vendors)",
+   "change": "office places 25 vendor orders a day, in the list's order (66 named vendors)",
    "tracks": "2027-01-25",
    "coupons": "2027-02-03",
    "bars": "2027-02-10",
@@ -329,16 +329,34 @@
    "d_bars": 0
   },
   {
-   "change": "round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace",
-   "tracks": "2027-02-16",
-   "coupons": "2027-02-25",
-   "bars": "2027-03-02",
-   "d_tracks": 15,
-   "d_coupons": 15,
-   "d_bars": 13
+   "change": "round 6 (ordered Jan 4) fails its bench list once and is re-ordered three working days later",
+   "tracks": "2027-02-11",
+   "coupons": "2027-02-23",
+   "bars": "2027-02-26",
+   "d_tracks": 13,
+   "d_coupons": 13,
+   "d_bars": 11
   },
   {
-   "change": "round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday",
+   "change": "round 6 on a card Dec 29 fails once and is re-ordered three working days later",
+   "tracks": "2027-02-09",
+   "coupons": "2027-02-19",
+   "bars": "2027-02-24",
+   "d_tracks": 11,
+   "d_coupons": 11,
+   "d_bars": 9
+  },
+  {
+   "change": "round 6 ordered Jan 11 (a week late) fails once: the re-spin meets the factory's new-year stop",
+   "tracks": "2027-02-23",
+   "coupons": "2027-03-04",
+   "bars": "2027-03-09",
+   "d_tracks": 20,
+   "d_coupons": 20,
+   "d_bars": 18
+  },
+  {
+   "change": "round 6 (ordered Jan 4) fails once, and the re-spin needs a part on pre-order",
    "tracks": "2027-03-05",
    "coupons": "2027-03-16",
    "bars": "2027-03-19",
@@ -347,13 +365,13 @@
    "d_bars": 26
   },
   {
-   "change": "round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday",
-   "tracks": "2027-02-09",
-   "coupons": "2027-02-19",
-   "bars": "2027-02-24",
-   "d_tracks": 11,
-   "d_coupons": 11,
-   "d_bars": 9
+   "change": "round 6 on a card Dec 29 fails once, and the re-spin needs a part on pre-order",
+   "tracks": "2027-03-05",
+   "coupons": "2027-03-16",
+   "bars": "2027-03-19",
+   "d_tracks": 28,
+   "d_coupons": 28,
+   "d_bars": 26
   },
   {
    "change": "80/20 and Unistrut on a card Tue Dec 29",
@@ -545,7 +563,7 @@
    "d_bars": 0
   },
   {
-   "change": "FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18",
+   "change": "FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Tue Jan 19",
    "tracks": "2027-01-25",
    "coupons": "2027-02-03",
    "bars": "2027-02-10",

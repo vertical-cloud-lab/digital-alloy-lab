@@ -25,7 +25,7 @@
 | round 6 scan controller boards | $580 | $35,577 (over by $577) | bought.csv's note on the canceled order, estimate |
 | **the plan as the list has it** | | **$35,577 (over by $577)** | |
 | build powder and its hazmat freight (on no list) | $930 | $36,507 (over by $1,507) | PR 517 supply/README.md |
-| the open PRs' buys with no line on the list, 'now' or 'soon' (36 lines) | $1,506 | $38,013 (over by $3,013) | out/merge-estimate.md |
+| the open PRs' buys with no line on the list, 'now' or 'soon' (35 lines; the board is its own row above) | $1,506 | $38,013 (over by $3,013) | out/merge-estimate.md |
 | prices read Dec 28 against the list's, net, on lines that stay (281 lines read) | $532 | $38,545 (over by $3,545) | out/line-check.csv |
 | the no-vendor lines at the price of the seller found for each on Dec 29, net (29 lines that stay; $181 of it is the seller's smallest pack) | $358 | $38,903 (over by $3,903) | out/no-vendor-sellers.md |
 | **with what the machine needs and the list lacks** | | **$38,903 (over by $3,903)** | |
@@ -35,7 +35,7 @@ Cuts that a file in the repo already decided, none applied to the list:
 
 | cut | saves | running total, before shipping, tax and tariffs |
 |---|---|---|
-| list lines the open PRs replace, drop or move to later (28 lines: the CB 154 bench in place of line 102, the two-cylinder header, the IDEC parts PR 506 replaces, the piston brackets, the carton buys; out/merge-estimate.md) | $2,937 | $35,966 (over by $966) |
+| list lines the open PRs replace, drop or move to later (28 lines: the CB 154 bench in place of line 102, the two-cylinder header, the IDEC parts PR 506 replaces, the piston stage's cut pieces, the carton buys; out/merge-estimate.md) | $2,937 | $35,966 (over by $966) |
 | quantity changes in the same PRs (one argon cylinder, one plug lockout, 3 in. of bar) | $239 | $35,727 (over by $727) |
 | chiller: CW-5200 ($747, freight $100) in place of the CW-6000 ($1,395, freight $250): list lines 156-157 and 14; the Dec 19 review: CW-6000 only on Boss's written word that it is the 110 V unit | $798 | $34,929 (under by $71) |
 | second Saginaw quarter-turn latch: the Wiegmann box has clamps: line 255 | $28 | $34,901 (under by $99) |

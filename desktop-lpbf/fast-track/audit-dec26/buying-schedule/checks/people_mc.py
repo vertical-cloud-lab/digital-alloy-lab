@@ -53,16 +53,30 @@ def main():
           "10th to 90th | first tracks later than the model without sharing, mean (wd) |")
     print("|---|---|---|---|---|---|---:|")
     sets = (("none", "nothing changes before Jan 4", set()), ("all", "all five actions", set(mc["ALL"])))
+    # the first tests of the used lens (S1c) and laser (S2b) in each draw, all five actions taken
+    LENS, LASER = sm.D(2027, 1, 22), sm.D(2027, 1, 27)
+    tests = {"not shared": []}
     for key, label, acts in sets:
         base_t, base_b, res = [], [], {4: ([], []), 3: ([], []), 2: ([], [])}
         for w, f in zip(worlds, factors):
             r = mc["evaluate"](w, acts)
             base_t.append(day(r["tracks"]))
             base_b.append(day(r["bars"]))
+            if key == "all":
+                tests["not shared"].append((r["tests"]["S1c"], r["tests"]["S2b"], r["tracks"]))
             for ppl in res:
                 best, _, _ = pc.best(P, people=ppl, shop_factor=f, r=r)
                 res[ppl][0].append(day(best["tracks"]))
                 res[ppl][1].append(day(best["bars"]) if best.get("bars") else day(pc.END))
+                if key == "all":
+                    st = best["steps"]
+                    tests.setdefault((ppl, "the order with the earliest first tracks"), []).append(
+                        (st["S1c"][1] or pc.END, st["S2b"][1] or pc.END, best["tracks"]))
+                    alts = [pc.level(P, people=ppl, shop_factor=f, r=r, rule=rule, order=pc.CHECKS_FIRST)
+                            for rule in ("shop", "asm")]
+                    c = min(alts, key=lambda x: (x["steps"]["S2b"][1] or pc.END, x["tracks"] or pc.END))
+                    tests.setdefault((ppl, "the checks on the used parts first"), []).append(
+                        (c["steps"]["S1c"][1] or pc.END, c["steps"]["S2b"][1] or pc.END, c["tracks"] or pc.END))
         print(f"| {label} | not shared (schedule_mc.py) | {F(back(statistics.median(base_t)))} | "
               f"{F(back(pct(base_t, .1)))} to {F(back(pct(base_t, .9)))} | {F(back(statistics.median(base_b)))} | "
               f"{F(back(pct(base_b, .1)))} to {F(back(pct(base_b, .9)))} | |")
@@ -71,6 +85,18 @@ def main():
             print(f"| {label} | {ppl} | {F(back(statistics.median(t)))} | {F(back(pct(t, .1)))} to "
                   f"{F(back(pct(t, .9)))} | {F(back(statistics.median(b)))} | {F(back(pct(b, .1)))} to "
                   f"{F(back(pct(b, .9)))} | {more:+.1f} |")
+    print("\n### The first tests of the used lens and laser with people shared (all five sampled actions taken)\n")
+    print("Share of draws in which the scan field is checked in the frame by Jan 22 (the lens's window) and the "
+          "laser's power is measured by Jan 27 (its guarantee), and the middle date of first tracks.\n")
+    print("| people at 4 h | order of work | lens checked by Jan 22 | laser's power measured by Jan 27 | "
+          "first tracks, middle |")
+    print("|---|---|---:|---:|---|")
+    for k, v in tests.items():
+        who, order = ("not shared (schedule_mc.py)", "-") if k == "not shared" else (str(k[0]), k[1])
+        a = sum(1 for x in v if x[0] <= LENS) / len(v)
+        b = sum(1 for x in v if x[1] <= LASER) / len(v)
+        print(f"| {who} | {order} | {a:.0%} | {b:.0%} | {F(back(statistics.median(day(x[2]) for x in v)))} |")
+
     # What this week's card orders are worth once people are shared: the other four sampled actions taken, and
     # (a) nothing more on a card, (b) the shop stock, flat pieces and frame (schedule_mc.py's own action), (c) those
     # plus the bench, its anchors, the cabinet's parts and the laser's cord.

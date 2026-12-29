@@ -210,7 +210,7 @@ print(f"{N} draws each; seed {SEED}. Every row compares the same draws with an a
       f"from assumptions stated at the top of the script, not from data: read them as 'which action matters most', "
       f"not as forecasts.\n")
 study("A. The board passes its bench list")
-study("B. The board fails its bench list once; the re-spin runs at the factory's holiday pace", board_fails=True)
-study("C. The board fails once and a re-spin ordered into the holiday is held to the first day back", board_fails=True, held=True)
+study("B. The board fails its bench list once and is re-ordered three working days later", board_fails=True)
+study("C. The board fails once and the re-spin needs a part on pre-order (not taken in around the factory's new-year holiday)", board_fails=True, held=True)
 study("D. As A, with offices answering faster: 2 to 10 working days, peak 5", answer=(2, 5, 10))
 study("E. As A, with offices answering slower: 5 to 25 working days, peak 12", answer=(5, 12, 25))

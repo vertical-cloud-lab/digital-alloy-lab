@@ -92,7 +92,7 @@
 | base: everything placed Mon Jan 4, middle leads, 16 person-hours a day, approvals on the repo's dates | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | low leads and hours | Wed Jan 20 (-3) | Wed Jan 27 (-5) | Fri Jan 29 (-8) |
 | high leads and hours | Mon Feb 1 (+5) | Tue Feb 16 (+8) | Mon Mar 1 (+12) |
-| office places 25 vendor orders a day, in the list's order (72 vendors) | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
+| office places 25 vendor orders a day, in the list's order (66 named vendors) | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | office places 12 vendor orders a day | Mon Jan 25 (+0) | Fri Feb 5 (+2) | Wed Feb 10 (+0) |
 | office places 12 a day, high leads | Mon Feb 1 (+5) | Tue Feb 16 (+8) | Mon Mar 1 (+12) |
 | first ordering day slips to Tue Jan 5 | Tue Jan 26 (+1) | Thu Feb 4 (+1) | Thu Feb 11 (+1) |
@@ -103,9 +103,11 @@
 | round 6 board ordered Jan 4, high lead and bench time | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | round 6 ordered Jan 4, and JLCPCB's notice of Dec 18 applies to it (standard multilayer orders 2 days longer) | Tue Jan 26 (+1) | Thu Feb 4 (+1) | Wed Feb 10 (+0) |
 | round 6 on a card Dec 29, with the same 2 days | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace | Tue Feb 16 (+15) | Thu Feb 25 (+15) | Tue Mar 2 (+13) |
-| round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday | Fri Mar 5 (+28) | Tue Mar 16 (+28) | Fri Mar 19 (+26) |
-| round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
+| round 6 (ordered Jan 4) fails its bench list once and is re-ordered three working days later | Thu Feb 11 (+13) | Tue Feb 23 (+13) | Fri Feb 26 (+11) |
+| round 6 on a card Dec 29 fails once and is re-ordered three working days later | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
+| round 6 ordered Jan 11 (a week late) fails once: the re-spin meets the factory's new-year stop | Tue Feb 23 (+20) | Thu Mar 4 (+20) | Tue Mar 9 (+18) |
+| round 6 (ordered Jan 4) fails once, and the re-spin needs a part on pre-order | Fri Mar 5 (+28) | Tue Mar 16 (+28) | Fri Mar 19 (+26) |
+| round 6 on a card Dec 29 fails once, and the re-spin needs a part on pre-order | Fri Mar 5 (+28) | Tue Mar 16 (+28) | Fri Mar 19 (+26) |
 | 80/20 and Unistrut on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | 80/20, bench, cabinet (AutomationDirect, C2-C5) on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | those, plus round 6, on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
@@ -127,7 +129,7 @@
 | AutomationDirect's backordered cabinet lines (cord, wire ferrules, glands: earliest Jan 20-29) hold the cabinet | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |
 | T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 17 (+4) |
 | T3 bars wait for the header: the hygienist answers Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
+| FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Tue Jan 19 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | the same OK on Mon Jan 25 | Thu Jan 28 (+3) | Mon Feb 8 (+3) | Thu Feb 11 (+1) |
 | the same OK on Mon Feb 1 | Thu Feb 4 (+8) | Tue Feb 16 (+8) | Fri Feb 19 (+6) |
 | the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4) | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Thu Feb 18 (+5) |

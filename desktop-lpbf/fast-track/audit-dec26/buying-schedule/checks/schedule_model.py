@@ -178,7 +178,7 @@ BASE = dict(
     case=1,                        # 0 low leads and hours, 1 middle, 2 high
     first_order_day=D(2027, 1, 4), # the office's first ordering day (Sterling)
     orders_per_day=None,           # vendor orders the office places a day; None = all on the first day (the list's
-                                   # own assumption); the list has 72 vendors
+                                   # own assumption); the list's lines to buy name 66 vendors
     card={},                       # purchase key -> date bought on a card before Jan 4
     hours_per_day=16.0,            # person-hours a working day on assembly (the repo: four people at 4 h)
     board_order=D(2027, 1, 4),     # round 6 ordered (Sterling: not ordered yet; next ordering day Jan 4)
@@ -199,16 +199,21 @@ BASE = dict(
     cyl3_ok=None,                  # the day the industrial hygienist allows FT-1's cylinder as a third in the booth
                                    # (issue 190's rule: two, or ask first). None: not a gate, as the list has it
     respin=None,                   # round 6 fails its bench gate once: dict(fix=working days to fix and re-order,
-                                   # held=True if the re-spin waits out the factory's new-year holiday)
+                                   # held=True if the re-spin needs a part on pre-order, which the factory does
+                                   # not take in around its new-year holiday)
 )
 
-# JLCPCB's new-year holiday. Its 2027 notice was not posted on Dec 28. Its 2025 notice gave Jan 23 - Feb 4 around a
-# New Year's Day of Jan 29 (six days either side): standard boards and assembly kept running "about 2 days longer",
-# parts on pre-order and some board specs were held to the first day back. New Year's Day 2027 is Feb 6, so by
-# analogy Jan 31 - Feb 12 (assumed). Another board house's 2027 page (PCBWay, marked "TBD") gives Feb 4-7 for standard
-# boards and assembly and Feb 1-12 for advanced ones.
-CNY = (D(2027, 1, 31), D(2027, 2, 12))
-CNY_BACK = D(2027, 2, 15)
+# JLCPCB's new-year holiday. Its 2027 notice was not posted on Dec 29. Its 2026 notice (Jan 27, 2026; re-read Dec 29,
+# out/jlcpcb-notices.md) stopped the production lines for four days around New Year's Day (Feb 16-19 around Feb 17),
+# said "Build times may be extended by around 2 days", and made parts on pre-order unavailable for nine days
+# (Feb 15-23). New Year's Day 2027 is Feb 6, so by analogy (assumed): lines stopped Feb 5-8, pre-order parts
+# unavailable Feb 4-12 and available again on Mon Feb 15. Another board house's 2027 page (PCBWay, marked "TBD") gives
+# Feb 4-7 for standard boards and assembly. (Until the fourth pass this model used the 2025 notice's longer dates,
+# Jan 31 - Feb 12, for the lines as well.)
+CNY = (D(2027, 2, 5), D(2027, 2, 8))            # the production lines' stop
+CNY_PARTS = (D(2027, 2, 4), D(2027, 2, 12))     # parts on pre-order unavailable
+CNY_BACK = D(2027, 2, 15)                       # the first working day they are available again
+PREORDER_WD = 10                   # working days a pre-order part takes to reach the factory (assumed)
 JLC_PRODUCTION = 5                 # working days of a 9-day order that are production, not shipping (assumed)
 
 
@@ -260,10 +265,18 @@ def run(**kw):
     board_note = f"round 6 ordered {p['board_order']:%b %-d}, in hand {board_in:%b %-d}, bench list done"
     if p["respin"]:
         order2 = add_wd(gates["GATE-board"], p["respin"].get("fix", 3))
-        in_holiday = add_wd(order2, JLC_PRODUCTION) >= on_or_after(CNY[0] - dt.timedelta(days=2))
-        if in_holiday and p["respin"].get("held"):
+        in_holiday = (add_wd(order2, JLC_PRODUCTION) >= on_or_after(CNY[0] - dt.timedelta(days=2))
+                      and order2 <= CNY[1])
+        # a part on pre-order ordered with the re-spin reaches the factory PREORDER_WD later; if that falls in the
+        # days the factory takes none in, the build waits for the first day back
+        part_held = (p["respin"].get("held") and order2 <= CNY_PARTS[1]
+                     and add_wd(order2, PREORDER_WD) >= CNY_PARTS[0])
+        if part_held:
             board_in = add_wd(CNY_BACK, pick(p["board_lead"]))
-            how = f"held to the first day back ({CNY_BACK:%b %-d})"
+            how = f"waiting for a part on pre-order, built from the first day back ({CNY_BACK:%b %-d})"
+        elif p["respin"].get("held"):
+            board_in = add_wd(order2, PREORDER_WD + pick(p["board_lead"]))
+            how = "waiting for a part on pre-order, clear of the holiday"
         elif in_holiday:
             board_in = add_wd(order2, pick(p["board_lead"]) + 2)
             how = "at the holiday pace (+2 wd)"
@@ -385,7 +398,7 @@ WHATIFS = [
     ("base: everything placed Mon Jan 4, middle leads, 16 person-hours a day, approvals on the repo's dates", {}),
     ("low leads and hours", dict(case=0)),
     ("high leads and hours", dict(case=2)),
-    ("office places 25 vendor orders a day, in the list's order (72 vendors)", dict(orders_per_day=25)),
+    ("office places 25 vendor orders a day, in the list's order (66 named vendors)", dict(orders_per_day=25)),
     ("office places 12 vendor orders a day", dict(orders_per_day=12)),
     ("office places 12 a day, high leads", dict(orders_per_day=12, case=2)),
     ("first ordering day slips to Tue Jan 5", dict(first_order_day=D(2027, 1, 5), board_order=D(2027, 1, 5),
@@ -398,11 +411,15 @@ WHATIFS = [
     ("round 6 ordered Jan 4, and JLCPCB's notice of Dec 18 applies to it (standard multilayer orders 2 days longer)",
      dict(board_lead=(9, 11, 14))),
     ("round 6 on a card Dec 29, with the same 2 days", dict(board_order=D(2026, 12, 29), board_lead=(9, 11, 14))),
-    ("round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace",
+    ("round 6 (ordered Jan 4) fails its bench list once and is re-ordered three working days later",
      dict(respin=dict(fix=3))),
-    ("round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday",
+    ("round 6 on a card Dec 29 fails once and is re-ordered three working days later",
+     dict(board_order=D(2026, 12, 29), respin=dict(fix=3))),
+    ("round 6 ordered Jan 11 (a week late) fails once: the re-spin meets the factory's new-year stop",
+     dict(board_order=D(2027, 1, 11), respin=dict(fix=3))),
+    ("round 6 (ordered Jan 4) fails once, and the re-spin needs a part on pre-order",
      dict(respin=dict(fix=3, held=True))),
-    ("round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday",
+    ("round 6 on a card Dec 29 fails once, and the re-spin needs a part on pre-order",
      dict(board_order=D(2026, 12, 29), respin=dict(fix=3, held=True))),
     ("80/20 and Unistrut on a card Tue Dec 29", dict(card={"8020": D(2026, 12, 29), "c6b": D(2026, 12, 29),
                                                              "unistrut": D(2026, 12, 29)})),
@@ -456,7 +473,7 @@ WHATIFS = [
     ("T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day",
      dict(one_cylinder=False, hygienist=D(2027, 2, 1))),
     ("T3 bars wait for the header: the hygienist answers Mon Jan 11", dict(one_cylinder=False, hygienist=D(2027, 1, 11))),
-    ("FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18",
+    ("FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Tue Jan 19",
      dict(cyl3_ok=D(2027, 1, 19))),
     ("the same OK on Mon Jan 25", dict(cyl3_ok=D(2027, 1, 25))),
     ("the same OK on Mon Feb 1", dict(cyl3_ok=D(2027, 2, 1))),

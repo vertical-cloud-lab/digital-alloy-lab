@@ -13,6 +13,20 @@
 | all five actions | 3 | Tue Feb 2 | Wed Jan 27 to Wed Feb 10 | Fri Feb 19 | Fri Feb 12 to Fri Feb 26 | +2.0 |
 | all five actions | 2 | Mon Feb 8 | Thu Feb 4 to Wed Feb 17 | Tue Mar 9 | Tue Mar 2 to Thu Mar 18 | +6.7 |
 
+### The first tests of the used lens and laser with people shared (all five sampled actions taken)
+
+Share of draws in which the scan field is checked in the frame by Jan 22 (the lens's window) and the laser's power is measured by Jan 27 (its guarantee), and the middle date of first tracks.
+
+| people at 4 h | order of work | lens checked by Jan 22 | laser's power measured by Jan 27 | first tracks, middle |
+|---|---|---:|---:|---|
+| not shared (schedule_mc.py) | - | 42% | 48% | Fri Jan 29 |
+| 4 | the order with the earliest first tracks | 34% | 41% | Mon Feb 1 |
+| 4 | the checks on the used parts first | 42% | 45% | Mon Feb 1 |
+| 3 | the order with the earliest first tracks | 17% | 35% | Tue Feb 2 |
+| 3 | the checks on the used parts first | 35% | 39% | Tue Feb 2 |
+| 2 | the order with the earliest first tracks | 3% | 1% | Mon Feb 8 |
+| 2 | the checks on the used parts first | 22% | 11% | Tue Feb 9 |
+
 ### What this week's card orders are worth with people shared
 
 The other four sampled actions taken. Working days of first tracks saved against no stock, flat pieces or frame on a card (mean; share of draws in which first tracks moves earlier).

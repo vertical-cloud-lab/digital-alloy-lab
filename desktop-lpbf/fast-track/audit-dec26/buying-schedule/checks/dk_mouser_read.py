@@ -5,8 +5,8 @@ Mouser Search v1), but written separately so the audit does not lean on that scr
 differences:
 
 - the Digi-Key client id and secret are stripped of anything that is not a letter or a digit before
-  use. On Dec 28 both secrets, as stored for the job, carried one stray leading character and
-  Digi-Key's token endpoint answered 401 "Invalid clientId" until it was removed;
+  use. On Dec 28 the two values, as stored for the job, were not accepted as they stood: Digi-Key's
+  token endpoint answered 401 "Invalid clientId" until they were trimmed;
 - each Digi-Key product is printed with every packaging variation (Digi-Key part number, package
   type, minimum order quantity, price breaks) and its status flags, so that a list line's price can
   be matched to the right variation. Each variation also carries Digi-Key's own `TariffActive` flag

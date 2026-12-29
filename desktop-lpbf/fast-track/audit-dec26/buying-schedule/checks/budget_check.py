@@ -182,7 +182,7 @@ mark("the plan as the list has it")
 as_listed = run
 row("build powder and its hazmat freight (on no list)", POWDER, "PR 517 supply/README.md")
 if MERGE:
-    row("the open PRs' buys with no line on the list, 'now' or 'soon' (36 lines)", MERGE["adds_now_or_soon_usd"],
+    row("the open PRs' buys with no line on the list, 'now' or 'soon' (35 lines; the board is its own row above)", MERGE["adds_now_or_soon_usd"],
         "out/merge-estimate.md")
 if LINECHECK:
     row(f"prices read Dec 28 against the list's, net, on lines that stay ({n_read} lines read)", delta_stay,
@@ -204,7 +204,7 @@ print("|---|---|---|")
 cuts = []
 if MERGE:
     cuts.append((f"list lines the open PRs replace, drop or move to later ({len(cut_lines)} lines: the CB 154 bench in "
-                 f"place of line 102, the two-cylinder header, the IDEC parts PR 506 replaces, the piston brackets, "
+                 f"place of line 102, the two-cylinder header, the IDEC parts PR 506 replaces, the piston stage's cut pieces, "
                  f"the carton buys; out/merge-estimate.md)", MERGE["cut_lines_usd"]))
     cuts.append(("quantity changes in the same PRs (one argon cylinder, one plug lockout, 3 in. of bar)",
                  MERGE["qty_changes_usd"]))

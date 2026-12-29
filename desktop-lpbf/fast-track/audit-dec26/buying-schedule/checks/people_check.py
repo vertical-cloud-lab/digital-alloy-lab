@@ -274,7 +274,7 @@ def main():
     rows = [
         ("four people at 4 h a class day (the repo's plan; hours to confirm)", dict(people=4)),
         ("three people at 4 h", dict(people=3)),
-        ("two people at 4 h (the two whose hours are confirmed on issue 455)", dict(people=2)),
+        ("two people at 4 h (two of the four have confirmed days in the break, on issue 455; nobody has confirmed hours in the term)", dict(people=2)),
         ("four people, the CAM done before Jan 4", dict(people=4, cam_done=True)),
         ("four people, shop hours at each piece's high estimate", dict(people=4, shop_high=True)),
         ("four people, shop hours at twice the expected (first pieces by new machinists)", dict(people=4, shop_factor=2.0)),
@@ -307,6 +307,16 @@ def main():
     alts = [
         ("round 6, the stock and the flat pieces on a card Tue Dec 29",
          dict(board_order=D(2026, 12, 29), card={"stock": D(2026, 12, 29), "flat": D(2026, 12, 29)})),
+        ("the stock, the flat pieces and the frame (80/20, Unistrut) on a card Tue Dec 29",
+         dict(card={k: D(2026, 12, 29) for k in ("stock", "flat", "8020", "c6b", "unistrut")})),
+        ("the same, and round 6",
+         dict(board_order=D(2026, 12, 29),
+              card={k: D(2026, 12, 29) for k in ("stock", "flat", "8020", "c6b", "unistrut")})),
+        ("the same, and the bench, the cabinet's parts, the head's supplies and the cord (the basket of "
+         "schedule_model.py's window table)",
+         dict(board_order=D(2026, 12, 29),
+              card={k: D(2026, 12, 29) for k in ("stock", "flat", "8020", "c6b", "unistrut", "bench", "anchors",
+                                                 "ad_rails", "ad_cab", "c2", "c3c4", "c5", "l6", "l7", "cord")})),
         ("high leads (case 2 of the model)", dict(case=2)),
     ]
     print("| inputs | people | model without sharing | with one pool | difference (wd) |")

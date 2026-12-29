@@ -7,7 +7,8 @@ date) and prints every line to buy whose read lead is longer than the list's hig
     python3 lead_check.py <shop/out/jan4.csv> out/line-check.csv > out/lead-check.md
 
 Reading free text is rough: a line that is not printed was either inside the list's lead or gave no lead that
-could be read. Standard library only.
+could be read. A plain "N days" is counted as N working days, the longer reading (the schedule model's what-if
+for the Gems flow sensor takes its "20 days" as calendar days, the shorter one). Standard library only.
 """
 import csv
 import datetime as dt
@@ -17,7 +18,7 @@ import sys
 jan4 = {i: r for i, r in enumerate(csv.DictReader(open(sys.argv[1], newline="")), start=2)}
 lc = {int(r["list_line"]): r for r in csv.DictReader(open(sys.argv[2], newline=""))}
 PLACED = dt.date(2027, 1, 5)            # the office places an approved line one office day after Mon Jan 4
-HOL = {dt.date(2027, 1, 18)}
+HOL = {dt.date(2027, 1, 18), dt.date(2027, 2, 15)}   # BYU's holidays after Jan 5: Jan 18 and Presidents' Day
 MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 
 

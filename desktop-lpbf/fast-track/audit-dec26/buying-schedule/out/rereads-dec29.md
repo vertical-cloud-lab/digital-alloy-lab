@@ -1,0 +1,51 @@
+## Second reads of the vendor pages behind B2, B11 and B16, and of the program behind B18 (Dec 29)
+
+Each page was fetched again by the audit itself, from the runner, about two and a half hours after the helpers'
+reads of Dec 28, and the text below was cut from the page's own HTML. A second read of the same page cannot be
+independent of the vendor; it shows that the status was not a one-time glitch and that the helper copied it right.
+
+### B2: AutomationDirect, read 00:55 to 00:56 UTC Dec 29
+
+| list line | part | the page's stock text | price | the page's structured-data flag | the helper's read, Dec 28 22:27 UTC |
+|---|---|---|---|---|---|
+| 317 | CWBS12-33-30C03 (K1, K2) | "Backordered 180 more, earliest 1/29/2027" | $120.00 | BackOrder | the same |
+| 260 | LR4-302WJNW-RYG | "Backordered 53 more, earliest 1/19/2027" | $103.00 | BackOrder | the same |
+| 185 | H11131403-1 | "Backordered More available 1/29/2027" | $1.35 a foot | BackOrder | the same ($27.00 for 20 ft) |
+| 193 | BM-ENX-22-W | "Backordered 918 more, earliest 1/20/2027" | $4.50 | BackOrder | the same |
+| 194 | BM-ENX-23-W | "Backordered 413 more, earliest 1/20/2027" | $5.75 | BackOrder | the same |
+| 189 | V30AE000006 | "Backordered 93 more, earliest 1/26/2027" | $10.50 | BackOrder | 94 more, the same date |
+| 192 | V30AE000055 | "Backordered 94 more, earliest 1/26/2027" | $19.00 | BackOrder | 95 more, the same date |
+| 123 | DN-LA100 | "Backordered 77 more, earliest 1/15/2027" | $66.00 | BackOrder | the same |
+| 124 | DN-G10-10 | "Backordered 105 more, delayed until 12/30/2026" | $46.00 | BackOrder | the same |
+| (not on the list) | CWBS18-33-30C03, the 18 A unit of the same family | "34 Available" | $137.00 | InStock | not read by the helper; my read of Dec 28 showed the same |
+| (not on the list) | CWBS9-33-30C03, the 9 A unit | "50 Available" | $108.00 | InStock | the same as my read of Dec 28 |
+
+### B11: Speedy Metals, 1/4 in. 6061-T651 plate, read 00:56 UTC Dec 29
+
+The page offers three sizes and no others: 12"x12" ($59.51), 12"x18" ($76.51) and 12"x24" ($89.26). Its text:
+"Speedy metals can custom cut plate materials to size. Call or e-mail us for more info". The list's line 45 asks
+for 20 x 20 in. at $75.
+
+### B16: Edmund Optics, read 00:56 UTC Dec 29
+
+| list line | stock number | the page's stock text | price each |
+|---|---|---|---|
+| 227 | #29-606 (NIR II) | "Contact Us" where the count goes | $905.00 |
+| 20 | #29-605 (NIR I) | "1 In Stock" | $905.00 |
+| 21 | #17-561 (uncoated) | "11 In Stock" | $595.00 |
+
+The same three texts as on Dec 28 at 22:26 to 22:28 UTC (the helper) and 23:04 UTC (my first read).
+
+### B18: the control program, read in the files (not run)
+
+`control/ftctl/supervisor.py` at PR 294's head (`499a3a4`):
+
+- lines 289 to 294: a percent-range reading (`o2_pct`) that is missing or not a number raises the fault "signal
+  lost" on every pass of the safety check;
+- lines 469 to 475: in the purge, the trace analyzer's sample valve opens only once `o2_pct` is below 1.5 %, and
+  the purge's test returns "not purged" for as long as that valve is shut;
+- line 891: after a build, "safe to open" waits for `o2_pct` to reach 19.5 %.
+
+So on this copy a purge cannot start or end, and the box cannot be declared safe to open, without the
+percent-range sensor. `--no-pct` does not appear anywhere in this copy; it is in PR 562's copy only
+(`control/ftctl/__main__.py` at `85ab455`, lines 72 and 211, with `control/tests/test_no_pct.py`).

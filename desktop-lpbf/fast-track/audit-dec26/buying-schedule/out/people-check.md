@@ -20,7 +20,7 @@ schedule_model.py's base, which does not share people: first tracks Mon Jan 25, 
 |---|---|---|---|---|---:|---|---|---:|---|
 | four people at 4 h a class day (the repo's plan; hours to confirm) | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Tue Jan 26** | +1 | Thu Feb 4 | Tue Feb 9 | -1 | Wed Jan 27 / Wed Jan 27 |
 | three people at 4 h | Wed Jan 13 | Thu Jan 14 | Tue Jan 26 | **Thu Jan 28** | +3 | Wed Feb 10 | Tue Feb 16 | +3 | Mon Feb 1 / Fri Jan 29 |
-| two people at 4 h (the two whose hours are confirmed on issue 455) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Fri Feb 5** | +9 | Mon Feb 22 | Thu Mar 4 | +15 | Mon Feb 8 / Mon Feb 8 |
+| two people at 4 h (two of the four have confirmed days in the break, on issue 455; nobody has confirmed hours in the term) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Fri Feb 5** | +9 | Mon Feb 22 | Thu Mar 4 | +15 | Mon Feb 8 / Mon Feb 8 |
 | four people, the CAM done before Jan 4 | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Tue Jan 26** | +1 | Thu Feb 4 | Tue Feb 9 | -1 | Wed Jan 27 / Wed Jan 27 |
 | four people, shop hours at each piece's high estimate | Wed Jan 13 | Thu Jan 14 | Tue Jan 19 | **Wed Jan 27** | +2 | Mon Feb 8 | Thu Feb 11 | +1 | Thu Jan 28 / Thu Jan 28 |
 | four people, shop hours at twice the expected (first pieces by new machinists) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Fri Jan 29** | +4 | Wed Feb 10 | Mon Feb 22 | +7 | Mon Feb 1 / Fri Jan 29 |
@@ -35,6 +35,12 @@ schedule_model.py's base, which does not share people: first tracks Mon Jan 25, 
 |---|---|---|---|---:|
 | round 6, the stock and the flat pieces on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Tue Jan 26 | +2 |
 | round 6, the stock and the flat pieces on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Wed Feb 3 | +8 |
+| the stock, the flat pieces and the frame (80/20, Unistrut) on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Fri Jan 22 | +0 |
+| the stock, the flat pieces and the frame (80/20, Unistrut) on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Wed Feb 3 | +8 |
+| the same, and round 6 | 4 at 4 h | Thu Jan 21 | Fri Jan 22 | +1 |
+| the same, and round 6 | 2 at 4 h | Thu Jan 21 | Wed Feb 3 | +9 |
+| the same, and the bench, the cabinet's parts, the head's supplies and the cord (the basket of schedule_model.py's window table) | 4 at 4 h | Thu Jan 21 | Fri Jan 22 | +1 |
+| the same, and the bench, the cabinet's parts, the head's supplies and the cord (the basket of schedule_model.py's window table) | 2 at 4 h | Thu Jan 21 | Wed Feb 3 | +9 |
 | high leads (case 2 of the model) | 4 at 4 h | Mon Feb 1 | Tue Feb 2 | +1 |
 | high leads (case 2 of the model) | 2 at 4 h | Mon Feb 1 | Thu Feb 18 | +12 |
 
