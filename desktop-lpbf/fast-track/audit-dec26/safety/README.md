@@ -37,7 +37,10 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    as it heats, with an independent check of it ([`rising-check.md`](rising-check.md)). I also read the eyewear
    maker's page at first hand, which a helper had not been able to open (F7). Last, a helper checked two things
    I found late ([`key-check.md`](key-check.md)): F1's credit to PR 500 (correction 19) and one more single
-   fault (row 38).
+   fault (row 38). A third check of the final report covered the passages changed for that
+   ([`final-check3.md`](final-check3.md)). And I calculated whether the lid leak test's water tube is the relief
+   I had called it, with an independent calculation by a helper ([`leak-check.md`](leak-check.md)): it is not,
+   for a narrow tube, and the test is rewritten (correction 20).
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -131,7 +134,17 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     the half-shells open before the lid, so PR 500's check and fixes are aimed at the second guard; the reach
     and exposure figures; the tool-screw option; and the decision before the Jan 4-6 machining. The rating and
     the fix do not change. The same helper checked one single fault I had not listed, now row 38, and corrected
-    my first wording of it in two places (I had the daily proof test finding it; as coded it may not).
+    my first wording of it in two places (I had the daily proof test finding it; as coded it may not). A third
+    check of the final report, of the passages changed for this ([`final-check3.md`](final-check3.md)), found
+    nine more wording points, among them that I still called "the half-shells open first" new, when PR 500
+    says so itself: what is new is that the check and the fixes belong on them.
+20. **The lid leak test, a second time.** Correction 15 gave the test a limit: a 0.7 m water tube as "its own
+    relief". My own calculation at the end of the seventh pass, and a helper's independent one
+    ([`leak-check.md`](leak-check.md)), show that this holds only for a wide tube or a weak source. Fed from
+    the 30 psig argon line through a needle valve, as I had written it, a valve opened wide by mistake outruns
+    a 4 or 6 mm tube and the box goes to hundreds of millibar. The check now asks for a small air pump or a hand
+    bulb in place of the cylinder, and a 10 mm tube (arrival check 6). The helper also found that "0.7 m tall"
+    was ambiguous and that I had not said how to see the first leak.
 
 ## What was read, and at which commits
 
@@ -219,8 +232,8 @@ comes back is the bed's own scatter through the window, from about 0.45 m: about
   but not locked, "The access time shall be longer than the
   overall system stopping performance." The half-shells are such a guard. By the makers' figures the stopping
   performance is up to 515 ms; the access time is about 75 ms (fix 3 below). As drawn, the clause is not met unless
-  this laser stops far faster than its maker's bound. PR 500 §7 states the same rule, from secondary sources; the
-  first-hand reading adds the clause and its wording, not the rule.
+  this laser stops far faster than its maker's bound. PR 500 §7 states the same rule, without saying where it read
+  it; the first-hand reading adds the clause and its wording, not the rule.
 - The other two rows are not safety paths. The 1 ms row is the gate line, which is driven by firmware (F6). The day-0
   README still tells the LSO "A relay on its auxiliary output pulls the scan card's /STOP input, so the list stops in
   hardware"; that relay is a "later" fallback for the RTC4 (PR 506 `wiring/README.md`).
@@ -804,6 +817,8 @@ different route, from the chamber study's model of the same door, which I found 
 
 **Smallest fix.** When the box arrives, find the pressure at which the clamped lid starts to leak, in steps up to
 60 mbar and no further (a water tube on a stick reads it: 10 mm of water is 1 mbar; the panel's gauge stops at 25).
+How to do that so that a wrongly set valve cannot over-pressurize the box is check 6 under
+[When the box arrives](#when-the-box-arrives): feed it from a small air pump, not from the cylinder.
 If the lid is still tight at 60 mbar, it is no backstop, and the box needs a second relief of a different kind from
 the pallet. Two candidates, each with a catch. A spring check valve of 1/2 in. bore that cracks at 1/3 to
 1/2 psi (23 to 34 mbar): it has a soft seat like the pallet's, and GAS.md's own reason for making the pallet is
@@ -1029,14 +1044,42 @@ needs one gas fitting in a wall, and comes before the door is cut.
    stay (F12) on the real door.
 5. **The clamps.** Do they need a tool? Time one full opening of the lid; PR 500 §7 asks for that number.
 6. **The lid's leak pressure.** The box comes with no holes, so this waits for the first gas bulkhead in a wall (a
-   hole whose place does not depend on the door). Then: the lid clamped, 2 L/min in through a needle valve and a
-   flowmeter (never straight from the regulator, which is at 30 psig), and an open water tube as the gauge (10 mm
-   of water is 1 mbar). The box rises about 1.2 mbar a second at that flow (PR 506's model), so 60 mbar comes in
-   under a minute: go in steps. Stop at 60 mbar. Write down where the gasket first leaks, or "tight at 60".
-   Make the tube 0.7 m tall and no taller: it then blows its water out at about 70 mbar and is its own relief. At
-   60 mbar the lid carries about 500 to 750 N (the area inside the collar, or the whole door) and a 14 gauge wall
-   bows by 1 to 3 mm (*calculated,* flat-plate formulas):
-   well inside what the box takes.
+   hole whose place does not depend on the door). Then, with the lid clamped:
+   - **Feed air from a source that cannot deliver much:** a small aquarium air pump (typically 1 to 4 L/min and
+     0.1 to 0.25 bar at most; typical figures, not a data sheet) or a hand bulb. **Not the argon cylinder.** The
+     test does not need argon.
+   - **An open water tube as the gauge and as the relief** (10 mm of water is 1 mbar), on a tee at the fitting:
+     10 mm bore or more, with no narrower fitting between it and the tee, and set up to blow out at about 70 mbar.
+     For a U-tube that means legs 0.7 m tall and filled to 0.35 m or a little more (it blows at the smaller of
+     the leg's height and twice the fill, so a fill of 0.30 m blows at 59 mbar, under the stop). Point the open
+     end into a bucket.
+   - **Go in steps and stop at 60 mbar.** The box rises about 1.2 mbar a second at 2 L/min (PR 506's model; my
+     figure is 1.1 to 1.3). At each step shut the feed and watch the level for 30 to 60 s: a leak of 0.1 L/min
+     drops it by about 3 mbar a minute (the independent check's figure). Soap solution on the gasket shows where.
+     Keep hands and sun off the box during a hold: 1 K moves the reading by about 3 mbar. Write down where the
+     gasket first leaks, or "tight at 60".
+   - Stand at the hinge side, not over the lid, and wear glasses.
+
+   At 60 mbar the lid carries about 500 to 750 N (the area inside the collar, or the whole door) and a 14 gauge
+   wall bows by 1 to 3 mm (*calculated,* flat-plate formulas; the independent check has 0.8 to 1.3 mm once the
+   sheet's stretching is counted): well inside what the box takes.
+
+   **A correction to this check, made at the end of the seventh pass (correction 20).** I first wrote "2 L/min in
+   through a needle valve and a flowmeter" from the argon line, and called a 0.7 m water tube "its own relief"
+   without giving its bore. That holds only while the valve is set right. A needle valve opened wide by mistake
+   with 30 psig behind it can deliver some 25 to 190 std L/min (28 to 225 L/min at the room's pressure; flow
+   coefficients of 0.05 to 0.4, no particular valve), which raises the box by 16 to 130 mbar a second, and a
+   water tube of 4 or 6 mm bore, 1 to 2 m long, passes only 17 to 67 L/min at 70 mbar. Wherever the valve
+   outruns the tube the box goes on rising, to anywhere from about 90 mbar to more than a bar, depending on the
+   two. A 14 gauge wall starts to yield at about 200 to 320 mbar (a permanent bow, not a burst), and the lid
+   carries 3 to 4 kN at 345 mbar. *Calculated* twice:
+   [`checks/leak_test_relief.py`](checks/leak_test_relief.py), and a helper's own calculation
+   ([`leak-check.md`](leak-check.md)), which agree within a few percent on the tube and the valve. With a pump
+   that gives a few liters a minute, even a 4 mm tube is a true relief, and the 10 mm tube is a second limit that
+   does not depend on the pump. If the cylinder has to be used after all: a fixed orifice of 0.5 mm in the line
+   after the regulator (about 4 to 6 std L/min at 30 psig) and a water tube of 12.7 mm (1/2 in.) bore, so that
+   neither limit needs a valve to be set right. The helper's figures for the box itself are rough, by its own
+   account good to a factor of 2, and nobody has a rating for the clamps, the hinge or the seams.
 7. **The lid switch's key.** 200 mm or more from the hinge line at the place planned for it.
 
 **When the laser arrives:** before anything else, look along the whole fiber cable for a kink, a dent or a crushed
@@ -1124,7 +1167,7 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 35 | The collimator's clamp left loose after service | nothing; the guide-beam check after beam-path service (P-06d, A16) | emits normally | | | | no while it sits in its sleeve, where gravity holds it (my reading); an open collimated beam if it is ever out with the loops closed |
 | 36 | The argon runs out or stops mid-build (in the $35,000 build) | the operator, at the dial gauge. The cylinder and box pressure transmitters are deferred (PR 517's G2d and G6b), and the trace analyzer's sample is pushed only by the box's own pressure (io-list G-05: "no pump as standard"), so the sample stalls when the argon does and the reading stays low (my reading) | keeps firing | none | on | continues | not directly: a fire stays in the closed box. But the one reading that should stop the laser is stale just when it is needed |
 | 37 | The delivery fiber is damaged outside the box: bent under its minimum radius, crushed, or hurt in freight (added in the sixth pass; my reading) | not known for this unit. Nothing in the repo says its cable carries a break-detection loop, and the I/O list has no such signal. The laser's own back-reflection trip may or may not act (*suspected*) | emits from the damaged spot until it trips or someone stops it | | | | **yes: the 2 m of fiber from the laser to the head is outside every enclosure** (a bare fiber end is a 23 m hazard distance on the LSO sheet). The guards are the receiving draft's rule (no bend under 200 mm) and the weekly check. The route as drawn has four bends at R 145 (`fast-track/README.md` lines 669-670): above the maker's minimum for an unstressed fiber (100 mm), below its 200 mm for a stressed one, and below the receiving draft's 200 mm if that is a radius (the draft says it does not know whether it is a radius or a diameter) |
-| 38 | A guard switch's key comes off its guard and stays in the switch's head: its two M4 screws back out, the tube key arm's two M3 screws and epoxy let go of the shell, or the key breaks (added in the seventh pass and checked by a helper, [`key-check.md`](key-check.md)). As drawn the key's screws have a spring washer and the maker's torque, with no thread-lock or captive screw (PR 506 `wiring/drawings/README.md`). Whether a freed key stays in the head is not known: the files give only the maker's extraction force, 30 N at most | no device: both channels and the monitor contact follow the key, so the relay sees no mismatch. A person may see the key left in the head. The daily proof test finds it only if that half-shell is taken off alone, and as coded (`commission.chain_proof_test`, unchanged on PR 510) and as written in PR 505's operating procedure it opens "the beam tube" as one device, so the other half-shell's switch can hide it. PR 500 asks for each half-shell alone; not yet written | emits normally. With that half-shell slid off it keeps emitting until the other shell's switch opens, then off within 515 ms | | | | not by itself. **If that half-shell is then slid off during emission (row 2's act), the tube is open to view and to a hand with no stop at all until the other shell moves.** A key left in the lid's switch is hidden and harmless by itself: both shells are off before the lid lifts |
+| 38 | A guard switch's key comes off its guard and stays in the switch's head: its two M4 screws back out, the tube key arm's two M3 screws and epoxy let go of the shell, or the key breaks (added in the seventh pass and checked by a helper, [`key-check.md`](key-check.md)). As drawn the key's screws have a spring washer and the maker's torque, with no thread-lock or captive screw (PR 506 `wiring/drawings/README.md`). Whether a freed key stays in the head is not known: the files give only the maker's extraction force, 30 N at most | no device: both channels and the monitor contact follow the key, so the relay sees no mismatch. A person may see the key left in the head. The daily proof test finds it only if that half-shell is taken off alone, and as coded (`commission.chain_proof_test`, unchanged on PR 510) and as written in PR 505's operating procedure it opens "the beam tube" as one device, so the other half-shell's switch can hide it. PR 500 asks for each half-shell alone, and PR 506's bench tests do it once, when the switches are fitted; the daily test's code and the operating procedure do not yet | emits normally. With that half-shell slid off it keeps emitting until the other shell's switch opens, then off within 515 ms | | | | not by itself. **If that half-shell is then slid off during emission (row 2's act), the tube is open to view and to a hand with no stop at all until the other shell moves.** A key left in the lid's switch is hidden and harmless by itself: both shells are off before the lid lifts |
 
 Seven rows end with a person at risk after one fault: row 2, where the stop comes but up to 515 ms late; rows
 15, 24, 29, 32 and 37, where no automatic stop is known to reach the cause; and row 16, where the only stop is in
@@ -1133,9 +1176,12 @@ when they happen (row 32 is in both lists, so thirteen rows in all); row 36 is l
 dial, and rows 3, 4 and 38 are faults that lie hidden until a guard is next opened. Rows 3 and 4 wait for the next
 proof test. Row 38 is not reliably found even then, because the test opens the tube as one device, and it leaves
 more undone: a welded contact leaves the switch's other channel working, a key left in the head closes both. It
-is not among the seven because it needs row 2's act as well. Its fix is small: a paint mark across each key
-screw at assembly, looked at when the shells come off, and the proof test opening each half-shell on its own,
-which PR 500 already asks for. Row 19 is the worst of the undetected ones (the laser fired
+is not among the seven because it needs row 2's act as well, and because whether a freed key stays in the head
+is not known. Two small things shorten the time it could stay hidden: a paint mark across each key screw at
+assembly, looked at when the shells come off (it shows a screw that has turned, not an arm that has come off its
+shell or a broken key), and the proof test opening each half-shell on its own, which PR 500 already asks for and
+which finds all three causes at the next daily test. Neither makes the guard safe by itself: F1's gap (no lock,
+up to 515 ms) is the same with or without them. Row 19 is the worst of the undetected ones (the laser fired
 into air: a fire or deflagration in the closed box). It is not among the seven because, by my reading, it needs
 more than the one fault: the box left un-purged as well as the analyzer reading low, and for a deflagration powder raised and lit.
 If it does happen, the dust analysis's own consequence is a "door or window could fail toward the operator", and
@@ -1375,11 +1421,13 @@ are its own, on Dec 25):
 | [`checks/lid_independent/`](checks/lid_independent/) | a helper's own model of the lid (enthalpy, rings, stiff integrator; melt left in place, and melt removed as a lower bound), its checks against exact solutions and its fit to the published tests | [`lid-independent.md`](lid-independent.md), and the raw `.json` files in that folder |
 | [`checks/lid_rising_absorptance.py`](checks/lid_rising_absorptance.py) | the helper's lid model with the absorptance following the face's temperature (304 in air, one published curve): the S2 case, at each power step | `out/lid_rising_absorptance.md` |
 | [`checks/rising_check/`](checks/rising_check/) | a helper's own model for the same case, written before it opened mine, and its runs with my property table | [`rising-check.md`](rising-check.md) |
+| [`checks/leak_test_relief.py`](checks/leak_test_relief.py) | the lid leak test: what an open water tube passes at 70 mbar against what a wide-open needle valve delivers from 30 psig, and where the box settles | `out/leak_test_relief.md` |
+| [`checks/leak_check/`](checks/leak_check/) | a helper's own calculation of the same, with the box's stresses and the energy at each pressure | [`leak-check.md`](leak-check.md) |
 | [`checks/vent.py`](checks/vent.py) | how much air the after-build vent moves as drawn: diffusion, cooling, argon's weight | `out/vent.md` |
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
-Helpers. Fourteen helper agents, never more than two started by me at once: makers' data sheets
+Helpers. Sixteen helper agents, never more than two started by me at once: makers' data sheets
 ([`datasheets.md`](datasheets.md)), the literature ([`literature.md`](literature.md)), the LSO documents claim by
 claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`claims-ehs.md`](claims-ehs.md)), the
 comparison with the system review, after my findings were pushed
@@ -1390,8 +1438,10 @@ after its corrections ([`reread2.md`](reread2.md)), an independent model of the 
 ([`reread3.md`](reread3.md)), a check of my final report against this file
 ([`final-check.md`](final-check.md)), an independent check of the rising-absorptance lid run
 ([`rising-check.md`](rising-check.md)), a second check of the final report after its rewrite
-([`final-check2.md`](final-check2.md)) and a check of one late fault row and of F1's credit to PR 500
-([`key-check.md`](key-check.md)). Each file says
+([`final-check2.md`](final-check2.md)), a check of one late fault row and of F1's credit to PR 500
+([`key-check.md`](key-check.md)), a third check of the final report, of the passages changed after that
+([`final-check3.md`](final-check3.md)), and an independent calculation of the lid leak test's limits
+([`leak-check.md`](leak-check.md)). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
@@ -1401,7 +1451,7 @@ second covered the fault rows and the commits table, but not the bodies of F1, F
 and F9 again, nor
 `literature.md`, the two claims files or the comparison file. The third read only the text added since the first
 re-read's corrections, re-ran no script, and could not check the inferences marked "(my reading)" in the fault
-table against any file. The two checks of the final report compared it with this file and not with the design. The reach check could not settle the lens's exit
+table against any file. The first two checks of the final report compared it with this file and not with the design; the third read only the passages changed after the second. The key check searched the four earlier reviews by keyword and did not open the drawings or the CAD. The leak-test check took its plate, valve and pump figures from memory and modeled the tube dry. The reach check could not settle the lens's exit
 pupil or the head's hard stop. The independent lid model holds the absorptance constant through each run, as I
 asked it to, and so do mine. The rising-absorptance run follows one published curve, measured in 5 s exposures;
 its check did not rerun my script, ran 14 of its 60 cases, and checked the melt-removed model only at 400 W. No
