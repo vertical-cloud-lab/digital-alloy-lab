@@ -904,6 +904,10 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
 - The dump lens's geometry: virtual source 13.6 mm above the lens, a 26.6 mm spot and 144 W/cm² at 140 mm
   (`dump_circle.py`), as the Dec 18 review's table has it. The README's 26.1 mm and 150 W/cm² belong to 137 mm
   (section 6.2, item 6).
+- The dump lens's own reflections (at most 1 W a face at 400 W): with the flat face up, the ghost comes to a focus
+  120 mm above the lens, in the air about 60 mm under the f-theta's nose; with the concave face up it spreads
+  into a cone of more than ±20°. The Dec 18 review's `shop/duck/dump_lens.py` puts about 1 mW of it in the
+  fiber's core; my own rougher estimate is the same order. Not a risk either way up.
 - Spot ellipticity and field flatness over the bars: the chief ray is at most 10° off vertical (8° along y and
   5° along x at bar 3's far corners), which stretches the spot by about 1.5 %.
 - The scan speed: SCANLAB's 08/2003 sheet lists 0.8 m/s marking and 5.0 m/s positioning for the 25 under
