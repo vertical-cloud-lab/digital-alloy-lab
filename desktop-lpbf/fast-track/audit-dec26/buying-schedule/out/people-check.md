@@ -35,6 +35,10 @@ schedule_model.py's base, which does not share people: first tracks Mon Jan 25, 
 |---|---|---|---|---:|
 | round 6, the stock and the flat pieces on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Tue Jan 26 | +2 |
 | round 6, the stock and the flat pieces on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Wed Feb 3 | +8 |
+| the stock and the flat pieces on a card Tue Dec 29 (no frame, no board) | 4 at 4 h | Fri Jan 22 | Tue Jan 26 | +2 |
+| the stock and the flat pieces on a card Tue Dec 29 (no frame, no board) | 2 at 4 h | Fri Jan 22 | Wed Feb 3 | +8 |
+| the frame (80/20, Unistrut) alone on a card Tue Dec 29 | 4 at 4 h | Mon Jan 25 | Tue Jan 26 | +1 |
+| the frame (80/20, Unistrut) alone on a card Tue Dec 29 | 2 at 4 h | Mon Jan 25 | Fri Feb 5 | +9 |
 | the stock, the flat pieces and the frame (80/20, Unistrut) on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Fri Jan 22 | +0 |
 | the stock, the flat pieces and the frame (80/20, Unistrut) on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Wed Feb 3 | +8 |
 | the same, and round 6 | 4 at 4 h | Thu Jan 21 | Fri Jan 22 | +1 |

@@ -5,7 +5,7 @@ This script takes the same draws (same seed, same draw() and evaluate(), read fr
 levels each one with people_check.level(): one pool of people at 4 h a class day, the shop's machine hours, and the
 shop's hours scaled in each draw between the pieces' low and high estimates.
 
-    python3 people_mc.py ../out/shop-hours.json [draws] > ../out/people-mc.md
+    python3 people_mc.py ../out/shop-hours.json 2000 > ../out/people-mc.md      (the stored file; the default is 1,000 draws)
 
 Assumed, with no data behind it: the shop's hours in a draw are the expected hours times a factor drawn between the
 hour-weighted low and high ratios of the pieces (triangular, peaked at 1). The number of people is not sampled: it is

@@ -52,7 +52,8 @@ No notice for the 2027 Spring Festival was on the first news page.
 - New Year's Day 2027 is Feb 6. By analogy with 2026 (an assumption until the 2027 notice is posted): the lines
   stop about Feb 5 to 8, builds near those days run about 2 days longer, and parts on pre-order are unavailable
   from about Feb 4 to 12.
-- Until the fourth pass the schedule model used the 2025 holiday's longer dates (Jan 23 to Feb 4, 2025, which
+- Until the independent review's corrections on Dec 29 (after the fourth pass) the schedule model used the
+  2025 holiday's longer dates (Jan 23 to Feb 4, 2025, which
   would be Jan 31 to Feb 12 in 2027) for everything. The 2026 notice is newer and shorter, and the model now
   follows it.
 - `out/vendor-reads-c.csv` item 19 (a helper's read of the news list on Dec 28) has the dates of the two newest

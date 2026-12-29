@@ -9,7 +9,7 @@
 | a cut or made piece: needs a file uploaded and a quote accepted | 31 | $1,321.69 | 5% |
 | the vendor named cannot be ordered from as written (a maker, an unnamed distributor, an account or a quote) | 30 | $3,164.80 | 12% |
 | no part number on the line | 2 | $125.87 | 0% |
-| not in stock, backordered or made to order on Dec 28 (B1, B2, B19) | 14 | $888.19 | 3% |
+| not in stock, backordered or made to order on Dec 28 (B2, B19, section 3.3) | 14 | $888.19 | 3% |
 | the page is a different part or a pack many times the need (B12) | 5 | $111.22 | 0% |
 | another change this audit asks for before ordering (a PR's replacement, a wrong number, a new seller) | 14 | $1,062.16 | 4% |
 | can be placed as written; price moved by 10 % and $5 or more | 5 | $323.97 | 1% |
@@ -71,7 +71,7 @@
 | Speedy Metals | 1 | $75.00 | 45 |  |
 | BeePlastic | 1 | $50.87 | 338 |  |
 
-### not in stock, backordered or made to order on Dec 28 (B1, B2, B19): 14 lines
+### not in stock, backordered or made to order on Dec 28 (B2, B19, section 3.3): 14 lines
 
 | vendor | lines | list value | list lines | why |
 |---|---|---|---|---|

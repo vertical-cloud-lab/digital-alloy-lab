@@ -307,6 +307,10 @@ def main():
     alts = [
         ("round 6, the stock and the flat pieces on a card Tue Dec 29",
          dict(board_order=D(2026, 12, 29), card={"stock": D(2026, 12, 29), "flat": D(2026, 12, 29)})),
+        ("the stock and the flat pieces on a card Tue Dec 29 (no frame, no board)",
+         dict(card={"stock": D(2026, 12, 29), "flat": D(2026, 12, 29)})),
+        ("the frame (80/20, Unistrut) alone on a card Tue Dec 29",
+         dict(card={k: D(2026, 12, 29) for k in ("8020", "c6b", "unistrut")})),
         ("the stock, the flat pieces and the frame (80/20, Unistrut) on a card Tue Dec 29",
          dict(card={k: D(2026, 12, 29) for k in ("stock", "flat", "8020", "c6b", "unistrut")})),
         ("the same, and round 6",
