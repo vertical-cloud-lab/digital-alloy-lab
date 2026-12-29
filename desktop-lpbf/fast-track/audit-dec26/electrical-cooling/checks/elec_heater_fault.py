@@ -30,7 +30,7 @@ def transient(awg, amps, t_amb, h, t_end=3600.0):
     d, D = wire(awg)
     a_cu = math.pi * d * d / 4
     a_ins = math.pi * (D * D - d * d) / 4
-    c_cu, c_ins = C_CU * a_cu, C_PVC * a_ins                # J/mK per metre
+    c_cu, c_ins = C_CU * a_cu, C_PVC * a_ins                # J/mK per meter
     r_ins = math.log(D / d) / (2 * math.pi * K_PVC)         # K m / W, conductor to insulation surface
     r_air = 1.0 / (h * math.pi * D)                         # K m / W, surface to air
     tc = ts = t_amb

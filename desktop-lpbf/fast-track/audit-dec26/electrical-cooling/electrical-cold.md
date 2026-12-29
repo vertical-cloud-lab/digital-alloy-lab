@@ -200,7 +200,7 @@ findings; its report is summarized at the end.
   to 16.2 V on its own 97 mΩ loop, contacts included) leaves out the supply's own dip on a load step; with Mean
   Well's dip added (0.25 to 0.35 V), its resistances give 15.99 to 16.09 V at best and nothing at worst, the same
   answer by a third set of inputs. Everything here rests on that dip being real at the head's terminals, which is
-  what the scope check at S1 measures. How much the head's own input
+  what the scope check at stage S1 measures. How much the head's own input
   capacitors already do is unknown (470 µF inside the head takes back only about 25 mV of the dip in the same
   model, on the 2.4 m cable). The low side is position error on the hardest jumps, not harm to the head; the high side, 16.5 V, is
   the one that protects it, which is why the fix is not "set it higher". So: **the four capacitors move from a
@@ -209,7 +209,7 @@ findings; its report is summarized at the end.
   next pass should shorten `900-1`, `901-1`, `901-2` and `902-1` if the panel allows (each 0.5 m saved is about
   4 mΩ). PR 506's row `pm15` also still names "3 × 1.5 mm² + shield", has no core map, and a 1.5 mm² core does
   not fit a D-sub's solder cup (the change list's own reason for its change); the regenerated list should name the
-  Jan 4 cable and its nine cores by pin. The scope check at S1 stays the test that settles it.
+  Jan 4 cable and its nine cores by pin. The scope check at stage S1 stays the test that settles it.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
   on Jan 4; a backorder would end S1.
 - **Who and when:** the supplies and the four capacitors on the Jan 4 order; the set point and bond at cabinet

@@ -35,7 +35,7 @@ in. Each number is labeled: *sheet* (a maker's document I read), *repo* (the des
 | C1 | **must-fix** | One hand-set relief valve is all that stands between the booster and the laser's 3.5 bar limit. The pump's own relief is set to 17 bar and cannot be set under 10 bar, and the motor holds 6 bar all day. Nothing says to set the external valve before the laser is connected. |
 | C2 | should-fix | The booster's start interlock can lock itself out: the booster runs only while the chiller reports no alarm, and a stopped booster of this type blocks the chiller's flow. The lockout procedure's power-up order is the one that would do it. A ten-minute bench test settles it; a push button or a check valve cures it. |
 | C3 | should-fix | The used laser's water circuit gets no pressure test on arrival. It traveled from west Texas to Utah in late December; the receiving step only looks for "dry". The first water it sees would be at 2.4 bar with the return window nearly closed. |
-| C4 | should-fix | Loop R has no drawing, no wiring and no commissioning steps of its own. The wiring, the supervisor's texts, the budget rows and the procedures each describe a different, older loop. |
+| C4 | should-fix | Loop R has no drawing, no wiring and no commissioning steps of its own. The wiring, the supervisor's texts, the budget rows and the procedures each describe a different, older loop. Its joints are one $150 line with no part numbers (retry run: joint by joint in `cooling-joints.md`). |
 | C5 | should-fix | The flow switch proves 1.2 to 2.3 L/min, which is 35 to 65 % of the laser's 3.5 L/min minimum, and it acts only through software, only while armed. Everything above that rests on the laser's own over-temperature trip, which nobody has read from this laser's manual yet. |
 | C6 | later | If the chiller stops chilling while its pump runs, the water passes 25 °C in 2 to 3.4 minutes at full power, and the chiller's own alarm, at the 10 K default the seller's CW-5200 manual gives, stays quiet for 7 to 11 minutes. |
 | C7 | later | The CW-6000 at the chosen seller may be a 220 V unit and may be sold out (two search summaries; I could not open the pages); the repo already makes the order wait on the seller's word. The CW-5200 fallback carries 60 to 97 % of its nominal rating at 400 W continuous. |
@@ -79,8 +79,16 @@ The pump's own relief gives no protection here. Procon's model-number matrix rea
 spring A (151 to 250 psi), set to 250 psi (*sheet*). Spring A cannot be set under 151 psi (10.4 bar). Procon's
 catalog adds that its relief valves "protect your pump against only short periods of over-pressure" and that the
 setting must not be tampered with (*sheet*). The 0-60 psi gauges would be pegged, so nobody could read how high it
-went. If the acrylic flowmeter sits before the laser it sees 4 to 9 bar in the second case (table C's tee pressure); I
-could not read its pressure rating. In the laser's return it would not (C5).
+went. If the acrylic flowmeter sits before the laser it sees 4 to 9 bar in the second case (table C's tee pressure). In
+the laser's return it would not (C5). *Added in the retry run, from the makers' sheets (`cooling-joints.md`, section
+3):*
+
+- **The gauges.** Their over-pressure limit is 75 psi (5.2 bar, ProSense), so the second case damages them as
+  well as pegging them.
+- **The flowmeter.** McMaster rates it 150 psi (10.3 bar) at 70 °F. It holds in the second case, but not at the
+  top of the third.
+- **The hose joints.** Parker rates its clamped brass barbs, the loop's usual hose joint, to 150 psi too. At the
+  top of the third case, a hose can come off its barb on the pressure side and spray the bench.
 
 **How bad is it?** I can't say that this laser would leak at 5 to 8 bar. Its label gives 3.5 bar, it is 11 years
 old, and a leak inside its chassis would end it. I rate this must-fix because the rule is "could damage the laser"
@@ -239,13 +247,38 @@ column, and the cabinet will have been wired a week earlier for a switch in a di
 days of rework at commissioning, and a wrong assembly is how C1 happens.
 
 **Smallest fix.** One page before Jan 4: a diagram of loop R with every tee, valve and gauge in order; the fittings
-by part number; the three extra runs and where each lands; and the commissioning order (C1's step 1, C2's
+by part number (`cooling-joints.md` has the joint table to start from); the three extra runs and where each lands; and the commissioning order (C1's step 1, C2's
 power-up order, the chiller's settings from C6). Then point the four branches at it.
 
 **Who and when.** A Claude run on the cooling thread, before the Jan 4 orders; Sterling to approve the fittings.
 
 **A second confirmation.** Search the four branches for "booster", "Aquatrol" and "FS-380": I found them only in the
 files named above.
+
+**The joints, one by one** (added in the retry run; the full table, with each port's source, is in
+`cooling-joints.md`). The Jan 4 list names the loop's parts but almost none of what joins them. Every adapter, nipple,
+tee and clamp of the chiller loop is inside A41's $150. The barbs and tees that the list does name (B0305, B0306,
+B0309, A34) are all the dump's. Port by port (*sheet* for each port, *measured on the files* for the list):
+
+- **The chiller.** Its ports are Rp 1/2 (BSP, female), as A41 says. A 1/2 in. NPT part has the same 14 threads per
+  inch, so it starts by hand and then leaks. Name 2 x R 1/2 male x 3/8 in. NPT female adapters.
+- **The strainer, the booster and the relief.** The strainer and the booster are both 3/8 in. NPT female, so they
+  need a nipple between them. The booster's outlet needs a nipple and a 3/8 in. NPT female tee for the relief's male
+  inlet, and the relief's 1/2 in. NPT female outlet needs a 125HBL-6-8 barb.
+- **The flow switch and the flowmeter.** The FS-380 168433 has male ends, and Gems calibrates it "with units in
+  horizontal position". The flowmeter has polypropylene female ports and mounts vertically, flow up. So they join
+  through a street elbow, not nose to tail. The meter's plastic threads take tape and no force.
+- **The gauges.** The two are 1/4 in. NPT male and have no tees. Add 2 x 2203P-4 and 4 x 125HBL-6-4, the same
+  pattern as the dump's thermocouple tees.
+- **The head.** Its push-ins are still unmeasured, and the only tube on the list is 6 mm (B0084). The head was due
+  Dec 28, so measure them on arrival.
+
+That comes to about two dozen parts and as many clamps: about $200 at the list's own barb prices (*estimate*). A41's
+$150 also has to buy 20 ft of hose ($80 at B0313's price), the needle valve, the spinner and the motor's cord set, so
+it is probably $200 to $250 short (*estimate*). Each missing part costs no more than a hardware-store trip, except the
+BSP adapters, which local stores may not stock (*suspected*). So this belongs on C4's page and the Jan 4 order, not
+in a finding of its own. The helper also counted one M25 gland for the dump's two hoses. That was wrong: B0091 is a
+pack of five, and the CAD draws two glands.
 
 **A first sketch, to start that page from** (added after the comparison with the earlier reviews). This is the order
 that `checks/cooling_hydraulics.py` assumed, read from the change list's rows, with this audit's changes marked.
@@ -329,7 +362,7 @@ and log which trips first and when: WATER_OK, the laser's alarm, or neither. Don
 them has been seen to work. (4) After the first flow reading, choose the switch that opens nearest above 3.5 L/min
 at this loop's real flow; the flowmeter on the list is what makes that possible.
 
-**Who and when.** The person bringing up the laser, at S2 (about Jan 13 to 15).
+**Who and when.** The person bringing up the laser, at stage S2 (about Jan 13 to 15).
 
 **A second confirmation.** The S2 test in (3); and the manual's alarm table.
 
@@ -361,7 +394,8 @@ could not open the page: HTTP 429). If the CW-5200 is bought instead, the loop's
 is 60 to 97 % of its 1.43 kW nominal rating (*calculated*); that is enough for LPBF's duty and for minutes-long
 power checks, as the repo says, with no margin for a hot room. The seller's CW-5200 manual (*sheet*) gives the
 110 V models 4.5 to 6.5 A (11.5 A with the booster), a 6 L tank, hose ports of 10 or 8 mm where A41 assumes the
-CW-6000's 1/2 in. threads, and three pumps: 10 m and 10 L/min, 15 m and 16 L/min, 25 m and 20 L/min. It also says
+CW-6000's 1/2 in. threads (3/8 in. hose seals on the 10 mm barb with a clamp, but not on the 8 mm one;
+`cooling-joints.md`, J1-alt), and three pumps: 10 m and 10 L/min, 15 m and 16 L/min, 25 m and 20 L/min. It also says
 its chillers need 110 V "or in some cases 220V". So the question to the seller, for either chiller, is three
 things: the voltage, the full-load current and which pump.
 
@@ -379,6 +413,9 @@ things: the voltage, the full-load current and which pump.
   regulator's pressure on it, and more if a cheap regulator creeps at no flow; the repo gives the Kentek 50 psi.
 - January tap water may be colder than the room's dew point (*suspected*; neither is measured). Look for sweat on
   the dump and its hoses, which sit inside the box with the optics.
+- *(Retry run, `cooling-joints.md` D3 and D9.)* The kit has nothing that joins its hose-thread parts to the 3/8 in.
+  hose: add a GHT female x 3/8 in. barb. The hose through the box's two M25 glands has to be 13 to 18 mm OD to seal:
+  801-6 (16 mm) or 3/8 x 5/8 in. braided vinyl, not 3/8 x 1/2 in. (12.7 mm).
 
 ### C9 (later). The booster's suction
 
@@ -504,8 +541,10 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
   port are closed when healthy.** The CW-6000 manual's tables came through scrambled and the port's diagram is a
   picture. The F-parameters in C6 are the CW-5200's.
 - **The chiller seller's shop pages** (HTTP 429, twice) and **the motor's real nameplate** (a seller's table only).
-- **The flowmeter's pressure rating and the strainer's flow coefficient.** One seller refuses the runner and I did
-  not read the other's sheet. Table F sweeps the strainer.
+- **The strainer's flow coefficient.** I did not read its seller's sheet; table F sweeps the strainer. (The
+  flowmeter's rating, which the first pass couldn't read, came through in the retry run: 150 psi at 70 °F.)
+- **The laser's water ports and the head's push-ins** (thread and size, or push-in). Neither is in the files.
+  A41b and A41 both wait on them (`cooling-joints.md`, section 5).
 - **How much leaks past a stopped Procon's vanes** at about 1 bar. (Its dry-run limit, two minutes, I did read:
   the repo has it right.)
 - **SCANLAB's water data for the hurrySCAN 25**: the series sheet's flow and pressure are now read (above, retry
@@ -548,6 +587,11 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
 - Digital Loggers, IoT Relay FAQ: https://www.digital-loggers.com/iot2faqs.html
 - Aquatrol 55B-50, sellers' listings (search results; two pages refused the runner) for the 0 to 100 psi range.
 - Parker, catalog 4400 US, page A-38 (801 Push-Lok Plus), a distributor's copy: https://www.mecampbell.com/media/pdf/PARKHAE00175_A38spec.pdf
+- Retry run, for the joints (`cooling-joints.md` lists the rest of the helper's sources): McMaster-Carr 4350K47:
+  https://www.mcmaster.com/product/4350K47/ ; ProSense SS case gauges: https://cdn.automationdirect.com/static/specs/prosensesscbwpressuregauges.pdf ;
+  Parker catalog 3501E, section I (brass hose barbs): https://www.wilson-company.com/images/document/FSC/3501E-I.pdf ;
+  the pump's listing: https://www.govets.com/procon-510-g2188453.html ; the relief's listing:
+  https://jahnda.com/products/adjustable-relief-valve-3-8x1-2-in-50psi
 
 ---
 
