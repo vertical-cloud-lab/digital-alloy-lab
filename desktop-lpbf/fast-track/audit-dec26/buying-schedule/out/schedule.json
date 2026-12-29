@@ -223,8 +223,8 @@
   {
    "change": "high leads and hours",
    "tracks": "2027-02-01",
-   "coupons": "2027-02-15",
-   "bars": "2027-02-26",
+   "coupons": "2027-02-16",
+   "bars": "2027-03-01",
    "d_tracks": 5,
    "d_coupons": 8,
    "d_bars": 12
@@ -250,8 +250,8 @@
   {
    "change": "office places 12 a day, high leads",
    "tracks": "2027-02-01",
-   "coupons": "2027-02-15",
-   "bars": "2027-02-26",
+   "coupons": "2027-02-16",
+   "bars": "2027-03-01",
    "d_tracks": 5,
    "d_coupons": 8,
    "d_bars": 12
@@ -277,8 +277,8 @@
   {
    "change": "8 person-hours a day, high leads and hours",
    "tracks": "2027-02-05",
-   "coupons": "2027-02-19",
-   "bars": "2027-02-26",
+   "coupons": "2027-02-22",
+   "bars": "2027-03-01",
    "d_tracks": 9,
    "d_coupons": 12,
    "d_bars": 12
@@ -330,18 +330,18 @@
   },
   {
    "change": "round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace",
-   "tracks": "2027-02-15",
-   "coupons": "2027-02-24",
-   "bars": "2027-03-01",
+   "tracks": "2027-02-16",
+   "coupons": "2027-02-25",
+   "bars": "2027-03-02",
    "d_tracks": 15,
    "d_coupons": 15,
    "d_bars": 13
   },
   {
    "change": "round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday",
-   "tracks": "2027-03-04",
-   "coupons": "2027-03-15",
-   "bars": "2027-03-18",
+   "tracks": "2027-03-05",
+   "coupons": "2027-03-16",
+   "bars": "2027-03-19",
    "d_tracks": 28,
    "d_coupons": 28,
    "d_bars": 26
@@ -349,8 +349,8 @@
   {
    "change": "round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday",
    "tracks": "2027-02-09",
-   "coupons": "2027-02-18",
-   "bars": "2027-02-23",
+   "coupons": "2027-02-19",
+   "bars": "2027-02-24",
    "d_tracks": 11,
    "d_coupons": 11,
    "d_bars": 9
@@ -384,9 +384,9 @@
   },
   {
    "change": "safety chain ordered as the list has it (IDEC key switch and E-stop: 27 weeks = 135 wd)",
-   "tracks": "2027-07-16",
-   "coupons": "2027-07-27",
-   "bars": "2027-07-30",
+   "tracks": "2027-07-19",
+   "coupons": "2027-07-28",
+   "bars": "2027-08-02",
    "d_tracks": 124,
    "d_coupons": 124,
    "d_bars": 122
@@ -430,8 +430,8 @@
   {
    "change": "Facilities' 208 V receptacle Mon Feb 8",
    "tracks": "2027-02-12",
-   "coupons": "2027-02-23",
-   "bars": "2027-02-26",
+   "coupons": "2027-02-24",
+   "bars": "2027-03-01",
    "d_tracks": 14,
    "d_coupons": 14,
    "d_bars": 12
@@ -449,7 +449,7 @@
    "change": "Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19)",
    "tracks": "2027-02-01",
    "coupons": "2027-02-10",
-   "bars": "2027-02-15",
+   "bars": "2027-02-16",
    "d_tracks": 5,
    "d_coupons": 5,
    "d_bars": 3
@@ -467,7 +467,7 @@
    "change": "build powder never added to the list (found at the readiness check)",
    "tracks": "2027-02-02",
    "coupons": "2027-02-11",
-   "bars": "2027-02-16",
+   "bars": "2027-02-17",
    "d_tracks": 6,
    "d_coupons": 6,
    "d_bars": 4
@@ -512,7 +512,7 @@
    "change": "the safety contactors K1 and K2 wait for AutomationDirect's backorder (read Dec 28: earliest Jan 29)",
    "tracks": "2027-02-01",
    "coupons": "2027-02-10",
-   "bars": "2027-02-15",
+   "bars": "2027-02-16",
    "d_tracks": 5,
    "d_coupons": 5,
    "d_bars": 3
@@ -520,8 +520,8 @@
   {
    "change": "AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet",
    "tracks": "2027-02-05",
-   "coupons": "2027-02-16",
-   "bars": "2027-02-19",
+   "coupons": "2027-02-17",
+   "bars": "2027-02-22",
    "d_tracks": 9,
    "d_coupons": 9,
    "d_bars": 7
@@ -530,7 +530,7 @@
    "change": "T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day",
    "tracks": "2027-01-25",
    "coupons": "2027-02-03",
-   "bars": "2027-02-16",
+   "bars": "2027-02-17",
    "d_tracks": 0,
    "d_coupons": 0,
    "d_bars": 4
@@ -565,8 +565,8 @@
   {
    "change": "the same OK on Mon Feb 1",
    "tracks": "2027-02-04",
-   "coupons": "2027-02-15",
-   "bars": "2027-02-18",
+   "coupons": "2027-02-16",
+   "bars": "2027-02-19",
    "d_tracks": 8,
    "d_coupons": 8,
    "d_bars": 6
@@ -575,7 +575,7 @@
    "change": "the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4)",
    "tracks": "2027-02-03",
    "coupons": "2027-02-12",
-   "bars": "2027-02-17",
+   "bars": "2027-02-18",
    "d_tracks": 7,
    "d_coupons": 7,
    "d_bars": 5
@@ -584,7 +584,7 @@
    "change": "the Laser Safety Officer and EHS all answer on Mon Feb 1",
    "tracks": "2027-02-03",
    "coupons": "2027-02-12",
-   "bars": "2027-02-17",
+   "bars": "2027-02-18",
    "d_tracks": 7,
    "d_coupons": 7,
    "d_bars": 5
@@ -592,8 +592,8 @@
   {
    "change": "the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28)",
    "tracks": "2027-02-09",
-   "coupons": "2027-02-18",
-   "bars": "2027-02-23",
+   "coupons": "2027-02-19",
+   "bars": "2027-02-24",
    "d_tracks": 11,
    "d_coupons": 11,
    "d_bars": 9
@@ -610,8 +610,8 @@
   {
    "change": "the power check's thermocouples come at their maker's lead (made to order, 4 weeks: ordered Jan 4-5, in hand about Thu Feb 4) and full power waits for them",
    "tracks": "2027-02-05",
-   "coupons": "2027-02-16",
-   "bars": "2027-02-19",
+   "coupons": "2027-02-17",
+   "bars": "2027-02-22",
    "d_tracks": 9,
    "d_coupons": 9,
    "d_bars": 7
@@ -636,9 +636,9 @@
   },
   {
    "change": "nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, the power check's thermocouples Feb 4, powder found missing, Facilities Jan 25, 12 vendor orders a day",
-   "tracks": "2027-02-15",
-   "coupons": "2027-02-24",
-   "bars": "2027-03-01",
+   "tracks": "2027-02-16",
+   "coupons": "2027-02-25",
+   "bars": "2027-03-02",
    "d_tracks": 15,
    "d_coupons": 15,
    "d_bars": 13
@@ -646,17 +646,17 @@
   {
    "change": "the same without the thermocouples' wait (as the first full report had it)",
    "tracks": "2027-02-09",
-   "coupons": "2027-02-18",
-   "bars": "2027-02-23",
+   "coupons": "2027-02-19",
+   "bars": "2027-02-24",
    "d_tracks": 11,
    "d_coupons": 11,
    "d_bars": 9
   },
   {
    "change": "nothing changes, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1",
-   "tracks": "2027-02-15",
-   "coupons": "2027-02-24",
-   "bars": "2027-03-01",
+   "tracks": "2027-02-16",
+   "coupons": "2027-02-25",
+   "bars": "2027-03-02",
    "d_tracks": 15,
    "d_coupons": 15,
    "d_bars": 13

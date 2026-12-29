@@ -496,7 +496,7 @@ model: every day the stock is late, first tracks are a day late.
   4 h give 144 person-hours in the nine working days from Jan 12 to Jan 25. Leveled against one pool of people,
   first tracks is **Wed Jan 27**, two working days after the model's Jan 25, and every working day from Jan 12
   on is full. With three people it is Jan 29 (+4). With two it is **Mon Feb 8 (+10)**, and the first bars
-  **Thu Mar 4 (+16)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
+  **Fri Mar 5 (+16)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
   four people and move the bars nine. Nothing in the repo records an answer from any of the four on their
   hours in the term.
 - **How I know:** simulated. `checks/people_check.py` levels each shop piece's CAM, machine and bench hours
@@ -793,19 +793,20 @@ larger rows puts it over.
 ## 6. The critical path
 
 From `out/schedule.md`. The base case places everything on Mon Jan 4, uses the middle of each lead, 16
-person-hours a day on assembly, and the approval dates the repo assumes.
+person-hours a day on assembly, and the approval dates the repo assumes. Working days leave out BYU's holidays:
+Dec 24 and 25, Dec 31, Jan 1, Mon Jan 18 and Mon Feb 15.
 
 | | base | low | high | the repo's own middle case |
 |---|---|---|---|---|
 | first tracks | Mon Jan 25 | Wed Jan 20 | Mon Feb 1 | Thu Jan 28 |
-| first coupons | Wed Feb 3 | Wed Jan 27 | Mon Feb 15 | Mon Feb 8 |
-| first tensile bars | Wed Feb 10 | Fri Jan 29 | Fri Feb 26 | not given |
+| first coupons | Wed Feb 3 | Wed Jan 27 | Tue Feb 16 | Mon Feb 8 |
+| first tensile bars | Wed Feb 10 | Fri Jan 29 | Mon Mar 1 | not given |
 
 My model and the repo's agree within three working days, built separately.
 
 **If nothing changes before Jan 4** (the station's parts caught and re-ordered a week late, the contactors on
 Jan 29, the power check's thermocouples on Feb 4, the powder found missing at the readiness check, Facilities on
-Jan 25, the office placing 12 vendor orders a day): first tracks **Mon Feb 15**, first bars **Mon Mar 1**.
+Jan 25, the office placing 12 vendor orders a day): first tracks **Tue Feb 16**, first bars **Tue Mar 2**.
 Approvals arriving on Feb 1 would not add to that. **With every swap made and the card orders of this week**
 (stock, flat pieces, frame, cabinet, supplies, cables, round 6): first tracks **Thu Jan 21**, first bars **Mon
 Feb 8**. The actions below are the difference: about 17 working days. (Third pass: the first full report had
@@ -924,8 +925,8 @@ subsection).
 
 | | first tracks, middle (10th to 90th percentile) | first bars, middle (10th to 90th) |
 |---|---|---|
-| nothing changes before Jan 4 | Feb 15 (Feb 12 to Feb 17) | Mar 2 (Feb 26 to Mar 4) |
-| the five sampled actions all taken | Jan 29 (Jan 25 to Feb 8) | Feb 15 (Feb 9 to Feb 23) |
+| nothing changes before Jan 4 | Feb 16 (Feb 12 to Feb 18) | Mar 3 (Mar 1 to Mar 5) |
+| the five sampled actions all taken | Jan 29 (Jan 25 to Feb 8) | Feb 16 (Feb 9 to Feb 24) |
 
 | what sets first tracks | nothing changes | all five sampled actions |
 |---|---|---|
@@ -946,8 +947,8 @@ Three things follow. Once the buying is fixed, the dates belong to Facilities an
 nothing on the list can buy them back. Even with every action taken, the laser's power is measured inside its
 guarantee in about half the cases and the lens's field inside its window in fewer, so the guarantee and the
 order of the acceptance tests need their own attention (B7, and the note under the window table). And if round
-6 fails its bench list once, the board sets first tracks in nearly every case (Feb 15 with the actions, Feb 25
-without; Mar 5 and Mar 15 if the factory holds the re-spin over its holiday).
+6 fails its bench list once, the board sets first tracks in nearly every case (Feb 16 with the actions, Feb 26
+without; Mar 8 and Mar 16 if the factory holds the re-spin over its holiday).
 
 ### The five actions that protect the most days
 
@@ -992,11 +993,11 @@ and has the shop's pieces done a fixed number of days after the stock, as if the
 | people, at 4 h a class day | first tracks | against Jan 25 | first bars | against Feb 10 |
 |---|---|---:|---|---:|
 | four (the plan's assumption, not confirmed) | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
-| three | Fri Jan 29 | +4 | Mon Feb 15 | +3 |
-| two | Mon Feb 8 | +10 | Thu Mar 4 | +16 |
+| three | Fri Jan 29 | +4 | Tue Feb 16 | +3 |
+| two | Mon Feb 8 | +10 | Fri Mar 5 | +16 |
 | four, shop hours at each piece's high estimate | Thu Jan 28 | +3 | Thu Feb 11 | +1 |
-| four, shop hours at twice the estimate | Fri Jan 29 | +4 | Tue Feb 23 | +9 |
-| four, high assembly hours and high shop hours | Mon Feb 1 | +5 | Thu Feb 18 | +6 |
+| four, shop hours at twice the estimate | Fri Jan 29 | +4 | Wed Feb 24 | +9 |
+| four, high assembly hours and high shop hours | Mon Feb 1 | +5 | Fri Feb 19 | +6 |
 | four, each machine free only half the day | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
 | no limit on people | Fri Jan 22 | -1 | Fri Feb 5 | -3 |
 
@@ -1011,11 +1012,11 @@ the shop's hours drawn between the pieces' low and high estimates):
 
 | | people at 4 h | first tracks, middle (10th to 90th) | first bars, middle (10th to 90th) | later than the unleveled case, mean |
 |---|---|---|---|---:|
-| the five sampled actions all taken | four | Feb 1 (Jan 26 to Feb 9) | Feb 16 (Feb 10 to Feb 24) | +1.4 wd |
-| | three | Feb 2 (Jan 28 to Feb 11) | Feb 19 (Feb 15 to Feb 26) | +2.5 |
-| | two | Feb 9 (Feb 4 to Feb 16) | Mar 9 (Mar 2 to Mar 19) | +7.0 |
-| nothing changes before Jan 4 | four | Feb 15 (Feb 12 to Feb 18) | Mar 2 (Feb 26 to Mar 5) | +0.3 |
-| | two | Feb 18 (Feb 16 to Feb 25) | Mar 8 (Mar 3 to Mar 15) | +3.3 |
+| the five sampled actions all taken | four | Feb 1 (Jan 26 to Feb 9) | Feb 17 (Feb 10 to Feb 25) | +1.4 wd |
+| | three | Feb 2 (Jan 28 to Feb 11) | Feb 22 (Feb 16 to Mar 1) | +2.5 |
+| | two | Feb 9 (Feb 4 to Feb 17) | Mar 10 (Mar 3 to Mar 22) | +7.0 |
+| nothing changes before Jan 4 | four | Feb 16 (Feb 12 to Feb 19) | Mar 3 (Mar 1 to Mar 8) | +0.3 |
+| | two | Feb 19 (Feb 17 to Feb 26) | Mar 9 (Mar 4 to Mar 16) | +3.3 |
 
 With the buying fixed, four people cost a day or two against the dates of the table above, a third person short
 costs one more day of first tracks and three of the bars, and two short cost about a week of first tracks and
@@ -1146,10 +1147,13 @@ is marked to drop.
    bench of item 2.
 7. **"Lead 3-10 working days (assumed)" for the power check's instruments** (lines 223 and 224), with six working
    days of slack. The makers give 20 days and 4 weeks (B19).
-8. **My own first full report's "if nothing changes" dates** (Feb 9 and Feb 23). With B19 they are Feb 15 and
-   Mar 1.
+8. **My own first full report's "if nothing changes" dates** (Feb 9 and Feb 23). With B19, and with Presidents'
+   Day counted, they are Feb 16 and Mar 2.
 9. **My own base date of Jan 25 for first tracks.** The model behind it never made the shop and the assembly
    compete for people. On one pool of four people at 4 h it is Jan 27 (B20).
+10. **My own calendar until the fourth pass.** It left out Presidents' Day (Mon Feb 15), which BYU keeps and
+    the repo's plan counts. Every date on or after Feb 15 in the earlier passes was one working day early; the
+    differences in working days were right. Corrected throughout.
 
 ## 10. The five findings that matter most
 

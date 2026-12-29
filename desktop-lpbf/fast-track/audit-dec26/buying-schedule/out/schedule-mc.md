@@ -6,8 +6,8 @@
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
-| no action before Jan 4 | Mon Feb 15 | Fri Feb 12 to Wed Feb 17 | Tue Mar 2 | Fri Feb 26 to Thu Mar 4 |
-| all five actions | Fri Jan 29 | Mon Jan 25 to Mon Feb 8 | Mon Feb 15 | Tue Feb 9 to Tue Feb 23 |
+| no action before Jan 4 | Tue Feb 16 | Fri Feb 12 to Thu Feb 18 | Wed Mar 3 | Mon Mar 1 to Fri Mar 5 |
+| all five actions | Fri Jan 29 | Mon Jan 25 to Mon Feb 8 | Tue Feb 16 | Tue Feb 9 to Wed Feb 24 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|
@@ -44,8 +44,8 @@ What the chain to first tracks starts from (with no action the missing powder th
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
-| no action before Jan 4 | Thu Feb 25 | Fri Feb 19 to Tue Mar 2 | Thu Mar 11 | Mon Mar 8 to Wed Mar 17 |
-| all five actions | Mon Feb 15 | Fri Feb 5 to Thu Feb 18 | Mon Mar 1 | Mon Feb 22 to Fri Mar 5 |
+| no action before Jan 4 | Fri Feb 26 | Mon Feb 22 to Wed Mar 3 | Fri Mar 12 | Tue Mar 9 to Thu Mar 18 |
+| all five actions | Tue Feb 16 | Fri Feb 5 to Fri Feb 19 | Tue Mar 2 | Tue Feb 23 to Mon Mar 8 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|
@@ -77,8 +77,8 @@ What the chain to first tracks starts from (with no action the missing powder th
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
-| no action before Jan 4 | Mon Mar 15 | Thu Mar 11 to Wed Mar 17 | Tue Mar 30 | Thu Mar 25 to Thu Apr 1 |
-| all five actions | Fri Mar 5 | Fri Feb 5 to Tue Mar 9 | Fri Mar 19 | Mon Feb 22 to Wed Mar 24 |
+| no action before Jan 4 | Tue Mar 16 | Fri Mar 12 to Thu Mar 18 | Wed Mar 31 | Fri Mar 26 to Fri Apr 2 |
+| all five actions | Mon Mar 8 | Fri Feb 5 to Wed Mar 10 | Mon Mar 22 | Tue Feb 23 to Thu Mar 25 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|
@@ -110,8 +110,8 @@ What the chain to first tracks starts from (with no action the missing powder th
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
-| no action before Jan 4 | Mon Feb 15 | Fri Feb 12 to Wed Feb 17 | Tue Mar 2 | Fri Feb 26 to Thu Mar 4 |
-| all five actions | Wed Jan 27 | Fri Jan 22 to Mon Feb 8 | Fri Feb 12 | Tue Feb 9 to Mon Feb 22 |
+| no action before Jan 4 | Tue Feb 16 | Fri Feb 12 to Thu Feb 18 | Wed Mar 3 | Mon Mar 1 to Fri Mar 5 |
+| all five actions | Wed Jan 27 | Fri Jan 22 to Mon Feb 8 | Fri Feb 12 | Tue Feb 9 to Tue Feb 23 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|
@@ -147,8 +147,8 @@ What the chain to first tracks starts from (with no action the missing powder th
 
 | | first tracks: middle | 10th to 90th percentile | first tensile bars: middle | 10th to 90th |
 |---|---|---|---|---|
-| no action before Jan 4 | Mon Feb 15 | Fri Feb 12 to Thu Feb 18 | Tue Mar 2 | Fri Feb 26 to Fri Mar 5 |
-| all five actions | Tue Feb 2 | Tue Jan 26 to Wed Feb 10 | Wed Feb 17 | Wed Feb 10 to Thu Feb 25 |
+| no action before Jan 4 | Tue Feb 16 | Fri Feb 12 to Fri Feb 19 | Wed Mar 3 | Mon Mar 1 to Mon Mar 8 |
+| all five actions | Tue Feb 2 | Tue Jan 26 to Wed Feb 10 | Thu Feb 18 | Wed Feb 10 to Fri Feb 26 |
 
 | action | working days of first tracks it saves, taken alone (mean; 10th to 90th) | saved when the other four are taken too (mean; 10th to 90th) | draws in which it moves first tracks at all |
 |---|---|---|---|

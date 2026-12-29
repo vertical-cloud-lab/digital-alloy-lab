@@ -31,7 +31,8 @@ import math
 import sys
 
 D = dt.date
-HOLIDAYS = {D(2026, 12, 24), D(2026, 12, 25), D(2026, 12, 31), D(2027, 1, 1), D(2027, 1, 18)}  # BYU HR's schedule
+HOLIDAYS = {D(2026, 12, 24), D(2026, 12, 25), D(2026, 12, 31), D(2027, 1, 1), D(2027, 1, 18),
+            D(2027, 2, 15)}  # BYU HR's schedule: Christmas, New Year, Martin Luther King Jr. Day, Presidents' Day
 TODAY = D(2026, 12, 28)
 
 

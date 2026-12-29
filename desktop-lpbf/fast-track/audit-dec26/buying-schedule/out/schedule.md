@@ -91,55 +91,55 @@
 |---|---|---|---|
 | base: everything placed Mon Jan 4, middle leads, 16 person-hours a day, approvals on the repo's dates | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | low leads and hours | Wed Jan 20 (-3) | Wed Jan 27 (-5) | Fri Jan 29 (-8) |
-| high leads and hours | Mon Feb 1 (+5) | Mon Feb 15 (+8) | Fri Feb 26 (+12) |
+| high leads and hours | Mon Feb 1 (+5) | Tue Feb 16 (+8) | Mon Mar 1 (+12) |
 | office places 25 vendor orders a day, in the list's order (72 vendors) | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | office places 12 vendor orders a day | Mon Jan 25 (+0) | Fri Feb 5 (+2) | Wed Feb 10 (+0) |
-| office places 12 a day, high leads | Mon Feb 1 (+5) | Mon Feb 15 (+8) | Fri Feb 26 (+12) |
+| office places 12 a day, high leads | Mon Feb 1 (+5) | Tue Feb 16 (+8) | Mon Mar 1 (+12) |
 | first ordering day slips to Tue Jan 5 | Tue Jan 26 (+1) | Thu Feb 4 (+1) | Thu Feb 11 (+1) |
 | 8 person-hours a day on assembly (two people at 4 h) | Thu Jan 28 (+3) | Mon Feb 8 (+3) | Thu Feb 11 (+1) |
-| 8 person-hours a day, high leads and hours | Fri Feb 5 (+9) | Fri Feb 19 (+12) | Fri Feb 26 (+12) |
+| 8 person-hours a day, high leads and hours | Fri Feb 5 (+9) | Mon Feb 22 (+12) | Mon Mar 1 (+12) |
 | round 6 board ordered on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | round 6 board ordered Mon Jan 11 (a week late) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | round 6 board ordered Jan 4, high lead and bench time | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | round 6 ordered Jan 4, and JLCPCB's notice of Dec 18 applies to it (standard multilayer orders 2 days longer) | Tue Jan 26 (+1) | Thu Feb 4 (+1) | Wed Feb 10 (+0) |
 | round 6 on a card Dec 29, with the same 2 days | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace | Mon Feb 15 (+15) | Wed Feb 24 (+15) | Mon Mar 1 (+13) |
-| round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday | Thu Mar 4 (+28) | Mon Mar 15 (+28) | Thu Mar 18 (+26) |
-| round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday | Tue Feb 9 (+11) | Thu Feb 18 (+11) | Tue Feb 23 (+9) |
+| round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace | Tue Feb 16 (+15) | Thu Feb 25 (+15) | Tue Mar 2 (+13) |
+| round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday | Fri Mar 5 (+28) | Tue Mar 16 (+28) | Fri Mar 19 (+26) |
+| round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
 | 80/20 and Unistrut on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | 80/20, bench, cabinet (AutomationDirect, C2-C5) on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | those, plus round 6, on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| safety chain ordered as the list has it (IDEC key switch and E-stop: 27 weeks = 135 wd) | Fri Jul 16 (+124) | Tue Jul 27 (+124) | Fri Jul 30 (+122) |
+| safety chain ordered as the list has it (IDEC key switch and E-stop: 27 weeks = 135 wd) | Mon Jul 19 (+124) | Wed Jul 28 (+124) | Mon Aug 2 (+122) |
 | LSO's two gates each 5 working days later than assumed | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | LSO's two gates each 10 working days later | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | EHS's powder review 10 working days later (Jan 29) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | Facilities' 208 V receptacle Mon Jan 25 | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
-| Facilities' 208 V receptacle Mon Feb 8 | Fri Feb 12 (+14) | Tue Feb 23 (+14) | Fri Feb 26 (+12) |
+| Facilities' 208 V receptacle Mon Feb 8 | Fri Feb 12 (+14) | Wed Feb 24 (+14) | Mon Mar 1 (+12) |
 | Xometry's five still on hold until Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19) | Mon Feb 1 (+5) | Wed Feb 10 (+5) | Mon Feb 15 (+3) |
+| Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19) | Mon Feb 1 (+5) | Wed Feb 10 (+5) | Tue Feb 16 (+3) |
 | Xometry's five released Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| build powder never added to the list (found at the readiness check) | Tue Feb 2 (+6) | Thu Feb 11 (+6) | Tue Feb 16 (+4) |
+| build powder never added to the list (found at the readiness check) | Tue Feb 2 (+6) | Thu Feb 11 (+6) | Wed Feb 17 (+4) |
 | shop stock and flat pieces on a card Tue Dec 29 | Fri Jan 22 (-1) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |
 | stock, flat pieces, 80/20, Unistrut and round 6 on a card Tue Dec 29 | Thu Jan 21 (-2) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |
 | the whole Dec 29 card basket: stock, flat pieces, frame, cabinet, +-15 V supplies, cables, round 6 | Thu Jan 21 (-2) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |
 | that basket, and Facilities' 208 V receptacle not until Mon Jan 25 | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
-| the safety contactors K1 and K2 wait for AutomationDirect's backorder (read Dec 28: earliest Jan 29) | Mon Feb 1 (+5) | Wed Feb 10 (+5) | Mon Feb 15 (+3) |
-| AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet | Fri Feb 5 (+9) | Tue Feb 16 (+9) | Fri Feb 19 (+7) |
-| T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Tue Feb 16 (+4) |
+| the safety contactors K1 and K2 wait for AutomationDirect's backorder (read Dec 28: earliest Jan 29) | Mon Feb 1 (+5) | Wed Feb 10 (+5) | Tue Feb 16 (+3) |
+| AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |
+| T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 17 (+4) |
 | T3 bars wait for the header: the hygienist answers Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | the same OK on Mon Jan 25 | Thu Jan 28 (+3) | Mon Feb 8 (+3) | Thu Feb 11 (+1) |
-| the same OK on Mon Feb 1 | Thu Feb 4 (+8) | Mon Feb 15 (+8) | Thu Feb 18 (+6) |
-| the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4) | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Wed Feb 17 (+5) |
-| the Laser Safety Officer and EHS all answer on Mon Feb 1 | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Wed Feb 17 (+5) |
-| the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28) | Tue Feb 9 (+11) | Thu Feb 18 (+11) | Tue Feb 23 (+9) |
+| the same OK on Mon Feb 1 | Thu Feb 4 (+8) | Tue Feb 16 (+8) | Fri Feb 19 (+6) |
+| the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4) | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Thu Feb 18 (+5) |
+| the Laser Safety Officer and EHS all answer on Mon Feb 1 | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Thu Feb 18 (+5) |
+| the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28) | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
 | the interlock station's parts are caught a week late and re-ordered Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
-| the power check's thermocouples come at their maker's lead (made to order, 4 weeks: ordered Jan 4-5, in hand about Thu Feb 4) and full power waits for them | Fri Feb 5 (+9) | Tue Feb 16 (+9) | Fri Feb 19 (+7) |
+| the power check's thermocouples come at their maker's lead (made to order, 4 weeks: ordered Jan 4-5, in hand about Thu Feb 4) and full power waits for them | Fri Feb 5 (+9) | Wed Feb 17 (+9) | Mon Feb 22 (+7) |
 | the thermocouples are swapped for stocked ones but the flow sensor comes at its maker's 20 days, counted as calendar days (in hand about Thu Jan 28), and full power waits for it | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | the same thermocouples ordered on a card Tue Dec 29 (4 weeks: in hand about Thu Jan 28) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
-| nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, the power check's thermocouples Feb 4, powder found missing, Facilities Jan 25, 12 vendor orders a day | Mon Feb 15 (+15) | Wed Feb 24 (+15) | Mon Mar 1 (+13) |
-| the same without the thermocouples' wait (as the first full report had it) | Tue Feb 9 (+11) | Thu Feb 18 (+11) | Tue Feb 23 (+9) |
-| nothing changes, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1 | Mon Feb 15 (+15) | Wed Feb 24 (+15) | Mon Mar 1 (+13) |
+| nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, the power check's thermocouples Feb 4, powder found missing, Facilities Jan 25, 12 vendor orders a day | Tue Feb 16 (+15) | Thu Feb 25 (+15) | Tue Mar 2 (+13) |
+| the same without the thermocouples' wait (as the first full report had it) | Tue Feb 9 (+11) | Fri Feb 19 (+11) | Wed Feb 24 (+9) |
+| nothing changes, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1 | Tue Feb 16 (+15) | Thu Feb 25 (+15) | Tue Mar 2 (+13) |
 
 ## Float of each purchase (working days its arrival can slip before first tracks moves; base case)
 

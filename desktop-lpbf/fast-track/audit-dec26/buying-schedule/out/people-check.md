@@ -19,14 +19,14 @@ schedule_model.py's base, which does not share people: first tracks Mon Jan 25, 
 | people and hours | S1 pieces usable | S2 | FT-0 | first tracks | vs the base (wd) | first coupons | first bars | bars vs the base | shop first / assembly first |
 |---|---|---|---|---|---:|---|---|---:|---|
 | four people at 4 h a class day (the repo's plan; hours to confirm) | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Wed Jan 27** | +2 | Fri Feb 5 | Wed Feb 10 | +0 | Wed Jan 27 / Wed Jan 27 |
-| three people at 4 h | Wed Jan 13 | Thu Jan 14 | Tue Jan 26 | **Fri Jan 29** | +4 | Tue Feb 9 | Mon Feb 15 | +3 | Mon Feb 1 / Fri Jan 29 |
-| two people at 4 h (the two whose hours are confirmed on issue 455) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Mon Feb 8** | +10 | Wed Feb 17 | Thu Mar 4 | +16 | Mon Feb 8 / Mon Feb 8 |
+| three people at 4 h | Wed Jan 13 | Thu Jan 14 | Tue Jan 26 | **Fri Jan 29** | +4 | Tue Feb 9 | Tue Feb 16 | +3 | Mon Feb 1 / Fri Jan 29 |
+| two people at 4 h (the two whose hours are confirmed on issue 455) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Mon Feb 8** | +10 | Thu Feb 18 | Fri Mar 5 | +16 | Mon Feb 8 / Mon Feb 8 |
 | four people, the CAM done before Jan 4 | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Wed Jan 27** | +2 | Fri Feb 5 | Wed Feb 10 | +0 | Wed Jan 27 / Wed Jan 27 |
 | four people, shop hours at each piece's high estimate | Wed Jan 13 | Thu Jan 14 | Tue Jan 19 | **Thu Jan 28** | +3 | Mon Feb 8 | Thu Feb 11 | +1 | Thu Jan 28 / Thu Jan 28 |
-| four people, shop hours at twice the expected (first pieces by new machinists) | Thu Jan 14 | Wed Jan 20 | Wed Jan 27 | **Fri Jan 29** | +4 | Wed Feb 10 | Tue Feb 23 | +9 | Mon Feb 1 / Fri Jan 29 |
+| four people, shop hours at twice the expected (first pieces by new machinists) | Thu Jan 14 | Wed Jan 20 | Wed Jan 27 | **Fri Jan 29** | +4 | Wed Feb 10 | Wed Feb 24 | +9 | Mon Feb 1 / Fri Jan 29 |
 | four people, each machine free half the day (3.5 h) | Wed Jan 13 | Thu Jan 14 | Fri Jan 22 | **Wed Jan 27** | +2 | Fri Feb 5 | Wed Feb 10 | +0 | Thu Jan 28 / Wed Jan 27 |
-| two people, shop hours at the high estimate | Thu Jan 14 | Tue Jan 19 | Mon Jan 25 | **Wed Feb 10** | +12 | Tue Feb 23 | Fri Mar 26 | +32 | Wed Feb 10 / Wed Feb 10 |
-| four people, high assembly hours and high shop hours | Wed Jan 13 | Thu Jan 14 | Thu Jan 28 | **Mon Feb 1** | +5 | Thu Feb 11 | Thu Feb 18 | +6 | Tue Feb 2 / Mon Feb 1 |
+| two people, shop hours at the high estimate | Thu Jan 14 | Tue Jan 19 | Mon Jan 25 | **Wed Feb 10** | +12 | Wed Feb 24 | Mon Mar 29 | +32 | Wed Feb 10 / Wed Feb 10 |
+| four people, high assembly hours and high shop hours | Wed Jan 13 | Thu Jan 14 | Thu Jan 28 | **Mon Feb 1** | +5 | Thu Feb 11 | Fri Feb 19 | +6 | Tue Feb 2 / Mon Feb 1 |
 | no limit on people (a check of this script against schedule_model.py) | Wed Jan 13 | Thu Jan 14 | Thu Jan 14 | **Fri Jan 22** | -1 | Tue Feb 2 | Fri Feb 5 | -3 | Fri Jan 22 / Fri Jan 22 |
 
 ## The same, on the other inputs of section 6
@@ -36,7 +36,7 @@ schedule_model.py's base, which does not share people: first tracks Mon Jan 25, 
 | round 6, the stock and the flat pieces on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Wed Jan 27 | +3 |
 | round 6, the stock and the flat pieces on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Thu Feb 4 | +9 |
 | high leads (case 2 of the model) | 4 at 4 h | Mon Feb 1 | Wed Feb 3 | +2 |
-| high leads (case 2 of the model) | 2 at 4 h | Mon Feb 1 | Thu Feb 18 | +13 |
+| high leads (case 2 of the model) | 2 at 4 h | Mon Feb 1 | Fri Feb 19 | +13 |
 
 ## Day by day, four people at 4 h, shop first (person-hours used of 16)
 
