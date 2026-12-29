@@ -1,0 +1,30 @@
+{
+ "rung1_bare_plate": {
+  "vectors": 18,
+  "lit_mm": 180.0,
+  "inside_30_mm_pct": 50.0,
+  "in_vectors_that_cross_pct": 50.0,
+  "nearest_mm": 17.25
+ },
+ "rung2_single_tracks": {
+  "vectors": 25,
+  "lit_mm": 225.0,
+  "inside_30_mm_pct": 48.0,
+  "in_vectors_that_cross_pct": 48.0,
+  "nearest_mm": 16.8
+ },
+ "build_first_coupons_15mm": {
+  "vectors": 252486,
+  "lit_mm": 1639799.3,
+  "inside_30_mm_pct": 44.6,
+  "in_vectors_that_cross_pct": 44.7,
+  "nearest_mm": 18.18
+ },
+ "build_t3_three_bars_11mm": {
+  "vectors": 666456,
+  "lit_mm": 14743354.8,
+  "inside_30_mm_pct": 12.1,
+  "in_vectors_that_cross_pct": 21.0,
+  "nearest_mm": 16.08
+ }
+}

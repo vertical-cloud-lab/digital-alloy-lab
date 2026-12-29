@@ -11,7 +11,7 @@ the shop file draws them) and the ones drawn for the old piston wait on the pist
 machined as planned. The named changes:
 
 - **Before ordering on Jan 4:** regenerate the list from a corrected ledger; decide whether the Wiegmann's feet
-  stay or come off before the frame is ordered (four posts are 3.2 mm shorter if they stay), and check five things
+  stay or come off before the frame is ordered (eight of the frame's cuts change by 2 to 3 mm if they stay), and check five things
   on the box when it lands (about Dec 30); choose the piston's layout before the bench, screw and rails are ordered; read the
   laser's inlet and its collimator's label before the cord and the dump lens are ordered; add the PERMIT RESET
   button and the heartbeat's parts; decide whether to buy the percent-oxygen transmitter or carry the software
@@ -33,7 +33,7 @@ machined as planned. The named changes:
    the floor studs' positions are the same, so most of the design carries over. Four things do not:
    - It has no holes in its back and stands on four feet that look welded on. The frame is drawn for a box
      screwed through its back to rails 10.50 in. apart. Decide before the frame is ordered on Jan 4: the feet
-     come off, or the box rides 3.2 mm higher and four posts are cut 3.2 mm shorter.
+     come off, or the box rides 3.2 mm higher and eight of the frame's cuts change by 2 to 3 mm.
    - Its door is 27 mm narrower and 23 mm shorter and closes with clamps. The shop's door program measures from
      the door's corner: run as posted, it bores the window 15 mm off the beam.
    - Its floor studs' collars stand 25.4 mm high, not 12.7, and the shop file's deck plate has 5.5 mm stud holes
@@ -87,7 +87,7 @@ machined as planned. The named changes:
 | Now, before the board or a function generator is connected to the laser | Measure the laser's gate input at its BNC (resistance, open-circuit voltage) and write it down; J3 stays unplugged until then | Sterling or whoever unpacks the laser | C-27 |
 | Now | Send IPG the back-reflection question with the serial number. The answer decides the 300 W ceiling, the 30 mm keep-out and whether the 400 W acceptance can run inside the return window | Sterling | C-08, C-21, C-22, C-16 |
 | About Dec 30, when the box lands | Check five things on it against its maker's CAD file (list under C-01): feet welded or bolted; the door's inner face above the floor with the clamps tight; the studs' thread and collar height; the gauge; the door's outline and the clamps' places | Sterling or a student | C-01 |
-| By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, the four support posts 3.2 mm shorter and a cross plate through the feet's slots | Sterling | C-01c |
+| By Jan 3 | Decide how the Wiegmann sits on the frame: feet ground off and the back drilled on the Saginaw's pattern (frame as drawn), or feet kept, eight frame cuts changed (support posts 3.2 mm shorter, back posts 3.2 mm longer, side diagonals 2.3 mm longer) and a cross plate through the feet's slots | Sterling | C-01c |
 | By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord; a six-hole station with a PERMIT RESET button; the heartbeat's Pico, lead and a USB hub; drop the old piston's bracket pieces), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-14, C-28, C-29 |
 | By Jan 3 | Decide: buy the percent-oxygen transmitter, or run without it on PR 562's software change. Without it, a timer alone says the box is back at air before the lid opens, and nothing in the gas design moves or meters that air (C-35) | Sterling | C-26, C-35 |
@@ -247,7 +247,9 @@ named in its entry.
 - **What goes wrong:** at 400 W that is 206 J and 406 J on a stationary spot, not 8 J, in the number the LSO
   uses to judge the enclosure.
 - **How I know:** measured on the files (helper and my own read of all three). **Second check:** Omron's G9SE
-  sheet gives the relay's 15 ms; the 500 ms is the repo's reading of IPG's guide, which I could not re-read.
+  sheet gives the relay's 15 ms. The 500 ms is IPG's: a helper read the YLR user guide on Dec 29, and it gives
+  the interlock channels' response as "Typical Response Time < 500 ms". That is a typical figure, not a maximum,
+  so the sheet should carry 515 ms as a figure to be timed on this laser.
 - **Smallest fix:** in `lso_numbers.py`, 515 ms (206 J) and a row for 1,015 ms (406 J); label the board's 1 ms
   gate row "not a safety function". **Who:** the owner of `day0/` on PR 294. Detail:
   [`electrical/README.md`](electrical/README.md), E-01.
@@ -278,9 +280,11 @@ named in its entry.
   back-reflection protection nobody has confirmed (the question for IPG is written and not sent). Measured on the
   committed programs, by lit length nearer than 30 mm: 50 % of rung 1 (56 % of its length above 50 W, including
   400 W lines 17 mm from the axis), 48 % of rung 2, 45 % of the first coupons and 12 % of the T3 bars. None is
-  inside 15 mm, so every one passes the software's check. (Corrected Dec 29 after a helper's recount: I first
-  gave 56, 48, 45 and 21 %, which are the shares in whole vectors that cross the circle; 21 % of the T3 bars'
-  length is in vectors that would have to be split or moved.) The tilt mount that would lift the rule is on no parts list, drawing or made-
+  inside 15 mm, so every one passes the software's check. (Corrected Dec 29: I first gave 56, 48, 45 and 21 %,
+  which are the shares in whole vectors that cross the circle; 21 % of the T3 bars' length is in vectors that
+  would have to be split or moved. Recounted twice with separate code: mine by point sampling,
+  [`checks/keepout_share.py`](checks/keepout_share.py), and a helper's by closed-form clipping; they agree to
+  0.1 %.) The tilt mount that would lift the rule is on no parts list, drawing or made-
   parts file (searched `parts.csv`, `fab/parts.py`, the Jan 4 list, `adds.csv`, `byu-built.csv`; the Jan 4 list
   has only a $40 angle gauge for "FT-0 head tilt").
 - **How I know:** measured on the files (the two values; my own distance count on the four programs). The return
