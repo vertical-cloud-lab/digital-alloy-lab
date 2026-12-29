@@ -22,6 +22,11 @@ shows the gate left the cover-slide holder out of its ray. With the holder fitte
 10 mm aluminum deck. What reaches the thin stainless is the mirror reflection off that deck, on the lid. F2 below is
 the corrected finding.
 
+**A fourth correction, made in the fourth pass.** F1's fix first said to run the no-emission stop-time test on the
+bench, the first day the laser has power. That would close the interlock loops with the collimator outside any
+enclosure, against the design's own rule for that stage. Withdrawn: the test stays where the design has it, as the
+first step at S2 in the closed box, and the half-shells' fastening is decided before machining instead.
+
 **Two more corrections, made in the third pass.** (1) F2 first gave the lid's burn-through time for a deck that
 reflects like a mirror, without saying that this is the worst case. The deck is a faced plate, whose reflection is a
 streak, and the answer depends on how wide that streak is; F2 now says so. (2) `checks/room_o2.py` used 0.857 atm for
@@ -55,7 +60,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 
 | # | Rating | Finding | Who, by when | Against the earlier reviews |
 |---|---|---|---|---|
-| F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | Sterling, the first day the laser has power: the design's own no-emission timing (day-0 test 6), brought forward. The LSO sheet is corrected before it is sent. A guard lock or tool-only fasteners for the half-shells, if the time is long, by the order after Jan 4 | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
+| F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run decides the half-shells' fastening (screws that take a tool, or toggle clamps and a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
 | F2 | **must-fix** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid. My check: the direct beam stays on the aluminum deck. If the deck reflects like a mirror, up to 360 W lands on the stainless lid, which a sooted 14 gauge sheet holds for 6 to 30 s; if the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 20 places (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
 | F4 | should-fix | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; and the maker's manual doesn't say what the room monitor's relay does when the monitor loses power | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
@@ -108,17 +113,27 @@ is the maker's bound for a healthy laser, so a unit at its limit would fail, and
 one-loop-failed case.
 
 **Smallest fix.**
-1. Measure it, in two steps. The design already plans the first: day-0 test 6 times the drop of the laser's
-   power-supply status with emission off, so nothing is emitted (`day0/safety-equipment.md` line 75). Bring that
-   forward to the first day the laser has power, on the bench, before the box exists: it needs no LSO sign-off
-   because there is no beam. Then, at S2 in the closed box, time the light itself on a photodiode at low power, one
-   loop at a time. IPG's 500 ms is a bound for the laser family; the real figure may be much shorter, and the LSO
-   needs the measured one. Give the test two pass marks: both loops, and one loop alone.
-2. Rewrite the three rows as: "the safety path, makers' bound: up to 515 ms (206 J); with one loop failed: up to
-   1,015 ms (406 J); measured on this laser: ___ ms". Drop the 1 ms and 100 ms rows or mark them "not safety-rated".
-3. If the measured time is longer than about 100 ms (what a hand needs to slide a shell clear and reach the beam,
-   150 mm or so at ISO 13855's 1.6 m/s), the half-shells need a guard-locking switch or fasteners that take a tool,
-   and the lid's opening time should be measured as PR 500 asks.
+1. Correct the sheet now, from paper: "the safety path, makers' bound: up to 515 ms (206 J); with one loop failed: up
+   to 1,015 ms (406 J); measured on this laser: ___ ms". Drop the 1 ms and 100 ms rows or mark them "not
+   safety-rated". Read the interlock response time in the manual that came with this unit; it may differ from the
+   2012 guide's.
+2. Measure it where the design already plans to: day-0 test 6, at S2, in the closed box, with the laser's supply
+   started and emission off (`day0/safety-equipment.md` line 75). Make it the first thing done at S2, before the
+   first emission. Then time the light itself on the dump's photodiode by pressing the E-stop with the box closed.
+   Give the test two pass marks: both loops, and one loop alone. The safety relay's own share can be timed on the
+   bench at any time, with no laser.
+3. Decide the half-shells before they are machined on Jan 4-6, because the measurement comes after: hold them with
+   screws that take a tool in place of the two toggle clamps, and keep their switches. Then the shell takes tens of
+   seconds to remove, whatever the laser's stop time turns out to be. If the toggle clamps stay, the shells need a
+   guard-locking switch unless the measured time is under about 100 ms (what a hand needs to slide a shell clear and
+   reach the beam, 150 mm or so at ISO 13855's 1.6 m/s).
+
+**A correction to this fix, made in the fourth pass.** I first wrote that the no-emission timing could be brought
+forward to the first day the laser has power, on the bench, and that it "needs no LSO sign-off because there is no
+beam". That was wrong on both counts. The test needs the interlock loops closed and the diode supply started, and on
+the bench the collimator is outside any enclosure; the design's own rule for that stage is that the loops "stay
+open, with no jumpers" (`day0/safety-equipment.md`, step 1), and that rule should stand. And what the LSO signs off
+is the LSO's to say, not mine.
 
 ### F2. A stalled or misdirected beam, the stainless lid, and the beam-catch strip that isn't there
 
@@ -373,6 +388,9 @@ checked the EHS documents, without my findings, found the missing duct and the a
 
 **Smallest fix.** Ask Facilities whether the 337-391 CFM is fresh air. Duct the exhaust out of the enclosure, or
 write a build-time limit without it. Move the orifice to the regulator's outlet, as the text already says (no cost).
+Better, and about $150: a normally closed valve at the regulator's outlet, held open by K4. Then the room monitor
+shuts off the hose and everything after it, where today it shuts only the two valves on the panel; a hose that comes
+off (fault 15) or a panel valve that sticks open (fault 32) no longer empties the cylinder into the enclosure.
 Redo the percentages for EHS at Provo's pressure, and put the routine-build case to EHS beside the accident. Bench-test
 the relay. Power the monitor from the wall, on a Class 2 plug-in supply. Ask EHS whether they want a horn and light
 at the enclosure's door. From PR 561's R12, still open and worth keeping: calibrate the monitor in Provo's air (if the
@@ -538,7 +556,8 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | A handheld oxygen meter, unless EHS lends one. The procedure's lid-opening step already depends on one "borrowed from EHS" | F11, F4 | $100 to $300 |
 | An air mover and a flow indicator for the after-build vent (the argon line's flowmeter starts at 17.7 L/min, above the vent's 10) | F11 | under $150 |
 | Opaque metal blanks with gaskets for any port bore that gets cut before its window and block exist | F3 and the enclosure section | stock on hand |
-| Nothing yet for the beam tube's half-shells: wait for the stop-time measurement | F1 | none, or a guard-locking switch later |
+| For the beam tube's half-shells: screws that take a tool cost nothing. A guard-locking switch is the alternative if the toggle clamps stay | F1 | none, or about $200 for the switch |
+| A normally closed 24 V valve for the regulator's outlet, held by K4, so the room monitor shuts off the hose too | F4, faults 15 and 32 | about $150 |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
 
 **Machining.**
@@ -548,7 +567,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | The deck (MK-01) | Put the build plates' bead-blast note on the exposed top face. Mask the seal lands and the seats of the bed blocks | F2 |
 | The box: the three port bores | Don't cut them until their windows and blocks, or blanks, exist | F3 and the enclosure section |
 | The box's door: the relief's hole and the vent's bulkhead | Lay both out on the real door, clear of its ground stud and its clamps. If the lid proves tight at 60 mbar, add the port for a second relief while the door is on the mill | F5 |
-| The beam tube's half-shells | Decide before the toggle clamps' holes are drilled: toggle clamps, or screws that take a tool | F1 |
+| The beam tube's half-shells | Decide before the toggle clamps' holes are drilled: screws that take a tool (my suggestion), or toggle clamps and a guard lock | F1 |
 | The gas panel plate | Leave room for the vent's air mover and its flow indicator | F11 |
 | The deck's stud holes | No change expected: the Wiegmann's stud pattern matches the Saginaw's. Confirm with a ruler | (for the mechanical audit) |
 
@@ -570,10 +589,11 @@ Half an hour with a micrometer, a ruler and a water tube, before any hole is cut
    1 mbar). Stop at 60 mbar. Write down where the gasket first leaks, or "tight at 60".
 7. **The lid switch's key.** 200 mm or more from the hinge line at the place planned for it.
 
-**When the laser has power, before any light:** read its wavelength and its collimator's beam diameter off its test
+**When the laser arrives:** read its wavelength and its collimator's beam diameter off its test
 sheet (F7; every number on the LSO sheet assumes 5 mm); find the interlock response time and the interlock loops'
-current in the manual that came with it (F1; the safety relay's contacts need 4 mA or more); then run the
-no-emission stop-time test (F1), both loops and one loop.
+current in the manual that came with it (F1; the safety relay's contacts need 4 mA or more). Leave the interlock
+loops open, with no jumpers, until the box and the chain exist: the stop-time test is S2's first step, in the closed
+box.
 
 **When the room monitor is mounted, before the cylinder is connected:** run the maker's clean-air calibration; set
 the alarm relay to N.C.; pull the monitor's plug and see K4 drop (F4).
@@ -585,6 +605,7 @@ the alarm relay to N.C.; pull the monitor's plug and see K4 drop (F4).
 
 | Opening in the box | What closes it to light | State |
 |---|---|---|
+| Above the box: the fiber, the collimator in its slit-sleeve adapter (MK-22b), the scan head, the lens | fasteners that take a tool; no switch | by the design's intent: "when open" labels (P-06e) and a lockout of the laser's mains before any of them comes off (P-06f). The collimated beam is the worst case on the LSO sheet (15 km by my figure, F3). Until the box and the chain exist, the design keeps the laser's interlock loops open with no jumpers, and that rule carries the whole bring-up |
 | The laser's window, under the beam tube | the tube: flange, two half-shells, lens collar; three tongue switches | drawn; the half-shells are F1's fast guard |
 | The lid, on a poured gasket, with screw clamps and a hasp (the Wiegmann) | the gasket's squeeze | the switch's key and the hinge side are drawn for the Saginaw (passed to the mechanical audit) |
 | Camera port in the lid and two light ports in the left and front walls | a window and a short-pass filter each (the camera's also a cover slide) | deferred in the $35,000 build; PR 505's README (item 14) asks what closes the bores. They need metal blanks, or must not be cut yet |
@@ -645,8 +666,13 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 30 | Build ends; the air vent runs (not a fault: the normal sequence) | the exhaust's oxygen transmitter in the full design; **a timer in the $35,000 build** | off | off | off | idle | the lid opens on argon and unpassivated condensate (F11) |
 | 31 | Window or cover slide cracks (my reading; no document treats it) | nothing direct; the box loses argon into the tube, and the trace analyzer stops the layer above 1,500 ppm | off in software | on | on | | no: the beam tube and its switches still close the path |
 
-Four rows end with a person at risk after one fault and no automatic stop that reaches the cause: 2, 15, 16 and 29.
-Rows 9 and 26 end with no detection at all. Row 30 is not a fault, which is the point of F11.
+| 32 | An argon valve sticks open (the main G-01 or the dwell G-02; they are parallel branches, one valve each) | nothing electrical: the flow is on a float meter read by eye and the box pressure on a dial | on | **flows whatever K4 does: up to the orifice's 96.7 std L/min through G-01, 2 L/min through G-02** | | | **yes, slowly, for G-01: 19.5 % in about 22 min with no fresh air, and a room alarm can't stop it (F4)** |
+| 33 | K4's contact welds | the Pi, by K4's second pole and by the monitor's 4-20 mA | on | closed by the supervisor through each valve's own relay (`safe_stop` turns both argon outputs off on this fault, PR 556 `supervisor.py` lines 936-938) | | | no, while the supervisor runs |
+| 34 | The power set-point line fails high (a wire, a jumper, a wrong mode) | nothing compares the laser's delivered power with the command: the power monitor is only recorded (io-list L-06); the mode is read back before emission (PR 556) | emits up to 400 W where less was asked | | | | not with the box closed; a "low-power" first light or seam survey would run at full power unnoticed (my reading) |
+| 35 | The collimator's clamp left loose after service | nothing; the guide-beam check after beam-path service (P-06d, A16) | emits normally | | | | no while it sits in its sleeve, where gravity holds it; an open collimated beam if it is ever out with the loops closed |
+
+Five rows end with a person at risk after one fault and no automatic stop that reaches the cause: 2, 15, 16, 29 and
+32. Rows 9, 26 and 34 end with no detection at all. Row 30 is not a fault, which is the point of F11.
 
 ## What the Laser Safety Officer and EHS are told
 
@@ -695,7 +721,7 @@ here.
 | Item | Label | Where the earlier review has it, and what differs |
 |---|---|---|
 | F1: 20 ms on the LSO sheet against 515 ms | known, still open | PR 561 row EHS-10 (Dec 18): "400 W x 0.5 s = 200 J (400 J at 1 s), not 8 J". PR 653 S7 (Dec 25): must-fix for the documents, its change D1. Same numbers as mine. Both stop at correcting the sheet |
-| F1: the half-shells as the fastest guard; hand travel and exposure at each stop time; the no-emission timing brought forward; a lock if it is slow | new | PR 653 has the lid's opening time as unmeasured (from PR 500) and nothing on the tube. PR 561 asks for a photodiode timing "when the lid opens" |
+| F1: the half-shells as the fastest guard; hand travel and exposure at each stop time; the half-shells' fastening decided before machining; a lock if the toggle clamps stay | new | PR 653 has the lid's opening time as unmeasured (from PR 500) and nothing on the tube. PR 561 asks for a photodiode timing "when the lid opens" |
 | F2: the beam-catch strip is in no build document; the full-field check was never written | new | in none of the four |
 | F2: where a stalled beam lands and what it does there | new, and **an earlier conclusion I think is wrong** | PR 561's top risk 2, from its recompute R11: "A focused, stationary 400 W beam goes through 1.9 mm stainless in about 5 ms (0.2-110, C44)", on the premise that "The wall at the plate edge is at nearly focus". In FT-1 no stainless is within 50 mm of the focus, the direct beam cannot reach a wall at all, and with the holder fitted it cannot leave the 10 mm deck. R11's own figures for a defocused beam (0.1 to 0.6 s at 50 to 100 mm) sit beside my lower bounds (0.05 to 0.19 s) for the one place the direct beam can meet stainless, the floor sliver with the holder out. Its call for a thicker plate in the scan's view and for a burn test is right, and is F2's fix |
 | F2: does the closed box hold a standing beam? | **an earlier conclusion I think is wrong** (not shown, at least) | PR 653, on a gate stuck on: "Nothing for people. The housing is closed whenever the laser's interlock loops are", and "The enclosure must hold it passively. Rule LAS-13 ... already require that". It takes the rule as met. Nobody had tested it. My check says it is met if the deck is matte, and not otherwise |
