@@ -42,7 +42,7 @@ DOR_C = [
     ("Optics: lens, spot, field", "process/optics.py", P294, "a2e3b226 (Nov 27)",
      "Record; every figure matches the lens maker's data sheet."),
     ("Beam dump and the S2 power check", "README.md section 3.2 item 4", P294, "57e3c952 (Dec 19)",
-     "Record for the dump (Kentek ABD-2CNP, a D6 lens over it). NO RECORD for the check itself: four versions (PR 508 commissioning/README.md 5; PR 505 procedures/06d-alignment.md; this README; PR 556 xy2-100/README.md 5), none of which the board and its firmware allow (C-08)."),
+     "Record for the dump (Kentek ABD-2CNP, a D6 lens over it). NO RECORD for the check itself: five versions (PR 508 commissioning/README.md 5; PR 505 procedures/06d-alignment.md; this README; PR 556 xy2-100/README.md 7; PR 510 control/README.md's monthly check), none of which the dump, the board and its firmware all allow (C-08)."),
     ("What the scan controller's firmware will accept", "control/ftctl/hw/xy2.py default_limits(); control/xy2-100/PROTOCOL.md", "PR 556 claude/xy2-100-linux-20261217", "6b4855a3 (Dec 25)",
      "Record: no zero-length or slow mark, gate-on 67.77 ms (300 ms on T3 with JP2), power ceiling 300 W, S2 field D62.1 (stale)."),
     ("Scan fields at each stage", "control/ftctl/config.py FIELDS", P294, "6c6b16b5 (Dec 17)",
