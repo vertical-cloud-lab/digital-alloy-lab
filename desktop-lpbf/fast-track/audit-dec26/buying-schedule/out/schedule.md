@@ -121,6 +121,9 @@
 | Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19) | Mon Feb 1 (+5) | Wed Feb 10 (+5) | Tue Feb 16 (+3) |
 | Xometry's five released Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | build powder never added to the list (found at the readiness check) | Tue Feb 2 (+6) | Thu Feb 11 (+6) | Wed Feb 17 (+4) |
+| the students' sign-offs on 117 EB's CNC machines are done by Mon Jan 11 (the first week of classes) | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
+| the same sign-offs not until Fri Jan 15 | Thu Jan 28 (+3) | Mon Feb 8 (+3) | Tue Feb 16 (+3) |
+| the same sign-offs not until Fri Jan 22 | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Mon Feb 22 (+7) |
 | the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next working day, 2-5 working days, assumed) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | the same, found at first tracks' readiness check | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | shop stock and flat pieces on a card Tue Dec 29 | Fri Jan 22 (-1) | Tue Feb 2 (-1) | Mon Feb 8 (-2) |

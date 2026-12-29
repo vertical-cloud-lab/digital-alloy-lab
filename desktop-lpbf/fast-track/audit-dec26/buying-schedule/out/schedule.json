@@ -491,6 +491,33 @@
    "d_bars": 4
   },
   {
+   "change": "the students' sign-offs on 117 EB's CNC machines are done by Mon Jan 11 (the first week of classes)",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "the same sign-offs not until Fri Jan 15",
+   "tracks": "2027-01-28",
+   "coupons": "2027-02-08",
+   "bars": "2027-02-16",
+   "d_tracks": 3,
+   "d_coupons": 3,
+   "d_bars": 3
+  },
+  {
+   "change": "the same sign-offs not until Fri Jan 22",
+   "tracks": "2027-02-03",
+   "coupons": "2027-02-12",
+   "bars": "2027-02-22",
+   "d_tracks": 7,
+   "d_coupons": 7,
+   "d_bars": 7
+  },
+  {
    "change": "the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next working day, 2-5 working days, assumed)",
    "tracks": "2027-01-29",
    "coupons": "2027-02-09",

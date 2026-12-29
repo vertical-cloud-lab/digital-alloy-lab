@@ -92,10 +92,10 @@ What could not be checked:
   figures in B1 and B8 (two E-stops, 165 supplies) are a single read that nothing confirms. The list's own
   label for line 11 quotes the same "IN STOCK: 165" from Dec 19, so that count may be a page that does not
   change.
-- **The people (fourth pass).** How many hours each of the four students can give from Jan 6 to Feb 12; whether
-  any of the CAM the break plan puts before Jan 6 has been done (the leveling gains nothing from it either
-  way); and how 117 EB's machines are booked in the first weeks of the term (the leveling gives the lab each
-  machine 7 h a day, and loses nothing at half that).
+- **The people (fourth pass).** How many hours each of the four students can give from Jan 6 to Feb 12, and
+  which of 117 EB's machines each is signed off on; whether any of the CAM the break plan puts before Jan 6 has
+  been done (the leveling gains nothing from it either way); and how 117 EB's machines are booked in the first
+  weeks of the term (the leveling gives the lab each machine 7 h a day, and loses nothing at half that).
 - **Ship dates of the two marketplace items** (the by-the-foot cable of line 26 and the PTFE wire of line 292):
   Digi-Key's API gives the maker's lead, not the day a marketplace seller ships.
 
@@ -641,6 +641,13 @@ as a vendor's own stock status can be confirmed.
   answers in the plan in place of 4 h a day. If they come to less than about 12 person-hours a day, decide
   before the list goes in which pieces to buy rather than make: T3's pieces are 66 of the shop's 144 hours and
   set the first bars, and a bought piece has to be on the Jan 4 list (and under the cap, B9).
+- **The same people have to be signed off on the machines (last pass).** The shop's pieces are CNC work on
+  three Haas machines. `shop/break-plan.md` plans "Haas sign-offs from Jan 6", asks two of the students "Which
+  117 EB machines are you signed off on?" and the shop "Can a lab assistant sign [them] off on the Haas machines
+  in the first week of classes?", and lists "machine sign-off and training time" under "Not modeled". The repo
+  has no answer to either question. In my model, sign-offs done by Mon Jan 11 cost nothing, because the stock
+  is not in before Jan 12; done on Fri Jan 15 they cost first tracks 3 working days, and on Jan 22 seven
+  (`out/schedule.md`). Ask with the hours, and book the sign-offs for Jan 6 to 8.
 - **Who:** Sterling asks; the four answer. **By:** Jan 4, because it changes what is ordered.
 
 ### B21. The bead blast of the substrate discs and the shop's gauges are on no list (should-fix; added in the last pass)
@@ -1152,6 +1159,7 @@ parts (B1), the safety contactors (B2: 5 working days past their float) and the 
 | Xometry: the question on MK-05's countersinks | the window stack and Ø40 bed | off hold Jan 4 | 5 | on hold since Dec 20 in the ledger |
 | the board's bench gate | S1 checks | Jan 20 | 0 to 1 | round 6 not ordered (B8) |
 | the four students: hours they can give each week, Jan 6 to Feb 12 | every step and every shop piece | four people at 4 h each class day | none: three people in place of four cost 1 to 2 working days of first tracks, two in place of four 6 or more | the plan's own "to confirm"; no answer on record (B20) |
+| 117 EB: the students signed off on the Haas machines | every shop piece | "in the first week of classes" (the plan's question to the shop) | 0 to Jan 11; a day for each working day after | no answer on record; "not modeled" by the plan (B20) |
 | the laser's seller: the guarantee counted from first power-up, or extended | the power check | not in the plan | - | not asked on record (B7) |
 | the 117 EB shop lead: a blast cabinet with glass beads; thread, bore and roughness gauges | the substrate discs before FT-0; the shop's gates | not in the plan (the Dec 19 review asked for Dec 23) | - | no answer on record (B21) |
 
@@ -1221,6 +1229,7 @@ inspected and its focal length checked with any collimated visible beam, without
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
 | high leads and hours | +5 | +12 |
 | three people in place of four (B20); +2 and +4 against four people sharing | +3 | +3 |
+| the students' sign-offs on the CNC machines not until Fri Jan 15 (B20) | +3 | +3 |
 | round 6 ordered a week late; or Facilities on Jan 25; or the Laser Safety Officer or EHS 10 working days late; or the power check waiting for the flow sensor (Jan 28) | +4 | +2 |
 | four people as planned, but the shop and the assembly sharing them (B20) | +1 (+2 with the used parts tested first) | -1 (0) |
 | first ordering day Jan 5 | +1 | +1 |
@@ -1537,7 +1546,7 @@ controller (PR 653, `study-rev-a1/review/system/`).
 | B17 | known and still open | the Dec 19 review ("nothing in day0/ has been sent"; send by Dec 21); the assumptions audit (CST-20) | still unsent on Dec 28 by the repo's record; the float |
 | B18 | known and still open | the system review (S8); the procedures thread | it is on no list; stock; the cap |
 | B19 | new | the plan's own files mark both lines "estimate: not read" (Omega's site refused the earlier readers too) | the leads, the prices, what they do to the power check and the guarantee, and the stocked source |
-| B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +1 working day with four people (+2 with the used parts tested first), +3 with three, +9 with two; no answer on anyone's hours in the repo |
+| B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +1 working day with four people (+2 with the used parts tested first), +3 with three, +9 with two; no answer on anyone's hours, or on the machine sign-offs, in the repo |
 | B21 the blast | known and still open | `shop/README.md` ("not on the list, still needed"); the Dec 19 review (section 3: ask the shop lead by Dec 23, or add a cabinet to the Jan 4 list) | still no line and no answer on Dec 28; 4 working days if found at FT-0; prices; the Xometry route. Missed by this audit's cold pass and by its first comparison with the reviews |
 | B21 the gauges | new | `shop/order-now.md` section 7 marks them "buy"; no review names them | on no list, in no total; $985; the M4 gauge's 7 to 8 weeks |
 
@@ -1647,7 +1656,7 @@ last working day before the list is due):
 | Sun Jan 3 | Sterling | decide: which open PRs' picks stand, the cuts for the cap, the chiller, the O2 sensor, the bench and the vacuum's nameplate | B3, B9, B5, B18 |
 | Sun Jan 3 | the list's maintainer (a `@claude` run can do it) | rebuild the list with the PRs' adds and cuts, the powder, the in-stock swaps for the station and the seven backordered AutomationDirect lines, sellers on the no-vendor lines, the held lines marked, the Wiegmann's lines, and round 6 in place of the rev A board the rebuild brings back | B1, B2, B3, B4, B5, B6, B10, B11, section 3.6 |
 | Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
-| Mon Jan 4 | Sterling and the four students | each student's hours for Jan 6 to Feb 12; with them, which of T3's pieces to buy rather than make | B20 |
+| Mon Jan 4 | Sterling and the four students | each student's hours for Jan 6 to Feb 12, and which 117 EB machines each is signed off on (book the sign-offs for Jan 6 to 8); with them, which of T3's pieces to buy rather than make | B20 |
 
 **Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2,
 B16 and B19, (b) the powder, the open PRs' lines and a decision on the oxygen sensor, (c) its held lines marked so

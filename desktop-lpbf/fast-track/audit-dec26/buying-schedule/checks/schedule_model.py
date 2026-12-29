@@ -201,6 +201,9 @@ BASE = dict(
     respin=None,                   # round 6 fails its bench gate once: dict(fix=working days to fix and re-order,
                                    # held=True if the re-spin needs a part on pre-order, which the factory does
                                    # not take in around its new-year holiday)
+    machines_from=None,            # the first day the students may run 117 EB's CNC machines (their Haas sign-offs:
+                                   # shop/break-plan.md asks for them "in the first week of classes" and lists
+                                   # "machine sign-off and training time" as not modeled). None: the day the shop opens
     blast_missing=None,            # the glass-bead blast of the MK-05 substrate discs' top faces (shop/README.md:
                                    # "a blast cabinet, not on the list") is found missing: "F0a" when FT-0 goes into
                                    # the box, "F0c" at first tracks' readiness check. A cabinet is ordered the next
@@ -297,7 +300,8 @@ def run(**kw):
                 "GATE-EHS": "EHS's review of the powder work (assumed date)",
                 "FAC-208V": "Facilities' 208 V receptacle for the laser (assumed date)"}
     stock_in = arr["stock"]
-    pieces = {s: add_wd(max(stock_in, SHOP_OPENS), pick(PIECES_DAYS[s])) for s in PIECES_DAYS}
+    opens = max(SHOP_OPENS, p["machines_from"] or SHOP_OPENS)
+    pieces = {s: add_wd(max(stock_in, opens), pick(PIECES_DAYS[s])) for s in PIECES_DAYS}
     pieces = {s: max(d, arr["flat"]) if s in ("S1", "S2", "FT-0") else d for s, d in pieces.items()}
     # --- forward pass
     start, done, setby = {}, {}, {}
@@ -463,6 +467,10 @@ WHATIFS = [
     ("Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19)", dict(xometry_release=D(2027, 1, 19))),
     ("Xometry's five released Tue Dec 29", dict(xometry_release=D(2026, 12, 29))),
     ("build powder never added to the list (found at the readiness check)", dict(powder_missing=True)),
+    ("the students' sign-offs on 117 EB's CNC machines are done by Mon Jan 11 (the first week of classes)",
+     dict(machines_from=D(2027, 1, 11))),
+    ("the same sign-offs not until Fri Jan 15", dict(machines_from=D(2027, 1, 15))),
+    ("the same sign-offs not until Fri Jan 22", dict(machines_from=D(2027, 1, 22))),
     ("the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next "
      "working day, 2-5 working days, assumed)", dict(blast_missing="F0a")),
     ("the same, found at first tracks' readiness check", dict(blast_missing="F0c")),
