@@ -2,7 +2,7 @@
 
 Report only. Nothing in the design, the orders or another PR was edited. Requested in issue 664.
 
-**How this was done.** Seven passes, each pushed before the next.
+**How this was done.** Eight passes, each pushed before the next.
 
 1. **Cold** (commit 01a8de0a): my own reading of the design, before opening any earlier review.
 2. **My own checks** (0b347052): calculations and simulations, the makers' data sheets, the machine's state after
@@ -42,6 +42,16 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    I had called it, with an independent calculation by a helper ([`leak-check.md`](leak-check.md)): it is not,
    for a narrow tube, and the test is rewritten (correction 20). A fourth check, of that rewrite
    ([`final-check4.md`](final-check4.md)), found nine more points, one of them a real gap in the new test.
+8. **The last safety read, applied in a retry session** (Dec 29, from 03:15 UTC; this version). The seventh
+   pass ended with a helper's read of every passage here and in the draft of the final comment that asks a person
+   to do something, for whether doing it could hurt someone ([`safety-read.md`](safety-read.md)): 42 instructions,
+   one unsafe as written and nine that needed a caution. The first session's allowance ran out before it was
+   applied. A retry session, on another model and seat, carried on from the pushed branch: it checked each of
+   the ten rows against this file and, where a row turned on a design file, against that file (PR 653's
+   guide-beam test and its operating rules, the daily chain test's code, the room monitor's manual as quoted in
+   [`datasheets.md`](datasheets.md), the bump-test kit's deferral, the box gauge's range, the room sheet's
+   compressed air). It agreed with all ten and applied them (correction 22). It also found every branch head still
+   at the commit named in the request (03:20 UTC on Dec 29).
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -155,10 +165,32 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
     full-power scan "with the relief pallet lifted by hand". That puts a hand and a face at an open bore in the
     lid while the laser emits. It now says: prop the pallet with a shim before the box is closed, do that part
     on a bare plate and not on powder, meter at arm's length, eyewear on, and the LSO approves how. This last
-    edit was checked by nobody but me. The same sweep added a caution to the deck's pointer check in F2 (a Class 2
+    edit was then checked by the last safety read, which added to it (correction 22). The same sweep added a caution to the deck's pointer check in F2 (a Class 2
     pointer, the card read from the side). That makes four pieces of my advice that were unsafe as first written,
     one of them twice (corrections 4, 15, 20 and this one). Each asked a person to do something. Read the rest
     of my advice with that in mind, and have whoever will do a thing check it before doing it.
+22. **One more piece of advice that was unsafe as written, and nine that needed a caution** (the last safety
+    read, [`safety-read.md`](safety-read.md), applied in the retry session). The unsafe one: check 6 still
+    offered the argon cylinder through a 0.5 mm orifice "if the cylinder has to be used after all", though the
+    comment forbade the cylinder. An orifice limits only the flow, so with the water tube blocked the box would
+    climb toward the regulator's 30 psig (about 2 bar), where a stalled pump stops at 0.1 to 0.25 bar. It is
+    deleted. That makes the lid leak test unsafe as written three times (corrections 15, 20 and this one): of
+    all my advice it is the piece to have checked by whoever does it. The nine cautions, each now in the text:
+    - F11: a fixed orifice in the vent's feed if it is shop air and not a pump;
+    - the enclosure section: the light survey on the first *full-power* scan on powder, with eyewear for the
+      whole survey, and the propping shim flagged, taken out and written off;
+    - F5: the laser's key switch off, not merely "not emitting", when the pallet is lifted by hand; and a box
+      under vacuum that reads zero on a gauge that reads only upward;
+    - F6: how to do PR 653's guide-beam test (guide beam only, loops open, the spot on a card, each break made
+      with the head's supply off, as PR 653's own rule A7 asks);
+    - the arrival list and F4: a gas test of the room monitor before the first argon;
+    - F1: the jumper that the one-loop timing needs;
+    - the notes under the fault table: the proof test runs with emission off, as its code already does.
+
+    The same read found six places where this file and the comment told a person different things for the same
+    step. The cylinder was one; this file now also uses the comment's stronger room-monitor check (both argon
+    valves seen to close), and F4 says which enclosure it means and where a duct should end. The others are
+    fixed in the final comment.
 
 ## What was read, and at which commits
 
@@ -267,8 +299,12 @@ one-loop-failed case.
 2. Measure it where the design already plans to: day-0 test 6, at S2, in the closed box, with the laser's supply
    started and emission off (`day0/safety-equipment.md` line 75). Make it the first thing done at S2, before the
    first emission. Then time the light itself on the dump's photodiode by pressing the E-stop with the box closed.
-   Give the test two pass marks: both loops, and one loop alone. The safety relay's own share can be timed on the
-   bench at any time, with no laser.
+   Give the test two pass marks: both loops, and one loop alone. The one-loop run needs the other loop held
+   closed by a jumper, which is a deliberate defeat of a channel: the LSO approves it first, it goes in with the
+   laser's mains locked out and a tag on it, the box stays closed, and it comes out before anything else is done,
+   its removal written on the test sheet. Without that, take the maker's 1,015 ms for the one-loop case (the last
+   safety read's caution, correction 22). The safety relay's own share can be timed on the bench at any time,
+   with no laser.
 3. Decide the half-shells' fastening before they are machined on Jan 4-6, because the measurement comes after,
    and decide it together with PR 500's routes to its required performance level (a different matter from its §7),
    which change the same parts. What matters is the time
@@ -688,7 +724,9 @@ ports as drawn (or their metal blanks), the real switch count and the performanc
 
 **Place.** PR 506 `wiring/GAS.md` lines 17 and 26-29, `wiring/out/tables.md` line 317, `day0/cb154-facility.md`
 line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-O8, `06a-operating-sop.md` line 50
-(59cf1d8); `control/io-list.csv` rows G-07 and G-08; `bom-full/lines/gas-water.csv` line 69 (499a3a4).
+(59cf1d8); `control/io-list.csv` rows G-07 and G-08; `bom-full/lines/gas-water.csv` line 69 (499a3a4). Here, as
+in the room sheet, "the enclosure" is the containment enclosure built inside the powder room, where the machine
+stands (about 37 m³, from the sheet's air figures), not the Class 1 box; the comment on the issue calls it "the room".
 
 1. **No exhaust duct is drawn, so an ordinary build is the case to size for, not only an accident.** *Measured on
    the files:* the SOP's argon row says the box exhausts "to the building exhaust"; the bill of materials draws the
@@ -781,8 +819,9 @@ for 86 L/min and 11 minutes for 200 L/min, against my 15.4 %, 30 minutes and 7 m
 checked the EHS documents, without my findings, found the missing duct and the altitude on its own
 ([`claims-ehs.md`](claims-ehs.md), items 1 and 2). The relay behavior comes from the maker's manual.
 
-**Smallest fix.** Ask Facilities whether the 337-391 CFM is fresh air. Duct the exhaust out of the enclosure, or
-write a build-time limit without it. Move the orifice to the regulator's outlet, as the text already says (no cost).
+**Smallest fix.** Ask Facilities whether the 337-391 CFM is fresh air. Duct the exhaust out of the enclosure, to the building exhaust or
+outdoors as Facilities and EHS decide (not into the rest of the room or a corridor), or write a build-time limit
+without it. Move the orifice to the regulator's outlet, as the text already says (no cost).
 Better, and about $150: a normally closed valve at the cylinder end of the hose, after the line relief (not
 between the regulator and its relief), held open by K4. Then the room monitor
 shuts off the hose and everything after it, where today it shuts only the two valves on the panel; a hose that comes
@@ -794,7 +833,8 @@ cell reads oxygen pressure, a sea-level calibration would read about 17.9 % in f
 decide where the cylinder stands. The manual settles how: its "Calibrating the Sensor to Clean Air" takes under three
 minutes at the keypad and needs no test gas, so it doesn't wait for the bump-test kit the $35,000 build defers
 ("The OX-6 runs on its factory calibration until the first test", `budget-35k/README.md`). Do it once the monitor is
-mounted and before the cylinder is connected.
+mounted and before the cylinder is connected. Calibrating needs no test gas; showing that the monitor alarms on low
+oxygen does, once, before the first argon (the arrival list, under the room monitor).
 
 ### F5. Pressure relief and the new box
 
@@ -845,13 +885,18 @@ needs a trap on the box side that holds its whole oil charge, and an oil of low 
 leg my first choice without that warning; the second re-read caught it.)
 Re-set the
 relief's window from what was measured; a higher set point also stops the weep. Lift the pallet by hand before
-every decay test (with the laser off; never during emission). Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
+every decay test, to see that it is free (with the laser's key switch off and the key in your pocket, not merely
+"not emitting", and your face to one side of the cap; never during emission). Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
 relief to P-08b's list of places where condensate can leave the box. Bring back the box-pressure transmitter (PR 517's
 G6b, deferred) and have the supervisor close the argon valves on over-pressure, so that something besides the pallet
 answers a blocked exhaust. Two things for the procedures and the EHS packet, found on a second reading of PR 505's
 drafts: (1) P-07e and P-07a open the box with "undo the two latches" (P-07a: "the two quarter-turn latches"),
 and the SOP and the alignment draft close it with "latch it"; those are the Saginaw's. With four screw clamps on a
-lid that no longer vents itself, add "the box's gauge reads zero" before the clamps are undone. (2) The dust
+lid that no longer vents itself, add "the box's gauge reads zero" before the clamps are undone. The
+gauge (a Magnehelic 2010, 0 to 25 mbar, PR 506) reads only upward, so it also shows zero on a box under vacuum,
+which a sealed box is after it cools (about 100 mbar under, above; after a power cut every valve is closed, fault
+row 23): if the lid resists, do not pry it; let the vent bring the box to room pressure first (the last safety
+read's caution, correction 22). (2) The dust
 analysis's scenario 2 (a deflagration in the box) describes a box "built for argon at +5 to +10 mbar behind a relief
 below +20 mbar" whose "door or window could fail toward the operator". That was written for the Saginaw. A clamped
 door holds more before it lets go, so the scenario's consequence should be read again for the Wiegmann; that is
@@ -887,8 +932,14 @@ deck at S2 is F2.
 review, which also ran it (`checks/posack_ignored.py` there).
 
 **Smallest fix.** Bring PosAck back with a time filter (PR 653's F23 comes first, or every long jump ends the build),
-and do PR 653's ten-minute guide-beam test of where the mirrors point with the clock, the data or the ±15 V pulled.
-Until then, keep full power off the first builds. **Not an order item.**
+and do PR 653's ten-minute guide-beam test of where the mirrors point with the clock, the data or the ±15 V lost.
+Until then, keep full power off the first builds. **Not an order item.** How to do that test safely (the last
+safety read's caution, correction 22, with PR 653's own rule added): guide beam only, with the laser's interlock
+loops open for the whole test (once the chain is wired, the open lid does that; before, no jumpers); nobody looks
+into the lens or along the red beam: watch its spot on a matte card on the deck, from the side. Make each break
+with the head's supply off (power down, open the plug or the pair, power up again): PR 653's own operating rules
+have the head's supply off before J2 is unplugged (row A7 of its `review/system/7-changes.md`, 43c39a4), so that
+the board survives it. Take the ±15 V away by switching it off at its supply, not by pulling its plug live.
 
 ### F11. The after-build air vent has nothing to move the air
 
@@ -929,7 +980,10 @@ facts against the files a third time and re-ran `vent.py`; it is the one that ar
 
 **Smallest fix.** Give the vent something to move air with and something to read it: a small diaphragm pump or a
 regulated air feed with its own flowmeter on G-03's inlet (tens of dollars), or the building exhaust's draw once a
-duct exists; and a handheld oxygen meter that belongs to the machine. Keep the flow at the slow rate the design
+duct exists; and a handheld oxygen meter that belongs to the machine. If it is a regulated feed off the room's
+compressed-air line (80 to 100 psi, by PR 506's room sheet) and not a pump, put a fixed orifice in it sized to the
+vent's rate, so that a regulator or a flowmeter's valve set wrong cannot blow air onto fresh condensate (the last
+safety read's caution, correction 22). Keep the flow at the slow rate the design
 intends: how fast air may meet fresh condensate is the dust analysis's number to set, and a faster vent is not a
 safer one. Then run the vent on the empty box at FT-0 and time it for real. **Who:** the gas run, and PR 505's owner for the SOP. **When:** before the first powder build.
 **Must-fix before the first powder build** (re-rated Dec 29; I first had it as should-fix, and the cold re-read
@@ -1062,8 +1116,8 @@ needs one gas fitting in a wall, and comes before the door is cut.
 6. **The lid's leak pressure.** The box comes with no holes, so this waits for the first gas bulkhead in a wall (a
    hole whose place does not depend on the door). Then, with the lid clamped:
    - **Feed air from a source that cannot deliver much:** a small aquarium air pump (typically 1 to 4 L/min and
-     0.1 to 0.25 bar at most; typical figures, not a data sheet) or a hand bulb. **Not the argon cylinder.** The
-     test does not need argon.
+     0.1 to 0.25 bar at most; typical figures, not a data sheet) or a hand bulb. **Not the argon cylinder,** not even
+     through an orifice (the correction below says why). The test does not need argon.
    - **An open water tube as the gauge and as the relief,** on a tee at the fitting: 10 mm bore or more, with no
      narrower fitting between it and the tee, and set up to blow out at about 70 mbar. For a U-tube that means
      filled to 0.35 m, with the open leg ending 0.7 m above the bottom of the U and no higher (it blows at the
@@ -1102,11 +1156,14 @@ needs one gas fitting in a wall, and comes before the door is cut.
    ([`leak-check.md`](leak-check.md)), which agree within a few percent on the tube and the valve. With a pump
    that gives a few liters a minute, even a 4 mm tube passes all the pump can deliver. That is one limit on the
    pressure, not two, and it holds only while the tube is clear: hence the bullet above on the pump's own
-   pressure, which a fourth check of the final report found missing ([`final-check4.md`](final-check4.md)). If
-   the cylinder has to be used after all: a fixed orifice of 0.5 mm in the line
-   after the regulator (about 4 to 6 std L/min at 30 psig) and a water tube of 12.7 mm (1/2 in.) bore, so that
-   neither limit needs a valve to be set right. The helper's figures for the box itself are rough, by its own
-   account good to a factor of 2, and nobody has a rating for the clamps, the hinge or the seams.
+   pressure, which a fourth check of the final report found missing ([`final-check4.md`](final-check4.md)).
+   **Do not fall back on the cylinder, even through a fixed orifice.** This paragraph used to offer that (a
+   0.5 mm orifice after the regulator, about 4 to 6 std L/min at 30 psig, and a 12.7 mm tube), and the last
+   safety read found it unsafe as written (correction 22): an orifice also limits only the flow, so with the
+   water tube blocked the box would climb at about 3 to 4 mbar a second toward the regulator's 30 psig (about
+   2 bar, some 17 to 25 kN on the lid), where a stalled pump stops at 0.1 to 0.25 bar. If no pump is to hand,
+   wait for one. The helper's figures for the box itself are rough, by its own account good to a factor of 2,
+   and nobody has a rating for the clamps, the hinge or the seams.
 7. **The lid switch's key.** 200 mm or more from the hinge line at the place planned for it.
 
 **When the laser arrives:** before anything else, look along the whole fiber cable for a kink, a dent or a crushed
@@ -1120,7 +1177,11 @@ box.
 
 **When the room monitor is mounted, before the cylinder is connected:** run the maker's clean-air calibration; set
 the alarm relay to N.C.; see that the 4-20 mA output is on (the manual gives its default both ways, off on p. 5 and
-on on p. 11, and the supervisor faults on a lost loop); pull the monitor's plug and see K4 drop (F4).
+on on p. 11, and the supervisor faults on a lost loop); pull the monitor's plug and see K4 drop and both argon
+valves close (F4). None of these shows that the monitor alarms on low oxygen. **Before the first argon,** see the
+alarm and K4 drop once on a low reading, with test gas, as the maker's manual asks ("tested regularly by using
+gas"): EHS's test gas, as P-01 §6.1 already suggests, or the bump-test kit (S23) that the $35,000 build defers to
+"within the first month" (the last safety read's caution, correction 22).
 
 ## The Class 1 enclosure: its openings, and how it is to be checked
 
@@ -1143,16 +1204,22 @@ Two things for the LSO's packet:
    seam and window ... at full power" with the beam in the dump, which absorbs all but about 4.5 %: 18 W loose in the
    box. A build scatters about half the beam off the powder: 125 to 200 W loose, which puts 50 to 120 mW/cm² on every
    wall and seam, 9 to 25 times the eye limit. A box that passes on the dump can still leak in a build. Repeat the
-   survey during a full-power scan: at every seam and each blanked port during the first scan on powder, and at
-   the relief with its pallet open during a scan on a bare blasted plate (not on powder: an open relief lets the
-   box's argon out). Prop the pallet open with a shim before the box is closed and before any emission, hold the
-   meter at arm's length or on a pole, and wear the eyewear. Nobody's hand or face belongs at an opening of the
-   box while the laser emits. How the survey is done is the LSO's to approve. **Later:** it is one more hour with
+   survey at every seam and each blanked port during the first full-power scan on powder, whenever that comes
+   (F6 keeps full power off the first builds), and at the relief with its pallet open during a short scan on a
+   bare blasted plate (not on powder: an open relief lets the box's argon out; and its fume leaves unfiltered
+   beside the person with the meter, so stand clear of the cap). Eyewear stays on for the whole survey, seams
+   and ports included: until the survey passes, the box is not shown to be Class 1. Prop the pallet open with a
+   shim before the box is closed and before any emission. Tie a flag to the shim, take it out with the laser's
+   key switch off before anything else is done, and write its removal on the survey sheet: a shim left in leaves
+   the relief open for the next build (argon and condensate out at the lid, and light out of the cap). Hold the
+   meter at arm's length or on a pole. Nobody's hand or face belongs at an opening of the box while the laser
+   emits. How the survey is done is the LSO's to approve. **Later:** it is one more hour with
    the meter, but it belongs in the plan the LSO signs.
    (**A correction, made in my own last sweep, correction 21:** I first wrote "with the relief pallet lifted by
    hand". That would have put a hand and a face at an open Ø32 mm bore during a full-power scan, where by item 2
    an eye with a straight view of the bed is several times over the limit, and on powder it would have let the
-   argon out. Nobody but me has checked the new wording.)
+   argon out. The last safety read then checked it and added the first *full-power* scan, the eyewear for the whole
+   survey and the shim's removal, correction 22.)
 2. **An open port bore is not Class 1.** With a straight view of the bed, an eye 0.35 m from the spot gets about
    40 mW/cm² of scattered light at 400 W, 8 times the limit, before any glint off the melt. The filters as drawn
    (optical density 5 or more at 1070 nm, by the maker's page; not read here) bring that to under a millionth of a
@@ -1214,7 +1281,8 @@ more undone: a welded contact leaves the switch's other channel working, a key l
 is not among the seven because it needs row 2's act as well, and because whether a freed key stays in the head
 is not known. Two small things shorten the time it could stay hidden: a paint mark across each key screw at
 assembly, looked at when the shells come off (it shows a screw that has turned, not an arm that has come off its
-shell or a broken key), and the proof test opening each half-shell on its own, which PR 500 already asks for and
+shell or a broken key), and the proof test opening each half-shell on its own (with emission off, as the test's code already does:
+`chain_proof_test` turns emission off first and reads the relay, not the light), which PR 500 already asks for and
 which finds all three causes at the next daily test. Neither makes the guard safe by itself: F1's gap (no lock,
 up to 515 ms) is the same with or without them. Row 19 is the worst of the undetected ones (the laser fired
 into air: a fire or deflagration in the closed box). It is not among the seven because, by my reading, it needs
@@ -1462,7 +1530,7 @@ are its own, on Dec 25):
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
 
-Helpers. Seventeen helper agents, never more than two started by me at once: makers' data sheets
+Helpers. Eighteen helper agents in the first session, never more than two started by me at once: makers' data sheets
 ([`datasheets.md`](datasheets.md)), the literature ([`literature.md`](literature.md)), the LSO documents claim by
 claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`claims-ehs.md`](claims-ehs.md)), the
 comparison with the system review, after my findings were pushed
@@ -1476,8 +1544,9 @@ after its corrections ([`reread2.md`](reread2.md)), an independent model of the 
 ([`final-check2.md`](final-check2.md)), a check of one late fault row and of F1's credit to PR 500
 ([`key-check.md`](key-check.md)), a third check of the final report, of the passages changed after that
 ([`final-check3.md`](final-check3.md)), an independent calculation of the lid leak test's limits
-([`leak-check.md`](leak-check.md)), and a fourth check of the final report, of the leak test's rewrite
-([`final-check4.md`](final-check4.md)). Each file says
+([`leak-check.md`](leak-check.md)), a fourth check of the final report, of the leak test's rewrite
+([`final-check4.md`](final-check4.md)), and the last safety read of every instruction
+([`safety-read.md`](safety-read.md), applied in the retry session). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
