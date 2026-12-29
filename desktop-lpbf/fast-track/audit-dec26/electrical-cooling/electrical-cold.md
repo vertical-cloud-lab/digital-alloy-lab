@@ -207,7 +207,8 @@ findings; its report is summarized at the end.
   capacitors already do is unknown (470 µF inside the head takes back only about 25 mV of the dip in the same
   model, on the 2.4 m cable). The low side is position error on the hardest jumps, not harm to the head; the high side, 16.5 V, is
   the one that protects it, which is why the fix is not "set it higher". So: **the four capacitors move from a
-  hedge to part of E3's fix** (2,200 to 4,700 µF a rail in all, 25 V or more, low ESR, from each rail to GND at
+  hedge to part of E3's fix** (about 4,400 µF a rail in all, two of about 2,200 µF; anything from 2,200 to about
+  5,400 µF a rail works; 25 V or more, low ESR, from each rail to GND at
   the head's end of the cable, in a small box or on the gantry beside the head; about $10 on the Jan 4 order). Fit
   them two a rail, in parallel: four of about 2,200 µF. In the model's hardest case, a 1 kHz burst of 6 A pulses at half duty, the capacitor on each
   rail carries 2.0 to 2.3 A rms and 4.5 to 4.9 A at its peak (the capacitor-current section of
@@ -229,7 +230,8 @@ findings; its report is summarized at the end.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days, and the same 38
   again on Dec 29 at about 02:00 UTC (retry run; Digi-Key's API refused its token). `budget-35k/bought.csv` still
   has the Dec 18 order as "pending" with no order e-mail, which matches Sterling's word that the two supplies are not
-  bought. Order from stock on Jan 4; a backorder would end stage S1.
+  bought. Order from stock on Jan 4; a backorder would end stage S1. (The heater supply, the HRP-600-24, is
+  bought: the same file's row H2b, ordered Dec 18 and shipped Dec 21.)
 - **Who and when:** the supplies and the four capacitors on the Jan 4 order; the set point and bond at cabinet
   wiring; the scope check at stage S1.
 - **Blind check:** agrees on the set point and the floating midpoint. With its own resistances (76.9 mΩ a loop,

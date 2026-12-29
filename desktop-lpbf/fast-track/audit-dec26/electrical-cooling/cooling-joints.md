@@ -200,9 +200,10 @@ The 6 and 17 bar columns assume the part is on the pressure side. Water at 20 to
    - *How sure:* measured on the files; the size itself is unknown.
    - *Smallest fix:* measure now. Then add about 3 m of tube of that OD, 2 push-to-connects (tube OD x 1/4 in. NPT M) and 1 x 126HBL-6-4. Name a needle valve and a spinner with 1/4 in. NPT ports, plus 1 x 125HBL-6-4.
    - *Jan 4?* **Yes**.
-7. **At 17 bar most of the pressure side is over its rating; at 6 bar the laser, the head and the gauges are.**
+7. **At 17 bar most of the pressure side is over its rating; at 6 bar the laser, the head and the laser-inlet gauge are.**
    - *What won't work:*
-     - At 6 bar: the laser (3.5 bar), the head (4 bar, if exposed) and the gauges (5.2 bar) are over their ratings.
+     - At 6 bar: the laser (3.5 bar), the head (4 bar, if exposed) and the gauge at the laser's inlet (5.2 bar) are over
+       their ratings. The gauge at the laser's outlet reads the inlet's pressure less the laser's drop.
      - At 17 bar, these are over too: the flowmeter (10.3 bar), every clamped HBL barb joint ("Up to 150 PSI"), the relief (200 psi maximum set) and probably the PU tube.
      - Rated for 17 bar: the pump, the FS-380, the strainer, and the 801-6 hose, but the hose only on Push-Lok 82-series fittings. On clamped HBL barbs its 350 psi does not apply.
    - *Evidence:* section 3.
