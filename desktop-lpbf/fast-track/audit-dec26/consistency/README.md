@@ -135,7 +135,7 @@ machined as planned. The named changes:
 | 653 | scan controller, `study/scan-controller-rev-a1` | `43c39a4` | `43c39a4` | no |
 
 No head moved during the audit: I read them again with `git ls-remote` at 00:55, 01:14 and 02:11 UTC on Dec 29, and
-the retry run read them again at 02:28 UTC.
+the retry run read them again at 02:28 and 02:55 UTC.
 PR 294's own base is `claude/issue-260-20261113-2332` (`1b0a4b0`), not `main`. Paths below are under
 `desktop-lpbf/fast-track/` unless they start with `../`. A commit in brackets after a file is the last commit that
 changed that file on that branch.
