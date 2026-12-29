@@ -239,6 +239,11 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     (`desktop-lpbf/analysis/optics/back-reflection/README.md` §10.7). In the same catalog that figure is the
     coating on the other family: "Low absorption coating for fused-silica lenses ≤ 20 ppm at 1064 nm". It does
     not describe this lens, whose glass absorbs in its bulk, about 0.1 % per cm for a crown glass.
+  - The literature answer behind that section
+    (`desktop-lpbf/analysis/optics/back-reflection/edison/sim-damage/answer.md`) was asked about "the
+    fused-silica f-theta lens used in the described system", and already says that "the allowable input power,
+    absorption, thermal-focus shift, and coating LIDT must be obtained from the lens manufacturer". Nobody has
+    asked the maker.
 - **What goes wrong:** absorbed power makes each element a weak extra lens. In units of the Rayleigh range the shift
   is C × G, where C = χ·P_abs/(κ·M²·λ) depends only on the glass and the absorbed power, and G only on how the beam
   moves over the element (0.5 for a parked beam).
@@ -561,6 +566,12 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     2.3 mm at bar 3's far corners, where F7 has no margin to spare.
 - **How I know:** calculated; the glass is not published, so the range is the finding. Marking software carries a
   separate scale setting for the red pointer for this reason.
+- **A second reason the first square can be off.** The design's scale, 368.6 bits per mm, assumes that the head's
+  full range is ±0.35 rad (`process/README.md` line 252). That is SCANLAB's typical angle for the hurrySCAN 20.
+  For the 25 its sheets (as archived in 2003, 2005 and 2012, read directly) give ±0.26 rad for scanner 1 and
+  ±0.40 rad for scanner 2, and none gives the angle per bit. So the first S1 square may be off by 10 % or more,
+  and not equally in x and y. That is the unknown calibration, not a failed head; check 1 should say so, and say
+  to set the scale from the square and repeat before judging the ±2 %.
 - **The grid does not reach the bars either.** Check 7's grid covers ±20 mm and PR 556's a 60 mm circle, and PR
   556's table is flat outside what was measured. PR 556's `calibration.md` §4 says so itself ("The T3 plate's
   blanks span x ±52 mm, past both") and asks for the remedy: "For T3: repeat the procedure on a sacrificial plate
@@ -754,6 +765,19 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     emission off when "the back reflected power exceeded the preinstalled maximal applicable level". It gives no
     limit in watts. So the first cost of a large return is a stopped build, not necessarily a damaged laser.
 - The lens's own ghost foci against the mirrors: see F7.
+- The galvos' angle range: SCANLAB's sheet for the hurrySCAN 25, as archived in May 2003, gives 0.52 and 0.80 rad in all for
+  scanners 1 and 2, the design's ±0.26 and ±0.40 rad. The flat bars' far corners need 0.204 rad along x and
+  0.240 rad along y, as `process/out/ft1t3-optics.md` says (14 mm of margin at the bed on the tighter galvo).
+- Scan order against the gas flow: the committed T3 build scans bar 3 (at +y, downstream) first, then 2, then 1,
+  with the hatch stepping toward −y and contours last in each layer. The gas flows toward +y, so each track is
+  laid upwind of the last, as `process/README.md` line 648 asks. Read from the build file's own metadata and
+  layer tables, not from the notes.
+- The laser's 40 W floor against the committed programs: the lowest power in any of the four programs in
+  `process/out/` is 50 W (rung 1), and PR 508's routines (focus ladder, crosses, dump circle, pads) command 50 W or
+  more. The only steps under the floor are the "5-10 W" centering shots in the README and the Dec 18 review (F5).
+- The collimator's mount and the fiber's route: the adapter (MK-22b, a slit sleeve bored to the collimator's
+  measured diameter) is made after the collimator is measured on arrival, and the fiber's route is modeled with
+  IPG's bend radius (`cad/ft_model.py`, `shop/order-now.md`). Nothing to add.
 - The laser's collimator: IPG's sheet gives a 5 mm affixed collimator as standard up to 400 W, with 2.5 and 7.5 mm
   options, and power tunable from 10 to 100 %. The design's 5 or 7.5 mm branches and its 40 W floor match.
 - The window and lens coatings: Edmund lists #29-606 as NIR II on Corning 7980 fused silica, at most 1.0 %
@@ -771,6 +795,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - SCANLAB's definitions of "marking speed", and what the head's PowerOK and TempOK lines trip on: not found in any
   SCANLAB document I could open. The 2003-era manual was not found.
 - Any specification for the "-EOS" variant of the laser: none is published.
+- The head's angle per bit (its XY2-100 scale): not in any SCANLAB sheet I could open (F12). S1's guide-beam
+  square measures it.
 - Residual stress and bow of the 104 mm flat bars on the plate.
 - The seam model (`seam_melt.py`) is conduction only, with a first-order galvo lag. It gives the size of the gap,
   not the defect; only a sectioned coupon does that.
@@ -798,6 +824,8 @@ counts, in the step or the code that someone will run. Nothing else in this topi
     still-exposure rules (FW-5) and its longest gate-on time (in FW-8's limits block).
   - F14: the calibration grid in PR 556's `fieldcal.py` needs the keep-out, and should go through the
     supervisor's checks like any other layer.
+  - The head's scale may differ between x and y (F12). `fieldcal` fits one scale and leaves the rest to the
+    65 × 65 table; check that the table's correction bound has room for a difference of several percent.
   - The committed off delay (0.5 ms) equals the head's tracking error; with no sky writing the gate drops 0.23 mm
     before a vector's end at 0.46 m/s of mirror speed (`inward_seam.py`, `seam_melt.py`).
 - **Electrical:** SCANLAB's sheet asks for ±(15 + 1.5) V DC at up to 6 A each. Set the two supplies (not bought
