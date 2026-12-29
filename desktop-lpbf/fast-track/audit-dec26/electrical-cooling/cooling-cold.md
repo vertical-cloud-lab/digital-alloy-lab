@@ -119,6 +119,11 @@ with the design's own figures, and the valve is big enough: it works at a tenth 
    30 psi "on certain models"; in the matrix that is spring D, 30 to 59 psi, which the solid valve (B) may have, so
    the code would end "BD" in place of "BA". The stocked beverage pump is the 250 psi one.
 
+4. *(Added in the retry run, Dec 29.)* The scan head is on the same pressurized line. SCANLAB's series sheet
+   limits its water to under 4 bar ("p < 4 bar"), and in the stuck-relief cases its tee is at 4 to 9 bar. Put the
+   head's needle valve on its inlet side, with nothing in its return, so the head stays near its return's pressure
+   whatever the tee does (details under "The head" in the checked list), and draw it that way on C4's page.
+
 **Who and when.** Sterling: add the second relief (and a spare ball valve) to the Jan 4 list. Whoever commissions
 the loop: step 1 before the laser's first water (about Jan 12).
 
