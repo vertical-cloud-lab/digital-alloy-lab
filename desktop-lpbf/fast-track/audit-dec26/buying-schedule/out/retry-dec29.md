@@ -138,3 +138,19 @@ and structured-data flag:
 | 124 | DN-G10-10 | "Backordered 105 more, delayed until 12/30/2026" | $46.00 | BackOrder | the same |
 
 Nothing moved in the 1 h 45 min since the first run's second read.
+
+### 8. The station's IDEC parts on the aggregator (Findchips), read 02:40 to 02:41 UTC
+
+This is the same aggregator the first run used on Dec 28 (`out/vendor-notes-a.md`), so it is not a second source.
+It shows that the figures have not moved, and it adds the 5-hole box that PR 506 picks. Each row gives the
+distributor's stock column and its price at quantity 1:
+
+| part | distributors with stock | at zero or no count |
+|---|---|---|
+| FB3W-413Z, the listed 4-hole box (line 246) | RS 23 at $54.61 (the same as Dec 28 22:42 UTC) | Sager 0; Newark (no count) |
+| FB3W-512Z, PR 506's 5-hole box | RS 19 at $57.59; Electro Sonic 14 at $49.34 | Sager 0; Newark (no count) |
+| XW1E-BV403M-R, the listed E-stop (line 254) | Electro Sonic 10 at $79.29 | TME 0 (RFQ), Sager 0 (four variants); Newark (no count) |
+| HW1K-2PB11, the listed key switch (line 252) | none | Sager 0 at $153.57, and its keyed variants; Newark lists the keyed variants (no count) |
+
+RS's and Electro Sonic's own pages were not read. RS refused the runner and the rig on Dec 28. Buy from the
+distributor's page on the day and confirm the count there (B1).
