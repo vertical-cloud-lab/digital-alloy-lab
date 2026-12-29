@@ -355,8 +355,10 @@ findings; its report is summarized at the end.
     two: the block's (B0202, an Omega KMTXL-062U-6, ungrounded) and one for the plate (B0201, "not chosen", with
     no junction type). With one short, either the limit controller has no sensor, or one thermocouple is shared
     by two instruments, and then the limit hangs on the same sensor as the control it backs up. Buy two plate
-    probes, ungrounded as the I/O list says (about $45 more). Counted two ways: the rows of `shop/out/jan4.csv`
-    (499a3a4) and of `bom-full/bom-full.csv` on PR 506.
+    probes, ungrounded as the I/O list says (about $45 more). Both makers require that junction type, so it has
+    to be on the row: the SOLO's manual says "Use only ungrounded thermocouples", and Omega's sheet says the
+    same for the 24 V CN708. Counted two ways: the rows of `shop/out/jan4.csv` (499a3a4) and of
+    `bom-full/bom-full.csv` on PR 506.
   - **The fallback for the two temperature controllers would change the door's wiring** (added later). The list's
     row for the SOLO SL4848-VR-D (B0365) says three were in stock on Dec 19, two are needed, and "If gone, the
     SL4848-VR (AC supply)" is the substitute. The wire list feeds both controllers 24 V on the door loop (wires
