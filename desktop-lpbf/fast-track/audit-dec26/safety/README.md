@@ -63,7 +63,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 | F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run decides the half-shells' fastening (screws that take a tool, or toggle clamps and a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
 | F2 | **must-fix** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid. My check: the direct beam stays on the aluminum deck. If the deck reflects like a mirror, up to 360 W lands on the stainless lid, which a sooted 14 gauge sheet holds for 6 to 30 s; if the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 20 places (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
-| F4 | should-fix | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; and the maker's manual doesn't say what the room monitor's relay does when the monitor loses power | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
+| F4 | should-fix; **must-fix before the first argon** if the enclosure's air turns out to be recirculated, or nobody can say | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; and the maker's manual doesn't say what the room monitor's relay does when the monitor loses power | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
 | F5 | should-fix | Pressure relief: sized around the Saginaw door, which lifts at 22 mbar. The Wiegmann door is clamped on three sides (the repo's own chamber study puts its seal at about 345 mbar), so the shop-made pallet is the only relief; it is also an unfiltered path from the box to the room that no dust document lists; and one of the two holes drawn in the door lands on its ground stud | Sterling at the bench after the box arrives (about Dec 30), then the gas run | **new** |
 | F6 | should-fix | A mirror that stops following its command is seen by nothing: the position-acknowledge bits are left out of the status mask, and the layer camera is deferred. The fast stop when a guard opens is firmware only | The firmware and wiring runs, before first light at power | **known, still open** (PR 653). On the firmware-only stop PR 653 **concluded differently**; I think that waits on F1's measurement |
 | F11 | should-fix | The after-build air vent has nothing to move the air: with the argon off, no fan, pump or exhaust draw pushes air through the box, and the sensor that would show it is deferred. A timed vent would open a box still full of argon, with the condensate not yet passivated | The gas run and PR 505's owner, before the first powder build | **new** (found by the EHS claim check) |
@@ -273,8 +273,9 @@ the door's edge when it arrives settles it.
 1. **Give the deck's exposed top face the build plates' finish:** glass-bead blast to issue 451's spec
    (`SUB_BLAST_TOL`: evenly matte, no facing marks left, RMS slope 0.2 or more), with the seal lands and the faces
    the bed blocks sit on masked, and say so on MK-01's drawing before it is machined on Jan 4-6. A diffuse return
-   spreads the 360 W over the whole lid (about 0.3 W/cm² at 200 mm), which steel ignores. A blasted aluminum or
-   stainless cover sheet laid on the deck does the same if the deck is already made. The blast cabinet is the same
+   spreads the 360 W over the whole lid (about 0.3 W/cm² at 200 mm), which steel ignores. A blasted aluminum cover
+   sheet laid on the deck does the same if the deck is already made. A matte face also holds powder more than a
+   faced one, so the after-build wipe (P-07e) has to reach it. The blast cabinet is the same
    open question as for the build plates (the Dec 18 review, section 3). Black anodize is not a substitute: it is
    not a scatterer, and many black dyes pass 1070 nm. Check on day 0 with the red guide beam on the deck and a card
    200 mm away: a distinct dot, or a streak shorter than about 60 mm, means the deck still needs the blast (red light
@@ -341,7 +342,12 @@ line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-
 2. **Is the enclosure's 337-391 CFM fresh air?** *Measured:* the room sheet says a dehumidifier "supplies 337-391 CFM
    through a MERV 13 filter". If that is outside or building air, every case here is covered (about 175 CFM holds
    19.5 % against the hose-off case below, 42 CFM against a T3 build). If it recirculates, none is. No document for
-   EHS says which, and it is the first thing to find out.
+   EHS says which, and it is the first thing to find out. *Suspected:* a plug-in 120 V dehumidifier
+   (`day0/cb154-facility.md` line 25) normally returns the room's own air, so unless this one is ducted to outside
+   air, assume none. **The rating hangs on it:** with fresh air this finding is a
+   should-fix (wrong figures and cheap hardening). With recirculated air, the room monitor is the only thing between
+   an ordinary T3 build and a room under 19.5 %, and items 3, 5 and 8 are then gaps in that one layer: must-fix
+   before the first argon.
 3. **The orifice is drawn after the hose.** *Measured:* GAS.md's text says the flow cap goes "right after the
    regulator"; its line order is regulator, line relief, hose, inlet adapter, orifice. A hose that comes off is then
    upstream of the orifice and of the valves the room monitor closes. *Calculated:* at about 300 std L/min through
@@ -350,7 +356,8 @@ line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-
 4. **Altitude.** *Calculated:* at Provo (85.7 kPa) a standard liter fills 1.18 L, so every release is 18 % bigger
    than the documents' figures (one cylinder into the enclosure: 15.4 %, where EHS is told "about 17 %"). And 19.5 %
    at Provo is the oxygen pressure of 16.5 % at sea level: the alarm point is the legal one, but the margin to
-   symptoms is thinner than at sea level. *Published:* the well-mixed and full-release formulas I used are the ones
+   symptoms is thinner than at sea level. One cylinder in the closed enclosure, 15.4 %, is the oxygen pressure of
+   13.0 % at sea level; two cylinders, 11.4 %, is 9.6 %. *Published:* the well-mixed and full-release formulas I used are the ones
    Jefferson Lab and SLAC publish; their trigger for a written risk assessment is a full-release result under 18 %.
 5. **The room monitor's relay.** PR 506's wiring table says "set the OX-6's relay fail-safe (energized while OK) so a
    dead monitor also drops K4 (check the OX-6 manual's relay setting)". *Data sheet, read at first hand in the
@@ -392,8 +399,8 @@ Better, and about $150: a normally closed valve at the regulator's outlet, held 
 shuts off the hose and everything after it, where today it shuts only the two valves on the panel; a hose that comes
 off (fault 15) or a panel valve that sticks open (fault 32) no longer empties the cylinder into the enclosure.
 Redo the percentages for EHS at Provo's pressure, and put the routine-build case to EHS beside the accident. Bench-test
-the relay. Power the monitor from the wall, on a Class 2 plug-in supply. Ask EHS whether they want a horn and light
-at the enclosure's door. From PR 561's R12, still open and worth keeping: calibrate the monitor in Provo's air (if the
+the relay. Power the monitor from the wall, on a Class 2 plug-in supply (its 4-20 mA loop then needs the two
+supplies' commons joined; for the wiring run). Ask EHS whether they want a horn and light at the enclosure's door. From PR 561's R12, still open and worth keeping: calibrate the monitor in Provo's air (if the
 cell reads oxygen pressure, a sea-level calibration would read about 17.9 % in fresh air and sit in alarm), and
 decide where the cylinder stands. The manual settles how: its "Calibrating the Sensor to Clean Air" takes under three
 minutes at the keypad and needs no test gas, so it doesn't wait for the bump-test kit the $35,000 build defers
@@ -436,7 +443,8 @@ different route, from the chamber study's model of the same door, which I found 
 **Smallest fix.** When the box arrives, find the pressure at which the clamped lid starts to leak, in steps up to
 60 mbar and no further (a water tube on a stick reads it: 10 mm of water is 1 mbar; the panel's gauge stops at 25).
 If the lid is still tight at 60 mbar, it is no backstop, and the box needs a second relief of a different kind from
-the pallet: a water-seal leg of 300 to 400 mm (30 to 40 mbar) can't stick and costs a few dollars. Re-set the
+the pallet: a spring check valve of 1/2 in. bore that cracks at 1/3 to 1/2 psi (23 to 34 mbar), or an oil-filled seal
+leg. Not a water seal: it would feed moisture to the box and the powder. Re-set the
 relief's window from what was measured; a higher set point also stops the weep. Lift the pallet by hand before
 every decay test. Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
 relief to P-08b's list of places where condensate can leave the box.
@@ -503,8 +511,9 @@ state, and did the arithmetic above. None of the four earlier reviews has it.
 
 **Smallest fix.** Give the vent something to move air with and something to read it: a small diaphragm pump or a
 regulated air feed with its own flowmeter on G-03's inlet (tens of dollars), or the building exhaust's draw once a
-duct exists; and a handheld oxygen meter that belongs to the machine. Then run the vent on the empty box at FT-0 and
-time it for real. **Who:** the gas run, and PR 505's owner for the SOP. **When:** before the first powder build.
+duct exists; and a handheld oxygen meter that belongs to the machine. Keep the flow at the slow rate the design
+intends: how fast air may meet fresh condensate is the dust analysis's number to set, and a faster vent is not a
+safer one. Then run the vent on the empty box at FT-0 and time it for real. **Who:** the gas run, and PR 505's owner for the SOP. **When:** before the first powder build.
 **Should-fix:** it costs days when found at the first build, and the fire it invites is small but at arm's length.
 
 ### F7. Eyewear, before it is ordered
@@ -559,6 +568,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | For the beam tube's half-shells: screws that take a tool cost nothing. A guard-locking switch is the alternative if the toggle clamps stay | F1 | none, or about $200 for the switch |
 | A normally closed 24 V valve for the regulator's outlet, held by K4, so the room monitor shuts off the hose too | F4, faults 15 and 32 | about $150 |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
+| A second relief for the box (a 1/2 in. check valve cracking at 1/3 to 1/2 psi), only if the clamped lid proves tight at 60 mbar | F5 | under $60 |
 
 **Machining.**
 
@@ -566,7 +576,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 |---|---|---|
 | The deck (MK-01) | Put the build plates' bead-blast note on the exposed top face. Mask the seal lands and the seats of the bed blocks | F2 |
 | The box: the three port bores | Don't cut them until their windows and blocks, or blanks, exist | F3 and the enclosure section |
-| The box's door: the relief's hole and the vent's bulkhead | Lay both out on the real door, clear of its ground stud and its clamps. If the lid proves tight at 60 mbar, add the port for a second relief while the door is on the mill | F5 |
+| The box's door: the relief's hole and the vent's bulkhead | Lay both out on the real door, clear of its ground stud and its clamps. If the lid proves tight at 60 mbar, add the port for a second relief (a low-pressure check valve) while the door is on the mill | F5 |
 | The beam tube's half-shells | Decide before the toggle clamps' holes are drilled: screws that take a tool (my suggestion), or toggle clamps and a guard lock | F1 |
 | The gas panel plate | Leave room for the vent's air mover and its flow indicator | F11 |
 | The deck's stud holes | No change expected: the Wiegmann's stud pattern matches the Saginaw's. Confirm with a ruler | (for the mechanical audit) |
