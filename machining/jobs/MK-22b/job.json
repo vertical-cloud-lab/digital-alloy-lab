@@ -6,18 +6,31 @@
   "lo": [
    -44.45,
    -44.45,
-   -2.0
+   -4.0
   ],
   "hi": [
    44.45,
    44.45,
    38.0
   ],
-  "material": "6061-T6511 bar 3-1/2 x 3-1/2 in. (88.9 square), sawn 40 long"
+  "material": "6061-T6511 bar 3-1/2 x 3-1/2 in. (88.9 square); the blank is sawn 40 long"
  },
  "res": 0.25,
  "leftover_min_mm": 0.6,
  "features": [
+  {
+   "name": "the flange and the 2 mm of wall below the slot's drawn end",
+   "lo": [
+    12.0,
+    -1.0,
+    -0.5
+   ],
+   "hi": [
+    43.0,
+    1.0,
+    10.5
+   ]
+  },
   {
    "name": "the 1.5 mm slot (no program cuts it: the route saws it after the mill)",
    "lo": [
@@ -43,9 +56,85 @@
     7.0,
     25.0
    ]
+  },
+  {
+   "name": "the inside corners where the clamp boss meets the sleeve (the 1/2 in. end mill leaves R6.35)",
+   "lo": [
+    18.0,
+    -9.0,
+    7.5
+   ],
+   "hi": [
+    25.0,
+    9.0,
+    36.5
+   ]
   }
  ],
  "ops": [
+  {
+   "id": "saw",
+   "title": "the blank off the bar (bandsaw)",
+   "machine": "bandsaw",
+   "program": "inputs/SAW_MK-22b_blank.nc",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    -18.0,
+    0
+   ],
+   "hold": {
+    "table_z": -44.45
+   },
+   "bar_rest": {
+    "lo": [
+     -44.45,
+     -320.0,
+     -44.45
+    ],
+    "hi": [
+     44.45,
+     -22.0,
+     44.45
+    ]
+   },
+   "keep": {
+    "lo": [
+     -44.45,
+     -44.45,
+     -2.0
+    ],
+    "hi": [
+     44.45,
+     44.45,
+     38.0
+    ]
+   },
+   "camera": {
+    "dir": [
+     1.1,
+     -0.7,
+     0.8
+    ],
+    "dist": 520
+   }
+  },
   {
    "id": "A",
    "title": "setup A: plate face up",
@@ -145,6 +234,46 @@
     ],
     "jaw_top": 14.77,
     "parallels_top": -42.0
+   }
+  },
+  {
+   "id": "slit",
+   "title": "the slot with a slitting saw (the route's plan; no posted program)",
+   "machine": "DM-1",
+   "program": "inputs/O12224_MK-22b_SLIT.nc",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "hold": {
+    "vise": "DX6",
+    "clamp": "x",
+    "faces": [
+     -42.0,
+     42.0
+    ],
+    "jaw_top": -10.0,
+    "parallels_top": -42.0
+   },
+   "camera": {
+    "dir": [
+     1.3,
+     -1.2,
+     0.9
+    ]
    }
   }
  ]

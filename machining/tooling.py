@@ -18,6 +18,7 @@ HOLDERS = {
                    stack=[(38.0, 38.1), (14.0, 44.0), (12.0, 63.5)], approx=True),
     "EM19.05": dict(name="CAT40 3/4 in. end mill holder, 2.5 in. gauge length (approximate)",
                     stack=[(38.0, 44.45), (14.0, 50.0), (12.0, 63.5)], approx=True),
+    "BAND": dict(name="bandsaw blade guides (approximate)", stack=[], approx=True),
     "ARBOR": dict(name="CAT40 1 in. shell-mill arbor carrying the slitting saw (approximate)",
                   stack=[(40.0, 44.45), (12.0, 63.5)], approx=True),
 }
@@ -31,6 +32,8 @@ def holder_for(tool: dict, choice: str | None = None) -> dict:
     if key is None:
         if tool.get("shape") == "saw":
             key = "ARBOR"
+        elif tool.get("shape") == "band":
+            key = "BAND"
         elif tool.get("shape") in ("endmill", "ball") and abs(tool["d"] - 12.7) < 0.05:
             key = "EM12.7"
         elif tool.get("shape") in ("endmill", "ball") and abs(tool["d"] - 19.05) < 0.05:
@@ -61,8 +64,21 @@ def parse_tool_comment(text: str) -> dict:
     m = re.search(r"FLUTES\s*(\d+\.?\d*)", t)
     if m:
         out["edge"] = float(m.group(1))
-    if "SAW" in t:
+    if "BANDSAW" in t:
+        out["shape"] = "band"
+        m = re.search(r"KERF\s*(\d+\.?\d*)", t)
+        out["w"] = float(m.group(1)) if m else 1.4
+    elif "SAW" in t:
         out["shape"] = "saw"
+        m = re.search(r"\[D(\d+\.?\d*)\s*X\s*(\d+\.?\d*)\]", t)
+        if m:
+            out["d"], out["w"] = float(m.group(1)), float(m.group(2))
+        m = re.search(r"COLLAR D(\d+\.?\d*)", t)
+        if m:
+            out["hub_d"] = float(m.group(1))
+        m = re.search(r"SCREW HEAD D(\d+\.?\d*)\s*X\s*(\d+\.?\d*)", t)
+        if m:
+            out["nut_d"], out["nut_h"] = float(m.group(1)), float(m.group(2))
     elif "SPOT" in t or "CHAMFER" in t or "COUNTERSINK" in t:
         out["shape"] = "spot"
         out["angle"] = 90.0

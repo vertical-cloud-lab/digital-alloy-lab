@@ -2,6 +2,14 @@
  "part": "MK-22b",
  "res_mm": 0.25,
  "ops": {
+  "saw": {
+   "title": "the blank off the bar (bandsaw)",
+   "machine": "bandsaw",
+   "program": "inputs/SAW_MK-22b_blank.nc",
+   "findings": [],
+   "removed_mm3": 11882.0,
+   "cycle_min": 1.19
+  },
   "A": {
    "title": "setup A: plate face up",
    "machine": "DM-1",
@@ -72,24 +80,49 @@
    ],
    "removed_mm3": 146.0,
    "cycle_min": 0.06
+  },
+  "slit": {
+   "title": "the slot with a slitting saw (the route's plan; no posted program)",
+   "machine": "DM-1",
+   "program": "inputs/O12224_MK-22b_SLIT.nc",
+   "findings": [
+    {
+     "level": "fail",
+     "kind": "arbor",
+     "tool": 13,
+     "lines": [
+      17,
+      18
+     ],
+     "text": "T13 slitting saw 2-1/2 x 1/16 in. [d63.5 x 1.59]: the saw's arbor meets the part, 3773 mm\u00b3 over 2 moves, lines 17, 18"
+    },
+    {
+     "level": "fail",
+     "kind": "collar",
+     "tool": 13,
+     "lines": [
+      17,
+      18
+     ],
+     "text": "T13 slitting saw 2-1/2 x 1/16 in. [d63.5 x 1.59]: the saw's arbor collar meets the part, 3784 mm\u00b3 over 2 moves, lines 17, 18"
+    },
+    {
+     "level": "fail",
+     "kind": "screw head",
+     "tool": 13,
+     "lines": [
+      17,
+      18
+     ],
+     "text": "T13 slitting saw 2-1/2 x 1/16 in. [d63.5 x 1.59]: the arbor's screw head under the blade meets the part, 438 mm\u00b3 over 2 moves, lines 17, 18"
+    }
+   ],
+   "removed_mm3": 921.0,
+   "cycle_min": 0.33
   }
  },
  "leftover": {
   "left": [
-   {
-    "volume_mm3": 589.0,
-    "thickness_mm": 1.5,
-    "lo": [
-     13.5,
-     -0.7,
-     10.0
-    ],
-    "hi": [
-     29.0,
-     0.8,
-     36.0
-    ]
-   },
    {
     "volume_mm3": 100.4,
     "thickness_mm": 1.41,
@@ -119,8 +152,37 @@
     ]
    }
   ],
-  "gouged": []
+  "gouged": [
+   {
+    "volume_mm3": 274.5,
+    "thickness_mm": 1.5,
+    "lo": [
+     13.5,
+     -0.7,
+     0.0
+    ],
+    "hi": [
+     32.8,
+     0.8,
+     10.0
+    ]
+   },
+   {
+    "volume_mm3": 58.0,
+    "thickness_mm": 1.5,
+    "lo": [
+     37.0,
+     -0.7,
+     0.0
+    ],
+    "hi": [
+     42.0,
+     0.8,
+     8.0
+    ]
+   }
+  ]
  },
  "part_volume_mm3": 76883.0,
- "final_volume_mm3": 77675.0
+ "final_volume_mm3": 76754.0
 }

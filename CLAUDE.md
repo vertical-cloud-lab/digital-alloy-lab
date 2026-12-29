@@ -348,6 +348,12 @@ account and pick **BYU Vertical Cloud Lab**:
 python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_token as g; g.REPO = 'vertical-cloud-lab/digital-alloy-lab'; sys.argv = ['g', '--profile', 'full', '--to-github']; g.main()"
 ```
 
+## Machining and assembly videos
+
+Show machining as 3-D renders of the posted program on the real machine, tool, holder and workholding,
+checked first for collisions, reach and leftover material (`machining/render.py`); no flat toolpath plots
+or stand-in tools. Follow the `machining-and-assembly-video` skill, which also has the assembly rules.
+
 ## Slack #lpbf-build (`SLACK_LPBF_BOT_TOKEN`)
 
 Slack #lpbf-build is a notification feed for the people who will build the desktop LPBF printer, not a

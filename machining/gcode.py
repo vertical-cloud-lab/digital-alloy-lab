@@ -186,7 +186,7 @@ def parse(path, lathe=False, rapid_mm_min=25400.0, max_rpm=None, z_home=250.0, x
             elif gi == 80:
                 if mode >= 73:
                     mode = 0
-            elif gi in (73, 81, 82, 83, 84, 85, 86, 89, 241, 195, 186):
+            elif gi in (73, 81, 82, 83, 84, 85, 86, 89, 241, 242, 243, 245, 246, 195, 186):
                 mode = int(gi)
             elif gi in (21, 40, 49, 43, 54, 55, 56, 57, 58, 59, 53, 4, 28, 187, 103, 154, 10, 41, 42, 71, 70, 76,
                         112, 113, 12.1, 13.1, 100, 101, 68, 69):
@@ -199,6 +199,16 @@ def parse(path, lathe=False, rapid_mm_min=25400.0, max_rpm=None, z_home=250.0, x
         s = raw.strip()
         if not s or s == "%":
             continue
+        if lathe and re.match(r"\(T\d+\s+(?!=)", s):
+            txt = s.strip("()")
+            for nxt in prog.lines[idx + 1:idx + 4]:
+                nx = nxt.strip()
+                if not nx.startswith("(") or nx.startswith("(T") or nx.upper().startswith("(OP"):
+                    break
+                txt += " " + nx.strip("() ")
+            if ":" in txt:
+                op = txt.split(":", 1)[1].strip()
+                prog.ops.append((ln, op))
         for rx in OP_RE:
             m = rx.match(s)
             if m:
@@ -307,7 +317,7 @@ def parse(path, lathe=False, rapid_mm_min=25400.0, max_rpm=None, z_home=250.0, x
             for i_, k in ((0, "U"), (2, "W")):
                 if k in vals and pos[i_] is not None:
                     tgt[i_] = pos[i_] + vals[k] * scale / (2.0 if k == "U" else 1.0)
-        if mode in (73, 81, 82, 83, 84, 85, 86, 89, 241, 195, 186):
+        if mode in (73, 81, 82, 83, 84, 85, 86, 89, 241, 242, 243, 245, 246, 195, 186):
             _canned(prog, pos, tgt, vals, mode, retract_init, ln, emit, scale, lathe, plane)
             continue
         if None in pos:
@@ -364,7 +374,7 @@ def _center_from_r(p0, p1, r, cw, pa):
 def _canned(prog, pos, tgt, vals, mode, retract_init, ln, emit, scale, lathe, plane):
     """a drilling cycle at the target's position. Mill: along Z from R. Lathe G83/G81 along Z (axial) or
     G241/G195 along X (radial live tool)."""
-    radial = lathe and mode in (241, 195, 186)
+    radial = lathe and mode in (241, 242, 243, 245, 246, 195, 186)
     if radial:
         # radial: hole along X (radius), R and X are diameters
         r_lvl = vals.get("R", (pos[0] or 0) * 2) * scale / 2.0
@@ -374,7 +384,7 @@ def _canned(prog, pos, tgt, vals, mode, retract_init, ln, emit, scale, lathe, pl
         start = pos[0] if pos[0] is not None else r_lvl
         emit("rapid", (start, y, z), ln, "G%d" % mode)
         emit("rapid", (r_lvl, y, z), ln, "G%d" % mode)
-        _pecks(emit, lambda d: (d, y, z), r_lvl, bottom, q if mode == 241 else 0.0, ln, "G%d" % mode)
+        _pecks(emit, lambda d: (d, y, z), r_lvl, bottom, q if mode in (241, 243) else 0.0, ln, "G%d" % mode)
         emit("rapid", (start if retract_init else r_lvl, y, z), ln, "G%d" % mode)
         return
     r_lvl = vals.get("R", pos[2] if pos[2] is not None else 0.0) * scale

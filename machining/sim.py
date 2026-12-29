@@ -84,6 +84,16 @@ class SetupView:
         i1 = int(math.floor((hi - self.o[axis]) / self.h - 0.5)) + 1
         return max(i0, 0), min(i1, self.n[axis])
 
+    def part_slices(self, i0, i1, j0, j1, k0, k1):
+        """a box of view indices as part-grid index ranges"""
+        rng = [(i0, i1), (j0, j1), (k0, k1)]
+        out = [None] * 3
+        for a in range(3):
+            p = self.perm[a]
+            lo, hi = rng[a]
+            out[p] = (lo, hi) if self.sgn[a] > 0 else (self.g.n[p] - hi, self.g.n[p] - lo)
+        return out
+
     def to_part(self, p):
         return np.linalg.solve(self.R, np.asarray(p, float) - self.t)
 
@@ -99,11 +109,15 @@ def sections_for(tool: dict, holder: dict) -> list:
     d = tool["d"]
     shape = tool.get("shape", "endmill")
     so = tool.get("stickout", tool.get("length", 40.0))
+    if shape == "band":
+        return [dict(z0=0.0, z1=tool.get("stickout", 25.4), r=70.0, role="cut", profile="flat",
+                     box=(70.0, tool.get("w", 1.4) / 2))]
     if shape == "saw":
         w = tool["w"]
-        secs = [dict(z0=-tool.get("nut_h", 6.0), z1=0.0, r=tool.get("nut_d", 20.0) / 2, role="arbor", profile="flat"),
+        secs = [dict(z0=-tool.get("nut_h", 6.0), z1=0.0, r=tool.get("nut_d", 20.0) / 2, role="screw head",
+                     profile="flat"),
                 dict(z0=0.0, z1=w, r=d / 2, role="cut", profile="flat"),
-                dict(z0=w, z1=w + tool.get("collar_h", 12.0), r=tool.get("hub_d", 38.0) / 2, role="arbor",
+                dict(z0=w, z1=w + tool.get("collar_h", 12.0), r=tool.get("hub_d", 38.0) / 2, role="collar",
                      profile="flat"),
                 dict(z0=w + tool.get("collar_h", 12.0), z1=so, r=tool.get("arbor_d", 25.4) / 2, role="arbor",
                      profile="flat")]
@@ -143,6 +157,15 @@ def sweep(v: SetupView, a, b, sec, grow=0.0):
     r = sec["r"] + grow
     ax, ay, az = a
     bx, by, bz = b
+    if "box" in sec:            # a band: a slab hx x hy about the axis, moving only in Z
+        hx, hy = sec["box"]
+        i0, i1 = v.irange(0, ax - hx, ax + hx)
+        j0, j1 = v.irange(1, ay - hy, ay + hy)
+        if i1 <= i0 or j1 <= j0:
+            return None
+        shp = (i1 - i0, j1 - j0)
+        return (i0, i1, j0, j1, np.ones(shp, bool), np.full(shp, min(az, bz) + sec["z0"]),
+                np.full(shp, max(az, bz) + sec["z1"]))
     i0, i1 = v.irange(0, min(ax, bx) - r, max(ax, bx) + r)
     j0, j1 = v.irange(1, min(ay, by) - r, max(ay, by) + r)
     if i1 <= i0 or j1 <= j0:
@@ -191,7 +214,7 @@ def sweep(v: SetupView, a, b, sec, grow=0.0):
     return i0, i1, j0, j1, cov, zlo, zhi
 
 
-def apply_section(v: SetupView, a, b, sec, remove: bool, grow=0.0):
+def apply_section(v: SetupView, a, b, sec, remove: bool, grow=0.0, dirty=None):
     """count material in the section's swept region; remove it when `remove`. Returns the count."""
     sw = sweep(v, a, b, sec, grow)
     if sw is None:
@@ -211,6 +234,8 @@ def apply_section(v: SetupView, a, b, sec, remove: bool, grow=0.0):
     n = int(hit.sum())
     if remove and n:
         blk &= ~zone
+        if dirty is not None:
+            dirty.append(v.part_slices(i0, i1, j0, j1, k0, k1))
     return n
 
 
@@ -268,6 +293,7 @@ def fixture_clearance(a, b, sec, box):
 class Sim:
     def __init__(self, grid: Grid):
         self.g = grid
+        self.dirty = None        # a list to collect the part-grid boxes each removal changes (the renderer's)
 
     def setup(self, R, t=(0, 0, 0)):
         return self.g.view(R, t)
@@ -294,7 +320,7 @@ class Sim:
         if not rapid and remove:
             for sec in secs:
                 if sec["role"] == "cut":
-                    removed += apply_section(v, a, b, sec, remove=True)
+                    removed += apply_section(v, a, b, sec, remove=True, dirty=self.dirty)
         clear = {}
         for name, box in fixtures:
             c = min(fixture_clearance(a, b, sec, box) for sec in secs)

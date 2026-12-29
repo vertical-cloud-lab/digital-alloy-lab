@@ -55,7 +55,7 @@ def revolve(profile, n=72, axis_origin=(0, 0, 0)):
     X = R * np.cos(T) + axis_origin[0]
     Y = R * np.sin(T) + axis_origin[1]
     g = pv.StructuredGrid(X, Y, Z + axis_origin[2])
-    return g.extract_surface().triangulate().clean()
+    return g.extract_surface(algorithm="dataset_surface").triangulate().clean()
 
 
 def cylinder(r, z0, z1, n=48, x=0.0, y=0.0):
@@ -75,7 +75,7 @@ def fluted(r, z0, z1, flutes=3, helix_deg=35.0, depth=0.22, nz=40, nt=96, tip=No
     if tip is not None:
         Rg = np.minimum(Rg, (Zg - z0) * math.tan(tip) + 1e-3)
     X, Y = Rg * np.cos(Tg), Rg * np.sin(Tg)
-    g = pv.StructuredGrid(X, Y, Zg).extract_surface().triangulate()
+    g = pv.StructuredGrid(X, Y, Zg).extract_surface(algorithm="dataset_surface").triangulate()
     caps = cylinder(r * (1 - depth), z0, z0 + 1e-3, n=nt) if tip is None else None
     return g if caps is None else g.merge(caps)
 
@@ -241,3 +241,82 @@ def parallels(clamp_axis: str, faces: tuple, bed: float, top: float, center=(0.0
         out = b if out is None else out.merge(b)
         boxes.append(("parallel", (lo, hi)))
     return out, boxes
+
+
+# ------------------------------------------------------------------------------------------------ the bandsaw
+def band_mesh(tool: dict):
+    """the band's straight run between its guides (teeth down at z 0), the guide blocks and the arm above"""
+    k = tool.get("w", 1.4)
+    band = box((-150, -k / 2, 0.0), (150, k / 2, 25.4))
+    guides = box((62, -18, -6.0), (96, 18, 70.0)).merge(box((-96, -18, -6.0), (-62, 18, 70.0)))
+    arm = box((-170, -40, 70.0), (170, 40, 130.0))
+    return band, guides.merge(arm)
+
+
+def bandsaw_bed(bar_lo, bar_hi, grip_y):
+    """the saw's bed under the bar and its vise jaws on the bar's sides, at grip_y (y0, y1)"""
+    z0 = bar_lo[2]
+    bed = box((bar_lo[0] - 160, grip_y[0] - 120, z0 - 60), (bar_hi[0] + 160, grip_y[1] + 160, z0))
+    jaws = box((bar_lo[0] - 30, grip_y[0], z0), (bar_lo[0], grip_y[1], z0 + 70)).merge(
+        box((bar_hi[0], grip_y[0], z0), (bar_hi[0] + 30, grip_y[1], z0 + 70)))
+    return dict(table=bed, jaw=jaws)
+
+
+# ------------------------------------------------------------------------------------------------ the lathe
+def lathe_chuck(jaw_face_z: float, grip_r: float, chuck_d=254.0):
+    """a 10 in. 3-jaw chuck: body behind the jaws' face, three hard jaws gripping at grip_r, the headstock"""
+    face = jaw_face_z - 40.0
+    body = cylinder(chuck_d / 2, face - 105.0, face, n=72)
+    jaws = None
+    for k in range(3):
+        a = math.radians(90 + 120 * k)
+        j = box((grip_r, -14, face), (grip_r + 38, 14, jaw_face_z)).merge(
+            box((grip_r + 18, -16, face - 2), (grip_r + 75, 16, face + 22)))
+        j = j.rotate_z(math.degrees(a), point=(0, 0, 0), inplace=False)
+        jaws = j if jaws is None else jaws.merge(j)
+    head = box((-260, -260, face - 600), (260, 260, face - 105))
+    return dict(vise=body, jaw=jaws, casting=head)
+
+
+def lathe_tool_mesh(tool: dict):
+    """the tool at C = 0 with its tip at the origin: X radial (toward the turret), Z the spindle axis.
+    Returns (tool, holder, turret) meshes."""
+    kind = tool.get("kind", "od")
+    turret_r = 193.0
+    if tool.get("live") == "radial":
+        t = tool_mesh(dict(tool, stickout=tool.get("stickout", 40.0)))
+        t = t.rotate_y(90, inplace=False)        # +Z -> +X
+        hold = cylinder(21.0, 0, 30).merge(cylinder(30.0, 30, 70)).rotate_y(90, inplace=False).translate(
+            (tool.get("stickout", 40.0), 0, 0), inplace=False)
+        tc = (tool.get("stickout", 40.0) + 70 + turret_r, 0.0, 0.0)
+    elif tool.get("live") == "axial" or kind in ("drill", "tap"):
+        so = tool.get("stickout", 45.0)
+        t = tool_mesh(dict(tool, stickout=so, shape="drill" if kind in ("drill", "tap") else "endmill"))
+        hold = cylinder(21.0, so, so + 35).merge(cylinder(30.0, so + 35, so + 70))
+        tc = (turret_r - 40.0, 0.0, so + 70 + 40.0)
+    elif kind == "id":
+        d = tool.get("d", 8.0)
+        bar = cylinder(d / 2, 3.0, 90.0).translate((-d / 2, 0, 0), inplace=False)
+        tip = box((-d / 2, -1.5, 0), (0.0, 1.5, 6.0))
+        t = bar.merge(tip)
+        hold = cylinder(20.0, 90.0, 140.0).translate((-d / 2, 0, 0), inplace=False)
+        tc = (turret_r - 40.0, 0.0, 180.0)
+    else:
+        # 55 deg rhombic insert in the XZ plane, nose at the origin, on a 25 x 25 shank going up +X
+        s = 11.6
+        a = math.radians(55.0)
+        lead = math.radians(-3.0)
+        p1 = (s * math.sin(lead), s * math.cos(lead))
+        p3 = (s * math.sin(lead + a), s * math.cos(lead + a))
+        p2 = (p1[0] + p3[0], p1[1] + p3[1])
+        pts = np.array([[0, 0, 0], [p1[1], 0, p1[0] + 0.0], [p2[1], 0, p2[0]], [p3[1], 0, p3[0]]], float)
+        pts = pts[:, [0, 1, 2]]
+        poly = pv.PolyData(pts, faces=[4, 0, 1, 2, 3]).triangulate()
+        t = poly.extrude((0, -4.0, 0), capping=True).triangulate().translate((0, 2.0, 0), inplace=False)
+        hold = box((6.0, -12.5, 2.0), (130.0, 12.5, 27.0))
+        tc = (130.0 + turret_r - 20, 0.0, 14.0)
+    n = 12
+    th = np.linspace(0, 2 * np.pi, n + 1)
+    prof = [(0, -45), (turret_r, -45), (turret_r, 45), (0, 45)]
+    tur = revolve(prof, n=n).translate(tc, inplace=False)
+    return t, hold, tur
