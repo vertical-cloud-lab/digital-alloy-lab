@@ -1482,6 +1482,10 @@ report's figures. Every conclusion of F5 stands.
   thermal lens, F7's clipped watts and F13's mirror warm-up. The makers' documents are in 9.1. F2's counts come
   from a model simpler than `backref.make_inward` (cut each hatch line at the foot of the perpendicular from the
   lens axis) and still match exactly.
+- **F2's fix, checked by geometry:** for a hatch at angle θ to the bars' axis the seam is the line through the lens
+  axis normal to the hatch, which crosses height y at x = −(y + 30) tan θ. It misses bar 1's reduced section
+  (|x| ≤ 16, y from −10.5 to −4.5) for |θ| > 39.4°, bar 2's for |θ| > 24.3° and bar 3's for |θ| > 17.3°, up to
+  90°. The report's 50° to 60° is inside that range with about 10° to spare.
 
 ### 9.1 Makers' documents, read a second time
 
