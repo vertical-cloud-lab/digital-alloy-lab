@@ -25,6 +25,7 @@ and why, and the date the answer is needed. Bold rows are the five asked for. Id
 | 17 | Cover slide (`L228`) | Uncoated (on the list) or V-coated | V-coated: uncoated reflects 3.4 % a face, 13.5 W a face at 400 W, and puts 6 % less on the plate than the settings assume | Jan 13 |
 | 18 | The frame's two portal diagonals | Add them, about 1.2 m of 30-3030 and four brackets (side-to-side mode 28 to 40 Hz by audit 2's model); or accept 20 to 30 Hz | Add them to the same 80/20 order. Either way the chiller stands on the floor and the fans are soft-mounted | Jan 4 |
 | 19 | The packet for the Laser Safety Officer | Send what exists, or rebuild first | Rebuild first. The numbers sheet is corrected here; the other pages still describe an earlier machine. Three of the officer's answers block the first emission | Before anything is sent |
+| 20 | A lid opened mid-layer once PR 510 joins (its hold, issue 490, off by default) | (a) The hold takes it: C-38's check stands down while the build is held, where PR 510 has already stopped the beam and the stages and nothing moves until SAFETY RESET. (b) C-38 ends the build, so a hold never starts | (a): it keeps C-38 everywhere else and lets a held build finish. A two-line change; PR 510's two lid-hold tests fail until then ([patches](patches/README.md)) | Before PR 510 joins PR 556 |
 
 **Standing unless you say otherwise** (each is how the order list has it): the corner toggle clamps (`L282`) only if the
 lid leaks in its test (row B6); MK-02e (`L118`) held until the lid's height is read (row B4); the second argon
