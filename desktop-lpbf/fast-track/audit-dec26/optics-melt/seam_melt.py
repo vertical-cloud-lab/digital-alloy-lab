@@ -101,7 +101,7 @@ def main():
     out = {}
     cases = [("as committed: 255 W on the powder, off delay 0.5 ms, lag 0.5 ms", 255.0, 1.25, 0.5e-3, 0.5e-3),
              ("221 W on the powder, off delay 0.5 ms, lag 0.5 ms", 221.0, 1.25, 0.5e-3, 0.5e-3),
-             ("worn galvos: lag 0.7 ms, delays x 1.4 (off 0.7 ms)", 255.0, 1.25, 0.7e-3, 0.7e-3),
+             ("worn galvos: lag 0.7 ms, off delay x 1.4 (0.7 ms)", 255.0, 1.25, 0.7e-3, 0.7e-3),
              ("lag 0.7 ms but the committed 0.5 ms off delay", 255.0, 1.25, 0.7e-3, 0.5e-3),
              ("off delay 1.0 ms, lag 0.5 ms", 255.0, 1.25, 0.5e-3, 1.0e-3),
              ("off delay 1.5 ms, lag 0.5 ms (ends meet)", 255.0, 1.25, 0.5e-3, 1.5e-3),

@@ -865,5 +865,23 @@
   "bar 1": 0.7400356930398573,
   "bar 2": 0.414039262343843,
   "bar 3": 0.0
+ },
+ "ghost_under_0p5mm_circle": {
+  "kW_cm2_per_W_time_average": 1.3323443850472385,
+  "times_less_than_parked": 32.8742800160723,
+  "at_400W_kW_cm2": {
+   "NIR II typical 0.28 %": {
+    "circle": 1.492225711252907,
+    "parked": 49.05584587891071
+   },
+   "NIR II at its 1 % limit": {
+    "circle": 5.329377540188954,
+    "parked": 175.19944956753827
+   },
+   "uncoated window": {
+    "circle": 18.119883636642445,
+    "parked": 595.6781285296302
+   }
+  }
  }
 }

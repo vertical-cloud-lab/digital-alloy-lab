@@ -1,4 +1,4 @@
-"""How much shorter is a 1,064 nm f-theta lens in the red of the guide laser? (F12 of the Dec 26 audit, optics-melt.)
+"""How far off is the guide laser's red field through a 1,064 nm f-theta lens? (F12 of the Dec 26 audit, optics-melt.)
 
 A lens that is not color-corrected has a focal length proportional to 1/(n - 1) of its glass, so in red light it is
 shorter by the ratio (n_IR - 1)/(n_red - 1). The glass of the LINOS 4401-288-000-20 is not published, so the answer
@@ -6,15 +6,27 @@ is a range over glass families: a crown (N-BK7), fused silica, lanthanum crowns 
 (N-SF6, N-SF11). Indices come from the makers' published dispersion (Sellmeier) formulas: SCHOTT's for its glasses,
 Malitson's for fused silica.
 
-Self-check: each formula returns the catalog index n_d at 587.56 nm to 1e-5.
+Two results:
+
+1. the lens's own shortening in red (what a telecentric lens would show as a smaller field);
+2. where the red beam lands on the bed, which is what S1's square reads. The bed sits at the infrared focus, and the
+   beam pivots at a mirror well inside the lens's front focus, so the red spot is off by less than the shortening:
+   for one thin lens by shortening x (1 - k). Traced here through the two-group model of `field_ghosts.py` (pinned
+   to the data sheet's focal and back focal lengths), for each mirror and each of that script's six layouts.
+
+Self-checks: each formula returns the catalog index n_d at 587.56 nm to 1e-5; the traced infrared ray lands at
+EFL x angle in every layout; the trace through one thin lens equals the closed form.
 
 Run:  python red_scale.py
 """
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import pathlib
+
+import field_ghosts as fg
 
 OUT = pathlib.Path(__file__).resolve().parent / "out"
 EFL_MM = 254.4                      # the lens's focal length at 1,064 nm (LINOS data sheet)
@@ -39,6 +51,70 @@ def index(glass, lam_um):
     return math.sqrt(1.0 + sum(bi * l2 / (l2 - ci) for bi, ci in zip(b, c)))
 
 
+LAYOUTS = ((2, 4), (4, 10), (6, 20), (3, 15), (8, 12), (5, 28))       # field_ghosts.py's six (d1, d2)
+CROWNS = ("N-BK7 (crown)", "fused silica", "N-LAK22 (lanthanum crown)", "N-LAK8 (lanthanum crown)")
+FLINTS = ("N-SF6 (dense flint)", "N-SF11 (dense flint)")
+
+
+def power_ratio(glass, red):
+    """Power of a thin lens of this glass in red over its power at the laser's wavelength."""
+    return (index(glass, red) - 1.0) / (index(glass, IR_UM) - 1.0)
+
+
+def bed_height(pivot_to_group1, f1, f2, sep, group2_to_bed):
+    """Height on the bed of a chief ray that leaves the mirror at 1 rad (paraxial), through two thin groups."""
+    h1 = pivot_to_group1
+    u1 = 1.0 - h1 / f1
+    h2 = h1 + sep * u1
+    u2 = u1 - h2 / f2
+    return h2 + group2_to_bed * u2
+
+
+def focus_below_group2(f1, f2, sep):
+    """Where a collimated beam comes to a focus below the second group."""
+    u1 = -1.0 / f1
+    h2 = 1.0 + sep * u1
+    return -h2 / (u1 - h2 / f2)
+
+
+def at_the_bed():
+    """Red spot's distance from the lens axis against the infrared spot's, in percent (negative: nearer the axis)."""
+    # closed form for one thin lens: -(D / f) s / (1 - s), with s the shortening
+    for g, red, dist in (("N-BK7 (crown)", 0.650, 100.0), ("N-SF11 (dense flint)", 0.635, 140.0)):
+        pr = power_ratio(g, red)
+        short = 1.0 - 1.0 / pr
+        traced = bed_height(dist, math.inf, EFL_MM / pr, 0.0, EFL_MM) / EFL_MM - 1.0
+        assert abs(traced + dist / EFL_MM * short / (1.0 - short)) < 1e-12
+    rows = {}
+    for g1, g2, red, (d1, d2) in itertools.product(GLASS, GLASS, RED_UM, LAYOUTS):
+        f1, f2, sep, _, k_y, k_x = fg.two_group(d1, d2)
+        to_bed = fg.BFL + d2
+        d_y = (fg.Y_MIRROR_ABOVE_FLANGE - fg.FIRST_SURFACE_ABOVE_FLANGE) + d1
+        p1, p2 = power_ratio(g1, red), power_ratio(g2, red)
+        for axis, dist in (("y", d_y), ("x", d_y + fg.MIRROR_GAP)):
+            assert abs(bed_height(dist, f1, f2, sep, to_bed) - fg.F) < 1e-6          # the infrared ray lands at EFL x angle
+            rows[(g1, g2, red, d1, d2, axis)] = 100.0 * (bed_height(dist, f1 / p1, f2 / p2, sep, to_bed) / fg.F - 1.0)
+        if g1 == g2:
+            rows[(g1, g2, red, d1, d2, "focus")] = focus_below_group2(f1, f2, sep) - focus_below_group2(f1 / p1, f2 / p2, sep)
+
+    def span(sel):
+        v = [x for key, x in rows.items() if sel(key)]
+        return [round(min(v), 2), round(max(v), 2)]
+
+    one = {g: {"along_y_pct": span(lambda q, g=g: q[0] == g and q[1] == g and q[5] == "y"),
+               "along_x_pct": span(lambda q, g=g: q[0] == g and q[1] == g and q[5] == "x"),
+               "red_focus_above_bed_mm": span(lambda q, g=g: q[0] == g and q[1] == g and q[5] == "focus")} for g in GLASS}
+    xy = lambda q: q[5] in "xy"
+    return {
+        "one_glass_in_both_groups": one,
+        "crowns_and_silica_pct": span(lambda q: xy(q) and q[0] == q[1] and q[0] in CROWNS),
+        "dense_flints_pct": span(lambda q: xy(q) and q[0] == q[1] and q[0] in FLINTS),
+        "one_glass_all_pct": span(lambda q: xy(q) and q[0] == q[1]),
+        "two_different_glasses_pct": span(lambda q: xy(q) and q[0] != q[1]),
+        "red_focus_above_bed_mm": span(lambda q: q[5] == "focus"),
+    }
+
+
 def main():
     res = {"efl_mm": EFL_MM, "ir_um": IR_UM, "glasses": {}}
     for g, (_, _, nd) in GLASS.items():
@@ -51,9 +127,10 @@ def main():
                 "f_red_over_f_ir": round(ratio, 4),
                 "shorter_pct": round(100.0 * short, 2),
                 "red_focus_above_bed_mm": round(EFL_MM * short, 1),
-                "field_error_mm": {k: round(v * short, 2) for k, v in FIELD_MM.items()},
+                "field_error_if_telecentric_mm": {k: round(v * short, 2) for k, v in FIELD_MM.items()},
             }
         res["glasses"][g] = {"n_ir": round(index(g, IR_UM), 5), "red": rows}
+    res["at_the_bed"] = at_the_bed()
     OUT.mkdir(exist_ok=True)
     (OUT / "red_scale.json").write_text(json.dumps(res, indent=1) + "\n")
 
@@ -64,10 +141,17 @@ def main():
     lo = min(v["shorter_pct"] for r in res["glasses"].values() for v in r["red"].values())
     hi = max(v["shorter_pct"] for r in res["glasses"].values() for v in r["red"].values())
     print(f"range over glasses and guide wavelengths: {lo} to {hi} % shorter in red")
-    far = FIELD_MM["T3 bar 3's far corner, from the lens axis"]
-    print(f"a gain trimmed in red is too big in the infrared by that share: {far * lo / 100:.1f} to {far * hi / 100:.1f} mm "
-          f"at bar 3's far corners ({far:.1f} mm from the lens axis)")
 
+    bed = res["at_the_bed"]
+    far = FIELD_MM["T3 bar 3's far corner, from the lens axis"]
+    print("the red spot on the bed against the infrared spot (two-group model, six layouts, three guide wavelengths):")
+    for g, r in bed["one_glass_in_both_groups"].items():
+        print(f"  {g:26s} along y {r['along_y_pct']} %, along x {r['along_x_pct']} %, red focus {r['red_focus_above_bed_mm']} mm above the bed")
+    print(f"  crowns and silica {bed['crowns_and_silica_pct']} %, dense flints {bed['dense_flints_pct']} %, "
+          f"two different glasses {bed['two_different_glasses_pct']} %")
+    a, b = bed["one_glass_all_pct"]
+    print(f"a gain trimmed until the red square is right is too big in the infrared by {-b} to {-a} %: "
+          f"{-far * b / 100:.1f} to {-far * a / 100:.1f} mm at bar 3's far corners ({far:.1f} mm from the lens axis)")
 
 if __name__ == "__main__":
     main()

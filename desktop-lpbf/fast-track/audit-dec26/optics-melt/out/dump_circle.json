@@ -37,6 +37,7 @@
    "circle_diameter_mm": 8.2,
    "track_area_cm2": 0.51,
    "mean_over_track_W_cm2": 789,
+   "center_line_time_average_W_cm2": 1259,
    "peak_as_beam_passes_kW_cm2": 26.3
   },
   {
@@ -46,6 +47,7 @@
    "circle_diameter_mm": 7.64,
    "track_area_cm2": 0.47,
    "mean_over_track_W_cm2": 847,
+   "center_line_time_average_W_cm2": 1352,
    "peak_as_beam_passes_kW_cm2": 26.3
   },
   {
@@ -55,6 +57,7 @@
    "circle_diameter_mm": 7.75,
    "track_area_cm2": 0.6,
    "mean_over_track_W_cm2": 668,
+   "center_line_time_average_W_cm2": 1066,
    "peak_as_beam_passes_kW_cm2": 16.9
   },
   {
@@ -64,6 +67,7 @@
    "circle_diameter_mm": 7.05,
    "track_area_cm2": 0.54,
    "mean_over_track_W_cm2": 735,
+   "center_line_time_average_W_cm2": 1172,
    "peak_as_beam_passes_kW_cm2": 16.9
   }
  ],

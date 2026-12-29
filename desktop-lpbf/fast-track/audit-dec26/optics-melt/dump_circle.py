@@ -85,7 +85,10 @@ def main():
             d = 10.0 * (1 - z * k / F)
             track_cm2 = math.pi * d * 2 * w / 100.0
             rows.append({"target_above_focus_mm": z, "k": k, "beam_diameter_mm": round(2 * w, 2), "circle_diameter_mm": round(d, 2),
-                         "track_area_cm2": round(track_cm2, 2), "mean_over_track_W_cm2": round(P / track_cm2), "peak_as_beam_passes_kW_cm2": round(peak(P, w) / 1e3, 1)})
+                         "track_area_cm2": round(track_cm2, 2), "mean_over_track_W_cm2": round(P / track_cm2),
+                         # on the track's center line the time average is P sqrt(2/pi) / (w x circumference)
+                         "center_line_time_average_W_cm2": round(P * math.sqrt(2 / math.pi) / ((w / 10) * (math.pi * d / 10))),
+                         "peak_as_beam_passes_kW_cm2": round(peak(P, w) / 1e3, 1)})
     res["circle_10mm_lens_out"] = rows
 
     # 3. parked through the lens: spot and peak on the target, and with the focus high
@@ -151,7 +154,8 @@ def main():
     print("2. the same circle, lens out:")
     for r in res["circle_10mm_lens_out"]:
         print(f"   target {r['target_above_focus_mm']:.0f} mm above the focus, k {r['k']}: beam {r['beam_diameter_mm']} mm, circle {r['circle_diameter_mm']} mm, "
-              f"{r['mean_over_track_W_cm2']} W/cm2 over the track, {r['peak_as_beam_passes_kW_cm2']} kW/cm2 as the beam passes (limit {LIMIT:.0f})")
+              f"{r['mean_over_track_W_cm2']} W/cm2 over the track ({r['center_line_time_average_W_cm2']} on its center line), "
+              f"{r['peak_as_beam_passes_kW_cm2']} kW/cm2 as the beam passes (limit {LIMIT:.0f})")
     print("3. parked through the lens:")
     for r in res["parked_through_lens"]:
         print(f"   {r['case']}: spot {r['spot_diameter_mm']} mm, peak {r['peak_W_cm2']} W/cm2, {r['outside_target_W']} W outside the 2 in. target")

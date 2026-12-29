@@ -21,7 +21,7 @@
   "beam_short_of_end_at_gate_off_um": 229.54261775644508,
   "servo_model": "first"
  },
- "worn galvos: lag 0.7 ms, delays x 1.4 (off 0.7 ms)": {
+ "worn galvos: lag 0.7 ms, off delay x 1.4 (0.7 ms)": {
   "steady_depth_um": 80.0,
   "surface_melt_stops_short_um": 235.99999999997624,
   "layer_depth_melt_stops_short_um": 243.99999999997644,

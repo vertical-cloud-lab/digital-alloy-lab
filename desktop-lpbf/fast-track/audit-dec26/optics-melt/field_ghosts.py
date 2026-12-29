@@ -176,6 +176,18 @@ def main():
                              ("NIR II 1 %, 300 W, beam held still (no procedure does this)", 0.01, 300.0)):
         Pg = R_face * P
         print(f"   {label:52s}: {Pg:5.2f} W a face -> {Pg * per_watt:6.0f} kW/cm2, {Pg / (2 * w0 / 10):5.0f} W/cm at focus")
+    # the ghost under a small circle (F5's dump exposure): it traces the same circle as the spot on the bed, so its
+    # time average on the track's center line is P sqrt(2/pi) / (w0 x circumference), against 2 P / (pi w0^2) parked
+    circle_d = 0.5
+    ring_per_watt = math.sqrt(2 / math.pi) / ((w0 / 10) * (math.pi * circle_d / 10)) / 1e3
+    res["ghost_under_0p5mm_circle"] = {"kW_cm2_per_W_time_average": ring_per_watt, "times_less_than_parked": per_watt / ring_per_watt,
+                                       "at_400W_kW_cm2": {}}
+    print(f"   under a Ø{circle_d} mm circle the ghost's time average is {ring_per_watt:.2f} kW/cm2 per watt, "
+          f"{per_watt / ring_per_watt:.0f} times less than parked; at 400 W:")
+    for label, R_face in (("NIR II typical 0.28 %", 0.0028), ("NIR II at its 1 % limit", 0.01), ("uncoated window", 0.034)):
+        ring, still = R_face * 400.0 * ring_per_watt, R_face * 400.0 * per_watt
+        res["ghost_under_0p5mm_circle"]["at_400W_kW_cm2"][label] = {"circle": ring, "parked": still}
+        print(f"     {label:24s}: {ring:5.1f} kW/cm2 on the circle, {still:5.0f} parked")
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "field_ghosts.json").write_text(json.dumps(res, indent=1))
 
