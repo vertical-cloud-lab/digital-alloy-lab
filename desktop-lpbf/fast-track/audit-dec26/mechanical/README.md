@@ -368,6 +368,11 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   µm or less, except a bump on the head (about 110 µm, elastic) and a shove on the bench (about 20 µm, ringing
   for a second). The cost is in the test: the documents expect 35 to 55 Hz from the tap test, hold a 60 Hz pass
   line, and name a welded steel frame as the remedy.
+  PR 562 (85ab455, `build-modules/README.md` lines 96 and 706) proposes a lower line in its place: a first
+  head-to-bed mode of at least 25 Hz on a floor under 60 µm/s (33 Hz under 80 µm/s), and no such mode within 15 %
+  of a fan or pump tone (the pump's 28.75 Hz, the fans' 33.3 Hz). It takes 33.7 Hz as the frame's value. The
+  frame as drawn and ordered would sit at about 21 Hz, under that line, and 26 Hz, within 10 % of the pump's tone.
+  So the diagonals decide whether the frame passes PR 562's own test, not only the older 60 Hz one.
 - **How known.** M (variant names and the default read by the lead run), simulated (helper's model, joint and
   mass sweeps in `frame/results_cases.txt`).
 - **Smallest fix.** Either add the two diagonals to the Jan 4 cart (about 1.2 m of 30-3030 and four 30-4302; in
@@ -683,7 +688,7 @@ The eight pieces `shop/out/cnc-compare.md` (499a3a4) gives to 117 EB from Jan 6,
 | MK-10c lens collar | no | the box doesn't change it, but three other things do: the tilt decision moves its spigot 5.0 or 7.5 mm (M-17), its switch holes are wrong (F-05: leave them out), and its two set screws are on one side (O-10). Hold it until the tilt is decided |
 | MK-22b collimator adapter | no | unchanged by the box. Measure the collimator first and put its diameter in the program (O-8); program P-04 |
 | MK-03s Macor standoffs | no | unchanged |
-| MK-19b camera port block (on the lid) | by its place, not its shape | unchanged shape. Its place on the smaller lid: the screws are 3.8 mm from the gasket's edge, and the camera on it is the first thing to meet the head when the lid opens (M-13). Program P-01 must be fixed first Its window and seal are deferred and not on the Jan 4 list: the block can wait, and its bore needs a blank (M-21) |
+| MK-19b camera port block (on the lid) | by its place, not its shape | unchanged shape. Its place on the smaller lid: the screws are 3.8 mm from the gasket's edge, and the camera on it is the first thing to meet the head when the lid opens (M-13). Program P-01 must be fixed first. Its window and seal are deferred and not on the Jan 4 list: the block can wait, and its bore needs a blank (M-21) |
 | MK-21a light port blocks (front and left walls) | no | unchanged: their centers are 126 mm above the floor's outside, and the blocks end 53 mm under the clamps. Their windows and lights are deferred too: the blocks can wait, and the two bores need blanks (M-21) |
 | MK-06a piston rod | no | not the box: the drive decides its length (M-07) and M-10 its end's squareness |
 | MK-15c rod-end block | no | for the Zaber stage: take it off the queue (M-07) |
