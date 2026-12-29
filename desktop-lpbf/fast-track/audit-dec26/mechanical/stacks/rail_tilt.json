@@ -1,0 +1,18 @@
+{
+ "C": {
+  "running_parallelism_um": 15.0,
+  "tilt_change_um_across_plate_bow": 9.0,
+  "tilt_change_um_across_plate_two_waves": 21.7
+ },
+ "H": {
+  "running_parallelism_um": 9.0,
+  "tilt_change_um_across_plate_bow": 5.4,
+  "tilt_change_um_across_plate_two_waves": 13.0
+ },
+ "P": {
+  "running_parallelism_um": 4.0,
+  "tilt_change_um_across_plate_bow": 2.4,
+  "tilt_change_um_across_plate_two_waves": 5.8
+ },
+ "against": "PR 561 row STR-19: 20-25 um (C), 5 um (H), 100-190 um (unclassed); a T3 layer is 30 um"
+}

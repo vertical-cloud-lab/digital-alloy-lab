@@ -342,7 +342,12 @@ comparison.
     build as 20 to 25 µm for class C rails and 100 to 190 µm for unclassed ones (A `README.md` item 9, row STR-19):
     up to six 30 µm layers of wedge on the T3 plate. Buy a classed pair from a rail maker on Jan 4, or give the
     rail base a tilt adjustment, and run A's dial-indicator test before the first T3 build. How known: A's
-    recompute (R15b), and the order row, which states no class or maker.
+    recompute (R15b), and the order row, which states no class or maker. Second way, from the rail maker's own
+    table (HIWIN's MG series catalog, table 2-4-5: running parallelism over a 125 to 200 mm rail of 15 µm for
+    class C, 9 µm for H, 4 µm for P): taken as a smooth bow or as two half-waves along the rail, that is a tilt
+    change across the T3 plate over a 15 mm build of 9 to 22 µm for C, 5 to 13 µm for H and 2 to 6 µm for P
+    (`stacks/rail_tilt.py`). That brackets A's class C figure. An unclassed rail has no bound. Class H keeps the
+    T3 plate under half a 30 µm layer.
   - *Back-drive (later).* The bed's ~22 N against an unpowered threshold of 25, 45 or 85 N (row STR-18). Measure it
     on the built drive and fit a brake only if it is under twice the weight, as A says.
 
@@ -1008,7 +1013,7 @@ aren't drawn"; asked for by Jan 6 and Jan 11, L1266 and L1299 to 1305), and the 
 | M-11 | known, still open | the fab pack's own note on MK-06c, "NOT RESOLVED (#363)" | not in RD, A or B; the web's strength is new |
 | M-12 | partly | A row GAS-02: "PR 535 says the diffuser and vent are not in the CAD" | the hole sizes, the programs and the glands are new; PR 506 places the vent and the relief (M-22) |
 | M-13 | new | none | B sets the lid aside as bought (B `README.md` lines 291 to 292) |
-| M-14 | earlier conclusion wrong (A, B) | A rows STR-03 and STR-04: 33.7 and 33.2 Hz, "as drawn"; B `results/structure/README.md`: "FT-1 is at 33 Hz as drawn." | both are the g4b variant with two portal diagonals, which the CAD and the order don't have (below). A adds the fan-and-pump rule (below) |
+| M-14 | earlier conclusion wrong (A, B) | A rows STR-03 and STR-04: 33.7 and 33.2 Hz, "as drawn"; B `README.md` line 223: "FT-1 is at 33 Hz as drawn.", and `results/structure/README.md` line 4: "the design as drawn on the anchored Global bench (g4b, ...)" | both are the g4b variant with two portal diagonals, which the CAD and the order don't have (below). A adds the fan-and-pump rule (below) |
 | M-15 | partly | RD L1954 (the end taps only) | no review has a cut list |
 | M-16 | partly | RD L421 to 423: the same 4.4 mm (LINOS asks 23.0 mm from the Y mirror to the first lens surface, the head gives 18.6), used only for telecentricity | no review saw a risk to the mirror or asked for a measurement |
 | M-17 | known, still open; B's fix wrong | RD L537 to 541 and L615 to 626 (the same 5.2 and 7.8 mm; a CAD run "by FT-0 in the box, about Jan 26"); B `README.md` line 270: "Add a 1° tilt shim under the scan head" | RD's date falls after MK-09a's order and MK-10c's cut, so this audit moves the decision to Jan 4. B's shim can't make the rotation (below); RD L539 also rejects the shim, for the return it gives |
