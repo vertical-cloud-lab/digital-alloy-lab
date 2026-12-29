@@ -1028,11 +1028,11 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   glands, terminal blocks, DIN rail, the operator station's parts, the door switches, the Pi input board) are
   not on it under those ids either; I did not check those by hand, and the power reviewer's change file may
   carry some under other names. The same question applies to every open PR that adds rows; the build powder on
-  PR 517 is one (L-14). **Each open PR also counts the $35,000 cap alone.** The base budget leaves about $760-790
-  under it (PR 294 499a3a4 `budget-35k/README.md:20, 140`, two figures $29 apart); PR 506's own copy leaves $4
-  (2837a3a `budget-35k/README.md:16`), PR 517's $43 (4395741, `:16`) and PR 500's $71 (7fdcf98, `:16`), each with
-  its own adds on its own branch. I did not reconcile them. Merged together they may not fit, and every add this
-  report asks for needs room under the same cap.
+  PR 517 is one (L-14). **Each open PR also counts the $35,000 cap alone.** The base budget leaves under $800
+  under it (PR 294 499a3a4 `budget-35k/README.md:20, 140`, two figures that differ a little); PR 506's own copy
+  (2837a3a `budget-35k/README.md:16`), PR 517's (4395741, `:16`) and PR 500's (7fdcf98, `:16`) each leave under
+  $100, each with its own adds on its own branch. I did not reconcile them. Merged together they may not fit, and
+  every add this report asks for needs room under the same cap.
 - **Safety functions:** PR 500 7fdcf98 `install/safety-pl.md` rates the laser's interlock chain (its five
   functions, `:76-84`). The room-oxygen shut-off that G-1 leans on (the room monitor's relay, K4 and the two argon
   valves) is not among them. I did not find one elsewhere: a search of the design branches for the standard's
