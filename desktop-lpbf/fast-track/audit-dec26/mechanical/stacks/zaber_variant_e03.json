@@ -1,0 +1,208 @@
+{
+ "step": "X-LSM150x-E03.step (Zaber; drawings DWG 3428 R01B, without encoder, and DWG 3429 R01A, with encoder, give the same A = travel + 138.0 and B = travel + 50.4)",
+ "measured": {
+  "length": 290.0,
+  "height": 21.0,
+  "width": 84.81,
+  "slot_centers_along": [
+   20.3,
+   40.3,
+   60.3,
+   80.3,
+   100.3,
+   120.3,
+   140.29,
+   160.29,
+   180.29,
+   200.29
+  ],
+  "slot_rows_across": [
+   -10.0,
+   10.0
+  ],
+  "carriage_taps": [
+   [
+    -15.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    -5.0
+   ],
+   [
+    -15.0,
+    5.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -5.0,
+    -15.0
+   ],
+   [
+    -5.0,
+    -5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    15.0
+   ],
+   [
+    5.0,
+    -15.0
+   ],
+   [
+    5.0,
+    -5.0
+   ],
+   [
+    5.0,
+    5.0
+   ],
+   [
+    5.0,
+    15.0
+   ],
+   [
+    15.0,
+    -15.0
+   ],
+   [
+    15.0,
+    -5.0
+   ],
+   [
+    15.0,
+    5.0
+   ],
+   [
+    15.0,
+    15.0
+   ],
+   [
+    20.0,
+    -10.0
+   ],
+   [
+    20.0,
+    10.0
+   ]
+  ],
+  "carriage_center_at": 28.0
+ },
+ "model_LSM150": {
+  "length": 290.0,
+  "height": 21.0,
+  "width": 84.81,
+  "slot_table_along": [
+   20.3,
+   40.3,
+   60.3,
+   80.3,
+   100.3,
+   120.3,
+   140.3,
+   160.3,
+   180.3,
+   200.3
+  ],
+  "slot_rows_across": [
+   -10.0,
+   10.0
+  ],
+  "carriage_taps": [
+   [
+    -15.0,
+    -15.0
+   ],
+   [
+    -15.0,
+    -5.0
+   ],
+   [
+    -15.0,
+    5.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -5.0,
+    -15.0
+   ],
+   [
+    -5.0,
+    -5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    15.0
+   ],
+   [
+    5.0,
+    -15.0
+   ],
+   [
+    5.0,
+    -5.0
+   ],
+   [
+    5.0,
+    5.0
+   ],
+   [
+    5.0,
+    15.0
+   ],
+   [
+    15.0,
+    -15.0
+   ],
+   [
+    15.0,
+    -5.0
+   ],
+   [
+    15.0,
+    5.0
+   ],
+   [
+    15.0,
+    15.0
+   ],
+   [
+    20.0,
+    -10.0
+   ],
+   [
+    20.0,
+    10.0
+   ]
+  ]
+ },
+ "same": {
+  "length": true,
+  "height": true,
+  "width": true,
+  "base_slots": true,
+  "carriage_taps": true
+ },
+ "verdict": "PASS",
+ "deck_taps": {
+  "offset_from_slot_center_mm": 1.375,
+  "slot_half_length_mm": 1.375,
+  "m3_in_slot_radial_play_mm": 0.3,
+  "verdict": "the eight taps are at the slots' end centers: the stage goes on, with its 2.75 mm of slide all toward +x"
+ }
+}

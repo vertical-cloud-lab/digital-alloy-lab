@@ -605,6 +605,7 @@ proof, 180 screws ray-cast for tool access. Ratings here are the lead run's.
 | F-06, F-07 | thread condition and heated joints | the schedule assumes clean, dry threads while the list buys anti-seize and Loctite 243 (rated 180 °C, under the 200 °C bed); the Macor standoff joint loses preload hot | later; state the condition per joint | |
 | F-08 to F-11 | other lengths, short threads in bought units, access, missing part numbers | in `fasteners/findings.md` | later | |
 | F-12 | the schedule's BOM row numbers | PR 498's `schedule.csv` names each screw's order row by number (`bom_lines`), from its own base commit. The rows have since been renumbered: of its 182 references, 99 now point at a different part on the Jan 4 list (its B0038 is the M6 x 20 socket head, the list's B0038 is an M6 x 16 button head; its B0188 is the M3 x 35, the list's is an M2 x 8 flat head). Its vendor part numbers (`bom_parts`) are still right | later: kit by vendor part number, and regenerate the schedule on the order list's commit before the assembly video's steps quote row numbers | counted by the lead run (`fasteners/row_numbers.py`) |
+| F-13 | recoater stage onto the deck, 8 x M3 x 8 (PR 498 `schedule.csv` LSM-DECK: McMaster 92290A113, a standard socket head) | Zaber's drawing asks for "M3 low profile screws" in the base slots. On Zaber's STEP the slot is counterbored Ø6.0 x 2.2 mm deep and the carriage block passes 3.5 mm above the counterbore's floor (`stacks/zaber_slot_out.txt`): a standard 3.0 mm head stands 0.8 mm proud and clears the carriage by 0.5 mm, with nothing to spare for a washer or a burr; a low head (2.0 mm, DIN 7984) sits 0.2 mm below the floor. The schedule's "5 mm of thread" assumes 3 mm under the head; it is 1.8 mm, so an x 8 screw goes 6.2 mm into the deck (fine, the taps are through) | later: buy eight low-head M3 x 8 with the Jan 4 fasteners, fit no washers, and run the carriage end to end by its knob before the first homing | Zaber's drawings (DWG 3428, DWG 3429) read by the lead run; both STEP files measured |
 
 ### Optics hardware (helper's audit in `optics-fit/findings.md`; makers' sheets for the lens, head, window and dump)
 
@@ -738,6 +739,15 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
   pieces, no tapped pattern is a near miss of the clearance pattern it is meant for
   (`fasteners/patterns.py`, which compares hole spacings and so can't see a pattern that is shifted whole on its
   piece, as MK-09c's is: M-05).
+- The used recoater stage (X-LSM150A, no encoder) has the same body as the X-LSM150B-E03 the model draws.
+  Zaber's two drawings (DWG 3428 without encoder, DWG 3429 with) give the same lengths (A = travel + 138.0,
+  B = travel + 50.4), width, height and connectors, and Zaber's two STEP files measure the same: 290.0 x 84.8 x
+  21.0 mm, ten pairs of base slots every 20 mm, and the same 18 M3 taps in the carriage
+  (`stacks/zaber_variant.py`, run on both files). So the deck's eight stage taps and the hopper bracket's four
+  screws suit the used stage. One slip, with no effect on fit: the fab pack adds 1.375 mm to the slots' position
+  "to reach the slots' centers", but the number it starts from is already the center, so the eight taps sit at
+  the +x ends of the slots and the stage's 2.75 mm of slide is all toward +x. Move them 1.4 mm toward -x if the
+  deck is redrawn (M-03).
 - The process fiber has a drawn route with supports on the Jan 4 list, bent at 145 mm against the 100 mm
   (unstressed) and 200 mm (stressed) the README cites from IPG's user guide; the guide itself was not read here.
 
@@ -778,6 +788,12 @@ bed) give only the order of the big pieces. That order puts the head on the gant
 
 The two corner brackets at the base of the back posts end up behind the box's back corners. Torque and mark them
 before step 5.
+
+In step 4 the stage's eight base screws lie in the channel under the carriage's path; Zaber's drawing shows
+access holes through the carriage (Ø5.6, with the top plate off) for the ones it covers. Otherwise the carriage
+has to be moved aside, and it moves only under power: the knob is a control input (the manual's steps are "supply
+power", then "turn the knob"). So the stage needs its 48 V supply on the bench while it is screwed down, and the
+hopper bracket goes on afterwards.
 
 **The bed against the piston when the box's pressure changes.** The piston hangs from the frame and the well
 stands on the deck, on the floor. A bare 1.88 mm floor moves 14 to 47 µm per mbar at its center
@@ -859,7 +875,9 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The real head: its entrance-face threads and their depth, what the input stack's base plate covers, the
   objective seat, the second mirror's size and travel.
 - The collimator's diameter and front face; the fiber's length.
-- The used Zaber stage's mounting pattern against the deck's holes (the model has the other variant).
+- The used Zaber stage itself. Its body matches the model's on Zaber's current drawings and STEP files (found
+  fine, above), but an older unit can differ from today's drawing: check the ten slot pairs and the carriage's
+  taps against DWG 3428 when it is unpacked.
 - Joint stiffness and damping of the 80/20 frame (the frame numbers are a beam model with a range of joint
   stiffness; a tap test settles it).
 - The shop's real tool holders, jaws and stock sizes behind the programs.

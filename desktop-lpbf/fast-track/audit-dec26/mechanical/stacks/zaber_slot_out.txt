@@ -1,0 +1,14 @@
+== channel [-22.5, -10.67, 4.0, 22.5, 6.13, 206.8]
+   horizontal faces at y -10.67 (0.00 above the underside) area 2437.6 x ranges [(-13.5, -6.5), (6.5, 13.5)]
+   horizontal faces at y -10.37 (0.30 above the underside) area 6286.8 x ranges [(-22.5, -13.5), (-6.5, 6.5), (13.5, 22.5)]
+   horizontal faces at y -8.87 (1.80 above the underside) area 493.9 x ranges [(-13.0, -7.0), (7.0, 13.0)]
+   horizontal faces at y -7.17 (3.50 above the underside) area 1978.1 x ranges [(-4.88, 4.88)]
+   horizontal faces at y -6.67 (4.00 above the underside) area 3160.5 x ranges [(-16.0, -6.0), (6.0, 16.0)]
+   horizontal faces at y 6.13 (16.80 above the underside) area 1784.6 x ranges [(-22.5, -18.1), (18.1, 22.5)]
+   vertical cylinders dia 3.6 from y -10.67 to -8.87 n 60
+   vertical cylinders dia 6.0 from y -8.87 to -6.67 n 60
+== carriage block [-17.5, -6.87, 10.5, 17.5, 6.63, 49.3]
+   horizontal faces at y -6.87 (0.00 above the underside) area 271.6 x ranges [(-3.5, 3.5)]
+   horizontal faces at y -5.37 (1.50 above the underside) area 775.7 x ranges [(-17.5, -6.87), (6.87, 17.5)]
+   horizontal faces at y 6.63 (13.50 above the underside) area 1308.7 x ranges [(-17.5, 17.5)]
+   vertical cylinders dia 5.6 from y -5.37 to 6.63 n 4
