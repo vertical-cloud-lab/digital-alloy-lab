@@ -188,3 +188,66 @@ for depth_cm in (5.0, 9.0):
         rate = o2_cm3 / tau * math.exp(-t_min * 60 / tau) * 60          # cm3/min of O2
         print(f"  bed {depth_cm:.0f} cm deep: time constant {tau / 60:.1f} min; at {t_min} min it adds "
               f"{rate / (q * 1000) * 1e6:.0f} ppm to {q:.0f} L/min")
+
+# ---------------------------------------------------------------------------------------------------------------------
+head("9. The flow cap and the flowmeter's readings: PR 506's numbers by another route")
+# PR 506 2837a3a wiring/GAS.md:19, 56-57 and wiring/gas_calc.py: O'Keefe No. 81 (0.081 in.), whose maker's chart gives
+# 239 SCFH of air at 30 psig into the atmosphere; "96.7 std L/min" of argon at 30 psig in Provo; the RMC-104 "reads
+# 184 SCFH of air" at 86 L/min and 45 at the 20 L/min purge. The repo scales the chart by gas and pressure; here the
+# ideal choked flow through the bore is worked out first and the chart is used only for the discharge coefficient.
+GAM_AR, GAM_AIR, T_STD, P_STD = 5.0 / 3.0, 1.4, 294.26, 101325.0
+A_OR = math.pi / 4 * (0.081 * 25.4e-3) ** 2
+
+
+def choked_std_lpm(p0, gam, m, t0=T_STD):
+    """Ideal choked flow through the No. 81 bore, in L/min at 1 atm and 70 F."""
+    rs = R / m
+    flux = p0 * math.sqrt(gam / (rs * t0)) * (2 / (gam + 1)) ** ((gam + 1) / (2 * (gam - 1)))
+    return flux * A_OR / (P_STD * m / (R * T_STD)) * 60000
+
+
+air_ideal = choked_std_lpm(P_STD + 30 * 6894.76, GAM_AIR, M_AIR)
+cd = 239 * 0.4719 / air_ideal
+print(f"  air at 30 psig at sea level: ideal {air_ideal:.1f} std L/min = {air_ideal / 0.4719:.0f} SCFH; the maker's chart has 239, "
+      f"so Cd = {cd:.3f}")
+for psig in (30, 40):
+    ideal = choked_std_lpm(P_ROOM + psig * 6894.76, GAM_AR, M_AR)
+    print(f"  argon at {psig} psig in Provo: ideal {ideal:.1f}, with that Cd {ideal * cd:.1f} std L/min "
+          f"= {ideal * cd / STD:.1f} L/min in the box" + ("  (PR 506: 96.7 and 114.6)" if psig == 30 else "  (PR 506: 141.6 in the box)"))
+# the flowmeter: an air-scale rotameter reads Q_std x sqrt(SG x P_std / P_meter). The meter sits at the box's pressure plus
+# the feed line's drop, so the drop is worked out for the design's bore (Ø7, 2.3 m, K 2.7: fast_track.py:235-237) and
+# for the bore of the 3/8 in. x 0.035 in. tube that is listed (7.75 mm).
+MU = 2.27e-5
+for q_box in (86.0, 20.0):
+    q_std = q_box * STD
+    m_dot = q_std / 60000 * P_STD * M_AR / (R * T_STD)
+    cells = []
+    for bore in (7.0e-3, 7.75e-3):
+        a = math.pi / 4 * bore ** 2
+        rho_l = (P_ROOM + 5000.0) * M_AR / (R * 294.0)
+        v = m_dot / (rho_l * a)
+        re = m_dot / a * bore / MU
+        f = 0.316 / re ** 0.25 if re > 3000 else 64 / re
+        drop = (f * 2.3 / bore + 2.7) * 0.5 * rho_l * v ** 2
+        p_meter = P_ROOM + 1000.0 + drop
+        cells.append(f"Ø{bore * 1e3:g} bore: line drop {drop / 1000:.1f} kPa, reads {q_std / 0.4719 * math.sqrt(1.38 * P_STD / p_meter):.0f} SCFH")
+    print(f"  {q_box:.0f} L/min in the box = {q_std:.1f} std L/min = {q_std / 0.4719:.0f} SCFH of argon; " + "; ".join(cells))
+print("  PR 506 has 184 and 45: they reproduce on its own Ø7 bore. On the listed tube's 7.75 mm bore the meter reads 2-3 %")
+print("  higher at the same flow (4-5 SCFH at the build flow), inside the meter's 2 % of full scale (8 SCFH).")
+
+# ---------------------------------------------------------------------------------------------------------------------
+head("10. A blocked exhaust, and the pallet relief (PR 506 wiring/GAS.md section 3)")
+for v_l in (23.19, 23.6):
+    print(f"  86 L/min into a closed {v_l} L box: {(P_ROOM + 1500) / 100 * 86 / 60 / v_l:.0f} mbar/s if the gas stays at the "
+          f"walls' temperature ({GAM_AR * (P_ROOM + 1500) / 100 * 86 / 60 / v_l:.0f} with no heat exchange)  (PR 506: 52)")
+print("  so the 18.5 mbar relief is reached in about a third of a second: only a passive relief on the box is fast enough")
+SEAT, LAND = 32.0e-3, 1.0e-3
+a_seat = math.pi / 4 * (SEAT + LAND) ** 2
+print(f"  pallet on a Ø32 seat (mean Ø33): {18.5 * 100 * a_seat / 9.80665 * 1000:.0f} g lifts at 18.5 mbar; "
+      f"{100 * a_seat / 9.80665 * 1000:.1f} g per mbar  (PR 506: 161 g, 8.7 g/mbar)")
+rho_box = (P_ROOM + 1850) * M_AR / (R * T_ROOM)
+v_c = math.sqrt(2 * 1850 / rho_box)
+for q_box, label in ((114.6, "the cap"), (141.6, "40 psig")):
+    lift = q_box / 60000 / (0.6 * v_c) / (math.pi * SEAT) * 1000
+    print(f"  lift to pass {q_box} L/min ({label}) at 18.5 mbar through the curtain, Cd 0.6: {lift:.2f} mm"
+          + ("  (PR 506: 0.62)" if q_box == 114.6 else ""))

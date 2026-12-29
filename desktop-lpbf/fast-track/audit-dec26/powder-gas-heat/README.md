@@ -1113,9 +1113,8 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   the box). A purge costs 1-2 % of a cylinder. So the time is not the problem; knowing that it is done is (O-2)
   ([`checks/purge_time.py`](checks/purge_time.py)).
 - **Altitude.** 85.6 kPa is used throughout; 86 L/min in the box is 73 std L/min.
-- **Flow cap and feed line.** The No. 81 orifice's 96.7 std L/min and the RMC-104's readings (184 and 45 SCFH)
-  reproduce. (The orifice itself is not on the Jan 4 list: G-9.)
-- **Blocked exhaust.** 52-53 mbar/s rise; the pallet relief's weight and lift reproduce.
+- **Flow cap and feed line.** The No. 81 orifice's 96.7 std L/min reproduces from the bore and the maker's chart (ideal choked flow 103.5, discharge coefficient 0.93), and so do the RMC-104's readings (184 and 45 SCFH) on the design's Ø7 feed bore; on the 7.75 mm bore of the tube that is listed the meter reads 2-3 % higher at the same flow, which is inside its accuracy ([`checks/gas_checks.py`](checks/gas_checks.py) §9). (The orifice itself is not on the Jan 4 list: G-9.)
+- **Blocked exhaust.** The design's 52 mbar/s rise at 86 L/min reproduces (53-54 by my sum, and up to 90 if the gas has no time to give up its heat), and so do the pallet relief's 161 g, 8.7 g per mbar and 0.62 mm lift at the cap ([`checks/gas_checks.py`](checks/gas_checks.py) §10).
 - **Ø40 powder budget (PR 511)** reproduces, and both Ø40 parks are over the block.
 - **Ø40 at 27 L/min:** the box near 8.5 mbar, 8 mbar of room for the filter, and a build is a quarter of a cylinder.
 - **Rod seals on the two short modules.** The design's FE has the T3's gland O-rings at 41-50 °C with the fan

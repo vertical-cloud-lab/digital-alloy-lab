@@ -90,3 +90,24 @@ so the reading leads the box average and the door's dish; a tee on the room side
   bed 5 cm deep: time constant 2.5 min; at 15 min it adds 0 ppm to 86 L/min
   bed 9 cm deep: time constant 8.2 min; at 5 min it adds 42 ppm to 20 L/min
   bed 9 cm deep: time constant 8.2 min; at 15 min it adds 3 ppm to 86 L/min
+
+====================================================================================================
+9. The flow cap and the flowmeter's readings: PR 506's numbers by another route
+====================================================================================================
+  air at 30 psig at sea level: ideal 120.7 std L/min = 256 SCFH; the maker's chart has 239, so Cd = 0.934
+  argon at 30 psig in Provo: ideal 103.5, with that Cd 96.7 std L/min = 113.9 L/min in the box  (PR 506: 96.7 and 114.6)
+  argon at 40 psig in Provo: ideal 127.9, with that Cd 119.4 std L/min = 140.8 L/min in the box  (PR 506: 141.6 in the box)
+  86 L/min in the box = 73.0 std L/min = 155 SCFH of argon; Ø7 bore: line drop 11.0 kPa, reads 185 SCFH; Ø7.75 bore: line drop 6.9 kPa, reads 189 SCFH
+  20 L/min in the box = 17.0 std L/min = 36 SCFH of argon; Ø7 bore: line drop 0.8 kPa, reads 45 SCFH; Ø7.75 bore: line drop 0.5 kPa, reads 46 SCFH
+  PR 506 has 184 and 45: they reproduce on its own Ø7 bore. On the listed tube's 7.75 mm bore the meter reads 2-3 %
+  higher at the same flow (4-5 SCFH at the build flow), inside the meter's 2 % of full scale (8 SCFH).
+
+====================================================================================================
+10. A blocked exhaust, and the pallet relief (PR 506 wiring/GAS.md section 3)
+====================================================================================================
+  86 L/min into a closed 23.19 L box: 54 mbar/s if the gas stays at the walls' temperature (90 with no heat exchange)  (PR 506: 52)
+  86 L/min into a closed 23.6 L box: 53 mbar/s if the gas stays at the walls' temperature (88 with no heat exchange)  (PR 506: 52)
+  so the 18.5 mbar relief is reached in about a third of a second: only a passive relief on the box is fast enough
+  pallet on a Ø32 seat (mean Ø33): 161 g lifts at 18.5 mbar; 8.7 g per mbar  (PR 506: 161 g, 8.7 g/mbar)
+  lift to pass 114.6 L/min (the cap) at 18.5 mbar through the curtain, Cd 0.6: 0.62 mm  (PR 506: 0.62)
+  lift to pass 141.6 L/min (40 psig) at 18.5 mbar through the curtain, Cd 0.6: 0.76 mm
