@@ -119,22 +119,33 @@ with tempfile.TemporaryDirectory(prefix="audit8-merge-") as tmp:
     print("|---|---|---:|")
     for (act, hit), n in sorted(c.items()):
         print(f"| {act} | {'yes' if hit else 'no: added as a new line'} | {n} |")
-    loose = []
+    loose, cond = [], []
     for x in seen:
         if x["targets"] or x["action"] == "ADD":
             continue
         r = mine[x["line"] - 2]
         m = re.search(r"\(list line (\d+)", r["note"])
-        loose.append((int(m.group(1)) if m else 0, x["action"], r["row"], r["part_number"][:40]))
+        if m:
+            loose.append((int(m.group(1)), x["action"], r["row"], r["part_number"][:40]))
+        else:           # a conditional add: it names no list line, and is meant to become a new conditional line
+            got = [g for g in merged if g["row"] == r["row"] and g["part_number"] == r["part_number"]]
+            cond.append((r["row"], r["part_number"][:40], got[0]["priority"] if got else "not found"))
     took = sum(n for (a, hit), n in c.items() if hit)
     adds = sum(n for (a, hit), n in c.items() if a == "ADD")
-    print(f"\n{took} rows changed the line they name; {adds} are adds and became new lines, as meant; "
-          f"{len(loose)} name a line the builder does not take as a target, so it added them as new lines beside "
-          "the old one. Those need a hand edit:\n")
+    in_total = sum(1 for row, part, pr in cond if pr[:1] in "1234")
+    print(f"\n{took} rows changed the line they name; {adds} are adds and became new lines, as meant; {len(cond)} are "
+          f"conditional adds (ONLY IF rows that name no list line) and became new lines too, {in_total} of them "
+          f"counted in the total to buy; {len(loose)} name a line the builder does not take as a target, so it "
+          "added them as new lines beside the old one. Those need a hand edit:\n")
     print("| list line | read as | row | part |")
     print("|---:|---|---|---|")
     for ln, act, row, part in sorted(loose):
-        print(f"| {ln or '(none: a conditional add)'} | {act} | {row} | {part} |")
+        print(f"| {ln} | {act} | {row} | {part} |")
+    print("\nThe conditional adds, and the priority the builder gave each:\n")
+    print("| row | part | priority on the merged list |")
+    print("|---|---|---|")
+    for row, part, pr in sorted(cond):
+        print(f"| {row} | {part} | {pr} |")
     print("\nThe builder takes a change only on a line that comes from the cap plan and that it can find by a BOM "
           "id (B0000), an add id (A00) or the row and part number. A line that another reviewer's file added (its "
           "row says 'new'), an alternative ('alt'), or a line that is no longer on the rebuilt list is not a "

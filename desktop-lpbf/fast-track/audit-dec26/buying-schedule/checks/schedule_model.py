@@ -201,7 +201,12 @@ BASE = dict(
     respin=None,                   # round 6 fails its bench gate once: dict(fix=working days to fix and re-order,
                                    # held=True if the re-spin needs a part on pre-order, which the factory does
                                    # not take in around its new-year holiday)
+    blast_missing=None,            # the glass-bead blast of the MK-05 substrate discs' top faces (shop/README.md:
+                                   # "a blast cabinet, not on the list") is found missing: "F0a" when FT-0 goes into
+                                   # the box, "F0c" at first tracks' readiness check. A cabinet is ordered the next
+                                   # working day at BLAST_LEAD, and the discs are blasted the day it lands
 )
+BLAST_LEAD = (2, 3, 5)             # working days for a benchtop cabinet and beads to arrive (assumed)
 
 # JLCPCB's new-year holiday. Its 2027 notice was not posted on Dec 29. Its 2026 notice (Jan 27, 2026; re-read Dec 29,
 # out/jlcpcb-notices.md) stopped the production lines for four days around New Year's Day (Feb 16-19 around Feb 17),
@@ -314,6 +319,13 @@ def run(**kw):
         dur = max(1, math.ceil(s["hours"][c] / hours))
         start[s["key"]], done[s["key"]] = st, add_wd(st, dur - 1)
         setby[s["key"]] = sorted(cands, key=lambda x: x[0], reverse=True)[:3]
+        if p["blast_missing"] == s["key"]:
+            # found on the step's first day; ordered the next working day; the discs are blasted and fitted the day
+            # the cabinet lands, and the step cannot end before that
+            blasted = add_wd(st, 1 + BLAST_LEAD[c])
+            if blasted > done[s["key"]]:
+                done[s["key"]] = blasted
+                setby[s["key"]].insert(0, (blasted, "the substrate discs' bead blast, found missing on the step's first day"))
     tracks = done["F0c"]
     if p["powder_missing"]:
         # found missing at the readiness check the day before first tracks; ordered the next working day
@@ -451,6 +463,9 @@ WHATIFS = [
     ("Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19)", dict(xometry_release=D(2027, 1, 19))),
     ("Xometry's five released Tue Dec 29", dict(xometry_release=D(2026, 12, 29))),
     ("build powder never added to the list (found at the readiness check)", dict(powder_missing=True)),
+    ("the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next "
+     "working day, 2-5 working days, assumed)", dict(blast_missing="F0a")),
+    ("the same, found at first tracks' readiness check", dict(blast_missing="F0c")),
     ("shop stock and flat pieces on a card Tue Dec 29", dict(card={"stock": D(2026, 12, 29),
                                                                   "flat": D(2026, 12, 29)})),
     ("stock, flat pieces, 80/20, Unistrut and round 6 on a card Tue Dec 29",

@@ -26,7 +26,7 @@ Lines on both whose priority, row, quantity, price or need-by differ: 1: A70 (ro
 
 ## 2. This audit's change file, merged as a fourth reviewer's file
 
-The builder read all 147 of the file's 147 rows without an error.
+The builder read all 153 of the file's 153 rows without an error.
 
 | the builder's reading of the row | found its line | rows |
 |---|---|---:|
@@ -36,14 +36,13 @@ The builder read all 147 of the file's 147 rows without an error.
 | CHANGE | yes | 76 |
 | DROP | no: added as a new line | 1 |
 | DROP | yes | 2 |
-| ONLY IF | no: added as a new line | 3 |
+| ONLY IF | no: added as a new line | 9 |
 | ONLY IF | yes | 18 |
 
-96 rows changed the line they name; 31 are adds and became new lines, as meant; 20 name a line the builder does not take as a target, so it added them as new lines beside the old one. Those need a hand edit:
+96 rows changed the line they name; 31 are adds and became new lines, as meant; 7 are conditional adds (ONLY IF rows that name no list line) and became new lines too, 0 of them counted in the total to buy; 19 name a line the builder does not take as a target, so it added them as new lines beside the old one. Those need a hand edit:
 
 | list line | read as | row | part |
 |---:|---|---|---|
-| (none: a conditional add) | ONLY IF | G6 | Macurco OX-6 |
 | 12 | CHANGE | L7 (new) | CSMN25MM-10 |
 | 13 | DROP | C3 (B0369) | 24DIA16_R |
 | 14 | ALT | A06 alt | CW-5200 110V (SKU 400018) |
@@ -64,9 +63,21 @@ The builder read all 147 of the file's 147 rows without an error.
 | 283 | CHANGE | new (optics) | iGaging AngleCube (35-222-6 per the sear |
 | 373 | CHANGE | M1e (new: JB1) | HM1789-ND + AIO-CSM12-ND (x2) + CBB104-N |
 
+The conditional adds, and the priority the builder gave each:
+
+| row | part | priority on the merged list |
+|---|---|---|
+| G6 | Macurco OX-6 | C4 |
+| K1 (tool) | 20685A14 | C4 |
+| K11 (tool) | 8555T12 | C4 |
+| K5 (tool) | 23585A111 | C4 |
+| K6 (tool) | 23585A115 | C4 |
+| K8 (tool) | 23585A121 | C4 |
+| tool (new) |  | C4 |
+
 The builder takes a change only on a line that comes from the cap plan and that it can find by a BOM id (B0000), an add id (A00) or the row and part number. A line that another reviewer's file added (its row says 'new'), an alternative ('alt'), or a line that is no longer on the rebuilt list is not a target.
 
 | | lines | lines to buy | to buy |
 |---|---:|---:|---:|
 | rebuilt, before this file | 413 | 385 | $26,124.10 |
-| with this file merged as it stands (the 20 loose rows doubled) | 464 | 410 | $24,875.93 |
+| with this file merged as it stands (the 19 loose rows doubled) | 470 | 410 | $24,875.93 |

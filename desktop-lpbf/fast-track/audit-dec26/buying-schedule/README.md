@@ -23,7 +23,9 @@ helper, also with no view of the working, then reviewed the corrected report at 
 reran four of the scripts (their outputs matched the stored ones byte for byte). It reported 29 items: 9 numbers
 that did not match the evidence, 8 contradictions, 3 findings with a part not labeled, 9 claims stronger than their
 evidence, and no wrong weekday or working-day count. All 29 were applied; the two that changed a conclusion are item
-12's second half and item 14 of section 9.
+12's second half and item 14 of section 9. Last of all (01:30 to 01:50 UTC on Dec 29) I searched the list by
+function for what a first run needs, and the plan's own files for what they say is "not on the list". That found
+B21, which the cold pass and the comparison with the earlier reviews had both missed; it is marked "last pass".
 
 **In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
 are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
@@ -61,6 +63,7 @@ ledger" is `budget-35k/bought.csv`, and "the cap" is $35,000 of hardware.
 | Does the committed list match its own inputs, and would this audit's change file merge? | the list's builder run unchanged in a temporary copy of the branch, then again with the change file as a fourth reviewer's file (`checks/merge_test.py`); nothing in the repo written | `out/merge-test.md`, section 3.6 |
 | Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
 | Do the shop's pieces and the assembly fit in the same people's hours? | each shop piece's hours (the design's own, `out/shop-hours.json`) and the eleven assembly steps leveled day by day against one pool of person-hours and the machines' hours (`checks/people_check.py`), and the same on the 2,000 sampled cases (`checks/people_mc.py`) | `out/people-check.md`, `out/people-mc.md`, B20, section 6 |
+| Does the plan itself name things that are needed and on no list? (last pass) | a search of the list by function (34 kinds of thing a first run needs: a sieve, a regulator, wipes, fuses, a blast cabinet and so on), and a search of the shop plan, the README, the cap plan and the BOM for "not on the list", "still needed", "not in the BOM" and "borrow" | B21, section 4 |
 | How much do the dates lean on what is not known, and what is each action worth? | the same network run 2,000 times with leads, hours and the offices' answer times sampled, each action switched on and off on the same draws (`checks/schedule_mc.py`) | `out/schedule-mc.md`, section 6 |
 
 Line numbers below are lines of `shop/out/jan4.csv` at `499a3a4` (the header is line 1).
@@ -99,7 +102,7 @@ What could not be checked:
 ## 2. Findings
 
 No finding here is rated must-fix: nothing in the buying or the schedule can by itself hurt someone or damage
-the laser or the head. Seventeen are should-fix (each costs a week or about $500 if left), and three are later.
+the laser or the head. Eighteen are should-fix (each costs a week or about $500 if left), and three are later.
 Three come close to "the machine can't work" and are still rated should-fix, because what each costs if missed
 is days, not a redesign: the interlock station's parts (B1: the machine cannot go to full power without them,
 and substitutes are in stock), the powder (B4: six working days if it is found missing at the readiness check)
@@ -129,6 +132,7 @@ as a vendor's own stock status can be confirmed.
 | B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 |
 | B19 | should-fix | The two thermocouples of the laser's power check are made to order in four weeks, and its flow sensor takes 20 days; the list gives both 3 to 10 working days | new | Dec 30 on a card, or Jan 3 on the list |
 | B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's term hours are confirmed (two students have confirmed days in the break only); with the shop and the assembly on one pool of people, first tracks is 1 working day later with four people, 3 with three and 9 with two | known and still open; the leveled dates are new | Jan 4 |
+| B21 | should-fix | What the shop plan itself calls "not on the list, still needed" has no line and no answer on record: a way to glass-bead blast the substrate discs before the first melt pool, and the gauges for the shop's checks ($985) | known and still open (the blast); the gauges new | ask the shop this week; on the list by Jan 3 |
 | B12 | later | Wrong parts, pack sizes and changed prices on smaller lines (section 3.3) | new | with the order |
 | B13 | later | The office would place orders with 66 named vendors on one day | new | with the order |
 | B15 | later | `scripts/vendor_api.py digikey` fails with the Digi-Key id and secret as they are stored for the job; they work once trimmed | new | any time |
@@ -639,6 +643,58 @@ as a vendor's own stock status can be confirmed.
   set the first bars, and a bought piece has to be on the Jan 4 list (and under the cap, B9).
 - **Who:** Sterling asks; the four answer. **By:** Jan 4, because it changes what is ordered.
 
+### B21. The bead blast of the substrate discs and the shop's gauges are on no list (should-fix; added in the last pass)
+
+- **Place:** `shop/README.md` at `499a3a4`, "Not on the list, still needed: ... a bead-blast cabinet for MK-05's
+  top faces; ... the measuring tools in `../../tooling-bom.csv` section K", and MK-05's route in
+  `shop/out/routes.md` ("glass-bead the top face (a blast cabinet: not on the list)"); `fast-track/README.md`,
+  "What the back-reflection study changed"; `shop/order-now.md` section 7, "Gauges for the shop's checks"; the
+  list and the ledger (no line, no row).
+- **What goes wrong:**
+  - The design's rule since the back-reflection study (issue 451) is that the substrates are "glass-bead blasted
+    evenly matte after facing": by the README's figures a faced disc returns 4 W into the fiber's core at 400 W
+    (22 W in 1 % of spots), and a blasted one 0.05 W. The ten MK-05 discs for first tracks come from Xometry as
+    machined (the ledger's row; the Dec 19 review's suggested reply to Xometry says "we will bead blast it
+    ourselves"). No line buys a cabinet or beads. The shop's route sheet has the blast only as a hand step for
+    discs made here, with the note "a blast cabinet: not on the list"; for the bought discs no step, date or
+    name has it. And the repo records no answer from the 117 EB shop about a cabinet on campus, which the
+    Dec 19 review asked for by Dec 23. The T3 plates and the Ø25 discs, made at BYU, need the same.
+  - If it comes up only when FT-0 goes into the box, or at first tracks' readiness check, a cabinet ordered the
+    next working day moves first tracks 4 working days in my model (2 to 5 working days to arrive, assumed).
+    The other way it can come up is worse: the first melt pool is made on a bright disc.
+  - The gauges the shop plan's gates call for are marked "buy" in `shop/order-now.md` and are on no list: a
+    35-60 mm dial bore gauge for MK-03's Ø40 H7 bore ($436), go/no-go thread plug gauges for M3, M4 and M6
+    ($163, $144, $113) and a roughness comparator plate ($128), $985 together. The M4 gauge read "Delivers in
+    7-8 weeks" at McMaster on Dec 16, and the plan wants the thread gauges "from the first holes tapped in the
+    shop (117 EB, from Jan 6)". The same file lists micrometers ($593) and telescoping gauges ($114) "only if
+    117 EB has none", and `shop/README.md` notes that the 18-35 mm bore gauge for MK-29a's Ø25 bore "is not in
+    the BOM". Conditional lines 9 and 10 (a force gauge and a 1 µm indicator) wait on the same unanswered
+    question to the shop.
+  - None of it is in the cap arithmetic of section 5: about $1,250 to $1,400 if the shop has neither a cabinet
+    nor the gauges.
+- **How I know:** measured: a search of the list, the ledger, the cap plan's files and the BOM's order rows for
+  "blast", "bead", "bore gauge", "plug gauge" and "comparator" finds no line or row (the only hits are the shop
+  plan's own notes and the Dec 19 review); the passages above read at `499a3a4`; simulated for the days
+  (`checks/schedule_model.py`, the two "bead blast" what-ifs).
+- **Second way:** the Dec 19 review reached the blast on its own ("The bead-blasted plate for the 50 W first
+  shot may not exist ... no blast cabinet is on the list") and counted "a blast cabinet ($150-300) if none can
+  be borrowed" among what the cap leaves out. For the gauges, `tooling-bom.csv` flags the same five "buy for
+  this job" in a file written a month before `shop/order-now.md`'s table. For the price, search snippets on
+  Dec 29 showed benchtop cabinets at $260 to $400 (five listings at three sellers; no seller's page read, no
+  stock confirmed), above the review's estimate.
+- **Smallest fix:** one message to the 117 EB shop lead this week: is there a blast cabinet with glass beads the
+  lab may use, and does the shop have M3, M4 and M6 thread plug gauges, a bore gauge for 40 mm, a roughness
+  comparator, a 1 µm indicator and a force gauge? What the answer leaves out goes on the Jan 4 list; the rows
+  are in `out/jan4-changes-audit8.csv` as "ONLY IF". The other route for the discs: Xometry lists bead blast as
+  a standard finish, and its order for them was still on hold on Dec 22, so the blast could be asked for there
+  (a re-quote; whether Xometry's blast is the even matte face the study assumed is for the optics audit). Give
+  the blasting a step and a name in the plan, before FT-0 goes into the box.
+- **Who:** Sterling asks; the list's maintainer adds what is missing. **By:** the question by Dec 30; the lines
+  by Jan 3.
+- **Why should-fix and not more:** in this audit's topic it is a missing line and an unanswered question, a few
+  hundred dollars to about $1,400 and up to four working days. Whether a melt pool on an unblasted disc can
+  damage the used laser is the optics and laser audits' to rate (section 8).
+
 ### B12, B13 and B15 (later)
 
 A second confirmation was asked only of the must-fix and should-fix findings; these three have one source each.
@@ -821,10 +877,12 @@ From `out/list-vs-bom.md` (`checks/list_vs_bom.py`); measured on the files, noth
   therefore get the old board on it at the lowest priority; that line has to become round 6 at priority 1 (B8). New:
   a search of the earlier reviews found no mention of it.
 - **How this audit's change file merges (fourth pass).** The same script puts `out/jan4-changes-audit8.csv` in
-  the copy as a fourth reviewer's file and runs the builder again. All 147 rows are read without an error. 96
-  change the line they name, 31 are adds and become new lines as meant, and 20 name a line the builder does not
-  take as a target (a line another reviewer's file added, an alternative, or a line no longer on the rebuilt
-  list), so it adds them beside the old line. Those 20 need a hand edit; `out/merge-test.md` lists them.
+  the copy as a fourth reviewer's file and runs the builder again. All 153 rows are read without an error. 96
+  change the line they name, 31 are adds and become new lines as meant, 7 are conditional adds (the O2 sensor of
+  B18 and the six tool rows of B21) that become new conditional lines outside the total, and 19 name a line the
+  builder does not take as a target (a line another reviewer's file added, an alternative, or a line no longer
+  on the rebuilt list), so it adds them beside the old line. Those 19 need a hand edit; `out/merge-test.md`
+  lists them. The builder files every conditional add as C4; the tool rows ask for C1.
 
 ### 3.7 The list's leads against the leads the pages showed (third pass)
 
@@ -928,6 +986,8 @@ new rows, and the rows it already had for lines 23, 24 and 27, which now carry t
 | a two-channel oscilloscope and a current-limited bench supply, if the lab still has neither | the board's bench list | not priced | PR 653's review (B-7) |
 | black anodizing of the camera and light port blocks (MK-19b, MK-21a), by an outside finisher | stray light at the monitoring ports; the plan counts the blocks done without it and asks "Is it OK to anodize MK-19b and MK-21a after first tracks?" | not priced, no finisher named (`shop/README.md`: "not on the list") | `shop/break-plan.md` |
 | a ferrule crimping tool, if the lab has none | the cabinet's wiring (lines 189 to 192 buy four sizes of wire ferrules) | $25 to $40 | no file says the lab owns one |
+| a glass-bead blast of the substrate discs' top faces: a cabinet with beads that can be borrowed, one bought, or the finish bought from Xometry | the first melt pool (back reflection into the fiber) | $260 to $400 for a benchtop cabinet by search snippets; nothing if one can be borrowed | `shop/README.md` ("not on the list, still needed"); the Dec 19 review; B21 |
+| the shop's gauges: M3, M4 and M6 thread plug gauges, a 35-60 mm bore gauge, a roughness comparator plate, if 117 EB has none | the gates on the tapped holes, on MK-03's bore and on the seal faces | $985 (McMaster, read Dec 16 by the plan; the M4 gauge 7 to 8 weeks) | `shop/order-now.md` section 7 ("buy"); B21 |
 | a way to take the bars off the plate, finish them and pull them (a saw or wire EDM, a test frame with grips for sub-size bars, an extensometer) | the first tensile bars as a test result: the schedule in section 6 ends on the day the bars are printed | not priced; most likely borrowed | no list line or schedule row names it, and `budget-35k/t3.md` and the shop's plans do not mention it |
 | a line for shipping, tax and tariffs | the cap | $870 to $1,740 | section 5 |
 | dates and answers from people | the path | none | section 6 |
@@ -998,6 +1058,7 @@ In no total above:
 | Pico boards, USB lead, hub and RESET button parts (section 4; its RS-232 cable is already in the open PRs' row) | about +$75 |
 | the in-stock ferrules at Digi-Key if 500 of each are bought as the list's packs hold (100 of each cost $9 less than the list); the signal tower with a buzzer if the listed one slips (B2) | +$61; +$47 |
 | the bench, if no free one is found (it is $769 of the cuts above) | +$769 |
+| a blast cabinet and the shop's gauges, if 117 EB has neither (B21) | +$1,250 to $1,400 |
 | the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
 | the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
 | either cancellation failing (section 1) | +$600 or +$700 |
@@ -1092,6 +1153,7 @@ parts (B1), the safety contactors (B2: 5 working days past their float) and the 
 | the board's bench gate | S1 checks | Jan 20 | 0 to 1 | round 6 not ordered (B8) |
 | the four students: hours they can give each week, Jan 6 to Feb 12 | every step and every shop piece | four people at 4 h each class day | none: three people in place of four cost 1 to 2 working days of first tracks, two in place of four 6 or more | the plan's own "to confirm"; no answer on record (B20) |
 | the laser's seller: the guarantee counted from first power-up, or extended | the power check | not in the plan | - | not asked on record (B7) |
+| the 117 EB shop lead: a blast cabinet with glass beads; thread, bore and roughness gauges | the substrate discs before FT-0; the shop's gates | not in the plan (the Dec 19 review asked for Dec 23) | - | no answer on record (B21) |
 
 **Return and guarantee windows against the first real test of each used part:**
 
@@ -1133,6 +1195,7 @@ inspected and its focal length checked with any collimated visible beam, without
 | the third-cylinder OK on Feb 1 | +8 | +6 |
 | the Laser Safety Officer (and EHS) answer on Feb 1 | +7 | +5 |
 | powder never added | +6 | +4 |
+| the substrate discs' bead blast found missing when FT-0 goes into the box, or at the readiness check (B21) | +4 | +2 |
 | safety contactors wait for Jan 29 | +5 | +3 |
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
 | high leads and hours | +5 | +12 |
@@ -1340,6 +1403,7 @@ nearly free choice that protects the returns, and the count of people is not.
 | B18 | the decisions row and a search of the list; the program's code read on PR 294's head (`out/rereads-dec29.md`) | two earlier reviews' runs of the program |
 | B19 | the makers' pages through the rig | Digi-Key's API: the same 4-week maker's lead, and its own stock of the part |
 | B20 | day-by-day leveling of the shop's and the assembly's hours against one pool of people | by hand: 163 h against 16 or 8 person-hours a day; the repo's other planner (`fab/out/plan.md`) by number of people |
+| B21 | a search of the list, the ledger, the cap plan and the BOM's order rows; the shop plan's and the README's own text | the Dec 19 review's own finding and its "not counted" list; `tooling-bom.csv`'s flags; search-snippet prices |
 
 ## 8. For the other audits
 
@@ -1407,6 +1471,11 @@ nearly free choice that protects the returns, and the count of people is not.
   no impedance or outside diameter in their records (the hood's clamp has to take it). Lines 309 to 311 do not
   say whether the "header" is soldered to a board or is a wire-to-wire mate, and the horizontal headers that
   pair with those plugs are out of stock at Digi-Key (one of them at Mouser too, 70 days).
+- **Optics and laser (from B21):** the plan's rule is that the first melt pool is made on a glass-bead blasted
+  disc, and nothing on any list provides the blast. By the README's figures a faced disc returns 4 W into the
+  fiber's core at 400 W (22 W in 1 % of spots) against 0.05 W blasted. Is an unblasted disc a must-fix for the
+  used laser, at the 50 W of the first shot as well as at 400 W? And is Xometry's standard bead blast the
+  "evenly matte" face the study assumed?
 - **Gas and powder:** line 243 buys two cylinders and lines 322, 329-333 the header, with no hold; FT-1's first
   cylinder is a third in the booth (B14). MSC's O-ring for the gland's face seal (line 97) is backordered with no
   date. The percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has
@@ -1444,6 +1513,8 @@ controller (PR 653, `study-rev-a1/review/system/`).
 | B18 | known and still open | the system review (S8); the procedures thread | it is on no list; stock; the cap |
 | B19 | new | the plan's own files mark both lines "estimate: not read" (Omega's site refused the earlier readers too) | the leads, the prices, what they do to the power check and the guarantee, and the stocked source |
 | B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +1 working day with four people (+2 with the used parts tested first), +3 with three, +9 with two; no answer on anyone's hours in the repo |
+| B21 the blast | known and still open | `shop/README.md` ("not on the list, still needed"); the Dec 19 review (section 3: ask the shop lead by Dec 23, or add a cabinet to the Jan 4 list) | still no line and no answer on Dec 28; 4 working days if found at FT-0; prices; the Xometry route. Missed by this audit's cold pass and by its first comparison with the reviews |
+| B21 the gauges | new | `shop/order-now.md` section 7 marks them "buy"; no review names them | on no list, in no total; $985; the M4 gauge's 7 to 8 weeks |
 
 **Known and fixed since the earlier reviews:** the 80/20 order is cut-only (the Dec 19 review's first change); the
 board's three plugs, the laser's cord and the two diodes are on the list now (lines 23, 261, 262, 22, 24), though
@@ -1515,7 +1586,9 @@ line is marked to drop.
    the key switch and the E-stop. Swap them before the list is approved.
 2. **The list is missing the powder and 39 other lines.** Four open PRs added parts the machine needs, and none
    of them reached the list; the oxygen sensor the control program needs is on no list either. Merge them, or add
-   those lines by hand.
+   those lines by hand. The list also lacks two things the shop's own plan says are still needed: a way to
+   bead-blast the substrate discs before the first melt pool, which is there to keep the beam from reflecting
+   back into the laser, and the shop's gauges (B21). One question to the 117 EB shop settles both.
 3. **The dates depend on people who have not been asked.** Facilities' 208 V outlet has no date; the requests to
    the Laser Safety Officer and EHS have not been sent; the industrial hygienist has to allow FT-1's argon
    cylinder; EHS has to say where the powder may be kept. The plan assumes all of them by mid-January. It also
@@ -1548,16 +1621,18 @@ last working day before the list is due):
 | about Dec 30 | whoever unpacks it | measure the Wiegmann box (studs, holes, door edge, wall) | B6 |
 | Sun Jan 3 | Sterling | decide: which open PRs' picks stand, the cuts for the cap, the chiller, the O2 sensor, the bench and the vacuum's nameplate | B3, B9, B5, B18 |
 | Sun Jan 3 | the list's maintainer (a `@claude` run can do it) | rebuild the list with the PRs' adds and cuts, the powder, the in-stock swaps for the station and the seven backordered AutomationDirect lines, sellers on the no-vendor lines, the held lines marked, the Wiegmann's lines, and round 6 in place of the rev A board the rebuild brings back | B1, B2, B3, B4, B5, B6, B10, B11, section 3.6 |
+| Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
 | Mon Jan 4 | Sterling and the four students | each student's hours for Jan 6 to Feb 12; with them, which of T3's pieces to buy rather than make | B20 |
 
 **Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2,
 B16 and B19, (b) the powder, the open PRs' lines and a decision on the oxygen sensor, (c) its held lines marked so
 the office skips them, (d) the cuts of section 5, and (e) a seller on each no-vendor line and a plate that can
 be ordered (B10, B11). Round 6 and the head's supply should not wait for Jan 4 at
-all, and the requests of finding 3 should go out this week, the question to the four students among them. As it
+all, and the requests of finding 3 should go out this week, the question to the four students and the one to the
+117 EB shop (B21) among them. As it
 stands, about half the list by value (233 of 384 lines) can be placed as written; the other 151 lines each need
 something first (section 3.8). `out/jan4-changes-audit8.csv` has the line changes in the list's own columns, for
-whoever rebuilds it: in a trial merge 127 of its 147 rows went in as they stand and 20 need a hand edit
+whoever rebuilds it: in a trial merge 134 of its 153 rows went in as they stand and 19 need a hand edit
 (section 3.6).
 
 **For the machining that starts Jan 4 to 6:** 117 EB opens on Jan 6 (`shop/break-plan.md`), and by the repo's record
@@ -1566,7 +1641,8 @@ ordered on Jan 4 is in hand between Jan 7 (McMaster-Carr, 7 lines) and Jan 13 (S
 lines; Bolt Depot's fasteners Jan 12). So the first week of the term is CAM, the cabinet's rails and the few pieces
 whose stock comes first, and in the leveled plan the people have almost nothing to do on Jan 8 and 11. Nothing in
 this audit holds the CAM. Two things hold cutting: the gas panel's plate cannot be ordered as written (B11), and the
-Wiegmann box has to be measured before its cut piece is released (B6). Only a card order of the stock and the frame
+Wiegmann box has to be measured before its cut piece is released (B6). The thread gauges the shop plan wants from
+the first tapped holes are on no list (B21). Only a card order of the stock and the frame
 this week moves the first chips into the first week (section 6: two working days of first tracks with four people
 when everything else is on time).
 
@@ -1592,7 +1668,7 @@ when everything else is on time).
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
 | `checks/no_vendor_sellers.py`, `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md` | a seller for each line with no vendor (a helper's reads of Dec 29, with its notes), recounted against the list; `out/dk-no-vendor-recheck.jsonl` and `out/mouser-no-vendor-recheck.jsonl` are my own re-read of 13 of its rows |
-| `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (147 rows): a proposal, applied to nothing |
+| `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (153 rows): a proposal, applied to nothing |
 | `checks/merge_test.py` | the list's builder run in a temporary copy: the committed list against a rebuild, and a trial merge of the change file; `out/merge-test.md` |
 | `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, and the last API read of the substitutes and the few-left parts |
 | `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |

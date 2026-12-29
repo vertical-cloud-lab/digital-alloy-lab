@@ -491,6 +491,24 @@
    "d_bars": 4
   },
   {
+   "change": "the substrate discs' bead blast is found missing when FT-0 goes into the box (a cabinet ordered the next working day, 2-5 working days, assumed)",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "the same, found at first tracks' readiness check",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
    "change": "shop stock and flat pieces on a card Tue Dec 29",
    "tracks": "2027-01-22",
    "coupons": "2027-02-02",
