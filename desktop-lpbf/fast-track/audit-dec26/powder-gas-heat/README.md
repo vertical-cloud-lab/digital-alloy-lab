@@ -1247,6 +1247,9 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - The retry did not re-run the four checks that drive a branch's supervisor (their saved outputs were used), found
   no maker's figure for the exhaust check valve's cracking pressure either (distributors give 0.1 psi, one says
   under 3), and could not learn from the repo whether the analyzer, laser and stage arrived on Dec 28.
+- For G-10: whether a multi-hole insert for the M20 gland comes with nine holes sized to these wires (eight at
+  Ø1.88 and the thermocouple's flat duplex lead); if none does, the fix is two glands or a sheathed multicore at the
+  wall. The leak itself is a calculation; the decay test will measure it.
 
 ## For the other audits
 
@@ -1550,6 +1553,10 @@ The retry checked the fourteen PR heads again at 02:01 UTC on Dec 29 (PR 653 sti
 - **The comparison.** Two more helpers read the four earlier reviews end to end and returned a label and a line
   reference for each finding. I read the assumptions audit's notes, registers and recomputes, the ablation's
   results and the system review's analyzer items myself, and re-read every line that is quoted.
+- **Last sweep (retry).** A fresh helper, given the topic and the report but not my reasoning, read the branches for
+  anything every pass had missed. It returned three candidates and four things it found sound (the substitute
+  solenoid's 0 psi minimum, the heater relays, the Pi's watchdog and the hose's permeation). I checked each candidate
+  on the files before writing it up (G-10, G-1's hose, L-16), and wrote G-10's check myself.
 - **Numbers checked (retry).** A helper reran the eleven scripts that need no simulator: every output is byte for
   byte the saved one in `checks/out/`. It then held every number the report credits to a check against that
   output, and every quantity stated in more than one place against its other mentions. Twelve slips, none of
