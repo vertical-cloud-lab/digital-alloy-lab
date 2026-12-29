@@ -125,6 +125,7 @@ machined as planned. The named changes:
 | 649 | bring-up | `24ce205` | `24ce205` | no |
 | 653 | scan controller, `study/scan-controller-rev-a1` | `43c39a4` | `43c39a4` | no |
 
+No head moved during the audit: I read them again with `git ls-remote` at 00:55, 01:14 and 02:11 UTC on Dec 29.
 PR 294's own base is `claude/issue-260-20261113-2332` (`1b0a4b0`), not `main`. Paths below are under
 `desktop-lpbf/fast-track/` unless they start with `../`. A commit in brackets after a file is the last commit that
 changed that file on that branch.
@@ -380,7 +381,7 @@ named in its entry.
   | Cover-slide holder cover MK-02e and beam tube MK-10a | `fab/parts.py` on PR 504 (`7cc6aa68`); programs `O10251`, `O10252`, `O11011`, `O11012` (`74ff6706`) and `O31011` (`c1ce8c4e`); Jan 4 list row B0057 buys MK-02e cut outside, "26.6 tall" | 26.6 mm tall and 108.9 mm long, from the door's inner face at 226.52 mm (`ef_saginaw.py` `LID_IN`) | about 25.8 mm and 109.7 mm (C-01f) |
   | Relief window | `wiring/GAS.md` section 3, PR 506 (`beb60dba`) | "the door's corners lift at +22" mbar: FEA of the Saginaw door on two latches | higher: about 345 mbar by the chamber study's estimate, against 85 mbar for the Saginaw in that same model. Two repo models of one Saginaw door, 22 and 85 mbar; the relief at 18.5 mbar is under both (C-01d) |
   | Fasteners | `fasteners/schedule.csv`, PR 498 (`38c5f36b`) | joints HINGE, LATCH, STUD | none |
-  | Ledger | `parts.csv` E1, `bom-full.csv` B0093, Jan 4 list "E1", "E1 alt", second latch | a conditional re-order of the Saginaw, an alternative box at about $700, a latch | would order a second box and a latch for the wrong one (L05) |
+  | Ledger | `parts.csv` E1, `bom-full.csv` B0093, Jan 4 list "E1", "E1 alt", second latch | a conditional re-order of the Saginaw, an alternative box at about $700, a latch; row B0087, two hold-down toggle clamps for the Saginaw door's front corners (`parts.csv` E6: "if the delivered door's return is under ~15 mm") | would order a second box and a latch for the wrong one (L05). The toggle clamps are for a door on two latches; the Wiegmann has four clamps of its own, so that row can wait for the box's pressure test (C-01d) |
 - **The frame (C-01c).** The Wiegmann's back has no holes on the STEP, under the feet or anywhere else, so the feet
   are welded or bonded on, not screwed. The chamber study says to leave them off; that means grinding four
   stainless feet off a new box and drilling its back on the Saginaw's 10.50 x 14.50 in. pattern. If they stay, the
