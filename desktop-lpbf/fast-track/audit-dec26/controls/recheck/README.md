@@ -106,6 +106,26 @@ the other audits.
 - The rating stays must-fix ("the machine cannot work" if the HAT is held in reset). The fix stays a table change
   before the input board is built.
 
+### A trap in C-14's fix
+
+The fix moves the two inputs to GPIO 5 and 6 and drops the two options that hold them, the door sign's `SIGN_LIT`
+and the gas loop's `BLOWER`. The I/O node's watchdog names `BLOWER` in its own list:
+`for n in ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER"): self.outs[n].off()` (`control/ftctl/hw/pinode.py:118-123` on
+6b4855a, `:228-233` on bda5bdc), in a thread with no `try`. `blower_watchdog.py` runs the real `PiIoNode` on
+gpiozero's mock pins with a 0.5 s watchdog: two sessions each switch `HEAT_EN` on and go quiet.
+
+| Branch | `BLOWER` in `OUT_PINS` | `HEAT_EN` after session 1 goes quiet | After session 2 | Watchdog thread | Output |
+|---|---|---|---|---|---|
+| PR 556 | yes | off | off | alive | `out/blower-watchdog-pr556-kept.json` |
+| PR 556 | removed | off | **on** | ended, `KeyError: 'BLOWER'` | `out/blower-watchdog-pr556-removed.json` |
+| PR 510 | yes | off | off | alive | `out/blower-watchdog-pr510-kept.json` |
+| PR 510 | removed | off | **on** | ended, `KeyError: 'BLOWER'` | `out/blower-watchdog-pr510-removed.json` |
+
+So whoever makes C-14's change has to take `BLOWER` out of the watchdog's list and out of `connect()`'s list of
+outputs switched off at start (`supervisor.py:469` on 6b4855a) in the same commit. Left in `connect()`, the name fails
+loudly at the first start: the node answers with an error and its client raises (`pinode.py:186-188`, and
+`RemoteIoNode._call`). The watchdog fails silently. Added to C-14's fix; it does not change C-14's rating.
+
 ## What a commissioning routine leaves on when it raises (the first run could not check this)
 
 Read in PR 508's `control/ftctl/commission.py` (c7437d4), with `Supervisor.wait_until` and `poll` in PR 556's

@@ -1,0 +1,18 @@
+{
+ "control": "pr510 worktree: desktop-lpbf/fast-track/control",
+ "blower_removed_from_OUT_PINS": false,
+ "sessions": [
+  {
+   "session": 1,
+   "heat_en_after_set": true,
+   "heat_en_after_quiet": false
+  },
+  {
+   "session": 2,
+   "heat_en_after_set": true,
+   "heat_en_after_quiet": false
+  }
+ ],
+ "watchdog_thread_alive": true,
+ "thread_errors": []
+}
