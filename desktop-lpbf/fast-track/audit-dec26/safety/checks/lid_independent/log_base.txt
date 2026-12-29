@@ -1,0 +1,65 @@
+base529 360 0.35 1.52 5.29 | front sol 17.00 liq 24.16 | back sol 267.54 A-through None | B 93.15 through | Tf_last 1931 Tb_last 1674 at 300 s | wall 9.3 35.6
+base529 360 0.35 1.59 5.29 | front sol 20.82 liq 30.51 | back sol None A-through None | B 267.07 through | Tf_last 1899 Tb_last 1640 at 300 s | wall 8.6 109.5
+base529 360 0.35 1.9 5.29 | front sol 53.33 liq 100.08 | back sol None A-through None | B None stalls | Tf_last 1780 Tb_last 1505 at 300 s | wall 3.3 63.0
+base529 360 0.35 1.98 5.29 | front sol 69.61 liq 152.05 | back sol None A-through None | B None never melts: same as A | Tf_last 1754 Tb_last 1473 at 300 s | wall 3.3 0.0
+base529 360 0.45 1.52 5.29 | front sol 4.60 liq 5.85 | back sol 20.36 A-through 29.11 | B 14.53 through | Tf_last 2062 Tb_last 1727 at 29 s | wall 17.7 5.3
+base529 360 0.45 1.59 5.29 | front sol 5.25 liq 6.75 | back sol 27.30 A-through 41.58 | B 18.53 through | Tf_last 2073 Tb_last 1727 at 42 s | wall 26.7 6.3
+base529 360 0.45 1.9 5.29 | front sol 9.13 liq 12.41 | back sol None A-through None | B 63.27 through | Tf_last 2057 Tb_last 1671 at 300 s | wall 23.5 21.7
+base529 360 0.45 1.98 5.29 | front sol 10.48 liq 14.47 | back sol None A-through None | B 99.25 through | Tf_last 2030 Tb_last 1639 at 300 s | wall 17.7 29.4
+base529 360 0.6 1.52 5.29 | front sol 1.51 liq 1.83 | back sol 6.17 A-through 7.75 | B 4.43 through | Tf_last 2176 Tb_last 1727 at 8 s | wall 15.2 1.5
+base529 360 0.6 1.59 5.29 | front sol 1.64 liq 2.00 | back sol 7.48 A-through 9.52 | B 5.17 through | Tf_last 2189 Tb_last 1727 at 10 s | wall 14.7 1.2
+base529 360 0.6 1.9 5.29 | front sol 2.31 liq 2.90 | back sol 18.69 A-through 26.28 | B 10.43 through | Tf_last 2246 Tb_last 1727 at 26 s | wall 15.2 2.3
+base529 360 0.6 1.98 5.29 | front sol 2.50 liq 3.17 | back sol 24.32 A-through 36.10 | B 12.54 through | Tf_last 2259 Tb_last 1727 at 36 s | wall 17.2 2.4
+base529 360 0.8 1.52 5.29 | front sol 0.61 liq 0.72 | back sol 2.70 A-through 3.25 | B 1.88 through | Tf_last 2328 Tb_last 1727 at 3 s | wall 5.9 0.6
+base529 360 0.8 1.59 5.29 | front sol 0.65 liq 0.76 | back sol 3.13 A-through 3.80 | B 2.11 through | Tf_last 2346 Tb_last 1727 at 4 s | wall 7.0 0.7
+base529 360 0.8 1.9 5.29 | front sol 0.78 liq 0.94 | back sol 6.15 A-through 7.71 | B 3.51 through | Tf_last 2416 Tb_last 1727 at 8 s | wall 9.9 0.5
+base529 360 0.8 1.98 5.29 | front sol 0.82 liq 0.99 | back sol 7.36 A-through 9.34 | B 3.99 through | Tf_last 2433 Tb_last 1727 at 9 s | wall 10.8 0.9
+base529 225 0.35 1.52 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1473 Tb_last 1318 at 300 s | wall 1.7 0.0
+base529 225 0.35 1.59 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1451 Tb_last 1289 at 300 s | wall 2.6 0.0
+base529 225 0.35 1.9 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1368 Tb_last 1176 at 300 s | wall 2.5 0.0
+base529 225 0.35 1.98 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1350 Tb_last 1151 at 300 s | wall 2.9 0.0
+base529 225 0.45 1.52 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1657 Tb_last 1473 at 300 s | wall 1.8 0.0
+base529 225 0.45 1.59 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1635 Tb_last 1442 at 300 s | wall 2.3 0.0
+base529 225 0.45 1.9 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1551 Tb_last 1323 at 300 s | wall 2.1 0.0
+base529 225 0.45 1.98 5.29 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1532 Tb_last 1295 at 300 s | wall 1.9 0.0
+base529 225 0.6 1.52 5.29 | front sol 12.48 liq 17.74 | back sol None A-through None | B 98.20 through | Tf_last 1918 Tb_last 1649 at 300 s | wall 10.5 25.7
+base529 225 0.6 1.59 5.29 | front sol 15.08 liq 22.10 | back sol None A-through None | B None stalls | Tf_last 1891 Tb_last 1618 at 300 s | wall 5.8 82.0
+base529 225 0.6 1.9 5.29 | front sol 35.89 liq 66.87 | back sol None A-through None | B None stalls | Tf_last 1787 Tb_last 1493 at 300 s | wall 3.5 52.5
+base529 225 0.6 1.98 5.29 | front sol 45.68 liq 97.17 | back sol None A-through None | B None stalls | Tf_last 1765 Tb_last 1464 at 300 s | wall 3.1 11.6
+base529 225 0.8 1.52 5.29 | front sol 3.06 liq 3.85 | back sol 15.26 A-through 22.64 | B 10.04 through | Tf_last 2096 Tb_last 1727 at 23 s | wall 11.0 2.0
+base529 225 0.8 1.59 5.29 | front sol 3.43 liq 4.35 | back sol 20.56 A-through 33.53 | B 12.59 through | Tf_last 2107 Tb_last 1727 at 34 s | wall 13.0 2.0
+base529 225 0.8 1.9 5.29 | front sol 5.52 liq 7.35 | back sol None A-through None | B 38.94 through | Tf_last 2080 Tb_last 1658 at 300 s | wall 13.5 8.4
+base529 225 0.8 1.98 5.29 | front sol 6.20 liq 8.38 | back sol None A-through None | B 61.72 through | Tf_last 2057 Tb_last 1628 at 300 s | wall 9.9 11.7
+base496 360 0.35 1.52 4.96 | front sol 12.91 liq 17.92 | back sol 139.52 A-through None | B 68.45 through | Tf_last 1981 Tb_last 1691 at 300 s | wall 10.5 13.8
+base496 360 0.35 1.59 4.96 | front sol 15.57 liq 22.12 | back sol None A-through None | B 125.28 through | Tf_last 1949 Tb_last 1655 at 300 s | wall 7.9 27.4
+base496 360 0.35 1.9 4.96 | front sol 35.90 liq 59.51 | back sol None A-through None | B None stalls | Tf_last 1828 Tb_last 1517 at 300 s | wall 3.4 49.7
+base496 360 0.35 1.98 4.96 | front sol 44.88 liq 79.41 | back sol None A-through None | B None stalls | Tf_last 1802 Tb_last 1485 at 300 s | wall 3.0 39.1
+base496 360 0.45 1.52 4.96 | front sol 3.61 liq 4.57 | back sol 17.91 A-through 25.12 | B 12.36 through | Tf_last 2102 Tb_last 1727 at 25 s | wall 10.4 2.1
+base496 360 0.45 1.59 4.96 | front sol 4.07 liq 5.21 | back sol 23.82 A-through 35.20 | B 15.67 through | Tf_last 2114 Tb_last 1727 at 35 s | wall 11.0 2.7
+base496 360 0.45 1.9 4.96 | front sol 6.79 liq 9.16 | back sol 167.95 A-through None | B 48.90 through | Tf_last 2117 Tb_last 1685 at 300 s | wall 11.6 8.7
+base496 360 0.45 1.98 4.96 | front sol 7.70 liq 10.54 | back sol None A-through None | B 71.42 through | Tf_last 2090 Tb_last 1652 at 300 s | wall 10.1 12.9
+base496 360 0.6 1.52 4.96 | front sol 1.19 liq 1.44 | back sol 5.57 A-through 6.97 | B 3.83 through | Tf_last 2228 Tb_last 1727 at 7 s | wall 7.0 0.6
+base496 360 0.6 1.59 4.96 | front sol 1.28 liq 1.56 | back sol 6.75 A-through 8.56 | B 4.49 through | Tf_last 2244 Tb_last 1727 at 9 s | wall 7.6 0.8
+base496 360 0.6 1.9 4.96 | front sol 1.74 liq 2.19 | back sol 16.76 A-through 23.22 | B 8.90 through | Tf_last 2304 Tb_last 1727 at 23 s | wall 10.8 1.5
+base496 360 0.6 1.98 4.96 | front sol 1.87 liq 2.36 | back sol 21.76 A-through 31.46 | B 10.77 through | Tf_last 2318 Tb_last 1727 at 31 s | wall 11.7 1.8
+base496 360 0.8 1.52 4.96 | front sol 0.48 liq 0.56 | back sol 2.46 A-through 2.96 | B 1.64 through | Tf_last 2398 Tb_last 1727 at 3 s | wall 3.2 0.3
+base496 360 0.8 1.59 4.96 | front sol 0.50 liq 0.58 | back sol 2.86 A-through 3.46 | B 1.84 through | Tf_last 2417 Tb_last 1727 at 3 s | wall 3.9 0.3
+base496 360 0.8 1.9 4.96 | front sol 0.58 liq 0.70 | back sol 5.64 A-through 7.04 | B 3.04 through | Tf_last 2493 Tb_last 1727 at 7 s | wall 6.2 0.5
+base496 360 0.8 1.98 4.96 | front sol 0.60 liq 0.73 | back sol 6.76 A-through 8.53 | B 3.49 through | Tf_last 2511 Tb_last 1727 at 9 s | wall 7.1 0.6
+base496 225 0.35 1.52 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1502 Tb_last 1331 at 300 s | wall 1.7 0.0
+base496 225 0.35 1.59 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1480 Tb_last 1301 at 300 s | wall 1.7 0.0
+base496 225 0.35 1.9 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1397 Tb_last 1186 at 300 s | wall 1.5 0.0
+base496 225 0.35 1.98 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1379 Tb_last 1159 at 300 s | wall 1.9 0.0
+base496 225 0.45 1.52 4.96 | front sol 125.16 liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1691 Tb_last 1487 at 300 s | wall 1.9 0.0
+base496 225 0.45 1.59 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1669 Tb_last 1456 at 300 s | wall 1.8 0.0
+base496 225 0.45 1.9 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1585 Tb_last 1333 at 300 s | wall 1.6 0.0
+base496 225 0.45 1.98 4.96 | front sol None liq None | back sol None A-through None | B None never melts: same as A | Tf_last 1566 Tb_last 1305 at 300 s | wall 1.8 0.0
+base496 225 0.6 1.52 4.96 | front sol 9.38 liq 12.97 | back sol None A-through None | B 60.82 through | Tf_last 1971 Tb_last 1666 at 300 s | wall 8.6 15.8
+base496 225 0.6 1.59 4.96 | front sol 11.15 liq 15.77 | back sol None A-through None | B 138.96 through | Tf_last 1943 Tb_last 1634 at 300 s | wall 6.6 55.6
+base496 225 0.6 1.9 4.96 | front sol 23.90 liq 39.08 | back sol None A-through None | B None stalls | Tf_last 1838 Tb_last 1505 at 300 s | wall 3.6 98.1
+base496 225 0.6 1.98 4.96 | front sol 29.21 liq 50.58 | back sol None A-through None | B None stalls | Tf_last 1815 Tb_last 1476 at 300 s | wall 2.9 87.5
+base496 225 0.8 1.52 4.96 | front sol 2.39 liq 2.99 | back sol 13.26 A-through 19.08 | B 8.47 through | Tf_last 2139 Tb_last 1727 at 19 s | wall 18.8 3.5
+base496 225 0.8 1.59 4.96 | front sol 2.66 liq 3.36 | back sol 17.69 A-through 27.26 | B 10.55 through | Tf_last 2152 Tb_last 1727 at 27 s | wall 20.1 4.7
+base496 225 0.8 1.9 4.96 | front sol 4.09 liq 5.42 | back sol None A-through None | B 30.21 through | Tf_last 2145 Tb_last 1673 at 300 s | wall 23.7 10.7
+base496 225 0.8 1.98 4.96 | front sol 4.55 liq 6.10 | back sol None A-through None | B 43.41 through | Tf_last 2122 Tb_last 1642 at 300 s | wall 20.4 13.4
+wall 373.2547595500946

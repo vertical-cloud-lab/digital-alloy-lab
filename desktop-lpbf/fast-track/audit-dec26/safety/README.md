@@ -24,7 +24,9 @@ Report only. Nothing in the design, the orders or another PR was edited. Request
    person (a failed regulator), S2's power steps in the wrong column of F2's table, and two pieces of my advice
    that were unsafe as written. All 19 are corrected in this version (corrections 12 to 15 below). In the same
    pass I read the public preview of ISO 14119:2013 for F1, read the powder and fire procedures again, and added
-   F12 and fault row 37.
+   F12 and fault row 37. And a helper built **an independent model of the lid's burn-through**
+   ([`lid-independent.md`](lid-independent.md)), because both of my lid models were my own: it agrees with mine
+   on which cases hold in 15 of 16 cells, with times within a factor of 1.06 to 1.43.
 
 **What the request told me that the repo doesn't.** The box is now a Wiegmann SSN4161208 (ordered Dec 23, due about
 Dec 30, wall thickness not confirmed), orders go out on Jan 4, and machining is about Jan 4-6. The repo's files still
@@ -72,7 +74,8 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
 12. **A failed regulator was not counted as a risk to a person** (found by the second re-read,
     [`reread2.md`](reread2.md)). Fault row 24 had the line relief venting "to the room" and stopped there. By the
     design's own model figure that is up to 950 std L/min, upstream of every valve: 19.5 % in about 2 minutes in a
-    closed enclosure. It is now counted, and the relief is in the orders list.
+    closed enclosure. It is now counted, the relief is in the orders list, and F4 no longer says that fresh air
+    covers every case (this one needs 550 CFM).
 13. **S2's power steps were in the wrong column of F2's reach table** (the second re-read). The design's S2 layout
     keeps the cover-slide holder in and takes out only the window and the cover slide. So at S2 the direct beam
     stays on the deck and what stands on it. The reflection case is unchanged, and it is the one that needs only
@@ -82,6 +85,10 @@ draw the Saginaw box. Every statement here about "the Wiegmann" and those dates 
 15. **Two pieces of my own advice were unsafe as first written** (the second re-read): an oil-filled seal leg as
     the first choice for a second relief, with no word that a cooling box would draw the oil in; and a lid leak
     test "before any hole is cut" that needs a gas fitting and had no limit built in. Both are rewritten.
+16. **An unstated input in my first lid model** (found by the independent model, [`lid-independent.md`](lid-independent.md)):
+    it fixes the hot face's emissivity at 0.5. That decides two marginal cells of F2's first lid table (14 gauge at
+    250 W and 0.80; 16 gauge at 250 W and 0.60), which are now marked. And its "front melts" column is the time the
+    first cell is fully liquid, which is late for "starts to melt" by a factor of 1.4 to 4.
 
 ## What was read, and at which commits
 
@@ -112,7 +119,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 | # | Rating | Finding | Who, by when | Against the earlier reviews |
 |---|---|---|---|---|
 | F1 | **must-fix** | The stop time given to the LSO is 20 ms. The path the safety case counts takes up to 515 ms, or 1,015 ms after one fault, and the guard that opens fastest (the beam tube's half-shells, on two toggle clamps, taken off before every lid opening) has no lock and no measured opening time | The LSO sheet is corrected from the makers' figures before it is sent. The design run and PR 500's owner decide the half-shells' fastening (tool screws, a slow-release knob, or a guard lock) before they are machined on Jan 4-6. Sterling measures the time as the first step at S2, in the closed box, before the first emission (the design's own day-0 test 6) | the sheet: **known, still open** (PR 561, Dec 18; PR 653, Dec 25). The half-shells, the measurement and the lock: **new** |
-| F2 | **must-fix for the documents; for the deck, should-fix for builds and must-fix before S2's first power step** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid or its gasket. My check, confirmed by an independent one: with the cover-slide holder fitted the direct beam cannot reach the floor, a wall or the lid: it stays on the aluminum deck and the parts standing on it. If the deck reflects like a mirror, up to 360 W goes on to the stainless lid and the door gasket; an oxidized or sooted 14 gauge lid holds that for 6 to 30 s, a clean one for five minutes or more. If the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified. In a build it takes two faults to stand the beam there; at S2, where the beam is parked on purpose, one | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
+| F2 | **must-fix for the documents; for the deck, should-fix for builds and must-fix before S2's first power step** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid or its gasket. My check, confirmed by an independent one: with the cover-slide holder fitted the direct beam cannot reach the floor, a wall or the lid: it stays on the aluminum deck and the parts standing on it. If the deck reflects like a mirror, up to 360 W goes on to the stainless lid and the door gasket; an oxidized or sooted 14 gauge lid holds that for 6 to 36 s by three models (about half that if the melt is blown clear as it forms), a clean one for five minutes or more. If the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified. In a build it takes two faults to stand the beam there; at S2, where the beam is parked on purpose, one | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 23 places, with 13 more where the documents disagree with each other (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent, and soon: PR 505's question list says three of the LSO's answers block S2's first emission, so the packet is on the path to first light | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
 | F4 | should-fix for the figures and the hardening; **must-fix before the first argon:** knowing whether the enclosure's air is fresh, and deciding where the cylinder and its line relief stand | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; the maker's manual doesn't say what the room monitor's relay does when the monitor loses power; and three single faults release argon upstream of every valve the monitor closes (a hose off, a failed regulator, a broken high-pressure side) | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
 | F5 | should-fix | Pressure relief: sized around the Saginaw door, which lifts at 22 mbar. The Wiegmann door is clamped on three sides (the repo's own chamber study puts its seal at about 345 mbar), so the shop-made pallet is the only relief; it is also an unfiltered path from the box to the room that no dust document lists; and one of the two holes drawn in the door lands on its ground stud | Sterling at the bench after the box arrives (about Dec 30), then the gas run | **new** |
@@ -266,12 +273,23 @@ gauge; stainless sheet of those gauges is 1.59 and 1.98 mm, which is again sligh
 
 | Lid sheet | Bright steel (absorptance 0.35) | 0.45 | Hot or lightly oxidized (0.60) | Sooted (0.80) |
 |---|---:|---:|---:|---:|
-| 16 ga, 1.52 mm, 360 W | not through in 300 s (inner face molten after 24 s; the back within 80 K of melting) | 24 s | 6.3 s | 2.7 s |
-| 14 ga, 1.90 mm, 360 W | not through in 300 s (inner face molten after 2.5 min) | back starts to melt at 190 s | 19 s | 6.0 s |
-| 16 ga at the recipe's 250 W (225 W reflected) | holds | holds | back starts to melt at 80 s | 13 s |
-| 14 ga at 250 W | holds | holds | holds | 73 s |
+| 16 ga, 1.52 mm, 360 W | not through in 300 s (the inner face starts to melt after 13 to 21 s; the back ends within 80 K of melting) | 24 s | 6.3 s | 2.7 s |
+| 14 ga, 1.90 mm, 360 W | not through in 300 s (the inner face starts to melt after 36 to 70 s) | back starts to melt at 190 s | 19 s | 6.0 s |
+| 16 ga at the recipe's 250 W (225 W reflected) | holds | holds | back starts to melt at 80 s (stays just under melting with the hot face's emissivity at 0.6) | 13 s |
+| 14 ga at 250 W | holds | holds | holds | 73 s (holds, at the edge, with the emissivity at 0.8) |
 
-"Holds" in these tables means not melted through in the 300 s each run lasted. A face can be molten and still hold.
+How to read these cells (added after the independent model below was in):
+
+- "Holds" means not melted through in the 300 s each run lasted. A face can be molten and still hold.
+- The melt is left in place. If each bit of melt is taken away the moment it forms (blown, spattered or dripped
+  clear), the independent model's times are about half, and three cells that hold go through: 14 gauge at 360 W
+  and 0.45 in 49 to 99 s, 16 gauge at 360 W and 0.35 in 68 to 267 s, and 14 gauge at 250 W and 0.80 in 30 to 62 s.
+  A pool a few millimeters wide under a sheet should be held by surface tension, so the table is probably nearer
+  the truth than that lower bound, but a heat-flow model can't rule spatter out.
+- These cells are from my first model, which fixes the hot face's emissivity at 0.5 whatever the absorptance. I had
+  not said so, and it decides the two marginal 250 W cells, as marked.
+- The times at which the inner face starts to melt (0.35 column) are the independent model's. My own output gave 24 s
+  and 2.5 minutes, which is when the first cell is fully liquid: late for "starts to melt".
 
 **How mirror-like is the deck? Nobody has said, and it decides the answer** (added Dec 29; *measured on the files* and
 *simulated*, [`checks/lid_lobe.py`](checks/lid_lobe.py), [`checks/out/lid_lobe.md`](checks/out/lid_lobe.md)). MK-01 is
@@ -283,7 +301,7 @@ reflection spread into a lobe (the angle is the lobe's 1/e² half-width; 14 gaug
 
 | Deck's reflection | Spot on the lid | Absorptance 0.45 | 0.60 | 0.80 (sooted) |
 |---|---|---|---|---|
-| mirror | Ø5 mm | starts to melt after 1 to 3 min, not through in 5 | 19-31 s | 6-9 s |
+| mirror | Ø5 mm | the back starts to melt after 1 to 3 min, not through in 5 (the inner face has a pool after 9 to 14 s) | 19-36 s | 6-9 s |
 | streak ±1° (a wiper-insert finish, by the estimate below) | 5 × 9 mm | holds, at the melting point | about 1 min | 12 s |
 | streak ±2° | 5 × 15 mm | holds | starts to melt at 4 min | 32 s |
 | streak ±4° | 5 × 29 mm | holds | holds | holds (within 50 K) |
@@ -292,10 +310,11 @@ reflection spread into a lobe (the angle is the lobe's 1/e² half-width; 14 gaug
 | bead-blasted to the build plates' spec (slope 0.2: about ±23°) | the whole lid | holds | holds | holds: about 0.25 W/cm² |
 
 A 16 gauge lid is worse by one row: it still goes in 36 s at ±2° and 0.60. So the answer to "burn-through time at the
-unconfirmed wall thickness" is: **a lid that stays clean and bright is not through in 5 minutes at either gauge, though its inner face is
-molten after about 24 s (16 gauge) or 2.5 minutes (14 gauge); under a deck that
-reflects like a mirror, an oxidized or sooted lid goes in 6 to 30 s at 14 gauge and 3 to 7 s at 16 gauge; and a deck
-blasted like the build plates takes the lid out of the question at any gauge.** Where the faced deck sits between
+unconfirmed wall thickness" is: **a lid that stays clean and bright is not through in 5 minutes at either gauge if the melt stays in place,
+though its inner face starts to melt within 13 to 70 s; under a deck that reflects like a mirror, an oxidized or
+sooted lid goes in 6 to 36 s at 14 gauge and 3 to 10 s at 16 gauge by three models, and in about half that if the
+melt is blown or drips clear as it forms; and a deck blasted like the build plates takes the lid out of the question
+at any gauge.** Where the faced deck sits between
 those is not knowable from the files. Two things decide whether the lid stays clean:
 
 - **Condensate.** The dust analysis lists the box's walls, the window ring and the cover slide as places where it
@@ -403,6 +422,26 @@ the door's edge when it arrives settles it.
   the window ring; the extra thermocouples and the layer camera are deferred.
 
 **Second and third confirmations of the burn-through numbers.**
+- *An independent model* ([`lid-independent.md`](lid-independent.md), scripts in
+  [`checks/lid_independent/`](checks/lid_independent/); added in the sixth pass). Both models below are mine, so a
+  helper that had not seen my scripts or tables wrote its own (an enthalpy model in rings, with a stiff
+  integrator), checked it against two exact solutions (within 0.1 %) and on three meshes, and wrote its tables
+  before opening mine. I re-ran those checks and three of its cases; they reproduce. With the melt left in place:
+  - it gives the same verdict as my first model in 15 of 16 cells and as my second in all 22;
+  - its burn-through times are 1.06 to 1.43 times my first model's (mine are the shorter) and 0.76 to 0.97 of my
+    second model's;
+  - the one cell that differs is 14 gauge at 225 W and 0.80: 73 s in my first model, "holds, with the back face at
+    the solidus" in its. The cause is an input, not the method: my first model fixes the hot face's emissivity at
+    0.5, and my second and the helper's set it equal to the absorptance. With 0.5 in the helper's model that cell
+    goes at 95 s and all sixteen verdicts match, with the other times within 5 to 13 %. A sooted face that absorbs 0.80 also
+    radiates strongly, so "holds, at the edge" is the better answer for that cell; it is not a safe one;
+  - at the CAD's spot (Ø5.29 mm) and the gauges' true thicknesses (1.59 and 1.98 mm), an oxidized or sooted lid at
+    360 W goes in 9 to 36 s at 14 gauge and 4 to 10 s at 16 gauge.
+
+  It also ran the lower bound, the melt removed as it forms (the reading notes under the first table), and its
+  fit to the twelve published tests needs absorptances from 0.27 to 0.78, rising with the sheet's thickness and
+  the length of the exposure: the same pattern as mine. What it could not settle is what I could not: how the
+  absorptance changes as the face heats, oxidizes and melts, which decides everything here.
 - *A second model* ([`checks/lid_lobe.py`](checks/lid_lobe.py)): a thin plate in x and y (temperature uniform through
   the sheet, with the drop to the back face added from the local flux) instead of rings in r and z. For the mirror
   case on the lid it gives 31 s where the first model gives 19 s (14 ga, 0.60), 8.5 s against 6.0 s (0.80), 27 s against
@@ -410,7 +449,8 @@ the door's edge when it arrives settles it.
   a factor of 1.6 near the threshold, and at the margin they disagree on whether a case holds: 14 gauge at 225 W
   and 0.80 goes through at 73 s in the first model, while the second has the sheet's middle molten at 32 s and the
   back still solid at 300 s; 16 gauge at 360 W and 0.35 holds in the first and has its middle molten at 69 s in the
-  second. Away from the margin they agree.
+  second. Away from the margin they agree. Part of their disagreement is the emissivity (0.5 in the first, equal
+  to the absorptance in the second), not the kind of model: the independent model showed that.
 - *Analytic* ([`checks/plate_steady.py`](checks/plate_steady.py)): the steady state of a thin plate under a point
   source puts the absorptance at which a 0.5 mm hole opens under the direct beam at 0.23 (16 ga), 0.27 (14 ga) and
   0.41 (3 mm), with a range of about ±0.07 from the inputs. The time-stepping model's thresholds are about 0.3 for
@@ -1110,7 +1150,9 @@ are its own, on Dec 25):
   Found by the cold re-read. **Thin stainless parts in the direct beam's reach** (the independent check,
   [`reach-check.md`](reach-check.md) section 6): the hopper MK-28 (0.79 mm 304) at its left park, the stage shield
   MK-12 (0.91 mm 304) beyond 0.37 rad on +y, the end of the 416 deflector pin MK-27f in the nozzle's top (outside
-  the T3's scan field, inside what the holder passes), and the 3/8 in. argon feed tube with the holder off. Damage, not escape. **Stale
+  the T3's scan field, inside what the holder passes), and the 3/8 in. argon feed tube with the holder off, or with it
+  on if the lens's pivot is under about 320 mm. The hopper also crosses the scan card's park point on every layer
+  (PR 653), so a beam left on between layers lands on it. Damage, not escape. **Stale
   heights:** `process/out/ft1t3-optics.json` and the README's "about 152 mm above the bed" still have the lid 15.7 mm
   lower than the CAD does (163.8), and all of it moves again with the Wiegmann. The door has a continuous hinge, four screw clamps that stand proud of three
   edges, a hasp, and a welded ground stud that sits where the relief or the vent bulkhead is drawn (F5). The lid's
@@ -1130,6 +1172,10 @@ are its own, on Dec 25):
 - **Laser bring-up:** the G9SE's output contacts need at least 4 mA at 24 V (*data sheet*). The io-list gives the
   laser's interlock loops only an upper bound ("24 VDC from the laser, < 1 A", row L-02), not the real current. If it
   is under 4 mA, the contacts may fail to make (safe, but the laser won't arm). Measure it when the loops are mapped.
+  Find in the laser's own manual whether its delivery cable carries a break-detection loop: nothing in the repo
+  says, and the 2 m of fiber between the laser and the head is outside every enclosure (fault 37). The route as
+  drawn has four bends at R 145 (`fast-track/README.md` line 669), under the receiving draft's own rule of 200 mm
+  (P-01); one of the two should change.
 - **Electrical:** PR 653's system review found a protective-earth bond for the frame, the box and the head's
   housing "not stated", no DC fuse on the 24 V control bus (the performance-level calculation assumes one), no fuses
   or switch on the head's ±15 V rails, and two breaker ratings that disagree between documents. Not checked here.
@@ -1164,6 +1210,7 @@ are its own, on Dec 25):
 | [`checks/box_weight.py`](checks/box_weight.py) | which gauge fits the catalog weight | `out/box_weight.txt` |
 | [`checks/lid_lobe.py`](checks/lid_lobe.py) | a second model of the lid (thin plate in x and y), and the lid against the width of the deck's reflection | `out/lid_lobe.md` |
 | [`checks/lid_cad_height.py`](checks/lid_cad_height.py) | the same model with the lid at the CAD's height (spot Ø5.29 mm): what the stale height did to the lid tables | `out/lid_cad_height.md` |
+| [`checks/lid_independent/`](checks/lid_independent/) | a helper's own model of the lid (enthalpy, rings, stiff integrator; melt left in place, and melt removed as a lower bound), its checks against exact solutions and its fit to the published tests | [`lid-independent.md`](lid-independent.md), and the raw `.json` files in that folder |
 | [`checks/vent.py`](checks/vent.py) | how much air the after-build vent moves as drawn: diffusion, cooling, argon's weight | `out/vent.md` |
 | [`checks/deck_lay.py`](checks/deck_lay.py) | how wide a machined deck's reflection is, from its finish (a simple model; corrected Dec 29) | `out/deck_lay.md` |
 | [`checks/enclosure_light.py`](checks/enclosure_light.py) | loose light in the box on the dump and in a build; the view through an open port | `out/enclosure_light.md` |
@@ -1174,8 +1221,8 @@ claim ([`claims-lso.md`](claims-lso.md)), the EHS documents claim by claim ([`cl
 comparison with the system review, after my findings were pushed
 ([`compare-system-review.md`](compare-system-review.md)), the independent beam-reach calculation
 ([`reach-check.md`](reach-check.md)), the cold re-read of this report ([`reread.md`](reread.md)), a second re-read
-after its corrections ([`reread2.md`](reread2.md)) and an independent model of the lid's burn-through (below, when
-it is in). Each file says
+after its corrections ([`reread2.md`](reread2.md)) and an independent model of the lid's burn-through
+([`lid-independent.md`](lid-independent.md)). Each file says
 what was read at first hand and what was not. The literature helper started two helpers of its own without being
 asked, so for about 15 minutes four were running, against the request's limit of two. Later briefs forbade it.
 
@@ -1183,8 +1230,10 @@ What the checking helpers did not reach, so nobody takes them for more than they
 check `literature.md`, the insides of the heat models, about half the fault table's rows or the commits table. The
 second covered the fault rows and the commits table, but not the bodies of F1, F3, F4, F6, F7 and F9 again, nor
 `literature.md`, the two claims files or the comparison file. The reach check could not settle the lens's exit
-pupil or the head's hard stop. Nobody but me has checked F12 and fault row 37, which were added after both
-re-reads began.
+pupil or the head's hard stop. The independent lid model holds the absorptance constant through each run, as I
+asked it to, and so do mine: none of the three follows a face whose absorptance rises as it heats, oxidizes and
+melts, and no published test exists at the lid's conditions. Nobody but me has checked F12 and fault row 37,
+which were added after both re-reads began.
 
 ## The cold pass, as first pushed (commit 01a8de0a)
 
