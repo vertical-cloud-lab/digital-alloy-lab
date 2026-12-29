@@ -20,7 +20,27 @@ ORDER = ["known, fixed", "known, partly fixed", "known, still open", "new"]
 WRONG = "earlier conclusion looks wrong"
 
 # id -> (label, where, note): my own labels. They replace the joined label for that id.
-OWN = {}
+OWN = {
+    "C-01b": ("new", "", "As corrected on Dec 28 (the deck plate's stud holes drawn two ways). No earlier review has it; "
+              "the Dec 19 review treated a same-size box as a drop-in."),
+    "C-21a": ("known, still open", "PR 556 control/xy2-100/README.md lines 387-391 (6b4855a3); system review S12, "
+              "checks/refused_layers.json", "My count equals theirs to the layer (216 and 298 of 500; 242 of 366). "
+              "PR 556's supervisor now stops such a program at the recipe check; the programs are unchanged."),
+    "C-21b": ("new", "", "The system review ran PR 508's ladder_layer(), not the two committed ladder programs; "
+              "PR 294's own program_limits.csv passes both at 400 W and 355 W."),
+    "C-22": ("known, still open", "shop/rubber-duck-dec18.md section 2, What to do 6 (lines 615-624), and section 6, "
+             "What to do 7; ablation README lines 73-79", "The Dec 19 review wrote the 30 mm rule into "
+             "process/README.md and asked for the tilt as a planned part. The software's 15 mm, the programs and "
+             "the missing tilt mount are unchanged. New here: the count of each program's length inside 30 mm."),
+    "C-23": ("known, still open", "assumptions-audit/assumptions.csv LAS-10; shop/rubber-duck-dec18.md lines 396, "
+             "467, 518", "The assumptions audit marked it inconsistent; the Dec 19 review simulated with the "
+             "uncoated slide and left the order alone. Nobody decided."),
+    "C-24": ("known, still open", "shop/rubber-duck-dec18.md section 5, What to do 7 (line 1094)",
+             "'move PR 506's water cable's switch from the head's return to the laser's line': not done in "
+             "io-list.csv or PR 506."),
+    "C-25": ("known, still open", "shop/rubber-duck-dec18.md section 2 (lines 434-449) and What to do 5 (line 613)",
+             "The optics note carries the correction; cad/ft_checks.py does not."),
+}
 
 
 def load(name):
