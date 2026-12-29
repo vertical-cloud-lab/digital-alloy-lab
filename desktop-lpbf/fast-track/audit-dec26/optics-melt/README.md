@@ -963,7 +963,10 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     why. The cause is the cut: where the foot falls within about 27 µm of a vector's end, one half is a sliver
     that the firmware's still-exposure rule (FW-5) refuses. My count of single marks under that length is 72
     layers as committed and 236 turned, 340 new slivers in all (`short_marks.py`). `backref._turn` drops only
-    halves of exactly zero length; it should not cut within about 0.05 mm of an end.
+    halves of exactly zero length; it should not cut within about 0.05 mm of an end. F2's hatch angles do not
+    change this: as committed, 18 of the 66 layers already hatched 50° to 60° either side of the bar's axis have
+    a mark under 27 µm at a corner, against 72 of 366 over all angles. The hatch generator should drop such
+    slivers whatever the angle.
   - F5 needs either a parked exposure or a marked Ø0.5 mm circle at S2, close to the firmware's short-mark and
     still-exposure rules (FW-5) and its longest gate-on time (in FW-8's limits block).
   - F14: the calibration grid in PR 556's `fieldcal.py` needs the keep-out, and should go through the
@@ -1116,7 +1119,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `build_file_checks.py` | three readings of the committed build files: each part's distance from the lens axis against the 15 mm keep-out and the interim 30 mm rule; the laser energy a T3 layer puts into the plate and the layer time the design's heat figure then allows; where hatch ends sit against the contour's path | 666,456 vectors, as the other scripts and the repo's table give; 8,206 J a layer against the design's 8.3 kJ |
 | `red_scale.py` | how much shorter a lens made for 1,064 nm is in the guide laser's red, for six glasses and three guide wavelengths | each dispersion formula returns the catalog index n_d to 1e-5 |
 | `pads_seam.py` | the inward rule on PR 508's six commissioning pads, at several hatch angles | none beyond `inward_seam.py`'s |
-| `short_marks.py` | marks short enough to be refused as still exposures, per layer, before and after the inward rule | 72 and 236 layers against the 84 and 242 that PR 653's review reports with its fuller rule |
+| `short_marks.py` | marks short enough to be refused as still exposures, per layer, before and after the inward rule, and by hatch angle as committed | 72 and 236 layers against the 84 and 242 that PR 653's review reports with its fuller rule |
 | `seam_angles.py` | the hatch angles at which the inward rule's seam misses each gauge section, for the flat and the upright bars | the rule itself on generated hatches: 180, 69, 0 and 0 end pairs a layer at 0°, 30°, 53° and 127° |
 
 Run each with Python 3, numpy and scipy (matplotlib for the figure): `python <script>`; outputs go to `out/`.

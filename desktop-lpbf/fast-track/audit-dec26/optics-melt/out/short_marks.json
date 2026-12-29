@@ -12,5 +12,23 @@
   "before": 432,
   "after": 772
  },
- "layers": 366
+ "layers": 366,
+ "as_committed_by_hatch_angle_deg": {
+  "0 to 10 and 170 to 180": {
+   "layers": 64,
+   "with_a_short_mark": 0
+  },
+  "10 to 30 and 150 to 170": {
+   "layers": 121,
+   "with_a_short_mark": 30
+  },
+  "30 to 50 and 130 to 150": {
+   "layers": 115,
+   "with_a_short_mark": 24
+  },
+  "50 to 60 and 120 to 130 (F2's bands)": {
+   "layers": 66,
+   "with_a_short_mark": 18
+  }
+ }
 }

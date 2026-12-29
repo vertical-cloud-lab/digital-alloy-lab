@@ -30,12 +30,16 @@ n_layers = len(ptr) - 1
 rows = dict(before=0, after=0, new_layers=0)
 short_before = short_after = 0
 new_short_from_cut = 0
+angle, short_as_committed = [], []         # per layer: the hatch angle from +x, and whether it has a short mark
 for i in range(n_layers):
     a, b = int(ptr[i]), int(ptr[i + 1])
     s, k = segs[a:b], kind[a:b]
     L = np.hypot(s[:, 2] - s[:, 0], s[:, 3] - s[:, 1])
     lim = np.where(k == 0, l_min(V_HATCH), l_min(V_CONT))
     sb = int(((L < lim) & (L > 0)).sum())
+    d = (s[:, 2:] - s[:, :2])[k == 0]
+    angle.append(float(np.median(np.degrees(np.arctan2(d[:, 1], d[:, 0])) % 180)))
+    short_as_committed.append(sb > 0)
     t, kt, src, feet, fsrc = S.turn(s, k)
     Lt = np.hypot(t[:, 2] - t[:, 0], t[:, 3] - t[:, 1])
     limt = np.where(kt == 0, l_min(V_HATCH), l_min(V_CONT))
@@ -45,8 +49,16 @@ for i in range(n_layers):
     rows["before"] += sb > 0
     rows["after"] += sa > 0
     rows["new_layers"] += (sa > 0) and (sb == 0)
+# As committed, by hatch angle: do the angles that F2 proposes for tensile builds (50 to 60 degrees either side of
+# the bar's axis) have more or fewer layers with a short mark than the rest?
+angle, short_as_committed = np.array(angle), np.array(short_as_committed)
+by_angle = {}
+for name, lo, hi in (("0 to 10 and 170 to 180", 0, 10), ("10 to 30 and 150 to 170", 10, 30), ("30 to 50 and 130 to 150", 30, 50),
+                     ("50 to 60 and 120 to 130 (F2's bands)", 50, 60.5)):
+    m = ((angle >= lo) & (angle < hi)) | ((angle > 180 - hi) & (angle <= 180 - lo))
+    by_angle[name] = dict(layers=int(m.sum()), with_a_short_mark=int(short_as_committed[m].sum()))
 out = dict(short_mark_limit_um=dict(hatch=l_min(V_HATCH) * 1e3, contour=l_min(V_CONT) * 1e3),
            layers_with_a_short_mark=rows, short_marks=dict(before=short_before, after=short_after),
-           layers=n_layers)
+           layers=n_layers, as_committed_by_hatch_angle_deg=by_angle)
 pathlib.Path(__file__).with_name("out").joinpath("short_marks.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))
