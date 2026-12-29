@@ -28,8 +28,11 @@ when the laser is armed.
 | Lid opened, 600 s | PR 510 joined with PR 556 | heat-up, 199.0 °C | homed at 1,030 s with the lid open | up to 202.5 °C | 1,634.9 s, as on PR 556 |
 | Lid opened, 1,031.4 s | the join | home | 15.5 mm and 28.7 mm | heaters stay on | 1,634.9 s |
 | E-stop, 1,031.4 s | the join | home | 15.5 mm and 28.7 mm | heaters off | 1,634.9 s |
+| E-stop, 1,031.4 s | PR 562 (85ab455) | home | 15.5 mm and 28.7 mm | heaters off | 1,634.9 s |
+| Lid opened, 1,031.4 s | PR 562 | home | 15.5 mm and 28.7 mm | heaters stay on | 1,634.9 s |
 
-The join is `/tmp/joined510`, made by `../harness/setup.sh`. The results are in `out/c38-*.json`.
+The join is `/tmp/joined510`, made by `../harness/setup.sh`. PR 562 is the third copy of the supervisor that would
+be merged (C-04). The results are in `out/c38-*.json`.
 
 What I read for this check, separately from the runs:
 
