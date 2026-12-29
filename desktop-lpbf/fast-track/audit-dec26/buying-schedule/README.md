@@ -930,13 +930,13 @@ From `out/list-vs-bom.md` (`checks/list_vs_bom.py`); measured on the files, noth
   A, from the canceled order's files, $553, at priority 4. Whoever rebuilds the list to merge any change file will
   therefore get the old board on it at the lowest priority; that line has to become round 6 at priority 1 (B8). New:
   a search of the earlier reviews found no mention of it.
-- **How this audit's change file merges (fourth pass).** The same script puts `out/jan4-changes-audit8.csv` in
-  the copy as a fourth reviewer's file and runs the builder again. All 153 rows are read without an error. 96
-  change the line they name, 31 are adds and become new lines as meant, 7 are conditional adds (the O2 sensor of
-  B18 and the six tool rows of B21) that become new conditional lines outside the total, and 19 name a line the
-  builder does not take as a target (a line another reviewer's file added, an alternative, or a line no longer
-  on the rebuilt list), so it adds them beside the old line. Those 19 need a hand edit; `out/merge-test.md`
-  lists them. The builder files every conditional add as C4; the tool rows ask for C1.
+- **How this audit's change file merges (fourth pass).** The same script puts `out/jan4-changes-audit8.csv` in the
+  copy as a fourth reviewer's file and runs the builder again. All 154 rows are read without an error. 96 change the
+  line they name, 31 are adds and become new lines as meant, 8 are conditional adds (the O2 sensor and the sample
+  pump of B18 and the six tool rows of B21) that become new conditional lines outside the total, and 19 name a line
+  the builder does not take as a target (a line another reviewer's file added, an alternative, or a line no longer
+  on the rebuilt list), so it adds them beside the old line. Those 19 need a hand edit; `out/merge-test.md` lists
+  them. The builder files every conditional add as C4; the tool rows ask for C1.
 
 ### 3.7 The list's leads against the leads the pages showed (third pass)
 
@@ -1775,7 +1775,7 @@ all, and the requests of finding 3 should go out this week, the question to the 
 117 EB shop (B21) among them. As it
 stands, about half the list by value (233 of 384 lines) can be placed as written; the other 151 lines each need
 something first (section 3.8). `out/jan4-changes-audit8.csv` has the line changes in the list's own columns, for
-whoever rebuilds it: in a trial merge 134 of its 153 rows went in as they stand and 19 need a hand edit
+whoever rebuilds it: in a trial merge 135 of its 154 rows went in as they stand and 19 need a hand edit
 (section 3.6).
 
 **For the machining that starts Jan 4 to 6:** 117 EB opens on Jan 6 (`shop/break-plan.md`), and by the repo's record
@@ -1811,7 +1811,7 @@ when everything else is on time).
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
 | `checks/no_vendor_sellers.py`, `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md` | a seller for each line with no vendor (a helper's reads of Dec 29, with its notes), recounted against the list; `out/dk-no-vendor-recheck.jsonl` and `out/mouser-no-vendor-recheck.jsonl` are my own re-read of 13 of its rows |
-| `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (153 rows): a proposal, applied to nothing |
+| `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (154 rows): a proposal, applied to nothing |
 | `checks/merge_test.py` | the list's builder run in a temporary copy: the committed list against a rebuild, and a trial merge of the change file; `out/merge-test.md` |
 | `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, and the last API read of the substitutes and the few-left parts |
 | `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |

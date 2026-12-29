@@ -208,6 +208,13 @@ OWN = [
          item="Percent-range O2 transmitter for the box (a second OX-6)", price_each_usd="553.50",
          price_label="parts.csv G6", need_by="2027-01-21", need_for="FT-0 purge and heat (F0b)",
          note="ONLY IF (B18): buy it, or name the control program copy that purges without it. The cap has no room for it."),
+    dict(priority="C", row="G8", vendor="(vendor to choose)", part_number="Alpha Omega PMP-24", qty="1",
+         item="Sample pump for the trace O2 analyzer, 24 VDC (or a small diaphragm pump from stock, the gas audit's "
+              "choice)", price_each_usd="791.00",
+         price_label="one seller's page, read Dec 29: $791.00, 'Usually ships in 6-8 weeks' (out/sample-pump.md)",
+         need_by="2027-01-21", need_for="FT-0 purge and heat (F0b)",
+         note="ONLY IF (B18): the analyzer has no pump fitted and its flow at the box's 5 to 10 mbar is under about "
+              "0.2 L/min (read it when the analyzer is unpacked). The cap plan puts it off with '1-5 days' to get one."),
     # B21: what the shop plan calls "not on the list, still needed". Each is bought only if the 117 EB shop has none.
     dict(priority="C1", row="tool (new)", vendor="(vendor to choose)", part_number="", qty="1",
          item="Benchtop abrasive blast cabinet with glass-bead media, for the top faces of the ten MK-05 substrate "

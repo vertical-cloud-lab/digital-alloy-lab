@@ -26,7 +26,7 @@ Lines on both whose priority, row, quantity, price or need-by differ: 1: A70 (ro
 
 ## 2. This audit's change file, merged as a fourth reviewer's file
 
-The builder read all 153 of the file's 153 rows without an error.
+The builder read all 154 of the file's 154 rows without an error.
 
 | the builder's reading of the row | found its line | rows |
 |---|---|---:|
@@ -36,10 +36,10 @@ The builder read all 153 of the file's 153 rows without an error.
 | CHANGE | yes | 76 |
 | DROP | no: added as a new line | 1 |
 | DROP | yes | 2 |
-| ONLY IF | no: added as a new line | 9 |
+| ONLY IF | no: added as a new line | 10 |
 | ONLY IF | yes | 18 |
 
-96 rows changed the line they name; 31 are adds and became new lines, as meant; 7 are conditional adds (ONLY IF rows that name no list line) and became new lines too, 0 of them counted in the total to buy; 19 name a line the builder does not take as a target, so it added them as new lines beside the old one. Those need a hand edit:
+96 rows changed the line they name; 31 are adds and became new lines, as meant; 8 are conditional adds (ONLY IF rows that name no list line) and became new lines too, 0 of them counted in the total to buy; 19 name a line the builder does not take as a target, so it added them as new lines beside the old one. Those need a hand edit:
 
 | list line | read as | row | part |
 |---:|---|---|---|
@@ -68,6 +68,7 @@ The conditional adds, and the priority the builder gave each:
 | row | part | priority on the merged list |
 |---|---|---|
 | G6 | Macurco OX-6 | C4 |
+| G8 | Alpha Omega PMP-24 | C4 |
 | K1 (tool) | 20685A14 | C4 |
 | K11 (tool) | 8555T12 | C4 |
 | K5 (tool) | 23585A111 | C4 |
@@ -80,4 +81,4 @@ The builder takes a change only on a line that comes from the cap plan and that 
 | | lines | lines to buy | to buy |
 |---|---:|---:|---:|
 | rebuilt, before this file | 413 | 385 | $26,124.10 |
-| with this file merged as it stands (the 19 loose rows doubled) | 470 | 410 | $24,875.93 |
+| with this file merged as it stands (the 19 loose rows doubled) | 471 | 410 | $24,875.93 |
