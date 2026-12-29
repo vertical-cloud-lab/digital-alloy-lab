@@ -991,6 +991,9 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
   round 4's do, and where the routed board's do in `kicad/`, which the Hammond 1590D design (`enclosure/`) was
   checked against: 20 of 20 positions equal (`scan-controller/pcb_mech.py`, run on the three `.kicad_pcb` files).
   So the box's cutouts, standoffs and cables carry over. The board itself was not reviewed.
+- The trace oxygen analyzer needs no hole in the box: it samples the vent line, its tee between the vent's ball
+  valve and the stub (PR 506, 2837a3a, `wiring/GAS.md` line 171). PR 517's gas monitoring adds no box hole either
+  (its HEPA taps are on the filter's housing; the helper's sweep).
 - The process fiber has a drawn route with supports on the Jan 4 list, bent at 145 mm against the 100 mm
   (unstressed) and 200 mm (stressed) the README cites from IPG's user guide; the guide itself was not read here.
 
