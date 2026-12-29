@@ -10,7 +10,7 @@ tensile bars, and what in this part of FT-1 could damage the laser or the head, 
   they change this topic, and PR 504 `cf54bf0` for the head plates' and collar's machine programs (F10). The
   other heads the request lists (PRs 498, 500, 506, 510, 511 and 649) were searched for the same subjects and
   change no finding. Every head the request names with a commit was still
-  at that commit when last checked (Dec 29, 02:56 UTC).
+  at that commit when last checked (Dec 29, 03:20 UTC).
 - **Findings F1 to F11 were written cold,** before I opened the earlier reviews (`shop/rubber-duck-dec18.md`,
   called "the Dec 18 review" below, `assumptions-audit/`, `ablation/` and `study-rev-a1/review/system/`); that
   version is commits `af26180a` and `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
