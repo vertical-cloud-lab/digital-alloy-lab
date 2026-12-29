@@ -38,7 +38,7 @@ MK-18a,Guide-laser target stand,S1,print,-,-,none,,print,no,"already printed in 
 MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",S1,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),the anodized target itself,keep metal,no,
 MK-19,"Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",FT-0,flat (metal),the beam enclosure (laser guard); seal or gas-tightness,-,the beam enclosure (laser guard); seal or gas-tightness,"window seat in the enclosure wall; monitoring, not in B, K or C",flat (metal),no,
 MK-20a,Camera post foot (bonded to the door or the top plate),FT-0,print,-,-,none,,print,no,"already a print; monitoring, deferred in B, K and C"
-MK-20c,"Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",FT-0,print,-,-,none,,print,no,"already a print; monitoring, deferred in B, K and C"
+MK-20c,"Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube)",FT-0,print,-,-,none,,print,no,"already a print; monitoring, deferred in B, K and C"
 MK-22a,Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face,S1,keep metal,stiffness or precision; scattered 1070 nm light,scattered 1070 nm light,stiffness or precision,"photodiode alignment; dichroic leak; monitoring, not in B, K or C",keep metal,no,
 MK-22b,"Collimator clamp block, hung under the front cross-beam",S1,keep metal,stiffness or precision,-,stiffness or precision,holds the 400 W collimator: pointing and heat,keep metal,no,
 MK-24,T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM),FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,

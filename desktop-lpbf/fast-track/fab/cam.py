@@ -44,8 +44,8 @@ ROT = {"+Z": ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "-Z": ((1, 0, 0), (0, -1, 0), (0
        "+Y": ((1, 0, 0), (0, 0, -1), (0, 1, 0)), "-Y": ((-1, 0, 0), (0, 0, -1), (0, -1, 0))}
 UP_OF = {"-z": "+Z", "+z": "-Z", "-x": "+X", "+x": "-X", "-y": "+Y", "+y": "-Y"}
 AXIS_I = {"x": 0, "y": 1, "z": 2}
-STEP = {1: 3.0, 2: 6.0, 3: 3.0, 4: 1.0, 5: 0.5, 6: 10.0}       # step-downs (pockets, profiles), mm
-ADAPT_STEP = {2: 12.0, 3: 6.0, 4: 2.0, 6: 19.0}                  # Adaptive step-downs (small radial stepover)
+STEP = {1: 3.0, 2: 6.0, 3: 3.0, 4: 1.0, 5: 0.5, 6: 10.0, 10: 2.0}   # step-downs (pockets, profiles), mm (10: issue 486)
+ADAPT_STEP = {2: 12.0, 3: 6.0, 4: 2.0, 6: 19.0, 10: 6.0}         # Adaptive step-downs (small radial stepover)
 
 
 def rot(up, p):

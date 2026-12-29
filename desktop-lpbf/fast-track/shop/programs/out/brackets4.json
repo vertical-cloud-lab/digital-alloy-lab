@@ -1,0 +1,58 @@
+[
+ {
+  "program": "O10936",
+  "name": "MK-09c_A4",
+  "source": "MK-09c_A",
+  "brackets": [
+   {
+    "offset": "G54",
+    "cutting_moves": 4,
+    "same_as_single": true
+   },
+   {
+    "offset": "G55",
+    "cutting_moves": 4,
+    "same_as_single": true
+   },
+   {
+    "offset": "G56",
+    "cutting_moves": 4,
+    "same_as_single": true
+   },
+   {
+    "offset": "G57",
+    "cutting_moves": 4,
+    "same_as_single": true
+   }
+  ],
+  "rapid_problems": []
+ },
+ {
+  "program": "O10937",
+  "name": "MK-09c_B4",
+  "source": "MK-09c_B",
+  "brackets": [
+   {
+    "offset": "G54",
+    "cutting_moves": 2,
+    "same_as_single": true
+   },
+   {
+    "offset": "G55",
+    "cutting_moves": 2,
+    "same_as_single": true
+   },
+   {
+    "offset": "G56",
+    "cutting_moves": 2,
+    "same_as_single": true
+   },
+   {
+    "offset": "G57",
+    "cutting_moves": 2,
+    "same_as_single": true
+   }
+  ],
+  "rapid_problems": []
+ }
+]

@@ -1,0 +1,781 @@
+{
+ "source": "ft_model S2, FT-0, FT-1 (cad/ft_model.py), fab/parts.py, mon_parts.py, ef_safety.py, ef_saginaw.py",
+ "box": {
+  "x": [
+   -231.20000000000002,
+   175.20000000000002
+  ],
+  "y": [
+   -107.40000000000005,
+   197.40000000000003
+  ],
+  "floor_out": -64.605,
+  "floor_in": -62.7,
+  "rim": 138.595,
+  "t": 1.9049999999999998,
+  "door_x": [
+   -224.85000000000002,
+   168.85000000000002
+  ],
+  "door_y": [
+   -100.28999999999999,
+   194.99000000000004
+  ],
+  "door_out": 165.725,
+  "door_in": 163.82,
+  "door_pan": 20.960000000000008,
+  "door_bottom": 144.765
+ },
+ "holes": [
+  {
+   "face": "left",
+   "kind": "round",
+   "d": 14.6,
+   "c": [
+    0.0,
+    -87.8,
+    8.0
+   ],
+   "axis": 0,
+   "name": "3/8 in. feed bulkhead union (Brennan N2700-LN-06-06-SS)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "right",
+   "kind": "round",
+   "d": 25.5,
+   "c": [
+    0.0,
+    0.0,
+    -33.7
+   ],
+   "axis": 0,
+   "name": "M25 gland, the dump's water lines (E8)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "left",
+   "kind": "round",
+   "d": 28.0,
+   "c": [
+    0.0,
+    0.0,
+    61.44
+   ],
+   "axis": 0,
+   "name": "light port (MK-21a, MON2)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "right",
+   "kind": "round",
+   "d": 19.5,
+   "c": [
+    0.0,
+    54.25,
+    8.5
+   ],
+   "axis": 0,
+   "name": "1/2 in. exhaust bulkhead union (Brennan N2700-LN-08-08-SS)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "right",
+   "kind": "round",
+   "d": 25.5,
+   "c": [
+    0.0,
+    115.0,
+    -33.7
+   ],
+   "axis": 0,
+   "name": "M25 gland, the dump's water lines (E8)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "back",
+   "kind": "round",
+   "d": 19.5,
+   "c": [
+    -170.0,
+    0.0,
+    8.5
+   ],
+   "axis": 1,
+   "name": "1/2 in. exhaust bulkhead union (Brennan N2700-LN-08-08-SS)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "back",
+   "kind": "round",
+   "d": 16.0,
+   "c": [
+    -125.4,
+    0.0,
+    40.0
+   ],
+   "axis": 1,
+   "name": "M16 cable gland",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "back",
+   "kind": "round",
+   "d": 16.0,
+   "c": [
+    -95.0,
+    0.0,
+    -10.0
+   ],
+   "axis": 1,
+   "name": "M16 cable gland",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 28.0,
+   "c": [
+    0.0,
+    0.0,
+    60.91
+   ],
+   "axis": 1,
+   "name": "light port (MK-21a, MON3)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "back",
+   "kind": "round",
+   "d": 5.16,
+   "c": [
+    110.0,
+    0.0,
+    30.0
+   ],
+   "axis": 1,
+   "name": "thermocouple union, 13/64 in. (box-air TC, Swagelok SS-100-61BT)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "floor",
+   "kind": "round",
+   "d": 5.5,
+   "c": [
+    -12.5,
+    -12.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "floor",
+   "kind": "round",
+   "d": 5.5,
+   "c": [
+    -12.5,
+    12.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "floor",
+   "kind": "round",
+   "d": 20.0,
+   "c": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": 2,
+   "name": "rod hole (MK-07 gland under it)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "floor",
+   "kind": "round",
+   "d": 5.5,
+   "c": [
+    12.5,
+    -12.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "floor",
+   "kind": "round",
+   "d": 5.5,
+   "c": [
+    12.5,
+    12.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "M5 gland screw (MK-07, inside its face seal)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 28.0,
+   "c": [
+    -95.0,
+    -50.0,
+    0.0
+   ],
+   "axis": 2,
+   "name": "camera port (MK-19b)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 94.0,
+   "c": [
+    0.0,
+    -6.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window bore (MK-02a/b/c stack)",
+   "source": "ft_model (cut)",
+   "states": [
+    "FT-0",
+    "FT-1",
+    "S2"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    55.0,
+    -6.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 0 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    38.890872965260115,
+    32.39087296526011,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 45 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    3.3677786976552213e-15,
+    48.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 90 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -38.89087296526011,
+    32.390872965260115,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 135 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -55.0,
+    -6.499999999999993,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 180 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -38.89087296526012,
+    -45.39087296526011,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 225 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -1.0103336092965664e-14,
+    -61.5,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 270 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    38.8908729652601,
+    -45.39087296526012,
+    0.0
+   ],
+   "axis": 2,
+   "name": "window stack M3 x 20 flat head, clearance (fab MK-02a holes A, at 315 deg)",
+   "source": "fab/parts.py MK-02a holes A (STK_R 55.0 about the window's center)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -110.20279579551078,
+    -65.20279579551077,
+    0.0
+   ],
+   "axis": 2,
+   "name": "MK-19b M3, clearance (camera port block, 225 deg)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK19B screws_r, mk19b_frame",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -79.79720420448923,
+    -65.20279579551078,
+    0.0
+   ],
+   "axis": 2,
+   "name": "MK-19b M3, clearance (camera port block, 315 deg)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK19B screws_r, mk19b_frame",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -79.79720420448922,
+    -34.79720420448923,
+    0.0
+   ],
+   "axis": 2,
+   "name": "MK-19b M3, clearance (camera port block, 45 deg)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK19B screws_r, mk19b_frame",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -110.20279579551078,
+    -34.79720420448923,
+    0.0
+   ],
+   "axis": 2,
+   "name": "MK-19b M3, clearance (camera port block, 135 deg)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK19B screws_r, mk19b_frame",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "left",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    0.0,
+    -17.0,
+    44.43941007849428
+   ],
+   "axis": 0,
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "left",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    0.0,
+    -17.0,
+    78.43941007849428
+   ],
+   "axis": 0,
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "left",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    0.0,
+    17.0,
+    44.43941007849428
+   ],
+   "axis": 0,
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "left",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    0.0,
+    17.0,
+    78.43941007849428
+   ],
+   "axis": 0,
+   "name": "MK-21a M3, clearance (light port block, MON2)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -17.0,
+    0.0,
+    43.90756664815955
+   ],
+   "axis": 1,
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    -17.0,
+    0.0,
+    77.90756664815956
+   ],
+   "axis": 1,
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    17.0,
+    0.0,
+    43.90756664815955
+   ],
+   "axis": 1,
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 3.4,
+   "c": [
+    17.0,
+    0.0,
+    77.90756664815956
+   ],
+   "axis": 1,
+   "name": "MK-21a M3, clearance (light port block, MON3)",
+   "source": "cad/vendor/monitoring/mon_parts.py MK21 screws (+-17, +-17)",
+   "states": [
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 4.5,
+   "c": [
+    142.0,
+    0.0,
+    102.725
+   ],
+   "axis": 1,
+   "name": "lid switch D4NS-2CF, M4 x 40 clearance (lower lobe)",
+   "source": "cad/vendor/enclosure-frame/ef_safety.py SW holes; ef_parts.box_interlock at x 132.0, datum z 102.72",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "front",
+   "kind": "round",
+   "d": 4.5,
+   "c": [
+    122.0,
+    0.0,
+    102.725
+   ],
+   "axis": 1,
+   "name": "lid switch D4NS-2CF, M4 x 40 clearance (lower lobe)",
+   "source": "cad/vendor/enclosure-frame/ef_safety.py SW holes; ef_parts.box_interlock at x 132.0, datum z 102.72",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "square",
+   "d": 20.12,
+   "r": 5.0,
+   "c": [
+    -188.0,
+    -43.14,
+    0.0
+   ],
+   "axis": 2,
+   "name": "latch cutout, SCE-DLSBB moved to the door's corner (STEP y -160)",
+   "source": "cad/vendor/enclosure-frame/ef_saginaw.py LATCHES, latch_cut (0.792 in. square, R0.197)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  },
+  {
+   "face": "door",
+   "kind": "square",
+   "d": 20.12,
+   "r": 5.0,
+   "c": [
+    92.0,
+    -43.14,
+    0.0
+   ],
+   "axis": 2,
+   "name": "latch cutout, SCE-DLSBB moved to the door's corner (STEP y +120)",
+   "source": "cad/vendor/enclosure-frame/ef_saginaw.py LATCHES, latch_cut (0.792 in. square, R0.197)",
+   "states": [
+    "S2",
+    "FT-0",
+    "FT-1"
+   ]
+  }
+ ],
+ "saginaw_latch": {
+  "c": [
+   -28.0,
+   -43.14
+  ],
+  "a": 20.12,
+  "r": 5.0
+ },
+ "window": {
+  "c": [
+   0.0,
+   -6.5
+  ],
+  "ring_r": 60.0,
+  "bore_r": 47.0,
+  "stk_r": 55.0
+ },
+ "ground_stud_wall": [
+  -126.40000000000002,
+  182.79500000000002,
+  101.79499999999997,
+  -120.10000000000001,
+  195.495,
+  108.09500000000001
+ ]
+}

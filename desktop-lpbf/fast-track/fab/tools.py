@@ -36,6 +36,10 @@ TOOLS = {
             d=2.0, flutes=2, rpm=5000, ipt=0.0003, length=15.0, edge=6.0),
     9: dict(name="1/8 in. (3.175 mm) 2-flute carbide end mill, long reach (2.5 in. reach, necked)", shape="endmill",
             d=3.175, flutes=2, rpm=8100, ipt=0.0006, length=66.0, edge=9.5),
+    # issue 486 (every-step video beat 2.0122): MK-15c's lead pocket is 28 mm deep from the -y face, past T3's 1 in.
+    # flutes, so a 1/4 in. end mill with 1-1/4 in. (31.75) flutes; chip load cut 20 % for its length (estimate)
+    10: dict(name="1/4 in. (6.35 mm) 3-flute carbide end mill, 1-1/4 in. flutes (long length of cut)", shape="endmill",
+             d=6.35, flutes=3, rpm=8100, ipt=0.0012, length=44.0, edge=31.75),
 }
 # drills by diameter (jobber length unless noted); T numbers 20+
 DRILL_D = [1.6, 2.0, 2.05, 2.2, 2.4, 2.5, 3.3, 3.4, 4.2, 4.5, 5.0, 5.5, 6.4, 6.6, 9.6, 10.0, 6.1,   # 6.1: v2 heaters
