@@ -1,0 +1,363 @@
+{
+ "made_by": "shop/mk-22b/mk22b.py",
+ "date": "2026-12-29",
+ "blanks": {
+  "A": "open",
+  "B": "open"
+ },
+ "numbers_used": {
+  "barrel_mm": 27.0,
+  "bore_mm": 27.1,
+  "bore_tolerance_mm": [
+   0.05,
+   0.0
+  ],
+  "holes_a_spacing_mm": [
+   70.0,
+   70.0
+  ],
+  "placeholders": [
+   "bore",
+   "holes A"
+  ]
+ },
+ "step": {
+  "file": "MK-22b.step",
+  "bytes": 34475,
+  "read_back": {
+   "bbox": [
+    -42.0,
+    42.0,
+    -42.0,
+    42.0,
+    0.0,
+    36.0
+   ],
+   "volume_mm3": 76877.6,
+   "cylinders": {
+    "D18.000 along z": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "D27.100 along z": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "D3.300 along y": [
+     [
+      24.0,
+      22.0
+     ]
+    ],
+    "D4.500 along y": [
+     [
+      24.0,
+      22.0
+     ]
+    ],
+    "D4.500 along z": [
+     [
+      -35.0,
+      0.0
+     ],
+     [
+      0.0,
+      -35.0
+     ],
+     [
+      0.0,
+      35.0
+     ],
+     [
+      35.0,
+      0.0
+     ]
+    ],
+    "D42.000 along z": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "D8.000 along z": [
+     [
+      -38.0,
+      -38.0
+     ],
+     [
+      -38.0,
+      38.0
+     ],
+     [
+      38.0,
+      -38.0
+     ],
+     [
+      38.0,
+      38.0
+     ]
+    ]
+   }
+  },
+  "matches_the_drawing": true,
+  "mass_g": 207.6
+ },
+ "drawing": {
+  "file": "MK-22b.pdf",
+  "pages": 1,
+  "bytes": 58531
+ },
+ "stock": {
+  "bar_mm": 88.9,
+  "sawn_mm": 40.0,
+  "over_the_flange_a_side_mm": 2.45,
+  "to_face_each_end_mm": 2.0,
+  "on_the_jan4_list": "line L042: 2 in. (50.8 mm), one blank",
+  "asked_for": "4 in. (101.6 mm): two 40 mm blanks and 21.6 mm for the saw cut and squaring"
+ },
+ "setup_c_holder_P04": {
+  "hole_axis_to_flange_face_mm": 14.0,
+  "flange_edge_above_boss_top_mm": 36.0,
+  "reference_program": {
+   "tool": "3.3 mm jobber drill",
+   "stick_out": 42.0,
+   "tip_y": -7.49
+  },
+  "tip_below_boss_top_mm": 13.49,
+  "nose_below_flange_edge_mm": 7.49,
+  "largest_nose_dia_that_misses_mm": 28.0,
+  "rule": {
+   "max_dia_near_the_tip_mm": 24.0,
+   "radial_clearance_mm": 2.0,
+   "axial_clearance_mm": 3.0,
+   "formula": "slim length from the tip >= 36.0 + depth below the boss's top face + 3.0",
+   "slim_length_for_the_3p3_drill_mm": 52.5
+  },
+  "cases": [
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 19.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 4.5,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 22.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 3.0,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 24.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 2.0,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 28.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 0.0,
+    "overlap_mm3": 0.0,
+    "verdict": "touches"
+   },
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 34.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 0.0,
+    "overlap_mm3": 294.4,
+    "verdict": "hits"
+   },
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 42.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 0.0,
+    "overlap_mm3": 1136.7,
+    "verdict": "hits"
+   },
+   {
+    "stick_out_mm": 42.0,
+    "nose_dia_mm": 50.0,
+    "nose_at_part_y": 34.51,
+    "gap_mm": 0.0,
+    "overlap_mm3": 1988.2,
+    "verdict": "hits"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 19.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 4.53,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 22.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 3.04,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 24.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 2.06,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 28.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 0.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 34.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 0.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 42.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 0.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 50.0,
+    "nose_dia_mm": 50.0,
+    "nose_at_part_y": 42.51,
+    "gap_mm": 0.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 19.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 7.11,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 22.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 6.27,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 24.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 5.86,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 28.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 5.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 34.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 5.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 42.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 5.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   },
+   {
+    "stick_out_mm": 55.0,
+    "nose_dia_mm": 50.0,
+    "nose_at_part_y": 47.51,
+    "gap_mm": 5.51,
+    "overlap_mm3": 0.0,
+    "verdict": "clear"
+   }
+  ]
+ },
+ "bore_stop_O8": {
+  "rough_no_larger_than_mm": 25.0,
+  "photo_band_mm": [
+   25.6,
+   29.5
+  ],
+  "finish_to": "row L8's largest reading + 0.10, +0.05/0",
+  "clamp": {
+   "wall_mm": 7.45,
+   "slit_long_mm": 26.0,
+   "stiffness_N_per_mm": 785,
+   "loosest_fit_on_dia_mm": 0.15,
+   "slit_closes_by_mm": 0.47,
+   "slit_width_mm": 1.5,
+   "force_to_close_N": 370,
+   "m4_preload_at_2Nm_N": 2500,
+   "note": "free-ring estimate; the 2 mm left under the slit stiffens the lower end, so the grip is at the sleeve's open end"
+  }
+ },
+ "same_piece_as_the_fab_pack": {
+  "fab_parts_py": {
+   "volume_mm3": 76874.4,
+   "only_in_one_mm3": 3.223,
+   "where": "x -13.55 to 13.55, y -13.55 to 13.55, z 2.99 to 3.00",
+   "note": "the fab pack models the bore 0.01 mm into the lip; here the lip is 3.00"
+  },
+  "fab_out_xometry_step_MK-22b-pr364": {
+   "volume_mm3": 76874.4,
+   "only_in_one_mm3": 3.223,
+   "where": "x -13.55 to 13.55, y -13.55 to 13.55, z 2.99 to 3.00",
+   "note": "the fab pack models the bore 0.01 mm into the lip; here the lip is 3.00"
+  },
+  "flat_out_step-machined_MK-22b": {
+   "bbox": [
+    -40.0,
+    40.0,
+    -36.0,
+    31.5,
+    0.0,
+    25.4
+   ],
+   "volume_mm3": 97262.1,
+   "cylinders": [
+    "D11.000 along y",
+    "D40.100 along z",
+    "D5.500 along x",
+    "D6.600 along y",
+    "D9.500 along x"
+   ],
+   "note": "an older piece under the same number (a clamp block with a 40.1 mm bore): not this part"
+  }
+ }
+}

@@ -33,12 +33,17 @@
   },
   {
    "key": "header",
-   "saves": 415,
+   "saves": 474,
    "recommend": true
   },
   {
    "key": "tall",
    "saves": 277,
+   "recommend": true
+  },
+  {
+   "key": "pvc",
+   "saves": 150,
    "recommend": true
   },
   {
@@ -88,11 +93,11 @@
   }
  ],
  "recommended_cuts_usd": [
-  2940,
-  3090
+  3149,
+  3299
  ],
  "after_recommended_usd": [
-  36749,
-  38356
+  36541,
+  38148
  ]
 }

@@ -31,8 +31,9 @@ Each saving is the goods' price; where a cut removes a whole vendor order its sh
 | cut | saves | what it costs us | recommended |
 |---|---:|---|---|
 | Use the bench already in CB 154 (`L102`) | $769 and $150 to $300 of freight | Nothing if it passes PR 562's checks (flat, stiff, 72 x 36 in. clear). Check it before Jan 4: if it fails, the bench is a freight item and S1 slips by its lead time. | **yes** |
-| Two-cylinder header later (`L322`, `L331`, `L332`, `L333`) | $415 | A three-bar T3 build uses about 1.6 cylinders, so it needs a cylinder change mid-build until the header is bought; the first builds on the Ø40 bed do not. It needs the industrial hygienist's OK in any case. The sellers' pages today show the header and station valve about $320 above the list's prices, so buying it later costs about $720, not $400. | **yes** |
+| Two-cylinder header later (`L322`, `L329`, `L330`, `L331`, `L332`, `L333`) | $474 | A three-bar T3 build uses about 1.6 cylinders, so it needs a cylinder change mid-build until the header is bought; the first builds on the Ø40 bed do not. It needs the industrial hygienist's OK in any case. The sellers' pages today show the header and station valve about $320 above the list's prices, so buying it later costs about $720, not $400. | **yes** |
 | Tall Ø40 module's own parts later (`M-TALL-HEATERS`, `A8-A50-PR-562`, `A8-A51-PR-562`, `A8-A52-PR-562`, `A8-A53-PR-562`) | $277 | Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway). | **yes** |
+| A plumbing supplier's offcut in place of McMaster-Carr's 2 ft of 12 in. PVC pipe (`L028`) | $150 | A call or a visit. The reel needs one 50 mm ring, so any offcut of 12 in. Schedule 40 pipe 60 mm or longer does. If none turns up by Jan 8, buy McMaster-Carr's 2 ft length (about $200, next day). | **yes** |
 | First builds without the monitoring thermocouples (`MON6-TC`) | $290 | The supervisor stops in its first second without them (TC_OPEN), and they are its only readings of a fouled cover slide (the window ring), a stray beam on the beam tube and box air over the stages' 50 °C rating. Cutting them means a software switch that turns those three protections off. Audits 4 (H-2) and 7 (C-01) put them first under the cap. | no |
 | Ask EHS and the atomizer lab before buying the Class D agent, the flame-resistant coats and the non-sparking scoop and dustpan (`L342`, `L339`, `L369`, `L360`) | $1,249 | Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not, except the dustpan, which its seller shows out of stock today. The ask is in the EHS message. | **yes** |
 | Door switches from Sager instead of Digi-Key | $81 | One more vendor order (about $10 of shipping, already taken off the saving's worth); Sager showed 4 in stock on Dec 28, not re-read. | **yes** |
@@ -43,12 +44,12 @@ Each saving is the goods' price; where a cut removes a whole vendor order its sh
 | Eight of the ten 45 degree frame supports (PR 564's ablation study) | $218 | A softer frame, where audit 2 M-14 already finds the portal's first mode low and asks for more bracing, not less. | no |
 | Uncoated chamber window (#17-561) in place of the coated one | $310 | About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Eleven in stock. | no |
 
-**With the recommended set** ($2,940 to $3,090): $36,749 to $38,356 all in, over by $1,749 to $3,356. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
+**With the recommended set** ($3,149 to $3,299): $36,541 to $38,148 all in, over by $1,541 to $3,148. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
 
 Two ways to close the rest, both Sterling's call:
 
-1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $33,807 to $35,415 (under by $1,193 to over by $415); the supplies in the recommended cuts are counted once.
-2. **Take the cuts marked no as well** (about $1,645 more): $35,104 to $36,711 (over by $104 to over by $1,711). I would not: each of them gives up something the audits asked for, as its row says.
+1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $33,599 to $35,206 (under by $1,401 to over by $206); the supplies in the recommended cuts are counted once.
+2. **Take the cuts marked no as well** (about $1,645 more): $34,896 to $36,503 (under by $104 to over by $1,503). I would not: each of them gives up something the audits asked for, as its row says.
 
 The decision sheet (`audit-dec26/fixes/decisions.md`) carries the cuts as one decision with a date.
 

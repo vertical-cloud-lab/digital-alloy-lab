@@ -1,0 +1,374 @@
+diff --git a/desktop-lpbf/fast-track/control/README.md b/desktop-lpbf/fast-track/control/README.md
+index 6b185467..15aff72b 100644
+--- a/desktop-lpbf/fast-track/control/README.md
++++ b/desktop-lpbf/fast-track/control/README.md
+@@ -148,12 +148,19 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
+ - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
+   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
+   progress is logged incomplete.
++- **The lid and the E-stop count before the laser is armed too** (the Dec 26 controls audit, C-38). An open lid is a
++  fault from the purge to the end of the build, and in any stage move outside a build (`Supervisor.move` asks before
++  it commands the stage, and stops it if the lid opens on the way). The log names the lid. An E-stop has no input of
++  its own on this I/O list: it shows as the heater contactor off while heat is commanded, so one pressed with the
++  heaters off and the laser not armed is not seen until `ESTOP_OK` is wired (PR 510; the check reads it when it is
++  there). In the cooldown and the vent the heaters are off and no stage is commanded, so an open lid is logged as a
++  warning and the gas sequence runs on. `commission.chain_proof_test` opens both on purpose and is exempt.
+ 
+ ### 1.2 Faults (each has a test in `tests/test_faults.py`, the loop's in `tests/test_loop.py`)
+ 
+ | Code | Detected by | The hardware acts on its own |
+ |---|---|---|
+-| INTERLOCK_OPEN | G9SE status output low | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low |
++| INTERLOCK_OPEN | while armed: G9SE status output low. Armed or not, from the purge to the end of the build and in any stage move: the lid's own input low (LID_CLOSED), or the heater contactor off with heat commanded (K1_ON: the E-stop's third contact). Tests in `tests/test_unarmed_stops.py` | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low. Nothing in hardware stops the stages: neither the lid nor the E-stop removes their 48 V |
+ | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
+ | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
+ | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`); or the Pico 2 controller's HEAD_STATUS fault or HEAD refusal | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
+diff --git a/desktop-lpbf/fast-track/control/ftctl/commission.py b/desktop-lpbf/fast-track/control/ftctl/commission.py
+index a05fb2b5..b32d316b 100644
+--- a/desktop-lpbf/fast-track/control/ftctl/commission.py
++++ b/desktop-lpbf/fast-track/control/ftctl/commission.py
+@@ -177,12 +177,16 @@ def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
+     operate(device, open) is the operator (or the simulation)."""
+     sup.m.laser.emission(False)
+     sup.armed = False                    # the chain is about to open on purpose
+-    out = []
+-    for dev in devices:
+-        sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
+-        operate(dev, True)
+-        dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
+-        operate(dev, False)
+-        sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
+-        out.append(dict(device=dev, opened_chain=dropped))
++    sup.chain_test = True                # and so are the lid and the E-stop: no lid or E-stop fault during the test
++    out = []                             # (Supervisor._check_lid_estop). Nothing here moves a stage
++    try:
++        for dev in devices:
++            sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
++            operate(dev, True)
++            dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
++            operate(dev, False)
++            sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
++            out.append(dict(device=dev, opened_chain=dropped))
++    finally:
++        sup.chain_test = False
+     return out
+diff --git a/desktop-lpbf/fast-track/control/ftctl/supervisor.py b/desktop-lpbf/fast-track/control/ftctl/supervisor.py
+index ee02705b..6b621c46 100644
+--- a/desktop-lpbf/fast-track/control/ftctl/supervisor.py
++++ b/desktop-lpbf/fast-track/control/ftctl/supervisor.py
+@@ -33,7 +33,7 @@ from .field import check_layer as field_check_layer, check_program as field_chec
+ from .hw.interfaces import Machine, ScanCardError
+ from .logger import BuildLog
+ from .scanprog import ScanProgram
+-from .states import S, StateMachine
++from .states import LAYER, S, StateMachine
+ 
+ # IPG YLR STA bits (YLR-series user guide, interface commands): faults the supervisor acts on
+ STA_FAULT_BITS = {1: "overheat", 6: "module disconnected", 19: "power supply failure", 24: "low temperature",
+@@ -42,6 +42,15 @@ STA_FAULT_BITS = {1: "overheat", 6: "module disconnected", 19: "power supply fai
+ STA_BACK_REFLECTION = 3
+ STA_EMISSION = 2
+ 
++# The lid and the E-stop, armed or not (the Dec 26 controls audit, finding C-38). A person may be at the box whenever
++# its lid is open or the E-stop is in, and neither device takes the stages' 48 V away, so the program is what stops
++# them. From the purge to the end of the build the plate is heated and the stages move without warning: an open lid is
++# a fault in these states whatever else is true. It is one in any other state too while heat is commanded, the laser
++# is armed or a stage is being moved (Supervisor.move). In COOLDOWN and VENT the heaters are off and no stage is
++# commanded, so an open lid there is logged as a warning and the gas sequence runs on.
++LID_STATES = frozenset({S.PURGE, S.HEAT, S.HOME, S.READY, S.DONE} | LAYER)
++K1_PICKUP_S = 1.0       # the heater contactor's feedback (K1_ON) is not asked about for this long after HEAT_EN goes on
++
+ 
+ MAX_PROPOSALS = 64                                  # more for one layer than a planner should send: none is considered
+ 
+@@ -90,6 +99,9 @@ class Supervisor:
+         self.armed = False
+         self.heating = False
+         self.scanning = False
++        self.moving = 0                 # stage moves this supervisor has commanded and is waiting on (move())
++        self.chain_test = False         # commission.chain_proof_test: the lid and the E-stop are opened on purpose
++        self._t_heat = -1e9             # when HEAT_EN last went on (K1_PICKUP_S)
+         self.snap: dict = {}
+         self.outputs = {}
+         self.stop_request: Optional[str] = None
+@@ -310,6 +322,8 @@ class Supervisor:
+             raise Fault(Code.STRAY_BEAM, f"beam tube {s['beam_tube']:.1f} C", t)
+         if s["box_air"] > th.box_air_fault_C:
+             raise Fault(Code.BOX_AIR_HOT, f"box air {s['box_air']:.1f} C (stages rated 50 C)", t)
++        if not self.chain_test:         # C-38: the lid and the E-stop count before the laser is armed too
++            self._check_lid_estop(t, s)
+         if self.armed:
+             if not s["SAFETY_OK"]:
+                 raise Fault(Code.INTERLOCK_OPEN, "safety relay open (lid, beam tube, E-stop, key or temperature "
+@@ -339,6 +353,28 @@ class Supervisor:
+             self._t_flags = t
+             self._check_axes(t)
+ 
++    def _check_lid_estop(self, t, s):
++        """C-38: stop the stages and the heaters, and say which device did it, in every state in which the program
++        heats or moves anything (LID_STATES and the comment above it). Before this the chain was first asked about in
++        arm(), after the heat-up and the homing, and nothing read LID_CLOSED.
++
++        The lid has its own input. The E-stop has one only where the I/O list carries ESTOP_OK (PR 510); without it
++        an E-stop shows as the heater contactor off while heat is commanded (K1_ON: the E-stop's third contact), so
++        an E-stop pressed with the heaters off and the laser not armed is not seen here."""
++        state = self.sm.state
++        if not s["LID_CLOSED"]:
++            if state in LID_STATES or self.armed or self.heating or self.moving:
++                raise Fault(Code.INTERLOCK_OPEN, f"lid open (LID_CLOSED low) in {state.value}: the stages and the "
++                                                 "heaters are stopped", t)
++            self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is commanded")
++        if not s.get("ESTOP_OK", True):
++            raise Fault(Code.INTERLOCK_OPEN, f"E-stop pressed (ESTOP_OK low) in {state.value}: the stages and the "
++                                             "heaters are stopped", t)
++        if self.heating and not s["K1_ON"] and t - self._t_heat >= K1_PICKUP_S:
++            raise Fault(Code.INTERLOCK_OPEN, f"heater contactor K1 is off with heat commanded, in {state.value}: the "
++                                             "E-stop is pressed (its third contact), or K1 or its coil supply has "
++                                             "failed. The stages and the heaters are stopped", t)
++
+     def _check_sta(self, t, sta: int, ready: bool = True):
+         if sta & (1 << STA_BACK_REFLECTION):
+             raise Fault(Code.BACK_REFLECTION, f"laser STA {sta:#010x}: high back reflection", t, dict(sta=sta))
+@@ -386,11 +422,21 @@ class Supervisor:
+         v = speed or getattr(ax, "vmax", 50.0)
+         a = accel or getattr(ax, "amax", 500.0)
+         planned = trapezoid_time(abs(target - ax.position()), v, a)
+-        ax.move_abs(target, speed, accel, wait=False)
+-        if not self.wait_until(lambda: not ax.busy(), planned + mo.move_timeout_margin_s):
+-            ax.stop()
+-            raise Fault(Code.STAGE_FAULT, f"{ax.name}: move to {target:.3f} mm overran {planned:.2f} s",
+-                        self.clock.now())
++        self.moving += 1
++        try:
++            self.poll()                 # C-38: the lid and the E-stop are asked about before the stage is commanded
++            ax.move_abs(target, speed, accel, wait=False)
++            if not self.wait_until(lambda: not ax.busy(), planned + mo.move_timeout_margin_s):
++                raise Fault(Code.STAGE_FAULT, f"{ax.name}: move to {target:.3f} mm overran {planned:.2f} s",
++                            self.clock.now())
++        except Fault:                   # an overrun, or a fault raised inside the wait: this stage stops here,
++            try:                        # whoever catches the fault (run()'s safe stop, or a commissioning routine)
++                ax.stop()
++            except Exception as e:                               # noqa: BLE001
++                self.log.event("error", "MOVE_STOP", f"{ax.name}.stop: {e}")
++            raise
++        finally:
++            self.moving -= 1
+         self._check_axes(self.clock.now())
+         err = ax.position() - target
+         if abs(err) > 0.05:
+@@ -448,6 +494,8 @@ class Supervisor:
+             z.set_sv(sp)
+             z.run(on)
+         self.set_out("HEAT_EN", on)
++        if on and not self.heating:
++            self._t_heat = self.clock.now()
+         self.heating = on
+         self.log.event("heaters", "ON" if on else "OFF")
+ 
+@@ -474,6 +522,7 @@ class Supervisor:
+         g, th, mo = self.cfg.gas, self.cfg.thermal, self.cfg.motion
+         t0 = self.clock.now()
+         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
++        self.poll()                     # C-38: an open lid stops the run here, before the argon valve opens
+         self.set_out("ARGON", True)
+         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
+             self.blower(True)
+@@ -537,6 +586,7 @@ class Supervisor:
+         self.times["ready_from_start_s"] = self.clock.now() - t0
+         t2 = self.clock.now()
+         self.sm.go(S.HOME, "home both stages hot, then to the build start")
++        self.poll()                     # C-38: the lid and the E-stop are asked about before the stages are commanded
+         self.m.piston.home(wait=False)
+         self.m.recoater.home(wait=False)
+         if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
+diff --git a/desktop-lpbf/fast-track/control/tests/test_faults.py b/desktop-lpbf/fast-track/control/tests/test_faults.py
+index 8e56db3e..f8bb7b44 100644
+--- a/desktop-lpbf/fast-track/control/tests/test_faults.py
++++ b/desktop-lpbf/fast-track/control/tests/test_faults.py
+@@ -42,6 +42,8 @@ def test_lid_opened_mid_scan(rig):
+     r = run_with(rig, 4, lambda w: setattr(w, "lid_closed", False))
+     r.assert_safe()
+     assert r.summary["fault"]["code"] == "INTERLOCK_OPEN"
++    assert "lid open" in r.summary["fault"]["message"]              # the lid's own input says which device (C-38)
++    r.clock.sleep(0.1)      # the program now stops on LID_CLOSED, before the simulated relay's next step
+     assert not r.w.g9se and not r.w.laser_ps          # the hard-wired chain dropped the laser on its own
+ 
+ 
+diff --git a/desktop-lpbf/fast-track/control/tests/test_unarmed_stops.py b/desktop-lpbf/fast-track/control/tests/test_unarmed_stops.py
+new file mode 100644
+index 00000000..549253b8
+--- /dev/null
++++ b/desktop-lpbf/fast-track/control/tests/test_unarmed_stops.py
+@@ -0,0 +1,172 @@
++"""The lid opened, or the E-stop pressed, while the laser is not armed (the Dec 26 controls audit, finding C-38).
++
++Before the fix the supervisor asked about the chain only while armed and nothing read LID_CLOSED: with either one
++during the home both stages finished their moves, and a lid opened in the heat-up left the plate heating. Neither
++device takes the stages' 48 V away, so the program is what stops them."""
++import pytest
++
++from ftctl import commission
++from ftctl.faults import Code, Fault
++from ftctl.states import S
++from ftctl.supervisor import K1_PICKUP_S
++
++
++def when_state(r, state, delay_s, fn):
++    """Run fn(world) delay_s after the supervisor enters `state`, and note where the machine was just before."""
++    seen = {}
++    prev = r.sup.sm.on_change
++
++    def inject(w):
++        seen.update(t=w.clock.now(), armed=r.sup.armed, piston=w.axes["piston"].pos, recoater=w.axes["recoater"].pos,
++                    plate=w.Tp, busy=[n for n, ax in w.axes.items() if ax.move is not None])
++        fn(w)
++
++    def hook(old, new, reason):
++        if prev:
++            prev(old, new, reason)
++        if new == state and not seen.get("armed_hook"):
++            seen["armed_hook"] = True
++            r.w.at(r.clock.now() + delay_s, inject)
++
++    r.sup.sm.on_change = hook
++    return seen
++
++
++def travel(r, seen):
++    return (abs(r.w.axes["piston"].pos - seen["piston"]), abs(r.w.axes["recoater"].pos - seen["recoater"]))
++
++
++def homed(r):
++    """Connected and both stages homed, with nothing armed and nothing heating: a commissioning bench."""
++    r.sup.connect()
++    for ax in (r.m.piston, r.m.recoater):
++        ax.home(wait=False)
++    assert r.sup.wait_until(lambda: not (r.m.piston.busy() or r.m.recoater.busy()), 60.0)
++    return r
++
++
++def open_lid(w):
++    w.lid_closed = False
++
++
++def press_estop(w):
++    w.estop_ok = False
++
++
++@pytest.mark.parametrize("what, fn, words", [("lid", open_lid, ("lid open", "LID_CLOSED")),
++                                             ("estop", press_estop, ("K1", "E-stop"))])
++def test_stops_while_the_stages_home(rig, what, fn, words):
++    r = rig()
++    seen = when_state(r, S.HOME, 0.5, fn)
++    r.run(3, finish=False)
++    r.assert_safe()                                   # nothing moving, heaters off, STOPPED
++    f = r.summary["fault"]
++    assert seen["armed"] is False and seen["busy"]    # it happened before arming, with a stage on its way
++    assert f["code"] == "INTERLOCK_OPEN" and "HOME" in f["message"]
++    assert all(w in f["message"] for w in words)      # the log says which device
++    assert f["t"] - seen["t"] <= 2 * r.cfg.poll_s + 1e-6
++    dp, dr = travel(r, seen)
++    assert dp < 1.0 and dr < 5.0                      # unfixed: the piston 7.75 mm and the recoater 53 mm (audit 7)
++    assert S.READY.value not in r.summary["states"]   # never armed
++
++
++def test_lid_opened_in_the_heat_up_stops_the_heaters(rig):
++    r = rig()
++    seen = when_state(r, S.HEAT, 60.0, open_lid)
++    r.run(3, finish=False)
++    r.assert_safe()
++    f = r.summary["fault"]
++    assert f["code"] == "INTERLOCK_OPEN" and "lid open" in f["message"] and "HEAT" in f["message"]
++    assert f["t"] - seen["t"] <= 1.0                  # the heat-up polls every 0.5 s
++    assert S.HOME.value not in r.summary["states"]    # unfixed: the plate went on to 200 C and the stages then homed
++
++
++def test_estop_in_the_heat_up_is_seen_on_the_heater_contactor(rig):
++    r = rig()
++    seen = when_state(r, S.HEAT, 60.0, press_estop)
++    r.run(3, finish=False)
++    r.assert_safe()
++    f = r.summary["fault"]
++    assert f["code"] == "INTERLOCK_OPEN" and "K1" in f["message"] and "E-stop" in f["message"]
++    assert f["t"] - seen["t"] <= 1.0
++    assert S.HOME.value not in r.summary["states"]
++
++
++def test_lid_open_at_the_start_stops_before_the_argon_valve_opens(rig):
++    r = rig()
++    r.w.lid_closed = False
++    r.run(3, finish=False)
++    r.assert_safe()
++    f = r.summary["fault"]
++    assert f["code"] == "INTERLOCK_OPEN" and "lid open" in f["message"] and "PURGE" in f["message"]
++    assert not r.m.io.out["ARGON"] and r.w.argon_used_L == 0.0
++
++
++def test_lid_opened_in_the_cooldown_is_a_warning_and_the_vent_runs_on(rig):
++    r = rig()
++    when_state(r, S.COOLDOWN, 30.0, open_lid)
++    s = r.run(2, finish=True)
++    assert s["result"] == "complete", s["fault"]
++    assert S.SAFE_TO_OPEN.value in s["states"]
++    warned = [e for e in r.log.events if e["kind"] == "warning" and e["code"] == "LID_OPEN"]
++    assert len(warned) == 1 and "COOLDOWN" in warned[0]["text"]
++
++
++def test_a_move_outside_a_build_is_refused_with_the_lid_open(rig):
++    """A commissioning move from IDLE: nothing is armed and nothing heats, and the lid is still asked about before
++    the stage is commanded."""
++    r = homed(rig())
++    x0 = r.m.piston.position()
++    r.sup.move(r.m.piston, x0 + 1.0)                  # lid closed: the move runs
++    assert abs(r.m.piston.position() - (x0 + 1.0)) < 0.05
++    r.w.lid_closed = False
++    with pytest.raises(Fault) as e:
++        r.sup.move(r.m.piston, x0 + 3.0)
++    assert e.value.code == Code.INTERLOCK_OPEN and "lid open" in e.value.message
++    assert abs(r.m.piston.position() - (x0 + 1.0)) < 1e-9 and not r.m.piston.busy()
++    assert r.sup.moving == 0
++
++
++def test_a_move_stops_its_stage_when_the_lid_opens_on_the_way(rig):
++    r = homed(rig())
++    x0 = r.m.recoater.position()
++    r.w.at(r.clock.now() + 0.3, open_lid)
++    with pytest.raises(Fault) as e:
++        r.sup.move(r.m.recoater, x0 + 60.0, 20.0)     # 3 s of travel
++    assert e.value.code == Code.INTERLOCK_OPEN
++    assert not r.m.recoater.busy()                    # move() stopped it, with no run() around it to do so
++    assert abs(r.m.recoater.position() - x0) < 12.0
++
++
++def test_k1_feedback_has_a_pickup_time_and_then_counts(rig):
++    """The contactor's feedback lags HEAT_EN: no fault inside K1_PICKUP_S, a fault once it has stayed off longer."""
++    r = rig()
++    snapshot = r.m.io.snapshot
++    stuck = {"on": False}
++
++    def lagging():
++        s = dict(snapshot())
++        if stuck["on"]:
++            s["K1_ON"] = False
++        return s
++
++    r.m.io.snapshot = lagging
++    r.sup.connect()
++    r.sup.heaters(True)
++    stuck["on"] = True
++    t0 = r.clock.now()
++    r.sup.wait_until(lambda: False, 0.8 * K1_PICKUP_S)                     # still inside the pickup time
++    with pytest.raises(Fault) as e:
++        r.sup.wait_until(lambda: False, K1_PICKUP_S)
++    assert e.value.code == Code.INTERLOCK_OPEN and "K1" in e.value.message
++    assert K1_PICKUP_S <= r.clock.now() - t0 <= K1_PICKUP_S + 2 * r.cfg.poll_s
++
++
++def test_the_chain_proof_test_still_opens_each_device(rig):
++    r = rig()
++    r.sup.connect()
++    r.sup.startup()
++    attr = {"estop": "estop_ok", "key": "key_on", "lid": "lid_closed", "beam_tube": "tube_closed"}
++    out = commission.chain_proof_test(r.sup, operate=lambda dev, opened: setattr(r.w, attr[dev], not opened))
++    assert [o["opened_chain"] for o in out] == [True] * 4
++    assert r.sup.chain_test is False                  # the exemption ends with the test

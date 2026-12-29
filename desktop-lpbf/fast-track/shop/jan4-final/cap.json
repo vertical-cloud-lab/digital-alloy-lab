@@ -143,6 +143,8 @@
    "title": "Two-cylinder header later",
    "ids": [
     "L322",
+    "L329",
+    "L330",
     "L331",
     "L332",
     "L333"
@@ -162,6 +164,14 @@
    ],
    "recommend": true,
    "costs": "Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway)."
+  },
+  {
+   "key": "pvc",
+   "title": "A plumbing supplier's offcut in place of McMaster-Carr's 2 ft of 12 in. PVC pipe (`L028`)",
+   "ids": [],
+   "saving": 150,
+   "recommend": true,
+   "costs": "A call or a visit. The reel needs one 50 mm ring, so any offcut of 12 in. Schedule 40 pipe 60 mm or longer does. If none turns up by Jan 8, buy McMaster-Carr's 2 ft length (about $200, next day)."
   },
   {
    "key": "mon6",
