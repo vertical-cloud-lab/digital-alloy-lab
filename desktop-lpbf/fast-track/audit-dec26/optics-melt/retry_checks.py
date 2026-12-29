@@ -14,6 +14,9 @@ it is a second, independent route to the same numbers. Inputs and where each com
   elbows, and the inner cone's tip 16.4 mm under the mouth (the report's F5 inputs: the distributor's drawing,
   the CAD's levels). The diverging lens is a thin lens of f = -12 mm in the converging cone of the f-theta lens.
 - The melt pool, 177 um wide and 83 um deep at 255 W and 1.25 m/s: the report's F9 (the design's is 176 x 83).
+- The committed programs `process/out/rung1_bare_plate.npz`, `rung2_single_tracks.npz`,
+  `build_first_coupons_15mm.npz` and `build_t3_three_bars_11mm.npz` (PR 294, 499a3a4, unchanged on this branch), read
+  as data for sections 5 to 7; the reduced section is ASTM E8 sub-size flat, 32 x 6 mm, centered on each blank.
 
 Run: python retry_checks.py  (writes out/retry_checks.json)
 """
