@@ -93,5 +93,41 @@
   "layer_60um": 0.842,
   "energy_J_per_mm3": 68.0,
   "energy_J_per_m": 204.0
+ },
+ "5_F10_rungs_inside_30mm": {
+  "rung1_bare_plate": {
+   "lines": 18,
+   "above_50W_inside_30mm": 9,
+   "their_powers_W": [
+    200.0,
+    300.0,
+    400.0
+   ],
+   "all_powers_W": [
+    50.0,
+    100.0,
+    200.0,
+    300.0,
+    400.0
+   ],
+   "nearest_mm": 17.25
+  },
+  "rung2_single_tracks": {
+   "lines": 25,
+   "above_50W_inside_30mm": 12,
+   "their_powers_W": [
+    255.0,
+    305.0,
+    355.0
+   ],
+   "all_powers_W": [
+    155.0,
+    205.0,
+    255.0,
+    305.0,
+    355.0
+   ],
+   "nearest_mm": 16.8
+  }
  }
 }

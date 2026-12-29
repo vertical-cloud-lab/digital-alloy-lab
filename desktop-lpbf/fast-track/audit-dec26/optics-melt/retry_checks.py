@@ -94,6 +94,24 @@ out["4_lack_of_fusion"]["energy_J_per_mm3"] = round(255.0 / (1250.0 * 0.10 * 0.0
 out["4_lack_of_fusion"]["energy_J_per_m"] = round(255.0 / 1.25, 1)
 
 
+# 5. F10: the committed rung programs against the interim rule "every line above 50 W goes 30 mm or more from the lens
+#    axis". The files are PR 294's (499a3a4, unchanged on this branch); each segment row is delta-coded in um, and each
+#    part's power is in the meta's pset name. The lines run along x through x = 0, so the nearest approach is |cy + 30|.
+import re
+PROG = Path(__file__).resolve().parents[2] / "process" / "out"
+f10 = {}
+for name in ("rung1_bare_plate", "rung2_single_tracks"):
+    d = np.load(PROG / f"{name}.npz", allow_pickle=False)
+    segs = np.cumsum(d["seg_delta_um"].astype(np.int64), axis=0) / 1000.0
+    meta = json.loads(str(d["meta"]))
+    assert np.allclose(segs[:, 1], segs[:, 3]) and np.allclose(segs[:, 0] + segs[:, 2], 0)   # lines along x, centred
+    rows = [(float(re.match(r"([\d.]+)W", q["pset"]).group(1)), abs(q["cy"] - axis[1])) for q in meta["parts"]]
+    inside = [w for w, r in rows if r < 30.0 and w > 50.0]
+    f10[name] = {"lines": len(rows), "above_50W_inside_30mm": len(inside),
+                 "their_powers_W": sorted(set(inside)), "all_powers_W": sorted(set(w for w, _ in rows)),
+                 "nearest_mm": round(min(r for _, r in rows), 2)}
+out["5_F10_rungs_inside_30mm"] = f10
+
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     (here / "out").mkdir(exist_ok=True)
