@@ -10,7 +10,7 @@ tensile bars, and what in this part of FT-1 could damage the laser or the head, 
   they change this topic, and PR 504 `cf54bf0` for the head plates' and collar's machine programs (F10). The
   other heads the request lists (PRs 498, 500, 506, 510, 511 and 649) were searched for the same subjects and
   change no finding. Every head the request names with a commit was still
-  at that commit when last checked (Dec 29, 01:16 UTC).
+  at that commit when last checked (Dec 29, 02:56 UTC).
 - **Findings F1 to F11 were written cold,** before I opened the earlier reviews (`shop/rubber-duck-dec18.md`,
   called "the Dec 18 review" below, `assumptions-audit/`, `ablation/` and `study-rev-a1/review/system/`); that
   version is commits `af26180a` and `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
@@ -54,10 +54,10 @@ cost about a week or about $500. The rest is **later**.
 | F2 | **should-fix** | The supervisor's default back-reflection rule cuts each hatch line at the point nearest the lens axis and runs both halves toward it. On the T3 flat bars that puts 6,000 to 14,000 pairs of vector ends, with no overlap and no sky writing, inside each bar's reduced section, the 32 × 6 mm waist that is machined into the blank and holds the 25 mm gauge length ("gauge section" below). As planned there are none | For tensile builds, hatch only at 50° to 60° either side of the bar's axis (30° to 60° for upright bars): the seam then misses every gauge section, with no code change. For coupons, overlap the halves and retune the off delay; section one seam before any tensile build | Commissioning owner before the first pads (PR 508's check 15, where the nominal pad sits on the seam); recipe and `ftctl` owners before the first tensile build (late January). It touches no order |
 | F3 | **should-fix** | The first-light focus ladder steps the plate ±1 mm. The beam's Rayleigh range is 3.88 mm, so the spot changes 3 % across the whole ladder: it cannot find the focus. No commissioning check has a focus pass mark or a hot-against-cold focus test | Ladder from −8 to +8 mm in 1 mm steps (or one line on a plate tilted 10°); pass mark ±1 mm; repeat after 5 min of hatching at 255 W | Commissioning (PR 508) owner; before S2 |
 | F4 | **should-fix** | The f-theta lens's own heating is not in the fast-track plan. Its glass and CW rating are not published. For crown glass my model gives 0.3 to 1.5 Rayleigh ranges of focus shift while hatching at 255 W, astigmatic and changing within a layer, and 6 to 20 mm for a beam parked at 400 W | Measure it: F3's hot-against-cold ladder at S2. Buy nothing until it is measured. The CAD already lets the head go about 4 mm down and 20 mm up with the beam tube closed | Commissioning owner at S2 |
-| F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought, and the README's lens layout does not fit the box. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts more than 94 % of the power on the lens's rim and holder, and without the lens it is five to nine times Kentek's 150 W/cm². The README parks the beam instead, which the supervisor's 100 mm/s floor refuses, and it draws the dump as a flat target 137 mm or more below the lens. The dump is a cylinder 114 mm long (138 mm with its fittings) that stands on the deck: the beam meets its absorber about 47 mm under the lens at about 930 W/cm², six times Kentek's limit, so the lens on the order list (A35, Ø6 mm, f = −12 mm) is the wrong focal length where the list and the README put it. It meets the limit only from the window's seat, and there it is too narrow. The stand and the lens holder for the Kentek are drawn nowhere, and PR 517's shop plan still makes the EKSMA's stand on Jan 6-7 | Measure the dump when it arrives and lay it out in the box before A35 is ordered (the list lets that line wait to Jan 15). The layout that works at 400 W: a plate in the window's seat with an Ø8 or Ø9 mm lens of −12 to −13.5 mm, concave face up, and elbows under the dump. One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only), with a burn-paper check of the spot first. Draw the Kentek's stand and lens holder, and leave PR 517's MK-31 unmade | Whoever orders (hold the lens on Jan 4); commissioning owner, by the Dec 30 decision on how S2 runs; CAD and fab owners for the stand and holder, before the shop's first day (Jan 6) |
+| F5 | **should-fix** | No S2 power-ladder procedure fits the dump that was bought, and the README's lens layout does not fit the box. PR 508's ladder scans a Ø10 mm circle "on the absorbing cone" of the EKSMA dump. The dump bought is Kentek's TRAP-IT behind a Ø6 mm diverging lens: that circle puts more than 94 % of the power on the lens's rim and holder, and without the lens it is five to nine times Kentek's 150 W/cm². The README parks the beam instead, which the supervisor's 100 mm/s floor refuses, and it draws the dump as a flat target 137 mm or more below the lens. The dump is a cylinder 114 mm long (138 mm with its fittings) that stands on the deck: the beam meets its absorber about 47 mm under the lens at about 930 W/cm², six times Kentek's limit, so the lens on the order list (A35, Ø6 mm, f = −12 mm) is the wrong focal length where the list and the README put it. It meets the limit only from the window's seat, and there it is too narrow. The stand and the lens holder for the Kentek are drawn nowhere, and PR 517's shop plan still makes the EKSMA's stand on Jan 6-7 | Measure the dump when it arrives and lay it out in the box before A35 is ordered (the list lets that line wait to Jan 15). The layout that works at 400 W: a plate in the window's seat with an Ø8 or Ø9 mm lens of −12 mm, concave face up, and elbows under the dump (the list's −13.5 mm alternate is good to about 340 W there). One procedure, written into PR 508: a Ø0.5 mm circle at 100 mm/s or more through the lens (or a dump exposure the supervisor accepts at S2 only), with a burn-paper check of the spot first. Draw the Kentek's stand and lens holder, and leave PR 517's MK-31 unmade | Whoever orders (hold the lens on Jan 4); commissioning owner, by the Dec 30 decision on how S2 runs; CAD and fab owners for the stand and holder, before the shop's first day (Jan 6) |
 | F6 | later (cheap) | A 255 W command puts 221 to 237 W on the powder. Until the laser's power table is measured, a command is watts at the laser, and the lens, mirrors, window and slide take 10 to 13 % of it. Once the table is measured (under the lens, with the window and slide out), the window and the uncoated slide still take 7 to 8.5 % | Command each recipe's power divided by the stack's transmission: 0.92 to 0.93 by calculation (uncoated slide 0.934, window 0.98 to 0.994). The dump can confirm it only roughly: with the window in, F5 holds it to 64 W with the lens on the list, where the ratio of two readings is good to ±4 to 7 % (PR 508's check 4 takes the second reading only when the laser reads low) | Recipe owner; before the first coupons |
-| F7 | later | The clip at the window flange's Ø88 bore (under 1 W to 18 W at 400 W at bar 3's far corners, by the Dec 18 review's ray trace) is worked out for a window stack 15.7 mm lower than the CAD has had it since Dec 10. At the CAD's height nothing clips down to k 0.55. Which is right depends on the lid, and the box is now the Wiegmann, whose lid height is not in the repo | Read the Wiegmann's lid height off the box, put it in the CAD and run the cone again before MK-02b's bore is trusted; bring the optics note to the same height; measure k along x and y at S2; leave out the 3 to 5 mm spacer under the head that an older note suggests | CAD owner when the box arrives (due about Dec 30); commissioning owner; before T3 (February) |
-| F8 | later | The window's ghosts come to a focus inside the lens (4 to 11 mm above its last surface with the optics note's stack, 31 to 41 mm with the CAD's), over half of bar 1, and stay in one place whenever a beam is parked under the window. With the window's NIR II coat it is 31 to 112 kW/cm² at 255 W; with the uncoated alternate window it is 380 to 600 | Never run above about 100 W with the uncoated alternate (#17-561); park a beam only with the window and slide out, as the README says (F5's small circle spreads the ghost 33 times and may keep them in); look at the lens's protective glass after the first full-power hour | Whoever orders on Jan 4; operator |
+| F7 | later | The clip at the window flange's Ø88 bore (under 1 W to 18 W at 400 W at bar 3's far corners, by the Dec 18 review's ray trace) is worked out for a window stack 15.7 mm lower than the CAD has had it since Dec 10. At the CAD's height the flange clears, and at the data sheet's k all that is left is a graze at the slide holder's lip (under 0.2 W at 400 W). Which is right depends on the lid, and the box is now the Wiegmann, whose lid height is not in the repo | Read the Wiegmann's lid height off the box, put it in the CAD and run the cone again before MK-02b's bore is trusted; bring the optics note to the same height; measure k along x and y at S2; leave out the 3 to 5 mm spacer under the head that an older note suggests | CAD owner when the box arrives (due about Dec 30); commissioning owner; before T3 (February) |
+| F8 | later | The window's ghosts come to a focus inside the lens (4 to 11 mm above its last surface with the optics note's stack, 30 to 41 mm with the CAD's), over half of bar 1, and stay in one place whenever a beam is parked under the window. With the window's NIR II coat it is 31 to 112 kW/cm² at 255 W; with the uncoated alternate window it is 380 to 600 | Never run above about 100 W with the uncoated alternate (#17-561); park a beam only with the window and slide out, as the README says (F5's small circle spreads the ghost 33 times and may keep them in); look at the lens's protective glass after the first full-power hour | Whoever orders on Jan 4; operator |
 | F9 | later | Starting set: I found no reason to change it. My own Eagar-Tsai model reproduces the design's pool (177 µm wide against the design's 176, 83 µm deep, lack-of-fusion sum 0.45). The margin is thin only when F4 and F6 add up on a cold plate | Keep the coupon matrix; add one coupon at 0.9 times power | Recipe owner |
 | F10 | **should-fix** | The head tilt is still undecided. The README calls 1° a proposal, the Dec 18 review asked for 1.5° as a planned part, and the CAD has none. Meanwhile the head's mounting plates (MK-09) are on the Jan 4 list as drawn for a level head, and the lens collar (MK-10c) is clamped on the lens and joins a tube that is fixed to the box: the lens's nose moves 5 to 8 mm, and that joint has 0.5 mm of play | Decide before the Jan 4 order. Tilt: slot the MK-09 plates 9 mm before ordering and hold the collar. Level: say so, order as drawn, and state which back-reflection rule the first builds run under | Sterling and the CAD owner; before the Jan 4 order |
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
@@ -492,7 +492,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
     So −12 mm is the right focal length from one place only, the window's seat, which neither the README nor
     the order list uses, and there the beam is 3.3 mm across: too wide for an Ø6 mm lens. The README already
     runs the power steps with the window and slide out, so the seat is free. A plate in it with an Ø8 or Ø9 mm
-    lens of −12 to −13.5 mm is the layout that works at 400 W. From h = 140 mm only #21-301 does, and from under
+    lens of −12 mm is the layout that works at 400 W (the −13.5 mm alternate is good to about 340 W). From h = 140 mm only #21-301 does, and from under
     the slide holder nothing in either family does.
     - The seat's height is the lid's. The CAD has it for the Saginaw box, 15.7 mm higher since Dec 10 than the
       design's optics note still has it (F7), and the Wiegmann's lid is not in the repo. Each millimeter the
@@ -544,7 +544,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
   - The cheap way is arithmetic: 0.92 to 0.93 for the window and slide (the uncoated slide's 0.934 is set by
     fused silica's index, and the window takes another 0.6 to 2 %).
   - The dump can confirm it only roughly: the ratio of two readings, with the window and slide in and with them
-    out, is good to about ±2 to 7 %, against a loss of 7 to 8.5 %. What counts is the water's temperature rise,
+    out, is good to about ±3 to 7 %, against a loss of 7 to 8.5 %. What counts is the water's temperature rise,
     not the power. It is 1.3 K at 400 W and the loop's 4.5 L/min, and 1.5 K at 100 W with the flow turned down to
     Kentek's 0.94 L/min for 1 to 200 W; at 100 W and 4.5 L/min it is 0.3 K, and nothing is resolved. The probes
     are good to 0.03 K by PR 508's model ("5 % is 3σ of the calorimeter at 300 W", at 2 L/min) or 0.05 K by the
@@ -572,7 +572,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
 
   | k along y / along x | The optics note's stack | The CAD's stack | The Dec 18 review's ray trace (the optics note's stack, at 400 W) |
   |---|---:|---:|---:|
-  | 0.60 / 0.48 | under 0.1 W | none | 0.7 W (the envelope at twice the beam's 1/e² radius is 0.84 mm past the bore) |
+  | 0.60 / 0.48 | under 0.01 W | none | 0.7 W (the envelope at twice the beam's 1/e² radius is 0.84 mm past the bore) |
   | 0.58 / 0.46 | 0.4 W | under 0.01 W | 18 W (1.78 mm past) |
   | 0.575 / 0.457 | 1.2 W | 0.01 W | |
   | 0.55 / 0.43 | 37 W | 2.2 W | |
@@ -580,13 +580,14 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
   - At the optics note's height the worst point is always a far corner of bar 3 at MK-02b's Ø88 bore, 1.5 beam
     radii from its edge. At the CAD's height the flange clears, and the tightest opening for those corners is the
     slide holder's Ø92 lip at z 125.5, 2.1 beam radii from its edge. The CAD's own table agrees: 7.75 mm of
-    margin at the flange's lower face and 4.5 mm at the holder's lip.
+    margin at the flange's lower face and 4.5 mm at the holder's lip. The review's table has the holder's lip,
+    which did not move, at −0.40 mm at k 0.58 and +0.33 mm at 0.60: about 0.2 W at 400 W at the worst.
   - The review's trace follows both mirror pivots and the glass; mine treats the two axes separately and leaves the
     glass out. Its edge sits about 1 mm further out than mine at the same k, which is 0.02 in k. On the optics
     note's stack both say the same thing: a cliff between k 0.58 and 0.62, at the value the data sheet points
     to. On the CAD's stack the cliff is below k 0.55.
-  - So the review's actions 4 and 5 (measure k, and trim the blanks to x ±50 below k 0.62) answer a clip that the
-    CAD's stack does not have. Which stack is right depends on the lid, and the lid is now the Wiegmann's, which
+  - So the review's actions 4 and 5 (measure k, and trim the blanks to x ±50 below k 0.62) answer a clip that, on
+    the CAD's stack, shrinks to a graze at the holder's lip. Which stack is right depends on the lid, and the lid is now the Wiegmann's, which
     is not in the repo.
   - Bars 1 and 2 clip nothing on either stack. What is clipped lands on a bore inside the closed stack, at the
     grip ends of bar 3; it is a loss of a few percent of power there, not a hazard.
@@ -620,7 +621,7 @@ is taken at face value; my own estimate is far lower, which is why it is rated l
   (152.0 to 157.0), its faces' ghosts focus at 305.2 and 312.1 mm above the powder plane and the slide's at 261.9
   and 263.2. These match the note's 305.3, 312.2 and "z ≈ 262". The lens's last optical surface is at 301.0, so
   those ghosts focus 4 and 11 mm inside the lens. With the window where the CAD has it (167.7 to 172.7, see F7)
-  they focus 31 to 41 mm inside, about halfway up the lens's 62 mm of glass and air; whether that point is in
+  they focus 30 to 41 mm inside, about halfway up the lens's 62 mm of glass and air; whether that point is in
   glass I can't tell without the lens's layout. Either way the focus is almost straight above the spot being
   scanned, and for 50 % of bar 1 (and 4 % of bar 2) that point is inside a Ø70 exit aperture.
 - **Size:** 44 kW/cm² per watt of ghost. NIR II at its 1 % limit, 255 W: 112 kW/cm². Typical 0.28 % (Edmund's file): 31. The uncoated
@@ -1177,7 +1178,7 @@ findings; I read the passages it pointed to myself before writing this.
 | F5 | **known and still open**; the fit in the box is **new** | The Dec 18 review §6: "ftctl can't run S2 as written", two ladders on two PRs, pick one setup by Dec 30, and "Kentek's drawing isn't in hand"; PR 653's review C1: the dump circle's lists are refused | The check the review left "not done" (circling without the lens is five to nine times Kentek's limit), Kentek's manual, the 40 W floor, that PR 517's shop plan still makes the EKSMA's stand while the Kentek's stand and lens holder are not drawn, and, from the distributor's drawing, that the README's lens layout does not fit the box |
 | F6 | **known and still open** | PR 561 (PW-01, PW-17, C01): "255 W at the powder" is 293 W at the laser; the Dec 18 review §6 for what the dump reads | The two cases, before and after the table is measured. PR 561's pass mark "about 0.87 of set at the plate" is right only for the first |
 | F7 | the clip is **known**; that it is worked out at a height the CAD left on Dec 10 is **new** | The Dec 18 review §2 (actions 4 and 5), PR 564 | The stack's height (found by a helper's re-check of my own numbers, which had the same fault), and the stale spacer note. On the same stack the review's ray trace is the better figure |
-| F8 | **known and fixed** | The Dec 18 review §2 and §6; the README now runs S2's parked power steps with the window and slide out, and PR 508's checks 4 and 13 circle the beam | Only that for the near bar the focus is in the glass, and the 100 W limit for the uncoated alternate window. My earlier label, "open for one check", was wrong: check 13 does not park the beam |
+| F8 | **known and fixed** | The Dec 18 review §2 and §6; the README now runs S2's parked power steps with the window and slide out, and PR 508's checks 4 and 13 circle the beam | Only that for the near bar the focus is inside the lens, and the 100 W limit for the uncoated alternate window. My earlier label, "open for one check", was wrong: check 13 does not park the beam |
 | F9 | **new** as a check; nothing wrong found | No earlier review re-derived the pool or compared the set with published ones | See 6.2 for the "60 µm layer" |
 | F10 | **known and still open** | The Dec 18 review §2, action 6: "Make the head tilt a planned part"; PR 564 (O2) | The date clash with the Jan 4 list, and that the collar is clamped on the lens |
 | F11 | **new** | Nowhere | All of it |
@@ -1223,9 +1224,10 @@ findings; I read the passages it pointed to myself before writing this.
    lens's own heating would be negligible; the listing does not support that.
 8. **The Dec 18 review, actions 4 and 5, and the optics note (`process/out/ft1t3-optics.md` §2 and its ghost
    table): the window at z 152.0 to 157.0 and MK-02b's flange at 157.5.** The CAD at the same commit has them
-   15.7 mm higher (`cad/out/checks.md`; `cad/README.md`, Dec 10). At the CAD's height the clip that the review's
-   actions answer is not there down to k 0.55, and the window's ghosts focus 31 to 41 mm inside the lens, not 4
-   and 11 (F7, F8). My own first numbers had the same fault. Neither height is the Wiegmann's.
+   15.7 mm higher (`cad/out/checks.md`; `cad/README.md`, Dec 10). At the CAD's height the flange clears and the clip
+   that the review's actions answer shrinks to a graze at the slide holder's lip (about 0.2 W at 400 W at k 0.58,
+   from the review's own table), and the window's ghosts focus 30 to 41 mm inside the lens, not 4 and 11 (F7,
+   F8). My own first numbers had the same fault. Neither height is the Wiegmann's.
 
 ### 6.3 In the earlier reviews, in this topic, still open, and not found by my cold pass
 
@@ -1254,7 +1256,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 - F7: the review's ray-traced clipping replaces mine as the figure to use; the Ø90 re-bore suggestion is withdrawn.
 - F7, F8 and F5, on Dec 29 after the last helper re-check: the window stack's height. `field_ghosts.py` and
   `beam_chain.py` had the optics note's heights (window 152.0 to 157.0); the CAD's are 15.7 mm higher. Both are
-  now run. F7 no longer says the beam grazes the flange, F8 gives both focus depths, and F5's window-seat
+  now run. F7 no longer says the beam grazes the flange at the CAD's height, F8 gives both focus depths, and F5's window-seat
   layout is at the CAD's 167.7 mm, where the lens on the list meets Kentek's limit but is too narrow.
 - F10: rewritten around the Jan 4 list and the collar; my claim that the cone runs out of margin in the tube is
   withdrawn.
