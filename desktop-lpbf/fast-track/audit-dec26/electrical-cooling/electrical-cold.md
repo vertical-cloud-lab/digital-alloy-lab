@@ -768,7 +768,11 @@ room monitor is there, and its cable has spare cores.
   under 65 °C in the duct; behind PR 500's 15 A main it reaches 68 °C at 15 A and 85 °C at 20 A. Behind the
   20 A main that the Jan 4 list still buys it reaches 84 °C at 20 A and 116 °C at 27 A, over the wire's 105 °C.
   That is PR 500's own reason for the 15 A main (its §2), found again here a second way; the five supplies at
-  full rated load draw 17.4 A together (Mean Well's sheets). One more reason for E9's breaker change.
+  full rated load draw 17.4 A together (Mean Well's sheets). One more reason for E9's breaker change. The 15 A
+  main still has room: PR 500 puts the cabinet's real peak at 8.5 A, every heater on, and 5.3 A held
+  (`install/out/power.json`, Q1, 7fdcf98), and the 24 V supply's own budget is 140 W at most against its 240 W
+  (PR 506 `control/power-budget.csv`, the 24 V row, which counts the valves, lamps, coils and instruments; the
+  scan controller's board is not in it and adds a few watts, *estimate*; added in the retry run).
 - **The output modules switch on from the Pi's 3.3 V:** Weidmüller gives the cut-in at about 2 V. Their 5 V
   auxiliary supply is allowed ±5 %, which E7's 5.15 to 5.20 V set point still meets.
 - **The thinnest field cable** is the vibrator's 0.14 mm² pair, which runs into the process box. It is fed from the
