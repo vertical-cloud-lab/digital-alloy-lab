@@ -210,10 +210,14 @@ findings; its report is summarized at the end.
   hedge to part of E3's fix** (about 4,400 µF a rail in all, two of about 2,200 µF; anything from 2,200 to about
   5,400 µF a rail works; 25 V or more, low ESR, from each rail to GND at
   the head's end of the cable, in a small box or on the gantry beside the head; about $10 on the Jan 4 order). Fit
-  them two a rail, in parallel: four of about 2,200 µF. In the model's hardest case, a 1 kHz burst of 6 A pulses at half duty, the capacitor on each
-  rail carries 2.0 to 2.3 A rms and 4.5 to 4.9 A at its peak (the capacitor-current section of
-  `elec_head_statespace_recheck.py`). That is about what one typical 2,200 µF, 25 V part is rated for at 100 kHz,
-  and less is allowed at 1 kHz (*estimate*; read the chosen part's sheet), so two a rail halve each one's share.
+  them two a rail, in parallel: four of about 2,200 µF. In the model's hardest case, a 1 kHz burst of 6 A pulses
+  at half duty, one capacitor a rail would carry 2.0 to 2.3 A rms and 4.5 to 4.9 A at its peak; with two a rail
+  the pair carries 2.2 to 2.4 A rms and each one 1.1 to 1.2 A rms (the last sections of
+  `elec_head_statespace_recheck.py`). A part that fits, read on its maker's sheet in the retry run: Nichicon's
+  UHE1E222MHD (2,200 µF, 25 V, 12.5 × 35.5 mm, 105 °C) is rated 2,880 mA rms at 105 °C and 100 kHz, with a
+  frequency coefficient of 1.00 at 1 kHz and 0.80 at 120 Hz, and has at most 0.020 Ω at 100 kHz and 20 °C (0.065 Ω
+  at −10 °C), so the model's 30 mΩ is on the safe side in a warm room (Nichicon CAT.8100K, read in a copy CERN
+  hosts). Each one runs at about 40 % of its rating. Mouser showed 2,720 in stock on Dec 29, under $2 each.
   **Mind the polarity on the −15 V rail:** there the capacitor's plus lead goes to GND and its minus lead to
   −15 V. An electrolytic fitted the other way round fails at the first power-up, and can vent, beside the head.
   Mark the box, and check each capacitor's polarity with a meter before the head is plugged in. *Start-up:* in
@@ -913,3 +917,4 @@ maker's equivalent circuit); which screw on the Weidmüller module carries which
 | Mean Well SDR-240 and HDR-60 specs (again, for the overload text) | as above | what each supply does into a fault |
 | Wiegmann SSN4161208 product sheet (retry run) | https://hubbellcdn.com/specsheet/SSN4161208.pdf | clamps, welded seams, external feet, 24 lb; no gauge or ground stud given |
 | SCANLAB hurrySCAN series data sheet, a distributor's copy (retry run) | Laser 2000's copy of SCANLAB's "06_hurrySCAN" | power requirements (max. 6 A for the 20 to 30 mm heads), water and air requirements |
+| Nichicon UHE series data sheet (CAT.8100K), a copy hosted by CERN (retry run) | https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf | UHE1E222MHD: 12.5 × 35.5 mm, 0.020 Ω at 100 kHz and 20 °C, 2,880 mA rms at 105 °C and 100 kHz; the frequency coefficients |

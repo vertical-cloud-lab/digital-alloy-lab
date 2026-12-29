@@ -3,9 +3,9 @@
 
 Run:  python3 elec_head_statespace_recheck.py > out/elec_head_statespace_recheck.txt   (pure Python, about 30 s)
 
-The last two sections (added later the same night) print what the head-end capacitor itself carries, for
-choosing its ripple-current rating, and the set-point window with the fix as ordered: two 2,200 uF a rail in
-parallel (4,400 uF at 15 mohm).
+The last three sections (added later the same night) print what the head-end capacitor itself carries, for
+choosing its ripple-current rating, the set-point window with the fix as ordered (two 2,200 uF a rail in
+parallel, 4,400 uF at 15 mohm), and what each of those two capacitors carries.
 
 The same circuit as elec_head_filter_sim.py (an ideal source behind Ls || Rp with a 2,000 uF, 15 mohm output
 capacitor; the cable's R and L; a 0.5 A rest load with 6 A pulses on 50 us edges, one 1 ms pulse and a burst of
@@ -151,3 +151,7 @@ for name, rc, lc in cases:
     v_lo = (15.0 - low) / 0.99; v_hi = (16.5 - high) / 1.01
     print(f"{name:18s} 4400 uF at head  loop {rc*1e3:5.1f} mohm: lowest {1e3*low:+5.0f} mV, highest {1e3*high:+4.0f} mV;"
           f" 15.90 V -> {15.9*0.99+low:.2f} to {15.9*1.01+high:.2f} V; set point window {v_lo:.2f} to {v_hi:.2f} V")
+print("\nWhat each of the two capacitors carries in the 1 kHz burst (the pair's current, halved):")
+for name, rc, lc in cases:
+    rms, pk = cap_current(ls, rp, rc, lc, (4400e-6, 0.015))
+    print(f"   {name:18s} pair {rms:.2f} A rms, {pk:.2f} A peak; each {rms/2:.2f} A rms, {pk/2:.2f} A peak")

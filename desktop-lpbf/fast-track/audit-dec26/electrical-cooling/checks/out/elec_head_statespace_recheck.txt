@@ -18,3 +18,8 @@ The fix as ordered: two 2,200 uF a rail in parallel at the head's end (4,400 uF,
 change list 2.4 m  4400 uF at head  loop  53.3 mohm: lowest  -460 mV, highest  +94 mV; 15.90 V -> 15.28 to 16.15 V; set point window 15.62 to 16.24 V
 PR 506 as routed   4400 uF at head  loop  74.9 mohm: lowest  -557 mV, highest  +52 mV; 15.90 V -> 15.18 to 16.11 V; set point window 15.71 to 16.28 V
 PR 506 3.0 m cut   4400 uF at head  loop  85.3 mohm: lowest  -597 mV, highest  +33 mV; 15.90 V -> 15.14 to 16.09 V; set point window 15.76 to 16.30 V
+
+What each of the two capacitors carries in the 1 kHz burst (the pair's current, halved):
+   change list 2.4 m  pair 2.24 A rms, 4.72 A peak; each 1.12 A rms, 2.36 A peak
+   PR 506 as routed   pair 2.36 A rms, 4.97 A peak; each 1.18 A rms, 2.48 A peak
+   PR 506 3.0 m cut   pair 2.40 A rms, 5.02 A peak; each 1.20 A rms, 2.51 A peak
