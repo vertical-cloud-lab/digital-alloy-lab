@@ -52,7 +52,7 @@ because it is the next deadline.
    supervisor at time zero, and both were run on the design's own simulators. One is the percent oxygen sensor:
    the branch that drives the bought stages waits for it, and the branch that runs without it can't drive the
    bought stages. The other is the Pi's four thermocouples (window ring, beam tube, box air, stage), cut from the
-   budget as extras; the box-air one is the only thing that protects the stages' 50 °C rating. One software
+   budget as extras; the box-air one carries the only software limit on the stages' 50 °C rating. One software
    branch for the bought set, and the thermocouples (about $290) on the Jan 4 order, close it (O-1 must-fix; H-2).
 4. **The trace analyzer, due Dec 28: keep its two valves shut, and power it from its own AC cord.** The Dec 19
    review's "read room air" step is wrong for a trace cell. The wiring feeds 24 V to the terminals the maker labels
