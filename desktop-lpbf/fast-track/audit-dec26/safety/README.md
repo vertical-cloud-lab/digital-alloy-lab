@@ -10,6 +10,12 @@ for the Laser Safety Officer (LSO) (commit 0b347052), and only then the earlier 
 [Compared with the earlier reviews](#compared-with-the-earlier-reviews). This pass also adds the check of the
 documents for EHS, a second model of the lid, the deck's finish, and F11.
 
+**Fourth pass.** Two makers' documents read at first hand, not through a helper or a search summary: the
+Wiegmann SSN4161208's drawing and cut sheet, and the room oxygen monitor's manual (results in F4, F5 and
+[`datasheets.md`](datasheets.md)). And two lists for the next week:
+[what this changes on the Jan 4 orders and the Jan 4-6 machining](#what-this-changes-on-the-jan-4-orders-and-the-jan-4-6-machining),
+and [what to measure when the box arrives](#when-the-box-arrives).
+
 **One correction to my own cold pass.** Cold finding C1 took the safety gate's reach numbers at face value: a stalled
 beam landing on the box floor and the argon feed tube. My own full-field check ([`checks/fullfield.py`](checks/fullfield.py))
 shows the gate left the cover-slide holder out of its ray. With the holder fitted the direct beam can't leave the
@@ -53,7 +59,7 @@ How each thing is known: *measured* (on the repo's files), *calculated* or *simu
 | F2 | **must-fix** | A stalled or misdirected beam: the guard the LSO is told "stays" (the beam-catch strip) is not in the build, the check that was to decide it was never run, and nothing watches the lid. My check: the direct beam stays on the aluminum deck. If the deck reflects like a mirror, up to 360 W lands on the stainless lid, which a sooted 14 gauge sheet holds for 6 to 30 s; if the deck is blasted matte, the lid is safe at any gauge. The deck's finish is not specified | The design run puts the build plates' bead-blast note on the deck's top face before the Jan 4-6 machining; the LSO documents are corrected before they go | **new**, and **two earlier conclusions I think are wrong** (PR 561's 5 ms; PR 653's "the housing holds it") |
 | F3 | **must-fix for the documents** | The documents for the LSO describe a machine that differs from the one being built in 20 places (windows and ports, performance level, hazard distances, laser power, switch count, the hardware list stop, a burn test that can't run) | Whoever owns the LSO packet, before anything is sent | **partly known, still open** (the √2, the /STOP wording, the switch and contact counts, the Ø62.1 field); the ports, the PL d claim, the 300 W request and the burn test are **new** |
 | F4 | should-fix | Room oxygen: no exhaust duct is drawn, so an ordinary build's argon ends in the enclosure; the flow-limiting orifice is drawn after the hose; the percentages ignore Provo's altitude; and the maker's manual doesn't say what the room monitor's relay does when the monitor loses power | The gas run, before the gas panel is plumbed; Sterling asks Facilities whether the enclosure's air is fresh, and bench-tests the relay | the numbers and the altitude: **known, still open** (PR 561). The duct, the orifice's place and the relay: **new** |
-| F5 | should-fix | Pressure relief: sized around the Saginaw door, which lifts at 22 mbar. The Wiegmann door is clamped, so the shop-made pallet is the only relief; it is also an unfiltered path from the box to the room that no dust document lists | Sterling at the bench after the box arrives (about Dec 30), then the gas run | **new** |
+| F5 | should-fix | Pressure relief: sized around the Saginaw door, which lifts at 22 mbar. The Wiegmann door is clamped on three sides (the repo's own chamber study puts its seal at about 345 mbar), so the shop-made pallet is the only relief; it is also an unfiltered path from the box to the room that no dust document lists; and one of the two holes drawn in the door lands on its ground stud | Sterling at the bench after the box arrives (about Dec 30), then the gas run | **new** |
 | F6 | should-fix | A mirror that stops following its command is seen by nothing: the position-acknowledge bits are left out of the status mask, and the layer camera is deferred. The fast stop when a guard opens is firmware only | The firmware and wiring runs, before first light at power | **known, still open** (PR 653). On the firmware-only stop PR 653 **concluded differently**; I think that waits on F1's measurement |
 | F11 | should-fix | The after-build air vent has nothing to move the air: with the argon off, no fan, pump or exhaust draw pushes air through the box, and the sensor that would show it is deferred. A timed vent would open a box still full of argon, with the condensate not yet passivated | The gas run and PR 505's owner, before the first powder build | **new** (found by the EHS claim check) |
 | F7 | later (a check at ordering) | Eyewear is not bought yet. Read the laser's wavelength off its test sheet before ordering: the pair named (Thorlabs LG1) is rated to 1080 nm, 10 nm above the laser's nominal line, and its direct-beam figures in the documents are for 300 W | Sterling, at the Jan 4 order | **known, still open** (PR 561 and the Dec 18 review) |
@@ -86,8 +92,10 @@ the relay alone. The relay opens the laser's interlock loops, and the laser's ow
 - *Measured on the files:* the guard that opens first and fastest is not the lid. The beam tube's center section is
   "two half-shells with 2 toggle clamps" (`fab/README.md`), they "slide out sideways" (`README.md` line 388), and PR
   500 notes they come off before the lid can open, on every build. A tongue switch opens after 6 ± 3 mm of travel
-  (*data sheet*, Omron D4NS), and then the shell is free. PR 500 §7 asks for the lid's opening time only. With the
-  Wiegmann's screw clamps the lid is the slow guard; the half-shells are the fast one.
+  (*data sheet*, Omron D4NS), and then the shell is free. PR 500 §7 asks for the lid's opening time only. The
+  Wiegmann's door closes with four screw clamps (one at each end, two on the opening side) and has a padlock hasp
+  (*data sheet:* the maker's drawing, read at first hand). So the lid is the slow guard, slower than any stop time
+  here, and the half-shells are the fast one.
 - The other two rows are not safety paths. The 1 ms row is the gate line, which is driven by firmware (F6). The day-0
   README still tells the LSO "A relay on its auxiliary output pulls the scan card's /STOP input, so the list stops in
   hardware"; that relay is a "later" fallback for the RTC4 (PR 506 `wiring/README.md`).
@@ -205,10 +213,13 @@ out, and to any thin steel part put inside the box later):
 | 3.0 mm | 0.11-0.19 s | 55 s | holds | holds | |
 
 **The wall itself.** *Data sheet:* Hubbell's current catalog, spec sheet and product page for the SSN4161208 give no
-gauge ("Bodies and doors fabricated from 304 or 316L stainless steel"). An older Wiegmann catalog page says 14 gauge
-for the whole SSN4 series. *Calculated* ([`checks/box_weight.py`](checks/box_weight.py)): the catalog weight, 24 lb,
-fits 14 gauge (23-25 lb with hardware) and not 16 gauge (19-20 lb). So it is probably 14 gauge, about 1.9-2.0 mm,
-the same as the Saginaw. A micrometer on the door's edge when it arrives settles it.
+gauge ("Bodies and doors fabricated from 304 or 316L stainless steel"). I then read the maker's drawing and
+AutomationDirect's cut sheet for this part number myself: neither gives a gauge either (the cut sheet says "304
+stainless steel, No. 3 intermediate polished finish"). An older Wiegmann catalog page says 14 gauge for the whole SSN4
+series, and so does one distributor's listing (seen in a search result only). *Calculated*
+([`checks/box_weight.py`](checks/box_weight.py)): the catalog weight, 24 lb, fits 14 gauge (23-25 lb with hardware)
+and not 16 gauge (19-20 lb). So it is probably 14 gauge, about 1.9-2.0 mm, the same as the Saginaw. A micrometer on
+the door's edge when it arrives settles it.
 
 **What stops a parked beam today.** *Measured on the files:*
 
@@ -327,11 +338,31 @@ line 25 (2837a3a); PR 505 `procedures/questions-ehs-lso.md` rows EHS-O6 and EHS-
    symptoms is thinner than at sea level. *Published:* the well-mixed and full-release formulas I used are the ones
    Jefferson Lab and SLAC publish; their trigger for a written risk assessment is a full-release result under 18 %.
 5. **The room monitor's relay.** PR 506's wiring table says "set the OX-6's relay fail-safe (energized while OK) so a
-   dead monitor also drops K4 (check the OX-6 manual's relay setting)". *Data sheet:* the manual (rev. 2015) offers
-   "N.O. (default) or N.C." and says the relay "will activate" below the set point and on any internal fault. It does
-   not say what the contact does when the monitor loses power. So "a dead monitor closes the argon" can't be claimed
-   from paper: set N.C., pull the monitor's power on the bench, and see whether K4 drops.
-6. Known (EHS-O8): the monitor runs on the cabinet's 24 V, so it is dark whenever the cabinet is locked out.
+   dead monitor also drops K4 (check the OX-6 manual's relay setting)". *Data sheet, read at first hand in the
+   fourth pass* (Macurco OX-6 user manual, rev. 02.13.2015): the alarm relay is a two-terminal dry contact,
+   "selectable N.O. (default) or N.C.", which "will activate if the gas concentration drops below alarm set point"
+   and in any trouble condition ("In this error mode, the Alarm relay will be activated"). The manual never says
+   what the contact does when the monitor loses power. Its current figures ("75 mA in alarm (two relays), 50 mA (fan
+   relay only) and 23 mA stand by") show relays that draw current while they are on, so they are not the latching
+   kind, and a contact set to N.C. by a menu most likely opens when the power goes. That is my inference, not the
+   maker's statement. So "a dead monitor closes the argon" still can't be claimed from paper: set N.C., pull the
+   monitor's plug on the bench, and see K4 drop. A second path exists in software: the manual says 0 mA on the
+   4-20 mA loop "is most likely a connection problem", and the io-list treats a lost loop as a fault.
+6. Known (EHS-O8): the monitor runs on the cabinet's 24 V, so it is dark whenever the cabinet is locked out. *Data
+   sheet,* new: the manual says "Connect the OX-6 to Class 2 power supply only" and suggests "a separate
+   transformer". The cabinet's control supply is 24 V at 10 A (PR 506 `control/diagrams/draw.py` line 177), which is
+   over a Class 2 source's 100 VA. A small plug-in Class 2 supply on a wall outlet answers both points. It also
+   makes item 5's bench test matter more, because the monitor can then lose power while the argon valves have it.
+7. **After any loss of power the monitor is blind for a minute.** *Data sheet:* "The unit will execute the test
+   cycle any time power is dropped and reapplied", and it takes "its first sample of the air" at the end of that
+   one-minute cycle.
+8. **Who hears the alarm.** *Data sheet:* the monitor's own buzzer is "85 dBA at 10cm", which is about 65 dBA at
+   1 m. *Measured on the files:* it is the only sound. The stack light is the no-buzzer model (PR 506
+   `wiring/cores.py` line 162), the alarm relay is used up by K4, and nothing shows the alarm outside the enclosure's
+   door, where the next person to walk in would need it. The procedure's first step on this alarm is "Leave the
+   room" (P-06a §9.2). The monitor's second relay (5 A, changeover, set point selectable from 18 to 20.5 %) is not
+   used and could drive a horn and light at the door. Whether one is wanted is EHS's call; the question isn't on
+   the list put to them.
 
 **Second confirmation.** The published formulas (item 4) bracket my figure for one cylinder: 14.6 % if the argon
 displaces air, 16.0 % if nothing leaves the enclosure, 15.4 % well mixed. The assumptions audit's own recompute
@@ -343,9 +374,13 @@ checked the EHS documents, without my findings, found the missing duct and the a
 **Smallest fix.** Ask Facilities whether the 337-391 CFM is fresh air. Duct the exhaust out of the enclosure, or
 write a build-time limit without it. Move the orifice to the regulator's outlet, as the text already says (no cost).
 Redo the percentages for EHS at Provo's pressure, and put the routine-build case to EHS beside the accident. Bench-test
-the relay. Power the monitor from the wall. From PR 561's R12, still open and worth keeping: calibrate the monitor
-in Provo's air (the cell reads oxygen pressure, so a sea-level calibration would read about 17.9 % in fresh air and
-sit in alarm), and decide where the cylinder stands.
+the relay. Power the monitor from the wall, on a Class 2 plug-in supply. Ask EHS whether they want a horn and light
+at the enclosure's door. From PR 561's R12, still open and worth keeping: calibrate the monitor in Provo's air (if the
+cell reads oxygen pressure, a sea-level calibration would read about 17.9 % in fresh air and sit in alarm), and
+decide where the cylinder stands. The manual settles how: its "Calibrating the Sensor to Clean Air" takes under three
+minutes at the keypad and needs no test gas, so it doesn't wait for the bump-test kit the $35,000 build defers
+("The OX-6 runs on its factory calibration until the first test", `budget-35k/README.md`). Do it once the monitor is
+mounted and before the cylinder is connected.
 
 ### F5. Pressure relief and the new box
 
@@ -355,21 +390,38 @@ and §11 (59cf1d8).
 - *Calculated* ([`checks/relief.py`](checks/relief.py)): the pallet's arithmetic is right. 161.3 g on a Ø33 mm land
   is 18.5 mbar; at 0.62 mm of lift it passes 118 L/min (the document says 114.6); at its 3 mm stop, 570 L/min. A
   blocked box rises at 49-74 mbar/s at 86 L/min, so the relief has to be passive, as the document says.
-- *Data sheet:* the Wiegmann's door closes with screw clamps and a hasp; the Saginaw's with one quarter-turn latch.
-  The relief's 18.5-20 mbar window exists because the Saginaw's door corners lift at 22 mbar. That backstop is gone.
-  At 200 mbar the lid carries 2.5 kN and a 14 gauge lid would bow about 9 mm (flat-plate estimate), so the gasket
-  will let go somewhere above the relief's set point, at a pressure nobody knows yet.
+- *Data sheet, read at first hand in the fourth pass* (the maker's drawing): the Wiegmann's door has a continuous
+  hinge along one long side and four screw clamps on the other three, one at each end and two on the opening side,
+  with a padlock hasp between those two. The Saginaw's door has two hinges and one latch, and the relief's
+  18.5-20 mbar window exists because its front corners lift at 22 mbar (`fast-track/README.md` line 488). That
+  backstop is gone.
+- *Measured on the files:* the repo's own chamber study already modeled this door. It puts the Wiegmann's door seal
+  at "about 345 mbar", "capped at an assumed clamp rating", against about 85 mbar for the Saginaw in the same model
+  (`pareto/chamber/README.md` lines 33 and 70-71, 499a3a4). So with the pallet stuck and the exhaust blocked,
+  nothing gives until some hundreds of millibar. *Calculated:* 345 mbar is about 3 kN on the lid and about half the
+  window's design stress; the T3's 86 L/min gets there in 5 to 7 s, and the decay test's 2 L/min (run with the
+  exhaust plugged on purpose) in about 5 minutes. The supply behind it is 30 psig (2 bar). Nothing electrical sees it: the box's pressure is on a dial
+  gauge that reads to 25 mbar, and the pressure switch in the io-list (G-12) is an option for the gas loop.
+- *Data sheet against the files:* the door carries a welded 1/4-20 ground stud, 2 in. in from the hinge side and
+  2 in. from one end. GAS.md puts the relief "on the door's top, 50 mm from the back edge and 60 mm from the left"
+  and the vent's bulkhead 50 mm from the back edge and 60 mm from the right, both marked as estimates, and the lid
+  is hinged at the back. One of the two holes lands on the stud, whichever end goes left. GAS.md says "Check it
+  against the CAD before cutting"; the CAD is of the Saginaw.
 - *Measured on the files:* the leak-decay test plugs the exhaust on purpose, so that test rests on the pallet alone.
 - *Measured on the files:* GAS.md says the pallet's seat "may weep a little" at +16 mbar, 0.5 mbar under the box's
   pressure with a loaded HEPA (16.5 mbar). What weeps is unfiltered box gas with condensate in it, at the lid, by the
   operator. The dust analysis lists the exhaust past the HEPA (its §11 row 6) but not the relief.
 
-**Second confirmation.** My arithmetic against GAS.md's, and the door closures from both makers' documents.
+**Second confirmation.** My arithmetic against GAS.md's; the door's closures from the maker's drawing and, by a
+different route, from the chamber study's model of the same door, which I found only after writing this finding.
 
-**Smallest fix.** When the box arrives, find the pressure at which the clamped lid starts to leak (a hand pump and
-the low-pressure gauge), and re-set the relief window from that and from what the window's seal stands; a higher set
-point also stops the weep. Lift the pallet by hand before every decay test. Add the relief to P-08b's list of places
-where condensate can leave the box.
+**Smallest fix.** When the box arrives, find the pressure at which the clamped lid starts to leak, in steps up to
+60 mbar and no further (a water tube on a stick reads it: 10 mm of water is 1 mbar; the panel's gauge stops at 25).
+If the lid is still tight at 60 mbar, it is no backstop, and the box needs a second relief of a different kind from
+the pallet: a water-seal leg of 300 to 400 mm (30 to 40 mbar) can't stick and costs a few dollars. Re-set the
+relief's window from what was measured; a higher set point also stops the weep. Lift the pallet by hand before
+every decay test. Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
+relief to P-08b's list of places where condensate can leave the box.
 
 ### F6. A stuck mirror is seen by nothing, and the fast stop is firmware
 
@@ -471,6 +523,60 @@ find the gas still on. Say on the button's label what it stops, and name the arg
 - **F10.** PR 505's README: the "now" build defers the exhaust oxygen transmitter that the supervisor needs to finish
   a purge, the extra thermocouples (the supervisor then faults on an open thermocouple), the port windows (open
   bores unless blanked with metal), and the reset and start buttons the board and the laser need.
+
+## What this changes on the Jan 4 orders and the Jan 4-6 machining
+
+Nothing here was ordered, and no drawing was edited. Costs are my rough estimates, not quotes.
+
+**Orders.**
+
+| What | Why | Rough cost |
+|---|---|---|
+| Laser eyewear: pick the pair only after reading the wavelength on the laser's own test sheet or label. Ask for a pair whose rated band has that line well inside it and whose direct-beam rating is stated at that wavelength | F7 | no change |
+| The key switch's two positively opening NC contact blocks, and the reset button's second contact block | F9 (PR 500's own list) | about $12 each (PR 500's estimate) |
+| A Class 2 plug-in supply for the room oxygen monitor (12-24 V AC or 12-32 V DC, 3 W), so a cabinet lockout doesn't turn the monitor off | F4 | under $30 |
+| A handheld oxygen meter, unless EHS lends one. The procedure's lid-opening step already depends on one "borrowed from EHS" | F11, F4 | $100 to $300 |
+| An air mover and a flow indicator for the after-build vent (the argon line's flowmeter starts at 17.7 L/min, above the vent's 10) | F11 | under $150 |
+| Opaque metal blanks with gaskets for any port bore that gets cut before its window and block exist | F3 and the enclosure section | stock on hand |
+| Nothing yet for the beam tube's half-shells: wait for the stop-time measurement | F1 | none, or a guard-locking switch later |
+| A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
+
+**Machining.**
+
+| Piece | Change | Why |
+|---|---|---|
+| The deck (MK-01) | Put the build plates' bead-blast note on the exposed top face. Mask the seal lands and the seats of the bed blocks | F2 |
+| The box: the three port bores | Don't cut them until their windows and blocks, or blanks, exist | F3 and the enclosure section |
+| The box's door: the relief's hole and the vent's bulkhead | Lay both out on the real door, clear of its ground stud and its clamps. If the lid proves tight at 60 mbar, add the port for a second relief while the door is on the mill | F5 |
+| The beam tube's half-shells | Decide before the toggle clamps' holes are drilled: toggle clamps, or screws that take a tool | F1 |
+| The gas panel plate | Leave room for the vent's air mover and its flow indicator | F11 |
+| The deck's stud holes | No change expected: the Wiegmann's stud pattern matches the Saginaw's. Confirm with a ruler | (for the mechanical audit) |
+
+**On hold, and why it should stay there:** the numbers sheet and the packet for the Laser Safety Officer (F1, F2, F3).
+
+## When the box arrives
+
+Half an hour with a micrometer, a ruler and a water tube, before any hole is cut.
+
+1. **Wall, floor and door thickness.** Micrometer on the door's edge and on the body's flange. Expect about 1.9 mm
+   (14 gauge). At 1.5 mm, F2's 16 gauge rows apply.
+2. **The lid's inside finish.** Bright, dull or brushed; take a photo. It sets how much of a stray beam a clean lid
+   absorbs.
+3. **The studs.** 7.24 × 11.24 in. between centers, 3/8-16, 5/8 in. tall, against the deck's holes.
+4. **The door.** Which long side the hinge is on, where the four clamps, the hasp and the ground stud sit, and how
+   far the lid swings. Lay out the relief, the vent bulkhead and the lid switch's key on the real door.
+5. **The clamps.** Do they need a tool? Time one full opening of the lid; PR 500 §7 asks for that number.
+6. **The lid's leak pressure.** Every port plugged, 2 L/min in, a water tube as the gauge (10 mm of water is
+   1 mbar). Stop at 60 mbar. Write down where the gasket first leaks, or "tight at 60".
+7. **The lid switch's key.** 200 mm or more from the hinge line at the place planned for it.
+
+**When the laser has power, before any light:** read its wavelength and its collimator's beam diameter off its test
+sheet (F7; every number on the LSO sheet assumes 5 mm); find the interlock response time and the interlock loops'
+current in the manual that came with it (F1; the safety relay's contacts need 4 mA or more); then run the
+no-emission stop-time test (F1), both loops and one loop.
+
+**When the room monitor is mounted, before the cylinder is connected:** run the maker's clean-air calibration; set
+the alarm relay to N.C.; pull the monitor's plug and see K4 drop (F4).
 
 ## The Class 1 enclosure: its openings, and how it is to be checked
 
@@ -658,16 +764,25 @@ are its own, on Dec 25):
 - The hurrySCAN's behavior on loss of supply or signal (no manual found).
 - Thorlabs' LG1 sheet at first hand.
 - How wide the faced deck's reflection is (F2). A card and the guide beam settle it in a minute.
-- What the room monitor's relay does on loss of power (F4). A bench test settles it.
+- What the room monitor's relay does on loss of power (F4). I read the maker's manual myself in the fourth pass
+  and it does not say. A bench test settles it.
+- What kind of oxygen cell the room monitor has (pressure-reading or not), and so what it shows in Provo on its
+  factory calibration. The manual doesn't say; the clean-air calibration makes the question moot.
+- The Wiegmann's wall gauge from the maker: the drawing and the cut sheet, read at first hand, don't give one.
 - Electrical shock and earthing. Only this much was checked: the box's heaters run on 24 V (PR 506's wiring), so
   no mains enters the box; the bonding kit (S17) is in the $35,000 build. The rest is passed on below.
 
 ## For the other audits
 
-- **Mechanical / CAD:** the deck "sits on the box's four panel studs", and the door, clamps, hinge side and relief
-  position are drawn for the Saginaw. The Wiegmann has collar studs for a 13 × 9 in. panel, screw clamps, a hasp and
-  (from a catalog photo of the 6 in. deep size) a continuous hinge. The tongue switch needs a key insertion radius of
-  200 mm or more (*data sheet*), which matters on a 12 in. door.
+- **Mechanical / CAD:** the door, clamps, hinge and relief position are drawn for the Saginaw. From the Wiegmann's
+  drawing, read at first hand: its four collar studs are 3/8-16 × 5/8 in., 2.38 in. in from each wall, which is a
+  7.24 × 11.24 in. pattern. The repo's Saginaw model has 3/8-16 studs at 7.25 × 11.25 in.
+  (`cad/vendor/enclosure-frame/ef_saginaw.py`), so the deck's stud holes carry over; check with a ruler on arrival.
+  (The 9.50 in. on that drawing is the outside mounting feet, not the studs. I misread it at first and caught it
+  before writing it down anywhere.) The door has a continuous hinge, four screw clamps that stand proud of three
+  edges, a hasp, and a welded ground stud that sits where the relief or the vent bulkhead is drawn (F5). The lid's
+  swing was checked on the Saginaw's hinge pins (25 degrees); the continuous hinge has a different axis. The tongue
+  switch needs a key insertion radius of 200 mm or more (*data sheet*), which matters on a 12 in. door.
 - **Controls / firmware:** `ftctl/config.py` still sets S2's scan field to Ø62.1 mm, the EKSMA dump's mouth; the
   Kentek bought has a 50.8 mm target. PosAck is out of the status mask (F6). The "now" build can't make permit P1
   without the trace analyzer's relay wired, and has no PERMIT RESET or LASER START button.
@@ -676,6 +791,8 @@ are its own, on Dec 25):
 - **Electrical:** PR 653's system review found a protective-earth bond for the frame, the box and the head's
   housing "not stated", no DC fuse on the 24 V control bus (the performance-level calculation assumes one), no fuses
   or switch on the head's ±15 V rails, and two breaker ratings that disagree between documents. Not checked here.
+  The Wiegmann's door has its own 1/4-20 ground stud (maker's drawing): the lid needs a bonding jumper to it, since
+  a gasketed lid on a hinge is not a reliable bond. The room monitor's maker asks for a Class 2 supply (F4).
 - **Gas and process:** the after-build vent needs an air mover (F11), which changes the gas panel. The 28-minute
   timed vent on PR 562 and the 19 minutes in PR 505's SOP are both for a flow that doesn't exist yet.
 - **Shop programs:** the deck's top face needs the build plates' blast note before it is cut (F2), and the port

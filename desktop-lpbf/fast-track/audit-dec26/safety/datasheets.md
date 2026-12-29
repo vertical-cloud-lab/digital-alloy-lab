@@ -450,3 +450,53 @@ Other things worth knowing:
 - OX-6: no statement on relay state at power loss, no response time, no argon guidance, alarm relay only 0.5 A at
   120 V, and the manual is from 2015.
 - Kentek: 150 W/cm² means a 400 W beam must be spread to about 18 mm or more on the target.
+
+## Read at first hand in the fourth pass (by the auditing session itself, not a helper)
+
+Two documents were fetched as PDFs and read page by page, because two findings rest on them.
+
+### Hubbell-Wiegmann SSN4161208: the maker's drawing and AutomationDirect's cut sheet
+
+Sources: `https://cdn.automationdirect.com/static/drawings/SSN4161208.pdf` (drawing, one sheet, marked "PART#:
+SSN4161208" and "property of Hubbell Inc. Wiegmann") and
+`https://cdn.automationdirect.com/static/specs/cutsheet/SSN4161208_cutsheet.pdf`. Fetched 2026-12-29.
+
+| Fact | Where | Value |
+|---|---|---|
+| Description | cut sheet | "Wiegmann enclosure, NEMA 4/4X/12/13, 16 x 12 x 8in (HxWxD), wall mount, 304 stainless steel, No. 3 intermediate polished finish, single-door, (4) stainless steel clamps, padlock hasp and staple" |
+| Wall or door gauge | both | **not given** |
+| Outside | drawing | 16.00 × 12.00 × 8.00 in.; 9.03 in. deep over the door and clamps |
+| Hinge | drawing, front view | "CONTINUOUS HINGE" on one 16 in. side (14.19 in. long in the side view) |
+| Clamps | drawing, front view | four: one centered on each 12 in. end (6.00 in. from the side), two on the opening side 9.25 in. apart, the lower 3.38 in. from the end |
+| Hasp | drawing, right view | "HASP & STAPLE" on the opening side, 8.00 in. from the end, between the two clamps |
+| Ground stud on the door | drawing, front view | "1/4-20 X 1/2 S.S. GROUND STUD", 2.00 in. from the hinge-side edge and 2.00 in. from one end |
+| Panel studs | drawing, section A-A | "3/8-16 X 5/8 COLLAR STUD (TYP. 4 PL.)", 2.38 in. from each side wall and 2.38 in. from each end: 7.24 × 11.24 in. between centers |
+| Outside mounting feet | drawing, section A-A | four, holes 9.50 in. apart across, 1.25 in. in from each side, 0.63 in. beyond the body |
+
+The 9.50 in. is the feet, not the studs. I first took it for the stud spacing, which would have put the studs at
+the deck's edges; an enlarged view of section A-A showed the mistake before it was written into the report.
+
+Not on either document: the gauge, the gasket's material, the clamps' rating, any pressure rating.
+
+### Macurco OX-6 user manual, rev. 02.13.2015 (20 pages)
+
+Source: `https://www.gasdetectorsusa.com/gdusa/download/Macurco_OX6_UserManual.pdf`. Fetched 2026-12-29. The maker's
+current manual may differ; this is the newest one found.
+
+| Fact | Quote |
+|---|---|
+| Supply | "Power: 3 W (max) from 12 to 24 VAC or 12 to 32 VDC"; "Connect the OX-6 to Class 2 power supply only. It is suggested to use a separate transformer for powering the unit or units" |
+| Current | "Current @ 24 VDC: 75 mA in alarm (two relays), 50 mA (fan relay only) and 23 mA stand by" |
+| Alarm relay | "Alarm relay: 0.5A 120 V, 60 VA"; "Alarm relay actuation: selectable N.O. (default) or N.C."; "There are two terminals for the dry alarm relay contacts" |
+| Alarm set points | "“dIS” (disabled), 18.5, 19, 19.5 (default), 20, 20.5 and high 23.5 % v/v (preset)" |
+| Fan relay | "Fan relay: 5 A, 240 VAC, pilot duty, SPDT"; set points 18 to 20.5 % (default 20.2 %), delay 0 to 10 minutes (default 3) |
+| Fault behavior | "Supervised system: any internal detector problem will cause the fan & alarm relay to activate"; "In this error mode, the Alarm relay will be activated, the 4-20 mA current loop will go to 24 mA"; "0 mA is most likely a connection problem" |
+| After a power loss | "The unit will execute the test cycle any time power is dropped and reapplied (i.e. power failure)"; "At the end of the 1 minute cycle, the unit will take its first sample of the air"; "The alarm relay will be activated for 10 seconds and the fan relay for 60 seconds during the power-up cycle unless the “Power Up Test” (PUt) option is OFF" |
+| Buzzer | "Buzzer: 85 dBA at 10cm settable to on (default) or off" |
+| Sensor | "field replaceable, electrochemical sensor (expected life of 2+ years)"; trouble code "t200 Sensor warranty expired" puts the unit in its error mode |
+| Calibration | "Calibrating the Sensor to Clean Air": from the keypad, "max 165 sec", ending in "20.9 alternating with PAS"; "the unit must be in clean air" |
+| Mounting | "normally mounted at breathing level, about 5 feet (1.5 meters) above the floor"; "can cover about 900 sq. ft." |
+| Loop | "4 mA at 0% v/v, 17.4 mA in clean air (20.9 v/v) and 20 mA at 25% v/v" |
+
+Not in the manual: what either relay's contact does with the power off; the standing current with the alarm relay
+set to N.C.; the kind of oxygen cell; any word on altitude or air pressure; a response time; anything about argon.
