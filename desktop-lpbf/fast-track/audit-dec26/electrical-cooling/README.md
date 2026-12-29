@@ -81,14 +81,19 @@ ground studs). The wire list has to be regenerated before the cabinet is wired f
   maker's drawing, with the solid-state relays given to it blind: it found E14 again on its own, and E15 to E18.
   I read the pages behind each of those myself.
 - **The retry run (Dec 29, from 01:10 UTC)** picked up from the first run's last commit (dcaffcd). It finished
-  the head cable's length sweep that the first run had left uncommitted, which changed E3's fix; read SCANLAB's
-  series sheet for the head's water (new note under the cooling's checked items, and C1's 4 bar for the head is
-  now the maker's figure); checked the booster's power relay, a mains dropout, the new process box's bonding (E8)
-  and the swapped DE-9 (L9); re-read every branch head (none had moved); modeled the head's supply a second,
-  independent way (`elec_head_statespace_recheck.py`, which agrees within 1 to 2 mV); and ran two helpers, one on
-  every water joint of loop R and one on the report's consistency, whose results I checked before using them. The
-  joint table is [`cooling-joints.md`](cooling-joints.md): it adds detail to C1, C4, C7 and C8 and no new finding, and one
-  of its items was wrong (corrected there).
+  the head cable's length sweep that the first run had left uncommitted, which changed E3's fix, and then sized
+  that fix: four capacitors of about 2,200 µF, two a rail, with their ripple current, the supplies' start-up into
+  them at 8.55 A, and the −15 V rail's polarity. It read SCANLAB's series sheet for the head's water (new note
+  under the cooling's checked items, and C1's 4 bar for the head is now the maker's figure); checked the booster's
+  power relay, a mains dropout, the new process box's bonding (E8) and the swapped DE-9 (L9); read the chiller
+  seller's store data (C7) and Mouser's stock for the supplies; added second ways for C3 and C5; re-read every
+  branch head more than once (none had moved); and modeled the head's supply a second, independent way
+  (`elec_head_statespace_recheck.py`, which agrees within 1 to 2 mV). It ran three helpers, one at a time or two
+  at once: one on every water joint of loop R, one on the report's consistency, and one that read the retry run's
+  own edits with fresh eyes. I checked their results before using them. The joint table is
+  [`cooling-joints.md`](cooling-joints.md): it adds detail to C1, C4, C7 and C8 and no new finding, and one of its
+  items was wrong (corrected there). The fresh-eyes read corrected E3's start-up limit (about 5,400 µF a rail, not
+  6,000) and E8's label (PR 508's check 2 already rules out hinges and anodized joints), and tidied a dozen lines.
 - **Ratings** follow the task. Must-fix: it could hurt someone, damage the laser or head, or the machine can't
   work. Should-fix: a week or about $500. Everything else is later.
 
@@ -166,8 +171,7 @@ lock the trace analyzer to one range, write it into row G-05, and check with the
 13 and 30 are common (E18). Before the heaters are
 connected, do E14's lamp test and warm each thermocouple by hand to see its reading rise (E18). In PR 508's bond
 check, measure every frame section that carries a bonded part, not only the one with the lug, as its check 2
-already asks (E8). In the first
-hour at power, log the head's TEMPOK and the marks' drift (C12).
+already asks (E8). In the first hour at power, log the head's TEMPOK and the marks' drift (C12).
 
 ## 4. Every finding, with its label against the earlier reviews
 
@@ -251,7 +255,8 @@ passages behind the labels that matter.
   open, and 4 turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2, C10
   and E3's ripple cure each holding one such point besides (E5 counts as known, open for its scan controller
   lead). None is known and fixed. The first run counted 45 items and 19 new; the
-  retry run added three new ones (E3's cable length, E8's box and frame, C12).
+  retry run added three new ones (E3's cable length, E8's box, C12). E8's frame point, also from the retry run,
+  turned out to be in PR 508's check 2 already, so it counts with the box and adds nothing.
 - **Almost nothing the earlier reviews asked for has reached the design files.** PRs 500, 505, 506 and 510
   last changed on Dec 18. Apart from program changes on PR 556 and the board's silkscreen, the reviews' items
   are still open: no beat Pico, hub, coil diode, reset button or fused scan controller lead is on a list or a
