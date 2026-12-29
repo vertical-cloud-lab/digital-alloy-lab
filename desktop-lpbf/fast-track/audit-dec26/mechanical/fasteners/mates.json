@@ -1,0 +1,225 @@
+{
+ "d40": {
+  "pieces": [
+   "MK-01",
+   "MK-03",
+   "MK-09d",
+   "MK-11a",
+   "MK-11b",
+   "MK-15a",
+   "MK-18a"
+  ],
+  "holes": 76,
+  "mated": 28,
+  "no_neighbor_within_8_mm": 44,
+  "mated_pairs": {
+   "MK-01 A (M3 cbore) <-> MK-03 C (M3 tap)": 4,
+   "MK-01 B (M5 tap) <-> MK-18a A (M5 clear)": 4,
+   "MK-01 B (M5 tap) <-> MK-18a W (10.0 plain)": 2,
+   "MK-03 D (M3 tap) <-> MK-11a B (M3 cbore)": 2,
+   "MK-03 E (M3 tap) <-> MK-11b B (M3 cbore)": 2
+  },
+  "near_misses": [
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     -15.0,
+     -15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     -12.5,
+     -12.5
+    ],
+    "off_mm": 3.54
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     -15.0,
+     15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     -12.5,
+     12.5
+    ],
+    "off_mm": 3.54
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     15.0,
+     -15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     12.5,
+     -12.5
+    ],
+    "off_mm": 3.54
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     15.0,
+     15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     12.5,
+     12.5
+    ],
+    "off_mm": 3.54
+   }
+  ]
+ },
+ "t3": {
+  "pieces": [
+   "MK-01",
+   "MK-09d",
+   "MK-15a",
+   "MK-18a",
+   "MK-24",
+   "MK-25",
+   "MK-27a",
+   "MK-27b",
+   "MK-27c",
+   "MK-27d"
+  ],
+  "holes": 95,
+  "mated": 36,
+  "no_neighbor_within_8_mm": 54,
+  "mated_pairs": {
+   "MK-01 A2 (M3 cbore) <-> MK-24 D (M3 tap)": 4,
+   "MK-01 B (M5 tap) <-> MK-18a A (M5 clear)": 4,
+   "MK-01 B (M5 tap) <-> MK-18a W (10.0 plain)": 2,
+   "MK-24 E (M2 tap) <-> MK-27a D (M2 cbore)": 2,
+   "MK-24 E (M2 tap) <-> MK-27b A (M2 clear)": 1,
+   "MK-24 F (M2 tap) <-> MK-27c D (M2 cbore)": 2,
+   "MK-24 F (M2 tap) <-> MK-27d A (M2 clear)": 1,
+   "MK-27a E (M2 tap) <-> MK-27b A (M2 clear)": 2
+  },
+  "near_misses": [
+   {
+    "piece": "MK-09d",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     -63.15,
+     -25.85
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - M5 x 25 into the flange plat",
+    "nearest_piece": "MK-24",
+    "nearest_hole": "E",
+    "nearest_size": "M2",
+    "nearest_at": [
+     -64.0,
+     -30.5
+    ],
+    "off_mm": 4.73
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     -15.0,
+     -15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     -12.5,
+     -12.5
+    ],
+    "off_mm": 3.54
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     -15.0,
+     15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     -12.5,
+     12.5
+    ],
+    "off_mm": 3.54
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     15.0,
+     -15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     12.5,
+     -12.5
+    ],
+    "off_mm": 3.54
+   },
+   {
+    "piece": "MK-15a",
+    "hole": "B",
+    "size": "M5",
+    "kind": "cbore",
+    "at": [
+     15.0,
+     15.0
+    ],
+    "what": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - riser screws from below",
+    "nearest_piece": "MK-01",
+    "nearest_hole": "B",
+    "nearest_size": "M5",
+    "nearest_at": [
+     12.5,
+     12.5
+    ],
+    "off_mm": 3.54
+   }
+  ]
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "groups": 99,
+ "same_pattern_pairs": 30,
+ "near_misses": [
+  {
+   "a": "MK-27a E",
+   "b": "MK-27c D",
+   "size": "M2",
+   "n": 2,
+   "dev_mm": 0.5,
+   "a_d": [
+    128.5
+   ],
+   "b_d": [
+    129.0
+   ],
+   "a_callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - base plate screws from below",
+   "b_callout": "2.4 through, c'bore 4.4 x 2.4 (M2 SHCS) - M2 x 16 SHCS through the base plate into the block's taps: 0.8 mm from the opening"
+  },
+  {
+   "a": "MK-27a E",
+   "b": "MK-27d A",
+   "size": "M2",
+   "n": 2,
+   "dev_mm": 0.5,
+   "a_d": [
+    128.5
+   ],
+   "b_d": [
+    129.0
+   ],
+   "a_callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - base plate screws from below",
+   "b_callout": "2.4 M2 clearance through - M2 screws: the collector's into the block"
+  },
+  {
+   "a": "MK-24 E",
+   "b": "MK-27c D",
+   "size": "M2",
+   "n": 2,
+   "dev_mm": 1.0,
+   "a_d": [
+    128.0
+   ],
+   "b_d": [
+    129.0
+   ],
+   "a_callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - slot nozzle MK-27a",
+   "b_callout": "2.4 through, c'bore 4.4 x 2.4 (M2 SHCS) - M2 x 16 SHCS through the base plate into the block's taps: 0.8 mm from the opening"
+  },
+  {
+   "a": "MK-24 E",
+   "b": "MK-27d A",
+   "size": "M2",
+   "n": 2,
+   "dev_mm": 1.0,
+   "a_d": [
+    128.0
+   ],
+   "b_d": [
+    129.0
+   ],
+   "a_callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - slot nozzle MK-27a",
+   "b_callout": "2.4 M2 clearance through - M2 screws: the collector's into the block"
+  },
+  {
+   "a": "MK-24 F",
+   "b": "MK-27a D",
+   "size": "M2",
+   "n": 2,
+   "dev_mm": 1.0,
+   "a_d": [
+    129.0
+   ],
+   "b_d": [
+    128.0
+   ],
+   "a_callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - exhaust collector MK-27c (2.7 mm from the block's end face)",
+   "b_callout": "2.4 through, c'bore 4.4 x 2.4 (M2 SHCS) - M2 x 16 SHCS through the base plate into the block's taps"
+  },
+  {
+   "a": "MK-08c A",
+   "b": "MK-29b A",
+   "size": "M2",
+   "n": 2,
+   "dev_mm": 4.8,
+   "a_d": [
+    24.0
+   ],
+   "b_d": [
+    19.2
+   ],
+   "a_callout": "M2 x 3 deep thread, tap drill 1.60 x 3.5 - M2 x 3 button head through hopper wall A from inside (2.2 into the thread; #349: x 5 bottomed out and would",
+   "b_callout": "2.4 through, c'sink 90 deg to 4.4 (M2 flat head) - M2 x 8 flat head ISO 10642 into MK-29c; heads 0.1-0.2 below the top"
+  },
+  {
+   "a": "MK-03 D",
+   "b": "MK-11b B",
+   "size": "M3",
+   "n": 2,
+   "dev_mm": 5.0,
+   "a_d": [
+    54.0
+   ],
+   "b_d": [
+    59.0
+   ],
+   "a_callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - slot nozzle",
+   "b_callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the well block"
+  },
+  {
+   "a": "MK-03 E",
+   "b": "MK-11a B",
+   "size": "M3",
+   "n": 2,
+   "dev_mm": 5.0,
+   "a_d": [
+    59.0
+   ],
+   "b_d": [
+    54.0
+   ],
+   "a_callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - exhaust collector",
+   "b_callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the well block"
+  },
+  {
+   "a": "MK-10b A",
+   "b": "MK-28e B",
+   "size": "M3",
+   "n": 4,
+   "dev_mm": 6.0,
+   "a_d": [
+    16.0,
+    16.0,
+    24.0,
+    24.0,
+    28.844,
+    28.844
+   ],
+   "b_d": [
+    10.0,
+    10.0,
+    30.0,
+    30.0,
+    31.623,
+    31.623
+   ],
+   "a_callout": "M3 x through the wall deep thread, tap drill 2.50 x 4.5 - toggle clamp across the +x seam (latch body on one half, catch on the other; bought)",
+   "b_callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the X-LSM150B carriage's M3 taps (Zaber STEP), the two rows 19-29 mm behind the upright, so the holder pa"
+  },
+  {
+   "a": "MK-10b B",
+   "b": "MK-28e B",
+   "size": "M3",
+   "n": 4,
+   "dev_mm": 6.0,
+   "a_d": [
+    16.0,
+    16.0,
+    24.0,
+    24.0,
+    28.844,
+    28.844
+   ],
+   "b_d": [
+    10.0,
+    10.0,
+    30.0,
+    30.0,
+    31.623,
+    31.623
+   ],
+   "a_callout": "M3 x through the wall deep thread, tap drill 2.50 x 4.5 - toggle clamp across the -x seam (latch body on one half, catch on the other; bought)",
+   "b_callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the X-LSM150B carriage's M3 taps (Zaber STEP), the two rows 19-29 mm behind the upright, so the holder pa"
+  }
+ ]
+}

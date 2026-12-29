@@ -208,6 +208,8 @@ sheet or drawing, S = suspected.
   input stack's base plate covers) and redraw MK-09a, MK-09c, MK-09d, MK-09e, MK-09f and MK-09g as one set, in
   one version, before any of them is ordered.
 - **Who, by when.** Whoever unpacks the head (measure, Dec 28 to 30); the fab pack's author (redraw) before Jan 4.
+  The Dec 18 review gives the head's return window as closing Jan 21 to 25, so a head that can't be mounted and
+  driven by then is kept untested.
 
 ### M-06 The model and the drawings are not the machine being bought (later, but it hides the items above)
 
@@ -477,6 +479,7 @@ Measured on the built model and PR 504's `out/box.md` (cf54bf0), against `shop/o
   | MK-09f, far-side plate | head holes at x 35.95 and 145.95; 9.53 mm | x 40.97 and 150.97 | 0 of 8 agree (both are estimates, M-05) |
   | MK-02e, cover-slide holder cover | a 9.53 mm ring for the "10.8 tall" design | 26.6 mm tall, "NOT RESOLVED (#363)" | the old part; `bom-full.csv`'s own note says "re-quote" |
   | MK-08d and MK-28d, hopper arms | 69.0 and 55.0 mm long | 68.21 and 54.21 | 0.8 mm; later |
+  | MK-08a and MK-08b, the Ø40 hopper's walls | 29 mm tall (Dec 12 files) | same at 499a3a4; PR 511 (cc3a034) makes them 54 mm tall with six rivets and changes `fab/parts.py` only | fine until PR 511 merges; then these two files are old too. Later (the Ø40 bed is not the default) |
   | MK-01, deck | all 27 holes agree, so it has the Saginaw's stud holes, with two hand counterbores for the Saginaw stud's base; rolled 9.53 ±0.43 mm plate, not faced | 10.00 ±0.05, faced | holes as the fab pack's, studs wrong for the Wiegmann (M-03). The order row's own note says "CHANGE before ordering: add PR 562's Ø57 port with its 4 tapped and 2 dowel holes, and PR 484's ten M5 holes, to MK-01's DXF": the file has none of them (a Ø20 rod hole, four M5 taps) |
   | MK-02c, MK-15a | 12 of 12 and 8 of 8 agree | | fine (MK-15a leaves the list with M-07) |
 
@@ -578,7 +581,7 @@ lines behind its top items. Ratings here are the lead run's.
 | P-02 | MK-10a beam tube (shop, from Jan 6) | `st25y/O21011` is written for a 95.25 x 3.18 mm tube; the order list buys a 4 in. x 0.250 in. tube (row B0564), and no program turns it down. Run on the bought tube, the first rapid ("X97.25", then "Z1.") ends inside the tube's wall | **must-fix before it runs** | header and first moves read by the lead run; row B0564 |
 | P-03 | MK-10a/b slitting on FX-2 | after seam 2 nothing holds the two half-shells while the 0.79 mm saw is in the kerf | should-fix (a broken saw and a scrapped tube) | lines 185 to 212 of `rotary/O31011` read; that a half moves is suspected |
 | P-04 | MK-22b collimator adapter | in setup C the 3.3 mm drill's holder meets the flange unless its nose is Ø28 or less | should-fix | helper's CAD intersection; line 27 read |
-| P-06 | port blocks | drawings and order rows have 2 in. and 2-1/2 in. bar; the programs need 2-1/4 and 2-3/4 in. | should-fix (order the right bar on Jan 4) | rows B0555, B0556 read |
+| P-06 | port blocks | drawings and order rows have 2 in. and 2-1/2 in. bar; the programs need 2-1/4 and 2-3/4 in. | should-fix (order the right bar on Jan 4) | rows B0555, B0556 read; the lead run read the two programs' headers (`st25y/O21921`: 2.25 in. bar, `O22111`: 2.75 in.) against the fab pack's stock lines |
 | P-07 | MK-15c rod-end block | the clamp-screw hole is drilled Ø4.5 through both halves, so the far half can't be tapped M4 | later: the piece is probably obsolete (M-07) | line 38 of `haas/O11534` read |
 | P-08 | every drilled hole | drills run at up to 188 m/min, about ten times the library's own comment, long drills included | should-fix (set at the machine if not re-posted) | formula in `fab/tools.py` |
 | P-09, P-10 | all later setups | work offsets named from stock corners that are gone; one tool number meaning different tools | should-fix | helper's survey |
@@ -729,6 +732,12 @@ with argon flowing, small leaks cost gas, not oxygen; the items marked for the g
 - Screw torques, preloads and thread strip (27 joints) agree with PR 498's table within about 3 %.
 - The T3 plate with its bars and rod, as drawn, comes out under the Wiegmann's lid with the head in place
   (`stacks/plate_liftout.json`): 68 mm to spare above it at the lid's 23.5° limit.
+- Where two made pieces are drawn in the machine's own frame, their screw holes meet within 0.3 mm
+  (`fasteners/mates.py`): the deck and both well blocks (4 x M3 each), the deck and the target stand, the
+  Ø40 block and its nozzle and collector, the T3 block and its nozzle, collector and base plates. Across all 79
+  pieces, no tapped pattern is a near miss of the clearance pattern it is meant for
+  (`fasteners/patterns.py`, which compares hole spacings and so can't see a pattern that is shifted whole on its
+  piece, as MK-09c's is: M-05).
 - The process fiber has a drawn route with supports on the Jan 4 list, bent at 145 mm against the 100 mm
   (unstressed) and 200 mm (stressed) the README cites from IPG's user guide; the guide itself was not read here.
 
@@ -859,3 +868,6 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The laser-cut files of the bent and stacked pieces (hopper walls, cord clamps, cups, nozzles, the stage
   shield): compared by size only, not hole by hole (`flat-dxf/dxf_vs_fab.json`).
 - The carts themselves at OSH Cut and SendCutSend (which file and thickness each one holds).
+- Whether each pattern sits in the right place on pieces drawn in their own frames (the beam tube, the hopper
+  and its bracket, the dump's parts, the cube variant). The fab pack has no check that mating pieces meet;
+  `fasteners/mates.py` covers only the 12 pieces drawn in the machine's frame, and MK-09c was found by hand.
