@@ -51,11 +51,11 @@ The few barbs and tees the list does name (B0305, B0306, B0309, A34) all belong 
 | 4 | Booster pump (motor A37 and V-band clamp A38 carry no water) | Procon 113A140F31BA 250 | A36 | 3/8 in. NPT female, inlet and outlet |
 | 5 | Relief tee, relief valve, then its return hose to the return manifold | tee: no part number; valve: Aquatrol 55B-50 | A41; A39 | valve: 3/8 in. MNPT in, 1/2 in. FNPT out |
 | 6 | Head tee | no part number | A41 | n/a |
-| 6a | Head branch: needle valve, spinner, push-to-connect, tube, head, tube, push-to-connect, return | valve, spinner, push-to-connects: no part numbers; tube: no part number; head: SCANLAB hurrySCAN 25 (bought) | A41; L7 (B0084); L3 | valve "1/4 in."; tube 6 mm OD x 4 mm ID; head push-ins "6 or 8 mm: measure on arrival" |
+| 6a | Head branch: needle valve, spinner, push-to-connect, tube, head, tube, push-to-connect, return | valve, spinner, push-to-connects: no part numbers; tube: no part number; head: SCANLAB hurrySCAN 25 (bought) | A41; B0084; the head's own row | valve "1/4 in."; tube 6 mm OD x 4 mm ID; head push-ins "6 or 8 mm: measure on arrival" |
 | 7 | Flow switch | Gems FS-380 168433 | A40 | 3/8 in. NPT male, both ends |
 | 8 | Flowmeter | McMaster-Carr 4350K47 (or equal) | new (cooling) | 3/8 in. NPT female (polypropylene), both ends |
 | 9 | Gauge tee and gauge at the laser INPUT | tee: no part number; gauge: ProSense G25-SL60-4CB | none; new (cooling), qty 2 | gauge: 1/4 in. NPT male, center back |
-| 10 | Laser IN and OUT, with adapters | IPG YLR-400-SM-EOS (bought); adapters: no part number | L1; A41b (qty 2, second request) | not read (A41b assumes BSPP) |
+| 10 | Laser IN and OUT, with adapters | IPG YLR-400-SM-EOS (bought); adapters: no part number | the laser's own row; A41b (qty 2, second request) | not read (A41b assumes BSPP) |
 | 11 | Gauge tee and gauge at the laser OUTPUT | as row 9 | none; as row 9 | as row 9 |
 | 12 | Return manifold (laser, head and relief returns), then chiller IN | no part numbers | A41 | chiller IN as row 1 |
 
@@ -86,7 +86,7 @@ F = female, M = male. "HBL" means Parker brass hose barbs from catalog 3501E:
 | J7 relief tee run → hose to the head tee | 3/8 in. NPT F | hose | **No** | 125HBL-6-6 | A41 generic | n/a |
 | J8 head tee | hose in, hose out, branch | n/a | n/a | one 3/8 in. barbed tee, or an NPT tee and 3 x 125HBL-6-6 | A41 generic | n/a |
 | J9 head tee branch → needle valve IN | 3/8 in. hose | "1/4 in." valve, thread and gender unknown | **Unknown** | 125HBL-6-4 if the valve is 1/4 in. NPT F | Valve is in A41 with no part number; the only 125HBL-6-4 on the list (B0305) are the dump's | list (A41) |
-| J10 needle valve → spinner → push-to-connect → tube → head IN | 1/4 in. (unknown) | head push-in: 6 or 8 mm, **not measured** | **Unknown**. L7's 6 mm tube fits only a 6 mm push-in; 6 mm and 1/4 in. tube don't swap reliably | push-to-connect (tube OD x 1/4 in. NPT M) and tube of the measured OD | A41's text says "push-to-connects for the head (6 or 8 mm: measure on arrival)", no part number; only 6 mm tube is listed (L7) | list (A41, L7); `cad/vendor/laser-optics/lo_parts.py` draws Ø6 tubes, scaled from listing photos (±1.5 mm); SCANLAB gives no connector size (hurrySCAN sheet 12/2014 p. 4) |
+| J10 needle valve → spinner → push-to-connect → tube → head IN | 1/4 in. (unknown) | head push-in: 6 mm, 8 mm or 1/4 in., **not measured** | **Unknown**. B0084's 6 mm tube fits only a 6 mm push-in; 6 mm and 1/4 in. tube don't swap reliably | push-to-connect (tube OD x 1/4 in. NPT M) and tube of the measured OD | A41's text says "push-to-connects for the head (6 or 8 mm: measure on arrival)", no part number; only 6 mm tube is listed (L7) | list (A41, L7); `cad/vendor/laser-optics/lo_parts.py` draws Ø6 tubes, scaled from listing photos (±1.5 mm); SCANLAB gives no connector size (hurrySCAN sheet 12/2014 p. 4) |
 | J11 head OUT → tube → push-to-connect → hose → return manifold | push-in (as J10) | 3/8 in. hose | **No** | push-to-connect (tube x 1/4 in. NPT M) and 126HBL-6-4 | A41 generic | as J10 |
 | J12 hose → FS-380 IN | 3/8 in. hose | 3/8 in. NPT **M** | **No** | 126HBL-6-6 | **No**: the list's 126HBL-6-6 pair (B0306) is "on the flowmeter's ends", meaning the dump's FT-110 | Gems FS-380 catalog p. G-8: 168433 listed under "Brass, 3/8˝ NPT Male", male at both ends in the drawing (static.chipdip.ru/lib/176/DOC029176902.pdf) |
 | J13 FS-380 OUT → flowmeter IN | 3/8 in. NPT M | 3/8 in. NPT F (polypropylene) | Threads yes, **position no**. Gems calibrates "with units in horizontal position"; McMaster says mount vertical, "liquid flows up from the bottom" | 3/8 in. NPT 90° street elbow (M x F), or 126HBL-6-6, hose and 125HBL-6-6. Brass taper into PP threads: tape, don't overtighten | **No** | Gems G-8, note 1; McMaster 4350K47: "3/8 NPT Female", "Polypropylene Fittings", "Vertical" (mcmaster.com/product/4350K47/) |
@@ -144,7 +144,7 @@ The 6 and 17 bar columns assume the part is on the pressure side. Water at 20 to
 | Parker 125HBL / 126HBL barbs, clamped | "Up to 150 PSI" (10.3 bar) | -40 to +160 °F | brass | yes / yes / **no** | Parker 3501E section I p. I7 (wilson-company.com/images/document/FSC/3501E-I.pdf) |
 | Brass NPT tees, nipples and BSPT adapters (no part numbers) | not read | not read | brass | not read (*estimate*: brass pipe fittings are commonly rated far above 17 bar) | none |
 | Needle valve, spinner, head push-to-connects (A41, no part numbers) | unknown | unknown | unknown | unknown | none |
-| PU tube 6 x 4 mm (L7, vendor not chosen) | unknown (*estimate*: about 8 bar at 20 °C is typical for this size) | unknown | polyurethane | yes / probably / probably no | none |
+| PU tube 6 x 4 mm (B0084, vendor not chosen) | unknown (*estimate*: about 8 bar at 20 °C is typical for this size) | unknown | polyurethane | yes / probably / probably no | none |
 | Laser, YLR-400-SM-EOS | 1.5-3.5 bar at the inlet (sibling models' sheets) | water 21/22/25 °C | not read | yes / **no** / **no** | cooling-cold.md C1 |
 | Scan head, hurrySCAN 25 | "p < 4 bar"; "5 l/min at ∆p < 0.1 bar" | not published for the water | not published | yes / **no** / **no**, if exposed. With the needle valve on its inlet side and nothing in its return, it stays near return pressure | SCANLAB hurrySCAN sheet 12/2014 p. 4 (photonics.laser2000.co.uk/wp-content/uploads/2021/08/06_hurrySCAN_scan-head-series.pdf) |
 | Dump line (tap water, 20 psi regulator, open drain): Kentek 50 psi (repo); FT-110 200 psig and -20 to 100 °C; MS10M-14N-B 0-300 psi and 0-175 °F; vinyl hose not specified | see part column | see part column | not read | not on the booster; inside every rating found at 20 psi | Gems FT-110 sheet; list (A33) |
@@ -187,7 +187,7 @@ The 6 and 17 bar columns assume the part is on the pressure side. Water at 20 to
    - *Smallest fix:* 1 x 126HBL-6-6 and one 3/8 in. NPT 90° street elbow. In the build notes: PTFE tape, hand-tight plus one turn into the flowmeter.
    - *Jan 4?* **Yes**.
 5. **The gauges have no tees, and their rating stops at 5.2 bar.**
-   - *What won't work:* the gauges are 1/4 in. NPT male, center back, and no tee for them is listed (J15, J18). ProSense gives a working maximum of 45 psi (3.1 bar) and an over-pressure limit of 75 psi (5.2 bar). The 6 bar stuck-relief case (87 psi) and the 17 bar dead-head damage them. A blocked laser line reads 2.6 to 3.5 bar (38 to 51 psi), above the working maximum.
+   - *What won't work:* the gauges are 1/4 in. NPT male, center back, and no tee for them is listed (J15, J18). ProSense gives a working maximum of 45 psi (3.1 bar) and an over-pressure limit of 75 psi (5.2 bar). The 6 bar stuck-relief case (87 psi) and the 17 bar dead-head damage the one at the laser's inlet. A blocked laser line reads up to 3.5 bar (51 psi), above the 45 psi working maximum at the top of that range.
    - *Evidence:* ProSense sheet p. 2.
    - *How sure:* data sheet.
    - *Smallest fix:* 2 x 2203P-4 and 4 x 125HBL-6-4, the same pattern as the dump's thermocouple tees.
@@ -195,8 +195,8 @@ The 6 and 17 bar columns assume the part is on the pressure side. Water at 20 to
      - Keep the 0-60 psi gauges at the laser, for resolution.
    - *Jan 4?* **Yes** for the tees; the third gauge is optional.
 6. **The head's tube size is still open, and only 6 mm tube is ordered.**
-   - *What won't work:* no measurement of the head's push-ins is in the files (they were to be measured on arrival, Dec 22-26). L7 orders only 6 mm OD tube. The repo's own model says SCANLAB's "5 l/min at ∆p < 0.1 bar" fits 8 mm better. If the head takes 8 mm or 1/4 in., L7 doesn't fit. A41's needle valve, spinner and push-to-connects have no part numbers, so their threads are unknown too.
-   - *Evidence:* L7 and A41 on the list; `cooling/layouts.py` (the HEAD_TUBE_ID comment); SCANLAB p. 4 gives no connector size.
+   - *What won't work:* no measurement of the head's push-ins is in the files (they were to be measured on arrival; the head was due Dec 28). B0084 orders only 6 mm OD tube. The repo's own model says SCANLAB's "5 l/min at ∆p < 0.1 bar" fits 8 mm better. If the head takes 8 mm or 1/4 in., L7 doesn't fit. A41's needle valve, spinner and push-to-connects have no part numbers, so their threads are unknown too.
+   - *Evidence:* B0084 and A41 on the list; `cooling/layouts.py` (the HEAD_TUBE_ID comment); SCANLAB p. 4 gives no connector size.
    - *How sure:* measured on the files; the size itself is unknown.
    - *Smallest fix:* measure now. Then add about 3 m of tube of that OD, 2 push-to-connects (tube OD x 1/4 in. NPT M) and 1 x 126HBL-6-4. Name a needle valve and a spinner with 1/4 in. NPT ports, plus 1 x 125HBL-6-4.
    - *Jan 4?* **Yes**.

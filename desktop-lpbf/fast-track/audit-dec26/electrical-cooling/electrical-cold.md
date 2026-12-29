@@ -12,7 +12,7 @@ the task (the task named none for PR 653).
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
 `elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`, `elec_head_filter_sim.py`,
-`elec_conductor_protection.py`. Makers' sheets read for this pass are listed at the end.
+`elec_conductor_protection.py`, and, from the retry run, `elec_head_statespace_recheck.py`. Makers' sheets read for this pass are listed at the end.
 E12 to E18 and several lines under "Checked and found right" were added after the comparison with the earlier
 reviews; the retry run's additions (Dec 29) say so where they are.
 
@@ -165,7 +165,9 @@ findings; its report is summarized at the end.
   So the hedge is not "an LC filter": it is a low-ESR capacitor of 2,200 to 4,700 µF (25 V or more) from each
   rail to GND at the head's end of the cable, where the cable's own 53 mΩ and 1.7 µH do the filtering and damp it.
   That takes the supply's switching ripple to about 2 to 5 mVp-p at the head (the same cable and capacitor in the
-  frequency domain, taking the switching frequency as 65 kHz or more; Mean Well does not publish it) and narrows
+  frequency domain, taking the switching frequency as 65 kHz or more; Mean Well does not publish it. At 65 kHz, two
+  2,200 µF a rail at 15 mΩ give 1.8 to 2.6 mVp-p and one at 30 mΩ 3.6 to 5.2: the "fix:" cases in
+  `checks/out/elec_head_supply.json`, added in the retry run) and narrows
   the swing on a pulse. Four capacitors on the Jan 4 order cost about
   $10. The first run's advice was to fit them only if the scope showed more than 10 mVp-p at the head's plug
   with the head connected, since the head's own input capacitors may already do this (470 µF inside it gives 6
@@ -177,7 +179,7 @@ findings; its report is summarized at the end.
   Everything above uses the change list's 2.4 m of cable and nothing else. PR 506 (2837a3a) routes the cable at
   2.53 m and cuts it at 3.0 m (`field-cables.csv`, row `pm15`), and its wire list adds 14 AWG panel wires from each
   supply to the terminal strip X2: `900-1` (G2 +V to X2:9) is 1.14 m and `901-1` (G2 −V to X2:11) 1.12 m. The cable
-  is the one the Jan 4 list buys (row L6 B0044, A3092012-1, 12 × 20 AWG, three cores a rail). Both of my checks,
+  is the one the Jan 4 list buys (row B0044, A3092012-1, 12 × 20 AWG, three cores a rail). Both of my checks,
   with each length:
 
   | Conductors, +15 V rail, out and back | Loop | Static sum: set points that keep 15.0 to 16.5 V | Time-domain model, nothing at the head | Time-domain model, 2,200 µF at the head's end |
@@ -213,11 +215,12 @@ findings; its report is summarized at the end.
   **Mind the polarity on the −15 V rail:** there the capacitor's plus lead goes to GND and its minus lead to
   −15 V. An electrolytic fitted the other way round fails at the first power-up, and can vent, beside the head.
   Mark the box, and check each capacitor's polarity with a meter before the head is plugged in. *Start-up:* in
-  Mean Well's own test report the HDR-150-15 rises in 10.7 ms at 115 VAC into its full 9.5 A load. Charging
-  4,400 µF to 15.9 V in the same time takes about 6.5 A, plus the head's 0.5 A at rest, which is less than the load
-  it was tested starting into. Up to about 6,000 µF a rail stays under that. Two 4,700 µF parts a rail (9,400 µF,
-  about 14 A) would not, and might start the supply in its current limit or its hiccup, which is why the order is
-  for four of about 2,200 µF. PR 506's
+  Mean Well's own test report the HDR-150-15 rises in 10.7 ms at 115 VAC at full load (taken here as the 8.55 A it
+  gives at 115 VAC). Charging 4,400 µF to 15.9 V in the same time takes about 6.5 A, plus the head's 0.5 A at
+  rest: 7.0 A, less than the load it was tested starting into. Up to about 5,400 µF a rail stays under 8.55 A.
+  Two 4,700 µF parts a rail (9,400 µF, about 14 A) would not, and might start the supply in its current limit or
+  its hiccup, which is why the order is for four of about 2,200 µF. (Mean Well's rise time runs from 10 to 90 %
+  of the output, so these currents are on the high side.) PR 506's
   next pass should shorten `900-1`, `901-1`, `901-2` and `902-1` if the panel allows (each 0.5 m saved is about
   4 mΩ). PR 506's row `pm15` also still names "3 × 1.5 mm² + shield", has no core map, and a 1.5 mm² core does
   not fit a D-sub's solder cup (the change list's own reason for its change); the regenerated list should name the
@@ -316,7 +319,7 @@ findings; its report is summarized at the end.
   - This is how every C13 cord on a 20 A circuit is used; NEC 240.5(B) treats a listed cord set as protected by the
     branch breaker. Whether that holds for a used laser with no listing mark is the electrician's call, not mine.
 - **Smallest fix:**
-  1. This week, with the laser in hand: confirm the inlet is a C14, read the rating of the fuse or breaker
+  1. This week, once the laser is in hand: confirm the inlet is a C14, read the rating of the fuse or breaker
      beside it, and see whether both lines are fused (on 208 V both are live; PR 500 §2a already says to switch
      the laser off at the two-pole disconnect, never at its own switch alone).
   2. On Jan 4, order both molded cords, L6-20P to C13 and L6-15P to C13 (about $32 each). Either answer from
@@ -391,19 +394,23 @@ findings; its report is summarized at the end.
 - **The new process box** (added in the retry run, Dec 29). Sterling ordered a Wiegmann SSN4161208 on Dec 23 in
   place of the Saginaw box. Wiegmann's own sheet gives a single door with clamps, continuously welded 304 seams and
   external mounting feet, 24 lb; it lists no ground stud and no gauge (*sheet*). PR 508's check 2 wants the box
-  shell, its door and lid each at 0.1 Ω or less from the cabinet's PE bar. The door is the box's top as the box
+  shell, and its door and lid "through their jumpers, not through hinges", each at 0.1 Ω or less from the cabinet's
+  PE bar. The door is the box's top as the box
   is laid on its back, and it carries the relief, the purge vent, the window ring and the camera port (PR 506
   `drawings/door-top.dxf`). A hinge and a gasket are not a bond. So the box needs a bond point on its shell and a
   short braid across the hinge, each a through-bolt (M6 or 1/4 in.) with a star washer under a ring lug, unless the
-  box arrives with studs. Look for studs when it is unpacked (about Dec 30), and if there are none, add the two
-  holes to the box's hole table before it is machined (Jan 4 to 6). A 10 AWG bond and a braid strap are a few
+  box arrives with studs. Look for studs when it is unpacked (about Dec 30), and if there are none, add the holes
+  to the box's hole table before it is machined (Jan 4 to 6): one on the shell for the bond bolt, which also takes
+  the braid's shell end, and one on the door for the braid's other end. A 10 AWG bond and a braid strap are a few
   dollars. Rated later; for the shop audit, every box hole table is drawn for the Saginaw door (0.075 in., quarter-
   turn latches, origin at its front-left corner), and the Wiegmann box has clamps and an unconfirmed wall.
 - **The frame is anodized** (added in the retry run). The scan-head frame is 80/20 30-3030 and 45-4545 (`parts.csv`
-  E4), whose standard finish is clear anodizing, an insulator. The frame's 10 AWG bond needs a lug on a serrated
-  T-nut or a star washer that cuts through it, and the joints between members are not bonds. The head's mount has
-  its own bond in E1's list, which is the right answer for anything powered on the frame. Measure each member that
-  carries a powered device in PR 508's check 2, not only the one with the lug (later).
+  row "E4"), whose standard finish is clear anodizing, an insulator. The frame's 10 AWG bond needs a lug on a serrated
+  T-nut or a star washer that cuts through it, and the joints between members are not bonds. PR 508's check 2
+  already says so ("Anodize is an insulator, so hinges and anodized joints never count") and already asks for each
+  section of the frame that carries a bonded part, so this part is known; what is missing is the jumpers and star
+  washers on the wire list and an order list. The head's mount has its own bond in E1's list, which is the right
+  answer for anything powered on the frame (later).
 
 ### E9. The Jan 4 list is built on the base branch, and it lacks the parts the install and wiring branches call for (should-fix)
 

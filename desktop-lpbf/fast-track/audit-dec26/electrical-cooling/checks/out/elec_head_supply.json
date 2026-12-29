@@ -227,6 +227,50 @@
      "Q": 2.5,
      "ring_on_a_5A_step_mV": 500.0
     }
+   },
+   "fix: one 2200 uF (30 mohm) a rail at the head's end": {
+    "120 Hz": {
+     "gain": 0.9869,
+     "at_head_mVpp_from_84": 82.9,
+     "at_head_mVpp_from_120": 118.43
+    },
+    "1000 Hz": {
+     "gain": 0.7514,
+     "at_head_mVpp_from_84": 63.12,
+     "at_head_mVpp_from_120": 90.16
+    },
+    "65000 Hz": {
+     "gain": 0.0433,
+     "at_head_mVpp_from_84": 3.64,
+     "at_head_mVpp_from_120": 5.2
+    },
+    "130000 Hz": {
+     "gain": 0.0217,
+     "at_head_mVpp_from_84": 1.83,
+     "at_head_mVpp_from_120": 2.61
+    }
+   },
+   "fix: two 2200 uF (30 mohm each) a rail at the head's end": {
+    "120 Hz": {
+     "gain": 0.9737,
+     "at_head_mVpp_from_84": 81.79,
+     "at_head_mVpp_from_120": 116.85
+    },
+    "1000 Hz": {
+     "gain": 0.5353,
+     "at_head_mVpp_from_84": 44.96,
+     "at_head_mVpp_from_120": 64.23
+    },
+    "65000 Hz": {
+     "gain": 0.0217,
+     "at_head_mVpp_from_84": 1.83,
+     "at_head_mVpp_from_120": 2.61
+    },
+    "130000 Hz": {
+     "gain": 0.0109,
+     "at_head_mVpp_from_84": 0.92,
+     "at_head_mVpp_from_120": 1.31
+    }
    }
   },
   "note": "Switching ripple sits at the supply's switching frequency (tens of kHz and up; not published for the HDR-150). The 120 Hz column is line ripple, which no small LC removes: the supply's regulation has to, and the 84 mVp-p measured is the sum of both."

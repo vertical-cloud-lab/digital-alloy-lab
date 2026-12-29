@@ -99,6 +99,9 @@ cases = {
     "filter A at the cabinet: 4.7 uH (10 A) + 4700 uF low-ESR (20 mohm)": dict(L_add=4.7e-6, R_add=0.005, C_add=4700e-6, esr_add=0.02),
     "filter A, head with 470 uF inside": dict(L_add=4.7e-6, R_add=0.005, C_add=4700e-6, esr_add=0.02, C_head=470e-6),
     "filter B at the cabinet: 22 uH + 2200 uF (30 mohm)": dict(L_add=22e-6, R_add=0.010, C_add=2200e-6, esr_add=0.03),
+    # added in the retry run: E3's fix as ordered, at the head's end of the cable (the time-domain models' ESR)
+    "fix: one 2200 uF (30 mohm) a rail at the head's end": dict(C_head=2200e-6, esr_head=0.030),
+    "fix: two 2200 uF (30 mohm each) a rail at the head's end": dict(C_head=4400e-6, esr_head=0.015),
 }
 freqs = (120.0, 1e3, 65e3, 130e3)
 rip = {}

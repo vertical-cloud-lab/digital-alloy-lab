@@ -83,8 +83,8 @@ went. If the acrylic flowmeter sits before the laser it sees 4 to 9 bar in the s
 the laser's return it would not (C5). *Added in the retry run, from the makers' sheets (`cooling-joints.md`, section
 3):*
 
-- **The gauges.** Their over-pressure limit is 75 psi (5.2 bar, ProSense), so the second case damages them as
-  well as pegging them.
+- **The gauges.** Their over-pressure limit is 75 psi (5.2 bar, ProSense). At the laser's inlet the second case
+  reads 5.3 or 8.0 bar in two of its three rows, which damages that gauge as well as pegging it.
 - **The flowmeter.** McMaster rates it 150 psi (10.3 bar) at 70 °F. It holds in the second case, but not at the
   top of the third.
 - **The hose joints.** Parker rates its clamped brass barbs, the loop's usual hose joint, to 150 psi too. At the
@@ -504,9 +504,10 @@ does not provide, are under "The head's water against SCANLAB's own sheet" below
   "not recommended for applications where extreme pulsation is encountered" (a vane pump's flow is smooth). The
   rating goes with Parker's own Push-Lok fittings (its 82 series): "No clamps or special tools are required".
   Row A41 says "barbs and clamps" with no part numbers, and the barbs that the Jan 4 list does name (Parker
-  125HBL and 126HBL, rows A34, B0305 and B0306) are by their numbers plain brass hose barbs, not the 82 series (I
-  could not open Parker's pages to confirm). A plain barb with a worm clamp does not carry Parker's rating, and
-  C1's stuck-relief cases put 4 to 17 bar on the hose: name the fittings on C4's page. The list's hose row
+  125HBL and 126HBL, rows A34, B0305 and B0306) are plain brass hose barbs, not the 82 series. Parker rates those
+  barbs, with its 97HC worm clamps, "up to 150 psi" (catalog 3501E, section I, read in the retry run), so on them
+  the hose's 350 psi does not apply, and C1's stuck-relief cases put 4 to 17 bar on the hose: name the fittings on
+  C4's page. The list's hose row
   (B0313) gives 300 psi; Parker gives 350.
 - **Condensation.** A 22 °C set point is far above any dew point CB 154 will see in winter. The supervisor's
   warning when no room sensor is fitted is the right level for now.
