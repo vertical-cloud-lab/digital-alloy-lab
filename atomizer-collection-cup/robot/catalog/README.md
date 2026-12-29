@@ -187,7 +187,7 @@ list prices, read 2026-12-28 unless marked otherwise. Nothing was ordered or quo
   Zoro), eBay searches ready for a person, what to check before buying used, and two ideas not recommended now (a
   two-piece cone, and a surplus half nipple with a welded bottom).
 - **What the lab may already have** (spare clamps, seal rings and end plates, not yet confirmed as KF-50, sheet
-  item 5):
+  item 5; [where the calipers go](../out/img/kf_spares_guide.png)):
   - A standard-bore KF-50 centering ring replaces line K8.
   - KF-50 clamps and blanks aren't needed: the adapter never comes off the cone.
   - Any of B′'s tri-clamp parts that were bought count against K3, K4 and K6.
