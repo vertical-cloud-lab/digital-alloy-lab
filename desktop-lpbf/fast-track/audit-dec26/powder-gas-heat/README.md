@@ -741,11 +741,16 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      own arithmetic ten strokes of the Ø40's dose read to 0.2 % at 1 mg, so to 2 % at 0.01 g. No file says which
      balance the lab's is or what it reads. Find it, check it with a weight, and settle which mark applies.
   3. **Respirators.** The procedure wants NIOSH P100 on masks each wearer is fit-tested for; the fit test needs
-     medical clearance and training first.
+     medical clearance and training first. The budget counts on the lab's own masks and on FT-1's operators
+     being among "the two fit-tested on the lab's masks" (PR 517 4395741 `budget-35k/decisions.csv:20`). No file
+     names the operators. The inventory line it cites has full-face masks with P3 filters, while the parts row
+     names a 3M half mask with P100 filters (`parts.csv` S13, S14); a fit test holds for one mask model.
   4. **The vacuum.** It may only be used after its nameplate shows Class II Division 1 Group E and its maker accepts
      AlSi10Mg in writing; neither has been done, it is a dry collector, and it has cleaned up after the atomizer.
      Plan January as brush only.
-  5. **Drying.** The README's own rule is to dry the powder in a vacuum oven and load it dry. No oven is bought,
+  5. **Drying.** The design's own rule is "2 h at ~200 °C under vacuum" and loading dry (PR 511 cc3a034
+     `process/README.md:356`). The oven is `later`, to be bought "before reused powder is loaded, or if the
+     first coupons show hydrogen porosity" (PR 517 `budget-35k/decisions.csv:52`), and
      whether a general-purpose one may dry aluminum powder at all is an open question to EHS (EHS-P7;
      `07a-hopper-fill.md:23-31`). The sieve is to be the atomizer lab's own 63 µm one (PR 517 4395741
      `parts.csv` P5, "already in the lab"), which last sieved bronze and has not been checked, and until it is
