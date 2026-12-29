@@ -83,15 +83,13 @@ class View:
         for key in ("pot", "clean"):
             for n, m, col in M["upper_gasket"] + M["pot"]:
                 self.groups[key].append(pl.add_mesh(m, color=col, smooth_shading=True, specular=0.35))
-        self.clamps = {}
-        for g in M:
-            if g.startswith("upper_clamp_"):
-                deg = int(g.rsplit("_", 1)[1])
-                n, m, col = M[g][0]
-                self.clamps[deg] = pl.add_mesh(m, color=S.HIGHLIGHT, smooth_shading=True, specular=0.4)
+        # the upper clamp: its fixed half (and the bracket that would hold it) don't move; the free half, the lever and
+        # the latch's link are drawn per frame
+        pl.add_mesh(S.dixon_meshes((0.0, 0.0, 0.0))["fixed"], color=S.HIGHLIGHT, specular=0.4)
+        pl.add_mesh(S.bracket_mesh(), color=(0.55, 0.35, 0.75), opacity=0.5)
         for n, m, col in M.get("cap", []):
             self.groups["cap"].append(pl.add_mesh(m, color=col, smooth_shading=True, specular=0.35))
-        self.arm_op = 0.35 if close else 1.0
+        self.arm_op = 0.2 if close else 1.0
 
     def set_T(self, key, T):
         for a in self.groups.get(key, []):
@@ -106,29 +104,31 @@ class View:
         self.set_T("pot", st["pot"])
         self.set_T("clean", st["clean"])
         self.set_T("cap", st.get("cap"))
-        cl = st["clamp"]
-        degs = sorted(self.clamps)
-        pick = min(degs, key=lambda d: abs(d - cl["open"]))
-        for d, a in self.clamps.items():
-            a.SetVisibility(d == pick and cl.get("T") is not None)
-            if d == pick and cl.get("T") is not None:
-                a.user_matrix = cl["T"]
+        dm = S.dixon_meshes(st["clamp"])
+        kw = dict(render=False)       # one render per frame, in shot(): add_mesh would render after each mesh
+        pl.add_mesh(dm["free"], color=S.HIGHLIGHT, specular=0.4, name="clamp_free", **kw)
+        pl.add_mesh(dm["lever"], color=(0.78, 0.33, 0.05), specular=0.4, name="clamp_lever", **kw)
+        pl.add_mesh(dm["link"], color=(0.25, 0.25, 0.28), name="clamp_link", **kw)
         links, joints = S.arm_mesh(np.asarray(st["q"]))
-        pl.add_mesh(links, color=S.UR_LINK, smooth_shading=True, opacity=self.arm_op, name="links")
-        pl.add_mesh(joints, color=S.UR_JOINT, smooth_shading=True, opacity=self.arm_op, name="joints")
+        pl.add_mesh(links, color=S.UR_LINK, smooth_shading=True, opacity=self.arm_op, name="links", **kw)
+        pl.add_mesh(joints, color=(0.55, 0.64, 0.78) if self.close else S.UR_JOINT, smooth_shading=True,
+                    opacity=self.arm_op, name="joints", **kw)
         body, fingers = S.gripper_mesh(S.flange_T(np.asarray(st["q"])), st["gap"])
-        pl.add_mesh(body, color=S.GRIP_C, opacity=0.35 if self.close else 0.8, name="grip")
-        pl.add_mesh(fingers, color=S.ALU, opacity=0.6 if self.close else 0.9, name="fingers")
+        pl.add_mesh(body, color=S.GRIP_C, opacity=0.25 if self.close else 0.8, name="grip", **kw)
+        pl.add_mesh(fingers, color=(0.30, 0.32, 0.36), opacity=0.75 if self.close else 0.9, name="fingers", **kw)
         if st.get("hand"):
             pl.add_mesh(hand_mesh(st["hand"]), color=(0.92, 0.70, 0.56), opacity=0.6, name="hand",
-                        smooth_shading=True)
+                        smooth_shading=True, **kw)
         else:
-            pl.remove_actor("hand")
+            pl.remove_actor("hand", render=False)
         cam = st["cam_close" if self.close else "cam_wide"]
         pl.camera_position = [tuple(cam[0]), tuple(cam[1]), (0, 0, 1)]
         pl.camera.view_angle = cam[2]
 
     def shot(self):
+        # PyVista's screenshot() renders only the first time; after that it returns the last render, which would be
+        # the previous frame's camera
+        self.pl.render()
         return self.pl.screenshot(None, return_img=True)
 
 
@@ -163,7 +163,8 @@ def hand_mesh(hands):
 # ------------------------------------------------------------------------------------------- composing
 BADGES = {"person": ("BY HAND (a person)", (40, 110, 200)),
           "unsolved": ("NOT WORKED OUT YET", (214, 110, 20)),
-          "arm": ("ARM PATH SOLVED", (40, 140, 70))}
+          "arm": ("ARM PATH SOLVED", (40, 140, 70)),
+          "proposed": ("PROPOSED, NOT BUILT", (105, 105, 115))}
 
 
 def compose(img_l, img_r, st):
@@ -234,15 +235,15 @@ def compose(img_l, img_r, st):
         title, lines = pan
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         do = ImageDraw.Draw(ov)
-        ft, fl = font(46, True), font(36)
+        ft, fl = font(50, True), font(42)
         wmax = max([do.textlength(title, font=ft)] + [do.textlength(ln, font=fl) for ln in lines]) + 120
-        hh = 100 + 58 * len(lines) + 30
+        hh = 110 + 60 * len(lines) + 30
         x0, y_0 = (W - wmax) / 2, HEAD + (VH - hh) / 2
         do.rounded_rectangle([x0, y_0, x0 + wmax, y_0 + hh], radius=22, fill=(255, 255, 255, int(236 * a)),
                              outline=(150, 150, 150, int(255 * a)), width=2)
         do.text((x0 + 60, y_0 + 30), title, font=ft, fill=(20, 20, 20, int(255 * a)))
         for k, ln in enumerate(lines):
-            do.text((x0 + 60, y_0 + 104 + 58 * k), ln, font=fl, fill=(45, 45, 45, int(255 * a)))
+            do.text((x0 + 60, y_0 + 110 + 60 * k), ln, font=fl, fill=(45, 45, 45, int(255 * a)))
         im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     return im
 
@@ -268,6 +269,19 @@ def project(pl, pts):
 
 
 # --------------------------------------------------------------------------------------------- frames
+def shots(v, st):
+    """The view's image for a frame. An unsolved change of the arm's configuration (st["q2"]) is drawn as a
+    cross-fade between the two poses, not as a motion."""
+    v.update(st)
+    img = v.shot()
+    if st.get("q2") is None:
+        return img
+    v.update(dict(st, q=st["q2"], gap=st.get("gap2", st["gap"])))
+    img2 = v.shot()
+    x = float(st["xf"])
+    return (img.astype(np.float32) * (1 - x) + img2.astype(np.float32) * x).round().astype(np.uint8)
+
+
 def render_frames(rng=None):
     import storyboard_v as SB
     seq = SB.build()
@@ -279,12 +293,9 @@ def render_frames(rng=None):
     t0 = time.time()
     for i in range(a, b):
         st = seq[i]
-        vl.update(st)
-        il = vl.shot()
+        il, ir = shots(vl, st), shots(vr, st)
         if st.get("callouts"):
             st["callouts_px"] = callouts_px(vl.pl, st["callouts"])
-        vr.update(st)
-        ir = vr.shot()
         if st.get("callouts_close"):
             st["callouts_close_px"] = callouts_px(vr.pl, st["callouts_close"])
         compose(il, ir, st).save(FRAMES / f"f{i:05d}.png", compress_level=1)

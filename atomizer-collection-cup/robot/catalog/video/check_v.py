@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 import scene_v as S  # noqa: E402
 
 OUT = HERE / "out"
+HELD = {"pot": "full pot", "clean": "clean pot", "cap": "cap"}
 
 
 def tri(m):
@@ -44,6 +45,7 @@ def statics():
     out["pedestal"] = tri(pv.merge(ped))
     for k, m in enumerate(S.stand_meshes(c)):
         out[f"stand {k}"] = tri(m)
+    out["bracket"] = tri(S.bracket_mesh())
     return out
 
 
@@ -53,10 +55,7 @@ def moving_meshes(M, st):
     pot = pv.merge([m for n, m, c in M["upper_gasket"] + M["pot"]])
     out["full pot"] = tri(pot.transform(st["pot"], inplace=False))
     out["clean pot"] = tri(pot.transform(st["clean"], inplace=False))
-    cl = st["clamp"]
-    if cl.get("T") is not None:
-        deg = min(S.OPEN_STEPS, key=lambda d: abs(d - cl["open"]))
-        out["upper clamp"] = tri(M[f"upper_clamp_{deg:03d}"][0][1].transform(cl["T"], inplace=False))
+    out["upper clamp"] = tri(pv.merge(list(S.dixon_meshes(st["clamp"]).values())))
     if st.get("cap") is not None:
         out["cap"] = tri(pv.merge([m for n, m, c in M["cap"]]).transform(st["cap"], inplace=False))
     q = np.asarray(st["q"])
@@ -86,7 +85,8 @@ def main(every=3):
         st = seq[i]
         mv = moving_meshes(M, st)
         ok_pairs = set(tuple(sorted(p)) for p in st.get("contacts", []))
-        held = st.get("held")
+        ok_pairs.add(("bracket", "upper clamp"))           # the bracket holds the fixed half
+        held = [HELD[k] for k in st.get("held", [])]
         found = []
         names = list(mv)
         for a in names:
@@ -96,7 +96,7 @@ def main(every=3):
                 pair = tuple(sorted((a, sn.split(":")[0] if sn.startswith("machine") else sn)))
                 if pair in ok_pairs:
                     continue
-                if a == "fingers" and held and sn.startswith(held):
+                if a == "fingers" and sn in held:
                     continue
                 n = hits(mv[a], sm)
                 if n:
@@ -105,7 +105,7 @@ def main(every=3):
                 pair = tuple(sorted((a, b)))
                 if pair in ok_pairs or {a, b} <= {"arm", "gripper body", "fingers"}:
                     continue
-                if "fingers" in (a, b) and held and (held in (a, b)):
+                if "fingers" in (a, b) and ({a, b} & set(held)):
                     continue
                 n = hits(mv[a], mv[b])
                 if n:

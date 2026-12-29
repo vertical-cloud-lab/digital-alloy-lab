@@ -91,26 +91,21 @@ def _shapes():
     adapter = [(n, s, c) for n, s, c, _ in cup if n.startswith("P109688")]
     upper_gasket = [(n, s, c) for n, s, c, _ in cup if n.startswith("upper gasket")]
     pot = [(n, s, c) for n, s, c, _ in CK.pot_parts()]
-    support = [(n, s, c) for n, s, c, _ in CK.support()]
+    # the support, turned for layout L2 (the pot slides out to the left, -x): cad_k draws it for an exit toward
+    # the operator (-y), with the post and V stop behind the pot at +y
+    support = [(n, s.rotate((0, 0, 0), (0, 0, 1), -90.0), c) for n, s, c, _ in CK.support()]
     import parts as PT
     flip = [(r, 2 * K.Z_FA - z) for r, z in CK.cap_profile(K.Z_FA)]
     cap = [("cap for the full pot: a second end cap 4322K224 (face down)", PT.revolve(flip), STEEL),
            ("its clamp (3 in)", CK.clamp3(K.Z_UPPER_JOINT, 180.0), CLAMP_C)]
-    clamps = {}
-    for deg in OPEN_STEPS:
-        clamps[f"upper_clamp_{deg:03d}"] = [("upper clamp (3 in)", CK.clamp3(K.Z_UPPER_JOINT, 180.0, open_deg=deg),
-                                             CLAMP_C)]
-    return dict(world=world, adapter=adapter, upper_gasket=upper_gasket, pot=pot, support=support, cap=cap, **clamps)
-
-
-OPEN_STEPS = (0, 15, 30, 45, 60, 75, 90, 105, 120)
+    return dict(world=world, adapter=adapter, upper_gasket=upper_gasket, pot=pot, support=support, cap=cap)
 
 
 def meshes():
     """{group: [(name, PolyData, color)]}: world (machine frame), adapter, upper_gasket, pot (the spool, the lower
-    gasket and clamp and the end cap, seated), support, cap (a cap for the full pot, drawn where it sits on the seated
-    pot: provisional, until the cap is designed), upper_clamp_<deg> (the upper clamp seated, its second half swung open
-    by <deg>). Cached."""
+    gasket and clamp and the end cap, seated), support (turned for layout L2), cap (a cap for the full pot, drawn
+    where it sits on the seated pot: provisional, until the cap is designed). The upper clamp is drawn per frame by
+    dixon_meshes(). Cached."""
     import pyvista as pv
     idx = CACHE / "index.json"
     if idx.exists():
@@ -209,6 +204,89 @@ def room_meshes():
         (x0, y0, z0), (x1, y1, z1) = rm[k]
         out.append((k.replace("_", " ") + " (schematic)", pv.Box((x0, x1, y0, y1, z0, z1)), (0.82, 0.82, 0.82), 0.10))
     return out
+
+
+# ----------------------------------------------------------------------------------- the upper clamp (Dixon)
+def band_arc(r0, r1, a0, a1, z0, z1, n=None):
+    """A band segment (mm): radii r0-r1, angles a0 to a1 (rad), heights z0-z1."""
+    import pyvista as pv
+    n = n or max(6, int(abs(a1 - a0) / math.radians(4.0)) + 1)
+    R_, TH, Z = np.meshgrid([r0, r1], np.linspace(a0, a1, n), [z0, z1], indexing="ij")
+    return pv.StructuredGrid(R_ * np.cos(TH), R_ * np.sin(TH), Z).extract_surface().triangulate()
+
+
+def _plan_box(p, ang, lx, ly, z0, z1):
+    """A box lx x ly (mm) in plan, centered on p, turned ang (rad) about z, from z0 to z1."""
+    import pyvista as pv
+    b = pv.Box((-lx / 2, lx / 2, -ly / 2, ly / 2, z0, z1)).rotate_z(math.degrees(ang), inplace=False)
+    return b.translate((p[0], p[1], 0.0), inplace=False)
+
+
+def _bar(p0, p1, wdt, z0, z1):
+    d = np.asarray(p1, float) - np.asarray(p0, float)
+    L = float(np.hypot(*d))
+    return _plan_box((np.asarray(p0) + np.asarray(p1)) / 2, math.atan2(d[1], d[0]), L, wdt, z0, z1)
+
+
+def dixon_setup():
+    import clamp_ur as CU
+    return CU, CU.CLAMPS["dixon"], CU.LAYOUTS["L2"]
+
+
+def dixon_meshes(state):
+    """The Dixon 13MHLA300 toggle clamp on the upper joint in layout L2 (hinge at the back, latch at the front), drawn
+    from robot/catalog/clamp_ur.py's own model of it (clamp_points: its estimated sizes, the lever's pivot and tip,
+    the unhook and the free half's swing about the hinge) for state = (lever deg, unhook mm, swing deg).
+    Returns {"fixed": PolyData (the half held by the bracket, its hinge knuckle and the latch's hook), "free": the
+    free half with its knuckle and the lever's pivot block, "lever": the lever, "link": the latch's link}."""
+    import pyvista as pv
+    CU, c, lay = dixon_setup()
+    ld, uh, sw = (float(v) for v in state)
+    k = CU.clamp_points(c, lay, ld, uh, sw)
+    th = math.radians(lay["hinge_deg"])
+    latch, sgn = th + math.pi, lay["swing_sign"]
+    zc, w = c["z"], c["w"]
+    z0, z1 = zc - w / 2, zc + w / 2
+    gap = math.radians(2.5)                            # the split, where the latch's link bridges the two ends
+    hinge = k["hinge"]
+    # the fixed half: from the split round to the hinge, the other way from the free half
+    fixed = [band_arc(c["r_in"], c["r_out"], latch - sgn * gap, latch - sgn * math.pi, z0, z1)]
+    a_hook = latch - sgn * math.radians(8.0)
+    hook_p = (c["r_out"] + 4.0) * np.array([math.cos(a_hook), math.sin(a_hook)])
+    fixed.append(_plan_box(hook_p, a_hook, 10.0, 9.0, zc - 7, zc + 7))
+    knuckle = hinge - 5.0 * np.array([math.cos(th), math.sin(th)])     # the hinge's knuckles, one per half
+    fixed.append(_plan_box(knuckle, th, 14.0, 12.0, z0, zc - 0.5))
+    fixed.append(pv.Cylinder(center=(hinge[0], hinge[1], zc), direction=(0, 0, 1), radius=4.0, height=w + 6.0,
+                             resolution=20))
+    # the free half, its knuckle and the lever's pivot block, then swung about the hinge
+    free = [band_arc(c["r_in"], c["r_out"], latch + sgn * gap, latch + sgn * math.pi, z0, z1)]
+    free.append(_plan_box(knuckle, th, 14.0, 12.0, zc + 0.5, z1))
+    a_piv = latch + sgn * math.radians(8.0)
+    piv0 = (c["r_out"] + 4.0) * np.array([math.cos(a_piv), math.sin(a_piv)])
+    free.append(_plan_box(piv0, a_piv, 10.0 + uh, 9.0, zc - 8, zc + 8).translate(
+        (*(uh / 2 * np.array([math.cos(a_piv), math.sin(a_piv)])), 0.0), inplace=False))
+    Tsw = Tr(hinge[0], hinge[1], 0.0) @ Rz(sgn * sw) @ Tr(-hinge[0], -hinge[1], 0.0)
+    free = pv.merge(free).transform(Tsw, inplace=False)
+    # the lever: a flat bar from its pivot to its tip (where the fingers hold it)
+    lever = _bar(k["piv"], k["tip"] + 4.0 * k["lev_dir"], 8.0, zc - 7, zc + 7)
+    lever = pv.merge([lever, pv.Cylinder(center=(k["piv"][0], k["piv"][1], zc), direction=(0, 0, 1), radius=5.0,
+                                         height=18.0, resolution=16)])
+    # the latch's link: from the lever, just behind its pivot, to the hook on the fixed half while it is hooked;
+    # unhooked, it comes away with the lever and swings with the free half
+    near = k["piv"] - c["link_e"] * k["lev_dir"]
+    far = hook_p + uh * np.array([math.cos(a_piv), math.sin(a_piv)])
+    if sw:
+        far = hinge + CU.rot2(far - hinge, sgn * sw)
+    link = _bar(near, far, 4.0, zc - 3, zc + 3)
+    return dict(fixed=pv.merge(fixed), free=free, lever=lever, link=link)
+
+
+def bracket_mesh():
+    """The bracket that holds the clamp's fixed half (clamp_ur.md: without it the opened clamp falls): a tab from the
+    support's post up to the fixed half's outside. Not designed yet; drawn so it's clear where it would go."""
+    CU, c, lay = dixon_setup()
+    zt = K.Z_LOWEST - K.DROP + 70.0                   # the post's top (cad_k.support)
+    return _plan_box((c["r_out"] + 5.0, 0.0), 0.0, 10.0, 18.0, zt, c["z"] + 8.0)
 
 
 # ------------------------------------------------------------------------------------------------ the arm
