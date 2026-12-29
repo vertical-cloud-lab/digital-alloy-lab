@@ -1158,6 +1158,9 @@ aren't drawn"; asked for by Jan 6 and Jan 11, L1266 and L1299 to 1305), and the 
 +0.3 to +0.8 mm with two); M-15's "B0024 has no part number" (the row is marked to drop); M-12's "say where it
 connects" (PR 506 does, M-22); M-04's "not drawn as a made piece" (PR 506 draws a slotted bracket for the
 Saginaw); the sealing table's unsealed lid-switch screws (PR 506 seals them with closed-end rivet nuts).
+The sweep of the other PRs and a re-measure of the lid's skirt corrected three more: F-05's "not drawn" (PR 506
+draws a mount, which doesn't work: M-23); M-02's window error (15 to 23 mm, depending on which edge of the skirt
+the datum is taken from, not "about 15"); and M-04's growth in the key bracket's reach (about 16 mm, not 10).
 
 ### Numbers that differ
 
