@@ -183,3 +183,17 @@ the change file (B2's brass M25 glands, if the 2 gray ones are gone, are $28.50 
 that the change file does not carry. When the list is rebuilt, run the builder's `over_3500` check before it goes
 to the office. The trial merge's 19 rows that need a hand edit are not AutomationDirect lines, so the
 AutomationDirect sum is not double-counted. The Digi-Key sum may include up to eight of them.
+
+### 10. The build powder's seller, read again 02:47 UTC (B4)
+
+These are the three AlSi10Mg pages at Additive Plus that the first run read at 23:12 UTC on Dec 28. The text is the
+page's own:
+
+| page | price for 10 kg | the page's flag | stock text |
+|---|---|---|---|
+| "AlSi10Mg Aluminum Powder for LPBF, $83/kg" (the one PR 517 names) | $830 | InStock | "In stock", "Order today → ships by Dec 30" |
+| "CNPC AlSi10Mg Aluminum Powder 20–63 µm, $41/kg" | $410 | BackOrder | "Made to order" |
+| "AlSi10Mg Aluminum Powder for 3D Printing" (A-Powder) | $380 | BackOrder | "Made to order" |
+
+Nothing has changed. The powder itself is not what holds B4. The hold is EHS's answer on where 22 lb of it may be
+kept.
