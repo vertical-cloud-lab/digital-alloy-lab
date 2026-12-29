@@ -39,9 +39,9 @@ spec sheet, and the maker's STEP model. The files themselves are not committed; 
 | Body | 16 x 12 x 8 in., 304 stainless | 16.00 x 12.00 x 8.00 in., 304 stainless, seams continuously welded, no knockouts | drawing, spec sheet |
 | Wall | 0.075 in. (14 ga), from the maker's STEP | **not stated** on the drawing or the spec sheet. STEP: 1.88 mm tub and lid. STEP volume 1.331 x 10⁶ mm³ = 23.5 lb at 8.0 g/cm³ against the catalog's 24 lb; a 16 ga box of the same shape would be about 19.5 lb. The distributor's catalog page for this family (which lists SSN4161208) says "Fabricated from 14-gauge type 304 or 316L stainless steel". So 14 ga (1.9 mm) is likely; confirm with calipers | STEP, spec sheet, distributor's catalog |
 | Clear opening | 241.3 x 342.9 mm | **235.0 x 336.6 mm** (9.25 x 13.25 in.), inside an upturned lip | STEP |
-| Depth, floor to lid's inner skin | 226.5 mm | 225.7 mm (**0.8 mm lower**) | STEP |
+| Depth, floor to lid's inner skin | 226.5 mm | 225.7 mm (**0.8 mm lower**). Outside, floor to lid: 229.5 mm, which is the 9.03 in. the distributor's catalog table gives this part number | STEP, catalog |
 | Lid | 295 x 394 mm pan, concealed hinges, one quarter-turn latch through the door | 263.7 x 360.4 mm pan (10.38 x 14.19 in.) with a 22 mm skirt, continuous 13 in. hinge on one long side, **four screw-down clamps** (one per short end, two on the other long side) and a hasp, all outside the seal | drawing, STEP |
-| Gasket | strip on the door | foam-in-place bead, modeled 12.7 wide x 6.4 tall, on the lip's 6 mm land | drawing, STEP |
+| Gasket | strip on the door | foam-in-place bead, modeled 12.7 wide x 6.4 tall, on the lip's 6 mm land; the catalog says "poured-in-place polyurethane gasket" | drawing, STEP, catalog |
 | Back panel studs | 4 x 3/8-16 on 7.25 x 11.25 in., collar seat 12.7 mm above the floor | 4 x 3/8-16 x 5/8 collar studs on the same 7.25 x 11.25 in., collar Ø15.9, **seat 25.4 mm above the floor** ("1.00 I/S"), stud top 41.3 mm | drawing, STEP |
 | Mounting | four Ø11.1 holes through the back on 10.50 x 14.50 in. | **no holes in the back.** Four stainless feet, 3.2 mm thick, 50.8 wide, under the corners and sticking out 31.75 mm (the STEP; the drawing says 0.63 in. to the hole) past each short end, Ø11.1 holes on 9.50 x 17.25 in.; each foot has a second Ø11.1 hole 15.9 mm inside the end wall (probably its plug weld) | drawing, STEP |
 | Outside the walls | nothing | clamp brackets and screws to 7.9 mm beyond three walls, 202 to 232 mm above the back; staple to 234 mm | STEP |
@@ -847,6 +847,9 @@ Things seen on the way that belong to another of the eight audits. None is rated
 - The vent valve, the purge diffuser and the passive relief are on the Jan 4 list with no hole in any program
   and no place in the model (M-12).
 - The lid switch's two M4 screws go through the front wall with no seal.
+- The lid seals on the maker's poured-in-place polyurethane foam bead: a wash-down seal (NEMA 4X), with no
+  leak rate given. What it leaks, and what the foam gives off into a low-oxygen box with a 200 °C bed, is not
+  in the repo.
 
 **Wiring and controls**
 - `ftctl`'s S2 field is still sized for the EKSMA dump's mouth (README line 757).
