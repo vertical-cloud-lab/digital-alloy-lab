@@ -241,6 +241,30 @@ def main():
         print("     window ghost foci above the lens's last surface: " + "; ".join(
             f"{k_}: paraxial {entry['ghost_focus_z'][k_] - last_surface:+.1f} mm, through the lower group "
             f"{v['above_last_surface_mm'][0]:+.1f} to {v['above_last_surface_mm'][1]:+.1f} mm" for k_, v in through.items()))
+    # how much the lid's height matters: everything on the lid moved by d from the optics note's stack (the slide and
+    # the holder's lip stay); worst clip over the three blanks at 255 W
+    res["clip_by_lid_height"] = {}
+    print("   worst clip at 255 W by the lid's height, relative to the optics note's stack (the CAD's is +15.7 mm):")
+    for d in (-15.0, -10.0, -5.0, 0.0, 5.0, 10.0, LID_UP):
+        ops = []
+        for name, z0_, z1_, D, c in OPENINGS:
+            if name == "cover-slide holder, under the slide" or name.startswith("lens collar"):
+                ops.append((name, z0_, z1_, D, c))
+            elif name == "cover-slide holder, over the slide":
+                ops.append((name, z0_, z1_ + d, D, c))
+            elif name == "beam tube":
+                ops.append((name, z0_ + d, z1_, D, c))
+            else:
+                ops.append((name, z0_ + d, z1_ + d, D, c))
+        row = {}
+        for klabel, kx, ky in (("model high, 0.60 / 0.48", 0.48, 0.60), ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
+                               ("model low, 0.575 / 0.457", 0.457, 0.575)):
+            worst = max(clip(pts, kx, ky, openings=ops), key=lambda r: r["worst_fraction"])
+            row[klabel] = {"W": worst["worst_W"], "opening": worst["opening"]}
+        res["clip_by_lid_height"][f"{d:+.1f} mm"] = row
+        print(f"     {d:+5.1f} mm: " + "; ".join(f"{k_}: {v['W']:.2f} W at the {v['opening']}" for k_, v in row.items()))
+    assert abs(res["clip_by_lid_height"]["+15.7 mm"]["model low, 0.575 / 0.457"]["W"]
+               - res["by_stack"]["the CAD's stack (window 167.7-172.7)"]["clip_worst_W_at_255W"]["model low, 0.575 / 0.457"]["W"]) < 1e-9
     # the ghost under a small circle (F5's dump exposure): it traces the same circle as the spot on the bed, so its
     # time average on the track's center line is P sqrt(2/pi) / (w0 x circumference), against 2 P / (pi w0^2) parked
     circle_d = 0.5

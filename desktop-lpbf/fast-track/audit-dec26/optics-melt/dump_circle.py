@@ -231,6 +231,15 @@ def main():
     # window height (152.0), in between, and at the CAD's
     fit["a35_by_seat_height"] = {f"{h_seat:g}": round(peak(P, beam_d(h_seat, F_LENS, h_seat - mouth + TIP_DEPTH) / 2) / LIMIT, 2)
                                  for h_seat in (152.0, 155.0, 160.0, 165.0, WINDOW_SEAT)}
+    # the same for a lid lower than the optics note's, and for the shorter stock lenses (focal lengths at 1,070 nm)
+    fit["by_seat_height"] = {}
+    for h_seat in (142.0, 147.0, 152.0, 160.0, WINDOW_SEAT):
+        w_l = w_at(h_seat)
+        fit["by_seat_height"][f"{h_seat:g}"] = {
+            "times_the_limit": {name: round(peak(P, beam_d(h_seat, f_l, h_seat - mouth + TIP_DEPTH) / 2) / LIMIT, 2)
+                                for name, f_l in (("-12 mm fused silica (#21-027)", F_LENS), ("-9 mm fused silica (#21-026)", -9.18),
+                                                  ("-9 mm N-SF11 (#21-302, #21-306)", -9.37), ("-6 mm N-SF11 (#21-301)", -6.25))},
+            "on_a_6mm_lens_rim_W": [round(P * (1 - through(o, CA_R, w_l)), 2) for o in (0.0, 0.5)]}
     res["fit_in_the_box"] = fit
 
     # 7. what the dump's calorimeter resolves (F6): the water's rise, and the error of a ratio of two readings when
@@ -290,6 +299,8 @@ def main():
             line += ": no room for the lens above the mouth"
         print(line)
     print(f"   #21-027 in the window's seat, times the limit by the seat's height: {ft['a35_by_seat_height']}")
+    print("   by the seat's height, times the limit and W on an Ø6 lens's rim (centered, 0.5 mm off): " + "; ".join(
+        f"{h}: {list(v['times_the_limit'].values())}, {v['on_a_6mm_lens_rim_W']}" for h, v in ft["by_seat_height"].items()))
     print("   stock lenses, elbows under the dump (beam at the cone's tip, peak, times the limit; W on the lens's rim centered and 0.5 mm off):")
     for r in ft["stock_lenses_elbows_under_the_dump"]:
         cells = "; ".join(f"{h}: {v['beam_at_tip_mm']} mm, {v['peak_at_tip_W_cm2']} W/cm2, {v['times_the_limit']} x, rim "

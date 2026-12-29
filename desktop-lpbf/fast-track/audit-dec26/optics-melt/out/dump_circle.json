@@ -709,6 +709,68 @@
    "160": 1.2,
    "165": 1.02,
    "167.7": 0.94
+  },
+  "by_seat_height": {
+   "142": {
+    "times_the_limit": {
+     "-12 mm fused silica (#21-027)": 2.31,
+     "-9 mm fused silica (#21-026)": 1.36,
+     "-9 mm N-SF11 (#21-302, #21-306)": 1.41,
+     "-6 mm N-SF11 (#21-301)": 0.66
+    },
+    "on_a_6mm_lens_rim_W": [
+     0.23,
+     0.82
+    ]
+   },
+   "147": {
+    "times_the_limit": {
+     "-12 mm fused silica (#21-027)": 1.91,
+     "-9 mm fused silica (#21-026)": 1.12,
+     "-9 mm N-SF11 (#21-302, #21-306)": 1.16,
+     "-6 mm N-SF11 (#21-301)": 0.54
+    },
+    "on_a_6mm_lens_rim_W": [
+     0.37,
+     1.19
+    ]
+   },
+   "152": {
+    "times_the_limit": {
+     "-12 mm fused silica (#21-027)": 1.59,
+     "-9 mm fused silica (#21-026)": 0.93,
+     "-9 mm N-SF11 (#21-302, #21-306)": 0.96,
+     "-6 mm N-SF11 (#21-301)": 0.44
+    },
+    "on_a_6mm_lens_rim_W": [
+     0.58,
+     1.66
+    ]
+   },
+   "160": {
+    "times_the_limit": {
+     "-12 mm fused silica (#21-027)": 1.2,
+     "-9 mm fused silica (#21-026)": 0.7,
+     "-9 mm N-SF11 (#21-302, #21-306)": 0.73,
+     "-6 mm N-SF11 (#21-301)": 0.33
+    },
+    "on_a_6mm_lens_rim_W": [
+     1.1,
+     2.68
+    ]
+   },
+   "167.7": {
+    "times_the_limit": {
+     "-12 mm fused silica (#21-027)": 0.94,
+     "-9 mm fused silica (#21-026)": 0.54,
+     "-9 mm N-SF11 (#21-302, #21-306)": 0.56,
+     "-6 mm N-SF11 (#21-301)": 0.26
+    },
+    "on_a_6mm_lens_rim_W": [
+     1.87,
+     4.01
+    ]
+   }
   }
  },
  "calorimeter": [
