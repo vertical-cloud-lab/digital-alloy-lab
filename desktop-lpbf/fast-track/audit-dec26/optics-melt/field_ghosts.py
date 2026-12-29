@@ -3,7 +3,9 @@
 Own check for the Dec 26 audit (optics-melt). Inputs are the LINOS data sheet's figures (4401-288-000-20: EFL 254.4,
 back focal length 299.1 from the last surface, flange focal length 344.8, working distance 296.2, length 69.2), the
 hurrySCAN 25's mirror positions as the design records them (Y mirror 34.6 mm above the lens flange, X mirror 29.88 mm
-further up the beam), and the T3 stack's openings as tabulated in process/out/ft1t3-optics.md (499a3a4).
+further up the beam), and the T3 stack's openings at two heights, both from 499a3a4: as tabulated in the design's
+optics note, process/out/ft1t3-optics.md (window 152.0-157.0, also used by the Dec 18 review's window_cone.py), and as
+the CAD has them, cad/out/checks.md (window 167.7-172.7: the lid went up 15.7 mm on Dec 10, cad/README.md).
 
 1. k (chief-ray slope after the lens = k x field angle) from a two-group thin-lens model pinned to the data sheet,
    for each galvo. The design uses k 0.58 (process note) and the CAD's pivot gives 0.645.
@@ -51,7 +53,10 @@ def two_group(d1, d2):
     return f1, f2, e, ffl, (ffl - dy) / F, (ffl - dy - MIRROR_GAP) / F
 
 
-# openings of the final T3 stack: name, z range (mm above the powder plane), diameter, center (machine x, y)
+# openings of the final T3 stack: name, z range (mm above the powder plane), diameter, center (machine x, y).
+# First as the optics note has them; STACKS adds the CAD's, where everything on the lid is 15.7 mm higher and the
+# slide holder is that much taller (its lip and the slide stay where they were).
+LID_UP = 15.7
 OPENINGS = [
     ("cover-slide holder, under the slide", 125.5, 130.0, 92.0, (0.0, -3.0)),
     ("cover-slide holder, over the slide", 131.0, 142.1, 92.0, (0.0, -3.0)),
@@ -64,6 +69,23 @@ OPENINGS = [
     ("beam tube", 166.5, 285.1, 88.0, (0.0, -10.0)),
     ("lens collar spigot and floor ring", 285.1, 294.1, 80.0, (0.0, -10.0)),
 ]
+OPENINGS_CAD = [
+    ("cover-slide holder, under the slide", 125.5, 130.0, 92.0, (0.0, -3.0)),
+    ("cover-slide holder, over the slide", 131.0, 142.1 + LID_UP, 92.0, (0.0, -3.0)),
+    ("inner clamp ring", 142.1 + LID_UP, 148.1 + LID_UP, 90.0, (0.0, -6.5)),
+    ("door bore", 148.1 + LID_UP, 150.0 + LID_UP, 94.0, (0.0, -6.5)),
+    ("window ring ledge", 150.0 + LID_UP, 152.0 + LID_UP, 90.0, (0.0, -6.5)),
+    ("window clear aperture", 152.0 + LID_UP, 157.0 + LID_UP, 90.0, (0.0, -6.5)),
+    ("window flange (MK-02b)", 157.5 + LID_UP, 163.5 + LID_UP, 88.0, (0.0, -10.0)),
+    ("flange spigot", 163.5 + LID_UP, 166.5 + LID_UP, 88.0, (0.0, -10.0)),
+    ("beam tube", 166.5 + LID_UP, 285.1, 88.0, (0.0, -10.0)),
+    ("lens collar spigot and floor ring", 285.1, 294.1, 80.0, (0.0, -10.0)),
+]
+# the CAD's own table (cad/out/checks.md, FT-1 rows): holder top and clamp ring 157.8, door bore 163.8, ledge 167.7,
+# window's upper face 172.7, flange 173.2 and 179.2, tube's lower spigot 182.2
+assert [round(o[1], 1) for o in OPENINGS_CAD[2:9]] == [157.8, 163.8, 165.7, 167.7, 173.2, 179.2, 182.2]
+STACKS = {"the optics note's stack (window 152.0-157.0)": (OPENINGS, 152.0),
+          "the CAD's stack (window 167.7-172.7)": (OPENINGS_CAD, 152.0 + LID_UP)}
 BARS = [(-7.5, "bar 1"), (8.5, "bar 2"), (24.5, "bar 3")]        # center y; each 104 x 13 mm
 
 
@@ -78,11 +100,11 @@ def blank_points(n=41):
     return np.vstack(pts), np.array(names)
 
 
-def clip(points, kx, ky, P=255.0):
+def clip(points, kx, ky, P=255.0, openings=None):
     """Largest clipped fraction at each opening over the points (straight-edge estimate on a Gaussian beam)."""
     rows = []
     field = points - AXIS
-    for name, z0, z1, D, c in OPENINGS:
+    for name, z0, z1, D, c in (OPENINGS if openings is None else openings):
         worst = np.zeros(len(points))
         for z in (z0, z1):
             w = W_IN * z / F
@@ -102,13 +124,14 @@ def glass(t):
     return t * (1 - 1 / N_FS)
 
 
-def ghosts():
+def ghosts(win_lo=152.0):
     """Paraxial focus height of each face's reflection. Without glass the focus would sit glass(6) above the plane."""
     z0 = glass(6.0)                                 # focus height with no glass, mm above the powder plane
     out = {}
-    # window 152.0-157.0, slide 130.0-131.0
-    out["window, upper face"] = 157.0 + (157.0 - z0)
-    out["window, lower face"] = 152.0 + (152.0 - (z0 - glass(5.0))) + glass(5.0)
+    # window win_lo to win_lo + 5 (152.0-157.0 in the optics note), slide 130.0-131.0
+    win_hi = win_lo + 5.0
+    out["window, upper face"] = win_hi + (win_hi - z0)
+    out["window, lower face"] = win_lo + (win_lo - (z0 - glass(5.0))) + glass(5.0)
     out["slide, upper face"] = 131.0 + (131.0 - (z0 - glass(5.0))) + glass(5.0)
     out["slide, lower face"] = 130.0 + (130.0 - 0.0) + glass(1.0) + glass(5.0)
     return out
@@ -176,6 +199,48 @@ def main():
                              ("NIR II 1 %, 300 W, beam held still (no procedure does this)", 0.01, 300.0)):
         Pg = R_face * P
         print(f"   {label:52s}: {Pg:5.2f} W a face -> {Pg * per_watt:6.0f} kW/cm2, {Pg / (2 * w0 / 10):5.0f} W/cm at focus")
+    # the same two checks with the stack at the CAD's height. A ghost that would focus above the lens's lower group
+    # passes through that group first; in the two-group model it then focuses s f2 / (s + f2) above the group
+    res["by_stack"] = {}
+    for label, (openings, win_lo) in STACKS.items():
+        entry = {"clip_worst_W_at_255W": {}, "ghost_focus_z": ghosts(win_lo)}
+        for klabel, kx, ky in (("design, one k 0.58", 0.58, 0.58), ("model high, 0.60 / 0.48", 0.48, 0.60),
+                               ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
+                               ("model low, 0.575 / 0.457", 0.457, 0.575), ("lower, 0.55 / 0.43", 0.43, 0.55),
+                               ("much lower, 0.50 / 0.38", 0.38, 0.50)):
+            worst = max(clip(pts, kx, ky, openings=openings), key=lambda r: r["worst_fraction"])
+            entry["clip_worst_W_at_255W"][klabel] = {"W": worst["worst_W"], "opening": worst["opening"], "at_xy": worst["at_xy"]}
+        # the tightest opening's edge distance for bar 3's far corner, in beam radii, per galvo k
+        tight = []
+        for name, z0_, z1_, D, c in openings:
+            for z in (z0_, z1_):
+                fld = np.array([-52.0, 31.0]) - AXIS
+                xy = AXIS + fld * np.array([1 - 0.463 * z / F, 1 - 0.58 * z / F])
+                tight.append(((D / 2 - math.hypot(xy[0] - c[0], xy[1] - c[1])) / (W_IN * z / F), name, z))
+        e, name, z = min(tight)
+        entry["tightest_opening_for_bar3_corner"] = {"opening": name, "z": z, "edge_in_beam_radii": e}
+        through = {}
+        for face in ("window, lower face", "window, upper face"):
+            zg = entry["ghost_focus_z"][face]
+            zs = []
+            for d1, d2 in ((2, 4), (4, 10), (6, 20), (3, 15), (8, 12), (5, 28)):
+                _, f2, sep, *_ = two_group(d1, d2)
+                z2 = last_surface + d2
+                if zg <= z2:
+                    zs.append(zg)                                   # focuses before it reaches the lower group
+                else:
+                    sp = (zg - z2) * f2 / (zg - z2 + f2)
+                    assert sp < sep                                 # and before the upper group
+                    zs.append(z2 + sp)
+            through[face] = {"above_last_surface_mm": [min(zs) - last_surface, max(zs) - last_surface]}
+        entry["ghost_focus_through_the_lower_group"] = through
+        res["by_stack"][label] = entry
+        print(f"   {label}:")
+        print("     worst clip at 255 W: " + "; ".join(f"{k_}: {v['W']:.3f} W" for k_, v in entry["clip_worst_W_at_255W"].items()))
+        print(f"     tightest opening for bar 3's far corner (per galvo k): {name} at z {z:.1f}, edge at {e:.2f} beam radii")
+        print("     window ghost foci above the lens's last surface: " + "; ".join(
+            f"{k_}: paraxial {entry['ghost_focus_z'][k_] - last_surface:+.1f} mm, through the lower group "
+            f"{v['above_last_surface_mm'][0]:+.1f} to {v['above_last_surface_mm'][1]:+.1f} mm" for k_, v in through.items()))
     # the ghost under a small circle (F5's dump exposure): it traces the same circle as the spot on the bed, so its
     # time average on the track's center line is P sqrt(2/pi) / (w0 x circumference), against 2 P / (pi w0^2) parked
     circle_d = 0.5

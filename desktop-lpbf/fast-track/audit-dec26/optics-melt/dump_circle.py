@@ -39,6 +39,8 @@ PARK_R = 30.0                  # the park point (0, 0) is 30 mm from the lens ax
 # the -2CNP is the same head without its post). Depths inside the mouth are scaled from that drawing's hidden lines.
 DECK_TOP = -52.7               # deck top, mm above the powder plane (floor -62.7, 10 mm deck)
 HOLDER_LIP = 125.5             # cover-slide holder's lower lip
+WINDOW_SEAT = 167.7            # the window ring's ledge in the CAD (cad/out/checks.md, 499a3a4); the design's optics
+#                                note and the Dec 18 review still have the window at 152.0, the height before Dec 10
 BODY_LEN = 114.3               # 4.50 in.
 BODY_WITH_FITTINGS = 137.9     # 5.43 in.
 TIP_DEPTH = 16.4               # tip of the inner cone below the mouth (scaled, about)
@@ -168,11 +170,12 @@ def main():
     d_limit = 2 * math.sqrt(2 * P / (math.pi * LIMIT)) * 10       # beam diameter whose peak is the limit, mm
     assert abs(peak(P, d_limit / 2) - LIMIT) < 1e-9
     assert abs(f_for(H_LENS, 137.0, beam_d(H_LENS, F_LENS, 137.0)) - F_LENS) < 1e-9          # f_for inverts beam_d
-    fit = {"lens_to_deck_mm": {"lens at h 120": H_LENS - DECK_TOP, "lens at h 140": 140.0 - DECK_TOP},
+    fit = {"lens_to_deck_mm": {"lens at h 120": H_LENS - DECK_TOP, "lens at h 140": 140.0 - DECK_TOP,
+                               "lens in the window's seat": round(WINDOW_SEAT - DECK_TOP, 1)},
            "readme_needs_below_lens_mm": {"lens at h 120": 137.0, "lens at h 140": 114.0},
            "dump_body_mm": BODY_LEN, "dump_with_fittings_mm": BODY_WITH_FITTINGS,
            "beam_diameter_for_the_limit_mm": round(d_limit, 1), "cases": []}
-    for h_lens, holder in ((H_LENS, "holder in"), (140.0, "holder out"), (155.0, "holder and window out, lens in the window's seat")):
+    for h_lens, holder in ((H_LENS, "holder in"), (140.0, "holder out"), (WINDOW_SEAT, "holder and window out, lens in the window's seat")):
         for under, how in ((28.0, "elbows, 28 mm under the dump (the EKSMA stand's height)"),
                            (BODY_WITH_FITTINGS - BODY_LEN + 25.0, "the supplied straight fittings and a 25 mm tube bend")):
             mouth = DECK_TOP + under + BODY_LEN
@@ -202,7 +205,9 @@ def main():
              ("#21-029 (the list's alternate)", 9.0, -13.5, "fused silica", "1064 nm V-coat"),
              ("#21-301", 6.0, -6.0, "N-SF11 (dense flint)", "YAG-BBAR"),
              ("#21-302", 6.0, -9.0, "N-SF11 (dense flint)", "YAG-BBAR"),
-             ("#21-306", 9.0, -9.0, "N-SF11 (dense flint)", "YAG-BBAR"))
+             ("#21-306", 9.0, -9.0, "N-SF11 (dense flint)", "YAG-BBAR"),
+             ("#21-307", 9.0, -12.0, "N-SF11 (dense flint)", "YAG-BBAR"),
+             ("Thorlabs LC4291-1064, as the order list's row gives it (not read)", 8.0, -12.0, "fused silica", "1064 nm V-coat"))
     mouth = DECK_TOP + 28.0 + BODY_LEN
     fit["stock_lenses_elbows_under_the_dump"] = []
     for name, dia, f_d, glass, coating in stock:
@@ -211,10 +216,10 @@ def main():
             assert abs(f_ir - F_LENS) < 0.01, f_ir
         row = {"lens": name, "diameter_mm": dia, "listed_focal_length_mm": f_d, "glass": glass, "coating": coating,
                "focal_length_at_1070nm_mm": round(f_ir, 2), "by_lens_height": {}}
-        for h_lens in (H_LENS, 140.0, 155.0):
+        for h_lens in (H_LENS, 140.0, WINDOW_SEAT):
             d = beam_d(h_lens, f_ir, h_lens - mouth + TIP_DEPTH)
             w_l = w_at(h_lens)
-            row["by_lens_height"][f"h {h_lens:.0f}"] = {
+            row["by_lens_height"][f"h {h_lens:g}"] = {
                 "beam_at_tip_mm": round(d, 1), "peak_at_tip_W_cm2": round(peak(P, d / 2)),
                 "times_the_limit": round(peak(P, d / 2) / LIMIT, 2),
                 "power_at_the_limit_W": min(round(P * LIMIT / peak(P, d / 2)), 1000),
@@ -222,6 +227,10 @@ def main():
                 "on_the_lens_rim_W": {"centered": round(P * (1 - through(0.0, 0.45 * dia, w_l)), 2),
                                       "0.5 mm off": round(P * (1 - through(0.5, 0.45 * dia, w_l)), 2)}}
         fit["stock_lenses_elbows_under_the_dump"].append(row)
+    # how much the seat's height matters: the lens on the list, elbows under the dump, the seat at the optics note's
+    # window height (152.0), in between, and at the CAD's
+    fit["a35_by_seat_height"] = {f"{h_seat:g}": round(peak(P, beam_d(h_seat, F_LENS, h_seat - mouth + TIP_DEPTH) / 2) / LIMIT, 2)
+                                 for h_seat in (152.0, 155.0, 160.0, 165.0, WINDOW_SEAT)}
     res["fit_in_the_box"] = fit
 
     # 7. what the dump's calorimeter resolves (F6): the water's rise, and the error of a ratio of two readings when
@@ -268,7 +277,7 @@ def main():
     print(f"6. fit in the box: lens to deck {ft['lens_to_deck_mm']}; the README needs {ft['readme_needs_below_lens_mm']} below the lens; "
           f"the dump is {ft['dump_body_mm']} mm long, {ft['dump_with_fittings_mm']} with fittings; {ft['beam_diameter_for_the_limit_mm']} mm beam for {LIMIT:.0f} W/cm2")
     for r in ft["cases"]:
-        line = (f"   lens at h {r['lens_h_mm']:.0f} ({r['slide_holder']}), {r['under_the_dump']}: mouth at z {r['mouth_z_mm']}, "
+        line = (f"   lens at h {r['lens_h_mm']:g} ({r['slide_holder']}), {r['under_the_dump']}: mouth at z {r['mouth_z_mm']}, "
                 f"{r['lens_to_mouth_mm']} mm under the lens")
         if "beam_at_tip_mm" in r:
             line += (f"; cone tip {r['lens_to_cone_tip_mm']} mm under the lens: beam {r['beam_at_tip_mm']} mm, {r['peak_at_tip_W_cm2']} W/cm2 "
@@ -280,6 +289,7 @@ def main():
         else:
             line += ": no room for the lens above the mouth"
         print(line)
+    print(f"   #21-027 in the window's seat, times the limit by the seat's height: {ft['a35_by_seat_height']}")
     print("   stock lenses, elbows under the dump (beam at the cone's tip, peak, times the limit; W on the lens's rim centered and 0.5 mm off):")
     for r in ft["stock_lenses_elbows_under_the_dump"]:
         cells = "; ".join(f"{h}: {v['beam_at_tip_mm']} mm, {v['peak_at_tip_W_cm2']} W/cm2, {v['times_the_limit']} x, rim "

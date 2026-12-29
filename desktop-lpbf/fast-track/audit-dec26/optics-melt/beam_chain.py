@@ -94,6 +94,10 @@ def surfaces(d_in=5.0, m2=1.1):
                     ("window, lower face", "win_lo"), ("cover slide, upper face", "slide_hi"),
                     ("cover slide, lower face", "slide_lo")):
         add(nm, w_at(Z[key], d_in, m2), f"z {Z[key]:.1f}")
+    # the window heights above are the optics note's (process/out/ft1t3-optics.md); the CAD has the lid, and the
+    # window on it, 15.7 mm higher (cad/out/checks.md: 167.7 and 172.7)
+    for nm, key in (("window, upper face, at the CAD's height", "win_hi"), ("window, lower face, at the CAD's height", "win_lo")):
+        add(nm, w_at(Z[key] + 15.7, d_in, m2), f"z {Z[key] + 15.7:.1f}")
     add("S2 dump lens at h 120", w_at(120.0, d_in, m2), "Edmund 21-027, clear aperture 5.4 mm")
     return rows
 

@@ -107,6 +107,20 @@
    "note": "z 130.0"
   },
   {
+   "surface": "window, upper face, at the CAD's height",
+   "beam_dia_mm": 3.3951173287946244,
+   "peak_kW_cm2": 8.836708542859311,
+   "linear_W_per_cm": 1178.162523596829,
+   "note": "z 172.7"
+  },
+  {
+   "surface": "window, lower face, at the CAD's height",
+   "beam_dia_mm": 3.296872413193328,
+   "peak_kW_cm2": 9.371213331539206,
+   "linear_W_per_cm": 1213.271094141501,
+   "note": "z 167.7"
+  },
+  {
    "surface": "S2 dump lens at h 120",
    "beam_dia_mm": 2.359722790404509,
    "peak_kW_cm2": 18.292713461506438,
@@ -170,6 +184,20 @@
    "peak_kW_cm2": 6.93343893222874,
    "linear_W_per_cm": 1043.6005177653772,
    "note": "z 130.0"
+  },
+  {
+   "surface": "window, upper face, at the CAD's height",
+   "beam_dia_mm": 5.091645260302932,
+   "peak_kW_cm2": 3.9290162857319673,
+   "linear_W_per_cm": 785.6006841611776,
+   "note": "z 172.7"
+  },
+  {
+   "surface": "window, lower face, at the CAD's height",
+   "beam_dia_mm": 4.9442471651507285,
+   "peak_kW_cm2": 4.166772212129511,
+   "linear_W_per_cm": 809.0210433236012,
+   "note": "z 167.7"
   },
   {
    "surface": "S2 dump lens at h 120",

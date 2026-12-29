@@ -207,7 +207,8 @@
  "fit_in_the_box": {
   "lens_to_deck_mm": {
    "lens at h 120": 172.7,
-   "lens at h 140": 192.7
+   "lens at h 140": 192.7,
+   "lens in the window's seat": 220.4
   },
   "readme_needs_below_lens_mm": {
    "lens at h 120": 137.0,
@@ -310,50 +311,50 @@
     "peak_with_f_minus_6_W_cm2": 192
    },
    {
-    "lens_h_mm": 155.0,
+    "lens_h_mm": 167.7,
     "slide_holder": "holder and window out, lens in the window's seat",
     "under_the_dump": "elbows, 28 mm under the dump (the EKSMA stand's height)",
     "mouth_z_mm": 89.6,
-    "lens_to_mouth_mm": 65.4,
-    "lens_to_cone_tip_mm": 81.8,
-    "lens_to_groove_mm": 148.4,
-    "beam_at_tip_mm": 21.8,
-    "peak_at_tip_W_cm2": 214,
-    "times_the_limit": 1.4,
-    "power_over_1e2_circle_W_cm2": 107,
-    "times_the_limit_by_that_reading": 0.71,
-    "power_at_the_limit_W": 280,
-    "focal_length_for_the_limit_mm": -10.1,
-    "beam_on_lens_mm": 3.05,
+    "lens_to_mouth_mm": 78.1,
+    "lens_to_cone_tip_mm": 94.5,
+    "lens_to_groove_mm": 161.1,
+    "beam_at_tip_mm": 26.9,
+    "peak_at_tip_W_cm2": 141,
+    "times_the_limit": 0.9,
+    "power_over_1e2_circle_W_cm2": 70,
+    "times_the_limit_by_that_reading": 0.47,
+    "power_at_the_limit_W": 426,
+    "focal_length_for_the_limit_mm": -12.7,
+    "beam_on_lens_mm": 3.3,
     "on_the_6mm_lens_rim_W": {
-     "centered": 0.75,
-     "0.5 mm off": 2.01
+     "centered": 1.87,
+     "0.5 mm off": 4.01
     },
-    "beam_at_tip_with_f_minus_6_mm": 43.0,
-    "peak_with_f_minus_6_W_cm2": 55
+    "beam_at_tip_with_f_minus_6_mm": 53.4,
+    "peak_with_f_minus_6_W_cm2": 36
    },
    {
-    "lens_h_mm": 155.0,
+    "lens_h_mm": 167.7,
     "slide_holder": "holder and window out, lens in the window's seat",
     "under_the_dump": "the supplied straight fittings and a 25 mm tube bend",
     "mouth_z_mm": 110.2,
-    "lens_to_mouth_mm": 44.8,
-    "lens_to_cone_tip_mm": 61.2,
-    "lens_to_groove_mm": 127.8,
-    "beam_at_tip_mm": 17.1,
-    "peak_at_tip_W_cm2": 349,
-    "times_the_limit": 2.3,
-    "power_over_1e2_circle_W_cm2": 175,
-    "times_the_limit_by_that_reading": 1.16,
-    "power_at_the_limit_W": 172,
-    "focal_length_for_the_limit_mm": -7.7,
-    "beam_on_lens_mm": 3.05,
+    "lens_to_mouth_mm": 57.5,
+    "lens_to_cone_tip_mm": 73.9,
+    "lens_to_groove_mm": 140.5,
+    "beam_at_tip_mm": 21.7,
+    "peak_at_tip_W_cm2": 215,
+    "times_the_limit": 1.4,
+    "power_over_1e2_circle_W_cm2": 108,
+    "times_the_limit_by_that_reading": 0.72,
+    "power_at_the_limit_W": 279,
+    "focal_length_for_the_limit_mm": -10.1,
+    "beam_on_lens_mm": 3.3,
     "on_the_6mm_lens_rim_W": {
-     "centered": 0.75,
-     "0.5 mm off": 2.01
+     "centered": 1.87,
+     "0.5 mm off": 4.01
     },
-    "beam_at_tip_with_f_minus_6_mm": 32.9,
-    "peak_with_f_minus_6_W_cm2": 94
+    "beam_at_tip_with_f_minus_6_mm": 42.5,
+    "peak_with_f_minus_6_W_cm2": 57
    }
   ],
   "stock_lenses_elbows_under_the_dump": [
@@ -387,15 +388,15 @@
        "0.5 mm off": 0.7
       }
      },
-     "h 155": {
-      "beam_at_tip_mm": 21.8,
-      "peak_at_tip_W_cm2": 214,
-      "times_the_limit": 1.43,
-      "power_at_the_limit_W": 280,
-      "beam_at_mouth_mm": 18.0,
+     "h 167.7": {
+      "beam_at_tip_mm": 26.9,
+      "peak_at_tip_W_cm2": 141,
+      "times_the_limit": 0.94,
+      "power_at_the_limit_W": 426,
+      "beam_at_mouth_mm": 22.8,
       "on_the_lens_rim_W": {
-       "centered": 0.75,
-       "0.5 mm off": 2.01
+       "centered": 1.87,
+       "0.5 mm off": 4.01
       }
      }
     }
@@ -430,15 +431,15 @@
        "0.5 mm off": 0.7
       }
      },
-     "h 155": {
-      "beam_at_tip_mm": 28.6,
-      "peak_at_tip_W_cm2": 125,
-      "times_the_limit": 0.83,
-      "power_at_the_limit_W": 482,
-      "beam_at_mouth_mm": 23.5,
+     "h 167.7": {
+      "beam_at_tip_mm": 35.4,
+      "peak_at_tip_W_cm2": 81,
+      "times_the_limit": 0.54,
+      "power_at_the_limit_W": 738,
+      "beam_at_mouth_mm": 29.8,
       "on_the_lens_rim_W": {
-       "centered": 0.75,
-       "0.5 mm off": 2.01
+       "centered": 1.87,
+       "0.5 mm off": 4.01
       }
      }
     }
@@ -473,15 +474,15 @@
        "0.5 mm off": 0.0
       }
      },
-     "h 155": {
-      "beam_at_tip_mm": 19.5,
-      "peak_at_tip_W_cm2": 267,
-      "times_the_limit": 1.78,
-      "power_at_the_limit_W": 225,
-      "beam_at_mouth_mm": 16.2,
+     "h 167.7": {
+      "beam_at_tip_mm": 24.1,
+      "peak_at_tip_W_cm2": 176,
+      "times_the_limit": 1.17,
+      "power_at_the_limit_W": 341,
+      "beam_at_mouth_mm": 20.5,
       "on_the_lens_rim_W": {
        "centered": 0.0,
-       "0.5 mm off": 0.0
+       "0.5 mm off": 0.01
       }
      }
     }
@@ -516,15 +517,15 @@
        "0.5 mm off": 0.7
       }
      },
-     "h 155": {
-      "beam_at_tip_mm": 41.3,
-      "peak_at_tip_W_cm2": 60,
-      "times_the_limit": 0.4,
+     "h 167.7": {
+      "beam_at_tip_mm": 51.3,
+      "peak_at_tip_W_cm2": 39,
+      "times_the_limit": 0.26,
       "power_at_the_limit_W": 1000,
-      "beam_at_mouth_mm": 33.7,
+      "beam_at_mouth_mm": 43.0,
       "on_the_lens_rim_W": {
-       "centered": 0.75,
-       "0.5 mm off": 2.01
+       "centered": 1.87,
+       "0.5 mm off": 4.01
       }
      }
     }
@@ -559,15 +560,15 @@
        "0.5 mm off": 0.7
       }
      },
-     "h 155": {
-      "beam_at_tip_mm": 28.0,
-      "peak_at_tip_W_cm2": 130,
-      "times_the_limit": 0.86,
-      "power_at_the_limit_W": 463,
-      "beam_at_mouth_mm": 23.0,
+     "h 167.7": {
+      "beam_at_tip_mm": 34.7,
+      "peak_at_tip_W_cm2": 85,
+      "times_the_limit": 0.56,
+      "power_at_the_limit_W": 709,
+      "beam_at_mouth_mm": 29.2,
       "on_the_lens_rim_W": {
-       "centered": 0.75,
-       "0.5 mm off": 2.01
+       "centered": 1.87,
+       "0.5 mm off": 4.01
       }
      }
     }
@@ -602,20 +603,113 @@
        "0.5 mm off": 0.0
       }
      },
-     "h 155": {
-      "beam_at_tip_mm": 28.0,
-      "peak_at_tip_W_cm2": 130,
-      "times_the_limit": 0.86,
-      "power_at_the_limit_W": 463,
-      "beam_at_mouth_mm": 23.0,
+     "h 167.7": {
+      "beam_at_tip_mm": 34.7,
+      "peak_at_tip_W_cm2": 85,
+      "times_the_limit": 0.56,
+      "power_at_the_limit_W": 709,
+      "beam_at_mouth_mm": 29.2,
+      "on_the_lens_rim_W": {
+       "centered": 0.0,
+       "0.5 mm off": 0.01
+      }
+     }
+    }
+   },
+   {
+    "lens": "#21-307",
+    "diameter_mm": 9.0,
+    "listed_focal_length_mm": -12.0,
+    "glass": "N-SF11 (dense flint)",
+    "coating": "YAG-BBAR",
+    "focal_length_at_1070nm_mm": -12.49,
+    "by_lens_height": {
+     "h 120": {
+      "beam_at_tip_mm": 10.3,
+      "peak_at_tip_W_cm2": 964,
+      "times_the_limit": 6.43,
+      "power_at_the_limit_W": 62,
+      "beam_at_mouth_mm": 7.5,
       "on_the_lens_rim_W": {
        "centered": 0.0,
        "0.5 mm off": 0.0
       }
+     },
+     "h 140": {
+      "beam_at_tip_mm": 16.2,
+      "peak_at_tip_W_cm2": 390,
+      "times_the_limit": 2.6,
+      "power_at_the_limit_W": 154,
+      "beam_at_mouth_mm": 12.9,
+      "on_the_lens_rim_W": {
+       "centered": 0.0,
+       "0.5 mm off": 0.0
+      }
+     },
+     "h 167.7": {
+      "beam_at_tip_mm": 26.4,
+      "peak_at_tip_W_cm2": 146,
+      "times_the_limit": 0.98,
+      "power_at_the_limit_W": 410,
+      "beam_at_mouth_mm": 22.4,
+      "on_the_lens_rim_W": {
+       "centered": 0.0,
+       "0.5 mm off": 0.01
+      }
+     }
+    }
+   },
+   {
+    "lens": "Thorlabs LC4291-1064, as the order list's row gives it (not read)",
+    "diameter_mm": 8.0,
+    "listed_focal_length_mm": -12.0,
+    "glass": "fused silica",
+    "coating": "1064 nm V-coat",
+    "focal_length_at_1070nm_mm": -12.24,
+    "by_lens_height": {
+     "h 120": {
+      "beam_at_tip_mm": 10.5,
+      "peak_at_tip_W_cm2": 930,
+      "times_the_limit": 6.2,
+      "power_at_the_limit_W": 64,
+      "beam_at_mouth_mm": 7.6,
+      "on_the_lens_rim_W": {
+       "centered": 0.0,
+       "0.5 mm off": 0.0
+      }
+     },
+     "h 140": {
+      "beam_at_tip_mm": 16.5,
+      "peak_at_tip_W_cm2": 376,
+      "times_the_limit": 2.5,
+      "power_at_the_limit_W": 160,
+      "beam_at_mouth_mm": 13.1,
+      "on_the_lens_rim_W": {
+       "centered": 0.0,
+       "0.5 mm off": 0.0
+      }
+     },
+     "h 167.7": {
+      "beam_at_tip_mm": 26.9,
+      "peak_at_tip_W_cm2": 141,
+      "times_the_limit": 0.94,
+      "power_at_the_limit_W": 426,
+      "beam_at_mouth_mm": 22.8,
+      "on_the_lens_rim_W": {
+       "centered": 0.03,
+       "0.5 mm off": 0.1
+      }
      }
     }
    }
-  ]
+  ],
+  "a35_by_seat_height": {
+   "152": 1.59,
+   "155": 1.43,
+   "160": 1.2,
+   "165": 1.02,
+   "167.7": 0.94
+  }
  },
  "calorimeter": [
   {
