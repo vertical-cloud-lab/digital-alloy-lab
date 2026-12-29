@@ -11,9 +11,9 @@ This is the second cut (December 28-29, 2026). It corrects the first from the
 [audit at `645d0ad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/645d0ad/benchmarks/partial_kgfn/AUDIT.md)
 and adds PR 468's powder-reuse runs ([`orc/results_reuse/`](../orc/results_reuse/tables.md)), and then
 from two separate checks of every claim against both; "Second cut" below lists what changed. The finished videos are on the lab's YouTube channel, unlisted: the
-[main video](MAIN_URL) and the [short version](SHORT_URL). The uploaded files are
-[`pkgfn_campaigns.mp4`](pkgfn_campaigns.mp4) (MAIN_MB MB) and
-[`pkgfn_campaigns_short.mp4`](pkgfn_campaigns_short.mp4) (SHORT_MB MB), and their titles and
+[main video](https://www.youtube.com/watch?v=coy_1guXIWY) and the [short version](https://www.youtube.com/watch?v=1hd9apD092M). The uploaded files are
+[`pkgfn_campaigns.mp4`](pkgfn_campaigns.mp4) (21.4 MB) and
+[`pkgfn_campaigns_short.mp4`](pkgfn_campaigns_short.mp4) (6.8 MB), and their titles and
 descriptions are in [`youtube.md`](youtube.md). The first cut's
 [main video](https://www.youtube.com/watch?v=Jq9rzjOhwKQ) and
 [short version](https://www.youtube.com/watch?v=Nnsntk9Onf4) stay up as they were, and their files
