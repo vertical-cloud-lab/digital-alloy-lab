@@ -1,0 +1,198 @@
+{
+ "efl_mm": 254.4,
+ "ir_um": 1.07,
+ "glasses": {
+  "N-BK7 (crown)": {
+   "n_ir": 1.50656,
+   "red": {
+    "635 nm": {
+     "f_red_over_f_ir": 0.9836,
+     "shorter_pct": 1.64,
+     "red_focus_above_bed_mm": 4.2,
+     "field_error_mm": {
+      "S1's square, half side": 0.33,
+      "T3 bar 3's far corner, from the lens axis": 1.32
+     }
+    },
+    "650 nm": {
+     "f_red_over_f_ir": 0.9845,
+     "shorter_pct": 1.55,
+     "red_focus_above_bed_mm": 3.9,
+     "field_error_mm": {
+      "S1's square, half side": 0.31,
+      "T3 bar 3's far corner, from the lens axis": 1.24
+     }
+    },
+    "660 nm": {
+     "f_red_over_f_ir": 0.9851,
+     "shorter_pct": 1.49,
+     "red_focus_above_bed_mm": 3.8,
+     "field_error_mm": {
+      "S1's square, half side": 0.3,
+      "T3 bar 3's far corner, from the lens axis": 1.19
+     }
+    }
+   }
+  },
+  "fused silica": {
+   "n_ir": 1.44956,
+   "red": {
+    "635 nm": {
+     "f_red_over_f_ir": 0.9838,
+     "shorter_pct": 1.62,
+     "red_focus_above_bed_mm": 4.1,
+     "field_error_mm": {
+      "S1's square, half side": 0.32,
+      "T3 bar 3's far corner, from the lens axis": 1.3
+     }
+    },
+    "650 nm": {
+     "f_red_over_f_ir": 0.9847,
+     "shorter_pct": 1.53,
+     "red_focus_above_bed_mm": 3.9,
+     "field_error_mm": {
+      "S1's square, half side": 0.31,
+      "T3 bar 3's far corner, from the lens axis": 1.22
+     }
+    },
+    "660 nm": {
+     "f_red_over_f_ir": 0.9853,
+     "shorter_pct": 1.47,
+     "red_focus_above_bed_mm": 3.7,
+     "field_error_mm": {
+      "S1's square, half side": 0.29,
+      "T3 bar 3's far corner, from the lens axis": 1.18
+     }
+    }
+   }
+  },
+  "N-LAK22 (lanthanum crown)": {
+   "n_ir": 1.63732,
+   "red": {
+    "635 nm": {
+     "f_red_over_f_ir": 0.9826,
+     "shorter_pct": 1.74,
+     "red_focus_above_bed_mm": 4.4,
+     "field_error_mm": {
+      "S1's square, half side": 0.35,
+      "T3 bar 3's far corner, from the lens axis": 1.39
+     }
+    },
+    "650 nm": {
+     "f_red_over_f_ir": 0.9837,
+     "shorter_pct": 1.63,
+     "red_focus_above_bed_mm": 4.1,
+     "field_error_mm": {
+      "S1's square, half side": 0.33,
+      "T3 bar 3's far corner, from the lens axis": 1.31
+     }
+    },
+    "660 nm": {
+     "f_red_over_f_ir": 0.9844,
+     "shorter_pct": 1.56,
+     "red_focus_above_bed_mm": 4.0,
+     "field_error_mm": {
+      "S1's square, half side": 0.31,
+      "T3 bar 3's far corner, from the lens axis": 1.25
+     }
+    }
+   }
+  },
+  "N-LAK8 (lanthanum crown)": {
+   "n_ir": 1.69691,
+   "red": {
+    "635 nm": {
+     "f_red_over_f_ir": 0.9814,
+     "shorter_pct": 1.86,
+     "red_focus_above_bed_mm": 4.7,
+     "field_error_mm": {
+      "S1's square, half side": 0.37,
+      "T3 bar 3's far corner, from the lens axis": 1.49
+     }
+    },
+    "650 nm": {
+     "f_red_over_f_ir": 0.9825,
+     "shorter_pct": 1.75,
+     "red_focus_above_bed_mm": 4.4,
+     "field_error_mm": {
+      "S1's square, half side": 0.35,
+      "T3 bar 3's far corner, from the lens axis": 1.4
+     }
+    },
+    "660 nm": {
+     "f_red_over_f_ir": 0.9832,
+     "shorter_pct": 1.68,
+     "red_focus_above_bed_mm": 4.3,
+     "field_error_mm": {
+      "S1's square, half side": 0.34,
+      "T3 bar 3's far corner, from the lens axis": 1.34
+     }
+    }
+   }
+  },
+  "N-SF6 (dense flint)": {
+   "n_ir": 1.77312,
+   "red": {
+    "635 nm": {
+     "f_red_over_f_ir": 0.9681,
+     "shorter_pct": 3.19,
+     "red_focus_above_bed_mm": 8.1,
+     "field_error_mm": {
+      "S1's square, half side": 0.64,
+      "T3 bar 3's far corner, from the lens axis": 2.55
+     }
+    },
+    "650 nm": {
+     "f_red_over_f_ir": 0.9703,
+     "shorter_pct": 2.97,
+     "red_focus_above_bed_mm": 7.6,
+     "field_error_mm": {
+      "S1's square, half side": 0.59,
+      "T3 bar 3's far corner, from the lens axis": 2.38
+     }
+    },
+    "660 nm": {
+     "f_red_over_f_ir": 0.9717,
+     "shorter_pct": 2.83,
+     "red_focus_above_bed_mm": 7.2,
+     "field_error_mm": {
+      "S1's square, half side": 0.57,
+      "T3 bar 3's far corner, from the lens axis": 2.27
+     }
+    }
+   }
+  },
+  "N-SF11 (dense flint)": {
+   "n_ir": 1.75372,
+   "red": {
+    "635 nm": {
+     "f_red_over_f_ir": 0.9684,
+     "shorter_pct": 3.16,
+     "red_focus_above_bed_mm": 8.0,
+     "field_error_mm": {
+      "S1's square, half side": 0.63,
+      "T3 bar 3's far corner, from the lens axis": 2.54
+     }
+    },
+    "650 nm": {
+     "f_red_over_f_ir": 0.9705,
+     "shorter_pct": 2.95,
+     "red_focus_above_bed_mm": 7.5,
+     "field_error_mm": {
+      "S1's square, half side": 0.59,
+      "T3 bar 3's far corner, from the lens axis": 2.36
+     }
+    },
+    "660 nm": {
+     "f_red_over_f_ir": 0.9718,
+     "shorter_pct": 2.82,
+     "red_focus_above_bed_mm": 7.2,
+     "field_error_mm": {
+      "S1's square, half side": 0.56,
+      "T3 bar 3's far corner, from the lens axis": 2.26
+     }
+    }
+   }
+  }
+ }
+}
