@@ -169,8 +169,8 @@
    "ids": [
     "MON6-TC"
    ],
-   "recommend": true,
-   "costs": "No box-air or patch temperatures in the first builds' logs, and a software switch so the supervisor does not stop on the missing channels (fixes list). Buy them with the first coupons' results."
+   "recommend": false,
+   "costs": "The supervisor stops in its first second without them (TC_OPEN), and they are its only readings of a fouled cover slide (the window ring), a stray beam on the beam tube and box air over the stages' 50 °C rating. Cutting them means a software switch that turns those three protections off. Audits 4 (H-2) and 7 (C-01) put them first under the cap."
   },
   {
    "key": "lab-has",

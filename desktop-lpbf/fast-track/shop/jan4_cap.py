@@ -138,7 +138,7 @@ def write(FT, rows, totals, cfg):
     P("Each saving is the goods' price; where a cut removes a whole vendor order its shipping is shown with it. "
       "**Recommended** marks the set I would take; none is applied to the list.\n")
     P("| cut | saves | what it costs us | recommended |\n|---|---:|---|---|")
-    rec_lo = rec_hi = 0.0
+    rec_lo = rec_hi = rest = 0.0
     cut_rows = []
     for c in cfg["cuts"]:
         for k in c["ids"]:
@@ -152,6 +152,8 @@ def write(FT, rows, totals, cfg):
         if c["recommend"]:
             rec_lo += v + sh[0]
             rec_hi += v + sh[1]
+        else:
+            rest += v
         cut_rows.append(dict(key=c["key"], saves=round(v), recommend=c["recommend"]))
     a_lo, a_hi = tot_lo - rec_hi, tot_hi - rec_lo
     P("")
@@ -163,7 +165,6 @@ def write(FT, rows, totals, cfg):
     P(f"1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended "
       f"set is {rng(a_lo - g_sup + both, a_hi - g_sup + both)} ({over(a_lo - g_sup + both, cap)} to "
       f"{over(a_hi - g_sup + both, cap)}); the supplies in the recommended cuts are counted once.")
-    rest = sum(c.get("saving", 0) for c in cfg["cuts"] if not c["recommend"])
     P(f"2. **Take the cuts marked no as well** (about {money(rest)} more): {rng(a_lo - rest, a_hi - rest)} "
       f"({over(a_lo - rest, cap)} to {over(a_hi - rest, cap)}). I would not: each of them gives up something the "
       "audits asked for, as its row says.\n")
