@@ -298,7 +298,7 @@ findings; its report is summarized at the end.
 - **Where:** `shop/jan4-changes/power.csv` on PR 294 (499a3a4), row "L1 (new)": a molded 14 AWG cord, L6-20P to
   IEC C13, "HOLD until Facilities answers". PR 500 `install/power.md` §2a (7fdcf98) still books 12/3 SJOOW with a
   loose L6-20P (A494-7, A494-8), which can't end in a C13.
-- **What goes wrong:** the laser landed Dec 28, and the seller's 30 days end about Jan 27. Powering it needs the
+- **What goes wrong:** the laser was due Dec 28, and the seller's 30 days from delivery end about Jan 27 to 30. Powering it needs the
   208 V circuit and this cord. The cord is the cheapest part on that path and isn't bought. If it misses the Jan 4
   order, the next ordering day is Jan 11 and the cord lands in the last week of the window.
 - **How I know:** measured on the two files; calculated in `elec_laser_circuit.py`:

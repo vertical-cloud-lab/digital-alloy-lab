@@ -35,7 +35,7 @@ regenerated before the cabinet is wired from it.
    instruments' supply current gets home only through a USB cable's ground. Every one of these fixes is free,
    and all are needed before the cabinet is wired.
 4. **The used laser's 30 days are running, and three cheap steps decide whether it is tested safely in time
-   (E6, C3, S5).** It landed Dec 28; the seller's window ends about Jan 27. Order both possible cords on Jan 4
+   (E6, C3, S5).** It was due Dec 28, so the seller's 30 days from delivery end about Jan 27 to 30. Order both possible cords on Jan 4
    instead of holding the cord. Test its water circuit with 2 bar of air before any water goes in. Measure its
    modulation input before the scan controller's 12 V gate is ever plugged into it. Its first test at power also
    waits for the chiller and the loop's parts, which the Jan 4 list puts in hand about Jan 12: a week's slip
@@ -44,8 +44,9 @@ regenerated before the cabinet is wired from it.
    the base branch and lacks 29 of the 39 parts that the install and wiring branches mark "now", among them the
    heater breaker, the terminal blocks for the laser's and scan controller's signals, the Pi's input board and
    the 18-core station cable. The cooling loop to be ordered exists only as notes in a spreadsheet; the wiring,
-   the supervisor and the procedures each describe an older loop. One run before Jan 4 should merge the lists
-   and draw the loop.
+   the supervisor and the procedures each describe an older loop, and its fittings are one $150 line with no part
+   numbers (about two dozen parts joint by joint, with BSP adapters at the chiller). One run before Jan 4 should
+   merge the lists and draw the loop with its fittings named.
 
 ## 2. How the audit was done
 
