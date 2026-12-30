@@ -1,18 +1,17 @@
 {
  "paid": 8608.0,
  "committed": 850,
- "buy": 20884.96,
- "n_buy": 371,
- "hold": 8266.41,
- "n_hold": 84,
- "pick": 689.0,
- "n_pick": 18,
+ "buy": 21312.48,
+ "n_buy": 377,
+ "hold": 8716.39,
+ "n_hold": 91,
+ "pick": 274.0,
+ "n_pick": 4,
  "only_if_taken": 1752.0,
- "only_if_not_taken": 10399.79,
- "plan_before_extras": 41050.37,
+ "only_if_not_taken": 10401.59,
+ "plan_before_extras": 41512.87,
  "supplies": 4147.3,
  "lines_with_no_price": [
-  "R6-BEAT-PAIR",
   "L091"
  ],
  "cuts": [

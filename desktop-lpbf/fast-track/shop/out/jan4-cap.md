@@ -8,21 +8,21 @@ Written by `shop/jan4_cap.py` from `shop/out/jan4-final.csv` and `shop/jan4-fina
 |---|---:|---|
 | paid, or due on delivery, through Dec 22 (`budget-35k/bought.csv`) | $8,498 | $8,498 (under by $26,502) |
 | the Wiegmann box, ordered Dec 23 (public listings, estimate (audit 8)) | $850 | $9,348 (under by $25,652) |
-| to buy now: 371 lines in the carts (`jan4-carts.md`) | $20,885 | $30,233 (under by $4,767) |
-| on hold, bought when each hold clears: 84 lines | $8,266 | $38,499 (over by $3,499) |
-| needed, no part named yet: 18 lines at their estimates | $689 | $39,188 (over by $4,188) |
-| one chiller (CW-5200) with its freight, and one chamber window | $1,752 | $40,940 (over by $5,940) |
-| **the plan, before shipping, tax and tariffs** | | **$40,940 (over by $5,940)** |
+| to buy now: 377 lines in the carts (`jan4-carts.md`) | $21,312 | $30,660 (under by $4,340) |
+| on hold, bought when each hold clears: 91 lines | $8,716 | $39,377 (over by $4,377) |
+| needed, no part named yet: 4 lines at their estimates | $274 | $39,651 (over by $4,651) |
+| one chiller (CW-5200) with its freight, and one chamber window | $1,752 | $41,403 (over by $6,403) |
+| **the plan, before shipping, tax and tariffs** | | **$41,403 (over by $6,403)** |
 | shipping on 52 vendor orders | $801 to $1,605 | |
-| sales tax on local and card purchases (7.45 %) | $0 to $131 | |
-| tariffs: an allowance on $3,088 of flagged goods | $309 to $772 | |
-| **the plan, all in** | | **$42,050 to $43,449 (over by $7,050 to $8,449)** |
+| sales tax on local and card purchases (7.45 %) | $0 to $95 | |
+| tariffs: an allowance on $3,096 of flagged goods | $310 to $774 | |
+| **the plan, all in** | | **$42,513 to $43,877 (over by $7,513 to $8,877)** |
 
 - Shipping: Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate.
 - Tax: Orders the department office places are tax-exempt; a card or local purchase pays 7.45 %. Low case: none of these carts is taxed; high case: all are.
 - Tariffs: Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; JLCPCB and StepperOnline ship from China and add duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote.
 - Held lines left out because each is the alternative to another line: `L019` (the alternative to line 267: one dump lens is bought, not both); `E6-CORD-L615` (the alternative to line 22: one laser cord, unless both are bought on purpose).
-- Of the plan, $4,147 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $37,903 to $39,301.
+- Of the plan, $4,147 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $38,366 to $39,730.
 
 ## A menu of cuts
 
@@ -44,12 +44,12 @@ Each saving is the goods' price; where a cut removes a whole vendor order its sh
 | Eight of the ten 45 degree frame supports (PR 564's ablation study) | $218 | A softer frame, where audit 2 M-14 already finds the portal's first mode low and asks for more bracing, not less. | no |
 | Uncoated chamber window (#17-561) in place of the coated one | $310 | About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Eleven in stock. | no |
 
-**With the recommended set** ($3,358 to $3,508): $38,542 to $40,091 all in, over by $3,542 to $5,091. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
+**With the recommended set** ($3,358 to $3,508): $39,006 to $40,520 all in, over by $4,006 to $5,520. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
 
 Two ways to close the rest, both Sterling's call:
 
-1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $35,598 to $37,147 (over by $598 to over by $2,147); the supplies in the recommended cuts are counted once.
-2. **Take the cuts marked no as well** (about $1,513 more): $37,029 to $38,577 (over by $2,029 to over by $3,577). I would not: each of them gives up something the audits asked for, as its row says.
+1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $36,062 to $37,576 (over by $1,062 to over by $2,576); the supplies in the recommended cuts are counted once.
+2. **Take the cuts marked no as well** (about $1,513 more): $37,492 to $39,006 (over by $2,492 to over by $4,006). I would not: each of them gives up something the audits asked for, as its row says.
 
 The decision sheet (`audit-dec26/fixes/decisions.md`) carries the cuts as one decision with a date.
 

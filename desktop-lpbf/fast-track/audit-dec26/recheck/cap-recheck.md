@@ -1,11 +1,11 @@
 # The Jan 4 list after the Dec 30 re-check: the merge, the $35,000 check re-added, and the cuts
 
-Written Dec 30, 2026, about 20:15 UTC, after the re-check's rows were merged into `shop/jan4-final/ops.csv` and
+Written Dec 30, 2026, between 20:15 and 21:00 UTC, after the re-check's rows were merged into `shop/jan4-final/ops.csv` and
 the list was rebuilt (`shop/jan4_final.py`, `shop/jan4_cap.py`).
 
 ## 1. What went into the list
 
-`merge_ops.py` appended 177 rows (ops 203 to 379) from nine files, in this order:
+`merge_ops.py` appended 177 rows (ops 203 to 379) from eight files, in this order:
 
 1. [`ops-audits-1-2.csv`](ops-audits-1-2.csv)
 2. [`ops-audits-3-4.csv`](ops-audits-3-4.csv)
@@ -29,22 +29,35 @@ disagreed:
 - **The station reset.** Audits 6 S4 and 7 C-05 are one row (`C05-STATION-RESET`).
 
 Three of picks-a's reads went with the rows they belonged to. They are kept in
-[`picks-a-superseded-reads.csv`](picks-a-superseded-reads.csv). The rebuild reported no stale read.
+[`picks-a-superseded-reads.csv`](picks-a-superseded-reads.csv).
+
+A last pass ([`picks-c.md`](picks-c.md), ops 380 to 405) named parts for 20 of the 26 lines still at PICK or with no seller. Six live reads of my own followed, in `reads/dec30-lead.csv`: R6-FUSE-LINK, the three MON6 parts, MON6-EXT and C18-BUFFER.
+
+**Two fixes to `jan4_final.py`:**
+
+- **It applied reads in file-name order.** A Dec 29 read in `pages.csv` or `rig.csv` overrode a Dec 30 read of the same part in `dec30-*.csv`. It now applies them oldest first.
+- **It dropped stale reads without a word.** It now prints them. All 15 are reads of parts that have since been replaced on their lines, so skipping them is right. Each line's new part has its own read.
 
 The result is 565 lines:
 
 | Status | Lines | Total |
 |---|---:|---:|
-| BUY | 371 | $20,885 |
-| HOLD | 86 | $8,448 |
-| PICK | 18 | $689 |
-| ONLY IF | 41 | $12,302 |
+| BUY | 377 | $21,312 |
+| HOLD | 93 | $8,898 |
+| PICK | 4 | $274 |
+| ONLY IF | 42 | $12,304 |
 | DROP | 37 | |
 | STOCK | 12 | |
 
-That compares with 349 BUY lines ($19,300) and 35 PICK lines ($2,341) before. 328 lines were read live in the last two
-days. 8 BUY lines still have no seller, about $130 between them, and a helper is naming parts for those and the 18
-PICKs.
+That compares with 349 BUY lines ($19,300) and 35 PICK lines ($2,341) before. 349 lines were read live in the last two
+days, and every BUY line now has a seller.
+
+**The four PICKs left:**
+
+- `L402`: no US seller has a 12 V vibration motor in a 130-size can.
+- `R-FIT-REG-END`: waits on where the orifice goes.
+- `D1-KIT`: the stocked nonsparking tools are too wide.
+- `F5-ELBOWS`: no BSPP elbow page could be read.
 
 ## 2. The $35,000 check, re-added from the lines
 
@@ -55,11 +68,11 @@ call `jan4_cap.py`:
 |---|---:|---:|
 | paid, or due on delivery (bought.csv) | $8,608 | $8,498 |
 | the Wiegmann box (ordered Dec 23) | $850 | $850 |
-| BUY | $20,885 | $20,885 |
-| HOLD (less `L019` and `E6-CORD-L615`, the alternatives to lines 267 and 22) | $8,266 | $8,266 |
-| PICK, at estimates | $689 | $689 |
+| BUY | $21,312 | $21,312 |
+| HOLD (less `L019` and `E6-CORD-L615`, the alternatives to lines 267 and 22) | $8,716 | $8,716 |
+| PICK, at estimates | $274 | $274 |
 | ONLY IF counted in: one chiller (CW-5200) with freight, one window | $1,752 | $1,752 |
-| **plan before shipping, tax and tariffs** | **$41,050** | **$40,940** |
+| **plan before shipping, tax and tariffs** | **$41,513** | **$41,403** |
 
 The two agree line for line except for **$110: bought.csv row L6**, two HDR-150-15 supplies from Mouser marked
 "pending, no order email through Dec 22". `jan4_cap.py` counts only rows marked bought, so it leaves them out of the
@@ -69,8 +82,8 @@ The Jan 4 list also BUYs the same pair: `L011`, $150. If the December order went
 **`L011` is now HOLD** until someone checks the Mouser account on Jan 4. The plan carries it either way, so the gap
 is at most $40.
 
-All in, the plan is $42,050 to $43,449: shipping on 52 vendor orders, 0 to 7.45 % tax on card and local carts, and a
-10 to 25 % tariff allowance on $3,088 of flagged goods. That is about $2,000 more than on Dec 30 morning
+All in, the plan is $42,513 to $43,877: shipping on 52 vendor orders, 0 to 7.45 % tax on card and local carts, and a
+10 to 25 % tariff allowance on flagged goods. That is about $2,500 more than on Dec 30 morning
 ($40,000 to $41,500). The largest adds:
 
 - the T3 and tall-module parts the audits found missing, all on HOLD: `M-TALL-*`, `H1-T3-PROBES`, `G4-T3-EXHAUST`,
@@ -78,7 +91,7 @@ All in, the plan is $42,050 to $43,449: shipping on 52 vendor orders, 0 to 7.45 
 - the monitoring thermocouples' named parts: union, probe, plugs, sockets and cable;
 - the gas and cooling fittings from the fit check;
 - the 24 x 24 in. plate (`L045`): $256 read, against a $150 estimate;
-- the audits' small new lines at estimates.
+- the audits' small new lines, now at read prices. Stainless fittings for the panel's stainless tube cost more than the brass ones estimated: `A8-A54-PR-506` and `G5-VENT-LINE`, about $390 for the two, against $70 estimated (picks-c.md, item 1).
 
 Twenty lines got cheaper or were dropped. Among them are the Zaber bracket fasteners and the floor anchors
 (`L304`).
@@ -93,8 +106,8 @@ Twenty lines got cheaper or were dropped. Among them are the Zaber bracket faste
 ## 3. The recommended cuts: what each costs us, and whether it is still right
 
 Together they are $3,358 to $3,508, up from $3,104 because the tall-module cut now takes in the four tall-module
-lines the audits added. With all of them the plan is $38,542 to $40,091 all in. Counting the $4,147 of powder,
-gas and safety supplies outside the hardware cap, it is **$35,600 to $37,150: still $600 to $2,150 over**. Decision 1
+lines the audits added. With all of them the plan is $39,006 to $40,520 all in. Counting the $4,147 of powder,
+gas and safety supplies outside the hardware cap, it is **$36,062 to $37,576: still $1,062 to $2,576 over**. Decision 1
 on Dec 30 morning said $33,800 to $35,400.
 
 | Cut | Saves | What it costs us | Still right? |
@@ -109,8 +122,8 @@ on Dec 30 morning said $33,800 to $35,400.
 The non-recommended cuts ($1,513: glasses, glove bags, frame supports, the uncoated window, and the like) are
 still wrong for the reasons in `jan4-cap.md`. **The plain answer for decision 1:**
 
-- Even with every recommended cut, and with supplies counted outside the cap, the plan is $600 to $2,150 over.
-- If the bench and EHS cuts don't come through, it is $2,500 to $4,400 over.
+- Even with every recommended cut, and with supplies counted outside the cap, the plan is $1,062 to $2,576 over.
+- If the bench and EHS cuts don't come through, it is about $3,200 to $4,850 over.
 - The choice is a yes on going over, or cutting into what the audits asked for.
 
 ## 4. Duplicates, things already bought, and parts that fit together (from the merge and the two picks helpers)
@@ -127,7 +140,7 @@ still wrong for the reasons in `jan4-cap.md`. **The plain answer for decision 1:
 - **`L226`:** its hose repeated the 20 ft inside `L126`, which picks-b took out of `L126`.
 - **`L210`:** its two barbs are `L270`'s part.
 - **The KMTSS-062U-6 probe:** 5 were in stock Dec 29. The BUY lines take 4 (`L290`, `L303`, `MON6-PROBE`), and
-  the HOLD lines would take 4 more. Being re-read.
+  the HOLD lines would take 4 more. Read again at 20:38: 5 in stock, more in about 4 weeks. The BUY lines are covered if ordered together.
 - **Thermocouple patches:** they have bare tails (maker's sheet), so `MON6-PLUG`'s plugs are needed, not spares.
   Digi-Key's "plug" field is wrong.
 - **`S-O2-SUPPLY`:** a 24 VAC plug-in would put the room OX-6 above its 24 VAC limit at its 3 W load (Triad's
@@ -143,3 +156,7 @@ still wrong for the reasons in `jan4-cap.md`. **The plain answer for decision 1:
 - **`L402`:** no US seller has a 12 V vibration motor in a 130-size can.
 - **Bundle lines:** six lines price a bundle under one part number. Running `read_dk_mouser.py` again would re-price
   them at that part alone (picks-a.md, "Before the next list run").
+- **A8-A54-PR-506 and G5-VENT-LINE:** GAS.md asks for brass tees and valves, but the panel's 3/8 in. runs are 304 stainless (`L357`, `L358`). Brass two-ferrule fittings shouldn't be made up on stainless tube, so stainless parts are named. `A8-A54` may also repeat `L235`'s three union tees: count the tees on the drawing before ordering either.
+- **M13-LIDSTOP:** a chain can't hold the lid at 20 to 25 degrees. A friction stay (McMaster-Carr 1800A12) can, if the lid's torque falls in its range. HOLD until row B3.
+- **M04-RIVETNUTS:** McMaster-Carr has no closed-end M4 stainless rivet nut. The open-end one named needs thread sealant.
+- **O2-SAMPLE:** the rotameter that covers the range has a 3-week lead, so it misses Jan 12. It is HOLD until row O1.

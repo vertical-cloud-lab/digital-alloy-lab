@@ -2,18 +2,18 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 371 lines, about $20,880 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
-- Not in the carts: 41 conditional lines ($12,300), 86 on hold ($8,450), 18 with no orderable part yet ($690, estimates), 37 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 328 of the lines to buy were re-read on Dec 29-30; 6 carry audit 8's read of Dec 28-29; 37 have no read (made pieces, estimates and lines with no seller).
+- **To buy: 377 lines, about $21,310 of goods**, in 56 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- Not in the carts: 42 conditional lines ($12,300), 93 on hold ($8,900), 4 with no orderable part yet ($270, estimates), 37 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
+- Stock, price and lead: 349 of the lines to buy were re-read on Dec 29-30; 6 carry audit 8's read of Dec 28-29; 22 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
 | vendor | lines | goods | earliest order-by |
 |---|---:|---:|---|
-| [Digi-Key](#digi-key) | 74 | $3,544 | Jan 4 |
+| [Digi-Key](#digi-key) | 79 | $3,677 | Jan 4 |
 | [AutomationDirect](#automationdirect) | 46 | $3,024 | Jan 4 |
-| [McMaster-Carr](#mcmaster-carr) | 32 | $2,139 | Jan 4 |
-| [Brennan Industries](#brennan-industries) | 7 | $1,287 | Jan 8 |
+| [McMaster-Carr](#mcmaster-carr) | 37 | $2,320 | Jan 4 |
+| [Brennan Industries](#brennan-industries) | 10 | $1,499 | Jan 4 |
 | [80/20 Inc.](#8020-inc) | 13 | $1,218 | Jan 4 |
 | [Swagelok](#swagelok) | 9 | $703 | Jan 4 |
 | [MSC Industrial Supply](#msc-industrial-supply) | 14 | $678 | Jan 6 |
@@ -39,11 +39,10 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Harris Products](#harris-products) | 1 | $149 | Jan 8 |
 | [Jahnda](#jahnda) | 2 | $143 | Jan 6 |
 | [Thorlabs](#thorlabs) | 3 | $133 | Jan 6 |
-| [Bolt Depot](#bolt-depot) | 46 | $127 | Jan 4 |
+| [Bolt Depot](#bolt-depot) | 47 | $129 | Jan 4 |
 | [SendCutSend](#sendcutsend) | 7 | $126 | Jan 4 |
 | [CanaKit](#canakit) | 1 | $110 | Jan 7 |
 | [DENIOS](#denios) | 1 | $107 | Jan 12 |
-| [No seller named yet](#no-seller-named-yet) | 8 | $101 | Jan 4 |
 | [OSH Cut](#osh-cut) | 4 | $77 | Jan 7 |
 | [PiShop.us](#pishopus) | 2 | $69 | Jan 7 |
 | [Simpson Strong-Tie](#simpson-strong-tie) | 1 | $66 | Jan 6 |
@@ -101,6 +100,7 @@ Not in this cart yet:
 - **ONLY IF** `M14-DIAGONALS` 30-3030 (2 pieces, about 1,200 mm in al… x 1 (about $60): The frame's two portal diagonals, on the same 80/20 order: about 1.2 m of 30-30…. Decision 18 (Jan 4; the sheet recommends adding them). Then the two lengths and end cuts from the frame model into shop/frame_cut_list.py (PORTAL_DIAGONALS_MM is empty). If the joints are angled, 80/20's pivot brackets may be needed in place of the 30-4302s.
 - **HOLD** `L079` 30-3030 x 12520 (about $227): 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: 30 pieces for the scan…. Decision: how the Wiegmann sits on the frame (needed by Sun Jan 3). Then send 80/20 the per-piece cut list.
 - **HOLD** `L082` 45-4545 x 2729 (about $110): 80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20: gantry posts…. Decision 8: how the Wiegmann sits on the frame (needed by Sun Jan 3), with the cut list. Before it goes, add the back-right post's M12 x 1.75 end tap for the stack-light plate (audit 1 C-42) to shop/frame_cut_list.py: the cut list taps only the two front post…
+- **HOLD** `S1-DECK-CLAMPS` 30-3030 (300 mm) + 2 x 30-4302 + 4 x 75… x 1 (about $26): Deck hold-down for S1: a 30-3030 cross-bar cut to about 300 mm (one cut) across…. A choice of clamp or bar (the bar is named here). Check the bar's height over the deck clears the recoater and stage in S1.
 
 ## Additive Plus
 
@@ -201,7 +201,7 @@ Not in this cart yet:
 
 ## Bolt Depot
 
-46 lines, about $127.
+47 lines, about $129.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -241,6 +241,7 @@ Not in this cart yet:
 | [6394](https://boltdepot.com/Product-Details?product=6394) | 14 | $0.09 | $1 | Jan 12 | S2 box and interlocks (S2a) | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through t… `L218` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [6402](https://boltdepot.com/Product-Details?product=6402) | 4 | $0.20 | $1 | Jan 12 | S2 box and interlocks (S2a) | Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless `L219` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [7218](https://boltdepot.com/Product-Details?product=7218) | 14 | $0.06 | $1 | Jan 12 | S2 box and interlocks (S2a) | Button head socket cap screw M3 x 0.5 x 6 mm, 18-8 stainless `L220` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
+| [7212](https://boltdepot.com/Product-Details?product=7212) | 1 | $2.20 | $2 | Jan 13 | S1 scanner checks (S1c) | Scan controller box screws, all 18-8 (A2) stainless from Bolt Depot: 6 x M3 x 6 socket fl… `R-FIT-R6-SCREWS` | no count shown; each-price rows; not shown (the seller's page (browser rig), Dec 30) |
 | [6392](https://boltdepot.com/Product-Details?product=6392) | 11 | $0.08 | $1 | Jan 14 | gas panel (F0g) | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) `L277` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [3882](https://boltdepot.com/Product-Details?product=3882) | 6 | $0.29 | $2 | Jan 14 | gas panel (F0g) | Wood screw, #10 x 3/4 in., pan head, 18-8 stainless: the panel's two feet into the maple… `L278` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [6408](https://boltdepot.com/Product-Details?product=6408) | 16 | $0.12 | $2 | Jan 14 | gas panel (F0g) | Socket cap screw M5 x 0.8 x 12 mm, 18-8 stainless `L279` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
@@ -271,17 +272,24 @@ Nothing to buy here yet:
 
 ## Brennan Industries
 
-7 lines, about $1,287.
+10 lines, about $1,499.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
+| [N2603-06-06-06-SS](https://brennaninc.com/n2603-06-06-06-ss/) | 1 | $190 | $190 | Jan 4 |  | Purge branch to the diffuser: a 3/8 in. tube 316 stainless union tee on the meter's outle… `A8-A54-PR-506` | the page gives no stock flag (the seller's page (structured data), Dec 30) |
+| [5404-04-04-B](https://brennaninc.com/5404-04-04-b/) | 1 | $10.50 | $10 | Jan 4 |  | Hex nipple joining G-01's outlet to the main needle valve: brass, 1/4 NPTF male x male, S… `A8-A66-PR-506` | the page gives no stock flag (the seller's page (structured data), Dec 30) |
 | [N2404-04-04-SS](https://brennaninc.com/n2404-04-04-ss/) | 2 | $29 | $58 | Jan 8 | gas panel (F0g) | Male connector, 1/4 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Bren… `L232` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
 | [N2404-06-04-SS](https://brennaninc.com/n2404-06-04-ss/) | 7 | $34 | $237 | Jan 8 | gas panel (F0g) | Male connector, 3/8 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Bren… `L233` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
+| [5406-HP-08-B](https://brennaninc.com/5406-hp-08-b/) | 1 | $11.20 | $11 | Jan 8 | gas panel (F0g) | Gas panel small parts: a 1/2 NPTF male hollow hex pipe plug, brass (Brennan 5406-HP-08-B)… `R-FIT-GAS-SMALL` | the page gives no stock flag (the seller's page (structured data), Dec 30) |
 | [N2700-LN-06-06-SS](https://brennaninc.com/n2700-ln-06-06-ss/) | 3 | $65 | $194 | Jan 11 | FT-0 purge and heat (F0b) | Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS),… `L241` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
 | [N2404-12-12-SS](https://brennaninc.com/n2404-12-12-ss/) | 1 | $95 | $95 | Jan 12 | FT-1's parts, in by first tracks… | Male connector, 3/4 in. tube x 3/4 NPT male, 316 stainless (Brennan N2404-12-12-SS), into… `L323` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
 | [N2406-08-12-SS](https://brennaninc.com/n2406-08-12-ss/) | 2 | $68 | $135 | Jan 12 | FT-1's parts, in by first tracks… | Tube-end reducer, 1/2 in. compression x 3/4 in. tube stub, 316 stainless (Brennan N2406-0… `L324` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
 | [N2603-12-12-12-SS](https://brennaninc.com/n2603-12-12-12-ss/) | 1 | $325 | $325 | Jan 12 | FT-1's parts, in by first tracks… | Union tee, 3/4 in. tube OD, 316 stainless (Brennan N2603-12-12-12-SS) `L325` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
 | [N2700-LN-08-08-SS](https://brennaninc.com/n2700-ln-08-08-ss/) | 2 | $121 | $243 | Jan 12 | FT-1's parts, in by first tracks… | Bulkhead union, 1/2 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-08-08-SS),… `L326` | the page gives no stock flag; not shown (the seller's page (structured data), Dec 29) |
+
+Not in this cart yet:
+
+- **HOLD** `G5-VENT-LINE` N2603-08-08-08-SS x 1 (about $199): Line from the door-top vent valve (L307, 3/8 in.) into the exhaust ahead of the…. The gas thread places the tee and fixes its size (a 1/2 in. exhaust run is assumed here; a tee on the 3/4 in. run or at the HEPA housing's NPT port would change it) and the flexible tube.
 
 ## CanaKit
 
@@ -309,7 +317,7 @@ Nothing to buy here yet:
 
 ## Digi-Key
 
-74 lines, about $3,544.
+79 lines, about $3,677.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -331,18 +339,20 @@ Nothing to buy here yet:
 | [225ME-ND (NorComp 171-025-103L001)](https://www.digikey.com/en/products/detail/norcomp-inc/171-025-103L001/858135) | 2 | $2.50 | $5 | Jan 4 | S1 optics (S1b) | D-sub 25 male, solder cup: both ends of the XY2-100 cable (A30's J2 and the head's DIGITA… `L027` | 5,515 in stock; maker lead 16 weeks (Digi-Key API, Dec 29) |
 | [277-1163-ND (Phoenix Contact 1803594)](https://www.digikey.com/en/products/detail/phoenix-contact/1803594/260531) | 3 | $4.20 | $13 | Jan 4 | S2 full power (S2b) | Pluggable terminal plug, 4-pin 3.81 mm: A30's J3 (laser gate and 0-10 V) `L261` | 33,353 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [277-1164-ND (Phoenix Contact 1803604)](https://www.digikey.com/en/products/detail/phoenix-contact/1803604/260532) | 3 | $5.20 | $16 | Jan 4 | S2 full power (S2b) | Pluggable terminal plug, 5-pin 3.81 mm: A30's J4 (status in) `L262` | 1,580 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
-| [XE-2125-010 (Labfacility; Digi-Key 5425-XE-…](https://www.digikey.com/en/products/result?keywords=5425-XE-2125-010-ND) | 1 | $59 | $59 | Jan 4 | monitoring (MON6) | Type K extension cable, PFA twin twisted pair 7/0.2, 10 m coil (Labfacility XE-2125-010):… `MON6-EXT` | 6; in stock; maker lead 16 wk (Digi-Key API (product details), live (picks-a, inside its MON6-TC read), Dec 30) |
-| [XE-1100-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-1100-001/24771011) | 3 | $5 | $15 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility IM-K-M miniature flat-pin plug, type K, IEC green: three (bom-full B0444's tw… `MON6-PLUG` |  |
-| [XE-1102-001 (Labfacility)](https://www.digikey.com/en/products/result?keywords=XE-1102-001) | 3 | $5 | $15 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility IM-K-FS miniature in-line socket, type K, IEC green: three (bom-full B0445's… `MON6-SOCKET` |  |
-| [XE-3450-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-3450-001/22162132) | 3 | $53 | $158 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility XE-3450-001 self-adhesive silicone patch thermocouple, type K, IEC, 1 m PFA l… `MON6-TC` |  |
+| [XE-2125-010 (Labfacility; Digi-Key 5425-XE-…](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-2125-010/26927856) | 1 | $59 | $59 | Jan 4 | monitoring (MON6) | Type K extension cable, PFA twin twisted pair 7/0.2, 10 m coil (Labfacility XE-2125-010):… `MON6-EXT` | 6; in stock; maker lead 16 wk (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
+| [XE-1100-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-1100-001/24771011) | 3 | $5 | $15 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility IM-K-M miniature flat-pin plug, type K, IEC green: three (bom-full B0444's tw… `MON6-PLUG` | 2644; in stock; maker lead 12 wk (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
+| [XE-1102-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-1102-001/24771023) | 3 | $5 | $15 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility IM-K-FS miniature in-line socket, type K, IEC green: three (bom-full B0445's… `MON6-SOCKET` | 239; in stock; maker lead 12 wk (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
+| [XE-3450-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-3450-001/22162132) | 3 | $53 | $158 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility XE-3450-001 self-adhesive silicone patch thermocouple, type K, IEC, 1 m PFA l… `MON6-TC` | 24; in stock; maker lead 14 wk (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
 | [3046032 (Phoenix Contact UT 4-HESI (5X20);…](https://www.digikey.com/en/products/detail/phoenix-contact/3046032/2051197) | 1 | $5.80 | $6 | Jan 4 | cabinet wiring (S1w) | Fuse terminal for 5 x 20 mm fuses, DIN rail: in the + core of the board's 24 V lead to J1 `R6-FUSE` | 13,407 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [3047028 (Phoenix Contact D-UT 2,5/10; Digi-…](https://www.digikey.com/en/products/detail/phoenix-contact/3047028/2051200) | 2 | $0.60 | $1 | Jan 4 | cabinet wiring (S1w) | End cover for the fuse terminal `R6-FUSE-END` | 105,706 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
-| [0216002.MXP (Littelfuse)](https://www.digikey.com/en/products/detail/littelfuse-inc/0216002-MXP/777494) | 5 | $1.40 | $7 | Jan 4 | cabinet wiring (S1w) | Fuse, 5 x 20 mm, 2 A fast, ceramic (1.5 kA breaking), five: one in the board's 24 V lead… `R6-FUSE-LINK` |  |
+| [0216002.MXP (Littelfuse)](https://www.digikey.com/en/products/detail/littelfuse-inc/0216002-MXP/777494) | 5 | $1.70 | $9 | Jan 4 | cabinet wiring (S1w) | Fuse, 5 x 20 mm, 2 A fast, ceramic (1.5 kA breaking), five: one in the board's 24 V lead… `R6-FUSE-LINK` | 3815; in stock; maker lead 19 wk; tariff charge added at checkout (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
 | [1950 (Adafruit; Digi-Key 1528-1961-ND)](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1950/6827084) | 1 | $1.90 | $2 | Jan 4 | S1 optics (S1b) | Jumper leads, socket to socket, 150 mm, pack of 20: J9 to the reset button, and the Pico… `R6-JUMPER` | 9,339 in stock; maker lead 4 weeks (Digi-Key API, Dec 29) |
 | [PV5S64011 (E-Switch; Digi-Key EG4722-ND)](https://www.digikey.com/en/products/detail/e-switch/PV5S64011/2116201) | 1 | $6.30 | $6 | Jan 4 | S1 optics (S1b) | PERMIT RESET push button, momentary, normally open, 19 mm panel hole: wired to the board'… `R6-RESET` | 2,503 in stock; maker lead 13 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [ED-CAB-USBB (EDATEC; Digi-Key 4555-ED-CAB-U…](https://www.digikey.com/en/products/detail/edatec/ED-CAB-USBB/26866027) | 4 | $2.20 | $9 | Jan 4 | S1 optics (S1b) | USB 2.0 lead, A to micro-B, 1 m, four: two for the loose Pico 2 boards, one for the board… `R6-USB` | 178 in stock; maker lead 12 weeks (Digi-Key API, Dec 29) |
 | [493-1564-ND (Nichicon UHE1E222MHD)](https://www.digikey.com/en/products/detail/nichicon/UHE1E222MHD/589305) | 4 | $2.10 | $8 | Jan 6 | S1 scanner checks (S1r) | Aluminum electrolytic capacitor, 2,200 µF 25 V, low ESR: two a rail at the head end of th… `C15-CAPS` | 1,283 in stock; maker lead 24 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
+| [HM104-ND (Hammond 1591CSBK) and parts](https://www.digikey.com/en/products/result?keywords=HM104-ND) | 1 | $25 | $25 | Jan 6 | S1 scanner checks (S1r) | Box for the four capacitors (line C15-CAPS) at the head's end of the +-15 V cable: Hammon… `E3-CAPBOX` | Digi-Key: 1591CSBK 188, Curtis 1506 751; AutomationDirect BMSPX-23-W… (Digi-Key API, Dec 30) |
 | [TC-T-NPT-U-72 (Digi-Key 5880-TC-T-NPT-U-72-…](https://www.digikey.com/en/products/detail/omega/TC-T-NPT-U-72/25634632) | 2 | $103 | $205 | Jan 7 | S2 full power (S2b) | Thermocouple probe, type T, ungrounded, 1/4 NPT pipe plug, Ø6.4 mm tip (Omega TC-T-NPT-U-… `L224` | 3 in stock; maker lead 4 weeks (Digi-Key API, Dec 29) |
+| [160-1370-5-ND (Lite-On LTV-847) and parts](https://www.digikey.com/en/products/detail/liteon/LTV-847/385840) | 1 | $32 | $32 | Jan 11 | cabinet wiring (S1w) | BYU-built Pi input board (PR 506 W28, wiring/README.md §2.2), all Digi-Key: 3 x Lite-On L… `A8-A63-PR-506` | all in stock: LTV-847 19,620; 1N4148 338,789; LEDs 65,465; S9175 54,2… (Digi-Key API, Dec 30) |
 | [U040-003-C-5A (Eaton Tripp Lite; Digi-Key T…](https://www.digikey.com/en/products/detail/eaton-tripp-lite/U040-003-C-5A/7696256) | 1 | $17.60 | $18 | Jan 11 | cabinet wiring (S1w) | Eaton Tripp Lite U040-003-C-5A USB-C to USB-C cable, 5 A, 3 ft, cut about 0.3 m from one… `C18-PI-PIGTAIL` | in stock; in stock (Digi-Key API (product details), live (picks-a, inside its C18-HOST-BITS read), Dec 30) |
 | [H8250RBDA (TE Connectivity; Digi-Key H8250R…](https://www.digikey.com/en/products/detail/te-connectivity-passive-product/H8250RBDA/2373486) | 5 | $2.80 | $14 | Jan 11 | the Pi's analog inputs (cabinet w… | 250 ohm 0.1 % 25 ppm 1/4 W axial resistors, five: the MCC 128's 4-20 mA inputs CH0 (AO300… `C18-SHUNTS` | 783; in stock; maker lead 18 wk (Digi-Key API (product details), live, Dec 30) |
 | [4160700 (LAPP; Digi-Key 2181-4160700-DS-ND)](https://www.digikey.com/en/products/detail/lapp/4160700/12148446) | 1 | $95 | $95 | Jan 11 | S1 scanner checks (S1a) | 10 AWG green/yellow earth wire, 40 ft (LAPP 4160700, UL1015, 600 V, 105 C), ring lugs (12… `E1-PE` | 15402 ft (wire); 3960 and 3191 (lugs); in stock; maker lead 11 wk (wi… (Digi-Key API (product details), live; washers not read, Dec 30) |
@@ -359,6 +369,9 @@ Nothing to buy here yet:
 | [AM26C32IN](https://www.digikey.com/en/products/detail/texas-instruments/AM26C32IN/370162) | 2 | $2.80 | $6 | Jan 13 | S1 scanner checks (S1c) | RS-422 line receiver AM26C32IN (DIP), two `C14-RS422R` | 685 in stock; maker lead 26 weeks (Digi-Key API, Dec 29) |
 | [Weidmüller 9025770000 (Digi-Key 281-3809-ND)](https://www.digikey.com/en/products/detail/weidmüller/9025770000/491832) | 500 | $0.08 | $41 | Jan 13 | cabinet wiring (S1w) | Weidmüller 9025770000 insulated wire ferrule, 0.34 mm² (22 AWG), 8 mm pin, turquoise, sol… `L189` | 188,226 in stock; maker lead 5 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [Weidmüller 9019190000 (Digi-Key 281-5100-ND)](https://www.digikey.com/en/products/detail/weidmüller/9019190000/491969) | 500 | $0.10 | $50 | Jan 13 | cabinet wiring (S1w) | Insulated wire ferrules, 12 AWG `L192` | 140,837 in stock; maker lead 5 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
+| [3200014 (Phoenix Contact; Digi-Key 277-2185…](https://www.digikey.com/en/products/detail/phoenix-contact/3200014/349905) | 300 | $0.18 | $54 | Jan 13 | cabinet wiring (S1w) | Insulated wire ferrules, 0.5 mm2 (20 AWG), 8 mm pin, white, Phoenix AI 0,5-8 WH (3200014)… `R-FIT-FER20` | 212,039; in stock (Digi-Key API, Dec 30) |
+| [3200810 (Phoenix Contact; Digi-Key 277-2217…](https://www.digikey.com/en/products/result?keywords=277-2217-ND) | 1 | $10.70 | $11 | Jan 13 | cabinet wiring (S1w) | Twin insulated ferrules, sold singly: 20 x Phoenix AI-TWIN 2 x 1.0 mm2, 8 mm, red (320081… `R-FIT-TWIN` | 3200810 19,862; 3200836 34,480; in stock (Digi-Key API, Dec 30) |
+| [2466C SL013 (Alpha Wire; Digi-Key 216-2466C…](https://www.digikey.com/en/products/result?keywords=216-2466CSL013-DS-ND) | 7 | $1.40 | $9 | Jan 13 | S1 scanner checks (S1c) | Twisted pair for the host heartbeat to the scan controller's IN4: Alpha Wire 2466C, 2 twi… `R6-BEAT-PAIR` | 15,849 ft; in stock (Digi-Key API, Dec 30) |
 | [AI-50230N (Mueller Electric; Digi-Key 314-A…](https://www.digikey.com/en/products/detail/mueller-electric-co/AI-50230N/17762625) | 1 | $2.20 | $2 | Jan 13 | S1 scanner checks (S1c) | Earth strap for the scan controller's box: 1.5 m of 10 AWG green/yellow from E1-PE's 40 f… `R6-EARTH` | 3960 (lugs); in stock; maker lead 4 wk (Digi-Key API (product details), live; Bolt Depot not read, Dec 30) |
 | [SG060125R-48 (Leader Tech; Digi-Key 1798-11…](https://www.digikey.com/en/products/detail/leader-tech-inc/SG060125R-48/7203429) | 1 | $7.90 | $8 | Jan 13 | S1 scanner checks (S1c) | Conductive fabric-over-foam gasket, 3.18 x 1.52 mm, 1.22 m, self-adhesive (Leader Tech SG… `R6-GASKET` | 451; in stock; maker lead 5 wk (Digi-Key API (product details), live, Dec 30) |
 | [399-CGP5C472KDYDAA7301CT-ND + CF14JT1M00CT-…](https://www.digikey.com/en/products/result?keywords=399-CGP5C472KDYDAA7301CT-ND) (search) | 1 | $3.40 | $3 | Jan 13 | S1 scanner checks (S1c) | 4.7 nF 1 kV ceramic disc capacitor (KEMET) and 1 Mohm 1/4 W resistor: the gate cable's sh… `R6-J3-RC` | 1,235 in stock (399-CGP5C472KDYDAA7301CT-ND); 550,297 in stock (CF14J… (Digi-Key API, Dec 29) |
@@ -400,7 +413,6 @@ Not in this cart yet:
 - **HOLD** `L263` 215ME-ND + 979-15MPE-ND + 501-1552-ND (… x 1 (about $22): A30's J3 (gate, 0-10 V) to the laser's DA-15 and MODULATION BNC. The laser's BNC gate input measured and its DA-15 rung out (measuring sheet, rows L2 to L4), before J3 is ever connected.
 - **HOLD** `S5-SHELL-SW` D4NS-4CF x 2 (about $194): Safety door switch, direct opening, 2NC/1NO, M20 entry, Omron D4NS-4CF: the bea…. Decision: how the half-shell covers lock (needed by Mon Jan 4, before the latch holes are drilled). Tool screws or a slow-release knob keep these two switches; a guard-locking switch for each shell replaces them.
 - **HOLD** `L385` AS5311-ADAPTERBOARD x 1 (about $47): BYU-built piston: linear scale for step-to-step checks, magnetic: ams AS5311 ad…. Decision: the piston drive's layout. Then name a scale that is in stock (board and 1 mm pole-pitch strip, by part number).
-- **PICK** `A8-A63-PR-506` (to name: 3 x Lite-On LTV-847 and the b… x 1 (about $35): BYU-built Pi input board (PR 506 W28, wiring/README.md §2.2): 3 x Lite-On LTV-8…. Digi-Key numbers for each part of the bill (LTV-847 was $1.80, 19,806 in stock, Dec 18).
 
 ## DirectMaterial
 
@@ -416,12 +428,13 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 1 | $74 | $74 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L290` |  |
-| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 2 | $74 | $148 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L303` | 5 in stock (the seller's page (browser rig), read as an equal, Dec 29) |
-| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 1 | $74 | $74 | Jan 4 | FT-0 purge and heat (F0b) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `MON6-PROBE` |  |
+| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 1 | $74 | $74 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L290` | 5 In Stock; Additional stock ships in 4 weeks (the seller's page (browser rig), Dec 30) |
+| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 2 | $74 | $148 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L303` | 5 In Stock; Additional stock ships in 4 weeks (the seller's page (browser rig), Dec 30) |
+| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 1 | $74 | $74 | Jan 4 | FT-0 purge and heat (F0b) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `MON6-PROBE` | 5 In Stock; Additional stock ships in 4 weeks (the seller's page (browser rig), Dec 30) |
 
 Not in this cart yet:
 
+- **HOLD** `O2-SAMPLE` VFA-22-SSV x 1 (about $150): Analyzer sample line: Dwyer VFA-22-SSV flowmeter, 0.15-1 L/min air, 2 in. scale…. The analyzer's port size and sample flow, read on arrival (O1): they set the fitting and confirm the range. The VFA-22-SSV shows a 3-week lead (in about Jan 21, after Jan 12): if the analyzer samples at 0.4 L/min of argon or less, the VFA-21-SSV (0.06-0.5 L/m…
 - **HOLD** `G-VENT` VFA-24-SSV x 1 (about $150): After-build air vent on G-03's inlet: a Dwyer VFA-24-SSV flowmeter, 1-10 L/min…. The vent branch drawn on the gas panel (audit 4 G-2): the tube and the fittings to the flowmeter's 1/8 NPT ports. The pump is a local buy (not read).
 - **HOLD** `M-TALL-PROBES` KMTSS-062U-6 x 2 (about $148): Tall Ø40 module: Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath…. The tall Ø40 module's drawings (MK-41 hopper, cup, guard, relieved lands): audit 4 M-1. Decision sheet: the tall module.
 - **HOLD** `H1-T3-PROBES` KMTSS-062U-6 x 2 (about $148): Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., unground…. MK-25 (later) drilled with its second Ø2 hole.
@@ -599,7 +612,7 @@ Nothing to buy here yet:
 
 Nothing to buy here yet:
 
-- **PICK** `L402` QFF-130DHVZ-12290 x 3 (about $18): Vibration motor, 12 V, 11000 rpm, 130-size can Ø20.4 with flats, R9 x 7.2 weigh…. A seller for a 130-size 12 V vibration motor (or this part number), named by part number. None found Dec 30 at Digi-Key, Mouser or a US seller's readable page.
+- **PICK** `L402` QFF-130DHVZ-12290 x 3 (about $18): Vibration motor, 12 V, 11000 rpm, 130-size can Ø20.4 with flats, R9 x 7.2 weigh…. A seller for a 130-size 12 V vibration motor, or a plain 130-size 12 V DC motor plus the R9 x 7.2 weight made here. None found again Dec 30 (picks C): Digi-Key and Mouser keyword searches for 12 V vibration and 130-size motors give only 3 V coin and ERM motor…
 
 ## Local gas supplier
 
@@ -623,14 +636,17 @@ Not in this cart yet:
 
 ## McMaster-Carr
 
-32 lines, about $2,139.
+37 lines, about $2,320.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
 | (not chosen) | 1 | $40 | $40 | Jan 4 |  | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port pla… `A8-A42-PR-562` |  |
+| [9874T15](https://www.mcmaster.com/9874T15/) | 20 | $0.85 | $17 | Jan 4 |  | 10 AWG lead, HRP-600-24 to F1: MTW machine tool wire, 10 AWG, 105/30 stranded, PVC, 600 V… `A8-A494-4-PR-500` | no delivery line until color and length are chosen; not shown (the seller's page (browser rig), Dec 30) |
+| [5346K442](https://www.mcmaster.com/5346K442/) | 1 | $30 | $30 | Jan 4 |  | Box tap and gauge line: brass through-wall barbed connector for 3/16 in. hose ID both end… `A8-A53-PR-506` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [48925K314](https://www.mcmaster.com/48925K314) (search) | 1 | $199 | $199 | Jan 4 | 117 EB's stock (pieces for S1 fra… | PVC pipe, 12 in. Schedule 40 (OD 12.75 in.), short length to cut the reel's 50 mm ring fr… `L028` | Delivers tomorrow; the page shows $198.85 each against the list's $60… (the seller's page (browser rig), Dec 29) |
-| [1651T43](https://www.mcmaster.com/1651T43/) | 1 | $256 | $256 | Jan 4 | 117 EB's stock (pieces for gas pa… | 6061-T651 aluminum, 1/4 in. (±0.012 in.) x 24 x 24 in., brushed, ASTM B209 (at least 16 x… `L045` | no stock text on the page (an order form is shown for every size); th… (the seller's page (browser rig), Dec 29) |
+| [1651T43](https://www.mcmaster.com/1651T43/) | 1 | $256 | $256 | Jan 4 | 117 EB's stock (pieces for gas pa… | 6061-T651 aluminum, 1/4 in. (±0.012 in.) x 24 x 24 in., brushed, ASTM B209 (at least 16 x… `L045` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [42015K23](https://www.mcmaster.com/42015K23/) | 1 | $96 | $96 | Jan 4 | S1 checks (S1c) | Water-flow switch, fixed set point 1 gpm (3.8 L/min) rising, resets about 0.2 gpm lower,… `L210` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
+| [5233K44](https://www.mcmaster.com/5233K44/) | 1 | $26 | $26 | Jan 4 | Box arrival checks | Lid leak test's manometer: 10 ft of 7/16 in. ID (11.1 mm) x 5/8 in. OD clear PVC tube (Mc… `S-LEAK` | no delivery line until a length is chosen; not shown (the seller's page (browser rig), Dec 30) |
 | [50785K72](https://www.mcmaster.com/50785K72/) | 2 | $8.60 | $17 | Jan 7 | S2 full power (S2b) | Tee, brass, 1/4 NPT female on all ports, one in each dump line for a thermocouple `L225` | Delivers tomorrow (the seller's page (browser rig), read as an equal, Dec 29) |
 | [54075K443](https://www.mcmaster.com/54075K443/) | 19 | $1.20 | $23 | Jan 7 | S2 full power (S2b) | Hose, PVC, yarn-reinforced, 3/8 in. ID x 5/8 in. OD (16 mm, inside the M25 glands' 13 to… `L226` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [93285A216](https://www.mcmaster.com/93285A216) (search) | 1 | $17.70 | $18 | Jan 8 | 117 EB's stock for the pieces mad… | Set screws M4 x 0.7 x 10 mm, nylon tip, stainless, pack of 5 (lens collar onto the lens b… `L106` | Delivers tomorrow; the page shows $17.69 per pack of 5 against the li… (the seller's page (browser rig), Dec 29) |
@@ -641,12 +657,14 @@ Not in this cart yet:
 | [3190K809](https://www.mcmaster.com/3190K809) (search) | 1 | $8.70 | $9 | Jan 11 | S1 frame (S1a) | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the… `L173` | Delivers Monday (the seller's page (browser rig), Dec 29) |
 | [8077K237](https://www.mcmaster.com/8077K237/) | 1 | $173 | $173 | Jan 12 | FT-1's parts, in by first tracks… | Solenoid valve, brass, normally closed, 24 VDC, DIN connector, 1/4 NPT female, Cv 0.58 (a… `L334` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
 | [4350K47 (or equal)](https://www.mcmaster.com/4350K47/) | 1 | $149 | $149 | Jan 13 | the cooling loop, commissioned be… | Flowmeter, variable area, acrylic, 0.3-3 gpm (1.1-11.4 L/min), 3/8 in. FNPT `L202` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
+| [69925K32](https://www.mcmaster.com/69925K32/) | 1 | $12.40 | $12 | Jan 14 | S2 box and interlocks (S2a) | Bond for the Wiegmann box: a 9 in. flexible braided grounding strap, tin-plated copper, 4… `E8-BOND` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [6535A2](https://www.mcmaster.com/6535A2/) | 1 | $166 | $166 | Jan 14 | FT-0 first tracks (F0c) | Nonsparking dustpan, aluminum bronze, 9 in. wide x 7-1/2 in. deep (McMaster 6535A2), in p… `L360` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [3592T31](https://www.mcmaster.com/3592T31/) | 10 | $2.70 | $27 | Jan 19 | FT-0 purge and heat (F0b) | 3/16 in. proof coil chain, grade 30, zinc-plated steel, 800 lb, one 10 ft length (6 ft us… `L306` | no delivery line captured on this page; not captured (the seller's page (browser rig), Dec 30) |
 | [92855A309](https://www.mcmaster.com/92855A309/) | 1 | $7.50 | $8 | Jan 20 | FT-1's parts, in by first tracks… | Low-head socket cap screw, DIN 7984, M3 x 0.5 x 8 mm, A2 (18-8) stainless, head 2.0 mm hi… `F13-LOWHEAD` | Delivers tomorrow; next day (the seller's page (browser rig; picks-b), Dec 30) |
 | [3454K84](https://www.mcmaster.com/3454K84/) | 1 | $69 | $69 | Jan 20 | F0 first fusion (F0b) | Pressure switch on the regulator's outlet (argon supply present): fixed set point 25 psi… `G-PSW` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [93600A419](https://www.mcmaster.com/93600A419/) | 1 | $5.80 | $6 | Jan 20 | FT-1's parts, in by first tracks… | Dowel pins, 4 mm x 8 mm, ISO 2338 m6 (4.004 to 4.012 mm), 316 stainless, pack of 10: four… `L377` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [97525A300](https://www.mcmaster.com/97525A300/) | 1 | $16.80 | $17 | Jan 20 | FT-1's parts, in by first tracks… | Blind rivets, 3/32 in., 18-8 stainless body and mandrel, for 0.020 to 0.125 in. material,… `L379` | Delivers tomorrow (the seller's page (browser rig), read as an equal, Dec 29) |
+| [9301K6](https://www.mcmaster.com/9301K6/) | 1 | $96 | $96 | Jan 20 | FT-1's parts, in by first tracks… | 18-8 stainless shim stock sheet set, 10 sheets of 8 x 12 in., one each 0.001, 0.002, 0.00… `M10-SHIMS` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [50785K66](https://www.mcmaster.com/50785K66/) | 1 | $3 | $3 | Jan 21 | gas panel (F0g) | Brass hex bushing, 1/2 NPT male x 3/8 NPT female (in the RMC-104's inlet) `L296` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
 | [79215A713](https://www.mcmaster.com/79215A713/) | 1 | $7.90 | $8 | Jan 21 | gas panel (F0g) | Brass gas adapter, CGA 022 (B-size 9/16-18 male) x 3/8 NPT male (in the RMC-104's inlet) `L297` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
 | [7915A3](https://www.mcmaster.com/catalog/7915A3) | 1 | $25 | $25 | Jan 21 | gas panel (F0g) | Welding-gas hose, EPDM, 1/4 in. ID, 9/16-18 female brass nuts both ends, 12-1/2 ft (25GX… `L298` | no delivery text until a length or quantity is chosen; not shown unti… (the seller's page (browser rig), Dec 29) |
@@ -657,7 +675,7 @@ Not in this cart yet:
 | [4084T66](https://www.mcmaster.com/4084T66) (search) | 3 | $17.40 | $52 | Jan 21 | FT-0 first tracks (F0c) | Steel paint cans with lids, 1 gal, tin-plated (unlined), with handle, pack of 2: three pa… `L398` | Delivers tomorrow (the seller's page (browser rig), Dec 29) |
 | [8360T12](https://www.mcmaster.com/8360T12) (search) | 1 | $46 | $46 | Jan 22 | FT-0 purge and heat (F0b) | Purge diffuser, sintered 316 stainless, 1/4 NPT male, low on one box wall `L321` | Delivers tomorrow; the page shows $45.58 (1-14 each) against the list… (the seller's page (browser rig), Dec 29) |
 | [92290A124](https://www.mcmaster.com/92290A124/) | 1 | $20 | $20 | Jan 25 | FT-1's parts, in by first tracks… | Socket head screw, M3 x 0.5 x 25 mm, 316 stainless, partially threaded (T3 substrate, fro… `L403` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
-| [92290A113](https://www.mcmaster.com/92290A113/) | 1 | $14.30 | $14 | Jan 25 | FT-1's parts, in by first tracks… | Socket head screw, M3 x 0.5 x 8 mm, 316 stainless, fully threaded, pack of 50 (stage shie… `L404` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 29) |
+| [92290A113](https://www.mcmaster.com/92290A113/) | 1 | $14.30 | $14 | Jan 25 | FT-1's parts, in by first tracks… | Socket head screw, M3 x 0.5 x 8 mm, 316 stainless, fully threaded, pack of 50 (stage shie… `L404` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [1187N14](https://www.mcmaster.com/1187N14/) | 1 | $1.70 | $2 | Jan 25 | FT-1's parts, in by first tracks… | High-temperature silicone cord, 3 mm dia, 70A, red (the recoater's compliant blade), 3 ft… `L405` | no delivery text until a length or quantity is chosen; not shown unti… (the seller's page (browser rig), Dec 29) |
 
 Not in this cart yet:
@@ -673,7 +691,10 @@ Not in this cart yet:
 - **HOLD** `L126` 1786N258 x 1 (about $336): Loop R fittings (CW-6000, per the joint table): 2 x 3/8 NPT female x 1/2 BSPT m…. Decision: the chiller (the CW-6000's ports are Rp 1/2; the CW-5200's are 8 or 10 mm barbs). The BSPT adapters and the 125HBL-6-8 apply to the CW-6000 only.
 - **HOLD** `L105` 6082A12 x 2 (about $16): Draw latch (toggle clamp), small, stainless, latch body and catch each on 2 x M…. Decision: how the half-shell covers lock. Order the latches only if they survive it (a tool screw or a slow-release knob may replace them). The hole pitch of McMaster 6082A12 is also unconfirmed against the CAD (16 mm).
 - **HOLD** `L264` 2706N5 x 1 (about $68): The dump's tap-water kit: 3/4 GHT female swivel x 3/8 in. barb (McMaster 2706N5…. A look at the CB 154 faucet (its thread), then the local parts.
+- **HOLD** `M04-RIVETNUTS` 93388A110 x 1 (about $10): Rivet nuts, M4 x 0.7, 18-8 stainless, open end, smooth body, 6 mm drill, 0.5 to…. The switch's new place on the Wiegmann (about 10 mm along the wall, clear of the clamp bracket, audit 2 M-04), the wall's thickness (0.5 to 2 mm for this nut), whether 117 EB has an M4 rivet-nut setter, and a choice: this open-end nut with sealed threads, or…
+- **HOLD** `M13-LIDSTOP` 1800A12 x 1 (about $45): Lid stay: friction lid support for a top-mount lid that opens up, 430 stainless…. Measuring-sheet row B3 (the hinge side, how far the lid swings) and the lid's torque (lid weight x half its depth, in in-lbf: one support takes 22 to 31, two take 43 to 63), then left or right and one or two. Drill for it while the door is on the mill (Jan 4…
 - **HOLD** `O-AIR` 7465K117 x 1 (about $239): The scan head's mirror air from the room's compressed-air line: ARO 1000 oil-re…. Only the two end fittings: the room line's fitting (message to Facilities) and the head's push-in size (measuring sheet row H6). The filter, regulator and flowmeter are named.
+- **HOLD** `L13-BRUSH` 74405T5 x 1 (about $14): Strip brush to close MK-12's 12 mm slot over the recoater stage: 1 ft of tight-…. Two holes in MK-12 for the holder, and whether static-control bristles are wanted (the item asks for anti-static; 74405T5 is plain nylon; McMaster's static-control strip brush rows did not render).
 
 ## Motion
 
@@ -697,7 +718,7 @@ Not in this cart yet:
 | [571-5205818-2 (TE 5205818-2)](https://www.mouser.com/en/ProductDetail/TE-Connectivity-Raychem/5205818-2) | 2 | $0.81 | $2 | Jan 13 | S1 scanner checks (S1c) | Jack posts, 4-40 female screwlocks: J2's DB-25 shell to the box's wall `R6-JACKPOST` | 10,744 in stock; maker lead 163 Days (Mouser API, Dec 29) |
 | [58-52103010 (LAPP SKINDICHT SM-M 16x1.5)](https://www.mouser.com/en/ProductDetail/LAPP/52103010) | 3 | $0.83 | $2 | Jan 13 | S1 scanner checks (S1c) | Lock nut M16 x 1.5, brass, one a gland: the hood has no thread, and brass bonds the EMC g… `R6-LOCKNUT` | 408 in stock; maker lead 36 Days; status: New At Mouser (Mouser API, Dec 29) |
 | [855-R30-1010802 (Harwin R30-1010802)](https://www.mouser.com/en/ProductDetail/Harwin/R30-1010802) | 4 | $0.62 | $2 | Jan 13 | S1 scanner checks (S1c) | Standoff M3 x 8 mm, hex, brass, female-female: the board to the box's floor `R6-STANDOFF` | 2,991 in stock; maker lead 64 Days (Mouser API, Dec 29) |
-| [595-SN74AHCT125N (Texas Instruments SN74AHC…](https://www.mouser.com/ProductDetail/Texas-Instruments/SN74AHCT125N) | 1 | $1.20 | $1 | Jan 21 | FT-1's parts, in by first tracks… | Quad buffer 74AHCT125, DIP-14: the Teensy's STEP, DIR and ENA into the CL42T's opto input… `C18-BUFFER` |  |
+| [595-SN74AHCT125N (Texas Instruments SN74AHC…](https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74AHCT125N) | 1 | $1.20 | $1 | Jan 21 | FT-1's parts, in by first tracks… | Quad buffer 74AHCT125, DIP-14: the Teensy's STEP, DIR and ENA into the CL42T's opto input… `C18-BUFFER` | 5896; in stock; Mouser lists 182 days beyond stock (Mouser API, live (lead, read_dk_mouser.mouser_read), Dec 30) |
 | [710-970350477 (Wurth Elektronik 970350477)](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/970350477) | 3 | $3.20 | $10 | Jan 21 | FT-0 in the box (F0a) | Hex standoff M4 x 35 mm, female-female, 7 mm across flats, stainless `L291` | 460 in stock; maker lead 168 Days (Mouser API, Dec 29) |
 
 Not in this cart yet:
@@ -705,6 +726,7 @@ Not in this cart yet:
 - **ONLY IF** `S-HORN` CHS-24RW (AMSECO; Mouser 507-4890127) x 1 (about $94): Horn/strobe, red lens, white body, 24 VDC, wall mount (AMSECO CHS-24RW), with a…. Only if EHS asks for one (message 2).
 - **HOLD** `L011` 709-HDR-150-15 (Mean Well HDR-150-15) x 2 (about $75): Mean Well HDR-150-15 DIN-rail supply, 15 V 9.5 A (8.55 A at 115 VAC): the head'…. Whether the Mouser order of two HDR-150-15 placed in December went through (budget-35k/bought.csv row L6: 'pending, no order email through Dec 22'). Check the account on Jan 4: buy this line only if it did not.
 - **HOLD** `G10-CROSSING` 53320920 x 1 (about $7): Sealed crossing for the well block's nine leads at the box's back wall: Lapp SK…. The insert in stock (Mouser 0; Digi-Key 0, 5-week lead, 100-piece minimum) or another sealed crossing chosen (audit 4 G-10's sheathed-cable option), and the TT-K-24 duplex lead checked in a 2 mm round hole.
+- **HOLD** `M12-GLAND` 53111010 (LAPP SKINTOP ST-M 16x1.5) + 5… x 1 (about $6): M16 x 1.5 cable gland with a two-hole sealing insert for the box's back wall at…. The M8 cordset's outer diameter (L400). DIX-M 16230's holes are taken here as about 3 mm (from Lapp's numbering, as 53320920 is 9 x 2 mm; not read from a data sheet): right for L401's 2.59 mm cable, too small for a 4 to 5 mm cordset. DIX-M 16240 (2 x 4 mm) ha…
 
 ## MSC Industrial Supply
 
@@ -734,26 +756,14 @@ Not in this cart yet:
 
 ## No seller named yet
 
-8 lines, about $101.
-
-| part number | qty | each | line | order by | holds up | item | stock and lead (read) |
-|---|---:|---:|---:|---|---|---|---|
-| (no number) | 1 | $15 | $15 | Jan 4 |  | 10 AWG lead, HRP-600-24 to F1: MTW or UL 1015 stranded, red and black, about 1 m each `A8-A494-4-PR-500` |  |
-| (no number) | 1 | $15 | $15 | Jan 4 |  | Box tap and gauge line: 1/8 NPT brass bulkhead with a 3/16 in. barb on the back wall, 5 f… `A8-A53-PR-506` |  |
-| (no number) | 1 | $30 | $30 | Jan 4 |  | Purge branch to the diffuser: a 3/8 in. brass compression union tee and a 3/8 in. brass b… `A8-A54-PR-506` |  |
-| (no number) | 1 | $4 | $4 | Jan 4 |  | Hex nipple joining G-01's outlet to the main needle valve: brass, 1/4 NPT male x male (wi… `A8-A66-PR-506` |  |
-| (no number) | 1 | $30 | $30 | Jan 4 | Box arrival checks | Small aquarium air pump and 2 m of clear tube, 10 mm bore or more: the lid leak test's ma… `S-LEAK` |  |
-| (no number) | 6 | $0.30 | $2 | Jan 6 | gas panel (F0g) | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face',… `L229` |  |
-| (no number) | 2 | $0.00 | $0 | Jan 7 | S1 scanner checks (S1c) | Twisted pair, 2 m: the host heartbeat to the scan controller's IN4 `R6-BEAT-PAIR` |  |
-| (no number) | 1 | $5 | $5 | Jan 8 | S2 box and interlocks (S2a) | Bond bolt for the Wiegmann box's shell and a braid across the door's hinge `E8-BOND` |  |
-
-Not in this cart yet:
+Nothing to buy here yet:
 
 - **ONLY IF** `L009` luggage scale or push-pull gauge, 0.1 N… x 1 (about $18): Force gauge for the stall-force check at the capped run current. 
 - **ONLY IF** `MK22B-BORE-EM`  x 1 (about $45): End mill, 1/2 in., square, 3 flutes, carbide for aluminum, at least 1-1/2 in. o…. Only if 117 EB's crib has no fine-adjust boring head for a Ø27 bore 33 deep (MK-22b README, 'Tools on the DM-1'). Michael Keyes's call.
 - **ONLY IF** `MK22B-TORQUE`  x 1 (about $120): Torque screwdriver, adjustable, range taking 1.00 to 1.50 N·m (for example 0.8…. Only if 117 EB has none that covers 1.00 to 1.50 N·m.
 - **ONLY IF** `A8-tool-new`  x 1 (about $300): Benchtop abrasive blast cabinet with glass-bead media, for the top faces of the…. no blast cabinet with glass beads can be used on campus and Xometry does not blast the discs. shop/README.md: 'a bead-blast cabinet for MK-05's top faces', not on the list, still needed.
 - **ONLY IF** `D15-48V-CONTACTOR`  x 1 (about $45): Contactor or safety relay for the stages' 48 V: 24 VDC coil, a contact rated 5…. Decision 15: the contactor (recommended) or leave it to the program.
+- **ONLY IF** `L229`  x 6 (about $2): Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel…. Only if the RMC-104 arrives without its mounting clamps and clamp bolts. Dwyer's RM series bulletin (read Dec 30) has the RMC put in from the front with clamps and clamp bolts installed from the rear (surface mounting: 13/32 in. bolt holes), and audit 8's sni…
 - **ONLY IF** `A8-G8` Alpha Omega PMP-24 x 1 (about $791): Sample pump for the trace O2 analyzer, 24 VDC (or a small diaphragm pump from s…. Is a pump fitted (measuring sheet O1)? If not, buy unless O2 reads 0.5 L/min or more with 1 to 2 mbar at the inlet. A low-crack check valve for the T3 (G4-T3-EXHAUST) puts the box near 2 mbar, where the pump is needed (audit 4 G-4).
 - **ONLY IF** `O2-SPAN`  x 1 (about $530): Span gas for the trace oxygen analyzer at its locked top range, with its regula…. The range code read (measuring sheet O1) and Sterling's call: buy now, or write down that the first builds' oxygen readings are unchecked and take the span steps out of check 9.
 - **ONLY IF** `C05-STATION-RESET`  x 1 (about $60): PERMIT RESET at the operator station: a 22 mm illuminated momentary push button…. Decision 11: the station (this line), or the button in the controller's box (R6-RESET alone). With the station, the status cable needs a spare pair (R6-STATUS-CABLE: 6 cores or 3 pairs). If the Laser Safety Officer's answer relies on this reset, a plain conta…
@@ -768,22 +778,9 @@ Not in this cart yet:
 - **HOLD** `L375`  x 2 (about $200): BYU-built piston: MGN12 miniature linear rail, 200 mm, accuracy class H, with o…. Decision 3 (the piston drive's layout; Jan 8 for the screw, rails and rod). Then a named class H pair, read live.
 - **HOLD** `D1-T3-KIT`  x 1 (about $40): A closed tray long enough for the T3 plate on its rod, and a cap for the piston…. The T3 parts (MK-25 is later).
 - **HOLD** `G4-T3-EXHAUST`  x 1 (about $150): T3 exhaust at 86 L/min: a check valve cracking at 2 mbar or less, or a HEPA hou…. The gas thread's choice; the clean element measured at 86 L/min on the bench and the CB75's cracking measured on arrival. L328 and L301 stay as listed for the Ø40 (about 8.5 mbar at 27 L/min, under the 18.5 mbar relief).
-- **PICK** `O2-SAMPLE`  x 1 (about $120): Analyzer sample line: a 0.1-1 L/min rotameter with needle valve (on the analyze…. The analyzer's port size, read on arrival (O1).
-- **PICK** `E3-CAPBOX`  x 1 (about $25): Box for the four capacitors (line C15-CAPS) at the head's end of the +-15 V cab…. Named parts.
-- **PICK** `R-FIT-GAS-SMALL`  x 1 (about $10): Gas panel small parts: a 1/2 NPT male pipe plug, brass (the decay test's plug i…. 
-- **PICK** `R-FIT-REG-END`  x 1 (about $90): Argon hose ends and the regulator-end block. With the orifice at the regulator…. Where the orifice goes: right after the regulator (A50, audit 5 safety README 864-866) or at the panel's inlet (GAS.md:29, bracket B1).
-- **PICK** `S1-DECK-CLAMPS`  x 1 (about $20): Two T-slot toe clamps for 30-series (8 mm slot) rail that reach 5 to 15 mm over…. A choice of clamp or bar; a bar could ride on the 80/20 order.
-- **PICK** `R-FIT-FER20`  x 1 (about $25): Insulated wire ferrules, 0.5 mm2 (20 AWG), 8 mm, about 300 (for example Phoenix…. 
-- **PICK** `R-FIT-R6-SCREWS`  x 1 (about $10): Scan controller box screws: 4 x M3 x 6 flat head (ISO 10642, A2), 7 x M3 x 6 pa…. 
-- **PICK** `R-FIT-TWIN`  x 1 (about $20): Twin insulated ferrules, a small pack each: 2 x 1.0 mm2 (X4:19, 20, 22 and the…. 
-- **PICK** `M04-RIVETNUTS`  x 1 (about $20): Closed-end (sealed) rivet nuts, M4 x 0.7, stainless, for a Ø6 hole and about 0.…. The switch's new place on the Wiegmann (about 10 mm along the wall, clear of the clamp bracket, audit 2 M-04) and whether 117 EB has a rivet-nut setter; then a named part.
-- **PICK** `M13-LIDSTOP`  x 1 (about $25): Lid stay: a locking stay (or a short chain) from the Wiegmann's lid to the tub…. Measuring-sheet row B3 (the hinge side and how far the lid swings), then a named part. Drill for it while the door is on the mill (Jan 4 to 6).
-- **PICK** `D1-KIT`  x 1 (about $150): Between-build kit: a non-sparking pan under 70 mm wide and a scoop under 18 mm…. Named parts.
-- **PICK** `F5-ELBOWS` (to name: elbow, G 1/4 BSPP male x 10 m… x 2 (about $16): Elbow fittings for the Kentek dump's two 1/4 in. BSPP back ports, 10 mm push-in…. The dump in hand: port thread checked, and the height the elbows add.
-- **PICK** `L13-BRUSH`  x 1 (about $30): Strip brush, about 250 mm, anti-static bristle, with its holder, to close MK-12…. Named part, and two holes for it in MK-12.
-- **PICK** `G5-VENT-LINE`  x 1 (about $40): Line from the door-top vent valve (L307, 3/8 in.) into the exhaust ahead of the…. The gas thread places the tee.
-- **PICK** `M10-SHIMS`  x 1 (about $20): Steel shim stock or shim leaves, 0.025 to 0.10 mm (0.001 to 0.004 in.), stainle…. A named assortment, read live.
-- **PICK** `M12-GLAND`  x 1 (about $15): M16 x 1.5 cable gland with a two-hole sealing insert, IP68, the holes sized to…. The two cables' outer diameters, then a named gland and insert, read live.
+- **PICK** `R-FIT-REG-END`  x 1 (about $90): Argon hose ends and the regulator-end block. With the orifice at the regulator…. Where the orifice goes: right after the regulator (A50, audit 5 safety README 864-866) or at the panel's inlet (GAS.md:29, bracket B1). Then name the adapters from McMaster's 79215A brass gas adapters (the family of line L297's 79215A713): 'UN/UNF (CGA) femal…
+- **PICK** `D1-KIT`  x 1 (about $150): Between-build kit: a non-sparking pan under 70 mm wide and a scoop under 18 mm…. Named parts. Nonsparking tools this narrow are not in McMaster's range (read Dec 30): a small brass or aluminum lab spatula and dish, or shop-made ones from aluminum-bronze or brass stock, are the likely way; plus an argon hose and a pint of mineral oil.
+- **PICK** `F5-ELBOWS` (to name: elbow, G 1/4 BSPP male x 10 m… x 2 (about $16): Elbow fittings for the Kentek dump's two 1/4 in. BSPP back ports, 10 mm push-in…. The dump in hand: port thread checked, and the height the elbows add. Then a 10 mm push-in elbow with a G 1/4 (BSPP) male thread and its sealing washer, named from a page that loads (McMaster's BSPP push-to-connect pages did not render their tables; Zoro refu…
 
 ## O'Keefe Controls
 

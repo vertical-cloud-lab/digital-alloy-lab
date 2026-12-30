@@ -239,6 +239,9 @@ for o in ops:
 live = []
 for p in sorted((IN / "reads").glob("*.csv")):
     live += [dict(r, _file=p.name) for r in read_csv(p) if r.get("how", "") != "not read"]
+# Dec 30 re-check: apply the reads oldest first, so the newest read of a line's part wins (by file name, a Dec 29
+# read in pages.csv or rig.csv was applied after a Dec 30 read in dec30-*.csv). A read with no time goes first.
+live.sort(key=lambda r: (r.get("read_utc") or "").strip().replace(" ", "T"))
 stale = []
 for r in live:
     t = r["id"].strip()
@@ -436,3 +439,8 @@ if cap_path.exists():
 print(f"{len(rows)} lines: " + ", ".join(f"{s} {cnt.get(s, 0)} (${tot.get(s, 0):,.0f})" for s in STATUSES))
 print(f"carts {len(carts)}; BUY lines with no seller {len(no_seller)}; re-read today {reads_today}, "
       f"audit 8 reads {reads_a8}, none {no_read}")
+# Dec 30 re-check: say which reads were skipped because the line now names another part (they used to be dropped
+# without a word).
+print(f"stale reads skipped: {len(stale)}")
+for msg in stale:
+    print("  " + msg)
