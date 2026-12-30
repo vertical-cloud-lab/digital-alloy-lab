@@ -663,6 +663,7 @@ def show(ax, view, crop=None):
         view.crop = (0, 0)
     ax.imshow(img, interpolation="lanczos")
     ax.set_axis_off()
+    ax.set_autoscale_on(False)          # a leader's end outside the picture mustn't shrink it
     return ax
 
 

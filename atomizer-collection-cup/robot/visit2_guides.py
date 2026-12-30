@@ -353,106 +353,102 @@ def centering_ring_guide():
 
 
 # ------------------------------------------------------------------------------- 2. the ultrasonic tower
-def tower_plan(ax):
-    """From above: the chamber, the side door and its swing, the tower, the cable; the readings from Mark A."""
-    setup(ax, (-1450, 420), (-560, 560))
-    wy = M["walkway_y"]
-    ax.add_patch(Rectangle((-1450, -560), 1870, wy + 560, fc="#fdf2f0", ec="#eab3ab", lw=0, hatch="//", zorder=0))
-    ax.plot([-1450, 420], [wy, wy], color=RED, lw=1.4, zorder=2)
-    ax.text(-1430, wy - 20, "walkway (400 mm in front of A)", color=RED, fontsize=10, va="top")
-    # chamber: flat front at y -120, round right end
-    ch = [(-403, -120), (62, -120)] + [(62 + 120 * math.sin(math.radians(a)), -120 * math.cos(math.radians(a)))
-                                       for a in range(0, 181, 15)] + [(-403, 120)]
-    ax.add_patch(Polygon(ch, closed=True, fc="#e9ecef", ec="k", lw=0.9, zorder=2))
-    ax.text(-120, 30, "chamber\n(from above)", ha="center", fontsize=10.5, zorder=3)
-    # the side door: hinged at its back edge, swings ~300 (measured)
-    hinge = (-403.0, 128.0)
-    ax.plot([-403, -403], [-172, 128], color=PURPLE, lw=4.0, zorder=4)
-    ax.add_patch(Arc(hinge, 600, 600, theta1=180, theta2=270, color=PURPLE, lw=1.2, ls="--", zorder=4))
-    ax.text(-560, -250, "the door swings\nopen ~300 mm\n(measured)", color=PURPLE, fontsize=10, ha="center")
-    ax.plot([hinge[0]], [hinge[1]], marker="o", color=PURPLE, ms=6, zorder=5)
-    ax.text(hinge[0] + 14, hinge[1] + 14, "hinge (back edge)", color=PURPLE, fontsize=9.5, zorder=5)
-    # the tower on the door, and the cable
-    ax.add_patch(Rectangle((-666, -60), 263, 120, fc="#c9b3d6", ec=RED, lw=2.4, zorder=6))
-    ax.text(-534, 0, "ultrasonic\ntower", ha="center", va="center", fontsize=10.5, zorder=7)
-    ax.plot([-666, -760, -880, -1000, -1180, -1380], [0, -30, -20, 60, 180, 260], color="#333", lw=2.4, zorder=5)
-    ax.text(-1380, 300, "cable and air hose:\nto the generator (where?)", fontsize=10, ha="left", zorder=6)
-    # the readings
-    ax.plot([0], [0], marker="^", color=RED, ms=11, zorder=12)
-    ax.text(16, -30, "A", color=RED, fontsize=12, fontweight="bold", va="top", zorder=12)
-    arrow(ax, (0, -330), (-666, -330))
-    tag(ax, (-333, -330), "1  left of A")
-    ax.plot([-666, -666], [-330, -60], color=RED, lw=0.8, ls=":", zorder=11)
-    ax.plot([0, 0], [-330, 0], color=RED, lw=0.8, ls=":", zorder=11)
-    arrow(ax, (-700, 0), (-700, -60), color=BLUE, lw=1.4, ms=10)
-    ax.plot([-700, 0], [0, 0], color=BLUE, lw=0.8, ls=":", zorder=11)
-    tag(ax, (-930, -60), "1  forward or back", color=BLUE, fs=11)
-    ax.text(0.5, -0.02, "from above (the operator at the bottom): the tower's place is estimated",
-            transform=ax.transAxes, ha="center", va="top", fontsize=10.5, color=GRAY)
-
-
-def tower_front(ax):
-    setup(ax, (-1300, 420), (-80, 1560))
-    machine_front(ax, fade=("furnace", "knob", "latch", "handles"), hl=("tower", "cable"))
-    te = tower_end()
-    lowest = min(p[1] for p in rot_rect(TOWER_C, TOWER_L, TOWER_W, TOWER_ANG))
-    arrow(ax, (-1000, 0), (-1000, M["tower_cable_low"]), color=GREEN)
-    tag(ax, (-1000, 300), "3  620 (done)", color=GREEN, fs=11)
-    ax.plot([-1000, te[0] - 230], [M["tower_cable_low"]] * 2, color=GREEN, lw=0.8, ls=":", zorder=11)
-    xl = min(p[0] for p in rot_rect(TOWER_C, TOWER_L, TOWER_W, TOWER_ANG))
-    arrow(ax, (-720, 0), (-720, lowest))
-    ax.plot([-720, xl + 30], [lowest] * 2, color=RED, lw=0.8, ls=":", zorder=11)
-    tag(ax, (-720, 200), "2  lowest point", fs=11)
-    ax.text(te[0] + 20, te[1] + 330, "ultrasonic tower,\non the side door", ha="right", fontsize=11,
-            color=PURPLE, fontweight="bold", zorder=13)
-    ax.text(te[0] - 600, M["tower_cable_low"] + 190, "its cable", fontsize=10.5, color=RED, zorder=13)
-    ax.text(0.5, -0.02, "from the front: shapes and angles schematic", transform=ax.transAxes, ha="center",
-            va="top", fontsize=10.5, color=GRAY)
-
-
 def tower_guide():
-    fig = plt.figure(figsize=(16, 10.6))
-    header(fig, "The ultrasonic tower and its cable: item 14 on the current sheet, item 13 on the Dec 24 one",
-           "The ultrasonic tower is the unit that shakes the atomizing plate. It's a metal housing with the "
-           "transducer, booster and sonotrode inside, mounted on the chamber's side door (the door on the left, "
-           "hinged at the back). A thick cable, and an air hose, run from it to the ultrasonic generator. The shapes "
-           "below are schematic, drawn from the training videos.")
-    a1 = fig.add_axes([0.0, 0.08, 0.36, 0.78])
-    tower_front(a1)
-    a2 = fig.add_axes([0.355, 0.40, 0.38, 0.46])
-    tower_plan(a2)
-    tx = fig.add_axes([0.745, 0.08, 0.245, 0.78])
-    box(tx, (0, 0), 1, 1)
-    text_block(tx, [
-        ("Write down (tape, mm)", dict(fontsize=14.5, fontweight="bold")),
+    import numpy as np
+    R_, K_, G_, B_, P_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.PURPLE_H
+    parts = S.machine(cup=False)
+    for p in parts:
+        if p.key == "tower":
+            p.meta = dict(p.meta, hi_color=(0.55, 0.36, 0.72))
+    tower = [p for p in parts if p.key == "tower"][0].mesh
+    z_low = float(tower.bounds[4])                               # the tower's lowest point, as estimated
+    (x1, z1), (x0, z0) = S.TOWER["door_end"], S.TOWER["out_end"]
+    low = M["tower_cable_low"]
+    cable_low = (x0 - 260.0, -60.0, low)
+    hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "mat")
+    gh = dict(chamber=0.16, door=0.30, door_knobs=0.45, furnace=0.14, lid=0.14, knob=0.3, latch=0.3, cabinet=0.08,
+              hmi=0.08, cone=0.18, cone_flange=0.2, couplings=0.15, hoses=0.15, side_port=0.2, handles=0.25)
+    # 1. where it is: the whole machine from the front left, where a person would stand to see the door
+    cam1 = ((-2350.0, -2150.0, 1650.0), (-470.0, 40.0, 640.0), (0, 0, 1))
+    v1 = S.render(parts, cam1, highlight=("tower", "cable"), solid=("floor", "markA", "rails", "feet"), hide=hide,
+                  ghost=gh, size=(900, 1340), view_angle=40)
+    # 2. what to measure: tape on the floor from Mark A, a tape up to the outer end, the cable's low point (done)
+    yt = -25.0
+    t_left = S.tape((0.0, yt, 0.0), (x0, yt, 0.0), (0, 0, 1), case=False)
+    t_up = S.tape((x0, -70.0, 0.0), (x0, -70.0, z0 + 40.0), (0, -1, 0), case=False)
+    fb, _ = S.dim((x0, -170.0, 0.0), (x0, 170.0, 0.0), (0, 0, 0), r=2.2)
+    m_low = S.arrow((x0 - 120.0, -70.0, z_low), (x0 - 12.0, -70.0, z_low), r=2.2)
+    m_end = S.arrow((x0 - 120.0, -70.0, z0), (x0 - 12.0, -70.0, z0), r=2.2)
+    d_cab, mid_cab = S.dim((cable_low[0], cable_low[1], 0.0), cable_low, (0, 0, 0), r=2.6)
+    ex2 = (S.tape_extras(t_left) + S.tape_extras(t_up) +
+           [(fb, S.BLUE_DIM, 1.0), (m_low, S.DIM_RED, 1.0), (m_end, S.DIM_RED, 1.0), (d_cab, (0.12, 0.48, 0.27), 1.0)])
+    cam2 = ((-1650.0, -1500.0, 820.0), (-470.0, -10.0, 390.0), (0, 0, 1))
+    v2 = S.render(parts, cam2, highlight=("tower", "cable"), solid=("floor", "markA", "rails", "feet"),
+                  hide=hide + ("furnace", "lid", "knob", "latch", "hmi"), ghost=gh, extras=ex2, size=(1300, 1300),
+                  view_angle=36)
+
+    fig = S.guide_figure("The ultrasonic tower and its cable: item 14 (item 13 on the Dec 24 sheet)",
+                         "The tower shakes the atomizing plate: a metal housing with the transducer inside, on the "
+                         "side door on the chamber's left. A thick cable and an air hose run from it to the "
+                         "generator. Its place and shape are estimated (photo E, the videos); only the cable's low "
+                         "point, 620, is measured.")
+    r1, r2 = [0.012, 0.045, 0.30, 0.80], [0.322, 0.045, 0.455, 0.80]
+    S.panel_title(fig, r1, "1", "Where it is (estimated)")
+    S.panel_title(fig, r2, "2", "What to measure (tape)")
+    a1, a2 = fig.add_axes(r1), fig.add_axes(r2)
+    S.show(a1, v1, crop=(40, 80, 900, 1340))
+    S.show(a2, v2, crop=(0, 60, 1300, 1300))
+    # 1
+    mid_t = ((x0 + x1) / 2, -40.0, (z0 + z1) / 2)
+    S.callout(a1, v1, mid_t, "ultrasonic tower\n(estimated)", (20, 520), color=P_, fs=13, weight="bold")
+    S.callout(a1, v1, (x0 - 450.0, -30.0, low + 60.0), "its cable\n(path estimated)", (20, 860), color=K_, fs=11.5)
+    S.callout(a1, v1, (S.DOOR["x"], 0.0, 1000.0), "side door,\nhinged at the back", (20, 300), color=K_, fs=11)
+    S.callout(a1, v1, (S.DOOR["x"] - 30, S.DOOR["y0"] + 22, S.DOOR["knobs"][0]), "door knobs:\nnot the tower",
+              (560, 150), color=S.MUTED, fs=10.5)
+    S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (700, 1180), color=R_, fs=11)
+    # 2
+    S.callout(a2, v2, ((x0 - 30) / 2, yt, 0.0), "1  left of Mark A:\nalong the floor", (520, 1150), color=R_, fs=12,
+              weight="bold")
+    S.callout(a2, v2, (x0, -150.0, 0.0), "1  forward (-) or back (+)\nof Mark A's line", (20, 1150), color=B_,
+              fs=11.5, weight="bold")
+    S.callout(a2, v2, (x0 - 120.0, -70.0, z0), "1  outer end's height\n(its middle)", (195, 235), color=R_,
+              fs=12, weight="bold")
+    S.callout(a2, v2, (x0 - 120.0, -70.0, z_low), "2  its lowest point", (20, 560), color=R_, fs=12,
+              weight="bold")
+    S.callout(a2, v2, mid_cab, "3  cable: 620\n(done)", (300, 650), color=G_, fs=11.5)
+    S.callout(a2, v2, (x0 - 420.0, -35.0, low + 48.0), "3  where do the cable and the air hose\ngo? (off to the "
+              "left, path estimated)", (20, 60), color=K_, fs=11.5)
+    S.callout(a2, v2, (x0 + 10.0, -40.0, z0 + 25.0), "the outer end: the part\nfarthest from the door", (900, 200),
+              color=P_, fs=11.5)
+    S.callout(a2, v2, (0.0, 0.0, 2.0), "Mark A", (1150, 1000), color=R_, fs=11)
+    S.write_box(fig, [0.785, 0.045, 0.203, 0.80], [
+        ("Tape, mm", {}),
         ("", {}),
-        ("1. The tower's outer end (the part farthest from the door): how far left of Mark A, how far in front of "
-         "it (-) or behind it (+), and how high.", dict(width=34, color=RED)),
+        ("1  Outer end", dict(bold=True, size=12.5, color=R_)),
+        ("left of A ______", {}),
+        ("forward (-) / back (+) ______", {}),
+        ("height ______", {}),
+        ("2  Lowest point  ______", dict(bold=True, size=12.5, color=R_)),
+        ("3  Cable: 620 (done)", dict(bold=True, size=12.5, color=G_)),
+        ("Where the cable and the air hose go: to which box, on which side.", {}),
         ("", {}),
-        ("2. The tower's lowest point above the floor.", dict(width=34, color=RED)),
+        ("Photos from the front and from the left, with the tape in view.", {}),
         ("", {}),
-        ("3. The cable's lowest point: 620 (you have it). Also how far left of Mark A it hangs there, and where the "
-         "cable and the air hose go: to which box, on which side.", dict(width=34, color=GREEN)),
+        ("Don't touch the tower or pull on the cable: the transducer is very expensive (one slip: $5-10k). Hold "
+         "the tape clear of it.", dict(color=R_)),
         ("", {}),
-        ("4. Photos from the front and from the left, with the tape in view.", dict(width=34)),
-        ("", {}),
-        ("Why now", dict(fontsize=13, fontweight="bold")),
-        ("The walkway rules out the front, so the arm will probably stand on the atomizer's left, by the door, "
-         "the tower and its cable. These say how much room they take.", dict(width=34, color="#333")),
-        ("", {}),
-        ("Don't touch the tower or pull on the cable. The transducer is very expensive: one slip costs $5-10k. Hold "
-         "the tape clear of it.", dict(width=34, color=RED)),
-    ], dy=0.034)
-    ex = fig.add_axes([0.37, 0.08, 0.36, 0.28])
-    text_block(ex, [
-        ("What isn't the tower", dict(fontsize=13, fontweight="bold")),
-        ("The furnace on top, the door's two black knobs, the cone's handles under the chamber and the control "
-         "panel aren't. If you can't find it, photograph the chamber's left side and post that.", dict(width=58,
-                                                                                                        color="#333")),
-    ], dy=0.11)
-    footer(fig, "robot/visit2_guides.py. Measured Dec 29: the KF face, the chamber's underside, the rails, the "
-                "door's swing, the cable's low point. Estimated: the chamber's sides, the door's place, the tower.")
-    save(fig, "ultrasonic_tower_guide.png")
+        ("Not the tower: the furnace on top, the door's two black knobs, the cone's handles, the control panel. "
+         "Can't find it? Photograph the chamber's left side.", dict(color=S.MUTED, size=10.8)),
+        ("Why: the arm will probably stand on the left, by the door, the tower and its cable.",
+         dict(color=S.MUTED, size=10.8)),
+    ])
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Measured: Mark A, the floor, the rails and the "
+                  "cable's low point (Dec 29, readings.md). Estimated: the chamber, the door, the tower (on the door, "
+                  "sloping down and out at 45 deg, from photo E) and the cable's path. Rendered without the furnace "
+                  "in panel 2, to show the tower.")
+    for v in (v1, v2):
+        S.close(v)
+    S.save_guide(fig, "ultrasonic_tower_guide.png")
 
 
 # --------------------------------------------------------------------------------- 3. a spare chamber port
