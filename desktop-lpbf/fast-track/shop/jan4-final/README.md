@@ -7,7 +7,7 @@
 | 1 | `shop/out/jan4.csv` | the list as committed on PR 294 (414 lines), never edited; a line's id is `L` + its line number in that file |
 | 2 | `in/audit8-changes.csv`, `in/audit8-line-check.csv` | audit 8's change file and its page reads of Dec 28 and 29, copied unchanged from `claude/audit-ft1-dec26-buying-schedule` |
 | 3 | `ops.csv` | every change after audit 8, one a row, applied in order: the drops and holds Sterling asked for, the order changes from audits 1 to 7, the open PRs' rows, the round 6 board's parts, and swaps for parts out of stock. Each row names its source |
-| 4 | `reads/*.csv` | today's reads of price, stock and lead: `dk-mouser.csv` (Digi-Key's and Mouser's APIs), `pages.csv` (AutomationDirect's products API and sellers' pages), `rig-*.csv` (sellers that only answer a browser, read through the lab's rig) |
+| 4 | `reads/*.csv` | today's reads of price, stock and lead: `dk-mouser.csv` (Digi-Key's and Mouser's APIs), `pages.csv` (AutomationDirect's products API and sellers' pages), `rig.csv` (sellers that only answer a browser, read through the lab's rig), `dec30-small.csv` (four small lines read from the sellers' own pages on Dec 30; the ones whose pages refused a plain client got a note in `ops.csv` instead, rows 186 to 192) |
 | 5 | `cap.json` | the cap check's inputs: what is paid, the shipping, tax and tariff model, the menu of cuts |
 
 Outputs, all in `shop/out/`:

@@ -4,7 +4,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 
 - **To buy: 349 lines, about $19,280 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
 - Not in the carts: 26 conditional lines ($9,530), 60 on hold ($6,390), 30 with no orderable part yet ($2,150, estimates), 29 dropped and 11 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 307 of the lines to buy were re-read on Dec 29-30; 12 carry audit 8's read of Dec 28-29; 30 have no read (made pieces, estimates and lines with no seller).
+- Stock, price and lead: 311 of the lines to buy were re-read on Dec 29-30; 10 carry audit 8's read of Dec 28-29; 28 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
@@ -63,8 +63,8 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [DirectMaterial](#directmaterial) | 1 | $19 | Jan 7 |
 | [Clarion Safety Systems](#clarion-safety-systems) | 1 | $17 | Jan 7 |
 | [RS](#rs) | 2 | $15 | Jan 4 |
+| [Target](#target) | 1 | $14 | Jan 8 |
 | [Winford Engineering](#winford-engineering) | 1 | $14 | Jan 7 |
-| [Target](#target) | 1 | $12 | Jan 8 |
 | [Zoro](#zoro) | 1 | $9 | Jan 15 |
 | [Amazon](#amazon) | 1 | $9 | Jan 20 |
 | [Fresh Water Systems](#fresh-water-systems) | 1 | $4 | Jan 6 |
@@ -298,7 +298,7 @@ Nothing to buy here yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| IEC-6003-E87-H | 6 | $2.90 | $17 | Jan 7 | S2 full power (S2b) | Laser warning labels for the machine: Class 4 DANGER and 'when open' labels (ANSI Z535.4) `L222` | see the change note |
+| [IEC-6003-E87-H](https://www.clarionsafety.com/products/safety-labels/laser-hazard-labels/danger-class-4-laser-label-iec-6003-e87-h) | 6 | $2.90 | $17 | Jan 7 | S2 full power (S2b) | Laser warning labels for the machine: Class 4 DANGER and 'when open' labels (ANSI Z535.4) `L222` | not shown on the page; 'Select material and size to see lead time' (the seller's page, Dec 30) |
 
 ## DENIOS
 
@@ -403,8 +403,8 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
+| KMTXL-062U-6 (Omega KMTXL-062U-6) | 1 | $80 | $80 | Jan 4 | FT-0 in the box (F0a) | Thermocouple probe, type K, 1/16 in. sheath, with TT-K-24 lead: the heater plate's (not c… `L290` | see the change note |
 | [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 2 | $74 | $148 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L303` | 5 in stock (the seller's page (browser rig), read as an equal, Dec 29) |
-| KMTXL-062U-6 (Omega KMTXL-062U-6) | 1 | $80 | $80 | Jan 21 | FT-0 in the box (F0a) | Thermocouple probe, type K, 1/16 in. sheath, with TT-K-24 lead: the heater plate's (not c… `L290` | see the change note |
 
 ## Edmund Optics
 
@@ -478,7 +478,7 @@ Nothing to buy here yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| iGaging AngleCube (35-222-6 per the search… | 1 | $39 | $39 | Jan 15 | FT-0 in the box (F0a) | Digital angle gauge, 0.05° resolution, magnetic base `L283` | see the change note |
+| [iGaging AngleCube (35-222-6 per the search…](https://www.globalindustrial.com/p/igg-digital-magnetic-angle-cube-gage-gauge-w-large-lcd-display) | 1 | $39 | $39 | Jan 15 | FT-0 in the box (F0a) | Digital angle gauge, 0.05° resolution, magnetic base `L283` | see the change note |
 | [KNL2RBRGL](https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l) | 2 | $130 | $260 | Jan 15 | FT-0 first tracks (F0c) | Flame-resistant lab coat, Bulwark KNL2, Nomex IIIA, royal blue (size per person) `L339` | not in the snippet; not in the snippet (audit 8, Dec 28) |
 | [08496](https://www.globalindustrial.com/searchResult?q=justrite+08496) | 2 | $58 | $115 | Jan 15 | FT-0 first tracks (F0c) | Justrite 08496 coiled antistatic grounding wire, 10 ft, hand clamp and 1/4 in. terminal `L368` | Ships in 5 Business Days (audit 8, Dec 28) |
 
@@ -492,7 +492,7 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| 2010 | 1 | $79 | $79 | Jan 4 |  | Box pressure gauge: Dwyer Magnehelic 2010, 0-10 in. w.c., on the gas panel (wiring W13, i… `A8-A52-PR-506` |  |
+| [2010](https://www.globaltestsupply.com/product/dwyer-2010-differential-pressure-gauge-range-0-10in-w-c) | 1 | $79 | $79 | Jan 4 |  | Box pressure gauge: Dwyer Magnehelic 2010, 0-10 in. w.c., on the gas panel (wiring W13, i… `A8-A52-PR-506` | '1 in Stock' (the seller's page, Dec 30) |
 | [RMC-104](https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air) | 1 | $181 | $181 | Jan 6 | gas panel (F0g) | Rotameter, 40-400 SCFH air, 10 in. scale, 1/2 NPT back connections, 100 psi (Dwyer RMC-10… `L230` | 1 to 2 Weeks; Availability 1 to 2 Weeks (the seller's page (browser rig), Dec 29) |
 
 ## GovETS
@@ -535,7 +535,7 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| Aquatrol 55B-50 | 1 | $72 | $72 | Jan 6 | S1 scanner checks (S1a) | A second relief valve teed in beside the first (Aquatrol 55B-50, bronze, 3/8 MNPT x 1/2 F… `C1-RELIEF2` |  |
+| [Aquatrol 55B-50](https://jahnda.com/products/adjustable-relief-valve-3-8x1-2-in-50psi) | 1 | $72 | $72 | Jan 6 | S1 scanner checks (S1a) | A second relief valve teed in beside the first (Aquatrol 55B-50, bronze, 3/8 MNPT x 1/2 F… `C1-RELIEF2` |  |
 | [Aquatrol 55B-50](https://jahnda.com/products/adjustable-relief-valve-3-8x1-2-in-50psi) | 1 | $72 | $72 | Jan 6 | the cooling loop, commissioned be… | Relief valve, Aquatrol 55B-50, bronze, 3/8 MNPT x 1/2 FNPT, adjustable 0-100 psi (snippet… `L147` | InStock; not shown (the seller's page (structured data), Dec 29) |
 
 ## JLCPCB
@@ -745,7 +745,7 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| E-81-SS (inferred) | 1 | $30 | $30 | Jan 4 |  | Flow cap: O'Keefe No. 81 metal orifice, E type (1/4 NPT male hex nipple), 303 SS, right a… `A8-A50-PR-506` |  |
+| [E-81-SS](https://catalog.okeefecontrols.com/item/precision-metal-orifices-npt-connections/precision-metal-orifices-npt-hex-nipple/e-81-ss) | 1 | $30 | $30 | Jan 4 |  | Flow cap: O'Keefe No. 81 metal orifice, E type (1/4 NPT male hex nipple), 303 SS, right a… `A8-A50-PR-506` | QUOTE: no price shown (Request Quote) (the seller's page, Dec 30) |
 
 ## OSH Cut
 
@@ -954,11 +954,11 @@ Not in this cart yet:
 
 ## Target
 
-1 lines, about $12.
+1 lines, about $14.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| A-87582325 (Pure Life distilled water, 1 ga… | 5 | $2.50 | $12 | Jan 8 | the cooling loop, commissioned be… | Distilled water, 5 gal: the chiller's fill `L155` | see the change note |
+| [A-87582325 (Pure Life distilled water, 1 ga…](https://www.target.com/p/-/A-87582325) | 5 | $2.90 | $14 | Jan 8 | the cooling loop, commissioned be… | Distilled water, 5 gal: the chiller's fill `L155` | 'In Stock' (the seller's page, Dec 30) |
 
 ## Thorlabs
 
