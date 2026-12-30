@@ -75,6 +75,8 @@ Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the c
 
 ### Still to measure, with picture guides
 
+All of this, with the questions above, is on a two-page sheet for the next visit: [`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`).
+
 | Current item | Dec 24 item | What's left | Guide |
 |---|---|---|---|
 | 1 | 3 | one photo of the hoses from the right side or from above, with a tape along the 0° line |  |

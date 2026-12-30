@@ -392,6 +392,8 @@ def write_md(c):
     w("6. The questions about the photos (what the 70.145, 63, 33.64 and 20 mm tapes are, the rails' faces, the "
       "copper line) are in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey).\n")
     w("### Still to measure, with picture guides\n")
+    w("All of this, with the questions above, is on a two-page sheet for the next visit: "
+      "[`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`).\n")
     w("| Current item | Dec 24 item | What's left | Guide |")
     w("|---|---|---|---|")
     rows = [
