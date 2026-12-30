@@ -595,105 +595,151 @@ def port_guide():
 
 
 # --------------------------------------------------------------------------------------------- 4. ground
-def ground_symbol(ax, x, y, s=1.0, color="k"):
-    ax.plot([x, x], [y, y - 10 * s], color=color, lw=1.6, zorder=6)
-    for i, w in enumerate((10, 6.5, 3)):
-        ax.plot([x - w * s, x + w * s], [y - (10 + 3.5 * i) * s] * 2, color=color, lw=1.6, zorder=6)
+COPPER, BRONZE, GREEN_W, YELLOW_M = (0.78, 0.45, 0.22), (0.72, 0.56, 0.25), (0.13, 0.55, 0.25), (0.96, 0.78, 0.12)
 
 
-def gy_wire(ax, pts, lw=4.0):
-    xs, ys = zip(*pts)
-    ax.plot(xs, ys, color="#2e7d32", lw=lw, solid_capstyle="round", zorder=4)
-    ax.plot(xs, ys, color="#f4d03f", lw=lw, ls=(0, (2, 2)), zorder=5)
-
-
-def ground_kinds(ax):
-    setup(ax, (0, 300), (0, 110))
-    # 1: the atomizer's bonding point: a stud on the frame with a green-and-yellow wire and the ground symbol
-    ax.add_patch(Rectangle((10, 20), 80, 70, fc="#c8ccd2", ec="k", lw=0.8, zorder=1))
-    ax.text(50, 84, "the atomizer's frame", ha="center", fontsize=9.5, color="#444", va="top")
-    ax.add_patch(Circle((50, 50), 6, fc="#b7950b", ec="k", lw=0.8, zorder=6))
-    gy_wire(ax, [(50, 50), (62, 40), (75, 22), (80, 5)])
-    ground_symbol(ax, 30, 62, 0.8)
-    ax.text(50, 12, "1. a stud with a green-and-\nyellow wire, often with this\nsymbol beside it", ha="center",
-            fontsize=10, va="top")
-    # 2: a copper ground bar
-    ax.add_patch(Rectangle((112, 52), 76, 12, fc="#d68910", ec="k", lw=0.8, zorder=2))
-    for i, x in enumerate(range(120, 186, 12)):
-        ax.add_patch(Circle((x, 58), 2.6, fc="#7b7d7d", ec="k", lw=0.5, zorder=3))
-        if i % 2 == 0:
-            gy_wire(ax, [(x, 58), (x, 40), (x + 4, 26)], lw=3.0)
-    ax.text(150, 12, "2. a copper ground bar with\nseveral green wires (on a wall;\ndon't open panels)",
-            ha="center", fontsize=10, va="top")
-    # 3: a clamp on a metal pipe or conduit
-    ax.add_patch(Rectangle((236, 18), 18, 80, fc="#b2babb", ec="k", lw=0.8, zorder=2))
-    ax.add_patch(Rectangle((230, 54), 30, 10, fc="#b7950b", ec="k", lw=0.8, zorder=3))
-    gy_wire(ax, [(260, 59), (276, 50), (284, 30)])
-    ax.text(252, 12, "3. a ground clamp on a\nmetal pipe or conduit", ha="center", fontsize=10, va="top")
-
-
-def ground_meter(ax):
-    setup(ax, (0, 300), (0, 130))
-    ax.add_patch(Rectangle((10, 10), 110, 90, fc="#c8ccd2", ec="k", lw=0.8, zorder=1))
-    ax.text(65, 92, "the atomizer's frame", ha="center", fontsize=9.5, color="#444", va="top")
-    ax.add_patch(Circle((80, 40), 7, fc="#7b7d7d", ec="k", lw=0.8, zorder=3))
-    ax.text(80, 26, "a bare bolt head", ha="center", fontsize=9.5, va="top")
-    ax.add_patch(Rectangle((205, 20), 70, 14, fc="#d68910", ec="k", lw=0.8, zorder=2))
-    ax.text(240, 16, "the ground point", ha="center", fontsize=9.5, va="top")
-    # the meter
-    ax.add_patch(FancyBboxPatch((130, 64), 56, 56, boxstyle="round,pad=0,rounding_size=6", fc="#f1c40f", ec="k",
-                                lw=0.9, zorder=4))
-    ax.add_patch(Rectangle((138, 96), 40, 16, fc="#d5f5e3", ec="k", lw=0.6, zorder=5))
-    ax.text(158, 104, "0.4 Ω", ha="center", va="center", fontsize=11, fontweight="bold", zorder=6)
-    ax.text(158, 80, "Ω", ha="center", va="center", fontsize=14, zorder=6)
-    ax.plot([150, 120, 86], [66, 55, 44], color="k", lw=1.6, zorder=6)
-    ax.plot([166, 205, 230], [66, 50, 31], color=RED, lw=1.6, zorder=6)
-    ax.add_patch(Polygon([(84, 42), (90, 46), (87, 49)], closed=True, fc="k", zorder=7))
-    ax.add_patch(Polygon([(228, 29), (234, 33), (231, 36)], closed=True, fc=RED, zorder=7))
+def _ground_kinds():
+    """Three kinds of ground point side by side, each on a wall facing -y: a stud with a green-and-yellow wire, a
+    copper ground bar with green wires, a ground clamp on a conduit. Returns [(key, mesh, color)]."""
+    import pyvista as pv
+    out = []
+    # 1: a stud on a frame panel, a ring terminal and the wire
+    out.append(("panel", S.box(-215, -85, 0, 6, -70, 70), (0.70, 0.72, 0.76)))
+    out.append(("pt", pv.merge([S.cyl((-150, 0, 10), (-150, -20, 10), 4.0, res=24),
+                                S.cyl((-150, -6, 10), (-150, -12, 10), 7.5, res=6)]), BRONZE))
+    w1 = S.tube_path([(-150, -9, 10), (-150, -16, -8), (-146, -24, -40), (-140, -26, -75)], 3.0)
+    out.append(("wire_g", w1, GREEN_W))
+    out.append(("wire_y", S.tube_path([(-147.5, -9, 10), (-147.5, -16, -8), (-143.5, -24, -40), (-137.5, -26, -75)],
+                                      1.2), YELLOW_M))
+    # 2: a copper ground bar with screws and green wires, on a wall
+    out.append(("wall2", S.box(-65, 65, 0, 6, -70, 70), (0.86, 0.86, 0.84)))
+    out.append(("pt", S.box(-48, 48, -10, 0, -8, 8), COPPER))
+    for x in (-33, -11, 11, 33):
+        out.append(("screw", S.cyl((x, -10, 0), (x, -14, 0), 3.4, res=16), (0.45, 0.45, 0.47)))
+        out.append(("wire_g", S.tube_path([(x, -12, -4), (x, -20, -30), (x + 4, -24, -75)], 2.6), GREEN_W))
+    # 3: a clamp on a steel conduit
+    out.append(("conduit", S.cyl((150, -16, -75), (150, -16, 75), 11.0, res=40), (0.72, 0.74, 0.76)))
+    out.append(("pt", pv.merge([S.cyl((150, -16, -7), (150, -16, 7), 13.5, res=40),
+                                S.box(158, 176, -34, -22, -7, 7)]), BRONZE))
+    out.append(("wire_g", S.tube_path([(170, -30, 0), (178, -36, -30), (180, -38, -75)], 2.6), GREEN_W))
+    return out
 
 
 def ground_guide():
-    fig = plt.figure(figsize=(16, 9.8))
-    header(fig, "Ground: item F6",
-           "With metal powder around, nothing metal should hold a static charge. The arm's pedestal, its pot stand "
-           "and the support under the cup will each get a wire to ground. So we need to know where the nearest ground "
-           "point is, and that the atomizer's frame is already connected to it.")
-    a = fig.add_axes([0.01, 0.43, 0.60, 0.40])
-    ground_kinds(a)
-    a.set_title("What a ground point looks like", fontsize=14, fontweight="bold", loc="left")
-    b = fig.add_axes([0.01, 0.06, 0.40, 0.33])
-    ground_meter(b)
-    st = fig.add_axes([0.41, 0.06, 0.22, 0.33])
-    text_block(st, [
-        ("Measuring it", dict(fontsize=13.5, fontweight="bold")),
-        ("1. Atomizer off.", dict(width=34)),
-        ("2. Meter on ohms (Ω), the lowest range.", dict(width=34)),
-        ("3. Touch the probes together and write the reading (the leads, about 0.1-0.5).", dict(width=34)),
-        ("4. One probe on the ground point's bare metal, the other on a bare, unpainted bolt of the frame. Write "
-         "the reading.", dict(width=34)),
-    ], dy=0.085)
-    tx = fig.add_axes([0.65, 0.06, 0.34, 0.78])
-    box(tx, (0, 0), 1, 1)
-    text_block(tx, [
-        ("Write down", dict(fontsize=14.5, fontweight="bold")),
+    import numpy as np
+    import pyvista as pv
+    R_, K_, G_, B_, O_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.ORANGE_H
+    parts = S.machine(cup=False)
+    ceil = 1603.0 + M["ceiling_over_top"]
+    c = S.CAB
+    # E3 and E4 (photo E): seen, but where along the cabinet's top isn't known: drawn at a guessed place
+    e3 = S.tube_path([(-120.0, 520.0, ceil), (-120.0, 520.0, c["z1"] + 160), (-140.0, 540.0, c["z1"] + 30),
+                      (-140.0, 540.0, c["z1"])], 4.0)
+    e4 = pv.merge([S.cyl((230.0, c["y1"] - 25, ceil), (230.0, c["y1"] - 25, c["z1"] + 60), 11.0, res=24),
+                   S.cyl((230.0, c["y1"] - 25, c["z1"] + 60), (230.0, c["y1"] - 25, c["z1"]), 16.0, res=6)])
+    top = S.box(c["x0"], c["x1"], c["y0"], c["y1"], c["z1"], c["z1"] + 3)
+    hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "mat")
+    gh = dict(cabinet=0.22, hmi=0.15, chamber=0.12, furnace=0.12, lid=0.12, knob=0.2, latch=0.2, door=0.15,
+              door_knobs=0.2, tower=0.15, cable=0.15, cone=0.12, couplings=0.12, hoses=0.12, handles=0.15,
+              side_port=0.15, cone_flange=0.15)
+    ex1 = [(top, S.HI, 0.45, dict(edges=True)), (e3, COPPER, 1.0), (e4, (0.66, 0.68, 0.70), 1.0, dict(edges=True))]
+    cam1 = ((1650.0, -2700.0, 2900.0), (-40.0, 260.0, 1250.0), (0, 0, 1))
+    v1 = S.render(parts, cam1, solid=("floor", "markA", "rails", "feet"), hide=hide, ghost=gh, extras=ex1,
+                  size=(900, 1340), view_angle=42)
+    # 2. what a ground point looks like
+    kinds = _ground_kinds()
+    p2 = [S.Part(k, k, m, col) for k, m, col in kinds]
+    cam2 = ((-10.0, -470.0, 170.0), (0.0, -10.0, -2.0), (0, 0, 1))
+    v2 = S.render(p2, cam2, highlight=("pt",), solid=("panel", "wall2", "screw", "wire_g", "wire_y", "conduit"),
+                  size=(1300, 640), view_angle=40)
+    # 3. measuring it: the conduit's clamp on the left, a bare bolt on the frame on the right, the meter between
+    frame = S.box(60, 230, 0, 8, -90, 90)
+    bolt = pv.merge([S.cyl((150, 0, 20), (150, -7, 20), 9.0, res=6), S.cyl((150, 0, 20), (150, -2, 20), 12.0)])
+    cond = S.cyl((-150, -16, -95), (-150, -16, 95), 11.0, res=40)
+    clamp = pv.merge([S.cyl((-150, -16, -7), (-150, -16, 7), 13.5, res=40), S.box(-142, -124, -34, -22, -7, 7)])
+    meter = S.box(-38, 38, -150, -120, -95, 15)
+    screen = S.box(-28, 28, -151.5, -150, -15, 8)
+    dial = S.cyl((0, -150, -50), (0, -156, -50), 16.0, res=40)
+    tip1, tip2 = np.array([-133.0, -34.0, 2.0]), np.array([150.0, -7.5, 20.0])
+    n1, b1 = S.probe(tip1, (0.55, 0.75, -0.35), length=80.0)
+    n2, b2 = S.probe(tip2, (-0.45, 0.8, -0.4), length=80.0, color_body=(0.1, 0.1, 0.1))
+    u1, u2 = S._unit((0.55, 0.75, -0.35)), S._unit((-0.45, 0.8, -0.4))
+    e1_, e2_ = tip1 - u1 * 98.0, tip2 - u2 * 98.0
+    lead1 = S.tube_path([e1_, e1_ + (-10, -40, -40), (-20, -150, -110), (-14, -150, -92)], 2.0)
+    lead2 = S.tube_path([e2_, e2_ + (0, -40, -40), (20, -150, -110), (14, -150, -92)], 2.0)
+    p3 = [S.Part("frame", "frame", frame, (0.30, 0.36, 0.62)), S.Part("bolt", "bolt", bolt, (0.75, 0.76, 0.78)),
+          S.Part("conduit", "conduit", cond, (0.72, 0.74, 0.76)), S.Part("clamp", "clamp", clamp, BRONZE),
+          S.Part("meter", "meter", meter, YELLOW_M), S.Part("screen", "screen", screen, (0.78, 0.90, 0.80)),
+          S.Part("dial", "dial", dial, (0.2, 0.2, 0.2))]
+    ex3 = [(n1, (0.8, 0.8, 0.8), 1.0), (b1, (0.80, 0.10, 0.10), 1.0), (n2, (0.8, 0.8, 0.8), 1.0),
+           (b2, (0.12, 0.12, 0.12), 1.0), (lead1, (0.80, 0.10, 0.10), 1.0), (lead2, (0.12, 0.12, 0.12), 1.0)]
+    cam3 = ((-60.0, -560.0, 210.0), (0.0, -60.0, -10.0), (0, 0, 1))
+    v3 = S.render(p3, cam3, highlight=("bolt", "clamp"),
+                  solid=("frame", "conduit", "meter", "screen", "dial"), extras=ex3, size=(1300, 640),
+                  view_angle=36)
+
+    fig = S.guide_figure("Ground: item F6",
+                         "With metal powder around, nothing metal should hold a static charge: the arm's pedestal, "
+                         "its pot stand and the cup's support will each get a wire to ground. So: where is the "
+                         "nearest ground point, and is the atomizer's frame already connected to it?")
+    r1 = [0.012, 0.045, 0.30, 0.80]
+    r2, r3 = [0.325, 0.475, 0.455, 0.37], [0.325, 0.045, 0.455, 0.37]
+    S.panel_title(fig, r1, "1", "Where to look")
+    S.panel_title(fig, r2, "2", "What a ground point looks like")
+    S.panel_title(fig, r3, "3", "Measuring it (atomizer off)")
+    a1, a2, a3 = fig.add_axes(r1), fig.add_axes(r2), fig.add_axes(r3)
+    S.show(a1, v1, crop=(30, 40, 900, 1340))
+    S.show(a2, v2)
+    S.show(a3, v3)
+    # 1
+    S.callout(a1, v1, (-120.0, 520.0, c["z1"] + 400), "E3: a thin copper line\ninto the cabinet's top:\na ground "
+              "wire, or gas?\n(place guessed)", (10, 90), color=K_, fs=11)
+    S.callout(a1, v1, (230.0, c["y1"] - 25, c["z1"] + 300), "E4: steel conduit:\nlook for a clamp\n(place guessed)",
+              (560, 60), color=K_, fs=11)
+    S.callout(a1, v1, (0.0, 300.0, c["z1"] + 2), "the blue cabinet's top:\nwhere E3 and E4 come in", (10, 560),
+              color=O_, fs=12, weight="bold")
+    S.callout(a1, v1, (S.RAIL_X[1] if hasattr(S, "RAIL_X") else 205.0, 300.0, 120.0), "the frame: a bare,\n"
+              "unpainted bolt", (600, 900), color=B_, fs=11.5, weight="bold")
+    S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (560, 1190), color=R_, fs=11)
+    # 2
+    S.callout(a2, v2, (-150.0, -20.0, 10.0), "1  a stud with a green-\nand-yellow wire", (20, 60), color=K_, fs=11)
+    S.callout(a2, v2, (0.0, -10.0, 8.0), "2  a copper bar with\ngreen wires (on a wall;\ndon't open panels)",
+              (470, 60), color=K_, fs=11)
+    S.callout(a2, v2, (163.0, -30.0, 7.0), "3  a clamp on a pipe\nor conduit", (1000, 60), color=K_, fs=11)
+    a2.text(1290, 630, "examples", fontsize=9.5, color=S.MUTED, ha="right", va="bottom")
+    # 3
+    S.callout(a3, v3, tip1, "one probe on the ground\npoint's bare metal", (20, 60), color=K_, fs=11)
+    S.callout(a3, v3, tip2, "the other on a bare,\nunpainted bolt of the frame", (1280, 60), color=B_, fs=11,
+              ha="right")
+    S.callout(a3, v3, (38.0, -140.0, -70.0), "the meter: ohms (Ω),\nthe lowest range", (1280, 560), color=K_, fs=11,
+              ha="right")
+    sx, sy = S.px(v3, (0.0, -152.0, -3.0))
+    a3.text(sx, sy, "0.4 Ω", fontsize=10, fontweight="bold", ha="center", va="center", color="#1b3d22", zorder=22)
+    S.write_box(fig, [0.785, 0.045, 0.203, 0.80], [
+        ("Atomizer off. Meter on ohms (Ω), the lowest range.", {}),
         ("", {}),
-        ("1. Where the nearest ground point is, and which kind (photo, with the tape showing its distance from "
-         "Mark A).", dict(width=46, color=RED)),
-        ("2. The probes touching: ___ Ω.", dict(width=46, color=RED)),
-        ("3. Ground point to the frame: ___ Ω.", dict(width=46, color=RED)),
+        ("F6a  Where, which kind", dict(bold=True, size=12.5, color=R_)),
+        ("________________________", {}),
+        ("A photo, with the tape showing its distance from Mark A.", {}),
+        ("F6b  Probes touching  ____ Ω", dict(bold=True, size=12.5, color=R_)),
+        ("The leads: about 0.1 to 0.5.", {}),
+        ("F6c  Point to frame  ____ Ω", dict(bold=True, size=12.5, color=R_)),
+        ("Under 1 Ω: the frame is grounded. OL or a big number: not connected (worth knowing too).", {}),
         ("", {}),
-        ("Under 1 Ω means the frame is grounded. OL, or a big number, means it isn't connected, which is worth "
-         "knowing too.", dict(width=46, color="#333")),
+        ("E3's copper line: ground wire / gas line / can't tell", dict(color=B_)),
         ("", {}),
-        ("If the atomizer has a stud like kind 1, that's its bonding point: note where it is, even if there's "
-         "nothing else nearby.", dict(width=46, color="#333")),
+        ("Probes only on bare metal you can see. Never into an outlet, never inside an electrical panel.",
+         dict(color=R_)),
         ("", {}),
-        ("Probes only on bare metal you can see. Never into an outlet, and never inside an electrical panel.",
-         dict(width=46, color=RED)),
-    ], dy=0.042)
-    footer(fig, "robot/visit2_guides.py. Why: robot/README.md, \"Grounding\" (static near reactive powder); the "
-                "catalog cup's robot parts bond to the atomizer. Schematic drawings.")
-    save(fig, "ground_guide.png")
+        ("A stud like kind 1 on the atomizer is its bonding point: note where it is, even with nothing else "
+         "nearby.", dict(color=S.MUTED, size=10.8)),
+    ])
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Why: robot/README.md, \"Grounding\" (static near "
+                  "reactive powder). E3 and E4 are from photo E (photo_readings_2026-12-29.md); where they meet the "
+                  "cabinet's top is guessed. The cabinet's size is estimated. Panels 2 and 3: generic examples.")
+    for v in (v1, v2, v3):
+        S.close(v)
+    S.save_guide(fig, "ground_guide.png")
 
 
 # ---------------------------------------------------------------------------------------------- 5. latch
