@@ -1,0 +1,96 @@
+# Measurements at the machine
+
+Written by `robot/readings.py` from the readings on the measuring sheet, checked against the catalog cup (`catalog/`) and the fixed UR10e. Positions are from Mark A (the floor under the cone's axis): x to the operator's right, y back into the machine; heights above the floor unless marked.
+
+## Visit 1: Audrey Christiansen, Dec 29, on the Dec 24 printout
+
+The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current sheet's; both are given. The photos of the hoses and the ceiling the sheet refers to weren't attached.
+
+![measured plan](out/img/measured_plan.png)
+
+### What changes
+
+1. **The walkway: nothing fixed may stand more than 400 mm in front of Mark A.** The arm's pedestal planned 1050 mm out (`front_left_out`) is ruled out. None of the 11 bases in the study fits inside the line: the nearest, `left` and `right`, reach 1040-1090 mm out with their pot stands. The base needs a new study. Beside the atomizer on the left looks likeliest: the pot already slides out to the left, and the right side has the hoses. It needs the free floor there measured (F1 again), and a pedestal held by ballast or a frame, since the floor shouldn't be drilled (F4). By hand nothing changes: the pot slides about 170 mm forward, inside the 400.
+
+2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. If that's to the concrete and nothing is under the cup, it leaves 23.0 mm under the cap and 18.1 mm under the lower clamp. If the 8.86 mm mat runs under the cup, the floor is effectively 237.1 mm down, leaving 14.1 and 9.3 mm. The cup needs 8 mm under the lower clamp (the 3 mm drop plus 5 for the floor), so it fits from a 236 mm face height up. The longest adapter that would still fit is 118 mm on the concrete, 109 mm on the mat; the one we'd buy is 107.88.
+
+3. **The robot's support plate shouldn't sit on the mat.** Its top must be 3 mm under the lower clamp: a plate 15.1 mm thick on the concrete at 246, or 6.3 mm on the mat. A soft mat would let it rock and sink, so cut a window in the mat under the cone and stand the plate on the concrete, or tie the plate to the left rail (no drilling: F4). On the concrete, the 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin: it needs 5/8 in faced to 15.1, or a shim.
+
+4. **The hoses hang where the support's post stands.** The couplings' closest edge is 66 mm from the axis on the 0° line, and their pipes reach down to the floor there. The post with the V stop spans x 64-80 mm on that line (14 mm into the hoses), and the plate's right end reaches x 80. Both have to move: put the V stop on the clamp bracket's upright at the back right (53 mm right, 53 mm back), and cut the plate back to about x 55. Whether the bracket itself clears depends on how wide the hoses spread (the model assumed ±28 mm), so this waits for the hose photos. The clamps' bands clear the couplings by 10 mm, and nothing of the cup turns toward 0°: the toggle's lever is at the front left and its free half swings left. Point the lower clamp's wing nut left or front as well.
+
+5. **The side port is at 0°, with the couplings.** The KF clamp's wing nut already points the other way (left, 180°) in the design, and the whole left side stays free for the arm.
+
+6. **More room than assumed in front and on the left.** The base rails end about 4 mm behind the axis (not 150 mm in front), and the left one is 460 mm out (not 388). The chamber's front is where the model put it (120 mm ahead), and its underside is 3 mm higher (179). The blue cabinet is 17 mm closer (148 behind), but nothing of the cup or support reaches past y 76, which leaves 72 mm. The handles under the chamber come down to 89 mm above the KF face, higher than the model's cone latches (70), so the arm checks were on the safe side. When a person uses them they sweep out to about ±300 mm, above the KF face; nothing fixed stands there, and the arm must keep out while they're used.
+
+7. **The model is about 58 mm high near the top too.** The lid knob is 1405 mm above the floor by your reading (179 + 980 above the KF face, 246 up), 180 mm left; the model has it 1463 mm up and 160 left. That fits the model's known 56 mm offset at the cone.
+
+### Every reading
+
+| Dec 24 item | Current item | What | Reading | The design assumed |
+|---|---|---|---|---|
+| 2 | 2 | Floor to the KF face (2a) | 246 mm (also on the sketch: "distance from bottom of flange to floor") | 240 (a photo: 244); the catalog cup fits down to 236 |
+| 2 | 2 | Mat or edges near Mark A | an antistatic mat, 8.86 mm thick, from Mark A forward the whole 600 mm | nothing on the floor |
+| 2 | 2 | Floor flatness (2b) | not measured: no feeler gauges | flat to 5 mm |
+| 1 | 3 | Clear room in front, 30, 120 and 210 mm under the face | 400 mm at each depth: the walkway starts there, and it can't be narrowed | about 160 (a photo) |
+| 1 | 3 | Width of the lane | 670 mm between the frame's feet | - |
+| 3 | 1 | Water couplings | 65.97 mm from the axis to the coupling's closest edge, on the 0° line (right of Mark A); the pipes come close enough to the floor to treat that side as blocked down to it | r 62 at 0°, down to 70 under the face |
+| 4 | 7 | Side port's angle | 0° (right), like the couplings | not known; drawn about 140° (back left) |
+| 5 | 8 | The KF clamp | unclear: asked for a picture | 26.4 wide |
+| 6 | - | Cone flange OD at 0°, 60°, 120° | 74.0, 73.71, 73.7 mm (and 73.71 on the sketch) | 75.89 (Gage, calipers, Dec 4); KF-50 is 75.0 |
+| 7 | 4 | Centering ring | unclear: asked for a picture | bore 49.4-50; a photo suggests about 44 |
+| 8 | 9 | Is the KF face level | mostly level; no dial indicator, so assume level and repeatable | level, ±2 mm |
+| 9 | 10 | The cone's swing-out path | nothing to run into within a 111 mm circle centered on Mark A; the direction isn't given | not known |
+| 10 | 11 | Chamber's front face; its underside | 120 mm ahead of the axis; 179 mm above the KF face | 120; 176 |
+| 10 | 11 | Handles under the chamber | they hang 90 mm below the underside, which is 240 mm wide; in use they need another 180 mm beyond its edges, left and right | the cone's latches, to 104 under the underside |
+| 11 | 12 | Blue cabinet: front; underside | 148 mm behind the axis; 134 mm above the floor | 165 behind; 175 up |
+| 12 | 13 | Base rails | left 460 mm, right 205 mm from the axis; top 134, bottom 92 mm above the floor; they end about 4 mm behind the axis | -388 / +326; 110-175 up; 150 ahead |
+| 13 | 14 | Ultrasonic tower and its cable | the cable's lowest point 620 mm; the rest unclear: asked for a picture | "left" only |
+| 14 | - | Room for the lid station | clear, but a stand there would sit on the mat: give it a base off the mat, or tie it to a wall, rather than balance it on the mat | nothing there |
+| 15 | 15 | A free chamber port | unclear: asked for a picture | not known |
+| 16 | - | Mount behind the pot | unclear: asked for a picture | not known |
+| 17 | - | Mount for the locked sensor | unclear: asked for a picture | not known |
+| 18 | 5 | Spare KF parts in the cabinet | unclear: asked for a picture | not known |
+| F1 | F1 | Free floor for the arm's pedestal | 1050 mm in front is too far: it keeps people from walking to the rest of the room. Limit: 400 mm from Mark A | 1st choice 450 left, 1050 in front |
+| F2 | F2 | Walls | behind: too many cords to use it ("use distance to wall of enclosure from above"); left 3.685 m; right 1.73 m; no outlets in line with Mark A, but extension cords can be run round the machine | - |
+| F3 | F3 | Ceiling | the atomizer is 6.603 m tall (as written) and its top is about 1.14 m under the ceiling; some lights, but a large open space (ceiling photos referred to) | the maker's envelope: 1.6 m tall |
+| F4 | F4 | The floor itself | bare concrete, some cracks; avoid drilling holes in the floor as much as possible | anchors assumed |
+| F5 | F5 | Power | the nearest outlet: 1.15 m back, 1.1 m left, 0.4 m up | - |
+| F6 | F6 | Ground | unclear: "not sure where this is" | - |
+| F7 | F7 | The furnace lid's knob | 98 cm above the chamber's underside, 7 cm back from it, 18 cm left of Mark A | x -160, y -15, 1463 up |
+| F7 | F7 | Its latch | unclear: there are latches in several places (the door's? the cone's?) | - |
+| F7 | F7 | The chamber door | the side door, hinged on its back edge, swings on a radius of about 30 cm | on the left face, hinged at the back, 256 wide |
+| F7 | F7 | Touchscreen | not installed yet | - |
+| F7 | F7 | The big red switch | about 0.97 m back, 1.2 m left, 0.51 m up | - |
+
+Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the current sheet. The cone flange's OD (74.0, 73.71, 73.7) is round to 0.3 mm and a KF-50 either way; it is 2 mm under Gage's 75.89 of Dec 4, perhaps a chord rather than a full diameter. Nothing in the catalog cup depends on it.
+
+### Questions back
+
+1. Was the 246 mm to the concrete or to the top of the mat, and does the mat reach under the cup (behind Mark A)?
+2. F3: the atomizer's height is written as 6.603 m. The maker's envelope is 1.6 m, so is it 1.603 m? Then the ceiling is about 2.74 m up.
+3. F2: "use distance to wall of enclosure from above": which distance is that?
+4. F7: the knob is "7 cm back from underside of chamber": back from the chamber's front face? (Taken that way here.)
+5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.
+6. The photos of the hoses and the ceiling: please attach them to a comment on PR 647 (drag them into the comment box).
+
+### Still to measure, with picture guides
+
+| Current item | Dec 24 item | What's left | Guide |
+|---|---|---|---|
+| 1 | 3 | the hose photos (taken; attach them) |  |
+| 2 | 2 | concrete or mat (question 1); flatness: drill bits as gauges will do |  |
+| 3 | 1 | the floor to the left and right of the cone, out to the rails: anything on it besides the mat? |  |
+| 4 | 7 | the centering ring, next time the cup is off | [`centering_ring_guide.png`](out/img/centering_ring_guide.png) |
+| 5 | 18 | spare KF parts in the cabinet | [`kf_spares_guide.png`](out/img/kf_spares_guide.png) |
+| 6 | - | how to tie the support down without drilling: a photo of the left rail's front end |  |
+| 7 | 4 | how far the side port sticks out | [`kf_clamp_guide.png`](out/img/kf_clamp_guide.png) (top) |
+| 8 | 5 | the KF clamp: stamp, two widths | [`kf_clamp_guide.png`](out/img/kf_clamp_guide.png) |
+| 10 | 9 | whether the cone swings out (question 5) |  |
+| 14 | 13 | the ultrasonic tower and its cable | [`ultrasonic_tower_guide.png`](out/img/ultrasonic_tower_guide.png) |
+| 15 | 15 | a free chamber port for a pressure switch (robot only) | [`chamber_port_guide.png`](out/img/chamber_port_guide.png) |
+| 16 | - | room for the toggle to open, left of the cone |  |
+| 17 | - | the melt rate, from a run log (at a desk) |  |
+| F1 | F1 | free floor beside the atomizer, inside the 400 mm line (left first) | the plan above |
+| F6 | F6 | a ground point, and ohms to the frame | [`ground_guide.png`](out/img/ground_guide.png) |
+| F7 | F7 | the furnace lid's latch | [`latch_guide.png`](out/img/latch_guide.png) |
+
