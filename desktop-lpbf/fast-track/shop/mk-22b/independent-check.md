@@ -162,3 +162,16 @@ The freed model keeps the other idealizations, a rigid bonded collar and a fully
   - **Bore:** +0.02/0 on a fine-adjust boring head is a normal job.
 
 The reviewer's scratch runs stayed on the runner; the corrected `sleeve_fea.py` reproduces its freed-model table exactly.
+
+---
+
+**Note, Dec 30 (the recheck, [`recheck-dec30.md`](recheck-dec30.md)).** Two items above were taken further:
+- **S2:** "Corner at the lip R0.2 max" is right, but none of the DM-1's standing tools both reaches the 33 mm bore and
+  leaves that corner (T6 leaves R1.52; T7 is 1.25 mm short). The README's new "Tools on the DM-1" section lists the
+  options. "+0.02/0 on a fine-adjust boring head is a normal job" (under "Looks right") holds only if the shop has a
+  boring head, which its tool list doesn't show.
+- **S3:** the STEP is now drawn at the middle of each tolerance (sleeve 34.96, bore Blank A + 0.04, holes A 4.70).
+
+The recheck also moved setup A's Z0 to the raw top (Michael's catch on the shop's sheet, Dec 29). It gave setup B a
+two-step X/Y pick-up, since the raw bar overhangs the 84 mm edges, and allowed holes A to be Ø4.5 +0.4/0 for the
+3/16 in. drill. The torque figures here were not rechecked by it.

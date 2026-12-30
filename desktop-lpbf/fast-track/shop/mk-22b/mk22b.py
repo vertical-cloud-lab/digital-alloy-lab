@@ -43,7 +43,7 @@ from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface  # noqa: E402
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape  # noqa: E402
 from OCP.BRepTools import BRepTools_WireExplorer  # noqa: E402
 from OCP.GCPnts import GCPnts_QuasiUniformDeflection  # noqa: E402
-from OCP.GeomAbs import GeomAbs_Cylinder  # noqa: E402
+from OCP.GeomAbs import GeomAbs_Cylinder, GeomAbs_Plane  # noqa: E402
 from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt  # noqa: E402
 from OCP.HLRAlgo import HLRAlgo_Projector  # noqa: E402
 from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape  # noqa: E402
@@ -63,7 +63,17 @@ FLANGE, FLANGE_T, CORNER_R = 84.0, 8.0, 4.0
 SLEEVE_D, SLEEVE_TOL, HEIGHT = 35.0, (-0.02, -0.06), 36.0   # sized to the collar's 35 mm bore
 LIP, BEAM_D = 3.0, 18.0                    # the collimator's front face rests on the lip; the beam passes the hole
 SAW_W, SAW_W_RANGE, SAW_Z0 = 1.5, (1.0, 1.6), 10.0   # one cut, both walls, from the open end down to 2 above the flange
-HOLE_A_D = 4.5                             # M4 clearance, ISO 273 medium
+HOLE_A_D, HOLE_A_TOL = 4.5, (0.4, 0.0)     # M4 clearance, ISO 273 medium (4.5) to past coarse (4.8): the +0.4 lets
+#   T1, the DM-1's standing 3/16 in. drill (4.76), cut them (Dec 30 recheck; the DM-1 has no 4.5 mm drill)
+BEAM_PAST_LIP = (0.5, 2.0)                 # the beam hole may go this far past the lip: it is inside the bore's diameter.
+#   The shop's setup A sheet (shop-exchange, Dec 29) cuts it 5.0 deep from A, 2.0 past the lip
+SLEEVE_BASE_R = 1.6                        # fillet allowed at the sleeve's base: T6, the DM-1's 1/2 in. bull nose, leaves R1.52
+LIP_CORNER_R = 0.2                         # the bore's corner at the lip, max: the collimator's face must sit on the lip
+
+
+def mid(nom, tol):
+    """the middle of a toleranced size: the STEP is drawn there, so a program cut to the model lands in the band"""
+    return round(nom + (tol[0] + tol[1]) / 2.0, 3)
 M4_HEAD = (7.0, 4.0)                       # socket head cap screw: head dia, height
 KEY_M4, KEY_M6 = 3.0, 5.0                  # hex keys across flats
 
@@ -100,8 +110,9 @@ def resolve(a, b):
             sys.exit("BLANK_B thread depth %s mm does not look like an M4 hole's depth" % b[2])
     barrel = PLACEHOLDER_A if a is None else float(a)
     sx, sy = PLACEHOLDER_B if b is None else (float(b[0]), float(b[1]))
-    return dict(a_open=a is None, b_open=b is None, barrel=barrel, bore=round(barrel + BORE_OVER, 3), sx=sx, sy=sy,
-                depth=None if b is None else float(b[2]))
+    bore = round(barrel + BORE_OVER, 3)
+    return dict(a_open=a is None, b_open=b is None, barrel=barrel, bore=bore, bore_model=mid(bore, BORE_TOL), sx=sx,
+                sy=sy, depth=None if b is None else float(b[2]))
 
 
 def screw_for(depth):
@@ -134,14 +145,17 @@ def cyl(r, p, d, length):
     return cq.Solid.makeCylinder(r, length, V(*p), V(*d))
 
 
+SLEEVE_MODEL, HOLE_A_MODEL = mid(SLEEVE_D, SLEEVE_TOL), mid(HOLE_A_D, HOLE_A_TOL)
+
+
 def build(n):
-    """the machined piece, saw cut included"""
+    """the machined piece, saw cut included; every toleranced size at the middle of its band (mid())"""
     s = cq.Workplane("XY").rect(FLANGE, FLANGE).extrude(FLANGE_T).edges("|Z").fillet(CORNER_R).val()
-    s = s.fuse(cyl(SLEEVE_D / 2, (0, 0, FLANGE_T - 0.01), (0, 0, 1), HEIGHT - FLANGE_T + 0.01)).clean()
-    s = s.cut(cyl(n["bore"] / 2, (0, 0, LIP), (0, 0, 1), HEIGHT - LIP + 1.0))                # collimator bore to the lip
+    s = s.fuse(cyl(SLEEVE_MODEL / 2, (0, 0, FLANGE_T - 0.01), (0, 0, 1), HEIGHT - FLANGE_T + 0.01)).clean()
+    s = s.cut(cyl(n["bore_model"] / 2, (0, 0, LIP), (0, 0, 1), HEIGHT - LIP + 1.0))          # collimator bore to the lip
     s = s.cut(cyl(BEAM_D / 2, (0, 0, -1.0), (0, 0, 1), LIP + 1.5))                            # beam hole through the lip
     for x, y in ((n["sx"] / 2, 0.0), (-n["sx"] / 2, 0.0), (0.0, n["sy"] / 2), (0.0, -n["sy"] / 2)):
-        s = s.cut(cyl(HOLE_A_D / 2, (x, y, -1.0), (0, 0, 1), FLANGE_T + 2.0))                 # holes A
+        s = s.cut(cyl(HOLE_A_MODEL / 2, (x, y, -1.0), (0, 0, 1), FLANGE_T + 2.0))             # holes A
     s = s.cut(cq.Solid.makeBox(SLEEVE_D + 2.0, SAW_W, HEIGHT + 1.0 - SAW_Z0,
                                V(-SLEEVE_D / 2 - 1.0, -SAW_W / 2, SAW_Z0)))                   # the saw cut, both walls
     return s.clean()
@@ -176,8 +190,17 @@ def measure(shape):
         ax = max(range(3), key=lambda i: abs((d.X(), d.Y(), d.Z())[i]))
         q = [round(v, 3) + 0.0 for i, v in enumerate((p.X(), p.Y(), p.Z())) if i != ax]
         cyls.setdefault("D%.3f along %s" % (2 * c.Radius(), "xyz"[ax]), set()).add(tuple(q))
+    planes = {}                                  # flat faces square to each axis: their levels (z 3 the lip, 8 the
+    for f in shape.Faces():                      # flange's top, 10 the cut's end; y +-0.75 the kerf's faces)
+        a = BRepAdaptor_Surface(f.wrapped)
+        if a.GetType() != GeomAbs_Plane:
+            continue
+        d, p = a.Plane().Axis().Direction(), a.Plane().Axis().Location()
+        ax = max(range(3), key=lambda i: abs((d.X(), d.Y(), d.Z())[i]))
+        planes.setdefault("xyz"[ax], set()).add(round((p.X(), p.Y(), p.Z())[ax], 3) + 0.0)
     return dict(bbox=[round(v, 3) + 0.0 for v in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)],
-                volume_mm3=round(shape.Volume(), 1), cylinders={k: sorted(v) for k, v in sorted(cyls.items())})
+                volume_mm3=round(shape.Volume(), 1), cylinders={k: sorted(v) for k, v in sorted(cyls.items())},
+                planes={k: sorted(v) for k, v in sorted(planes.items())})
 
 # ---------------------------------------------------------------------------------------------------------------
 # checks
@@ -199,6 +222,9 @@ def collar_check(solid, n):
         collar=COLLAR,
         sits_at_z_mm=list(COLLAR_Z),
         sleeve_od_mm="%.2f %+.2f/%+.2f in the collar's %.1f bore" % (SLEEVE_D, SLEEVE_TOL[0], SLEEVE_TOL[1], COLLAR["bore"]),
+        collar_bore_tolerance="not published by Climax (product page and catalog read 2026-12-30). Ruland's MSP-35 "
+                              "(the equal Motion names) gives +0.012/+0.050 and its screw location R 23.24, so the "
+                              "sleeve has 0.032 to 0.110 mm of diametral clearance in it",
         to_flange_top_mm=round(COLLAR_Z[0] - FLANGE_T, 2),
         to_m4_heads_mm=min(gap(c, h) for h in heads),
         to_m4_heads_radially_mm=round(rmin - M4_HEAD[0] / 2 - COLLAR["od"] / 2, 2),
@@ -468,7 +494,7 @@ def draw(solid, n, tq, path, today):
            BX_TAG if n["b_open"] else "%.2f ±0.1" % n["sx"], oy, blank=n["b_open"])
     S.vdim(oy - n["sy"] / 2, oy + n["sy"] / 2, ox - half - 8.0,
            BY_TAG if n["b_open"] else "%.2f ±0.1" % n["sy"], ox, blank=n["b_open"])
-    S.leader((ox + 1.7, oy + n["sy"] / 2 + 1.5), (ox + half + 6, oy + 45), "A: 4 x Ø%.1f through" % HOLE_A_D)
+    S.leader((ox + 1.7, oy + n["sy"] / 2 + 1.5), (ox + half + 6, oy + 45), "A: 4 x Ø%.1f +%.1f/0 through" % (HOLE_A_D, HOLE_A_TOL[0]))
     S.leader((ox + half - 1.2, oy - half + 1.2), (ox + half + 6, oy - half - 3.0), "4 x R%.0f" % CORNER_R)
     c, s_ = math.cos(math.radians(58)), math.sin(math.radians(58))
     S.leader((ox + n["bore"] / 2 * c, oy + n["bore"] / 2 * s_), (ox + half + 6, oy + 36),
@@ -511,11 +537,16 @@ def draw(solid, n, tq, path, today):
     S.hdim(ax_ - BEAM_D / 2, ax_ + BEAM_D / 2, az - 6.5, "Ø%.1f" % BEAM_D, az, dy=-1.9)
     S.hdim(ax_ - n["bore"] / 2, ax_ + n["bore"] / 2, az + 27.0,
            A_TAG if n["a_open"] else bore_txt, az + 27.0, blank=n["a_open"], dy=2.2 if n["a_open"] else 1.7)
+    bxd = ax_ - n["bore_model"] / 2 + 3.0                               # datum B on the bore's size dimension
+    ax.add_patch(plt.Polygon([(bxd, az + 27.0), (bxd - 1.4, az + 24.8), (bxd + 1.4, az + 24.8)], fc="k", ec="k", lw=0.3))
+    S.line(bxd, az + 24.8, bxd, az + 22.8, lw=0.4)
+    S.text(bxd, az + 20.5, "B", fontsize=6.5, fontweight="bold", bbox=dict(boxstyle="square,pad=0.25", fc="white",
+                                                                         ec="k", lw=0.5))
     S.hdim(ax_ - ro, ax_ + ro, az + HEIGHT + 6.0, sleeve_txt, az + HEIGHT)
     S.vdim(az + LIP, az + HEIGHT, ax_ + 7.0, "(%.1f) ref." % (HEIGHT - LIP), ax_ + 7.0, dx=1.9)
     S.leader((ax_ + 11.0, az + LIP / 2), (ax_ + 24, az - 6.5), "lip %.1f" % LIP)
     S.vdim(az, az + SAW_Z0, ax_ + half + 6.0, "%.1f +0.5/0" % SAW_Z0, ax_ + half, ax_ + ro, dx=1.9)
-    S.vdim(az + COLLAR_Z[0], az + COLLAR_Z[1], ax_ + half + 13.0, "%.0f" % COLLAR["width"], ax_ + cr, dx=1.9)
+    S.vdim(az + COLLAR_Z[0], az + COLLAR_Z[1], ax_ + half + 13.0, "(%.0f) collar" % COLLAR["width"], ax_ + cr, dx=1.9)
     S.leader((ax_ + n["bore"] / 2 + 1.0, az + SAW_Z0 + 0.3), (ax_ + half + 1.0, az + 41.5),
              "saw cut ends here, %.1f above A" % SAW_Z0)
     S.leader((ax_ + cr - 2.0, az + COLLAR_Z[1] - 2.0), (ax_ + half + 1.0, az + 47.0), "collar, top flush (phantom)")
@@ -554,7 +585,7 @@ def draw(solid, n, tq, path, today):
          "collimator barrel, largest of three diameters where MK-22b clamps it:  __________ mm\n"
          "Bore = that + %.2f, +%.2f/0.  Until it is filled in, rough no larger than Ø%.1f.\n"
          "(Photo: 27.4 +2.1/−1.8.  The STEP's bore is a placeholder, Ø%.2f.)"
-         % (BORE_OVER, BORE_TOL[0], ROUGH_BORE_MAX, PLACEHOLDER_A + BORE_OVER),
+         % (BORE_OVER, BORE_TOL[0], ROUGH_BORE_MAX, mid(PLACEHOLDER_A + BORE_OVER, BORE_TOL)),
          "collimator barrel measured %.2f mm.  Bore = that + %.2f = %s." % (n["barrel"], BORE_OVER, bore_txt)),
         ("BLANK B", n["b_open"], "H1",
          "input plate's four M4 holes, center to center across the port:\n"
@@ -586,16 +617,23 @@ def draw(solid, n, tq, path, today):
         "1. Datum A is the face on the input plate: flat within 0.02. Datum B is the bore's axis.",
         "2. Bore: %s, down to the lip, square to A within 0.03, Ra 1.6. The lip's face, cut with the bore,"
         % ("see BLANK A" if n["a_open"] else bore_txt),
-        "    parallel to A within 0.02: it sets the collimator's angle. Corner at the lip R0.2 max, so the face sits.",
+        "    parallel to A within 0.02: it sets the collimator's angle. Corner at the lip R%.1f max, so the face sits"
+        % LIP_CORNER_R,
+        "    (not a bull nose's R1.5; the finishing tool is not in the DM-1's standing list: README, \"Tools\").",
         "    Stop before the finish pass (README, \"The stop\"). Measure the bore again after the saw cut (README).",
-        "3. Sleeve %s, concentric with B within 0.05, from the flange to the end: it is the collar's seat." % sleeve_txt,
-        "4. Holes A: 4 x Ø%.1f through, on the x and y axes, centered on B within 0.1. %s."
-        % (HOLE_A_D, "Spacing: see BLANK B" if n["b_open"] else "%.2f along x, %.2f along y" % (n["sx"], n["sy"])),
+        "3. Sleeve %s, concentric with B within 0.05, from the flange to the end: it is the collar's seat."
+        % sleeve_txt,
+        "    Fillet at its base R%.1f max (T6's corner)." % SLEEVE_BASE_R,
+        "4. Holes A: 4 x Ø%.1f +%.1f/0 through (a 3/16 in. drill is fine), on the x and y axes, centered on B within 0.1."
+        % (HOLE_A_D, HOLE_A_TOL[0]),
+        "    %s." % ("Spacing: see BLANK B" if n["b_open"] else "%.2f along x, %.2f along y" % (n["sx"], n["sy"])),
         "5. Saw cut: one straight cut in the plane y = 0, through both walls, from the open end down to %.1f" % SAW_Z0,
         "    (+0.5/0) above A, 2 above the flange. Bandsaw with a stop block; kerf %.1f to %.1f. Cut it last, after"
         % SAW_W_RANGE,
         "    the bore is finished. Deburr: nothing may stand proud inside the bore or on the cut's faces.",
-        "6. Beam hole Ø%.1f through the %.1f lip, cut 0.5 deeper than the lip so the bore breaks into it." % (BEAM_D, LIP),
+        "6. Beam hole Ø%.1f through the %.1f lip, cut %.1f to %.1f deeper than the lip (inside the bore's Ø), so the bore"
+        % ((BEAM_D, LIP) + BEAM_PAST_LIP),
+        "    breaks into it.",
         "7. ISO 2768-m. Break edges 0.2 to 0.5, the bore's top edge 0.3 to 0.5. Ra 3.2 unless stated. No coating.",
         "8. Collar (bought): %s, %.0f bore, %.0f OD, %.0f wide, %s." % (
             COLLAR["name"], COLLAR["bore"], COLLAR["od"], COLLAR["width"], COLLAR["screws"].split(" (")[0]),
@@ -613,10 +651,10 @@ def draw(solid, n, tq, path, today):
                                                                                 ("Blank B", n["b_open"])))
     cells = [
         (8, "MK-22b", dict(fontsize=13, fontweight="bold")),
-        (36, "Material: 6061-T6511 (or 6061-T651)\nStock: 3-1/2 in. square bar (88.9), sawn 40 long\n"
-             "Mass %.0f g, collar not included" % (solid.Volume() * DENSITY), {}),
+        (36, "Material: 6061-T6511 (or 6061-T651)\nStock: 3-1/2 in. sq. bar, sawn 1-5/8 in. (41.3),\n"
+             "39.5 min.  Mass %.0f g, collar not included" % (solid.Volume() * DENSITY), {}),
         (100, "Two mill setups and one saw cut\nGeneral tolerance: ISO 2768-m\nScale 1:1, mm, third angle", {}),
-        (150, "State: %s\nSTEP: MK-22b.step, nominal sizes: this drawing's tolerances govern\nDrawn %s by script from the solid; "
+        (150, "State: %s\nSTEP: MK-22b.step, each toleranced size at mid-band; this drawing governs\nDrawn %s by script from the solid; "
               "Michael Keyes (117 EB) looks it over before cutting" % (state, today), {}),
     ]
     for x, s, kw in cells:
@@ -655,11 +693,16 @@ def main():
     back = measure(cq.importers.importStep(str(out / "MK-22b.step")).val())
     m = measure(solid)
     want = dict(bbox=[-FLANGE / 2, FLANGE / 2, -FLANGE / 2, FLANGE / 2, 0.0, HEIGHT],
-                bore="D%.3f along z" % n["bore"], sleeve="D%.3f along z" % SLEEVE_D,
-                holes_a=sorted([(n["sx"] / 2, 0.0), (-n["sx"] / 2, 0.0), (0.0, n["sy"] / 2), (0.0, -n["sy"] / 2)]))
+                bore="D%.3f along z" % n["bore_model"], sleeve="D%.3f along z" % SLEEVE_MODEL,
+                beam="D%.3f along z" % BEAM_D,
+                holes_a=sorted([(n["sx"] / 2, 0.0), (-n["sx"] / 2, 0.0), (0.0, n["sy"] / 2), (0.0, -n["sy"] / 2)]),
+                z_levels=[0.0, LIP, FLANGE_T, SAW_Z0, HEIGHT], kerf_y=[-SAW_W / 2, SAW_W / 2])
     saw = saw_check(solid)
     ok = (back["bbox"] == want["bbox"] and want["bore"] in back["cylinders"] and want["sleeve"] in back["cylinders"]
-          and [tuple(p) for p in back["cylinders"].get("D%.3f along z" % HOLE_A_D, [])] == want["holes_a"]
+          and want["beam"] in back["cylinders"]
+          and [tuple(p) for p in back["cylinders"].get("D%.3f along z" % HOLE_A_MODEL, [])] == want["holes_a"]
+          and back["planes"].get("z") == want["z_levels"]
+          and all(y in back["planes"].get("y", []) for y in want["kerf_y"])
           and abs(back["volume_mm3"] - m["volume_mm3"]) < 0.5 and saw["ok"])
     pdf = (out / "MK-22b.pdf").read_bytes()
     checks = dict(
@@ -677,10 +720,30 @@ def main():
         saw_cut=saw,
         collar_fit=collar_check(solid, n),
         grip=grip_check(n, tq),
-        stock=dict(bar_mm=88.9, sawn_mm=40.0, over_the_flange_a_side_mm=round((88.9 - FLANGE) / 2, 2),
-                   to_face_each_end_mm=(40.0 - HEIGHT) / 2,
-                   on_the_jan4_list="line L042: 4 in. (audit 2, P-19): two 40 mm blanks and 21.6 mm for the saw and "
-                                    "squaring"),
+        stock=dict(bar_mm=88.9, sawn_mm=round(1.625 * 25.4, 1), shortest_mm=39.5,
+                   over_the_flange_a_side_mm=round((88.9 - FLANGE) / 2, 2),
+                   faced_in_setup_A_mm=round(0.108 * 25.4, 2),
+                   faced_in_setup_B_mm=round(1.625 * 25.4 - 0.108 * 25.4 - HEIGHT, 2),
+                   source="the shop's setup A sheet (shop-exchange from-shop/MK-22b/MK-22b-setup-A.md, Dec 29): "
+                          "1-5/8 in. long with Z0 on the raw top",
+                   on_the_jan4_list="line L042: 4 in. (audit 2, P-19): two 41.3 mm blanks and about 19 mm for the "
+                                    "saw and squaring"),
+        work_zeros=dict(
+            rule="every zero on a surface that exists and can be probed (T19) before the setup's first cut",
+            setup_A="X0 Y0 the bar's center (four sides); Z0 the raw top, lowest of five readings; datum A is "
+                    "0.108 in. below it (the shop's sheet, rebuilt Dec 29 after Michael's look)",
+            setup_B="Z0 datum A, probed on a parallel's top beside the part; X0 Y0 first on the raw bar's sides, then "
+                    "again on the 84 mm edges once the 2.45 mm overhang above them is roughed off to about z 9"),
+        tools_dm1=dict(
+            source="shop-exchange to-shop/shop-info/cnc-tool-numbers.md and from-shop/MK-22b/HAAS-DM-1-TOOLING.csv",
+            face="T15 2 in. face mill",
+            outline_rough_sleeve_flange_top_bore_rough="T6 1/2 in. bull nose, flute 31.75, reach 38.1, corner R1.52",
+            beam_hole_and_outline_finish="T7 3/8 in. square, flute 25.4, reach 31.75",
+            edge_breaks="T13 1/4 in. 90 deg chamfer mill",
+            holes_a="T5 spot drill, T1 3/16 in. drill (the drawing allows %.1f +%.1f/0)" % (HOLE_A_D, HOLE_A_TOL[0]),
+            bore_finish="none standing: depth %.1f below the sleeve's end, corner R%.1f max at the lip. T6 leaves R1.52; "
+                        "T7 reaches 31.75; no boring head. A boring head from the crib or a bought 1/2 in. square end "
+                        "mill with 1-1/2 in. of flute" % (HEIGHT - LIP, LIP_CORNER_R)),
         setup_c_holder_P04="moot: setup C (the cross-drilled M4) is gone with the redraw",
         bore_stop_O8=dict(rough_no_larger_than_mm=ROUGH_BORE_MAX, photo_band_mm=list(PHOTO_BAND_A),
                           finish_to="row L8's largest reading + %.2f, +%.2f/0" % (BORE_OVER, BORE_TOL[0])),
