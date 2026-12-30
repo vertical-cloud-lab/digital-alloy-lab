@@ -1,219 +1,36 @@
-"""Picture guides for the measuring-sheet items that were unclear on the first visit (Audrey, Dec 29; readings.md).
+"""Picture guides, in 3-D, for the measuring-sheet items that were unclear on the first visit (Audrey, Dec 29;
+readings.md). Each one shows the whole machine from where a person would stand, with the part solid and the rest
+see-through, and a close-up with the calipers or tape on the part.
 
     xvfb-run -a python robot/visit2_guides.py [centering_ring tower port ground latch]   # PNGs in robot/out/img/
 
-  centering_ring_guide.png    item 4 now (Dec 24: 7): the centering ring inside the KF joint
+  centering_ring_guide.png    item 4 now (Dec 24: 7): the centering ring inside the KF joint, as a section cut
   ultrasonic_tower_guide.png  item 14 now (Dec 24: 13): the ultrasonic tower on the side door, and its cable
   chamber_port_guide.png      item 15: a spare port on the chamber for a pressure switch (robot only)
   ground_guide.png            item F6: a ground point, and ohms from it to the atomizer's frame
   latch_guide.png             item F7: which latch (the furnace lid's), and the door's knobs
 
-The KF parts are to scale (params.py's KF50 and the cone measured on 2026-12-04). The machine is schematic: its
-measured edges come from readings.py (Dec 29), the rest from the training-video model in params_r.ROOM (byu-vcl PR
-318's refined model and DAL PR 189's), whose heights above the cone run about 60 mm high against the measured lid
-knob. The other unclear items already have guides: the KF clamp (kf_clamp_guide.png) and the spare KF parts
-(kf_spares_guide.png). Dec 24 items 16 and 17 were the twist collar's only and are gone from the current sheet.
+Rendered from scene3d.py's model: the cone, its KF flange and side port, and the KF parts from the CAD (cad/parts.py,
+params.py); Mark A, the floor, the rails and the other Dec 29 readings from readings.py; the rest (the chamber,
+furnace, door, tower, latch, cabinet) estimated from photo E and the training videos, and labeled so in each image.
+The other unclear items have their own scripts: the KF clamp (kf_clamp_guide.py) and the spare KF parts
+(kf_spares_guide.py). Dec 24 items 16 and 17 were the twist collar's only and are gone from the current sheet.
 """
 
 import math
 import sys
-import textwrap
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
-
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
-import params as P  # noqa: E402
 import scene3d as S  # noqa: E402
-import readings as RD  # noqa: E402
 
-OUT = HERE / "out" / "img"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12})
-RED, BLUE, GRAY, INK, GREEN = "#c0392b", "#1f5fa8", "#777777", "#111111", "#1e8449"
-STEEL, STEEL_DK, JAW, ORING, BRASS = "#d5d9de", "#aab1b9", "#4a4f55", "#6b4226", "#a86a1c"
-PURPLE = "#6c3483"
-M = RD.M
-
-# ----------------------------------------------------------------------------------------------- helpers
-
-
-def arrow(ax, p0, p1, color=RED, lw=1.8, both=True, ms=13):
-    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="<|-|>" if both else "-|>", mutation_scale=ms, lw=lw,
-                                 color=color, shrinkA=0, shrinkB=0, zorder=12))
-
-
-def tag(ax, xy, text, color=RED, fs=13, **kw):
-    kw.setdefault("ha", "center")
-    kw.setdefault("va", "center")
-    ax.text(*xy, text, color="white", fontsize=fs, fontweight="bold", zorder=14,
-            bbox=dict(boxstyle="round,pad=0.25", fc=color, ec="none"), **kw)
-
-
-def setup(ax, xlim, ylim):
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.set_xlim(*xlim)
-    ax.set_ylim(*ylim)
-
-
-def text_block(ax, items, y=0.98, width=46, dy=0.052, x=0.02):
-    """Wrapped lines in axes fraction: items are (text, style dict). An empty text adds a small gap."""
-    ax.axis("off")
-    for text, kw in items:
-        if text == "":
-            y -= dy * 0.5
-            continue
-        style = dict(fontsize=12, color=INK, ha="left", va="top")
-        style.update(kw)
-        w = style.pop("width", width)
-        ind = style.pop("indent", 0.0)
-        wrapped = textwrap.wrap(text, w)
-        ax.text(x + ind, y, "\n".join(wrapped), transform=ax.transAxes, linespacing=1.3, **style)
-        y -= dy * len(wrapped) * style.get("fontsize", 12) / 12
-    return y
-
-
-def header(fig, title, sub, width=150):
-    fig.text(0.02, 0.975, title, fontsize=21, fontweight="bold", va="top")
-    fig.text(0.02, 0.928, "\n".join(textwrap.wrap(sub, width)), fontsize=12.5, va="top", color="#333",
-             linespacing=1.35)
-
-
-def footer(fig, text):
-    fig.text(0.02, 0.012, text, fontsize=9.5, color=GRAY, va="bottom")
-
-
-def box(ax, xy, w, h, fc="#faf6ee", ec="#c9b98f"):
-    ax.add_patch(FancyBboxPatch(xy, w, h, boxstyle="round,pad=0.01,rounding_size=0.02", transform=ax.transAxes,
-                                fc=fc, ec=ec, lw=1.0, zorder=0))
-
-
-def save(fig, name):
-    OUT.mkdir(parents=True, exist_ok=True)
-    p = OUT / name
-    fig.savefig(p, dpi=110, facecolor="white")
-    plt.close(fig)
-    print(p.relative_to(HERE.parent.parent))
-
-
-# ------------------------------------------------------------------------------- the machine, schematic
-# Heights above the floor; x from the cone's axis (right +), y back into the machine (+). Measured (readings.py):
-# the KF face, the chamber's underside and front, the handles, the knob, the rails, the door's swing. Estimated
-# (params_r.ROOM, about 60 mm taken off its heights above the cone): the chamber's top and sides, the furnace, the
-# lid, the latch, the door's place and knobs, the tower.
-FACE = M["face_to_floor"]                               # 246
-UNDER = FACE + M["chamber_bot_above_face"]              # 425: the chamber's underside
-CH = dict(x0=-403.0, x1=182.0, top=1070.0)              # the chamber (front view), D-shaped: round right end
-FUR = dict(x0=-423.0, x1=-153.0, top=1290.0)            # the furnace housing on the chamber
-LID_TOP = 1440.0
-KNOB = (M["knob"]["x"], FACE + M["chamber_bot_above_face"] + M["knob"]["above_underside"])   # (-180, 1405)
-LATCH = dict(x=-146.0, foot=1105.0, top=1255.0, keeper=1312.0)    # the draw latch on the furnace's right flat
-DOOR = dict(x=-403.0, z0=715.0, z1=1055.0, knobs=(975.0, 780.0))  # the side door (left face) and its two knobs
-TOWER_C, TOWER_L, TOWER_W, TOWER_ANG = (-535.0, 680.0), 330.0, 90.0, 45.0   # the model's box; rises to the door
-
-
-def rot_rect(c, L, W, ang_deg):
-    a = math.radians(ang_deg)
-    u, v = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
-    pts = []
-    for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-        pts.append((c[0] + s * L / 2 * u[0] + t * W / 2 * v[0], c[1] + s * L / 2 * u[1] + t * W / 2 * v[1]))
-    return pts
-
-
-def tower_end():
-    """The tower's outer end, away from the door (its axis rises toward the door at TOWER_ANG)."""
-    a = math.radians(TOWER_ANG)
-    return (TOWER_C[0] - TOWER_L / 2 * math.cos(a), TOWER_C[1] - TOWER_L / 2 * math.sin(a))
-
-
-def machine_front(ax, fade=(), hl=()):
-    """The atomizer from the front, schematic. fade: parts drawn pale; hl: parts outlined in red."""
-    def alpha(k):
-        return 0.35 if k in fade else 1.0
-
-    def ec(k):
-        return RED if k in hl else "k"
-
-    def lw(k):
-        return 2.6 if k in hl else 0.9
-
-    ax.add_patch(Rectangle((-1500, -40), 2200, 40, fc="#d9d4c7", ec="none", zorder=0))
-    ax.plot([-1500, 700], [0, 0], color="k", lw=1.0, zorder=1)
-    # the blue cabinet behind, the chamber, the furnace and its lid
-    ax.add_patch(Rectangle((-403, M["cabinet_bot"]), 745, 1460, fc="#dbe8f7", ec="#7a8ea8", lw=0.6, zorder=1,
-                           alpha=0.8))
-    ax.text(262, 1500, "blue cabinet\n(behind)", ha="center", fontsize=9.5, color="#4a6283", zorder=2)
-    ax.add_patch(Rectangle((CH["x0"], UNDER), CH["x1"] - CH["x0"], CH["top"] - UNDER, fc="#e9ecef", ec=ec("chamber"),
-                           lw=lw("chamber"), zorder=3, alpha=alpha("chamber")))
-    ax.text(-110, 880, "atomization chamber", ha="center", fontsize=11, color="#333", zorder=4)
-    ax.add_patch(Rectangle((FUR["x0"], CH["top"]), FUR["x1"] - FUR["x0"], FUR["top"] - CH["top"], fc="#cfd3d8",
-                           ec="k", lw=0.9, zorder=3, alpha=alpha("furnace")))
-    ax.text((FUR["x0"] + FUR["x1"]) / 2, 1180, "furnace", ha="center", fontsize=10.5, zorder=4)
-    lid = [(FUR["x0"] - 6, FUR["top"]), (FUR["x1"] + 6, FUR["top"]), (FUR["x1"] - 30, LID_TOP),
-           (FUR["x0"] + 30, LID_TOP)]
-    ax.add_patch(Polygon(lid, closed=True, fc="#bfc4ca", ec="k", lw=0.9, zorder=3, alpha=alpha("furnace")))
-    ax.text((FUR["x0"] + FUR["x1"]) / 2, 1360, "lid", ha="center", fontsize=10.5, zorder=4)
-    # the knob: a black ball on a stalk
-    ax.plot([KNOB[0], KNOB[0]], [KNOB[1] - 45, KNOB[1]], color="k", lw=2.0, zorder=5, alpha=alpha("knob"))
-    ax.add_patch(Circle(KNOB, 14, fc="k", ec="k", zorder=6, alpha=alpha("knob")))
-    # the draw latch on the furnace's right side: foot, lever, loop up to the keeper on the lid
-    lx = LATCH["x"]
-    ax.add_patch(Rectangle((lx - 6, LATCH["foot"] - 18), 18, 22, fc="0.45", ec="k", lw=0.6, zorder=6,
-                           alpha=alpha("latch")))
-    ax.add_patch(Rectangle((lx, LATCH["foot"]), 10, LATCH["top"] - LATCH["foot"], fc="#9aa3ad", ec=ec("latch"),
-                           lw=lw("latch"), zorder=7, alpha=alpha("latch")))
-    ax.plot([lx + 5, lx - 2, lx - 2], [LATCH["top"] - 20, LATCH["keeper"], LATCH["keeper"] + 6], color="k", lw=1.2,
-            zorder=7, alpha=alpha("latch"))
-    ax.add_patch(Rectangle((lx - 14, LATCH["keeper"]), 14, 18, fc="0.6", ec="k", lw=0.6, zorder=6,
-                           alpha=alpha("latch")))
-    # the side door on the left face (seen edge-on), its two black T knobs on the front edge
-    ax.add_patch(Rectangle((DOOR["x"] - 22, DOOR["z0"]), 22, DOOR["z1"] - DOOR["z0"], fc="#d7bde2", ec=ec("door"),
-                           lw=lw("door"), zorder=5, alpha=alpha("door")))
-    for z in DOOR["knobs"]:
-        ax.plot([DOOR["x"] - 22, DOOR["x"] - 58], [z, z], color="k", lw=2.0, zorder=8, alpha=alpha("door"))
-        ax.plot([DOOR["x"] - 58, DOOR["x"] - 58], [z - 16, z + 16], color="k", lw=4.0, zorder=8,
-                alpha=alpha("door"))
-    # the ultrasonic tower on the door, and its cable down to a low loop and away to the generator
-    ax.add_patch(Polygon(rot_rect(TOWER_C, TOWER_L, TOWER_W, TOWER_ANG), closed=True, fc="#c9b3d6",
-                         ec=ec("tower"), lw=lw("tower"), zorder=6, alpha=alpha("tower")))
-    te = tower_end()
-    low = M["tower_cable_low"]                     # the cable leaves the outer end's top, sags to 620, goes away
-    cab = [(te[0] - 12, te[1] + 30), (te[0] - 60, te[1] + 95), (te[0] - 140, low + 25), (te[0] - 230, low),
-           (te[0] - 330, low + 20), (te[0] - 450, low + 80), (te[0] - 600, low + 150)]
-    xs, ys = zip(*cab)
-    ax.plot(xs, ys, color="#333" if "cable" not in hl else RED, lw=3.0 if "cable" in hl else 2.2, zorder=6,
-            alpha=alpha("tower"), solid_capstyle="round")
-    # the cone, its handles under the chamber, the cup and its clamp
-    cone = [(-37.5, FACE), (37.5, FACE), (37.5, FACE + 10), (27.6, FACE + 12), (27.6, FACE + 52), (105, UNDER),
-            (-105, UNDER), (-27.6, FACE + 52), (-27.6, FACE + 12), (-37.5, FACE + 10)]
-    ax.add_patch(Polygon(cone, closed=True, fc="#c8ccd2", ec=ec("cone"), lw=lw("cone"), zorder=4,
-                         alpha=alpha("cone")))
-    hx = M["underside_w"] / 2
-    for s in (-1, 1):
-        ax.add_patch(Rectangle((s * hx - 9, UNDER - M["handles_drop"]), 18, M["handles_drop"], fc="0.35",
-                               ec=ec("handles"), lw=lw("handles"), zorder=5, alpha=alpha("handles")))
-    ax.add_patch(Rectangle((-38, 23), 76, FACE - 23 - 12, fc="#e4e7ea", ec="k", lw=0.7, zorder=4, alpha=alpha("cup")))
-    ax.add_patch(Rectangle((-46, FACE - 14), 92, 14, fc="#ecd9b0", ec=BRASS, lw=0.8, zorder=5, alpha=alpha("cup")))
-    # the base rails and Mark A
-    for xr in (M["rail_left_x"], M["rail_right_x"]):
-        ax.add_patch(Rectangle((xr - 20, M["rail_bot"]), 40, M["rail_top"] - M["rail_bot"], fc="0.55", ec="k", lw=0.5,
-                               zorder=4, alpha=0.8))
-    ax.plot([0, 0], [0, 1500], color=GRAY, lw=0.7, ls=(0, (8, 4, 2, 4)), zorder=2)
-    ax.plot([0], [0], marker="^", color=RED, ms=11, zorder=13)
-    ax.text(18, -28, "Mark A", color=RED, fontsize=11, fontweight="bold", va="top", zorder=13)
+M = S.M
 
 
 # --------------------------------------------------------------------------------- 1. the centering ring
 def centering_ring_guide():
     import dataclasses
-    import numpy as np
     kf = S.P.JOINT
     ZM = S.DZ
     R_, K_, O_, G_ = S.RED_H, S.INK, S.ORANGE_H, S.GREEN_H
@@ -354,7 +171,6 @@ def centering_ring_guide():
 
 # ------------------------------------------------------------------------------- 2. the ultrasonic tower
 def tower_guide():
-    import numpy as np
     R_, K_, G_, B_, P_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.PURPLE_H
     parts = S.machine(cup=False)
     for p in parts:
@@ -455,9 +271,7 @@ def tower_guide():
 def _port_examples():
     """Three kinds of spare port, in their own frame (the wall at y > 0, facing -y toward the viewer)."""
     import dataclasses
-    import numpy as np
     import pyvista as pv
-    import cadquery as cq
     import parts as PT
     wall = S.box(-75, 75, 0, 10, -45, 45)
     # a: a hex pipe plug in a threaded boss
@@ -496,8 +310,7 @@ def _port_examples():
 
 
 def port_guide():
-    import numpy as np
-    R_, K_, G_, B_, O_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.ORANGE_H
+    R_, K_, O_ = S.RED_H, S.INK, S.ORANGE_H
     parts = S.machine(cup=False)
     ch = [p for p in parts if p.key == "chamber"][0].mesh
     hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "chamber")
@@ -628,7 +441,7 @@ def _ground_kinds():
 def ground_guide():
     import numpy as np
     import pyvista as pv
-    R_, K_, G_, B_, O_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.ORANGE_H
+    R_, K_, B_, O_ = S.RED_H, S.INK, S.BLUE_H, S.ORANGE_H
     parts = S.machine(cup=False)
     ceil = 1603.0 + M["ceiling_over_top"]
     c = S.CAB
@@ -698,7 +511,7 @@ def ground_guide():
               (560, 60), color=K_, fs=11)
     S.callout(a1, v1, (0.0, 300.0, c["z1"] + 2), "the blue cabinet's top:\nwhere E3 and E4 come in", (10, 560),
               color=O_, fs=12, weight="bold")
-    S.callout(a1, v1, (S.RAIL_X[1] if hasattr(S, "RAIL_X") else 205.0, 300.0, 120.0), "the frame: a bare,\n"
+    S.callout(a1, v1, (205.0, 300.0, 120.0), "the frame: a bare,\n"
               "unpainted bolt", (600, 900), color=B_, fs=11.5, weight="bold")
     S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (560, 1190), color=R_, fs=11)
     # 2
