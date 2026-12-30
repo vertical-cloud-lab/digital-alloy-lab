@@ -211,30 +211,6 @@ def machine_front(ax, fade=(), hl=()):
 
 
 # --------------------------------------------------------------------------------- 1. the centering ring
-def _ring_meshes(kf, z_mid, cut=None, free=False):
-    """The centering ring and its O-ring in the CAD frame (z up), as pyvista meshes. cut: "quarter" (x > 0, y < 0
-    away, as the joint's section), "half" (y < 0 away) or None. free: the O-ring round (5.33), as off the joint."""
-    import cadquery as cq
-    import parts as PT
-    import pyvista as pv
-    tag_ = f"{kf.ring_id:.1f}_{z_mid:.1f}_{cut}"
-    cutter = {"quarter": cq.Workplane("XY").box(400, 400, 400).val().translate((200, -200, 0)),
-              "half": cq.Workplane("XY").box(400, 400, 400).val().translate((0, -200, 0))}.get(cut)
-
-    def build(i):
-        s = PT.kf_centring_ring(kf, z_mid)[i]
-        return s.cut(cutter) if cutter is not None else s
-    ring = S.cached(f"guide_ring_{tag_}", lambda: build(0))
-    if not free:
-        return ring, S.cached(f"guide_oring_{tag_}", lambda: build(1))
-    a = kf.oring_cs / 2
-    oring = pv.ParametricTorus(ringradius=kf.ring_od / 2 + a, crosssectionradius=a, u_res=120, v_res=40)
-    oring = oring.translate((0, 0, z_mid)).triangulate()
-    if cut == "half":
-        oring = oring.clip(normal=(0, -1, 0), origin=(0, 0.0, 0), invert=True)
-    return ring, oring
-
-
 def centering_ring_guide():
     import dataclasses
     import numpy as np
@@ -255,7 +231,7 @@ def centering_ring_guide():
 
     # 2 and 3. the joint cut open: the cone's flange, the ring and O-ring, the cup's flange and the clamp
     def joint(ring_kf, name):
-        ring, oring = _ring_meshes(ring_kf, 0.0, cut="quarter")
+        ring, oring = S.ring_meshes(ring_kf, 0.0, cut="quarter")
         clamp = [m for n, m, c in S.joint_parts(section=True) if n == "KF clamp"][0]
         cup = S.stock_parts(section=True)[0][1]
         return [S.Part("cone_flange", "cone's flange", S.cone_flange_section(), S.STEEL),
@@ -274,7 +250,7 @@ def centering_ring_guide():
     # 4. the bore: the ring alone on a bench, cut in half, the small top jaws spread inside it
     zr = kf.ring_thk / 2 + kf.recess_depth                     # the ring's mid-height when it lies flat
     bench = S.box(-75, 75, -55, 60, -5, 0)
-    ring_h, oring_h = _ring_meshes(kf, zr, cut="half", free=True)
+    ring_h, oring_h = S.ring_meshes(kf, zr, cut="half", free=True)
     rb = kf.ring_id / 2
     cal_b = S.calipers((-rb, 0.0, zr), (rb, 0.0, zr), side=(0, -1, 0), up_=(0, 0, -1), outside=False, scale=0.55)
     dim_b, mid_b = S.dim((-rb, -0.5, zr - 2.6), (rb, -0.5, zr - 2.6), (0, 0, 0), r=0.32)
@@ -285,7 +261,7 @@ def centering_ring_guide():
                   extras=S.cal_extras(cal_b) + [(dim_b, S.DIM_RED, 1.0)], size=(1000, 760), view_angle=24)
 
     # 5. across the O-ring: the whole ring, the big jaws closed on the O-ring at its widest; and its thickness
-    ring_w, oring_w = _ring_meshes(kf, zr, cut=None, free=True)
+    ring_w, oring_w = S.ring_meshes(kf, zr, cut=None, free=True)
     ro = kf.ring_od / 2 + kf.oring_cs
     cal_o = S.calipers((-ro, 0.0, zr), (ro, 0.0, zr), side=(0, 0, 1), up_=(0, -1, 0), scale=0.55,
                        jaw=0.55 * 40.0 + 14.0)

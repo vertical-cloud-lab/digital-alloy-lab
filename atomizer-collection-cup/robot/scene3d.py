@@ -231,6 +231,30 @@ def stock_parts(section=False):
     return out
 
 
+def ring_meshes(kf, z_mid, cut=None, free=False):
+    """The centering ring and its O-ring in the CAD frame (z up), as pyvista meshes. cut: "quarter" (x > 0, y < 0
+    away, as the joint's section), "half" (y < 0 away) or None. free: the O-ring round (5.33), as off the joint."""
+    import cadquery as cq
+    import parts as PT
+    pv_ = pv()
+    tag_ = f"{kf.ring_id:.1f}_{z_mid:.1f}_{cut}"
+    cutter = {"quarter": cq.Workplane("XY").box(400, 400, 400).val().translate((200, -200, 0)),
+              "half": cq.Workplane("XY").box(400, 400, 400).val().translate((0, -200, 0))}.get(cut)
+
+    def build(i):
+        s = PT.kf_centring_ring(kf, z_mid)[i]
+        return s.cut(cutter) if cutter is not None else s
+    ring = cached(f"guide_ring_{tag_}", lambda: build(0))
+    if not free:
+        return ring, cached(f"guide_oring_{tag_}", lambda: build(1))
+    a = kf.oring_cs / 2
+    oring = pv_.ParametricTorus(ringradius=kf.ring_od / 2 + a, crosssectionradius=a, u_res=120, v_res=40)
+    oring = oring.translate((0, 0, z_mid)).triangulate()
+    if cut == "half":
+        oring = oring.clip(normal=(0, -1, 0), origin=(0, 0.0, 0), invert=True)
+    return ring, oring
+
+
 # ------------------------------------------------------------------------------------- the whole machine
 def machine(cup=True):
     """Every part of the model, floor frame. cup: the stock cup hangs on the cone (with the KF joint's ring and
@@ -783,6 +807,7 @@ CAL_STEEL = (0.83, 0.85, 0.88)
 CAL_DARK = (0.13, 0.15, 0.18)
 TAPE_Y = (0.96, 0.80, 0.18)
 DIM_RED = (0.80, 0.12, 0.10)
+BLUE_DIM = (0.12, 0.37, 0.66)
 
 
 def cal_extras(c, opacity=1.0):
