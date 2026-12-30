@@ -1,12 +1,13 @@
 """The second visit's measuring sheet: only what is still needed after Audrey's readings of Dec 29.
 
-    python robot/measuring_sheet_visit2.py   # writes robot/measuring_sheet_visit2.pdf and out/img/measuring_sheet_visit2_p{1,2}.png
+    xvfb-run -a python robot/measuring_sheet_visit2.py   # writes robot/measuring_sheet_visit2.pdf and out/img/measuring_sheet_visit2_p{1,2}.png
 
 The full sheet (measuring_sheet.py) stays as it is. This one lists the questions her notes and photos left open
 (readings.md, photo_readings_2026-12-29.md), then the items still to measure, in the order someone would take them
 at the machine, each with the picture guide that shows where the tape or calipers go (out/img/*.png, from
-visit2_guides.py, kf_clamp_guide.py and kf_spares_guide.py). Item numbers are the current full sheet's. It is laid
-out as HTML with the full sheet's styles and printed with headless Chrome.
+visit2_guides.py, kf_clamp_guide.py and kf_spares_guide.py). Item numbers are the current full sheet's. Its two
+sketches are 3-D renders of scene3d.py's model, drawn to read in black and white. It is laid out as HTML with the
+full sheet's styles and printed with headless Chrome.
 """
 
 import shutil
@@ -18,8 +19,9 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import math  # noqa: E402
+
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Arc, Circle, Rectangle  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -35,90 +37,139 @@ RED, BLUE, GRAY, BRASS, PURPLE = MS.RED, MS.BLUE, MS.GRAY, MS.BRASS, "#6c3483"
 G = "robot/out/img/"
 
 
-def _lab(ax, xy, text, color="k", fs=5.4, **kw):
-    ax.text(*xy, text, color=color, fontsize=fs, zorder=9, **kw)
+def _png(fig, dpi=330):
+    """A matplotlib figure as an <img> tag (PNG, base64), for the 3-D sketches: sharper in print than an SVG whose
+    raster gets resampled at the figure's dpi."""
+    import base64
+    import io
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=dpi, bbox_inches="tight", pad_inches=0.02, facecolor="white")
+    plt.close(fig)
+    w = fig.get_size_inches()[0]
+    return (f'<img style="width:{w:.2f}in; display:block; margin:0 auto" '
+            f'src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}">')
+
+
+def _tag3(ax, view, p3, text, dxy, color, fs=6.6):
+    """A sheet tag (white on a dark box) beside a 3-D point, with a leader."""
+    import scene3d as S
+    x, y = S.px(view, p3)
+    ax.annotate(text, xy=(x, y), xytext=(x + dxy[0], y + dxy[1]), fontsize=fs, color="white", fontweight="bold",
+                ha="center", va="center", zorder=20, bbox=dict(boxstyle="round,pad=0.22", fc=color, ec="none"),
+                arrowprops=dict(arrowstyle="-", color=color, lw=0.7, shrinkA=0, shrinkB=0))
+
+
+def _lab3(ax, view, p3, text, dxy, color="k", fs=5.6, **kw):
+    import scene3d as S
+    x, y = S.px(view, p3)
+    kw.setdefault("ha", "center")
+    kw.setdefault("va", "center")
+    if math.hypot(*dxy) > 40:
+        ax.annotate(text, xy=(x, y), xytext=(x + dxy[0], y + dxy[1]), fontsize=fs, color=color, zorder=19,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
+                    arrowprops=dict(arrowstyle="-", color=color, lw=0.5, shrinkA=0, shrinkB=0), **kw)
+    else:
+        ax.text(x + dxy[0], y + dxy[1], text, fontsize=fs, color=color, zorder=19,
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85), **kw)
 
 
 def room_sketch():
-    """S1, the floor round the atomizer from above, for F1 and 14: where to look for the arm's base."""
-    fig, ax = plt.subplots(figsize=(3.75, 1.95))
-    ax.set_aspect("equal")
-    ax.axis("off")
+    """S1, the room in 3-D from the operator's side, for F1 and 14: where to look for the arm's base. Drawn to read
+    in black and white: the measured and wanted things dark, the machine see-through."""
+    import scene3d as S
+    pv = S.pv()
+    parts = S.machine(cup=False)
     wy = M["walkway_y"]
-    ax.add_patch(Rectangle((-2150, -650), 4100, 650 + wy, fc="#fdf2f0", ec="#e6a39a", lw=0, hatch="///", zorder=0))
-    ax.plot([-2150, 1950], [wy, wy], color=RED, lw=1.1, zorder=3)
-    _lab(ax, (-2130, wy - 50), "walkway: nothing fixed in front of this line (400 mm ahead of A)", RED, va="top")
-    ax.plot([M["wall_right_x"]] * 2, [-650, 1250], color="k", lw=2.0)
-    _lab(ax, (M["wall_right_x"] - 30, 1200), "right wall\n1.73 m", ha="right", va="top")
-    x0, x1 = M["rail_left_x"] - 20, M["rail_right_x"] + 20
-    ax.add_patch(Rectangle((x0, M["chamber_front_y"]), x1 - x0, 900, fc="#eef1f4", ec="k", lw=0.6, ls="--", zorder=1))
-    _lab(ax, ((x0 + x1) / 2, 640), "atomizer", ha="center", fs=5.8)
-    # the side door (hinged at its back edge, ~300 swing: measured) and the tower on it (estimated)
+    f1l, f1r = (-2050.0, -760.0, wy + 30, 650.0), (330.0, 1650.0, wy + 30, 650.0)
     r = M["door_swing_r"]
-    ax.plot([-403, -403], [128 - r, 128], color=PURPLE, lw=1.4, zorder=4)
-    ax.add_patch(Arc((-403, 128), 2 * r, 2 * r, theta1=180, theta2=270, color=PURPLE, lw=0.6, ls="--", zorder=4))
-    ax.add_patch(Rectangle((-666, -60), 263, 120, fc="#d7bde2", ec=PURPLE, lw=0.5, zorder=4))
-    MS._tag(ax, (-540, 260), "14", color=PURPLE)
-    _lab(ax, (-720, -230), "door's\nswing", PURPLE, fs=4.8, ha="right")
-    ax.add_patch(Rectangle((-640, -440), 840, 740, fc="none", ec="#555", lw=0.5, ls=":", zorder=5))
-    ax.plot([0], [0], marker="^", color=RED, ms=3.5, zorder=7)
-    _lab(ax, (25, -40), "A", RED, fs=5.8, fontweight="bold", va="top")
-    for (xa, xb), lab in (((-2050, -760), "F1 left"), ((330, 1650), "F1 right")):
-        ax.add_patch(Rectangle((xa, wy), xb - xa, 1000, fc="none", ec=BLUE, lw=1.0, ls=(0, (4, 2)), zorder=5))
-        _lab(ax, ((xa + xb) / 2, wy + 880), lab, BLUE, fs=6.2, ha="center", fontweight="bold")
-    for (x, y, z), lab in ((M["red_switch"], "red switch"), (M["outlet"], "outlet")):
-        ax.plot([x], [y], marker="s", ms=2.4, color="k", zorder=6)
-        _lab(ax, (x - 50, y), lab, fs=4.8, ha="right", va="center")
-    ax.set_xlim(-2150, 1950)
-    ax.set_ylim(-650, 1250)
-    return MS._svg(fig)
+    arc = pv.CircularArc(pointa=(S.DOOR["x"], S.DOOR["y1"] - r, 2), pointb=(S.DOOR["x"] - r, S.DOOR["y1"], 2),
+                         center=(S.DOOR["x"], S.DOOR["y1"], 2), resolution=40)
+    ex = [(S.ring_floor(*f1l, z=S.MAT["t"] + 2, w=26), (0.10, 0.10, 0.10), 1.0),
+          (S.ring_floor(*f1r, z=S.MAT["t"] + 2, w=26), (0.10, 0.10, 0.10), 1.0),
+          (S.box(f1l[0], f1l[1], f1l[2], f1l[3], 0.5, 1.5), (0.62, 0.72, 0.88), 0.55),
+          (S.box(f1r[0], f1r[1], f1r[2], f1r[3], S.MAT["t"] + 0.5, S.MAT["t"] + 1.5), (0.62, 0.72, 0.88), 0.55),
+          (arc.tube(radius=9), (0.30, 0.18, 0.40), 1.0),
+          (S.ring_floor(-640, 200, -440, 300, z=S.MAT["t"] + 3, w=9), (0.35, 0.35, 0.35), 1.0)]
+    for (x, y, z) in (M["red_switch"], M["outlet"]):
+        ex.append((S.box(x - 45, x + 45, y - 15, y + 15, z - 45, z + 45), (0.15, 0.15, 0.15), 1.0))
+        ex.append((S.cyl((x, y, 0), (x, y, z - 45), 4), (0.45, 0.45, 0.45), 1.0))
+    cam = ((-1350, -4200, 3000), (-420, 80, 300), (0, 0, 1))
+    v = S.render(parts, cam, highlight=("tower",), solid=("floor", "mat", "markA", "markA_line", "walkway",
+                                                          "walkway_line", "rails", "feet", "wall_base", "hoses",
+                                                          "couplings"),
+                 hide=("walls",), ghost=dict(cabinet=0.18, chamber=0.25, furnace=0.2, lid=0.2, door=0.35, cable=0.6,
+                                             knob=0.5, door_knobs=0.5, hmi=0.25, cone=0.3, handles=0.3, latch=0.3),
+                 extras=ex, size=(1600, 880), view_angle=34, gray=True)
+    fig = plt.figure(figsize=(3.75, 2.06))
+    ax = fig.add_axes([0, 0, 1, 1])
+    S.show(ax, v, crop=(0, 40, 1600, 880))
+    _lab3(ax, v, (-2000, wy - 10, 10), "walkway: nothing fixed in front of this line (400 mm ahead of A)", (330, 95),
+          color="#7b1f17", fs=5.4)
+    _tag3(ax, v, ((f1l[0] + f1l[1]) / 2, (f1l[2] + f1l[3]) / 2, 2), "F1 left", (-260, -170), "#1b4f8a", fs=6.8)
+    _tag3(ax, v, ((f1r[0] + f1r[1]) / 2, (f1r[2] + f1r[3]) / 2, 12), "F1 right", (60, -230), "#1b4f8a", fs=6.8)
+    _tag3(ax, v, (-610, 0, 600), "14", (-30, -230), "#4a235a")
+    _lab3(ax, v, (S.DOOR["x"] - 212, S.DOOR["y1"] - 212, 2), "door's\nswing", (-120, 90), color="#4a235a", fs=5.2)
+    _lab3(ax, v, (0, -60, 2), "A", (25, 55), color="#7b1f17", fs=6.4, fontweight="bold")
+    _lab3(ax, v, (M["wall_right_x"], -200, 160), "right wall 1.73 m", (-20, 70), fs=5.2)
+    _lab3(ax, v, (-2600, wy + 200, 2), "left wall: 3.685 m from A", (40, -60), fs=5.0, ha="left")
+    for (x, y, z), lab, d in ((M["red_switch"], "red switch", (-150, 20)), (M["outlet"], "outlet", (-150, -60))):
+        _lab3(ax, v, (x, y, z + 45), lab, d, fs=5.0)
+    _lab3(ax, v, (200, -440, 2), "S2's area", (110, 60), color="#333", fs=5.0)
+    S.close(v)
+    return _png(fig)
 
 
 def close_sketch():
-    """S2, close up at Mark A from above, for 1, 2b, 3, 6, 16 and Q2."""
-    fig, ax = plt.subplots(figsize=(3.75, 2.35))
-    ax.set_aspect("equal")
-    ax.axis("off")
+    """S2, close up at Mark A in 3-D, for 1, 2b, 3, 6, 16 and Q2: the floor under the cone from the front left."""
+    import scene3d as S
+    pv = S.pv()
+    parts = S.machine(cup=False)
     wy = M["walkway_y"]
-    ax.add_patch(Rectangle((-650, wy - 40), 990, 40, fc="#fdf2f0", ec="#e6a39a", lw=0, hatch="///", zorder=0))
-    ax.plot([-650, 340], [wy, wy], color=RED, lw=1.1, zorder=3)
-    _lab(ax, (-640, wy + 12), "walkway", RED, fs=5.0)
-    # the rails, from 4 mm behind the axis back (460 left, 205 right; their width is a guess)
-    for xr in (M["rail_left_x"], M["rail_right_x"]):
-        ax.add_patch(Rectangle((xr - 20, M["rail_front_y"]), 40, 260, fc="#d5d8dc", ec="#555", lw=0.5, zorder=2))
-    _lab(ax, (M["rail_left_x"] + 26, 230), "left rail", fs=4.8)
-    _lab(ax, (M["rail_right_x"] - 26, 230), "right\nrail", fs=4.8, ha="right")
-    MS._tag(ax, (M["rail_left_x"], -45), "6", color=RED)
-    _lab(ax, (M["rail_left_x"] + 32, -45), "its front end", RED, fs=4.8, va="center")
-    # the support plate on the floor (3), cut back to x 55 clear of the hoses
-    S = K.SUPPORT
-    ax.add_patch(Rectangle((S["x0"], -S["half_w"]), 55 - S["x0"], 2 * S["half_w"], fc="#fdebd0", ec=BRASS, lw=0.7,
-                           zorder=3))
-    ax.plot([-330, S["x0"] + 15], [-205, -S["half_w"]], color=RED, lw=0.5, zorder=4)
-    MS._tag(ax, (-345, -215), "3", color=RED)
-    _lab(ax, (-320, -215), "the plate's floor: 225 left\nto 55 right, 152 deep", BRASS, fs=4.8, va="center")
-    # the toggle's sweep (16), 95-130 under the KF face
-    ax.add_patch(Rectangle((-210, -140), 210, 265, fc="none", ec=PURPLE, lw=0.8, ls=":", zorder=4))
-    MS._tag(ax, (-235, 165), "16", color=PURPLE)
-    _lab(ax, (-205, 165), "the toggle sweeps here,\n95-130 under the face", PURPLE, fs=4.8, va="center")
-    # the hoses (1): 66-184 right of A; their spread front to back isn't known
-    ax.add_patch(Rectangle((M["coupling_r"], -45), 184 - M["coupling_r"], 90, fc="#cfe2f3", ec=BLUE, lw=0.5,
-                           hatch="....", zorder=3))
-    MS._tag(ax, (125, 75), "1", color=BLUE)
-    _lab(ax, (125, -60), "hoses\nspread?", BLUE, fs=4.8, ha="center", va="top")
-    # 2b: the level across A both ways; Q2: how far ahead the mat starts, at A and at the plate's left corner
-    ax.plot([-300, 300], [0, 0], color="#1e8449", lw=1.0, zorder=5)
-    ax.plot([0, 0], [-300, 300], color="#1e8449", lw=1.0, zorder=5)
-    MS._tag(ax, (-300, 18), "2b", color="#1e8449")
-    for xq in (0.0, S["x0"]):
-        MS._arrow(ax, (xq, -S["half_w"] - 4), (xq, wy + 4), color="#777", lw=0.6)
-    _lab(ax, (8, -330), "Q2: to the mat?", "#555", fs=4.8)
-    ax.add_patch(Circle((0, 0), K.CLAMP3["od"] / 2, fc="#ecd9b0", ec=BRASS, lw=0.5, zorder=6))
-    ax.plot([0], [0], marker="^", color=RED, ms=4, zorder=7)
-    _lab(ax, (16, -14), "A", RED, fs=6, fontweight="bold", va="top")
-    ax.set_xlim(-650, 340)
-    ax.set_ylim(wy - 40, 262)
-    return MS._svg(fig)
+    Sp = K.SUPPORT
+    face = M["face_to_floor"]
+    lv = (0.22, 0.48, 0.30)
+    ex = [(S.box(-300, 300, -14, 14, 0, 26), lv, 0.85), (S.box(-14, 14, -300, 300, 0, 26), lv, 0.45),       # 2b
+          (S.box(Sp["x0"], 55.0, -Sp["half_w"], Sp["half_w"], 0.3, 2.0), (0.80, 0.62, 0.35), 0.55),       # 3
+          (S.ring_floor(Sp["x0"], 55.0, -Sp["half_w"], Sp["half_w"], z=2.0, w=6), (0.45, 0.30, 0.10), 1.0),
+          (S.box(-210, 0, -140, 125, face - 130, face - 95), (0.55, 0.40, 0.68), 0.30),                     # 16
+          (pv.merge([S.ring_floor(-210, 0, -140, 125, z=face - 130, w=4)]), (0.30, 0.18, 0.40), 1.0)]
+    for xq in (0.0, Sp["x0"]):                                                                             # Q2
+        ex.append((S.arrow((xq, -Sp["half_w"] - 6, 12), (xq, wy + 6, 12), r=2.2), (0.30, 0.30, 0.30), 1.0))
+    ex.append((S.arrow((S.COUPLING["x"] + 30, -70, 90), (S.COUPLING["x"] + 30, 70, 90), r=2.6, both=True),
+               (0.12, 0.28, 0.55), 1.0))                                                                  # 1: spread?
+    cam = ((-1250, -1250, 1000), (-170, 40, 110), (0, 0, 1))
+    rail_front = S.box(M["rail_left_x"] - 20, M["rail_left_x"] + 20, M["rail_front_y"], 110, M["rail_bot"],
+                       M["rail_top"])
+    ex.append((rail_front, (0.10, 0.10, 0.10), 1.0, dict(edges=True)))
+    v = S.render(parts, cam, highlight=("hoses", "couplings"), solid=("floor", "mat", "markA", "markA_line",
+                                                                       "walkway", "walkway_line", "rails", "feet",
+                                                                       "tape670", "cone_flange", "side_port"),
+                 hide=("walls", "wall_base", "furnace", "lid", "latch", "knob", "tower", "cable", "door",
+                       "door_knobs", "hmi"),
+                 ghost=dict(cabinet=0.22, chamber=0.22, cone=0.35, handles=0.35), extras=ex, size=(1600, 1000),
+                 view_angle=31, gray=True)
+    fig = plt.figure(figsize=(3.75, 2.34))
+    ax = fig.add_axes([0, 0, 1, 1])
+    S.show(ax, v, crop=(0, 0, 1600, 1000))
+    _lab3(ax, v, (-560, wy - 5, 10), "walkway", (-10, 45), color="#7b1f17", fs=5.4)
+    _tag3(ax, v, (S.COUPLING["x"] + 30, 0, 90), "1", (120, -60), "#1b4f8a")
+    _lab3(ax, v, (S.COUPLING["x"] + 30, 70, 90), "hoses: spread\nfront to back?", (200, -150), color="#1b4f8a",
+          fs=5.2)
+    _tag3(ax, v, (-300, 0, 26), "2b", (-110, -20), "#1e5631")
+    _tag3(ax, v, (Sp["x0"] + 40, -Sp["half_w"], 2), "3", (-140, 90), "#7d4e0f")
+    _lab3(ax, v, (Sp["x0"] + 40, -Sp["half_w"], 2), "the plate's floor: 225 left\nto 55 right, 152 deep",
+          (-140, 160), color="#7d4e0f", fs=5.0)
+    _tag3(ax, v, (M["rail_left_x"], M["rail_front_y"], M["rail_top"]), "6", (-90, -110), "#7b1f17")
+    _lab3(ax, v, (M["rail_left_x"], 60, M["rail_top"]), "left rail:\nits front end", (-150, -10), color="#7b1f17",
+          fs=5.0)
+    _tag3(ax, v, (-210, -140, face - 95), "16", (-150, -100), "#4a235a")
+    _lab3(ax, v, (-210, -140, face - 95), "the toggle sweeps here,\n95-130 under the face", (-120, -160),
+          color="#4a235a", fs=5.0)
+    _lab3(ax, v, (0, (-Sp["half_w"] + wy) / 2, 12), "Q2: to the mat?", (95, 30), color="#333", fs=5.2)
+    _lab3(ax, v, (0, -40, 2), "A", (30, 30), color="#7b1f17", fs=6.6, fontweight="bold")
+    _lab3(ax, v, (M["rail_right_x"], 300, M["rail_top"]), "right rail", (60, -40), fs=5.0)
+    S.close(v)
+    return _png(fig)
 
 
 # (#, title, how, tool, guide, blanks)
@@ -226,8 +277,8 @@ left rail (item 6).</li>
 <li><b>Tools:</b> 5 m tape, 150 mm calipers, multimeter, phone, flashlight; a few drill bits will do as feeler gauges.</li>
 </ul></div>
 <div class="row">
-<div class="fig" style="flex:1">{s1}<b>S1</b> From above, the operator at the bottom: F1, where to look for the arm's base; 14, the ultrasonic tower (estimated); dotted, S2's area.</div>
-<div class="fig" style="flex:1">{s2}<b>S2</b> Close up at Mark A: 2b, the level both ways; 3, the support plate's floor; 16, where the toggle opens; 6, the left rail's front end; 1, the hoses.</div>
+<div class="fig" style="flex:1">{s1}<b>S1</b> The room in 3-D, seen from the operator's side: F1, where to look for the arm's base; 14, the ultrasonic tower (estimated); dotted, S2's area.</div>
+<div class="fig" style="flex:1">{s2}<b>S2</b> Close up at Mark A, in 3-D from the front left: 2b, the level both ways; 3, the support plate's floor; 16, where the toggle opens; 6, the left rail's front end; 1, the hoses.</div>
 </div>
 <h2>Quick answers: no tools needed</h2>
 {table_quick()}

@@ -188,8 +188,9 @@ def plan(c):
                                 S.bar_floor((x0, y0), (x1, y1), w=16, z=S.MAT["t"] + 2),
                                 S.bar_floor((x0, y1), (x1, y0), w=16, z=S.MAT["t"] + 2)]))
     door_r = M["door_swing_r"]
-    arc = pv.CircularArc((S.DOOR["x"], S.DOOR["y1"] - door_r, 2), (S.DOOR["x"] - door_r, S.DOOR["y1"], 2),
-                         (S.DOOR["x"], S.DOOR["y1"], 2), resolution=40)
+    arc = pv.CircularArc(pointa=(S.DOOR["x"], S.DOOR["y1"] - door_r, 2),
+                         pointb=(S.DOOR["x"] - door_r, S.DOOR["y1"], 2), center=(S.DOOR["x"], S.DOOR["y1"], 2),
+                         resolution=40)
     room_x = [(S.ring_floor(*f1l, z=S.MAT["t"] + 2, w=22), S.hexc((0.12, 0.37, 0.66)), 1.0),
               (S.ring_floor(*f1r, z=S.MAT["t"] + 2, w=22), S.hexc((0.12, 0.37, 0.66)), 1.0),
               (S.box(f1l[0], f1l[1], f1l[2], f1l[3], 0.5, 1.5), (0.55, 0.70, 0.90), 0.45),
