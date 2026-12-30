@@ -13,10 +13,16 @@
   the strokes with no pulse show whether the lot runs free through the slit (then fit the shutter, parts.csv M3s).
 - dose_spread_test: 20 dose-and-spread cycles with the real powder; each dose weighed; coefficient of variation < 15 %.
 - chain_proof_test: operate each safety device alone and check the chain opens and re-arms (a stuck contact is only
-  revealed by operating its own device alone; ftctl.interlock).
+  revealed by operating its own device alone; ftctl.interlock), and that the lid's own input (LID_CLOSED) reads it.
+
+Each routine runs outside Supervisor.run(), so it brings its own safe stop: a fault or an exception inside it (the lid
+opened, the E-stop pressed, a thermocouple lost, Ctrl-C) runs Supervisor.safe_stop, as run() would, before it is raised
+to the caller (the C-38 recheck: before this a fault left the heaters on, and the stall-margin test took a lid fault for
+a stall and carried on).
 """
 from __future__ import annotations
 
+import functools
 import math
 import statistics
 from dataclasses import replace
@@ -26,6 +32,27 @@ import numpy as np
 
 from .faults import Code, Fault
 from .scanprog import Layer
+
+
+def _safe_stop_on_fault(routine):
+    """Run a commissioning routine as run() runs a build: any fault or exception raised inside it goes through
+    sup.safe_stop (the list stopped, EMOFF, both stages stopped, the vibrator and the heaters off, the state STOPPED)
+    and is then raised to the caller. A Ctrl-C is an OPERATOR_STOP."""
+    @functools.wraps(routine)
+    def guarded(sup, *args, **kwargs):
+        try:
+            return routine(sup, *args, **kwargs)
+        except Fault as f:
+            f.t = f.t or sup.clock.now()
+            sup.safe_stop(f)
+            raise
+        except KeyboardInterrupt:
+            sup.safe_stop(Fault(Code.OPERATOR_STOP, f"Ctrl-C in {routine.__name__}", sup.clock.now()))
+            raise
+        except BaseException as e:
+            sup.safe_stop(Fault(Code.INTERNAL_ERROR, f"{routine.__name__}: unexpected: {e!r}", sup.clock.now()))
+            raise
+    return guarded
 
 
 def ladder_layer(P_W: float = 50.0, v_mm_s: float = 500.0, x0: float = 8.0, y: float = 0.0, length: float = 5.0,
@@ -78,6 +105,7 @@ def fit_focus(dz_mm, widths_um, tol_mm: float = FOCUS_TOL_MM) -> dict:
                 rayleigh_mm=math.sqrt(w0sq / c) if w0sq > 0 else float("nan"), why=why)
 
 
+@_safe_stop_on_fault
 def focus_ladder(sup, dz_mm=None, P_W: float = 50.0, v_mm_s: float = 500.0,
                  x0: float = 8.0, pitch: float = 1.5) -> List[dict]:
     """One 5 mm line per plate height, stacked in y, starting x0 mm off the field centre. The plate must be bare
@@ -106,6 +134,7 @@ def focus_ladder(sup, dz_mm=None, P_W: float = 50.0, v_mm_s: float = 500.0,
     return out
 
 
+@_safe_stop_on_fault
 def hot_piston_test(sup, strokes: int = 10, stroke_mm: float = 15.0,
                     currents=(1.0, 0.6, 0.45, 0.35, 0.3, 0.25, 0.2, 0.15)) -> dict:
     """Run after HEAT (plate and block at 200 C). Returns stroke times and the stall margin."""
@@ -116,16 +145,20 @@ def hot_piston_test(sup, strokes: int = 10, stroke_mm: float = 15.0,
         times.append(sup.move(m.piston, bottom, mo.piston_step_speed))
         times.append(sup.move(m.piston, top, mo.piston_step_speed))
     lowest_ok = None
-    for frac in currents:
-        m.piston.set_run_current(frac)
-        try:
-            sup.move(m.piston, bottom, mo.piston_step_speed)
-            sup.move(m.piston, top, mo.piston_step_speed)
-            lowest_ok = frac
-        except Fault:
-            m.piston.clear_flags()
-            break
-    m.piston.set_run_current(1.0)
+    try:
+        for frac in currents:
+            m.piston.set_run_current(frac)
+            try:
+                sup.move(m.piston, bottom, mo.piston_step_speed)
+                sup.move(m.piston, top, mo.piston_step_speed)
+                lowest_ok = frac
+            except Fault as f:
+                if f.code != Code.STAGE_FAULT:   # a stall is a STAGE_FAULT; the lid, the E-stop or anything else is
+                    raise                        # not, and ends the test (C-38 recheck)
+                m.piston.clear_flags()
+                break
+    finally:
+        m.piston.set_run_current(1.0)
     thrust = getattr(m.piston, "thrust_N", 100.0)
     res = dict(strokes=strokes, stroke_mm=stroke_mm, mean_stroke_s=statistics.mean(times),
                spread_stroke_s=max(times) - min(times), lowest_current_that_moved=lowest_ok,
@@ -142,6 +175,7 @@ def layer_mass_g(plate_d_mm: float = 39.8, layer_mm: float = 0.030, rho_kg_m3: f
     return math.pi * plate_d_mm ** 2 / 4 * layer_mm * packing * rho_kg_m3 * 1e-6
 
 
+@_safe_stop_on_fault
 def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
                      pulses: Iterable[float] = (0.0, 0.03, 0.06, 0.11, 0.16, 0.25), repeats: int = 3,
                      target_layers: float = 2.0, free_flow_layers: float = 0.5) -> dict:
@@ -202,6 +236,7 @@ def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
     return res
 
 
+@_safe_stop_on_fault
 def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_limit: float = 0.15) -> dict:
     """The hopper doses and spreads over the plate lowered by one layer each cycle; the operator (or a balance)
     weighs what reaches the overflow cup each cycle. Pass if the coefficient of variation is under cv_limit.
@@ -221,10 +256,15 @@ def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_li
     return res
 
 
+@_safe_stop_on_fault
 def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
                      operate: Optional[Callable[[str, bool], None]] = None, timeout: float = 120.0) -> List[dict]:
     """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
-    operate(device, open) is the operator (or the simulation)."""
+    operate(device, open) is the operator (or the simulation).
+
+    The lid also has its own input, LID_CLOSED, which is what stops the stages and the heaters before the laser is armed
+    (C-38). Its row carries lid_input: True if LID_CLOSED read low with the lid open (and a LID_INPUT warning if not: an
+    input stuck closed, which the chain's own test can't show)."""
     sup.m.laser.emission(False)
     sup.armed = False                    # the chain is about to open on purpose
     sup.chain_test = True                # and so are the lid and the E-stop: no lid or E-stop fault during the test
@@ -234,9 +274,16 @@ def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
             sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
             operate(dev, True)
             dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
+            row = dict(device=dev, opened_chain=dropped)
+            if dev == "lid":
+                row["lid_input"] = sup.wait_until(lambda: not sup.snap["LID_CLOSED"], 1.0, poll=0.2)
+                if not row["lid_input"]:
+                    sup.log.event("warning", "LID_INPUT", "the lid was opened and LID_CLOSED still read closed: the "
+                                                          "lid's own input (or its opto channel) is stuck, so an open "
+                                                          "lid would not stop the stages or the heaters before arming")
             operate(dev, False)
             sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
-            out.append(dict(device=dev, opened_chain=dropped))
+            out.append(row)
     finally:
         sup.chain_test = False
     return out

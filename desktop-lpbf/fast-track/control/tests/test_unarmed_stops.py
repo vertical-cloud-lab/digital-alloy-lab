@@ -170,3 +170,144 @@ def test_the_chain_proof_test_still_opens_each_device(rig):
     out = commission.chain_proof_test(r.sup, operate=lambda dev, opened: setattr(r.w, attr[dev], not opened))
     assert [o["opened_chain"] for o in out] == [True] * 4
     assert r.sup.chain_test is False                  # the exemption ends with the test
+
+
+# ---------------------------------------------------------------------------------------------- the Dec 30 recheck
+# Found by checking the fix from the code (audit-dec26/recheck/c38-recheck.md): places where the stages or the heaters
+# still went on with the lid open or the E-stop in.
+
+def ready(rig):
+    r = rig()
+    r.sup.connect()
+    r.sup.startup()
+    return r
+
+
+def on_move(r, n, fn):
+    """fn(world) 50 ms into the supervisor's n-th stage move from now (1 = the next)."""
+    move = r.sup.move
+    count = {"n": 0}
+
+    def counted(ax, *a, **k):
+        count["n"] += 1
+        if count["n"] == n:
+            r.w.at(r.clock.now() + 0.05, fn)
+        return move(ax, *a, **k)
+    r.sup.move = counted
+
+
+@pytest.mark.parametrize("fn", [open_lid, press_estop], ids=["lid", "estop"])
+def test_the_stall_margin_test_does_not_take_the_lid_or_the_estop_for_a_stall(rig, fn):
+    """hot_piston_test caught every fault in its stall-margin strokes as a stall: with the lid opened (or the E-stop
+    pressed) on the first of them it returned a result (no current moved the piston) and left the heaters on."""
+    r = ready(rig)
+    on_move(r, 21, fn)                                # after the 10 full strokes (20 moves): the first at 100 %
+    with pytest.raises(Fault) as e:
+        commission.hot_piston_test(r.sup)
+    assert e.value.code == Code.INTERLOCK_OPEN
+    assert not r.m.io.out["HEAT_EN"] and not r.m.plate.running and not r.sup.heating
+    assert not r.m.piston.busy() and r.m.piston.run_current == 1.0
+    assert r.sup.sm.state == S.STOPPED and r.sup.fault.code == Code.INTERLOCK_OPEN
+
+
+def test_a_commissioning_routine_stops_everything_on_a_lid_fault(rig):
+    """A routine runs outside run(), so nothing made the safe stop: the lid opened during a focus-ladder line left the
+    heaters on and the list running. Now each routine runs safe_stop before the fault reaches the caller."""
+    r = ready(rig)
+    start = r.m.scan.start
+    count = {"n": 0}
+
+    def start_then_open():
+        count["n"] += 1
+        start()
+        if count["n"] == 2:
+            r.w.at(r.clock.now() + 0.002, open_lid)
+    r.m.scan.start = start_then_open
+    with pytest.raises(Fault) as e:
+        commission.focus_ladder(r.sup)
+    assert e.value.code == Code.INTERLOCK_OPEN and "lid open" in e.value.message
+    assert not r.m.io.out["HEAT_EN"] and not r.m.plate.running and not r.m.block.running
+    assert not r.w.list_busy and not r.sup.scanning and not r.sup.armed
+    assert not r.m.piston.busy() and not r.m.recoater.busy()
+    assert r.sup.sm.state == S.STOPPED
+    assert [ev["code"] for ev in r.log.events if ev["kind"] == "fault"] == ["INTERLOCK_OPEN"]
+
+
+def test_a_move_of_ones_own_stops_the_heaters_too(rig):
+    """A person's own call to move() (a jog from a shell) has no safe stop around it: the move stopped its stage, and
+    the heaters stayed on although the fault said they were stopped. The check now stops them before it raises."""
+    r = homed(rig())
+    r.sup.heaters(True)
+    r.sup.wait_until(lambda: False, 2 * K1_PICKUP_S)
+    x0 = r.m.recoater.position()
+    r.w.at(r.clock.now() + 0.3, open_lid)
+    with pytest.raises(Fault) as e:
+        r.sup.move(r.m.recoater, x0 + 60.0, 20.0)
+    assert e.value.code == Code.INTERLOCK_OPEN and "heaters are stopped" in e.value.message
+    assert not r.m.io.out["HEAT_EN"] and not r.m.plate.running and not r.sup.heating
+    assert not r.m.recoater.busy() and not r.m.piston.busy()
+
+
+def reset_chain(r):
+    r.w.press_reset()
+    r.sup.poll()
+    assert r.sup.snap["SAFETY_OK"] and not r.sup.heating and not r.sup.armed
+
+
+def test_an_estop_in_a_cold_bench_move_stops_the_stage_once_the_chain_is_reset(rig):
+    """The heaters off and the laser not armed, so neither K1 nor the armed check sees the E-stop, and FT-1 has no
+    ESTOP_OK input: the recoater ran all 60 mm. The E-stop is in the safety chain, and the safety relay holds it open:
+    a move begun with the chain closed now stops when it opens."""
+    r = homed(rig())
+    reset_chain(r)
+    x0 = r.m.recoater.position()
+    r.w.at(r.clock.now() + 0.3, press_estop)
+    with pytest.raises(Fault) as e:
+        r.sup.move(r.m.recoater, x0 + 60.0, 20.0)
+    assert e.value.code == Code.INTERLOCK_OPEN and "safety chain opened" in e.value.message
+    assert not r.m.recoater.busy() and abs(r.m.recoater.position() - x0) < 12.0
+    assert r.sup.moving == 0 and r.sup._chain_at_move is False
+
+
+def test_a_lid_opened_and_shut_inside_one_poll_of_a_move_is_still_seen(rig):
+    """LID_CLOSED is read at each poll and not latched, so a lid open for less than a poll is missed on its own input.
+    With the chain closed the safety relay latches it, and the move stops on that."""
+    r = homed(rig())
+    reset_chain(r)
+    x0 = r.m.recoater.position()
+
+    def bounce(w):                                    # the relay drops in its own response time (G9SE: tens of ms),
+        w.lid_closed = False                          # inside the simulator's step, which runs the chain only once
+        w._safety()
+        w.lid_closed = True
+    r.w.at(r.clock.now() + 0.31, bounce)              # between two of the move's 50 ms polls
+    with pytest.raises(Fault) as e:
+        r.sup.move(r.m.recoater, x0 + 60.0, 20.0)
+    assert "safety chain opened" in e.value.message and not r.m.recoater.busy()
+
+
+def test_a_move_begun_with_the_chain_open_is_not_stopped_by_it(rig):
+    """The other side of that rule: a powder test with the key off, the chain open before the move, or turned off
+    between two moves, is not an E-stop."""
+    r = homed(rig())
+    reset_chain(r)
+    r.w.key_on = False
+    r.clock.sleep(0.1)                                # nothing polls while the key goes off
+    x0 = r.m.recoater.position()
+    r.sup.move(r.m.recoater, x0 + 20.0, 20.0)
+    assert abs(r.m.recoater.position() - (x0 + 20.0)) < 0.05
+
+
+def test_the_chain_proof_test_finds_a_stuck_lid_input(rig):
+    """C-38 rests on LID_CLOSED, and the daily proof test only watched the chain: with the lid's input stuck closed it
+    passed, and an open lid would then stop nothing before arming. Its lid row now says whether the input followed."""
+    r = ready(rig)
+    attr = {"estop": "estop_ok", "key": "key_on", "lid": "lid_closed", "beam_tube": "tube_closed"}
+    out = commission.chain_proof_test(r.sup, operate=lambda dev, o: setattr(r.w, attr[dev], not o))
+    assert [o.get("lid_input") for o in out] == [None, None, True, None]
+    snapshot = r.m.io.snapshot
+    r.m.io.snapshot = lambda: dict(snapshot(), LID_CLOSED=True)
+    out = commission.chain_proof_test(r.sup, operate=lambda dev, o: setattr(r.w, attr[dev], not o))
+    assert all(o["opened_chain"] for o in out)       # the chain's own test still passes
+    assert [o.get("lid_input") for o in out] == [None, None, False, None]
+    assert [ev["code"] for ev in r.log.events if ev["kind"] == "warning"].count("LID_INPUT") == 1

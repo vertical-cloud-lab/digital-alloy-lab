@@ -102,6 +102,7 @@ class Supervisor:
         self.moving = 0                 # stage moves this supervisor has commanded and is waiting on (move())
         self.chain_test = False         # commission.chain_proof_test: the lid and the E-stop are opened on purpose
         self._t_heat = -1e9             # when HEAT_EN last went on (K1_PICKUP_S)
+        self._chain_at_move = False     # the safety chain was closed as the stage move under way began (move())
         self.snap: dict = {}
         self.outputs = {}
         self.stop_request: Optional[str] = None
@@ -357,21 +358,45 @@ class Supervisor:
         arm(), after the heat-up and the homing, and nothing read LID_CLOSED.
 
         The lid has its own input. The E-stop has one only where the I/O list carries ESTOP_OK (PR 510); without it
-        an E-stop shows as the heater contactor off while heat is commanded (K1_ON: the E-stop's third contact), so
-        an E-stop pressed with the heaters off and the laser not armed is not seen here."""
+        an E-stop shows as the heater contactor off while heat is commanded (K1_ON: the E-stop's third contact), or,
+        in a stage move begun with the safety chain closed, as the chain opening (SAFETY_OK low: the E-stop is in the
+        chain, and the safety relay holds it open until SAFETY RESET). An E-stop pressed with the heaters off, the
+        laser not armed and the chain open already (never reset, or the key off) is still not seen here.
+
+        Each fault stops both stages, the vibrator and the heaters before it is raised (_halt), so they are stopped
+        whoever catches it: run()'s safe stop, a commissioning routine, or a person's own call to move()."""
         state = self.sm.state
         if not s["LID_CLOSED"]:
             if state in LID_STATES or self.armed or self.heating or self.moving:
-                raise Fault(Code.INTERLOCK_OPEN, f"lid open (LID_CLOSED low) in {state.value}: the stages and the "
-                                                 "heaters are stopped", t)
+                raise self._halt(Fault(Code.INTERLOCK_OPEN, f"lid open (LID_CLOSED low) in {state.value}: the stages "
+                                                            "and the heaters are stopped", t))
             self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is commanded")
         if not s.get("ESTOP_OK", True):
-            raise Fault(Code.INTERLOCK_OPEN, f"E-stop pressed (ESTOP_OK low) in {state.value}: the stages and the "
-                                             "heaters are stopped", t)
+            raise self._halt(Fault(Code.INTERLOCK_OPEN, f"E-stop pressed (ESTOP_OK low) in {state.value}: the stages "
+                                                        "and the heaters are stopped", t))
         if self.heating and not s["K1_ON"] and t - self._t_heat >= K1_PICKUP_S:
-            raise Fault(Code.INTERLOCK_OPEN, f"heater contactor K1 is off with heat commanded, in {state.value}: the "
-                                             "E-stop is pressed (its third contact), or K1 or its coil supply has "
-                                             "failed. The stages and the heaters are stopped", t)
+            raise self._halt(Fault(Code.INTERLOCK_OPEN, f"heater contactor K1 is off with heat commanded, in "
+                                                        f"{state.value}: the E-stop is pressed (its third contact), "
+                                                        "or K1 or its coil supply has failed. The stages and the "
+                                                        "heaters are stopped", t))
+        if self.moving and self._chain_at_move and not s["SAFETY_OK"] and not self.armed:
+            # armed, the block after this check takes it
+            raise self._halt(Fault(Code.INTERLOCK_OPEN, f"safety chain opened (SAFETY_OK low) in a stage move in "
+                                                        f"{state.value}, the lid closed: the E-stop, the key, the "
+                                                        "beam tube or a temperature switch. The stages and the "
+                                                        "heaters are stopped", t))
+
+    def _halt(self, fault: Fault) -> Fault:
+        """C-38 recheck: the stages, the vibrator and the heaters stopped now, for a lid or E-stop fault about to be
+        raised; the state and the log are left to whoever catches it. Returns the fault."""
+        for name, fn in (("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
+                         ("vibrator off", lambda: self.set_out("VIBRATOR", False)),
+                         ("heaters off", lambda: self.heaters(False))):
+            try:
+                fn()
+            except Exception as e:                               # noqa: BLE001
+                self.log.event("error", "HALT_STEP", f"{name}: {e}")
+        return fault
 
     def _check_sta(self, t, sta: int, ready: bool = True):
         if sta & (1 << STA_BACK_REFLECTION):
@@ -423,6 +448,7 @@ class Supervisor:
         self.moving += 1
         try:
             self.poll()                 # C-38: the lid and the E-stop are asked about before the stage is commanded
+            self._chain_at_move = bool(self.snap.get("SAFETY_OK"))      # and the chain opening on the way, if closed
             ax.move_abs(target, speed, accel, wait=False)
             if not self.wait_until(lambda: not ax.busy(), planned + mo.move_timeout_margin_s):
                 raise Fault(Code.STAGE_FAULT, f"{ax.name}: move to {target:.3f} mm overran {planned:.2f} s",
@@ -435,6 +461,7 @@ class Supervisor:
             raise
         finally:
             self.moving -= 1
+            self._chain_at_move = False
         self._check_axes(self.clock.now())
         err = ax.position() - target
         if abs(err) > 0.05:
