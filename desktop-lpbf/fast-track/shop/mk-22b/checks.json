@@ -1,6 +1,6 @@
 {
  "made_by": "shop/mk-22b/mk22b.py",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "design": "plain round sleeve, one saw cut across both walls, bought two-piece clamp collar (Sterling, Dec 29)",
  "blanks": {
   "A": "open",
@@ -111,7 +111,7 @@
  "drawing": {
   "file": "MK-22b.pdf",
   "pages": 1,
-  "bytes": 62881
+  "bytes": 63308
  },
  "saw_cut": {
   "pieces_at_z_20": 2,
@@ -144,55 +144,67 @@
   "order": "M4 screws first (collar off), then the collar, then the collimator; the M4 heads stay reachable with the collar on, so the adapter can come off the plate without loosening the collimator"
  },
  "grip": {
-  "model": "sleeve_fea.py (CalculiX, linear, a quarter of the piece, the collar half as a rigid ring free to rock)",
+  "model": "sleeve_fea.py (CalculiX, linear, a quarter of the piece, the collar half as a rigid ring free to rock and to slide along the sleeve)",
   "nearest_run_barrel_mm": 27.0,
   "radial_clearance_mm": [
    0.015,
    0.025
   ],
-  "finger_stiffness": "96 kN of squeeze per mm the crown closes, mid-band",
+  "finger_stiffness": "51 kN of squeeze per mm the crown closes, mid-band",
   "torque": {
-   "set_Nm": 1.5,
-   "never_over_Nm": 2.25,
-   "hold_needs_Nm": 1.46,
-   "body_limit_Nm": 2.3,
+   "set_Nm": 1.0,
+   "never_over_Nm": 1.25,
+   "hold_needs_Nm": 0.84,
+   "body_limit_Nm": 1.46,
    "rule": "set = what the loosest bore needs to hold, rounded up to 0.25 N m; never over = where the finger's body reaches 140 MPa (half of yield), rounded down; interpolate on the barrel diameter (mk22b.py does)",
    "table": [
     {
      "barrel_mm": 25.6,
      "first_touch_Nm": [
-      0.85,
-      1.41
+      0.38,
+      0.63
      ],
-     "hold_needs_Nm": 1.66,
-     "body_limit_Nm": 2.66,
-     "set_Nm": 1.75,
-     "never_over_Nm": 2.5
+     "hold_needs_Nm": 0.91,
+     "body_limit_Nm": 1.66,
+     "set_Nm": 1.0,
+     "never_over_Nm": 1.5,
+     "body_MPa_at_never_over": {
+      "dry_K": 126,
+      "oiled_K": 169
+     }
     },
     {
      "barrel_mm": 27.0,
      "first_touch_Nm": [
-      0.73,
-      1.21
+      0.34,
+      0.56
      ],
-     "hold_needs_Nm": 1.46,
-     "body_limit_Nm": 2.3,
-     "set_Nm": 1.5,
-     "never_over_Nm": 2.25
+     "hold_needs_Nm": 0.84,
+     "body_limit_Nm": 1.46,
+     "set_Nm": 1.0,
+     "never_over_Nm": 1.25,
+     "body_MPa_at_never_over": {
+      "dry_K": 120,
+      "oiled_K": 160
+     }
     },
     {
      "barrel_mm": 29.5,
      "first_touch_Nm": [
-      0.51,
-      0.84
+      0.26,
+      0.43
      ],
-     "hold_needs_Nm": 1.09,
-     "body_limit_Nm": 1.54,
-     "set_Nm": 1.25,
-     "never_over_Nm": 1.5
+     "hold_needs_Nm": 0.7,
+     "body_limit_Nm": 1.05,
+     "set_Nm": 0.75,
+     "never_over_Nm": 1.0,
+     "body_MPa_at_never_over": {
+      "dry_K": 133,
+      "oiled_K": 178
+     }
     }
    ],
-   "tool": "a torque screwdriver covering 1 to 3 N m with a 5 mm hex bit (not on the Jan 4 list: check 117 EB first)"
+   "tool": "a torque screwdriver whose range takes 0.75 to 1.00 N m (a 0.3 to 1.2 N m one does), with a 5 mm hex bit (not on the Jan 4 list: check 117 EB first)"
   },
   "holds": {
    "contact_each_finger_N": 333,
@@ -203,8 +215,8 @@
   },
   "evenness": {
    "fingers": "the two fingers close the same (symmetry), as long as the two screws are brought up together in steps; check the collar's two split gaps match within 0.1 mm",
-   "along_the_band": "free to rock, the band's top closes 1.46 x its bottom: the grip starts on the two crown lines (the middle of each finger, on +-y) at the sleeve's open end and spreads down as the screws come up; full-length contact would take 3.4/5.7 N m, past the limit, and is not needed",
-   "around": "the crowns close, the edges at the cut hardly move (0.0018 against 0.0122 mm at 1 kN): the barrel is held on two lines along y and kept within the clearance along x"
+   "along_the_band": "not even, a departure from the brief: free to rock, the band's top closes 2.11 x its bottom, so the grip is two line contacts on the crowns (the middle of each finger, on +-y) just under the bore's top edge break, spreading down as the screws come up; full-length contact would take 3.6/6.0 N m, past the limit",
+   "around": "the crowns close, the edges at the cut hardly move (0.0039 against 0.0263 mm at 1 kN): the barrel is held on two lines along y and kept within the clearance along x"
   },
   "square": {
    "how": "push the collimator down until its front face sits on the lip, and hold it there while the screws come up: the lip face (parallel to A within 0.02, cut with the bore) sets its angle",
@@ -213,13 +225,18 @@
   },
   "stress": {
    "per_kN_of_squeeze_MPa": {
-    "finger_body": 36.6,
-    "saw_cut_root": 92.5,
-    "band": 57.1,
-    "flange": 34.2
+    "finger_body": 57.5,
+    "saw_cut_root": 113.5,
+    "band": 55.8,
+    "flange": 52.0
    },
-   "at_set_torque_finger_body_MPa": 92,
-   "note": "the saw cut's square end is a stress raiser (the model's sharp corner reads about 2.5 x the body); the torque limit keeps the body at half of yield so that corner stays near yield at worst, in a part clamped a few times"
+   "finger_body_MPa_per_kN_here": 57.5,
+   "at_set_torque_finger_body_MPa": 96,
+   "at_never_over_finger_body_MPa": {
+    "dry": 120,
+    "oiled": 160
+   },
+   "note": "the saw cut's square end is a stress raiser: the model's sharp corner reads about 2.0 x the body, a flag rather than a number in a linear model. At the never-over torque that corner may yield locally the first time it is clamped; in 6061 under a steady load that only blunts the corner, and the body stays under half of yield (58 to 65 % if the screws are oiled). Clamp it a few times, not hundreds"
   }
  },
  "stock": {

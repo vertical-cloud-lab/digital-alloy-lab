@@ -15,8 +15,11 @@ from the open end down to z = SAW_Z0 (2 mm above the flange). The cut makes two 
 symmetry (x -> -x, and y -> -y with the load) one quarter, x >= 0 and y >= 0, stands for the whole piece. The flange is
 drawn as a plain 42 x 42 x 8 quarter block (its corner radius and the M4 holes do nothing to the fingers), fixed on
 its plate face. The collar's half ring (steel, 11 mm of radial wall against the finger's 2.7 to 4.7 mm of aluminum) is
-taken as rigid: the finger's outer face over the collar's band is tied to one rigid body that may move in y and rock
-about x, which is what a collar half held by two screws does.
+taken as rigid: the finger's outer face over the collar's band is tied to one rigid body that may move in y, move
+along z and rock about x, which is what a collar half held by two screws does. Nothing holds the collar along the
+sleeve: it has no shoulder, and its two halves rise together, so the screws carry nothing in z. (The first version,
+Dec 29, also held the band's z. That restraint carried 1.4 kN of made-up axial force per kN of squeeze and made the
+finger look about twice as stiff as it is. The independent check of the redraw caught it.)
 
 Case A, the collar's push: a force on the rigid body along -y, free to rock. It gives the finger's stiffness and the
 tilt of its band (how much more the top closes than the bottom).
@@ -50,6 +53,7 @@ BODY_LIMIT = 140.0                        # MPa in the finger's body: half of yi
 # safety factor 2, shared by the two fingers' contact with the barrel
 PULL, MU, SAFETY = 50.0, 0.15, 2.0
 K_NUT, SCREW_D = 0.20, 6.0                # torque = K d F, black-oxide M6 as supplied, dry
+K_OILED = 0.15                            # black-oxide screws often come lightly oiled: up to a third more tension
 H_FINE, H_COARSE = 0.9, 3.0               # mesh sizes, mm
 
 
@@ -137,7 +141,7 @@ def run_case(name, bore_r, pts, els, case, value):
     L += ["*MATERIAL, NAME=AL6061", "*ELASTIC", "%g, %g" % (E_AL, NU_AL), "*SOLID SECTION, ELSET=EALL, MATERIAL=AL6061",
           "*RIGID BODY, NSET=BAND, REF NODE=%d, ROT NODE=%d" % (ref, rot),
           "*BOUNDARY", "BASE, 1, 3, 0.0", "SYMX, 1, 1, 0.0", "SYMY, 2, 2, 0.0",
-          "REF, 1, 1, 0.0", "REF, 3, 3, 0.0", "ROT, 2, 3, 0.0",
+          "REF, 1, 1, 0.0", "ROT, 2, 3, 0.0",
           "*STEP", "*STATIC"]
     if case == "A":
         L += ["*CLOAD", "%d, 2, %g" % (ref, -value)]
@@ -286,28 +290,34 @@ def main():
     v = subprocess.run(["ccx", "-v"], capture_output=True, text=True).stdout.strip().splitlines()
     import gmsh
     doc = dict(made_by="shop/mk-22b/sleeve_fea.py", solver=(v[-1] if v else "ccx"), mesher="gmsh %s" % gmsh.__version__,
-               model=__doc__.split("\n\n")[2].replace("\n", " "), band_mm=list(BAND), saw=dict(width_mm=SAW_W, stops_at_z_mm=SAW_Z0),
+               model=[q for q in __doc__.split("\n\n") if q.startswith("The model.")][0].replace("\n", " "), band_mm=list(BAND), saw=dict(width_mm=SAW_W, stops_at_z_mm=SAW_Z0),
                material=dict(E_MPa=E_AL, nu=NU_AL, yield_MPa=YIELD_AL), mesh_size_mm=[H_FINE, H_COARSE],
                bore=dict(over_barrel_mm=BORE_OVER, tolerance_mm=[BORE_TOL, 0.0]),
                holding=dict(fiber_pull_N=PULL, friction=MU, safety=SAFETY,
                             contact_each_finger_N=round(PULL * SAFETY / MU / 2.0)),
-               torque_rule=dict(K=K_NUT, screw_mm=SCREW_D, screws=2, squeeze_per_finger="2 x screw tension"),
+               torque_rule=dict(K=K_NUT, K_if_oiled=K_OILED, screw_mm=SCREW_D, screws=2, squeeze_per_finger="2 x screw tension"),
                barrels=results)
     rows = []
     for r in results:
         hold = max(c["hold"]["torque_Nm"] for c in r["clearances"].values())
         lim = min(c["body_limit"]["torque_Nm"] for c in r["clearances"].values())
         first = [c["first_touch"]["torque_Nm"] for c in r["clearances"].values()]
+        never = math.floor(lim * 4) / 4.0
+        body = r["case_A_one_kN_per_finger_free_to_rock"]["mises_MPa_per_kN"]["finger_body"]
+        at_never = lambda k: round(body * 2 * never / (k * SCREW_D / 1000.0) / 1000.0)    # noqa: E731
         rows.append(dict(barrel_mm=r["barrel_mm"], first_touch_Nm=[min(first), max(first)], hold_needs_Nm=hold,
-                         body_limit_Nm=lim, set_Nm=math.ceil(hold * 4) / 4.0, never_over_Nm=math.floor(lim * 4) / 4.0))
+                         body_limit_Nm=lim, set_Nm=math.ceil(hold * 4) / 4.0, never_over_Nm=never,
+                         body_MPa_at_never_over=dict(dry_K=at_never(K_NUT), oiled_K=at_never(K_OILED))))
     doc["torque"] = dict(rule="set = what the loosest bore needs to hold, rounded up to 0.25 N m; never over = where the "
                               "finger's body reaches %d MPa (half of yield), rounded down; interpolate on the barrel "
                               "diameter (mk22b.py does)" % BODY_LIMIT, by_barrel=rows)
     (HERE / "fea.json").write_text(json.dumps(doc, indent=1) + "\n")
     for t in rows:
-        print("barrel %.2f: first touch %.2f-%.2f N m, hold needs %.2f, body limit %.2f -> set %.2f, never over %.2f"
+        print("barrel %.2f: first touch %.2f-%.2f N m, hold needs %.2f, body limit %.2f -> set %.2f, never over %.2f "
+              "(body at never over %d MPa dry, %d oiled)"
               % (t["barrel_mm"], t["first_touch_Nm"][0], t["first_touch_Nm"][1], t["hold_needs_Nm"], t["body_limit_Nm"],
-                 t["set_Nm"], t["never_over_Nm"]))
+                 t["set_Nm"], t["never_over_Nm"], t["body_MPa_at_never_over"]["dry_K"],
+                 t["body_MPa_at_never_over"]["oiled_K"]))
     for r in results:
         for k, c in r["clearances"].items():
             print("barrel %.2f wall %.2f c %s: first %.2f N m, hold %.2f N m (body %d MPa), full %.1f N m, limit %.2f N m, "

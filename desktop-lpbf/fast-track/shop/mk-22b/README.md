@@ -15,10 +15,11 @@ wait for the two numbers.
 | File | What it is |
 |---|---|
 | [`MK-22b.pdf`](MK-22b.pdf) | The drawing: one letter page at 1:1, with Blank A and Blank B marked in yellow and the collar drawn in phantom |
-| [`MK-22b.step`](MK-22b.step) | The finished piece, saw cut included: 84 x 84 x 36 mm, 169 g. Its bore (Ø27.03) and holes A (70.00 apart) are placeholders until the blanks are filled |
+| [`MK-22b.step`](MK-22b.step) | The finished piece, saw cut included: 84 x 84 x 36 mm, 169 g. Its bore (Ø27.03) and holes A (70.00 apart) are placeholders until the blanks are filled. It is drawn at nominal sizes (the sleeve at 35.00, the bore at its low limit), so program to the drawing's tolerances |
 | [`mk22b.py`](mk22b.py) | Makes both, plus `checks.json` |
 | [`sleeve_fea.py`](sleeve_fea.py), [`fea.json`](fea.json) | CalculiX model of the sawn sleeve under the collar, which sets the screw torque |
 | [`checks.json`](checks.json) | The numbers behind this page |
+| [`independent-check.md`](independent-check.md) | A second reviewer's check of the redraw (Dec 29), and what was done with each item. It found the FEA's axial restraint, which had set the torque too high |
 
 Part frame, as on the drawing: z 0 is the face on the input plate (datum A), the sleeve points up, and the bore is
 the z axis. x runs along the input stack, away from the scan head. The saw cut lies in the plane y = 0.
@@ -39,8 +40,9 @@ BLANK_B = (70.10, 69.90, 7.0)
 ```
 
 Then run `python3 mk22b.py` in this folder (first, once: `python3 -m pip install cadquery matplotlib`). It rewrites
-the drawing, the STEP and `checks.json`, reads the STEP back against the drawing's numbers, and checks that the cut
-leaves two fingers above z 10 and one ring below. It stops if a number is outside what the part can take (A outside
+the drawing, the STEP and `checks.json`. It reads the STEP back for its outline, its height, the sleeve, the bore and
+holes A (not yet the Ø18, the lip, the flange's thickness or the cut's end), and checks that the cut leaves two
+fingers above z 10 and one ring below. It stops if a number is outside what the part can take (A outside
 25.6 to 29.5 mm, a spacing outside 66 to 74 mm). Either blank can be filled before the other.
 
 ## Stock
@@ -56,6 +58,8 @@ leaves two fingers above z 10 and one ring below. It stops if a number is outsid
 **A. Plate face up.**
 - Hold: vise, the blank on parallels, jaws on the bar's sides, 12 mm or more standing above the jaws.
 - Zero: X and Y on the bar's center. Z on the faced top (datum A).
+- Tools: a face mill or fly cutter, a 1/2 in. end mill, a boring head for the Ø18, and (once Blank B is in) a
+  center drill and a Ø4.5 drill.
 - Cut: face it clean (2 mm nominal, flat within 0.02). Mill the 84.0 x 84.0 outline with R4 corners, 10 deep. Bore
   the Ø18 beam hole 3.5 deep (0.5 past the lip, so the bore breaks into it cleanly). Holes A can be drilled here,
   Ø4.5 and 12 deep, once Blank B is in; they come through when setup B clears the stock.
@@ -65,23 +69,30 @@ leaves two fingers above z 10 and one ring below. It stops if a number is outsid
 **B. Sleeve end up.**
 - Hold: flip it. Datum A goes down on parallels, jaws on the flange's edges. There is only 8 mm of edge, and the raw
   bar above it overhangs the jaws by 2.45 mm a side until it is cut away. Keep the jaw tops below the flange's upper
-  face: soft jaws with a 7 mm step, or parallels that leave 6 to 7 mm in the jaws. Take light radial cuts.
+  face: soft jaws with a 7 mm step, or parallels that leave 6 to 7 mm in the jaws. Take light radial cuts. If holes A
+  are drilled in this setup, keep the parallels (or the jaws' step) within 4.75 mm of the flange's edge, so the drill
+  comes out over air: each hole's outer edge is 4.75 mm in from the edge.
 - Zero: X and Y on the same center as setup A (probe the outline). Z 0 on top of the parallels.
 - Cut: face to 36.0. Mill the Ø35.00 −0.02/−0.06 sleeve down to the flange (z 8.0); it is the collar's seat.
-  Rough the bore to Ø25.0 or less, down to the lip (3.0 above A). **Stop**
+  Rough the bore to Ø25.0 or less, down to about 3.2 above A, leaving the lip's face for the finish pass. **Stop**
   ([below](#the-stop-before-the-bore-audit-2-o-8)). Finish the bore to the lip and keep the lip's face clean, since
   it sets the collimator's angle. Break the bore's top edge 0.3 to 0.5. Drill holes A to Blank B if setup A didn't.
 - Tools: 1/2 in. end mill, a boring head, and a Ø4.5 drill.
-- Before unclamping, measure the bore's diameter at the top, the middle and near the lip, and its depth (33.0).
-  Also check 36.0, 8.0 and the sleeve's diameter. Once the part is out, the bore can't be picked up as truly again.
+- Before unclamping, measure the bore's diameter at the top, the middle and near the lip, with a bore gauge or a
+  three-point internal micrometer (a telescoping gauge is marginal for a 0.02 band). Check the depth (33.0, for
+  reference), 36.0, 8.0 and the sleeve's diameter. Once the part is out, the bore can't be picked up as truly again.
 
 **Saw cut, last.**
 - One straight cut in the plane y = 0, through both walls, from the open end down to **10.0 above datum A (+0.5/0)**,
   which is 2 mm above the flange.
-- On the vertical bandsaw, stand the part on a flange edge with the sleeve's axis horizontal along the feed and the
-  cut line on the blade. Clamp it to an angle plate or in a vise on the saw table, and set a stop block so the blade
+- Scribe the line first. On the vertical bandsaw, stand the part on an x edge of the flange (a face at x = ±42), so
+  the plane y = 0 is vertical, with the sleeve's axis horizontal along the feed and the cut line on the blade. Clamp it to an angle plate or in a vise on the saw table, and set a stop block so the blade
   stops at 10.0. Kerf: whatever the blade cuts, 1.0 to 1.6 mm. Check that the blade stays clear of the flange.
 - Deburr the cut's faces and the bore by hand, and blow out the chips. Nothing may stand proud inside the bore.
+- **Measure the bore again** across the cut (along y) and along it (along x), at the top and about 12 mm above A.
+  Sawing a bored sleeve into two fingers can let them spring. Write the four numbers down. If any is under the
+  barrel (Blank A), or more than 0.05 over it, stop and ask before the collimator goes in: the torque is worked out for
+  at most 0.05 over.
 
 There is no setup C, so audit 2's holder rule P-04 no longer applies.
 
@@ -95,12 +106,12 @@ There is no setup C, so audit 2's holder rule P-04 no longer applies.
 
 **Why the fit changed.** The collimator must slide in by hand and rest on the lip. It can't come to the shop
 because it is fixed to the laser's fiber, so the bore is made to the number and never pressed. The old drawing's
-+0.10 (+0.05/0) was set for an M4 across a 1.5 mm slit. A collar closing a sleeve sawn into two fingers is far
-stiffer. [`sleeve_fea.py`](sleeve_fea.py) gives about 96 kN of squeeze per millimeter a finger closes. With the old
-fit, the collar would need 4 to 6 kN per finger just to reach the barrel, with 150 to 225 MPa at the finger's root,
-before it gripped at all. At +0.03 (+0.02/0), a sliding fit like H7/f7 and the low end of what audit 2's optics
-helper suggested, that falls to 1 to 2 kN. It needs a 0.01 mm micrometer on the barrel (row L8 now says so) and a
-boring head on the bore.
++0.10 (+0.05/0) was set for an M4 across a 1.5 mm slit. A collar closing a sleeve sawn into two fingers is much
+stiffer. [`sleeve_fea.py`](sleeve_fea.py) gives about 51 kN of squeeze per millimeter a finger closes, mid-band, on a
+27.0 barrel. With the old fit, the collar would need 1.9 to 2.8 kN per finger just to reach the barrel, with 108 to
+161 MPa in the finger's body (the limit set here is 140), before it gripped at all. At +0.03 (+0.02/0), a sliding fit
+like H7/f7 and the low end of what audit 2's optics helper suggested, that falls to 0.56 to 0.94 kN. It needs a 0.01 mm
+micrometer on the barrel (row L8 now says so) and a boring head on the bore.
 
 If the collimator won't go in by hand, don't force it. Open the bore 0.01 mm at a time: indicate the bore true
 again, or lap it by hand.
@@ -111,9 +122,9 @@ again, or lap it by hand.
 |---|---|
 | Collar | **Climax Metal Products GM2C-35-B**: steel, black oxide, two-piece, 35 mm bore, 57 mm OD, 15 mm wide, two M6 x 16 socket head screws supplied (the maker's equal of Ruland's MSP-35-F). Read live at Motion on Dec 29: in stock, about $25 |
 | Where | Its split on the saw cut, its top face flush with the sleeve's end (z 21 to 36) |
-| Clearance | 3.0 mm radially and 9 mm axially from the M4 heads on the Ø70 circle. A 3 mm hex key straight down onto an M4 head clears it by 4.8 mm. The collar's 5 mm key comes in from the side, about 17 mm above the flange |
-| Torque | **By the barrel diameter (Blank A), from `fea.json`**: 25.6 mm, set 1.75 N·m, never over 2.5; 27.0 mm, set 1.5, never over 2.25; 29.5 mm, set 1.25, never over 1.5. `mk22b.py` interpolates and prints the figure on the drawing once A is in |
-| Tool | A torque screwdriver covering 1 to 3 N·m with a 5 mm hex bit. It isn't on the Jan 4 list, so check 117 EB first |
+| Clearance | 3.0 mm radially and 9 mm axially from the M4 heads on the Ø70 circle. A 3 mm hex key straight down onto an M4 head clears it by 4.8 mm. The collar's 5 mm key comes in from the side, about 18 mm above the flange |
+| Torque | **By the barrel diameter (Blank A), from `fea.json`**: 25.6 mm, set 1.00 N·m, never over 1.50; 27.0 mm, set 1.00, never over 1.25; 29.5 mm, set 0.75, never over 1.00. `mk22b.py` interpolates and prints the figure on the drawing once A is in |
+| Tool | A torque screwdriver whose range takes 0.75 to 1.00 N·m (a 0.3 to 1.2 N·m one does), with a 5 mm hex bit. It isn't on the Jan 4 list, so check 117 EB first |
 
 Each figure is much less than the collar's own seating torque, which is a figure for gripping a solid shaft. Fitting
 it:
@@ -126,16 +137,26 @@ it:
 5. Clamp the fiber cable to the frame within 300 mm of the collimator.
 
 **What the check says** (`checks.json` → `grip`, `fea.json`; CalculiX, linear, a quarter of the piece, the collar
-half taken as a rigid ring free to rock):
+half taken as a rigid ring free to rock and to slide along the sleeve):
 
-- **It closes.** At 1.5 N·m on a 27.0 barrel, each finger is squeezed with about 2.5 kN: enough to close the
-  loosest bore and still press 333 N on the barrel. The finger's body is then at about 90 MPa, a third of 6061-T6's
-  yield. The never-over figure keeps it under half of yield. The cut's square end is a stress raiser, about 2.5
-  times the body in the model, so don't go past the never-over figure.
-- **Evenly, as far as a split sleeve can.** The two fingers close by the same amount if the two screws come up
-  together. Along the collar's 15 mm, the top closes about 1.46 times as much as the bottom, so the grip starts on
-  two lines at the sleeve's open end (the middle of each finger, on ±y) and spreads down. Full-length contact would
-  take 3.4 to 5.7 N·m, past the limit, and isn't needed.
+- **Corrected Dec 30.** The first run held the collar half still along the sleeve's axis, which nothing in the
+  assembly does. That restraint carried 1.4 kN of made-up axial force per kN of squeeze and made the finger look
+  about twice as stiff as it is. The independent check of the redraw caught it, by hand calculation and by re-running
+  the model without it. The torques above are from the corrected model, which matches that re-run exactly. They
+  are lower than the first figures (1.25 to 1.75 set, 1.5 to 2.5 never over). At those never-over figures the
+  finger's body would have reached 73 to 78 % of yield.
+- **It closes.** At 1.00 N·m on a 27.0 barrel, each finger is squeezed with about 1.7 kN: enough to close the
+  loosest bore (0.05 over the barrel) and still press at least 333 N on the barrel. The finger's body is then at
+  about 96 MPa, a third of 6061-T6's yield. At the never-over figure it is at 120 to 133 MPa, under half of yield.
+  The cut's square end is a stress raiser, about twice the body in the model, so don't go past the never-over figure.
+- **If the screws are oiled.** The figures take K = 0.20, a dry screw. Black-oxide screws often come lightly oiled
+  (K about 0.15), and then the same torque gives a third more squeeze: 160 to 178 MPa in the body at the never-over
+  figure, 58 to 65 % of yield and still elastic. The set torque then holds with more margin.
+- **Evenly between the fingers, not along the band.** The two fingers close by the same amount if the two screws
+  come up together. Along the collar's 15 mm, the top closes about 2.1 times as much as the bottom, so the grip is two
+  line contacts on the crowns (the middle of each finger, on ±y), just under the bore's top edge break, spreading
+  down as the screws come up. Full-length contact would take 3.6 to 6.0 N·m, past the limit. That falls short of
+  the brief's "closes evenly"; it is a question for the look-over below.
 - **It holds the collimator and its fiber.** 333 N per finger at a friction of 0.15 resists about 100 N along the
   barrel and 1.35 N·m of twist. That is twice a 50 N snag on the fiber cable. The clamp is on the barrel's front 33
   mm, and nothing touches the fiber or its boot.
@@ -150,6 +171,9 @@ half taken as a rigid ring free to rock):
 - The bore at +0.03 (+0.02/0) on a boring head, and the sleeve at Ø35.00 −0.02/−0.06: are those comfortable on your
   machine?
 - Holding setup B by the 8 mm flange edge.
+- The grip is two line contacts at the top of the bore, not even along the 15 mm band (above). It holds the
+  collimator with a safety of 2 against a 50 N snag on the fiber. Is that acceptable, or would you rather lower the
+  collar, or make the band longer?
 - Anything on the drawing that would make you stop.
 
 ## Older files (not this piece)

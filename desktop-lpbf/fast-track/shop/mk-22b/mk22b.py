@@ -78,8 +78,8 @@ PLACEHOLDER_A = 27.00                      # the barrel diameter the repo's mode
 PLACEHOLDER_B = (70.0, 70.0)
 PHOTO_BAND_A = (25.6, 29.5)                # 27.4 +2.1/-1.8 from the calibrated photo (lo_parts.py, COLL)
 BORE_OVER, BORE_TOL = 0.03, (0.02, 0.0)    # bore = barrel + 0.03, tolerance +0.02/0: a hand-sliding fit (H7/f7-like).
-#   Was + 0.10 +0.05/0 under the M4 boss. sleeve_fea.py: with that much, closing the gap takes 4 to 6 kN per finger
-#   and 150 to 225 MPa at the finger's root before the collar grips at all.
+#   Was + 0.10 +0.05/0 under the M4 boss. sleeve_fea.py: with that much, closing the gap takes 1.9 to 2.8 kN per finger
+#   and 108 to 161 MPa in the finger's body (on a 27.0 barrel; the limit is 140) before the collar grips at all.
 ROUGH_BORE_MAX = 25.0                      # safe before Blank A is known: under the photo band's 25.6
 SPACING_OK = (66.0, 74.0)                  # what the 84 mm flange and an M4 head (dia 7) allow
 DENSITY = 2.70e-3                          # g/mm3, 6061
@@ -229,17 +229,26 @@ def grip_check(n, tq):
     f = tq["fea"]
     near = min(f["barrels"], key=lambda r: abs(r["barrel_mm"] - n["barrel"]))
     a = near["case_A_one_kN_per_finger_free_to_rock"]
+    runs = sorted(f["barrels"], key=lambda r: r["barrel_mm"])
+    body_kN = float(np.interp(n["barrel"], [r["barrel_mm"] for r in runs],
+                              [r["case_A_one_kN_per_finger_free_to_rock"]["mises_MPa_per_kN"]["finger_body"] for r in runs]))
+    kk = f["torque_rule"]["K"]
+
+    def at(torque, k):                      # finger body MPa at this torque: squeeze = 2 x T / (K d)
+        return round(body_kN * 2 * torque / (k * f["torque_rule"]["screw_mm"] / 1000) / 1000)
     c_lo, c_hi = BORE_OVER / 2, (BORE_OVER + BORE_TOL[0]) / 2
     eng = HEIGHT - LIP
     return dict(
-        model="sleeve_fea.py (CalculiX, linear, a quarter of the piece, the collar half as a rigid ring free to rock)",
+        model="sleeve_fea.py (CalculiX, linear, a quarter of the piece, the collar half as a rigid ring free to rock "
+              "and to slide along the sleeve)",
         nearest_run_barrel_mm=near["barrel_mm"],
         radial_clearance_mm=[c_lo, c_hi],
         finger_stiffness="%.0f kN of squeeze per mm the crown closes, mid-band" % (1.0 / a["crown_closure_mm"]["crown_middle"]),
         torque=dict(set_Nm=tq["set_Nm"], never_over_Nm=tq["never_over_Nm"], hold_needs_Nm=tq["hold_needs_Nm"],
                     body_limit_Nm=tq["body_limit_Nm"], rule=f["torque"]["rule"], table=tq["table"],
-                    tool="a torque screwdriver covering 1 to 3 N m with a 5 mm hex bit (not on the Jan 4 list: check "
-                         "117 EB first)"),
+                    tool="a torque screwdriver whose range takes %.2f to %.2f N m (a 0.3 to 1.2 N m one does), with a "
+                         "5 mm hex bit (not on the Jan 4 list: check 117 EB first)"
+                         % (min(r["set_Nm"] for r in tq["table"]), max(r["set_Nm"] for r in tq["table"]))),
         holds=dict(contact_each_finger_N=f["holding"]["contact_each_finger_N"],
                    axial_N=round(f["holding"]["friction"] * 2 * f["holding"]["contact_each_finger_N"]),
                    against="the fiber cable snagged with %d N, safety %.0f, friction %.2f; clamp the cable to the "
@@ -250,10 +259,10 @@ def grip_check(n, tq):
         evenness=dict(
             fingers="the two fingers close the same (symmetry), as long as the two screws are brought up together in "
                     "steps; check the collar's two split gaps match within 0.1 mm",
-            along_the_band="free to rock, the band's top closes %.2f x its bottom: the grip starts on the two crown "
-                           "lines (the middle of each finger, on +-y) at the sleeve's open end and spreads down as "
-                           "the screws come up; full-length contact would take %s N m, past the limit, and is not "
-                           "needed" % (a["top_over_bottom"], "/".join("%.1f" % c["full_length_contact"]["torque_Nm"]
+            along_the_band="not even, a departure from the brief: free to rock, the band's top closes %.2f x its "
+                           "bottom, so the grip is two line contacts on the crowns (the middle of each finger, on +-y) "
+                           "just under the bore's top edge break, spreading down as the screws come up; full-length "
+                           "contact would take %s N m, past the limit" % (a["top_over_bottom"], "/".join("%.1f" % c["full_length_contact"]["torque_Nm"]
                                                                        for c in near["clearances"].values())),
             around="the crowns close, the edges at the cut hardly move (%.4f against %.4f mm at 1 kN): the barrel is "
                    "held on two lines along y and kept within the clearance along x" % (
@@ -266,12 +275,16 @@ def grip_check(n, tq):
                  "%.0f mm the bore holds it; at the work plane that moves the field by f x tilt (%.2f mm at f 254), "
                  "which the calibration grid takes out" % (eng, 254 * (BORE_OVER + BORE_TOL[0]) / eng)),
         stress=dict(per_kN_of_squeeze_MPa=a["mises_MPa_per_kN"],
-                    at_set_torque_finger_body_MPa=round(a["mises_MPa_per_kN"]["finger_body"] * tq["set_Nm"]
-                                                        / (f["torque_rule"]["K"] * f["torque_rule"]["screw_mm"] / 1000)
-                                                        * 2 / 1000),
-                    note="the saw cut's square end is a stress raiser (the model's sharp corner reads about 2.5 x the "
-                         "body); the torque limit keeps the body at half of yield so that corner stays near yield "
-                         "at worst, in a part clamped a few times"),
+                    finger_body_MPa_per_kN_here=round(body_kN, 1),
+                    at_set_torque_finger_body_MPa=at(tq["set_Nm"], kk),
+                    at_never_over_finger_body_MPa=dict(dry=at(tq["never_over_Nm"], kk),
+                                                       oiled=at(tq["never_over_Nm"], f["torque_rule"]["K_if_oiled"])),
+                    note="the saw cut's square end is a stress raiser: the model's sharp corner reads about %.1f x the "
+                         "body, a flag rather than a number in a linear model. At the never-over torque that corner may "
+                         "yield locally the first time it is clamped; in 6061 under a steady load that only blunts the "
+                         "corner, and the body stays under half of yield (58 to 65 %% if the screws are oiled). "
+                         "Clamp it a few times, not hundreds" % (a["mises_MPa_per_kN"]["saw_cut_root"]
+                                                                  / a["mises_MPa_per_kN"]["finger_body"])),
     )
 
 
@@ -456,7 +469,7 @@ def draw(solid, n, tq, path, today):
     S.vdim(oy - n["sy"] / 2, oy + n["sy"] / 2, ox - half - 8.0,
            BY_TAG if n["b_open"] else "%.2f ±0.1" % n["sy"], ox, blank=n["b_open"])
     S.leader((ox + 1.7, oy + n["sy"] / 2 + 1.5), (ox + half + 6, oy + 45), "A: 4 x Ø%.1f through" % HOLE_A_D)
-    S.leader((ox - half + 1.2, oy - half + 1.2), (ox - half - 5.5, oy - half - 6.5), "4 x R%.0f" % CORNER_R, ha="right")
+    S.leader((ox + half - 1.2, oy - half + 1.2), (ox + half + 6, oy - half - 3.0), "4 x R%.0f" % CORNER_R)
     c, s_ = math.cos(math.radians(58)), math.sin(math.radians(58))
     S.leader((ox + n["bore"] / 2 * c, oy + n["bore"] / 2 * s_), (ox + half + 6, oy + 36),
              A_TAG + ": bore" if n["a_open"] else "bore " + bore_txt, blank=n["a_open"])
@@ -494,12 +507,12 @@ def draw(solid, n, tq, path, today):
     S.text(ax_ - half, az + HEIGHT + 15.0, "SECTION A-A (in the saw cut's plane, y = 0)", ha="left", fontsize=6.5,
            fontweight="bold")
     S.vdim(az, az + FLANGE_T, ax_ - half - 7.0, "%.1f" % FLANGE_T, ax_ - half)
-    S.vdim(az, az + HEIGHT, ax_ - half - 14.0, "%.1f ±0.1" % HEIGHT, ax_ - half, ax_ - cr)
+    S.vdim(az, az + HEIGHT, ax_ - half - 14.0, "%.1f ±0.1" % HEIGHT, ax_ - half, ax_ - ro)
     S.hdim(ax_ - BEAM_D / 2, ax_ + BEAM_D / 2, az - 6.5, "Ø%.1f" % BEAM_D, az, dy=-1.9)
     S.hdim(ax_ - n["bore"] / 2, ax_ + n["bore"] / 2, az + 27.0,
            A_TAG if n["a_open"] else bore_txt, az + 27.0, blank=n["a_open"], dy=2.2 if n["a_open"] else 1.7)
     S.hdim(ax_ - ro, ax_ + ro, az + HEIGHT + 6.0, sleeve_txt, az + HEIGHT)
-    S.vdim(az + LIP, az + HEIGHT, ax_ + 7.0, "%.1f deep" % (HEIGHT - LIP), ax_ + 7.0, dx=1.9)
+    S.vdim(az + LIP, az + HEIGHT, ax_ + 7.0, "(%.1f) ref." % (HEIGHT - LIP), ax_ + 7.0, dx=1.9)
     S.leader((ax_ + 11.0, az + LIP / 2), (ax_ + 24, az - 6.5), "lip %.1f" % LIP)
     S.vdim(az, az + SAW_Z0, ax_ + half + 6.0, "%.1f +0.5/0" % SAW_Z0, ax_ + half, ax_ + ro, dx=1.9)
     S.vdim(az + COLLAR_Z[0], az + COLLAR_Z[1], ax_ + half + 13.0, "%.0f" % COLLAR["width"], ax_ + cr, dx=1.9)
@@ -525,7 +538,7 @@ def draw(solid, n, tq, path, today):
     S.text(bx - half, bz + HEIGHT + 15.0, "VIEW C (from +x): the saw cut", ha="left", fontsize=6.5, fontweight="bold")
     S.hdim(bx - SAW_W / 2, bx + SAW_W / 2, bz + HEIGHT + 6.0, "%.1f to %.1f (the blade's kerf)" % SAW_W_RANGE,
            bz + HEIGHT, dy=1.8)
-    S.leader((bx + cr - 1.5, bz + COLLAR_Z[0] + 3.0), (bx + half - 2.0, bz + HEIGHT + 1.5),
+    S.leader((bx + 0.6, bz + COLLAR_Z[0] + 3.0), (bx + half - 2.0, bz + HEIGHT + 1.5),
              "collar's split on the cut")
     S.text(bx, bz - 6.5, "the cut crosses both walls (the far wall shows through the slot)", ha="center")
 
@@ -550,7 +563,8 @@ def draw(solid, n, tq, path, today):
          "input plate's M4 holes measured %.2f along x, %.2f along y, thread %s deep.%s"
          % (n["sx"], n["sy"], "?" if n["depth"] is None else "%.1f mm" % n["depth"],
             "" if n["depth"] is None else
-            ("\nScrews: 4 x M4 x %d socket head, %.0f mm in the thread." % screw_for(n["depth"])
+            ("\nScrews: 4 x M4 x %d socket head, %.0f mm in the thread%s." % (
+                screw_for(n["depth"]) + ("" if screw_for(n["depth"])[1] >= 4 else " (under 4 mm: ask before drilling)",))
              if screw_for(n["depth"])[0] else "\nThe thread is too shallow for an M4 x 10: ask before drilling."))),
     ):
         hgt = 5.8 + 3.3 * ((body_open if open_ else body_set).count("\n") + 1)
@@ -570,9 +584,10 @@ def draw(solid, n, tq, path, today):
         tline = "set %.2f N m, never over %.2f N m (for the %.2f barrel)" % (tq["set_Nm"], tq["never_over_Nm"], n["barrel"])
     notes = [
         "1. Datum A is the face on the input plate: flat within 0.02. Datum B is the bore's axis.",
-        "2. Bore: %s, %.1f deep to the lip, square to A within 0.03, Ra 1.6. The lip's face, cut with the bore,"
-        % ("see BLANK A" if n["a_open"] else bore_txt, HEIGHT - LIP),
-        "    parallel to A within 0.02: it sets the collimator's angle. Stop before the finish pass (README, \"The stop\").",
+        "2. Bore: %s, down to the lip, square to A within 0.03, Ra 1.6. The lip's face, cut with the bore,"
+        % ("see BLANK A" if n["a_open"] else bore_txt),
+        "    parallel to A within 0.02: it sets the collimator's angle. Corner at the lip R0.2 max, so the face sits.",
+        "    Stop before the finish pass (README, \"The stop\"). Measure the bore again after the saw cut (README).",
         "3. Sleeve %s, concentric with B within 0.05, from the flange to the end: it is the collar's seat." % sleeve_txt,
         "4. Holes A: 4 x Ø%.1f through, on the x and y axes, centered on B within 0.1. %s."
         % (HOLE_A_D, "Spacing: see BLANK B" if n["b_open"] else "%.2f along x, %.2f along y" % (n["sx"], n["sy"])),
@@ -581,7 +596,7 @@ def draw(solid, n, tq, path, today):
         % SAW_W_RANGE,
         "    the bore is finished. Deburr: nothing may stand proud inside the bore or on the cut's faces.",
         "6. Beam hole Ø%.1f through the %.1f lip, cut 0.5 deeper than the lip so the bore breaks into it." % (BEAM_D, LIP),
-        "7. ISO 2768-m. Break edges 0.2 to 0.5. Ra 3.2 unless stated. No coating.",
+        "7. ISO 2768-m. Break edges 0.2 to 0.5, the bore's top edge 0.3 to 0.5. Ra 3.2 unless stated. No coating.",
         "8. Collar (bought): %s, %.0f bore, %.0f OD, %.0f wide, %s." % (
             COLLAR["name"], COLLAR["bore"], COLLAR["od"], COLLAR["width"], COLLAR["screws"].split(" (")[0]),
         "    Split on the saw cut, top face flush with the sleeve's end. Push the collimator's face down on the lip,",
@@ -601,7 +616,7 @@ def draw(solid, n, tq, path, today):
         (36, "Material: 6061-T6511 (or 6061-T651)\nStock: 3-1/2 in. square bar (88.9), sawn 40 long\n"
              "Mass %.0f g, collar not included" % (solid.Volume() * DENSITY), {}),
         (100, "Two mill setups and one saw cut\nGeneral tolerance: ISO 2768-m\nScale 1:1, mm, third angle", {}),
-        (150, "State: %s\nSTEP: MK-22b.step, same numbers (shop/mk-22b/mk22b.py)\nDrawn %s by script from the solid; "
+        (150, "State: %s\nSTEP: MK-22b.step, nominal sizes: this drawing's tolerances govern\nDrawn %s by script from the solid; "
               "Michael Keyes (117 EB) looks it over before cutting" % (state, today), {}),
     ]
     for x, s, kw in cells:
