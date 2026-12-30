@@ -1,6 +1,6 @@
 """Picture guides for the measuring-sheet items that were unclear on the first visit (Audrey, Dec 29; readings.md).
 
-    python robot/visit2_guides.py      # writes five PNGs in robot/out/img/
+    xvfb-run -a python robot/visit2_guides.py [centering_ring tower port ground latch]   # PNGs in robot/out/img/
 
   centering_ring_guide.png    item 4 now (Dec 24: 7): the centering ring inside the KF joint
   ultrasonic_tower_guide.png  item 14 now (Dec 24: 13): the ultrasonic tower on the side door, and its cable
@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import params as P  # noqa: E402
-import kf_spares_guide as SG  # noqa: E402
+import scene3d as S  # noqa: E402
 import readings as RD  # noqa: E402
 
 OUT = HERE / "out" / "img"
@@ -211,102 +211,169 @@ def machine_front(ax, fade=(), hl=()):
 
 
 # --------------------------------------------------------------------------------- 1. the centering ring
-def joint_half(ax, reduced=False):
-    """Half a cut through the KF joint on the machine (the axis off to the left), zoomed in: the cone's flange above,
-    the cup's below, the centering ring in the flanges' recesses, the clamp's jaws on their tapered backs. To scale
-    (params.py's KF50; the cone's bore measured 48.88). reduced: a ring with the photo's ~44 bore instead of 49.7."""
-    K = P.KF50
-    rf, rh, lip, rim = K.flange_od / 2, K.hub_od / 2, K.lip, 2.9
-    rb = P.CONE_KF.bore / 2                       # 24.44
-    rt = P.CONE_KF.tube_od / 2                    # 27.6
-    rr = K.recess_d / 2                           # 26.16: the recess the ring's body sits in, 2 deep
-    g, dep = K.ring_thk / 2, K.recess_depth       # the faces 2 mm off the mid-plane
-    setup(ax, (13.0, 47.0), (-15.0, 16.5))
+def _ring_meshes(kf, z_mid, cut=None, free=False):
+    """The centering ring and its O-ring in the CAD frame (z up), as pyvista meshes. cut: "quarter" (x > 0, y < 0
+    away, as the joint's section), "half" (y < 0 away) or None. free: the O-ring round (5.33), as off the joint."""
+    import cadquery as cq
+    import parts as PT
+    import pyvista as pv
+    tag_ = f"{kf.ring_id:.1f}_{z_mid:.1f}_{cut}"
+    cutter = {"quarter": cq.Workplane("XY").box(400, 400, 400).val().translate((200, -200, 0)),
+              "half": cq.Workplane("XY").box(400, 400, 400).val().translate((0, -200, 0))}.get(cut)
 
-    def back(r):                                  # the flange's tapered back face, height above its face
-        return lip - (lip - rim) * (r - rh) / (rf - rh)
-    for sg in (1, -1):
-        prof = [(rb, sg * (g + dep)), (rr, sg * (g + dep)), (rr, sg * g), (rf, sg * g), (rf, sg * (g + rim)),
-                (rh, sg * (g + lip)), (rt, sg * (g + lip)), (rt, sg * 15.5), (rb, sg * 15.5)]
-        ax.add_patch(Polygon(prof, closed=True, fc=STEEL, ec="k", lw=1.0, zorder=3))
-    # the clamp: a C round both rims, its jaws on the tapered backs
-    r1 = rh + 1.2
-    cl = [(r1, g + back(r1) + 0.15), (rf - 0.2, g + back(rf - 0.2) + 0.15), (rf + 0.7, g + rim + 0.15),
-          (rf + 0.7, -g - rim - 0.15), (rf - 0.2, -g - back(rf - 0.2) - 0.15), (r1, -g - back(r1) - 0.15),
-          (r1, -g - lip - 3.2), (rf + 5.5, -g - rim - 3.8), (rf + 5.5, g + rim + 3.8), (r1, g + lip + 3.2)]
-    ax.add_patch(Polygon(cl, closed=True, fc="#e6c98f", ec=BRASS, lw=1.0, zorder=4))
-    # the ring: a body in the recesses, a rib, the O-ring squeezed between the faces
-    rbody, rrib, cs = K.ring_body_od / 2, K.ring_od / 2, K.oring_cs
-    rin = 22.0 if reduced else K.ring_id / 2
-    h = g + dep
-    ring = [(rin, -h), (rbody, -h), (rbody, -0.5), (rrib, -0.4), (rrib, 0.4), (rbody, 0.5), (rbody, h), (rin, h)]
-    ax.add_patch(Polygon(ring, closed=True, fc=STEEL_DK, ec="k", lw=0.9, zorder=5))
-    from matplotlib.patches import Ellipse
-    ax.add_patch(Ellipse((rrib + cs / 2 + 0.3, 0), cs + 0.9, 2 * g, fc=ORING, ec="k", lw=0.8, zorder=5))
-    # the bore line and the axis
-    ax.annotate("", (13.2, -13.5), (19.0, -13.5), arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.0))
-    ax.text(19.4, -13.5, "the axis is off to the left", fontsize=9.5, color=GRAY, va="center")
-    ax.text(rb + 0.4, 12.5, "cone", fontsize=11)
-    ax.text(rb + 0.4, -12.2, "cup", fontsize=11)
-    ax.text(rf + 5.8, 9.5, "KF clamp", fontsize=10, color=BRASS, ha="right")
-    ax.annotate("O-ring", (rrib + cs / 2 + 1.5, -1.2), (37.0, -14.2), fontsize=10, color=ORING, zorder=10,
-                arrowprops=dict(arrowstyle="-", lw=0.8, color=ORING), va="center")
-    ax.annotate("metal ring", (rbody - 0.5, -3.0), (16.0, -8.5), fontsize=10,
-                arrowprops=dict(arrowstyle="-", lw=0.8))
-    if reduced:
-        ax.plot([rin, rb], [h, h], color=RED, lw=3.4, zorder=9)
-        for k in range(3):
-            ax.add_patch(Circle((rin + 0.55 + 0.75 * k, h + 0.55), 0.5, fc="#5d4037", ec="none", zorder=9))
-        ax.annotate("a ledge: hot shot\nlands and sits here", (rin + 1.2, h + 0.3), (14.0, 9.5), fontsize=11,
-                    color=RED, fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.1))
-        ax.set_title("a reduced bore (the photo's ~44)", fontsize=12.5, color=RED)
-    else:
-        ax.annotate("flush: nothing\nto catch on", (rin, h + 2.0), (14.0, 9.5), fontsize=11, color=GREEN,
-                    fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.1))
-        ax.set_title("a standard ring (bore 49.4-50)", fontsize=12.5, color=GREEN)
+    def build(i):
+        s = PT.kf_centring_ring(kf, z_mid)[i]
+        return s.cut(cutter) if cutter is not None else s
+    ring = S.cached(f"guide_ring_{tag_}", lambda: build(0))
+    if not free:
+        return ring, S.cached(f"guide_oring_{tag_}", lambda: build(1))
+    a = kf.oring_cs / 2
+    oring = pv.ParametricTorus(ringradius=kf.ring_od / 2 + a, crosssectionradius=a, u_res=120, v_res=40)
+    oring = oring.translate((0, 0, z_mid)).triangulate()
+    if cut == "half":
+        oring = oring.clip(normal=(0, -1, 0), origin=(0, 0.0, 0), invert=True)
+    return ring, oring
 
 
 def centering_ring_guide():
-    fig = plt.figure(figsize=(16, 10.6))
-    header(fig, "The centering ring: item 4 on the current sheet, item 7 on the Dec 24 one",
-           "The centering ring is the metal ring, with an O-ring around it, that sits between the cone's flange and "
-           "the cup's flange, inside the KF clamp. It is what seals the cup to the cone. You only see it when the "
-           "cup is off, so measure it the next time Gage takes the cup off: it hangs on the clamp and weighs about "
-           "6 kg. Don't take it off just for this.")
-    joint_half(fig.add_axes([0.01, 0.42, 0.30, 0.40]), reduced=False)
-    joint_half(fig.add_axes([0.32, 0.42, 0.30, 0.40]), reduced=True)
-    fig.text(0.31, 0.405, "half a cut through the KF joint on the machine, zoomed in (to scale)", ha="center",
-             fontsize=10.5, color=GRAY)
-    f1 = fig.add_axes([0.03, 0.07, 0.24, 0.29])
-    SG.ring_face(f1)
-    f1.set_title("the ring on its own", fontsize=12.5, color="#333")
-    f2 = fig.add_axes([0.32, 0.07, 0.28, 0.29])
-    SG.ring_measure(f2)
-    f2.set_title("where the calipers go (cut through it)", fontsize=12.5, color="#333")
-    tx = fig.add_axes([0.64, 0.06, 0.35, 0.80])
-    box(tx, (0, 0), 1, 1)
-    text_block(tx, [
-        ("Write down (calipers, to 0.1 mm)", dict(fontsize=14.5, fontweight="bold")),
+    import dataclasses
+    import numpy as np
+    kf = S.P.JOINT
+    ZM = S.DZ
+    R_, K_, O_, G_ = S.RED_H, S.INK, S.ORANGE_H, S.GREEN_H
+    parts = S.machine(cup=True)
+    for p in parts:
+        if p.key == "ring":
+            p.meta = dict(p.meta, hi_color=S.HI)
+    hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line")
+    # 1. where it is: the whole machine, the ring solid inside the see-through joint
+    v1 = S.render(parts, ((-520, -1750, 1300), (-90, 40, 560), (0, 0, 1)), highlight=("ring",),
+                  solid=("floor", "mat", "markA", "rails", "feet"), hide=hide,
+                  ghost=dict(stock_cup=0.20, stock_flange=0.18, cone=0.3, cone_flange=0.2, side_port=0.4,
+                             couplings=0.35, hoses=0.35, kf_clamp=0.15, oring=0.3, cabinet=0.12, chamber=0.16),
+                  size=(900, 1340), view_angle=44)
+
+    # 2 and 3. the joint cut open: the cone's flange, the ring and O-ring, the cup's flange and the clamp
+    def joint(ring_kf, name):
+        ring, oring = _ring_meshes(ring_kf, 0.0, cut="quarter")
+        clamp = [m for n, m, c in S.joint_parts(section=True) if n == "KF clamp"][0]
+        cup = S.stock_parts(section=True)[0][1]
+        return [S.Part("cone_flange", "cone's flange", S.cone_flange_section(), S.STEEL),
+                S.Part("stock_flange", "cup's flange", cup, S.STEEL),
+                S.Part("kf_clamp", "KF clamp", clamp, S.STEEL_DK),
+                S.Part("ring", name, S.up(ring), S.HI),
+                S.Part("oring", "O-ring", S.up(oring), S.FKM)]
+    std = joint(kf, "centering ring")
+    red = joint(dataclasses.replace(kf, ring_id=44.0), "reduced-bore ring")
+    cam_j = ((240.0, -262.0, ZM + 118.0), (6.0, -6.0, ZM + 13.0), (0, 0, 1))
+    jkw = dict(highlight=("ring",), solid=("cone_flange", "stock_flange", "oring"), ghost=dict(kf_clamp=0.32),
+               size=(1000, 760), view_angle=17)
+    v2 = S.render(std, cam_j, **jkw)
+    v3 = S.render(red, cam_j, **jkw)
+
+    # 4. the bore: the ring alone on a bench, cut in half, the small top jaws spread inside it
+    zr = kf.ring_thk / 2 + kf.recess_depth                     # the ring's mid-height when it lies flat
+    bench = S.box(-75, 75, -55, 60, -5, 0)
+    ring_h, oring_h = _ring_meshes(kf, zr, cut="half", free=True)
+    rb = kf.ring_id / 2
+    cal_b = S.calipers((-rb, 0.0, zr), (rb, 0.0, zr), side=(0, -1, 0), up_=(0, 0, -1), outside=False, scale=0.55)
+    dim_b, mid_b = S.dim((-rb, -0.5, zr - 2.6), (rb, -0.5, zr - 2.6), (0, 0, 0), r=0.32)
+    rp = [S.Part("bench", "bench", bench, (0.86, 0.85, 0.82), meta=dict(flat=True)),
+          S.Part("ring", "centering ring", ring_h, S.HI), S.Part("oring", "O-ring", oring_h, S.FKM)]
+    cam_b = ((20.0, -215.0, 52.0), (8.0, 4.0, 9.0), (0, 0, 1))
+    v4 = S.render(rp, cam_b, highlight=("ring",), solid=("bench", "oring"),
+                  extras=S.cal_extras(cal_b) + [(dim_b, S.DIM_RED, 1.0)], size=(1000, 760), view_angle=24)
+
+    # 5. across the O-ring: the whole ring, the big jaws closed on the O-ring at its widest; and its thickness
+    ring_w, oring_w = _ring_meshes(kf, zr, cut=None, free=True)
+    ro = kf.ring_od / 2 + kf.oring_cs
+    cal_o = S.calipers((-ro, 0.0, zr), (ro, 0.0, zr), side=(0, 0, 1), up_=(0, -1, 0), scale=0.55,
+                       jaw=0.55 * 40.0 + 14.0)
+    dim_o, mid_o = S.dim((-ro, 0.0, zr), (ro, 0.0, zr), (0, 0, 9.0), r=0.35)
+    rt0, rt1 = kf.ring_od / 2, ro
+    dim_t, mid_t = S.dim(S.polar(rt0, -42, zr + kf.oring_cs / 2 + 0.3),
+                         S.polar(rt1, -42, zr + kf.oring_cs / 2 + 0.3), (0, 0, 5.0), r=0.35)
+    rw = [S.Part("bench", "bench", bench, (0.86, 0.85, 0.82), meta=dict(flat=True)),
+          S.Part("ring", "centering ring", ring_w, S.STEEL_DK), S.Part("oring", "O-ring", oring_w, S.HI)]
+    cam_o = ((40.0, -225.0, 185.0), (14.0, -12.0, 4.0), (0, 0, 1))
+    v5 = S.render(rw, cam_o, highlight=("oring",), solid=("bench", "ring"),
+                  extras=S.cal_extras(cal_o) + [(dim_o, S.DIM_RED, 1.0), (dim_t, S.DIM_RED, 1.0)],
+                  size=(1000, 760), view_angle=24)
+
+    fig = S.guide_figure("The centering ring: item 4 (item 7 on the Dec 24 sheet)",
+                         "The metal ring, with an O-ring around it, between the cone's flange and the cup's flange, "
+                         "inside the KF clamp. It seals the cup to the cone, and shows only when the cup is off: "
+                         "measure it the next time Gage takes the cup off (about 6 kg, hanging on the clamp). Don't "
+                         "take the cup off just for this.")
+    r1 = [0.012, 0.045, 0.255, 0.80]
+    r2, r3 = [0.278, 0.475, 0.245, 0.37], [0.532, 0.475, 0.245, 0.37]
+    r4, r5 = [0.278, 0.045, 0.245, 0.37], [0.532, 0.045, 0.245, 0.37]
+    S.panel_title(fig, r1, "1", "Where it is")
+    S.panel_title(fig, r2, "2", "Inside the joint, cut open")
+    S.panel_title(fig, r3, "3", "A reduced bore, if under 48.9")
+    S.panel_title(fig, r4, "4", "Bore (cup off, ring out)")
+    S.panel_title(fig, r5, "5", "Across the O-ring")
+    axs = [fig.add_axes(r) for r in (r1, r2, r3, r4, r5)]
+    S.show(axs[0], v1, crop=(120, 60, 900, 1340))
+    for ax, v in zip(axs[1:], (v2, v3, v4, v5)):
+        S.show(ax, v)
+    a1, a2, a3, a4, a5 = axs
+    S.ring_mark(a1, v1, (0, 0, ZM), r_px=34)
+    S.callout(a1, v1, S.polar(40, -40, ZM), "the centering ring:\ninside the KF joint", (10, 1175), color=O_,
+              fs=12.5, weight="bold")
+    S.callout(a1, v1, (0, -60, ZM + 110), "the cone", (10, 600), color=K_, fs=11)
+    S.callout(a1, v1, S.polar(60, -30, ZM - 150), "the cup", (600, 1090), color=K_, fs=11)
+    S.callout(a1, v1, (0, 0, 2), "Mark A", (560, 1240), color=R_, fs=11)
+    # 2
+    S.callout(a2, v2, (25.4, 0.0, ZM + 1.0), "centering ring\n(the metal ring)", (20, 360), color=O_, fs=12,
+              weight="bold")
+    S.callout(a2, v2, (kf.ring_od / 2 + 3.0, 0.0, ZM), "O-ring", (760, 400), color=K_, fs=11.5)
+    S.callout(a2, v2, (34.0, 0.0, ZM + 8.0), "cone's flange", (700, 120), color=K_, fs=11)
+    S.callout(a2, v2, (34.0, 0.0, ZM - 8.0), "cup's flange", (720, 640), color=K_, fs=11)
+    S.callout(a2, v2, S.polar(44.0, -90, ZM), "KF clamp (cut)", (60, 660), color=K_, fs=11)
+    S.callout(a2, v2, (-10.0, 10.0, ZM + 30.0), "the bore: powder\nfalls through here", (40, 90), color=K_, fs=11)
+    # 3
+    S.callout(a3, v3, (22.0, 0.0, ZM + 4.0), "a ledge: the ring sticks\ninto the bore, and\nshot sits on it",
+              (20, 110), color=R_, fs=11.5, weight="bold")
+    S.callout(a3, v3, (25.4, 0.0, ZM - 1.0), "reduced-bore ring", (20, 560), color=O_, fs=11.5)
+    # 4
+    S.callout(a4, v4, mid_b, "bore: the small top jaws\nspread across the hole", (20, 80), color=R_, fs=11.5,
+              weight="bold")
+    S.callout(a4, v4, (-rb, 0.0, zr + 2.0), "jaw on the bore's wall", (20, 650), color=K_, fs=11)
+    S.callout(a4, v4, (rb, 0.0, zr + 2.0), "and on the far wall", (985, 690), color=K_, fs=11, ha="right")
+    S.callout(a4, v4, (kf.ring_od / 2 + 2.6, 0.0, zr + 1.0), "ring cut in half\nto show the jaws", (720, 470),
+              color=K_, fs=10.5, tcolor=S.MUTED)
+    # 5
+    S.callout(a5, v5, mid_o, "across the O-ring:\nthe big jaws, at its widest", (20, 80), color=R_, fs=11.5,
+              weight="bold")
+    S.callout(a5, v5, mid_t, "O-ring thickness", (700, 150), color=R_, fs=11)
+    S.callout(a5, v5, S.polar(kf.ring_od / 2 - 1.0, 240, zr + 3.5), "the metal ring", (20, 680), color=K_, fs=11)
+    S.write_box(fig, [0.785, 0.045, 0.203, 0.80], [
+        ("Calipers, to 0.1 mm.", {}),
         ("", {}),
-        ("1. Bore: the small top jaws spread across the hole. Rock them a little and keep the largest reading.",
-         dict(color=RED, width=50)),
-        ("2. O-ring: the big jaws across the O-ring (a KF-50 ring reads about 64), then the O-ring's own "
-         "thickness, without squeezing it (about 5.3).", dict(width=50)),
-        ("3. Any stamp on the metal ring (KF50, NW50, a maker), and whether a second metal ring sits outside the "
-         "O-ring (an over-pressure ring).", dict(width=50)),
+        ("4a  Bore  ________ mm", dict(bold=True, size=12.5, color=R_)),
+        ("Small top jaws across the hole. Rock them a little and keep the largest reading.", {}),
+        ("4b  O-ring across  ______ mm", dict(bold=True, size=12.5, color=R_)),
+        ("Big jaws, at its widest (KF-50: about 64).", {}),
+        ("4c  O-ring thick  ______ mm", dict(bold=True, size=12.5, color=R_)),
+        ("Without squeezing it (about 5.3).", {}),
+        ("4d  Stamp  ________", dict(bold=True, size=12.5, color=R_)),
+        ("On the metal ring, or \"none\". A second metal ring outside the O-ring? yes / no", {}),
         ("", {}),
-        ("What the bore means", dict(fontsize=13, fontweight="bold")),
-        ("49.4 to 50.0: a standard ring. Keep it.", dict(color=GREEN, width=50)),
-        ("Under 48.9: a reduced bore, with the ledge drawn here. The cup's parts list then buys a standard ring "
-         "(catalog BOM line K8, $19). A photo suggested about 44.", dict(color=RED, width=50)),
+        ("49.4 to 50.0: a standard ring.", dict(color=G_, bold=True)),
+        ("Under 48.9: a reduced bore (panel 3). The parts list then buys a standard ring (catalog BOM line K8, "
+         "$19). A photo suggested about 44.", dict(color=R_)),
         ("", {}),
-        ("When the cup comes off, the ring stays on a flange or drops out: catch it. Hold it by the metal ring, put "
-         "it back the same way up, and photograph each reading with the calipers on it.",
-         dict(width=50, color="#333")),
-    ], dy=0.040)
-    footer(fig, "robot/visit2_guides.py. KF-50 sizes: params.py (Lesker, McMaster, A&N drawings); the cone's bore "
-                "48.88 by calipers, 2026-12-04. Why: robot/catalog/README.md, the step at the KF joint.")
-    save(fig, "centering_ring_guide.png")
+        ("The ring stays on a flange or drops out when the cup comes off: catch it, and put it back the same way "
+         "up. Film each reading with the calipers on it.", dict(color=S.MUTED, size=10.8)),
+    ])
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. KF-50 sizes: params.py (Lesker, McMaster, A&N "
+                  "drawings); the cone's flange and bore (48.88) by calipers, 2026-12-04 (cad/parts.py). The reduced "
+                  "bore (44) is the photo's estimate, drawn only to show the ledge. The rest of the machine: "
+                  "see-through, mostly estimated. Why it matters: robot/catalog/README.md, the step at the KF joint.")
+    for v in (v1, v2, v3, v4, v5):
+        S.close(v)
+    S.save_guide(fig, "centering_ring_guide.png")
 
 
 # ------------------------------------------------------------------------------- 2. the ultrasonic tower
@@ -676,13 +743,14 @@ def latch_guide():
     save(fig, "latch_guide.png")
 
 
-def main():
-    centering_ring_guide()
-    tower_guide()
-    port_guide()
-    ground_guide()
-    latch_guide()
+GUIDES = dict(centering_ring=lambda: centering_ring_guide(), tower=lambda: tower_guide(),
+              port=lambda: port_guide(), ground=lambda: ground_guide(), latch=lambda: latch_guide())
+
+
+def main(names=None):
+    for n in names or GUIDES:
+        GUIDES[n]()
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
