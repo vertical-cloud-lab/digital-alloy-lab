@@ -125,6 +125,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
 | [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar, lid, and the lid station and pot stand, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
 | [`measuring_sheet.py`](measuring_sheet.py) | the printable sheet, [`measuring_sheet.pdf`](measuring_sheet.pdf), now for the catalog cup (items 1–17, F1–F7, O1–O8); the twist collar's version is at commit 4b624328 |
+| [`scene3d.py`](scene3d.py) | the 3-D model of the machine and the floor around it (the CAD plus the Dec 29 readings, the rest estimated), with the see-through rendering, calipers, tape and labels behind the measuring guides, the floor plan and the next-visit sheet's sketches |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
 | [`vendor_research.md`](vendor_research.md) | the catalog search behind the concept table: clamps, couplings, latches, actuators, grippers and sensors, with links and how each price was read |
@@ -143,6 +144,11 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py   # and render_
 python robot/drawings_r.py
 python robot/bom_r.py
 python robot/measuring_sheet.py
+xvfb-run -a python robot/readings.py                 # readings.md and the 3-D floor plan, out/img/measured_plan.png
+xvfb-run -a python robot/kf_clamp_guide.py           # the 3-D measuring guides in out/img/
+xvfb-run -a python robot/kf_spares_guide.py
+xvfb-run -a python robot/visit2_guides.py            # the other five guides
+xvfb-run -a python robot/measuring_sheet_visit2.py   # the next visit's sheet, with its two 3-D sketches
 ```
 
 ## Does it do what the issue asks?
