@@ -27,6 +27,9 @@ SP = S.P.CONE_SIDE_PORT
 
 def main():
     parts = S.machine(cup=True)
+    for p in parts:
+        if p.key == "kf_clamp":                   # the part being measured: orange, as in the other guides
+            p.meta = dict(p.meta, hi_color=S.HI)
     hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line")
     # 1. where it is: the whole machine from a person standing a step in front of it, a little to the left
     v1 = S.render(parts, ((-520, -1750, 1300), (-90, 40, 560), (0, 0, 1)), highlight=("kf_clamp",),

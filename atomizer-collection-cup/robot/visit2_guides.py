@@ -60,7 +60,7 @@ def centering_ring_guide():
     red = joint(dataclasses.replace(kf, ring_id=44.0), "reduced-bore ring")
     cam_j = ((240.0, -262.0, ZM + 118.0), (6.0, -6.0, ZM + 13.0), (0, 0, 1))
     jkw = dict(highlight=("ring",), solid=("cone_flange", "stock_flange", "oring"), ghost=dict(kf_clamp=0.32),
-               size=(1000, 760), view_angle=17)
+               size=(1000, 760), view_angle=13.5)
     v2 = S.render(std, cam_j, **jkw)
     v3 = S.render(red, cam_j, **jkw)
 
