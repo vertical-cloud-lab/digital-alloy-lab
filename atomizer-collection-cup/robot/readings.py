@@ -1,6 +1,6 @@
 """The measurements taken at the machine, checked against what the design assumes.
 
-    python robot/readings.py      # writes robot/readings.md and robot/out/img/measured_plan.png
+    xvfb-run -a python robot/readings.py      # writes robot/readings.md and robot/out/img/measured_plan.png (3-D)
 
 Each visit is a list of readings, as written on the sheet, with the item numbers of the sheet that was used and of
 the current one (robot/measuring_sheet.py). The checks below turn them into what they change for the catalog cup
@@ -168,141 +168,119 @@ def _lab(ax, xy, text, color="k", **kw):
 
 
 def plan(c):
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(15.5, 6.6), gridspec_kw=dict(width_ratios=[1.55, 1.0]))
-    for a in (ax, bx):
-        a.set_aspect("equal")
-        a.set_xticks([])
-        a.set_yticks([])
-        for s in a.spines.values():
-            s.set_visible(False)
-    # ---------------------------------------------------------------- the room around the atomizer
+    """out/img/measured_plan.png: the atomizer in 3-D from the CAD (scene3d.py) with the Dec 29 readings. Left, the
+    room from the operator's side: Mark A, the 400 mm walkway line, the mat, the rails, the hoses and the open floor on
+    the left (F1). Right, close up at Mark A from the front right: what each reading measured."""
+    import scene3d as S
+    plt = S.mpl()
+    parts = S.machine(cup=False)                      # the cup was off on Dec 29 (photos A and D)
+    pv = S.pv()
     wy = M["walkway_y"]
-    ax.add_patch(Rectangle((M["wall_left_x"], -1900), M["wall_right_x"] - M["wall_left_x"], 1900 + wy,
-                           fc="#fdf2f0", ec="#eab3ab", lw=0, hatch="//", zorder=0))
-    ax.plot([M["wall_left_x"], M["wall_right_x"]], [wy, wy], color=RED, lw=1.6, zorder=3)
-    _lab(ax, (-1650, wy - 150), "walkway: keep clear from 400 mm in front of Mark A (measured)", RED, ha="center",
-         fontsize=8.5, fontweight="bold")
-    for xw, lab in ((M["wall_left_x"], "left wall\n3.685 m from A"), (M["wall_right_x"], "right wall\n1.73 m")):
-        ax.plot([xw, xw], [-1900, 1700], color="k", lw=3.0, zorder=3)
-        _lab(ax, (xw + (90 if xw < 0 else -90), 1450), lab, ha="left" if xw < 0 else "right", fontsize=7.6)
-    _lab(ax, (-1000, 1560), "wall behind: too many cords to use (distance not taken)", ha="center", fontsize=7.6,
-         color="#555")
-    # the atomizer, roughly: measured edges where we have them, the maker's 1000 x 800 envelope otherwise
-    x0a, x1a = M["rail_left_x"] - 20, M["rail_right_x"] + 20
-    ax.add_patch(Rectangle((x0a, M["chamber_front_y"]), x1a - x0a, 820, fc="#eef1f4", ec="k", lw=0.9, ls="--",
-                           zorder=1))
-    ax.add_patch(Rectangle((x0a, M["cabinet_front_y"]), x1a - x0a, 520, fc="#cfe0f5", ec="none", zorder=2,
-                           alpha=0.8))
-    _lab(ax, ((x0a + x1a) / 2, 420), "atomizer\n(width: its rails;\ndepth estimated)", ha="center", fontsize=6.8)
-    # the door on the chamber's left face (the face's x is the model's), its swing, and the ultrasonic tower
-    xd = -403.0
-    ax.plot([xd, xd], [-128, 128], color="#6c3483", lw=2.4, zorder=4)
-    ax.add_patch(Arc((xd, 128), 2 * M["door_swing_r"], 2 * M["door_swing_r"], theta1=180, theta2=270,
-                     color="#6c3483", lw=0.9, ls="--", zorder=4))
-    _lab(ax, (xd - 40, -330), "chamber door: hinged at its back\nedge, swings ~300 mm (measured)", "#6c3483",
-         ha="right", fontsize=6.8)
-    ax.add_patch(Rectangle((-666, -60), 263, 120, fc="#d7bde2", ec="#6c3483", lw=0.6, ls=":", zorder=4))
-    _lab(ax, (-700, 120), "ultrasonic tower on the door\n(model's estimate; item 14)", "#6c3483", ha="right",
-         fontsize=6.8)
-    # people's things measured on the left
-    for (x, y, z), lab in ((M["red_switch"], "big red switch\n(0.51 m up)"), (M["outlet"], "outlet (0.4 m up)")):
-        ax.plot([x], [y], marker="s", color=GREEN if "outlet" in lab else RED, ms=6, zorder=6)
-        _lab(ax, (x - 80, y), lab, ha="right", va="center", fontsize=6.8)
-    # Mark A, the knob
-    ax.plot([0], [0], marker="^", color=RED, ms=7, zorder=7)
-    _lab(ax, (40, -80), "A", RED, fontsize=9, fontweight="bold")
-    k = c["knob"]
-    ax.plot([k["x"]], [k["y"]], marker="o", color="k", ms=4, zorder=7)
-    _lab(ax, (k["x"] + 40, k["y"] - 200), "lid knob, 1.4 m up", ha="left", fontsize=6.4)
-    # the base study's pick, now inside the walkway
+    sup = K.SUPPORT
+    # what goes on the floor: the open floor to look at (F1), Dec 24's pick, the support plate's floor
+    f1l, f1r = (-2050.0, -760.0, wy + 30, 650.0), (330.0, 1650.0, wy + 30, 650.0)
     fb = json.loads((HERE / "out" / "fixed_base.json").read_text())
     pick = next(cc for cc in fb["candidates"] if cc["key"] == fb["recommended"])
+    xs = []
     for name, (x0, y0, x1, y1) in pick["footprints"]:
-        if not name:
-            continue
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec=GRAY, lw=1.0, ls="--", zorder=5))
-        ax.plot([x0, x1], [y0, y1], color=RED, lw=1.0, zorder=5)
-        ax.plot([x0, x1], [y1, y0], color=RED, lw=1.0, zorder=5)
-    _lab(ax, (-450, -1500), "Dec 24's pick for the arm's pedestal and the pot stand:\nruled out by the walkway",
-         RED, ha="center", fontsize=7.2)
-    # where to look now
-    ax.add_patch(Rectangle((-2100, wy), 1400, 900, fc="none", ec=BLUE, lw=1.4, ls=(0, (5, 3)), zorder=5))
-    _lab(ax, (-1400, -300), "where to look for the arm's base now?\nfree floor here: F1 again", BLUE, ha="center",
-         fontsize=7.4, fontweight="bold")
-    ax.set_xlim(M["wall_left_x"] - 60, M["wall_right_x"] + 60)
-    ax.set_ylim(-1900, 1700)
-    ax.set_title("The room around the atomizer, from above (operator at the bottom)", fontsize=10, loc="left")
-    _lab(ax, (M["wall_left_x"] + 60, 1620), "seen from above; x right, y back, from Mark A", fontsize=6.6,
-         color="#555")
+        if name:
+            xs.append(pv.merge([S.ring_floor(x0, x1, y0, y1, z=S.MAT["t"] + 2, w=16),
+                                S.bar_floor((x0, y0), (x1, y1), w=16, z=S.MAT["t"] + 2),
+                                S.bar_floor((x0, y1), (x1, y0), w=16, z=S.MAT["t"] + 2)]))
+    door_r = M["door_swing_r"]
+    arc = pv.CircularArc((S.DOOR["x"], S.DOOR["y1"] - door_r, 2), (S.DOOR["x"] - door_r, S.DOOR["y1"], 2),
+                         (S.DOOR["x"], S.DOOR["y1"], 2), resolution=40)
+    room_x = [(S.ring_floor(*f1l, z=S.MAT["t"] + 2, w=22), S.hexc((0.12, 0.37, 0.66)), 1.0),
+              (S.ring_floor(*f1r, z=S.MAT["t"] + 2, w=22), S.hexc((0.12, 0.37, 0.66)), 1.0),
+              (S.box(f1l[0], f1l[1], f1l[2], f1l[3], 0.5, 1.5), (0.55, 0.70, 0.90), 0.45),
+              (S.box(f1r[0], f1r[1], f1r[2], f1r[3], S.MAT["t"] + 0.5, S.MAT["t"] + 1.5), (0.55, 0.70, 0.90), 0.45),
+              (arc.tube(radius=6), S.PURPLE, 1.0)]
+    room_x += [(m, (0.78, 0.16, 0.13), 0.9) for m in xs]
+    cam = ((-1500, -3900, 2900), (-560, 60, 260), (0, 0, 1))
+    solid = ("floor", "mat", "markA", "markA_line", "walkway", "walkway_line", "rails", "feet", "wall_base",
+             "tape670")
+    v1 = S.render(parts, cam, highlight=("hoses", "couplings"), solid=solid, hide=("walls",),
+                  ghost=dict(cabinet=0.16, chamber=0.20, furnace=0.18, lid=0.18, door=0.30, tower=0.35, cable=0.45,
+                             knob=0.6, door_knobs=0.4, hmi=0.25, cone=0.3, cone_flange=0.5, side_port=0.5,
+                             handles=0.3, latch=0.4),
+                  extras=room_x, size=(1500, 1000), view_angle=36)
+    # close up at Mark A, from the front right
+    plate = S.ring_floor(sup["x0"], 55.0, -sup["half_w"], sup["half_w"], z=1.5, w=7)
+    dims = []
+    cz = M["face_to_floor"] - 30
+    d_cpl, m_cpl = S.dim((0, -60, 3), (M["coupling_r"], -60, 3), (0, 0, 0), r=1.6)
+    d_far, m_far = S.dim((0, -140, 3), (184.0, -140, 3), (0, 0, 0), r=1.6)
+    d_rl, m_rl = S.dim((0, 20, 3), (M["rail_left_x"] + 20, 20, 3), (0, 0, 0), r=1.6)
+    d_wk, m_wk = S.dim((-300, 0, 12), (-300, wy, 12), (0, 0, 0), r=1.6)
+    d_cab, m_cab = S.dim((-330, 0, 3), (-330, M["cabinet_front_y"], 3), (0, 0, 0), r=1.6)
+    d_face, m_face = S.dim((-62, 0, 0), (-62, 0, M["face_to_floor"]), (0, 0, 0), r=1.6)
+    lines = [S.box(-62.5, -61.5, -0.5, 0.5, 0, 1)]
+    for m in (d_cpl, d_far, d_rl, d_wk, d_cab, d_face):
+        dims.append((m, S.hexc((0.75, 0.10, 0.10)), 1.0))
+    guide = [S.cyl((0, 0, 3), (0, 0, M["face_to_floor"] - 2), 0.8, res=8)]       # the axis, A up to the face
+    close_x = dims + [(plate, S.hexc((0.66, 0.42, 0.11)), 1.0), (pv.merge(guide), (0.2, 0.2, 0.2), 0.6)]
+    cam2 = ((620, -1350, 820), (-90, 10, 120), (0, 0, 1))
+    v2 = S.render(parts, cam2, highlight=("hoses", "couplings", "side_port"),
+                  solid=solid + ("cone_flange",),
+                  ghost=dict(cabinet=0.22, chamber=0.25, cone=0.35, handles=0.35, furnace=0.0, lid=0.0, latch=0.0,
+                             knob=0.0, door=0.0, door_knobs=0.0, tower=0.0, cable=0.0, hmi=0.0),
+                  hide=("walls", "wall_base"), extras=close_x, size=(1200, 1000), view_angle=33)
 
-    # ------------------------------------------------------------------ close-up around the cone
-    b = bx
-    b.add_patch(Rectangle((-520, -480), 820, wy + 480, fc="#fdf2f0", ec="#eab3ab", lw=0, hatch="//", zorder=0))
-    b.plot([-520, 300], [wy, wy], color=RED, lw=1.6, zorder=3)
-    _lab(b, (-500, wy - 32), "walkway from here (400 mm)", RED, fontsize=7.4, fontweight="bold")
-    # the mat, from Mark A forward (its sides not measured)
-    b.add_patch(Rectangle((-110, wy), 410, wy * -1 - 70, fc="#eee6f5", ec="#8e44ad", lw=0.8, ls="--", zorder=0))
-    _lab(b, (-100, -330), "antistatic mat, 8.86 mm: its edge is in front\nof Mark A and to its right (photos);\n"
-         "where exactly: not measured", "#5b2c6f", fontsize=6.6)
-    # chamber's front face (179 above the KF face), cabinet front, rails
-    b.plot([-520, 300], [M["chamber_front_y"]] * 2, color="#555", lw=1.0, ls="--", zorder=2)
-    _lab(b, (-505, M["chamber_front_y"] + 8), "chamber's front face, overhead (120 ahead)", "#555", fontsize=6.4)
-    b.add_patch(Rectangle((-520, M["cabinet_front_y"]), 820, 80, fc="#cfe0f5", ec="k", lw=0.6, zorder=2))
-    _lab(b, (-200, M["cabinet_front_y"] + 30), "blue cabinet: 148 behind, underside 134 up", fontsize=6.6)
-    for xr in (M["rail_left_x"], M["rail_right_x"]):
-        b.add_patch(Rectangle((xr - 20, M["rail_front_y"]), 40, M["cabinet_front_y"] - M["rail_front_y"], fc="0.55",
-                              ec="k", lw=0.5, zorder=2))
-    _lab(b, (M["rail_left_x"] + 26, 50), "left rail\n460 left,\n92-134 up", fontsize=6.4)
-    _lab(b, (M["rail_right_x"] - 26, 50), "right rail\n205 right", fontsize=6.4, ha="right")
-    for xr, xo in ((M["rail_left_x"], -388.0), (M["rail_right_x"], 326.0)):
-        if -520 < xo < 300:
-            b.plot([xo, xo], [-150, 140], color=GRAY, lw=0.8, ls=":", zorder=1)
-    _lab(b, (-384, -190), "rail: Dec 24's guess\n(to 150 ahead)", GRAY, fontsize=6.0, ha="center")
-    # the support plate, its post and V stop, the bracket, the pot slid out
-    S = K.SUPPORT
-    b.add_patch(Rectangle((S["x0"], -S["half_w"]), S["x1"] - S["x0"], 2 * S["half_w"], fc="#fdebd0", ec=BRASS, lw=0.8,
-                          zorder=3))
-    _lab(b, (S["x0"] + 6, -S["half_w"] + 8), "robot's support plate", BRASS, fontsize=6.6)
-    x0p, x1p = c["post_x"]
-    b.add_patch(Rectangle((x0p, -S["post"][1] / 2), x1p - x0p, S["post"][1], fc="0.6", ec="k", lw=0.6, zorder=6))
-    bxy = c["bracket_xy"]
-    b.add_patch(Circle(bxy, 7, fc="0.6", ec="k", lw=0.6, zorder=6))
-    _lab(b, (bxy[0] - 10, bxy[1] + 12), "clamp bracket", fontsize=6.2, ha="right")
-    b.add_patch(Circle((-160, 0), K.CLAMP3["od"] / 2, fc="none", ec=GRAY, lw=0.7, ls=":", zorder=4))
-    _lab(b, (-160, -10), "pot slid out\n(robot)", "#555", fontsize=6.0, ha="center")
-    # the cup: the clamp's band and the cone's flange
-    b.add_patch(Circle((0, 0), K.CLAMP3["od"] / 2, fc="#ecd9b0", ec=BRASS, lw=0.7, zorder=5))
-    b.add_patch(Circle((0, 0), sum(M["flange_od"]) / 6, fc="#c8ccd2", ec="k", lw=0.6, zorder=5))
-    b.plot([0], [0], marker="^", color=RED, ms=7, zorder=8)
-    # the couplings and the hoses hanging to the floor, from r 66 on the 0 deg line (the width isn't measured:
-    # the model's 2 x 28 mm)
-    r0, hw = M["coupling_r"], c["coupling_halfw_cad"]
-    b.add_patch(Rectangle((r0, -hw), 184.0 - r0, 2 * hw, fc="#9fc5e8", ec="#1f5fa8", lw=0.8, hatch="xx", zorder=7,
-                          alpha=0.85))                     # out to 184: the loop's far leg (photo A1, 166 + 18)
-    _lab(b, (r0 + 2, -hw - 70), "couplings at 66 mm, 0°: their\nhoses fill 66-184 mm down\nto the floor "
-         "(front-back\nspread not measured)", BLUE, fontsize=6.4)
-    b.annotate("side port: 0° too", (40, 4), (110, 95), fontsize=6.4, color=BLUE,
-               arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
-    # the clash
-    b.add_patch(Rectangle((r0, -S["post"][1] / 2), x1p - r0, S["post"][1], fc="none", ec=RED, lw=2.0, zorder=9))
-    b.annotate("the post and V stop (and the\nplate's end) stand where the\nhoses hang: they must move",
-               (x1p, -S["post"][1] / 2), (60, -265), fontsize=7.0, color=RED, fontweight="bold",
-               arrowprops=dict(arrowstyle="-|>", color=RED, lw=0.9))
-    # by hand: the pot slides forward about 170
-    b.add_patch(FancyArrowPatch((0, -K.CLAMP3["od"] / 2), (0, -170), arrowstyle="-|>", mutation_scale=9, lw=1.0,
-                                color=GREEN, zorder=8))
-    _lab(b, (8, -168), "by hand: ~170 forward,\ninside the 400", GREEN, fontsize=6.4)
-    b.set_xlim(-520, 300)
-    b.set_ylim(-480, 240)
-    b.set_title("Close-up at the floor, around the cone", fontsize=10, loc="left")
-    fig.text(0.01, 0.01, "robot/readings.py, from Audrey's readings of Dec 29 (sheet of Dec 24). Measured: walkway, "
-             "mat, couplings, side port, chamber front, cabinet, rails, walls, door swing, outlet, red switch, knob. "
-             "Estimated: the atomizer's outline, the door's face, the tower, the couplings' width.", fontsize=6.6,
-             color="#555")
-    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    fig = plt.figure(figsize=(17.0, 8.6))
+    ax = fig.add_axes([0.0, 0.035, 0.555, 0.85])
+    bx = fig.add_axes([0.56, 0.035, 0.44, 0.85])
+    S.show(ax, v1, crop=(0, 30, 1500, 1000))
+    S.show(bx, v2, crop=(40, 60, 1200, 1000))
+    fig.text(0.01, 0.975, "The atomizer and the floor around it, measured Dec 29", fontsize=19, fontweight="bold",
+             va="top")
+    fig.text(0.01, 0.935, "3-D from the CAD. Solid: what was measured; see-through: the rest of the machine. The cup "
+             "was off. Distances in mm from Mark A, the floor under the cone's axis.", fontsize=11.5, va="top",
+             color="#333")
+    R_, B_, P_, K_ = "#b03024", "#1f5fa8", "#6c3483", "#222"
+    # the room
+    S.note(ax, v1, (-1500, wy - 10, 10), "walkway: nothing fixed in front of\nthis line, 400 mm ahead of A",
+           (-40, 150), color=R_, fs=11.5, weight="bold")
+    S.note(ax, v1, (0, 0, 2), "Mark A", (90, 95), color=R_, fs=12, weight="bold")
+    S.callout(ax, v1, ((f1l[0] + f1l[1]) / 2, (f1l[2] + f1l[3]) / 2, 2),
+              "F1 on the left: free floor for the arm's base?\nMeasure it, and what stands there: photo E\n"
+              "shows a black unit and a vacuum on this side", (20, 120), color=B_, fs=11, weight="bold", ha="left")
+    S.note(ax, v1, ((f1r[0] + f1r[1]) / 2, (f1r[2] + f1r[3]) / 2, 12), "F1 on the right", (0, -120),
+           color=B_, fs=11, weight="bold")
+    S.note(ax, v1, (900, -1000, 9), "mat, 8.86 mm\n(edges estimated)", (10, 0), color=K_, fs=10.5)
+    S.note(ax, v1, (S.HOSE_FAR, 0, 60), "hoses, 66-184 right of A", (190, -40), color=K_, fs=10.5)
+    S.note(ax, v1, (S.DOOR["x"] - 212, S.DOOR["y1"] - 212, 2), "the side door\nswings ~300", (-140, 40), color=P_,
+           fs=10.5)
+    S.callout(ax, v1, (-600, 0, 610), "ultrasonic tower\n(estimated)", (690, 225), color=P_, fs=10.5, ha="right")
+    xs0 = next(fp for nm, fp in pick["footprints"] if nm)
+    S.note(ax, v1, ((xs0[0] + xs0[2]) / 2, xs0[1], 10), "Dec 24's arm base, 1050 out:\nruled out by the walkway",
+           (40, 75), color=R_, fs=10.5)
+    S.note(ax, v1, (-2600, -900, 2), "left wall: 3.685 m from A,\noff to the left", (40, 40), color=K_, fs=10,
+           ha="left", leader=False)
+    S.note(ax, v1, (M["wall_right_x"], 600, 160), "right wall, 1.73 m", (-60, -60), color=K_, fs=10)
+    # the close-up
+    for (m, t, d, col) in ((m_wk, "400 to the walkway", (-150, 10), R_), (m_cpl, "66 to the coupling", (150, 40), R_),
+                           (m_far, "184 to the hose's far side", (130, 60), R_),
+                           (m_rl, "460 to the left rail", (-60, 45), R_), (m_cab, "148 to the cabinet", (-150, -10), R_),
+                           (m_face, "246: floor to KF face", (-170, -95), R_)):
+        S.note(bx, v2, m, t, d, color=col, fs=11, weight="bold")
+    S.note(bx, v2, (M["rail_left_x"], M["rail_front_y"], 134), "the rails end 4 behind A", (-60, -80), color=B_,
+           fs=10.5)
+    S.note(bx, v2, (40, 0, M["face_to_floor"] + 20), "side port, at 0°", (110, -60), color=K_, fs=10.5)
+    S.note(bx, v2, (S.COUPLING["x"], 0, 230), "coupling", (110, -10), color=K_, fs=10.5)
+    S.note(bx, v2, (S.HOSE_FAR, -4, 110), "hose (path from photo A)", (60, 60), color=K_, fs=10.5)
+    S.note(bx, v2, (sup["x0"], 0, 2), "the robot support's floor,\ncut back to 55", (-40, 120), color="#8a5a12",
+           fs=10.5)
+    S.note(bx, v2, (350, -330, 9), "mat (edge estimated)", (60, 40), color=K_, fs=10.5)
+    S.note(bx, v2, (0, -95, 1), "Mark A", (-20, 175), color=R_, fs=12, weight="bold")
+    fig.text(0.01, 0.012, "robot/readings.py with robot/scene3d.py. Measured Dec 29: the walkway, Mark A, the couplings, "
+             "the hose loop, the side port's angle, the chamber's front, the cabinet, the rails, the walls, the door's "
+             "swing.\nEstimated: the machine above the chamber's underside, the hoses' path, the mat's edges, the "
+             "tower. The left wall (3.685 m) is beyond the picture.", fontsize=9, color="#555", va="bottom")
     OUT_IMG.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_IMG, dpi=130)
+    fig.savefig(OUT_IMG, dpi=125, facecolor="white")
     plt.close(fig)
+    S.close(v1)
+    S.close(v2)
 
 
 # ------------------------------------------------------------------------------------------------ write-up
