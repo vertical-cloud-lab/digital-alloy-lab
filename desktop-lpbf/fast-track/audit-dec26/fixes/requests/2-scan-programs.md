@@ -2,6 +2,8 @@
 
 **FT-1: scan programs the scan controller accepts (audit 7 C-03, must-fix; audit 1 C-21 and C-22).** This goes on PR 556 because the checks the programs must pass are only there: `check_list` (Python), `xy2_check_list` (C) and patch 0001's keep-out. `process/` is PR 294's and is the same on every branch. Make `claude/ft1-scan-programs` from `claude/xy2-100-linux-20261217`, apply PR 669's `audit-dec26/fixes/patches/pr-556/0001-calibration-grid-keep-out.patch`, and open it as a new PR onto PR 556's branch.
 
+PR 669's files named here are on its branch `claude/ft1-audit-fixes`, under `desktop-lpbf/fast-track/` (read them with `git show origin/claude/ft1-audit-fixes:<path>`).
+
 **Today** (rerun Dec 30 on `6b4855a3`: audit 1's `checks/programs_vs_controller.py`, and a count against the keep-out):
 - Coupons: 298 of 500 layers refused as handed over (216 as stored), for RUN_SLOW: marks under about 27 µm.
 - T3: 366 of 366 refused for GATE_LONG (292.7 ms contours against 67.77 ms).

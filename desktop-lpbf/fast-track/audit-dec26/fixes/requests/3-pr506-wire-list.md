@@ -2,6 +2,8 @@
 
 **FT-1: regenerate this PR's wire list for audit 6, before the cabinet is wired.** This goes on PR 506: the generators (`wiring/make_wiring.py`, `cores.py`, `make_drawings.py`) and their outputs (`wiring/out/`, `drawings/`) live on its branch. Work on `claude/ft1-wiring-gas-20261217`; no new PR.
 
+PR 669's files named here are on its branch `claude/ft1-audit-fixes`, under `desktop-lpbf/fast-track/` (read them with `git show origin/claude/ft1-audit-fixes:<path>`).
+
 **Read:** audit 6 (`claude/audit-ft1-dec26-electrical-cooling`, `desktop-lpbf/fast-track/audit-dec26/electrical-cooling/`): README lines 132 to 146 and the rows cited below, `actions.csv`, and `cooling-cold.md` lines 324 to 327. Also PR 500's `install/power.md` §1.
 
 **Change, in order** (audit README line in brackets):
