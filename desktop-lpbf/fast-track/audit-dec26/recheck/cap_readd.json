@@ -1,0 +1,250 @@
+{
+ "paid": 8608.0,
+ "committed": 850,
+ "buy": 20884.96,
+ "n_buy": 371,
+ "hold": 8266.41,
+ "n_hold": 84,
+ "pick": 689.0,
+ "n_pick": 18,
+ "only_if_taken": 1752.0,
+ "only_if_not_taken": 10399.79,
+ "plan_before_extras": 41050.37,
+ "supplies": 4147.3,
+ "lines_with_no_price": [
+  "R6-BEAT-PAIR",
+  "L091"
+ ],
+ "cuts": [
+  {
+   "key": "bench",
+   "title": "Use the bench already in CB 154",
+   "recommend": true,
+   "lines": [
+    [
+     "L102",
+     "HOLD",
+     769.0
+    ]
+   ],
+   "saves_goods": 769.0,
+   "saves_stated": null,
+   "ship": [
+    150,
+    300
+   ]
+  },
+  {
+   "key": "header",
+   "title": "Two-cylinder header later",
+   "recommend": true,
+   "lines": [
+    [
+     "L322",
+     "HOLD",
+     15.0
+    ],
+    [
+     "L329",
+     "HOLD",
+     29.5
+    ],
+    [
+     "L330",
+     "HOLD",
+     29.17
+    ],
+    [
+     "L331",
+     "HOLD",
+     140.0
+    ],
+    [
+     "L332",
+     "HOLD",
+     200.0
+    ],
+    [
+     "L333",
+     "HOLD",
+     60.0
+    ]
+   ],
+   "saves_goods": 473.67,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "tall",
+   "title": "Tall \u00d840 module's own parts later",
+   "recommend": true,
+   "lines": [
+    [
+     "M-TALL-HEATERS",
+     "HOLD",
+     120.0
+    ],
+    [
+     "A8-A50-PR-562",
+     "HOLD",
+     20.0
+    ],
+    [
+     "A8-A51-PR-562",
+     "HOLD",
+     75.0
+    ],
+    [
+     "A8-A52-PR-562",
+     "HOLD",
+     21.53
+    ],
+    [
+     "A8-A53-PR-562",
+     "HOLD",
+     40.0
+    ],
+    [
+     "M-TALL-SQ",
+     "HOLD",
+     79.45
+    ],
+    [
+     "M-TALL-RD",
+     "HOLD",
+     19.24
+    ],
+    [
+     "M-TALL-TUBE",
+     "HOLD",
+     7.32
+    ],
+    [
+     "M-TALL-PROBES",
+     "HOLD",
+     148.2
+    ]
+   ],
+   "saves_goods": 530.74,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "pvc",
+   "title": "A plumbing supplier's offcut in place of McMaster-Carr's 2 ft of 12 in. PVC pipe (`L028`)",
+   "recommend": true,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "mon6",
+   "title": "First builds without the monitoring thermocouples",
+   "recommend": false,
+   "lines": [
+    [
+     "MON6-TC",
+     "BUY",
+     158.37
+    ]
+   ],
+   "saves_goods": 158.37,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "lab-has",
+   "title": "Ask EHS and the atomizer lab before buying the Class D agent, the flame-resistant coats and the non-sparking scoop and dustpan",
+   "recommend": true,
+   "lines": [
+    [
+     "L342",
+     "BUY",
+     515.0
+    ],
+    [
+     "L339",
+     "BUY",
+     259.9
+    ],
+    [
+     "L369",
+     "BUY",
+     262.22
+    ],
+    [
+     "L360",
+     "BUY",
+     166.28
+    ]
+   ],
+   "saves_goods": 1203.4,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "sager",
+   "title": "Door switches from Sager instead of Digi-Key",
+   "recommend": true,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "generic",
+   "title": "Plain polyimide tape, vacuum grease and thread sealant in place of the named brands",
+   "recommend": false,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "lockout",
+   "title": "Three padlocks, a hasp and tags in place of the boxed lockout kit",
+   "recommend": false,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "glasses",
+   "title": "Two pairs of laser glasses, not three",
+   "recommend": false,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "bags",
+   "title": "One glove bag now, more when the first is used",
+   "recommend": false,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "supports",
+   "title": "Eight of the ten 45 degree frame supports (PR 564's ablation study)",
+   "recommend": false,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  },
+  {
+   "key": "window",
+   "title": "Uncoated chamber window (#17-561) in place of the coated one",
+   "recommend": false,
+   "lines": [],
+   "saves_goods": 0,
+   "saves_stated": null,
+   "ship": null
+  }
+ ]
+}

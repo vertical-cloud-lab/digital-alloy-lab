@@ -8,21 +8,21 @@ Written by `shop/jan4_cap.py` from `shop/out/jan4-final.csv` and `shop/jan4-fina
 |---|---:|---|
 | paid, or due on delivery, through Dec 22 (`budget-35k/bought.csv`) | $8,498 | $8,498 (under by $26,502) |
 | the Wiegmann box, ordered Dec 23 (public listings, estimate (audit 8)) | $850 | $9,348 (under by $25,652) |
-| to buy now: 349 lines in the carts (`jan4-carts.md`) | $19,274 | $28,622 (under by $6,378) |
-| on hold, bought when each hold clears: 58 lines | $6,212 | $34,834 (under by $166) |
-| needed, no part named yet: 35 lines at their estimates | $2,341 | $37,175 (over by $2,175) |
-| one chiller (CW-5200) with its freight, and one chamber window | $1,752 | $38,927 (over by $3,927) |
-| **the plan, before shipping, tax and tariffs** | | **$38,927 (over by $3,927)** |
-| shipping on 53 vendor orders | $810 to $1,620 | |
-| sales tax on local and card purchases (7.45 %) | $0 to $198 | |
-| tariffs: an allowance on $3,089 of flagged goods | $309 to $772 | |
-| **the plan, all in** | | **$40,046 to $41,517 (over by $5,046 to $6,517)** |
+| to buy now: 371 lines in the carts (`jan4-carts.md`) | $20,885 | $30,233 (under by $4,767) |
+| on hold, bought when each hold clears: 84 lines | $8,266 | $38,499 (over by $3,499) |
+| needed, no part named yet: 18 lines at their estimates | $689 | $39,188 (over by $4,188) |
+| one chiller (CW-5200) with its freight, and one chamber window | $1,752 | $40,940 (over by $5,940) |
+| **the plan, before shipping, tax and tariffs** | | **$40,940 (over by $5,940)** |
+| shipping on 52 vendor orders | $801 to $1,605 | |
+| sales tax on local and card purchases (7.45 %) | $0 to $131 | |
+| tariffs: an allowance on $3,088 of flagged goods | $309 to $772 | |
+| **the plan, all in** | | **$42,050 to $43,449 (over by $7,050 to $8,449)** |
 
 - Shipping: Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate.
 - Tax: Orders the department office places are tax-exempt; a card or local purchase pays 7.45 %. Low case: none of these carts is taxed; high case: all are.
 - Tariffs: Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; JLCPCB and StepperOnline ship from China and add duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote.
 - Held lines left out because each is the alternative to another line: `L019` (the alternative to line 267: one dump lens is bought, not both); `E6-CORD-L615` (the alternative to line 22: one laser cord, unless both are bought on purpose).
-- Of the plan, $4,193 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $35,854 to $37,325.
+- Of the plan, $4,147 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $37,903 to $39,301.
 
 ## A menu of cuts
 
@@ -30,12 +30,12 @@ Each saving is the goods' price; where a cut removes a whole vendor order its sh
 
 | cut | saves | what it costs us | recommended |
 |---|---:|---|---|
-| Use the bench already in CB 154 (`L102`) | $769 and $150 to $300 of freight | Nothing if it passes PR 562's checks (flat, stiff, 72 x 36 in. clear). Check it before Jan 4: if it fails, the bench is a freight item and S1 slips by its lead time. | **yes** |
+| Use the bench already in CB 154 (`L102`) | $769 and $150 to $300 of freight | Not real yet (Dec 30 re-check): `budget-35k/t3.md` records the lab inventory's finding that CB 154's tables are in use by the atomizer, and audit 8 (B9) calls the cut not real until a free bench is found. Someone has to find a free bench by Jan 3 (decision 3) that passes PR 562's checks (flat, stiff, 72 x 36 in. clear). If none, buy L102: the $769 and its freight come back, and S1 waits for its delivery. | **yes** |
 | Two-cylinder header later (`L322`, `L329`, `L330`, `L331`, `L332`, `L333`) | $474 | A three-bar T3 build uses about 1.6 cylinders, so it needs a cylinder change mid-build until the header is bought; the first builds on the Ø40 bed do not. It needs the industrial hygienist's OK in any case. The sellers' pages today show the header and station valve about $320 above the list's prices, so buying it later costs about $720, not $400. | **yes** |
-| Tall Ø40 module's own parts later (`M-TALL-HEATERS`, `A8-A50-PR-562`, `A8-A51-PR-562`, `A8-A52-PR-562`, `A8-A53-PR-562`) | $277 | Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway). | **yes** |
+| Tall Ø40 module's own parts later (`M-TALL-HEATERS`, `A8-A50-PR-562`, `A8-A51-PR-562`, `A8-A52-PR-562`, `A8-A53-PR-562`, `M-TALL-SQ`, `M-TALL-RD`, `M-TALL-TUBE`, `M-TALL-PROBES`) | $531 | Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway). | **yes** |
 | A plumbing supplier's offcut in place of McMaster-Carr's 2 ft of 12 in. PVC pipe (`L028`) | $150 | A call or a visit. The reel needs one 50 mm ring, so any offcut of 12 in. Schedule 40 pipe 60 mm or longer does. If none turns up by Jan 8, buy McMaster-Carr's 2 ft length (about $200, next day). | **yes** |
-| First builds without the monitoring thermocouples (`MON6-TC`) | $290 | The supervisor stops in its first second without them (TC_OPEN), and they are its only readings of a fouled cover slide (the window ring), a stray beam on the beam tube and box air over the stages' 50 °C rating. Cutting them means a software switch that turns those three protections off. Audits 4 (H-2) and 7 (C-01) put them first under the cap. | no |
-| Ask EHS and the atomizer lab before buying the Class D agent, the flame-resistant coats and the non-sparking scoop and dustpan (`L342`, `L339`, `L369`, `L360`) | $1,249 | Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not, except the dustpan, which its seller shows out of stock today. The ask is in the EHS message. | **yes** |
+| First builds without the monitoring thermocouples (`MON6-TC`) | $158 | The supervisor stops in its first second without them (TC_OPEN), and they are its only readings of a fouled cover slide (the window ring), a stray beam on the beam tube and box air over the stages' 50 °C rating. Cutting them means a software switch that turns those three protections off. Audits 4 (H-2) and 7 (C-01) put them first under the cap. | no |
+| Ask EHS and the atomizer lab before buying the Class D agent, the flame-resistant coats and the non-sparking scoop and dustpan (`L342`, `L339`, `L369`, `L360`) | $1,203 | Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not (the dustpan is now McMaster-Carr's 6535A2, next day, in place of the sold-out Ampco D-50). If EHS has not answered by about Jan 8, buy them: the saving is only real if EHS says yes. The ask is in the EHS message. | **yes** |
 | Door switches from Sager instead of Digi-Key | $81 | One more vendor order (about $10 of shipping, already taken off the saving's worth); Sager showed 4 in stock on Dec 28, not re-read. | **yes** |
 | Plain polyimide tape, vacuum grease and thread sealant in place of the named brands | $200 | Lines 172, 95 and 335 name 3M, Molykote and Swagelok products at about $290; plain equals cost about $90. Each has to be picked and checked against its use (the grease is on the rod gland's O-rings at temperature). | no |
 | Three padlocks, a hasp and tags in place of the boxed lockout kit | $150 | Someone has to pick the loose parts; the kit is one line. Small. | no |
@@ -44,12 +44,12 @@ Each saving is the goods' price; where a cut removes a whole vendor order its sh
 | Eight of the ten 45 degree frame supports (PR 564's ablation study) | $218 | A softer frame, where audit 2 M-14 already finds the portal's first mode low and asks for more bracing, not less. | no |
 | Uncoated chamber window (#17-561) in place of the coated one | $310 | About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Eleven in stock. | no |
 
-**With the recommended set** ($3,149 to $3,299): $36,747 to $38,368 all in, over by $1,747 to $3,368. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
+**With the recommended set** ($3,358 to $3,508): $38,542 to $40,091 all in, over by $3,542 to $5,091. So the recommended set alone does not reach the cap once shipping, tax and tariffs are in.
 
 Two ways to close the rest, both Sterling's call:
 
-1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $33,803 to $35,425 (under by $1,197 to over by $425); the supplies in the recommended cuts are counted once.
-2. **Take the cuts marked no as well** (about $1,645 more): $35,102 to $36,723 (over by $102 to over by $1,723). I would not: each of them gives up something the audits asked for, as its row says.
+1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $35,598 to $37,147 (over by $598 to over by $2,147); the supplies in the recommended cuts are counted once.
+2. **Take the cuts marked no as well** (about $1,513 more): $37,029 to $38,577 (over by $2,029 to over by $3,577). I would not: each of them gives up something the audits asked for, as its row says.
 
 The decision sheet (`audit-dec26/fixes/decisions.md`) carries the cuts as one decision with a date.
 

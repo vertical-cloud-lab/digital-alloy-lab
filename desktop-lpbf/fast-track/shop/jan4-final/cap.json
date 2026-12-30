@@ -136,7 +136,7 @@
     300
    ],
    "recommend": true,
-   "costs": "Nothing if it passes PR 562's checks (flat, stiff, 72 x 36 in. clear). Check it before Jan 4: if it fails, the bench is a freight item and S1 slips by its lead time."
+   "costs": "Not real yet (Dec 30 re-check): `budget-35k/t3.md` records the lab inventory's finding that CB 154's tables are in use by the atomizer, and audit 8 (B9) calls the cut not real until a free bench is found. Someone has to find a free bench by Jan 3 (decision 3) that passes PR 562's checks (flat, stiff, 72 x 36 in. clear). If none, buy L102: the $769 and its freight come back, and S1 waits for its delivery."
   },
   {
    "key": "header",
@@ -160,7 +160,11 @@
     "A8-A50-PR-562",
     "A8-A51-PR-562",
     "A8-A52-PR-562",
-    "A8-A53-PR-562"
+    "A8-A53-PR-562",
+    "M-TALL-SQ",
+    "M-TALL-RD",
+    "M-TALL-TUBE",
+    "M-TALL-PROBES"
    ],
    "recommend": true,
    "costs": "Builds stay at the first bed's height until the tall module is drawn and bought (its drawings are not done, so these could not be ordered on Jan 4 anyway)."
@@ -192,7 +196,7 @@
     "L360"
    ],
    "recommend": true,
-   "costs": "Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not, except the dustpan, which its seller shows out of stock today. The ask is in the EHS message."
+   "costs": "Nothing if they can supply or share them (the lab already handles aluminum powder at the atomizer); all ship in days if not (the dustpan is now McMaster-Carr's 6535A2, next day, in place of the sold-out Ampco D-50). If EHS has not answered by about Jan 8, buy them: the saving is only real if EHS says yes. The ask is in the EHS message."
   },
   {
    "key": "sager",

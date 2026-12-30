@@ -2,29 +2,29 @@
  "cap_usd": 35000,
  "paid_usd": 8498,
  "committed_usd": 850,
- "buy_usd": 19274,
- "hold_usd": 6212,
- "pick_usd": 2341,
+ "buy_usd": 20885,
+ "hold_usd": 8266,
+ "pick_usd": 689,
  "only_if_in_plan_usd": 1752,
- "plan_before_charges_usd": 38927,
+ "plan_before_charges_usd": 40940,
  "shipping_usd": [
-  810,
-  1620
+  801,
+  1605
  ],
  "tax_usd": [
   0,
-  198
+  131
  ],
  "tariff_usd": [
   309,
   772
  ],
- "tariff_flagged_goods_usd": 3089,
+ "tariff_flagged_goods_usd": 3088,
  "plan_all_in_usd": [
-  40046,
-  41517
+  42050,
+  43449
  ],
- "supplies_usd": 4193,
+ "supplies_usd": 4147,
  "cuts": [
   {
    "key": "bench",
@@ -38,7 +38,7 @@
   },
   {
    "key": "tall",
-   "saves": 277,
+   "saves": 531,
    "recommend": true
   },
   {
@@ -48,12 +48,12 @@
   },
   {
    "key": "mon6",
-   "saves": 290,
+   "saves": 158,
    "recommend": false
   },
   {
    "key": "lab-has",
-   "saves": 1249,
+   "saves": 1203,
    "recommend": true
   },
   {
@@ -93,11 +93,11 @@
   }
  ],
  "recommended_cuts_usd": [
-  3149,
-  3299
+  3358,
+  3508
  ],
  "after_recommended_usd": [
-  36747,
-  38368
+  38542,
+  40091
  ]
 }
