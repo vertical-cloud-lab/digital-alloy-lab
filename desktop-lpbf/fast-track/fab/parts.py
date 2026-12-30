@@ -1717,8 +1717,9 @@ def mk09_farplate():
     pc.solid = rbox(0, Lp, 0, Hp, 0, t, 3.0)
     hy = (LAY - P["head_side"][0] + 15.0 - y0, LAY + P["head_side"][1] - 15.0 - y0)
     pc.hole("A", "cbore", "M5", [(x, z, t) for x in hy for z in (20.0, 100.0)], through=True,
-            note="into the head's far face: PATTERN EST. (no holes known there: tap the housing or use its cover "
-                 "screws; check with SCANLAB)")
+            note="into the head's far face: PATTERN EST. (no holes known there: use the head's own threaded holes or "
+                 "its cover screws once row H2 reads them, and never drill or tap the head's housing; check with "
+                 "SCANLAB)")                 # audit 2 O-1: "tap the housing" struck (Dec 30)
     pc.hole("B", "tap", "M5", [(x, f["z_beam"] - z0, t) for x in (BRK_Y[0], BRK_Y[1], Lp - BRK_Y[1], Lp - BRK_Y[0])],
             through=True, thread="through", note="angle brackets MK-09c to the cross-beams")
     pc.setup("-Z", face=(1, 1.35), label="head face up: face", hold="vise jaws on the long edges")
