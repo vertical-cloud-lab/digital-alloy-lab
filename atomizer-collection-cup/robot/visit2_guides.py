@@ -452,91 +452,146 @@ def tower_guide():
 
 
 # --------------------------------------------------------------------------------- 3. a spare chamber port
-def port_plug(ax):
-    setup(ax, (-60, 60), (-55, 50))
-    ax.add_patch(Rectangle((-58, -50), 116, 30, fc="#e9ecef", ec="k", lw=0.8, zorder=1))
-    ax.text(0, -44, "chamber wall or a fitting", ha="center", fontsize=9.5, color="#555")
-    ax.add_patch(Rectangle((-22, -20), 44, 12, fc=STEEL, ec="k", lw=0.8, zorder=2))
-    hexa = [(-18, -8), (18, -8), (18, 14), (-18, 14)]
-    ax.add_patch(Polygon(hexa, closed=True, fc=STEEL_DK, ec="k", lw=0.9, zorder=3))
-    for x in (-6, 6):
-        ax.plot([x, x], [-8, 14], color="k", lw=0.6, zorder=4)
-    arrow(ax, (-18, 24), (18, 24))
-    ax.text(0, 28, "hex across the flats", ha="center", va="bottom", fontsize=11, color=RED, fontweight="bold")
-    ax.set_title("a pipe plug (hex head)", fontsize=12.5)
-
-
-def port_kf(ax):
-    setup(ax, (-60, 60), (-55, 50))
-    ax.add_patch(Rectangle((-58, -50), 116, 22, fc="#e9ecef", ec="k", lw=0.8, zorder=1))
-    ax.add_patch(Rectangle((-9, -28), 18, 18, fc=STEEL, ec="k", lw=0.8, zorder=2))
-    ax.add_patch(Polygon([(-20, -10), (20, -10), (20, -6), (-20, -6)], closed=True, fc=STEEL, ec="k", lw=0.8,
-                         zorder=3))
-    ax.add_patch(Polygon([(-20, -4), (20, -4), (20, 2), (-20, 2)], closed=True, fc=STEEL_DK, ec="k", lw=0.8,
-                         zorder=3))
-    ax.add_patch(Polygon([(-24, -12), (-20, -12), (-20, 4), (-24, 4)], closed=True, fc="#e6c98f", ec=BRASS, lw=0.8,
-                         zorder=4))
-    ax.add_patch(Polygon([(24, -12), (20, -12), (20, 4), (24, 4)], closed=True, fc="#e6c98f", ec=BRASS, lw=0.8,
-                         zorder=4))
-    ax.plot([24, 34], [-4, -4], color="k", lw=2.0, zorder=4)
-    arrow(ax, (-20, 14), (20, 14))
-    ax.text(0, 18, "flange OD", ha="center", va="bottom", fontsize=11, color=RED, fontweight="bold")
-    ax.text(0, -40, "flange OD 30: KF-16, 40: KF-25, 55: KF-40", ha="center", fontsize=9.5, color="#333")
-    ax.set_title("a small KF port with a blank and clamp", fontsize=12.5)
-
-
-def port_tee(ax):
-    setup(ax, (-60, 60), (-55, 50))
-    ax.add_patch(Rectangle((-58, -16), 116, 14, fc=STEEL, ec="k", lw=0.8, zorder=2))
-    ax.add_patch(Rectangle((-7, -2), 14, 22, fc=STEEL, ec="k", lw=0.8, zorder=2))
-    ax.add_patch(Rectangle((-11, 18), 22, 12, fc=STEEL_DK, ec="k", lw=0.8, zorder=3))
-    ax.text(0, -30, "tube (vent line or gas line)", ha="center", fontsize=9.5, color="#555")
-    arrow(ax, (-7, 38), (7, 38), color=RED)
-    ax.text(0, 42, "the branch's OD", ha="center", va="bottom", fontsize=11, color=RED, fontweight="bold")
-    ax.set_title("a capped branch on a line", fontsize=12.5)
+def _port_examples():
+    """Three kinds of spare port, in their own frame (the wall at y > 0, facing -y toward the viewer)."""
+    import dataclasses
+    import numpy as np
+    import pyvista as pv
+    import cadquery as cq
+    import parts as PT
+    wall = S.box(-75, 75, 0, 10, -45, 45)
+    # a: a hex pipe plug in a threaded boss
+    af = 22.0
+    boss = S.cyl((0, 0, 0), (0, -12, 0), 15.0, res=48)
+    hexp = pv.Cylinder(center=(0, -17, 0), direction=(0, -1, 0), radius=af / 2 / math.cos(math.radians(30)),
+                       height=10.0, resolution=6, capping=True).rotate_y(30, point=(0, -17, 0), inplace=False)
+    hexp = hexp.triangulate().compute_normals(auto_orient_normals=True)
+    cal_a = S.calipers((-af / 2, -18.0, 0.0), (af / 2, -18.0, 0.0), side=(0, -1, 0), up_=(0, 0, 1), scale=0.45,
+                       jaw=0.45 * 40.0 + 14.0)
+    # b: a small KF port (KF-25 drawn) closed with a blank and a clamp
+    kf = dataclasses.replace(S.P.KF50, name="KF-25", flange_od=40.0, tube_od=25.4, hub_od=30.0, lip=4.5,
+                             ring_id=24.0, ring_od=28.0, ring_body_od=26.5, recess_d=27.0, recess_depth=1.5,
+                             clamp_od=56.0, clamp_w=16.0)
+    g = kf.ring_thk / 2
+    port = S.cached("port_kf25_flange", lambda: PT.kf_flange(kf, -g, down=True, tube_len=24.0))
+    blank = S.cached("port_kf25_blank", lambda: PT.kf_blank(kf, -g).mirror("XY"))
+    clamp = S.cached("port_kf25_clamp", lambda: PT.kf_clamp(kf, 0.0, hinge_angle=90.0))
+    ring = S.cached("port_kf25_ring", lambda: PT.kf_centring_ring(kf, 0.0)[0])
+    # turn the port's axis (z) to point out of the wall at the viewer (-y), the tube's end on the wall (y = 0)
+    shift = (0, 0, g + kf.lip + 24.0)
+    kfb = [m.translate(shift, inplace=False).rotate_x(90, inplace=False) for m in (port, blank, clamp, ring)]
+    t_y = -11.0                                  # on the tube, 11 mm out from the wall
+    rt = kf.tube_od / 2
+    cal_b = S.calipers((-rt, t_y, 0.0), (rt, t_y, 0.0), side=(0, -1, 0), up_=(0, 0, 1), scale=0.45,
+                       jaw=0.45 * 40.0 + 30.0)
+    # c: a capped branch on a line (a tee on a 1/2 in tube along x, its branch up)
+    line = S.cyl((-75, -30, -20), (75, -30, -20), 6.35, res=48)
+    branch = S.cyl((0, -30, -12), (0, -30, 12), 6.35, res=48)
+    cap = S.cyl((0, -30, 10), (0, -30, 26), 8.4, res=6)
+    tee = S.cyl((-13, -30, -20), (13, -30, -20), 8.0, res=48)
+    cal_c = S.calipers((-6.35, -30.0, 4.0), (6.35, -30.0, 4.0), side=(0, -1, 0), up_=(0, 0, 1), scale=0.45,
+                       jaw=0.45 * 40.0 + 6.0)
+    return dict(wall=wall, a=(pv.merge([boss]), hexp, cal_a, af),
+                b=(kfb, cal_b, kf), c=(pv.merge([line, tee]), branch, cap, cal_c))
 
 
 def port_guide():
-    fig = plt.figure(figsize=(16, 9.6))
-    header(fig, "A free chamber port for a pressure switch: item 15 (for the robot only)",
-           "Before the robot opens the cup, it has to know the chamber is vented, at room pressure. A small pressure "
-           "switch on the chamber would tell it, and the switch needs a spare port: an opening into the chamber, or "
-           "into its vent line, that is closed off and not used for anything. These are the usual kinds. Look only.")
-    for i, fn in enumerate((port_plug, port_kf, port_tee)):
-        fn(fig.add_axes([0.02 + i * 0.25, 0.40, 0.23, 0.42]))
-    tx = fig.add_axes([0.77, 0.08, 0.22, 0.76])
-    box(tx, (0, 0), 1, 1)
-    text_block(tx, [
-        ("Write down", dict(fontsize=14.5, fontweight="bold")),
+    import numpy as np
+    R_, K_, G_, B_, O_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.ORANGE_H
+    parts = S.machine(cup=False)
+    ch = [p for p in parts if p.key == "chamber"][0].mesh
+    hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "chamber")
+    gh = dict(cabinet=0.10, hmi=0.10, furnace=0.22, lid=0.22, knob=0.3, latch=0.3, door=0.25, door_knobs=0.3,
+              tower=0.25, cable=0.25, cone=0.15, couplings=0.15, hoses=0.15, handles=0.2, side_port=0.2,
+              cone_flange=0.2, mat=0.0)
+    cam1 = ((-1900.0, -2250.0, 2350.0), (-140.0, 60.0, 760.0), (0, 0, 1))
+    v1 = S.render(parts, cam1, solid=("floor", "markA", "rails", "feet"), hide=hide, ghost=gh,
+                  extras=[(ch, S.HI, 0.30, dict(edges=True))], size=(900, 1340), view_angle=40)
+    ex = _port_examples()
+    wall = ex["wall"]
+    WALL = (0.80, 0.80, 0.78)
+    cam = ((-70.0, -245.0, 80.0), (6.0, -20.0, 6.0), (0, 0, 1))
+    boss, hexp, cal_a, af = ex["a"]
+    va = S.render([S.Part("wall", "wall", wall, WALL), S.Part("boss", "boss", boss, S.STEEL),
+                   S.Part("plug", "plug", hexp, S.HI)], cam, highlight=("plug",), solid=("wall", "boss"),
+                  extras=S.cal_extras(cal_a), size=(800, 560), view_angle=30)
+    kfb, cal_b, kf = ex["b"]
+    vb = S.render([S.Part("wall", "wall", wall, WALL), S.Part("port", "port", kfb[0], S.HI),
+                   S.Part("blank", "blank", kfb[1], S.STEEL), S.Part("clamp", "clamp", kfb[2], S.STEEL_DK)],
+                  ((-185.0, -185.0, 115.0), (2.0, -16.0, 2.0), (0, 0, 1)), highlight=("port",), solid=("wall",),
+                  ghost=dict(blank=0.22, clamp=0.22),
+                  extras=S.cal_extras(cal_b), size=(800, 560), view_angle=30)
+    line, branch, cap, cal_c = ex["c"]
+    vc = S.render([S.Part("wall", "wall", wall, WALL), S.Part("line", "line", line, S.STEEL),
+                   S.Part("branch", "branch", branch, S.HI), S.Part("cap", "cap", cap, S.STEEL_DK)], cam,
+                  highlight=("branch",), solid=("wall", "line", "cap"), extras=S.cal_extras(cal_c), size=(800, 560),
+                  view_angle=30)
+
+    fig = S.guide_figure("A free chamber port for a pressure switch: item 15 (for the robot only)",
+                         "Before the robot opens the cup, it has to know the chamber is vented. A small pressure "
+                         "switch would tell it, and it needs a spare port: an opening into the chamber, or its vent "
+                         "line, that is closed off and unused. Nobody has seen one yet. Look only.")
+    r1 = [0.012, 0.045, 0.30, 0.80]
+    ra, rb_, rc = [0.325, 0.62, 0.225, 0.225], [0.325, 0.333, 0.225, 0.225], [0.325, 0.045, 0.225, 0.225]
+    S.panel_title(fig, r1, "1", "Where to look (none seen yet)")
+    S.panel_title(fig, ra, "2", "A hex pipe plug")
+    S.panel_title(fig, rb_, "3", "A small KF port, blanked")
+    S.panel_title(fig, rc, "4", "A capped branch on a line")
+    a1 = fig.add_axes(r1)
+    S.show(a1, v1, crop=(30, 100, 900, 1340))
+    axa, axb, axc = fig.add_axes(ra), fig.add_axes(rb_), fig.add_axes(rc)
+    S.show(axa, va)
+    S.show(axb, vb)
+    S.show(axc, vc)
+    # 1
+    S.callout(a1, v1, (S.CH["x0"] + 2, -40.0, 950.0), "its left side\n(the door side)", (10, 420), color=O_, fs=11.5,
+              weight="bold")
+    S.callout(a1, v1, (-60.0, 40.0, S.CH["top"]), "its top, around\nthe furnace", (520, 150), color=O_, fs=11.5,
+              weight="bold")
+    S.callout(a1, v1, (S.CH["x1"] - 30, 60.0, 800.0), "its right side\nand the back, if\nyou can see them",
+              (600, 700), color=O_, fs=11.5, weight="bold")
+    S.callout(a1, v1, (-100.0, S.CH["y0"] + 2, 700.0), "the chamber\n(shape estimated)", (10, 840), color=K_, fs=11)
+    a1.text(10, 1215, "Also: where the argon, vacuum and vent lines join\nthe chamber, and along the vent line. "
+            "They aren't\nin the model: their places are unknown.", fontsize=10.5, color=S.MUTED, va="top",
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.85))
+    # 2-4
+    S.callout(axa, va, (0.0, -22.5, af / 2 + 2), "hex: across the flats", (20, 520), color=R_, fs=11, weight="bold")
+    S.callout(axb, vb, (-kf.tube_od / 2, -11.0, -4.0), "the tube behind it", (20, 520), color=R_, fs=11,
+              weight="bold")
+    S.callout(axb, vb, (-kf.clamp_od / 2 + 2, -30.0, 8.0), "blank and clamp\n(see-through)", (790, 465), color=K_,
+              fs=10.5, ha="right")
+    S.callout(axc, vc, (6.35, -30.0, 8.0), "the branch's OD", (20, 520), color=R_, fs=11, weight="bold")
+    S.callout(axc, vc, (0.0, -30.0, 22.0), "cap", (780, 80), color=K_, fs=10.5, ha="right")
+    for ax in (axa, axb, axc):
+        ax.text(790, 548, "example", fontsize=9.5, color=S.MUTED, ha="right", va="bottom")
+    S.write_box(fig, [0.565, 0.045, 0.423, 0.80], [
+        ("For each one you find", dict(bold=True, size=13, color=R_)),
+        ("1  Where: a photo with the tape in it.  ____________________________", {}),
+        ("2  Kind: plug / KF blank / capped branch / other  ____________", {}),
+        ("3  Size, with calipers: the hex across the flats, the flange's OD (or the tube behind it), or the "
+         "branch's OD.  ________ mm", {}),
         ("", {}),
-        ("For each one you find:", dict(width=30)),
-        ("1. where it is (a photo with the tape in it),", dict(width=30, color=RED)),
-        ("2. which kind it is (one of the three),", dict(width=30, color=RED)),
-        ("3. its size: the hex across the flats, the flange's OD, or the branch's OD, with calipers.",
-         dict(width=30, color=RED)),
+        ("None? Write \"none\": the switch can go on a tee in the vent line instead.", {}),
         ("", {}),
-        ("I'll work out the thread or flange from those.", dict(width=30, color="#333")),
+        ("Sizes", dict(bold=True, size=12.5)),
+        ("KF flange OD 30: KF-16, 40: KF-25, 55: KF-40 (tube 19, 25 or 38). A hex plug's size varies by maker: "
+         "send the reading, I'll work out the thread.", {}),
         ("", {}),
-        ("If you find none, write \"none\": the switch can go on a tee in the vent line instead.",
-         dict(width=30, color="#333")),
-    ], dy=0.036)
-    lw_ = fig.add_axes([0.02, 0.06, 0.73, 0.30])
-    text_block(lw_, [
-        ("Where to look", dict(fontsize=13.5, fontweight="bold")),
-        ("The chamber's sides, back and top. Where the argon, vacuum and vent lines join the chamber. Along the vent "
-         "line, from the chamber's vent valve outward. A gauge's tee that has a spare, capped branch.",
-         dict(width=110)),
-        ("", {}),
-        ("Not a spare port", dict(fontsize=13.5, fontweight="bold")),
+        ("Not a spare port", dict(bold=True, size=12.5)),
         ("Anything with a pipe, wire, gauge or valve already on it. The viewports, the door's seal, the lid's seal.",
-         dict(width=110)),
+         {}),
         ("", {}),
-        ("Don't loosen, open or take off anything, and only look while the atomizer is idle.",
-         dict(width=110, color=RED)),
-    ], dy=0.105)
-    footer(fig, "robot/visit2_guides.py. Why: the vented-chamber interlock, catalog BOM line KR1 (robot only; by hand "
-                "the cup doesn't need it). Hex sizes vary by maker, so send the reading rather than look it up.")
-    save(fig, "chamber_port_guide.png")
+        ("Don't loosen, open or take off anything. Only look while the atomizer is idle.", dict(color=R_)),
+        ("", {}),
+        ("Why: the vented-chamber interlock, catalog BOM line KR1 (robot only; by hand the cup doesn't need it).",
+         dict(color=S.MUTED, size=10.8)),
+    ], width=62)
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Panel 1: the chamber's place from Mark A is measured "
+                  "(Dec 29), its D shape and the parts on it are estimated. Panels 2 to 4: generic examples, not "
+                  "parts seen on the machine (the KF port is drawn as a KF-25).")
+    for v in (v1, va, vb, vc):
+        S.close(v)
+    S.save_guide(fig, "chamber_port_guide.png")
 
 
 # --------------------------------------------------------------------------------------------- 4. ground
