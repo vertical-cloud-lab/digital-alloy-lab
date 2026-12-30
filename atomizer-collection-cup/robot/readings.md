@@ -4,7 +4,7 @@ Written by `robot/readings.py` from the readings on the measuring sheet, checked
 
 ## Visit 1: Audrey Christiansen, Dec 29, on the Dec 24 printout
 
-The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current sheet's; both are given. The photos of the hoses and the ceiling the sheet refers to weren't attached.
+The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current sheet's; both are given. Her photos, posted separately, are read in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md); what they settle is folded in here.
 
 ![measured plan](out/img/measured_plan.png)
 
@@ -12,9 +12,9 @@ The printout was the twist collar's sheet (commit 4b624328), so its item numbers
 
 1. **The walkway: nothing fixed may stand more than 400 mm in front of Mark A.** The arm's pedestal planned 1050 mm out (`front_left_out`) is ruled out. None of the 11 bases in the study fits inside the line: the nearest, `left` and `right`, reach 1040-1090 mm out with their pot stands. The base needs a new study. Beside the atomizer on the left looks likeliest: the pot already slides out to the left, and the right side has the hoses. It needs the free floor there measured (F1 again), and a pedestal held by ballast or a frame, since the floor shouldn't be drilled (F4). By hand nothing changes: the pot slides about 170 mm forward, inside the 400.
 
-2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. If that's to the concrete and nothing is under the cup, it leaves 23.0 mm under the cap and 18.1 mm under the lower clamp. If the 8.86 mm mat runs under the cup, the floor is effectively 237.1 mm down, leaving 14.1 and 9.3 mm. The cup needs 8 mm under the lower clamp (the 3 mm drop plus 5 for the floor), so it fits from a 236 mm face height up. The longest adapter that would still fit is 118 mm on the concrete, 109 mm on the mat; the one we'd buy is 107.88.
+2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. The photos show Mark A taped on bare concrete, with the mat's edge in front of it and to its right, so the 246 is most likely to the concrete. That leaves 23.0 mm under the cap and 18.1 mm under the lower clamp. Even if the 8.86 mm mat did run under the cup, the floor would be 237.1 mm down, leaving 14.1 and 9.3 mm. The cup needs 8 mm under the lower clamp (the 3 mm drop plus 5 for the floor), so it fits from a 236 mm face height up. The longest adapter that would still fit is 118 mm on the concrete, 109 mm on the mat; the one we'd buy is 107.88.
 
-3. **The robot's support plate shouldn't sit on the mat.** Its top must be 3 mm under the lower clamp: a plate 15.1 mm thick on the concrete at 246, or 6.3 mm on the mat. A soft mat would let it rock and sink, so cut a window in the mat under the cone and stand the plate on the concrete, or tie the plate to the left rail (no drilling: F4). On the concrete, the 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin: it needs 5/8 in faced to 15.1, or a shim.
+3. **The robot's support plate stands on the concrete, clear of the mat.** Its top must be 3 mm under the lower clamp: a plate 15.1 mm thick on the concrete at 246 (6.3 mm if it had to sit on the mat, which would let it rock and sink). It reaches 225 mm left of the axis and 76 mm forward, so it has to stop short of the mat's edge, or the mat gets trimmed. To hold it without drilling (F4), tie it to the left rail. The 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin for 15.1 mm: it needs 5/8 in faced down, or a shim.
 
 4. **The hoses hang where the support's post stands.** The couplings' closest edge is 66 mm from the axis on the 0° line, and their pipes reach down to the floor there. The post with the V stop spans x 64-80 mm on that line (14 mm into the hoses), and the plate's right end reaches x 80. Both have to move: put the V stop on the clamp bracket's upright at the back right (53 mm right, 53 mm back), and cut the plate back to about x 55. Whether the bracket itself clears depends on how wide the hoses spread (the model assumed ±28 mm), so this waits for the hose photos. The clamps' bands clear the couplings by 10 mm, and nothing of the cup turns toward 0°: the toggle's lever is at the front left and its free half swings left. Point the lower clamp's wing nut left or front as well.
 
@@ -66,19 +66,19 @@ Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the c
 
 ### Questions back
 
-1. Was the 246 mm to the concrete or to the top of the mat, and does the mat reach under the cup (behind Mark A)?
-2. F3: the atomizer's height is written as 6.603 m. The maker's envelope is 1.6 m, so is it 1.603 m? Then the ceiling is about 2.74 m up.
+1. The photos show Mark A on bare concrete and the mat's edge in front of it. Was the 246 mm to the concrete? And how far in front of Mark A does the mat start, straight ahead and 225 mm to the left?
+2. F3: the atomizer's height is written as 6.603 m. The maker's envelope is 1.6 m, so is it 1.603 m? Then the ceiling is about 2.74 m up, which the block courses in the ceiling photo agree with (about 2.6-2.7 m).
 3. F2: "use distance to wall of enclosure from above": which distance is that?
 4. F7: the knob is "7 cm back from underside of chamber": back from the chamber's front face? (Taken that way here.)
 5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.
-6. The photos of the hoses and the ceiling: please attach them to a comment on PR 647 (drag them into the comment box).
+6. The questions about the photos (what the 70.145, 63, 33.64 and 20 mm tapes are, the rails' faces, the copper line) are in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey).
 
 ### Still to measure, with picture guides
 
 | Current item | Dec 24 item | What's left | Guide |
 |---|---|---|---|
-| 1 | 3 | the hose photos (taken; attach them) |  |
-| 2 | 2 | concrete or mat (question 1); flatness: drill bits as gauges will do |  |
+| 1 | 3 | one photo of the hoses from the right side or from above, with a tape along the 0° line |  |
+| 2 | 2 | concrete or mat, and where the mat starts (question 1); flatness: drill bits under the level will do as gauges |  |
 | 3 | 1 | the floor to the left and right of the cone, out to the rails: anything on it besides the mat? |  |
 | 4 | 7 | the centering ring, next time the cup is off | [`centering_ring_guide.png`](out/img/centering_ring_guide.png) |
 | 5 | 18 | spare KF parts in the cabinet | [`kf_spares_guide.png`](out/img/kf_spares_guide.png) |

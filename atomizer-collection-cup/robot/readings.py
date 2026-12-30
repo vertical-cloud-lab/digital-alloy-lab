@@ -8,8 +8,8 @@ the current one (robot/measuring_sheet.py). The checks below turn them into what
 machine), from Mark A, the floor under the cone's axis; heights above the floor unless marked.
 
 Visit 1: Audrey Christiansen, Dec 29 (Provo time), on the Dec 24 printout (the twist collar's sheet, commit 4b624328),
-annotated in blue and posted on PR 647 on 2026-12-30 UTC. Her photos of the hoses and the ceiling are referred to on
-the sheet but weren't attached.
+annotated in blue and posted on PR 647 on 2026-12-30 UTC. Her photos came separately (atomizer_measurements.zip);
+photo_readings_2026-12-29.md reads them, and what they settle is folded in below.
 """
 
 import json
@@ -227,7 +227,7 @@ def plan(c):
          RED, ha="center", fontsize=7.2)
     # where to look now
     ax.add_patch(Rectangle((-2100, wy), 1400, 900, fc="none", ec=BLUE, lw=1.4, ls=(0, (5, 3)), zorder=5))
-    _lab(ax, (-1400, 250), "where to look for the arm's base now?\nfree floor here: F1 again", BLUE, ha="center",
+    _lab(ax, (-1400, -300), "where to look for the arm's base now?\nfree floor here: F1 again", BLUE, ha="center",
          fontsize=7.4, fontweight="bold")
     ax.set_xlim(M["wall_left_x"] - 60, M["wall_right_x"] + 60)
     ax.set_ylim(-1900, 1700)
@@ -241,9 +241,9 @@ def plan(c):
     b.plot([-520, 300], [wy, wy], color=RED, lw=1.6, zorder=3)
     _lab(b, (-500, wy - 32), "walkway from here (400 mm)", RED, fontsize=7.4, fontweight="bold")
     # the mat, from Mark A forward (its sides not measured)
-    b.add_patch(Rectangle((-520, wy), 820, -wy, fc="#eee6f5", ec="none", zorder=0))
-    _lab(b, (-505, -330), "antistatic mat, 8.86 mm thick, from Mark A\nforward (where its sides are: not measured)",
-         "#5b2c6f", fontsize=6.8)
+    b.add_patch(Rectangle((-110, wy), 410, wy * -1 - 70, fc="#eee6f5", ec="#8e44ad", lw=0.8, ls="--", zorder=0))
+    _lab(b, (-100, -330), "antistatic mat, 8.86 mm: its edge is in front\nof Mark A and to its right (photos);\n"
+         "where exactly: not measured", "#5b2c6f", fontsize=6.6)
     # chamber's front face (179 above the KF face), cabinet front, rails
     b.plot([-520, 300], [M["chamber_front_y"]] * 2, color="#555", lw=1.0, ls="--", zorder=2)
     _lab(b, (-505, M["chamber_front_y"] + 8), "chamber's front face, overhead (120 ahead)", "#555", fontsize=6.4)
@@ -277,10 +277,10 @@ def plan(c):
     # the couplings and the hoses hanging to the floor, from r 66 on the 0 deg line (the width isn't measured:
     # the model's 2 x 28 mm)
     r0, hw = M["coupling_r"], c["coupling_halfw_cad"]
-    b.add_patch(Rectangle((r0, -hw), 110, 2 * hw, fc="#9fc5e8", ec="#1f5fa8", lw=0.8, hatch="xx", zorder=7,
-                          alpha=0.85))
-    _lab(b, (r0 + 2, -hw - 70), "couplings at 66 mm, 0°: their\npipes block this side down\nto the floor "
-         "(width not\nmeasured)", BLUE, fontsize=6.4)
+    b.add_patch(Rectangle((r0, -hw), 184.0 - r0, 2 * hw, fc="#9fc5e8", ec="#1f5fa8", lw=0.8, hatch="xx", zorder=7,
+                          alpha=0.85))                     # out to 184: the loop's far leg (photo A1, 166 + 18)
+    _lab(b, (r0 + 2, -hw - 70), "couplings at 66 mm, 0°: their\nhoses fill 66-184 mm down\nto the floor "
+         "(front-back\nspread not measured)", BLUE, fontsize=6.4)
     b.annotate("side port: 0° too", (40, 4), (110, 95), fontsize=6.4, color=BLUE,
                arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
     # the clash
@@ -318,7 +318,8 @@ def write_md(c):
       "operator's right, y back into the machine; heights above the floor unless marked.\n")
     w("## Visit 1: Audrey Christiansen, Dec 29, on the Dec 24 printout\n")
     w("The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current "
-      "sheet's; both are given. The photos of the hoses and the ceiling the sheet refers to weren't attached.\n")
+      "sheet's; both are given. Her photos, posted separately, are read in "
+      "[`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md); what they settle is folded in here.\n")
     w("![measured plan](out/img/measured_plan.png)\n")
     w("### What changes\n")
     w(f"1. **The walkway: nothing fixed may stand more than 400 mm in front of Mark A.** The arm's pedestal planned "
@@ -330,18 +331,20 @@ def write_md(c):
       "the left, and the right side has the hoses. It needs the free floor there measured (F1 again), and a "
       "pedestal held by ballast or a frame, since the floor shouldn't be drilled (F4). By hand nothing changes: the "
       "pot slides about 170 mm forward, inside the 400.\n")
-    w(f"2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. If that's to the concrete "
-      f"and nothing is under the cup, it leaves {cc['cap']:.1f} mm under the cap and {cc['lowest']:.1f} mm under "
-      f"the lower clamp. If the 8.86 mm mat runs under the cup, the floor is effectively {cm['face']:.1f} mm down, "
-      f"leaving {cm['cap']:.1f} and {cm['lowest']:.1f} mm. The cup needs 8 mm under the lower clamp (the 3 mm drop "
+    w(f"2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. The photos show Mark A "
+      f"taped on bare concrete, with the mat's edge in front of it and to its right, so the 246 is most likely to "
+      f"the concrete. That leaves {cc['cap']:.1f} mm under the cap and {cc['lowest']:.1f} mm under the lower clamp. "
+      f"Even if the 8.86 mm mat did run under the cup, the floor would be {cm['face']:.1f} mm down, leaving "
+      f"{cm['cap']:.1f} and {cm['lowest']:.1f} mm. The cup needs 8 mm under the lower clamp (the 3 mm drop "
       f"plus 5 for the floor), so it fits from a {c['min_face']:.0f} mm face height up. The longest adapter that "
       f"would still fit is {cc['max_L']:.0f} mm on the concrete, {cm['max_L']:.0f} mm on the mat; the one we'd buy "
       f"is 107.88.\n")
-    w(f"3. **The robot's support plate shouldn't sit on the mat.** Its top must be 3 mm under the lower clamp: a "
-      f"plate {cc['plate']:.1f} mm thick on the concrete at 246, or {cm['plate']:.1f} mm on the mat. A soft mat "
-      "would let it rock and sink, so cut a window in the mat under the cone and stand the plate on the concrete, "
-      "or tie the plate to the left rail (no drilling: F4). On the concrete, the 3/8 in (9.5 mm) UHMW sheet in the "
-      "BOM is too thin: it needs 5/8 in faced to 15.1, or a shim.\n")
+    w(f"3. **The robot's support plate stands on the concrete, clear of the mat.** Its top must be 3 mm under the "
+      f"lower clamp: a plate {cc['plate']:.1f} mm thick on the concrete at 246 ({cm['plate']:.1f} mm if it had to "
+      "sit on the mat, which would let it rock and sink). It reaches 225 mm left of the axis and 76 mm forward, so "
+      "it has to stop short of the mat's edge, or the mat gets trimmed. To hold it without drilling (F4), tie it to "
+      "the left rail. The 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin for 15.1 mm: it needs 5/8 in faced "
+      "down, or a shim.\n")
     w(f"4. **The hoses hang where the support's post stands.** The couplings' closest edge is {M['coupling_r']:.0f} "
       f"mm from the axis on the 0° line, and their pipes reach down to the floor there. The post with the V stop "
       f"spans x {c['post_x'][0]:.0f}-{c['post_x'][1]:.0f} mm on that line ({c['post_in_hoses']:.0f} mm into the "
@@ -377,22 +380,24 @@ def write_md(c):
       "flange's OD (74.0, 73.71, 73.7) is round to 0.3 mm and a KF-50 either way; it is 2 mm under Gage's 75.89 "
       "of Dec 4, perhaps a chord rather than a full diameter. Nothing in the catalog cup depends on it.\n")
     w("### Questions back\n")
-    w("1. Was the 246 mm to the concrete or to the top of the mat, and does the mat reach under the cup (behind "
-      "Mark A)?")
+    w("1. The photos show Mark A on bare concrete and the mat's edge in front of it. Was the 246 mm to the "
+      "concrete? And how far in front of Mark A does the mat start, straight ahead and 225 mm to the left?")
     w(f"2. F3: the atomizer's height is written as 6.603 m. The maker's envelope is 1.6 m, so is it 1.603 m? Then "
-      f"the ceiling is about {c['ceiling_if_1603'] / 1000:.2f} m up.")
+      f"the ceiling is about {c['ceiling_if_1603'] / 1000:.2f} m up, which the block courses in the ceiling photo "
+      f"agree with (about 2.6-2.7 m).")
     w("3. F2: \"use distance to wall of enclosure from above\": which distance is that?")
     w("4. F7: the knob is \"7 cm back from underside of chamber\": back from the chamber's front face? (Taken that "
       "way here.)")
     w("5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.")
-    w("6. The photos of the hoses and the ceiling: please attach them to a comment on PR 647 (drag them into the "
-      "comment box).\n")
+    w("6. The questions about the photos (what the 70.145, 63, 33.64 and 20 mm tapes are, the rails' faces, the "
+      "copper line) are in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey).\n")
     w("### Still to measure, with picture guides\n")
     w("| Current item | Dec 24 item | What's left | Guide |")
     w("|---|---|---|---|")
     rows = [
-        ("1", "3", "the hose photos (taken; attach them)", ""),
-        ("2", "2", "concrete or mat (question 1); flatness: drill bits as gauges will do", ""),
+        ("1", "3", "one photo of the hoses from the right side or from above, with a tape along the 0° line", ""),
+        ("2", "2", "concrete or mat, and where the mat starts (question 1); flatness: drill bits under the level "
+         "will do as gauges", ""),
         ("3", "1", "the floor to the left and right of the cone, out to the rails: anything on it besides the mat?",
          ""),
         ("4", "7", "the centering ring, next time the cup is off", "centering_ring_guide.png"),
