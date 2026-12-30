@@ -743,77 +743,117 @@ def ground_guide():
 
 
 # ---------------------------------------------------------------------------------------------- 5. latch
-def latch_detail(ax):
-    """The draw latch, side on, closed and open: a foot low on the housing, the lever on a pin through it, a wire
-    loop from the lever's upper pivot over a keeper plate on the lid."""
-    setup(ax, (-30, 150), (-20, 170))
-    ax.add_patch(Rectangle((-30, -20), 40, 140, fc="#cfd3d8", ec="k", lw=0.8, zorder=1))
-    ax.text(-10, 40, "furnace\nhousing", ha="center", fontsize=9.5, rotation=90, va="center")
-    ax.add_patch(Polygon([(-30, 120), (10, 120), (2, 168), (-30, 168)], closed=True, fc="#bfc4ca", ec="k", lw=0.8,
-                         zorder=1))
-    ax.text(-12, 146, "lid", ha="center", fontsize=9.5)
-    ax.add_patch(Rectangle((10, 124), 8, 12, fc="0.55", ec="k", lw=0.6, zorder=3))
-    ax.text(22, 138, "keeper plate\non the lid", fontsize=9, va="bottom")
-    ax.add_patch(Rectangle((10, 4), 12, 16, fc="0.45", ec="k", lw=0.6, zorder=3))
-    ax.text(26, 6, "foot", fontsize=9)
-    ax.add_patch(Rectangle((14, 12), 7, 100, fc="#9aa3ad", ec=RED, lw=2.4, zorder=4))
-    ax.plot([17, 14, 13], [104, 126, 132], color="k", lw=1.4, zorder=5)
-    ax.text(26, 70, "lever: closed,\nflat to the housing", fontsize=10, color=RED, fontweight="bold")
-    # open
-    a = math.radians(40)
-    x1, y1 = 18 + 100 * math.sin(a), 12 + 100 * math.cos(a)
-    ax.plot([18, x1], [12, y1], color="#9aa3ad", lw=6, alpha=0.6, zorder=2)
-    ax.text(x1 + 4, y1 - 6, "open: it\nswings out", fontsize=9.5, color="#555")
-    tag(ax, (17, 116), "grip: the top", fs=9.5)
-
-
 def latch_guide():
-    fig = plt.figure(figsize=(16, 10.6))
-    header(fig, "Which latch: item F7",
-           "F7's \"latch\" is the furnace lid's latch: the tall steel lever on the furnace's right side (the side "
-           "toward the blue cabinet). It pulls the lid down and holds it shut, with a wire loop over a plate on the "
-           "lid. It isn't the door's black knobs or the cone's handles. Schematic, drawn from the training videos.")
-    ax = fig.add_axes([0.0, 0.06, 0.52, 0.81])
-    setup(ax, (-900, 760), (-80, 1560))
-    machine_front(ax, hl=("latch",))
-    ax.annotate("THIS ONE: the lid's latch,\non the furnace's right side", (LATCH["x"] + 10, LATCH["top"] - 40),
-                (60, 1290), fontsize=12, color=RED, fontweight="bold",
-                arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.4), va="center")
-    ax.annotate("lid knob: done\n(1.4 m up)", KNOB, (-880, 1450), fontsize=10.5, color=GREEN,
-                arrowprops=dict(arrowstyle="-", color=GREEN, lw=0.9), va="center")
-    ax.annotate("not this: the side door's\ntwo black knobs (but please\nnote their heights too)",
-                (DOOR["x"] - 58, DOOR["knobs"][0]), (-890, 1150), fontsize=10.5, color="#555",
-                arrowprops=dict(arrowstyle="-", color="#555", lw=0.9), va="center")
-    ax.annotate("not this: the cone's handles\n(item 11, done)", (M["underside_w"] / 2, UNDER - 50), (150, 300),
-                fontsize=10.5, color="#555", arrowprops=dict(arrowstyle="-", color="#555", lw=0.9), va="center")
-    ax.text(0.5, -0.01, "the atomizer from the front, schematic", transform=ax.transAxes, ha="center", va="top",
-            fontsize=10.5, color=GRAY)
-    d = fig.add_axes([0.515, 0.30, 0.18, 0.50])
-    latch_detail(d)
-    d.set_title("the latch, from the side", fontsize=12.5)
-    tx = fig.add_axes([0.70, 0.06, 0.29, 0.80])
-    box(tx, (0, 0), 1, 1)
-    text_block(tx, [
-        ("Write down (tape, mm)", dict(fontsize=14.5, fontweight="bold")),
+    import numpy as np
+    R_, K_, G_, B_, O_ = S.RED_H, S.INK, S.GREEN_H, S.BLUE_H, S.ORANGE_H
+    parts = S.machine(cup=False)
+    for p in parts:
+        if p.key in ("latch", "door_knobs"):
+            p.meta = dict(p.meta, hi_color=S.HI)
+    L, F, D = S.LATCH, S.FUR, S.DOOR
+    xr = F["c"][0] + math.sqrt(F["r"] ** 2 - L["y"] ** 2)          # the furnace's right side at the latch
+    top = np.array([xr + 4.5, L["y"], L["top"]])                   # the lever's top (estimated)
+    hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "mat")
+    gh = dict(cabinet=0.08, hmi=0.08, chamber=0.14, furnace=0.20, lid=0.20, door=0.25, tower=0.15, cable=0.15,
+              cone=0.15, couplings=0.12, hoses=0.12, handles=0.35, side_port=0.15, cone_flange=0.15)
+    # 1. which latch: the whole machine from the front right, where a person stands to see it
+    cam1 = ((1500.0, -2350.0, 2250.0), (-170.0, 20.0, 880.0), (0, 0, 1))
+    v1 = S.render(parts, cam1, highlight=("latch",), solid=("floor", "markA", "rails", "feet", "knob"), hide=hide,
+                  ghost=gh, size=(900, 1340), view_angle=40)
+    # 2. the latch: a tape up from the floor to the lever's top, a plumb line down, a tape from Mark A to it
+    plumb = S.cyl(top, (top[0], top[1], 0.0), 1.4, res=8)
+    tq = (top[0] - 10.0, top[1] - 125.0)                              # the tape, held up in front of the latch
+    t_up = S.tape((tq[0], tq[1], 0.0), (tq[0], tq[1], L["top"]), (0, -1, 0), case=False)
+    t_x = S.tape((0.0, top[1], 0.0), (top[0], top[1], 0.0), (0, 0, 1), case=False)
+    m_top = S.arrow((tq[0], tq[1], L["top"]), top + (2.0, -8.0, 0.0), r=2.2)
+    pivot = np.array([xr + 4.5, L["y"], L["foot"]])
+    arc = [pivot + 150.0 * np.array([math.sin(math.radians(a)), 0.0, math.cos(math.radians(a))])
+           for a in (8, 20, 32, 44)]
+    swing = pv_merge([S.tube_path(arc, 2.4, n=40, sides=12),
+                      S.arrow(arc[-1], arc[-1] + (arc[-1] - arc[-2]) * 0.5, r=2.4, head=16.0)])
+    fb, _ = S.dim((top[0], -150.0, 0.0), (top[0], 90.0, 0.0), (0, 0, 0), r=2.2)
+    ex2 = (S.tape_extras(t_up) + S.tape_extras(t_x) + [(plumb, (0.55, 0.12, 0.10), 0.9), (m_top, S.DIM_RED, 1.0),
+                                                       (swing, (0.45, 0.20, 0.60), 1.0), (fb, S.BLUE_DIM, 1.0)])
+    cam2 = ((900.0, -1450.0, 1300.0), (-150.0, -40.0, 700.0), (0, 0, 1))
+    v2 = S.render(parts, cam2, highlight=("latch",), solid=("floor", "markA", "rails", "feet", "knob"), hide=hide,
+                  ghost=gh, extras=ex2, size=(820, 1380), view_angle=44)
+    # 3. the side door's two black knobs, on the chamber's left: their heights and where they are
+    kx = D["x"] - 42.0
+    t_k = S.tape((kx - 110.0, D["y0"] - 40.0, 0.0), (kx - 110.0, D["y0"] - 40.0, D["knobs"][0]), (0, -1, 0),
+                 case=False)
+    mk = [S.arrow((kx - 110.0, D["y0"] - 40.0, z), (kx - 6.0, D["y0"] + 14.0, z), r=2.2) for z in D["knobs"]]
+    cam3 = ((-1250.0, -1500.0, 950.0), (-420.0, -50.0, 520.0), (0, 0, 1))
+    v3 = S.render(parts, cam3, highlight=("door_knobs",), solid=("floor", "markA", "rails", "feet"), hide=hide,
+                  ghost=dict(gh, door=0.45), extras=S.tape_extras(t_k) + [(m, S.DIM_RED, 1.0) for m in mk],
+                  size=(720, 1380), view_angle=44)
+
+    fig = S.guide_figure("Which latch: item F7",
+                         "F7's \"latch\" is the furnace lid's latch: the tall steel lever on the furnace's right "
+                         "side, which pulls the lid down with a wire loop over a plate on the lid. Not the lid's knob, "
+                         "the side door's black knobs or the cone's handles. Its place and shape are estimated.")
+    r1, r2, r3 = [0.012, 0.045, 0.255, 0.80], [0.276, 0.045, 0.262, 0.80], [0.548, 0.045, 0.228, 0.80]
+    S.panel_title(fig, r1, "1", "Which latch (estimated)")
+    S.panel_title(fig, r2, "2", "The latch, lid shut")
+    S.panel_title(fig, r3, "3", "The door's two knobs")
+    a1, a2, a3 = fig.add_axes(r1), fig.add_axes(r2), fig.add_axes(r3)
+    S.show(a1, v1, crop=(30, 60, 900, 1340))
+    S.show(a2, v2)
+    S.show(a3, v3)
+    # 1
+    S.callout(a1, v1, top + (8.0, 0.0, -40.0), "THIS ONE:\nthe lid's latch\n(estimated)", (500, 560), color=O_,
+              fs=12, weight="bold")
+    S.callout(a1, v1, np.array(S.KNOB) + (0, 0, 25.0), "the lid's knob:\ndone (1.4 m up)", (20, 200), color=G_,
+              fs=11)
+    S.callout(a1, v1, (D["x"] - 30, D["y0"] + 22, D["knobs"][0]), "not this: the door's\nblack knobs (panel 3)",
+              (20, 800), color=S.MUTED, fs=11)
+    S.callout(a1, v1, (120.0, -60.0, S.UNDER - 40.0), "not this: the cone's\nhandles (done)", (560, 990),
+              color=S.MUTED, fs=11)
+    S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (600, 1190), color=R_, fs=11)
+    # 2
+    S.callout(a2, v2, (tq[0], tq[1], L["top"]), "1  height of the\nlever's top", (20, 40), color=R_, fs=12,
+              weight="bold")
+    S.callout(a2, v2, arc[2], "2  which way does\nit open? (look only)", (515, 270), color=S.PURPLE_H, fs=11.5)
+    S.callout(a2, v2, (top[0] / 2, top[1], 0.0), "1  left (-) or right (+)\nof A, to where a plumb\nline from "
+              "the top\nlands", (430, 700), color=R_, fs=11.5, weight="bold")
+    S.callout(a2, v2, (top[0], -150.0, 0.0), "1  forward (-)\nor back (+)", (20, 1190), color=B_, fs=11.5,
+              weight="bold")
+    S.callout(a2, v2, (0.0, 0.0, 2.0), "Mark A", (650, 1330), color=R_, fs=11)
+    # 3
+    S.callout(a3, v3, (kx, D["y0"] + 22, D["knobs"][0]), "3  upper knob: height,\nleft of and in front of A",
+              (715, 100), color=R_, fs=11.5, weight="bold", ha="right")
+    S.callout(a3, v3, (kx, D["y0"] + 22, D["knobs"][1]), "3  lower knob:\nthe same", (715, 570), color=R_,
+              fs=11.5, weight="bold", ha="right")
+    S.callout(a3, v3, (D["x"] - 5, 0.0, D["z1"] - 20), "side door (hinged\nat the back)", (20, 30), color=K_,
+              fs=11)
+    S.write_box(fig, [0.785, 0.045, 0.203, 0.80], [
+        ("Tape, mm. Look, don't open: the lid stays shut.", {}),
         ("", {}),
-        ("1. The latch lever's top, with the lid shut: how high above the floor, how far left (-) or right (+) of "
-         "Mark A, and how far in front (-) or behind (+).", dict(width=38, color=RED)),
-        ("2. Which way it swings open (to the front, the back or out to the side), and roughly how far.",
-         dict(width=38, color=RED)),
-        ("3. The side door's two black knobs: the height of each, and how far left of and in front of Mark A.",
-         dict(width=38)),
-        ("4. A photo of the latch from the front and one from the right.", dict(width=38)),
+        ("F7a  The lever's top", dict(bold=True, size=12.5, color=R_)),
+        ("height ______", {}),
+        ("left (-) / right (+) of A ______", {}),
+        ("forward (-) / back (+) ______", {}),
+        ("F7b  Opens which way", dict(bold=True, size=12.5, color=R_)),
+        ("front / back / out to the side; how far ______", {}),
+        ("F7c  The door's knobs", dict(bold=True, size=12.5, color=R_)),
+        ("heights ______ / ______", {}),
+        ("left of A ______  in front ______", {}),
         ("", {}),
-        ("Look, don't open it: the lid stays shut, as the sheet's first box says.", dict(width=38, color=RED)),
+        ("Photos: the latch from the front and from the right.", {}),
         ("", {}),
-        ("Why", dict(fontsize=13, fontweight="bold")),
-        ("The arm should later work the lid's knob, this latch and the door, as well as the cup. Their real places "
-         "decide where its base can go, and the base now has to stay within 400 mm of Mark A.",
-         dict(width=38, color="#333")),
-    ], dy=0.040)
-    footer(fig, "robot/visit2_guides.py. Measured Dec 29: the knob, the door's hinge and swing, the handles. The "
-                "latch, door knobs and furnace: the training-video model (params_r.ROOM).")
-    save(fig, "latch_guide.png")
+        ("Why: the arm should later work the lid's knob, this latch and the door as well as the cup. Their places "
+         "decide where its base can go, within 400 mm of Mark A.", dict(color=S.MUTED, size=10.8)),
+    ])
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Measured Dec 29: Mark A, the floor, the lid's knob, "
+                  "the door's hinge and swing, the cone's handles. Estimated: the furnace, the latch (photo E shows a "
+                  "draw latch on the furnace's right face), the door and its knobs.")
+    for v in (v1, v2, v3):
+        S.close(v)
+    S.save_guide(fig, "latch_guide.png")
+
+
+def pv_merge(meshes):
+    import pyvista as pv
+    return pv.merge(meshes)
 
 
 GUIDES = dict(centering_ring=lambda: centering_ring_guide(), tower=lambda: tower_guide(),
