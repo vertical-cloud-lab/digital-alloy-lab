@@ -9,7 +9,7 @@
   "STOCK": 11
  },
  "goods_usd": {
-  "BUY": 19280.62,
+  "BUY": 19274.5,
   "ONLY IF": 9534.1,
   "HOLD": 6393.78,
   "PICK": 2153.97,
@@ -18,10 +18,10 @@
  },
  "carts": 58,
  "a8_new_lines": 39,
- "ops": 192,
- "live_reads": 364,
- "buy_reread_today": 311,
- "buy_read_by_audit8": 10,
+ "ops": 194,
+ "live_reads": 366,
+ "buy_reread_today": 313,
+ "buy_read_by_audit8": 8,
  "buy_no_read": 28,
  "buy_no_seller": 8,
  "by_vendor": {
@@ -39,7 +39,7 @@
   "DENIOS": 107.0,
   "Digi-Key": 3049.75,
   "DirectMaterial": 18.85,
-  "DwyerOmega": 228.42,
+  "DwyerOmega": 222.3,
   "Electric Motor Warehouse": 214.95,
   "Fastenal": 249.79,
   "Fresh Water Systems": 4.0,

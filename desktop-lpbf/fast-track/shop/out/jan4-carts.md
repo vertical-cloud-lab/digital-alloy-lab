@@ -2,9 +2,9 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 349 lines, about $19,280 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- **To buy: 349 lines, about $19,270 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
 - Not in the carts: 26 conditional lines ($9,530), 60 on hold ($6,390), 30 with no orderable part yet ($2,150, estimates), 29 dropped and 11 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 311 of the lines to buy were re-read on Dec 29-30; 10 carry audit 8's read of Dec 28-29; 28 have no read (made pieces, estimates and lines with no seller).
+- Stock, price and lead: 313 of the lines to buy were re-read on Dec 29-30; 8 carry audit 8's read of Dec 28-29; 28 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
@@ -29,7 +29,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Fastenal](#fastenal) | 9 | $250 | Jan 4 |
 | [Mouser](#mouser) | 9 | $249 | Jan 4 |
 | [GovETS](#govets) | 2 | $241 | Jan 11 |
-| [DwyerOmega](#dwyeromega) | 2 | $228 | Jan 4 |
+| [DwyerOmega](#dwyeromega) | 2 | $222 | Jan 4 |
 | [Electric Motor Warehouse](#electric-motor-warehouse) | 1 | $215 | Jan 11 |
 | [Gems Sensors](#gems-sensors) | 1 | $205 | Jan 7 |
 | [SIM Supply](#sim-supply) | 1 | $202 | Jan 11 |
@@ -399,11 +399,11 @@ Not in this cart yet:
 
 ## DwyerOmega
 
-2 lines, about $228.
+2 lines, about $222.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| KMTXL-062U-6 (Omega KMTXL-062U-6) | 1 | $80 | $80 | Jan 4 | FT-0 in the box (F0a) | Thermocouple probe, type K, 1/16 in. sheath, with TT-K-24 lead: the heater plate's (not c… `L290` | see the change note |
+| [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 1 | $74 | $74 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L290` |  |
 | [KMTSS-062U-6](https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/JMTSS/p/KMTSS-062U-6) | 2 | $74 | $148 | Jan 4 | FT-0 in the box (F0a) | Omega KMTSS-062U-6 type K probe, 1/16 in. 304 stainless sheath, 6 in., ungrounded, molded… `L303` | 5 in stock (the seller's page (browser rig), read as an equal, Dec 29) |
 
 ## Edmund Optics
@@ -535,7 +535,7 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| [Aquatrol 55B-50](https://jahnda.com/products/adjustable-relief-valve-3-8x1-2-in-50psi) | 1 | $72 | $72 | Jan 6 | S1 scanner checks (S1a) | A second relief valve teed in beside the first (Aquatrol 55B-50, bronze, 3/8 MNPT x 1/2 F… `C1-RELIEF2` |  |
+| [Aquatrol 55B-50](https://jahnda.com/products/adjustable-relief-valve-3-8x1-2-in-50psi) | 1 | $72 | $72 | Jan 6 | S1 scanner checks (S1a) | A second relief valve teed in beside the first (Aquatrol 55B-50, bronze, 3/8 MNPT x 1/2 F… `C1-RELIEF2` | InStock (the page's structured data) (the seller's page (browser rig), Dec 30) |
 | [Aquatrol 55B-50](https://jahnda.com/products/adjustable-relief-valve-3-8x1-2-in-50psi) | 1 | $72 | $72 | Jan 6 | the cooling loop, commissioned be… | Relief valve, Aquatrol 55B-50, bronze, 3/8 MNPT x 1/2 FNPT, adjustable 0-100 psi (snippet… `L147` | InStock; not shown (the seller's page (structured data), Dec 29) |
 
 ## JLCPCB
@@ -927,7 +927,7 @@ Not in this cart yet:
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| 269571 (Staples 18224-CC) | 1 | $41 | $41 | Jan 14 | S2 full power (S2b) | Thermal (fax) paper roll or laser burn paper, for the low-power check of the beam's place… `L265` | see the change note |
+| [269571 (Staples 18224-CC)](https://www.staples.com/Staples-Thermal-Fax-Paper-with-1-2-core-8-1-2-x-98-6-Pack-18224-CC/product_269571) | 1 | $41 | $41 | Jan 14 | S2 full power (S2b) | Thermal (fax) paper roll or laser burn paper, for the low-power check of the beam's place… `L265` | 'Deliver by Wed, Jan 06' (its structured data says BackOrder); 'Picku… (the seller's page (browser rig), Dec 30) |
 
 ## StepperOnline
 
