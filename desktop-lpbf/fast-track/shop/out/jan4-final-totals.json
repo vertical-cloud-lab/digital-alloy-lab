@@ -1,24 +1,24 @@
 {
- "lines": 505,
+ "lines": 513,
  "count": {
   "BUY": 349,
-  "ONLY IF": 26,
+  "ONLY IF": 29,
   "HOLD": 60,
-  "PICK": 30,
+  "PICK": 35,
   "DROP": 29,
   "STOCK": 11
  },
  "goods_usd": {
   "BUY": 19274.5,
-  "ONLY IF": 9534.1,
+  "ONLY IF": 10024.1,
   "HOLD": 6393.78,
-  "PICK": 2153.97,
+  "PICK": 2340.97,
   "DROP": 2338.84,
   "STOCK": 0
  },
  "carts": 58,
  "a8_new_lines": 39,
- "ops": 194,
+ "ops": 202,
  "live_reads": 366,
  "buy_reread_today": 313,
  "buy_read_by_audit8": 8,

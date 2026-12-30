@@ -3,7 +3,7 @@
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
 - **To buy: 349 lines, about $19,270 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
-- Not in the carts: 26 conditional lines ($9,530), 60 on hold ($6,390), 30 with no orderable part yet ($2,150, estimates), 29 dropped and 11 from PSC stock. Each vendor's section lists its own below the cart.
+- Not in the carts: 29 conditional lines ($10,020), 60 on hold ($6,390), 35 with no orderable part yet ($2,340, estimates), 29 dropped and 11 from PSC stock. Each vendor's section lists its own below the cart.
 - Stock, price and lead: 313 of the lines to buy were re-read on Dec 29-30; 8 carry audit 8's read of Dec 28-29; 28 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
@@ -707,6 +707,9 @@ Not in this cart yet:
 
 - **ONLY IF** `L009` luggage scale or push-pull gauge, 0.1 N… x 1 (about $18): Force gauge for the stall-force check at the capped run current. 
 - **ONLY IF** `A8-tool-new`  x 1 (about $300): Benchtop abrasive blast cabinet with glass-bead media, for the top faces of the…. no blast cabinet with glass beads can be used on campus and Xometry does not blast the discs. shop/README.md: 'a bead-blast cabinet for MK-05's top faces', not on the list, still needed.
+- **ONLY IF** `C15-MODBUS`  x 1 (about $60): PR 510's 8-input Modbus module (its row R490-06): the joined program reads WATE…. Sterling: buy it, or run the joined program with --no-di (audit 7 C-15).
+- **ONLY IF** `F5-RELIEF2`  x 1 (about $60): A second relief for the box: a 1/2 in. check valve cracking at 1/3 to 1/2 psi w…. Measuring-sheet row B6: only if the clamped lid proves tight at 60 mbar.
+- **ONLY IF** `G6B-PRESSURE`  x 1 (about $370): The box-pressure transmitter PR 517 chose (G6b), which the $35,000 build deferr…. Sterling (decision 1, the cap): the Magnehelic (A8-A52) reads the box by eye only.
 - **ONLY IF** `A8-G6` Macurco OX-6 x 1 (about $554): Percent-range O2 transmitter for the box (a second OX-6). buy it, or name the control program copy that purges without it. The cap has no room for it.
 - **ONLY IF** `A8-G8` Alpha Omega PMP-24 x 1 (about $791): Sample pump for the trace O2 analyzer, 24 VDC (or a small diaphragm pump from s…. the analyzer has no pump fitted and its flow at the box's 5 to 10 mbar is under about 0.2 L/min (read it when the analyzer is unpacked). The cap plan puts it off with '1-5 days' to get one.
 - **ONLY IF** `S5-GUARDLOCK`  x 2 (about $400): Guard-locking switch, one for each beam-tube half-shell (holds the cover shut u…. Only if this is the option chosen for the half-shell covers (decision sheet). It replaces line S5-SHELL-SW and two of the three keys.
@@ -723,7 +726,12 @@ Not in this cart yet:
 - **PICK** `L045`  x 1 (about $150): 6061-T651 aluminum plate, 1/4 in., 20 x 20 in. or larger (at least 16 x 19 in.…. 
 - **PICK** `L210`  x 1 (about $100): Water-flow switch, set point about 3 L/min (0.8 gpm: the Kentek wants 2.84 L/mi…. A flow switch with a 0.75 gpm set point named by part number, and an input for it (a spare MCC 128 channel: audit 7).
 - **PICK** `C1-EXTRAS`  x 1 (about $120): Cooling loop extras: a spare 3/8 in. ball valve (stands in for the laser while…. Named parts, with line 126's joint table.
+- **PICK** `C18-HOST-BITS`  x 1 (about $45): The Teensy's USB lead, PR 510's rows R490-01 to R490-03, the Pi's USB-C power p…. Named parts; PR 510's rows R490-01 to R490-03 read.
+- **PICK** `C18-SHUNTS`  x 4 (about $12): Three 250 ohm 0.1 % resistors, four with a spare: the MCC 128's 4-20 mA inputs…. Named parts.
 - **PICK** `E1-PE`  x 1 (about $45): 10 AWG green/yellow earth wire for the heater bus and the frame bond, ring lugs…. Named parts (with line A8-A494-4-PR-500, the red and black 10 AWG lead).
+- **PICK** `G10-CROSSING`  x 1 (about $60): A multi-hole seal insert, or another sealed crossing, for the well block's nine…. Named part, sized to the nine leads.
+- **PICK** `H2-STAGE-TC`  x 1 (about $30): A thermocouple for the stage's body, the fourth monitoring channel ('stage'), u…. Named part, or the software switch (fixes.md section 4).
+- **PICK** `P1-PARK`  x 1 (about $40): A switch or inductive sensor at the hopper's park, read before every scan: with…. Named part; the software read before each scan goes with the supervisor's join (fixes.md section 4).
 - **PICK** `L126`  x 1 (about $375): Loop R fittings: tees and adapters (R 1/2 male at the chiller's Rp 1/2 ports),…. Decision: the chiller (the CW-6000's ports are Rp 1/2; the CW-5200's are 8 or 10 mm barbs). Then the joint table becomes named lines.
 - **PICK** `L226` 801-6 x 19 (about $76): Push-on hose, 3/8 in. ID x 5/8 in. OD, 300 psi, by the foot (Parker Push-Lok 80…. 
 - **PICK** `R6-EARTH`  x 1 (about $12): Earth strap for the scan controller's box: 1.5 m of 4 mm2 green/yellow wire, tw…. Named parts (the wire can come with line E1-PE).

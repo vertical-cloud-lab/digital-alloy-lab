@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 # name: (column widths in %, the heading of a blank last column or None, font size in pt)
-SHEETS = {"measuring-sheet": ((3, 37, 11, 6, 31, 12), "Measured, date, initials", 6.35),
+SHEETS = {"measuring-sheet": ((3, 37, 11, 6, 31, 12), "Measured, date, initials", 6.2),
           "decisions": ((2.5, 17.5, 37, 31, 12), None, 6.6)}
 
 CSS = """

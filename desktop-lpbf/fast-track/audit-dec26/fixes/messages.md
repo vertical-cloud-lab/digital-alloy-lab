@@ -147,3 +147,18 @@ where "holds" says so.
 | The vacuum's maker | Whether the room's explosion-proof vacuum is accepted for AlSi10Mg powder, in writing; read its nameplate first (Class II, Division 1, Group E) | Any vacuuming of powder | Before the first powder |
 | 80/20 | The per-piece cut lengths, sent with the order ([`fixes.md`](fixes.md) has the list) | The frame | Jan 4 |
 | The machining vendor for the MK-05 discs | That the Dec 19 STEP (Ø39.80, with the countersinks) is what is being cut, and who blasts the top face | The first plates, Jan 6 to 7 | Now |
+
+## 5. Added Dec 30: audit 8's questions whose worst answer costs weeks
+
+Audit 8 found these are the only questions on the path to first tracks whose worst answer is weeks, not days, and
+that the January packet would ask them too late. Short enough to go with the messages above:
+
+- **To EHS (add to section 2):** Before any powder work, does FT-1 need a field evaluation, a hot-work permit for
+  the laser, or a dust hazard analysis for the aluminum powder? If so, who does each and how long does it take?
+- **To the Laser Safety Officer (add to section 3):** Will the closed process box be accepted as Class 1 in use, with
+  no barrier around it? And can you, or someone you name, give us a day to witness the first full-power step (S2)?
+- **To the laser's seller (add to section 4):** Please count the 30-day guarantee from the laser's first power-up,
+  not its delivery. On the current dates its power is first measured within days of the guarantee's end at best.
+- **To the four students on the build:** Can you each give about 4 hours on class days from Jan 6 to Feb 12, and
+  which of 117 EB's machines are you signed off on? (The plan assumes four students and sign-offs in the first
+  week; with two, first tracks moves about nine working days, to about Feb 5.)

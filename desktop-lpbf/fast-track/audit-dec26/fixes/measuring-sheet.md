@@ -41,7 +41,8 @@ the bench tests come before it. Ids such as `L212` are lines of [`jan4-carts.md`
 | B4 | The door's inner face above the floor with all four clamps tight (225.7 mm expected); the clear opening (235.0 x 336.6 mm) | depth rod through a port, or inside calipers | 0.2 mm | **MK-02e** (`L118`): 26.6 mm, less 1 mm for each mm the door sits lower; MK-10a's length |
 | B5 | Feet: welded or screwed on; thickness (3.2 mm); hole pattern (9.50 x 17.25 in.) | eyes, calipers | 0.1 mm | The feet decision (Jan 3); the 80/20 cut list (`L079`, `L082`) |
 | B6 | Lid clamped, pressure raised in steps. Pass: tight at 28 mbar (1.5 times the relief). Stop at 60 mbar. **Never from the argon cylinder** | aquarium pump and open water U-tube (`S-LEAK`), soap | 1 mbar | Corner clamps (`L282`); the relief's set point |
-| | **At the first power step, in the closed box** | | | |
+| | **Before the first argon (A1), and at the first power step in the closed box (S1)** | | | |
+| A1 | Argon shut-off: pull the room monitor's plug, then trip its alarm; K4 drops and both argon valves close (alarm cores on its alarm relay's A and B, not the fan relay's COM and NC) | multimeter, eyes | on or off | The first argon pull; PR 506's `o2_room` cores (audit 6 E15, audit 4 G-1) |
 | S1 | Stop time: each door switch and the E-stop opening, to the laser's supply dropping and no light on the dump | oscilloscope | 10 ms | `T_STOP_MEASURED_MS` in `day0/lso_numbers.py` (the sheet says up to 515 ms until then); how the half-shell covers lock |
 
 **Also on arrival.** Recoater stage (Zaber X-LSM150A): firmware 7.25 or later (Zaber Launcher), its slot pairs
