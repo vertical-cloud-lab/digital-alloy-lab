@@ -240,7 +240,7 @@ def machine(cup=True):
 
     # the floor, the walls (measured from A), the walkway and the mat
     flat = dict(flat=True)
-    add("floor", "concrete floor", box(-2700, 1850, -1700, 1500, -6, 0), CONCRETE, meta=flat)
+    add("floor", "concrete floor", box(-2700, 1850, -1700, 2600, -6, 0), CONCRETE, meta=flat)
     for x, lab in ((M["wall_left_x"], "left wall"), (M["wall_right_x"], "right wall")):
         x0, x1 = (x - 120, x) if x < 0 else (x, x + 120)
         add("walls", lab, box(x0, x1, -1700, 1500, 0, 2740), (0.90, 0.89, 0.84))
@@ -386,11 +386,10 @@ def calipers(a, b, side, up_, jaw=None, beam_len=None, outside=True, scale=1.0):
     Returns {"beam", "jaws", "display"}: meshes."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     ex = _unit(b - a)                                   # along the beam, from the fixed jaw to the sliding one
-    ez = _unit(side)
-    ey = _unit(np.cross(ez, ex))
-    if np.dot(ey, up_) < 0:
-        ey = -ey
-        ez = -ez
+    up_ = np.asarray(up_, float)
+    ey = _unit(up_ - np.dot(up_, ex) * ex)              # from the points toward the beam
+    sd = np.asarray(side, float)
+    ez = _unit(sd - np.dot(sd, ex) * ex - np.dot(sd, ey) * ey)   # the blade's face with the display
     s = scale
     t = 3.4 * s                                         # blade thickness
     L = float(np.linalg.norm(b - a))
@@ -707,3 +706,99 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------------------------------ guide layout
+INK, MUTED = "#151515", "#555555"
+RED_H, BLUE_H, GREEN_H, PURPLE_H, ORANGE_H = "#b03024", "#1f5fa8", "#1e7a45", "#6c3483", "#c4610f"
+
+
+def guide_figure(title, sub, size=(16.0, 10.4)):
+    """A guide page: title and one-line subtitle; returns fig."""
+    import textwrap
+    plt = mpl()
+    fig = plt.figure(figsize=size)
+    fig.text(0.015, 0.978, title, fontsize=21, fontweight="bold", va="top", color=INK)
+    fig.text(0.015, 0.932, "\n".join(textwrap.wrap(sub, 165)), fontsize=12.2, va="top", color="#333",
+             linespacing=1.3)
+    return fig
+
+
+def panel_title(fig, rect, num, text, color=RED_H):
+    """A numbered panel heading above rect = [x, y, w, h] (figure fraction)."""
+    x, y, w, h = rect
+    fig.text(x + 0.004, y + h + 0.012, f" {num} ", fontsize=13.5, fontweight="bold", color="white", va="bottom",
+             bbox=dict(boxstyle="round,pad=0.25", fc=color, ec="none"))
+    fig.text(x + 0.034, y + h + 0.012, text, fontsize=14, fontweight="bold", color=INK, va="bottom")
+
+
+def write_box(fig, rect, items, title="Write down", width=34):
+    """The 'write down' column: items are (text, style) with style keys color, bold, size, gap."""
+    import textwrap
+    from matplotlib.patches import FancyBboxPatch
+    x, y, w, h = rect
+    ax = fig.add_axes(rect)
+    ax.set_axis_off()
+    ax.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0.0,rounding_size=0.02", transform=ax.transAxes,
+                                fc="#f8f5ee", ec="#cdbf98", lw=1.0))
+    yy = 0.975
+    ax.text(0.05, yy, title, fontsize=14.5, fontweight="bold", va="top", transform=ax.transAxes, color=INK)
+    yy -= 0.06
+    for text, st in items:
+        if text == "":
+            yy -= 0.022
+            continue
+        fs = st.get("size", 11.6)
+        lines = textwrap.wrap(text, st.get("width", int(width * (0.86 if st.get("bold") else 1.0))))
+        ax.text(0.05, yy, "\n".join(lines), fontsize=fs, va="top", transform=ax.transAxes,
+                color=st.get("color", INK), fontweight="bold" if st.get("bold") else "normal", linespacing=1.28)
+        yy -= (len(lines) * 0.0265 * fs / 11.6 + 0.012)
+    return ax
+
+
+def footer(fig, text, width=210):
+    import textwrap
+    fig.text(0.015, 0.008, "\n".join(textwrap.wrap(text, width)), fontsize=9.2, color=MUTED, va="bottom",
+             linespacing=1.25)
+
+
+def ring_mark(ax, view, p3, r_px=38, color=ORANGE_H, lw=2.6):
+    """A circle round a 3-D point, to find a small part in a whole-machine view."""
+    from matplotlib.patches import Circle
+    x, y = px(view, p3)
+    ax.add_patch(Circle((x, y), r_px, fc="none", ec=color, lw=lw, zorder=18))
+    return (x, y)
+
+
+def save_guide(fig, name, dpi=110):
+    out = HERE / "out" / "img" / name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=dpi, facecolor="white")
+    mpl().close(fig)
+    print(out.relative_to(ROOT.parent))
+    return out
+
+
+CAL_STEEL = (0.83, 0.85, 0.88)
+CAL_DARK = (0.13, 0.15, 0.18)
+TAPE_Y = (0.96, 0.80, 0.18)
+DIM_RED = (0.80, 0.12, 0.10)
+
+
+def cal_extras(c, opacity=1.0):
+    """calipers() meshes as render() extras: steel blade and jaws, a dark display."""
+    return [(c["beam"], CAL_STEEL, opacity, dict(edges=True, specular=0.5)),
+            (c["jaws"], CAL_STEEL, opacity, dict(edges=True, specular=0.5)),
+            (c["display"], CAL_DARK, opacity)]
+
+
+def tape_extras(t):
+    out = [(t["blade"], TAPE_Y, 1.0, dict(edges=True)), (t["ticks"], (0.1, 0.1, 0.1), 1.0, dict(lw=1.2))]
+    if "case" in t:
+        out.append((t["case"], (0.85, 0.20, 0.12), 1.0, dict(edges=True)))
+    return out
+
+
+def polar(r, deg, z):
+    a = math.radians(deg)
+    return np.array([r * math.cos(a), r * math.sin(a), z])
