@@ -134,8 +134,17 @@ def torque_at(barrel):
     def interp(key):
         return float(np.interp(barrel, xs, [r[key] for r in rows]))
     hold, lim = interp("hold_needs_Nm"), interp("body_limit_Nm")
-    return dict(set_Nm=math.ceil(hold * 4) / 4.0, never_over_Nm=math.floor(lim * 4) / 4.0, hold_needs_Nm=round(hold, 2),
-                body_limit_Nm=round(lim, 2), table=rows, fea=f)
+    out = dict(set_Nm=math.ceil(hold * 4) / 4.0, never_over_Nm=math.floor(lim * 4) / 4.0, hold_needs_Nm=round(hold, 2),
+               body_limit_Nm=round(lim, 2), table=rows, fea=f, source="fea.json")
+    # Dec 30 re-check: the torque rule from recheck/torque.json (its own FE model, with the barrel's contact in it,
+    # a dry screw and the tool's 6 % allowed for). It replaces fea.json's set and never-over figures.
+    rc = HERE / "recheck" / "torque.json"
+    if rc.exists():
+        use = json.loads(rc.read_text())["use"]
+        band = use["bands"][0] if barrel < use["bands"][0]["below_mm"] else use["bands"][1]
+        out.update(set_Nm=band["set_Nm"], never_over_Nm=band["never_over_Nm"], rule=use["rule"], bands=use["bands"],
+                   source="recheck/torque.json (Dec 30)")
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -272,9 +281,11 @@ def grip_check(n, tq):
         finger_stiffness="%.0f kN of squeeze per mm the crown closes, mid-band" % (1.0 / a["crown_closure_mm"]["crown_middle"]),
         torque=dict(set_Nm=tq["set_Nm"], never_over_Nm=tq["never_over_Nm"], hold_needs_Nm=tq["hold_needs_Nm"],
                     body_limit_Nm=tq["body_limit_Nm"], rule=f["torque"]["rule"], table=tq["table"],
-                    tool="a torque screwdriver whose range takes %.2f to %.2f N m (a 0.3 to 1.2 N m one does), with a "
-                         "5 mm hex bit (not on the Jan 4 list: check 117 EB first)"
-                         % (min(r["set_Nm"] for r in tq["table"]), max(r["set_Nm"] for r in tq["table"]))),
+                    source=tq.get("source"), rule_dec30=tq.get("rule"),
+                    tool="a torque screwdriver whose range takes 1.00 to 1.50 N m (an adjustable 0.8 to 5 N m one "
+                         "does; a 0.3 to 1.2 N m one does not reach 1.25), with a 5 mm hex bit no wider than 8 mm: on "
+                         "the machine one collar screw sits 4 to 5 mm from MK-09's flange (recheck-dec30.md). Not on "
+                         "the Jan 4 list: check 117 EB first"),
         holds=dict(contact_each_finger_N=f["holding"]["contact_each_finger_N"],
                    axial_N=round(f["holding"]["friction"] * 2 * f["holding"]["contact_each_finger_N"]),
                    against="the fiber cable snagged with %d N, safety %.0f, friction %.2f; clamp the cable to the "
@@ -305,13 +316,29 @@ def grip_check(n, tq):
                     at_set_torque_finger_body_MPa=at(tq["set_Nm"], kk),
                     at_never_over_finger_body_MPa=dict(dry=at(tq["never_over_Nm"], kk),
                                                        oiled=at(tq["never_over_Nm"], f["torque_rule"]["K_if_oiled"])),
-                    note="the saw cut's square end is a stress raiser: the model's sharp corner reads about %.1f x the "
-                         "body, a flag rather than a number in a linear model. At the never-over torque that corner may "
-                         "yield locally the first time it is clamped; in 6061 under a steady load that only blunts the "
-                         "corner, and the body stays under half of yield (58 to 65 %% if the screws are oiled). "
-                         "Clamp it a few times, not hundreds" % (a["mises_MPa_per_kN"]["saw_cut_root"]
-                                                                  / a["mises_MPa_per_kN"]["finger_body"])),
+                    note="fea.json's figures are for a finger with no barrel in the bore (case A), so they are the "
+                         "empty-sleeve case: the collar is never tightened without the collimator in. The saw cut's "
+                         "square end is a stress raiser: the model's sharp corner reads about %.1f x the body, a flag "
+                         "rather than a number in a linear model. Clamp it a few times, not hundreds"
+                         % (a["mises_MPa_per_kN"]["saw_cut_root"] / a["mises_MPa_per_kN"]["finger_body"])),
+        stress_dec30=_recheck_stress(n["barrel"]),
     )
+
+
+def _recheck_stress(barrel):
+    """the Dec 30 re-check's own model (recheck/fe_model.py): the nearest barrel's figures at its set and never-over"""
+    p = HERE / "recheck" / "torque.json"
+    if not p.exists():
+        return None
+    rows = json.loads(p.read_text())["by_barrel"]
+    r = min(rows, key=lambda r: abs(r["barrel_mm"] - barrel))
+    return dict(model="recheck/fe_model.py (scikit-fem, 27-node hexes, a quarter of the piece; the collar half rigid, "
+                      "free to move in y and rock; the barrel a rigid cylinder; both contacts solved in the model)",
+                nearest_barrel_mm=r["barrel_mm"], barrel_N_at_set_dry_tool_low=r["at_set"]["barrel_N_dry_low"],
+                barrel_N_at_set_K020=r["at_set"]["barrel_N_K020"],
+                body_MPa_with_collimator_at_never_over_oiled=r["at_never"]["body_MPa_tight"],
+                body_MPa_empty_sleeve_per_kN_squeeze=r["body_MPa_per_kN_squeeze_no_barrel"],
+                note="its own rule's figures; recheck/torque.json has the rule and recheck-dec30-torque.md the comparison")
 
 
 def _differs(solid, ref):
@@ -608,6 +635,10 @@ def draw(solid, n, tq, path, today):
         ya -= hgt + 2.0
     if tq is None:
         tline = "run sleeve_fea.py for the torque"
+    elif n["a_open"] and "bands" in tq:
+        lo, hi = tq["bands"]
+        tline = "set %.2f N m, never over %.2f (barrel %.1f or more); set %.2f, never over %.2f (under %.1f)" % (
+            hi["set_Nm"], hi["never_over_Nm"], hi["from_mm"], lo["set_Nm"], lo["never_over_Nm"], lo["below_mm"])
     elif n["a_open"]:
         tline = "set / never over, N m, by barrel Ø: " + ",  ".join(
             "%.1f: %.2f / %.2f" % (r["barrel_mm"], r["set_Nm"], r["never_over_Nm"]) for r in tq["table"])
@@ -639,7 +670,8 @@ def draw(solid, n, tq, path, today):
             COLLAR["name"], COLLAR["bore"], COLLAR["od"], COLLAR["width"], COLLAR["screws"].split(" (")[0]),
         "    Split on the saw cut, top face flush with the sleeve's end. Push the collimator's face down on the lip,",
         "    then bring both screws up together in 0.25 N m steps (5 mm key in a torque screwdriver) to the set torque:",
-        "    " + tline + (" (interpolate)." if n["a_open"] and tq else "."),
+        "    " + tline + (" (interpolate)." if n["a_open"] and tq and "bands" not in tq else "."),
+        "    Never tighten the collar on an empty sleeve: the collimator goes in first.",
         "9. Screws into the input plate: 4 x M4 socket head (%s)."
         % ("x 12 on the list; row H1's thread depth decides" if n["depth"] is None or not screw_for(n["depth"])[0]
            else "x %d for the measured thread" % screw_for(n["depth"])[0]),

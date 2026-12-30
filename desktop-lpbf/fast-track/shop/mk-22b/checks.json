@@ -130,7 +130,7 @@
  "drawing": {
   "file": "MK-22b.pdf",
   "pages": 1,
-  "bytes": 64109
+  "bytes": 64190
  },
  "saw_cut": {
   "pieces_at_z_20": 2,
@@ -224,7 +224,9 @@
      }
     }
    ],
-   "tool": "a torque screwdriver whose range takes 0.75 to 1.00 N m (a 0.3 to 1.2 N m one does), with a 5 mm hex bit (not on the Jan 4 list: check 117 EB first)"
+   "source": "recheck/torque.json (Dec 30)",
+   "rule_dec30": "set 1.00 N m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25, never over 1.50, under 25.8. Never tighten the collar on an empty sleeve.",
+   "tool": "a torque screwdriver whose range takes 1.00 to 1.50 N m (an adjustable 0.8 to 5 N m one does; a 0.3 to 1.2 N m one does not reach 1.25), with a 5 mm hex bit no wider than 8 mm: on the machine one collar screw sits 4 to 5 mm from MK-09's flange (recheck-dec30.md). Not on the Jan 4 list: check 117 EB first"
   },
   "holds": {
    "contact_each_finger_N": 333,
@@ -256,7 +258,16 @@
     "dry": 120,
     "oiled": 160
    },
-   "note": "the saw cut's square end is a stress raiser: the model's sharp corner reads about 2.0 x the body, a flag rather than a number in a linear model. At the never-over torque that corner may yield locally the first time it is clamped; in 6061 under a steady load that only blunts the corner, and the body stays under half of yield (58 to 65 % if the screws are oiled). Clamp it a few times, not hundreds"
+   "note": "fea.json's figures are for a finger with no barrel in the bore (case A), so they are the empty-sleeve case: the collar is never tightened without the collimator in. The saw cut's square end is a stress raiser: the model's sharp corner reads about 2.0 x the body, a flag rather than a number in a linear model. Clamp it a few times, not hundreds"
+  },
+  "stress_dec30": {
+   "model": "recheck/fe_model.py (scikit-fem, 27-node hexes, a quarter of the piece; the collar half rigid, free to move in y and rock; the barrel a rigid cylinder; both contacts solved in the model)",
+   "nearest_barrel_mm": 27.0,
+   "barrel_N_at_set_dry_tool_low": 401,
+   "barrel_N_at_set_K020": 679,
+   "body_MPa_with_collimator_at_never_over_oiled": 53,
+   "body_MPa_empty_sleeve_per_kN_squeeze": 44.3,
+   "note": "its own rule's figures; recheck/torque.json has the rule and recheck-dec30-torque.md the comparison"
   }
  },
  "stock": {

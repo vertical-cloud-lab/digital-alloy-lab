@@ -186,11 +186,12 @@ again, or lap it by hand.
 | Collar | **Climax Metal Products GM2C-35-B**: steel, black oxide, two-piece, 35 mm bore, 57 mm OD, 15 mm wide, two M6 x 16 socket head screws supplied (the maker's equal of Ruland's MSP-35-F). Read live at Motion on Dec 29: in stock, about $25 |
 | Where | Its split on the saw cut, its top face flush with the sleeve's end (z 21 to 36) |
 | Clearance | 3.0 mm radially and 9 mm axially from the M4 heads on the Ø70 circle. A 3 mm hex key straight down onto an M4 head clears it by 4.8 mm. The collar's 5 mm key comes in from the side, about 18 mm above the flange |
-| Torque | **By the barrel diameter (Blank A), from `fea.json`**: 25.6 mm, set 1.00 N·m, never over 1.50; 27.0 mm, set 1.00, never over 1.25; 29.5 mm, set 0.75, never over 1.00. `mk22b.py` interpolates and prints the figure on the drawing once A is in |
-| Tool | A torque screwdriver whose range takes 0.75 to 1.00 N·m (a 0.3 to 1.2 N·m one does), with a 5 mm hex bit. It isn't on the Jan 4 list, so check 117 EB first |
+| Torque | **Set 1.00 N·m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25, never over 1.50, under 25.8.** Re-derived Dec 30 by a model of its own ([`recheck-dec30-torque.md`](recheck-dec30-torque.md)), which allows for a dry screw and the tool's ±6 %. It doesn't wait on Blank A, and `mk22b.py` prints it on the drawing (note 8) |
+| Never | **Never tighten the collar on an empty sleeve.** The collimator goes in first. With it in, the finger's body stays under 60 MPa at the never-over torque. Without it, at 29.5 mm, the body would reach about 180 MPa |
+| Tool | A torque screwdriver whose range takes 1.00 to 1.50 N·m (an adjustable 0.8 to 5 N·m one does; a 0.3 to 1.2 N·m one doesn't reach 1.25), with a 5 mm hex bit. **No wider than 8 mm at the bit:** on the machine one collar screw (x −23.24) is 4 to 5 mm from MK-09's flange, so a torque screwdriver's body can't reach it ([`recheck-dec30.md`](recheck-dec30.md)). Set the torque with the head off the gantry, or use a slim bit on a torque handle. It isn't on the Jan 4 list, so check 117 EB first |
 
-Each figure is much less than the collar's own seating torque, which is a figure for gripping a solid shaft. Fitting
-it:
+Each figure is much less than the collar's own seating torque, which is a figure for gripping a solid shaft (Climax
+publishes no figure for the GM2C). Fitting it:
 
 1. Screw MK-22b to the input plate with its four M4s, collar off.
 2. Slip the collar over the sleeve, loose, with its split on the cut and its top flush with the sleeve's end.
@@ -199,33 +200,47 @@ it:
    match within 0.1 mm.
 5. Clamp the fiber cable to the frame within 300 mm of the collimator.
 
-**What the check says** (`checks.json` → `grip`, `fea.json`; CalculiX, linear, a quarter of the piece, the collar
-half taken as a rigid ring free to rock and to slide along the sleeve):
+**What the Dec 30 check says** ([`recheck-dec30-torque.md`](recheck-dec30-torque.md); `recheck/fe_model.py`,
+scikit-fem, 27-node hexes, a quarter of the piece; the collar half a rigid body that can move toward the axis and
+rock; the barrel a rigid cylinder; both contacts solved in the model, frictionless):
 
-- **Corrected Dec 30.** The first run held the collar half still along the sleeve's axis, which nothing in the
-  assembly does. That restraint carried 1.4 kN of made-up axial force per kN of squeeze and made the finger look
-  about twice as stiff as it is. The independent check of the redraw caught it, by hand calculation and by re-running
-  the model without it. The torques above are from the corrected model, which matches that re-run exactly. They
-  are lower than the first figures (1.25 to 1.75 set, 1.5 to 2.5 never over). At those never-over figures the
-  finger's body would have reached 73 to 78 % of yield.
-- **It closes.** At 1.00 N·m on a 27.0 barrel, each finger is squeezed with about 1.7 kN: enough to close the
-  loosest bore (0.05 over the barrel) and still press at least 333 N on the barrel. The finger's body is then at
-  about 96 MPa, a third of 6061-T6's yield. At the never-over figure it is at 120 to 133 MPa, under half of yield.
-  The cut's square end is a stress raiser, about twice the body in the model, so don't go past the never-over figure.
-- **If the screws are oiled.** The figures take K = 0.20, a dry screw. Black-oxide screws often come lightly oiled
-  (K about 0.15), and then the same torque gives a third more squeeze: 160 to 178 MPa in the body at the never-over
-  figure, 58 to 65 % of yield and still elastic. The set torque then holds with more margin.
-- **Evenly between the fingers, not along the band.** The two fingers close by the same amount if the two screws
-  come up together. Along the collar's 15 mm, the top closes about 2.1 times as much as the bottom, so the grip is two
-  line contacts on the crowns (the middle of each finger, on ±y), just under the bore's top edge break, spreading
-  down as the screws come up. Full-length contact would take 3.6 to 6.0 N·m, past the limit. That falls short of
-  the brief's "closes evenly"; it is a question for the look-over below.
-- **It holds the collimator and its fiber.** 333 N per finger at a friction of 0.15 resists about 100 N along the
-  barrel and 1.35 N·m of twist. That is twice a 50 N snag on the fiber cable. The clamp is on the barrel's front 33
-  mm, and nothing touches the fiber or its boot.
+- **The torques it replaces** (from `fea.json`, Dec 30 morning): set 1.00 / 1.00 / 0.75 N·m and never over
+  1.50 / 1.25 / 1.00 at a barrel of 25.6 / 27.0 / 29.5 mm. They are right at 27.0, and right everywhere with a screw
+  at K = 0.20 exactly. They left nothing for a dry screw (K up to 0.25) or the tool's ±6 %. With both, the set
+  torque holds only 323 N a finger at 25.6 and 320 N at 29.5, under the 333 N the snag needs. Hence 1.25 under
+  25.8 mm and 1.00 at the large end.
+- **It closes and holds.** The loosest bore (0.05 over the barrel) first touches at 0.31 to 0.45 N·m. At the set
+  torque, with a dry screw and the tool 6 % low, each finger presses 401 to 555 N on the barrel (525 N at 25.6 on
+  1.25 N·m); at K = 0.20, 552 to 892 N. 333 N per finger at a friction of 0.15 resists 100 N along the barrel and
+  1.35 N·m of twist: twice a 50 N snag on the fiber cable. The clamp is on the barrel's front 33 mm, and nothing
+  touches the fiber or its boot.
+- **It doesn't overload the sleeve.** With the collimator in, the finger's body is at 42 to 60 MPa at the never-over
+  torque with an oiled screw (K 0.15) and the tool 6 % high: under a quarter of 6061-T6's yield (276 MPa). The model's
+  sharp corner at the cut's end reads higher (60 to 115 MPa across all runs), a flag rather than a number in a
+  linear model. On an empty sleeve, the body reaches 38 to 62 MPa per kN of squeeze (thin wall worst): 113 to
+  182 MPa at the never-over torque, oiled. That is the reason for the "never" row.
+- **It doesn't mark the barrel.** The contact on each finger is a patch about 35° wide on the crown, from about
+  z 23 to 35.6 at these torques. Its mean pressure is 9 MPa at the set torque and 16 to 17 MPa at the never-over
+  torque, oiled: far under what dents bare or anodized aluminum or steel. A burr can mark it, so deburr the bore
+  and the cut's faces and blow out the chips. IPG publishes no drawing, material or clamping limit for this
+  collimator ([`../../cad/vendor/laser-optics/FIDELITY.md`](../../cad/vendor/laser-optics/FIDELITY.md), row L1).
 - **It keeps it square to the plate.** The lip sets the angle: its face is cut with the bore and is parallel to A
-  within 0.02. If the face did not sit, the bore's clearance alone would let the collimator lean at most 1.5 mrad,
-  which moves the field 0.38 mm at f 254. The calibration grid takes that out.
+  within 0.02. The two contact patches sit on ±y at the same height, so the clamp pushes the barrel toward the axis
+  and does not tip it, as long as its face is held down on the lip while the screws come up. If the face did not
+  sit, the bore's clearance alone would let the collimator lean at most 1.5 mrad, which moves the field 0.38 mm at
+  f 254. The calibration grid takes that out.
+- **Evenly between the fingers; along the band, from the top down.** The two fingers close by the same amount if the
+  two screws come up together. The contact starts at the bore's top edge break and spreads down with torque (to
+  about z 31 at 3 N·m). It is not full-length at these torques. That is a question for the look-over below.
+- **Two models, one answer at 27.0.** `sleeve_fea.py` ties the band's face to the rigid collar; this model lets it
+  touch, so the finger here is softer (26 against 38 kN per mm at the top, on a 27.0 barrel) and its body stress
+  per kN lower (44 against 58 MPa, empty sleeve). Both give set 1.00 and never over 1.25 at 27.0 on their own rules.
+  The hand check (`recheck/hand_calc.py`, beam theory) agrees on the stress (39 to 53 MPa at 1.00 to 1.50 N·m) but
+  takes the root as fixed, so it puts the finger at twice the stiffness and asks for more torque; it was used as a
+  check on the size of the numbers, not to set them.
+- **Corrected Dec 30, morning.** The first `sleeve_fea.py` run held the collar half still along the sleeve's axis,
+  which nothing in the assembly does, and set 1.25 to 1.75 N·m (never over 1.5 to 2.5). That was caught then and is
+  confirmed here: those torques were too high.
 
 ## For the look-over (Michael Keyes)
 
@@ -239,9 +254,9 @@ half taken as a rigid ring free to rock and to slide along the sleeve):
   ([Setups](#setups)). Would you rather pick it up another way?
 - Holes A with T1, the 3/16 in. drill: the drawing now allows Ø4.5 to 4.9 so it can.
 - Holding setup B by the 8 mm flange edge.
-- The grip is two line contacts at the top of the bore, not even along the 15 mm band (above). It holds the
-  collimator with a safety of 2 against a 50 N snag on the fiber. Is that acceptable, or would you rather lower the
-  collar, or make the band longer?
+- The grip starts at the top of the bore and spreads down, not even along the 15 mm band (above). It holds the
+  collimator with a safety of at least 2 against a 50 N snag on the fiber. Is that acceptable, or would you rather
+  lower the collar, or make the band longer?
 - Anything on the drawing that would make you stop.
 
 ## Older files (not this piece)
