@@ -140,6 +140,10 @@ class Supervisor:
         self._hold_cold = False         # decision 20 (c): in this hold the heaters stay off until SAFETY RESET
         self._hold_lid = False          # the lid is open in this hold: the argon and the trace sample are shut
         self._lid_open_s = 0.0          # how long the lid has been open in this hold, all its openings together
+        self._stages_lost: Optional[str] = None     # why the stages' positions are unknown (K8: _lose_stages), or None
+        self._stages_homed = False      # home_stages() homed both, and nothing has lost them since
+        self._awaiting_stages = False   # the start-up waits for STAGES ON (_await_stages_power)
+        self._homing = set()            # the stages being homed on purpose: no reference (WR) is expected meanwhile
         self._lid_seen_t = None         # the last poll that saw it open
         self.snap: dict = {}
         self.outputs = {}
@@ -471,13 +475,16 @@ class Supervisor:
             return
         state = self.sm.state
 
-        def fault(text):
+        def fault(text, k8=True):
             names = contacts_mod.open_contacts(s, self.cfg)
+            if k8:                      # it may be the E-stop, which drops the stages' power: positions unknown
+                self._lose_stages(text.split(" in ")[0])
             return self._halt(Fault(Code.INTERLOCK_OPEN, text + (". Open: " + "; ".join(names) if names else ""), t,
                                     dict(open=names, cold=True)))
         if not s["LID_CLOSED"]:
             if state in LID_STATES or self.armed or self.heating or self.moving or self._stage_busy():
-                raise fault(f"lid open (LID_CLOSED low) in {state.value}: the stages and the heaters are stopped")
+                raise fault(f"lid open (LID_CLOSED low) in {state.value}: the stages and the heaters are stopped",
+                            k8=False)
             self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is moving")
         if self._estop_input(s) is False:
             raise fault(f"E-stop pressed (ESTOP_OK low) in {state.value}: it drops the heater contactor K1 and the "
@@ -520,13 +527,56 @@ class Supervisor:
             why.append("the lid is open")
         if estop is False:
             why.append("the E-stop is pressed")
+            self._lose_stages("the E-stop is pressed (ESTOP_OK low) in the hold")
         if self.heating and not s["K1_ON"] and t - self._t_heat >= K1_PICKUP_S:
             why.append("K1 is off with heat commanded (the E-stop, or K1 or its coil supply)")
+            self._lose_stages("K1 dropped with heat commanded in the hold (the E-stop's third contact)")
         if estop is None and not self.heating and not s["SAFETY_OK"]:
             why.append("the safety chain is open and there is no E-stop input to say whether the E-stop is in")
         if why or (self._hold_cold and (self.heating or self.outputs.get("HEAT_EN"))):
             self._go_cold("; ".join(why) or "an earlier off didn't reach the heaters")
         self._hold_gas(t, lid_open)
+
+    def _lose_stages(self, why: str) -> None:
+        """The stages' positions are unknown (PR 675's K8: the E-stop takes their power away, and a Zaber wakes with no
+        reference while the screw piston's Teensy clears homed): no move is commanded until home_stages() has homed
+        both again. The resume homes them anyway, after its gate has asked for STAGES ON."""
+        self._recoater_homed = False
+        self._stages_homed = False
+        if not self._stages_lost:
+            self._stages_lost = why
+            self.log.event("warning", "STAGES_LOST", f"{why}: the stages' positions are unknown, and they are homed "
+                                                     "again before anything moves")
+
+    def _await_stages_power(self, why: str) -> None:
+        """K8 latches out after the E-stop and at power-up (PR 675's wire list, wiring/README.md §3.10): with a stage
+        that doesn't answer, the start-up asks for STAGES ON before anything else, and the positions are marked lost
+        (its HOME finds them). The E-stop still pressed is named by C-38's check in the wait, where the module reads
+        it; without the module the wait ends after Hold.gate_timeout_s."""
+        if self._stages_powered():
+            return
+        self._lose_stages(f"the stages' power is off at {why}")
+        self._awaiting_stages = True
+        try:
+            self.ask("stages_on", "the stages' power is off (K8 is out after the E-stop, a lost 24 V or a power-up): "
+                                  "turn the E-stop out and press STAGES ON", self._stages_powered,
+                     self.cfg.hold.gate_timeout_s)
+        finally:
+            self._awaiting_stages = False
+
+    def _stages_powered(self) -> bool:
+        """Both stages answer with their power on (K8 in): Axis.powered_now() where the backend has it (the Zabers
+        answer at all; the screw piston's STAGES_ON)."""
+        for ax in (self.m.piston, self.m.recoater):
+            fn = getattr(ax, "powered_now", None)
+            if fn is None:
+                continue
+            try:
+                if fn() is False:
+                    return False
+            except Exception:                                    # noqa: BLE001
+                return False
+        return True
 
     def _go_cold(self, why: str) -> None:
         """Decision 20 (c): the heaters off now, and kept off in this hold until the resume's SAFETY RESET (HEAT_EN
@@ -610,8 +660,29 @@ class Supervisor:
                         dict(sta=sta))
 
     def _check_axes(self, t):
+        # a stage gone dark doesn't end a hold, a take-up's gate, the wait for STAGES ON, or a commissioning check that
+        # presses the E-stop on purpose (chain_test): it is marked lost (_lose_stages) and homed before it moves
+        quiet = self.held or self._gating or self._awaiting_stages or self.chain_test
         for ax in (self.m.piston, self.m.recoater):
-            fl = ax.flags()
+            try:
+                fl = ax.flags()
+            except Exception as e:                               # noqa: BLE001 (zaber_motion's own, or a timeout)
+                text = (f"{ax.name}: no answer ({e}): its power is off (K8 drops with the E-stop or a lost 24 V; "
+                        "STAGES ON brings it back) or its cable is out")
+                self._lose_stages(f"{ax.name} doesn't answer")
+                if quiet:
+                    self._warn("STAGE_LINK", text + ". Both stages are homed again before anything moves")
+                    continue
+                raise Fault(Code.STAGE_FAULT, text, t)
+            if "FP" in fl:                  # the screw piston's Teensy: STAGES_ON low, K8 out
+                self._lose_stages(f"{ax.name}: STAGES_ON low (K8 out)")
+                if quiet:
+                    fl = fl - {"FP"}
+            elif "WR" in fl and self._stages_homed and ax.name not in self._homing:
+                self._lose_stages(f"{ax.name} has lost its reference (WR): its power was off")
+                if not quiet:
+                    raise Fault(Code.STAGE_FAULT, f"{ax.name}: no reference (WR) after it was homed: its power was off "
+                                                  "(K8). Both stages are homed again before anything moves", t)
             bad = sorted(f for f in fl if f.startswith("F"))
             if bad and (self.held or self._gating):
                 # the stages are stopped: a latched flag (the screw piston's ALM, say) waits for startup's clear with a
@@ -739,10 +810,14 @@ class Supervisor:
         if not self._drift_api() or rh.every_layers <= 0 or k % rh.every_layers:
             return
         self._recoater_drift(f"layer {k}")
-        self.m.recoater.home(wait=False)
-        if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
-            self.m.recoater.stop()
-            raise Fault(Code.STAGE_FAULT, "the recoater's re-home overran 60 s", self.clock.now())
+        self._homing.add(self.m.recoater.name)
+        try:
+            self.m.recoater.home(wait=False)
+            if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
+                self.m.recoater.stop()
+                raise Fault(Code.STAGE_FAULT, "the recoater's re-home overran 60 s", self.clock.now())
+        finally:
+            self._homing.discard(self.m.recoater.name)
         self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
 
     def after(self, dt: float, fn: Callable[[], None]) -> None:
@@ -777,15 +852,30 @@ class Supervisor:
         is judged by Config.stroke (issue 490)."""
         mo = self.cfg.motion
         t0 = self.clock.now()
+        if self._stages_lost:
+            raise Fault(Code.STAGE_FAULT, f"{ax.name}: not moved: the stages' positions are unknown "
+                                          f"({self._stages_lost}). Turn the E-stop out, press STAGES ON, then home both "
+                                          "stages", t0)
         vmax = getattr(ax, "vmax", 50.0)
         v = min(speed or vmax, vmax)          # the stage caps it (issue 544: the X-LSM150A's 26 mm/s)
         a = accel or getattr(ax, "amax", 500.0)
-        planned = trapezoid_time(abs(target - ax.position()), v, a)
+        try:
+            planned = trapezoid_time(abs(target - ax.position()), v, a)
+        except Exception as e:                                   # noqa: BLE001
+            self._lose_stages(f"{ax.name} doesn't answer")
+            raise Fault(Code.STAGE_FAULT, f"{ax.name}: no answer ({e}): its power (K8) or its cable", t0) from e
         self.moving += 1
         try:
             self.poll()                 # C-38: the lid and the E-stop are asked about before the stage is commanded
             self._chain_at_move = bool(self.snap.get("SAFETY_OK"))      # and the chain opening on the way, if closed
-            ax.move_abs(target, speed, accel, wait=False)
+            try:
+                ax.move_abs(target, speed, accel, wait=False)
+            except RuntimeError as e:   # the controller refused it (not homed, a latched fault): as before
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
+            except Exception as e:                               # noqa: BLE001
+                self._lose_stages(f"{ax.name} doesn't answer")
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: no answer ({e}): its power (K8) or its cable",
+                            self.clock.now()) from e
             peak = []
             sample = watch is not None and self.cfg.stroke.enabled
 
@@ -940,8 +1030,10 @@ class Supervisor:
         goes to layer k's height instead of the build start (never above it: a part is on the plate)."""
         g, th, mo = self.cfg.gas, self.cfg.thermal, self.cfg.motion
         t0 = self.clock.now()
+        why = "start-up" if resume_layer is None else f"the resume of layer {resume_layer}"
+        self._await_stages_power(why)   # PR 675's K8: out after an E-stop and at power-up until STAGES ON
         # before the first poll, whose stage check would fault on them (issue 490 review)
-        self._clear_latches("start-up" if resume_layer is None else f"the resume of layer {resume_layer}")
+        self._clear_latches(why)
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.poll()                     # C-38: an open lid stops the run here, before the argon valve opens
         self.set_out("ARGON", True)
@@ -1065,7 +1157,13 @@ class Supervisor:
             latches = getattr(ax, "LATCHES", ())
             if not latches or not hasattr(ax, "clear_flags"):
                 continue
-            bad = sorted(f for f in ax.flags() if f in latches)
+            try:
+                fl = ax.flags()
+            except Exception as e:                               # noqa: BLE001
+                self._lose_stages(f"{ax.name} doesn't answer")
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: no answer at {why} ({e}): its power is off (press STAGES "
+                                              "ON with the E-stop out) or its cable is out", self.clock.now()) from e
+            bad = sorted(f for f in fl if f in latches)
             if bad:
                 ax.clear_flags()
                 self.log.event("warning", "STAGE_LATCH_CLEARED", f"{ax.name}: {', '.join(bad)} cleared at {why} "
@@ -1104,18 +1202,37 @@ class Supervisor:
                 ax.home(wait=False)
             except RuntimeError as e:                   # the controller refused the home (hw/stepdir.py: ER ...)
                 raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
+            except Exception as e:                      # noqa: BLE001 (no answer: K8 out, after the E-stop)
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: no answer to its home ({e}): its power is off (press "
+                                              "STAGES ON with the E-stop out) or its cable is out", self.clock.now()) from e
 
-        if self.cfg.motion.drive == "byu-screw":
-            home(self.m.recoater)
-            if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
-                raise Fault(Code.STAGE_FAULT, "recoater homing overran 60 s", self.clock.now())
-            home(self.m.piston)
-        else:
-            home(self.m.piston)
-            home(self.m.recoater)
-        self._recoater_homed = True
-        if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
-            raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
+        def idle(*axes):
+            try:
+                return not any(ax.busy() for ax in axes)
+            except Exception as e:                      # noqa: BLE001
+                raise Fault(Code.STAGE_FAULT, f"no answer while homing ({e}): the stages' power (K8) or a cable",
+                            self.clock.now()) from e
+
+        names = {self.m.piston.name, self.m.recoater.name}
+        self._homing |= names
+        try:
+            if self.cfg.motion.drive == "byu-screw":
+                home(self.m.recoater)
+                if not self.wait_until(lambda: idle(self.m.recoater), 60.0):
+                    raise Fault(Code.STAGE_FAULT, "recoater homing overran 60 s", self.clock.now())
+                home(self.m.piston)
+            else:
+                home(self.m.piston)
+                home(self.m.recoater)
+            self._recoater_homed = True
+            if not self.wait_until(lambda: idle(self.m.piston, self.m.recoater), 60.0):
+                raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
+        finally:
+            self._homing -= names
+        if self._stages_lost:
+            self.log.event("info", "STAGES_HOMED", f"both stages homed again after: {self._stages_lost}")
+        self._stages_lost = None
+        self._stages_homed = True
 
     def module(self):
         """The build module the recipe's bed needs (modules.MODULES), or None (S2: no bed)."""
@@ -1877,6 +1994,15 @@ class Supervisor:
                 return False
             if not s.get("WATER_OK") and self.clock.now() - gate.setdefault("t_pump", self.clock.now()) < 30.0:
                 return False                         # the flow switches, as in arm()
+        if self._stages_lost and not self._stages_powered():
+            # PR 675 §3.10: K8 latches out after the E-stop; STAGES ON (with the E-stop turned out) brings it back
+            if not gate.get("stages"):
+                gate["stages"] = True
+                self.log.event("prompt", "STAGES_ON", "the stages' power is off (K8 dropped with the E-stop): turn the "
+                                                      "E-stop out and press STAGES ON. Both stages are homed again "
+                                                      "before anything moves")
+                self.operator("stages_on")
+            return False
         if not gate.get("reset"):
             gate["reset"] = True
             names = contacts_mod.open_contacts(s, self.cfg)

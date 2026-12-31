@@ -12,7 +12,9 @@
 //   - which way ALM works: its opto output closed on alarm pulls the input low (ALM_ACTIVE_LOW 1); set the driver's
 //     position-error alarm limit with StepperOnline's tuning software;
 //   - DIR_SIGN so that a positive move raises the platen, and SCALE_SIGN so the scale counts up with it;
-//   - each switch's level at the pin (24 V PNP through 22k / 3.3k: about 3.1 V) and HOME_ACTIVE_HIGH.
+//   - each switch's level at the pin (24 V PNP through 22k / 3.3k: about 3.1 V) and HOME_ACTIVE_HIGH;
+//   - STAGES_ON (pin 8): 3.0 V with K8 in, 0 V with it out (the E-stop pressed, or STAGES ON not yet pressed), and
+//     that a move stops and homed clears when the E-stop goes in.
 //
 // Wiring (io-list.csv M-20 to M-27):
 //   pin 2 STEP, pin 3 DIR, pin 4 ENA  -> 74AHCT125 (5 V) -> CL42T PUL+, DIR+, ENA+ (PUL-, DIR-, ENA- to the buffer's 0 V)
@@ -20,9 +22,14 @@
 //   pin 6 HOME  <- the bottom inductive switch (DW-AS-623-M8-001, PNP NO, 24 V) through 22k / 3.3k
 //   pin 7 OT    <- the top (over-travel) switch, the same way
 //   pins 10 CSn, 13 CLK, 12 DO <- the AS5311 adapter board's SSI (3.3 V supply)
+//   pin 8 STAGES_ON <- the stages' contactor K8's aux NO 13-14 (PR 675's wire list, wiring/README.md §3.10: T9, the
+//                      piston cable's core 3, the E-stop's 24 V) through 4.7k / 680R: 3.0 V with K8 in. An open
+//                      contact or an unplugged cable reads 0 V, the same as K8 out.
 //
 // The safety chain doesn't pass through here: this only stops its own pulses (on ALM, on the over-travel switch,
-// or when the PC goes quiet in a move).
+// on STAGES_ON falling, or when the PC goes quiet in a move). K8 takes the driver's 24 V away itself; STAGES_ON is
+// read so that a move this program held can't run on the moment STAGES ON is pressed, and so the PC knows the
+// position is gone (it clears homed; the PC homes both stages again).
 
 #include <Arduino.h>
 
@@ -35,16 +42,18 @@
 #define PIN_CSN 10
 #define PIN_DO 12
 #define PIN_CLK 13
+#define PIN_STAGES 8
 
 #define ENA_ACTIVE_DISABLES 1
 #define ALM_ACTIVE_LOW 1
 #define HOME_ACTIVE_HIGH 1
+#define STAGES_ACTIVE_HIGH 1
 #define DIR_SIGN 1          // 1 or -1
 #define SCALE_SIGN 1        // 1 or -1
 #define TICK_US 10          // the step timer: a pulse is one tick high, so at most 50 kHz
 #define V_MIN 50.0f         // pulses/s: the slowest a move runs as it ends
 
-enum { E_NONE = 0, E_ALM = 1, E_OT = 2, E_WATCHDOG = 3, E_NO_HOME = 4, E_NOT_HOMED = 5, E_BAD = 6 };
+enum { E_NONE = 0, E_ALM = 1, E_OT = 2, E_WATCHDOG = 3, E_NO_HOME = 4, E_NOT_HOMED = 5, E_BAD = 6, E_POWER = 7 };
 enum { H_IDLE, H_FAST, H_BACK, H_SLOW };
 
 IntervalTimer stepTimer;
@@ -66,6 +75,7 @@ int lineLen = 0;
 static inline bool almActive() { return (digitalReadFast(PIN_ALM) == LOW) == (ALM_ACTIVE_LOW == 1); }
 static inline bool homeActive() { return (digitalReadFast(PIN_HOME) == HIGH) == (HOME_ACTIVE_HIGH == 1); }
 static inline bool otActive() { return digitalReadFast(PIN_OT) == HIGH; }
+static inline bool stagesOn() { return (digitalReadFast(PIN_STAGES) == HIGH) == (STAGES_ACTIVE_HIGH == 1); }
 
 static void stopNow(int why) {     // from the timer or from loop(): no more pulses
   moving = false;
@@ -81,6 +91,7 @@ void tick() {
   bool lowered = pulseHigh;
   if (pulseHigh) { digitalWriteFast(PIN_STEP, LOW); pulseHigh = false; }
   if (!moving) return;
+  if (!stagesOn()) { stopNow(E_POWER); return; }       // K8 out: the driver has no power; hold nothing for later
   if (almActive()) { almLatched = true; stopNow(E_ALM); return; }
   if (dir > 0 && otActive()) { otLatched = true; stopNow(E_OT); return; }
   if (dir < 0 && (homePhase == H_FAST || homePhase == H_SLOW) && homeActive()) { homeHit = true; stopNow(E_NONE); return; }
@@ -186,8 +197,8 @@ static void handle(char *cmd) {
     int32_t p = pos, t = target;
     bool busy = moving || homePhase != H_IDLE;
     interrupts();
-    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d", (long)p, (long)t, busy, homed, almLatched,
-             homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err);
+    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d %d", (long)p, (long)t, busy, homed,
+             almLatched, homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err, stagesOn());
     reply(out);
   } else if (op == 'E' && n >= 1) {
     setEnable(a != 0);
@@ -208,6 +219,9 @@ static void handle(char *cmd) {
     reply("ER alarm latched: clear it first");
   } else if (!enabled) {
     reply("ER driver disabled");
+  } else if ((op == 'M' || op == 'H') && !stagesOn()) {
+    err = E_POWER;
+    reply("ER stages off");
   } else if (op == 'M' && n == 3) {
     if (!homed) { err = E_NOT_HOMED; reply("ER not homed"); return; }
     if (homePhase != H_IDLE) { reply("ER homing"); return; }
@@ -238,6 +252,7 @@ void setup() {
   pinMode(PIN_ALM, INPUT_PULLUP);
   pinMode(PIN_HOME, INPUT);
   pinMode(PIN_OT, INPUT);
+  pinMode(PIN_STAGES, INPUT);                          // the divider's 680R holds it low with K8's contact open
   pinMode(PIN_CSN, OUTPUT);
   pinMode(PIN_CLK, OUTPUT);
   pinMode(PIN_DO, INPUT);
@@ -251,6 +266,12 @@ void setup() {
 void loop() {
   static uint32_t lastScaleUs = 0;
   if (micros() - lastScaleUs >= 500) { lastScaleUs = micros(); readScale(); }   // 2 kHz: 1 mm of poles = 100 ms
+  if (!stagesOn() && (homed || homePhase != H_IDLE || moving)) {
+    // K8 out (the E-stop, or its 24 V lost): no pulses, no move or home kept for later, and no position
+    noInterrupts(); stopNow(E_POWER); interrupts();
+    homePhase = H_IDLE;
+    homed = false;
+  }
   if (homePhase != H_IDLE) homeStep();
   if (enabled && almActive()) almLatched = true;      // an alarm at standstill too
   bool busy;

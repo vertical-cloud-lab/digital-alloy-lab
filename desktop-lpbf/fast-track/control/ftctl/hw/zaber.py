@@ -70,6 +70,15 @@ class ZaberAxis(Axis):
     def clear_flags(self) -> Set[str]:
         return set(self.ax.warnings.clear_flags())
 
+    def powered_now(self) -> bool:
+        """Whether its controller answers: it doesn't while K8 is out (PR 675's wire list, wiring/README.md §3.10), and
+        once it does again it has no reference (WR) until homed."""
+        try:
+            self.ax.warnings.get_flags()
+            return True
+        except Exception:                                # noqa: BLE001 (zaber_motion's timeout or connection error)
+            return False
+
     def set_run_current(self, fraction: float) -> None:
         """Scale the motor's run current (and so its thrust) for the hot piston stall-margin test (commission.py) and
         the X-LSM150A's cap. A fraction of the stage's factory default (get_default), not of what it holds now: the

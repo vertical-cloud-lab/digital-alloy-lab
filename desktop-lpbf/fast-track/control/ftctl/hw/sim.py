@@ -116,6 +116,14 @@ class SimWorld:
         self.g9se = False
         self.g9se_needs_reset = True
         self.laser_ps = False
+        # the stages' contactor K8 (PR 675's wire list, wiring/README.md §3.10): its coil is fed from the E-stop's NC3
+        # through F7 and latched by its own pole 3 after STAGES ON (a button in the stages box's lid), so it drops with
+        # the E-stop or the coil's 24 V and comes back only when STAGES ON is pressed with both there again. Its poles
+        # feed the recoater's 48 V and the screw piston's 24 V; its aux NO is STAGES_ON, read by the piston's Teensy
+        self.k8 = True
+        self.stage_supply_ok = True        # fault injection: K8's coil supply lost (F7 open, the 24 V gone)
+        self.piston_sink_mm = 0.0          # fault injection: how far the unpowered piston sinks (PR 675: most likely
+        #                                    none, at most to the screw's bottom stop)
         self.emission = False
         self.laser_bits = 0                # injected STA bits (3 = back reflection, 1 = overheat, ...)
         self.laser_cfg = set()
@@ -157,6 +165,8 @@ class SimWorld:
             self.at(t, lambda w: w.press_laser_start())
         elif kind == "pump_start":                   # issue 490: the loop's pump, K7's START
             self.at(t, lambda w: w.press_pump_start())
+        elif kind == "stages_on":                    # PR 675's K8: the stages' power back after the E-stop
+            self.at(t, lambda w: w.press_stages_on())
         elif kind == "hold" and self.auto_resume_s is not None:
             self.at(self.clock.now() + self.auto_resume_s, lambda w: w.press_resume())
         elif kind == "resume_key_off" and self.answers_key_off:     # issue 490 review: the resume's key turn
@@ -171,6 +181,13 @@ class SimWorld:
     def press_laser_start(self):
         if self.g9se:
             self.laser_ps = True
+
+    def press_stages_on(self):
+        """STAGES ON: K8 picks up and seals in, if its feed is there (the E-stop out, the coil's 24 V on)."""
+        if not self.k8 and self.estop_ok and self.stage_supply_ok:
+            self.k8 = True
+            for ax in self.axes.values():
+                ax.power_back()
 
     def chain_closed(self) -> bool:
         th = self.cfg.thermal
@@ -214,6 +231,11 @@ class SimWorld:
             self.pump_on = False             # it stays off until START
         if not self.mains:
             self.laser_ps = False            # the laser's supply isn't on the UPS
+        if self.k8 and not (self.estop_ok and self.stage_supply_ok):
+            self.k8 = False                  # the stages' power off: each stops where its power runs out
+            t = self.clock.now()
+            for ax in self.axes.values():
+                ax.power_lost(t)
         if not self.chain_closed():
             self.g9se = False
             self.g9se_needs_reset = True
@@ -409,6 +431,11 @@ class SimLaser(Laser):
         self.w.laser_bits = 0
 
 
+class StageNoAnswer(ConnectionError):
+    """A stage whose controller doesn't answer: its power is off (K8 out). Not a RuntimeError, as zaber_motion's own
+    exceptions aren't: the supervisor must catch it as any exception."""
+
+
 class SimAxis(Axis):
     def __init__(self, world: SimWorld, name: str, travel: float, vmax: float, amax: float, pos: float = 0.0,
                  thrust_N: float = 100.0, load_N: float = 0.0, full_step_um: float = float("nan"),
@@ -431,6 +458,9 @@ class SimAxis(Axis):
         self.move = None        # (t0, x0, x1, v, a, T)
         self._flags: Set[str] = {"WR"}
         self.stall_next = False
+        self.powered = True             # K8 in (PR 675): without it a Zaber's own controller is off and doesn't answer
+        self.coast_mm = 0.0             # how far a move runs on as its power goes (make_sim_machine sets the recoater's)
+        self.sink_mm = 0.0              # how far it sinks unpowered (the piston: SimWorld.piston_sink_mm)
         world.axes[name] = self
 
     @staticmethod
@@ -466,6 +496,31 @@ class SimAxis(Axis):
                 self.move = None
                 self.bump_next_N = 0.0
 
+    # ------------------------------------------------------------------ K8 (PR 675's wire list, §3.10)
+    def power_lost(self, t) -> None:
+        """K8 dropped: a move runs on coast_mm (the driver's capacitors running down, longer with K8's coil diode) and
+        stops; the piston may sink. The controller is off: it doesn't answer until the power is back, and then it has
+        no reference (WR) and refuses moves until homed."""
+        if self.move:
+            self._update(t)
+        if self.move:
+            x1 = self.move[2]
+            s = 1.0 if x1 >= self.pos else -1.0
+            self.pos += s * min(self.coast_mm, abs(x1 - self.pos))
+        self.pos = min(max(self.pos - self.sink_mm - (self.w.piston_sink_mm if self.name == "piston" else 0.0),
+                           0.0), self.travel)
+        self.move = None
+        self.powered = False
+        self.homed = False
+        self._flags = {"WR"}
+
+    def power_back(self) -> None:
+        self.powered = True
+
+    def _alive(self) -> None:
+        if not self.powered:
+            raise StageNoAnswer(f"{self.name}: no answer (its power is off: K8 out)")
+
     def following_error_um(self):
         """The encoder's following error: the load angle of a stepper under load_N (a sinusoidal torque curve), in
         whole encoder counts, with +/-0.3 count of noise (estimate)."""
@@ -480,11 +535,13 @@ class SimAxis(Axis):
         return max(round(e), 0) * self.count_um
 
     def home(self, wait=True):
+        self._alive()
         self.move_abs(self.home_pos, self.vmax / 2, self.amax, wait=wait, _homing=True)
         self.homed = True
         self._flags.discard("WR")
 
     def move_abs(self, pos_mm, speed=None, accel=None, wait=False, _homing=False):
+        self._alive()
         if not self.homed and not _homing:
             raise RuntimeError(f"{self.name}: not homed")
         if any(f.startswith("F") for f in self._flags):
@@ -510,19 +567,26 @@ class SimAxis(Axis):
                 self.w.clock.sleep(0.05)
 
     def position(self):
-        return self.pos
+        return self.pos             # (a real Zaber with its power off doesn't answer this either; the tests read it)
 
     def busy(self):
-        return self.move is not None
+        return self.move is not None        # (likewise: an unpowered one is still, and the tests read it)
 
     def stop(self):
+        self._alive()
         self._update(self.w.clock.now())
         self.move = None
 
     def flags(self):
+        self._alive()
         return set(self._flags)
 
+    def powered_now(self) -> bool:
+        """Whether it answers (the supervisor's resume gate, before SAFETY RESET: STAGES ON pressed)."""
+        return self.powered
+
     def clear_flags(self):
+        self._alive()
         f = set(self._flags)
         self._flags = {x for x in self._flags if not x.startswith("F")}
         return f
@@ -550,6 +614,7 @@ class SimNoEncoderAxis(SimAxis):
         return None
 
     def move_abs(self, pos_mm, speed=None, accel=None, wait=False, _homing=False):
+        self._alive()
         if not self.homed and not _homing:
             raise RuntimeError(f"{self.name}: not homed")
         pull = self.thrust_N * self.run_current
@@ -574,6 +639,10 @@ class SimNoEncoderAxis(SimAxis):
     def home(self, wait=True):
         super().home(wait=wait)
         self.lost_um = 0.0
+
+    def power_lost(self, t) -> None:
+        super().power_lost(t)
+        self.lost_um = 0.0              # the controller's count is gone with its power: homed again from scratch
 
     def seek_home_sensor(self) -> bool:
         """The sensor's edge is where the carriage is at 0: the controller counts lost_um more (tools gotolimit home
@@ -801,6 +870,7 @@ def make_sim_machine(cfg: Config, clock, timing: dict, seed: int = 1, recorder: 
         # a stream of its own: how often ftctl reads the controller (each ? draws the scale's noise) mustn't change the
         # rest of the simulated machine (issue 490 review: the latch check before a home moved the recoater's slips)
         fc = FakeController(sc, clock.now, rng=random.Random(seed * 1_000_003 + 544), pos_mm=8.0, load_N=23.0)
+        fc.world = w
         w.axes["piston"] = fc
         piston = StepDirAxis(FakeLink(fc), sc, sleep=clock.sleep)
     else:
@@ -816,6 +886,7 @@ def make_sim_machine(cfg: Config, clock, timing: dict, seed: int = 1, recorder: 
         # X-LSM150B-E03 (FT-1V: X-LSM100B-E03): 25 N continuous; load = blade and hopper drag ~5 N (estimate)
         recoater = SimAxis(w, "recoater", m.recoater_travel_mm, 104.0, m.recoater_accel, pos=60.0, thrust_N=25.0,
                            load_N=5.0, full_step_um=12.192, count_um=3.048)
+    recoater.coast_mm = 3.0     # PR 675 §3.10: "a fast move runs on a few millimeters" as K8 opens (estimate)
     machine = Machine(
         scan=SimScan(w, timing),
         laser=SimLaser(w),

@@ -18,6 +18,7 @@ Protocol: ASCII lines, 115200 baud, over the Teensy's USB serial; one reply line
 
     PC -> controller                          controller -> PC
     ?                                         S <pos> <target> <busy> <homed> <alm> <home> <ot> <ena> <scale> <scale_ok> <err>
+                                                <stg>
     E <0|1>                                   OK                 driver enable (ENA) off / on
     M <target> <rate> <accel>                 OK | ER <why>      absolute move: target in pulses, rate in pulses/s,
                                                                  accel in pulses/s2
@@ -32,7 +33,14 @@ Protocol: ASCII lines, 115200 baud, over the Teensy's USB serial; one reply line
 
 pos and target are pulses from home (signed); busy, homed, alm (latched), home (the switch now), ot (latched), ena
 and scale_ok are 0 or 1; scale is the AS5311's counts since home, unwrapped over its 2 mm pole pairs; err is the
-firmware's last error code (0 none, 1 ALM, 2 over-travel, 3 watchdog, 4 home not found, 5 not homed, 6 bad request).
+firmware's last error code (0 none, 1 ALM, 2 over-travel, 3 watchdog, 4 home not found, 5 not homed, 6 bad request,
+7 the stages' power dropped).
+
+stg is STAGES_ON (PR 675's wire list, wiring/README.md §3.10): the stages' contactor K8's aux NO, which the E-stop and
+the loss of K8's coil supply drop, read through a 4.7k / 680R divider (1: K8 in). When it falls the firmware stops its
+pulses, drops any move or home and clears homed (err 7), and refuses M and H until it is back ("ER stages off"): a
+move it held would otherwise run the moment STAGES ON is pressed. After it the piston has no reference (WR) and is
+homed again. A firmware without the input sends 11 fields; parse_status then gives stg None.
 """
 from __future__ import annotations
 
@@ -44,12 +52,14 @@ from typing import Callable, Dict, Optional, Set
 from .interfaces import Axis
 
 ERRORS = {0: "none", 1: "the driver's alarm (ALM)", 2: "the over-travel switch", 3: "the watchdog (the PC went quiet)",
-          4: "home switch not found", 5: "not homed", 6: "bad request"}
+          4: "home switch not found", 5: "not homed", 6: "bad request", 7: "the stages' power dropped (STAGES_ON)"}
 FLAG_TEXT = {"FA": "the CL42T's alarm: a position error its loop couldn't correct (a jam, or a stall)",
              "FE": "the over-travel switch at the top of the stroke",
              "FQ": "the AS5311 scale's status: magnet out of range or a bad read",
              "FW": "the controller's watchdog stopped a move (the PC went quiet)",
-             "FH": "the home switch wasn't found"}
+             "FH": "the home switch wasn't found",
+             "FP": "the stages' power is off (STAGES_ON low: K8 out, after the E-stop or a lost 24 V): its position is "
+                   "lost; press STAGES ON, then home both stages"}
 
 
 class SerialLink:
@@ -78,12 +88,14 @@ class SerialLink:
         self.ser.close()
 
 
-def parse_status(reply: str) -> Dict[str, int]:
+def parse_status(reply: str) -> Dict[str, Optional[int]]:
     parts = reply.split()
-    keys = ("pos", "target", "busy", "homed", "alm", "home", "ot", "ena", "scale", "scale_ok", "err")
-    if not parts or parts[0] != "S" or len(parts) != len(keys) + 1:
+    keys = ("pos", "target", "busy", "homed", "alm", "home", "ot", "ena", "scale", "scale_ok", "err", "stg")
+    if not parts or parts[0] != "S" or len(parts) not in (len(keys), len(keys) + 1):
         raise ValueError(f"step/direction controller: bad status {reply!r}")
-    return dict(zip(keys, (int(p) for p in parts[1:])))
+    out: Dict[str, Optional[int]] = dict(zip(keys, (int(p) for p in parts[1:])))
+    out.setdefault("stg", None)         # a firmware from before STAGES_ON (PR 510's)
+    return out
 
 
 class StepDirAxis(Axis):
@@ -170,7 +182,14 @@ class StepDirAxis(Axis):
             out.add("FW")
         if s["err"] == 4:
             out.add("FH")
+        if s.get("stg") == 0:
+            out.add("FP")
         return out
+
+    def powered_now(self) -> Optional[bool]:
+        """STAGES_ON (K8 in), or None from a firmware that doesn't report it."""
+        stg = self.status().get("stg")
+        return None if stg is None else bool(stg)
 
     def clear_flags(self) -> Set[str]:
         f = self.flags()
@@ -239,6 +258,26 @@ class FakeController:
         self.scale_fault = False
         self.top_um = cfg.travel_mm * 1000.0 + 500.0     # the over-travel switch, 0.5 mm over the travel
         self.name = "piston"
+        self.stages_on = True               # STAGES_ON: K8 in (PR 675 §3.10), so the CL42T has its 24 V
+        self.sink_mm = 0.0                  # how far the platen sinks unpowered (the world's piston_sink_mm)
+        self.world = None                   # the SimWorld, when the simulation registers it (piston_sink_mm)
+
+    # K8 ---------------------------------------------------------------------------------------------------------------
+    def power_lost(self, t) -> None:
+        """K8 dropped: STAGES_ON falls, and the firmware stops its pulses, drops the move or home and clears homed. The
+        CL42T has no torque: the platen may sink (PR 675: most likely it stays)."""
+        self._update(t)
+        self.stages_on = False
+        self._halt(t, 7)
+        self.home_phase = None
+        self.homed = False
+        sink = self.sink_mm + (self.world.piston_sink_mm if self.world is not None else 0.0)
+        if sink:
+            self.true_um = max(self.true_um - sink * 1000.0, 0.0)
+            self.posf = self.pos = int(round(self.posf))    # the pulse count doesn't see it; the scale does
+
+    def power_back(self) -> None:
+        self.stages_on = True
 
     # the motion -------------------------------------------------------------------------------------------------------
     @staticmethod
@@ -364,7 +403,7 @@ class FakeController:
         if op == "?":
             return (f"S {self.pos} {self.target} {int(self.move is not None or self.home_phase is not None)} "
                     f"{int(self.homed)} {int(self.alm)} {int(self.true_um <= 0.0)} {int(self.ot)} {int(self.ena)} "
-                    f"{self.scale_counts()} {int(not self.scale_fault)} {self.err}")
+                    f"{self.scale_counts()} {int(not self.scale_fault)} {self.err} {int(self.stages_on)}")
         if op == "E":
             self.ena = p[1] == "1"
             if not self.ena:
@@ -385,6 +424,9 @@ class FakeController:
             return "ER alarm latched: clear it first"
         if not self.ena:
             return "ER driver disabled"
+        if op in ("M", "H") and not self.stages_on:
+            self.err = 7
+            return "ER stages off"
         if op == "M":
             if not self.homed:
                 self.err = 5
