@@ -7,7 +7,7 @@ X1,5,,N,"Q1:4 -> N bus -> G2:N, G3:N"
 X1,6,,PE,"PE: G1:FG, the panel's PE stud"
 X1,7,,L3 (Q3),"Q3:2 -> G1:L, G4:L"
 X1,8,,N,"N bus -> G1:N, G4:N"
-X1,9,,PE,PE: 0 V bond from X2:8 (earthed control circuit)
+X1,9,,PE,"PE star point: the control 0 V from X2:8 and the head's 0 V from X2:12 (twin ferrule, one clamp); the heater supply's -V in 10 AWG (the other clamp; audit 6 E1, E3)"
 X1,10,,L4 (Q4),Q4:2 -> G5:L
 X1,11,,N,N bus -> G5:N
 X1,12,,PE,PE: G5:FG; shield bar
@@ -17,28 +17,28 @@ X2,3,,+24 V,"-> X3, X4 feeds"
 X2,4,,+24 V,"-> K1, K4 contacts; the MOS modules' 24 V side"
 X2,5,,0 V,"G1:-V in; bridged 5-8; K3, K4 coils"
 X2,6,,0 V,"G6:Vin-, A1 A2; K1's coil; the door's SOLO plate"
-X2,7,,0 V,"-> X3's 0 V group, X4:20; the heater supply's -"
+X2,7,,0 V,"-> X3's 0 V group, X4:20; the instruments' 0 V from X3:39 (audit 6 S1)"
 X2,8,,0 V,"-> X1:9 PE bond; the MOS modules, the relay coils, U11's GND"
 X2,9,,+15 V,G2:+V; bridged 9-10
-X2,10,,+15 V,"pm15 cable core 1 (head POWER IN 4, 5, 9)"
+X2,10,,+15 V,"pm15 cores 1-3 in one 1.5 mm2 ferrule (head POWER IN pins 4, 5, 9)"
 X2,11,,0 V head,G2:-V and G3:+V (midpoint); bridged 11-12
-X2,12,,0 V head,"pm15 core 2 (pins 3, 7, 8)"
+X2,12,,0 V head,"pm15 cores 4-6 (pins 3, 7, 8); the bond to PE at X1:9 (audit 6 E3)"
 X2,13,,-15 V,G3:-V; bridged 13-14
-X2,14,,-15 V,"pm15 core 3 (pins 1, 2, 6)"
+X2,14,,-15 V,"pm15 cores 7-9 (pins 1, 2, 6)"
 X2,15,,+5 V,"G4:+V (MOS modules' 5 V side, LED trigger)"
 X2,16,,0 V Pi,G4:-V (Pi GND)
-X3,1,,HP+,"plate heater + (harness core 1), bridged 1-4; feed SSR1:2 (12 AWG)"
-X3,2,,HP+,plate heater + (core 3)
-X3,3,,HP+,plate heater + (core 5)
-X3,4,,HP+,plate heater + (core 7)
+X3,1,,HP+,"fuse terminal (UT 4-HESI, 5 A fast; audit 6 E4): plate heater + (harness core 1); feed side bridged 1-4 from SSR1:1 (12 AWG)"
+X3,2,,HP+,"fuse terminal, 5 A: plate heater + (core 3)"
+X3,3,,HP+,"fuse terminal, 5 A: plate heater + (core 5)"
+X3,4,,HP+,"fuse terminal, 5 A: plate heater + (core 7); end cover D-UT 2,5/10"
 X3,5,,HP-,"plate heater - (core 2), bridged 5-8; return to G5:-V (12 AWG)"
 X3,6,,HP-,plate heater - (core 4)
 X3,7,,HP-,plate heater - (core 6)
 X3,8,,HP-,plate heater - (core 8)
-X3,9,,HB+,"block heater + (block cable core 1), bridged 9-12; feed SSR2:2 (12 AWG)"
-X3,10,,HB+,block heater + (core 3)
-X3,11,,HB+,block heater + (core 5)
-X3,12,,HB+,block heater + (core 7)
+X3,9,,HB+,"fuse terminal (UT 4-HESI, 5 A fast): block heater + (block cable core 1); feed side bridged 9-12 from SSR2:1 (12 AWG)"
+X3,10,,HB+,"fuse terminal, 5 A: block heater + (core 3)"
+X3,11,,HB+,"fuse terminal, 5 A: block heater + (core 5)"
+X3,12,,HB+,"fuse terminal, 5 A: block heater + (core 7); end cover D-UT 2,5/10"
 X3,13,,HB-,"block heater - (core 2), bridged 13-16; return to G5:-V (12 AWG)"
 X3,14,,HB-,block heater - (core 4)
 X3,15,,HB-,block heater - (core 6)
@@ -60,21 +60,21 @@ X3,30,,0V,spare 0 V; top: the scan controller's 0 V (X4:32)
 X3,31,,VIB-,"vibration motor return -> G6:Vout- (and KA5:12, the brake)"
 X3,32,,LED-,LED drivers' trigger return -> X2:16 (Pi GND)
 X3,33,,+24V,fan +; bridged 33-38; one wire from X2:3
-X3,34,,+24V,room OX-6 (G-07) +; top: the scan controller's +24 V (X4:31)
+X3,34,,+24V,stack light's gray lead (stack core 4; audit 6 E17); top: the feeds of F3 (the scan controller) and F5 (the room OX-6) (twin ferrule)
 X3,35,,+24V,exhaust OX-6 (G-06) +
 X3,36,,+24V,AO3000 (G-05) 29 (+)
-X3,37,,+24V,room OX-6 alarm relay COM
+X3,37,,+24V,room OX-6 ALARM A (o2_room core 4; audit 6 E15)
 X3,38,,+24V,water flow switch core 1 (+24 V)
-X3,39,,0V-AI,room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference)
+X3,39,,0V-AI,"room OX-6 - and its 4-20 mA - (o2_room cores 2 and 6, twin ferrule; audit 6 E16); bridged 39-41; top: one wire to the MCC 128's AGND and one to X2:7 (audit 6 S1)"
 X3,40,,0V-AI,exhaust OX-6 -
 X3,41,,0V-AI,AO3000 30 (-) and 13 (mA -)
 X3,42,,AI-O2R,room OX-6 4-20 mA -> MCC 128 CH2 (250 ohm shunt to AGND at the MCC 128)
 X3,43,,AI-O2E,exhaust OX-6 4-20 mA -> MCC 128 CH1 (250 ohm shunt)
 X3,44,,AI-AO,AO3000 12 (mA +) -> MCC 128 CH0 (250 ohm shunt)
-X3,45,,O2R-K,room OX-6 alarm relay contact (closed = O2 OK) -> K4:A1
+X3,45,,O2R-K,room OX-6 ALARM B (o2_room core 5; Arc = nC: closed while O2 is OK) -> K4:A1
 X3,46,,K5+,"A1 X1 -> door-sign core 1 (K5 coil, option #412)"
 X3,47,,K5-,door-sign core 2 (K5 coil return) -> 0 V
-X3,48,,SIGN,"door-sign core 4 (the sign's interlock NO: SIGN_LIT, option #412) -> U10.10"
+X3,48,,SIGN,"door-sign core 4 (the sign's interlock NO: SIGN_LIT, option #412) -> MCC 128 CH6 through a 33k/10k divider (no GPIO; PR 669's pinode.py)"
 X4,1,upper,CH1a,A1 T11 -> station core 1
 X4,2,lower,CH1b,station core 2 + lid core 1
 X4,3,upper,CH1c,lid core 2 + J1 trunk core 1
@@ -105,5 +105,5 @@ X4,27,upper,SC_O2,"field side: ao3000 core 6 (the AO3000's alarm contact, +24 V 
 X4,28,lower,SC_TS,"X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2)"
 X4,29,upper,SC_SOK,A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3)
 X4,30,lower,SC_HB,"the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4)"
-X4,31,upper,SC24+,+24 V from X3:34 -> scan 24 V core 1 (J1 +24 V)
+X4,31,upper,SC24+,+24 V from F3 (2 A; audit 6 E5) -> scan 24 V core 1 (J1 +24 V)
 X4,32,lower,SC0V,0 V from X3:30 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)

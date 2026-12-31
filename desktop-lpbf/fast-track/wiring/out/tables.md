@@ -17,7 +17,7 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 6 | PE | PE: G1:FG, the panel's PE stud |
 | 7 | L3 (Q3) | Q3:2 -> G1:L, G4:L |
 | 8 | N | N bus -> G1:N, G4:N |
-| 9 | PE | PE: 0 V bond from X2:8 (earthed control circuit) |
+| 9 | PE | PE star point: the control 0 V from X2:8 and the head's 0 V from X2:12 (twin ferrule, one clamp); the heater supply's -V in 10 AWG (the other clamp; audit 6 E1, E3) |
 | 10 | L4 (Q4) | Q4:2 -> G5:L |
 | 11 | N | N bus -> G5:N |
 | 12 | PE | PE: G5:FG; shield bar |
@@ -32,14 +32,14 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 4 | +24 V | -> K1, K4 contacts; the MOS modules' 24 V side |
 | 5 | 0 V | G1:-V in; bridged 5-8; K3, K4 coils |
 | 6 | 0 V | G6:Vin-, A1 A2; K1's coil; the door's SOLO plate |
-| 7 | 0 V | -> X3's 0 V group, X4:20; the heater supply's - |
+| 7 | 0 V | -> X3's 0 V group, X4:20; the instruments' 0 V from X3:39 (audit 6 S1) |
 | 8 | 0 V | -> X1:9 PE bond; the MOS modules, the relay coils, U11's GND |
 | 9 | +15 V | G2:+V; bridged 9-10 |
-| 10 | +15 V | pm15 cable core 1 (head POWER IN 4, 5, 9) |
+| 10 | +15 V | pm15 cores 1-3 in one 1.5 mm2 ferrule (head POWER IN pins 4, 5, 9) |
 | 11 | 0 V head | G2:-V and G3:+V (midpoint); bridged 11-12 |
-| 12 | 0 V head | pm15 core 2 (pins 3, 7, 8) |
+| 12 | 0 V head | pm15 cores 4-6 (pins 3, 7, 8); the bond to PE at X1:9 (audit 6 E3) |
 | 13 | -15 V | G3:-V; bridged 13-14 |
-| 14 | -15 V | pm15 core 3 (pins 1, 2, 6) |
+| 14 | -15 V | pm15 cores 7-9 (pins 1, 2, 6) |
 | 15 | +5 V | G4:+V (MOS modules' 5 V side, LED trigger) |
 | 16 | 0 V Pi | G4:-V (Pi GND) |
 
@@ -47,18 +47,18 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 
 | pos | label | use |
 |---|---|---|
-| 1 | HP+ | plate heater + (harness core 1), bridged 1-4; feed SSR1:2 (12 AWG) |
-| 2 | HP+ | plate heater + (core 3) |
-| 3 | HP+ | plate heater + (core 5) |
-| 4 | HP+ | plate heater + (core 7) |
+| 1 | HP+ | fuse terminal (UT 4-HESI, 5 A fast; audit 6 E4): plate heater + (harness core 1); feed side bridged 1-4 from SSR1:1 (12 AWG) |
+| 2 | HP+ | fuse terminal, 5 A: plate heater + (core 3) |
+| 3 | HP+ | fuse terminal, 5 A: plate heater + (core 5) |
+| 4 | HP+ | fuse terminal, 5 A: plate heater + (core 7); end cover D-UT 2,5/10 |
 | 5 | HP- | plate heater - (core 2), bridged 5-8; return to G5:-V (12 AWG) |
 | 6 | HP- | plate heater - (core 4) |
 | 7 | HP- | plate heater - (core 6) |
 | 8 | HP- | plate heater - (core 8) |
-| 9 | HB+ | block heater + (block cable core 1), bridged 9-12; feed SSR2:2 (12 AWG) |
-| 10 | HB+ | block heater + (core 3) |
-| 11 | HB+ | block heater + (core 5) |
-| 12 | HB+ | block heater + (core 7) |
+| 9 | HB+ | fuse terminal (UT 4-HESI, 5 A fast): block heater + (block cable core 1); feed side bridged 9-12 from SSR2:1 (12 AWG) |
+| 10 | HB+ | fuse terminal, 5 A: block heater + (core 3) |
+| 11 | HB+ | fuse terminal, 5 A: block heater + (core 5) |
+| 12 | HB+ | fuse terminal, 5 A: block heater + (core 7); end cover D-UT 2,5/10 |
 | 13 | HB- | block heater - (core 2), bridged 13-16; return to G5:-V (12 AWG) |
 | 14 | HB- | block heater - (core 4) |
 | 15 | HB- | block heater - (core 6) |
@@ -80,21 +80,21 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 31 | VIB- | vibration motor return -> G6:Vout- (and KA5:12, the brake) |
 | 32 | LED- | LED drivers' trigger return -> X2:16 (Pi GND) |
 | 33 | +24V | fan +; bridged 33-38; one wire from X2:3 |
-| 34 | +24V | room OX-6 (G-07) +; top: the scan controller's +24 V (X4:31) |
+| 34 | +24V | stack light's gray lead (stack core 4; audit 6 E17); top: the feeds of F3 (the scan controller) and F5 (the room OX-6) (twin ferrule) |
 | 35 | +24V | exhaust OX-6 (G-06) + |
 | 36 | +24V | AO3000 (G-05) 29 (+) |
-| 37 | +24V | room OX-6 alarm relay COM |
+| 37 | +24V | room OX-6 ALARM A (o2_room core 4; audit 6 E15) |
 | 38 | +24V | water flow switch core 1 (+24 V) |
-| 39 | 0V-AI | room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference) |
+| 39 | 0V-AI | room OX-6 - and its 4-20 mA - (o2_room cores 2 and 6, twin ferrule; audit 6 E16); bridged 39-41; top: one wire to the MCC 128's AGND and one to X2:7 (audit 6 S1) |
 | 40 | 0V-AI | exhaust OX-6 - |
 | 41 | 0V-AI | AO3000 30 (-) and 13 (mA -) |
 | 42 | AI-O2R | room OX-6 4-20 mA -> MCC 128 CH2 (250 ohm shunt to AGND at the MCC 128) |
 | 43 | AI-O2E | exhaust OX-6 4-20 mA -> MCC 128 CH1 (250 ohm shunt) |
 | 44 | AI-AO | AO3000 12 (mA +) -> MCC 128 CH0 (250 ohm shunt) |
-| 45 | O2R-K | room OX-6 alarm relay contact (closed = O2 OK) -> K4:A1 |
+| 45 | O2R-K | room OX-6 ALARM B (o2_room core 5; Arc = nC: closed while O2 is OK) -> K4:A1 |
 | 46 | K5+ | A1 X1 -> door-sign core 1 (K5 coil, option #412) |
 | 47 | K5- | door-sign core 2 (K5 coil return) -> 0 V |
-| 48 | SIGN | door-sign core 4 (the sign's interlock NO: SIGN_LIT, option #412) -> U10.10 |
+| 48 | SIGN | door-sign core 4 (the sign's interlock NO: SIGN_LIT, option #412) -> MCC 128 CH6 through a 33k/10k divider (no GPIO; PR 669's pinode.py) |
 
 ### X4
 
@@ -130,7 +130,7 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 28 | lower | SC_TS | X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2) |
 | 29 | upper | SC_SOK | A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3) |
 | 30 | lower | SC_HB | the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4) |
-| 31 | upper | SC24+ | +24 V from X3:34 -> scan 24 V core 1 (J1 +24 V) |
+| 31 | upper | SC24+ | +24 V from F3 (2 A; audit 6 E5) -> scan 24 V core 1 (J1 +24 V) |
 | 32 | lower | SC0V | 0 V from X3:30 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule) |
 
 ## 2. Core maps
@@ -447,10 +447,10 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | station | (as drawn) |  | station | M20 | drawn | 1307 | 690 | 2397 | 3000 | stock 2000 -> 3000 |
 | stack | (as drawn) |  | stack | M16 | drawn | 1047 | 568 | 1996 | 2000 |  |
 | interlock | (as drawn) |  | interlock | M16 | drawn | 1176 | 829 | 2405 | 3000 |  |
-| heater | (as drawn) |  | heater | M25 | drawn | 1194 | 488 | 2066 | 3000 |  |
-| heater | (as drawn) |  | block | M20 | drawn | 677 | 483 | 1518 | 3000 |  |
-| fan | (as drawn) |  | fan | M16 | drawn | 599 | 417 | 1367 | 2000 |  |
-| pm15 | (as drawn) |  | pm15 | M20 | drawn | 1774 | 350 | 2530 | 3000 |  |
+| heater | (as drawn) |  | heater | M25 | drawn | 1194 | 598 | 2182 | 3000 |  |
+| heater | (as drawn) |  | block | M20 | drawn | 677 | 591 | 1631 | 3000 |  |
+| fan | (as drawn) |  | fan | M16 | drawn | 599 | 519 | 1474 | 2000 |  |
+| pm15 | AutomationDirect A3092012-1 (12 x 20 AWG, overall shield) |  | pm15 | M20 | drawn | 1774 | 350 | 2530 | 3000 |  |
 | eth | (as drawn) |  | eth | M20 | drawn | 234 | 783 | 1368 | 2000 |  |
 | mains_cab | (as drawn) |  | mains | M20 | drawn | 655 | 390 | 1397 | 3000 |  |
 | tc_ext | (as drawn) |  | tc_ch0 | M16 | drawn | 438 | 0 | 1284 | 5000 |  |
@@ -458,22 +458,22 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | laser_status | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | laser_status | M20 | new | 1420 | 527 | 2344 | 3000 | new |
 | j1_trunk | AutomationDirect L602018-1 (Lapp OLFLEX 190, 18 x 20 AWG incl. G/Y; the station's reel) | 12.4 | j1_trunk | M20 | new | 1165 | 563 | 2114 | 3000 | new |
 | lid | AutomationDirect L602018-1 (Lapp OLFLEX 190, 18 x 20 AWG incl. G/Y; the station's reel) | 12.4 | lid | M20 | new | 1606 | 568 | 2583 | 3000 | new |
-| valve_g01 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g01 | M16 | new | 2715 | 301 | 3467 | 5000 | new |
-| valve_g02 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g02 | M16 | new | 2368 | 311 | 3113 | 5000 | new |
-| valve_g03 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g03 | M16 | new | 2372 | 306 | 3112 | 5000 | new |
-| valve_g04 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g04 | M16 | new | 1140 | 301 | 1813 | 2000 | new |
-| o2_room | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | o2_room | M20 | new | 2448 | 230 | 3112 | 5000 | new |
-| o2_exh | AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; with G6) | 8.0 | o2_exh | M16 | new | 868 | 180 | 1400 | 2000 | new |
-| ao3000 | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | ao3000 | M20 | new | 1057 | 175 | 1594 | 2000 | new |
-| water | AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; B0423's reel) | 8.0 | water | M16 | new | 1271 | 311 | 1961 | 2000 | new |
-| vibrator | Kabeltronik PURtronic Highflex 2 x 0.14 mm2 (as drawn inside the box) | 4.0 | vibrator | M16 | new | 1047 | 296 | 1710 | 2000 | new |
-| led_trig | LAPP OELFLEX CLASSIC 110 CY 2X0.75 (1135802) | 7.4 | led_trig | M16 | new | 1383 | 336 | 2105 | 3000 | new |
+| valve_g01 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g01 | M16 | new | 2715 | 406 | 3577 | 5000 | new |
+| valve_g02 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g02 | M16 | new | 2368 | 415 | 3222 | 5000 | new |
+| valve_g03 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g03 | M16 | new | 2372 | 410 | 3221 | 5000 | new |
+| valve_g04 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g04 | M16 | new | 1140 | 405 | 1922 | 2000 | new |
+| o2_room | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | o2_room | M20 | new | 2448 | 328 | 3215 | 5000 | new |
+| o2_exh | AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; with G6) | 8.0 | o2_exh | M16 | new | 868 | 278 | 1503 | 2000 | new |
+| ao3000 | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | ao3000 | M20 | new | 1057 | 273 | 1696 | 2000 | new |
+| water | AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; B0423's reel) | 8.0 | water | M16 | new | 1271 | 416 | 2071 | 3000 | new |
+| vibrator | Kabeltronik PURtronic Highflex 2 x 0.14 mm2 (as drawn inside the box) | 4.0 | vibrator | M16 | new | 1047 | 399 | 1818 | 2000 | new |
+| led_trig | LAPP OELFLEX CLASSIC 110 CY 2X0.75 (1135802) | 7.4 | led_trig | M16 | new | 1383 | 439 | 2213 | 3000 | new |
 | k3_stop | Belden 8723 (2 pairs 22 AWG, foil) | 4.1 | k3_stop | M16 | new | 706 | 771 | 1851 | 2000 | new |
 | scan_status | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | scan_status | M20 | new | 749 | 321 | 1424 | 2000 | new |
 | scan_24v | AutomationDirect H62023-1 (Helukabel, 5 x 20 AWG; the stack light's reel, B0424) | 8.1 | scan_24v | M16 | new | 748 | 310 | 1411 | 2000 | new |
 | tc_ch2 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch2 | M16 | new | 789 | 562 | 1719 | 5000 | new |
 | tc_ch3 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch3 | M16 | new | 1110 | 562 | 2056 | 5000 | new |
-| door_sign | LAPP OELFLEX CLASSIC 110 5G0.5 (1119005) | 6.4 | door_sign | M16 | new |  | 260 |  |  | new |
+| door_sign | LAPP OELFLEX CLASSIC 110 5G0.5 (1119005) | 6.4 | door_sign | M16 | new |  | 356 |  |  | new |
 | camera | HDMI cable, 2 m class, CL2 (est.) | 7.0 | camera | M32 | new | 1302 | 747 | 2451 | 3000 | new |
 
 Off-cabinet cables (no gland):
@@ -539,6 +539,7 @@ From the panel's lower-left corner, seen from the front (the component side), x 
 | H3 | 226.4 | 18.5 | Ø4.5 through, deburred both sides | HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length) | model (Mean Well's side-hole pattern) |
 | H4 | 226.4 | 56.8 | Ø4.5 through, deburred both sides | HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length) | model (Mean Well's side-hole pattern) |
 | E1 | 20.0 | 20.0 | M5 x 0.8 tap, drill 4.2 mm | PE stud: M5 x 20 stainless screw from behind, locked with a nut, star washers under each ring lug | estimate (position clear of rail D's left end and the duct) |
+| E2 | 50.0 | 20.0 | Ø6.5 through, paint off both faces | bond stud: M6 x 30 stainless screw from behind, nut-locked, external-tooth washers (the Jan 4 list's E1-PE): the six 10 AWG bonds and the link from E1 (audit 6 E8) | estimate (clear of E1's lugs and the heater supply's end, u 69) |
 
 ## 5. Cabinet body: gland holes
 
@@ -577,86 +578,98 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | door_sign | M16 | 16.5 | right side | 225.0 | 45.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | scan_status | M20 | 20.5 | right side | 225.0 | 80.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | scan_24v | M16 | 16.5 | right side | 225.0 | 115.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| pe_bonds | M25 | 25.5 | right side | 225.0 | 150.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 
 ## 6. Wire list
 
-191 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
+221 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
 
 | wire | from | to | size | color | ferrule | length_mm |
 |---|---|---|---|---|---|---|
-| 100-1 | X1:1 | Q1:1 | 14 AWG | black | 2.5 mm2 | 1420.0 |
-| 101-1 | X1:2 | Q1:3 | 14 AWG | white | 2.5 mm2 | 1420.0 |
-| 102-1 | Q1:2 | Q2:1 | 14 AWG | black | 2.5 mm2 | 570.0 |
-| 102-2 | Q2:1 | Q3:1 | 14 AWG | black | 2.5 mm2 | 330.0 |
-| 102-3 | Q3:1 | Q4:1 | 14 AWG | black | 2.5 mm2 | 330.0 |
-| 103-1 | Q1:4 | X1:5 | 14 AWG | white | 2.5 mm2 | 1230.0 |
+| 100-1 | X1:1 | Q1:1 | 14 AWG | black | 2.5 mm2; none at Q1:1 (bare, E10) | 1420.0 |
+| 101-1 | X1:2 | Q1:3 | 14 AWG | white | 2.5 mm2; none at Q1:3 (bare, E10) | 1420.0 |
+| 102-1 | Q1:2 | Q2:1 | 14 AWG | black | none: bare in both breakers (E10) | 570.0 |
+| 102-2 | Q2:1 | Q3:1 | 14 AWG | black | none: bare in both breakers (E10) | 330.0 |
+| 102-3 | Q3:1 | Q4:1 | 14 AWG | black | none: bare in both breakers (E10) | 330.0 |
+| 103-1 | Q1:4 | X1:5 | 14 AWG | white | 2.5 mm2; none at Q1:4 (bare, E10) | 1230.0 |
 | 103-2 | X1:5 | X1:8 | 14 AWG | white | 2.5 mm2 | 280.0 |
 | 103-3 | X1:8 | X1:11 | 14 AWG | white | 2.5 mm2 | 280.0 |
-| 104-1 | Q2:2 | X1:4 | 14 AWG | black | 2.5 mm2 | 1210.0 |
-| 104-2 | X1:4 | G2:L | 14 AWG | black | 2.5 mm2 | 1050.0 |
-| 104-3 | X1:4 | G3:L | 14 AWG | black | 2.5 mm2 | 950.0 |
-| 103-4 | X1:5 | G2:N | 14 AWG | white | 2.5 mm2 | 1050.0 |
-| 103-5 | X1:5 | G3:N | 14 AWG | white | 2.5 mm2 | 940.0 |
-| 105-1 | Q3:2 | X1:7 | 14 AWG | black | 2.5 mm2 | 1170.0 |
-| 105-2 | X1:7 | G1:L | 14 AWG | black | 2.5 mm2 | 1100.0 |
-| 105-3 | X1:7 | G4:L | 14 AWG | black | 2.5 mm2 | 850.0 |
-| 103-6 | X1:8 | G1:N | 14 AWG | white | 2.5 mm2 | 1100.0 |
-| 103-7 | X1:8 | G4:N | 14 AWG | white | 2.5 mm2 | 840.0 |
-| 106-1 | Q4:2 | X1:10 | 14 AWG | black | 2.5 mm2 | 1140.0 |
+| 104-1 | Q2:2 | X1:4 | 14 AWG | black | 2.5 mm2; none at Q2:2 (bare, E10) | 1210.0 |
+| 104-2 | X1:4 | G2:L | 14 AWG | black | 2.5 mm2 | 1030.0 |
+| 104-3 | X1:4 | G3:L | 14 AWG | black | 2.5 mm2 | 930.0 |
+| 103-4 | X1:5 | G2:N | 14 AWG | white | 2.5 mm2 | 1030.0 |
+| 103-5 | X1:5 | G3:N | 14 AWG | white | 2.5 mm2 | 920.0 |
+| 105-1 | Q3:2 | X1:7 | 14 AWG | black | 2.5 mm2; none at Q3:2 (bare, E10) | 1170.0 |
+| 105-2 | X1:7 | G1:L | 14 AWG | black | 2.5 mm2 | 1080.0 |
+| 105-3 | X1:7 | G4:L | 14 AWG | black | 2.5 mm2 | 830.0 |
+| 103-6 | X1:8 | G1:N | 14 AWG | white | 2.5 mm2 | 1080.0 |
+| 103-7 | X1:8 | G4:N | 14 AWG | white | 2.5 mm2 | 820.0 |
+| 106-1 | Q4:2 | X1:10 | 14 AWG | black | 2.5 mm2; none at Q4:2 (bare, E10) | 1140.0 |
 | 106-2 | X1:10 | G5:L | 14 AWG | black | 2.5 mm2 | 450.0 |
 | 103-8 | X1:11 | G5:N | 14 AWG | white | 2.5 mm2 | 460.0 |
-| PE-1 | X1:3 | panel PE stud | 14 AWG | green/yellow | 2.5 mm2 | 590.0 |
-| PE-2 | X1:6 | G1:FG | 14 AWG | green/yellow | 2.5 mm2 | 1110.0 |
+| PE-1 | X1:3 | panel PE stud | 10 AWG | green/yellow | 6 mm2 | 590.0 |
+| PE-2 | X1:6 | G1:FG | 14 AWG | green/yellow | 2.5 mm2 | 1090.0 |
 | PE-3 | X1:12 | G5:FG | 14 AWG | green/yellow | 2.5 mm2 | 470.0 |
 | PE-4 | panel PE stud | door PE stud | 14 AWG | green/yellow | 2.5 mm2 | 400.0 |
 | PE-5 | panel PE stud | body PE stud | 14 AWG | green/yellow | 2.5 mm2 | 900.0 |
 | PE-6 | X1:12 | shield bar | 14 AWG | green/yellow | 2.5 mm2 | 520.0 |
-| 200-1 | G1:+V | X2:1 | 14 AWG | blue | 2.5 mm2 | 1240.0 |
-| 201-1 | G1:-V | X2:5 | 14 AWG | white/blue | 2.5 mm2 | 1220.0 |
-| 201-2 | X2:8 | X1:9 | 18 AWG | green/yellow | 1.0 mm2 | 320.0 |
+| PE-7 | panel PE stud | panel PE stud 2 | 10 AWG | green/yellow | 6 mm2 | 370.0 |
+| PE-8 | panel PE stud 2 | gantry frame (bond point) | 10 AWG | green/yellow | 6 mm2 |  |
+| PE-9 | panel PE stud 2 | process box (bond bolt) | 10 AWG | green/yellow | 6 mm2 |  |
+| PE-10 | panel PE stud 2 | laser earth stud | 10 AWG | green/yellow | 6 mm2 |  |
+| PE-11 | panel PE stud 2 | chiller (earth point) | 10 AWG | green/yellow | 6 mm2 |  |
+| PE-12 | panel PE stud 2 | head mount (bond point) | 10 AWG | green/yellow | 6 mm2 |  |
+| PE-13 | panel PE stud 2 | scan box earth stud | 10 AWG | green/yellow | 6 mm2 |  |
+| 200-1 | G1:+V | X2:1 | 14 AWG | blue | 2.5 mm2 | 1220.0 |
+| 201-1 | G1:-V | X2:5 | 14 AWG | white/blue | 2.5 mm2 | 1200.0 |
+| 201-2 | X2:8 | X1:9 | 14 AWG | green/yellow | 2.5 mm2 | 320.0 |
 | 200-2 | X2:2 | A1:A1 | 18 AWG | blue | 1.0 mm2 | 1180.0 |
 | 201-3 | X2:6 | A1:A2 | 18 AWG | white/blue | 1.0 mm2 | 1160.0 |
 | 200-3 | A1:A1 | A1:T33 | 18 AWG | blue | 1.0 mm2 | 290.0 |
 | 200-4 | X2:2 | G6:Vin+ | 18 AWG | blue | 1.0 mm2 | 370.0 |
 | 201-4 | X2:6 | G6:Vin- | 18 AWG | white/blue | 1.0 mm2 | 340.0 |
-| 200-5 | X2:3 | X3:33 | 18 AWG | blue | 1.0 mm2 | 690.0 |
-| 201-5 | X2:7 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 710.0 |
+| 200-5 | X2:3 | X3:33 | 18 AWG | blue | 1.0 mm2 | 790.0 |
+| 201-5 | X2:7 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 810.0 |
 | 201-6 | X2:7 | X4:20 | 18 AWG | white/blue | 1.0 mm2 | 620.0 |
+| 201-7 | X3:39 | X2:7 | 18 AWG | white/blue | 1.0 mm2 | 740.0 |
 | 200-6 | X2:3 | X4:22 | 18 AWG | blue | 1.0 mm2 | 630.0 |
 | 200-7 | X2:3 | X4:9 | 18 AWG | blue | 1.0 mm2 | 660.0 |
 | 200-8 | X2:4 | K4:11 | 18 AWG | blue | 1.0 mm2 | 1170.0 |
 | 200-9 | K4:11 | KA3:11 | 18 AWG | blue | 1.0 mm2 | 340.0 |
 | 200-10 | KA3:11 | KA4:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 200-11 | KA4:11 | KA8:11 | 18 AWG | blue | 1.0 mm2 | 350.0 |
-| 200-12 | X2:4 | K1:13 | 18 AWG | blue | 1.0 mm2 | 1010.0 |
+| 200-12 | X2:4 | K1:13 | 18 AWG | blue | 1.0 mm2 | 650.0 |
 | 200-13 | K1:13 | K2:13 | 18 AWG | blue | 1.0 mm2 | 350.0 |
 | 200-14 | X2:4 | U1:+24V | 18 AWG | blue | 1.0 mm2 | 950.0 |
-| 201-7 | X2:8 | U1:0V | 18 AWG | white/blue | 1.0 mm2 | 930.0 |
-| 201-8 | X2:8 | KA1:A2 | 18 AWG | white/blue | 1.0 mm2 | 970.0 |
-| 201-9 | X2:6 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
-| 201-10 | K1:A2 | K2:A2 | 18 AWG | white/blue | 1.0 mm2 | 350.0 |
-| 201-11 | X3:26 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 520.0 |
+| 201-8 | X2:8 | U1:0V | 18 AWG | white/blue | 1.0 mm2 | 930.0 |
+| 201-9 | X2:8 | KA1:A2 | 18 AWG | white/blue | 1.0 mm2 | 970.0 |
+| 201-10 | X2:6 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 640.0 |
+| 201-11 | K1:A2 | K2:A2 | 18 AWG | white/blue | 1.0 mm2 | 350.0 |
+| 201-12 | X3:26 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 410.0 |
 | 200-15 | X2:1 | A3:12 | 18 AWG | blue | 1.0 mm2 | 1670.0 |
-| 201-12 | X2:6 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1640.0 |
+| 201-13 | X2:6 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1640.0 |
 | 200-16 | A3:12 | A4:12 | 18 AWG | blue | 1.0 mm2 | 220.0 |
-| 201-13 | A3:11 | A4:11 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
+| 201-14 | A3:11 | A4:11 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
 | 200-17 | A4:12 | A5:7 | 18 AWG | blue | 1.0 mm2 | 220.0 |
-| 201-14 | A4:11 | A5:8 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
+| 201-15 | A4:11 | A5:8 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
 | 200-18 | X2:1 | A5:10 | 18 AWG | blue | 1.0 mm2 | 1810.0 |
-| 212-1 | A5:11 | K2:A1 | 18 AWG | blue | 1.0 mm2 | 1120.0 |
-| 213-1 | A3:2 | SSR1:3 | 18 AWG | red | 1.0 mm2 | 1030.0 |
-| 214-1 | A3:1 | SSR1:4 | 18 AWG | black | 1.0 mm2 | 1030.0 |
-| 215-1 | A4:2 | SSR2:3 | 18 AWG | red | 1.0 mm2 | 1140.0 |
-| 216-1 | A4:1 | SSR2:4 | 18 AWG | black | 1.0 mm2 | 1140.0 |
-| 217-1 | U11:A+ | A3:10 | Belden 3105A pair | pair |  | 1210.0 |
-| 218-1 | U11:B- | A3:9 | Belden 3105A pair | pair |  | 1210.0 |
+| 212-1 | A5:11 | K2:A1 | 18 AWG | blue | 1.0 mm2 | 1480.0 |
+| 213-1 | A3:2 | SSR1:3 | 18 AWG | red | 1.0 mm2 | 930.0 |
+| 214-1 | A3:1 | SSR1:4 | 18 AWG | black | 1.0 mm2 | 930.0 |
+| 215-1 | A4:2 | SSR2:3 | 18 AWG | red | 1.0 mm2 | 1050.0 |
+| 216-1 | A4:1 | SSR2:4 | 18 AWG | black | 1.0 mm2 | 1050.0 |
+| 217-1 | U11:A+ | A3:10 | Belden 3105A pair | pair |  | 260.0 |
+| 218-1 | U11:B- | A3:9 | Belden 3105A pair | pair |  | 260.0 |
 | 217-2 | A3:10 | A4:10 | Belden 3105A pair | pair |  | 220.0 |
 | 218-2 | A3:9 | A4:9 | Belden 3105A pair | pair |  | 220.0 |
-| 219-1 | U11:GND | X2:8 | Belden 3105A drain | drain |  | 740.0 |
-| USB-1 | U11:USB | A2:USB-A | USB A-A cable (the adapter's own) | cable |  | 810.0 |
-| TC-P-1 | harness TC-P + | A3:4 | type K, harness pair 1 | yellow/red |  |  |
-| TC-L-1 | harness TC-L + | A5:1 | type K, harness pair 2 | yellow/red |  |  |
-| TC-B-1 | block cable TC + | A4:4 | type K, block cable pair | yellow/red |  |  |
+| 219-1 | U11:GND | X2:8 | 18 AWG | white/blue | 1.0 mm2 | 1680.0 |
+| USB-1 | U11:USB | A2:USB-A | USB A-A cable (the adapter's own) | cable |  | 1080.0 |
+| TC-P-1 | harness TC-P + (yellow) | A3:4 | type K, harness pair 1, + leg | yellow |  |  |
+| TC-P-2 | harness TC-P - (red) | A3:5 | type K, harness pair 1, - leg | red |  |  |
+| TC-B-1 | block cable TC + (yellow) | A4:4 | type K, block cable pair, + leg | yellow |  |  |
+| TC-B-2 | block cable TC - (red) | A4:5 | type K, block cable pair, - leg | red |  |  |
+| TC-L-1 | harness TC-L + (yellow) | A5:1 | type K, harness pair 2, + leg | yellow |  |  |
+| TC-L-2 | harness TC-L - (red) | A5:2 | type K, harness pair 2, - leg | red |  |  |
 | 301-1 | A1:T11 | X4:1 | 18 AWG | blue | 1.0 mm2 | 870.0 |
 | 304-1 | X4:4 | A1:T12 | 18 AWG | blue | 1.0 mm2 | 880.0 |
 | 305-1 | A1:T21 | X4:5 | 18 AWG | blue | 1.0 mm2 | 880.0 |
@@ -664,34 +677,43 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 311-1 | A1:T31 | X4:11 | 18 AWG | blue | 1.0 mm2 | 900.0 |
 | 312-1 | X4:12 | A1:T32 | 18 AWG | blue | 1.0 mm2 | 900.0 |
 | 310-1 | X4:10 | KA6:11 | 18 AWG | blue | 1.0 mm2 | 980.0 |
-| 320-1 | KA6:14 | K1:A1 | 18 AWG | blue | 1.0 mm2 | 600.0 |
+| 320-1 | KA6:14 | K1:A1 | 18 AWG | blue | 1.0 mm2 | 950.0 |
 | 330-1 | A1:X1 | K3:A1 | 18 AWG | blue | 1.0 mm2 | 510.0 |
 | 330-2 | K3:A1 | U10.1:IN+ | 18 AWG | blue | 1.0 mm2 | 430.0 |
-| 330-3 | U10.1:IN+ | X3:46 | 18 AWG | blue | 1.0 mm2 | 620.0 |
-| 200-19 | X2:3 | X3:18 | 18 AWG | blue | 1.0 mm2 | 770.0 |
-| 201-15 | X3:47 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 450.0 |
-| 201-16 | X2:5 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
+| 330-3 | U10.1:IN+ | X3:46 | 18 AWG | blue | 1.0 mm2 | 520.0 |
+| 200-19 | X2:3 | X3:18 | 18 AWG | blue | 1.0 mm2 | 870.0 |
+| 201-16 | X3:47 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 460.0 |
+| 201-17 | X2:5 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
 | 331-1 | K3:11 | k3stop core 1 | Belden 8723 pair 1 | pair |  |  |
 | 332-1 | K3:12 | k3stop core 2 | Belden 8723 pair 1 | pair |  |  |
 | 341-1 | A1:13 | interlock core 1 | interlock cable | cable |  |  |
 | 342-1 | A1:14 | interlock core 2 | interlock cable | cable |  |  |
 | 343-1 | A1:23 | interlock core 3 | interlock cable | cable |  |  |
 | 344-1 | A1:24 | interlock core 4 | interlock cable | cable |  |  |
-| 201-17 | X2:5 | K4:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
-| 345-1 | X3:45 | K4:A1 | 18 AWG | blue | 1.0 mm2 | 720.0 |
+| 201-18 | X2:5 | K4:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
+| 345-1 | X3:45 | K4:A1 | 18 AWG | blue | 1.0 mm2 | 620.0 |
+| 200-20 | X3:34 | F5:1 | 18 AWG | blue | 1.0 mm2 | 420.0 |
+| 201-19 | G1:-V | F6:1 | 18 AWG | white/blue | 1.0 mm2 | 630.0 |
+| 200-21 | J4:1 | chiller alarm contact (a) | 2-core lead, 20 AWG (spare reel) | lead |  |  |
+| 640-1 | chiller alarm contact (b) | J4:2 | 2-core lead, 20 AWG (spare reel) | lead |  |  |
+| 640-2 | J4:2 | booster power relay: control + | 2-core lead, 20 AWG (spare reel) | lead |  |  |
+| 201-20 | booster power relay: control - | J4:3 | 2-core lead, 20 AWG (spare reel) | lead |  |  |
+| 640-3 | J4:2 | flow switch C | 20 AWG (in J4) | lead |  |  |
 | 230-1 | K4:14 | KA1:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 230-2 | KA1:11 | KA2:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 230-3 | KA2:11 | U10.6:IN+ | 18 AWG | blue | 1.0 mm2 | 730.0 |
-| 400-1 | G5:+V | F1:1 | 12 AWG | red | 4 mm2 | 320.0 |
-| 401-1 | F1:2 | K1:1 | 12 AWG | red | 4 mm2 | 480.0 |
-| 402-1 | K1:2 | K2:1 | 12 AWG | red | 4 mm2 | 1310.0 |
-| 403-1 | K2:2 | SSR1:1 | 12 AWG | red | 4 mm2 | 1220.0 |
-| 403-2 | K2:2 | SSR2:1 | 12 AWG | red | 4 mm2 | 1170.0 |
-| 404-1 | SSR1:2 | X3:1 | 12 AWG | red | 4 mm2 | 410.0 |
-| 405-1 | SSR2:2 | X3:9 | 12 AWG | red | 4 mm2 | 400.0 |
-| 406-1 | X3:5 | G5:-V | 12 AWG | black | 4 mm2 | 1050.0 |
-| 406-2 | X3:13 | G5:-V | 12 AWG | black | 4 mm2 | 1010.0 |
-| 406-3 | G5:-V | X2:7 | 18 AWG | white/blue | 1.0 mm2 | 510.0 |
+| 400-1 | G5:+V | F1:1 | 10 AWG | red | 6 mm2; none at F1:1 (bare, E10) | 1480.0 |
+| 401-1 | F1:2 | K1:1 | 12 AWG | red | 4 mm2; none at F1:2 (bare, E10) | 970.0 |
+| 401-2 | F1:2 | K1:3 | 12 AWG | red | 4 mm2; none at F1:2 (bare, E10) | 970.0 |
+| 402-1 | K1:2 | K2:1 | 12 AWG | red | 4 mm2 | 600.0 |
+| 407-1 | K1:4 | K2:3 | 12 AWG | red | 4 mm2 | 600.0 |
+| 403-1 | K2:2 | SSR1:2 | 12 AWG | red | 4 mm2 | 950.0 |
+| 408-1 | K2:4 | SSR2:2 | 12 AWG | red | 4 mm2 | 900.0 |
+| 404-1 | SSR1:1 | X3:1 | 12 AWG | red | 4 mm2 | 390.0 |
+| 405-1 | SSR2:1 | X3:9 | 12 AWG | red | 4 mm2 | 390.0 |
+| 406-1 | X3:5 | G5:-V | 12 AWG | black | 4 mm2 | 1160.0 |
+| 406-2 | X3:13 | G5:-V | 12 AWG | black | 4 mm2 | 1120.0 |
+| 406-4 | G5:-V | X1:9 | 10 AWG | green/yellow | 6 mm2 | 450.0 |
 | 501-1 | X5:11 | U1:IN+ | 22 AWG | violet | 0.34 mm2 | 550.0 |
 | 511-1 | U1:OUT | KA1:A1 | 18 AWG | blue | 1.0 mm2 | 370.0 |
 | 502-1 | X5:13 | U2:IN+ | 22 AWG | violet | 0.34 mm2 | 540.0 |
@@ -710,65 +732,75 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 518-1 | U8:OUT | KA8:A1 | 18 AWG | blue | 1.0 mm2 | 360.0 |
 | GND-1 | X5:6 | U1:IN- | 22 AWG | black | 0.34 mm2 | 550.0 |
 | 206-1 | X2:15 | U1:5V | 22 AWG | red | 0.34 mm2 | 1050.0 |
-| 521-1 | KA1:14 | X3:19 | 18 AWG | blue | 1.0 mm2 | 850.0 |
-| 522-1 | KA2:14 | X3:20 | 18 AWG | blue | 1.0 mm2 | 870.0 |
-| 523-1 | KA3:14 | X3:21 | 18 AWG | blue | 1.0 mm2 | 880.0 |
-| 524-1 | KA4:14 | X3:22 | 18 AWG | blue | 1.0 mm2 | 890.0 |
-| 525-1 | KA5:11 | X3:23 | 18 AWG | blue | 1.0 mm2 | 900.0 |
+| 521-1 | KA1:14 | X3:19 | 18 AWG | blue | 1.0 mm2 | 750.0 |
+| 522-1 | KA2:14 | X3:20 | 18 AWG | blue | 1.0 mm2 | 760.0 |
+| 523-1 | KA3:14 | X3:21 | 18 AWG | blue | 1.0 mm2 | 770.0 |
+| 524-1 | KA4:14 | X3:22 | 18 AWG | blue | 1.0 mm2 | 780.0 |
+| 525-1 | KA5:11 | X3:23 | 18 AWG | blue | 1.0 mm2 | 800.0 |
 | 526-1 | G6:Vout+ | KA5:14 | 18 AWG | red | 1.0 mm2 | 1050.0 |
 | 527-1 | G6:Vout- | KA5:12 | 18 AWG | black | 1.0 mm2 | 1050.0 |
-| 527-2 | G6:Vout- | X3:31 | 18 AWG | black | 1.0 mm2 | 610.0 |
-| 528-1 | X2:15 | KA7:11 | 22 AWG | red | 0.34 mm2 | 1060.0 |
-| 529-1 | KA7:14 | X3:24 | 22 AWG | red | 0.34 mm2 | 920.0 |
-| 206-2 | X2:16 | X3:32 | 22 AWG | black | 0.34 mm2 | 630.0 |
+| 527-2 | G6:Vout- | X3:31 | 18 AWG | black | 1.0 mm2 | 720.0 |
+| 528-1 | F4:2 | KA7:11 | 22 AWG | red | 0.34 mm2 | 690.0 |
+| 529-1 | KA7:14 | X3:24 | 22 AWG | red | 0.34 mm2 | 820.0 |
+| 206-2 | X2:16 | X3:32 | 22 AWG | black | 0.34 mm2 | 730.0 |
 | 530-1 | KA8:14 | X4:21 | 18 AWG | blue | 1.0 mm2 | 970.0 |
 | 621-1 | U10.1:C | X5:8 | 22 AWG | violet | 0.34 mm2 | 500.0 |
 | 602-1 | X4:18 | U10.2:IN+ | 18 AWG | orange | 1.0 mm2 | 580.0 |
 | 622-1 | U10.2:C | X5:10 | 22 AWG | violet | 0.34 mm2 | 490.0 |
 | 603-1 | X4:19 | U10.3:IN+ | 18 AWG | orange | 1.0 mm2 | 580.0 |
-| 623-1 | U10.3:C | X5:36 | 22 AWG | violet | 0.34 mm2 | 490.0 |
+| 623-1 | U10.3:C | X5:29 | 22 AWG | violet | 0.34 mm2 | 490.0 |
 | 604-1 | X4:17 | U10.4:IN+ | 18 AWG | orange | 1.0 mm2 | 570.0 |
 | 624-1 | U10.4:C | X5:35 | 22 AWG | violet | 0.34 mm2 | 480.0 |
-| 605-1 | K2:14 | U10.5:IN+ | 18 AWG | blue | 1.0 mm2 | 420.0 |
-| 625-1 | U10.5:C | X5:38 | 22 AWG | violet | 0.34 mm2 | 470.0 |
+| 605-1 | K2:14 | U10.5:IN+ | 18 AWG | blue | 1.0 mm2 | 560.0 |
+| 625-1 | U10.5:C | X5:31 | 22 AWG | violet | 0.34 mm2 | 470.0 |
 | 626-1 | U10.6:C | X5:40 | 22 AWG | violet | 0.34 mm2 | 470.0 |
-| 607-1 | X3:17 | U10.7:IN+ | 18 AWG | blue | 1.0 mm2 | 430.0 |
+| 607-1 | X3:17 | U10.7:IN+ | 18 AWG | blue | 1.0 mm2 | 340.0 |
 | 627-1 | U10.7:C | X5:3 | 22 AWG | violet | 0.34 mm2 | 460.0 |
 | 608-1 | X4:23 | U10.8:IN+ | 18 AWG | blue | 1.0 mm2 | 560.0 |
 | 628-1 | U10.8:C | X5:5 | 22 AWG | violet | 0.34 mm2 | 450.0 |
 | 609-1 | K1:14 | U10.9:IN+ | 18 AWG | blue | 1.0 mm2 | 490.0 |
 | 629-1 | U10.9:C | X5:26 | 22 AWG | violet | 0.34 mm2 | 440.0 |
-| 610-1 | X3:48 | U10.10:IN+ | 18 AWG | blue | 1.0 mm2 | 560.0 |
-| 630-1 | U10.10:C | X5:29 | 22 AWG | violet | 0.34 mm2 | 440.0 |
 | GND-2 | X5:9 | U10.1:E | 22 AWG | black | 0.34 mm2 | 500.0 |
 | PU-1 | X5:8 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
 | PU-2 | X5:10 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
-| PU-3 | X5:36 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
+| PU-3 | X5:29 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
 | PU-4 | X5:35 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
-| PU-5 | X5:38 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
+| PU-5 | X5:31 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
 | PU-6 | X5:40 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
 | PU-7 | X5:26 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
-| PU-8 | X5:29 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
-| 701-1 | X3:44 | A2:MCC128 CH0 | 22 AWG twisted with 709 | white | 0.34 mm2 | 830.0 |
-| 702-1 | X3:43 | A2:MCC128 CH1 | 22 AWG twisted with 709 | white | 0.34 mm2 | 830.0 |
-| 703-1 | X3:42 | A2:MCC128 CH2 | 22 AWG twisted with 709 | white | 0.34 mm2 | 840.0 |
-| 709-1 | X3:39 | A2:MCC128 AGND | 22 AWG | black | 0.34 mm2 | 850.0 |
-| TC2-1 | box-air TC extension | A2:MCC134 CH2 | type K extension | green |  |  |
-| TC3-1 | stage-body TC extension | A2:MCC134 CH3 | type K extension | green |  |  |
-| 900-1 | G2:+V | X2:9 | 14 AWG | red | 2.5 mm2 | 1140.0 |
-| 901-1 | G2:-V | X2:11 | 14 AWG | black | 2.5 mm2 | 1120.0 |
-| 901-2 | G3:+V | X2:11 | 14 AWG | black | 2.5 mm2 | 1020.0 |
-| 902-1 | G3:-V | X2:13 | 14 AWG | violet | 2.5 mm2 | 1010.0 |
-| 205-1 | G4:+V | A2:USB-C + | 16 AWG | red | 1.5 mm2 | 850.0 |
-| 206-3 | G4:-V | A2:USB-C - | 16 AWG | black | 1.5 mm2 | 850.0 |
-| 205-2 | G4:+V | X2:15 | 18 AWG | red | 1.0 mm2 | 920.0 |
-| 206-4 | G4:-V | X2:16 | 18 AWG | black | 1.0 mm2 | 910.0 |
+| 610-1 | X3:48 | A2:MCC128 CH6 | 22 AWG | white | 0.34 mm2 | 900.0 |
+| R-1 | A2:MCC128 CH6 | A2:MCC128 AGND | 10 kOhm 0.25 W resistor | - |  |  |
+| 701-1 | X3:44 | A2:MCC128 CH0 | 22 AWG twisted with 709 | white | 0.34 mm2 | 920.0 |
+| 702-1 | X3:43 | A2:MCC128 CH1 | 22 AWG twisted with 709 | white | 0.34 mm2 | 930.0 |
+| 703-1 | X3:42 | A2:MCC128 CH2 | 22 AWG twisted with 709 | white | 0.34 mm2 | 930.0 |
+| 709-1 | X3:39 | A2:MCC128 AGND | 22 AWG | black | 0.34 mm2 | 950.0 |
+| TC0-1 | window ring extension + (green) | A2:MCC134 CH0H | type K extension, + leg | green |  |  |
+| TC0-2 | window ring extension - (white) | A2:MCC134 CH0L | type K extension, - leg | white |  |  |
+| TC1-1 | beam tube extension + (green) | A2:MCC134 CH1H | type K extension, + leg | green |  |  |
+| TC1-2 | beam tube extension - (white) | A2:MCC134 CH1L | type K extension, - leg | white |  |  |
+| TC2-1 | box air, MON6 probe extension + (green) | A2:MCC134 CH2H | type K extension, + leg | green |  |  |
+| TC2-2 | box air, MON6 probe extension - (white) | A2:MCC134 CH2L | type K extension, - leg | white |  |  |
+| TC3-1 | stage body extension + (green) | A2:MCC134 CH3H | type K extension, + leg | green |  |  |
+| TC3-2 | stage body extension - (white) | A2:MCC134 CH3L | type K extension, - leg | white |  |  |
+| 900-1 | G2:+V | X2:9 | 14 AWG | red | 2.5 mm2 | 1120.0 |
+| 901-1 | G2:-V | X2:11 | 14 AWG | black | 2.5 mm2 | 1110.0 |
+| 901-2 | G3:+V | X2:11 | 14 AWG | black | 2.5 mm2 | 1000.0 |
+| 902-1 | G3:-V | X2:13 | 14 AWG | violet | 2.5 mm2 | 990.0 |
+| 901-3 | X2:12 | X1:9 | 14 AWG | green/yellow | 2.5 mm2 | 340.0 |
+| D1-1 | G2:+V | G2:-V | 15SQ045 diode (D1), cathode to +V | - |  |  |
+| D2-1 | G3:+V | G3:-V | 15SQ045 diode (D2), cathode to +V | - |  |  |
+| 205-1 | G4:+V | A2:USB-C + | 16 AWG | red | 1.5 mm2 | 830.0 |
+| 206-3 | G4:-V | A2:USB-C - | 16 AWG | black | 1.5 mm2 | 830.0 |
+| 205-2 | G4:+V | X2:15 | 18 AWG | red | 1.0 mm2 | 900.0 |
+| 205-3 | X2:15 | F4:1 | 22 AWG | red | 0.34 mm2 | 880.0 |
+| 206-4 | G4:-V | X2:16 | 18 AWG | black | 1.0 mm2 | 900.0 |
 | 206-5 | X2:16 | A2:MCC128 AGND | 18 AWG | black | 1.0 mm2 | 910.0 |
-| 524-2 | X3:22 | X4:28 | 18 AWG | blue | 1.0 mm2 | 460.0 |
+| 524-2 | X3:22 | X4:28 | 18 AWG | blue | 1.0 mm2 | 570.0 |
 | 330-4 | A1:X1 | X4:29 | 18 AWG | blue | 1.0 mm2 | 940.0 |
 | 851-1 | (USB GPIO adapter, issue 549) | X4:30 | 22 AWG | violet | 0.34 mm2 |  |
-| 200-20 | X3:34 | X4:31 | 18 AWG | blue | 1.0 mm2 | 410.0 |
-| 201-18 | X3:30 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 430.0 |
+| 200-22 | X3:34 | F3:1 | 18 AWG | blue | 1.0 mm2 | 760.0 |
+| 852-1 | F3:2 | X4:31 | 18 AWG | blue | 1.0 mm2 | 340.0 |
+| 201-21 | X3:30 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 530.0 |
 | 810-1 | X4:24 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 811-1 | X4:25 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 812-1 | X4:26 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
@@ -782,26 +814,25 @@ The panel's hookup wire (12-22 AWG) comes from PSC stock at no cost (issue 488's
 
 | size | color | wires | sum_m | cut_m |
 |---|---|---|---|---|
-| 12 AWG | black | 2 | 2.1 | 3 |
-| 12 AWG | red | 7 | 5.3 | 7 |
-| 14 AWG | black | 14 | 12.7 | 16 |
+| 12 AWG | black | 2 | 2.3 | 3 |
+| 12 AWG | red | 8 | 5.8 | 7 |
+| 14 AWG | black | 14 | 12.6 | 16 |
 | 14 AWG | blue | 1 | 1.2 | 2 |
-| 14 AWG | green/yellow | 6 | 4.0 | 5 |
+| 14 AWG | green/yellow | 7 | 4.0 | 5 |
 | 14 AWG | red | 1 | 1.1 | 2 |
 | 14 AWG | violet | 1 | 1.0 | 2 |
-| 14 AWG | white | 9 | 7.6 | 10 |
+| 14 AWG | white | 9 | 7.5 | 10 |
 | 14 AWG | white/blue | 1 | 1.2 | 2 |
-| 16 AWG | black | 1 | 0.8 | 2 |
-| 16 AWG | red | 1 | 0.8 | 2 |
-| 18 AWG | black | 6 | 5.7 | 7 |
-| 18 AWG | blue | 62 | 37.2 | 45 |
-| 18 AWG | green/yellow | 1 | 0.3 | 1 |
+| 16 AWG | black | 1 | 0.8 | 1 |
+| 16 AWG | red | 1 | 0.8 | 1 |
+| 18 AWG | black | 6 | 5.6 | 7 |
+| 18 AWG | blue | 63 | 37.8 | 46 |
 | 18 AWG | orange | 3 | 1.7 | 3 |
-| 18 AWG | red | 4 | 4.1 | 5 |
-| 18 AWG | white/blue | 17 | 12.1 | 15 |
-| 22 AWG | black | 4 | 2.5 | 4 |
-| 22 AWG | red | 3 | 3.0 | 4 |
-| 22 AWG | violet | 19 | 8.9 | 11 |
-| 22 AWG | white | 3 | 2.5 | 3 |
-| all |  | 166 | 116.1 | 151 |
+| 18 AWG | red | 4 | 3.9 | 5 |
+| 18 AWG | white/blue | 19 | 14.3 | 18 |
+| 22 AWG | black | 4 | 2.7 | 4 |
+| 22 AWG | red | 4 | 3.4 | 5 |
+| 22 AWG | violet | 18 | 8.5 | 11 |
+| 22 AWG | white | 4 | 3.7 | 5 |
+| all |  | 171 | 120.1 | 155 |
 
