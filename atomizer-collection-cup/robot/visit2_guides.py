@@ -97,7 +97,7 @@ def centering_ring_guide():
     fig = S.guide_figure("The centering ring: item 4 (item 7 on the Dec 24 sheet)",
                          "The metal ring, with an O-ring around it, between the cone's flange and the cup's flange, "
                          "inside the KF clamp. It seals the cup to the cone, and shows only when the cup is off. "
-                         "The cup is off now: the ring is on the cone's flange or stored with the cup. Panels 1 and 2 "
+                         "The cup is off now: the ring is on the cone's flange or stored with the cup. Panels 1 to 3 "
                          "draw the cup on, to show where the ring sits.")
     r1 = [0.012, 0.045, 0.255, 0.80]
     r2, r3 = [0.278, 0.475, 0.245, 0.37], [0.532, 0.475, 0.245, 0.37]
@@ -409,7 +409,8 @@ def port_guide():
     ], width=62)
     S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Panel 1: byu-vcl's refined model "
                   f"({S.RW.SHA[:7]}): the chamber's front and underside are measured (Dec 29), its D shape, its round "
-                  "right end (at 62 mm right of A there; not settled) and the parts on it are from the training videos. "
+                  "right end and the parts on it are from the training videos. The round end reaches 62 mm right of A in "
+                  "that model; photo E puts it farther right (best fit 184, 95 to 235 by reference): not settled. "
                   "Panels 2 to 4: generic examples, not parts seen on the machine (the KF port is drawn as a KF-25).")
     for v in (v1, va, vb, vc):
         S.close(v)
