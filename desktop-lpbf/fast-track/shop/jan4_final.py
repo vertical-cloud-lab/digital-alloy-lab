@@ -14,7 +14,7 @@ Reads (nothing here is fetched from the network):
                                               (a later row overrides an earlier one): the other seven audits, the
                                               open PRs' parts, what the round 6 board needs around it, and the
                                               requester's drops and holds.
-    shop/jan4-final/reads/*.csv               stock, price and lead re-read on Dec 29-30, keyed by line id (each file
+    shop/jan4-final/reads/*.csv               stock, price and lead re-read on Dec 29-31, keyed by line id (each file
                                               says how it was read).
     shop/jan4-final/cap.json                  what is paid, the charge model and the cut menu.
 
@@ -381,7 +381,7 @@ A(f"- Not in the carts: {cnt.get('ONLY IF', 0)} conditional lines ({money(round(
   f"{cnt.get('HOLD', 0)} on hold ({money(round(tot.get('HOLD', 0), -1))}), {cnt.get('PICK', 0)} with no orderable "
   f"part yet ({money(round(tot.get('PICK', 0), -1))}, estimates), {cnt.get('DROP', 0)} dropped and "
   f"{cnt.get('STOCK', 0)} from PSC stock. Each vendor's section lists its own below the cart.")
-A(f"- Stock, price and lead: {reads_today} of the lines to buy were re-read on Dec 29-30; {reads_a8} carry audit 8's "
+A(f"- Stock, price and lead: {reads_today} of the lines to buy were re-read on Dec 29-31; {reads_a8} carry audit 8's "
   f"read of Dec 28-29; {no_read} have no read (made pieces, estimates and lines with no seller).")
 A("- **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high "
   "lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.")
