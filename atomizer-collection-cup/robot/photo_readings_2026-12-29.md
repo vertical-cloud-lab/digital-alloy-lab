@@ -75,8 +75,9 @@ brackets.
   top.
   - From the coupling, an 18 mm hose drops nearly to the floor, then loops right and back up.
   - A second hose leaves a barbed fitting with a hose clamp just right of and behind the elbow.
-  - Seen from the front, both run down and to the right (+x), and the loop's far leg is 166 mm from the axis. The
-    hoses fill the band from about 66 to 184 mm right of the axis, from the couplings down to near the floor.
+  - Seen from the front, both run down and to the right (+x), and the loop's far leg is 166-184 mm from the axis (166
+    to its near side, Dec 30). The hoses fill the band from about 66 to 184 mm right of the axis, from the couplings
+    down to near the floor.
   - Nothing seen heads back toward the clamp bracket's spot at the back right (53 mm right, 53 mm back).
   - A front view can't show how far the hoses spread front to back. **Audrey answered on Dec 30:** the closer hose
     hangs in the plane through the axis (on the 0° line), and the other one is inside the stay-out zone below.
@@ -104,8 +105,8 @@ brackets.
     from the left or the front. The left side stays free, as `readings.md` concludes.
 - **The rails sit off-center.** The left rail is 460 mm from the axis and the right one 205 mm. That adds up to 665 mm,
   within 5 mm of the 670 mm between the feet (D1), so the 460 and 205 may be to the rails' inside faces rather than
-  their centers (question 7, still open). Either way, the cone sits about 128 mm right of the midpoint between the rails, which
-  leaves the room on the left, where the pot slides out.
+  their centers (question 7, still open). Either way, the cone sits about 128 mm right of the midpoint between the
+  rails, which leaves the room on the left, where the pot slides out.
 - **A rail's front end (C).** The rail is a closed blue section with a leveling foot on a gray block at its side.
   `readings.md` (item 6) asks for a photo of the left rail's front end, to see how the support could be tied to it
   without drilling. Which rail C shows isn't clear from the photo, so that photo may still be needed.
