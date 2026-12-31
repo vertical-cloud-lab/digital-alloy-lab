@@ -198,7 +198,9 @@ publishes no figure for the GM2C). Fitting it:
 3. Slide the collimator in until its front face sits on the lip. Hold it down there.
 4. Bring the two screws up together in 0.25 N·m steps to the set torque. Check that the collar's two split gaps
    match within 0.1 mm.
-5. Clamp the fiber cable to the frame within 300 mm of the collimator.
+5. Check the grip: pull the barrel lightly along its axis and try to turn it with two fingers (about 1 kg; never
+   on the fiber or its boot). It must not move. If it does, stop and measure the bore again: don't add torque.
+6. Clamp the fiber cable to the frame within 300 mm of the collimator.
 
 **What the Dec 30 check says** ([`recheck-dec30-torque.md`](recheck-dec30-torque.md); `recheck/fe_model.py`,
 scikit-fem, 27-node hexes, a quarter of the piece; the collar half a rigid body that can move toward the axis and
@@ -215,13 +217,16 @@ rock; the barrel a rigid cylinder; both contacts solved in the model, frictionle
   1.35 N·m of twist: twice a 50 N snag on the fiber cable. The clamp is on the barrel's front 33 mm, and nothing
   touches the fiber or its boot.
 - **It doesn't overload the sleeve.** With the collimator in, the finger's body is at 42 to 60 MPa at the never-over
-  torque with an oiled screw (K 0.15) and the tool 6 % high: under a quarter of 6061-T6's yield (276 MPa). The model's
+  torque with an oiled screw (K 0.15) and the tool 6 % high: a quarter of 6061-T6511's guaranteed yield (241 MPa,
+  ASTM B221; 276 MPa is the typical value). At the root a second model reads up to 90 MPa. The model's
   sharp corner at the cut's end reads higher (60 to 115 MPa across all runs), a flag rather than a number in a
   linear model. On an empty sleeve, the body reaches 38 to 62 MPa per kN of squeeze (thin wall worst): 113 to
   182 MPa at the never-over torque, oiled. That is the reason for the "never" row.
-- **It doesn't mark the barrel.** The contact on each finger is a patch about 35° wide on the crown, from about
-  z 23 to 35.6 at these torques. Its mean pressure is 9 MPa at the set torque and 16 to 17 MPa at the never-over
-  torque, oiled: far under what dents bare or anodized aluminum or steel. A burr can mark it, so deburr the bore
+- **It doesn't mark the barrel.** The contact on each finger is a patch about 35° wide on the crown, at the
+  sleeve's top end. Its length depends on the bore: with the tightest bore (0.03 over) it runs from about z 23 to
+  35.6, at a mean pressure of 9 MPa at the set torque and 16 to 17 MPa at the never-over torque, oiled. With the
+  loosest (0.05 over) it is only 4 to 5 mm long at the set torque, at 25 to 34 MPa ([`fable-check.md`](fable-check.md)).
+  Both are far under what dents bare or anodized aluminum or steel. A burr can mark it, so deburr the bore
   and the cut's faces and blow out the chips. IPG publishes no drawing, material or clamping limit for this
   collimator ([`../../cad/vendor/laser-optics/FIDELITY.md`](../../cad/vendor/laser-optics/FIDELITY.md), row L1).
 - **It keeps it square to the plate.** The lip sets the angle: its face is cut with the bore and is parallel to A
@@ -230,14 +235,17 @@ rock; the barrel a rigid cylinder; both contacts solved in the model, frictionle
   sit, the bore's clearance alone would let the collimator lean at most 1.5 mrad, which moves the field 0.38 mm at
   f 254. The calibration grid takes that out.
 - **Evenly between the fingers; along the band, from the top down.** The two fingers close by the same amount if the
-  two screws come up together. The contact starts at the bore's top edge break and spreads down with torque (to
-  about z 31 at 3 N·m). It is not full-length at these torques. That is a question for the look-over below.
+  two screws come up together. The contact starts at the bore's top edge break and spreads down with torque and
+  with a tighter bore. With the loosest bore it is not full-length at these torques. That is a question for the
+  look-over below.
 - **Two models, one answer at 27.0.** `sleeve_fea.py` ties the band's face to the rigid collar; this model lets it
   touch, so the finger here is softer (26 against 38 kN per mm at the top, on a 27.0 barrel) and its body stress
   per kN lower (44 against 58 MPa, empty sleeve). Both give set 1.00 and never over 1.25 at 27.0 on their own rules.
   The hand check (`recheck/hand_calc.py`, beam theory) agrees on the stress (39 to 53 MPa at 1.00 to 1.50 N·m) but
   takes the root as fixed, so it puts the finger at twice the stiffness and asks for more torque; it was used as a
   check on the size of the numbers, not to set them.
+- **Checked again Dec 31** by a third model, written without reading the other two
+  ([`fable-check.md`](fable-check.md)): the same forces within 2 %, and the same torques.
 - **Corrected Dec 30, morning.** The first `sleeve_fea.py` run held the collar half still along the sleeve's axis,
   which nothing in the assembly does, and set 1.25 to 1.75 N·m (never over 1.5 to 2.5). That was caught then and is
   confirmed here: those torques were too high.
