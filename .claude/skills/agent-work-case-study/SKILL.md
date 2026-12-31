@@ -91,6 +91,8 @@ reading rather than in its place.
 - Every quote against its source, mechanically: [scripts/check_quotes.py](scripts/check_quotes.py) checks
   quotes that point to GitHub URLs or local files and must end with `0 problem(s)`.
 - Render the chart (mermaid-cli, or a Markdown preview); every edge must name a defined node.
+- Count the nodes against the messages. Close to one node per message means you charted the conversation, not
+  the turns: merge until every node changed the course.
 - Re-read each node against its pointer for date, who and numbers. Mark anything you inferred as inferred.
 
 ## What the record says about prompting (from the two arcs; weak evidence)
