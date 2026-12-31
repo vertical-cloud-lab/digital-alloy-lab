@@ -13,6 +13,7 @@ python desktop-lpbf/fast-track/wiring/make_wiring.py     # out/*.csv and out/tab
 python desktop-lpbf/fast-track/wiring/make_drawings.py   # drawings/*.dxf, *.png and drawings/README.md (ezdxf, matplotlib)
 python desktop-lpbf/fast-track/wiring/gas_calc.py        # out/gas-calc.md and .json
 python desktop-lpbf/fast-track/wiring/bom_rows.py        # out/bom-rows.csv and .md; --append adds them to budget-35k/
+python desktop-lpbf/fast-track/wiring/piston_supply.py   # out/piston-supply.md: the piston's driver on 24 V (decision 15)
 python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about 2.5 min) refreshes out/positions.json
 ```
 
@@ -348,9 +349,10 @@ the building-water loop is `later`.
 
 ### 3.10 The stages' power: K8 on the E-stop (decision 15)
 
-Sterling chose a contactor on Dec 31 (decision 15). It takes the stages' power off when the E-stop is pressed. The Jan 4 list
-buys it as "K3" (WEG CWB9-11-30C03, $41, with one more DIB-C33 diode on line E12-SUPPRESS). This list already has a K3,
-the RTC /STOP relay, and PR 510 uses K4 to K7, so here it is **K8**.
+Sterling chose a contactor on Dec 31 (decision 15). It takes the stages' power off when the E-stop is pressed: the
+recoater's 48 V on pole 1 and the screw piston's 24 V on pole 2. The Jan 4 list buys it (WEG CWB9-11-30C03, $41, with
+one more DIB-C33 diode on line E12-SUPPRESS) and calls it K8 since Dec 31, as here: K3 is the RTC /STOP relay, and K4
+to K7 are the argon permit, the door sign, the cooling string and the loop pump.
 
 - **Which contact drives it: the E-stop's NC3**, the contact that already drops K1. The wire is taken at X4:10, before
   HEAT_EN (`310-2`, through the new fuse F7, 0.5 A slow), so only the E-stop drops K8, never the program. The E-stop
@@ -360,49 +362,73 @@ the RTC /STOP relay, and PR 510 uses K4 to K7, so here it is **K8**.
 - **The contact's load:**
   - K1 is a CWBS18-33-30C03 (the Jan 4 list) and K8 a CWB9; both take 5.8 W at 24 VDC, with no inrush (WEG's catalog:
     "closing of the magnetic circuit 5.8 W").
-  - So NC3 carries 0.48 A, each coil with its diode.
+  - So NC3 carries 0.48 A, each coil with its diode, plus STAGES_ON's 4.5 mA.
   - IDEC rates the XW's contacts at 1 A DC-13 at 30 V ([IDEC XW datasheet](https://www.farnell.com/datasheets/1913712.pdf)):
     48 % of the rating.
   - F7 (0.5 A slow) protects K8's branch and its cable; K1's branch is as before.
-- **Where it goes:** in its own small box beside the Zaber PS14S (cores.py `box48`).
+- **Where it goes:** in its own small box, the stages box, beside the Zaber PS14S (cores.py `box48`).
   - No rail in the cabinet has 45 mm: A has 3.5 mm free, B 0.8 and C 2.2 after F7 (§4.1).
   - The box also keeps the 48 V out of the cabinet: the PS14S is a brick on the bench, with its own cord to circuit B.
-  - The box holds about 110 mm of DIN rail: K8 (45 mm) with its DIB-C33 on the coil, then six feed-through terminals,
-    T1-T6.
-- **The wires:**
+  - One DIN rail carries K8 (45 mm) with its DIB-C33 on the coil, G6, F8 and the feed-through terminals T1-T9.
+    STAGES ON sits in the lid.
+- **The piston's voltage: 24 V (settled Dec 31).**
+  - StepperOnline's CL42T(V4.1) manual (Rev. 4.1, sections 2.1 and 4.2) gives 18-50 VDC and recommends 24-48 VDC,
+    leaving room for line swings and back-EMF. It adds: "If the motion speed requirement is low, it's better to use
+    lower supply voltage to decrease noise, heating and improve reliability", and higher voltage "may also cause
+    over-voltage protection or even drive damage". 48 V would leave 2 V for the back-EMF (the 2019 data sheet audit 7
+    read gives 48 V as the maximum).
+  - The piston steps at 5 mm/s (75 rpm on the 4 mm lead) and homes at 2 and 0.2 mm/s. On 24 V the CL42T keeps its full
+    2.8 A peak up to about 410 rpm, 27 mm/s (estimate: [`out/piston-supply.md`](out/piston-supply.md), with the
+    17HS19-2004S1's winding since the kit motor's data sheet returned 403). So the force is the same as on 48 V: about
+    730 N at stall and 290 N usable, 4.7 times the worst T3 load. 48 V only helps above the corner, which the piston
+    never reaches.
+  - **The supply is G6, a Mean Well DDR-60L-24** DC-DC (18-75 V in, 24 V 2.5 A out, isolated) on the box's rail, fed
+    from the PS14S's 48 V ahead of K8. It keeps the stepper's noise and back-EMF off the cabinet's 24 V (G1), takes no
+    cabinet rail and no second cord. The PS14S then gives the recoater's 0.35 A and at most 1.4 A into G6: 1.75 A of
+    its 3.75 A. Set G6's trimmer to 24.0 V.
+  - **The fuse is F8, 2 A slow** (5 × 20 mm in a UT 4-HESI), between G6 and pole 2. The driver draws an estimated
+    0.6-1.7 A at 24 V, so F8 opens on a fault in the driver or its cable before G6 goes into hiccup.
+  - Issue 552's piston and hopper board ([`control/custom-pcbs`](../control/custom-pcbs/README.md), not built for FT-1
+    now: FT-1 uses the Teensy board, C18-PISTON-BOARD) feeds both stages from one 48 V input, J5. If it is built, its
+    CL42T path (F2, U13, J6) needs its own 24 V input from T5.
+- **The wires** (cores.py `k8`, `box48` and `piston24`):
   - **Cabinet to the box:** the `k8` cable, 4G0.5, through a new M16 gland on the right side (row 270 in
-    [`drawings/cabinet-right-side`](drawings/README.md)). Core 1 runs from F7's lower clamp to K8 A1; core 2 from
-    X3:29's 0 V to A2; core 3 is spare.
-  - **The 48 V:** T1, the PS14S's +, goes to K8 pole 1, and on from T2 to the recoater. The 0 V runs straight through
-    (T3-T4).
-  - **The piston:** pole 2 (T5-T6) is for the piston driver's +24 V: audit 7 C-36 feeds the CL42T from 24 V, not 48 V.
-    It is drawn when the driver's place and fuse are fixed in the join with PR 562. Until then the piston is not on
-    K8. If PR 562's board keeps the CL42T on 48 V, it hangs on T2 instead.
-  - **Pole 3** is spare.
+    [`drawings/cabinet-right-side`](drawings/README.md)). Core 1 runs from F7's lower clamp to T7; core 2 from X3:29's
+    0 V to T8 and K8 A2; core 3 is spare.
+  - **The 48 V:** T1, the PS14S's +, goes to K8 pole 1 and G6's +Vin, and on from pole 1 through T2 to the recoater.
+    The 0 V runs straight through T3-T4, and to G6's −Vin.
+  - **The piston:** G6's +Vout goes through F8 and pole 2 to T5, then on core 1 of the new piston cable (4G0.75, route
+    not modeled: measure) to the CL42T's +VDC. G6's −Vout goes through T6 and core 2 to the CL42T's GND. G6 isolates
+    this 0 V from the 48 V and from the control 0 V.
+  - **Pole 3** is K8's seal-in, below.
 - **F7** sits at rail C's right end after K2, with its own end cover, so K1 and K2 keep their 25.7 mm over X2. Beside F5
   it would have put K2's pole 2 3.1 mm over the DDR-30G-12. F7's lower clamp has 14.4 mm below it (model).
-- **When the 48 V drops** (E-stop pressed; the same as a power cut to the stages):
+- **When the power drops** (the E-stop pressed, or the 24 V lost):
   - **The recoater (the used X-LSM150A, with its own controller)** stops when its driver's capacitors run down. Zaber
     warns that this delays the stop, and the DIB diode makes K8 open in about 50-70 ms instead of 8-12 (WEG: six times
     the opening time). So a fast move runs on a few millimeters.
-  - **The piston (the BYU screw, on the CL42T)** loses holding torque once pole 2 is wired. The SFU1204's 4 mm lead
-    back-drives easily, so the platen may sink under its load until the bottom home switch. That direction is away
-    from the recoater and from hands at the bed. A build stopped this way is lost: neither axis knows its position
-    afterwards.
-- **Starting again:**
-  - K8 picks up as soon as the E-stop is turned out. It has no reset of its own, because its only aux NO and NC are
-    free and no input is free to read them.
-  - **The recoater** wakes with Zaber's no-reference flag (WR). ftctl's axes refuse moves until homed.
-  - **The piston's Teensy** runs on USB, so it may still hold a move that was under way. If the program doesn't cancel
-    it, the piston could finish that move when its driver gets power back. Until the join gives the program a way to
-    see K8 drop, use this procedure:
-    1. Turn the E-stop out only with the lid closed.
-    2. Stop the program's moves (STOP).
-    3. Home the recoater, then the piston, before any other move.
-    4. Start a new build. Don't resume the stopped one.
-  - For the join: K8's aux NO (13-14, `k8` core 3) can read STAGES_ON. Every Pi GPIO and U12's eight inputs are taken,
-    so the piston board's spare 24 V input (J11 SPARE in PR 562) is the likely home. The firmware would treat its loss
-    like ALM: stop the pulses and mark the axis unhomed.
+  - **The piston** loses holding torque. Its moving weight (about 25 N, estimate) back-drives the 4 mm lead with about
+    1.3 N·cm, less than the motor's detent torque (about 2 N·cm, estimate) plus the rod seals' breakout friction, so the
+    platen most likely stays where it is. If it does sink, it goes down, away from the recoater and from fingers in the
+    well, to the screw's bottom stop: at most 20 mm on the Ø40 bed and about 85 mm on the T3, with nothing under the
+    carriage but its own cables, which have slack for the full travel. **No brake or extra stop is needed.**
+  - A build stopped this way is lost: neither axis knows its position afterwards.
+- **No restart by itself (Dec 31: fixed in the wiring).**
+  - As first drawn, K8 picked up as soon as the E-stop was turned out. The piston's Teensy runs on USB, so a move it was
+    making when the E-stop went in could carry on the moment its driver had power again. A power cycle clears the
+    CL42T's own alarms (manual section 8), and whether an unpowered driver's ALM reads as an alarm depends on a setting
+    nobody has checked yet (audit 7 C-36, L2).
+  - **Now K8 latches.** Its coil is fed through STAGES ON, a blue momentary button in the box's lid (IDEC
+    HW1B-M1F10-S, as the station's RESET), and held by its own pole 3 across the button. Turning the E-stop out leaves
+    the stages off, and so do power-up and the return of a lost 24 V. With the E-stop pressed the button does nothing:
+    its feed comes through NC3.
+  - **The program is told.** K8's aux NO 13-14 switches the E-stop's 24 V to STAGES_ON (T9, piston cable core 3). The
+    Teensy reads it through a 4.7 kΩ / 680 Ω divider: 3.0 V at the pin, and 4.5 mA through the contact, which suits a
+    contactor's silver contacts better than the 1 mA of the 22 k / 3.3 k dividers. When it falls, the Teensy stops its
+    pulses, drops any move and clears homed, and ftctl marks both axes unhomed (PR 683's part).
+  - **Starting again:** turn the E-stop out, press STAGES ON, home the recoater and then the piston, and start a new
+    build. Until PR 683 reads STAGES_ON, a move still queued in the Teensy would run when STAGES ON is pressed, so
+    stop the program first.
 
 ### 3.11 PERMIT RESET at the station (decision 11)
 
@@ -505,9 +531,9 @@ rails, and moving the PC link and the second plug lockout to `later` pay for mos
 - **Audit 6, still open here:** decision 13 (E3's midpoint bond, `901-3`) and decision 22 (this Pi board) by Jan 5;
   decisions 11 and 12 change rows later. S-O2-SUPPLY or F5. The UT 4-HESI's width. The 10 AWG bonds' lengths. The
   SOLO's and the CN708's thermocouple terminals. See [`AUDIT6.md`](AUDIT6.md).
-- **K8 (§3.10):** pole 2 for the piston driver's +24 V, and STAGES_ON from its aux NO, wait for the join with
-  PR 562. Until then the piston isn't on K8: decision 15's "before the first stage move with a person at the box"
-  isn't met for the piston.
+- **K8 (§3.10):** drawn for both stages, with STAGES ON and STAGES_ON. Open: the program's side of STAGES_ON (PR 683),
+  and the piston cable's and the `k8` cable's lengths, measured once the PS14S, the CL42T and the Teensy board have
+  their places.
 - **Contacts:** KEY_ON is open (§2.4). The AO3000's alarm setting and the chiller's alarm contact are checked on
   arrival.
 - **B0382 is backordered:** the M20 6-12 mm glands. Order early, or use a second BMSPX-23-W pack where a cable is

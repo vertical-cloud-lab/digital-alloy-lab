@@ -624,9 +624,10 @@ for i, (term, what) in enumerate((("X4:24", "beam-tube switch NO 33-34 (BEAM_TUB
                                   ("(none)", "spare"), ("(none)", "spare"))):
     w(810 + i, term, "(input chosen by the supervisor run)", "18 AWG", DCP, f"reserved: {what}",
       "no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)")
-# decision 15 (Sterling, Dec 31): K8, the stages' contactor, in the 48 V box beside the Zaber supply (cores.py "k8",
-# "box48"). The Jan 4 list calls it K3, a name the RTC /STOP relay already has here. Rail B has 0.8 mm free, so the
-# k8 cable lands on F7's lower clamp (rail C) and on X3:29's 0 V, not on new X4 terminals
+# decision 15 (Sterling, Dec 31): K8, the stages' contactor, in the stages box beside the Zaber supply (cores.py "k8",
+# "box48", "piston24"). The Jan 4 list called it K3, a name the RTC /STOP relay already has here. Rail B has 0.8 mm
+# free, so the k8 cable lands on F7's lower clamp (rail C) and on X3:29's 0 V, not on new X4 terminals. K8 seals in
+# through its pole 3 and is picked up by STAGES ON in the box's lid, so turning the E-stop out doesn't power the stages
 w(310, "X4:10", "F7:1", "18 AWG", DCP, "E-stop NC3 -> F7 (0.5 A slow), K8's coil feed (decision 15); twin ferrule at "
   "X4:10's internal side. Taken before HEAT_EN, so only the E-stop drops K8, never the program", new=True)
 
@@ -930,11 +931,12 @@ def build_field():
        "5G0.5 (1119005)", 6.4, False, "door_sign", "X3:48", "the door-sign box by the strip doors (room layout: "
        "measure)", None, (5000, 7500, 10000), status="option", notes="length set by the room: measure before "
        "ordering")
-    fc("k8", "K8 coil cable (decision 15): the E-stop's NC3 out to the stages' contactor in the 48 V box",
+    fc("k8", "K8 coil cable (decision 15): the E-stop's NC3 out to the stages' contactor in the stages box",
        "LAPP OELFLEX CLASSIC 110 4G0.5 (the door-sign cable's family; part number to read)", 5.9, False, "k8",
-       "F7:2", "the 48 V box beside the Zaber PS14S on the bench (measure)", None, (2000, 3000, 5000),
-       status="new (decision 15)", notes="length set by where the PS14S sits: measure before cutting. Core 3 is "
-       "spare, kept for K8's aux NO (STAGES_ON) once an input is free")
+       "F7:2", "the stages box beside the Zaber PS14S on the bench (measure)", None, (2000, 3000, 5000),
+       status="new (decision 15)", notes="length set by where the PS14S sits: measure before cutting. Core 1 feeds "
+       "K8's coil through STAGES ON or K8's seal-in, and STAGES_ON's contact; core 3 is spare (STAGES_ON goes to the "
+       "Teensy board on the piston cable)")
     cam = bbox("Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)")
     fc("camera", "Layer camera link: CSI-2 over HDMI (an extension pair at each end)", "HDMI cable, 2 m class, CL2 "
        "(est.)", 7.0, True, "camera", "A2:CAM0", "the HQ camera on its post (model)",
@@ -1051,6 +1053,12 @@ def build_offcab():
        (0.0, 0.0, 0.0), None, (3000, 5000), status="new (decision 11)", notes="route not modeled: measure from the "
        "station to the controller's box. The button's +24 V and 0 V come from the station next door (cores.py "
        "'permit_reset'), so two cores carry the pressed signal and its return, and the lamp needs no third")
+    oc("piston24", "Piston cable (decision 15): the stages box (T5, T6, T9) -> the CL42T's P4 and the Teensy "
+       "board's STAGES_ON input", "4 x 0.75 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.75 class (about 3 m)",
+       (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), None, (3000, 5000), status="new (decision 15)", notes="route not modeled: "
+       "measure from the box beside the PS14S to where the CL42T and the Teensy board are mounted. Core 1 is the "
+       "piston's +24 V after F8 and K8 pole 2, core 2 its 0 V from G6, core 3 STAGES_ON from K8's aux NO (cores.py "
+       "'piston24')")
     oc("ae_supply", "AE decoupler's 28 V supply (Vallen DCPL2 class: 28-30 VDC, 70 mA)", "wall adapter, 28 V (not "
        "chosen)", (420.0, -150.0, BENCH + 20.0), (420.0, -300.0, BENCH), [], (1800,), status="not chosen",
        notes="io-list P-08: no supply is listed for the decoupler")
