@@ -105,6 +105,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | scan_status | 80.0 | 225.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | scan_24v | 115.0 | 225.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | pe_bonds | 150.0 | 225.0 | 25.5 | M25 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| k8 | 45.0 | 270.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 
 ## Gas panel plate, front view (re-plumbed: G-01 and the flow cap ahead of the RMC-104)
 

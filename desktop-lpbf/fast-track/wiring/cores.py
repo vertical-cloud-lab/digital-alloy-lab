@@ -32,8 +32,9 @@ CORES = {
              "link E-stop NC2 (2) -> key NO2 (13)"),
             ("4", "X4:6 (-> lid core 3)", "key NO2 (14)", "safety chain 2, back", ""),
             ("5", "X4:9 (+24 V)", "E-stop NC3 (1)", "+24 V to the E-stop's third contact", ""),
-            ("6", "X4:10 (-> KA6 COM, K1 coil)", "E-stop NC3 (2)", "K1 coil circuit (io-list S-08: NC3 in K1's "
-             "coil circuit)", ""),
+            ("6", "X4:10 (-> KA6 COM, K1 coil; -> F7, K8 coil)", "E-stop NC3 (2)", "K1 coil circuit (io-list S-08: "
+             "NC3 in K1's coil circuit) and K8's, the stages' power (decision 15)", "NC3 carries both coils: 2 x 5.8 W "
+             "= 0.48 A at 24 VDC, each with a diode; IDEC XW: 1 A DC-13 at 30 V"),
             ("7", "X4:13 (-> laser status core 5)", "key NO3 (13)", "laser remote key, a", "io-list L-08"),
             ("8", "X4:14 (-> laser status core 6)", "key NO3 (14)", "laser remote key, b", ""),
             ("9", "X4:11 (A1 T31)", "RESET NO (3)", "G9SE manual reset, out", "io-list S-04"),
@@ -42,9 +43,11 @@ CORES = {
             ("12", "X4:16 (-> laser status core 8)", "START NO (4)", "laser remote START, b", ""),
             ("13", "X4:19 (laser Emission ON)", "EMISSION lamp +", "red EMISSION lamp, driven by the laser's "
              "Emission ON output", "io-list S-15"),
-            ("14", "X4:20 (laser common)", "EMISSION lamp -", "lamp return to the laser's common", ""),
+            ("14", "X4:20 (laser common)", "EMISSION lamp -", "lamp return to the laser's common",
+             "also the PERMIT RESET box's 0 V (link 2 in 'permit_reset')"),
             ("15", "X4:22 (+24 V monitor common)", "E-stop NC4 (1) and key NO4 (13), linked", "+24 V to the two "
-             "monitor contacts", "the supervisor run's per-contact inputs (PR 510: S-18, S-21)"),
+             "monitor contacts", "the supervisor run's per-contact inputs (PR 510: S-18, S-21); also the PERMIT "
+             "RESET box's +24 V (link 1 in 'permit_reset')"),
             ("16", "X4:25 (reserved -> ESTOP_OK)", "E-stop NC4 (2)", "E-stop monitor (reserved)",
              "a fourth clip-on NC block on the E-stop (PR 510 S-18)"),
             ("17", "X4:26 (reserved -> KEY_ON)", "key NO4 (14)", "key monitor (reserved)",
@@ -355,6 +358,59 @@ CORES = {
              "io-list S-17: no GPIO (audit 6 E2, PR 669)"),
             ("G/Y", "PE", "the door-sign box's PE", "", "the box also carries the sign's 120 V through K5 and F2"),
         ]),
+    "k8": dict(
+        cable="K8 coil cable (decision 15), 4 x 0.5 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.5 class",
+        ends=("cabinet F7 and X3 (rail C), M16 gland 'k8'", "the 48 V box beside the Zaber PS14S"),
+        rows=[
+            ("1", "F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow)", "K8 coil A1 (+)", "stages' power on while the E-stop is "
+             "out", "decision 15 (Sterling, Dec 31). The DIB-C33 diode plugs onto A1-A2"),
+            ("2", "X3:29 (0 V; twin ferrule with the fan's -)", "K8 coil A2", "", ""),
+            ("3", "not landed", "not landed (K8 aux NO 13-14 is free)", "spare: STAGES_ON", "no input is free today "
+             "(the Pi's GPIO are all used and U12's eight inputs are taken in PR 510): the join picks one"),
+            ("G/Y", "cut back and insulated", "cut back and insulated", "not used: the box carries only 24 V and 48 V "
+             "and is polycarbonate", ""),
+        ]),
+    "box48": dict(
+        cable="The 48 V box (decision 15): K8, WEG CWB9-11-30C03 (45 mm, 24 VDC coil 5.8 W), with a WEG DIB-C33 "
+              "diode on its coil, and six feed-through terminals T1-T6 on about 110 mm of DIN rail, in a small "
+              "polycarbonate box (to pick) beside the PS14S. 18 AWG inside",
+        ends=("terminal or contact", "what lands on it"),
+        rows=[
+            ("T1", "the PS14S's DC lead + (its own gland)", "K8 1 (L1)", "+48 V in", "the PS14S arrives Jan 4: "
+             "check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug goes on the lead out; "
+             "if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out"),
+            ("T2", "K8 2 (T1)", "the recoater's 48 V lead + (to the X-LSM150A)", "+48 V, switched",
+             "0.35 A at most (io-list M-02). Also PR 562's piston board J6, if the CL42T stays on 48 V"),
+            ("T3", "the PS14S's DC lead -", "T4 (bridged)", "0 V 48", "not switched"),
+            ("T4", "T3", "the recoater's 48 V lead -", "0 V 48", ""),
+            ("T5", "the piston driver's +24 V from the cabinet, through its own fuse", "K8 3 (L2)", "+24 V piston in",
+             "audit 7 C-36 feeds the CL42T from 24 V (48 V is its maximum). Drawn with the driver in the join with "
+             "PR 562; until then this pole is reserved, and the piston is not covered"),
+            ("T6", "K8 4 (T2)", "the CL42T's +V", "+24 V piston, switched", "the driver's 0 V runs straight"),
+            ("K8 5-6", "-", "-", "spare pole (L3-T3)", ""),
+            ("K8 13-14", "-", "k8 core 3 when an input is free", "aux NO: STAGES_ON (spare today)", ""),
+            ("K8 21-22", "-", "-", "aux NC: spare", "WEG's note against the DIB with N.C. add-on blocks (BLB, BFB) "
+             "doesn't apply to this built-in NC"),
+        ]),
+    "permit_reset": dict(
+        cable="PERMIT RESET (decision 11, Sterling, Dec 30): a 22 mm illuminated momentary button, 1 NO, 24 V lamp, "
+              "in a one-hole box beside the station (C05-STATION-RESET); R6-RESET-CABLE (2 x 22 AWG, shielded) to "
+              "R6-RESET-OPTO in the scan controller's box",
+        ends=("station or scan controller's box", "the PERMIT RESET box"),
+        rows=[
+            ("link 1", "station: E-stop NC4 (1) / key NO4 (13), +24 V (station core 15, X4:22)", "button NO (3)",
+             "+24 V", "0.5 mm2 wire through the two boxes' facing knockouts (an M16 nipple or two glands). Not a tap "
+             "on the chain: core 15 is the monitor contacts' common"),
+            ("link 2", "station: EMISSION lamp - (station core 14, X4:20, 0 V)", "the lamp's X2", "0 V", ""),
+            ("-", "-", "button NO (4) -> the lamp's X1", "pressed", "the lamp is on the switched side: it lights "
+             "while the contact is closed, so a stuck contact or a wire on 24 V shows"),
+            ("1", "R6-RESET-OPTO: LED + through its 24 V series resistor", "button NO (4) (twin ferrule with the "
+             "lamp's X1)", "PERMIT RESET pressed", "a resistor across the LED, so leakage can't press it"),
+            ("2", "R6-RESET-OPTO: LED - (a reverse diode across the LED)", "the lamp's X2 (0 V, link 2)", "return", ""),
+            ("shield", "the scan controller's box ground only", "cut back", "", "one end only"),
+            ("out", "R6-RESET-OPTO's transistor: collector to J9 BTN_RC, emitter to J9 GND", "-", "PERMIT RESET at J9",
+             "round 6 leaves J9 a bare 3.3 V header"),
+        ]),
     "scan_status": dict(
         cable="Scan controller STATUS IN (issue 551's J4), 12 x 20 AWG, overall shield (A3092012-1)",
         ends=("cabinet X4:27-30, 32, M20 gland 'scan_status'", "the scan controller's J4 (Hammond 1590D at P3)"),
@@ -399,7 +455,7 @@ PR510_DELTA = [
      "U12 in 8 (ON_BATTERY)", "the cooling run's and the UPS's wires"),
     ("(cabinet)", "U10.7, U10.8 fitted", "U10.7 and U10.8 not fitted (or kept as spares)", ""),
     ("(cabinet)", "-", "U12 (Waveshare Modbus RTU IO 8CH) on a 150 mm DIN rail on the door's inside, under the "
-     "controllers: no rail on the back panel has room (rail A 4.8 mm free, B 8.2, C 14.2, D none; model); 24 V "
+     "controllers: no rail on the back panel has room (rail A 3.5 mm free, B 0.8, C 2.2 with F7, D none; model); 24 V "
      "from X2:4 and its eight inputs cross the hinge in the door loop (a 12 x 0.5 mm2 flexible lead, estimate)",
      "on the door it sits on the SOLOs' RS-485 bus: U11 -> A3 -> A4 -> U12, the 120 ohm moved to U12 (address 3)"),
 ]

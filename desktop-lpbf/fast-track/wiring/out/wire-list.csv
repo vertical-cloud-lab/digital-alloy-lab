@@ -220,3 +220,4 @@ D2-1,D2,G3:+V,G3:-V,"15SQ045 diode (D2), cathode to +V",-,,,reverse diode across
 813-1,813,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare: lid switch is already on LID_CLOSED,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 814-1,814,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 815-1,815,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
+310-2,310,X4:10,F7:1,18 AWG,blue,1.0 mm2,400.0,"E-stop NC3 -> F7 (0.5 A slow), K8's coil feed (decision 15); twin ferrule at X4:10's internal side. Taken before HEAT_EN, so only the E-stop drops K8, never the program",

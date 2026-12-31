@@ -42,6 +42,12 @@ item's wire-list rows before and after, and the check that closes it.
   (`elec_conductor_protection.py`, and electrical-cold.md E1) puts 10 AWG at 68 °C in free air and 87 °C in a duct
   at 36.5 A, under its 105 °C rating. Both rows are listed by the check's fixed inputs, not by a fault found on the
   new list.
+  - **Second opinion, Dec 31 (PR 294's carry-through):** `201-2` is safe as drawn. G5:−V has its own 10 AWG bond
+    (`406-4`), and the only supply whose fault current can reach `201-2` is G1 (SDR-240-24, 10 A, briefly 15 A). That
+    is the 14 AWG mains branch's 15 A.
+  - `400-1`: the length is fine, since only the supply's limit protects the run, whatever its length. But the 105 °C
+    is wrong for the bought wire. It is MTW (McMaster 9874T15), a 90 °C wire unless its print says 105 °C, so the duct
+    case has 3 °C of margin. README §4.2 gives the two cures.
 - **`406-3`** is gone from all three outputs.
 - **105 wires on the 24 V supply** are listed as smaller than the SDR-240-24 can feed (18 and 22 AWG against its
   10 A), against 101 before. New in the list: `200-21` (F5's feed), `201-19` (S1), `201-20` (F6), `852-1` (F3 to

@@ -55,7 +55,7 @@ X3,25,,0V,G-01 -; bridged 25-30; one wire to X2:7
 X3,26,,0V,G-02 -; top: the opto board's input common
 X3,27,,0V,G-03 -
 X3,28,,0V,G-04 -
-X3,29,,0V,fan -
+X3,29,,0V,"fan -; k8 core 2 (K8's coil 0 V, decision 15) in a twin ferrule"
 X3,30,,0V,water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan controller's 0 V (X4:32)
 X3,31,,VIB-,"vibration motor return -> G6:Vout- (and KA5:12, the brake)"
 X3,32,,LED-,LED drivers' trigger return -> X2:16 (Pi GND)

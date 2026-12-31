@@ -4,7 +4,7 @@ station,2,X4:2 (-> lid core 1),key NO1 (14),"safety chain 1, back",
 station,3,X4:5 (A1 T21 -> chain 2 out),E-stop NC2 (1),"safety chain 2, out",link E-stop NC2 (2) -> key NO2 (13)
 station,4,X4:6 (-> lid core 3),key NO2 (14),"safety chain 2, back",
 station,5,X4:9 (+24 V),E-stop NC3 (1),+24 V to the E-stop's third contact,
-station,6,"X4:10 (-> KA6 COM, K1 coil)",E-stop NC3 (2),K1 coil circuit (io-list S-08: NC3 in K1's coil circuit),
+station,6,"X4:10 (-> KA6 COM, K1 coil; -> F7, K8 coil)",E-stop NC3 (2),"K1 coil circuit (io-list S-08: NC3 in K1's coil circuit) and K8's, the stages' power (decision 15)","NC3 carries both coils: 2 x 5.8 W = 0.48 A at 24 VDC, each with a diode; IDEC XW: 1 A DC-13 at 30 V"
 station,7,X4:13 (-> laser status core 5),key NO3 (13),"laser remote key, a",io-list L-08
 station,8,X4:14 (-> laser status core 6),key NO3 (14),"laser remote key, b",
 station,9,X4:11 (A1 T31),RESET NO (3),"G9SE manual reset, out",io-list S-04
@@ -12,8 +12,8 @@ station,10,X4:12 (-> A1 T32),RESET NO (4),"G9SE manual reset, back",
 station,11,X4:15 (-> laser status core 7),START NO (3),"laser remote START, a","io-list L-09, S-14"
 station,12,X4:16 (-> laser status core 8),START NO (4),"laser remote START, b",
 station,13,X4:19 (laser Emission ON),EMISSION lamp +,"red EMISSION lamp, driven by the laser's Emission ON output",io-list S-15
-station,14,X4:20 (laser common),EMISSION lamp -,lamp return to the laser's common,
-station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (13), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21)"
+station,14,X4:20 (laser common),EMISSION lamp -,lamp return to the laser's common,also the PERMIT RESET box's 0 V (link 2 in 'permit_reset')
+station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (13), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21); also the PERMIT RESET box's +24 V (link 1 in 'permit_reset')"
 station,16,X4:25 (reserved -> ESTOP_OK),E-stop NC4 (2),E-stop monitor (reserved),a fourth clip-on NC block on the E-stop (PR 510 S-18)
 station,17,X4:26 (reserved -> KEY_ON),key NO4 (14),key monitor (reserved),"PR 510 S-21. OPEN: the XB5AG21 takes three blocks (NO1-NO3 used); a fourth contact needs a double block in one slot (Schneider ZBE205 class, to check) or a second operator"
 station,G/Y,PE (X1:12 group),cut back and insulated,not used: the station is polycarbonate and every circuit is 24 V,G/Y is never used for a signal
@@ -151,6 +151,26 @@ door_sign,2,"X3:47 (K5-, 0 V)",K5 coil A2,,
 door_sign,3,X3:18 (+24 V),"the sign's interlock contact, common (tip of its 2.5 mm jack)",+24 V,
 door_sign,4,"X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider)",the sign's interlock NO (ring),SIGN_LIT,"io-list S-17: no GPIO (audit 6 E2, PR 669)"
 door_sign,G/Y,PE,the door-sign box's PE,,the box also carries the sign's 120 V through K5 and F2
+k8,1,"F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow)",K8 coil A1 (+),stages' power on while the E-stop is out,"decision 15 (Sterling, Dec 31). The DIB-C33 diode plugs onto A1-A2"
+k8,2,X3:29 (0 V; twin ferrule with the fan's -),K8 coil A2,,
+k8,3,not landed,not landed (K8 aux NO 13-14 is free),spare: STAGES_ON,no input is free today (the Pi's GPIO are all used and U12's eight inputs are taken in PR 510): the join picks one
+k8,G/Y,cut back and insulated,cut back and insulated,not used: the box carries only 24 V and 48 V and is polycarbonate,
+box48,T1,the PS14S's DC lead + (its own gland),K8 1 (L1),+48 V in,"the PS14S arrives Jan 4: check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug goes on the lead out; if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out"
+box48,T2,K8 2 (T1),the recoater's 48 V lead + (to the X-LSM150A),"+48 V, switched","0.35 A at most (io-list M-02). Also PR 562's piston board J6, if the CL42T stays on 48 V"
+box48,T3,the PS14S's DC lead -,T4 (bridged),0 V 48,not switched
+box48,T4,T3,the recoater's 48 V lead -,0 V 48,
+box48,T5,"the piston driver's +24 V from the cabinet, through its own fuse",K8 3 (L2),+24 V piston in,"audit 7 C-36 feeds the CL42T from 24 V (48 V is its maximum). Drawn with the driver in the join with PR 562; until then this pole is reserved, and the piston is not covered"
+box48,T6,K8 4 (T2),the CL42T's +V,"+24 V piston, switched",the driver's 0 V runs straight
+box48,K8 5-6,-,-,spare pole (L3-T3),
+box48,K8 13-14,-,k8 core 3 when an input is free,aux NO: STAGES_ON (spare today),
+box48,K8 21-22,-,-,aux NC: spare,"WEG's note against the DIB with N.C. add-on blocks (BLB, BFB) doesn't apply to this built-in NC"
+permit_reset,link 1,"station: E-stop NC4 (1) / key NO4 (13), +24 V (station core 15, X4:22)",button NO (3),+24 V,0.5 mm2 wire through the two boxes' facing knockouts (an M16 nipple or two glands). Not a tap on the chain: core 15 is the monitor contacts' common
+permit_reset,link 2,"station: EMISSION lamp - (station core 14, X4:20, 0 V)",the lamp's X2,0 V,
+permit_reset,-,-,button NO (4) -> the lamp's X1,pressed,"the lamp is on the switched side: it lights while the contact is closed, so a stuck contact or a wire on 24 V shows"
+permit_reset,1,R6-RESET-OPTO: LED + through its 24 V series resistor,button NO (4) (twin ferrule with the lamp's X1),PERMIT RESET pressed,"a resistor across the LED, so leakage can't press it"
+permit_reset,2,R6-RESET-OPTO: LED - (a reverse diode across the LED),"the lamp's X2 (0 V, link 2)",return,
+permit_reset,shield,the scan controller's box ground only,cut back,,one end only
+permit_reset,out,"R6-RESET-OPTO's transistor: collector to J9 BTN_RC, emitter to J9 GND",-,PERMIT RESET at J9,round 6 leaves J9 a bare 3.3 V header
 scan_status,1,"X4:27 (SC_O2, from ao3000 core 6)",J4 IN1,O2_OK: the AO3000's alarm contact,issue 551
 scan_status,2,"X4:28 (SC_TS, from X3:22)",J4 IN2,TRACE_SAMPLE: G-04's coil voltage,
 scan_status,3,"X4:29 (SC_SOK, from A1 X1)",J4 IN3,SAFETY_OK,

@@ -75,7 +75,7 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 26 | 0V | G-02 -; top: the opto board's input common |
 | 27 | 0V | G-03 - |
 | 28 | 0V | G-04 - |
-| 29 | 0V | fan - |
+| 29 | 0V | fan -; k8 core 2 (K8's coil 0 V, decision 15) in a twin ferrule |
 | 30 | 0V | water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan controller's 0 V (X4:32) |
 | 31 | VIB- | vibration motor return -> G6:Vout- (and KA5:12, the brake) |
 | 32 | LED- | LED drivers' trigger return -> X2:16 (Pi GND) |
@@ -148,7 +148,7 @@ Cabinet end: cabinet X4 (rail B), M20 gland 'station'. Far end: IDEC FB3W-512Z s
 | 3 | X4:5 (A1 T21 -> chain 2 out) | E-stop NC2 (1) | safety chain 2, out | link E-stop NC2 (2) -> key NO2 (13) |
 | 4 | X4:6 (-> lid core 3) | key NO2 (14) | safety chain 2, back |  |
 | 5 | X4:9 (+24 V) | E-stop NC3 (1) | +24 V to the E-stop's third contact |  |
-| 6 | X4:10 (-> KA6 COM, K1 coil) | E-stop NC3 (2) | K1 coil circuit (io-list S-08: NC3 in K1's coil circuit) |  |
+| 6 | X4:10 (-> KA6 COM, K1 coil; -> F7, K8 coil) | E-stop NC3 (2) | K1 coil circuit (io-list S-08: NC3 in K1's coil circuit) and K8's, the stages' power (decision 15) | NC3 carries both coils: 2 x 5.8 W = 0.48 A at 24 VDC, each with a diode; IDEC XW: 1 A DC-13 at 30 V |
 | 7 | X4:13 (-> laser status core 5) | key NO3 (13) | laser remote key, a | io-list L-08 |
 | 8 | X4:14 (-> laser status core 6) | key NO3 (14) | laser remote key, b |  |
 | 9 | X4:11 (A1 T31) | RESET NO (3) | G9SE manual reset, out | io-list S-04 |
@@ -156,8 +156,8 @@ Cabinet end: cabinet X4 (rail B), M20 gland 'station'. Far end: IDEC FB3W-512Z s
 | 11 | X4:15 (-> laser status core 7) | START NO (3) | laser remote START, a | io-list L-09, S-14 |
 | 12 | X4:16 (-> laser status core 8) | START NO (4) | laser remote START, b |  |
 | 13 | X4:19 (laser Emission ON) | EMISSION lamp + | red EMISSION lamp, driven by the laser's Emission ON output | io-list S-15 |
-| 14 | X4:20 (laser common) | EMISSION lamp - | lamp return to the laser's common |  |
-| 15 | X4:22 (+24 V monitor common) | E-stop NC4 (1) and key NO4 (13), linked | +24 V to the two monitor contacts | the supervisor run's per-contact inputs (PR 510: S-18, S-21) |
+| 14 | X4:20 (laser common) | EMISSION lamp - | lamp return to the laser's common | also the PERMIT RESET box's 0 V (link 2 in 'permit_reset') |
+| 15 | X4:22 (+24 V monitor common) | E-stop NC4 (1) and key NO4 (13), linked | +24 V to the two monitor contacts | the supervisor run's per-contact inputs (PR 510: S-18, S-21); also the PERMIT RESET box's +24 V (link 1 in 'permit_reset') |
 | 16 | X4:25 (reserved -> ESTOP_OK) | E-stop NC4 (2) | E-stop monitor (reserved) | a fourth clip-on NC block on the E-stop (PR 510 S-18) |
 | 17 | X4:26 (reserved -> KEY_ON) | key NO4 (14) | key monitor (reserved) | PR 510 S-21. OPEN: the XB5AG21 takes three blocks (NO1-NO3 used); a fourth contact needs a double block in one slot (Schneider ZBE205 class, to check) or a second operator |
 | G/Y | PE (X1:12 group) | cut back and insulated | not used: the station is polycarbonate and every circuit is 24 V | G/Y is never used for a signal |
@@ -443,6 +443,47 @@ Cabinet end: cabinet X3, M16 gland 'door_sign'. Far end: the door-sign box by th
 | 4 | X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider) | the sign's interlock NO (ring) | SIGN_LIT | io-list S-17: no GPIO (audit 6 E2, PR 669) |
 | G/Y | PE | the door-sign box's PE |  | the box also carries the sign's 120 V through K5 and F2 |
 
+### k8: K8 coil cable (decision 15), 4 x 0.5 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.5 class
+
+Cabinet end: cabinet F7 and X3 (rail C), M16 gland 'k8'. Far end: the 48 V box beside the Zaber PS14S.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| 1 | F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow) | K8 coil A1 (+) | stages' power on while the E-stop is out | decision 15 (Sterling, Dec 31). The DIB-C33 diode plugs onto A1-A2 |
+| 2 | X3:29 (0 V; twin ferrule with the fan's -) | K8 coil A2 |  |  |
+| 3 | not landed | not landed (K8 aux NO 13-14 is free) | spare: STAGES_ON | no input is free today (the Pi's GPIO are all used and U12's eight inputs are taken in PR 510): the join picks one |
+| G/Y | cut back and insulated | cut back and insulated | not used: the box carries only 24 V and 48 V and is polycarbonate |  |
+
+### box48: The 48 V box (decision 15): K8, WEG CWB9-11-30C03 (45 mm, 24 VDC coil 5.8 W), with a WEG DIB-C33 diode on its coil, and six feed-through terminals T1-T6 on about 110 mm of DIN rail, in a small polycarbonate box (to pick) beside the PS14S. 18 AWG inside
+
+Cabinet end: terminal or contact. Far end: what lands on it.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| T1 | the PS14S's DC lead + (its own gland) | K8 1 (L1) | +48 V in | the PS14S arrives Jan 4: check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug goes on the lead out; if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out |
+| T2 | K8 2 (T1) | the recoater's 48 V lead + (to the X-LSM150A) | +48 V, switched | 0.35 A at most (io-list M-02). Also PR 562's piston board J6, if the CL42T stays on 48 V |
+| T3 | the PS14S's DC lead - | T4 (bridged) | 0 V 48 | not switched |
+| T4 | T3 | the recoater's 48 V lead - | 0 V 48 |  |
+| T5 | the piston driver's +24 V from the cabinet, through its own fuse | K8 3 (L2) | +24 V piston in | audit 7 C-36 feeds the CL42T from 24 V (48 V is its maximum). Drawn with the driver in the join with PR 562; until then this pole is reserved, and the piston is not covered |
+| T6 | K8 4 (T2) | the CL42T's +V | +24 V piston, switched | the driver's 0 V runs straight |
+| K8 5-6 | - | - | spare pole (L3-T3) |  |
+| K8 13-14 | - | k8 core 3 when an input is free | aux NO: STAGES_ON (spare today) |  |
+| K8 21-22 | - | - | aux NC: spare | WEG's note against the DIB with N.C. add-on blocks (BLB, BFB) doesn't apply to this built-in NC |
+
+### permit_reset: PERMIT RESET (decision 11, Sterling, Dec 30): a 22 mm illuminated momentary button, 1 NO, 24 V lamp, in a one-hole box beside the station (C05-STATION-RESET); R6-RESET-CABLE (2 x 22 AWG, shielded) to R6-RESET-OPTO in the scan controller's box
+
+Cabinet end: station or scan controller's box. Far end: the PERMIT RESET box.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| link 1 | station: E-stop NC4 (1) / key NO4 (13), +24 V (station core 15, X4:22) | button NO (3) | +24 V | 0.5 mm2 wire through the two boxes' facing knockouts (an M16 nipple or two glands). Not a tap on the chain: core 15 is the monitor contacts' common |
+| link 2 | station: EMISSION lamp - (station core 14, X4:20, 0 V) | the lamp's X2 | 0 V |  |
+| - | - | button NO (4) -> the lamp's X1 | pressed | the lamp is on the switched side: it lights while the contact is closed, so a stuck contact or a wire on 24 V shows |
+| 1 | R6-RESET-OPTO: LED + through its 24 V series resistor | button NO (4) (twin ferrule with the lamp's X1) | PERMIT RESET pressed | a resistor across the LED, so leakage can't press it |
+| 2 | R6-RESET-OPTO: LED - (a reverse diode across the LED) | the lamp's X2 (0 V, link 2) | return |  |
+| shield | the scan controller's box ground only | cut back |  | one end only |
+| out | R6-RESET-OPTO's transistor: collector to J9 BTN_RC, emitter to J9 GND | - | PERMIT RESET at J9 | round 6 leaves J9 a bare 3.3 V header |
+
 ### scan_status: Scan controller STATUS IN (issue 551's J4), 12 x 20 AWG, overall shield (A3092012-1)
 
 Cabinet end: cabinet X4:27-30, 32, M20 gland 'scan_status'. Far end: the scan controller's J4 (Hammond 1590D at P3).
@@ -487,7 +528,7 @@ Cabinet end: cabinet X3, M16 gland 'vibrator'. Far end: the hopper's motor, thro
 | station core 17 | X4:26 (reserved) | X4:26 -> U12 in 4 (KEY_ON) |  |
 | (cabinet) | - | K6 NC -> U12 in 6 (K6_RELEASED); K7 aux NO2 -> U12 in 7 (PUMP_ON); the UPS relay card -> U12 in 8 (ON_BATTERY) | the cooling run's and the UPS's wires |
 | (cabinet) | U10.7, U10.8 fitted | U10.7 and U10.8 not fitted (or kept as spares) |  |
-| (cabinet) | - | U12 (Waveshare Modbus RTU IO 8CH) on a 150 mm DIN rail on the door's inside, under the controllers: no rail on the back panel has room (rail A 4.8 mm free, B 8.2, C 14.2, D none; model); 24 V from X2:4 and its eight inputs cross the hinge in the door loop (a 12 x 0.5 mm2 flexible lead, estimate) | on the door it sits on the SOLOs' RS-485 bus: U11 -> A3 -> A4 -> U12, the 120 ohm moved to U12 (address 3) |
+| (cabinet) | - | U12 (Waveshare Modbus RTU IO 8CH) on a 150 mm DIN rail on the door's inside, under the controllers: no rail on the back panel has room (rail A 3.5 mm free, B 0.8, C 2.2 with F7, D none; model); 24 V from X2:4 and its eight inputs cross the hinge in the door loop (a 12 x 0.5 mm2 flexible lead, estimate) | on the door it sits on the SOLOs' RS-485 bus: U11 -> A3 -> A4 -> U12, the 120 ohm moved to U12 (address 3) |
 
 ## 3. Field cables: route, length, gland
 
@@ -525,6 +566,7 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | tc_ch2 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch2 | M16 | new | 789 | 562 | 1719 | 5000 | new |
 | tc_ch3 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch3 | M16 | new | 1110 | 562 | 2056 | 5000 | new |
 | door_sign | LAPP OELFLEX CLASSIC 110 5G0.5 (1119005) | 6.4 | door_sign | M16 | new |  | 356 |  |  | new |
+| k8 | LAPP OELFLEX CLASSIC 110 4G0.5 (the door-sign cable's family; part number to read) | 5.9 | k8 | M16 | new |  | 293 |  |  | new |
 | camera | HDMI cable, 2 m class, CL2 (est.) | 7.0 | camera | M32 | new | 1302 | 747 | 2451 | 3000 | new |
 
 Off-cabinet cables (no gland):
@@ -539,6 +581,7 @@ Off-cabinet cables (no gland):
 | scope_F | Scope F: BUSY OUT (RTC5 only; the RTC4 has none) -> PicoScope ch F | RG58 C/U, BNC male both ends (1 m class) | 843 | 885 | 1000 | RTC5 only | not fitted with the RTC4 (hw/rtc4.py: no BUSY OUT) |
 | laser_serial | Laser RS-232: PC USB -> FTDI USB-RS232 adapter (DB9 M) -> straight DB9 M-F extension -> laser RS-232 (57,600 8N1) | USB-RS232 adapter, FTDI chip, 1.8 m + DB9 M-F straight extension, 2 m class | 914 | 960 | 1800 | new | laser end: the standard YLR puts Tx/Rx/common on pins 5/6/7 of its control connector; the EOS unit's port is open until it arrives |
 | pd_supply | Photodiode +-12 V: Thorlabs LDS12B's own cord to the PDA36A2 | LDS12B (supplied cord; length to check on arrival) | 1037 | 1089 | 1800 | new | down the gantry's left front post to the supply on the bench; check the cord's length |
+| permit_reset | PERMIT RESET (decision 11): the small box beside the station -> the scan controller's box (R6-RESET-OPTO across J9) | 2 x 22 AWG, shielded (R6-RESET-CABLE; about 3 m) |  |  |  | new (decision 11) | route not modeled: measure from the station to the controller's box. The button's +24 V and 0 V come from the station next door (cores.py 'permit_reset'), so two cores carry the pressed signal and its return, and the lamp needs no third |
 | ae_supply | AE decoupler's 28 V supply (Vallen DCPL2 class: 28-30 VDC, 70 mA) | wall adapter, 28 V (not chosen) | 151 | 159 | 1800 | not chosen | io-list P-08: no supply is listed for the decoupler |
 
 ## 4. Back panel hole table
@@ -630,10 +673,11 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | scan_status | M20 | 20.5 | right side | 225.0 | 80.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | scan_24v | M16 | 16.5 | right side | 225.0 | 115.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | pe_bonds | M25 | 25.5 | right side | 225.0 | 150.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| k8 | M16 | 16.5 | right side | 270.0 | 45.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 
 ## 6. Wire list
 
-221 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
+222 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
 
 | wire | from | to | size | color | ferrule | length_mm |
 |---|---|---|---|---|---|---|
@@ -858,6 +902,7 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 813-1 | (none) | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 814-1 | (none) | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 815-1 | (none) | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
+| 310-2 | X4:10 | F7:1 | 18 AWG | blue | 1.0 mm2 | 400.0 |
 
 ## 7. Hookup wire from PSC stock: cut lengths
 
@@ -877,7 +922,7 @@ The panel's hookup wire (12-22 AWG) comes from PSC stock at no cost (issue 488's
 | 16 AWG | black | 1 | 0.8 | 1 |
 | 16 AWG | red | 1 | 0.8 | 1 |
 | 18 AWG | black | 6 | 5.6 | 7 |
-| 18 AWG | blue | 63 | 37.8 | 46 |
+| 18 AWG | blue | 64 | 38.2 | 46 |
 | 18 AWG | orange | 3 | 1.7 | 3 |
 | 18 AWG | red | 4 | 3.9 | 5 |
 | 18 AWG | white/blue | 19 | 14.3 | 18 |
@@ -885,5 +930,5 @@ The panel's hookup wire (12-22 AWG) comes from PSC stock at no cost (issue 488's
 | 22 AWG | red | 4 | 3.4 | 5 |
 | 22 AWG | violet | 18 | 8.5 | 11 |
 | 22 AWG | white | 4 | 3.7 | 5 |
-| all |  | 171 | 120.1 | 155 |
+| all |  | 172 | 120.5 | 155 |
 

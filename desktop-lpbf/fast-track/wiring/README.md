@@ -346,6 +346,83 @@ the building-water loop is `later`.
   - **Fail-safe:** the contact must be closed when the chiller is OK. If TEYU's output closes on alarm, it needs
     a relay to invert it, which the budget doesn't carry.
 
+### 3.10 The stages' power: K8 on the E-stop (decision 15)
+
+Sterling chose a contactor on Dec 31 (decision 15). It takes the stages' power off when the E-stop is pressed. The Jan 4 list
+buys it as "K3" (WEG CWB9-11-30C03, $41, with one more DIB-C33 diode on line E12-SUPPRESS). This list already has a K3,
+the RTC /STOP relay, and PR 510 uses K4 to K7, so here it is **K8**.
+
+- **Which contact drives it: the E-stop's NC3**, the contact that already drops K1. The wire is taken at X4:10, before
+  HEAT_EN (`310-2`, through the new fuse F7, 0.5 A slow), so only the E-stop drops K8, never the program. The E-stop
+  is now the XW1E-BV404M-R (audit 8 B1). NC1 and NC2 feed the chain and NC4 feeds ESTOP_OK, so no contact is free.
+  The lid doesn't drop K8: the lid stops the stages through the program (C-38), and dropping K8 would lose both stages'
+  home each time the lid opens.
+- **The contact's load:**
+  - K1 is a CWBS18-33-30C03 (the Jan 4 list) and K8 a CWB9; both take 5.8 W at 24 VDC, with no inrush (WEG's catalog:
+    "closing of the magnetic circuit 5.8 W").
+  - So NC3 carries 0.48 A, each coil with its diode.
+  - IDEC rates the XW's contacts at 1 A DC-13 at 30 V ([IDEC XW datasheet](https://www.farnell.com/datasheets/1913712.pdf)):
+    48 % of the rating.
+  - F7 (0.5 A slow) protects K8's branch and its cable; K1's branch is as before.
+- **Where it goes:** in its own small box beside the Zaber PS14S (cores.py `box48`).
+  - No rail in the cabinet has 45 mm: A has 3.5 mm free, B 0.8 and C 2.2 after F7 (§4.1).
+  - The box also keeps the 48 V out of the cabinet: the PS14S is a brick on the bench, with its own cord to circuit B.
+  - The box holds about 110 mm of DIN rail: K8 (45 mm) with its DIB-C33 on the coil, then six feed-through terminals,
+    T1-T6.
+- **The wires:**
+  - **Cabinet to the box:** the `k8` cable, 4G0.5, through a new M16 gland on the right side (row 270 in
+    [`drawings/cabinet-right-side`](drawings/README.md)). Core 1 runs from F7's lower clamp to K8 A1; core 2 from
+    X3:29's 0 V to A2; core 3 is spare.
+  - **The 48 V:** T1, the PS14S's +, goes to K8 pole 1, and on from T2 to the recoater. The 0 V runs straight through
+    (T3-T4).
+  - **The piston:** pole 2 (T5-T6) is for the piston driver's +24 V: audit 7 C-36 feeds the CL42T from 24 V, not 48 V.
+    It is drawn when the driver's place and fuse are fixed in the join with PR 562. Until then the piston is not on
+    K8. If PR 562's board keeps the CL42T on 48 V, it hangs on T2 instead.
+  - **Pole 3** is spare.
+- **F7** sits at rail C's right end after K2, with its own end cover, so K1 and K2 keep their 25.7 mm over X2. Beside F5
+  it would have put K2's pole 2 3.1 mm over the DDR-30G-12. F7's lower clamp has 14.4 mm below it (model).
+- **When the 48 V drops** (E-stop pressed; the same as a power cut to the stages):
+  - **The recoater (the used X-LSM150A, with its own controller)** stops when its driver's capacitors run down. Zaber
+    warns that this delays the stop, and the DIB diode makes K8 open in about 50-70 ms instead of 8-12 (WEG: six times
+    the opening time). So a fast move runs on a few millimeters.
+  - **The piston (the BYU screw, on the CL42T)** loses holding torque once pole 2 is wired. The SFU1204's 4 mm lead
+    back-drives easily, so the platen may sink under its load until the bottom home switch. That direction is away
+    from the recoater and from hands at the bed. A build stopped this way is lost: neither axis knows its position
+    afterwards.
+- **Starting again:**
+  - K8 picks up as soon as the E-stop is turned out. It has no reset of its own, because its only aux NO and NC are
+    free and no input is free to read them.
+  - **The recoater** wakes with Zaber's no-reference flag (WR). ftctl's axes refuse moves until homed.
+  - **The piston's Teensy** runs on USB, so it may still hold a move that was under way. If the program doesn't cancel
+    it, the piston could finish that move when its driver gets power back. Until the join gives the program a way to
+    see K8 drop, use this procedure:
+    1. Turn the E-stop out only with the lid closed.
+    2. Stop the program's moves (STOP).
+    3. Home the recoater, then the piston, before any other move.
+    4. Start a new build. Don't resume the stopped one.
+  - For the join: K8's aux NO (13-14, `k8` core 3) can read STAGES_ON. Every Pi GPIO and U12's eight inputs are taken,
+    so the piston board's spare 24 V input (J11 SPARE in PR 562) is the likely home. The firmware would treat its loss
+    like ALM: stop the pulses and mark the axis unhomed.
+
+### 3.11 PERMIT RESET at the station (decision 11)
+
+Sterling's Dec 30 choice: the scan controller's PERMIT RESET goes in a small one-hole box beside the operator station
+(`C05-STATION-RESET`), with an optocoupler in the controller's box (`R6-RESET-OPTO`) and a two-core cable between them
+(`R6-RESET-CABLE`). The five-hole station keeps its five operators as drawn. cores.py `permit_reset` gives every
+conductor:
+- **Power from the station next door:** +24 V from the monitor contacts' common (station core 15, X4:22) and 0 V from
+  the EMISSION lamp's return (station core 14, X4:20), by two short 0.5 mm² links through the boxes' facing knockouts.
+  Neither is a tap on the safety chain (cores 1-4).
+- **The button:** its NO switches the +24 V to its lamp (on the switched side, so a stuck contact or a wire on 24 V
+  lights it) and to core 1 of R6-RESET-CABLE.
+- **In the controller's box:** core 1 drives the optocoupler's LED through its 24 V resistor (a resistor across the
+  LED, a reverse diode), core 2 returns to the reset box's 0 V, and the shield is grounded at this end only. The
+  transistor goes across J9 (BTN_RC to GND), which round 6 leaves a bare 3.3 V header.
+- Taking the power at the station is what lets two cores do: with the +24 V from the controller's box, the lamp would
+  need a third.
+- The cable's route isn't modeled (`off-cabinet-cables.csv`, `permit_reset`): measure from the station to the
+  controller's box at P3.
+
 ## 4. Layout
 
 ### 4.1 The rails
@@ -356,7 +433,7 @@ The rails' free length after this design's changes (model):
 |---|---|---|
 | A | 3.5 mm | F1 beside Q4; G1-G4 slide 18.7 mm right; F4 and F6 and an end cover at the right end; U11 off the rail (audit 6 E11) |
 | B | 0.8 mm | after the Pi node: X5 (the BYU-built breakout, 91.4 mm), then X4 (32 positions on 16 Phoenix UTTB 2,5 double-level blocks at 5.2 mm, plus a 2.2 mm end plate), then F3 and its end cover |
-| C | 10.6 mm | SSR1, SSR2, X3 (eight positions now fuse terminals, two end covers), F5 and its cover, K1, K2 (§4.2) |
+| C | 2.2 mm | SSR1, SSR2, X3 (eight positions now fuse terminals, two end covers), F5 and its cover, K1, K2 (§4.2), then F7 (K8's coil, §3.10) and its cover |
 | D | none | |
 
 Nothing more fits on the back panel. U11 (the USB-RS485 adapter) goes on a short rail on the door under the SOLO
@@ -369,7 +446,17 @@ F1 (105 mm tall) didn't fit on rail C over the side-mounted HRP-600-24, and K1's
 11.6 mm above it. Now (model, with the positions in `make_wiring.py`):
 - **F1** is on rail A beside Q4, like the breakers, 12 to 15 mm from the ducts. The 10 AWG lead from G5 to F1
   (`400-1`) is about 1.5 m along the ducts, longer than PR 500's 0.3 m. The audit's model puts 10 AWG at 71 to 87 °C
-  in a duct at the supply's 28.4 to 36.5 A limit, under its 105 °C rating.
+  in a duct at the supply's 28.4 to 36.5 A limit.
+  - **Second opinion (Dec 31):** the length is acceptable. Nothing but the supply's own limit protects this run,
+    whatever its length. A short anywhere along it holds the HRP-600-24 at 28-36.5 A until someone notices the heaters
+    are off. F1 never sees it. Length doesn't change the wire's temperature, and 87 °C in a duct is under the
+    insulation's rating.
+  - **The correction:** that rating is 90 °C, not 105 °C, unless the wire's print says otherwise. The Jan 4 list's lead
+    is McMaster 9874T15, MTW, and MTW is a 90 °C wire. So the duct case has 3 °C of margin, not 18.
+  - **What to do:** read the print. If it says 90 °C, run `400-1` along the duct's edge, tied, outside the bundle
+    (68 °C in free air at 36.5 A, AUDIT6.md). Or fit a 20 A fuse rated 32 VDC or more in an in-line holder at G5:+V,
+    which makes the unfused length about 0.1 m, as PR 500 asks.
+  - The Jan 4 line's "about 1 m of each used" is short: `400-1` is 1.5 m. The 10 ft cut still covers it.
 - **K1 and K2** move to rail C's right end, over X2: 25.7 mm from their poles 1 and 2 down to X2's blocks. K2's
   pole 3, unused, sits 3.1 mm over the DDR-30G-12.
 - **X3** moves left: its first 165 mm (about positions 1-30) are over the HRP-600, 24.6 mm above its case. The field
@@ -400,7 +487,9 @@ The station and door switches come from in-stock sellers. The BYU-built opto boa
 rails, and moving the PC link and the second plug lockout to `later` pay for most of the additions.
 
 `bom-full/check.py --cap` passes:
-- now: $34,996 against $35,000, $4 of headroom;
+- now: $34,306 against $35,000, $694 of headroom, after PR 294's branch was merged in on Dec 31 (PR 294's branch alone:
+  $34,242). PR 294's Jan 4 list counts more than this check does: by its `shop/out/jan4-cap.md` the plan is $1,127
+  to $2,563 over the cap, with the powder, gas and safety supplies outside it;
 - the main needle valve takes $46 of the $50 the first pass left.
 
 [`GAS.md`](GAS.md) §1 gives that valve's fallback: the regulator sets the T3's flow through the choked orifice.
@@ -416,6 +505,9 @@ rails, and moving the PC link and the second plug lockout to `later` pay for mos
 - **Audit 6, still open here:** decision 13 (E3's midpoint bond, `901-3`) and decision 22 (this Pi board) by Jan 5;
   decisions 11 and 12 change rows later. S-O2-SUPPLY or F5. The UT 4-HESI's width. The 10 AWG bonds' lengths. The
   SOLO's and the CN708's thermocouple terminals. See [`AUDIT6.md`](AUDIT6.md).
+- **K8 (§3.10):** pole 2 for the piston driver's +24 V, and STAGES_ON from its aux NO, wait for the join with
+  PR 562. Until then the piston isn't on K8: decision 15's "before the first stage move with a person at the box"
+  isn't met for the piston.
 - **Contacts:** KEY_ON is open (§2.4). The AO3000's alarm setting and the chiller's alarm contact are checked on
   arrival.
 - **B0382 is backordered:** the M20 6-12 mm glands. Order early, or use a second BMSPX-23-W pack where a cable is
