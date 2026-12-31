@@ -11,8 +11,11 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`power-budget.csv`](power-budget.csv) | every load with its supply, typical and maximum power, and the circuit totals |
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
-| [`ftctl/`](ftctl/) | the supervisor package (below) |
-| [`tests/`](tests/) | 99 pytest cases, all in simulation or against stand-ins for the hardware |
+| [`ftctl/`](ftctl/) | the supervisor package (below); [`ftctl/machine.py`](ftctl/machine.py) runs it on the machine (§16.4) |
+| [`ports.example.toml`](ports.example.toml) | where each device is, for the commands on the machine (every one `"sim"` here) |
+| [`pr505-commands.md`](pr505-commands.md) | a command for each of PR 505's 16 procedure steps |
+| [`fault-campaign.md`](fault-campaign.md) | 2,000 simulated builds with the lid, the E-stop, the link and K8 at random moments (§16.5) |
+| [`tests/`](tests/) | pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
 | [`scan-controller/`](scan-controller/) | the Pico 2 scan controller board that replaces the RTC4 and its PC (issue 551): KiCad, JLC files and prices, simulations, enclosure, video |
@@ -29,7 +32,9 @@ python -m ftctl study-dwell                   # out/dwell-study.csv
 python -m ftctl plot --height 2               # img/sim-build-2mm.png
 python -m ftctl envelope --signer "NAME" --actions power,speed --max-mode 2 --out env.json   # closed loop, §12
 python -m ftctl simulate --layers 20 --envelope env.json   # the recipe checked against it before every layer
-python -m pytest tests                        # 99 tests, 15-75 s depending on load
+python -m ftctl run --ports ports.example.toml --dry-run   # §16.4: each device opened and checked, nothing switched on
+python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4   # fault-campaign.md, about 5 min
+python -m pytest -n 4 tests                   # about 8 min on 4 cores
 python make_tables.py && python diagrams/draw.py
 ```
 
@@ -955,7 +960,9 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
   - the stages and the vibrator stop;
   - the argon drops to the idle flow (with the loop fitted, the loop goes to rest);
   - the PicoScope's stream stops;
-  - the heaters stay on while the box is under 1 % O₂ (the rule for starting them);
+  - the heaters stay on while the box is under 1 % O₂ (the rule for starting them), except in a hold begun by the
+    lid, the E-stop, K1 dropping or a lost link, or one in which any of these happens: then they are off until the
+    resume's SAFETY RESET (decision 20 (c), §16.1);
   - the partial layer is logged with `held = 1`;
   - the state goes to HELD and `<name>-state.json` says `held`, with the layer to redo;
   - a request file left from before the hold is deleted, so it can't resume this one;
@@ -1375,3 +1382,109 @@ twice.
   PicoScope, the SHT45, K6 and the bump-test kit are already `later` rows in `bom-full` or `parts.csv`.
 - **`bom-full/check.py --cap` still passes:** $34,951 against $35,000, as on the base branch after issue 551's board
   (2026-12-18). The $7 above would make it about $34,958.
+
+## 16. One program for the real machine (PR 683, 2026-12-31)
+
+Request 1 of the December audit's fixes ([`../audit-dec26/fixes/requests/1-real-machine.md`](../audit-dec26/fixes/requests/1-real-machine.md)),
+with Sterling's updates of Dec 31: join the versions of the control program into one that can run the machine.
+This branch starts from PR 674 (PR 556 with both audit patches) and joins:
+
+- **PR 510 through PR 676:** hold and resume, the screw piston's Teensy, the monthly `interlock_monitor_check`, and
+  the heater fixes;
+- **PR 562 through PR 677:** the build modules, `--no-pct`, the BYU screw drive, and the heater fixes;
+- **PR 669's `control/` diff** (merged on `claude/desktop-lpbf-fast-track`): C-38's lid and E-stop checks;
+- **PR 675's wire list:** the Pi's pins and the relays' names. The stages' 48 V contactor is K8.
+
+Every test from the four sources is kept, `test_unarmed_stops.py` and PR 510's monthly `interlock_monitor_check`
+among them. PR 556's `tests/pr510_join.py` settled the merge's conflicts and is retired.
+
+**One conflict is left for the machine to settle:** PR 510's screw piston firmware homes down, PR 562's BYU screw
+drive homes up. The joined code keeps both in simulation, and `make_machine` refuses the BYU drive on real ports
+until one firmware is chosen.
+
+### 16.1 Decision 20 (c): the lid or the E-stop in the middle of a print
+
+Sterling chose (c) on Dec 31. In a hold, the lid open, the E-stop pressed or K1 off with heat commanded switches
+the heaters off until the resume's SAFETY RESET. After that the build can be finished (§14.1). Following
+[`c38-fable-check.md`](../audit-dec26/recheck/c38-fable-check.md) §4:
+
+- **A hold begun by one of them starts cold.** HEAT_EN is never written on in it: no one-second blip.
+- **K1's pickup time** (`K1_PICKUP_S`, 1 s) is used in the hold's check, as in the main one.
+- **The argon:** once the lid has been open 2 min in a hold (`Hold.lid_gas_s`, all its openings together), both
+  argon valves and the trace sample shut until it is closed. The same now holds in the cool-down (§16.5). With the
+  program cut off or gone, the Pi node does it itself (`hw/pinode.py`, `WATCHDOG_GAS`).
+- **A lost link** switches the heaters off at the start of its hold (Sterling's setting), and so does a write the
+  Pi doesn't answer.
+- The two "1a hold, lid" cases (`tests/test_xy2_pr510.py`, fake and core), which failed on the joined code until
+  the decision, pass on this behavior with what they expected unchanged. They also check that nothing heated in the
+  hold.
+
+Holds are still **off by default** (PR 510: until the first builds and the LSO's and EHS's review). Without `--hold`,
+a lid or an E-stop ends the build with the heaters off, and `python -m ftctl run --resume` (or `resume`) takes it up
+from its state file.
+
+### 16.2 K8: the E-stop takes the stages' power away
+
+K8's coil is fed through the E-stop's third contact and seals in after STAGES ON, so the E-stop, or the loss of its
+24 V, takes the power from both stages until STAGES ON is pressed with the E-stop turned out. The program notices it
+three ways: a Zaber stops answering, the screw piston's Teensy reports STAGES_ON low (`FP`, from K8's aux contact on
+pin 8), and a Zaber wakes with no reference (`WR`). Then it marks both positions unknown and refuses every move until
+both are homed again. At power-up the start-up asks for STAGES ON first. In a hold, the resume's gate asks for it
+before SAFETY RESET. K8 lost without the E-stop ends the build with STAGE_FAULT, naming K8 (a stage fault isn't a
+hold code). The cases are in `tests/test_k8_stages_power.py`.
+
+### 16.3 C-01, and decisions 5 and 22 both ways
+
+- **`--absent-tc stage`** (`Thermal.absent_tcs`): a monitoring thermocouple with no probe yet reads open, and
+  the program doesn't count it as a fault. `simulate --now --no-pct --absent-tc stage` runs from the purge to the vent.
+- **Decision 5 is still open,** so both cases run: `--no-pct` (no percent O₂ sensor, a timed vent) and the default
+  (the sensor fitted). The defaults are unchanged.
+- **Decision 22** is the same: `--no-di` runs without the input module, and the default has it.
+
+### 16.4 The commands for the machine (`ftctl/machine.py`)
+
+A ports file says where each device is ([`ports.example.toml`](ports.example.toml): every device `"sim"`, or none of
+them). `make_machine(ports)` opens the Pi node, the host beat, the XY2-100 board, the laser, the Zaber chain and the
+screw piston. If one doesn't answer, it closes the rest and names it. Every command takes the one machine lock.
+
+| Command | What it does |
+|---|---|
+| `run --ports P --dry-run` | opens each device and checks it as the start would; switches nothing on. Exit 1 names a missing device or a failed check |
+| `run --ports P --program part.npz` | a build. `--resume` takes up an ended build from its state file (PR 510's resume) |
+| `stop [--abort]` | ends the running build after the layer under way, or now |
+| `jog piston\|recoater --to/--by/--home/--dose` | one move through the supervisor's checks (C-38, K8, travel). `--to` takes a position or a name: `left`, `right`, `bottom`, `level`, `top` |
+| `valve ARGON ... --for S` | opens gas valves for a time, then shuts them; HEAT_EN isn't a valve |
+| `vent` | the cool-down and the vent after a safe stop |
+| `guide on\|off` | the guide beam, with the laser's emission off |
+| `lists square\|grid [--show]` | A4's guide-beam square and 5 × 5 grid, checked as lists. `--show` steps the guide beam over the points |
+| `commission <routine>` | a commissioning routine, answering its prompts at the console |
+| `limits read`, `limits write --board-dwell S` | the scan board's limits block. Writing needs the SERVICE jumper, then reads the block back (tested on the firmware core) |
+
+[`pr505-commands.md`](pr505-commands.md) gives a command for each of PR 505's 16 procedure steps. Five of them
+(07a, 07c, 07d twice, 07e) move a stage with the lid open and hands out of the box, which C-38 forbids. `jog
+--lid-open` allows it only from IDLE, cold, unarmed and with no emission, at 2 mm/s at most, and with a confirmation.
+That file asks whether Sterling wants that exception.
+
+### 16.5 The fault campaign
+
+[`fault-campaign.md`](fault-campaign.md) covers 2,000 simulated builds, with the lid, the E-stop, the link and K8
+dropped at random moments, in five variants. Nothing moved, heated or fired when it shouldn't have. The campaign
+found six other things, and all six are fixed:
+
+1. a list could start up to 0.5 s after K8 dropped;
+2. the argon ran with the lid open in the cool-down;
+3. with the link down, the argon ran into an open box (the Pi node now shuts it);
+4. a lost link at a write was named INTERNAL_ERROR;
+5. K8 lost in the drag check was named STROKE_LOAD;
+6. a lapsed resume was never asked for again, a fault of the simulated person.
+
+`tests/test_fault_campaign.py` runs 100 trials of the campaign, and has a case for each finding.
+
+### 16.6 What only the machine can test
+
+- the real devices' timing: K1's pickup, the Zaber's timeout with K8 out, and the Pi node's watchdog;
+- the Teensy's STAGES_ON input and the firmware that reads it;
+- the board's measured gate time, for `limits write`;
+- the laser's guide-beam command and its status bits;
+- which piston firmware homes which way;
+- whether an X-LSM150A refuses a move with no reference (the program refuses it anyway).

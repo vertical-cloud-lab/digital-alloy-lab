@@ -230,19 +230,26 @@ class SimWorld:
         for ax in self.axes.values():
             ax._update(t1)
 
-    # the Pi node's own watchdog (hw/pinode.py PiIoNode._watchdog, WATCHDOG_OFF): with no request from the PC for
+    # the Pi node's own watchdog (hw/pinode.py PiIoNode.watch, WATCHDOG_OFF): with no request from the PC for
     # watchdog_s it drops the heater supply's enable, the vibrator, the LEDs and the blower, and leaves the gas valves
-    # as they were. Modeled here for a link that is down (SimIo.link_ok False), the one way the simulated PC goes quiet
+    # as they were, unless the lid has been open lid_gas_s without a break (WATCHDOG_GAS). Modeled here for a link
+    # that is down (SimIo.link_ok False) and for a program that has exited (SimIo.pc_gone)
     NODE_WATCHDOG_S = 5.0
     NODE_WATCHDOG_OFF = ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER")
+    NODE_WATCHDOG_GAS = ("ARGON", "ARGON_LOW", "TRACE_SAMPLE")
+    NODE_LID_GAS_S = 120.0
 
     def _node_watchdog(self, t: float) -> None:
         io = self.io
         if io is None:
             return
-        if io.link_ok:                  # the PC's requests reach it again: the next one clears the trip
+        if self.lid_closed:             # the node reads the lid itself (GPIO 3), link or no link
+            io.lid_open_since = None
+        elif io.lid_open_since is None:
+            io.lid_open_since = t
+        if io.link_ok and not io.pc_gone:   # the PC's requests reach it again: the next one clears the trip
             io.quiet_since = None
-            io.tripped = False
+            io.tripped = io.gas_shut = False
             return
         if io.quiet_since is None:
             io.quiet_since = t
@@ -250,6 +257,11 @@ class SimWorld:
             for n in self.NODE_WATCHDOG_OFF:
                 io.out[n] = False
             io.tripped = True
+        if (io.tripped and not io.gas_shut and io.lid_open_since is not None
+                and t - io.lid_open_since >= self.NODE_LID_GAS_S):
+            for n in self.NODE_WATCHDOG_GAS:
+                io.out[n] = False
+            io.gas_shut = True
 
     def _safety(self):
         if not self.mains or self.leak:      # K7 drops (the leak detector's second contact, or no mains): sealed in,
@@ -745,6 +757,9 @@ class SimIo(IoNode):
         self.link_ok = True
         self.quiet_since = None         # since when the link has been down (SimWorld._node_watchdog)
         self.tripped = False            # the node's watchdog dropped its outputs; cleared by the next request
+        self.lid_open_since = None      # the node's own look at the lid (PiIoNode.watch)
+        self.pc_gone = False            # the program has exited: no more requests (the fault campaign's after-run)
+        self.gas_shut = False           # it shut the gas: the PC quiet and the lid open NODE_LID_GAS_S
         world.io = self
 
     def _check(self):
@@ -753,7 +768,7 @@ class SimIo(IoNode):
 
     def set(self, name, on):
         self._check()
-        self.tripped = False
+        self.tripped = self.gas_shut = False
         self.out[name] = bool(on)
 
     def get(self, name):

@@ -237,7 +237,14 @@ class Supervisor:
         was = self.outputs.get(name, False)
         if not on:
             self.outputs[name] = False
-        self.m.io.set(name, on)
+        try:
+            self.m.io.set(name, on)
+        except OSError as e:
+            # the Pi isn't answering (ConnectionError): the lost link by its name, as poll() names it. The fault
+            # campaign: a write at the start of a state, between two polls, ended builds as INTERNAL_ERROR, and a hold
+            # begun by one didn't start cold
+            raise Fault(Code.IO_LINK_LOST, f"Pi I/O node: {name} {'on' if on else 'off'} not written ({e})",
+                        self.clock.now()) from e
         if name == "TRACE_SAMPLE" and on != was:
             self._trace_t = self.clock.now() if on else None
             self._trace_open_ppm = self._trace_max = None
@@ -489,6 +496,8 @@ class Supervisor:
             self._held_lid_estop(t, s)
             return
         state = self.sm.state
+        if state is S.COOLDOWN:
+            self._hold_gas(t, not s["LID_CLOSED"], where="cool-down")
 
         def fault(text, k8=True):
             names = contacts_mod.open_contacts(s, self.cfg)
@@ -609,13 +618,17 @@ class Supervisor:
             except Exception as e:                               # noqa: BLE001
                 self.log.event("error", "HOLD_STEP", f"heaters off: {e}")
 
-    def _hold_gas(self, t, lid_open: bool) -> None:
+    def _hold_gas(self, t, lid_open: bool, where: str = "hold") -> None:
         """c38-fable-check §4: the hold's idle flow is not left running into the room for up to Hold.timeout_s while
         the lid is open. Once it has been open for Hold.lid_gas_s in this hold (all its openings together), both argon
         valves and the trace sample shut while it is open (the room O2 monitor still watches); once it is closed again
         the idle flow comes back (the bleed, or the loop at rest), and the trace cell stays shut until the resume's
         purge opens it: the box has had air in it. A lid lifted for less than that keeps the box inert, and the scan
-        board's permit, which needs the sample valve open, stays latched."""
+        board's permit, which needs the sample valve open, stays latched.
+
+        where="cool-down": the same rule in the cool-down after a build (up to 4 h until the plate is under
+        open_plate_C), where the lid is not a fault (the fault campaign: a lid opened there ran the idle flow into the
+        room until it was closed). The trace cell then stays shut to the end: the vent shuts it anyway."""
         if lid_open:
             if self._lid_seen_t is not None:
                 self._lid_open_s += t - self._lid_seen_t
@@ -629,14 +642,16 @@ class Supervisor:
                     self.set_out(name, False)
                 except Exception as e:                           # noqa: BLE001
                     self.log.event("error", "HOLD_STEP", f"{name} off: {e}")
-            self.log.event("hold", "ARGON_OFF", f"the lid has been open {self._lid_open_s:.0f} s in this hold: the argon "
-                                                "and the trace sample are shut until it is closed again")
+            self.log.event("hold" if where == "hold" else "info", "ARGON_OFF",
+                           f"the lid has been open {self._lid_open_s:.0f} s in this {where}: the argon and the trace "
+                           "sample are shut until it is closed again")
         elif not lid_open and self._hold_lid:
             self._hold_lid = False
             self.set_out("ARGON", False)
             self.set_out("ARGON_LOW", True)
-            self.log.event("hold", "ARGON_IDLE", "the lid is closed again: the idle flow is back on; the trace cell "
-                                                 "opens in the resume's purge")
+            self.log.event("hold" if where == "hold" else "info", "ARGON_IDLE",
+                           "the lid is closed again: the idle flow is back on; the trace cell "
+                           + ("opens in the resume's purge" if where == "hold" else "stays shut (the vent shuts it)"))
 
     def _stage_busy(self) -> bool:
         """A stage on its way that move() did not start: a homing or a jog sent straight to the axis, as on a
@@ -1214,7 +1229,8 @@ class Supervisor:
         try:
             self.move(ax, z, mo.piston_step_speed, watch="start" if (check or scale) else None)
         except Fault as f:
-            if check and f.code == Code.STAGE_FAULT:
+            # a stage that stopped answering (K8 out: the fault campaign) is a lost stage, not drag: STAGE_FAULT stands
+            if check and f.code == Code.STAGE_FAULT and not self._stages_lost:
                 raise Fault(Code.STROKE_LOAD, f"the piston's up-stroke at {st.check_current:.0%} of its run current "
                                               f"stalled ({f.message}): its drag is over {st.check_current:.0%} of its "
                                               "thrust. Vacuum the gap, check the wiper and the O-rings",
@@ -1649,6 +1665,10 @@ class Supervisor:
         row["energy_J"] = planned["energy_J"]
         row["plate_C_scan_start"] = self.snap["plate_C"]
         row["o2_ppm_scan_start"] = self.snap["o2_ppm"]
+        # the stages asked about just before the list starts, not up to 0.5 s before (the fault campaign: K8 dropped
+        # 0.1 s before a list started). The poll asks about the lid and the chain first, so an E-stop is still a hold
+        self._t_flags = -1e9
+        self.poll()
         self._rec_arm(k)
         self.scanning = True
         row["t_scan_start"] = self.clock.now()
@@ -1957,6 +1977,11 @@ class Supervisor:
                     if lost_since is None:          # the lid and the E-stop can't be seen: heaters off at its start
                         lost_since = now
                         self._go_cold("the Pi isn't answering, so the lid and the E-stop can't be seen")
+                        if self._lid_seen_t is None:
+                            # a lid found open when the Pi is back counts as open all along (_hold_gas): the node
+                            # may have shut the gas meanwhile (pinode WATCHDOG_GAS), and the idle flow mustn't come
+                            # back on for another Hold.lid_gas_s into an open box
+                            self._lid_seen_t = now
                     if now - lost_since > h.link_wait_s:
                         raise
                 self._run_due()
@@ -2167,6 +2192,8 @@ class Supervisor:
             self.sm.go(S.STOPPED, "no vent requested")
             return
         t0 = self.clock.now()
+        self._hold_lid = False          # the lid-open argon rule (_hold_gas), counted afresh in the cool-down
+        self._lid_open_s, self._lid_seen_t = 0.0, None
         self.sm.go(S.COOLDOWN, f"heaters off, argon at the idle flow until the plate < {th.open_plate_C:.0f} C")
         self.heaters(False)
         if g.loop:                      # #426: the blower runs on, since it drives the trace sample through the cell,
@@ -2179,6 +2206,7 @@ class Supervisor:
             raise Fault(Code.PLATE_OVERTEMP, "plate still hot after 4 h of cooling", self.clock.now())
         self.times["cooldown_s"] = self.clock.now() - t0
         t1 = self.clock.now()
+        self._hold_lid = False          # the vent shuts both argon valves and the trace sample itself
         self.sm.go(S.VENT, "argon off, trace cell isolated, air in slowly through the inlet filter")
         if g.loop:                      # #426: the blower off first, so the vent's damp air isn't pumped through the
             self.blower(False)          # dryer and the HEPA

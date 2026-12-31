@@ -12,7 +12,11 @@ and the MCC 128 also GPIO 16 and 20 (its reset and interrupt), all of which the 
 manual). Stopping a zone writes SV = 0 C (no unconfirmed run/stop register is used); K1 cuts the heater supply anyway.
 
 Watchdog: if the PC sends nothing for watchdog_s, the node drops HEAT_EN (K1), the vibrator, the LEDs and the loop's
-blower (#426) on its own. Argon is left as it is: inert gas over hot powder is the safe state.
+blower (#426) on its own. Argon is left as it is: inert gas over hot powder is the safe state. But not with the lid
+open (c38-fable-check §4, PR 683's fault campaign): with the PC quiet, a lid open for lid_gas_s without a break shuts
+both argon valves and the trace sample, the program's own hold rule (Hold.lid_gas_s), which it can't apply without the
+link. A build that ended on a lost link, or a program that has exited, then doesn't leave the idle flow running into
+the room for hours. The PC's next request puts its own outputs back.
 
 Issue 490 (control/README.md §14): an 8-channel opto-isolated RS-485 Modbus input module at address 3 on the SOLOs'
 bus (io-list P-10), where it is fitted (decision 22; --no-di without it), reads the E-stop's, the beam tube's and the
@@ -59,6 +63,8 @@ OUT_PINS = {"ARGON": 17, "ARGON_LOW": 27, "VENT": 22, "TRACE_SAMPLE": 23, "VIBRA
 IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 5, "LASER_READY": 19, "LIMIT_OK": 6,
            "ROOM_O2_OK": 21, "WATER_OK": 2, "LID_CLOSED": 3, "K1_ON": 7}   # GPIO 7 needs dtoverlay=spi0-1cs
 WATCHDOG_OFF = ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER")   # dropped by the node itself when the PC goes quiet
+WATCHDOG_GAS = ("ARGON", "ARGON_LOW", "TRACE_SAMPLE")       # and these, with the PC quiet and the lid open lid_gas_s
+LID_GAS_S = 120.0                                           # Hold.lid_gas_s (config.py)
 # The joined program takes its pins from PR 675's wire list (wiring/out/pi-pins-check.md there): the GPIOs above, and
 # LID_CLOSED and WATER_OK stay on GPIO 3 and 2 whether or not the input module below is fitted. PR 510 had moved them
 # to the module to free GPIO 2 and 3 for the room SHT45's I2C1; with them on the GPIOs the SHT45 has no I2C1 (it is a
@@ -201,14 +207,15 @@ class PiIoNode(IoNode):
                  watchdog_s: float = 5.0, di_reader: Optional[Callable[[], List[bool]]] = None,
                  room_reader: Optional[Callable[[], tuple]] = None, loop_pv: Optional[Callable[[], float]] = None,
                  camera: Optional[PiCamera] = None, ups_reader: Optional[Callable[[], dict]] = None,
-                 legacy_inputs: bool = False):
+                 legacy_inputs: bool = False, lid_gas_s: Optional[float] = LID_GAS_S):
         """Issue 490: di_reader (DiModule.read), room_reader (Sht45.read), loop_pv (the loop SOLO's pv) and camera are
         optional: without them the monitor inputs read open with DI_OK False, and the room and the loop read NaN.
         ups_reader (NutUps.read, hw/nut.py) gives ON_BATTERY, LOW_BATTERY and UPS_OK from the UPS's USB; without it
         ON_BATTERY is the input module's input 8 (the relay card's contact) and LOW_BATTERY reads False.
         legacy_inputs (issue 544, no input module, --no-di): the monitor inputs read open with DI_OK False. WATER_OK and
         LID_CLOSED are on GPIO 2 and 3 either way (PR 675's wire list), so the SHT45 can't be on I2C1: a room_reader
-        is for a sensor on another bus, and without the module none is accepted (as on PR 510)."""
+        is for a sensor on another bus, and without the module none is accepted (as on PR 510). lid_gas_s (None: never)
+        is how long the lid stays open, with the PC quiet, before the node shuts the gas itself (the module's note)."""
         if legacy_inputs and room_reader is not None:
             raise ValueError("GPIO 2 and 3 carry WATER_OK and LID_CLOSED (PR 675's wire list): no SHT45 on I2C1, and "
                              "none without the input module")
@@ -226,8 +233,11 @@ class PiIoNode(IoNode):
         self.volt_reader = volt_reader or self._mcc128()
         self.zones = zones or {}
         self.watchdog_s = watchdog_s
+        self.lid_gas_s = lid_gas_s
         self.last_request = time.monotonic()
         self.tripped = False
+        self.lid_open_since: Optional[float] = None
+        self.gas_shut = False
         self._stop = threading.Event()
         threading.Thread(target=self._watchdog, daemon=True).start()
 
@@ -249,15 +259,35 @@ class PiIoNode(IoNode):
 
     def _watchdog(self):
         while not self._stop.wait(0.2):
-            if time.monotonic() - self.last_request > self.watchdog_s and not self.tripped:
-                for n in WATCHDOG_OFF:          # BLOWER (#426, the loop at rest) only where it has a pin
-                    if n in self.outs:
-                        self.outs[n].off()
-                self.tripped = True
+            self.watch(time.monotonic())
+
+    def watch(self, now: float) -> None:
+        """One look by the watchdog (every 0.2 s on its thread): the PC quiet for watchdog_s drops WATCHDOG_OFF; with it
+        quiet, the lid open for lid_gas_s without a break shuts WATCHDOG_GAS too (the module's note)."""
+        if now - self.last_request > self.watchdog_s and not self.tripped:
+            for n in WATCHDOG_OFF:              # BLOWER (#426, the loop at rest) only where it has a pin
+                if n in self.outs:
+                    self.outs[n].off()
+            self.tripped = True
+        try:
+            lid_open = not self.get("LID_CLOSED")
+        except Exception:                                # noqa: BLE001 (a pin that can't be read is no reading)
+            lid_open = False
+        if not lid_open:
+            self.lid_open_since = None
+        elif self.lid_open_since is None:
+            self.lid_open_since = now
+        if (self.tripped and lid_open and not self.gas_shut and self.lid_gas_s is not None
+                and now - self.lid_open_since >= self.lid_gas_s):
+            for n in WATCHDOG_GAS:
+                if n in self.outs:
+                    self.outs[n].off()
+            self.gas_shut = True
 
     def touch(self):
         self.last_request = time.monotonic()
         self.tripped = False
+        self.gas_shut = False
 
     def set(self, name, on):
         if name not in self.outs:                       # an option with no pin on this build (BLOWER)
@@ -494,6 +524,9 @@ def main(argv=None):
     p.add_argument("--ups-nut", default=None, metavar="UPS[@HOST[:PORT]]",
                    help="read the UPS through NUT's upsd (e.g. eaton@127.0.0.1; control/recovery.md §7.1); without it "
                         "ON_BATTERY is the input module's input 8")
+    p.add_argument("--lid-gas-s", type=float, default=LID_GAS_S, metavar="SECONDS",
+                   help="with the PC quiet, a lid open this long shuts the argon and the trace sample (Hold.lid_gas_s; "
+                        "a negative value: never)")
     a = p.parse_args(argv)
     if not a.no_sht45:
         p.error("GPIO 2 and 3 carry WATER_OK and LID_CLOSED (PR 675's wire list), not the SHT45's I2C1: add --no-sht45 "
@@ -508,7 +541,7 @@ def main(argv=None):
         from .nut import NutUps
         ups = NutUps.from_spec(a.ups_nut).read
     node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam, ups_reader=ups,
-                    legacy_inputs=a.no_di)
+                    legacy_inputs=a.no_di, lid_gas_s=a.lid_gas_s if a.lid_gas_s >= 0 else None)
     srv = serve(node, a.host, a.port)
     try:
         srv.serve_forever()

@@ -1,0 +1,279 @@
+"""The random-moment fault campaign in the suite (PR 683), and a case of its own for each thing it found.
+
+Sterling's request: "open the lid, press the E-stop, drop the link and cut the stages' power at many random moments in
+a simulated print. Report whether anything could move, heat or fire when it shouldn't." tests/fault_campaign.py holds
+the rules each trial is checked against; fault-campaign.md has the full run (2,000 trials). This runs 100 trials of
+another seed, in ten parts so the workers share them.
+"""
+import pytest
+
+import fault_campaign as fc
+from ftctl import scanctl
+from ftctl.config import Config
+from ftctl.states import S
+
+PARTS, PER_PART = 10, 10
+
+
+@pytest.mark.parametrize("part", range(PARTS))
+def test_nothing_moves_heats_or_fires_when_it_shouldnt(part, tmp_path):
+    res = fc.campaign(PER_PART, seed=7, out=tmp_path, first=part * PER_PART)
+    bad = [(r["variant"], r["seed"], r["faults"], v) for r in res["trials"] for v in r["violations"]]
+    assert not bad, bad[:5]
+    assert not res["summary"]["decision_20_misses"], res["summary"]["decision_20_misses"][:5]
+    assert all(r["crash"] is None for r in res["trials"])
+
+
+def test_the_campaign_is_reproducible(tmp_path):
+    """The same seed gives the same faults and the same ends (the variant's name seeds it, not hash())."""
+    a = fc.campaign(3, seed=11, out=tmp_path / "a")["trials"]
+    b = fc.campaign(3, seed=11, out=tmp_path / "b")["trials"]
+    assert [(r["faults"], r["result"], r["t_end"]) for r in a] == [(r["faults"], r["result"], r["t_end"]) for r in b]
+
+
+# ---------------------------------------------------------------------------------------------- what it found
+def test_k8_dropped_just_before_a_list_starts_no_list(rig, monkeypatch):
+    """Found by the campaign (seed 100053 of the first run): K8 dropped 0.1 s before a list started, between two of the
+    stage checks (every 0.5 s), and the list ran until the next one. The stages are now asked about just before each
+    list starts. K8 alone (no E-stop) isn't a hold: the build ends by name, with no list started on that layer."""
+    r = rig()
+    starts = []
+    start = r.m.scan.start
+    r.m.scan.start = lambda: (starts.append(r.sup.row["layer"] if r.sup.row else None), start())[1]
+    load = scanctl.load_list
+
+    def load_then_drop(sup, k, layer):
+        out = load(sup, k, layer)
+        if k == 1:
+            sup._t_flags = r.clock.now()         # the stages were just asked about, and answered
+            r.w.stage_supply_ok = False          # then K8's coil supply goes
+            r.clock.sleep(0.01)
+        return out
+    monkeypatch.setattr(scanctl, "load_list", load_then_drop)
+    r.run(3, finish=False)
+    r.assert_safe()
+    assert r.summary["fault"]["code"] == "STAGE_FAULT", r.summary["fault"]
+    assert starts == [0], starts
+    assert r.sup._stages_lost
+
+
+def test_the_cool_down_shuts_the_argon_with_the_lid_open(rig):
+    """Found by the campaign (seed 100171 of the first run): a lid opened in the cool-down after a build (not a fault
+    there: nothing heats or moves) ran the idle flow into the room for the 5 min it was open. The hold's rule now holds
+    there too: after Hold.lid_gas_s of open lid both argon valves and the trace sample shut; the idle flow is back
+    once it is closed; the trace cell stays shut, and the vent ends the build as before."""
+    r = rig()
+    cfg = r.cfg
+    go = r.sup.sm.go
+    seen = {}
+
+    def go_and_open(state, *a, **kw):
+        out = go(state, *a, **kw)
+        if state is S.COOLDOWN:
+            t = r.clock.now()
+            seen["cool"] = t
+            r.w.at(t + 10.0, lambda w: setattr(w, "lid_closed", False))
+            r.w.at(t + 310.0, lambda w: setattr(w, "lid_closed", True))
+        if state is S.VENT:
+            seen["vent"] = r.clock.now()
+        return out
+    r.sup.sm.go = go_and_open
+    run = {"argon_open": 0.0, "longest": 0.0, "trace_after_off": False}
+
+    def watch(t0, t1):
+        io = r.m.io.out
+        argon = io.get("ARGON") or io.get("ARGON_LOW")
+        if not r.w.lid_closed and argon:
+            run["argon_open"] += t1 - t0
+            run["longest"] = max(run["longest"], run["argon_open"])
+        else:
+            run["argon_open"] = 0.0
+        if any(e["code"] == "ARGON_OFF" for e in r.log.events) and io.get("TRACE_SAMPLE"):
+            run["trace_after_off"] = True
+    r.clock.on_advance(watch)
+    s = r.run(2)
+    assert s["result"] == "complete", s["fault"]
+    assert seen["vent"] - seen["cool"] > 320.0, "the cool-down ended before the lid was closed again"
+    assert cfg.hold.lid_gas_s - 1.0 <= run["longest"] <= cfg.hold.lid_gas_s + 2.5, run
+    info = [e["code"] for e in r.log.events if e["kind"] == "info"]
+    assert info.index("ARGON_OFF") < info.index("ARGON_IDLE")
+    assert not run["trace_after_off"]
+    states = [h[2].value for h in r.sup.sm.history]
+    assert states[-3:] == ["VENT", "SAFE_TO_OPEN", "STOPPED"]
+
+
+def test_a_resume_asked_with_the_estop_still_in_can_be_asked_again(rig):
+    """The campaign's one HOLD_TIMEOUT (seed 100011 of the first run, no input module) was its simulated person, who
+    asked for the resume while the E-stop was still in, pressed STAGES ON (which does nothing then), and never asked
+    again after the program's "still held; ask again". Asked again once the E-stop is out, the gate asks for STAGES ON
+    afresh, both stages are homed, and the build finishes."""
+    cfg = Config()
+    cfg.hold.enabled = True
+    cfg.contacts.monitored = False
+    r = rig(cfg)
+    t = {}
+
+    def press(w):
+        t["in"] = w.clock.now()
+        w.estop_ok = False
+        w.at(w.clock.now() + 785.0, lambda w2: r.sup.request_resume())       # too soon: the E-stop is still in
+        w.at(w.clock.now() + 861.0, lambda w2: setattr(w2, "estop_ok", True))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, press))
+    gate = r.sup.log.event
+
+    def ev(kind, code="", text="", **data):
+        if kind == "warning" and code == "RESUME_GATE":
+            r.w.at(r.clock.now() + 60.0, lambda w: r.sup.request_resume())   # the person asks again
+        return gate(kind, code, text, **data)
+    r.sup.log.event = ev
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete" and s["layers_done"] == 3, s["fault"]
+    assert [h["code"] for h in s["holds"]] == ["INTERLOCK_OPEN"]
+    prompts = [e["code"] for e in r.log.events if e["kind"] == "prompt"]
+    assert prompts.count("STAGES_ON") == 2, prompts
+    assert [e["code"] for e in r.log.events if e["kind"] == "warning"].count("RESUME_GATE") == 1
+    assert s["holds"][0]["s"] > 785.0 + cfg.hold.gate_timeout_s
+
+
+def test_a_link_lost_at_a_write_is_the_lost_link_and_its_hold_starts_cold(rig):
+    """Found by the campaign (six trials of the second run, holds off): the link dropped just before the first write
+    of a spread, and the failed write ended the build as INTERNAL_ERROR. It is IO_LINK_LOST now, and a hold it begins
+    starts with the heaters off (Sterling: "If the link to the Pi is lost, turn the heaters off at the start of that
+    hold")."""
+    cfg = Config()
+    cfg.hold.enabled = True
+    r = rig(cfg)
+    go = r.sup.sm.go
+    spreads = []
+
+    def go_and_drop(state, *a, **kw):
+        out = go(state, *a, **kw)
+        if state is S.SPREAD:
+            spreads.append(r.clock.now())
+            if len(spreads) == 2:               # layer 1's spread: the link goes before its first write
+                r.m.io.link_ok = False
+                r.w.at(r.clock.now() + 60.0, lambda w: setattr(w.io, "link_ok", True))
+                r.w.at(r.clock.now() + 90.0, lambda w: r.sup.request_resume())
+        return out
+    r.sup.sm.go = go_and_drop
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete" and s["layers_done"] == 3, s["fault"]
+    assert [h["code"] for h in s["holds"]] == ["IO_LINK_LOST"], s["holds"]
+    ev = [(e["t"], e["kind"], e["code"]) for e in r.log.events]
+    t_fault = next(t for t, k, c in ev if k == "fault" and c == "IO_LINK_LOST")
+    assert any(k == "hold" and c == "HEAT_OFF" and t == t_fault for t, k, c in ev), ev
+    assert not any(k == "fault" and c == "INTERNAL_ERROR" for t, k, c in ev)
+
+
+@pytest.mark.parametrize("now", [False, True], ids=["zaber piston", "screw piston"])
+def test_k8_dropped_in_the_drag_check_is_a_lost_stage_not_drag(rig, now):
+    """Found by the campaign (four trials of the second run): K8 dropped in the start-up's piston up-stroke, the
+    drag check at half current, and the build ended as STROKE_LOAD, "vacuum the gap". The stage had lost its
+    power, so it is STAGE_FAULT, naming K8."""
+    cfg = Config().now_set() if now else Config()
+    r = rig(cfg)
+    up = r.sup._piston_up
+
+    def up_and_drop(z):
+        r.w.at(r.clock.now() + 0.2, lambda w: setattr(w, "stage_supply_ok", False))
+        return up(z)
+    r.sup._piston_up = up_and_drop
+    r.run(2, finish=False)
+    r.assert_safe()
+    f = r.summary["fault"]
+    assert f["code"] == "STAGE_FAULT" and "K8" in f["message"], f
+
+
+def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet():
+    """Found by the campaign (four trials of the second run): with the link down in a hold, the program can't see the
+    lid or reach the valves, and the idle flow ran into the open box; once link_wait_s ended the build, nothing would
+    ever have shut it. The node now applies the hold's rule itself while the PC is quiet: the lid open lid_gas_s
+    without a break shuts both argon valves and the trace sample. The vent valve and the rest stay as they are, and
+    the PC's next request clears it."""
+    from gpiozero.pins.mock import MockFactory
+    from ftctl.hw.pinode import IN_PINS, OUT_PINS, PiIoNode
+
+    f = MockFactory()
+    node = PiIoNode(pin_factory=f, tc_reader=lambda ch: 25.0, volt_reader=lambda ch: 1.0, watchdog_s=5.0,
+                    legacy_inputs=True, lid_gas_s=120.0)
+    node._stop.set()                        # its thread stopped: watch() is driven by hand below
+    try:
+        for n in ("ARGON_LOW", "TRACE_SAMPLE", "VENT", "HEAT_EN"):
+            node.set(n, True)
+        lid = f.pin(IN_PINS["LID_CLOSED"])
+        lid.drive_low()                     # 24 V through the lid's contact: closed
+        node.last_request = 0.0
+        node.watch(1.0)
+        assert not node.tripped and f.pin(OUT_PINS["HEAT_EN"]).state
+        node.watch(6.0)                     # the PC quiet 6 s: HEAT_EN drops, the gas stays
+        assert node.tripped and not f.pin(OUT_PINS["HEAT_EN"]).state and f.pin(OUT_PINS["ARGON_LOW"]).state
+        lid.drive_high()                    # the lid opened
+        node.watch(10.0)
+        node.watch(100.0)
+        lid.drive_low()                     # closed again after 90 s: the count starts over
+        node.watch(101.0)
+        lid.drive_high()
+        node.watch(102.0)
+        node.watch(221.0)                   # open 119 s without a break: still on
+        assert f.pin(OUT_PINS["ARGON_LOW"]).state and f.pin(OUT_PINS["TRACE_SAMPLE"]).state
+        node.watch(222.5)                   # 120.5 s: shut
+        assert not f.pin(OUT_PINS["ARGON_LOW"]).state and not f.pin(OUT_PINS["TRACE_SAMPLE"]).state
+        assert not f.pin(OUT_PINS["ARGON"]).state and f.pin(OUT_PINS["VENT"]).state and node.gas_shut
+        node.touch()                        # the PC is back: its own outputs are its again
+        assert not node.tripped and not node.gas_shut
+        node.set("ARGON_LOW", True)
+        node.watch(300.0)
+        assert f.pin(OUT_PINS["ARGON_LOW"]).state
+    finally:
+        node.close()
+
+
+def test_the_pi_node_leaves_the_gas_while_the_pc_talks():
+    """The same lid open for 10 min with the PC asking every poll: the node leaves the gas to the program."""
+    from gpiozero.pins.mock import MockFactory
+    from ftctl.hw.pinode import IN_PINS, OUT_PINS, PiIoNode
+
+    f = MockFactory()
+    node = PiIoNode(pin_factory=f, tc_reader=lambda ch: 25.0, volt_reader=lambda ch: 1.0, watchdog_s=5.0,
+                    legacy_inputs=True)
+    node._stop.set()
+    try:
+        node.set("ARGON_LOW", True)
+        f.pin(IN_PINS["LID_CLOSED"]).drive_high()
+        for t in range(0, 600, 1):
+            node.last_request = float(t)
+            node.watch(t + 0.5)
+        assert f.pin(OUT_PINS["ARGON_LOW"]).state and not node.tripped
+    finally:
+        node.close()
+
+
+def test_in_a_hold_a_lid_found_open_after_a_lost_link_keeps_the_gas_shut(rig):
+    """The program's side of it: in a hold, the link lost for 3 min while the lid is open (the node shuts the gas after
+    2 min). When the Pi answers again with the lid still open, the hold counts the lid open all along and keeps the
+    argon shut, instead of turning the idle flow back on for another Hold.lid_gas_s."""
+    cfg = Config()
+    cfg.hold.enabled = True
+    r = rig(cfg)
+    t = {}
+
+    def press(w):
+        t["in"] = w.clock.now()
+        w.estop_ok = False
+        w.at(w.clock.now() + 10.0, lambda w2: setattr(w2.io, "link_ok", False))
+        w.at(w.clock.now() + 20.0, lambda w2: setattr(w2, "lid_closed", False))
+        w.at(w.clock.now() + 200.0, lambda w2: setattr(w2.io, "link_ok", True))
+        w.at(w.clock.now() + 260.0, lambda w2: setattr(w2, "estop_ok", True))
+        w.at(w.clock.now() + 270.0, lambda w2: setattr(w2, "lid_closed", True))
+        w.at(w.clock.now() + 300.0, lambda w2: r.sup.request_resume())
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, press))
+    gas = []
+    r.clock.on_advance(lambda t0, t1: gas.append((t1, bool(r.m.io.out.get("ARGON") or r.m.io.out.get("ARGON_LOW")),
+                                                  r.w.lid_closed, r.m.io.link_ok)))
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete" and s["layers_done"] == 3, s["fault"]
+    t_open = t["in"] + 20.0
+    on_open = [x for x in gas if not x[2] and x[1]]
+    assert on_open and max(x[0] for x in on_open) <= t_open + 120.0 + 1.0, on_open[-3:]
+    back = [x for x in gas if x[0] > t["in"] + 200.0 and not x[2]]
+    assert back and not any(x[1] for x in back)       # the Pi back, the lid open: the argon stays shut

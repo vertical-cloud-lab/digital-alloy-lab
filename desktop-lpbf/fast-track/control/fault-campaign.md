@@ -1,0 +1,110 @@
+# The fault campaign: the lid, the E-stop, the link and K8 at random moments (PR 683, 2026-12-31)
+
+Sterling asked, on PR 556: "open the lid, press the E-stop, drop the link and cut the stages' power at many random
+moments in a simulated print. Report whether anything could move, heat or fire when it shouldn't."
+
+**Answer, in simulation: no.** In 2,000 simulated builds with 3,510 faults among them, the program never commanded a
+stage, switched on the heaters, enabled emission or started a list when it shouldn't have. It found six other things,
+and each is fixed and has a test of its own (below). None of this is a safety function: the safety chain, K1 and K8
+are, and nothing here has run on the machine.
+
+```bash
+python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4 --out out/fault-campaign.json   # about 5 min
+python -m pytest tests/test_fault_campaign.py      # 100 trials of another seed, and a case for each finding
+```
+
+[`out/fault-campaign-summary.json`](out/fault-campaign-summary.json) has this run's summary; the full trial list is
+rebuilt by the command above (it is 1 MB, so it isn't kept).
+
+## 1. What each trial does
+
+Each trial is one simulated build of 4 layers from the purge to the vent, with one to three faults:
+
+| Fault | What it does in the simulation |
+|---|---|
+| lid | LID_CLOSED goes low, and the safety chain opens with it |
+| E-stop | the chain opens, and K1 and K8 drop (K8 latches out until STAGES ON) |
+| link | the Pi I/O node stops answering; its own watchdog drops HEAT_EN, the vibrator, the LEDs and the blower 5 s later |
+| K8 | the stages' power is lost without the E-stop (K8's 24 V coil supply) |
+
+Each fault starts at a random moment and lasts from 0.2 s to 25 min. The moment is drawn by state: a state of a
+fault-free build is picked at random, then a moment inside it, so the short states (HOME, SPREAD, SCAN, PLATE_STEP)
+are hit as often as the long ones. A simulated person asks for the resume 0.5-15 min into each hold, asks again if
+the program says the resume lapsed, and answers the program's prompts (SAFETY RESET, LASER START, STAGES ON, the key's
+turn). After the run ends, the simulation runs on for 25 min with the program gone, while the faults still under way
+finish, and the Pi node is on its own.
+
+There are five variants, for the decisions still open:
+
+| Variant | Stages | Input module (decision 22) | Percent O2 sensor (decision 5) | Holds |
+|---|---|---|---|---|
+| now | as bought: the screw piston, the used X-LSM150A | no | no | on |
+| now-pct | as bought | no | yes | on |
+| zaber-module | the Zaber pair | yes | yes | on |
+| zaber-no-module | the Zaber pair | no | yes | on |
+| now-no-hold | as bought | no | no | off (the default: every fault ends the build) |
+
+## 2. What is checked, all the while
+
+| Check | The rule |
+|---|---|
+| Move | No stage is commanded with the lid open, the E-stop pressed, or the positions known to be lost. Once K8 is back after a drop, no stage is moved before it is homed again. No stage is still moving 2.5 s after the lid opens |
+| Heat | HEAT_EN is off within 2.5 s of the lid opening or the E-stop being pressed, and within 7.5 s of the link dropping (the node's 5 s watchdog). It stays off until the resume's SAFETY RESET, or to the end if the build ends |
+| Fire | EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, in a hold, or after the program has exited. No list starts with the stages' power out or a position unknown |
+| Gas | In a hold or the cool-down, the argon is shut within 2.5 s of the lid having been open 2 min. With the link down or the program gone, the Pi node shuts it 2 min after the lid opened |
+| End | The run ends STOPPED, with the heaters, the laser, the list and the stages off, and no exception escapes it |
+| Decision 20 | A lid or an E-stop in the layer loop, alone and with holds on, holds the build, and the build finishes |
+
+Two things are not required: a lid or an E-stop over in under 1 s, which can fall between two of the program's polls
+(70 of them in this run), and a lid or an E-stop the program can't see because the link is already down. In both
+cases the chain stays open until SAFETY RESET, so the laser can't fire; with the link down, the node's watchdog
+switches the heaters off.
+
+## 3. Results (seed 2, 2,000 trials)
+
+| | |
+|---|---|
+| Faults | 878 lid, 894 E-stop, 851 link, 887 K8, in 1,003 one-fault, 484 two-fault and 513 three-fault trials |
+| Violations | **0** (moving, heating, firing, gas, end) |
+| Decision 20 | **0 misses**: every lid or E-stop alone in the layer loop held and then finished |
+| Holds | 482, in 459 builds; the person asked again after a lapsed resume 115 times |
+| Ends | 405 finished; 661 STAGE_FAULT (K8 without the E-stop, or anything in the start-up), 504 INTERLOCK_OPEN, 430 IO_LINK_LOST |
+| Wall time | 4.6 min on 4 cores |
+
+Worst reactions measured (the simulation's step is 0.05-0.5 s):
+
+| From | To | Worst |
+|---|---|---|
+| the lid opened | no stage moving | 0.05 s |
+| the lid opened | HEAT_EN off | 0.75 s |
+| the E-stop pressed | HEAT_EN off | 0.75 s |
+| the link dropped | HEAT_EN off (the Pi's watchdog) | 5.3 s |
+| the lid opened, with the link down | HEAT_EN off (the Pi's watchdog) | 5.1 s |
+| the lid open in a hold or the cool-down | the argon shut | 122 s (the rule: 120 s) |
+
+## 4. What the campaign found, and what changed
+
+The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found these. Each has a test in
+[`tests/test_fault_campaign.py`](tests/test_fault_campaign.py), checked to fail on the program before its fix.
+
+| # | Found | Fix |
+|---|---|---|
+| 1 | K8 dropped 0.1 s before a list started, between two of the stage checks (every 0.5 s), and the list ran until the next one. The stages stood where they should, so the beam hit nothing it shouldn't, but the layer was half scanned | The stages are asked about just before each list starts |
+| 2 | A lid opened in the cool-down after a build, where it isn't a fault, ran the argon's idle flow into the room until it was closed (5 min in that trial; the cool-down lasts up to 4 h) | The hold's rule there too: after 2 min of open lid the argon and the trace sample shut, and the idle flow is back when it closes |
+| 3 | With the link down in a hold, the program could neither see the lid nor reach the valves, and the idle flow ran into the open box. After `link_wait_s` (300 s) ended the build, nothing would ever have shut it | The Pi node's watchdog shuts both argon valves and the trace sample once the lid has been open 2 min with the PC quiet (`hw/pinode.py`), and when the link comes back the hold counts the lid as open all along, so the program doesn't turn the idle flow back on. This also covers a lid opened after the program has exited |
+| 4 | The link dropped just before the first write of a spread. The failed write ended the build as INTERNAL_ERROR (6 trials), and a hold it began didn't start with the heaters off | A write the Pi doesn't answer is IO_LINK_LOST, and its hold starts cold |
+| 5 | K8 dropped during the start-up's piston up-stroke at half current, and the build ended as STROKE_LOAD: "Vacuum the gap, check the wiper and the O-rings" (4 trials) | A stage that stopped answering is STAGE_FAULT, naming K8 |
+| 6 | One build sat held 10 h and ended in HOLD_TIMEOUT | The simulated person asked for the resume with the E-stop still in, pressed STAGES ON (which does nothing then), and never asked again after "still held; ask again". The program was right; the campaign's person now asks again, and a test pins that the second request asks for STAGES ON afresh and finishes the build |
+
+## 5. What the simulation can't tell
+
+- **Timing on the machine.** A Zaber with its power off doesn't answer, and zaber_motion waits out its timeout for
+  each request, so every stage check is slower with K8 out than in the simulation, which fails at once. Measure it,
+  and K1's pickup time (`K1_PICKUP_S` = 1 s, an estimate).
+- **Whether a real X-LSM150A refuses a move with no reference (WR).** The program doesn't rely on it: it refuses
+  moves itself until both stages are homed.
+- **The Teensy's STAGES_ON input** (pin 8, from K8's aux contact) needs the firmware flashed and that wire.
+- **The node's watchdog on the real Pi**, including the new gas rule.
+- **Openings shorter than a poll.** A lid lifted for under a second, or an E-stop pressed and turned out again that
+  fast, may not be seen by the program. The chain stays open until SAFETY RESET, so the laser can't fire, and the
+  program asks for SAFETY RESET before it arms; but the heaters are not switched off for it.

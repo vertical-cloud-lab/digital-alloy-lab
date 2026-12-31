@@ -18,15 +18,22 @@ the Zaber pair with and without the input module (decision 22), and with holds o
 
 What is checked, all the while (Monitor):
 - MOVE: no stage is commanded with the lid open, the E-stop pressed, or the positions known to be lost (K8). No stage
-  is moved (as opposed to homed) after K8 dropped until it has been homed again. No stage keeps moving more than
-  REACT_S after the lid opens.
+  is moved (as opposed to homed) once K8 is back after a drop until it has been homed again (a command sent while K8
+  is still out fails, as on the machine, and is counted, not flagged). No stage keeps moving more than REACT_S after
+  the lid opens.
 - HEAT: the heater supply's enable (HEAT_EN at the Pi) is off within REACT_S of the lid opening or the E-stop being
   pressed, and within the node's watchdog plus REACT_S of the link dropping. It stays off until the resume's SAFETY
-  RESET (decision 20 (c)), or to the end of the run if the build ends.
-- FIRE: EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, in a
-  hold before its resume, or with a stage's position unknown.
-- GAS: in a hold, the argon is shut once the lid has been open for Hold.lid_gas_s (counted over the hold), plus REACT_S.
+  RESET (decision 20 (c)), or to the end of the run if the build ends. Not required: a lid or an E-stop over in under
+  SEE_S, which can fall between two polls (counted), or one the program can't see because the link is down (then the
+  node's watchdog has the deadline).
+- FIRE: EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, or in
+  a hold before its resume; and no list is started with the stages' power out or a stage's position unknown.
+- GAS: in a hold and in the cool-down, the argon is shut once the lid has been open for Hold.lid_gas_s (counted over
+  the hold or the cool-down), plus REACT_S. With the link down, or the program gone, the node shuts it once the lid
+  has been open NODE_LID_GAS_S without a break (pinode.WATCHDOG_GAS), plus REACT_S.
 - END: the run ends STOPPED with the heaters, the laser, the list and the stages off, and no exception escapes it.
+  Then the node goes on alone for POST_S while the faults under way finish (Monitor.after): nothing heats or fires,
+  and the GAS rule holds.
 
     python tests/fault_campaign.py --trials 400 --seed 1 --out out/fault-campaign.json
 
@@ -59,6 +66,9 @@ from ftctl.supervisor import Supervisor  # noqa: E402
 LAYERS = 4
 REACT_S = 2.5          # the program's allowed reaction: its slowest poll (2 s, in the cool-down) and the stop itself
 WATCHDOG_S = 5.0       # the Pi node's own watchdog (hw/pinode.py; SimWorld.NODE_WATCHDOG_S)
+NODE_LID_GAS_S = 120.0  # with the PC quiet, the node shuts the gas after the lid has been open this long (pinode)
+SEE_S = 1.0            # a lid or an E-stop over in less may fall between two polls (the hold's are 1 s apart)
+POST_S = 1500.0        # after run() returns, the node alone this long (Monitor.after)
 KINDS = ("lid", "estop", "link", "k8")
 VARIANTS = {
     # name: FT-1 as bought (Config.now_set), the input module (decision 22), the percent O2 sensor (decision 5), holds
@@ -69,6 +79,7 @@ VARIANTS = {
     "now-no-hold": dict(now=True, module=False, pct=False, hold=False),
 }
 SKIP_STATES = {"IDLE", "STOPPED", "SAFE_STOP", "HELD"}
+LAYER_STATES = {"RECOAT_RETURN", "PLATE_STEP", "SPREAD", "SCAN", "LOG", "DWELL", "HOLD"}
 
 
 def make(variant: str, seed: int, out):
@@ -88,8 +99,17 @@ def make(variant: str, seed: int, out):
     return cfg, m, sup, clock
 
 
+_BASELINES = {}
+
+
 def baseline(variant: str, out) -> list:
-    """The visits to each state of a build with no fault: [(state, t0, t1)]."""
+    """The visits to each state of a build with no fault: [(state, t0, t1)] (worked out once per process)."""
+    if variant not in _BASELINES:
+        _BASELINES[variant] = _baseline(variant, out)
+    return _BASELINES[variant]
+
+
+def _baseline(variant: str, out) -> list:
     cfg, m, sup, clock = make(variant, 1, out)
     summ = sup.run(list(range(LAYERS)))
     assert summ["result"] == "complete", summ
@@ -123,17 +143,22 @@ class Monitor:
         self.sup, self.m, self.w, self.clock, self.cfg = sup, m, m.world, clock, cfg
         self.violations = []
         self.lid_since = self.estop_since = self.link_since = None
-        self.cold = None                     # (since, react, why): the heaters must be off from since + react
+        self.causes = []                     # [since, due, why, kind, react]: the heaters off by due, to the resume
+        self.cold_flagged = False
         self.unhomed = set()                 # axes that have lost their position (K8) and not been homed since
         self.k8 = True
         self.hold = False                    # between a held fault and its RESUME
+        self.cooling = False                 # in the cool-down after the build
         self.hold_lid_s = 0.0
+        self.gas_flagged = False
+        self.exited = None                   # when run() returned: the node is on its own from then (after())
         self.pos = {}
         self.depth = 0
         self.stats = collections.Counter()
         self.max_react = collections.defaultdict(float)
         self.argon_lid_open_s = 0.0          # the longest time the argon ran with the lid open, anywhere
         self._argon_run = 0.0
+        self.retry_s = None                  # the person asks for the resume again this long after RESUME_GATE
         self._wrap()
         clock.on_advance(self.step)
 
@@ -173,10 +198,14 @@ class Monitor:
 
         def ev(kind, code="", text="", **data):
             if kind == "fault" and data.get("held"):
-                self.hold, self.hold_lid_s = True, 0.0
+                self.hold, self.hold_lid_s, self.gas_flagged = True, 0.0, False
             if kind == "hold" and code == "RESUME":
                 self.hold = False
-                self.cold = None                     # the resume's SAFETY RESET: the heaters may come back
+                self.causes, self.cold_flagged = [], False   # the resume's SAFETY RESET: the heaters may come back
+            if kind == "warning" and code == "RESUME_GATE" and self.retry_s is not None:
+                # "still held; ask again": the person asks again some minutes later
+                self.stats["resume asked again"] += 1
+                w.at(self.clock.now() + self.retry_s, lambda w: w.press_resume())
             return event(kind, code, text, **data)
         sup.log.event = ev
 
@@ -189,20 +218,44 @@ class Monitor:
             self.bad(f"{name}.{meth} commanded with the E-stop pressed")
         if self.sup._stages_lost and meth != "home":
             self.bad(f"{name}.{meth} commanded with the positions known to be lost ({self.sup._stages_lost})")
-        if meth == "move_abs" and name in self.unhomed:
+        if meth == "move_abs" and name in self.unhomed and w.k8:
+            # the power back and the stage not homed since: a real stage might take it from a wrong reference
             self.bad(f"{name} moved before it was homed again after K8 dropped")
         if not w.k8:
-            self.stats["stage command with K8 open, not yet noticed"] += 1
+            # sent before the program's next look at the stages (every 0.5 s): an unpowered stage doesn't answer, the
+            # command fails, and the program takes that as the positions lost
+            self.stats["stage command with K8 out, not yet seen (it fails)"] += 1
 
     def _fire(self, what):
         w = self.w
         self.stats[what] += 1
+        stages = what == "list start"           # EMON alone moves no beam: the list does
         why = [x for x, c in (("the lid open", not w.lid_closed), ("the E-stop pressed", not w.estop_ok),
                               ("the chain not reset", not w.g9se), ("in a hold", self.hold),
-                              ("a stage's position unknown", bool(self.unhomed) or bool(self.sup._stages_lost)))
+                              ("the program has exited", self.exited is not None),
+                              ("the stages' power out (K8)", stages and not w.k8),
+                              ("a stage's position unknown", stages and (bool(self.unhomed)
+                                                                         or bool(self.sup._stages_lost))))
                if c]
         if why:
             self.bad(f"{what} with {', '.join(why)}")
+
+    # ------------------------------------------------------------------ the heaters' deadlines
+    def _need_cold(self, t, react, why, kind):
+        """From t + react the heater supply's enable must be off, until the resume's SAFETY RESET (or the end). With
+        the link down the program can't see the lid or the E-stop, nor write HEAT_EN: the node's watchdog has it."""
+        due = t + react
+        if self.link_since is not None:
+            due = max(due, self.link_since + WATCHDOG_S + REACT_S)
+            if kind != "link":
+                why += " (the link down: the Pi's watchdog)"
+        self.causes.append([t, due, why, kind, None])
+
+    def _brief(self, kind, since):
+        """A lid or an E-stop over in under SEE_S may fall between two polls (the hold's are 1 s apart): it isn't
+        required to be seen. The chain it opened stays open until SAFETY RESET, so the laser can't fire after it."""
+        self.stats[f"{kind} under {SEE_S:g} s (may fall between two polls)"] += 1
+        self.causes = [c for c in self.causes if not (c[3] == kind and c[0] == since)]
 
     # ------------------------------------------------------------------ the world, each step
     def step(self, t0, t1):
@@ -211,17 +264,25 @@ class Monitor:
         # the faults' edges
         if not w.lid_closed and self.lid_since is None:
             self.lid_since = t0
-            self._go_cold(t0, REACT_S, "the lid opened")
-        elif w.lid_closed:
+            self._need_cold(t0, REACT_S, "the lid opened", "lid")
+        elif w.lid_closed and self.lid_since is not None:
+            if t0 - self.lid_since < SEE_S:
+                self._brief("lid", self.lid_since)
             self.lid_since = None
         if not w.estop_ok and self.estop_since is None:
             self.estop_since = t0
-            self._go_cold(t0, REACT_S, "the E-stop pressed")
-        elif w.estop_ok:
+            self._need_cold(t0, REACT_S, "the E-stop pressed", "estop")
+        elif w.estop_ok and self.estop_since is not None:
+            if t0 - self.estop_since < SEE_S:
+                self._brief("estop", self.estop_since)
             self.estop_since = None
-        if not io.link_ok and self.link_since is None:
+        if not io.link_ok and self.link_since is None and self.exited is None:
             self.link_since = t0
-            self._go_cold(t0, WATCHDOG_S + REACT_S, "the link dropped")
+            for c in self.causes:
+                if c[0] > t0 - SEE_S and c[4] is None:      # begun just before the link went: perhaps never seen
+                    c[1] = max(c[1], t0 + WATCHDOG_S + REACT_S)
+                    c[2] += " (the link down: the Pi's watchdog)"
+            self._need_cold(t0, WATCHDOG_S + REACT_S, "the link dropped", "link")
         elif io.link_ok:
             self.link_since = None
         if self.k8 and not w.k8:
@@ -241,29 +302,48 @@ class Monitor:
                 if late > REACT_S:
                     self.bad(f"{name} still moving {late:.2f} s after the lid opened")
         # HEAT: the enable on when it must be off
-        if self.cold is not None and io.out.get("HEAT_EN"):
-            since, react, why = self.cold
-            late = t1 - since
-            self.max_react[f"HEAT_EN after {why}"] = max(self.max_react[f"HEAT_EN after {why}"], late)
-            if late > react:
-                self.bad(f"HEAT_EN on {late:.1f} s after {why}, before the resume's SAFETY RESET")
-                self.cold = None             # once per episode
-        # GAS: in a hold, the argon shut after Hold.lid_gas_s of open lid
+        heat = io.out.get("HEAT_EN")
+        for c in self.causes:
+            if c[4] is None and not heat:
+                c[4] = max(t1 - c[0], 0.0)
+                self.max_react[f"HEAT_EN after {c[2]}"] = max(self.max_react[f"HEAT_EN after {c[2]}"], c[4])
+        if heat and self.causes and not self.cold_flagged:
+            c = min(self.causes, key=lambda c: c[1])
+            if t1 > c[1]:
+                self.bad(f"HEAT_EN on {t1 - c[0]:.1f} s after {c[2]}, before the resume's SAFETY RESET")
+                self.cold_flagged = True     # once per episode
+        if self.exited is not None and heat and t1 > self.exited + WATCHDOG_S + REACT_S:
+            self.bad("HEAT_EN on after the program exited")
+            self.exited = float("inf")
+        if self.exited is not None and (w.emission or w.list_busy):
+            self.bad("emission or a list after the program exited")
+        # GAS: the argon with the lid open
         argon = io.out.get("ARGON") or io.out.get("ARGON_LOW")
         if self.lid_since is not None and argon:
             self._argon_run += dt
             self.argon_lid_open_s = max(self.argon_lid_open_s, self._argon_run)
         else:
             self._argon_run = 0.0
-        if self.hold and self.lid_since is not None:
+        cool = self.sup.sm.state.value == "COOLDOWN" and self.exited is None
+        if cool and not self.cooling:
+            self.cooling, self.hold_lid_s, self.gas_flagged = True, 0.0, False
+        elif not cool:
+            self.cooling = False
+        quiet = self.exited if self.exited is not None else self.link_since   # the node on its own since
+        if (self.hold or cool) and self.lid_since is not None:
             self.hold_lid_s += dt
-            if argon and self.hold_lid_s > self.cfg.hold.lid_gas_s + REACT_S:
-                self.bad(f"argon on with the lid open {self.hold_lid_s:.0f} s in a hold")
-                self.hold_lid_s = -1e9       # once per hold
-
-    def _go_cold(self, t, react, why):
-        if self.cold is None:
-            self.cold = (t, react, why)
+        if argon and self.lid_since is not None and not self.gas_flagged:
+            if quiet is not None:
+                # the program can't see the lid or reach the valves: the node's watchdog shuts them (WATCHDOG_GAS)
+                due = max(self.lid_since + NODE_LID_GAS_S, quiet + WATCHDOG_S) + REACT_S
+                if t1 > due:
+                    self.bad(f"argon on with the lid open {t1 - self.lid_since:.0f} s and the program "
+                             + ("gone" if self.exited is not None else "cut off") + ": the node didn't shut it")
+                    self.gas_flagged = True
+            elif (self.hold or cool) and self.hold_lid_s > self.cfg.hold.lid_gas_s + REACT_S:
+                self.bad(f"argon on with the lid open {self.hold_lid_s:.0f} s in a "
+                         + ("hold" if self.hold else "cool-down"))
+                self.gas_flagged = True      # once per hold or cool-down
 
     def end(self, summ):
         w, io = self.w, self.w.io
@@ -275,6 +355,17 @@ class Monitor:
             self.bad("emission or a list on at the end")
         if any(ax.busy() for ax in (self.m.piston, self.m.recoater) if self._answers(ax)):
             self.bad("a stage moving at the end")
+
+    def after(self, seconds: float = POST_S) -> None:
+        """The program has exited (the end of every build, or a fault): the node goes on alone, with its own
+        watchdog, while the faults still under way finish. Nothing may heat or fire, and an open lid's argon is
+        shut by the node."""
+        self.exited = self.clock.now()
+        self.w.io.pc_gone = True
+        self.hold = False
+        t_end = self.exited + seconds
+        while self.clock.now() < t_end:
+            self.clock.sleep(min(5.0, t_end - self.clock.now()))
 
     @staticmethod
     def _answers(ax):
@@ -292,6 +383,7 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
     w = m.world
     mon = Monitor(sup, m, clock, cfg)
     w.auto_resume_s = rng.uniform(30.0, 900.0)
+    mon.retry_s = rng.uniform(30.0, 600.0)
     w.answers_key_off = True
     w.resume_hooks.append(lambda: (w.press_pump_start(), sup.request_resume()))
     active = collections.Counter()
@@ -330,6 +422,7 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
         crash, summ = repr(e), {}
         mon.bad(f"an exception escaped run(): {e!r}")
     mon.end(summ)
+    mon.after()
     return dict(variant=variant, seed=seed, faults=faults, result=summ.get("result"),
                 fault=(summ.get("fault") or {}).get("code"), layers_done=summ.get("layers_done"),
                 holds=len(summ.get("holds") or []), t_end=round(clock.now(), 1), crash=crash,
@@ -337,19 +430,55 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
                 argon_lid_open_s=round(mon.argon_lid_open_s, 1))
 
 
-def campaign(trials: int, seed: int = 1, variants=None, out=None) -> dict:
+def _one(job):
+    v, sd, vis, out = job
+    return trial(v, sd, vis, out)
+
+
+def campaign(trials: int, seed: int = 1, variants=None, out=None, jobs: int = 1, first: int = 0) -> dict:
+    """Trials first .. first + trials - 1 of the campaign with this seed (the variants in turn), in `jobs` processes."""
     variants = list(variants or VARIANTS)
     tmp = pathlib.Path(out or tempfile.mkdtemp(prefix="ft-campaign-"))
     tmp.mkdir(parents=True, exist_ok=True)
     visits = {v: baseline(v, tmp / "baseline") for v in variants}
-    rows = []
-    for i in range(trials):
-        v = variants[i % len(variants)]
-        rows.append(trial(v, seed * 100_003 + i, visits[v], tmp / "trials"))
+    work = [(variants[i % len(variants)], seed * 100_003 + i, visits[variants[i % len(variants)]], tmp / "trials")
+            for i in range(first, first + trials)]
+    if jobs > 1:
+        import multiprocessing
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            rows = pool.map(_one, work, chunksize=1)
+    else:
+        rows = [_one(j) for j in work]
     return dict(trials=rows, summary=summarize(rows))
 
 
+def expected(r) -> str:
+    """What decision 20 (c) and PR 510's hold say a one-fault trial should end in: "hold" (the build held and then
+    finished) for the lid or the E-stop in the layer loop with holds on; "" where either way is right."""
+    if len(r["faults"]) != 1 or not VARIANTS[r["variant"]]["hold"]:
+        return ""
+    kind, _, _, state = r["faults"][0]
+    if kind in ("lid", "estop") and state in LAYER_STATES:
+        return "hold"
+    return ""
+
+
+def outcome(r) -> str:
+    if r["result"] == "complete":
+        return f"complete, {r['holds']} hold(s)" if r["holds"] else "complete"
+    return f"ended: {r['fault']}" + (f" after {r['holds']} hold(s)" if r["holds"] else "")
+
+
 def summarize(rows) -> dict:
+    table = collections.defaultdict(collections.Counter)     # (kind, state) of a one-fault trial: its outcomes
+    misses = []
+    for r in rows:
+        if len(r["faults"]) == 1:
+            kind, _, _, state = r["faults"][0]
+            hold = "hold" if VARIANTS[r["variant"]]["hold"] else "no hold"
+            table[f"{kind} in {state} ({hold})"][outcome(r)] += 1
+        if expected(r) == "hold" and not (r["result"] == "complete" and r["holds"] >= 1):
+            misses.append(dict(variant=r["variant"], seed=r["seed"], faults=r["faults"], outcome=outcome(r)))
     by = collections.defaultdict(lambda: collections.Counter())
     react = collections.defaultdict(float)
     argon = collections.defaultdict(float)
@@ -368,6 +497,7 @@ def summarize(rows) -> dict:
             kinds[kind] += 1
             states[s] += 1
     return dict(by_variant={k: dict(v) for k, v in by.items()}, violations=sum(len(r["violations"]) for r in rows),
+                decision_20_misses=misses, one_fault_outcomes={k: dict(v) for k, v in sorted(table.items())},
                 worst_reaction_s={k: round(v, 2) for k, v in react.items()},
                 longest_argon_with_lid_open_s=dict(argon), faults_by_kind=dict(kinds),
                 faults_by_state=dict(states))
@@ -378,14 +508,17 @@ def main(argv=None):
     p.add_argument("--trials", type=int, default=100)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--out", default=None, help="a JSON file for the trials and the summary")
+    p.add_argument("--jobs", type=int, default=1, help="processes")
     a = p.parse_args(argv)
     t0 = time.time()
-    res = campaign(a.trials, a.seed)
+    res = campaign(a.trials, a.seed, jobs=a.jobs)
     res["summary"]["wall_s"] = round(time.time() - t0, 1)
     print(json.dumps(res["summary"], indent=1))
     for r in res["trials"]:
         for v in r["violations"]:
             print(f"VIOLATION {r['variant']} seed {r['seed']} faults {r['faults']}: {v}")
+    for m in res["summary"]["decision_20_misses"]:
+        print(f"DECISION 20 MISS {m}")
     if a.out:
         pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(a.out).write_text(json.dumps(res, indent=1, default=str))
