@@ -1,0 +1,1166 @@
+{
+ "base": "cea0178b",
+ "keepout_mm": 30.0,
+ "checks": {
+  "coupons": {
+   "before": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 216,
+      "by_rule": {
+       "RUN_SLOW": 212,
+       "MARK_SHORT": 4
+      },
+      "first_layer": {
+       "RUN_SLOW": 3,
+       "MARK_SHORT": 102
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 8,
+      "by_rule": {
+       "MARK_SHORT": 8
+      },
+      "first_layer": {
+       "MARK_SHORT": 19
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 298,
+      "by_rule": {
+       "RUN_SLOW": 294,
+       "MARK_SHORT": 4
+      },
+      "first_layer": {
+       "RUN_SLOW": 3,
+       "MARK_SHORT": 102
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 8,
+      "by_rule": {
+       "MARK_SHORT": 8
+      },
+      "first_layer": {
+       "MARK_SHORT": 19
+      },
+      "list_s": null
+     },
+     "layers": 500,
+     "vectors": 252486,
+     "keepout": {
+      "layers_inside": 500,
+      "first": "layer 0: 206 of 394 vectors within 30 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-11.86, -2.05) -> (-7.14, -2.05) mm"
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   },
+   "after30": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 864.18
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 855.34
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 864.18
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 855.34
+     },
+     "layers": 500,
+     "vectors": 138456,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   },
+   "after15": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 1992.06
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 1974.08
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 1992.06
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 1974.08
+     },
+     "layers": 500,
+     "vectors": 275078,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   }
+  },
+  "rung1": {
+   "before": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "layers": 1,
+     "vectors": 18,
+     "keepout": {
+      "layers_inside": 1,
+      "first": "layer 0: 9 of 16 vectors within 30 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-5.00, -0.75) -> (5.00, -0.75) mm"
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   },
+   "after30": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "layers": 1,
+     "vectors": 14,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   },
+   "after15": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.31
+     },
+     "layers": 1,
+     "vectors": 14,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   }
+  },
+  "rung2": {
+   "before": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "layers": 1,
+     "vectors": 25,
+     "keepout": {
+      "layers_inside": 1,
+      "first": "layer 0: 12 of 25 vectors within 30 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-4.50, -1.10) -> (4.50, -1.10) mm"
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   },
+   "after30": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "layers": 1,
+     "vectors": 15,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   },
+   "after15": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 0.17
+     },
+     "layers": 1,
+     "vectors": 15,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    }
+   }
+  },
+  "rung1_over300W": {
+   "after30": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "layers": 1,
+     "vectors": 4,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)",
+     "power_alone": true
+    }
+   },
+   "after15": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "layers": 1,
+     "vectors": 4,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)",
+     "power_alone": true
+    }
+   }
+  },
+  "rung2_over300W": {
+   "after30": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "layers": 1,
+     "vectors": 10,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)",
+     "power_alone": true
+    }
+   },
+   "after15": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 1,
+      "by_rule": {
+       "POWER": 1
+      },
+      "first_layer": {
+       "POWER": 0
+      },
+      "list_s": null
+     },
+     "layers": 1,
+     "vectors": 10,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)",
+     "power_alone": true
+    }
+   }
+  },
+  "t3": {
+   "before": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 366,
+      "by_rule": {
+       "GATE_LONG": 282,
+       "RUN_SLOW": 72,
+       "MARK_SHORT": 12
+      },
+      "first_layer": {
+       "GATE_LONG": 0,
+       "RUN_SLOW": 8,
+       "MARK_SHORT": 18
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 366,
+      "by_rule": {
+       "GATE_LONG": 348,
+       "MARK_SHORT": 18
+      },
+      "first_layer": {
+       "GATE_LONG": 0,
+       "MARK_SHORT": 18
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 366,
+      "by_rule": {
+       "GATE_LONG": 215,
+       "RUN_SLOW": 133,
+       "MARK_SHORT": 18
+      },
+      "first_layer": {
+       "GATE_LONG": 0,
+       "RUN_SLOW": 2,
+       "MARK_SHORT": 18
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 366,
+      "by_rule": {
+       "GATE_LONG": 342,
+       "MARK_SHORT": 24
+      },
+      "first_layer": {
+       "GATE_LONG": 0,
+       "MARK_SHORT": 18
+      },
+      "list_s": null
+     },
+     "layers": 366,
+     "vectors": 666456,
+     "keepout": {
+      "layers_inside": 366,
+      "first": "layer 0: 130 of 396 vectors within 30 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-51.86, -1.15) -> (51.86, -1.15) mm"
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    },
+    "JP2 fitted 0.43 s": {
+     "stored/rtc": {
+      "refused": 84,
+      "by_rule": {
+       "RUN_SLOW": 72,
+       "MARK_SHORT": 12
+      },
+      "first_layer": {
+       "RUN_SLOW": 8,
+       "MARK_SHORT": 18
+      },
+      "list_s": null
+     },
+     "stored/sky": {
+      "refused": 18,
+      "by_rule": {
+       "MARK_SHORT": 18
+      },
+      "first_layer": {
+       "MARK_SHORT": 18
+      },
+      "list_s": null
+     },
+     "handed_over/rtc": {
+      "refused": 242,
+      "by_rule": {
+       "RUN_SLOW": 212,
+       "MARK_SHORT": 30
+      },
+      "first_layer": {
+       "RUN_SLOW": 1,
+       "MARK_SHORT": 12
+      },
+      "list_s": null
+     },
+     "handed_over/sky": {
+      "refused": 48,
+      "by_rule": {
+       "MARK_SHORT": 48
+      },
+      "first_layer": {
+       "MARK_SHORT": 12
+      },
+      "list_s": null
+     },
+     "layers": 366,
+     "vectors": 666456,
+     "keepout": {
+      "layers_inside": 366,
+      "first": "layer 0: 130 of 396 vectors within 30 mm of the lens axis at (0, -30) (back-reflection keep-out); the first (-51.86, -1.15) -> (51.86, -1.15) mm"
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": false,
+     "board": "JP2 fitted, measured 0.43 s"
+    }
+   },
+   "after30": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9995.02
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9953.19
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9995.02
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9953.19
+     },
+     "layers": 366,
+     "vectors": 534014,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    },
+    "JP2 fitted 0.43 s": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9995.02
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9953.19
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9995.02
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 9953.19
+     },
+     "layers": 366,
+     "vectors": 534014,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 30.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "JP2 fitted, measured 0.43 s"
+    }
+   },
+   "after15": {
+    "built-in": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 15008.27
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 14943.49
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 15008.27
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 14943.49
+     },
+     "layers": 366,
+     "vectors": 816525,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "built-in block (JP2 open, 75.3 ms)"
+    },
+    "JP2 fitted 0.43 s": {
+     "stored/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 15008.27
+     },
+     "stored/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 14943.49
+     },
+     "handed_over/rtc": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 15008.27
+     },
+     "handed_over/sky": {
+      "refused": 0,
+      "by_rule": {},
+      "first_layer": {},
+      "list_s": 14943.49
+     },
+     "layers": 366,
+     "vectors": 816525,
+     "keepout": {
+      "layers_inside": 0,
+      "first": null
+     },
+     "keepout_mm": 15.0,
+     "backref_rules": {
+      "layers_refused": 0,
+      "by_rule": {},
+      "first": {}
+     },
+     "passes": true,
+     "board": "JP2 fitted, measured 0.43 s"
+    }
+   }
+  }
+ },
+ "times": {
+  "coupons": {
+   "before": {
+    "layers": 500,
+    "parts": 5,
+    "hatch_vectors_turned": 134354,
+    "list_s_mean": 3.396119540000021,
+    "list_s_total": 1698.0597700000103,
+    "list_s_mean_handed_over": 4.035427480000025,
+    "list_s_total_handed_over": 2017.7137400000124,
+    "build_mm": 10.0,
+    "build_layers": 333,
+    "recoat_s": 3.0669564358893706,
+    "build_h": 0.5978261397642131,
+    "build_h_handed_over": 0.6569859758753247
+   },
+   "after30": {
+    "layers": 500,
+    "parts": 3,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 1.77460684000001,
+    "list_s_total": 887.303420000005,
+    "list_s_mean_handed_over": 1.77460684000001,
+    "list_s_total_handed_over": 887.303420000005,
+    "build_mm": 10.0,
+    "build_layers": 333,
+    "recoat_s": 3.0669564358893706,
+    "build_h": 0.4478448730975455,
+    "build_h_handed_over": 0.4478448730975455
+   },
+   "after15": {
+    "layers": 500,
+    "parts": 5,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 4.029971180000024,
+    "list_s_total": 2014.985590000012,
+    "list_s_mean_handed_over": 4.029971180000024,
+    "list_s_total_handed_over": 2014.985590000012,
+    "build_mm": 10.0,
+    "build_layers": 333,
+    "recoat_s": 3.0669564358893706,
+    "build_h": 0.6564789286531023,
+    "build_h_handed_over": 0.6564789286531023
+   }
+  },
+  "rung1": {
+   "before": {
+    "layers": 1,
+    "parts": 18,
+    "hatch_vectors_turned": 18,
+    "list_s_mean": 0.44176999999999994,
+    "list_s_total": 0.44176999999999994,
+    "list_s_mean_handed_over": 0.46519999999999995,
+    "list_s_total_handed_over": 0.46519999999999995
+   },
+   "after30": {
+    "layers": 1,
+    "parts": 14,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.35702999999999996,
+    "list_s_total": 0.35702999999999996,
+    "list_s_mean_handed_over": 0.35702999999999996,
+    "list_s_total_handed_over": 0.35702999999999996
+   },
+   "after15": {
+    "layers": 1,
+    "parts": 14,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.35702999999999996,
+    "list_s_total": 0.35702999999999996,
+    "list_s_mean_handed_over": 0.35702999999999996,
+    "list_s_total_handed_over": 0.35702999999999996
+   }
+  },
+  "rung2": {
+   "before": {
+    "layers": 1,
+    "parts": 25,
+    "hatch_vectors_turned": 25,
+    "list_s_mean": 0.31739999999999996,
+    "list_s_total": 0.31739999999999996,
+    "list_s_mean_handed_over": 0.34823999999999977,
+    "list_s_total_handed_over": 0.34823999999999977
+   },
+   "after30": {
+    "layers": 1,
+    "parts": 15,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.21328999999999995,
+    "list_s_total": 0.21328999999999995,
+    "list_s_mean_handed_over": 0.21328999999999995,
+    "list_s_total_handed_over": 0.21328999999999995
+   },
+   "after15": {
+    "layers": 1,
+    "parts": 15,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.21328999999999995,
+    "list_s_total": 0.21328999999999995,
+    "list_s_mean_handed_over": 0.21328999999999995,
+    "list_s_total_handed_over": 0.21328999999999995
+   }
+  },
+  "rung1_over300W": {
+   "after30": {
+    "layers": 1,
+    "parts": 4,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.13903,
+    "list_s_total": 0.13903,
+    "list_s_mean_handed_over": 0.13903,
+    "list_s_total_handed_over": 0.13903
+   },
+   "after15": {
+    "layers": 1,
+    "parts": 4,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.13903,
+    "list_s_total": 0.13903,
+    "list_s_mean_handed_over": 0.13903,
+    "list_s_total_handed_over": 0.13903
+   }
+  },
+  "rung2_over300W": {
+   "after30": {
+    "layers": 1,
+    "parts": 10,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.15993,
+    "list_s_total": 0.15993,
+    "list_s_mean_handed_over": 0.15993,
+    "list_s_total_handed_over": 0.15993
+   },
+   "after15": {
+    "layers": 1,
+    "parts": 10,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 0.15993,
+    "list_s_total": 0.15993,
+    "list_s_mean_handed_over": 0.15993,
+    "list_s_total_handed_over": 0.15993
+   }
+  },
+  "t3": {
+   "before": {
+    "layers": 366,
+    "parts": 3,
+    "hatch_vectors_turned": 403462,
+    "list_s_mean": 34.29251857923567,
+    "list_s_total": 12551.061800000254,
+    "list_s_mean_handed_over": 41.0482392349718,
+    "list_s_total_handed_over": 15023.655559999681,
+    "build_mm": 11.0,
+    "build_layers": 366,
+    "recoat_s": 5.631956435889371,
+    "build_h": 4.058988293204378,
+    "build_h_handed_over": 4.74581989320422
+   },
+   "after30": {
+    "layers": 366,
+    "parts": 2,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 27.356306994535966,
+    "list_s_total": 10012.408360000163,
+    "list_s_mean_handed_over": 27.356306994535966,
+    "list_s_total_handed_over": 10012.408360000163,
+    "build_mm": 11.0,
+    "build_layers": 366,
+    "recoat_s": 5.631956435889371,
+    "build_h": 3.3538067820932422,
+    "build_h_handed_over": 3.3538067820932422
+   },
+   "after15": {
+    "layers": 366,
+    "parts": 3,
+    "hatch_vectors_turned": 0,
+    "list_s_mean": 41.05296352458928,
+    "list_s_total": 15025.384649999676,
+    "list_s_mean_handed_over": 41.05296352458928,
+    "list_s_total_handed_over": 15025.384649999676,
+    "build_mm": 11.0,
+    "build_layers": 366,
+    "recoat_s": 5.631956435889371,
+    "build_h": 4.746300195981996,
+    "build_h_handed_over": 4.746300195981996
+   }
+  }
+ }
+}
