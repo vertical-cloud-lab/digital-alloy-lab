@@ -624,8 +624,8 @@ class Supervisor:
         valves and the trace sample shut while it is open (the room O2 monitor still watches); once it is closed again
         the idle flow comes back (the bleed, or the loop at rest), and the trace cell stays shut until the resume's
         purge opens it: the box has had air in it. (Without the percent sensor the resume vents the box first,
-        _air_first: by then the idle flow may have made it inert again.) A lid lifted for less than that keeps the box inert, and the scan
-        board's permit, which needs the sample valve open, stays latched.
+        _air_first: by then the idle flow may have made it inert again.) A lid lifted for less than that keeps the box
+        inert, and the scan board's permit, which needs the sample valve open, stays latched.
 
         where="cool-down": the same rule in the cool-down after a build (up to 4 h until the plate is under
         open_plate_C), where the lid is not a fault (the fault campaign: a lid opened there ran the idle flow into the
@@ -1163,7 +1163,8 @@ class Supervisor:
                 self.set_out("TRACE_SAMPLE", True)      # the trace cell sees the box only once it is near its range
                 opened["here"] = True
                 self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %" if g.pct_fitted else
-                               f"trace O2 cell sampling {now - t_purge:.0f} s into the purge (no percent sensor: on time)")
+                               f"trace O2 cell sampling {now - t_purge:.0f} s into the purge "
+                               "(no percent sensor: on time)")
             if self.cfg.overlap_heat_with_purge and not self.heating and pct * 1e4 < g.heat_below_ppm:
                 self.heaters(True)
             if not self.outputs.get("TRACE_SAMPLE", False):

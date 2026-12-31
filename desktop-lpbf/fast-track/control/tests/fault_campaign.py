@@ -463,7 +463,8 @@ def take_up(rng, sup, m, clock, mon, out, begin, finish):
     """A build that ended (holds off, or a fault that isn't held) is taken up from its state file, as `python -m ftctl
     resume` does it (__main__.cmd_resume): a new run, <name>-r1, from the layer that was under way, on the same machine,
     after the program has been gone POST_S. Its gate (the key off and on, SAFETY RESET) comes before anything moves or
-    heats. One or two new faults fall in the take-up's first TAKE_UP_S. Returns None where resume wouldn't take it up."""
+    heats. One or two new faults fall in the take-up's first TAKE_UP_S. Returns None where resume wouldn't take it
+    up."""
     sp = pathlib.Path(sup.state_path)
     try:
         st = json.loads(sp.read_text())

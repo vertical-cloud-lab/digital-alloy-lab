@@ -301,9 +301,9 @@ def _codes(sup, *codes):
 def test_a_take_up_without_the_percent_sensor_vents_first_and_finishes(rig):
     """Found by the campaign's take-ups (seed 500024, and four more of 40 trials): FT-1 as bought, holds off, a build
     ended by the lid and taken up from its state file 25 min later. The box was still inert under the idle flow, the
-    take-up's purge opened the trace cell on time, the cell read the box's 154 ppm, and the program called it a cell
-    that isn't sampling: O2_HIGH, and the take-up ended. Now the take-up lets the plate cool under open_plate_C on the
-    idle flow, vents the box (Gas.air_first_s) and purges from air, and the build finishes."""
+    take-up's purge opened the trace cell on time, the cell read the box's 150 ppm or so, and the program called it a
+    cell that isn't sampling: O2_HIGH, and the take-up ended. Now the take-up lets the plate cool under open_plate_C on
+    the idle flow, vents the box (Gas.air_first_s) and purges from air, and the build finishes."""
     r = rig(_no_pct(hold=False))
     r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, lambda w2: setattr(w2, "lid_closed", False)))
     r.w.on_layer(1, lambda w: w.at(w.clock.now() + 30.0, lambda w2: setattr(w2, "lid_closed", True)))
@@ -325,8 +325,8 @@ def test_a_lid_hold_resumed_late_without_the_percent_sensor_vents_first(rig):
     """Decision 20 (c) on FT-1 as bought: the lid open 5 min in a layer (the hold shuts the argon and the trace cell
     after Hold.lid_gas_s), then closed, and the resume asked 30 min later, when the idle flow has made the box inert
     again. Before the fix the resume's purge opened the cell on time onto the inert box and held a second time on a
-    false O2_HIGH, "it isn't seeing the box", and only a second resume went on (the campaign counted it a pass: complete,
-    with a hold). Now the resume vents first, and the build finishes on the lid's hold alone."""
+    false O2_HIGH, "it isn't seeing the box", and only a second resume went on (the campaign counted it a pass:
+    complete, with a hold). Now the resume vents first, and the build finishes on the lid's hold alone."""
     r = rig(_no_pct(hold=True))
     r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, lambda w2: setattr(w2, "lid_closed", False)))
     r.w.on_layer(1, lambda w: w.at(w.clock.now() + 300.0, lambda w2: setattr(w2, "lid_closed", True)))
