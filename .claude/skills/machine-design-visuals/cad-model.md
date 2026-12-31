@@ -1,6 +1,6 @@
 # A parametric CAD model that every check imports
 
-**Contents:** [The model](#the-model) · [Bought parts](#bought-parts) · [Interference sweep](#interference-sweep) · [Build animations](#build-animations) · [Audit what was drawn](#audit-what-was-drawn) · [Motion from real data](#motion-from-real-data) · [Rendering](#rendering) · [In the worked example](#in-the-worked-example)
+**Contents:** [The model](#the-model) · [Bought parts](#bought-parts) · [Interference sweep](#interference-sweep) · [Build animations](#build-animations) · [Audit what was drawn](#audit-what-was-drawn) · [Motion from real data](#motion-from-real-data) · [Rendering](#rendering)
 
 Build the machine once, as code (CadQuery 2.8 on Python 3.12 here), and have every analysis, table, picture and video
 build it from that code in memory. A number copied into a separate script goes stale at the first design change.
@@ -108,13 +108,5 @@ people and tools; an audit that covered only the arms reported zero and was wron
   a frame. Current imageio reads `duration` in milliseconds: `imageio.mimsave(path, frames, duration=120, loop=0)`.
   `duration=0.12` stores a 0 ms delay, so check the delay in the written file.
 - Make a contact sheet (a few frames per chapter) and look at it before anything is uploaded.
-
-## In the worked example
-
-The model grew from about 120 to 276 parts. The first low layout had about 20 clashes, one a door hinge angle with the
-wrong sign, and none in any state or sweep for the three plate sizes after the fixes; the sweep took 0.5-6 min for
-118-276 parts (21 min in one re-run). Re-run after the window was drawn as the bought part, the sweep found the
-f-theta lens's nose 161 mm³ inside its riser. In the two-robot build video, three audit rounds took the busiest
-chapter from 209 pairs, some over 100 mm deep, to no real clipping.
 
 Source scripts: [model](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/cad/lpbf_low.py), [interference](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/interference.py), [build render](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/cad/render_build.py), [frame audit](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/cad/robotbuild/scene_audit.py), [video QA](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/cad/robotbuild/video_qa.py), [G-code simulation](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/cad/robotbuild/gcode_sim.py)

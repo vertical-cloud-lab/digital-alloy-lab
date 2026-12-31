@@ -1,6 +1,6 @@
 # Structural, modal and thermal FEA with gmsh and CalculiX
 
-**Contents:** [What to do](#what-to-do-and-why) · [Setup](#setup) · [Solvers and memory](#solvers-and-memory) · [Idealizations](#idealizations-that-bias-results) · [Checks](#checks-before-trusting-a-result) · [Pictures](#pictures) · [Rules of thumb](#limits-that-are-rules-of-thumb) · [Worked example](#in-the-worked-example)
+**Contents:** [What to do](#what-to-do-and-why) · [Setup](#setup) · [Solvers and memory](#solvers-and-memory) · [Idealizations](#idealizations-that-bias-results) · [Checks](#checks-before-trusting-a-result) · [Pictures](#pictures) · [Rules of thumb](#limits-that-are-rules-of-thumb)
 
 An optional recipe for stress, deflection, natural-frequency and heat-flow checks: a chamber under vacuum, a furnace
 shell and its heater block, a gantry, an optics bridge, a manifold block. Run it where a handbook estimate (Roark,
@@ -103,13 +103,5 @@ is a rule of thumb: no published limit for laser-scanner optics mounts was found
 first mode well above 100 Hz because floor vibration is mostly 1-100 Hz, and a scanner loads its own mount with
 reaction torque at its scan and hatch rates, tens to hundreds of hertz, so 100 Hz can sit inside the machine's own
 excitation band. Compare the modes with every excitation the machine has (scan and motor step rates, fans, pumps).
-
-## In the worked example
-
-On a desktop laser powder bed fusion machine the first layout failed twice and was fixed: a recoater blade sagged
-17 µm against a 5 µm limit, and an optics bridge's first mode was 79 Hz against 100 Hz. Thermal runs changed the
-heaters (1-2 × 40 W never reached 200 °C) and a 0.10 mm clearance that went to −36 µm when hot. Full re-runs found a
-lid safety factor of 5.8, not 18, and a blade sag of 5.1 µm, past its limit. Force-controlled latches showed the door
-lifting off its seal (9-15 % squeeze, not 23-25 %), and bolted joints as springs took a gantry from 62 to 44-54 Hz.
 
 Source scripts: [fea.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/fea/fea.py), [render_fea.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/fea/render_fea.py), [thermal_module.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/thermal_module.py), [hotswap_fea.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/hotswap/hotswap_fea.py) (compression-only supports), [door_seal_fea.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/seals/door_seal_fea.py) (force-controlled latches), [ft_joints.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/555a01d39707b8a14c54dfca2646d21931631c85/desktop-lpbf/fast-track/analysis/fea/ft_joints.py) (joints as springs), [ft_thermal.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/555a01d39707b8a14c54dfca2646d21931631c85/desktop-lpbf/fast-track/analysis/fea/ft_thermal.py) (own thermal solver)

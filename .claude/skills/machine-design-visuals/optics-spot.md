@@ -1,6 +1,6 @@
 # Laser beam path: spot size, focus and apertures
 
-**Contents:** [What to do](#what-to-do-and-why) · [Inputs](#inputs) · [Formulas](#formulas) · [The assert](#the-assert) · [Choosing among options](#choosing-among-options) · [Other checks](#other-checks-in-the-same-script) · [Worked example](#in-the-worked-example)
+**Contents:** [What to do](#what-to-do-and-why) · [Inputs](#inputs) · [Formulas](#formulas) · [The assert](#the-assert) · [Choosing among options](#choosing-among-options) · [Other checks](#other-checks-in-the-same-script)
 
 An optional recipe for following a laser beam from its fiber to the work plane before buying the optics or machining
 the parts that hold them: a scanner over a powder bed, a beam heating a sample through a furnace or vacuum window, a
@@ -81,13 +81,5 @@ design stand-ins to the published specs to bound its behavior, or ask the maker 
 
 **Untested:** no beam profile, burn test or Z-scan was made; the vendor's mode-field diameter, back-reflection limit
 and CW ratings were not confirmed; the thermal lens rests on assumed absorption; nobody has reviewed the safety numbers.
-
-## In the worked example
-
-A 500 W single-mode fiber laser, a scanner and an f = 160 mm f-theta lens over a desktop LPBF build plate. The planned
-5 mm beam gave a 48 µm spot, not the 75 µm assumed. The window and cover slide put the focus 3.4 mm below the powder
-(3.58 mm with the glass as bought), so the lens went up on shims, tied to the computed shift by the assert. The scanner
-riser had no hole for the beam, and after the raise the lens nose hit its new bore. A field stop clipped the field's
-edge on the larger plates. A 2.5 mm beam (96 µm) was chosen: a 1 mm focus error grows it 1 %, the 48 µm spot 19 %.
 
 Source scripts: [beam_path.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/43c20a44971d868051dc584b0df484d9d1e380ee/desktop-lpbf/analysis/optics/beam_path.py), [thermal_lens.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/05a9d7d84402d6eb96baa55ebe768a66a0a7b5af/desktop-lpbf/analysis/optics/thermal_lens.py), [thermal_lens_ccx.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/05a9d7d84402d6eb96baa55ebe768a66a0a7b5af/desktop-lpbf/analysis/optics/thermal_lens_ccx.py), [ftheta.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/bd6ecc84036dd9815fedface22512f63ffd99e16/desktop-lpbf/analysis/monitoring/optics/ftheta.py), [raytrace.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/bd6ecc84036dd9815fedface22512f63ffd99e16/desktop-lpbf/analysis/monitoring/optics/raytrace.py)

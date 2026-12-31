@@ -1,6 +1,6 @@
 # Checking interlock and safety logic exhaustively
 
-**Contents:** [The logic as a function](#the-logic-as-a-function) · [Single faults](#single-faults) · [Relay chains and fault masking](#relay-chains-and-fault-masking) · [Terms and architecture](#terms-and-architecture) · [Laser hazard numbers](#laser-hazard-numbers) · [Tests, pictures, limits](#tests-pictures-limits) · [In the worked example](#in-the-worked-example)
+**Contents:** [The logic as a function](#the-logic-as-a-function) · [Single faults](#single-faults) · [Relay chains and fault masking](#relay-chains-and-fault-masking) · [Terms and architecture](#terms-and-architecture) · [Laser hazard numbers](#laser-hazard-numbers) · [Tests, pictures, limits](#tests-pictures-limits)
 
 Safety logic is small enough to check completely. Write the intended logic as a function of every input, enumerate
 every combination, inject every single fault, and pin the results in tests. Expect the first run to fail: finding
@@ -100,14 +100,5 @@ These are inputs to the safety officer's evaluation, not a substitute for it.
 - Say what was not checked: the real controller program and its response and test-pulse timing; common-cause faults;
   the PL itself (without B10d or MTTFd values, "PL d, Category 3" is a target, not a result); the relay's and the
   hazard source's interlock pins as measured on the units; the wired machine.
-
-## In the worked example
-
-The controller model had 24 inputs (16,777,216 cases) and 49 single faults. The first single-fault run failed twice:
-with its one servo contactor welded, nothing safety-rated stopped the motors, whose drives had no safe torque off
-(fix: a second contactor in series, both read back); a welded over-temperature limit relay went unnoticed (fix: the
-PLC's own reading as a diverse input, cross-checked). The fast-track relay chain showed two coded lid switches
-masking each other; it moved to one direct-opening switch and a daily proof test. Nothing was wired, powered or
-reviewed by the safety officer.
 
 Source scripts: [controller logic](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/bf3cf70edcd53661e0cba60f14bf16f94e602a7b/desktop-lpbf/analysis/electrical/interlock_logic.py), [relay chain](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0c030f2c809925668ac47d6f35d1c62668bc83d9/desktop-lpbf/fast-track/control/ftctl/interlock.py) and [its tests](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0c030f2c809925668ac47d6f35d1c62668bc83d9/desktop-lpbf/fast-track/control/tests/test_interlock.py), [ladder](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7b67c4686e7f55fc203e4e45baa8109978eebd4c/desktop-lpbf/fast-track/control/diagrams/draw.py), [laser numbers](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8ab137ae0d8492656b51445482cf2045f59a497a/desktop-lpbf/fast-track/day0/lso_numbers.py)

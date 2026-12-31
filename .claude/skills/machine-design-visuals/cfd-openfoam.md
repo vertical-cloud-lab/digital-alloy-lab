@@ -1,6 +1,6 @@
 # Gas flow with OpenFOAM
 
-**Contents:** [What to do](#what-to-do-and-why) · [Building the case](#building-the-case) · [Running it](#running-it) · [Mesh and convergence](#mesh-comparison-and-convergence) · [Velocities](#reporting-velocities) · [Post-processing](#post-processing-without-paraview) · [Worked example](#in-the-worked-example)
+**Contents:** [What to do](#what-to-do-and-why) · [Building the case](#building-the-case) · [Running it](#running-it) · [Mesh and convergence](#mesh-comparison-and-convergence) · [Velocities](#reporting-velocities) · [Post-processing](#post-processing-without-paraview)
 
 An optional recipe for checking a gas flow before making the parts that shape it: a shielding or cross-flow jet over a
 work zone, the purge of a chamber or glovebox, flow through a furnace tube or a manifold, the pressure a blower must
@@ -92,14 +92,5 @@ pyvista's `OpenFOAMReader` reads the case through an empty `case.foam` file. On 
 the rectilinear grid and sample with scipy's `RegularGridInterpolator`; on a snappyHexMesh mesh, `sample` onto a
 pyvista `RectilinearGrid`. Then matplotlib (`Agg`): speed maps with `streamplot` at fixed heights, a mid-plane section,
 floor shear with the pick-up thresholds as `tricontour` lines, particle fates, and coarse and fine profiles on one axis.
-
-## In the worked example
-
-At the design flow (115 L/min of argon) the cross-flow over a desktop LPBF machine's build plate averaged 1.5 m/s at
-3 mm, and none of the plate reached the 2.5 m/s target; above about 20 mm one slow vortex filled the chamber. More flow
-alone would have lifted the powder (bed shear grows about as Q^1.8, an estimate), so the fix was screened slots, a
-larger outlet and 200 + 40 L/min, giving 2.6-3.3 m/s at 3 mm. The two meshes agreed within 1.3 % on pressure drop and
-24 % at the jet's edge, and the conclusion held on both. The case writer kept the outlet at its old end after a
-redesign, until it was changed to read the outlet from the model. Nothing has been measured.
 
 Source scripts: [make_case.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/cfd/make_case.py) (box grid from parameters), [run_case.sh](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/cfd/run_case.sh), [post.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/cfd/post.py), [geom.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/555a01d39707b8a14c54dfca2646d21931631c85/desktop-lpbf/fast-track/analysis/cfd/geom.py) and [run_case.sh](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/555a01d39707b8a14c54dfca2646d21931631c85/desktop-lpbf/fast-track/analysis/cfd/run_case.sh) (STL and snappyHexMesh)

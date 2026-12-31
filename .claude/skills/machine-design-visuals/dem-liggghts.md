@@ -1,6 +1,6 @@
 # Granular flow with LIGGGHTS DEM
 
-**Contents:** [When it is worth it](#when-it-is-worth-it) · [Model](#model) · [Sweep and run](#sweep-and-run) · [Forces](#forces-against-measured-data) · [Pictures](#pictures) · [Before trusting it](#before-trusting-it) · [Worked example](#in-the-worked-example)
+**Contents:** [When it is worth it](#when-it-is-worth-it) · [Model](#model) · [Sweep and run](#sweep-and-run) · [Forces](#forces-against-measured-data) · [Pictures](#pictures) · [Before trusting it](#before-trusting-it)
 
 An optional recipe for powder or grains moving through a machine (a blade spreading a layer, a hopper or doser
 emptying, a feeder or a mixer) with the discrete element method (DEM) in LIGGGHTS.
@@ -75,13 +75,5 @@ If you write GIFs with imageio instead, current versions read `duration` in mill
 
 A stiffer run (packing and coverage rose with stiffness, so softened values are lower bounds), a second seed, and
 weighings on hardware: the deposit per pass at several gaps and speeds, cold and at working temperature.
-
-## In the worked example
-
-A recoater on a desktop LPBF machine, AlSi10Mg-type powder (D50 36 µm, size distribution assumed). A 60 µm gap covered
-about half the plate, with holes; 100 µm covered 70-77 %. Cohesion mattered more than speed: Γ 0.2 to 1.0 halved the
-packing. The layer came out finer than the feed. Blade loads of 3 mN or less sat 15-100 times under the published
-measurement and far under the FEA's 10 N blade load, which became a jam load. The theory script found the plate rises
-112 µm at 200 °C, so a gap zeroed cold would strike: zero it hot. Nothing has been checked on hardware.
 
 Source scripts: [dem_spread.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ef58e3d33c1cbd6397e61f58c1b6cf7007d0b713/desktop-lpbf/analysis/powder/dem_spread.py), [dem_figures.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ef58e3d33c1cbd6397e61f58c1b6cf7007d0b713/desktop-lpbf/analysis/powder/dem_figures.py), [powder_theory.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ef58e3d33c1cbd6397e61f58c1b6cf7007d0b713/desktop-lpbf/analysis/powder/powder_theory.py), [an input as run](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ef58e3d33c1cbd6397e61f58c1b6cf7007d0b713/desktop-lpbf/analysis/powder/inputs/in.g100_v50_low)

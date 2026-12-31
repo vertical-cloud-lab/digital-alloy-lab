@@ -1,6 +1,6 @@
 # Worked example: a desktop LPBF machine, checked before anything was built
 
-**Contents:** [The machine](#the-machine) · [Checks in the order they ran](#checks-in-the-order-they-ran) · [Wrong numbers the checks caught](#wrong-numbers-the-checks-caught) · [How the visuals were made](#how-the-visuals-were-made) · [How the requests were phrased](#how-the-requests-were-phrased)
+**Contents:** [The machine](#the-machine) · [Checks in the order they ran](#checks-in-the-order-they-ran) · [Wrong numbers the checks caught](#wrong-numbers-the-checks-caught) · [How the visuals were made](#how-the-visuals-were-made) · [Results by reference file](#results-by-reference-file)
 
 **Nothing was built.** No part of this design was bought or made, no shop quoted it, no laser safety officer or
 electrician reviewed it, and no model was checked against hardware. Every number here is a design estimate.
@@ -75,12 +75,35 @@ Most were caught by a second route: a re-run, a less flattering idealization, a 
 - Each upload said that nothing had been built, quoted by a shop or reviewed by the laser safety officer. Major
   versions went up public, partial ones unlisted.
 
-## How the requests were phrased
+## Results by reference file
 
-Four habits marked the requests that worked. They gave a time budget of several hours and asked for a plan first; a
-request with neither got a 35-minute pass. They gave acceptance tests instead of adjectives: no real clipping in any
-chapter at the same 1.5 mm threshold, or at least 1920×1080 with nothing uncanny about the person, each closed its
-problem in one round, where a complaint that the person looked weird took three. They pasted expert feedback whole, as
-with the machinist's review, which moved the design further than the agent's own review had. And they handed back the
-agent's own not-done list with a request to do it, so the next request could be one line. New topics got their own
-pull requests.
+What each recipe found on this machine, beyond the table above. None of it was checked on hardware.
+
+- **CAD model** (`cad-model.md`): grew from about 120 to 276 parts, with no clashes in any state or sweep for the three
+  plate sizes after the fixes; a sweep took 0.5-6 min for 118-276 parts. Three audit rounds took the build video's
+  busiest chapter from 209 clashing pairs, some over 100 mm deep, to no real clipping.
+- **FEA** (`fea-calculix.md`): the first layout failed twice and was fixed: a recoater blade sagged 17 µm against a
+  5 µm limit, and the optics bridge's first mode was 79 Hz against 100 Hz.
+- **CFD** (`cfd-openfoam.md`): at 115 L/min of argon one slow vortex filled the chamber above about 20 mm. More flow
+  alone would have lifted the powder (bed shear grows about as Q^1.8, an estimate), so the fix was screened slots, a
+  larger outlet and 200 + 40 L/min, giving 2.6-3.3 m/s at 3 mm. Two meshes agreed within 1.3 % on pressure drop and
+  24 % at the jet's edge, and the conclusion held on both.
+- **DEM** (`dem-liggghts.md`): AlSi10Mg-type powder, D50 36 µm (size distribution assumed). A 60 µm gap covered about
+  half the plate, with holes; 100 µm covered 70-77 %. Cohesion mattered more than speed (Γ 0.2 to 1.0 halved the
+  packing), and the layer came out finer than the feed.
+- **Robot** (`robot-mujoco.md`): a UR12e with a Robotiq 2F-85 gripper and a RealSense D405 on a MiR250 base passed all
+  14 tending jobs on one plate size, and the module swap passed on all three sizes (closest approach 0.5 mm, 52-55 % of
+  a wrist joint's torque limit, 26 s). Getting there added a grip block and fins, cranked plate fingers, latch
+  cylinders, handles and a door actuator (the self-closing door free-fell to 1.7 m/s). Still open: the swap needs
+  106 N out and 158 N in, over the arm's 100 N force mode.
+- **Optics** (`optics-spot.md`): with the glass as bought the focus moved 3.58 mm, so the lens went up on shims tied to
+  the computed shift by an assert. The scanner riser had no hole for the beam, the raised lens's nose hit its new bore,
+  and a field stop clipped the field's edge on the larger plates. A 2.5 mm beam (96 µm spot) was chosen: a 1 mm focus
+  error grows it 1 %, the 48 µm spot 19 %.
+- **Melt pool** (`melt-pool.md`): a 3D conduction solve with A 0.35 matched six published widths within −9 to +10 %,
+  but A had been fitted on those widths; Rosenthal and Eagar-Tsai with A from a formula came out 14-44 % narrow.
+  Eagar-Tsai fitted on 15 tracks from three papers gave A 0.20 (rms log error 0.17). Widths matched while Gan's keyhole
+  depth was 1.8-3.2 times the measured one.
+- **Interlocks** (`interlock-check.md`): 24 inputs (16,777,216 cases) and 49 single faults. The fixes were a second
+  servo contactor in series, both read back; the PLC's own reading as a diverse input, cross-checked against the
+  over-temperature limit relay; and, in the fast-track relay chain, one direct-opening lid switch with a daily proof test.

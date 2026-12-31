@@ -1,6 +1,6 @@
 # Can a robot or a person do every operation? (MuJoCo, FCL, IK, RRT-Connect)
 
-**Contents:** [Which tool decides what](#which-tool-decides-what) · [Mechanisms in MuJoCo](#mechanisms-in-mujoco) · [The arm: reach, collisions, torques](#the-arm-reach-collisions-torques) · [Two arms, and people](#two-arms-and-people) · [Gotchas](#gotchas) · [Renders](#renders) · [In the worked example](#in-the-worked-example)
+**Contents:** [Which tool decides what](#which-tool-decides-what) · [Mechanisms in MuJoCo](#mechanisms-in-mujoco) · [The arm: reach, collisions, torques](#the-arm-reach-collisions-torques) · [Two arms, and people](#two-arms-and-people) · [Gotchas](#gotchas) · [Renders](#renders)
 
 If a robot or a person must load, swap, open, empty, clean or assemble anything on the machine, check each of those
 operations against the machine model before building: reach, collisions over the whole motion, joint torques and
@@ -92,14 +92,6 @@ As run with MuJoCo 4.0.1 and CoACD 1.0.14:
 - FCL scenes: pyvista off screen under `xvfb-run -a`, same sizes, plus a 960×720 still of the first collision frame,
   else the tightest. Current imageio reads GIF `duration` in milliseconds (`duration=120`).
 - Run each scene under a memory cap with `OMP_NUM_THREADS=1`.
-
-## In the worked example
-
-A UR12e with a Robotiq 2F-85 gripper and a RealSense D405 camera, on a MiR250 base, passed all 14 tending jobs on one
-plate size, and the module swap passed on all three sizes at the first base position: closest approach 0.5 mm, 52-55 %
-of a wrist joint's torque limit, 26 s of robot time. Getting there changed the machine: a grip block and fins, cranked
-plate fingers, latch cylinders, handles, and a door actuator (the self-closing door free-fell to 1.7 m/s, and no arm
-path could close it). Still open: the swap needs 106 N out and 158 N in, over the arm's 100 N force mode.
 
 **Untested:** arm dynamics (only static torques were computed), the clamps' pull-in, a toggle clamp, and GPU rendering.
 

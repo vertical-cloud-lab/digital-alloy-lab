@@ -1,6 +1,6 @@
 # Checking a melt-pool model against published single tracks
 
-**Contents:** [What to do](#what-to-do-and-why) · [Models](#models-cheapest-first) · [Thresholds](#thresholds-and-their-conventions) · [Procedure](#procedure) · [Cost](#cost) · [Worked example](#in-the-worked-example)
+**Contents:** [What to do](#what-to-do-and-why) · [Models](#models-cheapest-first) · [Thresholds](#thresholds-and-their-conventions) · [Procedure](#procedure) · [Cost](#cost)
 
 An optional recipe for any process with a moving heat source (laser powder bed fusion, laser welding, cladding,
 directed energy deposition): before trusting a power and speed from a model, check the model against single tracks
@@ -78,13 +78,5 @@ Python with numpy, scipy and matplotlib, plus pyamg for 3D. Eagar-Tsai over a wh
 and 150 MB as reported; no log confirms it). The 3D model took 23-534 s per solve at 0.22-0.95 million cells, about
 1.2 h on one core for 34 solves (`OMP_NUM_THREADS=1`). Neither was re-run for this recipe. Save the 3D fields somewhere
 that lasts if you may need them again.
-
-## In the worked example
-
-Two runs modeled a desktop LPBF machine's AlSi10Mg tracks. A 3D conduction solve with A 0.35 matched six published
-widths within −9 to +10 %, but A had been fitted on those same widths; Rosenthal and Eagar-Tsai, with A from a formula,
-came out 14-44 % narrow. Eagar-Tsai with A fitted on 15 tracks from three papers gave A 0.20 (rms log error 0.17).
-Widths matched while Gan's keyhole depth was 1.8-3.2 times the measured one, and a first draft claimed "0 to +8 %"
-before two cases had finished. No track has been melted on the machine.
 
 Source scripts: [analytic.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5e15ceeaf90f6b31c121a7cebdd3f39bb071458c/desktop-lpbf/analysis/monitoring/melt/analytic.py), [moving_source.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5e15ceeaf90f6b31c121a7cebdd3f39bb071458c/desktop-lpbf/analysis/monitoring/melt/moving_source.py), [fv3d.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5e15ceeaf90f6b31c121a7cebdd3f39bb071458c/desktop-lpbf/analysis/monitoring/melt/fv3d.py), [run_cases.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5e15ceeaf90f6b31c121a7cebdd3f39bb071458c/desktop-lpbf/analysis/monitoring/melt/run_cases.py), [props.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5e15ceeaf90f6b31c121a7cebdd3f39bb071458c/desktop-lpbf/analysis/monitoring/melt/props.py), [meltpool.py](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a2e3b226088c0d0b0c9650fee5cc1c34bc87321a/desktop-lpbf/fast-track/process/meltpool.py) (Eagar-Tsai fit)
