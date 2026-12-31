@@ -5,7 +5,7 @@
  "decision_20_misses": 0,
  "false_o2_faults": 0,
  "crashes": 0,
- "wall_s": 285.7,
+ "wall_s": 286.8,
  "faults_by_kind": {
   "lid": 878,
   "link": 851,
@@ -61,11 +61,11 @@
   "HEAT_EN after the E-stop pressed (the link down: the Pi's watchdog)": 3.75
  },
  "longest_argon_with_lid_open_s": {
-  "now": 121.8,
-  "now-pct": 122.0,
-  "zaber-module": 122.0,
-  "zaber-no-module": 122.0,
-  "now-no-hold": 121.8
+  "now": 121.2,
+  "now-pct": 120.0,
+  "zaber-module": 120.1,
+  "zaber-no-module": 120.2,
+  "now-no-hold": 120.0
  },
  "counts": {
   "EMON": 1498,

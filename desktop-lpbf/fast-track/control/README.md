@@ -981,7 +981,9 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
   request lapses with a warning (RESUME_GATE) and the build stays held. A request made while the Pi isn't answering
   waits for it.
 - **The resume:** purge back under the start O₂, heat, re-home both stages hot, and move the piston to that layer's
-  height (never above it, because a part is on the plate). The screw piston's latched flags (its alarm, the
+  height (never above it, because a part is on the plate). Without the percent O₂ sensor, if the trace cell was shut
+  (the lid open over 2 min in the hold, or any take-up), the box is first vented under 60 °C so that the purge
+  starts from air (§16.3). The screw piston's latched flags (its alarm, the
   over-travel switch, the watchdog, a home not found) are cleared first, with a warning (STAGE_LATCH_CLEARED). In the
   hold they only warn (STAGE_LATCHED). The chain must stay closed until the laser is armed: opening it holds the build
   again. Then LASER START by hand, since the key's turn dropped the laser's supply.
@@ -1475,7 +1477,7 @@ That file asks whether Sterling wants that exception.
 
 [`fault-campaign.md`](fault-campaign.md) covers 2,000 simulated builds, with the lid, the E-stop, the link and K8
 dropped at random moments, in five variants, and the take-ups of the builds that ended. Nothing moved, heated or
-fired when it shouldn't have. The campaign found eight other things, and all eight are fixed:
+fired when it shouldn't have. The campaign found nine other things, and all nine are fixed:
 
 1. a list could start up to 0.5 s after K8 dropped;
 2. the argon ran with the lid open in the cool-down;
@@ -1486,7 +1488,8 @@ fired when it shouldn't have. The campaign found eight other things, and all eig
 7. without the percent sensor, a take-up or a late resume from an inert box ended on a false O2_HIGH (it now vents
    first, §16.3);
 8. without it, a resume after the O2_HIGH for a cell that isn't sampling skipped the cell's check and printed (the
-   verdict now shuts the cell, so each resume checks it again).
+   verdict now shuts the cell, so each resume checks it again);
+9. the argon ran 123 s against the 2-min rule, a poll's lag in the cool-down (the count now starts a poll early).
 
 `tests/test_fault_campaign.py` runs 100 trials of the campaign, and has a case for each finding.
 

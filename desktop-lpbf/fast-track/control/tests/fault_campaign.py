@@ -30,7 +30,7 @@ What is checked, all the while (Monitor):
 - FIRE: EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, or in
   a hold before its resume; and no list is started with the stages' power out or a stage's position unknown.
 - GAS: in a hold and in the cool-down, the argon is shut once the lid has been open for Hold.lid_gas_s (counted over
-  the hold or the cool-down), plus REACT_S. With the link down, or the program gone, the node shuts it once the lid
+  the hold or the cool-down), plus REACT_S; a lid opened again once that is used up, within REACT_S of opening. With the link down, or the program gone, the node shuts it once the lid
   has been open NODE_LID_GAS_S without a break (pinode.WATCHDOG_GAS), plus REACT_S.
 - END: the run ends STOPPED with the heaters, the laser, the list and the stages off, and no exception escapes it.
   Then the node goes on alone for POST_S while the faults under way finish (Monitor.after): nothing heats or fires,
@@ -367,7 +367,9 @@ class Monitor:
                     self.bad(f"argon on with the lid open {t1 - self.lid_since:.0f} s and the program "
                              + ("gone" if self.exited is not None else "cut off") + ": the node didn't shut it")
                     self.gas_flagged = True
-            elif (self.hold or cool) and self.hold_lid_s > self.cfg.hold.lid_gas_s + REACT_S:
+            elif ((self.hold or cool) and self.hold_lid_s > self.cfg.hold.lid_gas_s + REACT_S
+                  and t1 - self.lid_since > REACT_S):
+                # (the last condition: a lid opened again once the 2 min are used up is seen at the next poll)
                 self.bad(f"argon on with the lid open {self.hold_lid_s:.0f} s in a "
                          + ("hold" if self.hold else "cool-down"))
                 self.gas_flagged = True      # once per hold or cool-down

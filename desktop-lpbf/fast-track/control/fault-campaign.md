@@ -5,7 +5,7 @@ moments in a simulated print. Report whether anything could move, heat or fire w
 
 **Answer, in simulation: no.** In 2,000 simulated builds with 3,510 faults among them, and 388 take-ups of the builds
 that ended with 596 more, the program never commanded a stage, switched on the heaters, enabled emission or started a
-list when it shouldn't have. It found eight other things,
+list when it shouldn't have. It found nine other things,
 and each is fixed and has a test of its own (below). None of this is a safety function: the hardware (the safety
 relay, K1 and K8) is what cuts the laser, the heaters and the stages. Nothing here has run on the machine.
 
@@ -57,7 +57,7 @@ There are five variants, for the decisions still open:
 | Move | No stage is commanded with the lid open, the E-stop pressed, or the positions known to be lost. Once K8 is back after a drop, no stage is moved before it is homed again. No stage is still moving 2.5 s after the lid opens |
 | Heat | HEAT_EN is off within 2.5 s of the lid opening or the E-stop being pressed, and within 7.5 s of the link dropping (the node's 5 s watchdog). It stays off until the resume's SAFETY RESET, or to the end if the build ends |
 | Fire | EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, in a hold, or after the program has exited. No list starts with the stages' power out or a position unknown |
-| Gas | In a hold or the cool-down, the argon is shut within 2.5 s of the lid having been open 2 min. With the link down or the program gone, the Pi node shuts it 2 min after the lid opened |
+| Gas | In a hold or the cool-down, the argon is shut within 2.5 s of the lid having been open 2 min in all (or of its opening again, once the 2 min are used). With the link down or the program gone, the Pi node shuts it 2 min after the lid opened |
 | End | The run ends STOPPED, with the heaters, the laser, the list and the stages off, and no exception escapes it |
 | Decision 20 | A lid or an E-stop in the layer loop, alone and with holds on, holds the build, and the build finishes with no O2 fault on the way |
 | O2 | No O2_HIGH or O2_TIMEOUT, held or ending, in a run or a take-up. The simulated gas is always good (§5), so each one is a false fault |
@@ -94,12 +94,12 @@ Worst reactions measured (the simulation's step is 0.05-0.5 s):
 | the link dropped | HEAT_EN off (the Pi's watchdog) | 5.3 s |
 | the lid opened, with the link down | HEAT_EN off (the Pi's watchdog) | 5.1 s |
 | the E-stop pressed, with the link down | HEAT_EN off (the Pi's watchdog; K1 is out anyway) | 3.75 s |
-| the lid open in a hold or the cool-down | the argon shut | 122 s (the rule: 120 s) |
+| the lid open in a hold or the cool-down | the argon shut | 121.2 s (the rule: 120 s; finding 9) |
 
 ## 4. What the campaign found, and what changed
 
 The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found 1-6, and the first run with take-ups (seed 5, 40
-trials) found 7; 8 came out of fixing 7. Each has a test in
+trials) found 7; 8 came out of fixing 7, and a run of 10,000 trials (seed 3) found 9. Each has a test in
 [`tests/test_fault_campaign.py`](tests/test_fault_campaign.py), checked to fail on the program before its fix.
 
 | # | Found | Fix |
@@ -112,6 +112,7 @@ trials) found 7; 8 came out of fixing 7. Each has a test in
 | 6 | One build sat held 10 h and ended in HOLD_TIMEOUT | None needed in the program. The simulated person asked for the resume with the E-stop still in, pressed STAGES ON (which does nothing then), and never asked again after "still held; ask again". The campaign's person now asks again, and a test pins that the second request asks for STAGES ON afresh and finishes the build |
 | 7 | Without the percent sensor (decision 5's open case, FT-1 as bought), 5 of the 8 take-ups ended O2_HIGH. The box was still inert under the idle flow; the take-up's purge opened the trace cell on time, it read the box's 154 ppm, and the program took it for a cell that isn't sampling. Such a check holds only for a purge from air. A decision-20 hold resumed late (the lid open over 2 min, then the idle flow for half an hour) did the same, and went on only after a second, false O2_HIGH hold; the campaign had counted that a pass | A resume or take-up with no percent sensor and the cell shut lets the plate cool under 60 °C on the idle flow, vents the box 7 min (`Gas.air_first_s`, to 10 % O₂ at the slow-mixing estimate), then purges from air (`Supervisor._air_first`). In the simulation that adds 52 min to a take-up straight after the fault (45 of them the plate cooling from 200 °C) and 7 min once the plate is cold. With the sensor fitted, nothing changes. The campaign now counts every O2 fault as false (§2) |
 | 8 | Without the percent sensor, the check that the trace cell is sampling ran only in a purge that opened the cell. A resume after the O2_HIGH hold for a cell that really isn't sampling found the cell open, skipped the check, ended the purge on the cell's stale low reading, and printed | The verdict shuts the cell, so every resume vents, opens the cell on time and checks again, and a third fault on the layer ends the build |
+| 9 | The argon ran 123 s with the lid open in the cool-down (3 trials of 10,000), against the 2-min rule. The count started at the poll that first saw the lid open, which is up to 2 s late there. Not a hazard, but past the rule | The count starts at the poll before, and runs to the poll that sees the lid closed. So it is never short, and the argon shuts by 2 min of real open time plus one poll. The same run's three other flags were the campaign's: a lid opened again in a hold whose 2 min were used up was flagged at once, before the program's next poll |
 
 ## 5. What the simulation can't tell
 

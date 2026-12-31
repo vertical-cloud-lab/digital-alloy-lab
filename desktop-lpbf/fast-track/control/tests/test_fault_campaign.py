@@ -100,7 +100,8 @@ def test_the_cool_down_shuts_the_argon_with_the_lid_open(rig):
     s = r.run(2)
     assert s["result"] == "complete", s["fault"]
     assert seen["vent"] - seen["cool"] > 320.0, "the cool-down ended before the lid was closed again"
-    assert cfg.hold.lid_gas_s - 1.0 <= run["longest"] <= cfg.hold.lid_gas_s + 2.5, run
+    # up to one of the cool-down's 2 s polls early: the count starts at the poll before the lid was seen open
+    assert cfg.hold.lid_gas_s - 2.0 <= run["longest"] <= cfg.hold.lid_gas_s + 2.5, run
     info = [e["code"] for e in r.log.events if e["kind"] == "info"]
     assert info.index("ARGON_OFF") < info.index("ARGON_IDLE")
     assert not run["trace_after_off"]
@@ -358,3 +359,13 @@ def test_without_the_percent_sensor_a_cell_that_isnt_sampling_is_never_resumed_t
     assert not [t for t in scans if t > t_hold]         # no scan after the lid's hold: the cell never seen sampling
     assert [h["code"] for h in s["holds"]] == ["INTERLOCK_OPEN", "O2_HIGH"], s["holds"]
     assert _codes(r.sup, "AIR_FIRST").count("AIR_FIRST") == 2         # each resume vents and checks again
+
+
+@pytest.mark.parametrize("variant, seed", [("now", 307644), ("zaber-no-module", 309302)])
+def test_the_lid_count_starts_a_poll_early(variant, seed, tmp_path):
+    """Found by the 10,000-trial run (seed 3; these are two of its three cases): the argon ran 123 s with the lid
+    open in a cool-down, against the 2-min rule plus 2.5 s. The count started at the poll that first saw the lid
+    open, up to 2 s late there. It now starts at the poll before, and runs to the poll that sees the lid closed."""
+    r = fc.trial(variant, seed, fc.baseline(variant, tmp_path / "baseline"), tmp_path / "trials")
+    assert not r["violations"], r["violations"]
+    assert r["argon_lid_open_s"] <= Config().hold.lid_gas_s + fc.REACT_S

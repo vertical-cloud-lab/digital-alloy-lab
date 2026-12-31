@@ -155,6 +155,7 @@ class Supervisor:
         self._awaiting_stages = False   # the start-up waits for STAGES ON (_await_stages_power)
         self._homing = set()            # the stages being homed on purpose: no reference (WR) is expected meanwhile
         self._lid_seen_t = None         # the last poll that saw it open
+        self._t_poll = self._t_poll_prev = None     # this poll's time and the one before's (_hold_gas)
         self.snap: dict = {}
         self.outputs = {}
         self.stop_request: Optional[str] = None
@@ -258,6 +259,7 @@ class Supervisor:
 
     def poll(self) -> dict:
         t = self.clock.now()
+        self._t_poll_prev, self._t_poll = self._t_poll, t
         self.m.scan.checkin()           # this loop is alive: the scan board's host beat runs only while it says so
         try:
             s = dict(self.m.io.snapshot())
@@ -633,8 +635,14 @@ class Supervisor:
         if lid_open:
             if self._lid_seen_t is not None:
                 self._lid_open_s += t - self._lid_seen_t
+            elif self._t_poll_prev is not None:
+                # first seen open: it may have opened just after the poll before (2 s apart in the cool-down), so that
+                # time counts too and a poll's lag doesn't stretch the 2 min (the fault campaign's 10,000 trials: 123 s)
+                self._lid_open_s += min(max(t - self._t_poll_prev, 0.0), 2.0)
             self._lid_seen_t = t
         else:
+            if self._lid_seen_t is not None:        # and the time since the last poll that saw it open, likewise
+                self._lid_open_s += min(max(t - self._lid_seen_t, 0.0), 2.0)
             self._lid_seen_t = None
         if lid_open and not self._hold_lid and self._lid_open_s >= self.cfg.hold.lid_gas_s:
             self._hold_lid = True
@@ -2217,7 +2225,8 @@ class Supervisor:
         """After a hold whose resume was finished by hand (_hold): purge back under o2_start_ppm, heat, home both stages
         hot, the piston to layer k's height, LASER START by hand (arm: the key's turn dropped the laser's supply),
         READY; then the layer from its spread. The chain is watched until the laser is armed (_chain_watch). The
-        purge's flow replaces the hold's idle flow in startup(), after the state has left HELD."""
+        purge's flow replaces the hold's idle flow in startup(), after the state has left HELD. Without the percent
+        sensor, a trace cell the hold shut means a vent first (_air_first)."""
         saved = dict(self.times)
         t0 = self.clock.now()
         self.log.event("hold", "RESUMING", f"layer {k}: purge, heat, home hot, LASER START by hand, then the layer")
