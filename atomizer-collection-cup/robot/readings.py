@@ -188,15 +188,15 @@ def checks():
     c["bracket_xy"] = (S["bracket_r"] * math.cos(a), S["bracket_r"] * math.sin(a))
     c["band_gap"] = M["coupling_r"] - K.CLAMP3["od"] / 2
     c["reach"] = stay_out_reach()
-    c["coupling_r_cad"] = R.MACHINE["couplings"]["r_in"]
-    c["coupling_halfw_cad"] = R.MACHINE["couplings"]["y_half"]
+    c["coupling_r_cad"] = R.MACHINE_DEC24["couplings"]["r_in"]
+    c["coupling_halfw_cad"] = R.MACHINE_DEC24["couplings"]["y_half"]
     # the cabinet: how far back anything of the cup and support reaches (the bracket, the toggle's hinge at the back)
     back = max(c["bracket_xy"][1] + S["bracket"][0] / 2, K.CLAMP3["od"] / 2 + 14.0, S["half_w"])
     c["cabinet_gap"] = M["cabinet_front_y"] - back
     c["back_reach"] = back
     # the handles: their bottom above the KF face, against the model's cone latches
     c["handles_bottom"] = M["chamber_bot_above_face"] - M["handles_drop"]
-    cl = R.ROOM["cone_latches"][0]
+    cl = R.ROOM_DEC24["cone_latches"][0]
     c["latch_bottom_cad"] = cl[0][2] - K.G
     c["handles_reach_x"] = M["underside_w"] / 2 + M["handles_swing"]
     # the walkway against the base study's candidates (robot/out/fixed_base.json)
@@ -214,7 +214,7 @@ def checks():
     kz = M["chamber_bot_above_face"] + M["knob"]["above_underside"]
     c["knob"] = dict(x=M["knob"]["x"], y=M["chamber_front_y"] + M["knob"]["y_back_of_front"], above_face=kz,
                      above_floor=face + kz)
-    kx, ky, kzc = R.ROOM["lid_knob"]
+    kx, ky, kzc = R.ROOM_DEC24["lid_knob"]
     c["knob_cad"] = dict(x=kx, y=ky, above_floor=kzc - K.G + P.Z_JOINT_FACE)
     return c
 

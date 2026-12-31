@@ -32,7 +32,7 @@ def rng(a, b, nd=0):
 def rows():
     b = RW.box
     ch, fu, ho, la, do = b("chamber"), b("furnace_body"), b("hood"), b("latch_lever"), b("door")
-    st, cab, cpl, fr = b("stack_cover"), b("cabinet"), b("cone_couplings"), b("base_frame")
+    cab, cpl, fr = b("cabinet"), b("cone_couplings"), b("base_frame")
     hmi, sw, grip = b("hmi"), b("main_switch"), b("cone_latch_r_grip")
     pin, lid = RW.joint("latch")["point"], RW.point("lid_knob_ball")
     k0, k1 = b("clamp0"), b("clamp1")

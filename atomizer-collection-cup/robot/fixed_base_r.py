@@ -16,8 +16,10 @@ with ur_reach_r's kinematics, link capsules and gravity torques, and reports:
 - the loads on the floor or structure: static wrench at the base along the cycle, and UR's rule for the mounting
   surface (10 x the base joint's rated torque, 5 x the arm's weight).
 
-Every position near the machine other than the cone and its cup is an estimate (params_r.ROOM, with the source of
-each); the measuring sheet (measuring_sheet.pdf, items 10-13 and F1-F7) measures them.
+Every position near the machine is params_r.ROOM and MACHINE: since 2026-12-31 byu-vcl's refined model at
+repowder_ref.py's pin, where each dimension is marked measured, video, vendor or assumed (out/refined_compare.md).
+out/fixed_base.md is still the Dec 24 study on the old estimates (params_r.ROOM_DEC24, MACHINE_DEC24); the new base
+study waits on the free floor beside the atomizer (F1, measuring_sheet_visit2.pdf).
 """
 
 import json
@@ -31,8 +33,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
-import params as P  # noqa: E402
 import params_r as R  # noqa: E402
+import repowder_ref as RW  # noqa: E402
 import ur_reach_r as U  # noqa: E402
 
 OUT = HERE / "out"
@@ -305,7 +307,9 @@ def solve(cand, frames, bx, own, n_seeds=80):
 
 
 # ------------------------------------------------------------------------------------------ the cell
-ZF = P.Z_FLOOR
+# The concrete under the arm: the refined model's floor (the cone's face measured 246 up, so z -244 in this frame).
+# The cup's design keeps params.Z_FLOOR (-238, Gage's 240); its pot only rides higher off the floor here.
+ZF = RW.z_floor_cad()
 
 
 def stand_nests(cand):

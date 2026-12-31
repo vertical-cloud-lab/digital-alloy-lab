@@ -23,7 +23,7 @@ crucible.
   - a 3 in end cap.
 
   The pot is the spool and the cap. A second cap, gasket and toggle close the full pot as soon as it's off.
-- **It fits:** 17 mm under the cap and 12 mm under the lower clamp, at the cone's measured 240 mm.
+- **It fits:** 23 mm under the cap and 18 mm under the lower clamp, at the cone's measured 246 mm.
 - **It holds 410 cm³ bare,** a full crucible as loose powder (Al 359 cm³, bronze 405 cm³).
 - **Two ways to run it:**
   - **Bare, for a full crucible of a proven alloy.** The lower gasket takes about 50 g of shot within PTFE's
@@ -54,32 +54,38 @@ The sizes and their sources are in [`params_k.py`](params_k.py): the vendor's di
 the listings for the rest. The CAD is [`cad_k.py`](cad_k.py) (`out/catalog_cup.step`) and the drawings are
 [`drawings/catalog_cup_drawings.pdf`](drawings/catalog_cup_drawings.pdf).
 
-## 1. Does it fit? Yes, with 17 mm under the cap
+## 1. Does it fit? Yes, with 23 mm under the cap
 
 **The adapter's length is published, as a drawing.** The second product image on Ideal Vacuum's P109688 page is a
 dimensioned drawing (KF-04-433). It gives 4.25 in (107.88 mm) from the KF face to the tri-clamp face. I read the
 public page through a lab Pi, because Ideal Vacuum turns away the runner, and didn't log in or open the CAD files.
 
-- **The stack is 223.0 mm,** so under the cone's 240 mm (Gage's safe value) it leaves:
-  - **17.0 mm** under the cap;
-  - **12.1 mm** under the lower clamp's band, which hangs about 5 mm below the cap and is the lowest point.
+- **The stack is 223.0 mm,** so under the cone's measured 246 mm (Audrey, Dec 29: the KF face to the concrete) it
+  leaves:
+  - **23.0 mm** under the cap;
+  - **18.1 mm** under the lower clamp's band, which hangs about 5 mm below the cap and is the lowest point.
 
-  At the photo's 244 mm, add 4 mm to each.
-- **The longest adapter that still fits is about 112 mm,** keeping 8 mm under the lower clamp (a 3 mm drop plus
-  5 mm for the floor). If the cone's face measures under about 236 mm, the fallback in `BOM.md` applies.
+  [`out/fit.md`](out/fit.md) and the drawings still work at Gage's earlier 240 mm (17.0 and 12.1), the design's
+  safe value. [`out/refined_check.md`](out/refined_check.md) re-runs the clearances at 246 on byu-vcl's refined
+  model of the atomizer (`refined_check.py`).
+- **The longest adapter that still fits is about 118 mm** at 246 (112 at 240), keeping 8 mm under the lower clamp
+  (a 3 mm drop plus 5 mm for the floor). The fallback in `BOM.md` was for a face under about 236 mm; it measured
+  246.
 - **Taking the pot off:** open the upper clamp and drop the pot until the gasket's bead is out of the adapter's
   groove, then slide it out.
   - The bead stands 1.5 mm proud on PTFE.
-  - By hand, the pot drops 12 mm to the floor.
+  - By hand, the pot drops 18 mm to the floor.
   - With the robot, it drops 3 mm onto the support's plate and slides out to the left.
   - CAD sweep of the robot's way out (clamp off, the drop, a 160 mm slide, a 100 mm lift): 21 states, no overlaps
     ([`out/fit.md`](out/fit.md)).
 - **Both clamps clear the machine:**
   - The machine's KF clamp is unchanged, and the adapter clears the cone's side port by 16 mm.
-  - The upper clamp's band spans 101–125 mm below the cone's face, 29 mm under the couplings' estimated lowest
-    point, and the adapter clears the couplings by 24 mm.
-  - What can't be checked yet is where the hoses hang (sheet item 1). Turn the toggle's lever and the lower clamp's
-    wing nut away from them.
+  - The upper clamp's band spans 101–125 mm below the cone's face. On byu-vcl's refined model it is 24 mm from the
+    couplings and the adapter 28 mm ([`out/refined_check.md`](out/refined_check.md)).
+  - The hoses: the closer one hangs in the plane through the axis (Audrey, Dec 30), 13 mm from the upper clamp's
+    hinge (its path is estimated). Nothing of the cup reaches into the stay-out zone right of the couplings' 66 mm
+    edge: 6 mm to spare at the clamps' hinges, which are modeled, not measured. Turn the toggle's lever and the
+    lower clamp's wing nut away from the hoses (left, as drawn).
 - **The KF joint has a step to remove.** The adapter's 2 in tube has a 47.5 mm bore, against the cone's measured
   48.88 mm. That leaves a 0.7 mm ledge facing up, right under the cone's bore, where shot could sit.
   - Fix: chamfer the adapter's KF bore at 45° out to 50 mm. That's minutes on a lathe, or a hand countersink.
@@ -244,7 +250,7 @@ the MKS on the KF joint.
 **By hand (from the day the parts arrive):**
 
 1. Vent the chamber and let the pot cool.
-2. Hold the pot, open the toggle, and lower the pot 12 mm to the floor. Slide it out (about 110 mm clears the
+2. Hold the pot, open the toggle, and lower the pot 18 mm to the floor. Slide it out (about 110 mm clears the
    adapter) and lift it.
 3. Fit the lid: the second end cap, a PTFE gasket and the second toggle.
 4. Refit a clean pot with a fresh upper gasket: lift it onto the adapter, hold it, and close the toggle.

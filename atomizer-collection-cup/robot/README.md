@@ -115,7 +115,9 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 
 | File | What it does |
 |---|---|
-| [`params_r.py`](params_r.py) | every size, in the frame of `../cad/parts.py`. z = 0 is the KF joint's mid-plane, the cup's KF face is at -2.0 and the floor at -238. x points to the operator's right and y away from the operator. |
+| [`params_r.py`](params_r.py) | every size, in the frame of `../cad/parts.py`. z = 0 is the KF joint's mid-plane, the cup's KF face is at -2.0 and the floor at -238. x points to the operator's right and y away from the operator. Its `ROOM` and `MACHINE`, which the arm study loads, are byu-vcl's refined model since 2026-12-31 (the floor there at -244, the cone's face measured 246 up); the Dec 24 estimates are kept as `ROOM_DEC24` and `MACHINE_DEC24` |
+| [`repowder_ref.py`](repowder_ref.py) | byu-vcl's refined rePowder model (`vertical-lab/repowder/export/`), pinned to one commit: change `SHA` there to move to a newer one. It fetches and caches the GLB and `repowder_dims.json`, and gives `scene3d.py` its meshes and `params_r.py` its `ROOM` and `MACHINE` |
+| [`refined_compare.py`](refined_compare.py) | this PR's machine before (`scene3d.py`, `params_r.py` at 62cd0e46) against the refined model, part by part, with each value's status, and photo E's fit of the chamber's round end ([`photo_fit/`](photo_fit/)), in [`out/refined_compare.md`](out/refined_compare.md) |
 | [`cad_r.py`](cad_r.py) | the parametric CadQuery parts, as `out/cad/*.step` and `*.stl`: adapter, pins, O-ring, pot body, retaining ring, collar, lid, the lid station (and its fork alone), fingertip and the pot stand. Also the assembly on the machine with the lid station (`out/twist_collar_cup.step`) and the interference sweeps ([`out/checks.md`](out/checks.md)). |
 | [`handcalcs_r.py`](handcalcs_r.py) | pressure loads, pins, gland, torques, payload and the leak budget, in [`out/handcalcs_r.md`](out/handcalcs_r.md) |
 | [`fixed_base_r.py`](fixed_base_r.py) | where to bolt the arm down: candidate bases compared on the cup cycle, the atomizer's other steps, what each stands in and the loads, in [`out/fixed_base.md`](out/fixed_base.md) |
@@ -125,7 +127,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
 | [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar, lid, and the lid station and pot stand, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
 | [`measuring_sheet.py`](measuring_sheet.py) | the printable sheet, [`measuring_sheet.pdf`](measuring_sheet.pdf), now for the catalog cup (items 1–17, F1–F7, O1–O8); the twist collar's version is at commit 4b624328 |
-| [`scene3d.py`](scene3d.py) | the 3-D model of the machine and the floor around it (the CAD plus the Dec 29 readings, the rest estimated), with the see-through rendering, calipers, tape and labels behind the measuring guides, the floor plan and the next-visit sheet's sketches |
+| [`scene3d.py`](scene3d.py) | the 3-D model of the machine and the floor around it (byu-vcl's refined model, with this PR's hose loop, Audrey's stay-out zone and the CAD's KF joint and stock cup), with the see-through rendering, calipers, tape and labels behind the measuring guides, the floor plan and the next-visit sheet's sketches |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
 | [`vendor_research.md`](vendor_research.md) | the catalog search behind the concept table: clamps, couplings, latches, actuators, grippers and sensors, with links and how each price was read |

@@ -154,8 +154,11 @@ FINGERTIP = dict(closed_gap=79.0, open_gap=85.0, ledge_dr=5.5, arm_t=20.0, y_fro
                  engage_dz=4.5, mat="6061-T6")
 
 # ---------------------------------------------------------------------------------- around the machine
-# (estimates from DAL PR 189's model and Gage's Dec 4 photos; README.md lists them to be measured)
-MACHINE = dict(
+# MACHINE and ROOM, which the arm study loads, are byu-vcl's refined model (2026-12-31): repowder_ref.py's pinned
+# commit, converted to this frame by repowder_ref.machine_cad() and room_cad() when first used (see __getattr__ at
+# the end). The Dec 24 estimates below are kept as MACHINE_DEC24 and ROOM_DEC24, for out/fixed_base.md's numbers
+# and out/refined_compare.md. (They came from DAL PR 189's model and Gage's Dec 4 photos.)
+MACHINE_DEC24 = dict(
     couplings=dict(r_in=62.0, x_extent=30.0, y_half=28.0, z_top=10.0, z_bot=-70.0),   # on the +x side
     chamber_front_y=-120.0, chamber_bot_z=176.0,       # the chamber's underside over the cone's frame (model)
     cabinet_front_y=165.0, cabinet_bot_z=P.Z_FLOOR + 175.0,
@@ -199,7 +202,7 @@ POT_STAND = dict(          # two nests on one plate, 170 mm apart, bonded to the
 # videos; its cone is at its x = 288) and byu-vcl PR 318's refined model (vertical-lab/repowder/model.py,
 # notes/repowder_refine.md). Converted as (x - 288, y, z - 238). That model's KF joint sits 56 mm higher than measured,
 # so heights near the cone may be that much high. The measuring sheet's items 10-13 and F1-F7 measure them.
-ROOM = dict(
+ROOM_DEC24 = dict(
     chamber=((-403.0, -120.0, 182.0), (62.0, 120.0, 892.0)),      # D-shaped: flat front at y -120, half-round right end
     cone_latches=[((-110.0, -150.0, 72.0), (-80.0, -105.0, 176.0)),  # the cone's two toggle latches on its front
                   ((80.0, -150.0, 72.0), (110.0, -105.0, 176.0))],
@@ -227,3 +230,14 @@ SLIDE_OUT = -260.0      # the pot slides out to here before it rises (85 mm clea
 
 # The arm's pedestal: chosen by fixed_base_r.py (robot/out/fixed_base.md). The base flange's center, machine frame.
 PEDESTAL = dict(base=(-450.0, -1050.0, P.Z_FLOOR + 400.0))   # fixed_base_r's pick: front left, 400 mm tall
+
+
+def __getattr__(name):
+    """MACHINE and ROOM: byu-vcl's refined model at repowder_ref.py's pin, in this frame (the floor at
+    repowder_ref.z_floor_cad(), -244: the cone's face measured 246 up). Loaded on first use, so importing this module
+    doesn't fetch anything."""
+    if name in ("MACHINE", "ROOM"):
+        import repowder_ref as RW
+        globals()["MACHINE"], globals()["ROOM"] = RW.machine_cad(), RW.room_cad()
+        return globals()[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
