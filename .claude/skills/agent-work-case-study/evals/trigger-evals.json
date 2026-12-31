@@ -38,5 +38,17 @@
   {
     "query": "Make a video of the agent's chat replies next to the dip coater moving.",
     "should_trigger": false
+  },
+  {
+    "query": "Make an animated clip of the agent's checklist ticking off for a slide, from the PR thread.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize what Copilot changed in yesterday's pull request.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a methods sentence saying we used ChatGPT to edit the manuscript.",
+    "should_trigger": false
   }
 ]

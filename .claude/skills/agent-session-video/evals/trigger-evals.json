@@ -38,5 +38,17 @@
   {
     "query": "Convert this .mov to .mp4 and get it under 25 MB.",
     "should_trigger": false
+  },
+  {
+    "query": "Animate this agent session as a typed-out chat with the steps ticking off, for a slide; we have no recordings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cut the dead air out of this 2-hour lecture recording and export it at 720p.",
+    "should_trigger": false
+  },
+  {
+    "query": "Go through the furnace camera footage and the controller log to find out when and why the crucible cracked.",
+    "should_trigger": false
   }
 ]

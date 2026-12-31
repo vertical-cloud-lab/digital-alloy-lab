@@ -38,5 +38,17 @@
   {
     "query": "Our hot press cracked a graphite die yesterday. Work out why from the run log and my notes.",
     "should_trigger": false
+  },
+  {
+    "query": "Lay out our new lab room: where the glovebox, the furnace and the fume hood should go, with clearances.",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a nice cutaway render of our vacuum chamber design for the grant proposal; no analysis needed.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our vacuum chamber was built last year and now leaks at the door. Find the cause from the leak-check log and my notes.",
+    "should_trigger": false
   }
 ]

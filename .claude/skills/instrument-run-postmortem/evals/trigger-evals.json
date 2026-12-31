@@ -38,5 +38,17 @@
   {
     "query": "Make a flowchart of how our student used an AI assistant to fix their refinement, with quotes.",
     "should_trigger": false
+  },
+  {
+    "query": "Check our new gas manifold design against the house-line pressure before we buy fittings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain why ALD growth per cycle depends on substrate temperature.",
+    "should_trigger": false
+  },
+  {
+    "query": "Plan a design of experiments to optimize our ALD growth rate from scratch.",
+    "should_trigger": false
   }
 ]
