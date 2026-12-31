@@ -2,8 +2,8 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 378 lines, about $21,330 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
-- Not in the carts: 38 conditional lines ($9,850), 92 on hold ($9,050), 8 with no orderable part yet ($360, estimates), 39 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
+- **To buy: 378 lines, about $20,810 of goods**, in 56 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- Not in the carts: 37 conditional lines ($9,810), 93 on hold ($9,630), 8 with no orderable part yet ($360, estimates), 39 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
 - Stock, price and lead: 348 of the lines to buy were re-read on Dec 29-30; 6 carry audit 8's read of Dec 28-29; 24 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
@@ -11,7 +11,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | vendor | lines | goods | earliest order-by |
 |---|---:|---:|---|
 | [Digi-Key](#digi-key) | 79 | $3,677 | Jan 4 |
-| [AutomationDirect](#automationdirect) | 46 | $3,024 | Jan 4 |
+| [AutomationDirect](#automationdirect) | 47 | $3,080 | Jan 4 |
 | [McMaster-Carr](#mcmaster-carr) | 35 | $1,954 | Jan 4 |
 | [80/20 Inc.](#8020-inc) | 15 | $1,554 | Jan 4 |
 | [Brennan Industries](#brennan-industries) | 10 | $1,499 | Jan 4 |
@@ -20,7 +20,6 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [MSC Industrial Supply](#msc-industrial-supply) | 14 | $678 | Jan 6 |
 | [Speedy Metals](#speedy-metals) | 23 | $662 | Jan 4 |
 | [Uline](#uline) | 8 | $601 | Jan 15 |
-| [JLCPCB](#jlcpcb) | 1 | $580 | Jan 4 |
 | [JMAC Supply](#jmac-supply) | 1 | $554 | Jan 19 |
 | [Sigma-Aldrich](#sigma-aldrich) | 1 | $355 | Jan 15 |
 | [DwyerOmega](#dwyeromega) | 3 | $296 | Jan 4 |
@@ -127,7 +126,7 @@ Nothing to buy here yet:
 
 ## AutomationDirect
 
-46 lines, about $3,024.
+47 lines, about $3,080.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -137,6 +136,7 @@ Nothing to buy here yet:
 | [FAZ-B20-1-NA-L-SP](https://www.automationdirect.com/adc/search/search?searchquery=FAZ-B20-1-NA-L-SP) (search) | 1 | $29 | $29 | Jan 4 |  | F1 heater-bus breaker, Eaton FAZ-B20-1-NA-L-SP: 1-pole 20 A, B curve, UL 489, 240 VAC / 4… `A8-A494-3-PR-500` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [A3092012-1](https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/600v_control_cable/general_purpose/a3092012-1) | 40 | $3.80 | $154 | Jan 4 | S1 optics (S1b) | Control cable 12 x 20 AWG, overall shield, by the foot: the head's +-15 V (three cores a… `L025` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [SL4848-VR-D](https://www.automationdirect.com/adc/shopping/catalog/process_control_-a-_measurement/temperature_-z-_process_controllers/standard_temperature_controllers/sl4848-vr-d) | 2 | $143 | $286 | Jan 4 | FT-0 purge and heat (F0b) | AutomationDirect SOLO SL4848-VR-D temperature controller, 1/16 DIN, 24 VDC, voltage-pulse… `L316` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
+| [CWB9-11-30C03](https://www.automationdirect.com/adc/search/search?searchquery=CWB9-11-30C03) | 1 | $41 | $41 | Jan 11 | S1 frame (S1a) | Contactor K3 for the stages' 48 V: WEG CWB9-11-30C03, 24 VDC coil, 3 NO poles, 1 NO + 1 N… `D15-48V-CONTACTOR` |  |
 | [DN-G10-10](https://www.automationdirect.com/adc/shopping/catalog/wire_-a-_cable_termination/terminal_blocks/grounding_terminal_blocks/dn-g10-10) | 1 | $46 | $46 | Jan 11 | cabinet rails (S1r) | Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk `L124` | out of stock; Backordered (AutomationDirect's products API, Dec 29) |
 | [DN-T12-A](https://www.automationdirect.com/adc/shopping/catalog/wire_-a-_cable_termination/terminal_blocks/single-level_feedthrough_terminal_blocks/dn-t12-a) | 1 | $75 | $75 | Jan 11 | cabinet rails (S1r) | Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk `L125` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [T1-1022G-1 (Iboco)](https://www.automationdirect.com/adc/search/search?searchquery=T1-1022G-1) | 2 | $24 | $49 | Jan 11 | cabinet wiring (S1w) | Slotted wiring duct with cover, 1 in. wide x 2.25 in. high, gray, 2 m (6.5 ft), two (Iboc… `L176` | in stock, usually ships same day; in stock (AutomationDirect's products API, Dec 30) |
@@ -165,7 +165,7 @@ Nothing to buy here yet:
 | [H62023-1](https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/tray_rated_cable/general_purpose/h62023-1) | 1 | $24 | $24 | Jan 19 | S2 box and interlocks (S2a) | Control cable, 5 x 20 AWG (0.5 mm2), PVC jacket (the stack light), by the foot [substitut… `L257` | in stock; the API's unit price is $1.19 against the list's $23.80 (by… (AutomationDirect's products API, Dec 29) |
 | [ECX1651](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/legend_plates/ecx1651) | 1 | $3.20 | $3 | Jan 19 | S2 box and interlocks (S2a) | Emergency stop legend plate, yellow, for a 22 mm E-stop (behind the station's mushroom) `L259` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [LR4-302WJBW-RYG](https://www.automationdirect.com/adc/search/search?searchquery=LR4-302WJBW-RYG) (search) | 1 | $150 | $150 | Jan 19 | S2 box and interlocks (S2a) | PATLITE LR4-302WJBW-RYG LED signal tower, 3 tiers (red, amber, green), 24 VDC, with buzzer `L260` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
-| [DIB-C33 (WEG Electric)](https://www.automationdirect.com/adc/search/search?searchquery=DIB-C33) | 2 | $15 | $30 | Jan 20 | F0 first fusion (F0b) | Plug-in diode suppressor, 12-600 VDC, for the CWBS18-33-30C03 coils of contactors K1 and… `E12-SUPPRESS` | in stock, usually ships same day; in stock (AutomationDirect's products API, Dec 30) |
+| [DIB-C33 (WEG Electric)](https://www.automationdirect.com/adc/search/search?searchquery=DIB-C33) | 3 | $15 | $45 | Jan 20 | F0 first fusion (F0b) | Plug-in diode suppressor, 12-600 VDC, for the coils of contactors K1, K2 and K3 (WEG DIB-… `E12-SUPPRESS` | in stock, usually ships same day; in stock (AutomationDirect's products API, Dec 30) |
 | [BMSPX-25-W](https://www.automationdirect.com/adc/shopping/catalog/wire_-a-_cable_management/cable_glands/metric_thread/bmspx-25-w) | 1 | $15.50 | $16 | Jan 20 | S2 full power (S2b) | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. w… `L276` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [THMWK-UL-20-1S-F-1](https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/process_-a-_instrumentation_cable/thmwk-ul-20-1s-f-1) | 1 | $80 | $80 | Jan 20 | FT-0 purge and heat (F0b) | Type K thermocouple extension wire, 20 AWG shielded pair, PLTC, by the foot `L314` | in stock; the API's unit price is $1.59 against the list's $79.50 (by… (AutomationDirect's products API, Dec 29) |
 | [FAZ-C10-1-NA-SP](https://www.automationdirect.com/adc/shopping/catalog/circuit_protection_-z-_fuses_-z-_disconnects/circuit_breakers_-a-_circuit_protectors/miniature_circuit_breakers_(mcb)/faz-c10-1-na-sp) | 1 | $40 | $40 | Jan 20 | FT-0 purge and heat (F0b) | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) `L315` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
@@ -576,11 +576,9 @@ Not in this cart yet:
 
 ## JLCPCB
 
-1 lines, about $580.
+Nothing to buy here yet:
 
-| part number | qty | each | line | order by | holds up | item | stock and lead (read) |
-|---|---:|---:|---:|---|---|---|---|
-| round 6 order files (PR 653, round6/order/) | 1 | $580 | $580 | Jan 4 | S1 checks (S1c) | Scan controller, round 6: boards and assembly (PR 653, round6/order/). Decision 7: order… `A8-A30-round-6` |  |
+- **HOLD** `A8-A30-round-6` round 6 order files (PR 653, round6/ord… x 1 (about $580): Scan controller, round 6: boards and assembly (PR 653, round6/order/). Decision…. ALREADY SUBMITTED to JLCPCB (Dec 29, four assembled boards, Review Before Payment). Don't add it to a cart. Sterling pays it once JLCPCB's review ends.
 
 ## JMAC Supply
 
@@ -762,7 +760,6 @@ Nothing to buy here yet:
 - **ONLY IF** `MK22B-BORE-EM`  x 1 (about $45): End mill, 1/2 in., square, 3 flutes, carbide for aluminum, at least 1-1/2 in. o…. Only if 117 EB's crib has no fine-adjust boring head for a Ø27 bore 33 deep (MK-22b README, 'Tools on the DM-1'). Michael Keyes's call.
 - **ONLY IF** `MK22B-TORQUE`  x 1 (about $120): Torque screwdriver, adjustable, range taking 1.00 to 1.50 N·m (for example 0.8…. Only if 117 EB has none that covers 1.00 to 1.50 N·m.
 - **ONLY IF** `A8-tool-new`  x 1 (about $300): Benchtop abrasive blast cabinet with glass-bead media, for the top faces of the…. no blast cabinet with glass beads can be used on campus and Xometry does not blast the discs. shop/README.md: 'a bead-blast cabinet for MK-05's top faces', not on the list, still needed.
-- **ONLY IF** `D15-48V-CONTACTOR`  x 1 (about $45): Contactor or safety relay for the stages' 48 V: 24 VDC coil, a contact rated 5…. Decision 15: the contactor (recommended) or leave it to the program.
 - **ONLY IF** `L229`  x 6 (about $2): Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel…. Only if the RMC-104 arrives without its mounting clamps and clamp bolts. Dwyer's RM series bulletin (read Dec 30) has the RMC put in from the front with clamps and clamp bolts installed from the rear (surface mounting: 13/32 in. bolt holes), and audit 8's sni…
 - **ONLY IF** `A8-G8` Alpha Omega PMP-24 x 1 (about $791): Sample pump for the trace O2 analyzer, 24 VDC (or a small diaphragm pump from s…. Is a pump fitted (measuring sheet O1)? If not, buy unless O2 reads 0.5 L/min or more with 1 to 2 mbar at the inlet. A low-crack check valve for the T3 (G4-T3-EXHAUST) puts the box near 2 mbar, where the pump is needed (audit 4 G-4).
 - **ONLY IF** `O2-SPAN`  x 1 (about $530): Span gas for the trace oxygen analyzer at its locked top range, with its regula…. The range code read (measuring sheet O1) and Sterling's call: buy now, or write down that the first builds' oxygen readings are unchecked and take the span steps out of check 9.
