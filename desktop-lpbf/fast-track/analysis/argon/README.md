@@ -210,7 +210,7 @@ At 2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same v
 | The make-up fails open or shut | the vent's rotameter, the cylinder's pressure, O2_HIGH | as once-through today |
 | The dryer is spent | the dew-point transmitter: `ftctl` logs H2O_HIGH over −62 °C frost point (about 10 ppm); no interlock until A/B builds set a limit | the build goes on; the next waits for a baked column |
 | A room O₂ alarm | the OX-6 drops K4, which closes both argon valves, the bleed's included, and now also the blower's relay coil | everything off; people leave |
-| The PC loses the Pi | IO_LINK_LOST; the Pi's watchdog drops the heaters and the blower after 5 s | the laser off from the PC; the valves as they were |
+| The PC loses the Pi | IO_LINK_LOST; the Pi's watchdog drops the heaters and the blower after 5 s | the laser off from the PC; the valves as they were, until the lid has been open 2 min: then the Pi shuts both argon valves and the trace sample itself (PR 683, `control/fault-campaign.md`) |
 | A fault before the purge ends, or in the vent | the fault itself; a blower that won't run in the purge is GAS_FLOW_LOST after 60 s, since the trace O₂ sample needs it | the blower off; the valves as they were, as once-through (the bleed isn't opened into a box of air) |
 | The loop's flow is lost with the laser off (heating, homing, the cool-down) | LOOP_FLOW, a warning: the trace cell's reading is frozen | the make-up shuts the boost and rests on the bleed until the flow is back; arming fails on GAS_FLOW_LOST |
 | The trace cell's sample valve sticks shut | the cell must rise toward its range within 90 s of opening on a purge from air: O2_HIGH if it doesn't | the purge stopped; the valves as they were |

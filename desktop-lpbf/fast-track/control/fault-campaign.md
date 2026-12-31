@@ -5,11 +5,11 @@ moments in a simulated print. Report whether anything could move, heat or fire w
 
 **Answer, in simulation: no.** In 2,000 simulated builds with 3,510 faults among them, the program never commanded a
 stage, switched on the heaters, enabled emission or started a list when it shouldn't have. It found six other things,
-and each is fixed and has a test of its own (below). None of this is a safety function: the safety chain, K1 and K8
-are, and nothing here has run on the machine.
+and each is fixed and has a test of its own (below). None of this is a safety function: the hardware (the safety
+relay, K1 and K8) is what cuts the laser, the heaters and the stages. Nothing here has run on the machine.
 
 ```bash
-python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4 --out out/fault-campaign.json   # about 5 min
+python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4 --out /tmp/fault-campaign.json   # about 5 min
 python -m pytest tests/test_fault_campaign.py      # 100 trials of another seed, and a case for each finding
 ```
 
@@ -68,7 +68,7 @@ switches the heaters off.
 | Violations | **0** (moving, heating, firing, gas, end) |
 | Decision 20 | **0 misses**: every lid or E-stop alone in the layer loop held and then finished |
 | Holds | 482, in 459 builds; the person asked again after a lapsed resume 115 times |
-| Ends | 405 finished; 661 STAGE_FAULT (K8 without the E-stop, or anything in the start-up), 504 INTERLOCK_OPEN, 430 IO_LINK_LOST |
+| Ends | 405 finished; 661 STAGE_FAULT (563 with K8 cut, which isn't a hold code; 98 an E-stop outside the layer loop, where the stage check sees K8 out first), 504 INTERLOCK_OPEN, 430 IO_LINK_LOST |
 | Wall time | 4.6 min on 4 cores |
 
 Worst reactions measured (the simulation's step is 0.05-0.5 s):
@@ -80,6 +80,7 @@ Worst reactions measured (the simulation's step is 0.05-0.5 s):
 | the E-stop pressed | HEAT_EN off | 0.75 s |
 | the link dropped | HEAT_EN off (the Pi's watchdog) | 5.3 s |
 | the lid opened, with the link down | HEAT_EN off (the Pi's watchdog) | 5.1 s |
+| the E-stop pressed, with the link down | HEAT_EN off (the Pi's watchdog; K1 is out anyway) | 3.75 s |
 | the lid open in a hold or the cool-down | the argon shut | 122 s (the rule: 120 s) |
 
 ## 4. What the campaign found, and what changed
@@ -89,12 +90,12 @@ The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found these. Each has 
 
 | # | Found | Fix |
 |---|---|---|
-| 1 | K8 dropped 0.1 s before a list started, between two of the stage checks (every 0.5 s), and the list ran until the next one. The stages stood where they should, so the beam hit nothing it shouldn't, but the layer was half scanned | The stages are asked about just before each list starts |
+| 1 | K8 dropped 0.1 s before a list started, between two of the stage checks (every 0.5 s), and the list ran until the next check, up to 0.5 s. Both stages had finished their moves and been checked in place, so the beam hit nothing it shouldn't; but part of the layer was scanned before the build ended | The stages are asked about just before each list starts |
 | 2 | A lid opened in the cool-down after a build, where it isn't a fault, ran the argon's idle flow into the room until it was closed (5 min in that trial; the cool-down lasts up to 4 h) | The hold's rule there too: after 2 min of open lid the argon and the trace sample shut, and the idle flow is back when it closes |
 | 3 | With the link down in a hold, the program could neither see the lid nor reach the valves, and the idle flow ran into the open box. After `link_wait_s` (300 s) ended the build, nothing would ever have shut it | The Pi node's watchdog shuts both argon valves and the trace sample once the lid has been open 2 min with the PC quiet (`hw/pinode.py`), and when the link comes back the hold counts the lid as open all along, so the program doesn't turn the idle flow back on. This also covers a lid opened after the program has exited |
 | 4 | The link dropped just before the first write of a spread. The failed write ended the build as INTERNAL_ERROR (6 trials), and a hold it began didn't start with the heaters off | A write the Pi doesn't answer is IO_LINK_LOST, and its hold starts cold |
 | 5 | K8 dropped during the start-up's piston up-stroke at half current, and the build ended as STROKE_LOAD: "Vacuum the gap, check the wiper and the O-rings" (4 trials) | A stage that stopped answering is STAGE_FAULT, naming K8 |
-| 6 | One build sat held 10 h and ended in HOLD_TIMEOUT | The simulated person asked for the resume with the E-stop still in, pressed STAGES ON (which does nothing then), and never asked again after "still held; ask again". The program was right; the campaign's person now asks again, and a test pins that the second request asks for STAGES ON afresh and finishes the build |
+| 6 | One build sat held 10 h and ended in HOLD_TIMEOUT | None needed in the program. The simulated person asked for the resume with the E-stop still in, pressed STAGES ON (which does nothing then), and never asked again after "still held; ask again". The campaign's person now asks again, and a test pins that the second request asks for STAGES ON afresh and finishes the build |
 
 ## 5. What the simulation can't tell
 

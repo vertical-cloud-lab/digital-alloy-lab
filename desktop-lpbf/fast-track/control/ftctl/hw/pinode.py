@@ -238,6 +238,7 @@ class PiIoNode(IoNode):
         self.tripped = False
         self.lid_open_since: Optional[float] = None
         self.gas_shut = False
+        self._lock = threading.Lock()   # the watchdog's look against a request's touch(): no off after the PC is back
         self._stop = threading.Event()
         threading.Thread(target=self._watchdog, daemon=True).start()
 
@@ -264,6 +265,10 @@ class PiIoNode(IoNode):
     def watch(self, now: float) -> None:
         """One look by the watchdog (every 0.2 s on its thread): the PC quiet for watchdog_s drops WATCHDOG_OFF; with it
         quiet, the lid open for lid_gas_s without a break shuts WATCHDOG_GAS too (the module's note)."""
+        with self._lock:
+            self._watch(now)
+
+    def _watch(self, now: float) -> None:
         if now - self.last_request > self.watchdog_s and not self.tripped:
             for n in WATCHDOG_OFF:              # BLOWER (#426, the loop at rest) only where it has a pin
                 if n in self.outs:
@@ -285,9 +290,10 @@ class PiIoNode(IoNode):
             self.gas_shut = True
 
     def touch(self):
-        self.last_request = time.monotonic()
-        self.tripped = False
-        self.gas_shut = False
+        with self._lock:
+            self.last_request = time.monotonic()
+            self.tripped = False
+            self.gas_shut = False
 
     def set(self, name, on):
         if name not in self.outs:                       # an option with no pin on this build (BLOWER)
