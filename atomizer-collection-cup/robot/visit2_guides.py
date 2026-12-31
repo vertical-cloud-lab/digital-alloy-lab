@@ -455,7 +455,8 @@ def ground_guide():
     parts = S.machine(cup=False)
     ceil = 1603.0 + M["ceiling_over_top"]
     c = S.CAB
-    # E3 and E4 (photo E): seen, but where along the cabinet's top isn't known: drawn at a guessed place
+    # E3 and E4 (photo E): seen, but where along the cabinet's top isn't known: drawn at a guessed place. E3 is
+    # compressed air going into the atomizer (Audrey, Dec 30): still drawn, so it isn't mistaken for a ground wire
     e3 = S.tube_path([(-120.0, 520.0, ceil), (-120.0, 520.0, c["z1"] + 160), (-140.0, 540.0, c["z1"] + 30),
                       (-140.0, 540.0, c["z1"])], 4.0)
     e4 = pv.merge([S.cyl((230.0, c["y1"] - 25, ceil), (230.0, c["y1"] - 25, c["z1"] + 60), 11.0, res=24),
@@ -515,11 +516,11 @@ def ground_guide():
     S.show(a2, v2)
     S.show(a3, v3)
     # 1
-    S.callout(a1, v1, (-120.0, 520.0, c["z1"] + 400), "E3: a thin copper line\ninto the cabinet's top:\na ground "
-              "wire, or gas?\n(place guessed)", (10, 90), color=K_, fs=11)
+    S.callout(a1, v1, (-120.0, 520.0, c["z1"] + 400), "E3: a thin copper line:\ncompressed air into\nthe atomizer "
+              "(Dec 30),\nnot a ground\n(place guessed)", (10, 90), color=S.MUTED, fs=11)
     S.callout(a1, v1, (230.0, c["y1"] - 25, c["z1"] + 300), "E4: steel conduit:\nlook for a clamp\n(place guessed)",
               (560, 60), color=K_, fs=11)
-    S.callout(a1, v1, (0.0, 300.0, c["z1"] + 2), "the blue cabinet's top:\nwhere E3 and E4 come in", (10, 560),
+    S.callout(a1, v1, (0.0, 300.0, c["z1"] + 2), "the blue cabinet's top:\nwhere E4 comes in", (10, 560),
               color=O_, fs=12, weight="bold")
     S.callout(a1, v1, (S.RAILS["right"][0], 300.0, S.RAILS["z"][1] - 10.0), "the frame: a bare,\n"
               "unpainted bolt", (600, 900), color=B_, fs=11.5, weight="bold")
@@ -549,7 +550,7 @@ def ground_guide():
         ("F6c  Point to frame  ____ Ω", dict(bold=True, size=12.5, color=R_)),
         ("Under 1 Ω: the frame is grounded. OL or a big number: not connected (worth knowing too).", {}),
         ("", {}),
-        ("E3's copper line: ground wire / gas line / can't tell", dict(color=B_)),
+        ("E3's copper line is compressed air (Audrey, Dec 30): not a ground point.", dict(color=S.MUTED)),
         ("", {}),
         ("Probes only on bare metal you can see. Never into an outlet, never inside an electrical panel.",
          dict(color=R_)),
@@ -559,8 +560,8 @@ def ground_guide():
     ])
     S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Why: robot/README.md, \"Grounding\" (static near "
                   "reactive powder). E3 and E4 are from photo E (photo_readings_2026-12-29.md); where they meet the "
-                  f"cabinet's top is guessed. The cabinet's size: byu-vcl's refined model ({S.RW.SHA[:7]}), its "
-                  "front and underside measured. Panels 2 and 3: generic examples.")
+                  "cabinet's top is guessed; E3 is compressed air (Dec 30). The cabinet's size: byu-vcl's refined "
+                  f"model ({S.RW.SHA[:7]}), its front and underside measured. Panels 2 and 3: generic examples.")
     for v in (v1, v2, v3):
         S.close(v)
     S.save_guide(fig, "ground_guide.png")

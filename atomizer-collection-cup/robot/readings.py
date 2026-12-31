@@ -273,7 +273,7 @@ def plan(c):
     dims = []
     cz = M["face_to_floor"] - 30
     d_cpl, m_cpl = S.dim((0, -60, 3), (M["coupling_r"], -60, 3), (0, 0, 0), r=1.6)
-    d_rl, m_rl = S.dim((0, 20, 3), (S.RAILS["left"][1], 20, 3), (0, 0, 0), r=1.6)      # to its inside face (open)
+    d_rl, m_rl = S.dim((0, 20, 3), (M["rail_left_in"], 20, 3), (0, 0, 0), r=1.6)   # to its inside face (463, Dec 30)
     d_wk, m_wk = S.dim((-300, 0, 12), (-300, wy, 12), (0, 0, 0), r=1.6)
     d_cab, m_cab = S.dim((-330, 0, 3), (-330, M["cabinet_front_y"], 3), (0, 0, 0), r=1.6)
     d_face, m_face = S.dim((-62, 0, 0), (-62, 0, M["face_to_floor"]), (0, 0, 0), r=1.6)

@@ -104,15 +104,21 @@ The eight photos not in the figure:
   whatever presses it. The Dec 24 base study drew the screen fixed on the far side and found it out of reach. The new
   base study (waiting on F1) should treat it as a screen on a 340 mm arm. That needs where the wall plate is: how far
   right of Mark A and how far back. That's now part of F7.
-- **Not in the 3-D scene yet.** When this was written, `scene3d.py` drew the screen as a fixed box (`HMI`), 1.42 m
-  up at x 420. The arm and the screen's sizes above are for the next update of the machine model.
+- **In the 3-D scene.** Since 2026-12-31, `scene3d.py` draws byu-vcl's refined model, which already has the screen
+  on a swing arm, placed from the training videos: x 327 to 697 and z 1319 to 1581
+  ([`out/refined_compare.md`](out/refined_compare.md)). The links, the screen's size and the heights above are for
+  the model's next update. If the screen's tilt pivot is at about the arm's height, its top is about 1.46 m up when
+  photo H's tape starts on the floor, or 1.60 when it starts on the rail, close to the model's 1.58. That's a hint,
+  not an answer: the model's heights here are from videos. The model's red switch on its yellow plate (x 192 to 272,
+  z 1055 to 1145, also from videos) is most likely the one in G5 and H2.
 
 ### The chamber's round right end
 
 Photos F, G, H and 8210 show the chamber's round right end, from the right and from above, beside the touchscreen's
-wall plate and the couplings. Photo E of Dec 29 was the only view of it before. They may help settle where it ends: x
-182 in `scene3d.py` against x 62 in byu-vcl's refined model. That question belongs to the run moving this folder to
-the refined model, and isn't settled here.
+wall plate and the couplings. Photo E of Dec 29 was the only view of it before. Where it ends is open: the drawings
+now use byu-vcl's refined model's x 62, and a camera fit of photo E puts it near 184, somewhere from about 95 to 235
+([`out/refined_compare.md`](out/refined_compare.md)). None of these photos has a tape on it, so they don't settle it
+either. One tape from Mark A to the end's right edge would.
 
 ## Questions for Audrey
 

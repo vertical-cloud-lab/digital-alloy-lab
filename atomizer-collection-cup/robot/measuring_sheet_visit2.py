@@ -9,9 +9,11 @@ visit2_guides.py, kf_clamp_guide.py and kf_spares_guide.py). Item numbers are th
 sketches are 3-D renders of scene3d.py's model, drawn to read in black and white. It is laid out as HTML with the
 full sheet's styles and printed with headless Chrome.
 
-Updated with Audrey's answers of 2026-12-30: Q1 and Q7 are marked answered in place, so notes on a printed copy still
-match; item 1 (the hoses) is done, since everything right of the couplings is out of bounds (S2 shows the zone); and
-item 4 moves up beside item 8, since the cup is off now and both may be stored with it (Sterling, PR 647).
+Updated with Audrey's answers of 2026-12-30: Q1, Q7 and Q8 are marked answered in place, so notes on a printed copy
+still match; item 1 (the hoses) is done, since everything right of the couplings is out of bounds (S2 shows the zone);
+and item 4 moves up beside item 8, since the cup is off now and both may be stored with it (Sterling, PR 647). From
+her finished answers and Dec 30 photos (photo_readings_2026-12-30.md): F6 drops E3, which is compressed air; F7 adds
+where the touchscreen arm's wall plate is; Q9 asks her two questions about those photos.
 """
 
 import shutil
@@ -188,7 +190,11 @@ QUICK = [
      "KF face to the coupling's bottom; B2 and B3 are diameters; A1 is to the hose's near side. None is needed: "
      "everything right of the couplings, down to the floor, is out of bounds.</i>", None),
     ("Q8", "The rails' 460 and 205: to their inside faces or their centers? Is E3's copper line ground or gas? Is "
-     "E6 the touchscreen? (photo questions 7-9)", "rails / E3 / E6"),
+     "E6 the touchscreen? (photo questions 7-9) <i>Answered Dec 30: inside faces, remeasured about 463 and 205; E3 "
+     "is compressed air into the atomizer; E6 is the touchscreen, installed, on a swing arm.</i>", None),
+    ("Q9", "The Dec 30 photos: does photo H's tape (8214) start on the floor or on the base rail? Is the red rotary "
+     "switch under the touchscreen a different one from Dec 29's big red switch (1.2 m left, 0.51 m up)?",
+     "floor or rail / one or two"),
 ]
 
 MACHINE = [
@@ -216,14 +222,16 @@ MACHINE = [
     ("14", "The ultrasonic tower and its cable", "The tower's outer end: left of Mark A, forward (-) or back (+), "
      "height; its lowest point; where the cable and air hose go (the cable's low point, 620, is done).", "tape",
      "ultrasonic_tower_guide.png", MS.blanks("outer end: left / fwd-back / up", "lowest", "cable goes to")),
-    ("F7", "The furnace lid's latch, and the door's knobs", "The latch lever's top with the lid shut: height, left "
-     "(-) or right (+), forward (-) or back (+); which way it opens. The side door's two black knobs: heights and "
-     "positions.", "tape", "latch_guide.png", MS.blanks("latch top: up / x / y", "opens which way", "door knobs")),
+    ("F7", "The furnace lid's latch, the door's knobs, the touchscreen's arm", "The latch lever's top with the lid "
+     "shut: height, left (-) or right (+), forward (-) or back (+); which way it opens. The side door's two black "
+     "knobs: heights and positions. The touchscreen arm's wall plate (Dec 30 photos): right of A and back from A, "
+     "to its pivots.", "tape", "latch_guide.png",
+     MS.blanks("latch top: up / x / y", "opens which way", "door knobs", "arm's plate: right / back")),
     ("15", "A spare chamber port (robot only)", "Look only: where, which kind (plug, KF blank, capped branch), and "
      "its size (hex across flats, or flange OD).", "calipers, phone", "chamber_port_guide.png",
      MS.blanks("where / kind / size")),
-    ("F6", "Ground", "The nearest ground point (photos E3 and E4 may be it), and ohms with the probes touching, then "
-     "from it to a bare bolt on the frame. Atomizer off.", "multimeter", "ground_guide.png",
+    ("F6", "Ground", "The nearest ground point (photo E4's conduit may be it; E3 is compressed air), and ohms with "
+     "the probes touching, then from it to a bare bolt on the frame. Atomizer off.", "multimeter", "ground_guide.png",
      MS.blanks("where / kind", "Ω leads / Ω to frame")),
     ("F1", "Free floor beside the atomizer, inside the 400 mm line", "The arm's base can't go out front any more. On "
      "the left, from the door out to 2 m, and on the right, from the hoses out to the wall (sketch): the free floor "
@@ -256,14 +264,14 @@ def table_machine(items):
             '<th>Tool</th><th>Guide</th><th>Readings (mm)</th></tr>' + "".join(rows) + "</table>")
 
 
-def html(split=7):
+def html(split=5):
     s1, s2 = room_sketch(), close_sketch()
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{MS.CSS}
 td.tool code {{ font-size: 6.1pt; word-break: break-all; }}
 </style></head><body>
 <h1>Atomizer collection cup: what's left to measure after Dec 29</h1>
 <div class="sub">CB 154, the AMAZEMET rePowder, for <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647">PR 647</a>.
-Audrey's Dec 29 readings and Dec 30 answers are in <code>robot/readings.md</code>, and her photos in <code>robot/photo_readings_2026-12-29.md</code>.
+Audrey's Dec 29 readings and Dec 30 answers are in <code>robot/readings.md</code>, and her photos in <code>robot/photo_readings_2026-12-29.md</code> and <code>-12-30.md</code>.
 This sheet has only what's still open. Item numbers are the full sheet's (<code>robot/measuring_sheet.pdf</code>). Each line's
 guide, in <code>{G}</code>, shows where the tape or calipers go: print it or open it on a phone. Distances in mm from
 Mark A (the floor under the cone's axis); left and right as you face the machine.</div>
