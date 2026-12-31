@@ -1531,12 +1531,66 @@ class Xy2Scan(ScanCard):
 
     def layer_check(self, layer) -> Optional[str]:
         """What the controller would refuse this layer's list for (None: it would take it): more records than a list
-        holds, or one of its LIST_END rules against the limits it reported."""
-        blob, _ = self.build_records(layer)
+        holds, a point (or a sky-writing run-in or run-out) outside the 16-bit field, or one of its LIST_END rules
+        against the limits it reported."""
+        try:
+            blob, _ = self.build_records(layer)
+        except Xy2Error as e:
+            return f"FIELD {e}"
         n = len(blob) // REC.size
         if n > MAX_RECORDS:
             return self.too_long_text(n)
         return self.refusal_text(blob, self.check(blob))
+
+    # ------------------------------------------------------------------ the program's own timing
+    SKY_KEYS = ("run_in_s", "run_out_s", "timelag_s")
+
+    def skywriting_error(self, sky) -> Optional[str]:
+        """Why a program's sky-writing (its meta["skywriting"]) can't be used, or None. It must be there: without it
+        the lists would run on RTC-style delays (the scan timing's laser_on_delay, laser_off_delay and mark_delay),
+        which PR 682 found leave the ends of the lines unmelted. It must give exactly run_in_s, run_out_s and
+        timelag_s, each a time in seconds above 0. The timelag goes out as both laser delays (LASER_DELAYS, on = off),
+        so it must lie inside the laser-on delays the controller's limits block allows (the block it reported, else
+        the built-in one). The run-in and the run-out are moves at the mark speed with the gate off: the list rules
+        check them (the bed's box) when every layer is checked with them (scanctl.check_program)."""
+        if sky is None:
+            return ("it carries no sky-writing (no meta['skywriting']), so its lists would run on RTC-style laser "
+                    "delays, which leave the ends of the lines unmelted (process/README.md, Dec 31). Make it again "
+                    "with process/scan_program.py or process/optics_t3.py, which write it")
+        if not isinstance(sky, dict):
+            return f"its sky-writing is not a table of times: {sky!r}"
+        missing = [k for k in self.SKY_KEYS if k not in sky]
+        extra = sorted(set(sky) - set(self.SKY_KEYS))
+        if missing or extra:
+            return (f"its sky-writing must give exactly {', '.join(self.SKY_KEYS)}; it has {sorted(sky)}"
+                    + (f" (no {', '.join(missing)})" if missing else "")
+                    + (f" (this driver doesn't know {', '.join(extra)})" if extra else ""))
+        for k in self.SKY_KEYS:
+            v = sky[k]
+            if isinstance(v, bool) or not isinstance(v, (int, float, np.integer, np.floating)) or \
+                    not math.isfinite(float(v)) or float(v) <= 0:
+                return f"its sky-writing's {k} is {v!r}, not a time in seconds above 0"
+        lim = self.limits if self.limits is not None else default_limits(self.cfg, self.dac_full_V)
+        lag = self.half_us(float(sky["timelag_s"]))
+        if not lim.on_delay_min <= lag <= lim.on_delay_max:
+            return (f"its sky-writing's timelag, {float(sky['timelag_s']) * 1e6:g} us, goes out as the laser-on and "
+                    f"laser-off delays, and the controller's limits block allows a laser-on delay of "
+                    f"{lim.on_delay_min * 0.5:g} to {lim.on_delay_max * 0.5:g} us")
+        return None
+
+    def use_program(self, program) -> Optional[str]:
+        """The program's sky-writing for every list made after this, in place of whatever this driver was made with
+        (PR 682: the programs carry it in their metadata, and the supervisor's own RTC-style delays leave the ends of
+        the lines unmelted). Returns why not (skywriting_error), with this driver's own unchanged; the supervisor
+        then stops the run before anything moves, heats or arms. Lists made without a program (a bench script
+        calling load_layer) use the sky-writing this driver was made with, or none."""
+        meta = getattr(program, "meta", None) or {}
+        sky = meta.get("skywriting")
+        why = self.skywriting_error(sky)
+        if why is not None:
+            return why
+        self.sky = {k: float(sky[k]) for k in self.SKY_KEYS}
+        return None
 
     @staticmethod
     def too_long_text(n: int) -> str:

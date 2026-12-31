@@ -19,6 +19,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_TIMING = dict(tick=10e-6, v_jump=5000.0, jump_delay=300e-6, jump_delay_min=100e-6, jump_limit=5.0,
                       mark_delay=150e-6, polygon_delay=50e-6, laser_on_delay=100e-6, laser_off_delay=150e-6,
                       list_overhead=0.05)
+# The sky-writing the process programs carry in their metadata (process/scan_rules.py SKYWRITING, PR 682: run-in and
+# run-out at the mark speed with the gate off, and the gate's lag behind the command). The synthetic program carries
+# it too, so that it runs on the XY2-100 controller as a real one does (scanctl.use_timing refuses a program without
+# it). tests/test_program_timing.py checks the two are the same.
+SKYWRITING = dict(run_in_s=1597.5e-6, run_out_s=497.5e-6, timelag_s=500e-6)
 
 
 @dataclass
@@ -117,7 +122,7 @@ def synthetic(n_layers: int = 20, size: float = 10.0, hatch: float = 0.1, P: flo
                                                      height=n_layers * layer_mm, pset="syn")],
                 psets=dict(syn=dict(name="syn", P_hatch=P, v_hatch=v, hatch=hatch, P_contour=0.6 * P,
                                     v_contour=0.67 * v, layer=layer_mm)),
-                timing=dict(DEFAULT_TIMING), units={}, synthetic=True)
+                timing=dict(DEFAULT_TIMING), skywriting=dict(SKYWRITING), units={}, synthetic=True)
     S = np.vstack(segs)
     return ScanProgram(S, np.concatenate(kinds), np.zeros(len(S), np.uint8), np.array(ptr, np.int64), meta,
                        "synthetic")

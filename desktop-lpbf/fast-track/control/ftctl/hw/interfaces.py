@@ -116,6 +116,12 @@ class ScanCard(ABC):
         the card has no rules), otherwise the rule broken and the record."""
         return None
 
+    def use_program(self, program) -> Optional[str]:
+        """Take the mirror timing the scan program carries (its metadata) for every list made from it: None if the
+        card takes it, or needs none, otherwise why it can't. The supervisor calls this before anything moves, heats
+        or arms, and again before every list it loads (scanctl.use_timing)."""
+        return None
+
 
 class Laser(ABC):
     """IPG YLR over RS-232 (or its simulation). Power and gate come from the RTC5, not from here."""
