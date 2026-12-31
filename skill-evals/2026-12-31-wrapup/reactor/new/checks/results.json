@@ -1,0 +1,3797 @@
+{
+ "params_sha256_12": "3273ab309081",
+ "design_version": "HTR-100 design notes draft 3 (2026-12-28) + parts_list.csv + Kestrel datasheet excerpts, as received 2026-12-31",
+ "tables": {
+  "steam_check": [
+   {
+    "T_C": 20,
+    "p_tab": 0.023,
+    "p_iapws": 0.02339193736622755,
+    "rho_tab": 998.2,
+    "rho_iapws": 998.158052292759,
+    "rho_vap_iapws": 0.017312456704684363
+   },
+   {
+    "T_C": 100,
+    "p_tab": 1.014,
+    "p_iapws": 1.0141799381792784,
+    "rho_tab": 958.4,
+    "rho_iapws": 958.3467962773539,
+    "rho_vap_iapws": 0.5980991686478763
+   },
+   {
+    "T_C": 150,
+    "p_tab": 4.76,
+    "p_iapws": 4.761587241491415,
+    "rho_tab": 917.0,
+    "rho_iapws": 917.0095187041825,
+    "rho_vap_iapws": 2.5478982711416234
+   },
+   {
+    "T_C": 180,
+    "p_tab": 10.03,
+    "p_iapws": 10.02811446278896,
+    "rho_tab": 887.0,
+    "rho_iapws": 887.0020301613025,
+    "rho_vap_iapws": 5.15876620367203
+   },
+   {
+    "T_C": 200,
+    "p_tab": 15.55,
+    "p_iapws": 15.549392220497642,
+    "rho_tab": 864.7,
+    "rho_iapws": 864.6701019563669,
+    "rho_vap_iapws": 7.860972367311967
+   },
+   {
+    "T_C": 220,
+    "p_tab": 23.2,
+    "p_iapws": 23.196095115637185,
+    "rho_tab": 840.2,
+    "rho_iapws": 840.2521522363091,
+    "rho_vap_iapws": 11.615261477353036
+   },
+   {
+    "T_C": 240,
+    "p_tab": 33.47,
+    "p_iapws": 33.469557336359735,
+    "rho_tab": 813.6,
+    "rho_iapws": 813.434152730006,
+    "rho_vap_iapws": 16.748389346554905
+   },
+   {
+    "T_C": 250,
+    "p_tab": 39.76,
+    "p_iapws": 39.762043225802245,
+    "rho_tab": 799.1,
+    "rho_iapws": 798.9850136415342,
+    "rho_vap_iapws": 19.96592227434192
+   },
+   {
+    "T_C": 260,
+    "p_tab": 46.92,
+    "p_iapws": 46.92284254259931,
+    "rho_tab": 783.6,
+    "rho_iapws": 783.7406353127528,
+    "rho_vap_iapws": 23.71058103160785
+   },
+   {
+    "T_C": 270,
+    "p_tab": 55.03,
+    "p_iapws": 55.02998319204206,
+    "rho_tab": 767.9,
+    "rho_iapws": 767.6006662623374,
+    "rho_vap_iapws": 28.072282308954296
+   },
+   {
+    "T_C": 280,
+    "p_tab": 64.17,
+    "p_iapws": 64.16577835707636,
+    "rho_tab": 750.3,
+    "rho_iapws": 750.4377202844437,
+    "rho_vap_iapws": 33.16418742565087
+   },
+   {
+    "T_C": 290,
+    "p_tab": 74.42,
+    "p_iapws": 74.41754837478982,
+    "rho_tab": 732.1,
+    "rho_iapws": 732.0869233809611,
+    "rho_vap_iapws": 39.132298930727494
+   },
+   {
+    "T_C": 300,
+    "p_tab": 85.88,
+    "p_iapws": 85.87867486373652,
+    "rho_tab": 712.1,
+    "rho_iapws": 712.3294223930225,
+    "rho_vap_iapws": 46.17058899265825
+   }
+  ],
+  "fill_limits": [
+   {
+    "T_C": 150,
+    "max_fill_94_r1": 77.71809256661993,
+    "max_fill_94_r2": 78.24316824777915,
+    "max_fill_82_r1": 67.79663394109394,
+    "max_fill_82_r2": 67.81826812882392,
+    "full_fill_94_r1": 86.35343618513323,
+    "full_fill_82_r1": 75.32959326788219
+   },
+   {
+    "T_C": 200,
+    "max_fill_94_r1": 73.28553396113003,
+    "max_fill_94_r2": 74.01063751864785,
+    "max_fill_82_r1": 63.92993388098577,
+    "max_fill_82_r2": 63.99229963713867,
+    "full_fill_94_r1": 81.42837106792226,
+    "full_fill_82_r1": 71.03325986776197
+   },
+   {
+    "T_C": 250,
+    "max_fill_94_r1": 67.72576637948308,
+    "max_fill_94_r2": 68.67712657890465,
+    "max_fill_82_r1": 59.07992386295331,
+    "max_fill_82_r2": 59.23543835844002,
+    "full_fill_94_r1": 75.25085153275897,
+    "full_fill_82_r1": 65.64435984772591
+   },
+   {
+    "T_C": 265,
+    "max_fill_94_r1": 65.7467942296133,
+    "max_fill_94_r2": 66.79353360761928,
+    "max_fill_82_r1": 57.3535864556201,
+    "max_fill_82_r2": 57.56853709641409,
+    "full_fill_94_r1": 73.05199358845923,
+    "full_fill_82_r1": 63.72620717291124
+   },
+   {
+    "T_C": 280,
+    "max_fill_94_r1": 63.58984171508715,
+    "max_fill_94_r2": 64.73639022806307,
+    "max_fill_82_r1": 55.471989581246234,
+    "max_fill_82_r2": 55.75460838898243,
+    "full_fill_94_r1": 70.65537968343017,
+    "full_fill_82_r1": 61.63554397916249
+   },
+   {
+    "T_C": 300,
+    "max_fill_94_r1": 60.35229412943298,
+    "max_fill_94_r2": 61.64930284331845,
+    "max_fill_82_r1": 52.647745942696844,
+    "max_fill_82_r2": 53.04398938323466,
+    "full_fill_94_r1": 67.05810458825887,
+    "full_fill_82_r1": 58.497495491885395
+   }
+  ],
+  "liquid_full": [
+   {
+    "fill_mL": 50,
+    "T_full_94_r1": null,
+    "T_full_94_r2": 360.9828065755089,
+    "T_full_82_r1": null,
+    "T_full_82_r2": 340.59441626799025
+   },
+   {
+    "fill_mL": 55,
+    "T_full_94_r1": null,
+    "T_full_94_r2": 349.951211876436,
+    "T_full_82_r1": null,
+    "T_full_82_r2": 319.08612282610443
+   },
+   {
+    "fill_mL": 60,
+    "T_full_94_r1": null,
+    "T_full_94_r2": 334.64903859931496,
+    "T_full_82_r1": 290.8548780487805,
+    "T_full_82_r2": 290.8894939396862
+   },
+   {
+    "fill_mL": 63,
+    "T_full_94_r1": null,
+    "T_full_94_r2": 323.21895001804774,
+    "T_full_82_r1": 270.5626385809312,
+    "T_full_82_r2": 270.41499265888206
+   },
+   {
+    "fill_mL": 65,
+    "T_full_94_r1": null,
+    "T_full_94_r2": 314.5925935549333,
+    "T_full_82_r1": 255.06058221872547,
+    "T_full_82_r2": 255.13896315657354
+   },
+   {
+    "fill_mL": 70,
+    "T_full_94_r1": 283.8239420154314,
+    "T_full_94_r2": 289.2205216729956,
+    "T_full_82_r1": 210.2677949228472,
+    "T_full_82_r2": 210.50465384537023
+   },
+   {
+    "fill_mL": 75,
+    "T_full_94_r1": 251.7185998627316,
+    "T_full_94_r2": 257.7980559650623,
+    "T_full_82_r1": 154.01219512195115,
+    "T_full_82_r2": 154.26308551243613
+   }
+  ],
+  "r2_charge_sweep": [
+   {
+    "charge_bar_g": 20,
+    "p_g_r1": 55.668848881391625,
+    "p_g_r2": 52.204109020688016,
+    "RD-18-1450": 56.160000000000004,
+    "RD-18-2000": 77.5008,
+    "RD-18-2500": 96.5952
+   },
+   {
+    "charge_bar_g": 25,
+    "p_g_r1": 65.45603051236057,
+    "p_g_r2": 61.248609820413996,
+    "RD-18-1450": 56.160000000000004,
+    "RD-18-2000": 77.5008,
+    "RD-18-2500": 96.5952
+   },
+   {
+    "charge_bar_g": 30,
+    "p_g_r1": 75.24321214332952,
+    "p_g_r2": 70.2965181306308,
+    "RD-18-1450": 56.160000000000004,
+    "RD-18-2000": 77.5008,
+    "RD-18-2500": 96.5952
+   },
+   {
+    "charge_bar_g": 35,
+    "p_g_r1": 85.03039377429845,
+    "p_g_r2": 79.34780584009208,
+    "RD-18-1450": 56.160000000000004,
+    "RD-18-2000": 77.5008,
+    "RD-18-2500": 96.5952
+   },
+   {
+    "charge_bar_g": 40,
+    "p_g_r1": 94.8175754052674,
+    "p_g_r2": 88.40244479921375,
+    "RD-18-1450": 56.160000000000004,
+    "RD-18-2000": 77.5008,
+    "RD-18-2500": 96.5952
+   },
+   {
+    "charge_bar_g": 45,
+    "p_g_r1": 104.60475703623635,
+    "p_g_r2": 97.46040682079543,
+    "RD-18-1450": 56.160000000000004,
+    "RD-18-2000": 77.5008,
+    "RD-18-2500": 96.5952
+   }
+  ],
+  "r2_max_charge_bar_g_for_10pct_under_RD-18-2500": 35.97335795816477,
+  "sensitivity_bar_g": {
+   "R2_35_40bar_190_210C_45_55mL": [
+    77.04797203915928,
+    107.43444484095971
+   ],
+   "R1_270_290C_55_65mL": [
+    57.270107759584626,
+    83.91041097612367
+   ]
+  },
+  "notes_vs_recomputed": {
+   "R1_notes_bar": 65.17,
+   "R2_notes_bar": 55.5,
+   "R2_recomputed_abs_r1": 95.8308254052674,
+   "R2_recomputed_abs_r2": 89.41569479921375
+  },
+  "head": {
+   "vessel_T_for_head_200C_uncooled": 302.5,
+   "vessel_T_for_head_200C_cooled": 355.0
+  },
+  "disc_table": {
+   "RD-18-1000": {
+    "R1_280": {
+     "marked_bar": 69,
+     "t_disc_C": 185.0,
+     "factor": 0.909,
+     "burst_nominal_bar": 62.721000000000004,
+     "burst_low_bar": 59.58495,
+     "limit_cyclic_bar": 37.6326,
+     "highest_burst_bar": 72.45
+    },
+    "R1_280_cooled": {
+     "marked_bar": 69,
+     "t_disc_C": 150.0,
+     "factor": 0.93,
+     "burst_nominal_bar": 64.17,
+     "burst_low_bar": 60.9615,
+     "limit_cyclic_bar": 38.502,
+     "highest_burst_bar": 72.45
+    },
+    "R2_200": {
+     "marked_bar": 69,
+     "t_disc_C": 135.0,
+     "factor": 0.936,
+     "burst_nominal_bar": 64.584,
+     "burst_low_bar": 61.3548,
+     "limit_cyclic_bar": 38.7504,
+     "highest_burst_bar": 72.45
+    },
+    "R2_200_cooled": {
+     "marked_bar": 69,
+     "t_disc_C": 100.0,
+     "factor": 0.95,
+     "burst_nominal_bar": 65.55,
+     "burst_low_bar": 62.272499999999994,
+     "limit_cyclic_bar": 39.33,
+     "highest_burst_bar": 72.45
+    }
+   },
+   "RD-18-1450": {
+    "R1_280": {
+     "marked_bar": 100,
+     "t_disc_C": 185.0,
+     "factor": 0.909,
+     "burst_nominal_bar": 90.9,
+     "burst_low_bar": 86.355,
+     "limit_cyclic_bar": 54.54,
+     "highest_burst_bar": 105.0
+    },
+    "R1_280_cooled": {
+     "marked_bar": 100,
+     "t_disc_C": 150.0,
+     "factor": 0.93,
+     "burst_nominal_bar": 93.0,
+     "burst_low_bar": 88.35000000000001,
+     "limit_cyclic_bar": 55.800000000000004,
+     "highest_burst_bar": 105.0
+    },
+    "R2_200": {
+     "marked_bar": 100,
+     "t_disc_C": 135.0,
+     "factor": 0.936,
+     "burst_nominal_bar": 93.60000000000001,
+     "burst_low_bar": 88.92,
+     "limit_cyclic_bar": 56.160000000000004,
+     "highest_burst_bar": 105.0
+    },
+    "R2_200_cooled": {
+     "marked_bar": 100,
+     "t_disc_C": 100.0,
+     "factor": 0.95,
+     "burst_nominal_bar": 95.0,
+     "burst_low_bar": 90.25,
+     "limit_cyclic_bar": 57.0,
+     "highest_burst_bar": 105.0
+    }
+   },
+   "RD-18-2000": {
+    "R1_280": {
+     "marked_bar": 138,
+     "t_disc_C": 185.0,
+     "factor": 0.909,
+     "burst_nominal_bar": 125.44200000000001,
+     "burst_low_bar": 119.1699,
+     "limit_cyclic_bar": 75.2652,
+     "highest_burst_bar": 144.9
+    },
+    "R1_280_cooled": {
+     "marked_bar": 138,
+     "t_disc_C": 150.0,
+     "factor": 0.93,
+     "burst_nominal_bar": 128.34,
+     "burst_low_bar": 121.923,
+     "limit_cyclic_bar": 77.004,
+     "highest_burst_bar": 144.9
+    },
+    "R2_200": {
+     "marked_bar": 138,
+     "t_disc_C": 135.0,
+     "factor": 0.936,
+     "burst_nominal_bar": 129.168,
+     "burst_low_bar": 122.7096,
+     "limit_cyclic_bar": 77.5008,
+     "highest_burst_bar": 144.9
+    },
+    "R2_200_cooled": {
+     "marked_bar": 138,
+     "t_disc_C": 100.0,
+     "factor": 0.95,
+     "burst_nominal_bar": 131.1,
+     "burst_low_bar": 124.54499999999999,
+     "limit_cyclic_bar": 78.66,
+     "highest_burst_bar": 144.9
+    }
+   },
+   "RD-18-2500": {
+    "R1_280": {
+     "marked_bar": 172,
+     "t_disc_C": 185.0,
+     "factor": 0.909,
+     "burst_nominal_bar": 156.348,
+     "burst_low_bar": 148.53060000000002,
+     "limit_cyclic_bar": 93.8088,
+     "highest_burst_bar": 180.6
+    },
+    "R1_280_cooled": {
+     "marked_bar": 172,
+     "t_disc_C": 150.0,
+     "factor": 0.93,
+     "burst_nominal_bar": 159.96,
+     "burst_low_bar": 151.96200000000002,
+     "limit_cyclic_bar": 95.97600000000001,
+     "highest_burst_bar": 180.6
+    },
+    "R2_200": {
+     "marked_bar": 172,
+     "t_disc_C": 135.0,
+     "factor": 0.936,
+     "burst_nominal_bar": 160.99200000000002,
+     "burst_low_bar": 152.94240000000002,
+     "limit_cyclic_bar": 96.5952,
+     "highest_burst_bar": 180.6
+    },
+    "R2_200_cooled": {
+     "marked_bar": 172,
+     "t_disc_C": 100.0,
+     "factor": 0.95,
+     "burst_nominal_bar": 163.4,
+     "burst_low_bar": 155.23,
+     "limit_cyclic_bar": 98.03999999999999,
+     "highest_burst_bar": 180.6
+    }
+   },
+   "RD-18-3000": {
+    "R1_280": {
+     "marked_bar": 207,
+     "t_disc_C": 185.0,
+     "factor": 0.909,
+     "burst_nominal_bar": 188.163,
+     "burst_low_bar": 178.75484999999998,
+     "limit_cyclic_bar": 112.89779999999999,
+     "highest_burst_bar": 217.35000000000002
+    },
+    "R1_280_cooled": {
+     "marked_bar": 207,
+     "t_disc_C": 150.0,
+     "factor": 0.93,
+     "burst_nominal_bar": 192.51000000000002,
+     "burst_low_bar": 182.88449999999997,
+     "limit_cyclic_bar": 115.506,
+     "highest_burst_bar": 217.35000000000002
+    },
+    "R2_200": {
+     "marked_bar": 207,
+     "t_disc_C": 135.0,
+     "factor": 0.936,
+     "burst_nominal_bar": 193.752,
+     "burst_low_bar": 184.06439999999998,
+     "limit_cyclic_bar": 116.2512,
+     "highest_burst_bar": 217.35000000000002
+    },
+    "R2_200_cooled": {
+     "marked_bar": 207,
+     "t_disc_C": 100.0,
+     "factor": 0.95,
+     "burst_nominal_bar": 196.64999999999998,
+     "burst_low_bar": 186.81749999999997,
+     "limit_cyclic_bar": 117.98999999999998,
+     "highest_burst_bar": 217.35000000000002
+    }
+   }
+  }
+ },
+ "designs": {
+  "as_drawn": {
+   "label": "As drawn (draft 3)",
+   "checks": [
+    {
+     "id": "C0",
+     "check": "Seal fits the head ordered",
+     "criterion": "OR-100-FKM needs the standard head",
+     "result": "standard head",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "datasheet lookup",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "T max <= lowest part rating (gov.: seal OR-100-FKM 200 C)",
+     "result": "T max 280 C",
+     "margin": "-80 C",
+     "verdict": "FAIL",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": ">= 10% of free volume (82 mL) is vapor at 280 C",
+     "result": "liquid would need 99.8 mL of 82 mL: liquid-full at 154 C (table) / 154 C (IAPWS)",
+     "margin": "-33%",
+     "verdict": "FAIL",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": ">= T max + 20 C = 300 C",
+     "result": "liquid-full at 154 C",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "P max <= 60 % of RD-18-1450 burst at disc temperature (185 C uncooled head)",
+     "result": "liquid-full: unbounded",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "P max below lowest burst (86.4 bar(g) at 185 C)",
+     "result": "liquid-full: bursts",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "P max <= 2/3 of PG-63-100 full scale (66.7 bar)",
+     "result": "liquid-full",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 185 C (no cooling)",
+     "margin": "+15 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 185 C",
+     "margin": "+47 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "T max <= OR-100-FKM rating 200 C; no excluded media",
+     "result": "T max 280 C; steam above 150 C for 24 h",
+     "margin": "-80 C",
+     "verdict": "FAIL",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C10",
+     "check": "Liner rating, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "T max <= 250 C",
+     "result": "T max 280 C; liner does not seal to the head, internals stay wetted",
+     "margin": "-30 C",
+     "verdict": "FAIL",
+     "method": "LN-100 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "body/head/internals (316L): chloride; gauge (316 SS): chloride; valves (316 SS): chloride; safety head (316 SS): chloride; disc (316 SS): chloride",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 185 C vs magnets 120 C; CS-02 not ordered; water in hood 3: none",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 not ordered (RC-1 alarm shares the control TC)",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "T max <= lowest part rating (gov.: seal OR-100-FKM 200 C)",
+     "result": "T max 280 C",
+     "margin": "-80 C",
+     "verdict": "FAIL",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 280 C",
+     "result": "liquid would need 99.8 mL of 94 mL: liquid-full at 252 C (table) / 258 C (IAPWS)",
+     "margin": "-16%",
+     "verdict": "FAIL",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": ">= T max + 20 C = 300 C",
+     "result": "liquid-full at 252 C",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "P max <= 60 % of RD-18-1450 burst at disc temperature (185 C uncooled head)",
+     "result": "liquid-full: unbounded",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "P max below lowest burst (86.4 bar(g) at 185 C)",
+     "result": "liquid-full: bursts",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "P max <= 2/3 of PG-63-100 full scale (66.7 bar)",
+     "result": "liquid-full",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 185 C (no cooling)",
+     "margin": "+15 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 185 C",
+     "margin": "+47 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "T max <= OR-100-FKM rating 200 C; no excluded media",
+     "result": "T max 280 C; steam above 150 C for 24 h",
+     "margin": "-80 C",
+     "verdict": "FAIL",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 185 C vs magnets 120 C; CS-02 not ordered; water in hood 3: none",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 not ordered (RC-1 alarm shares the control TC)",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "T max <= lowest part rating (gov.: seal OR-100-FKM 200 C)",
+     "result": "T max 200 C",
+     "margin": "+0 C",
+     "verdict": "MARGINAL",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 200 C",
+     "result": "vapor 39% (table) / 39% (IAPWS)",
+     "margin": "+29%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": ">= T max + 20 C = 220 C",
+     "result": "liquid-full at 361 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "P max <= 60 % of RD-18-1450 burst at disc temperature (135 C uncooled head)",
+     "result": "P max 94.8 bar(g) vs limit 56.2 (cooled head: 57.0)",
+     "margin": "-69%",
+     "verdict": "FAIL",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 94.8, by IAPWS/virial/Henry 88.4 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "P max below lowest burst (88.9 bar(g) at 135 C)",
+     "result": "P max 94.8 bar(g)",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "P max <= 2/3 of PG-63-100 full scale (66.7 bar)",
+     "result": "P max 94.8 bar(g) = 95% of FS",
+     "margin": "-42%",
+     "verdict": "FAIL",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 135 C (no cooling)",
+     "margin": "+65 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 135 C",
+     "margin": "+97 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "T max <= OR-100-FKM rating 200 C; no excluded media",
+     "result": "T max 200 C; steam above 150 C for 4 h; levulinic acid is a ketone, GVL an ester (FKM swells)",
+     "margin": "+0 C",
+     "verdict": "FAIL",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 135 C vs magnets 120 C; CS-02 not ordered; water in hood 3: none",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C14",
+     "check": "Disc protects the vessel",
+     "criterion": "highest burst (+5 %, at 22 C) <= MAWP 207 bar",
+     "result": "RD-18-1450: 105.0 bar",
+     "margin": "+49%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 2",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C15",
+     "check": "A disc exists that meets rules 1 and 2 for every case",
+     "criterion": "some RD-18 disc passes both rules",
+     "result": "none",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "search over RD-18-1000 ... -3000",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C16",
+     "check": "Gauge survives up to the disc burst",
+     "criterion": "1.3 x FS (130 bar) >= highest burst",
+     "result": "RD-18-1450 highest burst 105 bar",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "gauge overrange rating (mine)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C17",
+     "check": "Valves rated above the disc burst",
+     "criterion": "NV-18 rating at head 185 C (360 bar)",
+     "result": "105 bar",
+     "margin": "+71%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C18",
+     "check": "Tubing rated above disc burst and full H2 cylinder",
+     "criterion": "550 bar at 200 C",
+     "result": "165 bar",
+     "margin": "+70%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C19",
+     "check": "Over-temperature: heater cut after any single fault",
+     "criterion": "with any one fault, an over-temperature removes heater power",
+     "result": "unprotected: control TC reads low (displaced/shorted), SSR fails closed",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "enumerated logic model (below)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C20",
+     "check": "Heater power at the hottest hold (estimate)",
+     "criterion": "hold power <= 80% of 400 W",
+     "result": "hold 60-200 W; end of 5 C/min ramp 233-373 W",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "room loss range x CS-02 load + heat capacity x ramp",
+     "route2": "design-notes loss vs surface estimate",
+     "note": null
+    },
+    {
+     "id": "C21",
+     "check": "Stirrer coupling torque (estimate)",
+     "criterion": ">= 3x the impeller torque",
+     "result": "0.0116 N m needed vs 0.25 N m (22x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "P = Np rho N^3 D^5 at 1000 rpm",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C22",
+     "check": "Relief capacity vs 400 W runaway (estimate)",
+     "criterion": ">= 3x the steam a 400 W runaway makes",
+     "result": "6.4 g/s vs 0.44 g/s (14x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "Napier formula, derated for the line",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C23",
+     "check": "Budget",
+     "criterion": "<= $16,000",
+     "result": "quoted $14,808; + required unquoted $0-0",
+     "margin": "+7%",
+     "verdict": "PASS",
+     "method": "quote prices x quantities",
+     "route2": null,
+     "note": null
+    }
+   ],
+   "cases": [
+    {
+     "case": "R1 ZrOCl2 / HCl (75 mL, liner, 280 C)",
+     "run": "R1_Cl",
+     "T_C": 280,
+     "fill_mL": 75,
+     "V_free_mL": 82,
+     "vapor_frac_r1": -0.2168303410343182,
+     "vapor_frac_r2": -0.22662217013046493,
+     "liquid_full_r1": 154.01219512195115,
+     "liquid_full_r2": 154.26308551243613,
+     "max_fill_r1": 55.471989581246234,
+     "max_fill_r2": 55.75460838898243,
+     "p_abs_r1": "liquid-full",
+     "p_abs_r2": "liquid-full",
+     "p_g_r1": "liquid-full",
+     "p_g_r2": "liquid-full",
+     "p_design_g": "liquid-full"
+    },
+    {
+     "case": "R1 Ce(NO3)3 / HNO3 (75 mL, 280 C)",
+     "run": "R1_NO3",
+     "T_C": 280,
+     "fill_mL": 75,
+     "V_free_mL": 94,
+     "vapor_frac_r1": -0.06149029749802226,
+     "vapor_frac_r2": -0.05002074907974485,
+     "liquid_full_r1": 251.7185998627316,
+     "liquid_full_r2": 257.7980559650623,
+     "max_fill_r1": 63.58984171508715,
+     "max_fill_r2": 64.73639022806307,
+     "p_abs_r1": "liquid-full",
+     "p_abs_r2": "liquid-full",
+     "p_g_r1": "liquid-full",
+     "p_g_r2": "liquid-full",
+     "nitrate_gas_bound_bar": null,
+     "n_Ce_mmol": 37.5,
+     "n_air_mmol": 0.7716181636399714,
+     "O2_covers_frac": 0.017243093896807893,
+     "p_design_g": "liquid-full"
+    },
+    {
+     "case": "R2 levulinic acid / H2 (50 mL, 200 C, 40 bar(g) H2 cold)",
+     "run": "R2",
+     "T_C": 200,
+     "fill_mL": 50,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.3859634014010517,
+     "vapor_frac_r2": 0.39495576653486875,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 360.9828065755089,
+     "max_fill_r1": 73.28553396113003,
+     "max_fill_r2": 74.01063751864785,
+     "p_abs_r1": 95.8308254052674,
+     "p_abs_r2": 89.41569479921375,
+     "p_g_r1": 94.8175754052674,
+     "p_g_r2": 88.40244479921375,
+     "p_design_g": 94.8175754052674
+    }
+   ],
+   "lowest_ok_disc": null,
+   "single_faults": [
+    {
+     "fault": "none",
+     "overtemp_cut": true,
+     "cooling_loss_cut": null
+    },
+    {
+     "fault": "control TC reads low (displaced/shorted)",
+     "overtemp_cut": false,
+     "cooling_loss_cut": null
+    },
+    {
+     "fault": "SSR fails closed",
+     "overtemp_cut": false,
+     "cooling_loss_cut": null
+    }
+   ],
+   "heater": {
+    "T_C": 280,
+    "C_J_K": 2070.7844999999998,
+    "ramp_W": 172.565375,
+    "sleeve_W": 0.0,
+    "room_W": [
+     60.0,
+     200.0
+    ],
+    "hold_W": [
+     60.0,
+     200.0
+    ],
+    "ramp_end_W": [
+     232.565375,
+     372.565375
+    ],
+    "ramp_minutes_20_to_T": 52.0,
+    "notes_heatup_kJ": 484.51
+   },
+   "budget": {
+    "lines": [
+     {
+      "item": "MR-100-316",
+      "qty": 1,
+      "unit": 7450,
+      "ext": 7450
+     },
+     {
+      "item": "LN-100",
+      "qty": 2,
+      "unit": 420,
+      "ext": 840
+     },
+     {
+      "item": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "item": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "item": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "item": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "item": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "item": "RD-18 disc 316",
+      "qty": 3,
+      "unit": 95,
+      "ext": 285
+     },
+     {
+      "item": "PG-63",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "item": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "item": "TUBE-18-316 (m)",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "item": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "item": "OR-100-FKM",
+      "qty": 5,
+      "unit": 12,
+      "ext": 60
+     },
+     {
+      "item": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "item": "Shipping (Kestrel, est.)",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "quoted": 14808,
+    "unquoted": [],
+    "unquoted_required_low": 0,
+    "unquoted_required_high": 0
+   },
+   "verdicts": {
+    "PASS": 19,
+    "MARGINAL": 1,
+    "FAIL": 27
+   }
+  },
+  "proposed_A": {
+   "label": "Proposed A: 316L + gasket head, 280 C kept, no chloride in this vessel",
+   "checks": [
+    {
+     "id": "C0",
+     "check": "Seal fits the head ordered",
+     "criterion": "GK-100 needs the gasket head",
+     "result": "gasket head",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "datasheet lookup",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 350 C)",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 280 C",
+     "result": "vapor 15% (table) / 17% (IAPWS)",
+     "margin": "+5%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": ">= T max + 20 C = 300 C",
+     "result": "liquid-full at 335 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (185 C uncooled head)",
+     "result": "P max 67.7 bar(g) vs limit 93.8 (cooled head: 96.0)",
+     "margin": "+28%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 67.7, by IAPWS/virial/Henry 67.1 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "P max below lowest burst (148.5 bar(g) at 185 C)",
+     "result": "P max 67.7 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 67.7 bar(g) = 42% of FS",
+     "margin": "+36%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 150 C (CS-02 running)",
+     "margin": "+50 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 150 C",
+     "margin": "+82 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 185 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 ordered",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 350 C)",
+     "result": "T max 200 C",
+     "margin": "+150 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 200 C",
+     "result": "vapor 39% (table) / 39% (IAPWS)",
+     "margin": "+29%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= T max + 20 C = 220 C",
+     "result": "liquid-full at 361 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (135 C uncooled head)",
+     "result": "P max 85.0 bar(g) vs limit 96.6 (cooled head: 98.0)",
+     "margin": "+12%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 85.0, by IAPWS/virial/Henry 79.3 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max below lowest burst (152.9 bar(g) at 135 C)",
+     "result": "P max 85.0 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 85.0 bar(g) = 53% of FS",
+     "margin": "+20%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 100 C (CS-02 running)",
+     "margin": "+100 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 100 C",
+     "margin": "+132 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 200 C",
+     "margin": "+150 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 135 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C14",
+     "check": "Disc protects the vessel",
+     "criterion": "highest burst (+5 %, at 22 C) <= MAWP 207 bar",
+     "result": "RD-18-2500: 180.6 bar",
+     "margin": "+13%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 2",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C15",
+     "check": "A disc exists that meets rules 1 and 2 for every case",
+     "criterion": "some RD-18 disc passes both rules",
+     "result": "RD-18-2500",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "search over RD-18-1000 ... -3000",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C16",
+     "check": "Gauge survives up to the disc burst",
+     "criterion": "1.3 x FS (208 bar) >= highest burst",
+     "result": "RD-18-2500 highest burst 181 bar",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "gauge overrange rating (mine)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C17",
+     "check": "Valves rated above the disc burst",
+     "criterion": "NV-18 rating at head 150 C (371 bar)",
+     "result": "181 bar",
+     "margin": "+51%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C18",
+     "check": "Tubing rated above disc burst and full H2 cylinder",
+     "criterion": "550 bar at 200 C",
+     "result": "181 bar",
+     "margin": "+67%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C19",
+     "check": "Over-temperature: heater cut after any single fault",
+     "criterion": "with any one fault, an over-temperature removes heater power",
+     "result": "unprotected: none",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "enumerated logic model (below)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C20",
+     "check": "Heater power at the hottest hold (estimate)",
+     "criterion": "hold power <= 80% of 400 W",
+     "result": "hold 210-350 W; end of 5 C/min ramp 376-516 W",
+     "margin": null,
+     "verdict": "MARGINAL",
+     "method": "room loss range x CS-02 load + heat capacity x ramp",
+     "route2": "design-notes loss vs surface estimate",
+     "note": null
+    },
+    {
+     "id": "C21",
+     "check": "Stirrer coupling torque (estimate)",
+     "criterion": ">= 3x the impeller torque",
+     "result": "0.0116 N m needed vs 0.25 N m (22x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "P = Np rho N^3 D^5 at 1000 rpm",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C22",
+     "check": "Relief capacity vs 400 W runaway (estimate)",
+     "criterion": ">= 3x the steam a 400 W runaway makes",
+     "result": "11.0 g/s vs 0.44 g/s (25x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "Napier formula, derated for the line",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C23",
+     "check": "Budget",
+     "criterion": "<= $16,000",
+     "result": "quoted $17,004; + required unquoted $600-6,150",
+     "margin": "-10%",
+     "verdict": "FAIL",
+     "method": "quote prices x quantities",
+     "route2": null,
+     "note": null
+    }
+   ],
+   "cases": [
+    {
+     "case": "R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "run": "R1_NO3",
+     "T_C": 280,
+     "fill_mL": 60,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.1508077620015823,
+     "vapor_frac_r2": 0.1692306922941318,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 334.64903859931496,
+     "max_fill_r1": 63.58984171508715,
+     "max_fill_r2": 64.73639022806307,
+     "p_abs_r1": 68.75560876705796,
+     "p_abs_r2": 68.1071207753893,
+     "p_g_r1": 67.74235876705796,
+     "p_g_r2": 67.0938707753893,
+     "nitrate_gas_bound_bar": 27.44315529179173,
+     "n_Ce_mmol": 30.0,
+     "n_air_mmol": 1.3807903980925802,
+     "O2_covers_frac": 0.03857007845338607,
+     "p_design_g": 67.74235876705796
+    },
+    {
+     "case": "R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "run": "R2",
+     "T_C": 200,
+     "fill_mL": 50,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.3859634014010517,
+     "vapor_frac_r2": 0.39495576653486875,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 360.9828065755089,
+     "max_fill_r1": 73.28553396113003,
+     "max_fill_r2": 74.01063751864785,
+     "p_abs_r1": 86.04364377429845,
+     "p_abs_r2": 80.36105584009208,
+     "p_g_r1": 85.03039377429845,
+     "p_g_r2": 79.34780584009208,
+     "p_design_g": 85.03039377429845
+    }
+   ],
+   "lowest_ok_disc": "RD-18-2500",
+   "single_faults": [
+    {
+     "fault": "none",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "control TC reads low (displaced/shorted)",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "SSR fails closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 TC reads low",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 contactor welded",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    },
+    {
+     "fault": "FS-02 stuck closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    }
+   ],
+   "heater": {
+    "T_C": 280,
+    "C_J_K": 1991.4276,
+    "ramp_W": 165.95229999999998,
+    "sleeve_W": 150.0,
+    "room_W": [
+     60.0,
+     200.0
+    ],
+    "hold_W": [
+     210.0,
+     350.0
+    ],
+    "ramp_end_W": [
+     375.9523,
+     515.9522999999999
+    ],
+    "ramp_minutes_20_to_T": 52.0,
+    "notes_heatup_kJ": 484.51
+   },
+   "budget": {
+    "lines": [
+     {
+      "item": "MR-100-316",
+      "qty": 1,
+      "unit": 7450,
+      "ext": 7450
+     },
+     {
+      "item": "GH-adder (gasket head, incl. 1 GK-100)",
+      "qty": 1,
+      "unit": 1150,
+      "ext": 1150
+     },
+     {
+      "item": "GK-100",
+      "qty": 12,
+      "unit": 38,
+      "ext": 456
+     },
+     {
+      "item": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "item": "CS-02",
+      "qty": 1,
+      "unit": 540,
+      "ext": 540
+     },
+     {
+      "item": "FS-02",
+      "qty": 1,
+      "unit": 260,
+      "ext": 260
+     },
+     {
+      "item": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "item": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "item": "HLM-1",
+      "qty": 1,
+      "unit": 690,
+      "ext": 690
+     },
+     {
+      "item": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "item": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "item": "RD-18 disc 316",
+      "qty": 3,
+      "unit": 95,
+      "ext": 285
+     },
+     {
+      "item": "PG-63",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "item": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "item": "TUBE-18-316 (m)",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "item": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "item": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "item": "Shipping (Kestrel, est.)",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "quoted": 17004,
+    "unquoted": [
+     [
+      "Recirculating chiller, >= 300 W at 20 C, >= 0.5 L/min (not quoted; estimate)",
+      500,
+      5000,
+      true
+     ],
+     [
+      "1/8 in. 316 check valve on the gas inlet (not quoted; estimate)",
+      100,
+      250,
+      true
+     ],
+     [
+      "N2 regulator + tee/valve to switch N2/H2 at the inlet, if the lab has none (not quoted; estimate)",
+      0,
+      900,
+      true
+     ],
+     [
+      "4-20 mA pressure transducer on a tee at the gauge port, for RC-1 logging (optional; not quoted; estimate)",
+      300,
+      800,
+      false
+     ]
+    ],
+    "unquoted_required_low": 600,
+    "unquoted_required_high": 6150
+   },
+   "verdicts": {
+    "PASS": 32,
+    "MARGINAL": 1,
+    "FAIL": 1
+   }
+  },
+  "proposed_B": {
+   "label": "Proposed B: 316L standard head + FFKM, R1 capped at 265 C, no chloride in this vessel",
+   "checks": [
+    {
+     "id": "C0",
+     "check": "Seal fits the head ordered",
+     "criterion": "OR-100-FFKM needs the standard head",
+     "result": "standard head",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "datasheet lookup",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "T max <= lowest part rating (gov.: seal OR-100-FFKM 275 C)",
+     "result": "T max 265 C",
+     "margin": "+10 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 265 C",
+     "result": "vapor 18% (table) / 20% (IAPWS)",
+     "margin": "+8%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": ">= T max + 20 C = 285 C",
+     "result": "liquid-full at 335 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (175 C uncooled head)",
+     "result": "P max 53.7 bar(g) vs limit 94.4 (cooled head: 96.4)",
+     "margin": "+43%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 53.7, by IAPWS/virial/Henry 53.2 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "P max below lowest burst (149.5 bar(g) at 175 C)",
+     "result": "P max 53.7 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 53.7 bar(g) = 34% of FS",
+     "margin": "+50%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 140 C (CS-02 running)",
+     "margin": "+60 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 140 C",
+     "margin": "+92 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "T max <= OR-100-FFKM rating 275 C; no excluded media",
+     "result": "T max 265 C",
+     "margin": "+10 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 175 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 ordered",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= lowest part rating (gov.: seal OR-100-FFKM 275 C)",
+     "result": "T max 200 C",
+     "margin": "+75 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 200 C",
+     "result": "vapor 39% (table) / 39% (IAPWS)",
+     "margin": "+29%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= T max + 20 C = 220 C",
+     "result": "liquid-full at 361 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (135 C uncooled head)",
+     "result": "P max 85.0 bar(g) vs limit 96.6 (cooled head: 98.0)",
+     "margin": "+12%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 85.0, by IAPWS/virial/Henry 79.3 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max below lowest burst (152.9 bar(g) at 135 C)",
+     "result": "P max 85.0 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 85.0 bar(g) = 53% of FS",
+     "margin": "+20%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 100 C (CS-02 running)",
+     "margin": "+100 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 100 C",
+     "margin": "+132 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= OR-100-FFKM rating 275 C; no excluded media",
+     "result": "T max 200 C",
+     "margin": "+75 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 135 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C14",
+     "check": "Disc protects the vessel",
+     "criterion": "highest burst (+5 %, at 22 C) <= MAWP 207 bar",
+     "result": "RD-18-2500: 180.6 bar",
+     "margin": "+13%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 2",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C15",
+     "check": "A disc exists that meets rules 1 and 2 for every case",
+     "criterion": "some RD-18 disc passes both rules",
+     "result": "RD-18-2500",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "search over RD-18-1000 ... -3000",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C16",
+     "check": "Gauge survives up to the disc burst",
+     "criterion": "1.3 x FS (208 bar) >= highest burst",
+     "result": "RD-18-2500 highest burst 181 bar",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "gauge overrange rating (mine)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C17",
+     "check": "Valves rated above the disc burst",
+     "criterion": "NV-18 rating at head 140 C (374 bar)",
+     "result": "181 bar",
+     "margin": "+52%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C18",
+     "check": "Tubing rated above disc burst and full H2 cylinder",
+     "criterion": "550 bar at 200 C",
+     "result": "181 bar",
+     "margin": "+67%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C19",
+     "check": "Over-temperature: heater cut after any single fault",
+     "criterion": "with any one fault, an over-temperature removes heater power",
+     "result": "unprotected: none",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "enumerated logic model (below)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C20",
+     "check": "Heater power at the hottest hold (estimate)",
+     "criterion": "hold power <= 80% of 400 W",
+     "result": "hold 198-330 W; end of 5 C/min ramp 363-495 W",
+     "margin": null,
+     "verdict": "MARGINAL",
+     "method": "room loss range x CS-02 load + heat capacity x ramp",
+     "route2": "design-notes loss vs surface estimate",
+     "note": null
+    },
+    {
+     "id": "C21",
+     "check": "Stirrer coupling torque (estimate)",
+     "criterion": ">= 3x the impeller torque",
+     "result": "0.0116 N m needed vs 0.25 N m (22x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "P = Np rho N^3 D^5 at 1000 rpm",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C22",
+     "check": "Relief capacity vs 400 W runaway (estimate)",
+     "criterion": ">= 3x the steam a 400 W runaway makes",
+     "result": "11.0 g/s vs 0.44 g/s (25x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "Napier formula, derated for the line",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C23",
+     "check": "Budget",
+     "criterion": "<= $16,000",
+     "result": "quoted $15,953; + required unquoted $600-6,150",
+     "margin": "-3%",
+     "verdict": "FAIL",
+     "method": "quote prices x quantities",
+     "route2": null,
+     "note": null
+    }
+   ],
+   "cases": [
+    {
+     "case": "R1 Ce(NO3)3 / HNO3 (60 mL, 265 C)",
+     "run": "R1_NO3",
+     "T_C": 265,
+     "fill_mL": 60,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.17866717863975157,
+     "vapor_frac_r2": 0.195038461567263,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 334.64903859931496,
+     "max_fill_r1": 65.7467942296133,
+     "max_fill_r2": 66.79353360761928,
+     "p_abs_r1": 54.74061870427223,
+     "p_abs_r2": 54.18260562177873,
+     "p_g_r1": 53.72736870427223,
+     "p_g_r2": 53.16935562177873,
+     "nitrate_gas_bound_bar": 23.183116759179743,
+     "n_Ce_mmol": 30.0,
+     "n_air_mmol": 1.3807903980925802,
+     "O2_covers_frac": 0.03857007845338607,
+     "p_design_g": 53.72736870427223
+    },
+    {
+     "case": "R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "run": "R2",
+     "T_C": 200,
+     "fill_mL": 50,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.3859634014010517,
+     "vapor_frac_r2": 0.39495576653486875,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 360.9828065755089,
+     "max_fill_r1": 73.28553396113003,
+     "max_fill_r2": 74.01063751864785,
+     "p_abs_r1": 86.04364377429845,
+     "p_abs_r2": 80.36105584009208,
+     "p_g_r1": 85.03039377429845,
+     "p_g_r2": 79.34780584009208,
+     "p_design_g": 85.03039377429845
+    }
+   ],
+   "lowest_ok_disc": "RD-18-2500",
+   "single_faults": [
+    {
+     "fault": "none",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "control TC reads low (displaced/shorted)",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "SSR fails closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 TC reads low",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 contactor welded",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    },
+    {
+     "fault": "FS-02 stuck closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    }
+   ],
+   "heater": {
+    "T_C": 265,
+    "C_J_K": 1980.4038092307692,
+    "ramp_W": 165.03365076923077,
+    "sleeve_W": 141.1764705882353,
+    "room_W": [
+     56.53846153846154,
+     188.46153846153845
+    ],
+    "hold_W": [
+     197.71493212669685,
+     329.63800904977376
+    ],
+    "ramp_end_W": [
+     362.7485828959276,
+     494.6716598190045
+    ],
+    "ramp_minutes_20_to_T": 49.0,
+    "notes_heatup_kJ": 484.51
+   },
+   "budget": {
+    "lines": [
+     {
+      "item": "MR-100-316",
+      "qty": 1,
+      "unit": 7450,
+      "ext": 7450
+     },
+     {
+      "item": "OR-100-FFKM",
+      "qty": 3,
+      "unit": 185,
+      "ext": 555
+     },
+     {
+      "item": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "item": "CS-02",
+      "qty": 1,
+      "unit": 540,
+      "ext": 540
+     },
+     {
+      "item": "FS-02",
+      "qty": 1,
+      "unit": 260,
+      "ext": 260
+     },
+     {
+      "item": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "item": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "item": "HLM-1",
+      "qty": 1,
+      "unit": 690,
+      "ext": 690
+     },
+     {
+      "item": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "item": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "item": "RD-18 disc 316",
+      "qty": 3,
+      "unit": 95,
+      "ext": 285
+     },
+     {
+      "item": "PG-63",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "item": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "item": "TUBE-18-316 (m)",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "item": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "item": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "item": "Shipping (Kestrel, est.)",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "quoted": 15953,
+    "unquoted": [
+     [
+      "Recirculating chiller, >= 300 W at 20 C, >= 0.5 L/min (not quoted; estimate)",
+      500,
+      5000,
+      true
+     ],
+     [
+      "1/8 in. 316 check valve on the gas inlet (not quoted; estimate)",
+      100,
+      250,
+      true
+     ],
+     [
+      "N2 regulator + tee/valve to switch N2/H2 at the inlet, if the lab has none (not quoted; estimate)",
+      0,
+      900,
+      true
+     ],
+     [
+      "4-20 mA pressure transducer on a tee at the gauge port, for RC-1 logging (optional; not quoted; estimate)",
+      300,
+      800,
+      false
+     ]
+    ],
+    "unquoted_required_low": 600,
+    "unquoted_required_high": 6150
+   },
+   "verdicts": {
+    "PASS": 32,
+    "MARGINAL": 1,
+    "FAIL": 1
+   }
+  },
+  "alt_C276": {
+   "label": "Alternative: C-276 vessel + gasket head, chloride runs allowed",
+   "checks": [
+    {
+     "id": "C0",
+     "check": "Seal fits the head ordered",
+     "criterion": "GK-100 needs the gasket head",
+     "result": "gasket head",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "datasheet lookup",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 350 C)",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 280 C",
+     "result": "vapor 15% (table) / 17% (IAPWS)",
+     "margin": "+5%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": ">= T max + 20 C = 300 C",
+     "result": "liquid-full at 335 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (185 C uncooled head)",
+     "result": "P max 67.7 bar(g) vs limit 93.8 (cooled head: 96.0)",
+     "margin": "+28%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 67.7, by IAPWS/virial/Henry 67.1 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "P max below lowest burst (148.5 bar(g) at 185 C)",
+     "result": "P max 67.7 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 67.7 bar(g) = 42% of FS",
+     "margin": "+36%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 150 C (CS-02 running)",
+     "margin": "+50 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 150 C",
+     "margin": "+82 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "gauge (316 SS): chloride; valves (316 SS): chloride; safety head (316 SS): chloride",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 185 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 ordered",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 350 C)",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 280 C",
+     "result": "vapor 15% (table) / 17% (IAPWS)",
+     "margin": "+5%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": ">= T max + 20 C = 300 C",
+     "result": "liquid-full at 335 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (185 C uncooled head)",
+     "result": "P max 67.7 bar(g) vs limit 93.8 (cooled head: 96.0)",
+     "margin": "+28%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 67.7, by IAPWS/virial/Henry 67.1 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "P max below lowest burst (148.5 bar(g) at 185 C)",
+     "result": "P max 67.7 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 67.7 bar(g) = 42% of FS",
+     "margin": "+36%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 150 C (CS-02 running)",
+     "margin": "+50 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 150 C",
+     "margin": "+82 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 185 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 ordered",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 350 C)",
+     "result": "T max 200 C",
+     "margin": "+150 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 200 C",
+     "result": "vapor 39% (table) / 39% (IAPWS)",
+     "margin": "+29%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= T max + 20 C = 220 C",
+     "result": "liquid-full at 361 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 60 % of RD-18-2500 burst at disc temperature (135 C uncooled head)",
+     "result": "P max 85.0 bar(g) vs limit 96.6 (cooled head: 98.0)",
+     "margin": "+12%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 85.0, by IAPWS/virial/Henry 79.3 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max below lowest burst (152.9 bar(g) at 135 C)",
+     "result": "P max 85.0 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 85.0 bar(g) = 53% of FS",
+     "margin": "+20%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 100 C (CS-02 running)",
+     "margin": "+100 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 100 C",
+     "margin": "+132 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 200 C",
+     "margin": "+150 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 135 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C14",
+     "check": "Disc protects the vessel",
+     "criterion": "highest burst (+5 %, at 22 C) <= MAWP 207 bar",
+     "result": "RD-18-2500: 180.6 bar",
+     "margin": "+13%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 2",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C15",
+     "check": "A disc exists that meets rules 1 and 2 for every case",
+     "criterion": "some RD-18 disc passes both rules",
+     "result": "RD-18-2500",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "search over RD-18-1000 ... -3000",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C16",
+     "check": "Gauge survives up to the disc burst",
+     "criterion": "1.3 x FS (208 bar) >= highest burst",
+     "result": "RD-18-2500 highest burst 181 bar",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "gauge overrange rating (mine)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C17",
+     "check": "Valves rated above the disc burst",
+     "criterion": "NV-18 rating at head 150 C (371 bar)",
+     "result": "181 bar",
+     "margin": "+51%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C18",
+     "check": "Tubing rated above disc burst and full H2 cylinder",
+     "criterion": "550 bar at 200 C",
+     "result": "181 bar",
+     "margin": "+67%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C19",
+     "check": "Over-temperature: heater cut after any single fault",
+     "criterion": "with any one fault, an over-temperature removes heater power",
+     "result": "unprotected: none",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "enumerated logic model (below)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C20",
+     "check": "Heater power at the hottest hold (estimate)",
+     "criterion": "hold power <= 80% of 400 W",
+     "result": "hold 210-350 W; end of 5 C/min ramp 376-516 W",
+     "margin": null,
+     "verdict": "MARGINAL",
+     "method": "room loss range x CS-02 load + heat capacity x ramp",
+     "route2": "design-notes loss vs surface estimate",
+     "note": null
+    },
+    {
+     "id": "C21",
+     "check": "Stirrer coupling torque (estimate)",
+     "criterion": ">= 3x the impeller torque",
+     "result": "0.0116 N m needed vs 0.25 N m (22x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "P = Np rho N^3 D^5 at 1000 rpm",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C22",
+     "check": "Relief capacity vs 400 W runaway (estimate)",
+     "criterion": ">= 3x the steam a 400 W runaway makes",
+     "result": "11.0 g/s vs 0.44 g/s (25x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "Napier formula, derated for the line",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C23",
+     "check": "Budget",
+     "criterion": "<= $16,000",
+     "result": "quoted $25,649; + required unquoted $500-5,000",
+     "margin": "-63%",
+     "verdict": "FAIL",
+     "method": "quote prices x quantities",
+     "route2": null,
+     "note": null
+    }
+   ],
+   "cases": [
+    {
+     "case": "R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "run": "R1_Cl",
+     "T_C": 280,
+     "fill_mL": 60,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.1508077620015823,
+     "vapor_frac_r2": 0.1692306922941318,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 334.64903859931496,
+     "max_fill_r1": 63.58984171508715,
+     "max_fill_r2": 64.73639022806307,
+     "p_abs_r1": 68.75560876705796,
+     "p_abs_r2": 68.1071207753893,
+     "p_g_r1": 67.74235876705796,
+     "p_g_r2": 67.0938707753893,
+     "p_design_g": 67.74235876705796
+    },
+    {
+     "case": "R1 Ce(NO3)3 / HNO3 (60 mL, 280 C)",
+     "run": "R1_NO3",
+     "T_C": 280,
+     "fill_mL": 60,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.1508077620015823,
+     "vapor_frac_r2": 0.1692306922941318,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 334.64903859931496,
+     "max_fill_r1": 63.58984171508715,
+     "max_fill_r2": 64.73639022806307,
+     "p_abs_r1": 68.75560876705796,
+     "p_abs_r2": 68.1071207753893,
+     "p_g_r1": 67.74235876705796,
+     "p_g_r2": 67.0938707753893,
+     "nitrate_gas_bound_bar": 27.44315529179173,
+     "n_Ce_mmol": 30.0,
+     "n_air_mmol": 1.3807903980925802,
+     "O2_covers_frac": 0.03857007845338607,
+     "p_design_g": 67.74235876705796
+    },
+    {
+     "case": "R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "run": "R2",
+     "T_C": 200,
+     "fill_mL": 50,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.3859634014010517,
+     "vapor_frac_r2": 0.39495576653486875,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 360.9828065755089,
+     "max_fill_r1": 73.28553396113003,
+     "max_fill_r2": 74.01063751864785,
+     "p_abs_r1": 86.04364377429845,
+     "p_abs_r2": 80.36105584009208,
+     "p_g_r1": 85.03039377429845,
+     "p_g_r2": 79.34780584009208,
+     "p_design_g": 85.03039377429845
+    }
+   ],
+   "lowest_ok_disc": "RD-18-2500",
+   "single_faults": [
+    {
+     "fault": "none",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "control TC reads low (displaced/shorted)",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "SSR fails closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 TC reads low",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 contactor welded",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    },
+    {
+     "fault": "FS-02 stuck closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    }
+   ],
+   "heater": {
+    "T_C": 280,
+    "C_J_K": 1991.4276,
+    "ramp_W": 165.95229999999998,
+    "sleeve_W": 150.0,
+    "room_W": [
+     60.0,
+     200.0
+    ],
+    "hold_W": [
+     210.0,
+     350.0
+    ],
+    "ramp_end_W": [
+     375.9523,
+     515.9522999999999
+    ],
+    "ramp_minutes_20_to_T": 52.0,
+    "notes_heatup_kJ": 484.51
+   },
+   "budget": {
+    "lines": [
+     {
+      "item": "MR-100-HC",
+      "qty": 1,
+      "unit": 15900,
+      "ext": 15900
+     },
+     {
+      "item": "GH-adder (gasket head, incl. 1 GK-100)",
+      "qty": 1,
+      "unit": 1150,
+      "ext": 1150
+     },
+     {
+      "item": "GK-100",
+      "qty": 12,
+      "unit": 38,
+      "ext": 456
+     },
+     {
+      "item": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "item": "CS-02",
+      "qty": 1,
+      "unit": 540,
+      "ext": 540
+     },
+     {
+      "item": "FS-02",
+      "qty": 1,
+      "unit": 260,
+      "ext": 260
+     },
+     {
+      "item": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "item": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "item": "HLM-1",
+      "qty": 1,
+      "unit": 690,
+      "ext": 690
+     },
+     {
+      "item": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "item": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "item": "RD-18 disc HC",
+      "qty": 3,
+      "unit": 160,
+      "ext": 480
+     },
+     {
+      "item": "PG-63",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "item": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "item": "TUBE-18-316 (m)",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "item": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "item": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "item": "Shipping (Kestrel, est.)",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "quoted": 25649,
+    "unquoted": [
+     [
+      "Recirculating chiller (not quoted; estimate)",
+      500,
+      5000,
+      true
+     ],
+     [
+      "C-276 versions of gauge, valves, safety head, tubing (not on the sheets; ask Kestrel)",
+      0,
+      0,
+      true
+     ]
+    ],
+    "unquoted_required_low": 500,
+    "unquoted_required_high": 5000
+   },
+   "verdicts": {
+    "PASS": 43,
+    "MARGINAL": 1,
+    "FAIL": 2
+   }
+  },
+  "alt_Ti": {
+   "label": "Alternative: titanium Gr 4 vessel + gasket head",
+   "checks": [
+    {
+     "id": "C0",
+     "check": "Seal fits the head ordered",
+     "criterion": "GK-100 needs the gasket head",
+     "result": "gasket head",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "datasheet lookup",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 300 C)",
+     "result": "T max 280 C",
+     "margin": "+20 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 280 C",
+     "result": "vapor 15% (table) / 17% (IAPWS)",
+     "margin": "+5%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": ">= T max + 20 C = 300 C",
+     "result": "liquid-full at 335 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "P max <= 60 % of RD-18-1450 burst at disc temperature (185 C uncooled head)",
+     "result": "P max 67.7 bar(g) vs limit 54.5 (cooled head: 55.8)",
+     "margin": "-24%",
+     "verdict": "FAIL",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 67.7, by IAPWS/virial/Henry 67.1 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "P max below lowest burst (86.4 bar(g) at 185 C)",
+     "result": "P max 67.7 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 67.7 bar(g) = 42% of FS",
+     "margin": "+36%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 150 C (CS-02 running)",
+     "margin": "+50 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 150 C",
+     "margin": "+82 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 280 C",
+     "margin": "+70 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "gauge (316 SS): chloride; valves (316 SS): chloride; safety head (316 SS): chloride",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 185 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C13",
+     "check": "Independent over-temperature cutoff, R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "criterion": "unattended heating needs HLM-1 (Kestrel instructions; usual institutional rule)",
+     "result": "HLM-1 ordered",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "RC-1/HLM-1 sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C1",
+     "check": "Usable temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= lowest part rating (gov.: vessel 300 C)",
+     "result": "T max 200 C",
+     "margin": "+100 C",
+     "verdict": "PASS",
+     "method": "min(vessel, seal, liner, head fittings at head temperature)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C2",
+     "check": "Vapor space at T max, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= 10% of free volume (94 mL) is vapor at 200 C",
+     "result": "vapor 39% (table) / 39% (IAPWS)",
+     "margin": "+29%",
+     "verdict": "PASS",
+     "method": "liquid volume = charge mass / saturated-liquid density at T",
+     "route2": "IAPWS + vapor mass + vessel growth",
+     "note": null
+    },
+    {
+     "id": "C3",
+     "check": "Liquid-full temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": ">= T max + 20 C = 220 C",
+     "result": "liquid-full at 361 C",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "solve m / rho_liq(T) = free volume",
+     "route2": "table interpolation vs IAPWS",
+     "note": null
+    },
+    {
+     "id": "C4",
+     "check": "Disc operating ratio, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 60 % of RD-18-1450 burst at disc temperature (135 C uncooled head)",
+     "result": "P max 85.0 bar(g) vs limit 56.2 (cooled head: 57.0)",
+     "margin": "-51%",
+     "verdict": "FAIL",
+     "method": "RD-18 rule 1 with the temperature factor at head temperature",
+     "route2": "pressure by table/ideal gas 85.0, by IAPWS/virial/Henry 79.3 bar(g)",
+     "note": null
+    },
+    {
+     "id": "C5",
+     "check": "Disc stays intact in normal operation, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max below lowest burst (88.9 bar(g) at 135 C)",
+     "result": "P max 85.0 bar(g)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "marked x factor x (1 - 5 %)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C6",
+     "check": "Gauge range, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "P max <= 2/3 of PG-63-160 full scale (106.7 bar)",
+     "result": "P max 85.0 bar(g) = 53% of FS",
+     "margin": "+20%",
+     "verdict": "PASS",
+     "method": "gauge sheet selection rule",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C7",
+     "check": "Gauge socket temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 200 C",
+     "result": "head 100 C (CS-02 running)",
+     "margin": "+100 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C8",
+     "check": "Valve packing temperature, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "head temperature <= 232 C",
+     "result": "head 100 C",
+     "margin": "+132 C",
+     "verdict": "PASS",
+     "method": "vendor head-temperature table",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C9",
+     "check": "Head seal, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "T max <= GK-100 rating 350 C; no excluded media",
+     "result": "T max 200 C",
+     "margin": "+150 C",
+     "verdict": "PASS",
+     "method": "seals sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C11",
+     "check": "Wetted materials, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "every part that sees liquid or vapor suitable per the materials guide",
+     "result": "body/head/internals (Ti Gr 4): H2 above 80 C",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "materials guide (liner does not change this: vapor and internals)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C12",
+     "check": "Magnetic drive cooling, R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "criterion": "CS-02 with water (>= 0.5 L/min, <= 25 C) whenever vessel > 150 C",
+     "result": "needed: yes; head without cooling 135 C vs magnets 120 C; CS-02 ordered; water in hood 3: chiller",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "MD-02 sheet; site notes",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C14",
+     "check": "Disc protects the vessel",
+     "criterion": "highest burst (+5 %, at 22 C) <= MAWP 138 bar",
+     "result": "RD-18-1450: 105.0 bar",
+     "margin": "+24%",
+     "verdict": "PASS",
+     "method": "RD-18 rule 2",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C15",
+     "check": "A disc exists that meets rules 1 and 2 for every case",
+     "criterion": "some RD-18 disc passes both rules",
+     "result": "none",
+     "margin": null,
+     "verdict": "FAIL",
+     "method": "search over RD-18-1000 ... -3000",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C16",
+     "check": "Gauge survives up to the disc burst",
+     "criterion": "1.3 x FS (208 bar) >= highest burst",
+     "result": "RD-18-1450 highest burst 105 bar",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "gauge overrange rating (mine)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C17",
+     "check": "Valves rated above the disc burst",
+     "criterion": "NV-18 rating at head 150 C (371 bar)",
+     "result": "105 bar",
+     "margin": "+72%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C18",
+     "check": "Tubing rated above disc burst and full H2 cylinder",
+     "criterion": "550 bar at 200 C",
+     "result": "165 bar",
+     "margin": "+70%",
+     "verdict": "PASS",
+     "method": "fittings sheet",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C19",
+     "check": "Over-temperature: heater cut after any single fault",
+     "criterion": "with any one fault, an over-temperature removes heater power",
+     "result": "unprotected: none",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "enumerated logic model (below)",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C20",
+     "check": "Heater power at the hottest hold (estimate)",
+     "criterion": "hold power <= 80% of 400 W",
+     "result": "hold 210-350 W; end of 5 C/min ramp 376-516 W",
+     "margin": null,
+     "verdict": "MARGINAL",
+     "method": "room loss range x CS-02 load + heat capacity x ramp",
+     "route2": "design-notes loss vs surface estimate",
+     "note": null
+    },
+    {
+     "id": "C21",
+     "check": "Stirrer coupling torque (estimate)",
+     "criterion": ">= 3x the impeller torque",
+     "result": "0.0116 N m needed vs 0.25 N m (22x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "P = Np rho N^3 D^5 at 1000 rpm",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C22",
+     "check": "Relief capacity vs 400 W runaway (estimate)",
+     "criterion": ">= 3x the steam a 400 W runaway makes",
+     "result": "6.4 g/s vs 0.44 g/s (14x)",
+     "margin": null,
+     "verdict": "PASS",
+     "method": "Napier formula, derated for the line",
+     "route2": null,
+     "note": null
+    },
+    {
+     "id": "C23",
+     "check": "Budget",
+     "criterion": "<= $16,000",
+     "result": "quoted $22,049; + required unquoted $500-5,000",
+     "margin": "-41%",
+     "verdict": "FAIL",
+     "method": "quote prices x quantities",
+     "route2": null,
+     "note": null
+    }
+   ],
+   "cases": [
+    {
+     "case": "R1 ZrOCl2 / HCl (60 mL, 280 C)",
+     "run": "R1_Cl",
+     "T_C": 280,
+     "fill_mL": 60,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.1508077620015823,
+     "vapor_frac_r2": 0.1692306922941318,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 334.64903859931496,
+     "max_fill_r1": 63.58984171508715,
+     "max_fill_r2": 64.73639022806307,
+     "p_abs_r1": 68.75560876705796,
+     "p_abs_r2": 68.1071207753893,
+     "p_g_r1": 67.74235876705796,
+     "p_g_r2": 67.0938707753893,
+     "p_design_g": 67.74235876705796
+    },
+    {
+     "case": "R2 levulinic acid / H2 (50 mL, 200 C, 35 bar(g) H2 cold)",
+     "run": "R2",
+     "T_C": 200,
+     "fill_mL": 50,
+     "V_free_mL": 94,
+     "vapor_frac_r1": 0.3859634014010517,
+     "vapor_frac_r2": 0.39495576653486875,
+     "liquid_full_r1": null,
+     "liquid_full_r2": 360.9828065755089,
+     "max_fill_r1": 73.28553396113003,
+     "max_fill_r2": 74.01063751864785,
+     "p_abs_r1": 86.04364377429845,
+     "p_abs_r2": 80.36105584009208,
+     "p_g_r1": 85.03039377429845,
+     "p_g_r2": 79.34780584009208,
+     "p_design_g": 85.03039377429845
+    }
+   ],
+   "lowest_ok_disc": null,
+   "single_faults": [
+    {
+     "fault": "none",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "control TC reads low (displaced/shorted)",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "SSR fails closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 TC reads low",
+     "overtemp_cut": true,
+     "cooling_loss_cut": true
+    },
+    {
+     "fault": "HLM-1 contactor welded",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    },
+    {
+     "fault": "FS-02 stuck closed",
+     "overtemp_cut": true,
+     "cooling_loss_cut": false
+    }
+   ],
+   "heater": {
+    "T_C": 280,
+    "C_J_K": 1991.4276,
+    "ramp_W": 165.95229999999998,
+    "sleeve_W": 150.0,
+    "room_W": [
+     60.0,
+     200.0
+    ],
+    "hold_W": [
+     210.0,
+     350.0
+    ],
+    "ramp_end_W": [
+     375.9523,
+     515.9522999999999
+    ],
+    "ramp_minutes_20_to_T": 52.0,
+    "notes_heatup_kJ": 484.51
+   },
+   "budget": {
+    "lines": [
+     {
+      "item": "MR-100-TI",
+      "qty": 1,
+      "unit": 12300,
+      "ext": 12300
+     },
+     {
+      "item": "GH-adder (gasket head, incl. 1 GK-100)",
+      "qty": 1,
+      "unit": 1150,
+      "ext": 1150
+     },
+     {
+      "item": "GK-100",
+      "qty": 12,
+      "unit": 38,
+      "ext": 456
+     },
+     {
+      "item": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "item": "CS-02",
+      "qty": 1,
+      "unit": 540,
+      "ext": 540
+     },
+     {
+      "item": "FS-02",
+      "qty": 1,
+      "unit": 260,
+      "ext": 260
+     },
+     {
+      "item": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "item": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "item": "HLM-1",
+      "qty": 1,
+      "unit": 690,
+      "ext": 690
+     },
+     {
+      "item": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "item": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "item": "RD-18 disc HC",
+      "qty": 3,
+      "unit": 160,
+      "ext": 480
+     },
+     {
+      "item": "PG-63",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "item": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "item": "TUBE-18-316 (m)",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "item": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "item": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "item": "Shipping (Kestrel, est.)",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "quoted": 22049,
+    "unquoted": [
+     [
+      "Recirculating chiller (not quoted; estimate)",
+      500,
+      5000,
+      true
+     ]
+    ],
+    "unquoted_required_low": 500,
+    "unquoted_required_high": 5000
+   },
+   "verdicts": {
+    "PASS": 27,
+    "MARGINAL": 1,
+    "FAIL": 6
+   }
+  }
+ }
+}
