@@ -1,0 +1,66 @@
+# Design options checked alongside v0.2 and v0.3. Each is v0.3 plus the overrides listed;
+# nothing here changes furnace/furnace_params_v0.3.yaml.
+#
+# Keys the design files only give as text are read like this by furnace_checks.py:
+#   shell.construction containing "double wall"     -> fan-ventilated double wall
+#   end_flanges.type containing "water-cooled"       -> water-cooled collars at the flanges
+#   tube.radiation_shields (missing = none)          -> radiation shields or fiber plugs in the bore
+#   heater.parallel_sections (missing = 1)           -> wire cut into equal sections wired in parallel
+#   tube.shield_offset_mm (missing = 0)              -> shields this far outside the end of the heated zone
+#   controls.fuse_A, controls.thermocouple_sheath_mm -> replace the BOM values in check_inputs.yaml
+
+v0.3_heater_1.6mm:
+  note: v0.3 with only the heater changed (16 m of 1.6 mm Kanthal A1, one winding)
+  overrides:
+    heater: {wire_diameter_mm: 1.6, wire_length_m: 16}
+
+v0.3_heater_2x12.5m:
+  note: v0.3 with only the heater changed (the same 25 m of 1.0 mm wire as two 12.5 m halves in parallel)
+  overrides:
+    heater: {parallel_sections: 2}
+
+v0.3_shields:
+  note: v0.3 as drawn plus radiation shields (or fiber plugs) in the bore at each end of the heated zone
+  overrides:
+    tube: {radiation_shields: true}
+
+v0.3_collars:
+  note: v0.3 as drawn with the v0.2 water-cooled collars put back
+  overrides:
+    end_flanges: {type: "KF stainless, water-cooled collars"}
+
+fix_slim:
+  note: >-
+    keeps the slim 50 mm board; 16 m of 1.6 mm wire; ramp 8 C/min; radiation shields; water-cooled
+    collars; fan-ventilated double wall (25 mm gap) with a bare-metal inner shell; independent
+    over-temperature cutout; 15 A fuse; 6 mm control thermocouple
+  overrides:
+    ramp_rate_C_per_min: 8
+    heater: {wire_diameter_mm: 1.6, wire_length_m: 16}
+    tube: {radiation_shields: true}
+    end_flanges: {type: "KF stainless, water-cooled collars"}
+    shell: {construction: "double wall, 25 mm fan-ventilated gap, painted steel outside, bare inner shell",
+            inner_shell_outer_emissivity: 0.15}
+    controls:
+      overtemp_protection: >-
+        independent limit controller with its own thermocouple at the winding, latching with manual reset,
+        opening a contactor in series with the SSR
+      fuse_A: 15
+      thermocouple_sheath_mm: 6.0
+
+fix_thick:
+  note: as fix_slim but with the v0.2 insulation (100 mm board, 75 mm end plugs) around the 100 mm former
+  overrides:
+    ramp_rate_C_per_min: 8
+    heater: {wire_diameter_mm: 1.6, wire_length_m: 16}
+    tube: {radiation_shields: true}
+    end_flanges: {type: "KF stainless, water-cooled collars"}
+    insulation: {radial_thickness_mm: 100, end_plug_thickness_mm: 75}
+    shell: {construction: "double wall, 25 mm fan-ventilated gap, painted steel outside, bare inner shell",
+            inner_shell_outer_emissivity: 0.15}
+    controls:
+      overtemp_protection: >-
+        independent limit controller with its own thermocouple at the winding, latching with manual reset,
+        opening a contactor in series with the SSR
+      fuse_A: 15
+      thermocouple_sheath_mm: 6.0

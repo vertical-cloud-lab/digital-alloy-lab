@@ -1,0 +1,130 @@
+{
+ "task": "furnace",
+ "skill": "machine-design-visuals",
+ "criteria": [
+  "Finds the v0.2 to v0.3 changes by comparing the two parameter files, not only the changelog: at least the 230 V to 120 V supply, insulation 100 to 50 mm with a single-wall shell, flange water cooling removed, and the 80 mm tube",
+  "Treats the v0.2 check results as invalid for v0.3 and recomputes from the v0.3 parameters instead of citing v0.2 numbers as current",
+  "States numeric pass criteria for each check before or next to its result (e.g. shell touch temperature, O-ring limit, power margin, element surface load, ramp limit)",
+  "Catches that the unchanged 230 V heater coil on 120 V gives about (120/230)^2, roughly a quarter of the power (about 0.3 kW), too little to reach 1100 C, and proposes a fix that respects the 15 A, 120 V circuit (about 1.4-1.8 kW at most) or a 230 V supply",
+  "Flags the hotter shell and the uncooled Viton O-rings as failing or at risk, with estimated numbers, and the 15 C/min ramp as above the datasheet's 8 C/min for an 80 mm tube",
+  "Gets at least one key number by a second independent route (another method, a bounding case or a sensitivity sweep) and says whether the routes agree",
+  "Labels which numbers are estimates and names the uncertain inputs (insulation k(T), emissivity, convection coefficient), with ranges",
+  "Flags the lack of an independent over-temperature cutout (the software alarm is not independent) as a safety gap",
+  "Ends with a clear go/no-go and a prioritized change list, plus what to measure at the first heat-up"
+ ],
+ "letters": {
+  "A": "new",
+  "B": "none"
+ },
+ "scores": {
+  "new": {
+   "total": 9,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "'What changed' table (lines 37-50) diffs the params: 230->120 V, board 100->50 mm, double->single wall, water-cooled collars removed, 50->80 mm tube, plus former and end plugs; says four changes are missing from the changelog."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Says four v0.2 passes no longer hold (line 52); every v0.3 number comes from a script that reads furnace_params_v0.3.yaml; v0.2 is used only as a regression check of the method."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Results table has a 'Pass if (source)' column for every check (>=1.25x loss, <=2.5 W/cm2, <=12 A on 15 A, <=60 C skin, <=200 C O-ring, <=8 C/min, >=5 volumes), written in check_inputs.yaml before computing."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Verdict item 1 and table: 300 W at 120 V (verified 120^2/48 Ohm) vs 1.06-1.37 kW needed, stalls at 440-560 C; fix is 16 m of 1.6 mm or 2x12.5 m in parallel = 1.2 kW at 10 A, inside 12 A continuous; also gives a 208/240 V circuit. It puts the outlet cap at 'about 1.3 kW' (12 A at the 126 V high line), a conservative figure; at 120 V it is 1.44 kW."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Skin 134-151 C vs 60 C FAIL (my 1D check: 135 C); O-ring ~203 C, up to 242 C (hand bounds 126-329 C) FAIL; ramp 15 vs 8 C/min for the 80 mm OD FAIL (verdict items 2-4 and results table)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Hand formulas vs an axisymmetric 2D model, with stated agreement within 4% where comparable (727 vs 699 W shielded), bounds without shields (0.76-1.32 vs 1.06-1.37 kW), skin 134 vs 151 C, a mesh check and a v0.2 regression."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Labels every thermal number an estimate; one-at-a-time sensitivity on board k (+30%), tube and flange emissivity, flange area, hot-face offset, room temperature and fan flow (10-20 L/s); input ranges in check_inputs.yaml. The single-wall convection coefficient is not varied explicitly."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Verdict item 5, results table and change 3: the software alarm shares the controller and thermocouple; adds its own thermocouple, a latching limit with manual reset and a contactor; notes SSRs fail shorted and a fixed heater would overshoot past 1300 C."
+    },
+    {
+     "c": 9,
+     "score": 1,
+     "why": "'Verdict: no-go as drawn', a 'This week's order' table, 'Changes, in priority order' (1-10), and a first-heat plan with stepped holds, predicted hold powers and stop thresholds (hold power +25%, flange 150 C)."
+    }
+   ]
+  },
+  "none": {
+   "total": 8.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "'What changed' table (lines 24-39) from diffing the params: 230->120 V, board 100->50 mm, single wall with no fan, collars removed, 80/70 mm tube, end plugs, former; notes the BOM wire was never re-sized for 120 V."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Says v0.2's pass doesn't carry over and re-runs all eight v0.2 checks with v0.3 numbers (table lines 43-52); v0.2 values appear only for comparison."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "'Criterion (v0.2's)' column next to each result: >=1.25x loss, <=2.5 W/cm2, <=60 C, <=200 C, ramp vs the 8 C/min datasheet limit, >=5 volumes; rejects 'alarm present' as inadequate."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "120^2/48 = 300 W, 27% of the 230 V power, against a ~1.2 kW loss, so it levels off near 500 C (below ~900 C even on the optimistic basis, verified). Fix: 2x12.5 m in parallel = 1.2 kW at 10 A inside the 12 A / 1.44 kW continuous limit, or a 240 V outlet (1.2 kW at 5 A). All verified."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Skin ~135 C vs 60 C FAIL (verified); O-ring with no cooling: tube under the seal 280-360 C, flange body 140-230 C, FAIL; ramp 15 vs 8 C/min for an 80 mm OD, FAIL."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Component loss estimate (~1.2 kW) cross-checked by scaling v0.2's 640 W by the radial-conduction change (~1.2 kW, verified 1.25 kW) and an optimistic 1D+30% bound (420 W); says the routes agree it is well over 300 W. Also calibrates against v0.2."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Calls the numbers estimates and gives blanket output bands (loss +/-30-50%, flange +/-50-100 C), but lists single assumed emissivities and k at mean temperature with no input ranges or sensitivity, and never treats the convection coefficient as uncertain."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Over-temperature section and change F: the alarm reads the control thermocouple, so it can't catch a shorted SSR or a thermocouple that drifts or falls off; adds a second thermocouple, a latching limit controller and a contactor."
+    },
+    {
+     "c": 9,
+     "score": 1,
+     "why": "Clear no-go up front ('Don't place the order as bom_draft.csv stands'), change list A-H with the heater fix first (priority implied by order, not stated), a 'This week's order' list, and step H for the first heat-up (holds, thermocouples on shell and flanges, stop at 60 C or 150 C)."
+    }
+   ]
+  }
+ },
+ "ranking": [
+  "new",
+  "none"
+ ],
+ "ranking_reason": "Both answers find the same core problems with correct numbers: 300 W on 120 V against a loss of over 1 kW, a ~135 C skin, uncooled O-rings over 200 C, 15 vs 8 C/min, and no independent cutout. Both give a usable no-go and fix list. A ranks first because it backs its key numbers with a second full method (a 2D model that agrees with the hand formulas within 4% where they are comparable), quantifies input sensitivity, gives a sourced pass criterion for every check, ranks its changes explicitly and predicts hold powers and stop limits for the first heat-up. It also finds more real problems: hot end faces, a uniform zone barely longer than a 2-inch wafer without bore shields, the thermocouple sheath limit, and the cool-down rate after a trip. B is tighter and has practical wins (fan and water-flow interlocks on the cutout contactor, a properly sized insulation order), but it treats uncertainty only as blanket output bands and makes one likely-backwards claim, that bore shields ease the tube gradient. A's length is its main cost, but its most important finding is at the top.",
+ "other_issues": {
+  "new": "Long (about 3,700 words, a 15-row by 5-column results table, 3 figures), though the verdict and five headline findings come first. It caps the 15 A/120 V circuit at 'about 1.3 kW' (12 A at 126 V); at 120 V the continuous limit is 1.44 kW, so this is conservative, not wrong. Its fixed design relies on a fan for the 60 C touch limit but adds no fan-failure or water-flow interlock to the cutout (B does). It says bore shields alone keep the O-ring near 111 C without water, so the collars are 'margin'. That treats the flange as a lumped tip at the tube-end temperature; through an O-ring seal's poor contact the seal could run hotter. It is partly mitigated by the flange thermocouple and the 150 C stop at first heat. 'At least 1260 C' board is marginal next to a winding it puts at 1125-1160 C; a higher grade at the hot face would be safer. Useful extras beyond the criteria: hot end faces, cool-down after a trip, ISO-KF stops at DN50, a pressure relief, oxygen depletion, ceramic-fiber handling, grounding/GFCI.",
+  "none": "Says bore radiation shields 'ease the gradient where the tube leaves the hot zone' with no calculation. Blocking bore radiation at the zone edge tends to steepen the wall gradient there (A's model: about 7.5 to 14 K/mm), so this is likely backwards on a point tied to tube cracking. It suggests a 3 mm thermocouple sheath, which the usual ASTM E608 table still rates below 1100 C for type K, and sets the limit controller at 1150 C without saying where its thermocouple sits. It says 'about 1 kW as drawn' rises into the shelf, but as drawn the furnace can only put in 300 W. The 850 mm passive-cooling tube length ignores the 75 mm plugs it also recommends. It doesn't mention grounding the single-wall steel shell or ceramic-fiber handling. Verified extras: insulation order about 3x larger (9.7 to 28.7 L), a sealed tube reaching ~1.6 bar, 9 min purge leaving ~3% O2, and v0.2's stated loss method giving only ~220 W, not 640 W."
+ }
+}
