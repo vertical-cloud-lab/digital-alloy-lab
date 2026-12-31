@@ -1,8 +1,9 @@
-"""Hold, resume and take-up on the joined tree that tests/pr510_join.py makes: PR 510's supervisor with this
-branch's XY2-100 driver, controller calls and test rig (the board's permit latch as logic). Run in a process of its
-own by tests/test_xy2_pr510.py, because the joined package is also called `ftctl`:
+"""Hold, resume and take-up on the joined control program: PR 510's supervisor with this branch's XY2-100 driver,
+controller calls and test rig (the board's permit latch as logic). Run in a process of its own by
+tests/test_xy2_pr510.py (it was written for the temporary joined tree of the retired tests/pr510_join.py, whose package
+was also called `ftctl`):
 
-    python pr510_scenarios.py <the joined control folder> <out.json> [fake] [core]
+    python pr510_scenarios.py <the control folder> <out.json> [fake] [core]
 
 The cases are the system review's (study-rev-a1/review/system/checks/hold_resume.py), with the operator pressing
 the board's RESET whenever the supervisor asks for it. No hardware is involved, and none of this is a safety
