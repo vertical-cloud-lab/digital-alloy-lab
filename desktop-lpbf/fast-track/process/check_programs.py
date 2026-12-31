@@ -67,17 +67,37 @@ SKY_DEFAULT = dict(run_in_s=200e-6, run_out_s=200e-6, timelag_s=250e-6)
 JP2_FITTED_S = 0.430          # a board measured at the nominal time with JP2 fitted (xy2.BOARD_DWELL_S)
 P_LASER_MAX_W = 400.0         # the YLR-400's rated power: the ceiling the over-300 W files are diagnosed under
 
-# (file, bed, board time in s or None for the built-in block, role): "run" files must pass; "over300" files must be
-# refused for POWER alone.
-PROGRAMS = [
-    ("build_first_coupons_15mm.npz", "d40", None, "run"),
-    ("rung1_bare_plate.npz", "d40", None, "run"),
-    ("rung2_single_tracks.npz", "d40", None, "run"),
-    ("build_t3_three_bars_11mm.npz", "t3", None, "run"),
-    ("build_t3_three_bars_11mm.npz", "t3", JP2_FITTED_S, "run"),
-    ("rung1_bare_plate_over300W.npz", "d40", None, "over300"),
-    ("rung2_single_tracks_over300W.npz", "d40", None, "over300"),
-]
+T3_GLOB = "build_t3_*_bars_11mm.npz"   # optics_t3.t3_npz names the T3 program for its number of bars
+
+
+def programs_dir(keepout_mm: float) -> pathlib.Path:
+    """Where the generators write the programs for a keep-out: out/ at KEEPOUT_MM, else out/at-keepout-<mm>/."""
+    return OUT if abs(keepout_mm - KEEPOUT_MM) < 1e-9 else OUT / f"at-keepout-{keepout_mm:g}"
+
+
+def t3_name(d: pathlib.Path, keepout_mm: float) -> str:
+    """The T3 program written for this keep-out (meta["keepout_mm"]): two bars at 30 mm, three at 15. The file of
+    Dec 11 (out/build_t3_three_bars_11mm.npz, no keep-out in its meta) is not it."""
+    for f in sorted(d.glob(T3_GLOB)):
+        k = load_npz(f).meta.get("keepout_mm")
+        if k is not None and abs(float(k) - keepout_mm) < 1e-9:
+            return f.name
+    return T3_GLOB
+
+
+def default_programs(d: pathlib.Path, keepout_mm: float):
+    """(file, bed, board time in s or None for the built-in block, role): "run" files must pass; "over300" files must
+    be refused for POWER alone."""
+    t3 = t3_name(d, keepout_mm)
+    return [
+        ("build_first_coupons_15mm.npz", "d40", None, "run"),
+        ("rung1_bare_plate.npz", "d40", None, "run"),
+        ("rung2_single_tracks.npz", "d40", None, "run"),
+        (t3, "t3", None, "run"),
+        (t3, "t3", JP2_FITTED_S, "run"),
+        ("rung1_bare_plate_over300W.npz", "d40", None, "over300"),
+        ("rung2_single_tracks_over300W.npz", "d40", None, "over300"),
+    ]
 
 
 def bed_of(path: pathlib.Path) -> str:
@@ -212,9 +232,32 @@ def check(prog: ScanProgram, bed: str, board_dwell_s: Optional[float] = None, ke
     return out
 
 
-def check_or_raise(prog: ScanProgram, bed: str, name: str, **kw) -> dict:
-    """check() for a generator: raise SystemExit with the refusals if the program fails, so nothing is written."""
+FORMS = ("stored/rtc", "stored/sky", "handed_over/rtc", "handed_over/sky")
+
+
+def power_alone(prog: ScanProgram, bed: str, r: dict, **kw) -> dict:
+    """For an over-300 W file: is POWER the only reason it is refused? Every form must be refused, for POWER and
+    nothing else, with the keep-out and the back-reflection rules clear; and with the ceiling at the laser's 400 W (a
+    diagnosis only: no program a build runs is checked under it) every form must pass."""
+    kw = {k: v for k, v in kw.items() if k != "power_max_W"}
+    d = check(prog, bed, power_max_W=P_LASER_MAX_W, **kw)
+    only = (all(r[k]["by_rule"] and set(r[k]["by_rule"]) <= {"POWER"} for k in FORMS)
+            and not r["keepout"]["layers_inside"] and not r["backref_rules"]["by_rule"] and not r["c_and_python_disagree"])
+    return dict(power_alone=bool(only and d["passes"]),
+                at_400W_ceiling_diagnosis_only=dict(passes=d["passes"], **{k: d[k]["by_rule"] for k in FORMS}))
+
+
+def check_or_raise(prog: ScanProgram, bed: str, name: str, expect_power_only: bool = False, **kw) -> dict:
+    """check() for a generator: raise SystemExit with the refusals if the program fails, so nothing is written. With
+    expect_power_only (an over-300 W file), it must instead be refused for POWER alone (power_alone)."""
     r = check(prog, bed, **kw)
+    if expect_power_only:
+        r.update(power_alone(prog, bed, r, **kw))
+        if not r["power_alone"]:
+            raise SystemExit(f"{name}: an over-300 W file must be refused for POWER alone, and this one is not, so it "
+                             "is not written:\n" + json.dumps(dict(summary_row(name, r), **{
+                                 "at_400W": r["at_400W_ceiling_diagnosis_only"]}), indent=1))
+        return r
     if not r["passes"]:
         raise SystemExit(f"{name}: the scan controller or the keep-out refuses this program, so it is not written:\n"
                          + json.dumps(summary_row(name, r), indent=1))
@@ -222,13 +265,16 @@ def check_or_raise(prog: ScanProgram, bed: str, name: str, **kw) -> dict:
 
 
 def summary_row(name: str, r: dict) -> dict:
-    keys = ("stored/rtc", "stored/sky", "handed_over/rtc", "handed_over/sky")
+    keys = FORMS
     return dict(program=name, board=r["board"], layers=r["layers"],
                 **{k: (r[k]["by_rule"] or "pass") for k in keys},
                 backref=(r["backref_rules"]["by_rule"] or "pass"),
                 keepout=(f"{r['keepout']['layers_inside']} layers inside {r['keepout_mm']:g} mm"
                          if r["keepout"]["layers_inside"] else f"clear of {r['keepout_mm']:g} mm"),
-                list_s=r["handed_over/sky"]["list_s"], c_and_python_agree=not r["c_and_python_disagree"])
+                list_s_rtc=r["handed_over/rtc"]["list_s"], list_s_sky=r["handed_over/sky"]["list_s"],
+                hatch_vectors_the_supervisor_turns=r["hatch_vectors_turned"],
+                c_core=("checked, agrees with Python" if r["c_core"] and not r["c_and_python_disagree"] else
+                        "DISAGREES with Python" if r["c_and_python_disagree"] else "not run"))
 
 
 # ---------------------------------------------------------------------------------------------------- main
@@ -237,7 +283,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("files", nargs="*", help="program files (default: the programs a build runs, and the over-300 W "
                                              "files)")
     ap.add_argument("--keepout", type=float, default=KEEPOUT_MM, help=f"keep-out radius, mm (default {KEEPOUT_MM:g})")
-    ap.add_argument("--dir", default=str(OUT), help="where the default programs are (default process/out)")
+    ap.add_argument("--dir", help="where the default programs are (default process/out at the 30 mm keep-out, "
+                                  "process/out/at-keepout-<mm> at another)")
     ap.add_argument("--json", help="write the full result here")
     ap.add_argument("--no-c", action="store_true", help="skip the firmware's C check")
     a = ap.parse_args(argv)
@@ -245,7 +292,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         cases = [(pathlib.Path(f), bed_of(pathlib.Path(f)), None,
                   "over300" if "over300W" in pathlib.Path(f).name else "run") for f in a.files]
     else:
-        cases = [(pathlib.Path(a.dir) / f, bed, dw, role) for f, bed, dw, role in PROGRAMS]
+        d = pathlib.Path(a.dir) if a.dir else programs_dir(a.keepout)
+        cases = [(d / f, bed, dw, role) for f, bed, dw, role in default_programs(d, a.keepout)]
     results, ok = [], True
     for path, bed, dwell, role in cases:
         t0 = time.time()
@@ -258,13 +306,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         r = check(prog, bed, dwell, keepout_mm=a.keepout, use_c=not a.no_c)
         r.update(program=path.name, role=role)
         if role == "over300":
-            refused = [r[k]["by_rule"] for k in ("stored/rtc", "stored/sky", "handed_over/rtc", "handed_over/sky")]
-            power_only = all(set(x) <= {"POWER"} and x for x in refused) and r["keepout"]["layers_inside"] == 0 \
-                and not r["backref_rules"]["by_rule"] and not r["c_and_python_disagree"]
-            d = check(prog, bed, dwell, keepout_mm=a.keepout, power_max_W=P_LASER_MAX_W, use_c=not a.no_c)
-            r["at_400W_ceiling_diagnosis_only"] = dict(passes=d["passes"], **{k: d[k]["by_rule"] for k in (
-                "stored/rtc", "stored/sky", "handed_over/rtc", "handed_over/sky")})
-            r["power_alone"] = bool(power_only and d["passes"])
+            r.update(power_alone(prog, bed, r, board_dwell_s=dwell, keepout_mm=a.keepout, use_c=not a.no_c))
             good = r["power_alone"]
             if a.files:
                 good = r["passes"]                             # named on the command line: refused is refused

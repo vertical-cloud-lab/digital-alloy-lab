@@ -2,58 +2,36 @@
  "parts": {
   "A": {
    "pset": "nominal",
-   "cx": -6.0,
-   "cy": 5.15,
-   "sx": 10.0,
-   "sy": 10.0,
-   "energy_J_layer1": 208.08720000000025,
-   "laser_on_s": 0.836389999999999,
-   "list_s": 0.9542600000000044,
-   "vectors": 102
+   "cx": -9.0,
+   "cy": 3.95,
+   "sx": 7.0,
+   "sy": 7.0,
+   "energy_J_layer1": 102.79169999999993,
+   "laser_on_s": 0.4172900000000004,
+   "list_s": 0.6075399999999996,
+   "vectors": 72
   },
   "B": {
    "pset": "wide",
-   "cx": 6.0,
-   "cy": 5.15,
-   "sx": 10.0,
-   "sy": 10.0,
-   "energy_J_layer1": 175.32480000000018,
-   "laser_on_s": 0.7079099999999993,
-   "list_s": 0.8136200000000026,
-   "vectors": 86
+   "cx": 0.0,
+   "cy": 3.95,
+   "sx": 7.0,
+   "sy": 7.0,
+   "energy_J_layer1": 90.63330000000002,
+   "laser_on_s": 0.3696099999999998,
+   "list_s": 0.5782000000000007,
+   "vectors": 118
   },
   "C": {
    "pset": "slow",
-   "cx": 0.0,
-   "cy": -6.9,
-   "sx": 10.0,
-   "sy": 10.0,
-   "energy_J_layer1": 256.5677999999999,
-   "laser_on_s": 1.0265100000000014,
-   "list_s": 1.1432900000000024,
-   "vectors": 102
-  },
-  "d": {
-   "pset": "nominal",
-   "cx": -9.50000000000002,
-   "cy": -4.400000000000038,
-   "sx": 5.0,
-   "sy": 5.0,
-   "energy_J_layer1": 52.99470000000004,
-   "laser_on_s": 0.21789000000000017,
-   "list_s": 0.3042699999999999,
-   "vectors": 52
-  },
-  "e": {
-   "pset": "nominal",
-   "cx": 9.499999999999915,
-   "cy": -4.400000000000038,
-   "sx": 5.0,
-   "sy": 5.0,
-   "energy_J_layer1": 52.99470000000004,
-   "laser_on_s": 0.21789000000000017,
-   "list_s": 0.3030599999999999,
-   "vectors": 52
+   "cx": 9.0,
+   "cy": 3.95,
+   "sx": 7.0,
+   "sy": 7.0,
+   "energy_J_layer1": 126.02729999999993,
+   "laser_on_s": 0.5084099999999994,
+   "list_s": 0.6963499999999994,
+   "vectors": 72
   }
  },
  "psets": {
@@ -197,32 +175,101 @@
   }
  },
  "tracking_error_sensitivity": {
-  "list_s_mean_0p5ms": 3.3961821600000204,
-  "list_s_mean_0p7ms": 3.568928160000009
+  "list_s_mean_0p5ms": 1.77460684000001,
+  "list_s_mean_0p7ms": 1.8999938399999963
  },
  "npz": {
   "path": "build_first_coupons_15mm.npz",
-  "kB": 750.089,
-  "vectors": 252486,
+  "kB": 126.712,
+  "vectors": 138456,
   "layers": 500
  },
- "energy_J_mean": 746.3666022000001,
- "mean_W_mean": 115.48216963811659,
- "period_s_mean": 6.463138595889392,
+ "energy_J_mean": 316.77200010000007,
+ "mean_W_mean": 65.42765314691808,
+ "period_s_mean": 4.8415632758893805,
+ "keepout_mm": 30.0,
+ "turn": {
+  "hatch_in": 124884,
+  "split": 8721,
+  "reversed": 58385,
+  "dropped": 1141,
+  "dropped_mm": 30.896325492157978,
+  "nudged": 3350
+ },
+ "check": {
+  "program": "build_first_coupons_15mm.npz",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "layers": 500,
+  "stored/rtc": "pass",
+  "stored/sky": "pass",
+  "handed_over/rtc": "pass",
+  "handed_over/sky": "pass",
+  "backref": "pass",
+  "keepout": "clear of 30 mm",
+  "list_s_rtc": 864.18,
+  "list_s_sky": 855.34,
+  "hatch_vectors_the_supervisor_turns": 0,
+  "c_core": "checked, agrees with Python"
+ },
+ "skywriting": {
+  "run_in_s": 0.0002,
+  "run_out_s": 0.0002,
+  "timelag_s": 0.00025
+ },
  "ladder_programs": {
   "rung1_bare_plate": {
-   "lines": 18,
-   "r_max_mm": 13.695345924802337,
-   "list_s": 0.44176999999999994,
-   "energy_J": 78.025,
-   "path": "rung1_bare_plate.npz"
+   "lines": 14,
+   "r_max_mm": 14.784620387416107,
+   "keepout_clear_mm": 1.159,
+   "list_s": 0.35702999999999996,
+   "energy_J": 47.625000000000014,
+   "path": "rung1_bare_plate.npz",
+   "over_300W": false,
+   "powers_W": [
+    50.0,
+    100.0,
+    200.0,
+    300.0
+   ]
+  },
+  "rung1_bare_plate_over300W": {
+   "lines": 4,
+   "r_max_mm": 14.784620387416107,
+   "keepout_clear_mm": 8.657,
+   "list_s": 0.13903,
+   "energy_J": 30.400000000000006,
+   "path": "rung1_bare_plate_over300W.npz",
+   "over_300W": true,
+   "powers_W": [
+    400.0
+   ]
   },
   "rung2_single_tracks": {
-   "lines": 25,
-   "r_max_mm": 13.945967159003352,
-   "list_s": 0.31739999999999996,
-   "energy_J": 52.657500000000006,
-   "path": "rung2_single_tracks.npz"
+   "lines": 15,
+   "r_max_mm": 14.774048192692481,
+   "keepout_clear_mm": 3.408,
+   "list_s": 0.21328999999999995,
+   "energy_J": 25.399500000000003,
+   "path": "rung2_single_tracks.npz",
+   "over_300W": false,
+   "powers_W": [
+    155.0,
+    205.0,
+    255.0
+   ]
+  },
+  "rung2_single_tracks_over300W": {
+   "lines": 10,
+   "r_max_mm": 14.774048192692481,
+   "keepout_clear_mm": 6.708,
+   "list_s": 0.15993,
+   "energy_J": 27.258000000000006,
+   "path": "rung2_single_tracks_over300W.npz",
+   "over_300W": true,
+   "powers_W": [
+    305.0,
+    355.0
+   ]
   }
  }
 }
