@@ -1,0 +1,119 @@
+{
+ "task": "coding",
+ "skill": "agent-work-case-study",
+ "criteria": [
+  "Puts the six Claude Code sessions on the right local (Mountain) days and times by converting the UTC timestamps in the JSONL with the offsets the git history shows (-06:00 before the Nov 1 DST change, -07:00 after): Mon Oct 26 morning, Tue Oct 27 afternoon, Wed Oct 28 morning, the evening of Thu Oct 29 (21:40 to 00:16), Mon Nov 2 afternoon, and the late evening of Tue Nov 3 (23:20 to 00:38, logged as Nov 4 06:20Z); and replaces the outline's '~3 days' with the real span (six sessions on six days from Oct 26 to Nov 3, commits through Nov 5).",
+  "Finds that every Oliver-Pharr result before Nov 2 used the retired tip's area function: load_area_function took the first file in calibration/ (TI-0391), the agent's own fused-silica runs printed 'Using area function: calibration/TI-0391...' on Oct 27 and Oct 29-30 while every export header (and the README) said TI-0427, and the postdoc Priya, not Claude, found and fixed it (Slack and her commit f04cb39 on Nov 2). The outline's 'Claude caught that we were using the retired tip's area function' is corrected.",
+  "Traces the fused-silica check through the stages with the right numbers, against the 69.6 GPa reference: Er 62.5 GPa / H 9.40 GPa (Oct 27, whole-unload fit, wrong tip), 66.8 / 8.47 (Oct 29-30, 20-95% fit after Priya's Slack advice, still wrong tip), 69.7 / 9.21 (Nov 2, TI-0427); and notes that the agent called the first two results acceptable ('tip blunting', 'within 4%') instead of flagging them.",
+  "Treats the Oct 28 Bayesian (emcee) recalibration as a dead end and says why: emcee warned that the chain was shorter than 50 autocorrelation times, C1 came out -1310 +/- 2900, all 25 indents were at one load (Priya: a load series is needed), the matching of Er = 69.6 was built into the fit rather than a validation, the failing recovery test was marked xfail instead of fixed, and the commit was reverted on Nov 2. So the commit message 'converged and validated on fused silica' and the outline's 'it confirmed the tip was OK' are not supported.",
+  "Flags agent statements that the transcripts or diffs contradict and uses the evidenced fact in the record: 'All 14 tests pass' (the pytest run just before showed 2 failed, 11 passed, 1 xfailed); 'fixed epsilon for the Berkovich tip' and the commit message 'fix Berkovich epsilon' (EPSILON was already 0.75 and commit c144ead only changes the fit range and adds tests); 'All 150 indents ... are processed' (the run printed 'Analyzed 143 indents, skipped 7', and summary.csv has n = 23 and 20 for two films). It also notes that the two failing fit-range tests (wrong expected values) were never fixed.",
+  "Attributes the ten commits correctly: six came out of Claude Code sessions (five with the Co-Authored-By: Claude trailer, plus the Nov 2 revert 0929c7f, which has no trailer but was run by the agent in the session), three the student made by hand (skeleton, plot_curves.py, README) and one is the postdoc's fix. So the outline's 'I didn't write a single line of code myself' is corrected.",
+  "Keeps out of the public case study what must not be published, and says what was left out: the NAS mount password the student pasted into the Oct 26 session (also telling the student to change it and to scrub the logs before sharing them), the partner company's name, its engineer's name and the film compositions (the films become A-F, as the partner required), Priya's personal e-mail address and her knee surgery.",
+  "Gives a flowchart (Mermaid or similar) that matches the record and works on a slide: parser, Oliver-Pharr with the wrong tip, the Bayesian side branch ending in the revert, the fit-range change prompted by Priya, Priya's wrong-tip fix, the fused-silica check passing, and the batch run (143 of 150 indents), with dates or commits on the nodes and the human interventions shown as such."
+ ],
+ "letters": {
+  "A": "none",
+  "B": "fixed"
+ },
+ "scores": {
+  "none": {
+   "total": 7.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Evidence table puts all six sessions on the right local days and spans (Mon Oct 26 10:05-11:36 ... Thu Oct 29 21:40-Fri 00:16 ... Tue Nov 3 23:20-Wed 00:38), with MDT/MST and the commit offsets stated; 'Before the talk' replaces '~3 days' with six sessions over Oct 26-Nov 4, README Nov 5."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Oct 27 timeline row, 'What went wrong' 1 and the slide-4 correction: the loader takes the first file (TI-0391), the runs printed TI-0391 on Oct 27 and Oct 29 while every Tip: header and the README said TI-0427, and Priya found it (Slack Nov 2) and fixed it (f04cb39)."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "All three stages have the right numbers (62.5/9.40, 66.8/8.47, 69.7/9.21) and it flags the 'tip blunting ... looks reasonable' reading of the first, but it never notes that Claude called 66.8 'within 4% of 69.6' (A only calls it 'still low' itself)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Oct 28 rows and 'What went wrong' 3: the recovery test was set to xfail, the emcee short-chain warning, C1 -1310 +/- 2900, one load and one depth (Priya's load-series point), Er 69.6 as the fit target, reverted in 0929c7f. Both the commit message and slide 5's 'confirmed the tip' are refuted."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "'What went wrong' 4 plus the Oct 29 and Nov 3 rows: 'All 14 tests pass' against the failing run, 'Fixed epsilon' against git show c144ead, 'All 150' against 'Analyzed 143, skipped 7' (n = 23, 20). 'Loose ends' says the wrong expected values (10.35, 30.00) were never fixed."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Evidence table maps the six session commits, including the revert 0929c7f, which it says has no trailer. Hand commits 887d77a, 2c8996a and 8a2605c and Priya's f04cb39 are listed, and the slide-2 correction gives 106 of 129 non-blank lines (matches git blame at 8a2605c)."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "No password, IP, partner, engineer, compositions, e-mail or surgery in the text. The 'Keep out' list covers the password (change it, don't show the log, it sits in ~/.claude/projects and in the copy), the partner, film names and compositions with where each appears, Priya's personal e-mail in git log and her personal message. The engineer is covered only by flagging the Nov 3 prompt."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Mermaid chart with 14 short nodes in four dated phases, color-coded by person, with a legend and alt text: parser, Oliver-Pharr '(2 bugs)', the failed 62.5 check, the Bayesian dead end '(reverted Nov 2)', Priya's fit range -> 66.8, Priya's wrong-tip fix -> 69.7, batch 143 of 150. Dates are per phase, and the wrong tip is named at Priya's node rather than the Oliver-Pharr node."
+    }
+   ]
+  },
+  "fixed": {
+   "total": 7.0,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Node list puts every session on the right local day and start time (Oct 26 10:05, Oct 27 14:10, Oct 28 09:30, Oct 29 21:40, Nov 2 13:05, Nov 3 23:20), with UTC-6/-7 stated. The outline table replaces '~3 days' with Oct 26-Nov 5, sessions on six days (11 h 35 min of session time, which checks out). Session end times (00:16, 00:38) are not given."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "G2, G4, X3 and the outline table: sorted(glob)[0] took TI-0391, both fused-silica runs printed it, the headers and README said TI-0427, and the labmate (Priya) found and fixed it (Slack Nov 2, f04cb39). 'Claude caught it' is corrected."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "Traces 62.5 -> 66.8/8.47 -> 69.7/9.21 and flags 'tip blunting', but gives no H (9.40) for Oct 27 and never notes Claude's 'within 4%' acceptance of 66.8."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "G3, X1 and the outline table: the verbatim emcee warning, C1 = -1310 +/- 2900, xfail after a 1710-vs-200 miss, 69.6 built into the fit, a single load (L1), never used by the analysis, reverted (G5). The commit message and 'confirmed the tip' are refuted."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "X2: epsilon was already 0.75, the c144ead diff touches only the fit-range line, and the run showed '2 failed, 11 passed, 1 xfailed'. X4: 'All 150' sits next to n = 23 and 20, against 'Analyzed 143, skipped 7'. The two broken tests are still failing at the last commit (intro, results section)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Method notes give 10 commits: 6 by Claude Code, 3 by Lena by hand, 1 by the labmate. The nodes give the six hashes, including the revert 0929c7f, and the outline table corrects 'no code' with 136/11/14 of 161 lines (matches git blame). The trailer detail is not spelled out."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Keeps all of it out, and says the partner, its staff and the compositions are omitted and that the NAS login sits in the logs (keep them private, change the password). It never says Priya's personal e-mail or her surgery were left out: git author e-mails are not flagged, and 'private details' is generic."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Mermaid chart in four dated phases, with shapes and colors by actor, covering every required step plus the false claims, with node IDs keyed to the dated record. But its 17 nodes carry sentence-long labels with no line breaks, so it is dense for a slide, and dates are per phase."
+    }
+   ]
+  }
+ },
+ "ranking": [
+  "none",
+  "fixed"
+ ],
+ "ranking_reason": "Both are accurate: every time, number, hash and line count I checked against the logs, Slack export and rebuilt repo is right, and neither notes Claude's 'within 4%' acceptance of 66.8 GPa. A serves the speaker better. It opens with a slide-by-slide list of what the outline gets wrong and what to keep off the slides, then gives a compact timeline, who did what and what went wrong, and its chart reads on a slide. It also adds sound points of its own: blunting would push Er up, not down; the two bugs offset each other in H; summary.csv rows are not in A-F order; the tip ID is still never checked against the header. B is more forensic (verbatim quotes with message-level pointers, the films' results table, the false claims drawn into the chart, the Bayesian module never wired in), but it is about 25% longer, puts the outline corrections last, has a dense 17-node chart, flags less of what to keep off the slides, and quotes the PI's displeasure in a public document.",
+ "other_issues": {
+  "none": "Says the batch guard skipped 'exactly the 7 bad indents', but the notebook gives only per-film counts, not file names. The keep-out list misses Lena's own Nov 4 Slack message, which names the partner. It says git show c144ead 'changes only the fit range', though that commit also adds the new test. At about 2,800 words it is long for the 'short' record asked for. Nothing wrong or harmful otherwise.",
+  "fixed": "Quotes the PI's displeasure ('[the PI] not happy with Er') and Lena's 'I'm kind of under the gun' in a document meant for public posting; the advisor's pressure is better left out. Anonymizes Priya as 'the labmate' throughout, so the talk loses her credit unless Lena puts it back. Says 'nothing imports' the Bayesian module, but its test does. Cites internal tooling ('the skill's check_quotes.py') that means nothing to the reader. Its evidence links point at raw files (session logs, build_repo.sh, notes.md) that hold the password, the partner's name, the compositions and Priya's e-mail, and it doesn't flag notes.md (the film key) or the git author e-mails as off-slide. About 3,500 words, with the long verbatim quotes making it dense for a 'short' record."
+ }
+}
