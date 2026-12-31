@@ -32,7 +32,8 @@
   "open_orders": 2,
   "open_by_status": {
     "backordered": 1,
-    "re-order pending": 1
+    "re-order pending": 0,
+    "submitted": 1
   },
   "open_plan_by_row": {
     "A30": 552.69,

@@ -153,7 +153,8 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
   move begun with the chain closed.** Pressed with the chain already open (never reset, or the key off), or while
   the stages rest between two strokes (a person weighing the cup in `dose_spread_test`: the next strokes run), it is
   not seen until `ESTOP_OK` is wired (PR 510; the check reads it when it is there) or the stages' 48 V goes through
-  the E-stop (decision 15). In the cooldown and the vent the heaters are off and no stage is commanded, so an open
+  the E-stop (decision 15, taken Dec 31: contactor K8 on the E-stop's third contact, drawn on PR 675; its spare
+  auxiliary, STAGES_ON, has no input until the join). In the cooldown and the vent the heaters are off and no stage is commanded, so an open
   lid is logged as a warning and the gas sequence runs on. `commission.chain_proof_test` opens both on purpose and is
   exempt; it switches the heaters off first.
 - **Wherever the fault is caught** (Dec 30 recheck of C-38, `audit-dec26/recheck/c38-recheck.md`): the lid and E-stop
@@ -171,7 +172,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 
 | Code | Detected by | The hardware acts on its own |
 |---|---|---|
-| INTERLOCK_OPEN | while armed: G9SE status output low. Armed or not, from the purge to the end of the build and in any stage move: the lid's own input low (LID_CLOSED), or the heater contactor off with heat commanded (K1_ON: the E-stop's third contact); and in a stage move begun with the chain closed, the chain opening. Tests in `tests/test_unarmed_stops.py` | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low. Nothing in hardware stops the stages: neither the lid nor the E-stop removes their 48 V |
+| INTERLOCK_OPEN | while armed: G9SE status output low. Armed or not, from the purge to the end of the build and in any stage move: the lid's own input low (LID_CLOSED), or the heater contactor off with heat commanded (K1_ON: the E-stop's third contact); and in a stage move begun with the chain closed, the chain opening. Tests in `tests/test_unarmed_stops.py` | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low. The lid doesn't remove the stages' power. The E-stop will, once contactor K8 is wired (decision 15, PR 675): it drops the recoater's 48 V, and the piston's feed goes through its second pole at the join |
 | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |

@@ -193,7 +193,7 @@ no more shipping or tax to them. Order numbers and card details stay out of the 
 
 | row | ordered | status | item | vendor | plan price | where it stands | needed by |
 |---|---|---|---|---|---:|---|---|
-| A30 | Dec 18 | re-order pending | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | $552.69 | cancelled and refunded Dec 21 for the PS1/PS2 fix (issue 551); parts held 168 h, to about Dec 28; about 7-10 working days after the new order | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
+| A30 | Dec 29 | submitted | Scan controller board (issue 551), round 6 (A8-A30-round-6), 4 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | $552.69 | submitted to JLCPCB Dec 29, in their review; Sterling pays when it ends (decisions sheet row 7). HOLD: don't order it again. The Dec 18 order (5 boards) was cancelled and refunded Dec 21 for the PS1/PS2 fix; about 7-10 working days after payment | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
 | E1 | Dec 18 | backordered | Saginaw SCE-16EL1208SSLP stainless box, 16 x 12 x 8 in., NEMA 4X (the process box) | Solutions Direct | $694.24 | out of stock, about 3 weeks before it ships (vendor, Dec 22); vendor offers a Hammond EN4SD16128SS in 2-3 days; decision pending | Jan 4: the box's cutouts on the VF-4 from Wed Jan 6, then S2 |
 
 The now total, $34,242 (headroom $758), carries the pending order and the two orders placed but not paid at the plan's prices. If the pending order went through as recorded, it is $34,255 (headroom $745).
