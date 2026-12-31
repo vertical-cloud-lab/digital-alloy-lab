@@ -474,7 +474,7 @@ Cabinet end: terminal or contact. Far end: what lands on it.
 | K8 A1 | STAGES ON 4 and K8 6 | the DIB-C33 diode (+) | coil + |  |
 | T8 | k8 core 2 (X3:29, 0 V) | K8 A2 | coil 0 V |  |
 | K8 13-14 | T7 | T9 | aux NO: STAGES_ON | closed while K8 is on |
-| T9 | K8 14 | piston cable core 3 -> the Teensy board's STAGES_ON divider (4.7 kohm / 680 ohm, 4.5 mA through the contact) -> Teensy pin 8, a digital input: high = K8 in (PR 683's PIN_STAGES) | STAGES_ON: 24 V while K8 is on | control 0 V reference: the Teensy's ground (USB to the Pi, X3:39 to X2:7), as HOME and OT. The program stops the piston's pulses, drops any move and clears homed when it falls (PR 683) |
+| T9 | K8 14 | piston cable core 3 -> the Teensy board's STAGES_ON divider (5.1 kohm / 620 ohm, 1 %, 4.2 mA through the contact) and 10 kohm in series -> Teensy pin 8, a digital input: high = K8 in (PR 683's PIN_STAGES) | STAGES_ON: 24 V while K8 is on | control 0 V reference: the Teensy's ground (USB to the Pi, X3:39 to X2:7), as HOME and OT. The program stops the piston's pulses, drops any move and clears homed when it falls (PR 683) |
 | K8 21-22 | - | - | aux NC: spare | WEG's note against the DIB with N.C. add-on blocks (BLB, BFB) doesn't apply to this built-in NC |
 
 ### piston24: Piston cable (decision 15): the stages box to the CL42T and the Teensy board, 4 x 18 AWG (3 + G/Y), Lapp OLFLEX 190, 7.9 mm (AutomationDirect L601804-1, the Jan 4 list's D15-K8-PISTON-CABLE)
@@ -485,7 +485,7 @@ Cabinet end: the stages box. Far end: the CL42T's P4 and the Teensy board.
 |---|---|---|---|---|
 | 1 | T5 (K8 pole 2's load side) | CL42T P4 +VDC | +24 V piston, switched | F8 (2 A slow) protects it |
 | 2 | T6 (G6 -Vout) | CL42T P4 GND | 0 V piston |  |
-| 3 | T9 (K8 14) | the Teensy board: STAGES_ON terminal -> 4.7 kohm -> pin 8, 680 ohm to GND | STAGES_ON | 3.0 V at pin 8 from 24 V, high = K8 in (the Teensy's inputs take 3.3 V at most) |
+| 3 | T9 (K8 14) | the Teensy board: STAGES_ON terminal -> 5.1 kohm -> the divider's tap, 620 ohm from the tap to GND, 10 kohm from the tap to pin 8 | STAGES_ON | 2.6 V at pin 8 from 24.0 V, 3.12 V at most with G1 at 28 V, high = K8 in (the Teensy's inputs take 3.3 V at most; PR 689) |
 | G/Y | cut back and insulated | cut back and insulated | not used |  |
 
 ### permit_reset: PERMIT RESET (decision 11, Sterling, Dec 30): a 22 mm illuminated momentary button, 1 NO, 24 V lamp, in a one-hole box beside the station (C05-STATION-RESET); R6-RESET-CABLE (2 x 22 AWG, shielded) to R6-RESET-OPTO in the scan controller's box

@@ -433,9 +433,13 @@ to K7 are the argon permit, the door sign, the cooling string and the loop pump.
     the stages off, and so do power-up and the return of a lost 24 V. With the E-stop pressed the button does nothing:
     its feed comes through NC3.
   - **The program is told.** K8's aux NO 13-14 switches the E-stop's 24 V to STAGES_ON (T9, piston cable core 3). The
-    Teensy reads it on pin 8, a digital input (high: K8 in), through a 4.7 kΩ / 680 Ω divider: 3.0 V at the pin, and
-    4.5 mA through the contact, which suits a contactor's silver contacts better than the 1 mA of the 22 k / 3.3 k
-    dividers. When it falls, the Teensy stops its pulses, drops any move and clears homed, and ftctl marks both axes
+    Teensy reads it on pin 8, a digital input (high: K8 in), through a 5.1 kΩ / 620 Ω divider (1 %) with 10 kΩ in
+    series with the pin: 2.6 V at the pin, and 4.2 mA through the contact, which suits a contactor's silver contacts
+    better than the 1 mA of the switches' dividers. The first values, 4.7 kΩ / 680 Ω, gave 3.0 V at 24.0 V but
+    3.54 V with G1 turned up to 28 V, the top of its adjustment, on a pin that takes 3.3 V. These give 3.12 V at
+    most there, and still read high down to 22.0 V (PR 689's `control/tests/test_input_dividers.py`, which changes
+    HOME's and OT's dividers the same way: 24 kΩ / 3.0 kΩ). The 10 kΩ limits the current into the pin while the
+    Teensy has no power and the cabinet's 24 V is on. When it falls, the Teensy stops its pulses, drops any move and clears homed, and ftctl marks both axes
     unhomed (PR 683's part: `PIN_STAGES` 8 in its `steppiston.ino`, read by ftctl's `hw/stepdir.py`).
   - **Starting again:** turn the E-stop out, press STAGES ON, home the recoater and then the piston, and start a new
     build. Until the Teensy runs PR 683's firmware, a move still queued in it would run when STAGES ON is pressed, so
