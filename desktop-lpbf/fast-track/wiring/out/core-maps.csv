@@ -65,8 +65,8 @@ J1,J1:9-10,+24 V monitor,switch 1 NO 33-34 in parallel with switch 2 NO 33-34,on
 stack,1,X4:19 (Emission ON),red,EMISSION,io-list S-15
 stack,2,X4:18 (PS active),amber,LASER ARMED,
 stack,3,X4:21 (KA8 BEACON),green,SAFE TO OPEN,
-stack,4,-,(no buzzer: the N in LR4-302WJNW means none),spare,source: AutomationDirect's LR4 page
-stack,5,X4:20 (common),the tower's power lead (yellow or gray: check PATLITE's manual for the no-buzzer model),0 V (the laser's common),"the LR4 is non-polar (NPN or PNP wiring, AutomationDirect), so +24 V on each tier's wire and 0 V on the common works; 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the plate"
+stack,4,"X3:34 (+24 V, field side)",gray,+24 V: the tower's second power lead,"audit 6 E17: with the gray open, PATLITE's LR catalog (p. 10) gives 0.7 A of inrush through the signal lines, two of which are the laser's 100 mA outputs; no buzzer (the N in LR4-302WJNW)"
+stack,5,F6 (1 A slow) -> G1 -V (0 V),yellow,0 V through a 1 A fuse,"audit 6 E17; was X4:20 (the laser's common); 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the plate"
 valve_g01,1,"X3:19 (V1+, from KA1 via K4)",DIN plug 1,coil +,io-list G-01
 valve_g01,2,X3:25 (0 V),DIN plug 2,coil -,a flyback diode or an LED-suppressor plug at the valve (estimate: the DIN plug's type is the order's choice)
 valve_g01,G/Y,X1 PE,DIN plug earth,the valve body,
@@ -82,14 +82,44 @@ J2,J2:PE,both cables' G/Y,both valves' green leads and the gas panel plate (a ri
 valve_g04,1,"X3:22 (V4+, from KA4)",coil lead 1 (Wago 221 lever splice in J3),coil +,io-list G-04
 valve_g04,2,X3:28 (0 V),coil lead 2,coil -,
 valve_g04,G/Y,X1 PE,the valve's green lead,,
-o2_room,1,X3:34 (+24 V),OX-6 power +,supply,"io-list G-07: 12-32 VDC, 3 W"
-o2_room,2,X3:39 (0V-AI),OX-6 power -,supply return = the analog reference,
-o2_room,3,X3:42 (AI-O2R -> MCC 128 CH2),OX-6 4-20 mA out,"room O2, 4-20 mA = 0-25 %",
-o2_room,4,X3:37 (+24 V),alarm relay 1 COM,+24 V into the alarm contact,
-o2_room,5,X3:45 (-> K4 coil),alarm relay 1 NC (closed = O2 OK),argon permit,"io-list G-07, G-08: set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the OX-6 manual's relay setting)"
-o2_room,6-11,-,-,spare,
+o2_room,1,"F5 (0.5 A slow, fed from the +24 V group)",OX-6 power +,supply,"io-list G-07: 12-32 VDC, 3 W; audit 6 E16's fuse (the Jan 4 list's E5-FUSES), or S-O2-SUPPLY's own Class 2 supply: open"
+o2_room,2,X3:39 (0V-AI; twin ferrule with core 6),OX-6 power -,supply return,
+o2_room,3,X3:42 (AI-O2R -> MCC 128 CH2),OX-6 4-20 mA out +,"room O2, 4-20 mA = 0-25 %",
+o2_room,4,X3:37 (+24 V),ALARM A,+24 V into the alarm contact,"audit 6 E15: the OX-6's alarm relay has only ALARM A and B; COM, NO and NC are its fan relay's (Macurco's instructions pp. 6, 7, 10, 11)"
+o2_room,5,X3:45 (-> K4 coil),ALARM B,argon permit: closed while O2 is OK,"Arc = nC (the alarm relay's menu: nO by default), alarm at 19.5 %; the contact's state without power is not in the manual: check on measuring-sheet row A1 (pull the monitor's plug, see K4 drop) before the first argon"
+o2_room,6,X3:39 (0V-AI; twin ferrule with core 2),OX-6 4-20 mA out -,the loop's own minus,"audit 6 E16: the maker draws four conductors; on the bench, switch the output on in its menu and see about 17.4 mA in room air"
+o2_room,7-11,-,-,spare,
 o2_room,G/Y,PE,the OX-6 box's ground screw,,
 o2_room,shield,shield bar,not connected,,
+J4,J4:1,water core 1 (+24 V),chiller lead a -> the chiller's alarm contact,+24 V,C4 run 1; C2's push button across J4:1-J4:2 (the contact) for start-up
+J4,J4:2,chiller lead b (back from the contact),"power relay lead +, and the flow switch C",+24 V while the chiller is healthy,C4 run 2: the booster runs only while the chiller is healthy
+J4,J4:3,water core 3 (0 V),power relay lead -,0 V,C4 run 3
+pm15,1,X2:10 (+15 V; cores 1-3 in one 1.5 mm2 ferrule),POWER IN pin 4,+15 V,three cores a rail
+pm15,2,X2:10,POWER IN pin 5,+15 V,
+pm15,3,X2:10,POWER IN pin 9,+15 V,
+pm15,4,X2:12 (0 V head; cores 4-6 in one ferrule),POWER IN pin 3,"0 V (the midpoint, bonded to PE at the star point)",
+pm15,5,X2:12,POWER IN pin 7,0 V,
+pm15,6,X2:12,POWER IN pin 8,0 V,
+pm15,7,X2:14 (-15 V; cores 7-9 in one ferrule),POWER IN pin 1,-15 V,
+pm15,8,X2:14,POWER IN pin 2,-15 V,
+pm15,9,X2:14,POWER IN pin 6,-15 V,
+pm15,10-12,-,-,spare,
+pm15,shield,shield bar,not connected,,
+pm15,(box),-,"E3-CAPBOX (Hammond 1591CSBK, 6-position barrier strip, two M20 glands): C15-CAPS, two Nichicon UHE1E222MHD a rail, rail to 0 V",,label: '-15 V rail: + lead to GND'
+thermocouples,TC-P +,A3:4 (SOLO plate),"harness pair 1, yellow","plate TC (PID), + (chromel)",check the SOLO's input terminals on its drawing
+thermocouples,TC-P -,A3:5,"harness pair 1, red","plate TC (PID), - (alumel)",red is minus in the US code
+thermocouples,TC-L +,A5:1 (CN708),"harness pair 2, yellow","plate TC (limit), +",check on the CN708's drawing
+thermocouples,TC-L -,A5:2,"harness pair 2, red","plate TC (limit), -",
+thermocouples,TC-B +,A4:4 (SOLO block),"block cable pair, yellow","block TC, +",
+thermocouples,TC-B -,A4:5,"block cable pair, red","block TC, -",
+thermocouples,TC0 +,MCC 134 CH0H,"window-ring extension, green","window ring, +",IEC: green is plus
+thermocouples,TC0 -,MCC 134 CH0L,"window-ring extension, white","window ring, -",
+thermocouples,TC1 +,MCC 134 CH1H,"beam-tube extension, green","beam tube, +",
+thermocouples,TC1 -,MCC 134 CH1L,"beam-tube extension, white","beam tube, -",
+thermocouples,TC2 +,MCC 134 CH2H,"box-air extension, green","box air (MON6), +",
+thermocouples,TC2 -,MCC 134 CH2L,"box-air extension, white","box air (MON6), -",
+thermocouples,TC3 +,MCC 134 CH3H,"stage-body extension, green","stage body, +",
+thermocouples,TC3 -,MCC 134 CH3L,"stage-body extension, white","stage body, -",warm each probe by hand before the heaters are connected and see its own reading rise (BENCH-TESTS.md)
 o2_exh,1,X3:35 (+24 V),OX-6 power +,supply,io-list G-06
 o2_exh,2,X3:40 (0V-AI),OX-6 power -,supply return,
 o2_exh,3,X3:43 (AI-O2E -> MCC 128 CH1),OX-6 4-20 mA out,"exhaust O2, 4-20 mA = 0-25 %",
@@ -104,9 +134,9 @@ ao3000,6,X4:27 (SC_O2 -> scan status core 1),"alarm relay contact, closed while 
 ao3000,7-11,-,-,spare,
 ao3000,G/Y,PE,the analyzer's ground terminal,,
 ao3000,shield,shield bar,not connected,,
-water,1,X3:38 (+24 V),switch C,+24 V,io-list H-03
-water,2,X3:17 (-> U10.7 WATER_OK),switch NO (closed at flow),water flow OK,PR 510 puts this switch in K6's coil string instead (cooling)
-water,3,-,-,spare,
+water,1,X3:38 (+24 V),J4:1 -> the chiller's alarm contact (closed while healthy),+24 V into the water string,io-list H-03; audit 6 C4 (cooling-cold.md)
+water,2,X3:17 (-> U10.7 WATER_OK),J4 -> the flow switch's NO (closed at flow),water flow OK and the chiller healthy,PR 510 puts this switch in K6's coil string instead (cooling)
+water,3,"X3:30 (0 V, field side)",J4:3 -> the booster pump's power relay: control -,the relay's control return,"audit 6 C4, run 3"
 water,G/Y,PE,"the switch's body, if metal",,
 water,shield,shield bar,not connected,,
 led_trig,1,"X3:24 (LED+, +5 V from KA7)",BNC center,trigger (TTL high = on),io-list P-06
@@ -119,7 +149,7 @@ k3_stop,drain,shield bar,not connected,,
 door_sign,1,"X3:46 (K5+, from A1 X1)",K5 coil A1,door sign on while the chain is closed,io-list S-16
 door_sign,2,"X3:47 (K5-, 0 V)",K5 coil A2,,
 door_sign,3,X3:18 (+24 V),"the sign's interlock contact, common (tip of its 2.5 mm jack)",+24 V,
-door_sign,4,X3:48 (SIGN -> U10.10),the sign's interlock NO (ring),SIGN_LIT,io-list S-17
+door_sign,4,"X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider)",the sign's interlock NO (ring),SIGN_LIT,"io-list S-17: no GPIO (audit 6 E2, PR 669)"
 door_sign,G/Y,PE,the door-sign box's PE,,the box also carries the sign's 120 V through K5 and F2
 scan_status,1,"X4:27 (SC_O2, from ao3000 core 6)",J4 IN1,O2_OK: the AO3000's alarm contact,issue 551
 scan_status,2,"X4:28 (SC_TS, from X3:22)",J4 IN2,TRACE_SAMPLE: G-04's coil voltage,
@@ -128,7 +158,7 @@ scan_status,4,X4:30 (SC_HB),J4 IN4,"the host's heartbeat, >= 20 Hz",the USB GPIO
 scan_status,5,X4:32 (0 V; twin ferrule with scan 24 V core 2),J4 0V_F,the inputs' return,
 scan_status,6-11,-,-,spare,
 scan_status,shield,shield bar,not connected,one end only,
-scan_24v,1,X4:31 (+24 V from X3:34),J1 +24 V,supply,its input protection is on the board
+scan_24v,1,"X4:31 (+24 V through F3, 2 A)",J1 +24 V,supply,F3: audit 6 E5 (the Jan 4 list's R6-FUSE); the board's own input protection besides
 scan_24v,2,X4:32 (0 V),J1 0 V,return,
 scan_24v,3-5,-,-,spare,
 vibrator,1,"X3:23 (VIB+, KA5 COM)",motor +,12 V on,io-list G-09

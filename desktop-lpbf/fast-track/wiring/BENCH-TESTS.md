@@ -70,7 +70,7 @@ test must heat the tab, as the machine will.
   ring's two in M3 taps in its top face (`drawings/ts-window-ring`), each with thermal compound under the tab.
 - With a heat gun on each in turn, the chain opens and the G9SE drops.
 
-## 3. The BYU-built opto board (U10.1-U10.10) and the GPIO breakout (X5)
+## 3. The BYU-built opto board (U10.1-U10.9 used) and the GPIO breakout (X5)
 
 The board is three Lite-On LTV-847s (4 channels each, PC817 class), each input through 4.7 kΩ 0.5 W with a 1N4148
 across the LED (reverse polarity) and an indicator LED; each output's collector goes to a GPIO on X5, with a 10 kΩ
@@ -83,9 +83,9 @@ pull-up, or 1.8 mA on GPIO 2 and 3, which carry the Pi's own 1.8 kΩ pull-ups.
    with margin) and the channel's LED on.
 3. Each channel at 16 V (24 V less a third, estimate): still on, ≤ 0.4 V.
 4. Each channel at 5 V: off (output ≥ 3.0 V). Leakage from a field contact's suppressor must not turn a channel on.
-5. Channels 7 and 8 (GPIO 2 and 3) with a 1.8 kΩ pull-up in place of 10 kΩ: on, ≤ 0.4 V. If either fails, move
-   those signals to spare channels 11 and 12 and free GPIO pins (README 2.2), or drop the input resistor to 3.3 kΩ
-   (6.9 mA, 0.15 W).
+5. Channels 7 and 8 (GPIO 2 and 3) with a 1.8 kΩ pull-up in place of 10 kΩ: on, ≤ 0.4 V. If either fails, drop the
+   input resistor to 3.3 kΩ (6.9 mA, 0.15 W): no GPIO is free to move them to (audit 6's `elec_wirelist_check.py`).
+   Channels 3 and 5 are on GPIO 5 and 6 (X5:29, X5:31), not 16 and 20, which are the MCC 128's (audit 6 E2).
 6. Reverse 24 V on one input: no damage, the output stays off (the 1N4148).
 7. Hi-pot is not needed (24 V on both sides), but check with a meter that no input pin connects to the Pi side.
 
@@ -97,18 +97,44 @@ The OX-6's alarm relay is set N.O. (default) or N.C. in its menu (source: Macurc
 say whether the relay is energized in normal running. FT-1 needs the contact to open on an alarm **and** on a dead
 monitor (fail-safe), so:
 
-1. Set the alarm relay to **N.C.** in the menu. Leave the power-up test ("PUt") ON.
+1. Set the alarm relay to **N.C.** in the menu (**Arc = nC**; audit 6 E15). Its terminals are ALARM A and ALARM B
+   (`o2_room` cores 4 and 5); COM, NO and NC belong to the fan relay. Leave the power-up test ("PUt") ON.
 2. With the OX-6 powered and in clean air (20.9%), measure ALARM A-B. **Pass: closed.**
-3. Pull its power. **Pass: ALARM A-B opens.** If it stays closed, the relay isn't fail-safe. Then wire the monitor's
-   4-20 mA as well (the cable has the cores: [`cores.py`](cores.py), `o2_room`): a reading under 4 mA or over 20 mA
-   is a fault. Tell the supervisor run.
+3. Pull its power. **Pass: ALARM A-B opens.** If it stays closed, the relay isn't fail-safe. Then the monitor's
+   4-20 mA (cores 3 and 6) is the check: a reading under 4 mA or over 20 mA is a fault. Tell the supervisor run.
+   In the cabinet this is measuring-sheet row A1: pull the plug and see K4 drop.
 4. Power up again. During the 1 min power-up test the relay trips for 10 s (source). ftctl must ignore ROOM_O2_OK
    for the first 70 s after the cabinet powers up (estimate), or hold in HOLD.
 5. Breathe on the sensor, or use a test gas under 19.5%. **Pass: the alarm trips and ALARM A-B opens.**
+6. Switch the 4-20 mA output on in its menu and put a milliammeter in the loop (core 3 to X3:42). **Pass: about
+   17.4 mA in room air** (20.9 % on 0-25 %; audit 6 E16). Its minus has its own core (6) to X3:39.
 
 ## 5. The stack light (PATLITE LR4-302WJNW-RYG)
 
-1. Each tier on 24 V: red, amber and green wires to +24 V, the common to 0 V (non-polar; source: AutomationDirect).
-   Each draws about 40 mA (source).
+1. Power the tower first: gray to +24 V and yellow to 0 V through a 1 A slow fuse, as F6 wires it (audit 6 E17).
+   PATLITE's LR catalog (p. 10): with the gray open, 0.7 A of inrush flows through the signal lines, and two of them
+   are the laser's 100 mA outputs. Then each tier on 24 V: red, amber and green to +24 V. Each draws about 40 mA
+   (source).
 2. Also swap the polarity. **Pass: it lights either way.** This confirms "non-polar" before it meets the laser's
    sourcing outputs.
+
+## 6. The heater bus before the heaters: the lamp test (audit 6 E14) and the thermocouples (E18)
+
+The Crydom D1D20's output is terminal 1 (−) and terminal 2 (+); its input is 3 (+) and 4 (−). The wire list puts the
+zone's bus on terminal 2 (`403-1`, `408-1`) and the heaters on terminal 1 (`404-1`, `405-1`). A DC SSR wired the
+other way round conducts through its output's body diode, so the heater is on whatever the SOLO says. Before any
+heater is connected:
+
+1. Pull the eight 5 A fuses out of X3:1-4 and 9-12. In one fuse holder of each zone, put a 24 V lamp (a 5 W
+   indicator lamp, or a 120 Ω 10 W resistor with a meter across it) between the fuse's outlet and the zone's return
+   (X3:5 or X3:13).
+2. Close K1 and K2 (the chain made, HEAT_EN on, the CN708 OK) with the SOLO's output **off** (manual mode, 0 %).
+   **Pass: the lamp is dark** (the meter reads under 1 V).
+3. SOLO output on (manual, 100 %). **Pass: the lamp lights** (the meter reads about 24 V).
+4. Open the E-stop. **Pass: the lamp goes dark** (K1 drops). Then take the lamp out and put the fuses back.
+
+Then the thermocouples, with the heaters still off: warm each probe by hand (or with a warm finger on the tip) and
+see **its own** reading rise by a few degrees, on its own instrument: TC-P on the SOLO plate, TC-L on the CN708, TC-B
+on the SOLO block, TC0-TC3 on the MCC 134's channels 0-3. A reading that falls has its legs swapped: + is yellow and
+− red on the harness and the block cable (US code), + green and − white on the extensions (IEC); `cores.py`
+`thermocouples` lists each leg.

@@ -76,7 +76,7 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 27 | 0V | G-03 - |
 | 28 | 0V | G-04 - |
 | 29 | 0V | fan - |
-| 30 | 0V | spare 0 V; top: the scan controller's 0 V (X4:32) |
+| 30 | 0V | water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan controller's 0 V (X4:32) |
 | 31 | VIB- | vibration motor return -> G6:Vout- (and KA5:12, the brake) |
 | 32 | LED- | LED drivers' trigger return -> X2:16 (Pi GND) |
 | 33 | +24V | fan +; bridged 33-38; one wire from X2:3 |
@@ -84,7 +84,7 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 35 | +24V | exhaust OX-6 (G-06) + |
 | 36 | +24V | AO3000 (G-05) 29 (+) |
 | 37 | +24V | room OX-6 ALARM A (o2_room core 4; audit 6 E15) |
-| 38 | +24V | water flow switch core 1 (+24 V) |
+| 38 | +24V | water core 1 (+24 V into the water string: the chiller's alarm contact, then the flow switch; audit 6 C4) |
 | 39 | 0V-AI | room OX-6 - and its 4-20 mA - (o2_room cores 2 and 6, twin ferrule; audit 6 E16); bridged 39-41; top: one wire to the MCC 128's AGND and one to X2:7 (audit 6 S1) |
 | 40 | 0V-AI | exhaust OX-6 - |
 | 41 | 0V-AI | AO3000 30 (-) and 13 (mA -) |
@@ -119,7 +119,7 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 17 | upper | RDY | laser core 1 (Error/Ready) -> U10.4 LASER_READY |
 | 18 | lower | ARM | laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; field side: laser core 2 + stack amber core (twin ferrule) |
 | 19 | upper | EMI | laser core 3 (emission ON) -> U10.3 LASER_EMISSION; field side: stack red core + station core 13 (EMISSION lamp +) (twin ferrule); internal side: laser core 3 + the opto wire (twin ferrule) |
-| 20 | lower | LCOM | laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station core 14 (lamp -) + stack common core (twin ferrule) |
+| 20 | lower | LCOM | laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station core 14 (lamp -) (the stack's yellow now goes to 0 V through F6: audit 6 E17) |
 | 21 | upper | GRN | KA8:14 (BEACON) -> stack green core |
 | 22 | lower | MON+ | +24 V (X2:3) + station core 15 (twin ferrule, internal side) -> lid core 5 + J1 trunk core 5 (twin ferrule, field side): the monitor contacts' common |
 | 23 | upper | LID | lid core 6 (NO 33-34) -> U10.8 LID_CLOSED |
@@ -244,15 +244,15 @@ Cabinet end: J1 terminals. Far end: the devices.
 
 ### stack: Stack-light cable (drawn): 5 x 0.5 mm2
 
-Cabinet end: cabinet X4, M16 gland 'stack'. Far end: PATLITE LR4-302WJNW-RYG's own leads, in a small IP65 box on the stack-light plate (estimate: the tower's lead is short).
+Cabinet end: cabinet X4, X3:34 and F6, M16 gland 'stack'. Far end: PATLITE LR4-302WJNW-RYG's own leads, in a small IP65 box on the stack-light plate (estimate: the tower's lead is short).
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
 | 1 | X4:19 (Emission ON) | red | EMISSION | io-list S-15 |
 | 2 | X4:18 (PS active) | amber | LASER ARMED |  |
 | 3 | X4:21 (KA8 BEACON) | green | SAFE TO OPEN |  |
-| 4 | - | (no buzzer: the N in LR4-302WJNW means none) | spare | source: AutomationDirect's LR4 page |
-| 5 | X4:20 (common) | the tower's power lead (yellow or gray: check PATLITE's manual for the no-buzzer model) | 0 V (the laser's common) | the LR4 is non-polar (NPN or PNP wiring, AutomationDirect), so +24 V on each tier's wire and 0 V on the common works; 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the plate |
+| 4 | X3:34 (+24 V, field side) | gray | +24 V: the tower's second power lead | audit 6 E17: with the gray open, PATLITE's LR catalog (p. 10) gives 0.7 A of inrush through the signal lines, two of which are the laser's 100 mA outputs; no buzzer (the N in LR4-302WJNW) |
+| 5 | F6 (1 A slow) -> G1 -V (0 V) | yellow | 0 V through a 1 A fuse | audit 6 E17; was X4:20 (the laser's common); 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the plate |
 
 ### valve_g01: Valve cable G-01, SJOOW 16/3 (AutomationDirect H11131603-1; core 1 black, 2 white, G/Y green)
 
@@ -310,14 +310,65 @@ Cabinet end: cabinet X3, M20 gland 'o2_room'. Far end: the OX-6's terminals, in 
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| 1 | X3:34 (+24 V) | OX-6 power + | supply | io-list G-07: 12-32 VDC, 3 W |
-| 2 | X3:39 (0V-AI) | OX-6 power - | supply return = the analog reference |  |
-| 3 | X3:42 (AI-O2R -> MCC 128 CH2) | OX-6 4-20 mA out | room O2, 4-20 mA = 0-25 % |  |
-| 4 | X3:37 (+24 V) | alarm relay 1 COM | +24 V into the alarm contact |  |
-| 5 | X3:45 (-> K4 coil) | alarm relay 1 NC (closed = O2 OK) | argon permit | io-list G-07, G-08: set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the OX-6 manual's relay setting) |
-| 6-11 | - | - | spare |  |
+| 1 | F5 (0.5 A slow, fed from the +24 V group) | OX-6 power + | supply | io-list G-07: 12-32 VDC, 3 W; audit 6 E16's fuse (the Jan 4 list's E5-FUSES), or S-O2-SUPPLY's own Class 2 supply: open |
+| 2 | X3:39 (0V-AI; twin ferrule with core 6) | OX-6 power - | supply return |  |
+| 3 | X3:42 (AI-O2R -> MCC 128 CH2) | OX-6 4-20 mA out + | room O2, 4-20 mA = 0-25 % |  |
+| 4 | X3:37 (+24 V) | ALARM A | +24 V into the alarm contact | audit 6 E15: the OX-6's alarm relay has only ALARM A and B; COM, NO and NC are its fan relay's (Macurco's instructions pp. 6, 7, 10, 11) |
+| 5 | X3:45 (-> K4 coil) | ALARM B | argon permit: closed while O2 is OK | Arc = nC (the alarm relay's menu: nO by default), alarm at 19.5 %; the contact's state without power is not in the manual: check on measuring-sheet row A1 (pull the monitor's plug, see K4 drop) before the first argon |
+| 6 | X3:39 (0V-AI; twin ferrule with core 2) | OX-6 4-20 mA out - | the loop's own minus | audit 6 E16: the maker draws four conductors; on the bench, switch the output on in its menu and see about 17.4 mA in room air |
+| 7-11 | - | - | spare |  |
 | G/Y | PE | the OX-6 box's ground screw |  |  |
 | shield | shield bar | not connected |  |  |
+
+### J4: J4: a small box at the flow switch, for the water string (audit 6 C4); its leads come off the reels' spare lengths (H62023-1, A3092004-1): lengths to measure
+
+Cabinet end: J4 terminals. Far end: the chiller, the booster's power relay, the flow switch.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| J4:1 | water core 1 (+24 V) | chiller lead a -> the chiller's alarm contact | +24 V | C4 run 1; C2's push button across J4:1-J4:2 (the contact) for start-up |
+| J4:2 | chiller lead b (back from the contact) | power relay lead +, and the flow switch C | +24 V while the chiller is healthy | C4 run 2: the booster runs only while the chiller is healthy |
+| J4:3 | water core 3 (0 V) | power relay lead - | 0 V | C4 run 3 |
+
+### pm15: +-15 V to the scan head: AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; the Jan 4 list's cable, audit 6 E3)
+
+Cabinet end: cabinet X2:10, 12, 14, gland 'pm15'. Far end: the head's POWER IN (DE-9), through the capacitor box (E3-CAPBOX) at the head's end.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| 1 | X2:10 (+15 V; cores 1-3 in one 1.5 mm2 ferrule) | POWER IN pin 4 | +15 V | three cores a rail |
+| 2 | X2:10 | POWER IN pin 5 | +15 V |  |
+| 3 | X2:10 | POWER IN pin 9 | +15 V |  |
+| 4 | X2:12 (0 V head; cores 4-6 in one ferrule) | POWER IN pin 3 | 0 V (the midpoint, bonded to PE at the star point) |  |
+| 5 | X2:12 | POWER IN pin 7 | 0 V |  |
+| 6 | X2:12 | POWER IN pin 8 | 0 V |  |
+| 7 | X2:14 (-15 V; cores 7-9 in one ferrule) | POWER IN pin 1 | -15 V |  |
+| 8 | X2:14 | POWER IN pin 2 | -15 V |  |
+| 9 | X2:14 | POWER IN pin 6 | -15 V |  |
+| 10-12 | - | - | spare |  |
+| shield | shield bar | not connected |  |  |
+| (box) | - | E3-CAPBOX (Hammond 1591CSBK, 6-position barrier strip, two M20 glands): C15-CAPS, two Nichicon UHE1E222MHD a rail, rail to 0 V |  | label: '-15 V rail: + lead to GND' |
+
+### thermocouples: Type K thermocouples: both legs and their colors (audit 6 E18). The harness and the block cable use the US code (ASTM E230: + yellow, - red); the Labfacility extensions use IEC 60584-3 (+ green, - white)
+
+Cabinet end: the instrument's input. Far end: the probe or its extension.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| TC-P + | A3:4 (SOLO plate) | harness pair 1, yellow | plate TC (PID), + (chromel) | check the SOLO's input terminals on its drawing |
+| TC-P - | A3:5 | harness pair 1, red | plate TC (PID), - (alumel) | red is minus in the US code |
+| TC-L + | A5:1 (CN708) | harness pair 2, yellow | plate TC (limit), + | check on the CN708's drawing |
+| TC-L - | A5:2 | harness pair 2, red | plate TC (limit), - |  |
+| TC-B + | A4:4 (SOLO block) | block cable pair, yellow | block TC, + |  |
+| TC-B - | A4:5 | block cable pair, red | block TC, - |  |
+| TC0 + | MCC 134 CH0H | window-ring extension, green | window ring, + | IEC: green is plus |
+| TC0 - | MCC 134 CH0L | window-ring extension, white | window ring, - |  |
+| TC1 + | MCC 134 CH1H | beam-tube extension, green | beam tube, + |  |
+| TC1 - | MCC 134 CH1L | beam-tube extension, white | beam tube, - |  |
+| TC2 + | MCC 134 CH2H | box-air extension, green | box air (MON6), + |  |
+| TC2 - | MCC 134 CH2L | box-air extension, white | box air (MON6), - |  |
+| TC3 + | MCC 134 CH3H | stage-body extension, green | stage body, + |  |
+| TC3 - | MCC 134 CH3L | stage-body extension, white | stage body, - | warm each probe by hand before the heaters are connected and see its own reading rise (BENCH-TESTS.md) |
 
 ### o2_exh: Exhaust O2 transmitter G-06 (Macurco OX-6), 4 x 0.5 mm2, overall shield
 
@@ -353,9 +404,9 @@ Cabinet end: cabinet X3, M16 gland 'water'. Far end: the flow switch in the head
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| 1 | X3:38 (+24 V) | switch C | +24 V | io-list H-03 |
-| 2 | X3:17 (-> U10.7 WATER_OK) | switch NO (closed at flow) | water flow OK | PR 510 puts this switch in K6's coil string instead (cooling) |
-| 3 | - | - | spare |  |
+| 1 | X3:38 (+24 V) | J4:1 -> the chiller's alarm contact (closed while healthy) | +24 V into the water string | io-list H-03; audit 6 C4 (cooling-cold.md) |
+| 2 | X3:17 (-> U10.7 WATER_OK) | J4 -> the flow switch's NO (closed at flow) | water flow OK and the chiller healthy | PR 510 puts this switch in K6's coil string instead (cooling) |
+| 3 | X3:30 (0 V, field side) | J4:3 -> the booster pump's power relay: control - | the relay's control return | audit 6 C4, run 3 |
 | G/Y | PE | the switch's body, if metal |  |  |
 | shield | shield bar | not connected |  |  |
 
@@ -389,7 +440,7 @@ Cabinet end: cabinet X3, M16 gland 'door_sign'. Far end: the door-sign box by th
 | 1 | X3:46 (K5+, from A1 X1) | K5 coil A1 | door sign on while the chain is closed | io-list S-16 |
 | 2 | X3:47 (K5-, 0 V) | K5 coil A2 |  |  |
 | 3 | X3:18 (+24 V) | the sign's interlock contact, common (tip of its 2.5 mm jack) | +24 V |  |
-| 4 | X3:48 (SIGN -> U10.10) | the sign's interlock NO (ring) | SIGN_LIT | io-list S-17 |
+| 4 | X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider) | the sign's interlock NO (ring) | SIGN_LIT | io-list S-17: no GPIO (audit 6 E2, PR 669) |
 | G/Y | PE | the door-sign box's PE |  | the box also carries the sign's 120 V through K5 and F2 |
 
 ### scan_status: Scan controller STATUS IN (issue 551's J4), 12 x 20 AWG, overall shield (A3092012-1)
@@ -412,7 +463,7 @@ Cabinet end: cabinet X4:31-32, M16 gland 'scan_24v'. Far end: the scan controlle
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| 1 | X4:31 (+24 V from X3:34) | J1 +24 V | supply | its input protection is on the board |
+| 1 | X4:31 (+24 V through F3, 2 A) | J1 +24 V | supply | F3: audit 6 E5 (the Jan 4 list's R6-FUSE); the board's own input protection besides |
 | 2 | X4:32 (0 V) | J1 0 V | return |  |
 | 3-5 | - | - | spare |  |
 
@@ -539,7 +590,7 @@ From the panel's lower-left corner, seen from the front (the component side), x 
 | H3 | 226.4 | 18.5 | Ø4.5 through, deburred both sides | HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length) | model (Mean Well's side-hole pattern) |
 | H4 | 226.4 | 56.8 | Ø4.5 through, deburred both sides | HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length) | model (Mean Well's side-hole pattern) |
 | E1 | 20.0 | 20.0 | M5 x 0.8 tap, drill 4.2 mm | PE stud: M5 x 20 stainless screw from behind, locked with a nut, star washers under each ring lug | estimate (position clear of rail D's left end and the duct) |
-| E2 | 50.0 | 20.0 | Ø6.5 through, paint off both faces | bond stud: M6 x 30 stainless screw from behind, nut-locked, external-tooth washers (the Jan 4 list's E1-PE): the six 10 AWG bonds and the link from E1 (audit 6 E8) | estimate (clear of E1's lugs and the heater supply's end, u 69) |
+| E2 | 15.0 | 60.0 | Ø6.5 through, paint off both faces | bond stud: M6 x 30 stainless screw from behind, nut-locked, external-tooth washers (the Jan 4 list's E1-PE): the six 10 AWG bonds and the link from E1 (audit 6 E8) | estimate: above E1, 9 mm clear of the heater supply's end (u 69) and below rail C's end clamp |
 
 ## 5. Cabinet body: gland holes
 
@@ -613,7 +664,7 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | PE-4 | panel PE stud | door PE stud | 14 AWG | green/yellow | 2.5 mm2 | 400.0 |
 | PE-5 | panel PE stud | body PE stud | 14 AWG | green/yellow | 2.5 mm2 | 900.0 |
 | PE-6 | X1:12 | shield bar | 14 AWG | green/yellow | 2.5 mm2 | 520.0 |
-| PE-7 | panel PE stud | panel PE stud 2 | 10 AWG | green/yellow | 6 mm2 | 370.0 |
+| PE-7 | panel PE stud | panel PE stud 2 | 10 AWG | green/yellow | 6 mm2 | 310.0 |
 | PE-8 | panel PE stud 2 | gantry frame (bond point) | 10 AWG | green/yellow | 6 mm2 |  |
 | PE-9 | panel PE stud 2 | process box (bond bolt) | 10 AWG | green/yellow | 6 mm2 |  |
 | PE-10 | panel PE stud 2 | laser earth stud | 10 AWG | green/yellow | 6 mm2 |  |
@@ -631,7 +682,7 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 200-5 | X2:3 | X3:33 | 18 AWG | blue | 1.0 mm2 | 790.0 |
 | 201-5 | X2:7 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 810.0 |
 | 201-6 | X2:7 | X4:20 | 18 AWG | white/blue | 1.0 mm2 | 620.0 |
-| 201-7 | X3:39 | X2:7 | 18 AWG | white/blue | 1.0 mm2 | 740.0 |
+| 201-19 | X3:39 | X2:7 | 18 AWG | white/blue | 1.0 mm2 | 740.0 |
 | 200-6 | X2:3 | X4:22 | 18 AWG | blue | 1.0 mm2 | 630.0 |
 | 200-7 | X2:3 | X4:9 | 18 AWG | blue | 1.0 mm2 | 660.0 |
 | 200-8 | X2:4 | K4:11 | 18 AWG | blue | 1.0 mm2 | 1170.0 |
@@ -641,17 +692,17 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 200-12 | X2:4 | K1:13 | 18 AWG | blue | 1.0 mm2 | 650.0 |
 | 200-13 | K1:13 | K2:13 | 18 AWG | blue | 1.0 mm2 | 350.0 |
 | 200-14 | X2:4 | U1:+24V | 18 AWG | blue | 1.0 mm2 | 950.0 |
-| 201-8 | X2:8 | U1:0V | 18 AWG | white/blue | 1.0 mm2 | 930.0 |
-| 201-9 | X2:8 | KA1:A2 | 18 AWG | white/blue | 1.0 mm2 | 970.0 |
-| 201-10 | X2:6 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 640.0 |
-| 201-11 | K1:A2 | K2:A2 | 18 AWG | white/blue | 1.0 mm2 | 350.0 |
-| 201-12 | X3:26 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 410.0 |
+| 201-7 | X2:8 | U1:0V | 18 AWG | white/blue | 1.0 mm2 | 930.0 |
+| 201-8 | X2:8 | KA1:A2 | 18 AWG | white/blue | 1.0 mm2 | 970.0 |
+| 201-9 | X2:6 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 640.0 |
+| 201-10 | K1:A2 | K2:A2 | 18 AWG | white/blue | 1.0 mm2 | 350.0 |
+| 201-11 | X3:26 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 410.0 |
 | 200-15 | X2:1 | A3:12 | 18 AWG | blue | 1.0 mm2 | 1670.0 |
-| 201-13 | X2:6 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1640.0 |
+| 201-12 | X2:6 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1640.0 |
 | 200-16 | A3:12 | A4:12 | 18 AWG | blue | 1.0 mm2 | 220.0 |
-| 201-14 | A3:11 | A4:11 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
+| 201-13 | A3:11 | A4:11 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
 | 200-17 | A4:12 | A5:7 | 18 AWG | blue | 1.0 mm2 | 220.0 |
-| 201-15 | A4:11 | A5:8 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
+| 201-14 | A4:11 | A5:8 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
 | 200-18 | X2:1 | A5:10 | 18 AWG | blue | 1.0 mm2 | 1810.0 |
 | 212-1 | A5:11 | K2:A1 | 18 AWG | blue | 1.0 mm2 | 1480.0 |
 | 213-1 | A3:2 | SSR1:3 | 18 AWG | red | 1.0 mm2 | 930.0 |
@@ -682,22 +733,22 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 330-2 | K3:A1 | U10.1:IN+ | 18 AWG | blue | 1.0 mm2 | 430.0 |
 | 330-3 | U10.1:IN+ | X3:46 | 18 AWG | blue | 1.0 mm2 | 520.0 |
 | 200-19 | X2:3 | X3:18 | 18 AWG | blue | 1.0 mm2 | 870.0 |
-| 201-16 | X3:47 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 460.0 |
-| 201-17 | X2:5 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
+| 201-15 | X3:47 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 460.0 |
+| 201-16 | X2:5 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
 | 331-1 | K3:11 | k3stop core 1 | Belden 8723 pair 1 | pair |  |  |
 | 332-1 | K3:12 | k3stop core 2 | Belden 8723 pair 1 | pair |  |  |
 | 341-1 | A1:13 | interlock core 1 | interlock cable | cable |  |  |
 | 342-1 | A1:14 | interlock core 2 | interlock cable | cable |  |  |
 | 343-1 | A1:23 | interlock core 3 | interlock cable | cable |  |  |
 | 344-1 | A1:24 | interlock core 4 | interlock cable | cable |  |  |
-| 201-18 | X2:5 | K4:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
+| 201-17 | X2:5 | K4:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
 | 345-1 | X3:45 | K4:A1 | 18 AWG | blue | 1.0 mm2 | 620.0 |
-| 200-20 | X3:34 | F5:1 | 18 AWG | blue | 1.0 mm2 | 420.0 |
-| 201-19 | G1:-V | F6:1 | 18 AWG | white/blue | 1.0 mm2 | 630.0 |
-| 200-21 | J4:1 | chiller alarm contact (a) | 2-core lead, 20 AWG (spare reel) | lead |  |  |
+| 200-21 | X3:34 | F5:1 | 18 AWG | blue | 1.0 mm2 | 420.0 |
+| 201-20 | G1:-V | F6:1 | 18 AWG | white/blue | 1.0 mm2 | 630.0 |
+| 200-22 | J4:1 | chiller alarm contact (a) | 2-core lead, 20 AWG (spare reel) | lead |  |  |
 | 640-1 | chiller alarm contact (b) | J4:2 | 2-core lead, 20 AWG (spare reel) | lead |  |  |
 | 640-2 | J4:2 | booster power relay: control + | 2-core lead, 20 AWG (spare reel) | lead |  |  |
-| 201-20 | booster power relay: control - | J4:3 | 2-core lead, 20 AWG (spare reel) | lead |  |  |
+| 201-21 | booster power relay: control - | J4:3 | 2-core lead, 20 AWG (spare reel) | lead |  |  |
 | 640-3 | J4:2 | flow switch C | 20 AWG (in J4) | lead |  |  |
 | 230-1 | K4:14 | KA1:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 230-2 | KA1:11 | KA2:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
@@ -798,9 +849,9 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 524-2 | X3:22 | X4:28 | 18 AWG | blue | 1.0 mm2 | 570.0 |
 | 330-4 | A1:X1 | X4:29 | 18 AWG | blue | 1.0 mm2 | 940.0 |
 | 851-1 | (USB GPIO adapter, issue 549) | X4:30 | 22 AWG | violet | 0.34 mm2 |  |
-| 200-22 | X3:34 | F3:1 | 18 AWG | blue | 1.0 mm2 | 760.0 |
+| 200-20 | X3:34 | F3:1 | 18 AWG | blue | 1.0 mm2 | 760.0 |
 | 852-1 | F3:2 | X4:31 | 18 AWG | blue | 1.0 mm2 | 340.0 |
-| 201-21 | X3:30 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 530.0 |
+| 201-18 | X3:30 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 530.0 |
 | 810-1 | X4:24 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 811-1 | X4:25 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 812-1 | X4:26 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |

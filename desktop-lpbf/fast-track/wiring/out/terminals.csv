@@ -56,7 +56,7 @@ X3,26,,0V,G-02 -; top: the opto board's input common
 X3,27,,0V,G-03 -
 X3,28,,0V,G-04 -
 X3,29,,0V,fan -
-X3,30,,0V,spare 0 V; top: the scan controller's 0 V (X4:32)
+X3,30,,0V,water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan controller's 0 V (X4:32)
 X3,31,,VIB-,"vibration motor return -> G6:Vout- (and KA5:12, the brake)"
 X3,32,,LED-,LED drivers' trigger return -> X2:16 (Pi GND)
 X3,33,,+24V,fan +; bridged 33-38; one wire from X2:3
@@ -64,7 +64,7 @@ X3,34,,+24V,stack light's gray lead (stack core 4; audit 6 E17); top: the feeds 
 X3,35,,+24V,exhaust OX-6 (G-06) +
 X3,36,,+24V,AO3000 (G-05) 29 (+)
 X3,37,,+24V,room OX-6 ALARM A (o2_room core 4; audit 6 E15)
-X3,38,,+24V,water flow switch core 1 (+24 V)
+X3,38,,+24V,"water core 1 (+24 V into the water string: the chiller's alarm contact, then the flow switch; audit 6 C4)"
 X3,39,,0V-AI,"room OX-6 - and its 4-20 mA - (o2_room cores 2 and 6, twin ferrule; audit 6 E16); bridged 39-41; top: one wire to the MCC 128's AGND and one to X2:7 (audit 6 S1)"
 X3,40,,0V-AI,exhaust OX-6 -
 X3,41,,0V-AI,AO3000 30 (-) and 13 (mA -)
@@ -94,7 +94,7 @@ X4,16,lower,STb,station core 12 + laser core 8
 X4,17,upper,RDY,laser core 1 (Error/Ready) -> U10.4 LASER_READY
 X4,18,lower,ARM,laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; field side: laser core 2 + stack amber core (twin ferrule)
 X4,19,upper,EMI,laser core 3 (emission ON) -> U10.3 LASER_EMISSION; field side: stack red core + station core 13 (EMISSION lamp +) (twin ferrule); internal side: laser core 3 + the opto wire (twin ferrule)
-X4,20,lower,LCOM,"laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station core 14 (lamp -) + stack common core (twin ferrule)"
+X4,20,lower,LCOM,"laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station core 14 (lamp -) (the stack's yellow now goes to 0 V through F6: audit 6 E17)"
 X4,21,upper,GRN,KA8:14 (BEACON) -> stack green core
 X4,22,lower,MON+,"+24 V (X2:3) + station core 15 (twin ferrule, internal side) -> lid core 5 + J1 trunk core 5 (twin ferrule, field side): the monitor contacts' common"
 X4,23,upper,LID,lid core 6 (NO 33-34) -> U10.8 LID_CLOSED

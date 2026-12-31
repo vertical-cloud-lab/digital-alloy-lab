@@ -1,0 +1,28 @@
+wires 191
+HAT pin conflicts:
+   623-1 X5:36 GPIO 16 | opto 3 collector -> GPIO 16 LASER_EMISSION (pulled low when the input  | MCC 128 RESET (driven by the Pi at open; idle low, a high level resets)
+   625-1 X5:38 GPIO 20 | opto 5 collector -> GPIO 20 LIMIT_OK (pulled low when the input is on; | MCC 128 IRQ (driven by the HAT; the library waits for it to read low)
+   PU-3 X5:36 GPIO 16 | pull-up: GPIO 16 (LASER_EMISSION) to 3.3 V | MCC 128 RESET (driven by the Pi at open; idle low, a high level resets)
+   PU-5 X5:38 GPIO 20 | pull-up: GPIO 20 (LIMIT_OK) to 3.3 V | MCC 128 IRQ (driven by the HAT; the library waits for it to read low)
+soft notes:
+   621-1 GPIO 14 | UART0 TXD: an output if the serial port is enabled
+   622-1 GPIO 15 | UART0 RXD
+   626-1 GPIO 21 | daqhats shared interrupt pin (hat_interrupt_*; only if those calls are used)
+   627-1 GPIO 2 | I2C1 SDA: fixed 1.8 kohm pull-up on the Pi
+   628-1 GPIO 3 | I2C1 SCL: fixed 1.8 kohm pull-up on the Pi
+   629-1 GPIO 7 | SPI0 CE1: the kernel's SPI driver holds it as an output unless dtoverlay=spi0-1cs
+   PU-1 GPIO 14 | UART0 TXD: an output if the serial port is enabled
+   PU-2 GPIO 15 | UART0 RXD
+   PU-6 GPIO 21 | daqhats shared interrupt pin (hat_interrupt_*; only if those calls are used)
+   PU-7 GPIO 7 | SPI0 CE1: the kernel's SPI driver holds it as an output unless dtoverlay=spi0-1cs
+header/GPIO mismatches: []
+GPIO free of both the wire list and the HATs: [6]
+conductors smaller than their source can feed: 111 {'HRP-600-24 (G5) behind F1 20 A B-curve': 3, 'SDR-240-24 (G1)': 101, 'HDR-60-5 (G4)': 7}
+   {'wire': '201-2', 'node': '201', 'size': '18 AWG', 'frm': 'X2:8', 'to': 'X1:9', 'source': 'HRP-600-24 (G5) behind F1 20 A B-curve', 'source_continuous_A': 36.5, 'wire_max_ocpd_A': 7, 'function': '0 V bonded to PE at one point (earthed control circuit, EN 60204-1 9.4.3)'}
+   {'wire': '400-1', 'node': '400', 'size': '12 AWG', 'frm': 'G5:+V', 'to': 'F1:1', 'source': 'HRP-600-24 (G5) behind F1 20 A B-curve', 'source_continuous_A': 36.5, 'wire_max_ocpd_A': 20, 'function': 'heater supply + -> F1'}
+   {'wire': '406-3', 'node': '406', 'size': '18 AWG', 'frm': 'G5:-V', 'to': 'X2:7', 'source': 'HRP-600-24 (G5) behind F1 20 A B-curve', 'source_continuous_A': 36.5, 'wire_max_ocpd_A': 7, 'function': "heater supply - to the control 0 V: one reference (the SOLO's voltage-pulse outp"}
+heater ground-fault loop: [{'wire': 'PE-1', 'frm': 'X1:3', 'to': 'panel PE stud', 'size': '14 AWG'}, {'wire': '201-2', 'frm': 'X2:8', 'to': 'X1:9', 'size': '18 AWG'}, {'wire': '400-1', 'frm': 'G5:+V', 'to': 'F1:1', 'size': '12 AWG'}, {'wire': '406-3', 'frm': 'G5:-V', 'to': 'X2:7', 'size': '18 AWG'}]
+commons bonded to PE: [{'wire': '201-2', 'frm': 'X2:8', 'to': 'X1:9', 'size': '18 AWG'}]
++-15 V midpoint (node 901) wires: [{'wire': '901-1', 'frm': 'G2:-V', 'to': 'X2:11'}, {'wire': '901-2', 'frm': 'G3:+V', 'to': 'X2:11'}] bonded: False
+nodes in more than one piece (bridges not modeled): {'PE': 3, '200': 5, '201': 6, 'GND': 2, '206': 2}
+terminals with >=4 conductors: {'X1:12': 4, 'X1:5': 4, 'X1:8': 4, 'X2:3': 4, 'X2:6': 4, 'X2:8': 4, 'X4:19': 4, 'X4:20': 4, 'X4:22': 4, 'X5:1': 8}

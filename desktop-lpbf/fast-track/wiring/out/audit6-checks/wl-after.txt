@@ -1,0 +1,23 @@
+wires 221
+HAT pin conflicts:
+soft notes:
+   621-1 GPIO 14 | UART0 TXD: an output if the serial port is enabled
+   622-1 GPIO 15 | UART0 RXD
+   626-1 GPIO 21 | daqhats shared interrupt pin (hat_interrupt_*; only if those calls are used)
+   627-1 GPIO 2 | I2C1 SDA: fixed 1.8 kohm pull-up on the Pi
+   628-1 GPIO 3 | I2C1 SCL: fixed 1.8 kohm pull-up on the Pi
+   629-1 GPIO 7 | SPI0 CE1: the kernel's SPI driver holds it as an output unless dtoverlay=spi0-1cs
+   PU-1 GPIO 14 | UART0 TXD: an output if the serial port is enabled
+   PU-2 GPIO 15 | UART0 RXD
+   PU-6 GPIO 21 | daqhats shared interrupt pin (hat_interrupt_*; only if those calls are used)
+   PU-7 GPIO 7 | SPI0 CE1: the kernel's SPI driver holds it as an output unless dtoverlay=spi0-1cs
+header/GPIO mismatches: []
+GPIO free of both the wire list and the HATs: []
+conductors smaller than their source can feed: 115 {'HRP-600-24 (G5) behind F1 20 A B-curve': 2, 'SDR-240-24 (G1)': 105, 'HDR-60-5 (G4)': 8}
+   {'wire': '201-2', 'node': '201', 'size': '14 AWG', 'frm': 'X2:8', 'to': 'X1:9', 'source': 'HRP-600-24 (G5) behind F1 20 A B-curve', 'source_continuous_A': 36.5, 'wire_max_ocpd_A': 15, 'function': '0 V bonded to PE at one point (earthed control circuit, EN 60204-1 9.4.3); 14 AW'}
+   {'wire': '400-1', 'node': '400', 'size': '10 AWG', 'frm': 'G5:+V', 'to': 'F1:1', 'source': 'HRP-600-24 (G5) behind F1 20 A B-curve', 'source_continuous_A': 36.5, 'wire_max_ocpd_A': 30, 'function': 'heater supply + -> F1 line (20 A B-curve, FAZ-B20-1-NA-L-SP)'}
+heater ground-fault loop: [{'wire': 'PE-1', 'frm': 'X1:3', 'to': 'panel PE stud', 'size': '10 AWG'}, {'wire': '201-2', 'frm': 'X2:8', 'to': 'X1:9', 'size': '14 AWG'}, {'wire': '400-1', 'frm': 'G5:+V', 'to': 'F1:1', 'size': '10 AWG'}]
+commons bonded to PE: [{'wire': '201-2', 'frm': 'X2:8', 'to': 'X1:9', 'size': '14 AWG'}, {'wire': '406-4', 'frm': 'G5:-V', 'to': 'X1:9', 'size': '10 AWG'}, {'wire': '901-3', 'frm': 'X2:12', 'to': 'X1:9', 'size': '14 AWG'}]
++-15 V midpoint (node 901) wires: [{'wire': '901-1', 'frm': 'G2:-V', 'to': 'X2:11'}, {'wire': '901-2', 'frm': 'G3:+V', 'to': 'X2:11'}, {'wire': '901-3', 'frm': 'X2:12', 'to': 'X1:9'}] bonded: True
+nodes in more than one piece (bridges not modeled): {'PE': 3, '200': 6, '201': 7, 'TC-P': 2, 'TC-B': 2, 'TC-L': 2, 'GND': 2, '206': 2, 'TC0': 2, 'TC1': 2, 'TC2': 2, 'TC3': 2, '901': 2}
+terminals with >=4 conductors: {'X1:12': 4, 'X1:5': 4, 'X1:8': 4, 'X2:12': 4, 'X2:3': 4, 'X2:6': 4, 'X2:8': 4, 'X3:39': 4, 'X4:19': 4, 'X4:20': 4, 'X4:22': 4, 'X5:1': 7}

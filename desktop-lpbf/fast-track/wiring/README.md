@@ -20,7 +20,7 @@ python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about
 
 | Asked in issue 488 | Where | State |
 |---|---|---|
-| The cabinet's point-to-point wire list | [`out/wire-list.csv`](out/wire-list.csv): 191 wires, each with from, to, size, color, ferrule, length, function; [`out/tables.md`](out/tables.md) §6 | done |
+| The cabinet's point-to-point wire list | [`out/wire-list.csv`](out/wire-list.csv): 221 wires, each with from, to, size, color, ferrule, length, function; [`out/tables.md`](out/tables.md) §6 | done |
 | Terminal strips X1-X5 | [`out/terminals.csv`](out/terminals.csv); tables.md §1 | done |
 | The station cable's core-by-core map | [`out/core-maps.csv`](out/core-maps.csv) (every multicore cable); tables.md §2 | done |
 | The cables missing from the BOM: the O₂ instruments' power and signal, four valve cables, the scope's six signal cables, laser status, remote key, START, serial; each with route, length and gland | [`out/field-cables.csv`](out/field-cables.csv) (through a gland) and [`out/off-cabinet-cables.csv`](out/off-cabinet-cables.csv) (no gland: the scope's six, the serial link); tables.md §3; §3 below | done. Remote key and START ride in the laser status cable (cores 5-8). |
@@ -35,6 +35,7 @@ python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about
 | The 2015 laser's connector and interlock pins | §3.3 below | left open until it arrives |
 | Room for an input per safety contact (PR 510) | §2.4 below | reserved |
 | Room for the XY2-100 scan controller (issues 549, 551), the RTC4 as fallback | §3.8 below | done |
+| Audit 6: regenerate the list before the cabinet is wired (PR 506 comment, Dec 30) | [`AUDIT6.md`](AUDIT6.md): each item's rows before and after, and the check that closes it | done; the audit's checks rerun on the new `out/` |
 | The parts to buy, inside the $35,000 cap | [`out/bom-rows.md`](out/bom-rows.md); §5 below | $1,459 now, $641 later; the cap check passes |
 
 ## 1. Conventions
@@ -49,11 +50,14 @@ python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about
   | A3-A5 | the door's controllers |
   | KA1-KA8 | the Pi's output relays |
   | U1-U8 | the MOS output modules |
-  | U10.1-U10.10 | the opto inputs |
-  | U11 | the USB-RS485 adapter (the SOLOs' bus) |
-  | F1 | the heater fuse |
+  | U10.1-U10.10 | the opto inputs (U10.10 now unused) |
+  | U11 | the USB-RS485 adapter (the SOLOs' bus), on the door |
+  | F1 | the heater bus's 20 A B-curve breaker (PR 500) |
+  | F3-F6 | the small fuse terminals: the scan controller, the LED trigger, the room OX-6, the stack light |
+  | D1, D2 | the ±15 V supplies' reverse diodes |
+  | E1, E2 | the PE stud and the bond stud on the back panel |
   | X1-X5 | the terminal strips |
-  | J1-J3 | the small junction boxes outside the cabinet |
+  | J1-J4 | the small junction boxes outside the cabinet (J4: the water string, at the flow switch) |
 - **Wire numbers name the node.** Every conductor on one node carries the same number, with a suffix for each piece
   (`200-3`). The groups are:
 
@@ -92,7 +96,8 @@ python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about
 | Use | Size | Ferrule |
 |---|---|---|
 | Mains (MTW, 15 A branches) | 14 AWG | 2.5 mm² |
-| The heater bus | 12 AWG | 4 mm² |
+| The heater bus | 12 AWG; 10 AWG from G5 to F1 | 4 mm²; 6 mm² |
+| The heater supply's bond and the machine's bonds (PE-1, `406-4`, PE-7 to PE-13) | 10 AWG green/yellow (the Jan 4 list's E1-PE) | 6 mm² |
 | 24 V control | 18 AWG | 1.0 mm² |
 | Pi logic | 22 AWG | 0.34 mm² |
 | The Pi's 5 V feed | 16 AWG | 1.5 mm² |
@@ -138,8 +143,33 @@ The three Mean Well HDR supplies are Class II, with no FG terminal:
 - G2 and G3 (HDR-150-15), the head's ±15 V;
 - G4 (HDR-60-5), the Pi's 5 V.
 
-So only G1 (SDR-240-24, 24 V) and G5 (HRP-600-24, the heaters) take a PE wire. 0 V is bonded to PE at one point, X2:8 to
-X1:9 (EN 60204-1 9.4.3).
+So only G1 (SDR-240-24, 24 V) and G5 (HRP-600-24, the heaters) take a PE wire. X1:9 is the one PE star point for the
+commons (EN 60204-1 9.4.3; audit 6 E1, E3):
+- the control 0 V, X2:8 to X1:9 (`201-2`, 14 AWG);
+- the head's 0 V, the ±15 V midpoint, X2:12 to X1:9 (`901-3`, 14 AWG; waits on decision 13), in a twin ferrule
+  with `201-2`;
+- the heater supply's −V, G5:−V to X1:9 (`406-4`, 10 AWG), on the terminal's other clamp. A heater shorted to its
+  sheath now returns through the 10 AWG bonds, `PE-1` and `406-4`, not through the control 0 V. The old 18 AWG
+  `406-3` (G5 −V to X2:7) is gone, and its number is not reused.
+
+The Pi's ground and the instruments' 0 V (X3:39–41, the MCC 128's AGND) join the control 0 V by one wire, X3:39 to
+X2:7 (`201-19`; audit 6 S1). Each HDR-150-15 has a 15SQ045-class Schottky across its output, cathode to +V (D1, D2;
+E3). Set each to 15.90 V on the bench (audit 6 E3).
+
+**The heater bus** is PR 500's (`install/power.md` §1; audit 6 E4): G5 +V in 10 AWG to F1 (a 20 A B-curve breaker),
+one pole of K1 and of K2 a zone, the bus on each Crydom D1D20's terminal 2 (+) and the heaters on its terminal 1
+(E14), and a 5 A fast fuse a heater in X3:1–4 and 9–12 (Phoenix UT 4-HESI, the Jan 4 list's E4-FUSE). Breakers
+(Q1–Q4, F1) take bare stranded wire, no ferrules (E10); both zone leads go under F1's load clamp.
+
+**Small fuses** (Phoenix UT 4-HESI with 5×20 mm fuses, the Jan 4 list's R6-FUSE and E5-FUSES): F3, 2 A fast, in the
+scan controller's 24 V (rail B, at X4's end); F4, 0.5 A fast, ahead of the LED trigger's 5 V (`528-1`; rail A);
+F5, 0.5 A slow, in the room OX-6's feed (rail C, after X3; or S-O2-SUPPLY's own supply, open); F6, 1 A slow, in the
+stack light's yellow lead to 0 V (rail A; E17).
+
+**The 10 AWG bonds** (audit 6 E8; the Jan 4 list's E1-PE): a second stud on the back panel (E2, M6) takes six bonds
+and a link to the PE stud E1: the gantry frame (a serrated T-nut: the frame is anodized), the process box (a bond
+bolt, and a braid across its hinge), the laser's earth stud, the chiller, the head's mount and the scan box (R6-EARTH,
+about 1.4 m). They leave through a new M25 gland, `pe_bonds`. Their lengths are measured on the machine.
 
 ### 2.2 The Pi's inputs: the opto board
 
@@ -152,7 +182,11 @@ puts each input on its own Pi pin, read by `ftctl` as a GPIO. The io-list is rig
   channel.
 - **Wiring per channel:** IN+ and IN- take the field signal; the collector C goes to the GPIO and the emitter E to
   Pi GND.
-- **Channel use:** ten channels are used (U10.1-U10.10); two are spare.
+- **Channel use:** nine channels are used (U10.1-U10.9); three are spare. SIGN_LIT (option #412) left the GPIO for
+  the MCC 128's CH6 through a 33 kΩ / 10 kΩ divider (audit 6 E2; PR 669's `pinode.py`).
+- **Pins:** GPIO 16 and 20 belong to the MCC 128 (reset and IRQ), so LASER_EMISSION is on GPIO 5 (X5:29) and
+  LIMIT_OK on GPIO 6 (X5:31); X5:36 and X5:38 stay empty (audit 6 E2). `io-list.csv` P-01, P-03, P-04, L-12, T-08,
+  S-17 and G-10 follow PR 669; `control/ftctl/hw/pinode.py` and `control/README.md`'s pin lines change on PR 669.
 
 **Pull-ups.** Each GPIO gets a 10 kΩ pull-up to 3.3 V on X5's pads (0.33 mA). The Pi's own ~50 kΩ is too weak
 against noise on a 0.3 m lead. GPIO 2 and 3 already have the Pi's 1.8 kΩ pull-ups, so they get none. The LTV-847
@@ -302,9 +336,11 @@ the building-water loop is `later`.
     ([`../cooling/README.md`](../cooling/README.md) §2.5), which opens the laser's interlock in hardware.
   - **To check on arrival:** the alarm output's contact type, rating and connector, from TEYU's manual. Until then
     it stays open.
-  - **Where the series joint is made:** at the flow switch, not in the cabinet. X3 has no free position and the
-    cabinet no spare gland. A 2-core lead runs from the chiller's alarm port to the switch. There the contact
-    goes between the `water` cable's core 1 (+24 V) and the switch's C, in a sealed in-line splice (estimate).
+  - **Where the series joint is made:** in J4, a small box at the flow switch (audit 6 C4; cooling-cold.md): +24 V
+    on `water` core 1, the chiller's alarm contact (closed while healthy), a tap to the booster pump's power relay's
+    control input, the flow switch, WATER_OK on `water` core 2. The relay's control return goes to 0 V on `water`
+    core 3 (X3:30). A push button across the chiller's contact is C2's first cure. The wire list's 640 rows and
+    cores.py `J4` give the three runs.
   - **The lead:** 2 cores off the 5-core reel's 2.7 m spare reach a chiller standing within about 2 m of the
     flow switch (estimate).
   - **Fail-safe:** the contact must be closed when the chiller is OK. If TEYU's output closes on alarm, it needs
@@ -318,22 +354,36 @@ The rails' free length after this design's changes (model):
 
 | Rail | Free | What changed |
 |---|---|---|
-| A | 4.8 mm | U11 (the USB-RS485 adapter) moved from rail B to rail A's right end |
-| B | 8.2 mm | after the Pi node: X5 (the BYU-built breakout, 91.4 mm), then X4 (32 positions on 16 Phoenix UTTB 2,5 double-level blocks at 5.2 mm, plus a 2.2 mm end plate) |
-| C | 14.2 mm | F1 and X3 (§4.2) |
+| A | 3.5 mm | F1 beside Q4; G1-G4 slide 18.7 mm right; F4 and F6 and an end cover at the right end; U11 off the rail (audit 6 E11) |
+| B | 0.8 mm | after the Pi node: X5 (the BYU-built breakout, 91.4 mm), then X4 (32 positions on 16 Phoenix UTTB 2,5 double-level blocks at 5.2 mm, plus a 2.2 mm end plate), then F3 and its end cover |
+| C | 10.6 mm | SSR1, SSR2, X3 (eight positions now fuse terminals, two end covers), F5 and its cover, K1, K2 (§4.2) |
 | D | none | |
 
-Nothing more fits on the back panel. U12 (PR 510) goes on a short rail on the door, as tables.md §2 says.
+Nothing more fits on the back panel. U11 (the USB-RS485 adapter) goes on a short rail on the door under the SOLO
+plate, and U12 (PR 510) beside it, as tables.md §2 says. The UT 4-HESI's 6.2 mm is from distributors' listings
+(audit 6 E4): check it on the parts before the rails are cut.
 
-### 4.2 F1 and X3
+### 4.2 F1, K1 and K2: clear of the heater supply (audit 6 E11)
 
-F1, the heater fuse, goes on rail C between SSR2 and X3. X3 moves 18.5 mm toward the free end of rail C to make room.
+F1 (105 mm tall) didn't fit on rail C over the side-mounted HRP-600-24, and K1's and K2's lower terminals were
+11.6 mm above it. Now (model, with the positions in `make_wiring.py`):
+- **F1** is on rail A beside Q4, like the breakers, 12 to 15 mm from the ducts. The 10 AWG lead from G5 to F1
+  (`400-1`) is about 1.5 m along the ducts, longer than PR 500's 0.3 m. The audit's model puts 10 AWG at 71 to 87 °C
+  in a duct at the supply's 28.4 to 36.5 A limit, under its 105 °C rating.
+- **K1 and K2** move to rail C's right end, over X2: 25.7 mm from their poles 1 and 2 down to X2's blocks. K2's
+  pole 3, unused, sits 3.1 mm over the DDR-30G-12.
+- **X3** moves left: its first 165 mm (about positions 1-30) are over the HRP-600, 24.6 mm above its case. The field
+  cores come in from below there, so bend them before they are landed. The SSRs, whose terminals face the front,
+  take the rest of the space over the HRP.
+- **The CAD isn't updated:** the FT-1 model still draws the old rail C and U11 on rail B; these positions are the
+  wire list's.
 
 ### 4.3 The back panel and the cabinet's walls
 
 - **The back panel:** [`drawings/back-panel`](drawings/README.md) and
-  [`out/holes-back-panel.csv`](out/holes-back-panel.csv) give all 43 holes from the panel's lower-left corner: 22
-  rail screws, 16 duct screws, the heater supply's 4 side mounts and the PE stud.
+  [`out/holes-back-panel.csv`](out/holes-back-panel.csv) give all 44 holes from the panel's lower-left corner: 22
+  rail screws, 16 duct screws, the heater supply's 4 side mounts, the PE stud E1 and the bond stud E2. Moving
+  devices along their rails needs no new holes. U11's rail on the door takes two M4 holes, placed on assembly.
 - **The gland holes** are in the bottom and right-side drawings and in
   [`out/holes-cabinet-body.csv`](out/holes-cabinet-body.csv).
 
@@ -363,13 +413,16 @@ rails, and moving the PC link and the second plug lockout to `later` pay for mos
   uses the BYU-built board, the FB3W-512Z box (for START) and three D4NS-4CF.
 - **The S5 counts:** `bom-full`'s S5 line and `parts.csv` S5's counts still say two switches. The budget buys three.
 - **X1's mains pairs:** check that the 14 AWG twin ferrules fit (§1.2).
+- **Audit 6, still open here:** decision 13 (E3's midpoint bond, `901-3`) and decision 22 (this Pi board) by Jan 5;
+  decisions 11 and 12 change rows later. S-O2-SUPPLY or F5. The UT 4-HESI's width. The 10 AWG bonds' lengths. The
+  SOLO's and the CN708's thermocouple terminals. See [`AUDIT6.md`](AUDIT6.md).
 - **Contacts:** KEY_ON is open (§2.4). The AO3000's alarm setting and the chiller's alarm contact are checked on
   arrival.
 - **B0382 is backordered:** the M20 6-12 mm glands. Order early, or use a second BMSPX-23-W pack where a cable is
   10 mm or more.
 - **Owned by other threads:**
   - the scan controller's heartbeat adapter (issue 549);
-  - F1's sizing and the performance-level calculation (PR 500, issue 494);
+  - the performance-level calculation (PR 500, issue 494); F1 is PR 500's 20 A B-curve breaker;
   - the transmitters (PR 517);
   - `ftctl` (PR 510).
 - **Gas:** see GAS.md §8. Open there:

@@ -1,0 +1,81 @@
+Anchor check (30 C ambient; each should be near 90 C):
+   NEC 310.17: 18 AWG at 18 A, free -> 81.0 C
+   NEC 310.17: 14 AWG at 35 A, free -> 94.0 C
+   NEC 310.16: 18 AWG at 14 A, duct -> 86.0 C
+   NEC 310.16: 14 AWG at 25 A, duct -> 91.0 C
+
+Single wires inside the cabinet (45 C), at the least and most that each source holds into a fault:
+   source                         size    wires alone in still air, C  bundled in a duct, C   bursts: I2t / k2S2
+   24 V (G1, SDR-240-24)          22 AWG  1     101 to 101             147 to 147             0.48; 0.57
+   24 V (G1, SDR-240-24)          20 AWG  2     83 to 83               117 to 117             0.19; 0.23
+   24 V (G1, SDR-240-24)          18 AWG  58    65 to 65               80 to 80               0.08; 0.09
+   24 V (G1, SDR-240-24)          14 AWG  3     52 to 52               58 to 58               0.01; 0.01
+   heater bus (G5, HRP-600-24)    12 AWG  8     70 to 85               90 to 119              -
+   heater bus (G5, HRP-600-24)    10 AWG  2     60 to 68               71 to 87               -
+   5 V (G4, HDR-60-5)             22 AWG  5     67 to 95               83 to 135              -
+   5 V (G4, HDR-60-5)             18 AWG  3     53 to 63               59 to 77               -
+   5 V (G4, HDR-60-5)             16 AWG  2     50 to 56               54 to 64               -
+   12 V (G6, DDR-30G-12)          18 AWG  4     46 to 48               48 to 50               -
+   +-15 V (G2, G3, HDR-150-15)    14 AWG  5     50 to 53               54 to 59               -
+
+Field cables (room 25 C): two cores loaded, the others cold. Core sizes are from field-cables.csv; the
+cables' outside diameters are my estimates and change the result little.
+   cable         cores                                    source                       held, A      core, C
+   station       18 x 20 AWG                              24 V (G1, SDR-240-24)        11.0-11.0    59 to 59   bursts 0.19; 0.22
+   stack         5 x 20 AWG                               24 V (G1, SDR-240-24)        11.0-11.0    64 to 64   bursts 0.19; 0.22
+   laser_status  12 x 20 AWG, shielded                    24 V (G1, SDR-240-24)        11.0-11.0    60 to 60   bursts 0.19; 0.22
+   lid           18 x 20 AWG                              24 V (G1, SDR-240-24)        11.0-11.0    59 to 59   bursts 0.19; 0.22
+   o2_room       12 x 20 AWG, shielded                    24 V (G1, SDR-240-24)        11.0-11.0    60 to 60   bursts 0.19; 0.22
+   o2_exh        4 x 20 AWG, shielded                     24 V (G1, SDR-240-24)        11.0-11.0    64 to 64   bursts 0.19; 0.22
+   ao3000        12 x 20 AWG, shielded                    24 V (G1, SDR-240-24)        11.0-11.0    60 to 60   bursts 0.19; 0.22
+   water         4 x 20 AWG, shielded                     24 V (G1, SDR-240-24)        11.0-11.0    64 to 64   bursts 0.19; 0.22
+   scan_status   12 x 20 AWG, shielded                    24 V (G1, SDR-240-24)        11.0-11.0    60 to 60   bursts 0.19; 0.22
+   scan_24v      5 x 20 AWG                               24 V (G1, SDR-240-24)        11.0-11.0    64 to 64   bursts 0.19; 0.22
+   fan           2 x 0.5 mm2                              24 V (G1, SDR-240-24)        11.0-11.0    67 to 67   bursts 0.20; 0.24
+   valve_g01     16/3 SJOOW                               24 V (G1, SDR-240-24)        11.0-11.0    37 to 37   bursts 0.03; 0.04
+   led_trig      2 x 0.75 mm2, shielded                   5 V (G4, HDR-60-5)           6.8-10.4     35 to 48
+   pm15          12 x 20 AWG, three cores a rail (the Jan +-15 V (G2, G3, HDR-150-15)  9.0-11.5     32 to 36
+   vibrator      2 x 0.14 mm2                             12 V (G6, DDR-30G-12)        2.8-3.8      38 to 48
+   heater        4 x 1.5 mm2 heater pairs in a sleeve     heater bus (G5, HRP-600-24)  28.4-36.5    95 to 152
+
+A short at the far end of the LED trigger cable (its BNC plug), with the LEDS relay closed:
+   loop: 1.80 m of 18 AWG, 2.24 m of 22 AWG (528-1, 529-1, 206-2), 2 x 2.21 m of 0.75 mm2, 40 mohm of contacts
+   supply limit 6.8 A, wires cold (20 C): loop 0.298 ohm, 2.03 V at the supply: hiccup (under 2.5 V at the supply)
+   supply limit 6.8 A, wires at 150 C:    loop 0.359 ohm, 2.44 V at the supply: hiccup (under 2.5 V at the supply)
+   supply limit 8.0 A, wires cold (20 C): loop 0.298 ohm, 2.38 V at the supply: hiccup (under 2.5 V at the supply)
+   supply limit 8.0 A, wires at 150 C:    loop 0.359 ohm, 2.87 V at the supply: constant current, held
+   supply limit 9.0 A, wires cold (20 C): loop 0.298 ohm, 2.68 V at the supply: constant current, held
+   supply limit 9.0 A, wires at 150 C:    loop 0.359 ohm, 3.23 V at the supply: constant current, held
+   supply limit 10.4 A, wires cold (20 C): loop 0.298 ohm, 3.10 V at the supply: constant current, held
+   supply limit 10.4 A, wires at 150 C:    loop 0.359 ohm, 3.73 V at the supply: constant current, held
+   22 AWG at 6.8 A: 67 C alone in still air, 83 C bundled in a duct
+   22 AWG at 8.0 A: 75 C alone in still air, 98 C bundled in a duct
+   22 AWG at 9.0 A: 82 C alone in still air, 112 C bundled in a duct
+   22 AWG at 10.4 A: 95 C alone in still air, 135 C bundled in a duct
+
+S1's missing wire, in a fault: a short across an oxygen instrument's 24 V at the instrument returns through
+wire 709-1 (22 AWG), the analog board's ground, the Pi and the USB cable to the RS-485 adapter.
+   22 AWG wire 709-1:                 15 A for 3 s is 0.5 times what it survives; 20 A for 2 s is 0.6 times what it survives
+   a USB cable's 28 AWG ground wire:  15 A for 3 s is 7.8 times what it survives; 20 A for 2 s is 9.2 times what it survives
+   a USB cable's 24 AWG ground wire:  15 A for 3 s is 1.2 times what it survives; 20 A for 2 s is 1.4 times what it survives
+   (a cable's braid shares the current, so the wire's share is smaller; the board's traces are thinner still)
+
+E1's earth leg: the 20 AWG green/yellow core of the trunk cable, by its share of the heater fault current
+   100 % of 28.4 A = 28.4 A: 311 C alone in still air, 202 C inside the cable
+   100 % of 36.5 A = 36.5 A: 525 C alone in still air, 435 C inside the cable
+    70 % of 28.4 A = 19.9 A: 152 C alone in still air, 96 C inside the cable
+    70 % of 36.5 A = 25.5 A: 249 C alone in still air, 157 C inside the cable
+    40 % of 28.4 A = 11.4 A: 65 C alone in still air, 46 C inside the cable
+    40 % of 36.5 A = 14.6 A: 91 C alone in still air, 61 C inside the cable
+
+The 24 V supply into a dead short: 2 s at its limit, then off, then again. Root-mean-square current for
+a limit of 15 to 20 A and a wait of 2 to 30 s (the maker gives neither):
+   limit 15 A: 2 s wait 10.6 A, 5 s wait 8.0 A, 10 s wait 6.1 A, 30 s wait 3.8 A
+   limit 20 A: 2 s wait 14.1 A, 5 s wait 10.7 A, 10 s wait 8.2 A, 30 s wait 5.0 A
+
+The AC side. Wire sizes by node: 100: 14 AWG; 101: 14 AWG; 102: 14 AWG; 103: 14 AWG; 104: 14 AWG; 105: 14 AWG; 106: 14 AWG; PE: 10/14 AWG
+   14 AWG behind Q2 or Q3 (C6):                        6.0 A:  47 C alone,  49 C in a duct;    8.1 A (135 %, up to an hour):  49 C alone,  52 C in a duct
+   14 AWG behind Q4 (C10):                            10.0 A:  51 C alone,  56 C in a duct;   13.5 A (135 %, up to an hour):  55 C alone,  64 C in a duct
+   14 AWG behind Q1 as PR 500 has it (C15):           15.0 A:  58 C alone,  68 C in a duct;   20.2 A (135 %, up to an hour):  67 C alone,  85 C in a duct
+   14 AWG behind Q1 as the Jan 4 list buys it (C20):  20.0 A:  67 C alone,  84 C in a duct;   27.0 A (135 %, up to an hour):  84 C alone, 116 C in a duct
+   the supplies at full rated load together: 17.4 A (G1 SDR-240-24 2.6, G2 HDR-150-15 3.0, G3 HDR-150-15 3.0, G4 HDR-60-5 1.2, G5 HRP-600-24 7.6)

@@ -259,13 +259,15 @@ X3 = [
     ("23", "VIB+", "vibration motor (M3) <- KA5:11 (COM)"), ("24", "LED+", "LED drivers' trigger <- KA7:14 (+5 V)"),
     ("25", "0V", "G-01 -; bridged 25-30; one wire to X2:7"), ("26", "0V", "G-02 -; top: the opto board's input "
      "common"), ("27", "0V", "G-03 -"),
-    ("28", "0V", "G-04 -"), ("29", "0V", "fan -"), ("30", "0V", "spare 0 V; top: the scan controller's 0 V (X4:32)"),
+    ("28", "0V", "G-04 -"), ("29", "0V", "fan -"), ("30", "0V", "water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan "
+     "controller's 0 V (X4:32)"),
     ("31", "VIB-", "vibration motor return -> G6:Vout- (and KA5:12, the brake)"),
     ("32", "LED-", "LED drivers' trigger return -> X2:16 (Pi GND)"),
     ("33", "+24V", "fan +; bridged 33-38; one wire from X2:3"), ("34", "+24V", "stack light's gray lead (stack core 4; audit 6 E17); top: the feeds of F3 (the scan "
      "controller) and F5 (the room OX-6) (twin ferrule)"),
     ("35", "+24V", "exhaust OX-6 (G-06) +"), ("36", "+24V", "AO3000 (G-05) 29 (+)"),
-    ("37", "+24V", "room OX-6 ALARM A (o2_room core 4; audit 6 E15)"), ("38", "+24V", "water flow switch core 1 (+24 V)"),
+    ("37", "+24V", "room OX-6 ALARM A (o2_room core 4; audit 6 E15)"), ("38", "+24V", "water core 1 (+24 V into the water string: the chiller's alarm contact, then the flow "
+     "switch; audit 6 C4)"),
     ("39", "0V-AI", "room OX-6 - and its 4-20 mA - (o2_room cores 2 and 6, twin ferrule; audit 6 E16); bridged "
      "39-41; top: one wire to the MCC 128's AGND and one to X2:7 (audit 6 S1)"),
     ("40", "0V-AI", "exhaust OX-6 -"), ("41", "0V-AI", "AO3000 30 (-) and 13 (mA -)"),
@@ -294,7 +296,7 @@ X4 = [
     ("19", "EMI", "laser core 3 (emission ON) -> U10.3 LASER_EMISSION; field side: stack red core + station core 13 "
      "(EMISSION lamp +) (twin ferrule); internal side: laser core 3 + the opto wire (twin ferrule)"),
     ("20", "LCOM", "laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station "
-     "core 14 (lamp -) + stack common core (twin ferrule)"),
+     "core 14 (lamp -) (the stack's yellow now goes to 0 V through F6: audit 6 E17)"),
     ("21", "GRN", "KA8:14 (BEACON) -> stack green core"),
     ("22", "MON+", "+24 V (X2:3) + station core 15 (twin ferrule, internal side) -> lid core 5 + J1 trunk core 5 "
      "(twin ferrule, field side): the monitor contacts' common"),
@@ -326,8 +328,10 @@ W = []
 RETIRED = {"406-3", "630-1"}      # wire numbers dropped by audit 6 (E1, E2): never reused
 
 
-def w(node, a, b, size, color, func, note=""):
-    W.append(dict(node=str(node), a=a, b=b, size=size, color=color, func=func, note=note))
+def w(node, a, b, size, color, func, note="", new=False):
+    """new=True: a wire added to a node that was already numbered; it takes the node's next free number, so the wires
+    numbered before keep theirs."""
+    W.append(dict(node=str(node), a=a, b=b, size=size, color=color, func=func, note=note, new=new))
 
 
 # --- 100: mains (EN 60204-1 / NFPA 79: 14 AWG MTW, 15 A branch)
@@ -387,7 +391,7 @@ w(200, "X2:3", "X3:33", "18 AWG", DCP, "+24 V to the field group (X3 33-38)")
 w(201, "X2:7", "X3:25", "18 AWG", DC0, "0 V to the field group (X3 25-30)")
 w(201, "X2:7", "X4:20", "18 AWG", DC0, "0 V to the laser common (X4:20, twin ferrule with laser core 4)")
 w(201, "X3:39", "X2:7", "18 AWG", DC0, "the instruments' 0 V (X3 39-41, the MCC 128's AGND through 709) to the control "
-  "0 V: one wire, so the Pi's ground and the 4-20 mA loops share the 24 V supply's 0 V (audit 6 S1)")
+  "0 V: one wire, so the Pi's ground and the 4-20 mA loops share the 24 V supply's 0 V (audit 6 S1)", new=True)
 w(200, "X2:3", "X4:22", "18 AWG", DCP, "+24 V to the monitor contacts' common (X4:22)")
 w(200, "X2:3", "X4:9", "18 AWG", DCP, "+24 V to the E-stop's NC3 (K1's coil circuit)")
 w(200, "X2:4", "K4:11", "18 AWG", DCP, "+24 V to K4's contact (argon permit)")
@@ -467,22 +471,22 @@ w(201, "X2:5", "K4:A2", "18 AWG", DC0, "K4 coil 0 V")
 w(345, "X3:45", "K4:A1", "18 AWG", DCP, "room OX-6 alarm relay (closed = O2 OK) -> K4 coil")
 # (the room OX-6's ALARM A, X3:37, takes its +24 V from the bridged 33-38 group: no wire of its own)
 w(200, "X3:34", "F5:1", "18 AWG", DCP, "+24 V to F5 (0.5 A slow), the room OX-6's feed (audit 6 E16; or "
-  "S-O2-SUPPLY's own supply, decision open)")
+  "S-O2-SUPPLY's own supply, decision open)", new=True)
 # the stack light's power leads (audit 6 E17): gray on core 4 to +24 V at X3:34 (field side), yellow on core 5 to 0 V
 # through F6 (1 A slow); with the gray open, PATLITE gives 0.7 A of inrush through the signal lines
-w(201, "G1:-V", "F6:1", "18 AWG", DC0, "0 V (G1's second -V screw) -> F6 (1 A slow): the stack light's yellow lead")
+w(201, "G1:-V", "F6:1", "18 AWG", DC0, "0 V (G1's second -V screw) -> F6 (1 A slow): the stack light's yellow lead", new=True)
 # the water string (audit 6 C4; cooling-cold.md): +24 V, the chiller's alarm contact (closed while healthy), a tap to
 # the booster pump's power relay's control input, the flow switch, WATER_OK. J4 is a small box at the flow switch; its
 # leads come off the reels' spare lengths (H62023-1, A3092004-1). A push button across the chiller's contact is C2's
 # first cure. Lengths: measure on the machine
 w(200, "J4:1", "chiller alarm contact (a)", "2-core lead, 20 AWG (spare reel)", "lead", "C4 run 1: +24 V (water core "
-  "1) out to the chiller's alarm contact", "the C2 push button goes across the contact, at J4")
+  "1) out to the chiller's alarm contact", "the C2 push button goes across the contact, at J4", new=True)
 w(640, "chiller alarm contact (b)", "J4:2", "2-core lead, 20 AWG (spare reel)", "lead", "C4 run 1: back from the "
   "contact: +24 V while the chiller is healthy")
 w(640, "J4:2", "booster power relay: control +", "2-core lead, 20 AWG (spare reel)", "lead", "C4 run 2: the tap to "
   "the power relay's control input: the booster runs only while the chiller is healthy")
 w(201, "booster power relay: control -", "J4:3", "2-core lead, 20 AWG (spare reel)", "lead", "C4 run 3: the relay's "
-  "control return, to 0 V on water core 3 (X3:30)")
+  "control return, to 0 V on water core 3 (X3:30)", new=True)
 w(640, "J4:2", "flow switch C", "20 AWG (in J4)", "lead", "on to the flow switch; its NO comes back on water core 2 "
   "(X3:17, WATER_OK)")
 w(230, "K4:14", "KA1:11", "18 AWG", DCP, "argon permit (K4 NO) -> ARGON relay COM")
@@ -591,7 +595,7 @@ w(205, "G4:+V", "A2:USB-C +", "16 AWG", "red", "Pi 5 V through a USB-C power pig
 w(206, "G4:-V", "A2:USB-C -", "16 AWG", "black", "Pi 0 V")
 w(205, "G4:+V", "X2:15", "18 AWG", "red", "+5 V to X2:15 (twin ferrule at G4:+V)")
 w(205, "X2:15", "F4:1", "22 AWG", "red", "+5 V to F4 (0.5 A fast; audit 6 E5), on rail A beside G4: 528-1 is the fused "
-  "piece")
+  "piece", new=True)
 w(206, "G4:-V", "X2:16", "18 AWG", "black", "Pi GND to X2:16 (twin ferrule at G4:-V)")
 w(206, "X2:16", "A2:MCC128 AGND", "18 AWG", "black", "Pi GND = AGND: tied to the instruments' 0 V through 709 and "
   "to the control 0 V at X2", "the single 0 V / PE bond is X2:8 -> X1:9")
@@ -665,7 +669,7 @@ def anchor(term, field=False):
     if dev == "panel PE stud":
         return (PX0 + 20.0, PY0 + 20.0, "cd", False)
     if dev == "panel PE stud 2":
-        return (PX0 + 50.0, PY0 + 20.0, "cd", False)
+        return (PX0 + 15.0, PY0 + 60.0, "cd", False)
     if dev in ("body PE stud", "shield bar"):
         return (CAB_W - 20.0, 30.0, "cd", False)
     if dev == "door PE stud":
@@ -1093,10 +1097,10 @@ def back_panel_holes():
     rows.append(dict(id="E1", x_mm=20.0, y_mm=20.0, feature=TAP["M5"], what="PE stud: M5 x 20 stainless screw "
                      "from behind, locked with a nut, star washers under each ring lug", basis="estimate (position "
                      "clear of rail D's left end and the duct)"))
-    rows.append(dict(id="E2", x_mm=50.0, y_mm=20.0, feature="Ø6.5 through, paint off both faces", what="bond stud: "
+    rows.append(dict(id="E2", x_mm=15.0, y_mm=60.0, feature="Ø6.5 through, paint off both faces", what="bond stud: "
                      "M6 x 30 stainless screw from behind, nut-locked, external-tooth washers (the Jan 4 list's "
-                     "E1-PE): the six 10 AWG bonds and the link from E1 (audit 6 E8)", basis="estimate (clear of "
-                     "E1's lugs and the heater supply's end, u 69)"))
+                     "E1-PE): the six 10 AWG bonds and the link from E1 (audit 6 E8)", basis="estimate: above E1, "
+                     "9 mm clear of the heater supply's end (u 69) and below rail C's end clamp"))
     return rows
 
 
@@ -1208,13 +1212,16 @@ def main():
     build_offcab()
     # wire list with lengths and wire numbers
     seq = {}
-    rows = []
-    for r in W:
+    ids = {}
+    for r in [r for r in W if not r["new"]] + [r for r in W if r["new"]]:
         seq[r["node"]] = seq.get(r["node"], 0) + 1
         while f"{r['node']}-{seq[r['node']]}" in RETIRED:          # a dropped number is never reused
             seq[r["node"]] += 1
+        ids[id(r)] = f"{r['node']}-{seq[r['node']]}"
+    rows = []
+    for r in W:
         L = None if ("resistor" in r["size"] or "diode" in r["size"]) else panel_len(r["a"], r["b"])
-        rows.append(dict(wire=f"{r['node']}-{seq[r['node']]}", node=r["node"], from_=r["a"], to=r["b"],
+        rows.append(dict(wire=ids[id(r)], node=r["node"], from_=r["a"], to=r["b"],
                          size=r["size"], color=r["color"],
                          ferrule=ferrule_of(r),
                          length_mm=L if L else "", function=r["func"], note=r["note"]))

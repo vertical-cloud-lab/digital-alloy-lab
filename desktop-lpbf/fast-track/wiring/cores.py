@@ -153,18 +153,18 @@ CORES = {
     # ---------------------------------------------------------------------------------------------------------------
     "stack": dict(
         cable="Stack-light cable (drawn): 5 x 0.5 mm2",
-        ends=("cabinet X4, M16 gland 'stack'", "PATLITE LR4-302WJNW-RYG's own leads, in a small IP65 box on the "
+        ends=("cabinet X4, X3:34 and F6, M16 gland 'stack'", "PATLITE LR4-302WJNW-RYG's own leads, in a small IP65 box on the "
               "stack-light plate (estimate: the tower's lead is short)"),
         rows=[
             ("1", "X4:19 (Emission ON)", "red", "EMISSION", "io-list S-15"),
             ("2", "X4:18 (PS active)", "amber", "LASER ARMED", ""),
             ("3", "X4:21 (KA8 BEACON)", "green", "SAFE TO OPEN", ""),
-            ("4", "-", "(no buzzer: the N in LR4-302WJNW means none)", "spare", "source: AutomationDirect's LR4 "
-             "page"),
-            ("5", "X4:20 (common)", "the tower's power lead (yellow or gray: check PATLITE's manual for the no-buzzer "
-             "model)", "0 V (the laser's common)", "the LR4 is non-polar (NPN or PNP wiring, AutomationDirect), so "
-             "+24 V on each tier's wire and 0 V on the common works; 40 mA per tier; the tower's 1300 mm, 24 AWG "
-             "pigtail ends in the small box on the plate"),
+            ("4", "X3:34 (+24 V, field side)", "gray", "+24 V: the tower's second power lead", "audit 6 E17: with "
+             "the gray open, PATLITE's LR catalog (p. 10) gives 0.7 A of inrush through the signal lines, two of "
+             "which are the laser's 100 mA outputs; no buzzer (the N in LR4-302WJNW)"),
+            ("5", "F6 (1 A slow) -> G1 -V (0 V)", "yellow", "0 V through a 1 A fuse", "audit 6 E17; was X4:20 (the "
+             "laser's common); 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the "
+             "plate"),
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "valve_g01": dict(
@@ -214,16 +214,76 @@ CORES = {
         cable="Room O2 monitor G-07 (Macurco OX-6), 12 x 20 AWG (0.5 mm2), overall shield (A3092012-1)",
         ends=("cabinet X3, M20 gland 'o2_room'", "the OX-6's terminals, in its 4 x 4 box on the gas panel's face"),
         rows=[
-            ("1", "X3:34 (+24 V)", "OX-6 power +", "supply", "io-list G-07: 12-32 VDC, 3 W"),
-            ("2", "X3:39 (0V-AI)", "OX-6 power -", "supply return = the analog reference", ""),
-            ("3", "X3:42 (AI-O2R -> MCC 128 CH2)", "OX-6 4-20 mA out", "room O2, 4-20 mA = 0-25 %", ""),
-            ("4", "X3:37 (+24 V)", "alarm relay 1 COM", "+24 V into the alarm contact", ""),
-            ("5", "X3:45 (-> K4 coil)", "alarm relay 1 NC (closed = O2 OK)", "argon permit", "io-list G-07, G-08: "
-             "set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the "
-             "OX-6 manual's relay setting)"),
-            ("6-11", "-", "-", "spare", ""),
+            ("1", "F5 (0.5 A slow, fed from the +24 V group)", "OX-6 power +", "supply", "io-list G-07: 12-32 VDC, 3 W; "
+             "audit 6 E16's fuse (the Jan 4 list's E5-FUSES), or S-O2-SUPPLY's own Class 2 supply: open"),
+            ("2", "X3:39 (0V-AI; twin ferrule with core 6)", "OX-6 power -", "supply return", ""),
+            ("3", "X3:42 (AI-O2R -> MCC 128 CH2)", "OX-6 4-20 mA out +", "room O2, 4-20 mA = 0-25 %", ""),
+            ("4", "X3:37 (+24 V)", "ALARM A", "+24 V into the alarm contact", "audit 6 E15: the OX-6's alarm relay "
+             "has only ALARM A and B; COM, NO and NC are its fan relay's (Macurco's instructions pp. 6, 7, 10, 11)"),
+            ("5", "X3:45 (-> K4 coil)", "ALARM B", "argon permit: closed while O2 is OK", "Arc = nC (the alarm "
+             "relay's menu: nO by default), alarm at 19.5 %; the contact's state without power is not in the manual: "
+             "check on measuring-sheet row A1 (pull the monitor's plug, see K4 drop) before the first argon"),
+            ("6", "X3:39 (0V-AI; twin ferrule with core 2)", "OX-6 4-20 mA out -", "the loop's own minus",
+             "audit 6 E16: the maker draws four conductors; on the bench, switch the output on in its menu and see "
+             "about 17.4 mA in room air"),
+            ("7-11", "-", "-", "spare", ""),
             ("G/Y", "PE", "the OX-6 box's ground screw", "", ""),
             ("shield", "shield bar", "not connected", "", ""),
+        ]),
+    "J4": dict(
+        cable="J4: a small box at the flow switch, for the water string (audit 6 C4); its leads come off the reels' "
+              "spare lengths (H62023-1, A3092004-1): lengths to measure",
+        ends=("J4 terminals", "the chiller, the booster's power relay, the flow switch"),
+        rows=[
+            ("J4:1", "water core 1 (+24 V)", "chiller lead a -> the chiller's alarm contact", "+24 V", "C4 run 1; "
+             "C2's push button across J4:1-J4:2 (the contact) for start-up"),
+            ("J4:2", "chiller lead b (back from the contact)", "power relay lead +, and the flow switch C", "+24 V "
+             "while the chiller is healthy", "C4 run 2: the booster runs only while the chiller is healthy"),
+            ("J4:3", "water core 3 (0 V)", "power relay lead -", "0 V", "C4 run 3"),
+        ]),
+    "pm15": dict(
+        cable="+-15 V to the scan head: AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; "
+              "the Jan 4 list's cable, audit 6 E3)",
+        ends=("cabinet X2:10, 12, 14, gland 'pm15'", "the head's POWER IN (DE-9), through the capacitor box "
+              "(E3-CAPBOX) at the head's end"),
+        rows=[
+            ("1", "X2:10 (+15 V; cores 1-3 in one 1.5 mm2 ferrule)", "POWER IN pin 4", "+15 V", "three cores a rail"),
+            ("2", "X2:10", "POWER IN pin 5", "+15 V", ""),
+            ("3", "X2:10", "POWER IN pin 9", "+15 V", ""),
+            ("4", "X2:12 (0 V head; cores 4-6 in one ferrule)", "POWER IN pin 3", "0 V (the midpoint, bonded to PE "
+             "at the star point)", ""),
+            ("5", "X2:12", "POWER IN pin 7", "0 V", ""),
+            ("6", "X2:12", "POWER IN pin 8", "0 V", ""),
+            ("7", "X2:14 (-15 V; cores 7-9 in one ferrule)", "POWER IN pin 1", "-15 V", ""),
+            ("8", "X2:14", "POWER IN pin 2", "-15 V", ""),
+            ("9", "X2:14", "POWER IN pin 6", "-15 V", ""),
+            ("10-12", "-", "-", "spare", ""),
+            ("shield", "shield bar", "not connected", "", ""),
+            ("(box)", "-", "E3-CAPBOX (Hammond 1591CSBK, 6-position barrier strip, two M20 glands): C15-CAPS, two "
+             "Nichicon UHE1E222MHD a rail, rail to 0 V", "", "label: '-15 V rail: + lead to GND'"),
+        ]),
+    "thermocouples": dict(
+        cable="Type K thermocouples: both legs and their colors (audit 6 E18). The harness and the block cable use "
+              "the US code (ASTM E230: + yellow, - red); the Labfacility extensions use IEC 60584-3 (+ green, - white)",
+        ends=("the instrument's input", "the probe or its extension"),
+        rows=[
+            ("TC-P +", "A3:4 (SOLO plate)", "harness pair 1, yellow", "plate TC (PID), + (chromel)", "check the "
+             "SOLO's input terminals on its drawing"),
+            ("TC-P -", "A3:5", "harness pair 1, red", "plate TC (PID), - (alumel)", "red is minus in the US code"),
+            ("TC-L +", "A5:1 (CN708)", "harness pair 2, yellow", "plate TC (limit), +", "check on the CN708's "
+             "drawing"),
+            ("TC-L -", "A5:2", "harness pair 2, red", "plate TC (limit), -", ""),
+            ("TC-B +", "A4:4 (SOLO block)", "block cable pair, yellow", "block TC, +", ""),
+            ("TC-B -", "A4:5", "block cable pair, red", "block TC, -", ""),
+            ("TC0 +", "MCC 134 CH0H", "window-ring extension, green", "window ring, +", "IEC: green is plus"),
+            ("TC0 -", "MCC 134 CH0L", "window-ring extension, white", "window ring, -", ""),
+            ("TC1 +", "MCC 134 CH1H", "beam-tube extension, green", "beam tube, +", ""),
+            ("TC1 -", "MCC 134 CH1L", "beam-tube extension, white", "beam tube, -", ""),
+            ("TC2 +", "MCC 134 CH2H", "box-air extension, green", "box air (MON6), +", ""),
+            ("TC2 -", "MCC 134 CH2L", "box-air extension, white", "box air (MON6), -", ""),
+            ("TC3 +", "MCC 134 CH3H", "stage-body extension, green", "stage body, +", ""),
+            ("TC3 -", "MCC 134 CH3L", "stage-body extension, white", "stage body, -", "warm each probe by hand "
+             "before the heaters are connected and see its own reading rise (BENCH-TESTS.md)"),
         ]),
     "o2_exh": dict(
         cable="Exhaust O2 transmitter G-06 (Macurco OX-6), 4 x 0.5 mm2, overall shield",
@@ -257,10 +317,12 @@ CORES = {
               "laser interlock cable)",
         ends=("cabinet X3, M16 gland 'water'", "the flow switch in the head's return hose (switch not chosen)"),
         rows=[
-            ("1", "X3:38 (+24 V)", "switch C", "+24 V", "io-list H-03"),
-            ("2", "X3:17 (-> U10.7 WATER_OK)", "switch NO (closed at flow)", "water flow OK", "PR 510 puts this "
-             "switch in K6's coil string instead (cooling)"),
-            ("3", "-", "-", "spare", ""),
+            ("1", "X3:38 (+24 V)", "J4:1 -> the chiller's alarm contact (closed while healthy)", "+24 V into the "
+             "water string", "io-list H-03; audit 6 C4 (cooling-cold.md)"),
+            ("2", "X3:17 (-> U10.7 WATER_OK)", "J4 -> the flow switch's NO (closed at flow)", "water flow OK and the "
+             "chiller healthy", "PR 510 puts this switch in K6's coil string instead (cooling)"),
+            ("3", "X3:30 (0 V, field side)", "J4:3 -> the booster pump's power relay: control -", "the relay's control "
+             "return", "audit 6 C4, run 3"),
             ("G/Y", "PE", "the switch's body, if metal", "", ""),
             ("shield", "shield bar", "not connected", "", ""),
         ]),
@@ -289,7 +351,8 @@ CORES = {
             ("1", "X3:46 (K5+, from A1 X1)", "K5 coil A1", "door sign on while the chain is closed", "io-list S-16"),
             ("2", "X3:47 (K5-, 0 V)", "K5 coil A2", "", ""),
             ("3", "X3:18 (+24 V)", "the sign's interlock contact, common (tip of its 2.5 mm jack)", "+24 V", ""),
-            ("4", "X3:48 (SIGN -> U10.10)", "the sign's interlock NO (ring)", "SIGN_LIT", "io-list S-17"),
+            ("4", "X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider)", "the sign's interlock NO (ring)", "SIGN_LIT",
+             "io-list S-17: no GPIO (audit 6 E2, PR 669)"),
             ("G/Y", "PE", "the door-sign box's PE", "", "the box also carries the sign's 120 V through K5 and F2"),
         ]),
     "scan_status": dict(
@@ -309,7 +372,8 @@ CORES = {
         cable="Scan controller 24 V (issue 551's J1), 5 x 20 AWG (H62023-1, the stack light's reel)",
         ends=("cabinet X4:31-32, M16 gland 'scan_24v'", "the scan controller's J1"),
         rows=[
-            ("1", "X4:31 (+24 V from X3:34)", "J1 +24 V", "supply", "its input protection is on the board"),
+            ("1", "X4:31 (+24 V through F3, 2 A)", "J1 +24 V", "supply", "F3: audit 6 E5 (the Jan 4 list's "
+             "R6-FUSE); the board's own input protection besides"),
             ("2", "X4:32 (0 V)", "J1 0 V", "return", ""),
             ("3-5", "-", "-", "spare", ""),
         ]),

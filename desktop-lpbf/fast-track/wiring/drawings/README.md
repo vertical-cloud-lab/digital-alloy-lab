@@ -54,6 +54,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | H3 | 226.4 | 18.5 | 4.5 | Ø4.5 through, deburred both sides: HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length) | model (Mean Well's side-hole pattern) |
 | H4 | 226.4 | 56.8 | 4.5 | Ø4.5 through, deburred both sides: HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length) | model (Mean Well's side-hole pattern) |
 | E1 | 20.0 | 20.0 | 4.2 | M5 x 0.8 tap, drill 4.2 mm: PE stud: M5 x 20 stainless screw from behind, locked with a nut, star washers under each ring lug | estimate (position clear of rail D's left end and the duct) |
+| E2 | 15.0 | 60.0 | 6.5 | Ø6.5 through, paint off both faces: bond stud: M6 x 30 stainless screw from behind, nut-locked, external-tooth washers (the Jan 4 list's E1-PE): the six 10 AWG bonds and the link from E1 (audit 6 E8) | estimate: above E1, 9 mm clear of the heater supply's end (u 69) and below rail C's end clamp |
 
 ## Control cabinet bottom: gland holes (outside view)
 
@@ -103,6 +104,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | door_sign | 45.0 | 225.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | scan_status | 80.0 | 225.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | scan_24v | 115.0 | 225.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| pe_bonds | 150.0 | 225.0 | 25.5 | M25 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 
 ## Gas panel plate, front view (re-plumbed: G-01 and the flow cap ahead of the RMC-104)
 

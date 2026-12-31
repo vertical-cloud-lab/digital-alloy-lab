@@ -162,8 +162,8 @@ def back_panel():
     p.rect(0, 0, pw, ph)
     for r in read_csv("holes-back-panel.csv"):
         d = {"M6": 5.0, "M4": 3.3, "M5": 4.2}.get(r["feature"][:2], 4.5)
-        if r["feature"].startswith("Ø4.5"):
-            d = 4.5
+        if r["feature"].startswith("Ø"):                  # a through hole: its diameter is in the feature
+            d = float(r["feature"][1:].split()[0])
         p.hole(r["id"], float(r["x_mm"]), float(r["y_mm"]), d, f"{r['feature']}: {r['what']}", r["basis"])
     p.save()
 
