@@ -31,6 +31,9 @@ hours, shop plan and voxel check are in [`out/v1/`](out/v1/). See [Round 3](#rou
 [FT-1T3](#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b).
 
 > [!WARNING]
+> **MK-10c was redrawn on Dec 31 (PR 680)** for a level head: three M4 set screws at 120°, no switch holes (the beam tube's switches go on the lid), a Ø76 floor bore and the lens bore as Blank A. The piece described below, its programs (`gcode/MK-10c_*.ngc`), its setup sheet and `flat/out/step-machined/MK-10c-OUTDATED.step` are the superseded Dec 9 design. `drawings/MK-10c.pdf` is now a copy of the new drawing. The source is [`../shop/mk-10c/`](../shop/mk-10c/README.md).
+
+> [!WARNING]
 > **MK-22b was redrawn on Dec 29 (PR 294)** as a plain Ø35 sleeve, sawn across both walls and closed by a bought two-piece collar. The piece described below, its programs (`gcode/MK-22b_*.ngc`), its setup sheet and `out/xometry/step/MK-22b-pr364.step` are the superseded boss-and-M4 design. `drawings/MK-22b.pdf` is now a copy of the new drawing. The source is [`../shop/mk-22b/`](../shop/mk-22b/README.md).
 
 **#348, #363 (2026-12-10, 11): MK-22b is the collimator adapter on the hurrySCAN's input plate.** The laser's fiber

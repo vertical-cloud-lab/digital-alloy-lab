@@ -1924,7 +1924,12 @@ def mk10_tube(which):
 
 def mk10_collar(which="box"):
     """the lens collar with the beam tube's upper spigot: the box's for the Ø88 tube (FT-1T3, MK-10c) or the cube's for
-    the Ø54 one (round 3's, MK-10d)"""
+    the Ø54 one (round 3's, MK-10d)
+
+    MK-10c (the box's) is SUPERSEDED Dec 31, 2026 (PR 680): redrawn for a level head with three M4 set screws at 120 deg,
+    no switch holes A, a Ø76 floor bore and the lens bore as Blank A; desktop-lpbf/fast-track/shop/mk-10c/ is the piece
+    now (STEP, drawing, programs, checks). This builder still makes the Dec 9 piece, so fab/out's records keep matching
+    what made them. Don't cut from it. MK-10d (the cube's, FT-1V) is not redrawn yet."""
     box_ = which == "box"
     L = L_BOX if box_ else L_CUBE
     lb = L["lens_bot"]

@@ -1,0 +1,476 @@
+{
+ "piece": "MK-10c lens collar (redraw, Dec 31)",
+ "out": "out",
+ "units": "mm",
+ "blank_stl": "blank.stl",
+ "target_stl": "target.stl",
+ "voxel_mm": 0.5,
+ "machine": {
+  "name": "Haas DM-1",
+  "travel": {
+   "X": [
+    -508,
+    0
+   ],
+   "Y": [
+    -406,
+    0
+   ],
+   "Z": [
+    -394,
+    0
+   ]
+  },
+  "table": {
+   "size": [
+    660,
+    381
+   ],
+   "top_z_machine": -496.0,
+   "center_xy_machine": [
+    -254,
+    -203
+   ]
+  },
+  "spindle_nose": [
+   [
+    0,
+    60,
+    70
+   ],
+   [
+    60,
+    400,
+    110
+   ]
+  ],
+  "rapid_mm_min": 25400
+ },
+ "setups": [
+  {
+   "name": "A",
+   "title": "Setup A: open end up in the vise (DM-1): face, OD, lens bore",
+   "gcode": "../programs/A.nc",
+   "part_to_wcs": [
+    [
+     0,
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     -40.75
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -254.0,
+    -203.0,
+    -321.375
+   ],
+   "rotary": null,
+   "fixtures": [
+    {
+     "name": "vise fixed jaw",
+     "stl": "fix_A_0.stl",
+     "frame": "wcs",
+     "color": "#5a6b7a"
+    },
+    {
+     "name": "vise moving jaw",
+     "stl": "fix_A_1.stl",
+     "frame": "wcs",
+     "color": "#6d7f8f"
+    },
+    {
+     "name": "vise bed",
+     "stl": "fix_A_2.stl",
+     "frame": "wcs",
+     "color": "#4b5866"
+    },
+    {
+     "name": "parallels 1-3/8 in.",
+     "stl": "fix_A_3.stl",
+     "frame": "wcs",
+     "color": "#b0b8c0"
+    }
+   ],
+   "tools": {
+    "15": {
+     "name": "T15 2 in. face mill",
+     "type": "face",
+     "d": 50.8,
+     "flute_len": 6.0,
+     "shank_d": 44.0,
+     "gauge_len": 90.0,
+     "holder": [
+      [
+       6.0,
+       40.0,
+       25.4
+      ],
+      [
+       40.0,
+       74.0,
+       22.0
+      ],
+      [
+       74.0,
+       90.0,
+       31.75
+      ]
+     ]
+    },
+    "6": {
+     "name": "T6 1/2 in. bull nose, R1.52, 3 flutes, 31.8 flutes, 38.1 reach",
+     "type": "bull",
+     "d": 12.7,
+     "rc": 1.52,
+     "flute_len": 31.8,
+     "neck": {
+      "to_z": 38.1,
+      "d": 12.0
+     },
+     "shank_d": 12.7,
+     "gauge_len": 101.6,
+     "holder": [
+      [
+       43.1,
+       86.0,
+       22.2
+      ],
+      [
+       86.0,
+       101.6,
+       31.75
+      ]
+     ]
+    },
+    "13": {
+     "name": "T13 1/4 in. 90 deg chamfer mill",
+     "type": "chamfer",
+     "d": 6.35,
+     "point_angle": 90,
+     "flute_len": 4.0,
+     "shank_d": 6.35,
+     "gauge_len": 90.0,
+     "holder": [
+      [
+       25.0,
+       70.0,
+       14.0
+      ],
+      [
+       70.0,
+       90.0,
+       31.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "B",
+   "title": "Setup B: floor up in bored soft jaws (DM-1): face, OD, spigot, \u00d876 bore",
+   "gcode": "../programs/B.nc",
+   "part_to_wcs": [
+    [
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1,
+     40.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -254.0,
+    -203.0,
+    -371.3
+   ],
+   "rotary": null,
+   "fixtures": [
+    {
+     "name": "soft jaws, bored \u00d8136 x 15",
+     "stl": "fix_B_0.stl",
+     "frame": "wcs",
+     "color": "#8a7f6a"
+    },
+    {
+     "name": "vise bed",
+     "stl": "fix_B_1.stl",
+     "frame": "wcs",
+     "color": "#4b5866"
+    }
+   ],
+   "tools": {
+    "15": {
+     "name": "T15 2 in. face mill",
+     "type": "face",
+     "d": 50.8,
+     "flute_len": 6.0,
+     "shank_d": 44.0,
+     "gauge_len": 90.0,
+     "holder": [
+      [
+       6.0,
+       40.0,
+       25.4
+      ],
+      [
+       40.0,
+       74.0,
+       22.0
+      ],
+      [
+       74.0,
+       90.0,
+       31.75
+      ]
+     ]
+    },
+    "6": {
+     "name": "T6 1/2 in. bull nose, R1.52, 3 flutes, 31.8 flutes, 38.1 reach",
+     "type": "bull",
+     "d": 12.7,
+     "rc": 1.52,
+     "flute_len": 31.8,
+     "neck": {
+      "to_z": 38.1,
+      "d": 12.0
+     },
+     "shank_d": 12.7,
+     "gauge_len": 101.6,
+     "holder": [
+      [
+       43.1,
+       86.0,
+       22.2
+      ],
+      [
+       86.0,
+       101.6,
+       31.75
+      ]
+     ]
+    },
+    "13": {
+     "name": "T13 1/4 in. 90 deg chamfer mill",
+     "type": "chamfer",
+     "d": 6.35,
+     "point_angle": 90,
+     "flute_len": 4.0,
+     "shank_d": 6.35,
+     "gauge_len": 90.0,
+     "holder": [
+      [
+       25.0,
+       70.0,
+       14.0
+      ],
+      [
+       70.0,
+       90.0,
+       31.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "C",
+   "title": "Setup C: three M4 set screws on the rotary (VF-4)",
+   "gcode": "../programs/C.nc",
+   "part_to_wcs": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -950.0,
+    -254.0,
+    -584.6
+   ],
+   "rotary": {
+    "axis": "X"
+   },
+   "fixtures": [
+    {
+     "name": "chuck soft jaws, bored \u00d8136 x 14, 3 mm step",
+     "stl": "fix_C_0.stl",
+     "frame": "rotary",
+     "color": "#8a7f6a"
+    },
+    {
+     "name": "6 in. 3-jaw chuck",
+     "stl": "fix_C_1.stl",
+     "frame": "rotary",
+     "color": "#4f5d6b"
+    },
+    {
+     "name": "HRT210 rotary body",
+     "stl": "fix_C_2.stl",
+     "frame": "wcs",
+     "color": "#3d4954"
+    }
+   ],
+   "tools": {
+    "5": {
+     "name": "T5 1/4 in. 90 deg spot drill",
+     "type": "spot",
+     "d": 6.35,
+     "point_angle": 90,
+     "flute_len": 10.0,
+     "shank_d": 6.35,
+     "gauge_len": 85.0,
+     "holder": [
+      [
+       30.0,
+       70.0,
+       14.0
+      ],
+      [
+       70.0,
+       85.0,
+       31.75
+      ]
+     ]
+    },
+    "16": {
+     "name": "T16 3.3 mm jobber drill (M4 tap drill), 36 flutes",
+     "type": "drill",
+     "d": 3.3,
+     "point_angle": 118,
+     "flute_len": 36.0,
+     "shank_d": 3.3,
+     "gauge_len": 95.0,
+     "holder": [
+      [
+       42.0,
+       80.0,
+       14.0
+      ],
+      [
+       80.0,
+       95.0,
+       31.75
+      ]
+     ]
+    },
+    "17": {
+     "name": "T17 M4 x 0.7 spiral point tap, in a tapping collet",
+     "type": "tap",
+     "d": 4.0,
+     "flute_len": 13.0,
+     "shank_d": 4.0,
+     "gauge_len": 100.0,
+     "holder": [
+      [
+       45.0,
+       85.0,
+       16.0
+      ],
+      [
+       85.0,
+       100.0,
+       31.75
+      ]
+     ]
+    }
+   },
+   "machine": {
+    "name": "Haas VF-4 with an HRT210 rotary",
+    "travel": {
+     "X": [
+      -1270,
+      0
+     ],
+     "Y": [
+      -508,
+      0
+     ],
+     "Z": [
+      -635,
+      0
+     ]
+    },
+    "table": {
+     "size": [
+      1321,
+      457
+     ],
+     "top_z_machine": -737.0,
+     "center_xy_machine": [
+      -635,
+      -254
+     ]
+    },
+    "spindle_nose": [
+     [
+      0,
+      60,
+      70
+     ],
+     [
+      60,
+      400,
+      110
+     ]
+    ],
+    "rapid_mm_min": 25400,
+    "rapid_a_deg_s": 90.0
+   }
+  }
+ ]
+}

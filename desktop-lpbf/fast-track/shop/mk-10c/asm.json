@@ -1,0 +1,426 @@
+{
+ "made_by": "shop/mk-10c/asm_check.py",
+ "date": "2026-12-31",
+ "model_fixes": {
+  "lens_lowered_mm": 4.6,
+  "door_parts_moved_mm": -0.85,
+  "tube": "MK-10a as bought: 4 in. x 0.250, 1.0 mm under the collar's floor"
+ },
+ "fits": {
+  "min_gap_mm": {
+   "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)": 18.6,
+   "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": 0.75,
+   "LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring": 4.5,
+   "LINOS label": 0.0,
+   "Scan-head flange plate (MK-09)": 28.2,
+   "Window retaining flange (MK-02)": 103.72,
+   "MK-10a half +x": 0.95,
+   "MK-10a half -x": 0.95
+  },
+  "lens_bottom_z": 298.09,
+  "collar_floor_top_z": 294.09,
+  "focus_travel_down_mm": 4.0,
+  "tube": {
+   "bottom_z": 178.37,
+   "top_z": 287.09,
+   "length_mm": 108.72,
+   "gap_under_collar_mm": 1.0,
+   "spigot_radial_gap_mm": 0.975
+  }
+ },
+ "lid": {
+  "with_the_lens_lowered": {
+   "hinge_y": 190.55,
+   "hinge_z": 143.7,
+   "first_contact": {
+    "angle_deg": 25.0,
+    "contacts": [
+     [
+      "Wiegmann solid 3",
+      "MK-10c lens collar (redraw)"
+     ]
+    ]
+   },
+   "last_free_deg": 24.5,
+   "needed_deg": 21.0,
+   "at_needed_deg_gaps": {
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": {
+     "min_mm": 27.8,
+     "nearest_on_lid": "Wiegmann solid 3"
+    },
+    "MK-10c lens collar (redraw)": {
+     "min_mm": 17.6,
+     "nearest_on_lid": "Wiegmann solid 3"
+    }
+   }
+  }
+ },
+ "light": {
+  "top joint: the end gap's outer edge (tube to collar)": {
+   "lines": 540000,
+   "unblocked": 0
+  },
+  "bottom joint: the tube's foot on the window flange": {
+   "lines": 540000,
+   "unblocked": 0
+  },
+  "the seams (0.8 kerf at +-y), outside": {
+   "lines": 540000,
+   "unblocked": 0
+  },
+  "the collar's top, between its bore and the lens": {
+   "lines": 540000,
+   "unblocked": 0
+  },
+  "vertical line up at the floor bore's +y edge (r 58.00)": {
+   "z_hits": [
+    298.09,
+    333.4,
+    346.69,
+    361.89,
+    531.17
+   ],
+   "first_hits": [
+    [
+     298.09,
+     "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)"
+    ],
+    [
+     333.4,
+     "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)"
+    ],
+    [
+     346.69,
+     "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)"
+    ]
+   ]
+  },
+  "vertical line up at the lens ring's radius (r 59.95)": {
+   "z_hits": [
+    285.09,
+    294.09,
+    346.69,
+    361.89,
+    362.49,
+    529.28
+   ],
+   "first_hits": [
+    [
+     285.09,
+     "MK-10c lens collar (redraw)"
+    ],
+    [
+     294.09,
+     "MK-10c lens collar (redraw)"
+    ],
+    [
+     346.69,
+     "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)"
+    ]
+   ]
+  }
+ },
+ "rejected_switches_beside_the_collar": {
+  "+x": {
+   "bbox": [
+    69.0,
+    99.6,
+    -83.0,
+    13.0,
+    288.6,
+    319.6
+   ],
+   "meets": [],
+   "gaps_mm": {
+    "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)": 27.4,
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": 9.1,
+    "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)": 142.0,
+    "hurrySCAN 45 deg input-mirror block (fitted to listing photos)": 189.4,
+    "hurrySCAN input mirror (in the block)": 240.1,
+    "hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws": 239.0,
+    "hurrySCAN input plate (\u00d848.7 port, facing up)": 173.0,
+    "hurrySCAN input plate's rail (on the head's 2 x M6)": 165.0,
+    "MK-10c lens collar (redraw)": 1.0
+   },
+   "above_the_half_shell_mm": -1.49
+  },
+  "-x": {
+   "bbox": [
+    -99.6,
+    -69.0,
+    -83.0,
+    13.0,
+    288.6,
+    319.6
+   ],
+   "meets": [],
+   "gaps_mm": {
+    "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)": 29.6,
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": 9.1,
+    "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)": 32.7,
+    "hurrySCAN 45 deg input-mirror block (fitted to listing photos)": 43.4,
+    "hurrySCAN input mirror (in the block)": 82.4,
+    "hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws": 74.0,
+    "hurrySCAN input plate (\u00d848.7 port, facing up)": 104.2,
+    "hurrySCAN input plate's rail (on the head's 2 x M6)": 90.2,
+    "MK-10c lens collar (redraw)": 1.0
+   },
+   "above_the_half_shell_mm": 1.5
+  }
+ },
+ "rejected_lid_with_switches_beside_the_collar": {
+  "hinge_y": 190.55,
+  "hinge_z": 143.7,
+  "first_contact": {
+   "angle_deg": 20.5,
+   "contacts": [
+    [
+     "Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",
+     "D4NS for the -x half-shell (proposed place)"
+    ]
+   ]
+  },
+  "last_free_deg": 20.0,
+  "needed_deg": 21.0,
+  "at_needed_deg_gaps": {
+   "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": {
+    "min_mm": 27.8,
+    "nearest_on_lid": "Wiegmann solid 3"
+   },
+   "MK-10c lens collar (redraw)": {
+    "min_mm": 17.6,
+    "nearest_on_lid": "Wiegmann solid 3"
+   }
+  }
+ },
+ "switches_on_the_lid": {
+  "y_front_mm": 56.0,
+  "+x": {
+   "bbox": [
+    6.0,
+    36.6,
+    56.0,
+    152.0,
+    165.4,
+    196.4
+   ],
+   "key_slot_mouth_world": [
+    36.6,
+    60.4,
+    180.9
+   ],
+   "meets": [],
+   "gap_to_its_half_shell_mm": 15.0,
+   "key_bracket_reach_in_plan_mm": 28.5
+  },
+  "-x": {
+   "bbox": [
+    -36.6,
+    -6.0,
+    56.0,
+    152.0,
+    165.4,
+    196.4
+   ],
+   "key_slot_mouth_world": [
+    -36.6,
+    60.4,
+    180.9
+   ],
+   "meets": [],
+   "gap_to_its_half_shell_mm": 15.5,
+   "key_bracket_reach_in_plan_mm": 28.6
+  },
+  "lid_swing_with_them": {
+   "hinge_y": 190.55,
+   "hinge_z": 143.7,
+   "first_contact": {
+    "angle_deg": 25.0,
+    "contacts": [
+     [
+      "Wiegmann solid 3",
+      "MK-10c lens collar (redraw)"
+     ]
+    ]
+   },
+   "last_free_deg": 24.5,
+   "needed_deg": 21.0,
+   "at_needed_deg_gaps": {
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": {
+     "min_mm": 27.8,
+     "nearest_on_lid": "Wiegmann solid 3"
+    },
+    "MK-10c lens collar (redraw)": {
+     "min_mm": 17.6,
+     "nearest_on_lid": "Wiegmann solid 3"
+    }
+   }
+  }
+ },
+ "slide_off": {
+  "+x": {
+   "first_contact": null,
+   "free_mm": 80.0,
+   "needed_to_clear_spigots_mm": 47.4,
+   "then": "tip the top out: it rises at most 0.8 mm under the collar's floor (1.0 gap)"
+  },
+  "-x": {
+   "first_contact": {
+    "at_mm": 52.0,
+    "parts": [
+     "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)"
+    ]
+   },
+   "free_mm": 50.0,
+   "needed_to_clear_spigots_mm": 47.4,
+   "then": "tip the top out: it rises at most 0.8 mm under the collar's floor (1.0 gap)"
+  }
+ },
+ "key": {
+  "C1 at 30 deg": {
+   "screw_at_world": [
+    58.9,
+    4.0,
+    320.1
+   ],
+   "tilt 0": "clear",
+   "tilt 20": [
+    "handle meets SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "handle meets Head far-side support plate, between both cross-beams (MK-09)"
+   ]
+  },
+  "C2 at 150 deg": {
+   "screw_at_world": [
+    -58.9,
+    4.0,
+    320.1
+   ],
+   "tilt 0": "clear",
+   "tilt 20": "clear"
+  },
+  "C3 at 270 deg": {
+   "screw_at_world": [
+    -0.0,
+    -98.0,
+    320.1
+   ],
+   "tilt 0": "clear",
+   "tilt 20": "clear"
+  }
+ },
+ "key_search": [
+  {
+   "angles": [
+    30.0,
+    150.0,
+    270.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  },
+  {
+   "angles": [
+    40.0,
+    160.0,
+    280.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  },
+  {
+   "angles": [
+    50.0,
+    170.0,
+    290.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 1
+  },
+  {
+   "angles": [
+    60.0,
+    180.0,
+    300.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  },
+  {
+   "angles": [
+    70.0,
+    190.0,
+    310.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  },
+  {
+   "angles": [
+    80.0,
+    200.0,
+    320.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 1
+  },
+  {
+   "angles": [
+    90.0,
+    210.0,
+    330.0
+   ],
+   "straight_clear": 2,
+   "tipped_clear": 1
+  },
+  {
+   "angles": [
+    100.0,
+    220.0,
+    340.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  },
+  {
+   "angles": [
+    110.0,
+    230.0,
+    350.0
+   ],
+   "straight_clear": 2,
+   "tipped_clear": 1
+  },
+  {
+   "angles": [
+    120.0,
+    240.0,
+    0.0
+   ],
+   "straight_clear": 2,
+   "tipped_clear": 1
+  },
+  {
+   "angles": [
+    130.0,
+    250.0,
+    10.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  },
+  {
+   "angles": [
+    140.0,
+    260.0,
+    20.0
+   ],
+   "straight_clear": 3,
+   "tipped_clear": 2
+  }
+ ],
+ "drawing_lines": [
+  "8. Checked in the machine's model (asm_check.py, 2026-12-31): lens ring to the bore 0.75 min; collar to the head 18.6;",
+  "    lid free to 24.5 deg (21 needed); none of 2.2 M straight lines of light get out; a straight key reaches 3 of 3."
+ ],
+ "seconds": 40
+}
