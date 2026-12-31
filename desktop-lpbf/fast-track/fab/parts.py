@@ -1740,67 +1740,114 @@ def port_world(Lv):
 
 
 def mk22_adapter():
-    """SUPERSEDED Dec 29, 2026 (PR 294): MK-22b is redrawn as a plain Ø35 sleeve, sawn across both walls and closed by a
-    bought collar; desktop-lpbf/fast-track/shop/mk-22b/ is the piece now (STEP, drawing, checks), and lo_parts draws
-    it. This builder still makes the boss-and-M4 piece below, so fab/out's records (pieces, cam, programs, setup sheets,
-    the Xometry quote's STEP) keep matching what made them. Don't cut from it.
-
-    collimator adapter on the hurrySCAN's input plate (#348, #363; ft_model draws it with
-    lo_parts.collimator_adapter(), and this is the same piece): L1's fiber ends in IPG's own collimator (Ø27, 27.4 from a
-    calibrated photo: measure it on arrival), which stands vertically on the input plate's Ø48.7 port, so v2's clamp block
-    under the front cross-beam (drawn for the QBH collimator L2, not needed) has nothing to hold. An 84 x 84 x 8 flange
-    (R4 corners) on the plate's 4 tapped holes, measured on a Ø70 circle on the plate's axes (#363,
-    ../cad/vendor/laser-optics/recon/hs25/bp.py, +-0.5; recon/mk22_holes.py checks lo_parts' flange on them), a slit
-    sleeve Ø42 x 28 bored to the collimator with a 3 mm lip and its Ø18 beam hole at the plate, and an M4 clamp boss the
-    sleeve's full length. Part frame: z 0 = the plate face, the sleeve up (+z = world +z); the bore's axis on the part's
-    z axis; +x = world -x (the boss away from the head), +y = world -y (lo_parts' local frame: x = part x, y = -part y,
-    z = -part z)."""
+    """MK-22b, the collimator adapter on the hurrySCAN's input plate (#348, #363; redrawn Dec 29 on PR 294 as a plain
+    sleeve and a bought collar, and here on Dec 31). desktop-lpbf/fast-track/shop/mk-22b/ is its source: mk22b.py writes
+    the drawing (MK-22b.pdf, which governs), the STEP and checks.json; ft_model draws it with lo_parts.collimator_adapter()
+    and collimator_collar(). L1's fiber ends in IPG's own collimator (Ø27, 27.4 +2.1/-1.8 from a calibrated photo:
+    measuring sheet row L8 reads it), which stands vertically on the input plate's Ø48.7 port. An 84 x 84 x 8 flange (R4
+    corners) on the plate's 4 tapped M4 holes, on the flange's x and y axes (70 apart each way from photos, #363,
+    ../cad/vendor/laser-optics/recon/hs25/bp.py, +-0.5; row H1 measures them); a plain Ø35 sleeve, 36 overall, bored to
+    the barrel + 0.03 (+0.02/0) down to a 3 mm lip with the Ø18 beam hole through it; one straight saw cut across both
+    walls in the plane y = 0, from the open end down to 10 above the plate face (2 above the flange); a bought two-piece
+    clamp collar (Climax GM2C-35-B, its two M6 supplied) closes the two fingers on the barrel. Two mill setups and the
+    saw cut. Part frame, as the drawing's: z 0 = the plate face (datum A), the sleeve up (+z = world +z); the bore's axis
+    on the part's z axis (datum B); +x = world -x (along the input stack, away from the head), +y = world -y (lo_parts'
+    local frame: x = part x, y = -part y, z = -part z)."""
     A_ = M.LO.ADAPTER
     fw, t, fr = A_["flange"]                       # 84, 8, R4
-    sd, sl = 42.0, 28.0                            # Ø42 x 28: the old piece's numbers, kept (lo_parts now draws Ø35)
-    hr, lip = A_["holes"], A_["lip"]               # the Ø70 circle's radius 35, the 3 mm lip
+    sd, sl = A_["sleeve"]                          # Ø35 x 28 above the flange: the collar's 35 mm bore
+    hr, lip = A_["holes"], A_["lip"]               # holes A 35 off the axis (70 apart: Blank B's placeholder); the lip
+    kerf, zk = A_["saw"]                           # the saw cut 1.5 wide (the blade's 1.0-1.6), ending 10 above A
+    cb, co, cw = A_["collar"]                      # the bought collar: 35 bore, 57 OD, 15 wide
     ze = t + sl                                    # 36 overall
-    rb = M.LO.COLL["d1"] / 2 + 0.05                # the collimator's Ø27 + 0.10: re-cut to the measured diameter + 0.10
+    # drawn as shop/mk-22b/MK-22b.step is, each toleranced size at the middle of its band (a program cut to the model
+    # lands in it): the sleeve 35.00 -0.02/-0.06; the bore = the barrel (Blank A: the photo's Ø27.0 until row L8 is
+    # read) + 0.03, +0.02/0
+    sleeve_tol, bore_tol = (-0.02, -0.06), (0.02, 0.0)
+    rs = (sd + sum(sleeve_tol) / 2) / 2            # Ø34.96
+    bore_d = M.LO.COLL["d1"] + A_["bore_over"]     # Ø27.03, the placeholder
+    rb = (bore_d + sum(bore_tol) / 2) / 2          # Ø27.04
     xw, yw, zw = port_world(L_BOX)
     zv = port_world(L_CUBE)[2]
-    pc = Piece("MK-22b", "MK-22", "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
-               material="6061-T6511", qty=1, route="CNC mill + saw slit", state="S1",
-               stock="6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a "
-                     "2-1/2 or 3 in. bar no longer covers it)",
-               stock_pn="6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
-               blank=blank_box(-44.45, 44.45, -44.45, 44.45, -2.0, ze + 2.0),
+    pc = Piece("MK-22b", "MK-22", "Collimator adapter on the hurrySCAN's input plate: 84 mm flange, sawn Ø35 sleeve, "
+               "bought collar", material="6061-T6511", qty=1, route="CNC mill + bandsaw cut", state="S1",
+               stock="6061-T6511 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 1-5/8 in. (41.3) long, 39.5 at its shortest: "
+                     "2.45 mm a side over the 84 mm flange; setup A faces 0.108 in. (2.74) off the plate end and setup B "
+                     "about 2.5 off the sleeve end (the shop's setup A sheet, Dec 29). The Jan 4 list buys 4 in. (L042): "
+                     "two blanks",
+               stock_pn="Speedy Metals p-2507 (6061-T6511 3-1/2 in. square bar, cut to length; Jan 4 list line L042)",
+               blank=blank_box(-44.45, 44.45, -44.45, 44.45, -mm(0.108), mm(1.625 - 0.108)),
                pos="part z 0 = the input plate's top face (world z %.1f in S1 to FT-1, %.1f in FT-1V), +z = world +z; "
                    "the bore's axis on the plate's Ø48.7 port at world (%.1f, %.1f); part +x = world -x, +y = world -y"
                    % (zw, zv, xw, yw))
-    pc.solid = rbox(-fw / 2, fw / 2, -fw / 2, fw / 2, 0, t, fr).fuse(cyl(sd / 2, t - 0.01, ze)).fuse(
-        box(19.0, 29.0, -6.0, 6.0, t - 0.01, ze)).clean()
-    pc.bore("beam hole Ø18 through the 3 mm lip", 9.0, 0.0, 0.0, 0.0, lip, axis="+z", tool=2)
-    pc.boss("sleeve Ø42 and clamp boss 10 x 12, the sleeve's full length (round them: down to the flange)",
-            (0.0, sd / 2 - 1.0, ze), t, tool=2)
-    pc.bore("collimator bore %.2f, %.0f deep to the lip" % (2 * rb, ze - lip), rb, 0.0, 0.0, ze, lip, tool=6)
-    pc.hole("A", "clear", "M4", [(hr, 0.0, t), (-hr, 0.0, t), (0.0, hr, t), (0.0, -hr, t)], through=True,
-            note="M4 x 12 SHCS into the input plate's 4 tapped holes round the port, on a Ø70 circle on the flange's "
-                 "axes (measured +-0.5: ../cad/vendor/laser-optics/recon/hs25/bp.py; recon/mk22_holes.py checks the "
-                 "flange on them)")
-    pc.hole("B", "tap", "M4", [(24.0, 6.0, 22.0)], axis="-y", through=True, thread="5",
-            note="clamp screw across the slit: drill 3.3 through both halves, tap through, then open the +y half to 4.5")
-    pc.hole("C", "clear", "M4", [(24.0, 6.0, 22.0)], axis="-y", depth=5.4, tip=False,
-            note="the +y half opened to 4.5 so the screw pulls the halves together")
+    pc.solid = rbox(-fw / 2, fw / 2, -fw / 2, fw / 2, 0, t, fr).fuse(cyl(rs, t - 0.01, ze)).clean()
+    pc.bore("beam hole Ø18 through the 3 mm lip, 0.5 past it (inside the bore, which breaks into it)", 9.0, 0.0, 0.0,
+            0.0, lip + 0.5, axis="+z", tool=2)
+    pc.boss("sleeve Ø35.00 -0.02/-0.06, the collar's seat: round it down to the flange's top (z 8.0)",
+            (0.0, (rb + rs) / 2, ze), t, tool=2)
+    pc.bore("collimator bore %.2f +0.02/0 (the barrel + 0.03: a placeholder on the photo's Ø27.0 until row L8, Blank A, "
+            "is read), %.0f deep to the lip" % (bore_d, ze - lip), rb, 0.0, 0.0, ze, lip, tool=6,
+            finish="rough by helix no larger than Ø25.0, then stop until Blank A is filled in (audit 2 O-8); finish to "
+                   "Blank A + 0.03, +0.02/0 (cut 0.2 under, measure, last pass) with a fine-adjust boring head or a "
+                   "long square end mill, which the DM-1 doesn't have standing (shop/mk-22b/README.md, Tools); corner "
+                   "R0.2 max at the lip; measure it at three heights before unclamping")
+    pc.hole("A", "clear", "M4", [(hr, 0.0, 0.0), (-hr, 0.0, 0.0), (0.0, hr, 0.0), (0.0, -hr, 0.0)], axis="+z",
+            through=True,
+            note="M4 x 12 SHCS into the input plate's 4 tapped holes round the port, on the flange's x and y axes, "
+                 "70.00 apart each way until Blank B (row H1: both spacings and the thread's depth, which sets the "
+                 "screws' length) is filled in; the photos give 70 +-0.5 (../cad/vendor/laser-optics/recon/hs25/bp.py, "
+                 "recon/mk22_holes.py). Drilled from the plate face in setup A (or from the flange's top in setup B); "
+                 "the drawing allows Ø4.5 +0.4/0, so a 3/16 in. drill (4.76) cuts them")
     pc.cam_solid = pc.solid
-    pc.cut(box(13.0, 30.0, -0.75, 0.75, 10.0, ze + 1.0))
-    pc.manual.append(("slit 1.5 wide from the bore out through the boss, 26 long, stopping 2 mm short of the flange "
-                      "(slitting saw or bandsaw)", 10.0))
-    pc.setup("-Z", face=(2, 0.0), outline=(2, -8.3), label="plate face up: face, the beam hole, the flange's outline",
-             hold="vise on the bar's sides")
-    pc.setup("+Z", face=(2, ze), label="sleeve end up: face to 36.0, round the sleeve and boss to the flange, the "
-             "collimator bore, holes A", hold="vise on the flange's edges (8 mm)")
-    pc.setup("+Y", label="boss side up: the clamp-screw hole", hold="vise on the flange's x edges, the sleeve level")
-    pc.tol += ["bore %.2f +0.05/0 (the collimator's Ø27 is from photos: measure the collimator's diameter before "
-               "boring and re-cut to it + 0.10), square to the plate face within 0.05" % (2 * rb),
-               "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)",
-               "holes A on Ø70.0 +-0.1, on the flange's axes (the taps were measured +-0.5: check them on the plate "
-               "before drilling)"]
-    pc.notes += ["the flange overhangs the input plate's edge on part +y (world -y) by 3.3 mm (the plate spans 38.7 / "
+    pc.cut(box(-rs - 1.0, rs + 1.0, -kerf / 2, kerf / 2, zk, ze + 1.0))
+    pc.manual.append(("saw cut, last, after the bore's finish: one straight cut in the plane y = 0 through both walls "
+                      "of the sleeve, from the open end down to 10.0 +0.5/0 above datum A (2 above the flange); vertical "
+                      "bandsaw, the part standing on an x edge of the flange, clamped to an angle plate or in a vise on "
+                      "the saw table, a stop block at 10.0, kerf 1.0 to 1.6. Deburr the cut's faces and the bore, blow "
+                      "out the chips, measure the bore again across and along the cut (at the top and 12 above A), and "
+                      "check the collar still slides on by hand (estimate)", 20.0))
+    pc.setup("-Z", face=(2, 0.0), outline=(2, -10.6), label="plate face up (datum A): face, the Ø18 beam hole, the "
+             "flange's 84 x 84 R4 outline (roughed 10.6 deep, as the shop's sheet), holes A once Blank B is in",
+             hold="vise on the bar's sides, on parallels, about 19 mm standing; X0 Y0 the bar's center, Z0 the raw top "
+                  "(datum A is faced 2.74 below it)")
+    pc.setup("+Z", face=(2, ze), label="sleeve end up: face to 36.0, round the sleeve down to the flange's top (z 8.0), "
+             "rough the bore to Ø25.0, stop for Blank A, finish the bore to the lip (holes A here if setup A didn't)",
+             hold="datum A down on parallels, jaws on the flange's 8 mm edges (soft jaws with a 7 mm step, or parallels "
+                  "leaving 6 to 7 mm in the jaws), light radial cuts; Z0 on datum A; X0 Y0 on the raw bar's sides, then "
+                  "again on the 84 mm edges once the 2.45 mm overhang above them is roughed off")
+    pc.tol += ["bore: Blank A (row L8: the collimator barrel's largest diameter where MK-22b clamps it, to 0.01 mm) + "
+               "0.03, +0.02/0, a hand-sliding fit, never pressed (%.2f on the photo's 27.0; drawn %.2f, mid-band); "
+               "square to datum A within 0.03, Ra 1.6; corner at the lip R0.2 max" % (bore_d, 2 * rb),
+               "lip face, cut with the bore, parallel to datum A within 0.02: it sets the collimator's angle",
+               "plate face (datum A) flat within 0.02 (it seats on the input plate)",
+               "sleeve Ø35.00 -0.02/-0.06 (drawn %.2f), concentric with the bore within 0.05, from the flange to the "
+               "end; fillet at its base R1.6 max" % (2 * rs),
+               "holes A: 4 x Ø4.5 +0.4/0 through, on the x and y axes, centered on the bore within 0.1; their spacing "
+               "both ways is Blank B (row H1)",
+               "saw cut in the plane y = 0 through both walls, to 10.0 +0.5/0 above datum A; kerf 1.0 to 1.6",
+               "outline 84.0 +-0.1 both ways (setup B grips and probes on it); overall 36.0 +-0.1; beam hole Ø18 cut "
+               "0.5 to 2.0 past the lip; ISO 2768-m otherwise"]
+    pc.finish = ("6061: break edges 0.2-0.5, the bore's top edge 0.3-0.5; as machined, Ra 3.2 um unless stated (the bore "
+                 "Ra 1.6); no coating. Nothing may stand proud inside the bore or on the saw cut's faces")
+    pc.notes += ["shop/mk-22b/ governs (README, drawing MK-22b.pdf, MK-22b.step, checks.json): this piece is drawn to "
+                 "its numbers, the sleeve and the bore mid-band as the STEP is; holes A at the 4.5 mm drill, inside the "
+                 "drawing's Ø4.5 +0.4/0 (the STEP draws 4.70). The shop programs it in Mastercam with the DM-1's own "
+                 "tools (listed there); the setups and tools here are the fab model's, for its programs and hours",
+                 "two blanks wait on a measurement: Blank A (row L8) sets the bore and Blank B (row H1) holes A. Until "
+                 "they are filled in, the bore (%.2f) and the holes' 70.00 spacing are placeholders: rough the bore no "
+                 "larger than Ø25.0 and stop" % bore_d,
+                 "bought, with the piece: the collar, Climax Metal Products GM2C-35-B (two-piece, steel, black oxide, "
+                 "%.0f bore, %.0f OD, %.0f wide, two M6 x 16 socket heads supplied; Motion 06174378, on the Jan 4 list as "
+                 "MK22B-COLLAR). Its split on the saw cut, its top face flush with the sleeve's end (z %.0f to %.0f): "
+                 "3.0 mm radially and 9 mm axially clear of the M4 heads, which stay reachable with it on"
+                 % (cb, co, cw, ze - cw, ze),
+                 "the collar's two M6: set 1.00 N·m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25, never "
+                 "over 1.50, under 25.8 (shop/mk-22b/recheck-dec30-torque.md). Never tighten it on an empty sleeve: the "
+                 "collimator goes in first, its face held down on the lip while both screws come up together in 0.25 N·m "
+                 "steps. A 5 mm bit no wider than 8 mm: one screw is 4 to 5 mm from MK-09's flange",
+                 "after the saw cut, if any of the bore's four readings is under the barrel or more than 0.05 over it, "
+                 "stop and ask before the collimator goes in (the torque is worked out for at most 0.05 over)",
+                 "the flange overhangs the input plate's edge on part +y (world -y) by 3.3 mm (the plate spans 38.7 / "
                  "42.3 mm either side of the port there); nothing of the stack is under the overhang"]
     pc.changes += ["#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which "
                    "the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input "
@@ -1809,7 +1856,16 @@ def mk22_adapter():
                    "flange's axes that #363 measured on the plate (was 56 x 56 on an estimated 44 mm square); the stock "
                    "goes from a 2-1/2 in. square bar to 3-1/2 in.; the port moved with #363's three-photo fit of the "
                    "input stack and the head's 4.6 mm rise (pos above). The collimator's diameter is still from photos: "
-                   "measure it before boring"]
+                   "measure it before boring",
+                   "Dec 31, 2026: redrawn to match shop/mk-22b (PR 294's Dec 29 redraw): a plain Ø35.00 -0.02/-0.06 "
+                   "sleeve, the collar's seat, replaces the Ø42 slit sleeve and its 10 x 12 clamp boss; one saw cut "
+                   "across both walls in the plane y = 0, down to z 10.0, replaces the 1.5 slit through the boss; a "
+                   "bought two-piece collar (Climax GM2C-35-B) closes it. Holes B and C (the M4 x 12 across the slit, "
+                   "the fifth M4) and setup C are gone: the collar's two M6 come with it. The bore is the barrel + 0.03, "
+                   "+0.02/0 (was + 0.10, +0.05/0: the collar closes a much stiffer sleeve than the M4 did). Holes A are "
+                   "drilled from the plate face in setup A, as the shop's sheet has them. The blank is sawn 41.3 long "
+                   "(1-5/8 in., the shop's setup A sheet; was 40). The sleeve and the bore are drawn mid-band, as the "
+                   "STEP is"]
     return pc
 
 
@@ -3435,6 +3491,9 @@ def bought_frame():
         ("12 mm post (M6 / M4) and right-angle post clamp", 1, "", "camera post and arm (MK-20)", "Thorlabs class, "
          "PN not read"),
         ("M5 SHCS with bonded seals", 4, "M5 x 25", "gland to the deck through the box floor (MK-07)", "estimate"),
+        ("two-piece clamp collar, 35 mm bore, 57 OD, 15 wide, steel, black oxide, 2 x M6 x 16 SHCS supplied (Climax "
+         "Metal Products GM2C-35-B; Motion 06174378)", 1, "", "closes MK-22b's sawn sleeve on the collimator: its split "
+         "on the saw cut, its top flush with the sleeve's end", "shop/mk-22b (Jan 4 list, MK22B-COLLAR)"),
     ]
     return rows
 

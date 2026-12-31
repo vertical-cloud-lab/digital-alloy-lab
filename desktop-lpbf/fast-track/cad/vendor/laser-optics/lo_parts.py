@@ -716,7 +716,7 @@ def collimator_adapter():
     above the flange). A bought two-piece collar (collimator_collar()) closes the two fingers. Local frame as
     ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve toward -z; local x along the
     stack's s (away from the head), y along v. Was a Ø42 sleeve with an M4 clamp boss and a slit (#364); fab/parts.py's
-    mk22_adapter() still draws that piece (superseded)."""
+    mk22_adapter() draws this piece too since Dec 31 (from shop/mk-22b/)."""
     C, A = COLL, ADAPTER
     fw, ft, fr = A["flange"]
     sd, sh = A["sleeve"]

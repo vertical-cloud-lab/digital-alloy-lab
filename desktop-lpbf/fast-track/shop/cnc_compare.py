@@ -72,7 +72,7 @@ SCS_CSV = OUT / "sendcutsend-cnc-2026-12-16.csv"
 REQUOTE_CSV = OUT / "xometry-requote-2026-12-17.csv"
 CNC = ("ST-25Y", "DM-1", "VF-4")
 ANODIZE_BD = 0      # 0: anodize after first tracks (a decision to confirm; see the docstring)
-KEEP = {"MK-22b": "its bore is cut to the collimator's measured diameter + 0.10 (the drawing), and the collimator comes "
+KEEP = {"MK-22b": "its bore is cut to the collimator's largest measured diameter + 0.03 (the drawing), and the collimator comes "
                   "with the laser (L1, about Dec 30)"}
 
 

@@ -8,7 +8,7 @@ Dates count BYU's ordering lag (`byu_orders.py`, Sterling's comment of Dec 17): 
 |---|---|---:|---|---|---|---|---|
 | MK-09c Angle brackets, plates to the cross-beams… | S1 | 4 | ±.005″ (standard) | 1.8 / 3.7 / 5.2 h, Wed Jan 6 | $531.28, Wed Dec 23 | $313.60 standard, about Mon Jan 4 | **SendCutSend now**: holds its tolerances and arrives Wed Dec 23, before Jan 4 (Xometry's economy is $183 but arrives about Jan 7) |
 | MK-09g Head-plate gussets over the input stack… | S1 | 2 | ±.005″ (standard) | 2.0 / 4.9 / 7.2 h, Wed Jan 6 | $96.08, Wed Dec 23 | $264.42 standard, about Mon Jan 4 | **SendCutSend now**: holds its tolerances and arrives Wed Dec 23, before Jan 4 |
-| MK-22b Collimator adapter on the hurrySCAN's input… | S1 | 1 | ±.0005″ x1 | 2.3 / 5.2 / 7.6 h, Wed Jan 6 | $381.05, Wed Dec 23 (holds only ±.005″; the drawing has ±.0005″ on 1 feature) | $466.88 standard, about Mon Jan 4 | **make in January**: its bore is cut to the collimator's measured diameter + 0.10 (the drawing), and the collimator comes with the laser (L1, about Dec 30) |
+| MK-22b Collimator adapter on the hurrySCAN's input… | S1 | 1 | ±.0005″ x1 | 2.1 / 4.0 / 5.7 h, Wed Jan 6 | $381.05, Wed Dec 23 (holds only ±.005″; the drawing has ±.0005″ on 1 feature) | $466.88 standard, about Mon Jan 4 | **make in January**: its bore is cut to the collimator's largest measured diameter + 0.03 (the drawing), and the collimator comes with the laser (L1, about Dec 30) |
 | MK-02a Window ring Ø120, Ø100.5 seat (box) | S2 | 1 | ±.0005″ x1 | 2.7 / 4.6 / 10.3 h, Thu Jan 7 | $400.51, Wed Dec 23 (holds only ±.005″; the drawing has ±.0005″ on 1 feature) | $195.81 economy, about Tue Jan 5 | **Xometry now**: economy arrives about Tue Jan 5 for $196; the shop would finish it Thu Jan 7, after Jan 6, for 4.6 h |
 | MK-02b Window retaining flange Ø120… | S2 | 1 | ±.001″ x2 | 1.9 / 3.9 / 5.5 h, Thu Jan 7 | $392.29, Wed Dec 23 (holds only ±.005″; the drawing has ±.001″ on 2 features) | $194.57 economy, about Tue Jan 5 | **Xometry now**: economy arrives about Tue Jan 5 for $195; the shop would finish it Thu Jan 7, after Jan 6, for 3.9 h |
 | MK-10a Beam tube center section, long (box), Ø95… | S2 | 1 | ±.002″ x4 | 3.3 / 6.6 / 9.6 h, Thu Jan 7 | $871.83, Mon Dec 28 (holds only ±.005″; the drawing has ±.002″ on 4 features) | $1,018.49 standard, about Tue Jan 5 | **make in January**: the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs about $1,000 |
@@ -29,7 +29,7 @@ Dates count BYU's ordering lag (`byu_orders.py`, Sterling's comment of Dec 17): 
 - **Xometry now:** MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03: about $1,500 at FT-1's quantities (each piece's price is in the table), in hand Tue Jan 5.
 - **SendCutSend now, on Sterling's card (placed Thu Dec 17):** $627, in hand Tue Dec 22.
 - **Xometry now, on Sterling's card (placed Thu Dec 17):** about $1,500, in hand Mon Jan 4 (the cheapest tiers still in time from Thursday).
-- **Made in 117 EB from Jan 6:** MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a, MK-15c: 39.5 h expected.
+- **Made in 117 EB from Jan 6:** MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a, MK-15c: 38.3 h expected.
 
 ## How each piece was called
 

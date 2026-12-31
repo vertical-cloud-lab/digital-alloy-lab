@@ -31,7 +31,7 @@ hours, shop plan and voxel check are in [`out/v1/`](out/v1/). See [Round 3](#rou
 [FT-1T3](#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b).
 
 > [!WARNING]
-> **MK-22b was redrawn on Dec 29 (PR 294)** as a plain Ø35 sleeve, sawn across both walls and closed by a bought two-piece collar. The piece described below, its programs (`gcode/MK-22b_*.ngc`), its setup sheet and `out/xometry/step/MK-22b-pr364.step` are the superseded boss-and-M4 design. `drawings/MK-22b.pdf` is now a copy of the new drawing. The source is [`../shop/mk-22b/`](../shop/mk-22b/README.md).
+> **MK-22b was redrawn on Dec 29 (PR 294)** as a plain Ø35 sleeve, sawn across both walls and closed by a bought two-piece collar. The source is [`../shop/mk-22b/`](../shop/mk-22b/README.md). Since Dec 31 `parts.py` draws the same piece, and what it feeds here is regenerated: its record in `out/pieces.json`, two programs (`gcode/MK-22b_A.ngc` and `_B.ngc`; setup C is gone), the voxel check, the hours, the plan, the setup sheets and the tables below (expected 4.0 h, was 5.2). Those two programs are the fab model's FreeCAD estimate, not the shop's program: their bore helix cuts the placeholder Ø27.04 with no stop for Blank A. The shop programs the piece in Mastercam from `../shop/mk-22b/`. The #348/#363 paragraph below and `out/xometry/step/MK-22b-pr364.step` still describe the superseded boss-and-M4 piece. `drawings/MK-22b.pdf` is a copy of the shop's drawing, not drawn by `drawings.py`.
 
 **#348, #363 (2026-12-10, 11): MK-22b is the collimator adapter on the hurrySCAN's input plate.** The laser's fiber
 ends in IPG's own collimator, which stands vertically on the input plate's port, so round 3's clamp block under the
@@ -184,13 +184,13 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
 <!-- T3_STATES -->
 | State | Pieces, round 3 -> now | This state, low / expected / high h, round 3 -> **now** | Cumulative (the machine), low / expected / high h, round 3 -> **now** | Reviewed, cumulative: machinist / with a student, h, round 3 -> **now** | Outside (not in the hours) |
 |---|---|---|---|---|---|
-| S1 | 10 -> 11 | 19.3 / 45.8 / 62.8 -> **20.9 / 49.3 / 67.8** | 19.3 / 45.8 / 62.8 -> **20.9 / 49.3 / 67.8** | 27-35 / 32-44 -> **29-38 / 35-47** | - |
-| S2 | 8 -> 7 | 15.5 / 29.1 / 45.1 -> **14.9 / 27.7 / 43.2** | 34.8 / 74.9 / 107.8 -> **35.8 / 77.0 / 111.0** | 46-59 / 56-75 -> **48-61 / 58-78** | - |
-| FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **36.0 / 61.2 / 98.7** | 65.9 / 133.1 / 202.4 -> **71.7 / 138.2 / 209.6** | 86-111 / 105-145 -> **95-127 / 116-170** | - |
-| FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **87.8 / 171.9 / 256.9** | 107-137 / 129-177 -> **116-155 / 141-203** | - |
-| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.5 / 90.3 / 139.6** | - -> **132.4 / 262.2 / 396.4** | - -> **175-234 / 213-308** | $350-1,250 |
-| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.5** | 99.3 / 199.8 / 295.9 -> **120.4 / 234.8 / 348.3** | 132-173 / 161-228 -> **160-214 / 195-283** | - |
-| every piece | 47 -> 79 | | 99.3 / 199.8 / 295.9 -> **164.9 / 325.2 / 487.9** | | |
+| S1 | 10 -> 11 | 19.3 / 45.8 / 62.8 -> **20.7 / 48.1 / 65.9** | 19.3 / 45.8 / 62.8 -> **20.7 / 48.1 / 65.9** | 27-35 / 32-44 -> **29-37 / 35-47** | - |
+| S2 | 8 -> 7 | 15.5 / 29.1 / 45.1 -> **14.9 / 27.7 / 43.2** | 34.8 / 74.9 / 107.8 -> **35.6 / 75.8 / 109.1** | 46-59 / 56-75 -> **48-60 / 57-77** | - |
+| FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **36.0 / 61.2 / 98.7** | 65.9 / 133.1 / 202.4 -> **71.6 / 137.0 / 207.8** | 86-111 / 105-145 -> **94-127 / 116-169** | - |
+| FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **87.7 / 170.7 / 255.0** | 107-137 / 129-177 -> **116-154 / 141-203** | - |
+| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.5 / 90.3 / 139.6** | - -> **132.2 / 261.0 / 394.6** | - -> **175-234 / 213-307** | $350-1,250 |
+| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.5** | 99.3 / 199.8 / 295.9 -> **120.2 / 233.6 / 346.5** | 132-173 / 161-228 -> **159-213 / 195-282** | - |
+| every piece | 47 -> 79 | | 99.3 / 199.8 / 295.9 -> **164.8 / 324.0 / 486.0** | | |
 <!-- /T3_STATES -->
 
 The pieces added or changed since round 3:
@@ -228,7 +228,7 @@ The pieces added or changed since round 3:
 | MK-19b | Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along the camera's axis, window seat, SM1 thread for the FESH1000 (2: 33.9 deg box door, 24.8 deg cube) | FT-0 | lathe + sine plate on the mill | 0 / 0 | 0.0 / 0.0 | 3.4 | **3.4** | 4.5 | new |
 | MK-21a | Light-port block: 46 x 46 x 6 flange, Ø36 boss bored Ø22 along the light's axis, window seat, SM1 thread for the FESH1000 and the LED's SM1T2 (2: 15 deg MON2, 30 deg MON3; the box's walls, then the cube's plates) | FT-0 | lathe + sine plate on the mill | 0 / 0 | 0.0 / 0.0 | 3.5 | **3.5** | 4.7 | new |
 | MK-20c | Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube) | FT-0 | lathe + sine vise | 0 / 2 | 0.0 / 0.0 | 3.5 | **3.4** | 5.3 | 2.9 (FT-0; Scheimpflug wedges, C-mount (2: 2.96 deg box, 2.34 deg cube)) |
-| MK-22b | Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve | S1 | CNC mill + saw slit | 3 / 0 | 9.8 / 11.4 | 2.3 | **5.2** | 7.6 | 6.6 (S1; Collimator clamp block, hung under the front cross-beam) |
+| MK-22b | Collimator adapter on the hurrySCAN's input plate: 84 mm flange, sawn Ø35 sleeve, bought collar | S1 | CNC mill + bandsaw cut | 2 / 0 | 10.7 / 11.6 | 2.1 | **4.0** | 5.7 | 6.6 (S1; Collimator clamp block, hung under the front cross-beam) |
 | MK-24 | T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | CNC mill + wire EDM (outside service, estimate) (outside: 6-16 days) | 4 / 0 | 6.1 / 10.2 | 3.2 | **7.3** | 10.7 | new |
 | MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0.0 / 0.0 | 2.3 | **2.2** | 3.5 | new |
 | MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | CNC mill | 3 / 0 | 7.3 / 8.6 | 2.4 | **5.5** | 13.3 | new |
@@ -261,19 +261,19 @@ working days (low / expected / high) after the block's own milling.
 <!-- T3_PLAN -->
 | Hours | People | Variant | Pieces done, working day (need): S1 | S2 | FT-0 | FT-1 | FT-1V | FT-1T3 pieces / T3 block back from EDM | Milestones, weeks: S1 / S2 / FT-0 tracks / FT-1 coupons / FT-1V coupons |
 |---|---:|---|---|---|---|---|---|---|---|
-| low | 1 | – | 2.7 (4) | 4.5 (5.5) | 9.0 (10) | 11.0 (12) | 15.1 (17) | 20.6 / 22.2 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
+| low | 1 | – | 2.7 (4) | 4.5 (5.5) | 8.9 (10) | 11.0 (12) | 15.0 (17) | 20.6 / 22.2 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
 | low | 2 | – | 1.9 (4) | 2.5 (5.5) | 5.0 (10) | 5.5 (12) | 11.6 (17) | 9.9 / 13.8 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
-| low | 3 | – | 1.7 (4) | 2.1 (5.5) | 5.1 (10) | 5.1 (12) | 11.3 (17) | 6.7 / 11.1 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
-| expected | 1 | – | **6.2** (4) | **9.6** (5.5) | **17.3** (10) | **21.5** (12) | **29.3** (17) | 40.6 / 42.7 | **1.8** / **2.5** / **4.0** / **5.7** / **6.1** / **6.9** |
-| expected | 2 | – | 3.2 (4) | 4.8 (5.5) | 8.7 (10) | 10.9 (12) | 14.8 (17) | 20.5 / 27.3 | 1.4 / 1.6 / 2.3 / 3.6 / 4.0 / 4.2 |
-| expected | 3 | – | 2.4 (4) | 3.5 (5.5) | 5.9 (10) | 7.4 (12) | 11.7 (17) | 13.7 / 21.3 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
-| high | 1 | – | **8.5** (4) | **13.9** (5.5) | **26.2** (10) | **32.1** (12) | **43.5** (17) | 61.0 / 62.9 | **2.3** / **3.4** / **5.8** / **7.8** / **8.2** / **9.7** |
-| high | 2 | – | **4.5** (4) | **7.0** (5.5) | **13.1** (10) | **16.3** (12) | **22.0** (17) | 30.6 / 40.1 | **1.5** / **2.0** / **3.2** / **4.7** / **5.1** / **5.4** |
-| high | 3 | – | 3.3 (4) | 5.0 (5.5) | 9.0 (10) | 11.2 (12) | 14.7 (17) | 20.6 / 32.0 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
-| expected | 1 | FT-1 plates out | **6.2** (4) | **9.6** (5.5) | **17.3** (10) | **20.8** (12) | **28.7** (17) | 40.0 / 42.0 | **1.8** / **2.5** / **4.0** / **5.6** / **6.0** / **6.7** |
-| expected | 2 | FT-1 plates out | 3.2 (4) | 4.8 (5.5) | 8.7 (10) | 10.7 (12) | 14.5 (17) | 20.2 / 26.9 | 1.4 / 1.6 / 2.3 / 3.5 / 4.0 / 4.2 |
-| expected | 2 | stock day 2 | 4.0 (4) | 4.8 (5.5) | 8.7 (10) | 10.9 (12) | 14.8 (17) | 20.5 / 27.3 | 1.4 / 1.6 / 2.3 / 3.6 / 4.0 / 4.2 |
-| expected | 3 | stock day 2 | 3.5 (4) | 4.2 (5.5) | 5.9 (10) | 7.4 (12) | 11.7 (17) | 13.7 / 21.3 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
+| low | 3 | – | 1.7 (4) | 2.1 (5.5) | 5.0 (10) | 5.1 (12) | 11.3 (17) | 6.7 / 11.1 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
+| expected | 1 | – | **6.0** (4) | **9.5** (5.5) | **17.1** (10) | **21.3** (12) | **29.2** (17) | 40.5 / 42.5 | **1.8** / **2.5** / **4.0** / **5.7** / **6.1** / **6.8** |
+| expected | 2 | – | 3.1 (4) | 4.8 (5.5) | 8.6 (10) | 10.9 (12) | 14.8 (17) | 20.4 / 27.2 | 1.4 / 1.6 / 2.3 / 3.6 / 4.0 / 4.2 |
+| expected | 3 | – | 2.3 (4) | 3.4 (5.5) | 5.8 (10) | 7.3 (12) | 11.7 (17) | 13.6 / 21.3 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
+| high | 1 | – | **8.2** (4) | **13.6** (5.5) | **26.0** (10) | **31.9** (12) | **43.3** (17) | 60.7 / 62.7 | **2.2** / **3.3** / **5.8** / **7.8** / **8.2** / **9.7** |
+| high | 2 | – | **4.2** (4) | **6.9** (5.5) | **13.0** (10) | **16.2** (12) | **21.9** (17) | 30.5 / 40.0 | 1.4 / **2.0** / **3.2** / **4.6** / **5.0** / **5.4** |
+| high | 3 | – | 3.1 (4) | 5.0 (5.5) | 8.8 (10) | 11.0 (12) | 14.6 (17) | 20.5 / 31.9 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
+| expected | 1 | FT-1 plates out | **6.0** (4) | **9.5** (5.5) | **17.1** (10) | **20.7** (12) | **28.5** (17) | 39.8 / 41.9 | **1.8** / **2.5** / **4.0** / **5.5** / **5.9** / **6.7** |
+| expected | 2 | FT-1 plates out | 3.1 (4) | 4.8 (5.5) | 8.6 (10) | 10.7 (12) | 14.4 (17) | 20.1 / 26.9 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
+| expected | 2 | stock day 2 | 3.9 (4) | 4.8 (5.5) | 8.6 (10) | 10.9 (12) | 14.7 (17) | 20.4 / 27.2 | 1.4 / 1.6 / 2.3 / 3.6 / 4.0 / 4.2 |
+| expected | 3 | stock day 2 | 3.5 (4) | 4.1 (5.5) | 5.8 (10) | 7.3 (12) | 11.7 (17) | 13.6 / 21.3 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
 | *network as drawn* | | | 3.6 | 5.5 | 10 | 12 | 15.1 | - | 1.4 / 1.7 / 2.6 / 3.8 / 4.2 / 4.4 |
 <!-- /T3_PLAN -->
 
@@ -325,7 +325,7 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-13 | 2 | 0.52 | 35.1 of 35.2 (99.8 %) | 0.000 (0.00) | 0.000 (1.04) | 0.0 | 0 | 4.6 / 4.6 / 6.0 |
 | MK-14 | 2 | 0.52 | 7.1 of 7.2 (99.7 %) | 0.000 (0.00) | 0.000 (1.04) | 0.0 | 0 | 2.9 / 2.9 / 3.8 |
 | MK-15c | 4 | 0.24 | 46.7 of 48.1 (97.1 %) | 0.000 (0.24) | 0.040 (1.06) | 0.0 | 0 | 19.9 / 19.5 / 26.1 |
-| MK-22b | 3 | 0.31 | 236.2 of 236.6 (99.9 %) | 0.000 (0.31) | 0.019 (1.25) | 0.0 | 0 | 9.8 / 9.8 / 11.4 |
+| MK-22b | 2 | 0.32 | 260.2 of 260.8 (99.8 %) | 0.000 (0.31) | 0.000 (0.63) | 0.0 | 0 | 10.7 / 10.7 / 11.6 |
 | MK-24 | 4 | 0.39 | 138.2 of 138.2 (100.0 %) | 0.000 (0.00) | 0.000 (0.78) | 0.0 | 0 | 6.1 / 6.1 / 10.2 |
 | MK-25 | 3 | 0.26 | 41.0 of 41.2 (99.5 %) | 0.000 (0.26) | 0.000 (0.73) | 0.0 | 0 | 7.3 / 7.1 / 8.6 |
 | MK-26 | 2 | 0.20 | 28.9 of 28.9 (99.9 %) | 0.000 (0.00) | 0.000 (0.55) | 0.0 | 0 | 1.5 / 1.5 / 2.2 |
@@ -341,7 +341,7 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-29c | 3 | 0.12 | 0.1 of 0.1 (99.9 %) | 0.000 (0.00) | 0.000 (0.24) | 0.0 | 0 | 0.2 / 0.2 / 0.4 |
 | MK-29d | 1 | 0.12 | 2.3 of 2.5 (93.5 %) | 0.000 (0.00) | 0.031 (0.48) | 0.0 | 0 | 0.2 / 0.2 / 0.3 |
 | MK-30 | 2 | 0.14 | 15.1 of 15.2 (99.2 %) | 0.000 (0.00) | 0.000 (0.54) | 0.0 | 0 | 1.3 / 1.3 / 1.7 |
-| **All** | 115 | | | | | | | **438.9 / 435.6 / 599.8** |
+| **All** | 114 | | | | | | | **439.8 / 436.5 / 600.1** |
 <!-- /T3_SIM -->
 
 **What the fab still does differently from `ft_model.py`** (94e5d3f; each piece's `changes` gives the reason). CAD
