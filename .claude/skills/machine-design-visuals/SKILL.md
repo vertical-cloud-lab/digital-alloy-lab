@@ -1,148 +1,139 @@
 ---
 name: machine-design-visuals
-description: Designs and checks a lab machine before it is built, and makes the visuals that show it. Covers a parametric CAD model assembled part by part, exact interference sweeps, CalculiX FEA (stress, modes, heat), OpenFOAM gas flow, LIGGGHTS powder spreading, robot operations in MuJoCo and FCL, laser spot size, melt-pool estimates checked against published tracks, and an exhaustive interlock-logic check, each with its render, GIF, plot or table, all on a CPU-only 4-core CI runner. Use when asked to design or check a machine before parts are bought, to show how it would be built, used or tended by robots, or to run simulations that catch wrong numbers early. The worked example is a desktop laser powder bed fusion (LPBF) machine.
+description: Plans and runs the design checks on a machine or apparatus before parts are bought or made (a furnace, gas manifold, press, vacuum chamber, motion stage, robot-tended module), and makes the plots and renders that show each check. Keeps one parameter source that every analysis reads, chooses which analyses the design needs and orders them cheapest and most likely to fail first, writes pass criteria before computing, gets a second route for any number a decision rests on, re-runs every check after a change, and labels what is only an estimate. Use when asked to check, size, simulate or review a design before ordering, or to re-check one after it changed. Not for equipment already built and measured, a room or facility layout, or a render with no design question.
 ---
 
-# Machine design visuals, before anything is built
+# Checking a machine design before buying parts
 
-How one lab had Claude Code design, draw and check a desktop LPBF machine in comment-triggered GitHub Actions runs
-(2026-11-13 to 11-30; vertical-cloud-lab/digital-alloy-lab issue #260 and PRs #266, #281 and #294), written from the
-record: prompts, Actions logs, commits and corrections. Nothing was built, quoted
-by a shop or reviewed by a laser safety officer, and no model was checked against hardware. Every number is a design
-estimate. The visuals were in the lab's MRS 2026 talk (https://sgbaird.github.io/mrs-2026/, "An agent-designed desktop
-LPBF machine", 19:36–26:47). For general CAD renders and how to ask for a visual, use byu-vcl's `cad-renders` and
-`visual-requests` skills ([byu-vcl PR 491](https://github.com/vertical-cloud-lab/byu-vcl/pull/491)); this one keeps to
-what was specific to this machine.
+A design on paper goes wrong in a few predictable ways: a number computed from an older version of the design,
+a pass mark chosen after the result was in, a single calculation nobody cross-checked, a modeling shortcut that
+hid the failure, and an estimate reported as if it were measured. Each step below guards against one of these.
+Most of it was learned on one machine ([example-lpbf.md](example-lpbf.md)), so treat it as a checklist to
+adapt, not settled practice.
 
-This is a snapshot of the record as of 2026-12-02. Where it disagrees with the current code, the CAD model or a newer
-instruction, follow those and say which one you followed. **Not for** a part that is already built and measured (work
-from the measurements), or a render of existing CAD with no design question (byu-vcl's `cad-renders`).
+**Not for:** troubleshooting equipment that exists (work from its measurements and logs), planning a room or
+work cell, or rendering finished CAD with no question attached.
 
-## What you need
+## Workflow
 
-- **Compute:** 4 cores and 15 GB RAM, no GPU, if every heavy job runs under a memory cap. Without caps the runner was
-  killed at 86 min ([failure-modes.md](failure-modes.md) §1).
-- **Software:** Python 3.12 venv with the pinned [requirements](tools-and-versions.md#python-packages-pinned-as-committed)
-  (CadQuery 2.8, gmsh, trimesh, manifold3d, python-fcl, MuJoCo 4.0.1, CoACD, pyvista, imageio-ffmpeg); `calculix-ccx`
-  (2.21) and Xvfb from apt; OpenFOAM v2406 as the Docker image `opencfd/openfoam-run:2406`; LIGGGHTS 3.8 (install
-  route not recorded). See [tools-and-versions.md](tools-and-versions.md).
-- **Time:** most single cases take 1–25 min (a cold MuJoCo convex decomposition took 57); a round that re-runs
-  everything and renders took 1–6 h of agent time.
+Copy this into your notes and tick it off:
 
-## The recipe
+```
+- [ ] 1. Requirements and worst cases written down, each input with its source
+- [ ] 2. One parameter source; diff it against the last checked version
+- [ ] 3. Failure modes listed; analyses chosen and ordered
+- [ ] 4. Pass criteria written before computing
+- [ ] 5. Cheapest checks first; a second route for every number a decision rests on
+- [ ] 6. Every check re-run on the current parameters
+- [ ] 7. Report: verdict per check, estimates labeled, what wasn't checked, what to measure at first use
+```
 
-Each analysis imports the CAD from step 1, so a design change re-runs everywhere. Each writes a Markdown table of its
-numbers next to its pictures (`analysis/out/<model>/`).
+### 1. Requirements and worst cases
 
-1. **One parametric CAD model.** CadQuery; `build()` returns named parts carrying a material, mass, BOM line, assembly
-   step and explode offset; bought parts are drawn to vendor dimensions and checked by volume against the vendor's
-   CAD, which isn't committed. "no illustrative parts" was a correction. → [cad-assembly.md](cad-assembly.md)
-2. **An exact interference sweep** over every machine state and motion sweep, for each configuration (three plate
-   sizes here): mesh booleans, confirmed by exact OpenCascade booleans; zero is the pass. The first layout had about 20
-   clashes, one a door hinge angle with the wrong sign. → [mujoco-module-swap.md](mujoco-module-swap.md)
-3. **Structural and modal FEA** of what holds vacuum, carries optics or spreads powder: gmsh C3D10 meshes straight
-   from the CAD solids, CalculiX, one case per process, criterion written into the result table. The first layout's
-   optics bridge was 79 Hz against a 100 Hz limit. That limit is a rule of thumb, with no published value for LPBF
-   optics mounts, and a galvo's scan and hatch rates can excite tens to hundreds of hertz, so compare the modes with
-   those too. → [fea-calculix.md](fea-calculix.md)
-4. **Thermal models** of anything heated, with the laser's absorbed power as a load (axisymmetric CAX8 in CalculiX).
-   They changed the heaters (1–2 × 40 W never reach 200 °C) and the plate clearance (−36 µm hot). → [fea-calculix.md](fea-calculix.md)
-5. **Gas flow over the work zone:** OpenFOAM simpleFoam (k-ω SST) on a blockMesh box grid built from the CAD's
-   parameters. At the design point the plate averaged 1.5 m/s and none of it reached the 2.5 m/s target. The target
-   fits the literature: porosity rose steeply at 2 m/s and below in Reijonen et al. 2020, and near 4 m/s the gas starts
-   lifting powder. Published velocities are taken at different heights, so give the height with every velocity.
-   → [cfd-openfoam.md](cfd-openfoam.md)
-6. **Powder spreading:** LIGGGHTS DEM of one blade pass on a 0.4 mm periodic slice, gap × speed × cohesion, 11 cases.
-   It showed the FEA's 10 N blade load was far above any spreading load, so 10 N was re-read as a jam load. The one
-   measured study found about 0.04–0.3 N on a blade this long: 35–240 × below 10 N, not the DEM's ~1000 ×, so the
-   DEM's millinewtons may be low. → [dem-liggghts.md](dem-liggghts.md)
-7. **Every operation a robot or person must do,** trying up to 12 places the robot could stand: a UR12e on a MiR250 swapping
-   the build module, emptying the jar, opening the door. MuJoCo for joint sweeps, door drop and transit; FCL, IK and
-   RRT-Connect for the arm, audited every frame. → [mujoco-module-swap.md](mujoco-module-swap.md)
-8. **The beam path:** Gaussian (M²) spot from fibre to plate, focus shift through the window and cover slide (3.58 mm
-   here), apertures against the scan field. The planned collimator gave 48 µm, not 75; a 2.5 mm one (96 µm) was
-   chosen. An `assert` ties the CAD's lens height to the computed shift. → [optics-spot.md](optics-spot.md)
-9. **The melt pool,** checked against published single tracks before trusting a power and speed. A 3D conduction
-   solve matched six AlSi10Mg track widths within −9 to +10 %, where Rosenthal and Eagar–Tsai were 14–44 % too narrow at 0.917 m/s;
-   a second run fitted Eagar–Tsai's absorptivity (0.20) to 15 tracks (rms log error 0.17). The first comparison isn't
-   like for like: the 3D model's A (0.35) was fitted to those widths, while the scaling laws took a lower A. Both
-   values sit in the 0.17–0.36 measured for AlSi10Mg in conduction mode, and A roughly triples once a track keyholes,
-   so don't carry one A across 100–500 W. For AlSi10Mg keyhole limits use Patel et al. 2022's Ke bands, not Gan's
-   Ke > 6. → [melt-pool.md](melt-pool.md)
-10. **The safety logic:** every input combination (2^24 cases; 0.64 s with numpy when re-run for this skill) and every single fault (49).
-    The first version failed twice, which added a second servo contactor and a relay cross-check. A relay-chain model
-    found two lid switches in series hide each other's faults: the fault masking that ISO/TR 24119 describes.
-    → [interlock-check.md](interlock-check.md)
-11. **The build animation and the robot-build video, then an audit of what was drawn,** frame by frame (body pairs
-    deeper than 1.5 mm, camera cuts per minute, pan speed, foot slip), before upload. → [cad-assembly.md](cad-assembly.md)
+- Write the operating envelope and the **worst credible case**, not only nominal: the highest supply pressure
+  (relief setting or a failed-open regulator), the actual outlet voltage and circuit rating, the hottest
+  ambient, a stuck switch, a full-speed collision. Most failures in service are worst cases nobody wrote down.
+- Give every input its source next to the number: datasheet, standard, measurement, vendor quote, or estimate.
+  Use the parts you would actually buy, with their real ratings and dimensions, not stand-ins.
+- Check early whether the requirements can all be met together (force against die strength, power against
+  heat loss, size against the bench). If not, say so with the numbers and the options. Changing a requirement
+  is the owner's decision; don't quietly bend one.
 
-After each design change, re-run the suite in sequence, each step under its own memory cap:
-[`rerun_all.sh`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/rerun_all.sh)
-(19 steps). Full re-runs found stale committed numbers more than once (lid safety factor 18 → 5.8, blade sag 3.4 →
-5.1 µm, now over its limit).
+### 2. One parameter source
 
-## Don'ts (each one cost a run here)
+- Keep every dimension, material and setting in one file or parametric model. Every analysis, table and
+  picture reads it; none keeps its own copy of a number. Typed-in copies go stale silently: in the example,
+  a flow model kept drawing an outlet at its old end after a redesign.
+- Stamp each result with the version or hash of the parameters it used. A result with no stamp, or an older
+  one, is stale until re-run.
+- When the design changes, diff the parameter files, not only the changelog. Changelogs leave things out.
 
-- Don't run two heavy solvers or renderers without memory caps. The runner was killed at 86 min
-  ([failure-modes.md](failure-modes.md) §1).
-- Don't type geometry into an analysis. Import it from the CAD model, or a re-run quietly repeats an old layout (§10).
-- Don't trust a number from one route only. Most of the wrong numbers in the
-  [table](failure-modes.md#wrong-numbers-the-checks-caught) were caught by a second route.
-- Don't draw illustrative parts or made-up motion where vendor CAD or recorded data exist (§13).
-- Don't call anything built, measured, quoted or approved by a laser safety officer. Every number here is a design
-  estimate.
-- Don't leave results only in `/tmp`, which dies with the runner. Push as you go (§7).
+### 3. Choose the analyses and their order
 
-## How each visual was made
+List the ways this machine could fail (break, leak, burst, overheat, fall short on power or flow, collide,
+resonate, hurt someone), then pick the check that would catch each one. Typical pairs:
 
-- **Stills, FEA contours, robot GIFs, build frames:** pyvista `Plotter(off_screen=True)` under
-  `xvfb-run -a -s "-screen 0 1920x1080x24"`, software OpenGL (Mesa llvmpipe, per the code comments), no GPU. FEA renders run in a child
-  process so VTK's memory never adds to a solve.
-- **CFD sections, DEM side views, thermal maps:** matplotlib (Agg). CFD fields read with pyvista's OpenFOAM reader; no
-  ParaView. DEM GIF: 40 matplotlib frames, 64-colour Pillow palette, 120 ms a frame.
-- **Videos:** frames piped to ffmpeg/libx264 (imageio-ffmpeg's binary when the runner had none). Build animation
-  v1–v3: 880×540, 9 fps, CRF 24. Version 4: 3840×2160, 18 fps, CRF 14, 3,132 frames, 62 min in four processes.
-  Robot-build video: 1280×720 chapters at 12 fps with PIL panels, 40 min long.
-- **Check GIF timing:** `imageio.mimsave(..., duration=0.12)` stored a 0 ms delay in one committed GIF; current imageio
-  reads `duration` in milliseconds (found while writing this skill, not in the runs).
-- **Uploads** carried the line "Nothing has been built, quoted by a shop, or reviewed by BYU's Laser Safety Officer or
-  EHS"; per the PI's rule, public without notifying subscribers for a major change, unlisted for a small one.
-
-## How to ask (what worked here)
-
-- Name the tools and the worry: "run mujocu, calculix, whatever else to check for interference / actual fits, critical
-  failure points" ([prompt](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-6960904649)).
-- Give the time budget and ask for a plan first ("You have a full 6 hrs ... make a plan at the beginning"). A prompt
-  without one got a 35-minute pass, and the reply was "quite lazy".
-- Hand back the agent's own not-done list: "do these" plus the quoted list. Most replies ended with one.
-- Give acceptance tests, not adjectives: "no real clipping in any chapter ... at the same 1.5 mm threshold";
-  "1920×1080 at least ... Nothing uncanny". "human looks weird" took three rounds.
-- Paste expert feedback whole. A machinist's review moved the chamber from a solid block, 78 % of which became chips,
-  to a frame plus a bolted floor plate.
-- Put a new topic in its own PR (#281 monitoring, #294 fast track).
-
-Every prompt, verbatim with links, and what followed: [prompts.md](prompts.md).
-
-## Checks that caught a wrong number
-
-The table is at the end of [failure-modes.md](failure-modes.md#wrong-numbers-the-checks-caught). Most were caught by a
-second route: a re-run on the current model, a finer mesh or other solver, a hand formula, a vendor's own CAD file, a
-frame audit, or a person reading the reply.
-
-## Files
-
-| File | What it covers |
+| If the machine... | check |
 |---|---|
-| [prompts.md](prompts.md) | every prompt, verbatim, and what followed |
-| [failure-modes.md](failure-modes.md) | runner, credits, memory, rendering and audit failures, with fixes; wrong numbers caught |
-| [tools-and-versions.md](tools-and-versions.md) | runner, packages, installs, memory caps, run times per run |
-| [cad-assembly.md](cad-assembly.md) | part-by-part build animation, robot-build video, the clipping audit |
-| [mujoco-module-swap.md](mujoco-module-swap.md) | interference sweep, MuJoCo checks, robot module swap |
-| [fea-calculix.md](fea-calculix.md) | CalculiX structural, modal and thermal models |
-| [cfd-openfoam.md](cfd-openfoam.md) | OpenFOAM argon cross-flow over the plate |
-| [dem-liggghts.md](dem-liggghts.md) | LIGGGHTS recoater pass |
-| [optics-spot.md](optics-spot.md) | beam path and spot size |
-| [melt-pool.md](melt-pool.md) | melt pool against measured tracks |
-| [interlock-check.md](interlock-check.md) | exhaustive interlock logic and laser-safety numbers |
-| [memslot.py](memslot.py) | the shared memory ledger parallel jobs queued on, copied from the record. Run it as `python3 memslot.py <GB> <cmd...>`; it needs the `/tmp/capmem` wrapper from [tools-and-versions.md](tools-and-versions.md#memory-caps-what-kept-the-runner-alive) |
-| [evals/](evals/) | three task evals (`evals.json`) and ten trigger queries, five of them near misses (`trigger-evals.json`), in the format of Anthropic's `skill-creator`. **Not run yet** |
+| holds pressure or vacuum | each part's rating against the worst-case pressure; relief set point and flow capacity; backflow; leak test plan |
+| gets hot | heat balance and power margin at the supply you actually have; surface and seal temperatures; thermal shock and ramp limits; over-temperature protection that doesn't depend on the controller |
+| moves | interference over the whole motion and every state; motor torque and speed margins; first modes against the excitation frequencies |
+| carries load | stresses and deflections against limits, including joints, bolts and the less flattering support condition |
+| uses gas or fluid | flow capacity at the regulated pressure; oxygen depletion or exposure for a release into the room |
+| can hurt someone | every input combination of the safety logic and every single fault (see [interlock-check.md](interlock-check.md)) |
+
+Order: arithmetic that could change the requirements first (minutes), then geometry and interference
+(cheap, and it catches the most), then power, heat and flow balances, then detailed simulation **only where a
+hand estimate lands within about a factor of two of its limit** or the geometry defeats hand methods. Make
+pictures last, from checks that already pass.
+
+### 4. Pass criteria first
+
+- Before computing, write each check's criterion with a number and a source (datasheet limit, code, rule of
+  thumb, stated as such). Put it in the results table next to the result. A criterion picked after seeing the
+  result tends to move to meet it.
+- Turn vague requirements into checks with thresholds: "nothing collides" becomes "no two bodies closer than
+  1.5 mm at any frame of any motion"; "safe to touch" becomes "outer skin at or below 60 C at steady state".
+- A criterion borrowed from the literature must fit your material and regime. In the example, a published
+  keyhole threshold did not hold for the alloy in use.
+
+### 5. Cheapest first, and a second route for what matters
+
+- For every number a decision rests on (a pass near its limit, a part you are about to buy), get it a second
+  way: a hand formula against a simulation, two independent correlations, coarse and fine meshes, a vendor
+  curve, or a pair of idealizations that bound the truth. Report both and whether they agree; if they don't,
+  find out why before deciding. In the example most wrong numbers were caught this way.
+- Modeling shortcuts err in a known direction. Rigid or bonded joints raise natural frequencies; fixed
+  displacements hide parts lifting off their seals; soft contacts hide sliding. Near a limit, run the less
+  flattering version too.
+- Loads need sources as much as geometry does. In the example, a guessed blade load turned out to be tens to
+  hundreds of times the measured one, so it became a jam load instead of a sizing load.
+- Report a result only after every case behind it has finished; label partial results as partial.
+
+### 6. Re-run everything after a change
+
+Keep one script that runs every check in order from the parameter source, and run it after each change. A
+change in one place moves numbers elsewhere; in the example, a full re-run found a safety factor that had
+dropped from 18 to 5.8 and a deflection that had crossed its limit, both reported as passing. Write every
+result to a machine-readable file (JSON) so a re-run can be diffed number by number, and when you change an
+analysis script, re-run it on the previous design first and confirm the old numbers come back.
+
+### 7. Report
+
+For each check give the criterion, the result and margin, how it was computed (and the second route), and
+pass, fail or marginal. Then:
+
+- the uncertain inputs and how far each could move the answer (a range or a quick sensitivity sweep);
+- which numbers are estimates; nothing is "built", "measured", "quoted" or "approved" unless it was;
+- a go/no-go and the changes in priority order;
+- what was not checked, and what to measure at first use (first heat, first pressurization, first motion)
+  before trusting the model.
+
+## Pictures that show a check
+
+- Draw the check, not decoration: a section through the critical spot, a contour with the limit marked, a
+  clearance plot, a margin table. Generate pictures from the same parameter source.
+- For anything that moves, audit what is drawn, every frame and every pair of bodies at a fixed threshold, not
+  only the planned motions. Drive animations from real data (tool paths, logged motion) when it exists.
+- Label what is estimated or illustrative on the picture or in its caption.
+
+## Environment
+
+Several heavy solvers at once can exhaust memory and kill the machine. Cap memory, run them one after another,
+and save results somewhere that outlives the machine. Limits and fixes for running on a CI runner are in
+[environment.md](environment.md).
+
+## Reference files (optional)
+
+| File | Use it for |
+|---|---|
+| [example-lpbf.md](example-lpbf.md) | The worked example: a desktop laser powder bed fusion machine, the checks in order, and the wrong numbers each caught |
+| [cad-model.md](cad-model.md) | A parametric CadQuery model that analyses import; interference sweeps; build animations and frame audits |
+| [fea-calculix.md](fea-calculix.md) | Structural, modal and thermal FEA with gmsh and CalculiX |
+| [cfd-openfoam.md](cfd-openfoam.md) | Gas flow with OpenFOAM, built from the model's parameters |
+| [dem-liggghts.md](dem-liggghts.md) | Granular flow with LIGGGHTS DEM |
+| [robot-mujoco.md](robot-mujoco.md) | Robot reach, collision and handling checks with MuJoCo and FCL |
+| [optics-spot.md](optics-spot.md) | Laser beam path: spot size, focus shift through windows, apertures |
+| [melt-pool.md](melt-pool.md) | Checking a laser melt-pool model against published tracks |
+| [interlock-check.md](interlock-check.md) | Exhaustive safety-logic and single-fault checks; laser-hazard numbers for the safety officer |
+| [environment.md](environment.md) | Memory caps, time budgets and lost files on CI runners |
