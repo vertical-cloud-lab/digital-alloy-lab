@@ -11,7 +11,7 @@ Michael Keyes looks over this drawing and its setups, and the lens's ring is mea
 | File | What it is |
 |---|---|
 | [`MK-10c.pdf`](MK-10c.pdf) | The drawing: one letter page at 4:5, with Blank A marked in yellow and the lens and the tube's end in phantom. `MK-10c.png` is a picture of it |
-| [`MK-10c.step`](MK-10c.step) | The finished piece, 444 g. Each toleranced size is drawn at the middle of its band. Until Blank A is filled in, the bore is drawn for the datasheet's Ø119.8 ring (Ø121.35). The set-screw holes are drawn at the tap drill's size (Ø3.3). The drawing governs |
+| [`MK-10c.step`](MK-10c.step) | The finished piece, 445 g (444.5). Each toleranced size is drawn at the middle of its band. Until Blank A is filled in, the bore is drawn for the datasheet's Ø119.8 ring (Ø121.35). The set-screw holes are drawn at the tap drill's size (Ø3.3). The drawing governs |
 | [`mk10c.py`](mk10c.py) | Makes both, plus [`checks.json`](checks.json) |
 | [`asm_check.py`](asm_check.py), [`asm.json`](asm.json) | The collar checked in the machine's model: fits, the lid's swing, light paths, key access, the half-shells sliding off, and where the switches go |
 | [`switch_figure.py`](switch_figure.py) | Draws [`img/switches_on_the_lid.png`](img/switches_on_the_lid.png) from the same model: where the switches go |
