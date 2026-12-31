@@ -233,8 +233,8 @@ def plan(c):
                                 S.bar_floor((x0, y0), (x1, y1), w=16, z=S.MAT["t"] + 2),
                                 S.bar_floor((x0, y1), (x1, y0), w=16, z=S.MAT["t"] + 2)]))
     door_r = M["door_swing_r"]
-    arc = pv.CircularArc(pointa=(S.DOOR["x"], S.DOOR["y1"] - door_r, 2),
-                         pointb=(S.DOOR["x"] - door_r, S.DOOR["y1"], 2), center=(S.DOOR["x"], S.DOOR["y1"], 2),
+    hx, hy = S.DOOR["hinge"]
+    arc = pv.CircularArc(pointa=(hx, hy - door_r, 2), pointb=(hx - door_r, hy, 2), center=(hx, hy, 2),
                          resolution=40)
     room_x = [(S.ring_floor(*f1l, z=S.MAT["t"] + 2, w=22), S.hexc((0.12, 0.37, 0.66)), 1.0),
               (S.ring_floor(*f1r, z=S.MAT["t"] + 2, w=22), S.hexc((0.12, 0.37, 0.66)), 1.0),
@@ -248,7 +248,8 @@ def plan(c):
              "tape670")
     v1 = S.render(parts, cam, highlight=("hoses", "couplings"), solid=solid, hide=("walls",),
                   ghost=dict(cabinet=0.16, chamber=0.20, furnace=0.18, lid=0.18, door=0.30, tower=0.35, cable=0.45,
-                             knob=0.6, door_knobs=0.4, hmi=0.25, cone=0.3, cone_flange=0.5, side_port=0.5,
+                             knob=0.6, door_knobs=0.4, hmi=0.25, switch=0.25, cone=0.3, cone_flange=0.5,
+                             side_port=0.5,
                              handles=0.3, latch=0.4),
                   extras=room_x, size=(1500, 1000), view_angle=36)
     # close up at Mark A, from the front right
@@ -256,7 +257,7 @@ def plan(c):
     dims = []
     cz = M["face_to_floor"] - 30
     d_cpl, m_cpl = S.dim((0, -60, 3), (M["coupling_r"], -60, 3), (0, 0, 0), r=1.6)
-    d_rl, m_rl = S.dim((0, 20, 3), (M["rail_left_x"] + 20, 20, 3), (0, 0, 0), r=1.6)
+    d_rl, m_rl = S.dim((0, 20, 3), (S.RAILS["left"][1], 20, 3), (0, 0, 0), r=1.6)      # to its inside face (open)
     d_wk, m_wk = S.dim((-300, 0, 12), (-300, wy, 12), (0, 0, 0), r=1.6)
     d_cab, m_cab = S.dim((-330, 0, 3), (-330, M["cabinet_front_y"], 3), (0, 0, 0), r=1.6)
     d_face, m_face = S.dim((-62, 0, 0), (-62, 0, M["face_to_floor"]), (0, 0, 0), r=1.6)
@@ -270,7 +271,7 @@ def plan(c):
     v2 = S.render(parts, cam2, highlight=("hoses", "couplings", "side_port"),
                   solid=solid + ("cone_flange",),
                   ghost=dict(cabinet=0.22, chamber=0.25, cone=0.35, handles=0.35, furnace=0.0, lid=0.0, latch=0.0,
-                             knob=0.0, door=0.0, door_knobs=0.0, tower=0.0, cable=0.0, hmi=0.0),
+                             knob=0.0, door=0.0, door_knobs=0.0, tower=0.0, cable=0.0, hmi=0.0, switch=0.0),
                   hide=("walls", "wall_base"), extras=close_x, size=(1200, 1000), view_angle=33)
 
     fig = plt.figure(figsize=(17.0, 8.6))
@@ -280,9 +281,9 @@ def plan(c):
     S.show(bx, v2, crop=(40, 60, 1200, 1000))
     fig.text(0.01, 0.975, "The atomizer and the floor around it, measured Dec 29 (with Audrey's answers of Dec 30)",
              fontsize=19, fontweight="bold", va="top")
-    fig.text(0.01, 0.935, "3-D from the CAD. Solid: what was measured; see-through: the rest of the machine. The cup "
-             "was off. Distances in mm from Mark A, the floor under the cone's axis.", fontsize=11.5, va="top",
-             color="#333")
+    fig.text(0.01, 0.935, f"3-D: byu-vcl's refined model ({S.RW.SHA[:7]}) with this PR's hose loop. Solid: what was "
+             "measured; see-through: the rest of the machine. The cup is off. Distances in mm from Mark A, the floor "
+             "under the cone's axis.", fontsize=11.5, va="top", color="#333")
     R_, B_, P_, K_ = "#b03024", "#1f5fa8", "#6c3483", "#222"
     # the room
     S.note(ax, v1, (-1500, wy - 10, 10), "walkway: nothing fixed in front of\nthis line, 400 mm ahead of A",
@@ -296,9 +297,9 @@ def plan(c):
     S.note(ax, v1, (900, -1000, 9), "mat, 8.86 mm\n(edges estimated)", (10, 0), color=K_, fs=10.5)
     S.note(ax, v1, (S.STAY_OUT["x1"], S.STAY_OUT["y0"], S.STAY_OUT["z1"] / 2), "stay-out zone (Dec 30)", (190, -70),
            color=R_, fs=10.5, weight="bold")
-    S.note(ax, v1, (S.DOOR["x"] - 212, S.DOOR["y1"] - 212, 2), "the side door\nswings ~300", (-140, 40), color=P_,
-           fs=10.5)
-    S.callout(ax, v1, (-600, 0, 610), "ultrasonic tower\n(estimated)", (690, 225), color=P_, fs=10.5, ha="right")
+    S.note(ax, v1, (hx - 212, hy - 212, 2), "the side door\nswings ~300", (-140, 40), color=P_, fs=10.5)
+    S.callout(ax, v1, (S.TOWER["out_end"][0], 0, S.TOWER["out_end"][1]), "ultrasonic tower\n(estimated)", (690, 225),
+              color=P_, fs=10.5, ha="right")
     xs0 = next(fp for nm, fp in pick["footprints"] if nm)
     S.note(ax, v1, ((xs0[0] + xs0[2]) / 2, xs0[1], 10), "Dec 24's arm base, 1050 out:\nruled out by the walkway",
            (40, 75), color=R_, fs=10.5)
@@ -310,8 +311,8 @@ def plan(c):
                            (m_rl, "460 to the left rail", (-60, 45), R_), (m_cab, "148 to the cabinet", (-150, -10), R_),
                            (m_face, "246: floor to KF face", (-170, -95), R_)):
         S.note(bx, v2, m, t, d, color=col, fs=11, weight="bold")
-    S.note(bx, v2, (M["rail_left_x"], M["rail_front_y"], 134), "the rails end 4 behind A", (-60, -80), color=B_,
-           fs=10.5)
+    S.note(bx, v2, (sum(S.RAILS["left"]) / 2, S.RAILS["y0"], S.RAILS["z"][1]), "the rails end 4 behind A", (-60, -80),
+           color=B_, fs=10.5)
     S.note(bx, v2, (40, 0, M["face_to_floor"] + 20), "side port, at 0°", (110, -60), color=K_, fs=10.5)
     S.note(bx, v2, (S.COUPLING["x"], 0, 230), "coupling", (110, -10), color=K_, fs=10.5)
     S.note(bx, v2, (S.STAY_OUT["x1"], S.STAY_OUT["y0"], 200), "stay-out zone (Dec 30): right of 66,\nfrom the "

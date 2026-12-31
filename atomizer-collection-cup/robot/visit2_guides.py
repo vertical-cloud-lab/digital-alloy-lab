@@ -10,9 +10,10 @@ see-through, and a close-up with the calipers or tape on the part.
   ground_guide.png            item F6: a ground point, and ohms from it to the atomizer's frame
   latch_guide.png             item F7: which latch (the furnace lid's), and the door's knobs
 
-Rendered from scene3d.py's model: the cone, its KF flange and side port, and the KF parts from the CAD (cad/parts.py,
-params.py); Mark A, the floor, the rails and the other Dec 29 readings from readings.py; the rest (the chamber,
-furnace, door, tower, latch, cabinet) estimated from photo E and the training videos, and labeled so in each image.
+Rendered from scene3d.py's model: since 2026-12-31 the machine is byu-vcl's refined rePowder model (repowder_ref.py,
+pinned to one commit), with this PR's hose loop and stay-out zone, and the KF joint's parts from the folder's CAD
+(cad/parts.py, params.py). Parts the refined model has from the training videos (the furnace, latch, door, tower,
+cable) are labeled estimated in each image.
 The other unclear items have their own scripts: the KF clamp (kf_clamp_guide.py) and the spare KF parts
 (kf_spares_guide.py). Dec 24 items 16 and 17 were the twist collar's only and are gone from the current sheet.
 """
@@ -95,9 +96,9 @@ def centering_ring_guide():
 
     fig = S.guide_figure("The centering ring: item 4 (item 7 on the Dec 24 sheet)",
                          "The metal ring, with an O-ring around it, between the cone's flange and the cup's flange, "
-                         "inside the KF clamp. It seals the cup to the cone, and shows only when the cup is off: "
-                         "measure it the next time Gage takes the cup off (about 6 kg, hanging on the clamp). Don't "
-                         "take the cup off just for this.")
+                         "inside the KF clamp. It seals the cup to the cone, and shows only when the cup is off. "
+                         "The cup is off now: the ring is on the cone's flange or stored with the cup. Panels 1 and 2 "
+                         "draw the cup on, to show where the ring sits.")
     r1 = [0.012, 0.045, 0.255, 0.80]
     r2, r3 = [0.278, 0.475, 0.245, 0.37], [0.532, 0.475, 0.245, 0.37]
     r4, r5 = [0.278, 0.045, 0.245, 0.37], [0.532, 0.045, 0.245, 0.37]
@@ -115,7 +116,7 @@ def centering_ring_guide():
     S.callout(a1, v1, S.polar(40, -40, ZM), "the centering ring:\ninside the KF joint", (10, 1175), color=O_,
               fs=12.5, weight="bold")
     S.callout(a1, v1, (0, -60, ZM + 110), "the cone", (10, 600), color=K_, fs=11)
-    S.callout(a1, v1, S.polar(60, -30, ZM - 150), "the cup", (600, 1090), color=K_, fs=11)
+    S.callout(a1, v1, S.polar(60, -30, ZM - 150), "the cup\n(off now)", (600, 1090), color=K_, fs=11)
     S.callout(a1, v1, (0, 0, 2), "Mark A", (560, 1240), color=R_, fs=11)
     # 2
     S.callout(a2, v2, (25.4, 0.0, ZM + 1.0), "centering ring\n(the metal ring)", (20, 360), color=O_, fs=12,
@@ -157,13 +158,14 @@ def centering_ring_guide():
         ("Under 48.9: a reduced bore (panel 3). The parts list then buys a standard ring (catalog BOM line K8, "
          "$19). A photo suggested about 44.", dict(color=R_)),
         ("", {}),
-        ("The ring stays on a flange or drops out when the cup comes off: catch it, and put it back the same way "
-         "up. Film each reading with the calipers on it.", dict(color=S.MUTED, size=10.8)),
+        ("It may sit on the cone's flange, or be stored with the cup. Put it back the same way up. Film each "
+         "reading with the calipers on it.", dict(color=S.MUTED, size=10.8)),
     ])
     S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. KF-50 sizes: params.py (Lesker, McMaster, A&N "
                   "drawings); the cone's flange and bore (48.88) by calipers, 2026-12-04 (cad/parts.py). The reduced "
                   "bore (44) is the photo's estimate, drawn only to show the ledge. The rest of the machine: "
-                  "see-through, mostly estimated. Why it matters: robot/catalog/README.md, the step at the KF joint.")
+                  f"see-through, byu-vcl's refined model ({S.RW.SHA[:7]}). Why it matters: robot/catalog/README.md, "
+                  "the step at the KF joint.")
     for v in (v1, v2, v3, v4, v5):
         S.close(v)
     S.save_guide(fig, "centering_ring_guide.png")
@@ -176,14 +178,17 @@ def tower_guide():
     for p in parts:
         if p.key == "tower":
             p.meta = dict(p.meta, hi_color=(0.55, 0.36, 0.72))
+    import numpy as np
     tower = [p for p in parts if p.key == "tower"][0].mesh
-    z_low = float(tower.bounds[4])                               # the tower's lowest point, as estimated
+    z_low = float(tower.bounds[4])                               # the tower's lowest point (the refined model's)
     (x1, z1), (x0, z0) = S.TOWER["door_end"], S.TOWER["out_end"]
-    low = M["tower_cable_low"]
-    cable_low = (x0 - 260.0, -60.0, low)
+    cab = [p for p in parts if p.key == "cable"][0].mesh         # the refined model's cable sags to 618 (read: 620)
+    cable_low = tuple(np.asarray(cab.points)[int(np.argmin(np.asarray(cab.points)[:, 2]))])
+    cable_far = tuple(np.asarray(cab.points)[int(np.argmax(np.asarray(cab.points)[:, 1]))])
     hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "mat")
     gh = dict(chamber=0.16, door=0.30, door_knobs=0.45, furnace=0.14, lid=0.14, knob=0.3, latch=0.3, cabinet=0.08,
-              hmi=0.08, cone=0.18, cone_flange=0.2, couplings=0.15, hoses=0.15, side_port=0.2, handles=0.25)
+              hmi=0.08, switch=0.08, cone=0.18, cone_flange=0.2, couplings=0.15, hoses=0.15, side_port=0.2,
+              handles=0.25)
     # 1. where it is: the whole machine from the front left, where a person would stand to see the door
     cam1 = ((-2350.0, -2150.0, 1650.0), (-470.0, 40.0, 640.0), (0, 0, 1))
     v1 = S.render(parts, cam1, highlight=("tower", "cable"), solid=("floor", "markA", "rails", "feet"), hide=hide,
@@ -217,10 +222,10 @@ def tower_guide():
     # 1
     mid_t = ((x0 + x1) / 2, -40.0, (z0 + z1) / 2)
     S.callout(a1, v1, mid_t, "ultrasonic tower\n(estimated)", (20, 520), color=P_, fs=13, weight="bold")
-    S.callout(a1, v1, (x0 - 450.0, -30.0, low + 60.0), "its cable\n(path estimated)", (20, 860), color=K_, fs=11.5)
-    S.callout(a1, v1, (S.DOOR["x"], 0.0, 1000.0), "side door,\nhinged at the back", (20, 300), color=K_, fs=11)
-    S.callout(a1, v1, (S.DOOR["x"] - 30, S.DOOR["y0"] + 22, S.DOOR["knobs"][0]), "door knobs:\nnot the tower",
-              (560, 150), color=S.MUTED, fs=10.5)
+    S.callout(a1, v1, cable_far, "its cable\n(path estimated)", (20, 860), color=K_, fs=11.5)
+    S.callout(a1, v1, (S.DOOR["x_out"] + 30, 0.0, 1060.0), "side door,\nhinged at the back", (20, 300), color=K_,
+              fs=11)
+    S.callout(a1, v1, S.DOOR["knob_pts"][0], "door knobs:\nnot the tower", (560, 150), color=S.MUTED, fs=10.5)
     S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (700, 1180), color=R_, fs=11)
     # 2
     S.callout(a2, v2, ((x0 - 30) / 2, yt, 0.0), "1  left of Mark A:\nalong the floor", (520, 1150), color=R_, fs=12,
@@ -232,8 +237,8 @@ def tower_guide():
     S.callout(a2, v2, (x0 - 120.0, -70.0, z_low), "2  its lowest point", (20, 560), color=R_, fs=12,
               weight="bold")
     S.callout(a2, v2, mid_cab, "3  cable: 620\n(done)", (300, 650), color=G_, fs=11.5)
-    S.callout(a2, v2, (x0 - 420.0, -35.0, low + 48.0), "3  where do the cable and the air hose\ngo? (off to the "
-              "left, path estimated)", (20, 60), color=K_, fs=11.5)
+    S.callout(a2, v2, cable_far, "3  where do the cable and the air hose\ngo? (back along the door,\npath "
+              "estimated)", (20, 60), color=K_, fs=11.5)
     S.callout(a2, v2, (x0 + 10.0, -40.0, z0 + 25.0), "the outer end: the part\nfarthest from the door", (900, 200),
               color=P_, fs=11.5)
     S.callout(a2, v2, (0.0, 0.0, 2.0), "Mark A", (1150, 1000), color=R_, fs=11)
@@ -258,10 +263,11 @@ def tower_guide():
         ("Why: the arm will probably stand on the left, by the door, the tower and its cable.",
          dict(color=S.MUTED, size=10.8)),
     ])
-    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Measured: Mark A, the floor, the rails and the "
-                  "cable's low point (Dec 29, readings.md). Estimated: the chamber, the door, the tower (on the door, "
-                  "sloping down and out at 45 deg, from photo E) and the cable's path. Rendered without the furnace "
-                  "in panel 2, to show the tower.")
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py, on byu-vcl's refined model "
+                  f"({S.RW.SHA[:7]}). Measured: Mark A, the floor, the rails and the cable's low point (Dec 29, "
+                  "readings.md). From the training videos: the door and the tower (its housing, sloping down and out "
+                  "at 45 deg, as in photo E); the cable's path is assumed. Rendered without the furnace in panel 2, "
+                  "to show the tower.")
     for v in (v1, v2):
         S.close(v)
     S.save_guide(fig, "ultrasonic_tower_guide.png")
@@ -311,12 +317,13 @@ def _port_examples():
 
 def port_guide():
     R_, K_, O_ = S.RED_H, S.INK, S.ORANGE_H
+    import pyvista as pv
     parts = S.machine(cup=False)
-    ch = [p for p in parts if p.key == "chamber"][0].mesh
+    ch = pv.merge([p.mesh for p in parts if p.key == "chamber"])
     hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "chamber")
-    gh = dict(cabinet=0.10, hmi=0.10, furnace=0.22, lid=0.22, knob=0.3, latch=0.3, door=0.25, door_knobs=0.3,
-              tower=0.25, cable=0.25, cone=0.15, couplings=0.15, hoses=0.15, handles=0.2, side_port=0.2,
-              cone_flange=0.2, mat=0.0)
+    gh = dict(cabinet=0.10, hmi=0.10, switch=0.10, furnace=0.22, lid=0.22, knob=0.3, latch=0.3, door=0.25,
+              door_knobs=0.3, tower=0.25, cable=0.25, cone=0.15, couplings=0.15, hoses=0.15, handles=0.2,
+              side_port=0.2, cone_flange=0.2, mat=0.0)
     cam1 = ((-1900.0, -2250.0, 2350.0), (-140.0, 60.0, 760.0), (0, 0, 1))
     v1 = S.render(parts, cam1, solid=("floor", "markA", "rails", "feet"), hide=hide, ghost=gh,
                   extras=[(ch, S.HI, 0.30, dict(edges=True))], size=(900, 1340), view_angle=40)
@@ -363,7 +370,8 @@ def port_guide():
               weight="bold")
     S.callout(a1, v1, (S.CH["x1"] - 30, 60.0, 800.0), "its right side\nand the back, if\nyou can see them",
               (600, 700), color=O_, fs=11.5, weight="bold")
-    S.callout(a1, v1, (-100.0, S.CH["y0"] + 2, 700.0), "the chamber\n(shape estimated)", (10, 840), color=K_, fs=11)
+    S.callout(a1, v1, (-100.0, S.CH["y0"] + 2, 700.0), "the chamber\n(front and underside\nmeasured)", (10, 840),
+              color=K_, fs=11)
     a1.text(10, 1215, "Also: where the argon, vacuum and vent lines join\nthe chamber, and along the vent line. "
             "They aren't\nin the model: their places are unknown.", fontsize=10.5, color=S.MUTED, va="top",
             bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.85))
@@ -399,9 +407,10 @@ def port_guide():
         ("Why: the vented-chamber interlock, catalog BOM line KR1 (robot only; by hand the cup doesn't need it).",
          dict(color=S.MUTED, size=10.8)),
     ], width=62)
-    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Panel 1: the chamber's place from Mark A is measured "
-                  "(Dec 29), its D shape and the parts on it are estimated. Panels 2 to 4: generic examples, not "
-                  "parts seen on the machine (the KF port is drawn as a KF-25).")
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Panel 1: byu-vcl's refined model "
+                  f"({S.RW.SHA[:7]}): the chamber's front and underside are measured (Dec 29), its D shape, its round "
+                  "right end (at 62 mm right of A there; not settled) and the parts on it are from the training videos. "
+                  "Panels 2 to 4: generic examples, not parts seen on the machine (the KF port is drawn as a KF-25).")
     for v in (v1, va, vb, vc):
         S.close(v)
     S.save_guide(fig, "chamber_port_guide.png")
@@ -452,8 +461,8 @@ def ground_guide():
                    S.cyl((230.0, c["y1"] - 25, c["z1"] + 60), (230.0, c["y1"] - 25, c["z1"]), 16.0, res=6)])
     top = S.box(c["x0"], c["x1"], c["y0"], c["y1"], c["z1"], c["z1"] + 3)
     hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "mat")
-    gh = dict(cabinet=0.22, hmi=0.15, chamber=0.12, furnace=0.12, lid=0.12, knob=0.2, latch=0.2, door=0.15,
-              door_knobs=0.2, tower=0.15, cable=0.15, cone=0.12, couplings=0.12, hoses=0.12, handles=0.15,
+    gh = dict(cabinet=0.22, hmi=0.15, switch=0.15, chamber=0.12, furnace=0.12, lid=0.12, knob=0.2, latch=0.2,
+              door=0.15, door_knobs=0.2, tower=0.15, cable=0.15, cone=0.12, couplings=0.12, hoses=0.12, handles=0.15,
               side_port=0.15, cone_flange=0.15)
     ex1 = [(top, S.HI, 0.45, dict(edges=True)), (e3, COPPER, 1.0), (e4, (0.66, 0.68, 0.70), 1.0, dict(edges=True))]
     cam1 = ((1650.0, -2700.0, 2900.0), (-40.0, 260.0, 1250.0), (0, 0, 1))
@@ -511,7 +520,7 @@ def ground_guide():
               (560, 60), color=K_, fs=11)
     S.callout(a1, v1, (0.0, 300.0, c["z1"] + 2), "the blue cabinet's top:\nwhere E3 and E4 come in", (10, 560),
               color=O_, fs=12, weight="bold")
-    S.callout(a1, v1, (205.0, 300.0, 120.0), "the frame: a bare,\n"
+    S.callout(a1, v1, (S.RAILS["right"][0], 300.0, S.RAILS["z"][1] - 10.0), "the frame: a bare,\n"
               "unpainted bolt", (600, 900), color=B_, fs=11.5, weight="bold")
     S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (560, 1190), color=R_, fs=11)
     # 2
@@ -549,7 +558,8 @@ def ground_guide():
     ])
     S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Why: robot/README.md, \"Grounding\" (static near "
                   "reactive powder). E3 and E4 are from photo E (photo_readings_2026-12-29.md); where they meet the "
-                  "cabinet's top is guessed. The cabinet's size is estimated. Panels 2 and 3: generic examples.")
+                  f"cabinet's top is guessed. The cabinet's size: byu-vcl's refined model ({S.RW.SHA[:7]}), its "
+                  "front and underside measured. Panels 2 and 3: generic examples.")
     for v in (v1, v2, v3):
         S.close(v)
     S.save_guide(fig, "ground_guide.png")
@@ -563,12 +573,11 @@ def latch_guide():
     for p in parts:
         if p.key in ("latch", "door_knobs"):
             p.meta = dict(p.meta, hi_color=S.HI)
-    L, F, D = S.LATCH, S.FUR, S.DOOR
-    xr = F["c"][0] + math.sqrt(F["r"] ** 2 - L["y"] ** 2)          # the furnace's right side at the latch
-    top = np.array([xr + 4.5, L["y"], L["top"]])                   # the lever's top (estimated)
+    L, D = S.LATCH, S.DOOR
+    top = np.array([L["x"], L["y"], L["top"]])                     # the lever's top, at its pin (from the videos)
     hide = ("walls", "wall_base", "walkway", "walkway_line", "tape670", "markA_line", "mat")
-    gh = dict(cabinet=0.08, hmi=0.08, chamber=0.14, furnace=0.20, lid=0.20, door=0.25, tower=0.15, cable=0.15,
-              cone=0.15, couplings=0.12, hoses=0.12, handles=0.35, side_port=0.15, cone_flange=0.15)
+    gh = dict(cabinet=0.08, hmi=0.08, switch=0.08, chamber=0.14, furnace=0.20, lid=0.20, door=0.25, tower=0.15,
+              cable=0.15, cone=0.15, couplings=0.12, hoses=0.12, handles=0.35, side_port=0.15, cone_flange=0.15)
     # 1. which latch: the whole machine from the front right, where a person stands to see it
     cam1 = ((1500.0, -2350.0, 2250.0), (-170.0, 20.0, 880.0), (0, 0, 1))
     v1 = S.render(parts, cam1, highlight=("latch",), solid=("floor", "markA", "rails", "feet", "knob"), hide=hide,
@@ -579,9 +588,11 @@ def latch_guide():
     t_up = S.tape((tq[0], tq[1], 0.0), (tq[0], tq[1], L["top"]), (0, -1, 0), case=False)
     t_x = S.tape((0.0, top[1], 0.0), (top[0], top[1], 0.0), (0, 0, 1), case=False)
     m_top = S.arrow((tq[0], tq[1], L["top"]), top + (2.0, -8.0, 0.0), r=2.2)
-    pivot = np.array([xr + 4.5, L["y"], L["foot"]])
-    arc = [pivot + 150.0 * np.array([math.sin(math.radians(a)), 0.0, math.cos(math.radians(a))])
-           for a in (8, 20, 32, 44)]
+    pin = np.array(L["pin"])                                       # the lever turns about its pin, at the top
+    end = np.array([L["x"], L["y"], L["bottom"]]) - pin            # its free end hangs below; it swings out and up
+    arc = [pin + np.array([end[0] * math.cos(math.radians(a)) - end[2] * math.sin(math.radians(a)), 0.0,
+                           end[0] * math.sin(math.radians(a)) + end[2] * math.cos(math.radians(a))]) + (0, -30.0, 0)
+           for a in (10, 25, 40, 55)]
     swing = pv_merge([S.tube_path(arc, 2.4, n=40, sides=12),
                       S.arrow(arc[-1], arc[-1] + (arc[-1] - arc[-2]) * 0.5, r=2.4, head=16.0)])
     fb, _ = S.dim((top[0], -150.0, 0.0), (top[0], 90.0, 0.0), (0, 0, 0), r=2.2)
@@ -591,10 +602,10 @@ def latch_guide():
     v2 = S.render(parts, cam2, highlight=("latch",), solid=("floor", "markA", "rails", "feet", "knob"), hide=hide,
                   ghost=gh, extras=ex2, size=(820, 1380), view_angle=44)
     # 3. the side door's two black knobs, on the chamber's left: their heights and where they are
-    kx = D["x"] - 42.0
+    kx, ky = D["knob_pts"][0][0], D["knob_pts"][0][1]
     t_k = S.tape((kx - 110.0, D["y0"] - 40.0, 0.0), (kx - 110.0, D["y0"] - 40.0, D["knobs"][0]), (0, -1, 0),
                  case=False)
-    mk = [S.arrow((kx - 110.0, D["y0"] - 40.0, z), (kx - 6.0, D["y0"] + 14.0, z), r=2.2) for z in D["knobs"]]
+    mk = [S.arrow((kx - 110.0, D["y0"] - 40.0, z), (kx - 8.0, ky - 6.0, z), r=2.2) for z in D["knobs"]]
     cam3 = ((-1250.0, -1500.0, 950.0), (-420.0, -50.0, 520.0), (0, 0, 1))
     v3 = S.render(parts, cam3, highlight=("door_knobs",), solid=("floor", "markA", "rails", "feet"), hide=hide,
                   ghost=dict(gh, door=0.45), extras=S.tape_extras(t_k) + [(m, S.DIM_RED, 1.0) for m in mk],
@@ -615,12 +626,12 @@ def latch_guide():
     # 1
     S.callout(a1, v1, top + (8.0, 0.0, -40.0), "THIS ONE:\nthe lid's latch\n(estimated)", (500, 560), color=O_,
               fs=12, weight="bold")
-    S.callout(a1, v1, np.array(S.KNOB) + (0, 0, 25.0), "the lid's knob:\ndone (1.4 m up)", (20, 200), color=G_,
+    S.callout(a1, v1, np.array(S.KNOB) + (0, 0, 15.0), "the lid's knob:\ndone (1.4 m up)", (20, 200), color=G_,
               fs=11)
-    S.callout(a1, v1, (D["x"] - 30, D["y0"] + 22, D["knobs"][0]), "not this: the door's\nblack knobs (panel 3)",
-              (20, 800), color=S.MUTED, fs=11)
-    S.callout(a1, v1, (120.0, -60.0, S.UNDER - 40.0), "not this: the cone's\nhandles (done)", (560, 990),
-              color=S.MUTED, fs=11)
+    S.callout(a1, v1, D["knob_pts"][0], "not this: the door's\nblack knobs (panel 3)", (20, 800), color=S.MUTED,
+              fs=11)
+    S.callout(a1, v1, (95.0, -131.0, 350.0), "not this: the cone's\nhandles (done)", (560, 990), color=S.MUTED,
+              fs=11)
     S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (600, 1190), color=R_, fs=11)
     # 2
     S.callout(a2, v2, (tq[0], tq[1], L["top"]), "1  height of the\nlever's top", (20, 40), color=R_, fs=12,
@@ -632,11 +643,11 @@ def latch_guide():
               weight="bold")
     S.callout(a2, v2, (0.0, 0.0, 2.0), "Mark A", (650, 1330), color=R_, fs=11)
     # 3
-    S.callout(a3, v3, (kx, D["y0"] + 22, D["knobs"][0]), "3  upper knob: height,\nleft of and in front of A",
+    S.callout(a3, v3, D["knob_pts"][0], "3  upper knob: height,\nleft of and in front of A",
               (715, 100), color=R_, fs=11.5, weight="bold", ha="right")
-    S.callout(a3, v3, (kx, D["y0"] + 22, D["knobs"][1]), "3  lower knob:\nthe same", (715, 570), color=R_,
+    S.callout(a3, v3, D["knob_pts"][1], "3  lower knob:\nthe same", (715, 570), color=R_,
               fs=11.5, weight="bold", ha="right")
-    S.callout(a3, v3, (D["x"] - 5, 0.0, D["z1"] - 20), "side door (hinged\nat the back)", (20, 30), color=K_,
+    S.callout(a3, v3, (D["x_out"] + 40, 0.0, D["z1"] - 20), "side door (hinged\nat the back)", (20, 30), color=K_,
               fs=11)
     S.write_box(fig, [0.785, 0.045, 0.203, 0.80], [
         ("Tape, mm. Look, don't open: the lid stays shut.", {}),
@@ -656,9 +667,10 @@ def latch_guide():
         ("Why: the arm should later work the lid's knob, this latch and the door as well as the cup. Their places "
          "decide where its base can go, within 400 mm of Mark A.", dict(color=S.MUTED, size=10.8)),
     ])
-    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py. Measured Dec 29: Mark A, the floor, the lid's knob, "
-                  "the door's hinge and swing, the cone's handles. Estimated: the furnace, the latch (photo E shows a "
-                  "draw latch on the furnace's right face), the door and its knobs.")
+    S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py, on byu-vcl's refined model "
+                  f"({S.RW.SHA[:7]}). Measured Dec 29: Mark A, the floor, the lid's knob, the door's swing, the cone's "
+                  "handles. From the training videos: the furnace, the latch (photo E shows a draw latch on the "
+                  "furnace's right face), the door and its two swing bolts' knobs.")
     for v in (v1, v2, v3):
         S.close(v)
     S.save_guide(fig, "latch_guide.png")

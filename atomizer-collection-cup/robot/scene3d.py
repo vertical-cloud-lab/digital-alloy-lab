@@ -2,30 +2,30 @@
 
     xvfb-run -a python robot/scene3d.py        # a test render of the whole machine: /tmp/scene3d_test.png
 
-Used by guides3d.py (the seven picture guides), readings.py (out/img/measured_plan.png) and
-measuring_sheet_visit2.py (its two sketches). Each part carries a key, so a guide can draw the part being measured
-in solid color and everything else see-through.
+Used by visit2_guides.py, kf_clamp_guide.py and kf_spares_guide.py (the seven picture guides), readings.py
+(out/img/measured_plan.png) and measuring_sheet_visit2.py (its two sketches). Each part carries a key, so a guide can
+draw the part being measured in solid color and everything else see-through.
 
 Frame: mm, from Mark A (the floor under the cone's axis), x to the operator's right, y back into the machine, z up
-from the floor. That is readings.py's frame with heights from the floor; the CAD's frame (z = 0 at the KF joint's
-mid-plane) is shifted up by FACE - 2.
+from the concrete. The CAD's frame (z = 0 at the KF joint's mid-plane) is shifted up by FACE - 2.
 
-Where each part comes from:
-- the cone, its measured KF flange (75.89 OD, 48.88 bore), its side port, the cone's handles and the KF joint's
-  centering ring, O-ring and clamp: the folder's CAD (../cad/parts.py: cone_section, joint_hardware), with the side
-  port at 0 deg as Audrey read it;
-- the stock cup: ../cad/parts.py stock_cup (the layout in ../dims/README.md);
-- measured on Dec 29 (readings.py M, photo_readings_2026-12-29.md): the KF face 246 above the concrete, the chamber's
-  front (120 ahead of the axis) and underside (179 above the face), the blue cabinet's front (148 behind) and
-  underside (134), the rails (460 left, 205 right, 92-134 up, from 4 mm behind the axis), the couplings' nearest edge
-  (66 right) and bottom (63 under the face), the hose loop's far leg (166-184 right), Mark A, the 670 mm tape, the
-  walls (3.685 m left, 1.73 m right), the walkway (400 mm in front of A), the lid knob, the door's swing;
-- Audrey's answers of Dec 30: every height at Mark A is to the concrete; the closer hose hangs in the plane through
-  the axis; the stay-out zone (stay_out_zone(): right of the couplings' nearest edge, from the couplings down to the
-  floor), which the other hose is inside;
-- estimated (labeled so in every image): the chamber's top and sides, the furnace and lid, the latch, the door and
-  its knobs, the ultrasonic tower and its cable (params_r.ROOM, the training-video models, heights lowered about 60 mm
-  to the measured knob; visit2's schematic), the hoses' path (photo A), the mat's edges (Q2), the touchscreen.
+Since 2026-12-31 the machine is byu-vcl's refined rePowder model (repowder_ref.py, pinned to one commit there), which
+was refined with Audrey's Dec 29 readings and marks every dimension measured, video, vendor or assumed. What comes from
+where:
+- the refined model (repowder_ref.GROUPS): the chamber, the furnace, its lid, knob and latch, the side door and its two
+  swing bolts, the ultrasonic stack's housing and its cable, the blue cabinet, the red switch, the touchscreen on its
+  arm, the base rails and feet, the measured cone (split here into the cone, its KF flange and its side port), the cone's
+  two toggle latches, the couplings (their elbow's height fitted to photo A), and the second hose. Parts inside the
+  furnace, the stack and the chamber are left out, and so are the utilities, which the model only assumes;
+- this PR, kept on top of it: the hose loop from the coupling (far leg 166-184 mm from the axis, its center at 175;
+  the closer hose in the plane through the axis, Dec 30), the stay-out zone (stay_out_zone(): right of the couplings'
+  nearest edge, from the couplings down to the floor), and the room as Audrey measured it (the floor, the walls, the
+  walkway, the mat, Mark A and the 670 mm tape: the same numbers as the model's room);
+- the folder's CAD (../cad/parts.py), for the close-ups of the KF joint: the cone's flange cut open, the centering ring,
+  its O-ring and the KF clamp, and the stock cup (Gage's Dec 4 layout, ../dims/README.md). The refined model's cone was
+  built from the same numbers: its surface is within 1.7 mm of the CAD's for 90 % of it, 4.7 mm at most (the flange's
+  collar).
+Estimated parts are marked est (from the training videos or assumed) and labeled so in every image.
 """
 
 import math
@@ -42,32 +42,61 @@ for p_ in (ROOT, ROOT / "cad", HERE, HERE / "catalog"):
         sys.path.insert(0, str(p_))
 import params as P  # noqa: E402
 import readings as RD  # noqa: E402
+import repowder_ref as RW  # noqa: E402
 
 M = RD.M
 CACHE = Path("/tmp/scene3d_cache")
 FACE = M["face_to_floor"]                          # 246: the cone's KF sealing face above the concrete
+assert abs(FACE - RW.face()) < 0.01, "readings.py and the refined model disagree on the KF face's height"
 G = P.CONE_KF.ring_thk / 2                         # 2: the face sits this far above the joint's mid-plane
 DZ = FACE - G                                      # CAD frame (z 0 at the joint's mid-plane) -> floor frame
-UNDER = FACE + M["chamber_bot_above_face"]         # 425: the chamber's underside (measured)
-CH = dict(x0=-403.0, x1=182.0, y0=M["chamber_front_y"], y1=120.0, top=1070.0)   # D-shaped, round right end
-FUR = dict(c=(-288.0, 0.0), r=135.0, top=1290.0)   # the furnace housing on the chamber (estimated)
-LID = dict(r=128.0, top=1440.0)
-KNOB = (M["knob"]["x"], M["chamber_front_y"] + M["knob"]["y_back_of_front"],
-        FACE + M["chamber_bot_above_face"] + M["knob"]["above_underside"])       # (-180, -50, 1405): measured
-LATCH = dict(y=-30.0, foot=1105.0, top=1255.0, keeper=1312.0)                    # on the furnace's right side
-DOOR = dict(x=-403.0, y0=-128.0, y1=128.0, z0=715.0, z1=1055.0, knobs=(975.0, 780.0))
-TOWER = dict(door_end=(-410.0, 820.0), out_end=(-655.0, 575.0), r=45.0)        # the ultrasonic tower (x, z), y 0
-CAB = dict(x0=-403.0, x1=342.0, y0=M["cabinet_front_y"], y1=665.0, z0=M["cabinet_bot"], z1=1600.0)
-HMI = dict(c=(420.0, 120.0, 1420.0), w=400.0, h=263.0)                           # the screen of photo E6
-RAIL_W = 40.0
-COUPLING = dict(x=65.97 + 33.64 / 2, d=33.64, z_top=304.0, z_bot=FACE - 63.0, fit_d=20.0, fit_len=20.0, hose_d=18.0)
+
+
+def _b(name):
+    return RW.box(name)
+
+
+# The refined model's places that the guides point at (Mark A, mm). Measured: the chamber's front and underside, the
+# cabinet's front and underside, the rails, the couplings. The rest is from the training videos (status "video").
+UNDER = RW.dim("chamber.underside_z")              # 425 (measured)
+CH = dict(x0=RW.dim("chamber.left_x"), x1=RW.dim("chamber.round_c_x") + RW.dim("chamber.depth") / 2,
+          y0=RW.dim("chamber.front_y"), y1=RW.dim("chamber.front_y") + RW.dim("chamber.depth"),
+          top=RW.dim("chamber.top_z"), round_c=RW.dim("chamber.round_c_x"))       # x -403 to 62: round end at 62
+FUR = dict(c=(RW.dim("furnace.axis_x"), 0.0), r=RW.dim("furnace.body_r"), top=RW.dim("furnace.body_top"))
+LID = dict(top=_b("hood")[5], hinge=tuple(RW.joint("lid")["point"]))
+KNOB_READ = (M["knob"]["x"], M["chamber_front_y"] + M["knob"]["y_back_of_front"],
+             FACE + M["chamber_bot_above_face"] + M["knob"]["above_underside"])   # (-180, -50, 1405): Audrey, F7
+KNOB = RW.point("lid_knob_ball")                    # the drawn knob's ball (-153, -10, 1446): the model kept the videos'
+_lv, _kp = _b("latch_lever"), _b("latch_keeper")
+LATCH = dict(x=(_lv[0] + _lv[1]) / 2, y=(_lv[2] + _lv[3]) / 2, pin=tuple(RW.joint("latch")["point"]),
+             top=_lv[5], bottom=_lv[4], keeper=_kp[5], open_deg=RW.joint("latch")["deg"])
+_db = _b("door")
+_kn = [_b(f"clamp{i}") for i in (0, 1)]
+DOOR = dict(x=RW.dim("chamber.left_x"), x_out=_db[0], y0=_db[2], y1=_db[3], z0=_db[4], z1=_db[5],
+            hinge=tuple(RW.joint("door")["point"][:2]), open_deg=RW.joint("door")["deg"],
+            knobs=tuple((k[4] + k[5]) / 2 for k in _kn),
+            knob_pts=tuple((k[0] + 7.0, (k[2] + k[3]) / 2, (k[4] + k[5]) / 2) for k in _kn))   # the star knobs' faces
+_so, _sd, _sr = RW.stack_axis()
+TOWER = dict(out_end=(_so[0], _so[2]), door_end=(_sd[0], _sd[2]), r=_sr, y=_so[1], low=_b("stack_cover")[4])
+_cb = _b("cabinet")
+CAB = dict(x0=_cb[0], x1=_cb[1], y0=_cb[2], y1=_cb[3], z0=_cb[4], z1=_cb[5])
+_hb = RW.union_box(("hmi", "hmi_screen"))
+HMI = dict(c=((_hb[0] + _hb[1]) / 2, (_hb[2] + _hb[3]) / 2, (_hb[4] + _hb[5]) / 2), box=_hb)
+SWITCH = _b("main_switch")
+RAIL_W = RW.dim("rails.w")
+RAILS = dict(left=(RW.dim("rails.inside_x")[0] - RAIL_W, RW.dim("rails.inside_x")[0]),
+             right=(RW.dim("rails.inside_x")[1], RW.dim("rails.inside_x")[1] + RAIL_W),
+             z=tuple(RW.dim("rails.z")), y0=RW.dim("rails.front_y"))   # the 460 and 205 as inside faces (open)
+_cp = _b("cone_couplings")
+COUPLING = dict(x=M["coupling_r"] + 33.64 / 2, d=33.64, z_top=_cp[5], z_bot=FACE - 63.0, fit_d=20.0, fit_len=20.0,
+                hose_d=18.0)
 HOSE_FAR = 166.0 + 18.0 / 2                         # the loop's far leg: its center (A1 166 to its near side, Dec 30)
 MAT = dict(x0=-110.0, x1=1400.0, y0=-1300.0, y1=-70.0, t=M["mat_t"])            # edges estimated (Q2)
 WALK_Y = M["walkway_y"]
 # Audrey's stay-out zone (Dec 30): right of the couplings' nearest edge, from the couplings down to the floor. Drawn
-# from the chamber's front to the cabinet's, out to the right rail's inside face, up to the couplings' elbow.
-STAY_OUT = dict(x0=M["stay_out_x"], x1=M["rail_right_x"] - RAIL_W / 2, y0=M["chamber_front_y"],
-                y1=M["cabinet_front_y"], z1=COUPLING["z_top"])
+# from the chamber's front to the cabinet's, out to the right rail's inside face, up to the couplings' top.
+STAY_OUT = dict(x0=M["stay_out_x"], x1=RAILS["right"][0], y0=M["chamber_front_y"], y1=M["cabinet_front_y"],
+                z1=COUPLING["z_top"])
 
 # colors (RGB 0-1)
 STEEL = (0.78, 0.79, 0.81)
@@ -263,9 +292,47 @@ def ring_meshes(kf, z_mid, cut=None, free=False):
 
 
 # ------------------------------------------------------------------------------------- the whole machine
-def machine(cup=True):
+def _pv_from_trimesh(meshes_):
+    """trimesh pieces (Mark A mm) as one cleaned pyvista mesh with split normals."""
+    import trimesh
+    g = trimesh.util.concatenate(meshes_)
+    faces = np.hstack([np.full((len(g.faces), 1), 3), np.asarray(g.faces, int)]).ravel()
+    m = pv().PolyData(np.asarray(g.vertices, float), faces).clean(tolerance=1e-6)
+    return m.compute_normals(split_vertices=True, feature_angle=35.0, auto_orient_normals=False)
+
+
+def split_chute():
+    """The refined model's measured cone ("chute", one part there) as the guides' three keys: cone_flange (the KF
+    flange and its spigot), side_port, and cone (the funnel, its jacket and the frame plate). The GLB keeps each face
+    of the solid as its own piece, so the split follows the solid's edges."""
+    g = RW._scene().geometry["chute"]
+    groups = {"cone_flange": [], "side_port": [], "cone": []}
+    for c in g.split(only_watertight=False):
+        (x0, y0, z0), (x1, y1, z1) = c.bounds
+        if x0 > 20.0 and max(abs(y0), abs(y1)) < 9.0 and z0 > 255.0 and z1 < 276.0:
+            groups["side_port"].append(c)
+        elif max(abs(x0), abs(x1), abs(y0), abs(y1)) < 39.0 and z1 < 285.0:
+            groups["cone_flange"].append(c)
+        else:
+            groups["cone"].append(c)
+    return {k: _pv_from_trimesh(v) for k, v in groups.items() if v}
+
+
+def refined_second_hose():
+    """The refined model's second hose, from the barbed fitting behind the couplings' elbow (its route assumed there,
+    as here). Its first hose, the loop, is replaced by this PR's (far leg 166-184)."""
+    g = RW._scene().geometry["cone_hoses"]
+    keep = []
+    for c in g.split(only_watertight=False):
+        (x0, y0, _), (x1, _, _) = c.bounds
+        if y0 >= 15.0 and x1 <= 170.0:
+            keep.append(c)
+    return _pv_from_trimesh(keep)
+
+
+def machine(cup=True, utilities=False):
     """Every part of the model, floor frame. cup: the stock cup hangs on the cone (with the KF joint's ring and
-    clamp); on Dec 29 it was off."""
+    clamp); on Dec 29 it was off, and it still is. utilities: add the refined model's assumed utilities."""
     parts = []
     add = lambda *a, **k: parts.append(Part(*a, **k))  # noqa: E731
 
@@ -290,83 +357,26 @@ def machine(cup=True):
                                                     box(-0.8, 0.8, -120, 90, 0.8, 1.2)]), BLACK)
     add("tape670", "the 670 mm tape between the feet", box(-465, 205, 52, 76, 0, 0.8), TAPE_C, meta=flat)
 
-    # the base rails (460 left, 205 right of A; 92-134 up; from 4 mm behind the axis), the leveling feet
-    for x, lab in ((M["rail_left_x"], "left rail"), (M["rail_right_x"], "right rail")):
-        add("rails", lab, box(x - RAIL_W / 2, x + RAIL_W / 2, M["rail_front_y"], 700, M["rail_bot"], M["rail_top"]),
-            BLUE_CAB)
-        add("feet", lab + "'s foot", pv().merge([cyl((x, 30, 0), (x, 30, 14), 28),
-                                                 cyl((x, 30, 14), (x, 30, M["rail_bot"]), 8)]), BLACK)
-    # the blue cabinet behind (front 148 behind A, underside 134 up: measured; the rest from the model)
-    add("cabinet", "blue cabinet", box(CAB["x0"], CAB["x1"], CAB["y0"], CAB["y1"], CAB["z0"], CAB["z1"]), BLUE_CAB)
-    h = HMI
-    add("hmi", "screen (photo E6; not yet installed?)", box(h["c"][0] - h["w"] / 2, h["c"][0] + h["w"] / 2,
-                                                           CAB["y0"] - 40, CAB["y0"] - 10, h["c"][2] - h["h"] / 2,
-                                                           h["c"][2] + h["h"] / 2), (0.15, 0.16, 0.18), est=True)
-    # the chamber: D-shaped, its front 120 ahead of the axis, its underside 425 up (measured); the rest estimated
-    add("chamber", "atomization chamber", prism(d_outline(CH["x0"], CH["x1"], CH["y0"], CH["y1"]), UNDER, CH["top"]),
-        STEEL, est=True)
-    # the furnace on top, its lid, the knob (measured), the latch on the furnace's right side
-    add("furnace", "furnace", cyl((*FUR["c"], CH["top"]), (*FUR["c"], FUR["top"]), FUR["r"], res=64), STEEL,
-        est=True)
-    add("lid", "furnace lid", cyl((*FUR["c"], FUR["top"]), (*FUR["c"], LID["top"]), LID["r"], res=64), STEEL_DK,
-        est=True)
-    kx, ky, kz = KNOB
-    add("knob", "lid knob (measured)", pv().merge([sphere((kx, ky, kz + 18), 13), cyl((kx, ky, kz - 10),
-                                                                                   (kx, ky, kz + 8), 4)]), BLACK)
-    xr = FUR["c"][0] + math.sqrt(FUR["r"] ** 2 - LATCH["y"] ** 2)     # the furnace's right side at the latch
-    lat = [box(xr, xr + 9, LATCH["y"] - 9, LATCH["y"] + 9, LATCH["foot"], LATCH["top"]),
-           box(xr - 2, xr + 14, LATCH["y"] - 14, LATCH["y"] + 14, LATCH["foot"] - 22, LATCH["foot"])]
-    add("latch", "the furnace lid's latch", pv().merge(lat), (0.62, 0.65, 0.70), est=True)
-    xl = FUR["c"][0] + math.sqrt(LID["r"] ** 2 - LATCH["y"] ** 2)
-    add("latch", "the latch's wire loop and keeper", pv().merge([
-        tube_path([(xr + 5, LATCH["y"] - 6, LATCH["top"] - 25), (xr + 3, LATCH["y"] - 6, LATCH["keeper"] - 20),
-                   (xl + 4, LATCH["y"] - 6, LATCH["keeper"] + 4)], 1.6, n=30, sides=10),
-        tube_path([(xr + 5, LATCH["y"] + 6, LATCH["top"] - 25), (xr + 3, LATCH["y"] + 6, LATCH["keeper"] - 20),
-                   (xl + 4, LATCH["y"] + 6, LATCH["keeper"] + 4)], 1.6, n=30, sides=10),
-        box(xl - 2, xl + 10, LATCH["y"] - 13, LATCH["y"] + 13, LATCH["keeper"], LATCH["keeper"] + 16)]),
-        (0.62, 0.65, 0.70), est=True)
-    # the side door on the chamber's left face (hinged at its back edge), its two black knobs on the front edge
-    d = DOOR
-    add("door", "side door", box(d["x"] - 10, d["x"], d["y0"], d["y1"], d["z0"], d["z1"]), (0.70, 0.71, 0.74),
-        est=True)
-    add("door_knobs", "door knobs", pv().merge([cyl((d["x"] - 10, d["y0"] + 22, z), (d["x"] - 42, d["y0"] + 22, z),
-                                                    13, res=8) for z in d["knobs"]]), BLACK, est=True)
-    # the ultrasonic tower on the door (estimated: rises toward the door at 45 deg; photo E), its cable
-    (x1, z1), (x0, z0) = TOWER["door_end"], TOWER["out_end"]
-    a = np.array([x0, 0, z0])
-    b = np.array([x1, 0, z1])
-    u = (b - a) / np.linalg.norm(b - a)
-    add("tower", "ultrasonic tower", pv().merge([cyl(a + u * 40, b, TOWER["r"]),
-                                                  cyl(a, a + u * 40, TOWER["r"] * 0.55),
-                                                  cyl(b - u * 70, b - u * 30, TOWER["r"] * 1.45, res=8)]),
-        (0.60, 0.58, 0.66), est=True)
-    low = M["tower_cable_low"]
-    add("cable", "the tower's cable (path estimated; lowest point 620 measured)",
-        tube_path([a + u * 10 + np.array([0, -10, 0]), (x0 - 120, -40, low + 40), (x0 - 260, -60, low),
-                   (x0 - 450, -30, low + 60), (x0 - 620, 40, low + 180)], 7.0), BLACK, est=True)
+    # the refined model (repowder_ref.py): every group but the cone, which is split below, and its hoses
+    for key, items in RW.meshes(utilities=utilities).items():
+        if key in ("chute", "hoses_refined"):
+            continue
+        for n, m, c, st in items:
+            add(key, f"{n} ({st}, byu-vcl {RW.SHA[:7]})", m, c, est=st != "measured")
+    for key, m in split_chute().items():
+        add(key, f"cone: {key} (measured, byu-vcl {RW.SHA[:7]})", m, STEEL)
 
-    # the cone (CAD), its outlet flange and side port (side port at 0 deg, as read), the handles
-    for n, m, c in cone_parts():
-        key = ("cone_flange" if "outlet flange" in n else "side_port" if "side port" in n else
-               "handles" if n.startswith(("toggle latch", "latch grip")) else "cone")
-        add(key, n, m, c)
-    # the cooling-water couplings and hoses (photo A; the hoses' path is estimated)
+    # the hoses: this PR's loop from the coupling (in the plane through the axis, far leg 166-184, Dec 30), and the
+    # refined model's second hose from the barbed fitting behind the elbow; both routes estimated
     cp = COUPLING
     cx = cp["x"]
-    add("couplings", "cooling-water coupling (nearest edge 66 mm right of A)", pv().merge([
-        cyl((38, 0, cp["z_top"]), (cx, 0, cp["z_top"]), 9),                 # the stub out of the cone's jacket
-        sphere((cx, 0, cp["z_top"]), 12),                                   # the elbow
-        cyl((cx, 0, cp["z_top"]), (cx, 0, cp["z_top"] - 45), 11),
-        cyl((cx, 0, cp["z_top"] - 45), (cx, 0, cp["z_bot"]), cp["d"] / 2, res=6),   # the coupling's hex body
-        cyl((cx, 0, cp["z_bot"]), (cx, 0, cp["z_bot"] - cp["fit_len"]), cp["fit_d"] / 2)]), NICKEL)
     hz = cp["z_bot"] - cp["fit_len"]
     add("hoses", "hose from the coupling (in the plane through the axis, Dec 30; its path estimated)",
         tube_path([(cx, 0, hz), (cx, 0, hz - 60), (cx + 8, 0, 60), (cx + 35, 0, 24), (HOSE_FAR - 20, 0, 40),
                    (HOSE_FAR, 0, 110), (HOSE_FAR + 4, 6, 230), (HOSE_FAR + 15, 60, 330), (HOSE_FAR + 25, 140, 360)],
                   cp["hose_d"] / 2), BLACK, est=True)
-    add("hoses", "second hose, from the barbed fitting behind the elbow (path estimated)",
-        tube_path([(cx + 18, 22, cp["z_top"] - 22), (cx + 45, 40, cp["z_top"] - 30), (cx + 70, 90, cp["z_top"] - 10),
-                   (cx + 80, 140, cp["z_top"] + 10)], 9.0), BLACK, est=True)
+    add("hoses", f"second hose, from the barbed fitting behind the elbow (byu-vcl {RW.SHA[:7]}; path assumed)",
+        refined_second_hose(), BLACK, est=True)
     if cup:
         for n, m, c in joint_parts():
             add({"centering ring": "ring", "O-ring": "oring", "KF clamp": "kf_clamp"}[n], n, m, c)

@@ -3,10 +3,10 @@ twist collar's sheet of Dec 24). One image for the person at the machine, in 3-D
 
     xvfb-run -a python robot/kf_clamp_guide.py      # writes robot/out/img/kf_clamp_guide.png
 
-Rendered from scene3d.py's model: the cone with its measured KF flange and side port (cad/parts.py, 2026-12-04),
-the KF joint's clamp as the CAD draws it (a generic hinged KF-50 clamp, 90 mm across and 22 mm wide, its wing nut
-turned away from the side port), and the stock cup. The machine's own clamp may look different, which is why it's
-being measured. The rest of the machine is see-through.
+Rendered from scene3d.py's model: byu-vcl's refined machine (repowder_ref.py), with its measured cone, KF flange and
+side port; the KF joint's clamp as the folder's CAD draws it (a generic hinged KF-50 clamp, 90 mm across and 22 mm
+wide, its wing nut turned away from the side port), and the stock cup. The machine's own clamp may look different,
+which is why it's being measured. The rest of the machine is see-through.
 """
 
 import sys
@@ -47,7 +47,7 @@ def main():
     cam2 = ((330.0, -175.0, ZM + 85), (26.0, -18.0, ZM - 2), (0, 0, 1))
     focus = ("kf_clamp",)
     gh2 = dict(stock_cup=0.05, stock_flange=0.25, cone=0.12, cone_flange=0.30, side_port=0.6, couplings=0.18,
-               hoses=0.10, ring=0.0, oring=0.0, cabinet=0.0, chamber=0.0, handles=0.0)
+               hoses=0.10, ring=0.0, oring=0.0, cabinet=0.0, chamber=0.0, handles=0.0, rails=0.0, feet=0.0)
     v2 = S.render(parts, cam2, highlight=focus, solid=("side_port",), hide=hide + ("floor", "mat", "markA"),
                   ghost=gh2, extras=S.cal_extras(cal_h) + [(dim_h, S.DIM_RED, 1.0)], size=(1300, 820),
                   view_angle=21)
@@ -109,7 +109,7 @@ def main():
         ("", {}),
         ("\"Width\" is up and down, along the cone's axis, not across the ring.", dict(bold=True)),
         ("", {}),
-        ("Measure in place if the jaws fit beside the side port. If not, wait until the cup is off.", {}),
+        ("The cup is off, so the clamp may be stored with it. On the cone: in place, if the jaws fit.", {}),
         ("", {}),
         ("Don't open the clamp while the cup hangs on it: it holds the whole cup, about 6 kg.",
          dict(color=R_)),
@@ -118,8 +118,8 @@ def main():
         ("Film each reading with the jaws on the clamp.", dict(color=S.MUTED, size=10.8)),
     ])
     S.footer(fig, "robot/kf_clamp_guide.py with robot/scene3d.py. The cone, its flange and side port: measured "
-                  "2026-12-04 (cad/parts.py). The clamp: a generic KF-50 clamp, 90 x 22 mm, as the CAD draws it. The "
-                  "stock cup: dims/README.md. The rest of the machine: see-through, mostly estimated.")
+                  "2026-12-04. The clamp: a generic KF-50 clamp, 90 x 22 mm, as cad/parts.py draws it. The stock cup: "
+                  f"dims/README.md. The rest of the machine: see-through, byu-vcl's refined model ({S.RW.SHA[:7]}).")
     for v in (v1, v2, v3):
         S.close(v)
     S.save_guide(fig, "kf_clamp_guide.png")

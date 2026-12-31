@@ -86,8 +86,8 @@ def room_sketch():
     wy = M["walkway_y"]
     f1l, f1r = (-2050.0, -760.0, wy + 30, 650.0), (330.0, 1650.0, wy + 30, 650.0)
     r = M["door_swing_r"]
-    arc = pv.CircularArc(pointa=(S.DOOR["x"], S.DOOR["y1"] - r, 2), pointb=(S.DOOR["x"] - r, S.DOOR["y1"], 2),
-                         center=(S.DOOR["x"], S.DOOR["y1"], 2), resolution=40)
+    hx, hy = S.DOOR["hinge"]
+    arc = pv.CircularArc(pointa=(hx, hy - r, 2), pointb=(hx - r, hy, 2), center=(hx, hy, 2), resolution=40)
     ex = [(S.ring_floor(*f1l, z=S.MAT["t"] + 2, w=26), (0.10, 0.10, 0.10), 1.0),
           (S.ring_floor(*f1r, z=S.MAT["t"] + 2, w=26), (0.10, 0.10, 0.10), 1.0),
           (S.box(f1l[0], f1l[1], f1l[2], f1l[3], 0.5, 1.5), (0.62, 0.72, 0.88), 0.55),
@@ -102,7 +102,8 @@ def room_sketch():
                                                           "walkway_line", "rails", "feet", "wall_base", "hoses",
                                                           "couplings"),
                  hide=("walls",), ghost=dict(cabinet=0.18, chamber=0.25, furnace=0.2, lid=0.2, door=0.35, cable=0.6,
-                                             knob=0.5, door_knobs=0.5, hmi=0.25, cone=0.3, handles=0.3, latch=0.3),
+                                             knob=0.5, door_knobs=0.5, hmi=0.25, switch=0.25, cone=0.3, handles=0.3,
+                                             latch=0.3),
                  extras=ex, size=(1600, 880), view_angle=34, gray=True)
     fig = plt.figure(figsize=(3.75, 2.06))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -111,8 +112,8 @@ def room_sketch():
           color="#7b1f17", fs=5.4)
     _tag3(ax, v, ((f1l[0] + f1l[1]) / 2, (f1l[2] + f1l[3]) / 2, 2), "F1 left", (-260, -170), "#1b4f8a", fs=6.8)
     _tag3(ax, v, ((f1r[0] + f1r[1]) / 2, (f1r[2] + f1r[3]) / 2, 12), "F1 right", (60, -230), "#1b4f8a", fs=6.8)
-    _tag3(ax, v, (-610, 0, 600), "14", (-30, -230), "#4a235a")
-    _lab3(ax, v, (S.DOOR["x"] - 212, S.DOOR["y1"] - 212, 2), "door's\nswing", (-120, 90), color="#4a235a", fs=5.2)
+    _tag3(ax, v, (S.TOWER["out_end"][0], 0, S.TOWER["out_end"][1]), "14", (-30, -230), "#4a235a")
+    _lab3(ax, v, (hx - 212, hy - 212, 2), "door's\nswing", (-120, 90), color="#4a235a", fs=5.2)
     _lab3(ax, v, (0, -60, 2), "A", (25, 55), color="#7b1f17", fs=6.4, fontweight="bold")
     _lab3(ax, v, (M["wall_right_x"], -200, 160), "right wall 1.73 m", (-20, 70), fs=5.2)
     _lab3(ax, v, (-2600, wy + 200, 2), "left wall: 3.685 m from A", (40, -60), fs=5.0, ha="left")
@@ -141,14 +142,13 @@ def close_sketch():
         ex.append((S.arrow((xq, -Sp["half_w"] - 6, 12), (xq, wy + 6, 12), r=2.2), (0.30, 0.30, 0.30), 1.0))
     ex.append((S.stay_out_zone(), (0.12, 0.12, 0.12), 0.50, dict(edges=True, ambient=0.6)))           # Dec 30
     cam = ((-1250, -1250, 1000), (-170, 40, 110), (0, 0, 1))
-    rail_front = S.box(M["rail_left_x"] - 20, M["rail_left_x"] + 20, M["rail_front_y"], 110, M["rail_bot"],
-                       M["rail_top"])
+    rail_front = S.box(S.RAILS["left"][0], S.RAILS["left"][1], S.RAILS["y0"], 110, S.RAILS["z"][0], S.RAILS["z"][1])
     ex.append((rail_front, (0.10, 0.10, 0.10), 1.0, dict(edges=True)))
     v = S.render(parts, cam, highlight=("hoses", "couplings"), solid=("floor", "mat", "markA", "markA_line",
                                                                        "walkway", "walkway_line", "rails", "feet",
                                                                        "tape670", "cone_flange", "side_port"),
                  hide=("walls", "wall_base", "furnace", "lid", "latch", "knob", "tower", "cable", "door",
-                       "door_knobs", "hmi"),
+                       "door_knobs", "hmi", "switch"),
                  ghost=dict(cabinet=0.22, chamber=0.22, cone=0.35, handles=0.35), extras=ex, size=(1600, 1000),
                  view_angle=31, gray=True)
     fig = plt.figure(figsize=(3.75, 2.34))
@@ -161,15 +161,15 @@ def close_sketch():
     _tag3(ax, v, (Sp["x0"] + 40, -Sp["half_w"], 2), "3", (-140, 90), "#7d4e0f")
     _lab3(ax, v, (Sp["x0"] + 40, -Sp["half_w"], 2), "the plate's floor: 225 left\nto 55 right, 152 deep",
           (-140, 160), color="#7d4e0f", fs=5.0)
-    _tag3(ax, v, (M["rail_left_x"], M["rail_front_y"], M["rail_top"]), "6", (-90, -110), "#7b1f17")
-    _lab3(ax, v, (M["rail_left_x"], 60, M["rail_top"]), "left rail:\nits front end", (-150, -10), color="#7b1f17",
-          fs=5.0)
+    xl = sum(S.RAILS["left"]) / 2
+    _tag3(ax, v, (xl, S.RAILS["y0"], S.RAILS["z"][1]), "6", (-90, -110), "#7b1f17")
+    _lab3(ax, v, (xl, 60, S.RAILS["z"][1]), "left rail:\nits front end", (-150, -10), color="#7b1f17", fs=5.0)
     _tag3(ax, v, (-210, -140, face - 95), "16", (-150, -100), "#4a235a")
     _lab3(ax, v, (-210, -140, face - 95), "the toggle sweeps here,\n95-130 under the face", (-120, -160),
           color="#4a235a", fs=5.0)
     _lab3(ax, v, (0, (-Sp["half_w"] + wy) / 2, 12), "Q2: to the mat?", (95, 30), color="#333", fs=5.2)
     _lab3(ax, v, (0, -40, 2), "A", (30, 30), color="#7b1f17", fs=6.6, fontweight="bold")
-    _lab3(ax, v, (M["rail_right_x"], 300, M["rail_top"]), "right rail", (60, -40), fs=5.0)
+    _lab3(ax, v, (sum(S.RAILS["right"]) / 2, 300, S.RAILS["z"][1]), "right rail", (60, -40), fs=5.0)
     S.close(v)
     return _png(fig)
 
