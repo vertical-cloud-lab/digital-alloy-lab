@@ -30,6 +30,17 @@ def test_nothing_moves_heats_or_fires_when_it_shouldnt(part, tmp_path):
     assert all(r["crash"] is None for r in res["trials"])
 
 
+@pytest.mark.parametrize("program", ["coupons", "t3"])
+def test_the_campaign_on_the_real_programs(program, tmp_path):
+    """A few trials on PR 682's coupons and T3 (fault-campaign.md has the full runs): the same rules, and a layer a
+    hold cut is picked up with no gap and nothing melted twice (fault_campaign.pickup_check)."""
+    res = fc.campaign(4, seed=7, out=tmp_path, program_name=program)
+    bad = [(r["variant"], r["seed"], r["faults"], v) for r in res["trials"] for v in r["violations"]]
+    assert not bad, bad[:5]
+    assert all(r["crash"] is None for r in res["trials"])
+    assert res["summary"]["program"] == program
+
+
 def test_the_campaign_is_reproducible(tmp_path):
     """The same seed gives the same faults and the same ends (the variant's name seeds it, not hash())."""
     a = fc.campaign(3, seed=11, out=tmp_path / "a")["trials"]
@@ -191,7 +202,7 @@ def test_k8_dropped_in_the_drag_check_is_a_lost_stage_not_drag(rig, now):
     assert f["code"] == "STAGE_FAULT" and "K8" in f["message"], f
 
 
-def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet():
+def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet(monkeypatch):
     """Found by the campaign (four trials of the second run): with the link down in a hold, the program can't see the
     lid or reach the valves, and the idle flow ran into the open box; once link_wait_s ended the build, nothing would
     ever have shut it. The node now applies the hold's rule itself while the PC is quiet: the lid open lid_gas_s
@@ -201,9 +212,12 @@ def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet():
     from ftctl.hw.pinode import IN_PINS, OUT_PINS, PiIoNode
 
     f = MockFactory()
+    # its thread does nothing: watch() is driven by hand below. (Stopping it after the constructor left a race: on a
+    # loaded machine its first watch(), on the real clock, could run before the stop and upset the timeline.)
+    monkeypatch.setattr(PiIoNode, "_watchdog", lambda self: None)
     node = PiIoNode(pin_factory=f, tc_reader=lambda ch: 25.0, volt_reader=lambda ch: 1.0, watchdog_s=5.0,
                     legacy_inputs=True, lid_gas_s=120.0)
-    node._stop.set()                        # its thread stopped: watch() is driven by hand below
+    node._stop.set()
     try:
         for n in ("ARGON_LOW", "TRACE_SAMPLE", "VENT", "HEAT_EN"):
             node.set(n, True)

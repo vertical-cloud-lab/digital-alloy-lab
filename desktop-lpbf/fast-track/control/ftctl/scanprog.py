@@ -7,11 +7,12 @@ v_contour, layer) and the scanner timing used for the time estimate.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import pathlib
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, Tuple
 
 import numpy as np
 
@@ -19,6 +20,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_TIMING = dict(tick=10e-6, v_jump=5000.0, jump_delay=300e-6, jump_delay_min=100e-6, jump_limit=5.0,
                       mark_delay=150e-6, polygon_delay=50e-6, laser_on_delay=100e-6, laser_off_delay=150e-6,
                       list_overhead=0.05)
+# The sky-writing the process programs carry in their metadata (process/scan_rules.py SKYWRITING, PR 682: run-in and
+# run-out at the mark speed with the gate off, and the gate's lag behind the command). The synthetic program carries
+# it too, so that it runs on the XY2-100 controller as a real one does (scanctl.use_timing refuses a program without
+# it). tests/test_program_timing.py checks the two are the same.
+SKYWRITING = dict(run_in_s=1597.5e-6, run_out_s=497.5e-6, timelag_s=500e-6)
 
 
 @dataclass
@@ -30,6 +36,10 @@ class Layer:
     speed_mm_s: np.ndarray    # (n,)
     kind: np.ndarray          # (n,) 0 hatch, 1 contour
     part: np.ndarray          # (n,)
+    # What is left of a layer whose list was cut (remainder()): the index of each vector in the whole layer, and where
+    # the first one starts, as a fraction of that vector in the whole layer. None and 0.0 for a whole layer.
+    src: Optional[np.ndarray] = None
+    f0: float = 0.0
 
     def __len__(self):
         return len(self.segs)
@@ -117,7 +127,7 @@ def synthetic(n_layers: int = 20, size: float = 10.0, hatch: float = 0.1, P: flo
                                                      height=n_layers * layer_mm, pset="syn")],
                 psets=dict(syn=dict(name="syn", P_hatch=P, v_hatch=v, hatch=hatch, P_contour=0.6 * P,
                                     v_contour=0.67 * v, layer=layer_mm)),
-                timing=dict(DEFAULT_TIMING), units={}, synthetic=True)
+                timing=dict(DEFAULT_TIMING), skywriting=dict(SKYWRITING), units={}, synthetic=True)
     S = np.vstack(segs)
     return ScanProgram(S, np.concatenate(kinds), np.zeros(len(S), np.uint8), np.array(ptr, np.int64), meta,
                        "synthetic")
@@ -149,6 +159,86 @@ def polylines(layer: Layer, tol_mm: float = 1e-3):
         last = (p1, P, v)
     if run:
         yield start, run
+
+
+FLOOR_MM = 0.06      # the shortest mark the programs hold (process/scan_rules.py FLOOR_MM): the controller's own floor
+
+
+def layer_digest(layer: Layer) -> str:
+    """A short hash of a layer's vectors, powers and speeds: a cut layer is picked up only on the same vectors."""
+    h = hashlib.sha1()
+    for a in (layer.segs, layer.power_W, layer.speed_mm_s):
+        h.update(np.ascontiguousarray(np.asarray(a, np.float64)).tobytes())
+    return h.hexdigest()[:16]
+
+
+def whole_cut(layer: Layer, m: int, f: float) -> Tuple[int, float]:
+    """A cut at vector m, fraction f, of `layer` (a whole layer or a remainder), as a cut of the whole layer."""
+    if layer.src is None:
+        return int(m), float(f)
+    if m >= len(layer):
+        return (int(layer.src[-1]) + 1, 0.0) if len(layer) else (-1, 0.0)
+    return int(layer.src[m]), float(layer.f0 + f * (1.0 - layer.f0) if m == 0 else f)
+
+
+def remainder(layer: Layer, m: int, f: float, floor_mm: float = FLOOR_MM) -> Tuple[Layer, float]:
+    """What is left of a whole layer whose list was cut on vector m at the fraction f of its length: vector m from that
+    point on, and every vector after it, each as it was. A first piece shorter than floor_mm is dropped, as the
+    process programs drop every piece under the controller's floor (process/scan_rules.py): the melt pool of the
+    track it ends, 140 to 190 um wide (process/print_checks.py), covers it. Returns the remainder (src and f0 say
+    where it came from, so that a second cut can be told as a cut of the whole layer: whole_cut()) and the length
+    dropped, in mm."""
+    n = len(layer)
+    m = int(min(max(m, 0), n))
+    f = float(min(max(f, 0.0), 1.0))
+    dropped = 0.0
+    if m < n and f > 0.0:
+        L = float(np.hypot(*(layer.segs[m, 2:] - layer.segs[m, :2])))
+        if (1.0 - f) * L < floor_mm:
+            dropped = (1.0 - f) * L
+            m, f = m + 1, 0.0
+    if m >= n:
+        m, f = n, 0.0
+    segs = np.array(layer.segs[m:], float)
+    if len(segs) and f > 0.0:
+        segs[0, :2] = segs[0, :2] + f * (segs[0, 2:] - segs[0, :2])
+    rest = Layer(layer.index, layer.z_mm, segs, np.array(layer.power_W[m:]), np.array(layer.speed_mm_s[m:]),
+                 np.array(layer.kind[m:]), np.array(layer.part[m:]), src=np.arange(m, n), f0=f)
+    return rest, dropped
+
+
+def locate(layer: Layer, timing: dict, t: float, start=(0.0, 0.0)) -> Tuple[int, float]:
+    """How far the commanded path of a layer's list has got t seconds after the list starts, by layer_time()'s rules:
+    (m, f), the vectors before m marked and vector m marked to the fraction f of its length; (len(layer), 0.0) once
+    the last mark is done. The simulated scan card's cut point (hw/sim.py)."""
+    tm = timing
+    tick = tm["tick"]
+
+    def ticks(x):
+        return math.ceil(x / tick - 1e-9) * tick
+
+    T = 0.0
+    pos = np.asarray(start, float)
+    i = 0
+    for p0, run in polylines(layer):
+        gap = float(np.hypot(*(p0 - pos)))
+        if gap > 1e-3:
+            jd = tm["jump_delay"] if gap >= tm["jump_limit"] else (
+                tm["jump_delay_min"] + (tm["jump_delay"] - tm["jump_delay_min"]) * gap / tm["jump_limit"])
+            T += ticks(gap / tm["v_jump"]) + ticks(jd)
+        cur = p0
+        for j, (p1, P, v, kd) in enumerate(run):
+            if j:
+                T += tm["polygon_delay"]
+            dt = ticks(float(np.hypot(*(p1 - cur))) / v)
+            if t < T + dt:
+                return i, (min(max((t - T) / dt, 0.0), 1.0) if dt > 0 else 0.0)
+            T += dt
+            cur = p1
+            i += 1
+        T += tm["mark_delay"]
+        pos = cur
+    return len(layer), 0.0
 
 
 def layer_time(layer: Layer, timing: dict, start=(0.0, 0.0), end=(0.0, 0.0)) -> dict:

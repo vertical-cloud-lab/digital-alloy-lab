@@ -987,8 +987,13 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
   over-travel switch, the watchdog, a home not found) are cleared first, with a warning (STAGE_LATCH_CLEARED). In the
   hold they only warn (STAGE_LATCHED). The chain must stay closed until the laser is armed: opening it holds the build
   again. Then LASER START by hand, since the key's turn dropped the laser's supply.
-- **What is redone:** the interrupted layer, from its spread, and any part of it already scanned is scanned again.
-  There are two exceptions:
+- **What is redone:** the interrupted layer is spread again at the same height, and only what its list hadn't
+  melted is marked (PR 683, Dec 31). The XY2-100 controller's report of the frames it sent says where the beam
+  stopped (`Xy2Scan.cut_point`, the beam a timelag behind the commands). The layer is picked up from that point on
+  that vector (`scanprog.remainder`; a last piece under the 60 um floor is left to the melt pool), and the log says
+  where (hold CUT, hold PICKUP). The state file carries it, so a take-up picks up the same way. If the card can't
+  tell where it stopped, or the layer as released isn't the one that was cut, the whole layer is marked again, and
+  a warning PICKUP says what is melted twice. There are two exceptions:
   - a fault in the dwell after a layer's scan goes on with the next layer, since that layer was scanned whole;
   - a hold asked for (`request_hold`, OPERATOR_HOLD) waits for the scan under way to end, and holds before the next
     layer.

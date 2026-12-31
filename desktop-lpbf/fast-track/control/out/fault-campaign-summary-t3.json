@@ -1,0 +1,221 @@
+{
+ "command": "python tests/fault_campaign.py --program t3 --trials 100 --seed 7 --jobs 1",
+ "trials": 100,
+ "crashes": 0,
+ "program": "t3",
+ "by_variant": {
+  "now": {
+   "trials": 20,
+   "result fault STAGE_FAULT": 8,
+   "violations": 0,
+   "holds": 9,
+   "result fault IO_LINK_LOST": 4,
+   "result complete": 7,
+   "result fault INTERLOCK_OPEN": 1
+  },
+  "now-pct": {
+   "trials": 20,
+   "result fault INTERLOCK_OPEN": 4,
+   "violations": 0,
+   "holds": 7,
+   "result fault STAGE_FAULT": 5,
+   "result complete": 7,
+   "result fault IO_LINK_LOST": 4
+  },
+  "zaber-module": {
+   "trials": 20,
+   "result fault STAGE_FAULT": 11,
+   "violations": 0,
+   "holds": 7,
+   "result complete": 6,
+   "result fault IO_LINK_LOST": 1,
+   "result fault INTERLOCK_OPEN": 2
+  },
+  "zaber-no-module": {
+   "trials": 20,
+   "result fault STAGE_FAULT": 5,
+   "violations": 0,
+   "holds": 8,
+   "result fault IO_LINK_LOST": 8,
+   "result fault INTERLOCK_OPEN": 3,
+   "result complete": 4
+  },
+  "now-no-hold": {
+   "trials": 20,
+   "result fault STAGE_FAULT": 10,
+   "violations": 0,
+   "holds": 0,
+   "result fault INTERLOCK_OPEN": 6,
+   "result fault IO_LINK_LOST": 4
+  }
+ },
+ "violations": 0,
+ "pickups": {
+  "layers_cut": 9,
+  "pickups": 9,
+  "redone_whole": 0,
+  "small_gaps": 0,
+  "small_gap_max_um": 0
+ },
+ "decision_20_misses": [],
+ "false_o2_faults": [],
+ "one_fault_outcomes": {
+  "estop in COOLDOWN (hold)": {
+   "ended: STAGE_FAULT": 2
+  },
+  "estop in COOLDOWN (no hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "estop in DWELL (no hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "estop in HOME (hold)": {
+   "ended: INTERLOCK_OPEN": 2
+  },
+  "estop in PURGE (hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "estop in RECOAT_RETURN (hold)": {
+   "complete, 1 hold(s)": 2
+  },
+  "estop in SCAN (hold)": {
+   "complete, 1 hold(s)": 2
+  },
+  "estop in SPREAD (hold)": {
+   "complete, 1 hold(s)": 1
+  },
+  "estop in VENT (hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in COOLDOWN (no hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in DWELL (hold)": {
+   "ended: STAGE_FAULT": 2
+  },
+  "k8 in DWELL (no hold)": {
+   "ended: STAGE_FAULT": 2
+  },
+  "k8 in HEAT (hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in HEAT (no hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in HOME (no hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in PLATE_STEP (hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in PURGE (hold)": {
+   "ended: STAGE_FAULT": 3
+  },
+  "k8 in RECOAT_RETURN (hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in SPREAD (no hold)": {
+   "ended: STAGE_FAULT": 1
+  },
+  "k8 in VENT (no hold)": {
+   "ended: STAGE_FAULT": 2
+  },
+  "lid in HEAT (no hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "lid in HOME (no hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "lid in PLATE_STEP (hold)": {
+   "complete, 1 hold(s)": 2
+  },
+  "lid in PLATE_STEP (no hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "lid in PURGE (hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "lid in SPREAD (hold)": {
+   "complete, 1 hold(s)": 1
+  },
+  "lid in SPREAD (no hold)": {
+   "ended: INTERLOCK_OPEN": 1
+  },
+  "lid in VENT (hold)": {
+   "complete": 2
+  },
+  "link in DWELL (hold)": {
+   "complete, 1 hold(s)": 1
+  },
+  "link in HOME (hold)": {
+   "ended: IO_LINK_LOST": 1
+  },
+  "link in PLATE_STEP (hold)": {
+   "complete, 1 hold(s)": 2
+  },
+  "link in PURGE (hold)": {
+   "ended: IO_LINK_LOST": 2
+  },
+  "link in RECOAT_RETURN (hold)": {
+   "complete, 1 hold(s)": 1
+  },
+  "link in RECOAT_RETURN (no hold)": {
+   "ended: IO_LINK_LOST": 1
+  },
+  "link in SCAN (hold)": {
+   "complete, 1 hold(s)": 1
+  },
+  "link in SPREAD (hold)": {
+   "ended: IO_LINK_LOST after 1 hold(s)": 1,
+   "complete, 1 hold(s)": 2
+  },
+  "link in VENT (hold)": {
+   "ended: IO_LINK_LOST": 2
+  }
+ },
+ "take_ups": {
+  "taken up": 18,
+  "then fault INTERLOCK_OPEN": 7,
+  "estop in the take-up": 9,
+  "then fault STAGE_FAULT": 7,
+  "k8 in the take-up": 6,
+  "then complete": 3,
+  "lid in the take-up": 9,
+  "then fault IO_LINK_LOST": 1,
+  "link in the take-up": 2
+ },
+ "worst_reaction_s": {
+  "HEAT_EN after the E-stop pressed": 0.75,
+  "HEAT_EN after the lid opened": 0.75,
+  "HEAT_EN after the link dropped": 5.3,
+  "move after the lid opened": 0.05,
+  "HEAT_EN after the lid opened (the link down: the Pi's watchdog)": 0.25,
+  "HEAT_EN after the E-stop pressed (the link down: the Pi's watchdog)": 0.25
+ },
+ "longest_argon_with_lid_open_s": {
+  "now": 120.0,
+  "now-pct": 120.0,
+  "zaber-module": 106.8,
+  "zaber-no-module": 120.0,
+  "now-no-hold": 120.0
+ },
+ "faults_by_kind": {
+  "k8": 51,
+  "estop": 36,
+  "lid": 36,
+  "link": 47
+ },
+ "faults_by_state": {
+  "HEAT": 20,
+  "RECOAT_RETURN": 27,
+  "PURGE": 15,
+  "SCAN": 13,
+  "COOLDOWN": 13,
+  "PLATE_STEP": 19,
+  "DWELL": 18,
+  "HOME": 19,
+  "SPREAD": 15,
+  "VENT": 11
+ },
+ "wall_s": 776.2
+}

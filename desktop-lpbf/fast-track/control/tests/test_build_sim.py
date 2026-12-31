@@ -1,10 +1,13 @@
 """A whole simulated build: start-up, 2 mm of layers, cool-down and vent, on one time base."""
+import pathlib
 import time
 
 import numpy as np
 
 from ftctl.logger import read_h5
 from ftctl.states import S
+
+HERE = pathlib.Path(__file__).resolve().parent
 
 
 def test_full_2mm_build(rig, program):
@@ -95,9 +98,14 @@ def test_cli_simulate(tmp_path, capsys):
 
 def test_argon_low_flow_in_dwells_and_block_offset(rig):
     from ftctl.config import Config
+    from ftctl.scanprog import load_npz
+    # The five coupons (the 15 mm keep-out's program, as the build was until PR 682): the three at the 30 mm keep-out
+    # put under half the heat into a layer, and with the block 20 K below the plate they never need a dwell at all,
+    # so there would be no dwell to check the low flow in.
+    five = load_npz(HERE.parents[1] / "process" / "out" / "at-keepout-15" / "build_first_coupons_15mm.npz")
     cfg = Config()
     cfg.thermal.block_offset_K = -20.0
-    r = rig(cfg)
+    r = rig(cfg, prog=five)
     s = r.run(12, finish=False)
     assert s["result"] == "complete", s["fault"]
     dwell = [x for x in r.log.samples if x["state"] == "DWELL"]
@@ -107,6 +115,6 @@ def test_argon_low_flow_in_dwells_and_block_offset(rig):
     assert scan and all(x["argon"] == 1.0 for x in scan)            # full cross-flow whenever the beam is on
     assert abs(r.m.block.sv - 180.0) < 1e-9
     # the plate sheds more heat into a cooler block: shorter dwells than the default build
-    r0 = rig()
+    r0 = rig(prog=five)
     s0 = r0.run(12, finish=False)
     assert s["dwell_s"]["mean"] < 0.7 * s0["dwell_s"]["mean"]

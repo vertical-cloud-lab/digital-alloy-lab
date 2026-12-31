@@ -1,0 +1,129 @@
+{
+ "keepout_mm": 15.0,
+ "parts": [
+  {
+   "name": "A",
+   "cx": -6.0,
+   "cy": 5.15,
+   "sx": 10.0,
+   "sy": 10.0,
+   "height": 15.0,
+   "pset": "nominal"
+  },
+  {
+   "name": "B",
+   "cx": 6.0,
+   "cy": 5.15,
+   "sx": 10.0,
+   "sy": 10.0,
+   "height": 15.0,
+   "pset": "wide"
+  },
+  {
+   "name": "C",
+   "cx": 0.0,
+   "cy": -6.9,
+   "sx": 10.0,
+   "sy": 10.0,
+   "height": 15.0,
+   "pset": "slow"
+  },
+  {
+   "name": "d",
+   "cx": -9.50000000000002,
+   "cy": -4.400000000000038,
+   "sx": 5.0,
+   "sy": 5.0,
+   "height": 15.0,
+   "pset": "nominal"
+  },
+  {
+   "name": "e",
+   "cx": 9.499999999999915,
+   "cy": -4.400000000000038,
+   "sx": 5.0,
+   "sy": 5.0,
+   "height": 15.0,
+   "pset": "nominal"
+  }
+ ],
+ "turn": {
+  "hatch_in": 242486,
+  "split": 25248,
+  "reversed": 109102,
+  "dropped": 2636,
+  "dropped_mm": 88.35533518353142,
+  "nudged": 6825
+ },
+ "check": {
+  "program": "build_first_coupons_15mm.npz",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "layers": 500,
+  "stored/rtc": "pass",
+  "stored/sky": "pass",
+  "handed_over/rtc": "pass",
+  "handed_over/sky": "pass",
+  "backref": "pass",
+  "keepout": "clear of 15 mm",
+  "list_s_rtc": 1992.06,
+  "list_s_sky": 2511.88,
+  "hatch_vectors_the_supervisor_turns": 0,
+  "c_core": "checked, agrees with Python"
+ },
+ "ladder_programs": {
+  "rung1_bare_plate": {
+   "lines": 14,
+   "r_max_mm": 14.784620387416107,
+   "keepout_clear_mm": 16.159,
+   "list_s": 0.35702999999999996,
+   "energy_J": 47.625000000000014,
+   "path": "rung1_bare_plate.npz",
+   "over_300W": false,
+   "powers_W": [
+    50.0,
+    100.0,
+    200.0,
+    300.0
+   ]
+  },
+  "rung1_bare_plate_over300W": {
+   "lines": 4,
+   "r_max_mm": 14.784620387416107,
+   "keepout_clear_mm": 23.657,
+   "list_s": 0.13903,
+   "energy_J": 30.400000000000006,
+   "path": "rung1_bare_plate_over300W.npz",
+   "over_300W": true,
+   "powers_W": [
+    400.0
+   ]
+  },
+  "rung2_single_tracks": {
+   "lines": 15,
+   "r_max_mm": 14.774048192692481,
+   "keepout_clear_mm": 18.408,
+   "list_s": 0.21328999999999995,
+   "energy_J": 25.399500000000003,
+   "path": "rung2_single_tracks.npz",
+   "over_300W": false,
+   "powers_W": [
+    155.0,
+    205.0,
+    255.0
+   ]
+  },
+  "rung2_single_tracks_over300W": {
+   "lines": 10,
+   "r_max_mm": 14.774048192692481,
+   "keepout_clear_mm": 21.708,
+   "list_s": 0.15993,
+   "energy_J": 27.258000000000006,
+   "path": "rung2_single_tracks_over300W.npz",
+   "over_300W": true,
+   "powers_W": [
+    305.0,
+    355.0
+   ]
+  }
+ }
+}

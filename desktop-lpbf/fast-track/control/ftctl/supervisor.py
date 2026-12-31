@@ -54,7 +54,7 @@ from .logger import BuildLog
 from .hw.sht45 import dew_point_C
 from .runlock import RunLock, write_durably
 from .modules import MODULES, module_for_ohm, powder_plan
-from .scanprog import ScanProgram
+from .scanprog import FLOOR_MM, ScanProgram, layer_digest, remainder, whole_cut
 from .states import LAYER, S, StateMachine
 from .stroke import StrokeWatch
 
@@ -195,6 +195,11 @@ class Supervisor:
         self._rec_armed = False
         self._rec_ok = machine.recorder is not None
         self._plan = None               # the layers of the build, for the state file
+        # A layer whose list a fault cut short is picked up where its melting stopped (_note_cut, _pick_up): layer ->
+        # dict(m, f, n, digest), the vectors before m melted and vector m to the fraction f, of the whole layer as
+        # released (n vectors, its layer_digest). The state file carries the next layer's, for a take-up.
+        self._pickup: Dict[int, dict] = {}
+        self._loaded = None             # (layer, the Layer object) of the list loaded last
         self.state_path = pathlib.Path(log.dir) / f"{log.name}-state.json"
         self.request_path = pathlib.Path(log.dir) / f"{log.name}-request"
         self.lock_path = pathlib.Path(log.dir) / f"{log.name}.lock"   # held for the run (runlock.py)
@@ -1686,6 +1691,14 @@ class Supervisor:
         z = self.layer_z(k)
         if z < mo.piston_min_mm:
             raise Fault(Code.STAGE_FAULT, f"layer {k}: piston at {z:.3f} mm is out of travel", self.clock.now())
+        p = self._pickup.get(k)
+        if p is not None and p["m"] >= p["n"]:          # cut after its last mark: nothing to spread or mark again
+            self._pickup.pop(k)
+            self.log.event("hold", "PICKUP", f"layer {k}: its list had marked every vector when it was cut, so the "
+                           "layer is complete: no spread, nothing marked again", m=p["m"], f=p["f"], n=p["n"])
+            self.log.layer(dict(layer=k, z_mm=(k + 1) * lm, t_start=self.clock.now(), t_end=self.clock.now(),
+                                complete=1.0, n_vectors=0, redo=1.0))
+            return
         row = self.row = dict(layer=k, z_mm=(k + 1) * lm, t_start=self.clock.now(), complete=0.0,
                               n_vectors=len(layer), redo=float(self._holds_on.get(k, 0) > 0))
         row["hold_s"] = self.preflight()
@@ -1702,7 +1715,14 @@ class Supervisor:
         row["recoat_s"] = row["t_recoat_end"] - t_rc
         self._spread_check(k, self._photo("powder", k))
         layer, extras = self.release(k, layer)
+        layer = self._pick_up(k, layer)               # a layer cut short: only what its melting didn't reach
         row["n_vectors"] = len(layer)
+        if not len(layer):
+            self._pickup.pop(k, None)
+            row.update(complete=1.0, t_end=self.clock.now())
+            self.log.layer(row)
+            self.row = None
+            return
         if extras["respread"]:                         # a second spread, accepted for this layer
             self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
             self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
@@ -1732,6 +1752,7 @@ class Supervisor:
             self.wait_until(lambda: False, settle, poll=0.05)
         row["settle_s"] = max(settle, 0.0)
         self.sm.go(S.SCAN)
+        self._loaded = (k, layer)
         planned = scanctl.load_list(self, k, layer)
         row["planned_scan_s"] = planned["t_list"]
         row["energy_J"] = planned["energy_J"]
@@ -1765,10 +1786,59 @@ class Supervisor:
         self._photo("scanned", k)
         self.sm.go(S.LOG)
         row["complete"] = 1.0
+        self._pickup.pop(k, None)
         row["dwell_s"] += self.dwell("after the scan")
         row["t_end"] = self.clock.now()
         self.log.layer(row)
         self.row = None
+
+    def _note_cut(self, k: int) -> None:
+        """Layer k's list was cut short by a fault and the layer will be redone: where its melting stopped
+        (ScanCard.cut_point: from the controller's report of the frames it sent, and the beam a timelag behind the
+        commands), as a cut of the whole layer, so that the redo marks only what the beam didn't reach (_pick_up)
+        and nothing twice. A card that can't tell leaves the layer to be marked whole again, and the log says so."""
+        if self._loaded is None or self._loaded[0] != k:
+            return
+        layer = self._loaded[1]
+        prev = self._pickup.get(k)
+        try:
+            cut = self.m.scan.cut_point()
+        except Exception:                                    # noqa: BLE001 (a dead link: not known)
+            cut = None
+        if cut is not None and layer.src is not None and prev is None:
+            cut = None                                        # a remainder whose whole layer isn't known
+        if cut is None:
+            self._pickup.pop(k, None)
+            self.log.event("warning", "PICKUP", f"layer {k}: where its list was cut isn't known, so the layer will be "
+                           "marked whole again: what was melted before the cut will be melted twice")
+            return
+        m, f = whole_cut(layer, *cut)
+        n = prev["n"] if prev is not None else len(layer)
+        digest = prev["digest"] if prev is not None else layer_digest(layer)
+        self._pickup[k] = dict(m=int(m), f=round(float(f), 9), n=int(n), digest=digest)
+        self.log.event("hold", "CUT", f"layer {k}: the beam stopped on vector {m} of {n}, {f:.1%} along it",
+                       m=int(m), f=float(f), n=int(n))
+
+    def _pick_up(self, k: int, layer):
+        """Layer k as released, less what a list that was cut had melted (_note_cut): the vector it stopped on from
+        that point, and every vector after it (scanprog.remainder). The layer was spread again first, at the same
+        height: the thin film that leaves on the melted part is melted with the next layer. A layer that isn't the one
+        that was cut (a change accepted meanwhile) is marked whole, and the log says what is melted twice."""
+        p = self._pickup.get(k)
+        if p is None:
+            return layer
+        if len(layer) != p["n"] or layer_digest(layer) != p["digest"]:
+            self._pickup.pop(k, None)
+            self.log.event("warning", "PICKUP", f"layer {k} as released isn't the layer whose list was cut, so it is "
+                           f"marked whole: vectors 0 to {p['m']} were melted before the cut and are melted twice")
+            return layer
+        rest, dropped = remainder(layer, p["m"], p["f"])
+        self.log.event("hold", "PICKUP", f"layer {k} picks up where its list was cut: vector {p['m']} of {p['n']} "
+                       f"from {p['f']:.1%} along it, {len(rest)} vectors to mark"
+                       + (f"; the last {dropped * 1e3:.0f} um of that vector, under the {FLOOR_MM * 1e3:.0f} um "
+                          "floor, is left to the melt pool" if dropped else ""),
+                       m=p["m"], f=p["f"], n=p["n"], dropped_mm=round(dropped, 6))
+        return rest
 
     def _low_between(self) -> bool:
         """#426: once-through, low flow whenever the laser is off (Config.argon_low_between_scans)."""
@@ -2004,6 +2074,8 @@ class Supervisor:
                 self.log.event("error", "HOLD_STEP", f"{name}: {e}")
         self.armed = False
         if self.row is not None:
+            if nxt == k and self.row.get("layer") == k and "t_scan_start" in self.row:
+                self._note_cut(k)                    # the list was stopped above: where its melting got to
             self.row.update(t_end=self.clock.now(), held=1.0)
             self.log.layer(self.row)
             self.row = None
@@ -2025,7 +2097,8 @@ class Supervisor:
         rec = dict(layer=k, code=f.code.value, message=f.message, t_start=round(t0, 3), next_layer=nxt)
         self.holds.append(rec)
         self._save_state("held", remaining, fault=f)
-        then = ("the layer is redone from its spread" if nxt == k else
+        then = (("the layer is spread again and picked up where its list was cut" if k in self._pickup else
+                 "the layer is redone from its spread") if nxt == k else
                 f"layer {k} was scanned, so the build goes on with layer {nxt}")
         self.log.event("prompt", "HOLD", f"build held on layer {k}: {f.message}. Clear the cause, look at the last "
                        "frame, then resume (python -m ftctl resume; then, at the machine, the key off and on and SAFETY "
@@ -2245,6 +2318,7 @@ class Supervisor:
                  holds=self.holds, t=round(self.clock.now(), 3),
                  utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                  log_dir=str(self.log.dir), name=self.log.name,
+                 pickup=self._pickup.get(rem[0]) if rem else None,
                  fault=None if fault is None else dict(code=fault.code.value, message=fault.message,
                                                        **_take_up_rule(fault)))
         try:
@@ -2349,8 +2423,14 @@ class Supervisor:
                 k = None
             rem = [x for x in self._plan if x not in done] if k is None else self._plan[self._plan.index(k):]
             self._save_state("ended", rem, fault=fault)
+        else:
+            rem = None
         if self.row is not None:
             scanctl.cut_report(self, self.row)             # how far a list that was cut got, by the controller's report
+            k = self.row.get("layer")
+            if rem and k == rem[0] and "t_scan_start" in self.row and not self.row.get("complete"):
+                self._note_cut(int(k))                     # where the take-up picks the layer up: in the state file
+                self._save_state("ended", rem, fault=fault)
             self.row["t_end"] = self.clock.now()
             self.log.layer(self.row)
             self.row = None
@@ -2430,11 +2510,14 @@ class Supervisor:
 
     # ------------------------------------------------------------------ the whole run
     def run(self, layers: Optional[Iterable[int]] = None, startup: bool = True, finish: bool = True,
-            resume_layer: Optional[int] = None) -> dict:
+            resume_layer: Optional[int] = None, pickup: Optional[dict] = None) -> dict:
         """resume_layer (issue 490): a build taken up again from its state file, layers being what was left; the piston
         goes to that layer's height after homing instead of the build start. With the state file on, the run holds an
         OS lock on <name>.lock (runlock.py), so `ftctl resume` can tell this run from a state file a crash or a power
-        cut left behind; a second run of the same build is refused before anything moves."""
+        cut left behind; a second run of the same build is refused before anything moves. pickup: the state file's,
+        where the cut layer resume_layer is picked up (_pick_up)."""
+        if resume_layer is not None and pickup:
+            self._pickup[int(resume_layer)] = dict(pickup)
         if self.cfg.hold.state_file:
             self._lock = RunLock(self.lock_path)
             if not self._lock.acquire():

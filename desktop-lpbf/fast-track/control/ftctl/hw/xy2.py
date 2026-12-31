@@ -586,6 +586,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
     placed = False                 # rule FIRST_MARK: the list has had a JUMP_ABS or MOVE_ABS, so px, py are its own
     first_end = 0                  # ... and the tick at which that first one ended its motion
     segs = []                      # (t0, n, (x0, y0), (x1, y1), kind)
+    marks = []                     # (t0, n) of every MARK_ABS and MARK_RAMP, in order, a zero-tick one too
     wins = []                      # (on_h, off_h) in 0.5 us cells from EXECUTE
     pev = []                       # ("P", t, code) or ("R", t0, n, p0, p1)
     marker = [(0, 0)]
@@ -650,6 +651,8 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
                 in_run, run_t0, travel = True, t, 0.0
             if n:
                 segs.append((t, n, (px, py), (x, y), {JUMP_ABS: "jump", MOVE_ABS: "move"}.get(op, "mark")))
+            if is_mark:
+                marks.append((t, n))
             if op == MARK_RAMP:
                 pev.append(("R", t, n, p0, p1))
             t += n
@@ -729,7 +732,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
             break
     if lim is not None and (nrec == 0 or recs[-1][0] != END):
         fail(R_NO_END, max(nrec - 1, 0))
-    return dict(ticks=t, segs=segs, wins=wins, pev=pev, marker=marker, end=(px, py), n_mark=n_mark, n_jump=n_jump,
+    return dict(ticks=t, segs=segs, marks=marks, wins=wins, pev=pev, marker=marker, end=(px, py), n_mark=n_mark, n_jump=n_jump,
                 n_move=n_move)
 
 
@@ -975,6 +978,8 @@ class Xy2Scan(ScanCard):
         self.limits: Optional[Limits] = None
         self.limits_state = None
         self.last_records = b""
+        self.last_start = None            # where the mirrors were when the last list was planned (bits)
+        self.last_n = 0                   # its vectors
         self.last_run = None              # run_records of the last list loaded (the prediction)
         self.last_report = None
         self.boot = None                  # open(): the fault the controller held from before, and whether it cleared
@@ -1397,6 +1402,8 @@ class Xy2Scan(ScanCard):
         self.upload(lst, blob)
         self.list_no = lst
         self.last_records = blob
+        self.last_start = start
+        self.last_n = len(layer)
         self.last_run = run_records(blob, start=start, corr=self.correction)
         lt = layer_time(layer, self.timing)
         lt.update(info)
@@ -1531,12 +1538,103 @@ class Xy2Scan(ScanCard):
 
     def layer_check(self, layer) -> Optional[str]:
         """What the controller would refuse this layer's list for (None: it would take it): more records than a list
-        holds, or one of its LIST_END rules against the limits it reported."""
-        blob, _ = self.build_records(layer)
+        holds, a point (or a sky-writing run-in or run-out) outside the 16-bit field, or one of its LIST_END rules
+        against the limits it reported."""
+        try:
+            blob, _ = self.build_records(layer)
+        except Xy2Error as e:
+            return f"FIELD {e}"
         n = len(blob) // REC.size
         if n > MAX_RECORDS:
             return self.too_long_text(n)
         return self.refusal_text(blob, self.check(blob))
+
+    def cut_point(self) -> Optional[Tuple[int, float]]:
+        """Where the melting stopped in the list loaded last (ScanCard.cut_point): (m, f), its vectors before m
+        melted and vector m to the fraction f of its length; (n, 0.0) if it ran to its END, (0, 0.0) if it never
+        ran. From the controller's REPORT (the frames it sent) and this driver's plan of the same list (render, from
+        where it started): the last gate-on cell it sent, with the beam a timelag behind the commands. The timelag
+        is the sky-writing's (the laser delays are set to it, so that the gate turns on and off where the beam
+        reaches each end at the mark speed; process/sky_ends.py). None without sky-writing, whose RTC-style delays
+        don't say where the beam was, or if the report can't be read."""
+        if not self.last_records or self.sky is None or self.last_start is None:
+            return None
+        try:
+            rep = self.layer_report()
+        except Xy2Error:
+            return None
+        n = self.last_n
+        if rep["end"] == "NONE":
+            return 0, 0.0
+        if rep["end"] == "RUNNING":                    # not stopped yet: where it ends isn't known
+            return None
+        frames = int(rep["frames"])
+        if rep["end"] == "END" and frames >= int(rep["planned"]):
+            return n, 0.0
+        w = _walk(list(iter_records(self.last_records)), self.last_start)
+        if len(w["marks"]) != n:
+            return None
+        g = _gate_cells(w["wins"], w["ticks"])[:frames]
+        on = np.flatnonzero(g)
+        if not len(on):
+            return 0, 0.0
+        i = int(on[-1])
+        cell_end = i * CELLS + int(g[i]).bit_length()          # the end of the last gate-on cell, in 0.5 us cells
+        tau = (cell_end - self.half_us(self.sky["timelag_s"])) / CELLS   # the beam's place: the command, in frames
+        for m, (t0, nt) in enumerate(w["marks"]):
+            if tau < t0 + nt:
+                return m, (min(max((tau - t0) / nt, 0.0), 1.0) if nt > 0 and tau > t0 else 0.0)
+        return n, 0.0
+
+    # ------------------------------------------------------------------ the program's own timing
+    SKY_KEYS = ("run_in_s", "run_out_s", "timelag_s")
+
+    def skywriting_error(self, sky) -> Optional[str]:
+        """Why a program's sky-writing (its meta["skywriting"]) can't be used, or None. It must be there: without it
+        the lists would run on RTC-style delays (the scan timing's laser_on_delay, laser_off_delay and mark_delay),
+        which PR 682 found leave the ends of the lines unmelted. It must give exactly run_in_s, run_out_s and
+        timelag_s, each a time in seconds above 0. The timelag goes out as both laser delays (LASER_DELAYS, on = off),
+        so it must lie inside the laser-on delays the controller's limits block allows (the block it reported, else
+        the built-in one). The run-in and the run-out are moves at the mark speed with the gate off: the list rules
+        check them (the bed's box) when every layer is checked with them (scanctl.check_program)."""
+        if sky is None:
+            return ("it carries no sky-writing (no meta['skywriting']), so its lists would run on RTC-style laser "
+                    "delays, which leave the ends of the lines unmelted (process/README.md, Dec 31). Make it again "
+                    "with process/scan_program.py or process/optics_t3.py, which write it")
+        if not isinstance(sky, dict):
+            return f"its sky-writing is not a table of times: {sky!r}"
+        missing = [k for k in self.SKY_KEYS if k not in sky]
+        extra = sorted(set(sky) - set(self.SKY_KEYS))
+        if missing or extra:
+            return (f"its sky-writing must give exactly {', '.join(self.SKY_KEYS)}; it has {sorted(sky)}"
+                    + (f" (no {', '.join(missing)})" if missing else "")
+                    + (f" (this driver doesn't know {', '.join(extra)})" if extra else ""))
+        for k in self.SKY_KEYS:
+            v = sky[k]
+            if isinstance(v, bool) or not isinstance(v, (int, float, np.integer, np.floating)) or \
+                    not math.isfinite(float(v)) or float(v) <= 0:
+                return f"its sky-writing's {k} is {v!r}, not a time in seconds above 0"
+        lim = self.limits if self.limits is not None else default_limits(self.cfg, self.dac_full_V)
+        lag = self.half_us(float(sky["timelag_s"]))
+        if not lim.on_delay_min <= lag <= lim.on_delay_max:
+            return (f"its sky-writing's timelag, {float(sky['timelag_s']) * 1e6:g} us, goes out as the laser-on and "
+                    f"laser-off delays, and the controller's limits block allows a laser-on delay of "
+                    f"{lim.on_delay_min * 0.5:g} to {lim.on_delay_max * 0.5:g} us")
+        return None
+
+    def use_program(self, program) -> Optional[str]:
+        """The program's sky-writing for every list made after this, in place of whatever this driver was made with
+        (PR 682: the programs carry it in their metadata, and the supervisor's own RTC-style delays leave the ends of
+        the lines unmelted). Returns why not (skywriting_error), with this driver's own unchanged; the supervisor
+        then stops the run before anything moves, heats or arms. Lists made without a program (a bench script
+        calling load_layer) use the sky-writing this driver was made with, or none."""
+        meta = getattr(program, "meta", None) or {}
+        sky = meta.get("skywriting")
+        why = self.skywriting_error(sky)
+        if why is not None:
+            return why
+        self.sky = {k: float(sky[k]) for k in self.SKY_KEYS}
+        return None
 
     @staticmethod
     def too_long_text(n: int) -> str:
@@ -1787,6 +1885,8 @@ class FakeXy2Device:
         self.rep = dict(list=r["list"], list_crc=r["crc"], bed=r["bed"], end=end, fault=fault,
                         **report_of(r["fr"], frames), underruns=0, permit_drop=self.permit_drop if fault == F_PERMIT
                         else 0, records=r["nrec"] if end == 1 else 0, limits_hash=self.lim.hash)
+        if self.executed and self.executed[-1]["result"] is r["fr"]:
+            self.executed[-1].update(frames=frames, end=END_NAMES.get(end, str(end)))   # what it drew (tests)
         self.run = None
 
     def _abort(self, fault: int) -> None:

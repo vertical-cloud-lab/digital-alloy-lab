@@ -108,6 +108,24 @@ take-ups. The worst reactions kept to the same rules: HEAT_EN off 1.0 s after th
 and 5.5 s after the link dropped (the Pi's watchdog); the argon with the lid open, 120.8 s. 23 min on 4 cores. This
 run found finding 9 (below) before its fix.
 
+### On the scan programs (seed 7, 100 trials each)
+
+Sterling's request on PR 683, part 3: the same campaign on PR 682's programs instead of the synthetic one (`--program
+coupons` or `t3`), with the XY2-100 controller's report of where a cut list stopped. A hold no longer redoes the
+layer whole: the layer is spread again and only what the beam hadn't reached is marked (`Xy2Scan.cut_point`,
+`scanprog.remainder`). Each trial now also adds up what every list of a cut layer melted, and counts a gap or a
+second melt longer than 1 um as a violation.
+
+| Program | Trials | Violations | Crashes | Layers cut, picked up | Redone whole | Gaps, melted twice | Wall time |
+|---|---|---|---|---|---|---|---|
+| the coupons | 100 | 0 | 0 | 9, 9 | 0 | 0, 0 | 60 s on 2 cores |
+| T3 | 100 | 0 | 0 | 9, 9 | 0 | 0, 0 | 13 min on 1 core |
+
+No decision-20 misses and no false O2 faults in either. The summaries are in
+[`out/fault-campaign-summary-coupons.json`](out/fault-campaign-summary-coupons.json) and
+[`-t3.json`](out/fault-campaign-summary-t3.json). [`program-runs.md`](program-runs.md) has the full builds of every
+program.
+
 ## 4. What the campaign found, and what changed
 
 The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found 1-6, and the first run with take-ups (seed 5, 40

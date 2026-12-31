@@ -150,12 +150,34 @@ def check_controller(sup, wait_s: float = HOST_BEAT_WAIT_S) -> None:
                     + _untouched(sup), sup.clock.now(), dict(waiting=["host"]))
 
 
+def use_timing(sup) -> None:
+    """The program's own mirror timing on the card (its sky-writing, on the XY2-100 controller: ScanCard.use_program),
+    before anything moves, heats or arms (check_program) and again before every list (load_list), so a list after a
+    hold, or in a take-up, runs on it too. A program without it, or with timing the controller's limits don't allow,
+    is refused by name: it never runs on the supervisor's RTC-style delays instead (PR 682 found those leave the
+    ends of the lines unmelted)."""
+    scan = sup.m.scan
+    before = getattr(scan, "sky", None)
+    before = dict(before) if isinstance(before, dict) else before
+    why = scan.use_program(sup.prog)
+    if why:
+        raise Fault(Code.FIELD_LIMIT, f"the scan program {sup.prog.source} can't run on the scan controller: {why}"
+                    + _untouched(sup), sup.clock.now(), dict(timing=why))
+    sky = getattr(scan, "sky", None)
+    if sky is not None and sky != before:
+        sup.log.event("recipe", "SCAN_TIMING", f"the program's sky-writing: run-in {sky['run_in_s'] * 1e6:g} us, "
+                      f"run-out {sky['run_out_s'] * 1e6:g} us, timelag {sky['timelag_s'] * 1e6:g} us (both laser "
+                      "delays)", **sky)
+
+
 def check_program(sup, layers: Iterable[int]) -> None:
     """Every layer of the program, as the supervisor will hand it to the card, against the controller's list rules,
     before the purge (S12). The controller checks each list again when it is loaded; this only moves the refusal
-    from the first refused layer of a purged and heated build to the start."""
+    from the first refused layer of a purged and heated build to the start. The layers are checked with the
+    program's own timing (use_timing)."""
     scan = sup.m.scan
     check_controller(sup)
+    use_timing(sup)
     bad, n = [], 0
     for k in layers:
         why = scan.layer_check(sup.prog.layer(k))
@@ -329,8 +351,10 @@ def before_list(sup, k: int, timeout: float = RESET_TIMEOUT_S) -> None:
 
 
 def load_list(sup, k: int, layer) -> dict:
-    """before_list(), then the layer's list loaded; a refusal by the card is a fault under its own name."""
+    """before_list(), then the layer's list loaded, on the program's own timing (use_timing); a refusal by the card
+    is a fault under its own name."""
     before_list(sup, k)
+    use_timing(sup)
     try:
         return sup.m.scan.load_layer(layer, sup.cfg.laser)
     except ScanCardError as e:
