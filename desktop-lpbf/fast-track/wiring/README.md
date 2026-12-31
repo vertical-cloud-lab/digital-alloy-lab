@@ -433,11 +433,12 @@ to K7 are the argon permit, the door sign, the cooling string and the loop pump.
     the stages off, and so do power-up and the return of a lost 24 V. With the E-stop pressed the button does nothing:
     its feed comes through NC3.
   - **The program is told.** K8's aux NO 13-14 switches the E-stop's 24 V to STAGES_ON (T9, piston cable core 3). The
-    Teensy reads it through a 4.7 kΩ / 680 Ω divider: 3.0 V at the pin, and 4.5 mA through the contact, which suits a
-    contactor's silver contacts better than the 1 mA of the 22 k / 3.3 k dividers. When it falls, the Teensy stops its
-    pulses, drops any move and clears homed, and ftctl marks both axes unhomed (PR 683's part).
+    Teensy reads it on pin 8, a digital input (high: K8 in), through a 4.7 kΩ / 680 Ω divider: 3.0 V at the pin, and
+    4.5 mA through the contact, which suits a contactor's silver contacts better than the 1 mA of the 22 k / 3.3 k
+    dividers. When it falls, the Teensy stops its pulses, drops any move and clears homed, and ftctl marks both axes
+    unhomed (PR 683's part: `PIN_STAGES` 8 in its `steppiston.ino`, read by ftctl's `hw/stepdir.py`).
   - **Starting again:** turn the E-stop out, press STAGES ON, home the recoater and then the piston, and start a new
-    build. Until PR 683 reads STAGES_ON, a move still queued in the Teensy would run when STAGES ON is pressed, so
+    build. Until the Teensy runs PR 683's firmware, a move still queued in it would run when STAGES ON is pressed, so
     stop the program first.
 
 ### 3.11 PERMIT RESET at the station (decision 11)
@@ -541,9 +542,9 @@ rails, and moving the PC link and the second plug lockout to `later` pay for mos
 - **Audit 6, still open here:** decision 13 (E3's midpoint bond, `901-3`) and decision 22 (this Pi board) by Jan 5;
   decisions 11 and 12 change rows later. S-O2-SUPPLY or F5. The UT 4-HESI's width. The 10 AWG bonds' lengths. The
   SOLO's and the CN708's thermocouple terminals. See [`AUDIT6.md`](AUDIT6.md).
-- **K8 (§3.10):** drawn for both stages, with STAGES ON and STAGES_ON. Open: the program's side of STAGES_ON (PR 683),
-  and the piston cable's and the `k8` cable's lengths, measured once the PS14S, the CL42T and the Teensy board have
-  their places.
+- **K8 (§3.10):** drawn for both stages, with STAGES ON and STAGES_ON (Teensy pin 8). Open: the program's side of
+  STAGES_ON (PR 683: written, not merged, its firmware not yet run on the Teensy), and the piston cable's and the `k8`
+  cable's lengths, measured once the PS14S, the CL42T and the Teensy board have their places.
 - **Contacts:** KEY_ON is open (§2.4). The AO3000's alarm setting and the chiller's alarm contact are checked on
   arrival.
 - **B0382 is backordered:** the M20 6-12 mm glands. Order early, or use a second BMSPX-23-W pack where a cable is
