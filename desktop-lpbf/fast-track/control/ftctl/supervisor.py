@@ -143,6 +143,8 @@ class Supervisor:
         self.scanning = False
         self.moving = 0                 # stage moves this supervisor has commanded and is waiting on (move())
         self.chain_test = False         # commission.chain_proof_test: the lid and the E-stop are opened on purpose
+        self.lid_jog = False            # machine.jog --lid-open: a person's jog from IDLE, cold, the lid open on purpose
+        self._t_req = -1e9              # when the request file was last read outside a hold (_read_stop_file)
         self._t_heat = -1e9             # when HEAT_EN last went on (K1_PICKUP_S)
         self._chain_at_move = False     # the safety chain was closed as the stage move under way began (move())
         self._hold_cold = False         # decision 20 (c): in this hold the heaters stay off until SAFETY RESET
@@ -259,6 +261,9 @@ class Supervisor:
             self._pv = dict(plate_C=self.m.plate.pv(), block_C=self.m.block.pv())
         s.update(self._pv)
         self.snap = s
+        if not self.held and t - self._t_req >= 1.0:
+            self._t_req = t
+            self._read_stop_file()
         if t - self._t_sample >= self.cfg.sample_s:
             self._sample(t, s)
         self._check(t, s)
@@ -492,7 +497,11 @@ class Supervisor:
             return self._halt(Fault(Code.INTERLOCK_OPEN, text + (". Open: " + "; ".join(names) if names else ""), t,
                                     dict(open=names, cold=True)))
         if not s["LID_CLOSED"]:
-            if state in LID_STATES or self.armed or self.heating or self.moving or self._stage_busy():
+            if self.lid_jog and state is S.IDLE and not (self.armed or self.heating or self.outputs.get("HEAT_EN")):
+                # machine.jog(lid_open=True): the lid open on purpose for PR 505's steps, hands out of the box
+                # confirmed, cold, nothing armed; the E-stop's and the chain's checks below still apply
+                self._warn("LID_OPEN_JOG", "a jog with the lid open (jog --lid-open), from IDLE and cold")
+            elif state in LID_STATES or self.armed or self.heating or self.moving or self._stage_busy():
                 raise fault(f"lid open (LID_CLOSED low) in {state.value}: the stages and the heaters are stopped",
                             k8=False)
             self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is moving")
@@ -1803,6 +1812,25 @@ class Supervisor:
     def request_resume(self) -> None:
         self.resume_request = True
 
+    def _read_stop_file(self) -> None:
+        """`python -m ftctl stop` while the build runs outside a hold (_take_request reads the file in one). 'stop'
+        ends the build between layers; before the first layer there is no layer under way to finish, so it stops it
+        now, as 'abort' always does. A 'resume' is left for the hold it is meant for."""
+        try:
+            text = self.request_path.read_text().strip().lower()
+        except OSError:
+            return
+        if text not in ("stop", "abort"):
+            return
+        try:
+            self.request_path.unlink()
+        except OSError:
+            pass
+        graceful = text == "stop" and self.sm.state not in (S.IDLE, S.PURGE, S.HEAT, S.HOME, S.READY)
+        self.log.event("info", "STOP_REQUEST", f"'{text}' in the request file (python -m ftctl stop): "
+                       + ("the build ends after this layer" if graceful else "the build stops now"))
+        self.request_stop(graceful=graceful)
+
     def _take_request(self) -> Optional[str]:
         """A person's answer in a hold: request_resume()/request_stop(), or the request file written by `python -m
         ftctl resume` ('resume' or 'stop')."""
@@ -1819,7 +1847,7 @@ class Supervisor:
             self.request_path.unlink()
         except OSError:
             pass
-        return text if text in ("resume", "stop") else None
+        return "stop" if text == "abort" else text if text in ("resume", "stop") else None
 
     def _holdable(self, f: Fault, k: int) -> bool:
         h = self.cfg.hold
@@ -1858,6 +1886,7 @@ class Supervisor:
         self.log.event("fault", f.code.value, f.message, held=True, layer=k, **f.data)
         self.scanning = False
         self.resume_request = False
+        self._read_stop_file()                     # a stop written just before the hold still stops the build
         self._clear_request_file()                 # a request written before this hold is stale (issue 490 review)
         emoff = {}
 

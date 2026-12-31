@@ -125,6 +125,9 @@ class SimWorld:
         self.piston_sink_mm = 0.0          # fault injection: how far the unpowered piston sinks (PR 675: most likely
         #                                    none, at most to the screw's bottom stop)
         self.emission = False
+        self.guide = False                 # the guide beam (Laser.guide: ABN, ABF)
+        self.galvo_xy = None               # where a GOTO left the beam (machine.lists), and every GOTO in turn
+        self.gotos = []
         self.laser_bits = 0                # injected STA bits (3 = back reflection, 1 = overheat, ...)
         self.laser_cfg = set()
         # scan card
@@ -219,12 +222,34 @@ class SimWorld:
         dt = t1 - t0
         if dt <= 0:
             return
+        self._node_watchdog(t1)
         self._safety()
         self._scan(t0, t1)
         self._gas(dt)
         self._heat(t0, t1, dt)
         for ax in self.axes.values():
             ax._update(t1)
+
+    # the Pi node's own watchdog (hw/pinode.py PiIoNode._watchdog, WATCHDOG_OFF): with no request from the PC for
+    # watchdog_s it drops the heater supply's enable, the vibrator, the LEDs and the blower, and leaves the gas valves
+    # as they were. Modeled here for a link that is down (SimIo.link_ok False), the one way the simulated PC goes quiet
+    NODE_WATCHDOG_S = 5.0
+    NODE_WATCHDOG_OFF = ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER")
+
+    def _node_watchdog(self, t: float) -> None:
+        io = self.io
+        if io is None:
+            return
+        if io.link_ok:                  # the PC's requests reach it again: the next one clears the trip
+            io.quiet_since = None
+            io.tripped = False
+            return
+        if io.quiet_since is None:
+            io.quiet_since = t
+        elif t - io.quiet_since >= self.NODE_WATCHDOG_S and not io.tripped:
+            for n in self.NODE_WATCHDOG_OFF:
+                io.out[n] = False
+            io.tripped = True
 
     def _safety(self):
         if not self.mains or self.leak:      # K7 drops (the leak detector's second contact, or no mains): sealed in,
@@ -400,6 +425,16 @@ class SimScan(ScanCard):
     def list_time(self):
         return self.w.list_measured
 
+    def goto(self, xy_mm) -> None:
+        """The beam parked at a point with the gate off (machine.lists): the simulation only records it."""
+        if self.w.list_busy:
+            raise RuntimeError("GOTO refused: a list is running")
+        self.w.galvo_xy = tuple(float(v) for v in xy_mm)
+        self.w.gotos.append(self.w.galvo_xy)
+
+    def park_beam(self) -> None:
+        self.w.galvo_xy = None
+
 
 class SimLaser(Laser):
     def __init__(self, world: SimWorld):
@@ -429,6 +464,9 @@ class SimLaser(Laser):
 
     def reset_errors(self):
         self.w.laser_bits = 0
+
+    def guide(self, on: bool) -> None:
+        self.w.guide = bool(on)
 
 
 class StageNoAnswer(ConnectionError):
@@ -705,6 +743,8 @@ class SimIo(IoNode):
         self.w = world
         self.out = {k: False for k in OUTPUTS}
         self.link_ok = True
+        self.quiet_since = None         # since when the link has been down (SimWorld._node_watchdog)
+        self.tripped = False            # the node's watchdog dropped its outputs; cleared by the next request
         world.io = self
 
     def _check(self):
@@ -713,6 +753,7 @@ class SimIo(IoNode):
 
     def set(self, name, on):
         self._check()
+        self.tripped = False
         self.out[name] = bool(on)
 
     def get(self, name):

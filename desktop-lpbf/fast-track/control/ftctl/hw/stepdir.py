@@ -105,7 +105,10 @@ class StepDirAxis(Axis):
     # with a person at the machine (Supervisor._clear_latches; issue 490 review)
     LATCHES = frozenset({"FA", "FE", "FW", "FH"})
 
-    def __init__(self, link, cfg, name: str = "piston", sleep: Callable[[float], None] = time.sleep):
+    def __init__(self, link, cfg, name: str = "piston", sleep: Callable[[float], None] = time.sleep,
+                 enable: bool = True):
+        """enable=False (machine.py's dry run): only open the link. The watchdog isn't set and the driver isn't
+        enabled ("E 1"), so the motor isn't energized; status() and flags() still read the controller."""
         self.link = link
         self.cfg = cfg
         self.name = name
@@ -117,8 +120,10 @@ class StepDirAxis(Axis):
         self.full_step_um = cfg.lead_mm * 1000.0 / 200.0         # a 1.8 deg motor: 20 um at the platen
         self.count_um = cfg.scale_count_um if cfg.scale else float("nan")
         self.err_limits_um = (cfg.warn_um, cfg.stop_um) if cfg.scale else None
-        self._req(f"W {int(cfg.watchdog_s * 1000)}")
-        self._req("E 1")
+        self.enabled = bool(enable)
+        if enable:
+            self._req(f"W {int(cfg.watchdog_s * 1000)}")
+            self._req("E 1")
 
     # ------------------------------------------------------------------ protocol
     def _req(self, line: str) -> str:
@@ -212,15 +217,22 @@ class StepDirAxis(Axis):
 
     def close(self) -> None:
         try:
-            self._req("E 0")
+            if self.enabled:            # opened read-only (enable=False): nothing was switched on, nothing is sent
+                self._req("E 0")
         finally:
             if hasattr(self.link, "close"):
                 self.link.close()
 
 
-def open_piston(cfg, port: Optional[str] = None) -> StepDirAxis:
-    """The screw piston on its Teensy's USB serial (Config.screw.port by default)."""
-    return StepDirAxis(SerialLink(port or cfg.port), cfg)
+def open_piston(cfg, port: Optional[str] = None, enable: bool = True) -> StepDirAxis:
+    """The screw piston on its Teensy's USB serial (Config.screw.port by default). enable=False: read it only (the
+    driver stays off; StepDirAxis)."""
+    link = SerialLink(port or cfg.port)
+    try:
+        return StepDirAxis(link, cfg, enable=enable)
+    except BaseException:
+        link.close()                    # a controller that refused W or E 1: the port isn't left open
+        raise
 
 
 # ---------------------------------------------------------------------------------------------------------------------

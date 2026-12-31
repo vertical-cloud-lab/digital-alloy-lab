@@ -1,0 +1,43 @@
+# Where each of FT-1's devices is, for the commands on the machine (ftctl/machine.py):
+#
+#   python -m ftctl run --ports ports.example.toml --dry-run
+#
+# "sim" puts the simulated device in its place. It is every device or none: the simulation is one world. For the
+# machine, copy this file (ports.toml, outside the repo if it names a host), replace every "sim" and run the dry run
+# first. It opens each device read-only, checks it as the start would and switches nothing on. Find the serial ports
+# with `ls -l /dev/serial/by-id/`: those names survive a reboot and a replug, where /dev/ttyACM0 can move.
+
+[pi]                 # the Pi I/O node (python -m ftctl.hw.pinode on the Pi), on the direct PC link only
+host = "sim"         # the Pi's address on that link, e.g. "10.55.0.2" (never an open network: hw/pinode.serve)
+port = 5055
+timeout_s = 1.0
+
+[beat]               # the host beat's Pico (hw/beat.py, xy2-100/host-beat): the board's IN4, permit P2
+port = "none"        # e.g. "/dev/serial/by-id/usb-...ft-beat...-if00"; "none" where something else drives IN4
+
+[scan]               # the XY2-100 scan controller (Pico 2), USB CDC (hw/xy2.py)
+port = "sim"         # e.g. "/dev/serial/by-id/usb-...-if00"; "core": its firmware core on this computer (limits, tests)
+bed = "d40"          # the limits block's bed; `run` takes it from --state and --bed
+# service = true     # "core" only: the board's SERVICE jumper (limits write)
+# flash = "/tmp/xy2core-flash.bin"   # "core" only: keep its flash between commands
+
+[laser]              # the laser's RS-232 (hw/ipg.py)
+port = "sim"         # e.g. "/dev/serial/by-id/usb-FTDI_...-if00-port0"
+baud = 57600         # IPG's YLR guide; the 2015 YLR-400-SM-EOS may differ (README, arrival checks)
+# driver = "ylr-ac"  # the YLR-300-AC (hw/ylr_ac.py); host = "..." for its Ethernet port
+
+[stages]             # the Zaber chain (hw/zaber.py): the X-LSM150A recoater; the X-VSR20A piston on the full FT-1
+port = "sim"         # e.g. "/dev/serial/by-id/usb-Zaber_...-if00-port0"
+
+[piston]             # the screw piston's Teensy (hw/stepdir.py, firmware/steppiston): FT-1 as bought (--now)
+port = "sim"         # e.g. "/dev/serial/by-id/usb-Teensyduino_USB_Serial_...-if00"
+
+[camera]             # the layer camera through the Pi node (not under the $35,000 cap)
+fitted = false
+
+[recorder]           # the PicoScope 4824A (not under the $35,000 cap)
+fitted = false
+
+[machine]
+# lock = "/tmp/ftctl-machine.lock"   # the one lock every command takes (default: <out>/machine.lock in the
+#                                    # simulation, the temp directory's ftctl-machine.lock on the machine)
