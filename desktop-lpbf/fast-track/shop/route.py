@@ -157,7 +157,7 @@ DM1 = {
     "MK-09c": "angle brackets from bought angle (sawn first)", "MK-09e": "gusset", "MK-09g": "gussets (2)",
     "MK-11a": "slot nozzle", "MK-11b": "exhaust collector", "MK-15b": "piston-stage riser",
     "MK-15c": "rod-end block, then the 1.5 slit with a slitting saw", "MK-16": "overflow cup",
-    "MK-22a": "coaxial branch plate", "MK-22b": "collimator adapter, then the 1.5 slit with a slitting saw",
+    "MK-22a": "coaxial branch plate",
     "MK-25": "T3 heater plate, with the rope groove's keyseat cutter programmed at the machine",
     "MK-26": "T3 substrates (4)", "MK-27a": "T3 slot nozzle (30 x Ø1.5 holes: the DM-1's faster spindle)",
     "MK-27c": "T3 exhaust collector", "MK-28c": "T3 cord clamp", "MK-28d": "T3 hopper arm",
@@ -167,6 +167,13 @@ for pid, what in DM1.items():
     route(pid, [("saw", "blank"), ("DM-1", what + ": the posted programs"), ("hand", "taps, deburr")],
           fallback="VF-4 (same programs and holders if both are 40-taper; check the DM-1's taper)",
           why="fits the DM-1's 20 x 16 x 15.5 in. travel; its 10,000 rpm, above the programs' 8,100, suits the small cutters")
+# MK-22b, redrawn Dec 29 (shop/mk-22b): two DM-1 setups that its programmer writes in Mastercam from that folder's STEP
+# and drawing (the posted O12221-O12223 are the old piece), then one cut across both walls of the sleeve on the bandsaw
+route("MK-22b", [("saw", "blank"), ("DM-1", "collimator adapter: setups A and B, programmed in Mastercam from "
+                 "shop/mk-22b"), ("saw", "one cut across both walls of the sleeve, to a stop at z 10"),
+                 ("hand", "deburr the cut")],
+      fallback="VF-4 (same programs and holders if both are 40-taper; check the DM-1's taper)",
+      why="fits the DM-1's travel; shop/mk-22b/README.md has the setups, the tools and the two blanks")
 R["MK-02e"]["why"] += "; design not settled: 26.6 mm tall in the model, programs for 10.9 (../fab/README.md, #363)"
 R["MK-02j"]["why"] = R["MK-02e"]["why"]
 route("MK-03", [("saw", "blank"), ("DM-1", "outline, top face, heater and thermocouple holes as programmed; the "

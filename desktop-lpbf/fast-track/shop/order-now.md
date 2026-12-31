@@ -4,7 +4,7 @@
 ## Under the $35,000 cap (issue 544)
 
 **Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded), and on Sat Dec 19 for the orders
-placed Fri Dec 18, updated Tue Dec 22 (thirteen bought in two rounds, one pending, one backordered and one cancelled for a re-order).** Every row keeps its line below, and the table here says whether it's bought, still to buy now,
+placed Fri Dec 18, updated Tue Dec 22 (thirteen bought in two rounds, one pending, one backordered and one submitted and in the maker's review).** Every row keeps its line below, and the table here says whether it's bought, still to buy now,
 bought in part, substituted, already in the lab, or waits for a later budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
 order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
@@ -39,7 +39,7 @@ order numbers or card details here):
 
 | row | ordered | status | item | vendor | plan price | where it stands | needed by |
 |---|---|---|---|---|---:|---|---|
-| A30 | Dec 18 | re-order pending | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | $552.69 | cancelled and refunded Dec 21 for the PS1/PS2 fix (issue 551); parts held 168 h, to about Dec 28; about 7-10 working days after the new order | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
+| A30 | Dec 29 | submitted | Scan controller board (issue 551), round 6 (A8-A30-round-6), 4 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | $552.69 | submitted to JLCPCB Dec 29, in their review; Sterling pays when it ends (decisions sheet row 7). HOLD: don't order it again. The Dec 18 order (5 boards) was cancelled and refunded Dec 21 for the PS1/PS2 fix; about 7-10 working days after payment | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
 | E1 | Dec 18 | backordered | Saginaw SCE-16EL1208SSLP stainless box, 16 x 12 x 8 in., NEMA 4X (the process box) | Solutions Direct | $694.24 | out of stock, about 3 weeks before it ships (vendor, Dec 22); vendor offers a Hammond EN4SD16128SS in 2-3 days; decision pending | Jan 4: the box's cutouts on the VF-4 from Wed Jan 6, then S2 |
 
 The now total, $34,242 (headroom $758), carries the pending order and the two orders placed but not paid at the plan's prices. If the pending order went through as recorded, it is $34,255 (headroom $745).

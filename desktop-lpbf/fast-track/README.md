@@ -19,6 +19,11 @@ BYU's own shop time (about $9,500) is labor and sits outside the cap; bought ser
 (`now`, `later`), and `bom-full/check.py` fails if the `now` total passes $35,000. The cost ranges further down are
 `parts.csv`'s for the whole FT-1.
 
+**Where it stands (Dec 31):** the Jan 4 list, with the cuts Sterling took on Dec 30 and the powder, gas and safety
+supplies counted outside the cap, puts the plan **$1,127 to $2,563 over** $35,000. He chose to go over (decision 1 on
+[`decisions.md`](audit-dec26/fixes/decisions.md); [`shop/out/jan4-cap.md`](shop/out/jan4-cap.md) has the sums). The
+scan controller board was submitted to JLCPCB on Dec 29 and is on hold until it's paid: don't order it again.
+
 | File | What it is |
 |---|---|
 | [`../pareto/README.md`](../pareto/README.md) | 2026-12-12 (PR 294's Pareto study): the front for the machine BYU only assembles, with the picks, what would change them, each point's BOM, the requirements check and the decision video's A–F |

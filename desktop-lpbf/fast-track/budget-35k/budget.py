@@ -15,8 +15,10 @@ Inputs (all in the repo):
                                which includes its shipping and tax, replaces the rows it covers, and those rows get no
                                further shipping or tax. A row with status "pending" is an order that was placed but not
                                confirmed: it is listed, and its rows stay at the plan's price until it is confirmed.
-                               "backordered" (placed, charged when it ships) and "re-order pending" (cancelled and
-                               refunded, to be ordered again) are listed apart and also stay at the plan's price
+                               "backordered" (placed, charged when it ships), "re-order pending" (cancelled and
+                               refunded, to be ordered again) and "submitted" (ordered again and in the maker's review,
+                               paid when it ends: never order it a second time) are listed apart and also stay at the
+                               plan's price
 
 Outputs:
   out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
@@ -141,12 +143,14 @@ def overlay_prices(rows):
 
 # bought.csv's statuses. Only "bought" is laid over the plan (its paid price replaces the rows it covers). The others
 # leave their rows at the plan's price: "pending" (placed, not confirmed; the what-if total lays its recorded price
-# over the plan), and OPEN, the orders placed but not paid: "backordered" (charged when it ships) and "re-order
-# pending" (cancelled and refunded, to be ordered again). Sterling's update of Dec 22 added the OPEN two.
-STATUSES = ("bought", "pending", "backordered", "re-order pending")
-OPEN = ("backordered", "re-order pending")
+# over the plan), and OPEN, the orders placed but not paid: "backordered" (charged when it ships), "re-order
+# pending" (cancelled and refunded, to be ordered again) and "submitted" (ordered again and in the maker's review, paid
+# when it ends). Sterling's update of Dec 22 added the first two; "submitted" is the scan board's re-order of Dec 29.
+STATUSES = ("bought", "pending", "backordered", "re-order pending", "submitted")
+OPEN = ("backordered", "re-order pending", "submitted")
 OPEN_NOTE = {"backordered": "ordered {day}, backordered: charged when it ships",
-             "re-order pending": "ordered {day}, cancelled and refunded: re-order pending"}
+             "re-order pending": "ordered {day}, cancelled and refunded: re-order pending",
+             "submitted": "submitted {day}, in the maker's review: paid when it ends, so don't order it again"}
 
 
 def status_of(b):
@@ -711,7 +715,8 @@ def orders_phrase(t):
     parts = [f"{count_word(t['bought_orders'])} bought in two rounds"]
     if t["pending_orders"]:
         parts.append(f"{count_word(t['pending_orders'])} pending")
-    words = {"backordered": "backordered", "re-order pending": "cancelled for a re-order"}
+    words = {"backordered": "backordered", "re-order pending": "cancelled for a re-order",
+             "submitted": "submitted and in the maker's review"}
     parts += [f"{count_word(n)} {words[s]}" for s, n in t["open_by_status"].items() if n]
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
