@@ -1,4 +1,5 @@
 __pycache__/
 onshape/dry_run.json
 cad/viz3d/.cache/
+cad/.cache/
 renders/aim/

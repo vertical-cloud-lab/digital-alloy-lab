@@ -1,25 +1,25 @@
 {
- "model": "viz3d/model.py (atomizer-training/viz3d/model.py at 7ec59ab, unchanged; VIZ3D_STACK=measured)",
+ "model": "byu-vcl vertical-lab/repowder/export/ at e80a925 (repowder_machine.step and repowder_dims.json, moved into the model frame)",
  "moves": {
   "front": {
    "matrix": [
     [
      0.9889,
-     0.1483,
+     0.1482,
      0.0041,
-     34.5881
+     14.5898
     ],
     [
      -0.1483,
      0.9886,
      0.0273,
-     -31.8645
+     -31.8273
     ],
     [
      0.0,
      -0.0276,
      0.9996,
-     -11.1192
+     -6.116
     ],
     [
      0.0,
@@ -34,9 +34,9 @@
     1035
    ],
    "model_port": [
-    6.2,
+    -13.8,
     -120.0,
-    1026.8
+    1031.8
    ],
    "onshape_axis_tilt_yaw_deg": [
     20,
@@ -63,34 +63,34 @@
    ]
   },
   "top": {
-   "arm_lowered_mm": 16.9,
+   "arm_lowered_mm": -1.8,
    "onshape_lid_window": [
     0.0,
     -93.9,
     1455.0
    ],
    "model_lid_window": [
-    0.0,
-    -105.7,
-    1465.0
+    -0.0,
+    -94.8,
+    1458.8
    ],
    "aim_point": [
     0.0,
     0.0,
-    1223.1
+    1241.8
    ],
    "line_below_horizontal_deg": 66.4
   }
  },
  "clearances": {
   "front": {
-   "nearest_model_part": "chamber",
+   "nearest_model_part": "furnace_body",
    "unit_part": "FRONT socket + tray (print)",
-   "gap_mm": 21.1,
+   "gap_mm": 20.5,
    "interference": []
   },
   "left": {
-   "nearest_model_part": "door",
+   "nearest_model_part": "door [0]",
    "unit_part": "LEFT collar + tray (print)",
    "gap_mm": 2.9,
    "interference": []
@@ -100,6 +100,1235 @@
    "unit_part": "(bought) switchable magnetic base",
    "gap_mm": 0.0,
    "interference": []
+  }
+ },
+ "top_window": {
+  "line_hits_glass_at": [
+   0.0,
+   -94.8,
+   1458.8
+  ],
+  "off_center_mm": 0.0,
+  "line_to_glass_normal_deg": 29.4,
+  "lens_to_glass_mm": 273.0,
+  "view_on_glass_mm": [
+   117.0,
+   105.0
+  ],
+  "glass_mm": [
+   60,
+   64
+  ],
+  "clear_in_plate_mm": [
+   54,
+   58
+  ]
+ },
+ "motion": {
+  "door_swing": {
+   "opens_deg": 100.0,
+   "door_reach_to_ears_mm": 274.0,
+   "audrey_swing_radius_mm": 300.0,
+   "sweeps": {
+    "drawn hinge": {
+     "hinge": [
+      -135.0,
+      128.0,
+      0.0
+     ],
+     "first_contact_deg": null,
+     "smallest_gap": {
+      "deg": 0,
+      "gap_mm": 3.1,
+      "unit_part": "LEFT collar + tray (print)",
+      "nearest": "clamp0 [0]"
+     },
+     "left_unit_reach_from_hinge_mm": 265.0,
+     "steps": [
+      {
+       "deg": 0,
+       "gap_mm": 3.1,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "clamp0 [0]"
+      },
+      {
+       "deg": 5,
+       "gap_mm": 24.7,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "clamp0 [0]"
+      },
+      {
+       "deg": 10,
+       "gap_mm": 40.3,
+       "unit_part": "(machine) door sight glass ring",
+       "nearest": "platform"
+      },
+      {
+       "deg": 15,
+       "gap_mm": 47.3,
+       "unit_part": "(machine) door sight glass ring",
+       "nearest": "platform"
+      },
+      {
+       "deg": 20,
+       "gap_mm": 56.3,
+       "unit_part": "(machine) door sight glass ring",
+       "nearest": "platform"
+      },
+      {
+       "deg": 25,
+       "gap_mm": 63.1,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "platform"
+      },
+      {
+       "deg": 30,
+       "gap_mm": 65.0,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 35,
+       "gap_mm": 65.7,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 40,
+       "gap_mm": 66.5,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 45,
+       "gap_mm": 67.1,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 50,
+       "gap_mm": 67.6,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 55,
+       "gap_mm": 67.7,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 60,
+       "gap_mm": 67.4,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 65,
+       "gap_mm": 66.7,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 70,
+       "gap_mm": 65.5,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 75,
+       "gap_mm": 61.9,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 80,
+       "gap_mm": 57.6,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 85,
+       "gap_mm": 52.5,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 90,
+       "gap_mm": 47.0,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 95,
+       "gap_mm": 41.8,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 100,
+       "gap_mm": 37.1,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      }
+     ]
+    },
+    "hinge 32 mm further back (ears on a 300 mm radius)": {
+     "hinge": [
+      -135.0,
+      160.0,
+      0.0
+     ],
+     "first_contact_deg": null,
+     "smallest_gap": {
+      "deg": 0,
+      "gap_mm": 3.1,
+      "unit_part": "LEFT collar + tray (print)",
+      "nearest": "clamp0 [0]"
+     },
+     "left_unit_reach_from_hinge_mm": 296.0,
+     "steps": [
+      {
+       "deg": 0,
+       "gap_mm": 3.1,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "clamp0 [0]"
+      },
+      {
+       "deg": 5,
+       "gap_mm": 27.5,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "clamp0 [0]"
+      },
+      {
+       "deg": 10,
+       "gap_mm": 42.5,
+       "unit_part": "(machine) door sight glass ring",
+       "nearest": "clamp0 [0]"
+      },
+      {
+       "deg": 15,
+       "gap_mm": 52.6,
+       "unit_part": "(machine) door sight glass ring",
+       "nearest": "platform"
+      },
+      {
+       "deg": 20,
+       "gap_mm": 64.5,
+       "unit_part": "(machine) door sight glass ring",
+       "nearest": "platform"
+      },
+      {
+       "deg": 25,
+       "gap_mm": 68.3,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 30,
+       "gap_mm": 70.9,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 35,
+       "gap_mm": 73.8,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 40,
+       "gap_mm": 76.7,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 45,
+       "gap_mm": 79.3,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 50,
+       "gap_mm": 81.6,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 55,
+       "gap_mm": 83.4,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 60,
+       "gap_mm": 84.5,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 65,
+       "gap_mm": 84.9,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 70,
+       "gap_mm": 84.6,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 75,
+       "gap_mm": 83.4,
+       "unit_part": "LEFT collar + tray (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 80,
+       "gap_mm": 79.9,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 85,
+       "gap_mm": 74.5,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 90,
+       "gap_mm": 67.6,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 95,
+       "gap_mm": 60.1,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      },
+      {
+       "deg": 100,
+       "gap_mm": 53.1,
+       "unit_part": "LEFT face plate (print)",
+       "nearest": "coil_lead0"
+      }
+     ]
+    }
+   }
+  },
+  "swing_bolts": {
+   "clamp0": {
+    "pin": [
+     -90.0,
+     -128.0,
+     1035.0
+    ],
+    "units": {
+     "shut": {
+      "deg": 0,
+      "gap_mm": 3.1,
+      "unit_part": "clamp0 [0]",
+      "nearest": "LEFT collar + tray (print)"
+     },
+     "first_contact_deg": null,
+     "smallest_gap": {
+      "deg": 105,
+      "gap_mm": 0.1,
+      "unit_part": "clamp0 [0]",
+      "nearest": "FRONT socket + tray (print)"
+     },
+     "steps": [
+      {
+       "deg": 0,
+       "gap_mm": 3.1,
+       "unit_part": "clamp0 [0]",
+       "nearest": "LEFT collar + tray (print)"
+      },
+      {
+       "deg": 15,
+       "gap_mm": 4.2,
+       "unit_part": "clamp0 [0]",
+       "nearest": "LEFT collar + tray (print)"
+      },
+      {
+       "deg": 30,
+       "gap_mm": 9.5,
+       "unit_part": "clamp0 [0]",
+       "nearest": "LEFT collar + tray (print)"
+      },
+      {
+       "deg": 45,
+       "gap_mm": 18.6,
+       "unit_part": "clamp0 [0]",
+       "nearest": "LEFT collar + tray (print)"
+      },
+      {
+       "deg": 60,
+       "gap_mm": 24.0,
+       "unit_part": "clamp0 [2]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 75,
+       "gap_mm": 12.2,
+       "unit_part": "clamp0 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 90,
+       "gap_mm": 0.6,
+       "unit_part": "clamp0 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 105,
+       "gap_mm": 0.1,
+       "unit_part": "clamp0 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 120,
+       "gap_mm": 7.7,
+       "unit_part": "clamp0 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 135,
+       "gap_mm": 24.6,
+       "unit_part": "clamp0 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 150,
+       "gap_mm": 21.7,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(bought) lens"
+      },
+      {
+       "deg": 165,
+       "gap_mm": 21.6,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(bought) lens"
+      },
+      {
+       "deg": 180,
+       "gap_mm": 25.6,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(bought) lens"
+      }
+     ]
+    },
+    "led_cover_nut_glass": {
+     "shut": {
+      "deg": 0,
+      "gap_mm": 0.0,
+      "unit_part": "clamp0 [1]",
+      "nearest": "(machine) AMAZEMET LED cover and cable pod"
+     },
+     "first_contact_deg": 0,
+     "smallest_gap": {
+      "deg": 0,
+      "gap_mm": 0.0,
+      "unit_part": "clamp0 [1]",
+      "nearest": "(machine) AMAZEMET LED cover and cable pod"
+     },
+     "steps": [
+      {
+       "deg": 0,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 15,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 30,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 45,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 60,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 75,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [2]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 90,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 105,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 120,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 135,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 150,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(machine) front port nut"
+      },
+      {
+       "deg": 165,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(machine) front port nut"
+      },
+      {
+       "deg": 180,
+       "gap_mm": 0.0,
+       "unit_part": "clamp0 [0]",
+       "nearest": "(machine) front port nut"
+      }
+     ]
+    }
+   },
+   "clamp1": {
+    "pin": [
+     -90.0,
+     -128.0,
+     840.0
+    ],
+    "units": {
+     "shut": {
+      "deg": 0,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     "first_contact_deg": null,
+     "smallest_gap": {
+      "deg": 105,
+      "gap_mm": 84.7,
+      "unit_part": "clamp1 [0]",
+      "nearest": "FRONT socket + tray (print)"
+     },
+     "steps": [
+      {
+       "deg": 0,
+       "gap_mm": null,
+       "unit_part": "",
+       "nearest": ""
+      },
+      {
+       "deg": 15,
+       "gap_mm": null,
+       "unit_part": "",
+       "nearest": ""
+      },
+      {
+       "deg": 30,
+       "gap_mm": null,
+       "unit_part": "",
+       "nearest": ""
+      },
+      {
+       "deg": 45,
+       "gap_mm": 115.2,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 60,
+       "gap_mm": 99.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 75,
+       "gap_mm": 89.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 90,
+       "gap_mm": 85.0,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 105,
+       "gap_mm": 84.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 120,
+       "gap_mm": 87.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 135,
+       "gap_mm": 97.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "FRONT socket + tray (print)"
+      },
+      {
+       "deg": 150,
+       "gap_mm": null,
+       "unit_part": "",
+       "nearest": ""
+      },
+      {
+       "deg": 165,
+       "gap_mm": null,
+       "unit_part": "",
+       "nearest": ""
+      },
+      {
+       "deg": 180,
+       "gap_mm": null,
+       "unit_part": "",
+       "nearest": ""
+      }
+     ]
+    },
+    "led_cover_nut_glass": {
+     "shut": {
+      "deg": 0,
+      "gap_mm": 84.9,
+      "unit_part": "clamp1 [1]",
+      "nearest": "(machine) AMAZEMET LED cover and cable pod"
+     },
+     "first_contact_deg": null,
+     "smallest_gap": {
+      "deg": 105,
+      "gap_mm": 29.3,
+      "unit_part": "clamp1 [0]",
+      "nearest": "(machine) AMAZEMET LED cover and cable pod"
+     },
+     "steps": [
+      {
+       "deg": 0,
+       "gap_mm": 84.9,
+       "unit_part": "clamp1 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 15,
+       "gap_mm": 84.9,
+       "unit_part": "clamp1 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 30,
+       "gap_mm": 84.9,
+       "unit_part": "clamp1 [1]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 45,
+       "gap_mm": 74.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 60,
+       "gap_mm": 58.7,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 75,
+       "gap_mm": 43.9,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 90,
+       "gap_mm": 31.0,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 105,
+       "gap_mm": 29.3,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 120,
+       "gap_mm": 30.9,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 135,
+       "gap_mm": 37.5,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 150,
+       "gap_mm": 47.6,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 165,
+       "gap_mm": 61.8,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      },
+      {
+       "deg": 180,
+       "gap_mm": 78.3,
+       "unit_part": "clamp1 [0]",
+       "nearest": "(machine) AMAZEMET LED cover and cable pod"
+      }
+     ]
+    }
+   }
+  },
+  "lid": {
+   "hinge": [
+    -154.0,
+    0.0,
+    1351.0
+   ],
+   "opens_deg": 105.0,
+   "park_deg": 90.0,
+   "arm parked": {
+    "first_contact_deg": null,
+    "smallest_gap": null,
+    "steps": [
+     {
+      "deg": 0,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 5,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 10,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 15,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 20,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 25,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 30,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 35,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 40,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 45,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 50,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 55,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 60,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 65,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 70,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 75,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 80,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 85,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 90,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 95,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 100,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 105,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     }
+    ]
+   },
+   "arm working": {
+    "first_contact_deg": null,
+    "smallest_gap": {
+     "deg": 55,
+     "gap_mm": 137.8,
+     "unit_part": "hood",
+     "nearest": "(bought) lens"
+    },
+    "steps": [
+     {
+      "deg": 0,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 5,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 10,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 15,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 20,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 25,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 30,
+      "gap_mm": 183.2,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 35,
+      "gap_mm": 170.9,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 40,
+      "gap_mm": 156.5,
+      "unit_part": "hood_window_plate",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 45,
+      "gap_mm": 150.7,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 50,
+      "gap_mm": 142.1,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 55,
+      "gap_mm": 137.8,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 60,
+      "gap_mm": 138.4,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 65,
+      "gap_mm": 140.5,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 70,
+      "gap_mm": 140.8,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 75,
+      "gap_mm": 144.5,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 80,
+      "gap_mm": 152.7,
+      "unit_part": "hood",
+      "nearest": "(bought) lens"
+     },
+     {
+      "deg": 85,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 90,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 95,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 100,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 105,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     }
+    ]
+   },
+   "base and post": {
+    "first_contact_deg": null,
+    "smallest_gap": {
+     "deg": 60,
+     "gap_mm": 6.0,
+     "unit_part": "hood",
+     "nearest": "(bought) switchable magnetic base"
+    },
+    "steps": [
+     {
+      "deg": 0,
+      "gap_mm": 126.2,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 5,
+      "gap_mm": 120.0,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 10,
+      "gap_mm": 113.6,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 15,
+      "gap_mm": 106.2,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 20,
+      "gap_mm": 97.8,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 25,
+      "gap_mm": 88.5,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 30,
+      "gap_mm": 78.3,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 35,
+      "gap_mm": 67.4,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 40,
+      "gap_mm": 55.7,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 45,
+      "gap_mm": 43.4,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 50,
+      "gap_mm": 30.6,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 55,
+      "gap_mm": 17.4,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 60,
+      "gap_mm": 6.0,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 65,
+      "gap_mm": 6.0,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 70,
+      "gap_mm": 6.0,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 75,
+      "gap_mm": 6.0,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 80,
+      "gap_mm": 6.0,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 85,
+      "gap_mm": 9.5,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 90,
+      "gap_mm": 33.5,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 95,
+      "gap_mm": 54.9,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 100,
+      "gap_mm": 75.9,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     },
+     {
+      "deg": 105,
+      "gap_mm": 96.3,
+      "unit_part": "hood",
+      "nearest": "(bought) switchable magnetic base"
+     }
+    ]
+   },
+   "arm swinging to park, lid shut": {
+    "smallest_gap": {
+     "deg": 75,
+     "gap_mm": 78.1,
+     "unit_part": "(bought) lens",
+     "nearest": "cabinet"
+    },
+    "steps": [
+     {
+      "deg": 0,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 15,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 30,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 45,
+      "gap_mm": null,
+      "unit_part": "",
+      "nearest": ""
+     },
+     {
+      "deg": 60,
+      "gap_mm": 100.6,
+      "unit_part": "(bought) lens",
+      "nearest": "cabinet"
+     },
+     {
+      "deg": 75,
+      "gap_mm": 78.1,
+      "unit_part": "(bought) lens",
+      "nearest": "cabinet"
+     },
+     {
+      "deg": 90,
+      "gap_mm": 78.1,
+      "unit_part": "(bought) lens",
+      "nearest": "cabinet"
+     }
+    ]
+   }
+  },
+  "walkway": {
+   "front": {
+    "front_most_y": -268.0,
+    "margin_mm": 132.0
+   },
+   "left": {
+    "front_most_y": -123.0,
+    "margin_mm": 277.0
+   },
+   "top": {
+    "front_most_y": -355.3,
+    "margin_mm": 44.7
+   }
+  },
+  "coupling_zone": {
+   "front": {
+    "gap_mm": 685.0
+   },
+   "left": {
+    "gap_mm": 856.0
+   },
+   "top": {
+    "gap_mm": 1347.0
+   }
+  },
+  "magnetic_base_on_cabinet": {
+   "to_left_edge_mm": -0.0,
+   "to_front_edge_mm": 18.0,
+   "base_bottom_z": 1600.0,
+   "cabinet_top_z": 1600.0
   }
  }
 }

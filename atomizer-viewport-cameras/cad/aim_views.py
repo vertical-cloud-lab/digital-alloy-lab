@@ -20,7 +20,9 @@ import sys
 import numpy as np
 
 import units as U
-import model as M
+import refined as R
+
+M = R.live_model()                   # byu-vcl's live repowder model at the commit pinned in refined.py (it has the set-ups)
 
 OUT = U.HERE.parent / "renders"
 TMP = OUT / "aim"

@@ -17,13 +17,15 @@ in the lab's vcl-shared folder. Every machine dimension that is a guess is a var
 (measure these)** tab, with where the number came from and how far off it may be. Change one there and everything
 rebuilds. Nothing has been printed yet.
 
-![The three units on the lab's CadQuery model of the rePowder](renders/overall.png)
+![The three units on the refined model of the rePowder](renders/overall.png)
 
 ![The units put together and fitted, step by step](renders/assembly_steps.gif)
 
 The assembly animation is also an [MP4](renders/mp4/assembly_steps.mp4) (1280 × 720, 15 fps, every frame). The machine in
-these pictures is the lab's CadQuery model of the rePowder from `atomizer-training/viz3d/`; see
-[Renders and the assembly animation](#renders-and-the-assembly-animation).
+the stills is the refined model of the rePowder, byu-vcl's `vertical-lab/repowder/export/` at the commit pinned in
+[`cad/refined.py`](cad/refined.py); the animation was drawn on the earlier copy of `atomizer-training/viz3d/`'s model
+and hasn't been drawn again. See [Renders and the assembly animation](#renders-and-the-assembly-animation) and
+[Checked against the refined model](#checked-against-the-refined-model-2026-12-31).
 
 | Front unit | Section through the front port |
 |---|---|
@@ -113,12 +115,13 @@ each letter to the Onshape variable it replaces.
     about fit inside the port.
 - **The HQ only sees where the stream lands if it is tilted** (checked 5 November). The socket holds it along the
   port's axis, and the axis points at the landing point only in the training set-up. In the measured set-up the
-  stream lands 24° below the axis, 238 mm away; on 6 October it hit the upper sonotrode 5° above it. On the axis
+  stream lands 24.5° below the axis, 244 mm away; on 6 October it hit the upper sonotrode 4° above it (on the refined
+  model, 31 December; the old copy gave 24° at 238 mm and 5°). On the axis
   the HQ shows the stream in mid-air and the end of the upper sonotrode, not the plate. Tilted, it shows the landing
   point in all three set-ups ([`renders/front_hq_aim.png`](renders/front_hq_aim.png), from
   [`cad/aim_views.py`](cad/aim_views.py)). The CAD doesn't tilt it yet. That would take:
   - **an adjustable tilt,** about +10° to −30°, since the stack's slide is set by hand, and refocusing each time
-    (173–238 mm away; at F1.9 only about 3–5 mm of depth is sharp);
+    (178–244 mm away; at F1.9 only about 3–5 mm of depth is sharp);
   - **a clear bore behind the glass.** From where the lens is now, the 24° tilt needs a clear radius of 24–28 mm in
     the glass, which has 31.5 mm. At 20 mm out from the chamber face it needs 36 mm, and that bore hasn't been
     measured. With the lens on the axis it would need 27 mm there.
@@ -231,7 +234,7 @@ Two things worth knowing if you script Onshape:
 
 [`cad/check.py`](cad/check.py) reads Onshape's own STEP export ([`exports/onshape_partstudio.step`](exports/onshape_partstudio.step)),
 with part names, and writes [`exports/checks.json`](exports/checks.json) and the STLs in [`exports/stl/`](exports/stl/).
-[`cad/render.py`](cad/render.py) makes the stills, on the CadQuery model of the machine (next section).
+[`cad/render.py`](cad/render.py) makes the stills, on the refined model of the machine (next section).
 
 - **Interference: none.** Every printed part was checked against every machine part, every bought part and the
   other printed parts.
@@ -258,41 +261,110 @@ pod and display box above the furnace.
 
 ## Renders and the assembly animation
 
-The stills and the animation put Onshape's parts on the most detailed model of the rePowder the lab has: the CadQuery
-model in `atomizer-training/viz3d/` (PR #173, brought over from byu-vcl PR #255), at its latest version, with the
-ultrasonic stack measured on 8 October (commit `7ec59ab`). It is also the model that the miniature powder doser's
-in-chamber animation (vertical-cloud-lab/byu-vcl#274) was drawn in. Its `model.py` and `scene.py` are copied unchanged
-into [`cad/viz3d/`](cad/viz3d/README.md), so this folder renders on its own. Until 23 October the renders here showed
-the Onshape model's rough machine instead.
+The stills put Onshape's parts on the one refined model of the rePowder: byu-vcl's
+[`vertical-lab/repowder/export/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/e80a925/vertical-lab/repowder/export),
+refined on 31 December with Audrey Christiansen's readings at the machine (29–30 December) and the 4 December calipers.
+Its `repowder_dims.json` marks every dimension measured, video, vendor or assumed. [`cad/refined.py`](cad/refined.py)
+pins it to one commit (`BYU_VCL_COMMIT`, the only line to change for a newer version), downloads
+`repowder_machine.step` and `repowder_dims.json` into `cad/.cache/` (ignored by git), and moves every part from Mark A's
+frame into the model frame the Onshape design uses (x + 288). The windows are read off the refined solids, not copied as
+numbers: the view port's axis from its glass, the sight glass's axis from the door's glass and the door's raised panel,
+the lid window from its glass, the plate from its solid. The doors, the lid and the swing bolts turn on the export's
+joints. [`cad/aim_views.py`](cad/aim_views.py), which compares stack set-ups the export doesn't draw, imports byu-vcl's
+live `repowder/model.py` at the same commit (`refined.live_model()`).
+
+Until 31 December the renders used a copy of `atomizer-training/viz3d/`'s CadQuery model (PR #173, at `7ec59ab`) in
+`cad/viz3d/`; that copy is gone. Only `scene.py`, the drawing framework, is still copied there.
 
 [`cad/units.py`](cad/units.py) reads the Onshape export and moves each unit, rigidly, from the window where the
-Onshape model has it to the window where the CadQuery model has it. The two models share axes and origin. They place
-the windows differently because both are estimates from the same training videos:
+Onshape model has it to the window where the refined model has it. The two share axes and origin:
 
-| | Onshape (frame measurements, ±) | CadQuery model | How the unit is moved |
+| | Onshape (frame measurements, ±) | Refined model | How the unit is moved |
 |---|---|---|---|
-| Front port, where its axis leaves the chamber face | x −15 ±25, z 1035 ±40; axis 20° ±12 up, not turned | x 6.2, z 1026.8; axis 21.6° up, 8.5° to the left | with the axis: 21 mm right, 8 mm down, turned to match |
+| Front port, where its axis leaves the chamber face | x −15 ±25, z 1035 ±40; axis 20° ±12 up, not turned | x −13.8, z 1031.8; axis 21.6° up, 8.5° to the left | with the axis: 1 mm right, 3 mm down, turned to match |
 | Door sight glass | y +20 ±50, z 1015 ±50; ring 30 proud of the door | y −45, z 1060; ring 22 proud (12 on a 10 mm raised panel) | 65 mm forward, 45 mm up, 10 mm out |
-| Lid window centre | y −93.9, z 1455 ±60, on a 50° ±15 facet | y −105.7, z 1465, on a 60° facet | the arm 16.9 mm lower on the post |
-| Door hinge | the back edge (the swing bolts, T5 24:54) | the front edge | not used: the door stays shut |
+| Lid window center | y −93.9, z 1455 ±60, on a 50° ±15 facet | y −94.8, z 1458.8, on a 53° facet | the arm 1.8 mm higher on the post |
+| Door hinge | the back edge (the swing bolts, T5 24:54) | the back edge | the left unit rides on the door |
 
-- **Front.** The unit fits AMAZEMET's LED cover, which the CadQuery model draws only as a 12-sided flange (174 mm
-  across flats, 46 deep). The renders leave that flange out and draw the Onshape model's port nut, glass, LED cover
+- **Front.** The unit fits AMAZEMET's LED cover, which the refined model draws only as a 12-sided flange (168 mm
+  across corners, 46 deep). The renders leave that flange out and draw the Onshape model's port nut, glass, LED cover
   and cable pod in its place.
-- **Left.** The Onshape model's sight-glass ring is drawn over the CadQuery model's.
+- **Left.** The Onshape model's sight-glass ring is drawn over the refined model's.
 - **Top.** Only the hub and what it carries move. The magnetic base and the post stay on the blue frame's top, which
-  is in the same place in both models. With the arm 16.9 mm lower (the detent collar sets that height), the camera's
-  line passes through the CadQuery model's window and meets the furnace axis at z 1223, 4 mm above the crucible
-  datum, instead of 1240.
-- **Where they disagree most:** the sight glass's y, the only offset outside the Onshape model's ± range, and which
-  edge the door hinges on. Measuring the machine with the guide settles both.
+  is in the same place in both models. With the arm 1.8 mm higher (the detent collar sets that height), the camera's
+  line passes through the refined model's window and meets the furnace axis at z 1242, 23 mm above the crucible datum.
+- **Where they disagree most:** the sight glass's y, the only offset outside the Onshape model's ± range. Both models
+  take it from the videos; measuring the machine with the guide settles it.
 
-On the CadQuery model nothing overlaps (`python units.py`, which writes [`exports/placement.json`](exports/placement.json)).
-The front unit is 21.1 mm from the chamber, the left one 2.9 mm from the door, and the top unit's magnetic base sits
-on the blue frame.
+[`cad/render.py`](cad/render.py) draws seven stills: the five here and two of the moving parts.
 
-**The animation** ([`cad/assembly.py`](cad/assembly.py)) uses the CadQuery model's `Scene` framework, so it looks and
-runs like the atomizer step animations in `atomizer-training/viz3d/`. It follows [Assembly, briefly](#assembly-briefly),
+| Door swung open, left unit on it | Lid open, top arm parked |
+|---|---|
+| ![](renders/door_open.png) | ![](renders/lid_open.png) |
+
+## Checked against the refined model (2026-12-31)
+
+What changed from the old copy where the camera units are (the old copy is `atomizer-training/viz3d/model.py` at
+`7ec59ab`; positions in the model frame, mm):
+
+| | Old copy | Refined model (byu-vcl `e80a925`) | Refined model's source | What it changes here |
+|---|---|---|---|---|
+| Front port, axis at the chamber face | x 6.2, z 1026.8; 21.6° up, 8.5° left | x −13.8, z 1031.8; same axis | videos, via this PR's frame estimate | the front unit sits 20 mm further left and 5 mm higher |
+| Port flange, opening, glass | 180 across corners, Ø88, Ø90 | 168 across corners, Ø75, Ø63 (this PR's numbers) | videos | nothing: the Onshape LED cover is drawn in its place |
+| Door hinge | the front edge | the back edge; Audrey: "hinged on its back edge, swings on a radius of about 30 cm" | videos; the swing radius measured | the left unit swings back and left, away from the front unit |
+| Door swing bolts (star knobs) | three, on the back edge, swinging back | two, on the chamber's front face left of the port: pins at x −90, z 1035 and 840, knobs through ears on the door's front edge | videos | new neighbors for both units (below) |
+| Door sight glass | Ø60 ring, 12 proud of a 10 mm raised panel, y −45, z 1060 | the same | videos | nothing |
+| Lid | hexagonal, top at z 1510, hinged on the left | round front, square back reaching y 160, top at z 1526, hinged on the left (x −154, z 1351), opens 105° | videos | the arm 1.8 mm higher, not 16.9 lower |
+| Lid window | 66 × 50 slot, center y −105.7, z 1465, 60° facet | 60 × 64 glass in a 112 × 105 plate, center y −94.8, z 1458.8, 53° facet (this PR's numbers) | videos (±12) | the camera's line meets the axis 19 mm higher |
+| Cabinet front; underside | y 165; z 175 | y 148; z 134 | measured (read low down) | nothing: the magnetic base stands 18 mm behind the front edge |
+| Cabinet top; left side | z 1600; x −115 | z 1600 (vendor; Audrey's height reads 1.603 m); x −115 | vendor; videos | nothing |
+| Chamber front; underside | y −120; z 420 | y −120; z 425 | measured | nothing |
+| Stack and plate | measured set-up | the same; plate center within 2 mm | videos and #261 | nothing |
+
+`python units.py` checks every unit against the refined machine, standing (exact distances between the solids) and
+moving (signed distances between their meshes, at 0.3 mm, every 5° or 15°), and writes
+[`exports/placement.json`](exports/placement.json):
+
+| Check | Result |
+|---|---|
+| Standing: every unit part against every machine part | No overlaps. The front socket is 20.5 mm from the furnace body, the left collar 2.9 mm from the door, and the top unit's magnetic base sits on the cabinet. |
+| The door swinging 0–100° about the drawn back-edge hinge, the left unit on it | No contact. The closest is 3.1 mm, with the door shut, from the left collar to the top swing bolt's knob. The unit's farthest point is 265 mm from the hinge, inside the 268 mm the door's ears reach. |
+| The same with the hinge 32 mm further back, so the ears swing on Audrey's 300 mm | No contact. The unit reaches 296 mm from that hinge. |
+| The top swing bolt, shut | Its pin head touches the Onshape LED cover (a 2 mm³ overlap), its rod passes 6 mm from it, and its knob is 3.1 mm from the left unit. The front socket is 33 mm from its bracket. |
+| The top swing bolt, turned over the top to open, as the refined model draws it | From about 60° on, its knob and rod run through the LED cover, the port nut and the glass, with or without the front unit; in the refined model it also passes through the model's own port flange, even shut. So it can't open that way, and how it does open is still to be seen at the machine. |
+| The lower swing bolt | Clear: 85 mm shut, 29 mm at its closest while turning. |
+| The lid opening 0–105° | It clears the arm, the camera pod and the display box by 138 mm even with the arm in its working position, and the magnetic base by 6 mm (the lid's back is at y 160, the base's front at 166). Parking the arm is for loading, not for the lid. |
+| The arm swinging 90° to its park | Clear: 78 mm at the closest, the lens to the cabinet. |
+| Audrey's walkway line, 400 mm in front of the cone's axis | All three are behind it: the top unit by 45 mm, the front by 132, the left by 277. |
+| Audrey's zone right of the couplings | All three are 685 mm or more from it. The hose loop's far leg (175 mm out, not the model's 166) is in that zone too. |
+| The top camera's view through the 60 × 64 glass | Its line crosses the glass's center, 29° off its normal and 273 mm from the lens. The glass frames the view (about 117 × 105 mm of the view at the glass, 54 × 58 clear), which still covers about 105 mm across at the melt, more than the crucible's 57 mm bore. |
+
+**Measure these before printing anything.** The ports, the door and the lid are still sized from the videos in both
+models:
+
+1. **Front port:** the LED cover's size across flats, its depth and how far it stands off the chamber face, and the
+   cable pod's size and clock position. The socket is fitted to these.
+2. **Front port:** the port's center (from the chamber's left edge, and its height) and the axis's tilt and turn.
+3. **The top swing bolt:** where its pin is against the LED cover's left edge, how far its pin head and knob stand
+   off the face, and how it swings open. If it can only swing across the port, the front unit has to come off before
+   the door opens, or the socket needs a notch.
+4. **The bore behind the port glass** (for the tilted HQ; see Front port).
+5. **The door's sight glass:** the ring's outside diameter, how far it stands proud, where its center is on the door
+   (back from the chamber's front, and its height), and whether it is a KF flange.
+6. **The top swing bolt's knob against the sight glass ring:** 3 mm from the left collar as drawn.
+7. **The door's hinge:** how far behind the chamber's front face and outside its left face the axis is, what the
+   30 cm swing was measured to, how far the door opens, and what is behind it when open at the sight glass's height
+   (the model routes the air line near there).
+8. **The lid window:** its center's height and how far it is in front of the furnace axis, the facet's angle, and the
+   glass and plate sizes. Audrey read the lid knob 1405 mm up and the model draws its ball higher; if the lid is lower
+   than drawn, the detent collar goes lower on the post, with nothing reprinted.
+9. **The cabinet's top:** its height, where its left edge is against the chamber's left face (the magnetic base's left
+   side is flush with it as drawn), where its front edge is at the top (the 148 was read low down), and that it is flat
+   steel where the base goes.
+
+**The animation** ([`cad/assembly.py`](cad/assembly.py)) uses atomizer-training/viz3d's `Scene` framework, so it looks
+and runs like the atomizer step animations in `atomizer-training/viz3d/`. `assembly.py` now draws the refined model, but
+the committed GIF and MP4 are from the old copy and haven't been drawn again. It follows [Assembly, briefly](#assembly-briefly),
 in 24 steps:
 
 - **F.1–F.8, front.** The socket and tray, then the HQ Camera with its M12 lens, the Camera Module 3 Wide, the Pi 5,
@@ -319,14 +391,16 @@ To render again:
 pip install cadquery pyvista             # plus: apt-get install xvfb libgl1-mesa-dri gifsicle ffmpeg
 cd atomizer-viewport-cameras/cad
 python units.py                                                           # moves, clearances -> ../exports/placement.json
-xvfb-run -a -s "-screen 0 1920x1080x24" python render.py                  # the five stills
+python refined.py                                                         # fetches the pinned model, prints its windows and joints
+xvfb-run -a -s "-screen 0 1920x1080x24" python render.py                  # the seven stills
 xvfb-run -a -s "-screen 0 1920x1080x24" python assembly.py                # the animation
 PREVIEW=1 xvfb-run -a -s "-screen 0 1920x1080x24" python assembly.py      # the last frame of each step, in /tmp
 for s in training oct6 measured; do VIZ3D_STACK=$s xvfb-run -a -s "-screen 0 1920x1080x24" python aim_views.py; done
 python aim_views.py --sheet                                               # the HQ's view per set-up -> ../renders/front_hq_aim.png
 ```
 
-The stills take about 30 s. The animation took about 4 minutes on a four-core GitHub runner.
+`units.py` takes about 2 minutes and the stills about 20 s. The animation took about 4 minutes on a four-core GitHub
+runner.
 
 ## Bill of materials
 
@@ -377,8 +451,9 @@ resellers (the HQ Camera $55 against $99.99). Prices are as of 7 October 2026, b
 - **Every machine dimension is a frame estimate** until it is measured. The weakest are the front port's tilt and
   stand-off, the glass depth inside the LED cover, the lid facet angle, and whether the door's sight glass is a KF
   flange.
-- **The left unit swinging with the door** hasn't been checked against the blue frame. The model has no star knobs,
-  swing bolts or furnace foot bracket, only the clearances quoted above.
+- **The top swing bolt** touches the LED cover as drawn and can't open over the top past the port (see
+  [Checked against the refined model](#checked-against-the-refined-model-2026-12-31)). How it really sits and opens
+  is to be seen at the machine. The refined model has no furnace foot bracket.
 - **The display outlines** are from the vendors' stated sizes. The 2.8 in DSI's outline is assumed. The face plates
   clamp the displays by their edges, and no display's mounting holes are modelled. Check each display's drawing
   before printing the face plate.

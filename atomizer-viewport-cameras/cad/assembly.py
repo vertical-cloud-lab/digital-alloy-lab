@@ -4,8 +4,12 @@
 Each unit is put together part by part along the way it goes together (README, "Assembly, briefly"), then fitted to
 its window: the front unit pushed onto AMAZEMET's LED cover, the left one clamped on the door's sight glass, the top
 one built up on the blue frame and swung clear of the lid and back onto its detent. The parts are Onshape's
-(../exports/onshape_partstudio.step), moved onto the model by units.py; the machine and the Scene framework are
-atomizer-training/viz3d's (viz3d/model.py, viz3d/scene.py), so it looks and runs like the atomizer animations.
+(../exports/onshape_partstudio.step), moved onto the machine by units.py; the machine is the refined rePowder model
+(byu-vcl's export, at the commit pinned in refined.py), and the Scene framework is atomizer-training/viz3d's
+(viz3d/scene.py), so it looks and runs like the atomizer animations.
+
+The committed GIF and MP4 were drawn on the earlier copy of atomizer-training/viz3d's model (removed); rerun this to
+draw them on the refined model.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python assembly.py
         # -> ../renders/assembly_steps.gif (800 x 450, 10 fps), assembly_steps.json, assembly_steps_still.png,
@@ -17,17 +21,18 @@ from __future__ import annotations
 import numpy as np
 
 import units as U
-import model as M          # viz3d/model.py (units.py puts viz3d/ on the path)
-import scene as S          # viz3d/scene.py
-from render import N_FRONT, OVERALL, POST, UTILITIES, add_units, sight_line_mesh
+import refined as R        # the machine: byu-vcl's refined export, pinned in refined.py
+import scene as S          # viz3d/scene.py (units.py puts viz3d/ on the path)
+from render import N_FRONT, OVERALL, PORT, POST, UTILITIES, add_units, machine, sight_line_mesh
 
 S.OUT = U.HERE.parent / "renders"        # the Scene writes its GIF, JSON, still and mp4/ here
 
-PORT_F = M.VIEWPORT + N_FRONT * (M.CH_Y[0] - M.VIEWPORT[1]) / N_FRONT[1]     # front port axis at the chamber face
+PORT_F = PORT                                                               # front port axis at the chamber face
 RING_L = U.SIGHT_BASE                                                       # door sight glass, on the door panel
 BENCH_F = 240.0           # the front unit is put together this far out along the port axis, then pushed on
 BENCH_L = 210.0           # and the left one this far out from the door
 PARK = 90.0               # degrees the arm swings to its "parked" dimple (Onshape's `park`)
+LID_DEG = R.joint("lid")["deg"]   # how far the lid opens (the refined model: 105)
 
 
 def cam_at(focal, back, up=(0, 0, 1)):
@@ -47,7 +52,7 @@ TOP_LID = cam_at((-80, 0, 1560), (-1250, -1600, 700))
 
 def main() -> None:
     sc = S.Scene("assembly_steps", "rePowder viewport cameras: assembly")
-    S.load_machine(sc, hide=U.HIDE_IN_MODEL + UTILITIES, pipes=False)
+    machine(sc, hide=UTILITIES, pipes=False)
     add_units(sc, U.pieces())
     aim, up = U.sight_line()
     sc.add("sight", sight_line_mesh(1.4), (0.85, 0.10, 0.10), "sight", ambient=0.6, specular=0.0, shown=False)
@@ -99,7 +104,7 @@ def main() -> None:
 
     def lid(deg0, deg1, t0=0.0, t1=1.0):
         def f(u):
-            sc.gmat["hood"] = S.R((0, 1, 0), -(deg0 + (deg1 - deg0) * S.window(u, t0, t1)), M.HINGE)
+            sc.gmat["lid"] = R.joint_matrix("lid", deg0 + (deg1 - deg0) * S.window(u, t0, t1))
         return f
 
     def lab(text, xyz, fx, fy):
@@ -151,7 +156,7 @@ def main() -> None:
     sc.step("L.1", "Door sight glass: a ring about 65 across, 30 mm proud of the door. This unit rides on the door, above "
             "the ultrasonic stack.", 2.5, None, cam_to=LEFT_BENCH, hold=1.0,
             labels=[lab("sight glass ring", RING_L + np.array([-25, 0, 32]), 0.97, 0.22),
-                    lab("ultrasonic stack (45°)", M.on_axis(300), 0.97, 0.80)])
+                    lab("ultrasonic stack (45°)", R.part("stack_cover").Center().toTuple(), 0.97, 0.80)])
     sc.step("L.2", "Split clamp collar and tray (PETG).", 1.8, fly("left:collar", np.array([-60.0, 0, 0])), hold=0.8)
     sc.step("L.3", "Camera Module 3 Wide on the ring's axis: the side view of nozzle and plate, which shows whether "
             "the stream lands on the plate or on the upper sonotrode (the 6 October failure).", 2.2,
@@ -162,7 +167,7 @@ def main() -> None:
                                fly("left:display", np.array([-150.0, 0, 0]), 0.3, 0.75),
                                fly("left:face", np.array([-150.0, 0, 0]), 0.55, 1.0)), hold=1.0)
     sc.step("L.5", "Slide the collar over the ring and clamp it with one M4 screw. It clears the stack by about 60 mm "
-            "and the door's hinge and knobs, so it can stay on when the door opens.", 2.8,
+            "and the door's hinge, and the top swing bolt's knob by 3 mm, so it can stay on when the door opens.", 2.8,
             move("left:unit", np.array([-BENCH_L, 0.0, 0.0])), cam_to=LEFT_SEAT, hold=1.5)
 
     # --------------------------------------------------------------------------------------------- top
@@ -189,12 +194,13 @@ def main() -> None:
     sc.step("T.7", "The camera sits on the line from the melt through the lid window (red), about 250 mm from the "
             "glass and in front of the lid's edge, out of most of the heat rising off it.", 2.0, sight_on,
             labels=[lab("lid window", win, 0.03, 0.55)], hold=1.5)
-    sc.step("T.8", "To load the crucible, swing the arm 90° to its 'parked' dimple, clear of the lid, and open the lid.",
+    sc.step("T.8", "To load the crucible, swing the arm 90° to its 'parked' dimple, out of the way, and open the lid "
+            "(it clears the arm by 138 mm even unparked).",
             4.0, seq(lambda u: sc.alpha.__setitem__("sight", 1 - S.window(u, 0.0, 0.15)), swing(0, PARK, 0.0, 0.45),
-                     lid(0, 110, 0.5, 1.0)), cam_to=TOP_LID, hold=1.2)
+                     lid(0, LID_DEG, 0.5, 1.0)), cam_to=TOP_LID, hold=1.2)
     sc.step("T.9", "Close the lid and swing the arm back: the plunger clicks into the 'working' dimple, and the camera "
             "is back on the same line.", 4.0,
-            seq(lid(110, 0, 0.0, 0.45), swing(PARK, 0, 0.5, 0.95),
+            seq(lid(LID_DEG, 0, 0.0, 0.45), swing(PARK, 0, 0.5, 0.95),
                 lambda u: sc.alpha.__setitem__("sight", S.window(u, 0.9, 1.0))), cam_to=TOP_ARM, hold=1.2)
 
     # ------------------------------------------------------------------------------------------- end
