@@ -4,7 +4,7 @@
 One table, out/bom-rows.csv (and .md), holds every part the wire list (make_wiring.py) and the gas notes (GAS.md)
 add or change, each marked `now` or `later`:
 
-- `now` rows go into the cap through budget-35k: an added line in adds.csv (A40 on), a reads overlay when it's the same part
+- `now` rows go into the cap through budget-35k: an added line in adds.csv (A42 to A68), a reads overlay when it's the same part
   from another seller, and for a row it replaces, a `sub`/`trim`/`later`/`drop` row in decisions.csv. `python3 bom_rows.py --append` appends the
   rows that aren't there yet (it never rewrites or re-sorts the files); then run budget-35k/budget.py and
   bom-full/check.py --cap.
@@ -30,7 +30,7 @@ FCH = "https://www.findchips.com/search/"
 T_AD, T_DK, T_FC, T_WF = "2026-12-18T01:50Z", "2026-12-18T02:05Z", "2026-12-18T02:12Z", "2026-12-18T01:55Z"
 
 # w_id, phase, what, vendor, part, qty, unit, unit_usd, basis kind, basis, read_utc, url, how, replaces, order_list,
-# notes. how: "add" is an added line in adds.csv (A40 on, in this order); "overlay" is the same part as the order row
+# notes. how: "add" is an added line in adds.csv (A40 on, in this order; see MOVED); "overlay" is the same part as the order row
 # `replaces` from another seller, a use_price row in reads-2026-12-17.csv; "later" isn't in the cap.
 ROWS = [
     # ---- cables and glands the wire list adds (out/field-cables.csv) ----
@@ -223,13 +223,19 @@ DECS = [
 ]
 
 
+# PR 294's branch gave A40 and A41 to the booster loop's flow switch and fittings (issue L10w) after this list was
+# numbered, so W01 and W02 take the next free ids after A66. The rest keep theirs: the Jan 4 list names PR 506's
+# lines by them (A8-A42-PR-506 and so on; its A8-A40-PR-506 is W01, the station cable).
+MOVED = {40: 67, 41: 68}
+
+
 def row_dicts():
     out, n = [], 40
     for r in ROWS:
         (wid, ph, what, vend, pn, qty, unit, uusd, kind, basis, read, url, how, repl, ol, notes) = r
         add = ""
         if how == "add":
-            add, n = f"A{n}", n + 1
+            add, n = f"A{MOVED.get(n, n)}", n + 1
         out.append(dict(w_id=wid, phase=ph, what=what, vendor=vend, part_number=pn, qty=qty, unit=unit,
                         unit_usd=f"{uusd:.2f}", ext_usd=f"{uusd * qty:.2f}", basis_kind=kind, basis=basis,
                         read_utc=read, url=url, budget_row=add or {"overlay": "reads overlay", "later": "later"}[how],

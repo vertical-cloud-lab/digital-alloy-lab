@@ -1717,8 +1717,9 @@ def mk09_farplate():
     pc.solid = rbox(0, Lp, 0, Hp, 0, t, 3.0)
     hy = (LAY - P["head_side"][0] + 15.0 - y0, LAY + P["head_side"][1] - 15.0 - y0)
     pc.hole("A", "cbore", "M5", [(x, z, t) for x in hy for z in (20.0, 100.0)], through=True,
-            note="into the head's far face: PATTERN EST. (no holes known there: tap the housing or use its cover "
-                 "screws; check with SCANLAB)")
+            note="into the head's far face: PATTERN EST. (no holes known there: use the head's own threaded holes or "
+                 "its cover screws once row H2 reads them, and never drill or tap the head's housing; check with "
+                 "SCANLAB)")                 # audit 2 O-1: "tap the housing" struck (Dec 30)
     pc.hole("B", "tap", "M5", [(x, f["z_beam"] - z0, t) for x in (BRK_Y[0], BRK_Y[1], Lp - BRK_Y[1], Lp - BRK_Y[0])],
             through=True, thread="through", note="angle brackets MK-09c to the cross-beams")
     pc.setup("-Z", face=(1, 1.35), label="head face up: face", hold="vise jaws on the long edges")
@@ -1739,7 +1740,12 @@ def port_world(Lv):
 
 
 def mk22_adapter():
-    """collimator adapter on the hurrySCAN's input plate (#348, #363; ft_model draws it with
+    """SUPERSEDED Dec 29, 2026 (PR 294): MK-22b is redrawn as a plain Ø35 sleeve, sawn across both walls and closed by a
+    bought collar; desktop-lpbf/fast-track/shop/mk-22b/ is the piece now (STEP, drawing, checks), and lo_parts draws
+    it. This builder still makes the boss-and-M4 piece below, so fab/out's records (pieces, cam, programs, setup sheets,
+    the Xometry quote's STEP) keep matching what made them. Don't cut from it.
+
+    collimator adapter on the hurrySCAN's input plate (#348, #363; ft_model draws it with
     lo_parts.collimator_adapter(), and this is the same piece): L1's fiber ends in IPG's own collimator (Ø27, 27.4 from a
     calibrated photo: measure it on arrival), which stands vertically on the input plate's Ø48.7 port, so v2's clamp block
     under the front cross-beam (drawn for the QBH collimator L2, not needed) has nothing to hold. An 84 x 84 x 8 flange
@@ -1751,7 +1757,7 @@ def mk22_adapter():
     z = -part z)."""
     A_ = M.LO.ADAPTER
     fw, t, fr = A_["flange"]                       # 84, 8, R4
-    sd, sl = A_["sleeve"]                          # Ø42 x 28
+    sd, sl = 42.0, 28.0                            # Ø42 x 28: the old piece's numbers, kept (lo_parts now draws Ø35)
     hr, lip = A_["holes"], A_["lip"]               # the Ø70 circle's radius 35, the 3 mm lip
     ze = t + sl                                    # 36 overall
     rb = M.LO.COLL["d1"] / 2 + 0.05                # the collimator's Ø27 + 0.10: re-cut to the measured diameter + 0.10

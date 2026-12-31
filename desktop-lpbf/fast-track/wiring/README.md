@@ -393,7 +393,7 @@ F1 (105 mm tall) didn't fit on rail C over the side-mounted HRP-600-24, and K1's
 
 | Phase | Total | How it enters the budget |
 |---|---|---|
-| now | $1,458.74 | an added line (A40-A66) or a same-part price overlay in [`../budget-35k/`](../budget-35k/README.md) |
+| now | $1,458.74 | an added line (A42 to A68) or a same-part price overlay in [`../budget-35k/`](../budget-35k/README.md) |
 | later | $640.80 | outside the cap |
 
 The station and door switches come from in-stock sellers. The BYU-built opto board and pallet relief, Phoenix DIN

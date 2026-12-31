@@ -1,0 +1,161 @@
+CPL A1 row: {'Designator': 'A1', 'Mid X': '138.888mm', 'Mid Y': '-15.498mm', 'Layer': 'Top', 'Rotation': '180'}
+module outline (Gerber): (113.69999999999999, -26.0, 164.7, -5.0)
+
+== F_Mask: 53 separate features intersect the module outline
+  ds=(  1.13,  1.37) size=1.60x2.41 area=3.58
+  ds=(  1.13,  3.91) size=1.60x2.41 area=3.58
+  ds=(  1.13,  8.99) size=1.60x2.41 area=3.58
+  ds=(  1.13, 11.53) size=1.60x2.41 area=3.58
+  ds=(  1.13, 14.07) size=1.60x2.41 area=3.58
+  ds=(  1.13, 16.61) size=1.60x2.41 area=3.58
+  ds=(  1.13, 21.69) size=1.60x2.41 area=3.58
+  ds=(  1.13, 24.23) size=1.60x2.41 area=3.58
+  ds=(  1.13, 26.77) size=1.60x2.41 area=3.58
+  ds=(  1.13, 29.31) size=1.60x2.41 area=3.58
+  ds=(  1.13, 34.39) size=1.60x2.41 area=3.58
+  ds=(  1.13, 36.93) size=1.60x2.41 area=3.58
+  ds=(  1.13, 39.47) size=1.60x2.41 area=3.58
+  ds=(  1.13, 42.01) size=1.60x2.41 area=3.58
+  ds=(  1.13, 47.09) size=1.60x2.41 area=3.58
+  ds=(  1.12, 49.63) size=1.60x2.41 area=3.57
+  ds=(  1.20,  6.45) size=1.60x2.41 area=3.84
+  ds=(  1.20, 19.15) size=1.60x2.41 area=3.84
+  ds=(  1.20, 31.85) size=1.60x2.41 area=3.84
+  ds=(  1.20, 44.55) size=1.60x2.41 area=3.84
+  ds=(  7.78, 49.50) size=1.80x1.10 area=1.72
+  ds=(  7.96,  1.12) size=2.40x1.60 area=3.56
+  ds=(  8.00, 38.00) size=1.50x1.50 area=2.17
+  ds=(  8.00, 40.50) size=1.50x1.50 area=2.17
+  ds=(  8.00, 43.00) size=1.50x1.50 area=2.17
+  ds=(  8.07, 46.47) size=1.45x1.05 area=1.28
+  ds=(  9.50, 49.80) size=1.50x1.50 area=2.17
+  ds=( 10.50,  1.19) size=2.40x1.60 area=3.82
+  ds=( 10.50, 46.50) size=1.50x1.50 area=2.17
+  ds=( 11.50, 49.80) size=1.50x1.50 area=2.17
+  ds=( 12.92, 46.47) size=1.45x1.05 area=1.28
+  ds=( 13.04,  1.12) size=2.40x1.60 area=3.56
+  ds=( 13.23, 49.50) size=1.80x1.10 area=1.72
+  ds=( 19.80,  6.45) size=1.60x2.41 area=3.84
+  ds=( 19.80, 19.15) size=1.60x2.41 area=3.84
+  ds=( 19.80, 31.85) size=1.60x2.41 area=3.84
+  ds=( 19.80, 44.55) size=1.60x2.41 area=3.84
+  ds=( 19.87,  1.37) size=1.60x2.41 area=3.58
+  ds=( 19.87,  3.91) size=1.60x2.41 area=3.58
+  ds=( 19.87,  8.99) size=1.60x2.41 area=3.58
+  ds=( 19.87, 11.53) size=1.60x2.41 area=3.58
+  ds=( 19.87, 14.07) size=1.60x2.41 area=3.58
+  ds=( 19.87, 16.61) size=1.60x2.41 area=3.58
+  ds=( 19.87, 21.69) size=1.60x2.41 area=3.58
+  ds=( 19.87, 24.23) size=1.60x2.41 area=3.58
+  ds=( 19.87, 26.77) size=1.60x2.41 area=3.58
+  ds=( 19.87, 29.31) size=1.60x2.41 area=3.58
+  ds=( 19.87, 34.39) size=1.60x2.41 area=3.58
+  ds=( 19.87, 36.93) size=1.60x2.41 area=3.58
+  ds=( 19.87, 39.47) size=1.60x2.41 area=3.58
+  ds=( 19.87, 42.01) size=1.60x2.41 area=3.58
+  ds=( 19.87, 47.09) size=1.60x2.41 area=3.58
+  ds=( 19.87, 49.63) size=1.60x2.41 area=3.58
+
+== F_Paste: 53 separate features intersect the module outline
+  ds=(  1.36,  1.37) size=2.20x2.71 area=5.96
+  ds=(  1.36,  3.91) size=2.20x2.71 area=5.96
+  ds=(  1.36,  6.45) size=2.20x2.71 area=5.96
+  ds=(  1.36,  8.99) size=2.20x2.71 area=5.96
+  ds=(  1.36, 11.53) size=2.20x2.71 area=5.96
+  ds=(  1.35, 14.07) size=2.20x2.71 area=5.96
+  ds=(  1.36, 16.61) size=2.20x2.71 area=5.96
+  ds=(  1.36, 19.15) size=2.20x2.71 area=5.96
+  ds=(  1.36, 21.69) size=2.20x2.71 area=5.96
+  ds=(  1.36, 24.23) size=2.20x2.71 area=5.96
+  ds=(  1.36, 26.77) size=2.20x2.71 area=5.96
+  ds=(  1.36, 29.31) size=2.20x2.71 area=5.96
+  ds=(  1.36, 31.85) size=2.20x2.71 area=5.96
+  ds=(  1.36, 34.39) size=2.20x2.71 area=5.96
+  ds=(  1.36, 36.93) size=2.20x2.71 area=5.96
+  ds=(  1.36, 39.47) size=2.20x2.71 area=5.96
+  ds=(  1.36, 42.01) size=2.20x2.71 area=5.96
+  ds=(  1.36, 44.55) size=2.20x2.71 area=5.96
+  ds=(  1.36, 47.09) size=2.20x2.71 area=5.96
+  ds=(  1.36, 49.63) size=2.20x2.71 area=5.96
+  ds=(  7.78, 49.50) size=1.80x1.10 area=1.72
+  ds=(  7.96,  1.35) size=2.70x2.20 area=5.94
+  ds=(  8.00, 38.00) size=1.50x1.50 area=2.17
+  ds=(  8.00, 40.50) size=1.50x1.50 area=2.17
+  ds=(  8.00, 43.00) size=1.50x1.50 area=2.17
+  ds=(  8.07, 46.47) size=1.45x1.05 area=1.28
+  ds=(  9.50, 49.80) size=1.50x1.50 area=2.17
+  ds=( 10.50,  1.35) size=2.70x2.20 area=5.94
+  ds=( 10.50, 46.50) size=1.50x1.50 area=2.17
+  ds=( 11.50, 49.80) size=1.50x1.50 area=2.17
+  ds=( 12.92, 46.47) size=1.45x1.05 area=1.28
+  ds=( 13.04,  1.35) size=2.70x2.20 area=5.94
+  ds=( 13.23, 49.50) size=1.80x1.10 area=1.72
+  ds=( 19.65,  1.37) size=2.20x2.71 area=5.96
+  ds=( 19.65,  3.91) size=2.20x2.71 area=5.96
+  ds=( 19.65,  6.45) size=2.20x2.71 area=5.96
+  ds=( 19.65,  8.99) size=2.20x2.71 area=5.96
+  ds=( 19.65, 11.53) size=2.20x2.71 area=5.96
+  ds=( 19.64, 14.07) size=2.20x2.71 area=5.96
+  ds=( 19.65, 16.61) size=2.20x2.71 area=5.96
+  ds=( 19.65, 19.15) size=2.20x2.71 area=5.96
+  ds=( 19.65, 21.69) size=2.20x2.71 area=5.96
+  ds=( 19.65, 24.23) size=2.20x2.71 area=5.96
+  ds=( 19.65, 26.77) size=2.20x2.71 area=5.96
+  ds=( 19.65, 29.31) size=2.20x2.71 area=5.96
+  ds=( 19.65, 31.85) size=2.20x2.71 area=5.96
+  ds=( 19.65, 34.39) size=2.20x2.71 area=5.96
+  ds=( 19.65, 36.93) size=2.20x2.71 area=5.96
+  ds=( 19.65, 39.47) size=2.20x2.71 area=5.96
+  ds=( 19.65, 42.01) size=2.20x2.71 area=5.96
+  ds=( 19.65, 44.55) size=2.20x2.71 area=5.96
+  ds=( 19.65, 47.09) size=2.20x2.71 area=5.96
+  ds=( 19.65, 49.63) size=2.20x2.71 area=5.96
+
+== F_Cu: 48 separate features intersect the module outline
+
+== drills inside the module outline
+  ds=(  0.81,  1.37) gerber=(115.070,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19,  1.37) gerber=(115.070,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81,  3.91) gerber=(117.610,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19,  3.91) gerber=(117.610,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81,  6.45) gerber=(120.150,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19,  6.45) gerber=(120.150,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81,  8.99) gerber=(122.690,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19,  8.99) gerber=(122.690,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 11.53) gerber=(125.230,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 11.53) gerber=(125.230,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 14.07) gerber=(127.770,-5.810) dia=0.300 plated=True hole
+  ds=(  0.81, 16.61) gerber=(130.310,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 16.61) gerber=(130.310,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 19.15) gerber=(132.850,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 19.15) gerber=(132.850,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 21.69) gerber=(135.390,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 21.69) gerber=(135.390,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 24.23) gerber=(137.930,-5.810) dia=0.300 plated=True hole
+  ds=(  0.81, 26.77) gerber=(140.470,-5.810) dia=0.300 plated=True hole
+  ds=(  0.81, 29.31) gerber=(143.010,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 29.31) gerber=(143.010,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 31.85) gerber=(145.550,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 31.85) gerber=(145.550,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 34.39) gerber=(148.090,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 34.39) gerber=(148.090,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 36.93) gerber=(150.630,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 39.47) gerber=(153.170,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 42.01) gerber=(155.710,-5.810) dia=0.300 plated=True hole
+  ds=(  0.81, 44.55) gerber=(158.250,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 44.55) gerber=(158.250,-25.190) dia=0.300 plated=True hole
+  ds=(  0.81, 47.09) gerber=(160.790,-5.810) dia=0.300 plated=True hole
+  ds=( 20.19, 47.09) gerber=(160.790,-25.190) dia=0.300 plated=True hole
+
+== at each Pico 2 bottom test point (1.5x1.5 mm pad + 0.3 mm margin)
+  TP2/3a (9.5,49.8)        gerber=(163.50,-14.50): F_Cu 2.40 mm2, F_Mask 2.17 mm2, F_Paste 2.17 mm2; drills=[]
+  TP2/3b (11.5,49.8)       gerber=(163.50,-16.50): F_Cu 2.40 mm2, F_Mask 2.17 mm2, F_Paste 2.17 mm2; drills=[]
+  TP1 GND (10.5,46.5)      gerber=(160.20,-15.50): F_Cu 2.47 mm2, F_Mask 2.17 mm2, F_Paste 2.17 mm2; drills=[]
+  TP4 (8,43)               gerber=(156.70,-13.00): F_Cu 2.47 mm2, F_Mask 2.17 mm2, F_Paste 2.17 mm2; drills=[]
+  TP5 (8,40.5)             gerber=(154.20,-13.00): F_Cu 2.47 mm2, F_Mask 2.17 mm2, F_Paste 2.17 mm2; drills=[]
+  TP6 BOOTSEL (8,38)       gerber=(151.70,-13.00): F_Cu 2.47 mm2, F_Mask 2.17 mm2, F_Paste 2.17 mm2; drills=[]
+  TP7 1V1 (11.5,30.5)      gerber=(144.20,-16.50): F_Cu 1.02 mm2, F_Mask 0.00 mm2, F_Paste 0.00 mm2; drills=[]
+  A shell (7.775,49.5)     gerber=(163.20,-12.78): F_Cu 2.54 mm2, F_Mask 1.81 mm2, F_Paste 1.81 mm2; drills=[]
+  B shell (13.225,49.5)    gerber=(163.20,-18.23): F_Cu 2.54 mm2, F_Mask 1.81 mm2, F_Paste 1.81 mm2; drills=[]
+  C shell (8.075,46.47)    gerber=(160.17,-13.07): F_Cu 2.89 mm2, F_Mask 1.28 mm2, F_Paste 1.28 mm2; drills=[]
+  D shell (12.925,46.47)   gerber=(160.17,-17.93): F_Cu 2.89 mm2, F_Mask 1.28 mm2, F_Paste 1.28 mm2; drills=[]

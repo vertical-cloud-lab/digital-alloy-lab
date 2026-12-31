@@ -1,0 +1,162 @@
+{
+ "C477928": {
+  "brandNameEn": "TI",
+  "productModel": "LM5164DDAR",
+  "encapStandard": "SO-8-EP",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/0adc8e389ed3e6197be57b9940aa6370.pdf?productCode=C477928",
+  "productNameEn": "100-V Input, 1-A Synchronous Buck DC/DC Converter",
+  "productIntroEn": "1MHz Step-down type Adjustable 1A SO-8-EP Voltage Regulators - DC DC Switching Regulators RoHS",
+  "pdf_sha256": "7fe36c48561a3b2c",
+  "pdf_size": 1680678,
+  "pdf_is_pdf": true
+ },
+ "C6186": {
+  "brandNameEn": "Advanced Monolithic Systems",
+  "productModel": "AMS1117-3.3",
+  "encapStandard": "SOT-223",
+  "productNameEn": "1A Low Dropout (LDO) Regulator"
+ },
+ "C16496": {
+  "brandNameEn": "EVERLIGHT",
+  "productModel": "6N137S(TA)",
+  "encapStandard": "SOP-8-2.54mm",
+  "pdfUrl": "https://www.everlighteurope.com/custom/files/datasheets/DPC-0000120.pdf",
+  "productNameEn": "8PIN DIP HIGH SPEED LOGIC GATE PHOTOCOUPLER",
+  "productIntroEn": "50mA 1.4V 4.5V~5.5V DC SOP-8-2.54mm Logic Output Optoisolators RoHS",
+  "pdf_sha256": "6d69793e8b0c854b",
+  "pdf_size": 2179324,
+  "pdf_is_pdf": true
+ },
+ "C524800": {
+  "brandNameEn": "TI",
+  "productModel": "DAC8551IADGKR",
+  "encapStandard": "VSSOP-8-0.65mm",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/5d3cd469a9ed771ddd951a0d683b759b.pdf?productCode=C524800",
+  "productNameEn": "16-Bit, UItralow-Glitch, Voltage-Output Digital-to-Analog Converter",
+  "productIntroEn": "10us 2.7V~5.5V 1LSB SPI VSSOP-8-0.65mm Digital to Analog Converters (DAC) RoHS",
+  "pdf_sha256": "4a8cc9fc84a46c5c",
+  "pdf_size": 1505643,
+  "pdf_is_pdf": true
+ },
+ "C11334": {
+  "brandNameEn": "TI",
+  "productModel": "REF3025AIDBZR",
+  "encapStandard": "SOT-23",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C11334",
+  "productNameEn": "CMOS Voltage Reference",
+  "productIntroEn": "2.5V ±0.2% 2.55V~5.5V 25mA Fixed SOT-23 Voltage Reference RoHS",
+  "pdf_sha256": "ffa7c37e7b71c282",
+  "pdf_size": 643171,
+  "pdf_is_pdf": true
+ },
+ "C79274": {
+  "brandNameEn": "TI",
+  "productModel": "OPA197IDR",
+  "encapStandard": "SOIC-8",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/660febefc1f04c638aadbddc141218db.pdf?productCode=C79274",
+  "productNameEn": "36V rail-to-rail input/output precision operational amplifier with low offset voltage",
+  "productIntroEn": "65mA Single-channel 25uV 20V/us 120dB 5pA 1mA 10MHz Rail-to-Rail Input, Rail-to-Rail Output SOIC-8 Instrumentation, Op Amps, Buffer Amps RoHS",
+  "pdf_sha256": "cb1e81876d1e3211",
+  "pdf_size": 2273501,
+  "pdf_is_pdf": true
+ },
+ "C99395": {
+  "brandNameEn": "TI",
+  "productModel": "UCC27517DBVR",
+  "encapStandard": "SOT-23-5",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/9db86598b797ffb116b3608c5b760411.pdf?productCode=C99395",
+  "productNameEn": "Single-channel, high-speed, low-side gate driver (with peak source/sink current)",
+  "productIntroEn": "Low Side Gate Driver IC MOSFET IGBT SOT-23-5",
+  "pdf_sha256": "5b3553809f9ef8ec",
+  "pdf_size": 1486928,
+  "pdf_is_pdf": true
+ },
+ "C14996": {
+  "brandNameEn": "MDD(Microdiode Semiconductor)",
+  "productModel": "SS210",
+  "encapStandard": "SMA(DO-214AC)",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/78d8cef4ab1bd9d0cc29c4349be0cd89.pdf?productCode=C14996",
+  "productNameEn": "DIODE SCHOTTKY 100V SMA(DO-214AC)",
+  "productIntroEn": "Diode 100V 2A Surface Mount SMA(DO-214AC)",
+  "pdf_sha256": "a456a883171824a3",
+  "pdf_size": 1388399,
+  "pdf_is_pdf": true
+ },
+ "C135085": {
+  "brandNameEn": "DIODES",
+  "productModel": "SMBJ58A-13-F",
+  "encapStandard": "SMB",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/a98dcba2e58a9f9a1a005c1c0c468785.pdf?productCode=C135085",
+  "productNameEn": "TVS DIODE 58VWM 93.6VC SMB",
+  "productIntroEn": "93.6VC Clamp 6.4A Ipp TVS DIODE SMB",
+  "pdf_sha256": "752945fa3acaf469",
+  "pdf_size": 498941,
+  "pdf_is_pdf": true
+ },
+ "C8598": {
+  "brandNameEn": "JSCJ",
+  "productModel": "B5819W SL",
+  "encapStandard": "SOD-123",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598",
+  "productNameEn": "DIODE SCHOTTKY 40V SOD-123",
+  "productIntroEn": "Diode 40V 1A Surface Mount SOD-123",
+  "pdf_sha256": "1a0fd53a8ed6c625",
+  "pdf_size": 745783,
+  "pdf_is_pdf": true
+ },
+ "C113957": {
+  "brandNameEn": "MDD(Microdiode Semiconductor)",
+  "productModel": "SMAJ12A",
+  "encapStandard": "DO-214AC(SMA)",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113957",
+  "productNameEn": "TVS DIODE 12VWM 19.9VC DO-214AC(SMA)",
+  "productIntroEn": "19.9VC Clamp 20.1A@10/1000us Ipp TVS DIODE DO-214AC(SMA)",
+  "pdf_sha256": "2bd81a6a2db3710e",
+  "pdf_size": 1223116,
+  "pdf_is_pdf": true
+ },
+ "C113958": {
+  "brandNameEn": "MDD(Microdiode Semiconductor)",
+  "productModel": "SMAJ15A",
+  "encapStandard": "DO-214AC(SMA)",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C113958",
+  "productNameEn": "TVS DIODE 15VWM 24.4VC DO-214AC(SMA)",
+  "productIntroEn": "24.4VC Clamp 16.4A@10/1000us Ipp TVS DIODE DO-214AC(SMA)",
+  "pdf_sha256": "2bd81a6a2db3710e",
+  "pdf_size": 1223116,
+  "pdf_is_pdf": true
+ },
+ "C441204": {
+  "brandNameEn": "Cixi Kefa Elec",
+  "productModel": "KF2EDGR-5.08-2P",
+  "encapStandard": "Through Hole,Right Angle,P=5.08mm",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/50dc2d683fb501b638dea6cde12ab25d.pdf?productCode=C441204",
+  "productNameEn": "TERM BLOCK HDR 2POS 5.08mm",
+  "productIntroEn": "2 Position Board Side/Socket - Open 5.08mm Pitch Right-Angle Pin",
+  "pdf_sha256": "f961c280b58efa5b",
+  "pdf_size": 410539,
+  "pdf_is_pdf": true
+ },
+ "C441184": {
+  "brandNameEn": "Cixi Kefa Elec",
+  "productModel": "KF2EDGR-3.81-4P",
+  "encapStandard": "Through Hole,Right Angle,P=3.81mm",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/11686e49efb193cb1c7cfe22ba6039ad.pdf?productCode=C441184",
+  "productNameEn": "TERM BLOCK HDR 4POS 3.81mm",
+  "productIntroEn": "4 Position Board Side/Socket - Closed 3.81mm Pitch Right-Angle Pin",
+  "pdf_sha256": "78e29bea78fe561c",
+  "pdf_size": 415563,
+  "pdf_is_pdf": true
+ },
+ "C441185": {
+  "brandNameEn": "Cixi Kefa Elec",
+  "productModel": "KF2EDGR-3.81-5P",
+  "encapStandard": "Through Hole,Right Angle,P=3.81mm",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/11686e49efb193cb1c7cfe22ba6039ad.pdf?productCode=C441185",
+  "productNameEn": "TERM BLOCK HDR 5POS 3.81mm",
+  "productIntroEn": "5 Position Board Side/Socket - Closed 3.81mm Pitch Right-Angle Pin",
+  "pdf_sha256": "78e29bea78fe561c",
+  "pdf_size": 415563,
+  "pdf_is_pdf": true
+ }
+}

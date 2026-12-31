@@ -1,0 +1,5 @@
+U12 firmware watchdog (R38, C52): nominal 5.0 ms, range 3.8-5.8 ms (estimate); needs > 2.0 ms (heartbeat edge every 2 ms); margin at low end 1.92x
+U51 P2 host permit (R60, C60): nominal 249.0 ms, range 196.0-291.1 ms (estimate); needs > 100.0 ms (one missed 20 Hz beat); margin at low end 1.96x
+U52 T_max (R61, C61): nominal 100.0 ms, range 78.7-116.9 ms (estimate); needs > 50.2 ms (longest good gate, 40 mm bed); margin at low end 1.57x
+U52 T_max with JP2 (R61, C61+C62): nominal 430.0 ms, range 334.0-502.6 ms (estimate); needs > 293.0 ms (T3 bar contour); margin at low end 1.14x
+U10 frame watchdog (R10, C14): typ 31.9 us (K 1.06), C0G +-5 %, R 1 % -> 28.3-38.3 us if K is 1.0-1.2 (estimate)

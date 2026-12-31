@@ -1,0 +1,7894 @@
+{
+ "SW2": {
+  "ref": "SW2",
+  "lcsc": "C318884",
+  "kicad_fp": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+  "kicad_at": [
+   60.0,
+   35.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "BTN_RC",
+    "X": 57.0,
+    "Y": -33.125,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.0,
+     0.75
+    ],
+    "expected_wh": [
+     1.0,
+     0.75
+    ]
+   },
+   {
+    "pad": "1",
+    "net": "BTN_RC",
+    "X": 63.0,
+    "Y": -33.125,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.0,
+     0.75
+    ],
+    "expected_wh": [
+     1.0,
+     0.75
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 57.0,
+    "Y": -36.875,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.0,
+     0.75
+    ],
+    "expected_wh": [
+     1.0,
+     0.75
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 63.0,
+    "Y": -36.875,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.0,
+     0.75
+    ],
+    "expected_wh": [
+     1.0,
+     0.75
+    ]
+   }
+  ],
+  "cpl": [
+   60.0,
+   -35.0,
+   0.0
+  ],
+  "jlc_pkg": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+  "landing_ccw": {
+   "worst_mm": 0.025,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "1",
+     "net": "BTN_RC",
+     "dist": 0.025
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "1",
+     "our_func": "1",
+     "net": "BTN_RC",
+     "dist": 0.025
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "C",
+     "our_pad": "2",
+     "our_func": "2",
+     "net": "GND",
+     "dist": 0.025
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "D",
+     "our_pad": "2",
+     "our_func": "2",
+     "net": "GND",
+     "dist": 0.025
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.025,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "1",
+     "net": "BTN_RC",
+     "dist": 0.025
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "1",
+     "our_func": "1",
+     "net": "BTN_RC",
+     "dist": 0.025
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "C",
+     "our_pad": "2",
+     "our_func": "2",
+     "net": "GND",
+     "dist": 0.025
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "D",
+     "our_pad": "2",
+     "our_func": "2",
+     "net": "GND",
+     "dist": 0.025
+    }
+   ]
+  }
+ },
+ "U10": {
+  "ref": "U10",
+  "lcsc": "C77273",
+  "kicad_fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "kicad_at": [
+   66.0,
+   13.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 64.6,
+    "Y": -12.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "XY_SYNC",
+    "X": 64.6,
+    "Y": -12.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "WD_CLR",
+    "X": 64.6,
+    "Y": -13.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GND",
+    "X": 64.6,
+    "Y": -13.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "SYNC_OK",
+    "X": 67.4,
+    "Y": -13.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "WDS_C",
+    "X": 67.4,
+    "Y": -13.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "WDS_RC",
+    "X": 67.4,
+    "Y": -12.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3",
+    "X": 67.4,
+    "Y": -12.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   }
+  ],
+  "cpl": [
+   66.0,
+   -13.0,
+   180.0
+  ],
+  "jlc_pkg": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "landing_ccw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "WDS_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "WDS_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "SYNC_OK",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "WD_CLR",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "XY_SYNC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "GND",
+     "dist": 0.15
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "WDS_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "WDS_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "SYNC_OK",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "WD_CLR",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "XY_SYNC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "GND",
+     "dist": 0.15
+    }
+   ]
+  }
+ },
+ "U12": {
+  "ref": "U12",
+  "lcsc": "C77273",
+  "kicad_fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "kicad_at": [
+   66.0,
+   23.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 64.6,
+    "Y": -22.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "WD_HB",
+    "X": 64.6,
+    "Y": -22.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "WD_CLR",
+    "X": 64.6,
+    "Y": -23.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GND",
+    "X": 64.6,
+    "Y": -23.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "HB_OK",
+    "X": 67.4,
+    "Y": -23.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "WDH_C",
+    "X": 67.4,
+    "Y": -23.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "WDH_RC",
+    "X": 67.4,
+    "Y": -22.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3",
+    "X": 67.4,
+    "Y": -22.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   }
+  ],
+  "cpl": [
+   66.0,
+   -23.0,
+   180.0
+  ],
+  "jlc_pkg": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "landing_ccw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "WDH_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "WDH_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "HB_OK",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "WD_CLR",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "WD_HB",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "GND",
+     "dist": 0.15
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "WDH_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "WDH_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "HB_OK",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "WD_CLR",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "WD_HB",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "GND",
+     "dist": 0.15
+    }
+   ]
+  }
+ },
+ "U51": {
+  "ref": "U51",
+  "lcsc": "C77273",
+  "kicad_fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "kicad_at": [
+   74.0,
+   31.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "IN4",
+    "X": 72.6,
+    "Y": -30.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3",
+    "X": 72.6,
+    "Y": -30.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "WD_CLR",
+    "X": 72.6,
+    "Y": -31.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GND",
+    "X": 72.6,
+    "Y": -31.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "P2_OK",
+    "X": 75.4,
+    "Y": -31.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "HBP_C",
+    "X": 75.4,
+    "Y": -31.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "HBP_RC",
+    "X": 75.4,
+    "Y": -30.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3",
+    "X": 75.4,
+    "Y": -30.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   }
+  ],
+  "cpl": [
+   74.0,
+   -31.0,
+   180.0
+  ],
+  "jlc_pkg": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "landing_ccw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "HBP_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "HBP_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "P2_OK",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "WD_CLR",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "IN4",
+     "dist": 0.15
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "HBP_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "HBP_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "P2_OK",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "WD_CLR",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "IN4",
+     "dist": 0.15
+    }
+   ]
+  }
+ },
+ "U52": {
+  "ref": "U52",
+  "lcsc": "C77273",
+  "kicad_fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "kicad_at": [
+   84.0,
+   31.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 82.6,
+    "Y": -30.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GATE_DRV",
+    "X": 82.6,
+    "Y": -30.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GATE_DRV",
+    "X": 82.6,
+    "Y": -31.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GND",
+    "X": 82.6,
+    "Y": -31.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "DWELL_WIN",
+    "X": 85.4,
+    "Y": -31.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "DW_C",
+    "X": 85.4,
+    "Y": -31.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "DW_RC",
+    "X": 85.4,
+    "Y": -30.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3",
+    "X": 85.4,
+    "Y": -30.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   }
+  ],
+  "cpl": [
+   84.0,
+   -31.0,
+   180.0
+  ],
+  "jlc_pkg": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "landing_ccw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "DW_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "DW_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "DWELL_WIN",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "GATE_DRV",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "GATE_DRV",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "GND",
+     "dist": 0.15
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.15,
+   "map": [
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "REXT/CEXT",
+     "our_pad": "7",
+     "our_func": "RCext",
+     "net": "DW_RC",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CEXT",
+     "our_pad": "6",
+     "our_func": "Cext",
+     "net": "DW_C",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "Q",
+     "our_pad": "5",
+     "our_func": "Q",
+     "net": "DWELL_WIN",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "CLR#",
+     "our_pad": "3",
+     "our_func": "~{CLR}",
+     "net": "GATE_DRV",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "B",
+     "net": "GATE_DRV",
+     "dist": 0.15
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A#",
+     "our_pad": "1",
+     "our_func": "~{A}",
+     "net": "GND",
+     "dist": 0.15
+    }
+   ]
+  }
+ },
+ "U11": {
+  "ref": "U11",
+  "lcsc": "C7666",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-5",
+  "kicad_at": [
+   78.0,
+   18.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "SYNC_OK",
+    "X": 76.862,
+    "Y": -17.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "HB_OK",
+    "X": 76.862,
+    "Y": -18.0,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 76.862,
+    "Y": -18.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "ARM",
+    "X": 79.138,
+    "Y": -18.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 79.138,
+    "Y": -17.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   78.033,
+   -18.0,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "ARM",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "HB_OK",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "SYNC_OK",
+     "dist": 0.129
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "ARM",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "HB_OK",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "SYNC_OK",
+     "dist": 0.129
+    }
+   ]
+  }
+ },
+ "U13": {
+  "ref": "U13",
+  "lcsc": "C7666",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-5",
+  "kicad_at": [
+   88.0,
+   18.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GATE_REQ",
+    "X": 86.862,
+    "Y": -17.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "ARM",
+    "X": 86.862,
+    "Y": -18.0,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 86.862,
+    "Y": -18.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GATE_DRV",
+    "X": 89.138,
+    "Y": -18.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 89.138,
+    "Y": -17.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   88.033,
+   -18.0,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "GATE_DRV",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "ARM",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "GATE_REQ",
+     "dist": 0.129
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "GATE_DRV",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "ARM",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "GATE_REQ",
+     "dist": 0.129
+    }
+   ]
+  }
+ },
+ "U54": {
+  "ref": "U54",
+  "lcsc": "C7666",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-5",
+  "kicad_at": [
+   88.0,
+   38.5,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GATE_DRV",
+    "X": 86.862,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "NDWELL",
+    "X": 86.862,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 86.862,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "FAULT_RAW",
+    "X": 89.138,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 89.138,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   88.033,
+   -38.5,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "FAULT_RAW",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "NDWELL",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "GATE_DRV",
+     "dist": 0.129
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "FAULT_RAW",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "NDWELL",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "GATE_DRV",
+     "dist": 0.129
+    }
+   ]
+  }
+ },
+ "U50": {
+  "ref": "U50",
+  "lcsc": "C16360",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-5",
+  "kicad_at": [
+   66.0,
+   31.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "IN1",
+    "X": 64.862,
+    "Y": -30.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "IN2",
+    "X": 64.862,
+    "Y": -31.0,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 64.862,
+    "Y": -31.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "P1_OK",
+    "X": 67.138,
+    "Y": -31.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 67.138,
+    "Y": -30.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   66.033,
+   -31.0,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "P1_OK",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "IN2",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "IN1",
+     "dist": 0.129
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.195,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "P1_OK",
+     "dist": 0.195
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "GND",
+     "our_pad": "3",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "B",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "IN2",
+     "dist": 0.129
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "IN1",
+     "dist": 0.129
+    }
+   ]
+  }
+ },
+ "U53": {
+  "ref": "U53",
+  "lcsc": "C98856",
+  "kicad_fp": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "kicad_at": [
+   92.0,
+   31.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "DWELL_WIN",
+    "X": 90.6,
+    "Y": -30.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "NFAULT",
+    "X": 90.6,
+    "Y": -30.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "BTN_RC",
+    "X": 90.6,
+    "Y": -31.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GND",
+    "X": 90.6,
+    "Y": -31.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "BTN",
+    "X": 93.4,
+    "Y": -31.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "FAULT_F",
+    "X": 93.4,
+    "Y": -31.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "NDWELL",
+    "X": 93.4,
+    "Y": -30.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3",
+    "X": 93.4,
+    "Y": -30.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.25,
+     0.35
+    ],
+    "expected_wh": [
+     1.25,
+     0.35
+    ]
+   }
+  ],
+  "cpl": [
+   92.0,
+   -31.0,
+   180.0
+  ],
+  "jlc_pkg": "VSSOP-8_L2.3-W2.0-P0.50-LS3.1-BR",
+  "landing_ccw": {
+   "worst_mm": 0.003,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "2Y",
+     "our_pad": "5",
+     "our_func": "",
+     "net": "BTN",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "3A",
+     "our_pad": "6",
+     "our_func": "",
+     "net": "FAULT_F",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "1Y",
+     "our_pad": "7",
+     "our_func": "",
+     "net": "NDWELL",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "2A",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "BTN_RC",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "3Y",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "NFAULT",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "DWELL_WIN",
+     "dist": 0.003
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.003,
+   "map": [
+    {
+     "jlc_pad": "5",
+     "jlc_name": "2Y",
+     "our_pad": "5",
+     "our_func": "",
+     "net": "BTN",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "3A",
+     "our_pad": "6",
+     "our_func": "",
+     "net": "FAULT_F",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "1Y",
+     "our_pad": "7",
+     "our_func": "",
+     "net": "NDWELL",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "GND",
+     "our_pad": "4",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "2A",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "BTN_RC",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "3Y",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "NFAULT",
+     "dist": 0.003
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "DWELL_WIN",
+     "dist": 0.003
+    }
+   ]
+  }
+ },
+ "U55": {
+  "ref": "U55",
+  "lcsc": "C22046",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "kicad_at": [
+   70.0,
+   38.5,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "P1_OK",
+    "X": 68.862,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 68.862,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "P2_OK",
+    "X": 68.862,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "PERMITS_OK",
+    "X": 71.138,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 71.138,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "NFAULT",
+    "X": 71.138,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   70.0,
+   -38.5,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.212,
+   "map": [
+    {
+     "jlc_pad": "3",
+     "jlc_name": "B",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "P2_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "GND",
+     "our_pad": "2",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "P1_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "C",
+     "our_pad": "6",
+     "our_func": "",
+     "net": "NFAULT",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "PERMITS_OK",
+     "dist": 0.212
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.212,
+   "map": [
+    {
+     "jlc_pad": "3",
+     "jlc_name": "B",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "P2_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "GND",
+     "our_pad": "2",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "P1_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "C",
+     "our_pad": "6",
+     "our_func": "",
+     "net": "NFAULT",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "PERMITS_OK",
+     "dist": 0.212
+    }
+   ]
+  }
+ },
+ "U57": {
+  "ref": "U57",
+  "lcsc": "C22046",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "kicad_at": [
+   96.0,
+   38.5,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GATE_DRV",
+    "X": 94.862,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 94.862,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "DWELL_WIN",
+    "X": 94.862,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GATE_FINAL",
+    "X": 97.138,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 97.138,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "PERMIT",
+    "X": 97.138,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   96.0,
+   -38.5,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.212,
+   "map": [
+    {
+     "jlc_pad": "3",
+     "jlc_name": "B",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "DWELL_WIN",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "GND",
+     "our_pad": "2",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "GATE_DRV",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "C",
+     "our_pad": "6",
+     "our_func": "",
+     "net": "PERMIT",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "GATE_FINAL",
+     "dist": 0.212
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.212,
+   "map": [
+    {
+     "jlc_pad": "3",
+     "jlc_name": "B",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "DWELL_WIN",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "GND",
+     "our_pad": "2",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "GATE_DRV",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "C",
+     "our_pad": "6",
+     "our_func": "",
+     "net": "PERMIT",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Y",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "GATE_FINAL",
+     "dist": 0.212
+    }
+   ]
+  }
+ },
+ "U56": {
+  "ref": "U56",
+  "lcsc": "C128412",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "kicad_at": [
+   78.0,
+   38.5,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "BTN",
+    "X": 76.862,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 76.862,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "PERMITS_OK",
+    "X": 76.862,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "PERMIT",
+    "X": 79.138,
+    "Y": -39.45,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "+3V3",
+    "X": 79.138,
+    "Y": -38.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "PERMITS_OK",
+    "X": 79.138,
+    "Y": -37.55,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.325,
+     0.6
+    ],
+    "expected_wh": [
+     1.325,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   78.0,
+   -38.5,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "landing_ccw": {
+   "worst_mm": 0.212,
+   "map": [
+    {
+     "jlc_pad": "3",
+     "jlc_name": "D",
+     "our_pad": "3",
+     "our_func": "D",
+     "net": "PERMITS_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "GND",
+     "our_pad": "2",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "CLK",
+     "our_pad": "1",
+     "our_func": "C",
+     "net": "BTN",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CLR#",
+     "our_pad": "6",
+     "our_func": "~{CLR}",
+     "net": "PERMITS_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Q",
+     "our_pad": "4",
+     "our_func": "Q",
+     "net": "PERMIT",
+     "dist": 0.212
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.212,
+   "map": [
+    {
+     "jlc_pad": "3",
+     "jlc_name": "D",
+     "our_pad": "3",
+     "our_func": "D",
+     "net": "PERMITS_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "GND",
+     "our_pad": "2",
+     "our_func": "GND",
+     "net": "GND",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "CLK",
+     "our_pad": "1",
+     "our_func": "C",
+     "net": "BTN",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "CLR#",
+     "our_pad": "6",
+     "our_func": "~{CLR}",
+     "net": "PERMITS_OK",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "VCC",
+     "our_pad": "5",
+     "our_func": "VCC",
+     "net": "+3V3",
+     "dist": 0.212
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "Q",
+     "our_pad": "4",
+     "our_func": "Q",
+     "net": "PERMIT",
+     "dist": 0.212
+    }
+   ]
+  }
+ },
+ "U33": {
+  "ref": "U33",
+  "lcsc": "C8963",
+  "kicad_fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "kicad_at": [
+   62.0,
+   72.0,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "unconnected-(U33-RO-Pad1)",
+    "X": 63.905,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_H",
+    "X": 62.635,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "+3V3_H",
+    "X": 61.365,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "H_CLK",
+    "X": 60.095,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "GND_H",
+    "X": 60.095,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "CLK_P",
+    "X": 61.365,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "CLK_N",
+    "X": 62.635,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3_H",
+    "X": 63.905,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   }
+  ],
+  "cpl": [
+   62.0,
+   -72.0,
+   180.0
+  ],
+  "jlc_pkg": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U33-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_CLK",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "CLK_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "CLK_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U33-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_CLK",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "CLK_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "CLK_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  }
+ },
+ "U34": {
+  "ref": "U34",
+  "lcsc": "C8963",
+  "kicad_fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "kicad_at": [
+   55.0,
+   72.0,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "unconnected-(U34-RO-Pad1)",
+    "X": 56.905,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_H",
+    "X": 55.635,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "+3V3_H",
+    "X": 54.365,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "H_SYNC",
+    "X": 53.095,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "GND_H",
+    "X": 53.095,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "SYNC_P",
+    "X": 54.365,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "SYNC_N",
+    "X": 55.635,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3_H",
+    "X": 56.905,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   }
+  ],
+  "cpl": [
+   55.0,
+   -72.0,
+   180.0
+  ],
+  "jlc_pkg": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U34-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_SYNC",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "SYNC_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "SYNC_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U34-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_SYNC",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "SYNC_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "SYNC_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  }
+ },
+ "U35": {
+  "ref": "U35",
+  "lcsc": "C8963",
+  "kicad_fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "kicad_at": [
+   48.0,
+   72.0,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "unconnected-(U35-RO-Pad1)",
+    "X": 49.905,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_H",
+    "X": 48.635,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "+3V3_H",
+    "X": 47.365,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "H_X",
+    "X": 46.095,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "GND_H",
+    "X": 46.095,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "X_P",
+    "X": 47.365,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "X_N",
+    "X": 48.635,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3_H",
+    "X": 49.905,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   }
+  ],
+  "cpl": [
+   48.0,
+   -72.0,
+   180.0
+  ],
+  "jlc_pkg": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U35-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_X",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "X_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "X_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U35-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_X",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "X_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "X_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  }
+ },
+ "U36": {
+  "ref": "U36",
+  "lcsc": "C8963",
+  "kicad_fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "kicad_at": [
+   41.0,
+   72.0,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "unconnected-(U36-RO-Pad1)",
+    "X": 42.905,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_H",
+    "X": 41.635,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "+3V3_H",
+    "X": 40.365,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "H_Y",
+    "X": 39.095,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "GND_H",
+    "X": 39.095,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "Y_P",
+    "X": 40.365,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "Y_N",
+    "X": 41.635,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3_H",
+    "X": 42.905,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   }
+  ],
+  "cpl": [
+   41.0,
+   -72.0,
+   180.0
+  ],
+  "jlc_pkg": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U36-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_Y",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "Y_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "Y_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "unconnected-(U36-RO-Pad1)",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "H_Y",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "Y_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "Y_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  }
+ },
+ "U38": {
+  "ref": "U38",
+  "lcsc": "C8963",
+  "kicad_fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "kicad_at": [
+   27.0,
+   72.0,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "H_STATUS",
+    "X": 28.905,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND_H",
+    "X": 27.635,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 26.365,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "GND_H",
+    "X": 25.095,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "GND_H",
+    "X": 25.095,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "ST_P",
+    "X": 26.365,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "ST_N",
+    "X": 27.635,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3_H",
+    "X": 28.905,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   }
+  ],
+  "cpl": [
+   27.0,
+   -72.0,
+   180.0
+  ],
+  "jlc_pkg": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "H_STATUS",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "GND_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "GND_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "GND_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "ST_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "ST_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.23,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "RO",
+     "our_pad": "1",
+     "our_func": "RO",
+     "net": "H_STATUS",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "RE#",
+     "our_pad": "2",
+     "our_func": "~{RE}",
+     "net": "GND_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "DE",
+     "our_pad": "3",
+     "our_func": "DE",
+     "net": "GND_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "DI",
+     "our_pad": "4",
+     "our_func": "DI",
+     "net": "GND_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "8",
+     "jlc_name": "VCC",
+     "our_pad": "8",
+     "our_func": "VCC",
+     "net": "+3V3_H",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "7",
+     "jlc_name": "B",
+     "our_pad": "7",
+     "our_func": "B",
+     "net": "ST_N",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "6",
+     "jlc_name": "A",
+     "our_pad": "6",
+     "our_func": "A",
+     "net": "ST_P",
+     "dist": 0.23
+    },
+    {
+     "jlc_pad": "5",
+     "jlc_name": "GND",
+     "our_pad": "5",
+     "our_func": "GND",
+     "net": "GND_H",
+     "dist": 0.23
+    }
+   ]
+  }
+ },
+ "U41": {
+  "ref": "U41",
+  "lcsc": "C359074",
+  "kicad_fp": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+  "kicad_at": [
+   119.5,
+   50.0,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL1",
+    "X": 118.23,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 120.77,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 120.77,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "IN1",
+    "X": 118.23,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   }
+  ],
+  "cpl": [
+   119.5,
+   -50.0,
+   0.0
+  ],
+  "jlc_pkg": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL1",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN1",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL1",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN1",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "U42": {
+  "ref": "U42",
+  "lcsc": "C359074",
+  "kicad_fp": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+  "kicad_at": [
+   125.0,
+   50.0,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL2",
+    "X": 123.73,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 126.27,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 126.27,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "IN2",
+    "X": 123.73,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   }
+  ],
+  "cpl": [
+   125.0,
+   -50.0,
+   0.0
+  ],
+  "jlc_pkg": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL2",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN2",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL2",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN2",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "U43": {
+  "ref": "U43",
+  "lcsc": "C359074",
+  "kicad_fp": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+  "kicad_at": [
+   130.5,
+   50.0,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL3",
+    "X": 129.23,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 131.77,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 131.77,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "IN3",
+    "X": 129.23,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   }
+  ],
+  "cpl": [
+   130.5,
+   -50.0,
+   0.0
+  ],
+  "jlc_pkg": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL3",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN3",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL3",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN3",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "U44": {
+  "ref": "U44",
+  "lcsc": "C359074",
+  "kicad_fp": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+  "kicad_at": [
+   136.0,
+   50.0,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL4",
+    "X": 134.73,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 137.27,
+    "Y": -53.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND",
+    "X": 137.27,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "IN4",
+    "X": 134.73,
+    "Y": -46.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.64,
+     2.0
+    ],
+    "expected_wh": [
+     0.64,
+     2.0
+    ]
+   }
+  ],
+  "cpl": [
+   136.0,
+   -50.0,
+   0.0
+  ],
+  "jlc_pkg": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "landing_ccw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL4",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN4",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "AN",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "FL4",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "CA",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "0V_F",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "4",
+     "jlc_name": "COL",
+     "our_pad": "4",
+     "our_func": "",
+     "net": "IN4",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "EM",
+     "our_pad": "3",
+     "our_func": "",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "Q1": {
+  "ref": "Q1",
+  "lcsc": "C8545",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   93.525,
+   73.635,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "NARM",
+    "X": 92.588,
+    "Y": -72.685,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND_L",
+    "X": 92.588,
+    "Y": -74.585,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "OPA_IN",
+    "X": 94.463,
+    "Y": -73.635,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   93.546,
+   -73.635,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "landing_ccw": {
+   "worst_mm": 0.083,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "G",
+     "our_pad": "1",
+     "our_func": "G",
+     "net": "NARM",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "S",
+     "our_pad": "2",
+     "our_func": "S",
+     "net": "GND_L",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "D",
+     "our_pad": "3",
+     "our_func": "D",
+     "net": "OPA_IN",
+     "dist": 0.083
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.083,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "G",
+     "our_pad": "1",
+     "our_func": "G",
+     "net": "NARM",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "S",
+     "our_pad": "2",
+     "our_func": "S",
+     "net": "GND_L",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "D",
+     "our_pad": "3",
+     "our_func": "D",
+     "net": "OPA_IN",
+     "dist": 0.083
+    }
+   ]
+  }
+ },
+ "Q2": {
+  "ref": "Q2",
+  "lcsc": "C8545",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   82.3625,
+   78.95,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "NARM",
+    "X": 81.425,
+    "Y": -78.0,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND_L",
+    "X": 81.425,
+    "Y": -79.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "ARM_L",
+    "X": 83.3,
+    "Y": -78.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   82.383,
+   -78.95,
+   180.0
+  ],
+  "jlc_pkg": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "landing_ccw": {
+   "worst_mm": 0.083,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "G",
+     "our_pad": "1",
+     "our_func": "G",
+     "net": "NARM",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "S",
+     "our_pad": "2",
+     "our_func": "S",
+     "net": "GND_L",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "D",
+     "our_pad": "3",
+     "our_func": "D",
+     "net": "ARM_L",
+     "dist": 0.083
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.083,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "G",
+     "our_pad": "1",
+     "our_func": "G",
+     "net": "NARM",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "S",
+     "our_pad": "2",
+     "our_func": "S",
+     "net": "GND_L",
+     "dist": 0.042
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "D",
+     "our_pad": "3",
+     "our_func": "D",
+     "net": "ARM_L",
+     "dist": 0.083
+    }
+   ]
+  }
+ },
+ "D20": {
+  "ref": "D20",
+  "lcsc": "C32677",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   52.62,
+   82.9,
+   180.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "CLK_N",
+    "X": 53.557,
+    "Y": -83.85,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "CLK_P",
+    "X": 53.557,
+    "Y": -81.95,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 51.682,
+    "Y": -82.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.475,
+     0.6
+    ],
+    "expected_wh": [
+     1.475,
+     0.6
+    ]
+   }
+  ],
+  "cpl": [
+   52.565,
+   -82.9,
+   0.0
+  ],
+  "jlc_pkg": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "landing_ccw": {
+   "worst_mm": 0.218,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "CLK_N",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "CLK_P",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.218
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.218,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "CLK_N",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "CLK_P",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.218
+    }
+   ]
+  }
+ },
+ "D21": {
+  "ref": "D21",
+  "lcsc": "C32677",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   48.215,
+   82.74,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "SYNC_N",
+    "X": 47.265,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "SYNC_P",
+    "X": 49.165,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 48.215,
+    "Y": -81.802,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   }
+  ],
+  "cpl": [
+   48.215,
+   -82.685,
+   270.0
+  ],
+  "jlc_pkg": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "landing_ccw": {
+   "worst_mm": 0.218,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "SYNC_N",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "SYNC_P",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.218
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.975,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "SYNC_P",
+     "dist": 0.956
+    }
+   ]
+  }
+ },
+ "D22": {
+  "ref": "D22",
+  "lcsc": "C32677",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   44.195,
+   82.74,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "X_N",
+    "X": 43.245,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "X_P",
+    "X": 45.145,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 44.195,
+    "Y": -81.802,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   }
+  ],
+  "cpl": [
+   44.195,
+   -82.685,
+   270.0
+  ],
+  "jlc_pkg": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "landing_ccw": {
+   "worst_mm": 0.218,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "X_N",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "X_P",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.218
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.975,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "X_N",
+     "dist": 0.956
+    }
+   ]
+  }
+ },
+ "D23": {
+  "ref": "D23",
+  "lcsc": "C32677",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   40.175,
+   82.74,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "Y_N",
+    "X": 39.225,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "Y_P",
+    "X": 41.125,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 40.175,
+    "Y": -81.802,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   }
+  ],
+  "cpl": [
+   40.175,
+   -82.685,
+   270.0
+  ],
+  "jlc_pkg": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "landing_ccw": {
+   "worst_mm": 0.218,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "Y_N",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "Y_P",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.218
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.975,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "Y_N",
+     "dist": 0.956
+    }
+   ]
+  }
+ },
+ "D25": {
+  "ref": "D25",
+  "lcsc": "C32677",
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   32.134999,
+   82.74,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "ST_N",
+    "X": 31.185,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     0.6
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "ST_P",
+    "X": 33.085,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     0.6
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 32.135,
+    "Y": -81.802,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     0.6
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   }
+  ],
+  "cpl": [
+   32.135,
+   -82.685,
+   270.0
+  ],
+  "jlc_pkg": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "landing_ccw": {
+   "worst_mm": 0.218,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "ST_N",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "2",
+     "our_func": "A2",
+     "net": "ST_P",
+     "dist": 0.109
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.218
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.975,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A1",
+     "our_pad": "3",
+     "our_func": "common",
+     "net": "GND_H",
+     "dist": 0.975
+    },
+    {
+     "jlc_pad": "3",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "A1",
+     "net": "ST_N",
+     "dist": 0.956
+    }
+   ]
+  }
+ },
+ "D51": {
+  "ref": "D51",
+  "lcsc": "C81598",
+  "kicad_fp": "Diode_SMD:D_SOD-123",
+  "kicad_at": [
+   123.5175,
+   56.15,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FA1",
+    "X": 121.868,
+    "Y": -56.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.9,
+     1.2
+    ],
+    "expected_wh": [
+     0.9,
+     1.2
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 125.168,
+    "Y": -56.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.9,
+     1.2
+    ],
+    "expected_wh": [
+     0.9,
+     1.2
+    ]
+   }
+  ],
+  "cpl": [
+   123.517,
+   -56.15,
+   0.0
+  ],
+  "jlc_pkg": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "landing_ccw": {
+   "worst_mm": 0.086,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.084
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FA1",
+     "dist": 0.086
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.086,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.084
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FA1",
+     "dist": 0.086
+    }
+   ]
+  }
+ },
+ "D52": {
+  "ref": "D52",
+  "lcsc": "C81598",
+  "kicad_fp": "Diode_SMD:D_SOD-123",
+  "kicad_at": [
+   132.5175,
+   56.15,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FA2",
+    "X": 130.868,
+    "Y": -56.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.9,
+     1.2
+    ],
+    "expected_wh": [
+     0.9,
+     1.2
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 134.167,
+    "Y": -56.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.9,
+     1.2
+    ],
+    "expected_wh": [
+     0.9,
+     1.2
+    ]
+   }
+  ],
+  "cpl": [
+   132.518,
+   -56.15,
+   0.0
+  ],
+  "jlc_pkg": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "landing_ccw": {
+   "worst_mm": 0.086,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.086
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FA2",
+     "dist": 0.085
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.086,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.086
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FA2",
+     "dist": 0.085
+    }
+   ]
+  }
+ },
+ "D53": {
+  "ref": "D53",
+  "lcsc": "C81598",
+  "kicad_fp": "Diode_SMD:D_SOD-123",
+  "kicad_at": [
+   123.692499,
+   58.9,
+   180.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FA3",
+    "X": 125.343,
+    "Y": -58.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.9,
+     1.2
+    ],
+    "expected_wh": [
+     0.9,
+     1.2
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 122.043,
+    "Y": -58.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     0.6
+    ],
+    "expected_wh": [
+     0.9,
+     1.2
+    ]
+   }
+  ],
+  "cpl": [
+   123.692,
+   -58.9,
+   180.0
+  ],
+  "jlc_pkg": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "landing_ccw": {
+   "worst_mm": 0.086,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.086
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FA3",
+     "dist": 0.084
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.086,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.086
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FA3",
+     "dist": 0.084
+    }
+   ]
+  }
+ },
+ "D54": {
+  "ref": "D54",
+  "lcsc": "C81598",
+  "kicad_fp": "Diode_SMD:D_SOD-123",
+  "kicad_at": [
+   136.73,
+   57.4,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL4",
+    "X": 136.73,
+    "Y": -55.75,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.2,
+     0.9
+    ],
+    "expected_wh": [
+     1.2,
+     0.9
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "0V_F",
+    "X": 136.73,
+    "Y": -59.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.2,
+     0.9
+    ],
+    "expected_wh": [
+     1.2,
+     0.9
+    ]
+   }
+  ],
+  "cpl": [
+   136.73,
+   -57.4,
+   270.0
+  ],
+  "jlc_pkg": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "landing_ccw": {
+   "worst_mm": 0.085,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.085
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL4",
+     "dist": 0.085
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.085,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL4",
+     "dist": 0.085
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "0V_F",
+     "dist": 0.085
+    }
+   ]
+  }
+ },
+ "D4": {
+  "ref": "D4",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   21.775,
+   19.8,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 20.988,
+    "Y": -19.8,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_PWR",
+    "X": 22.562,
+    "Y": -19.8,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   21.775,
+   -19.8,
+   0.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.038,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_PWR",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.038
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.038,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_PWR",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.038
+    }
+   ]
+  }
+ },
+ "D5": {
+  "ref": "D5",
+  "lcsc": "C2286",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   100.7125,
+   40.95,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 100.713,
+    "Y": -40.163,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.95,
+     0.875
+    ],
+    "expected_wh": [
+     0.95,
+     0.875
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_GATE",
+    "X": 100.713,
+    "Y": -41.737,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.95,
+     0.875
+    ],
+    "expected_wh": [
+     0.95,
+     0.875
+    ]
+   }
+  ],
+  "cpl": [
+   100.713,
+   -40.95,
+   270.0
+  ],
+  "jlc_pkg": "LED-SMD_L1.6-W0.8-R-RD",
+  "landing_ccw": {
+   "worst_mm": 0.037,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.037
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_GATE",
+     "dist": 0.037
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.037,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "K",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_GATE",
+     "dist": 0.037
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.037
+    }
+   ]
+  }
+ },
+ "D6": {
+  "ref": "D6",
+  "lcsc": "C2287",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   86.1125,
+   11.175,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 85.325,
+    "Y": -11.175,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_ARM",
+    "X": 86.9,
+    "Y": -11.175,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   86.112,
+   -11.175,
+   0.0
+  ],
+  "jlc_pkg": "LED0603-R-RD",
+  "landing_ccw": {
+   "worst_mm": 0.037,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_ARM",
+     "dist": 0.037
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.036
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.037,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_ARM",
+     "dist": 0.037
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.036
+    }
+   ]
+  }
+ },
+ "D7": {
+  "ref": "D7",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   68.85,
+   57.574999,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND_H",
+    "X": 68.85,
+    "Y": -56.788,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.95,
+     0.875
+    ],
+    "expected_wh": [
+     0.95,
+     0.875
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_HEAD",
+    "X": 68.85,
+    "Y": -58.362,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.95,
+     0.875
+    ],
+    "expected_wh": [
+     0.95,
+     0.875
+    ]
+   }
+  ],
+  "cpl": [
+   68.85,
+   -57.575,
+   270.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.038,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_HEAD",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND_H",
+     "dist": 0.038
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.038,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND_H",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_HEAD",
+     "dist": 0.038
+    }
+   ]
+  }
+ },
+ "D8": {
+  "ref": "D8",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   103.05,
+   57.425,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND_L",
+    "X": 102.263,
+    "Y": -57.425,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_LASER",
+    "X": 103.838,
+    "Y": -57.425,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   103.05,
+   -57.425,
+   0.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_LASER",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND_L",
+     "dist": 0.038
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_LASER",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND_L",
+     "dist": 0.038
+    }
+   ]
+  }
+ },
+ "D9": {
+  "ref": "D9",
+  "lcsc": "C2286",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   91.4625,
+   79.05,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND_L",
+    "X": 90.675,
+    "Y": -79.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_GATE_L",
+    "X": 92.25,
+    "Y": -79.05,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   91.463,
+   -79.05,
+   0.0
+  ],
+  "jlc_pkg": "LED-SMD_L1.6-W0.8-R-RD",
+  "landing_ccw": {
+   "worst_mm": 0.038,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND_L",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_GATE_L",
+     "dist": 0.037
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.038,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND_L",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_GATE_L",
+     "dist": 0.037
+    }
+   ]
+  }
+ },
+ "D41": {
+  "ref": "D41",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   118.98,
+   55.9,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL1",
+    "X": 118.192,
+    "Y": -55.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "FA1",
+    "X": 119.767,
+    "Y": -55.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   118.98,
+   -55.9,
+   0.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "FA1",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL1",
+     "dist": 0.039
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "FA1",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL1",
+     "dist": 0.039
+    }
+   ]
+  }
+ },
+ "D42": {
+  "ref": "D42",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   127.98,
+   55.9,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL2",
+    "X": 127.192,
+    "Y": -55.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "FA2",
+    "X": 128.768,
+    "Y": -55.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   127.98,
+   -55.9,
+   0.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "FA2",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL2",
+     "dist": 0.039
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "FA2",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL2",
+     "dist": 0.039
+    }
+   ]
+  }
+ },
+ "D43": {
+  "ref": "D43",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   127.979999,
+   58.15,
+   180.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "FL3",
+    "X": 128.768,
+    "Y": -58.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "FA3",
+    "X": 127.192,
+    "Y": -58.15,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     0.6
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   127.98,
+   -58.15,
+   180.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "FA3",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL3",
+     "dist": 0.039
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "FA3",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "FL3",
+     "dist": 0.039
+    }
+   ]
+  }
+ },
+ "D60": {
+  "ref": "D60",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   70.1875,
+   32.549999,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 70.188,
+    "Y": -31.762,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.95,
+     0.875
+    ],
+    "expected_wh": [
+     0.95,
+     0.875
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_P1",
+    "X": 70.188,
+    "Y": -33.337,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.95,
+     0.875
+    ],
+    "expected_wh": [
+     0.95,
+     0.875
+    ]
+   }
+  ],
+  "cpl": [
+   70.188,
+   -32.55,
+   270.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_P1",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.039
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_P1",
+     "dist": 0.038
+    }
+   ]
+  }
+ },
+ "D61": {
+  "ref": "D61",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   71.8625,
+   43.275,
+   180.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 72.65,
+    "Y": -43.275,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_P2",
+    "X": 71.075,
+    "Y": -43.275,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   71.862,
+   -43.275,
+   180.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_P2",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.039
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_P2",
+     "dist": 0.038
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.039
+    }
+   ]
+  }
+ },
+ "D62": {
+  "ref": "D62",
+  "lcsc": "C12624",
+  "kicad_fp": "LED_SMD:LED_0603_1608Metric",
+  "kicad_at": [
+   100.1375,
+   33.725,
+   180.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 100.925,
+    "Y": -33.725,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "LED_PERMIT",
+    "X": 99.35,
+    "Y": -33.725,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.875,
+     0.95
+    ],
+    "expected_wh": [
+     0.875,
+     0.95
+    ]
+   }
+  ],
+  "cpl": [
+   100.138,
+   -33.725,
+   180.0
+  ],
+  "jlc_pkg": "LED0603-RD",
+  "landing_ccw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_PERMIT",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.038
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.039,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "A",
+     "our_pad": "2",
+     "our_func": "A",
+     "net": "LED_PERMIT",
+     "dist": 0.039
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "K",
+     "our_pad": "1",
+     "our_func": "K",
+     "net": "GND",
+     "dist": 0.038
+    }
+   ]
+  }
+ },
+ "J9": {
+  "ref": "J9",
+  "lcsc": "C492401",
+  "kicad_fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "kicad_at": [
+   53.75,
+   33.125,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "BTN_RC",
+    "X": 53.75,
+    "Y": -33.125,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     1.7
+    ],
+    "expected_wh": [
+     1.7,
+     1.7
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 53.75,
+    "Y": -35.665,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     1.7
+    ],
+    "expected_wh": [
+     1.7,
+     1.7
+    ]
+   }
+  ],
+  "cpl": [
+   53.75,
+   -34.395,
+   270.0
+  ],
+  "jlc_pkg": "HDR-TH_2P-P2.54-V-M",
+  "landing_ccw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "Pin_1",
+     "net": "BTN_RC",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "Pin_2",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "2",
+     "our_func": "Pin_2",
+     "net": "GND",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "1",
+     "our_func": "Pin_1",
+     "net": "BTN_RC",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "JP1": {
+  "ref": "JP1",
+  "lcsc": "C492401",
+  "kicad_fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "kicad_at": [
+   160.79,
+   29.5,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "SERVICE",
+    "X": 160.79,
+    "Y": -29.5,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     1.7
+    ],
+    "expected_wh": [
+     1.7,
+     1.7
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "GND",
+    "X": 160.79,
+    "Y": -32.04,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     1.7
+    ],
+    "expected_wh": [
+     1.7,
+     1.7
+    ]
+   }
+  ],
+  "cpl": [
+   160.79,
+   -30.77,
+   270.0
+  ],
+  "jlc_pkg": "HDR-TH_2P-P2.54-V-M",
+  "landing_ccw": {
+   "worst_mm": 0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "Pin_1",
+     "net": "SERVICE",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "Pin_2",
+     "net": "GND",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "2",
+     "our_func": "Pin_2",
+     "net": "GND",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "1",
+     "our_func": "Pin_1",
+     "net": "SERVICE",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "JP2": {
+  "ref": "JP2",
+  "lcsc": "C492401",
+  "kicad_fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "kicad_at": [
+   90.15,
+   27.25,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "DW_JP",
+    "X": 90.15,
+    "Y": -27.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     1.7
+    ],
+    "expected_wh": [
+     1.7,
+     1.7
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "DW_RC",
+    "X": 87.61,
+    "Y": -27.25,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     1.7
+    ],
+    "expected_wh": [
+     1.7,
+     1.7
+    ]
+   }
+  ],
+  "cpl": [
+   88.88,
+   -27.25,
+   180.0
+  ],
+  "jlc_pkg": "HDR-TH_2P-P2.54-V-M",
+  "landing_ccw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "Pin_1",
+     "net": "DW_JP",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "Pin_2",
+     "net": "DW_RC",
+     "dist": 0.0
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.0,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "Pin_1",
+     "net": "DW_JP",
+     "dist": 0.0
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "Pin_2",
+     "net": "DW_RC",
+     "dist": 0.0
+    }
+   ]
+  }
+ },
+ "L1": {
+  "ref": "L1",
+  "lcsc": "C83451",
+  "kicad_fp": "Inductor_SMD:L_Sunlord_SWPA6045S",
+  "kicad_at": [
+   159.9,
+   37.845,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "BUCK_SW",
+    "X": 157.65,
+    "Y": -37.845,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     5.7
+    ],
+    "expected_wh": [
+     1.7,
+     5.7
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+5V",
+    "X": 162.15,
+    "Y": -37.845,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.7,
+     5.7
+    ],
+    "expected_wh": [
+     1.7,
+     5.7
+    ]
+   }
+  ],
+  "cpl": [
+   159.9,
+   -37.845,
+   0.0
+  ],
+  "jlc_pkg": "IND-SMD_L6.0-W6.0",
+  "landing_ccw": {
+   "worst_mm": 0.25,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "2",
+     "net": "+5V",
+     "dist": 0.25
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "1",
+     "net": "BUCK_SW",
+     "dist": 0.25
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.25,
+   "map": [
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "2",
+     "net": "+5V",
+     "dist": 0.25
+    },
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "1",
+     "net": "BUCK_SW",
+     "dist": 0.25
+    }
+   ]
+  }
+ },
+ "F1": {
+  "ref": "F1",
+  "lcsc": "C151135",
+  "kicad_fp": "Fuse:Fuse_1206_3216Metric",
+  "kicad_at": [
+   147.96,
+   84.5,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "+24V_IN",
+    "X": 147.96,
+    "Y": -85.9,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.75,
+     1.25
+    ],
+    "expected_wh": [
+     1.75,
+     1.25
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+24V_F",
+    "X": 147.96,
+    "Y": -83.1,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     1.75,
+     1.25
+    ],
+    "expected_wh": [
+     1.75,
+     1.25
+    ]
+   }
+  ],
+  "cpl": [
+   147.96,
+   -84.5,
+   90.0
+  ],
+  "jlc_pkg": "F1206",
+  "landing_ccw": {
+   "worst_mm": 0.045,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "+24V_IN",
+     "dist": 0.045
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "+24V_F",
+     "dist": 0.045
+    }
+   ]
+  },
+  "landing_cw": {
+   "worst_mm": 0.045,
+   "map": [
+    {
+     "jlc_pad": "1",
+     "jlc_name": "1",
+     "our_pad": "2",
+     "our_func": "",
+     "net": "+24V_F",
+     "dist": 0.045
+    },
+    {
+     "jlc_pad": "2",
+     "jlc_name": "2",
+     "our_pad": "1",
+     "our_func": "",
+     "net": "+24V_IN",
+     "dist": 0.045
+    }
+   ]
+  }
+ },
+ "U2": {
+  "ref": "U2",
+  "lcsc": null,
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+  "kicad_at": [
+   30.0,
+   22.0,
+   0.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "GND",
+    "X": 26.85,
+    "Y": -19.7,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     2.0,
+     1.5
+    ],
+    "expected_wh": [
+     2.0,
+     1.5
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_AUX",
+    "X": 26.85,
+    "Y": -22.0,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     2.0,
+     1.5
+    ],
+    "expected_wh": [
+     2.0,
+     1.5
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_AUX",
+    "X": 33.15,
+    "Y": -22.0,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     2.0,
+     3.8
+    ],
+    "expected_wh": [
+     2.0,
+     3.8
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "+5V",
+    "X": 26.85,
+    "Y": -24.3,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     2.0,
+     1.5
+    ],
+    "expected_wh": [
+     2.0,
+     1.5
+    ]
+   }
+  ]
+ },
+ "U37": {
+  "ref": "U37",
+  "lcsc": null,
+  "kicad_fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "kicad_at": [
+   34.0,
+   72.0,
+   -90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "unconnected-(U37-RO-Pad1)",
+    "X": 35.905,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "+3V3_H",
+    "X": 34.635,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "+3V3_H",
+    "X": 33.365,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "H_Z",
+    "X": 32.095,
+    "Y": -69.525,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "5",
+    "net": "GND_H",
+    "X": 32.095,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "6",
+    "net": "Z_P",
+    "X": 33.365,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "7",
+    "net": "Z_N",
+    "X": 34.635,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   },
+   {
+    "pad": "8",
+    "net": "+3V3_H",
+    "X": 35.905,
+    "Y": -74.475,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.95
+    ],
+    "expected_wh": [
+     0.6,
+     1.95
+    ]
+   }
+  ]
+ },
+ "D24": {
+  "ref": "D24",
+  "lcsc": null,
+  "kicad_fp": "Package_TO_SOT_SMD:SOT-23",
+  "kicad_at": [
+   36.155,
+   82.74,
+   90.0
+  ],
+  "gerber_pads": [
+   {
+    "pad": "1",
+    "net": "Z_N",
+    "X": 35.205,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "Z_P",
+    "X": 37.105,
+    "Y": -83.677,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "GND_H",
+    "X": 36.155,
+    "Y": -81.802,
+    "gerber_dist": 0.0,
+    "gerber_wh": [
+     0.6,
+     1.475
+    ],
+    "expected_wh": [
+     0.6,
+     1.475
+    ]
+   }
+  ]
+ }
+}

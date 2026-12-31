@@ -2,6 +2,9 @@
 
 - focus_ladder: first light. Short lines at ~50 W on an anodised or bead-blasted plate, off the field centre (so a
   back-reflection travels back off-axis), one line per plate height (Edison round 2: first powered tests ~50 W).
+  The heights run 8 mm either side of the powder plane in 1 mm steps, as far as the piston reaches (FT-1 audit 3 F3:
+  the beam's Rayleigh range is about 3.9 mm, so the old ladder of -1 to +1 mm showed five lines that look alike).
+  fit_focus turns the lines' measured widths into the focus's height and a pass or fail.
 - hot_piston_test: 10 full strokes at 200 C, then the stall margin: the stroke repeated at falling motor run current
   until it stalls (Zaber flag FS). Thrust scales with current, so the lowest current that still moves the piston
   gives the hot O-ring drag plus the plate's weight, against the X-VSR20A's 100 N continuous thrust.
@@ -10,10 +13,16 @@
   the strokes with no pulse show whether the lot runs free through the slit (then fit the shutter, parts.csv M3s).
 - dose_spread_test: 20 dose-and-spread cycles with the real powder; each dose weighed; coefficient of variation < 15 %.
 - chain_proof_test: operate each safety device alone and check the chain opens and re-arms (a stuck contact is only
-  revealed by operating its own device alone; ftctl.interlock).
+  revealed by operating its own device alone; ftctl.interlock), and that the lid's own input (LID_CLOSED) reads it.
+
+Each routine runs outside Supervisor.run(), so it brings its own safe stop: a fault or an exception inside it (the lid
+opened, the E-stop pressed, a thermocouple lost, Ctrl-C) runs Supervisor.safe_stop, as run() would, before it is raised
+to the caller (the C-38 recheck: before this a fault left the heaters on, and the stall-margin test took a lid fault for
+a stall and carried on).
 """
 from __future__ import annotations
 
+import functools
 import math
 import statistics
 from dataclasses import replace
@@ -25,6 +34,27 @@ from .faults import Code, Fault
 from .scanprog import Layer
 
 
+def _safe_stop_on_fault(routine):
+    """Run a commissioning routine as run() runs a build: any fault or exception raised inside it goes through
+    sup.safe_stop (the list stopped, EMOFF, both stages stopped, the vibrator and the heaters off, the state STOPPED)
+    and is then raised to the caller. A Ctrl-C is an OPERATOR_STOP."""
+    @functools.wraps(routine)
+    def guarded(sup, *args, **kwargs):
+        try:
+            return routine(sup, *args, **kwargs)
+        except Fault as f:
+            f.t = f.t or sup.clock.now()
+            sup.safe_stop(f)
+            raise
+        except KeyboardInterrupt:
+            sup.safe_stop(Fault(Code.OPERATOR_STOP, f"Ctrl-C in {routine.__name__}", sup.clock.now()))
+            raise
+        except BaseException as e:
+            sup.safe_stop(Fault(Code.INTERNAL_ERROR, f"{routine.__name__}: unexpected: {e!r}", sup.clock.now()))
+            raise
+    return guarded
+
+
 def ladder_layer(P_W: float = 50.0, v_mm_s: float = 500.0, x0: float = 8.0, y: float = 0.0, length: float = 5.0,
                  index: int = 0) -> Layer:
     # marked from x0 + length back to x0: toward the lens axis's side (x = 0), so the melt pool's front wall leans
@@ -33,11 +63,58 @@ def ladder_layer(P_W: float = 50.0, v_mm_s: float = 500.0, x0: float = 8.0, y: f
     return Layer(index, 0.0, segs, np.array([P_W]), np.array([v_mm_s]), np.zeros(1, np.uint8), np.zeros(1, np.uint8))
 
 
-def focus_ladder(sup, dz_mm=(-1.0, -0.5, 0.0, 0.5, 1.0), P_W: float = 50.0, v_mm_s: float = 500.0,
+FOCUS_SPAN_MM = 8.0     # the ladder reaches this far either side of the powder plane: about two Rayleigh ranges
+FOCUS_STEP_MM = 1.0
+FOCUS_TOL_MM = 1.0      # pass mark: the fitted focus within this of the powder plane (the spot is then within 3.3 %)
+
+
+def focus_heights(motion, span_mm: float = FOCUS_SPAN_MM, step_mm: float = FOCUS_STEP_MM) -> tuple:
+    """Plate heights for the focus ladder, in mm from the build-start height (+ is up, toward the lens): every
+    step_mm over +/- span_mm, less the heights the piston cannot reach."""
+    n = int(round(span_mm / step_mm))
+    lo = motion.piston_min_mm - motion.piston_build_start_mm
+    hi = motion.piston_travel_mm - motion.piston_build_start_mm
+    return tuple(z for z in (i * step_mm for i in range(-n, n + 1)) if lo <= z <= hi)
+
+
+def fit_focus(dz_mm, widths_um, tol_mm: float = FOCUS_TOL_MM) -> dict:
+    """Where the focus is, from the measured widths of the ladder's lines (read under a microscope, to 5 um or
+    better). A Gaussian beam's width follows w^2 = w0^2 (1 + ((z - z0) / zR)^2), a parabola in z, so a least-squares
+    parabola through width^2 gives the focus height z0, the narrowest width and the Rayleigh range.
+
+    focus_mm is in the ladder's own heights: + means the narrowest line was burned with the plate above the powder
+    plane, so the focus sits that far above the plane and the head has to come down by as much. ok is True when the
+    focus lies inside the ladder and within tol_mm of the powder plane."""
+    z = np.asarray(list(dz_mm), float)
+    w2 = np.asarray(list(widths_um), float) ** 2
+    if z.shape != w2.shape or len(z) < 5 or float(np.ptp(z)) < 4.0:
+        raise ValueError("fit_focus needs one width per height, at five or more heights spread over 4 mm or more: "
+                         "the lines of a shorter ladder look alike (Rayleigh range about 3.9 mm)")
+    c, b, a = (float(v) for v in np.polyfit(z, w2, 2))
+    if c <= 0:
+        return dict(ok=False, focus_mm=float("nan"), inside=False, waist_um=float("nan"), rayleigh_mm=float("nan"),
+                    why="the widths do not open out on both sides: the focus is outside the ladder")
+    z0 = -b / (2 * c)
+    w0sq = a - b * b / (4 * c)
+    inside = bool(z.min() <= z0 <= z.max())
+    ok = inside and abs(z0) <= tol_mm
+    why = ("" if ok else f"the focus is {abs(z0):.1f} mm {'above' if z0 > 0 else 'below'} the powder plane: move the "
+           f"head {'down' if z0 > 0 else 'up'} by that much and run the ladder again" if inside
+           else "the narrowest line is at the ladder's end: the focus is outside it")
+    return dict(ok=ok, focus_mm=z0, inside=inside, waist_um=math.sqrt(w0sq) if w0sq > 0 else float("nan"),
+                rayleigh_mm=math.sqrt(w0sq / c) if w0sq > 0 else float("nan"), why=why)
+
+
+@_safe_stop_on_fault
+def focus_ladder(sup, dz_mm=None, P_W: float = 50.0, v_mm_s: float = 500.0,
                  x0: float = 8.0, pitch: float = 1.5) -> List[dict]:
     """One 5 mm line per plate height, stacked in y, starting x0 mm off the field centre. The plate must be bare
-    (no powder); the supervisor must be armed (READY)."""
+    (no powder); the supervisor must be armed (READY). With no heights given it uses focus_heights: -8 to +8 mm in
+    1 mm steps, as far as the piston reaches. Measure each line's width and give them to fit_focus."""
     m, mo = sup.m, sup.cfg.motion
+    if dz_mm is None:
+        dz_mm = focus_heights(mo)
+    dz_mm = tuple(float(z) for z in dz_mm)
     out = []
     for i, dz in enumerate(dz_mm):
         sup.move(m.piston, mo.piston_build_start_mm + dz, mo.piston_step_speed)
@@ -52,10 +129,12 @@ def focus_ladder(sup, dz_mm=(-1.0, -0.5, 0.0, 0.5, 1.0), P_W: float = 50.0, v_mm
             raise Fault(Code.RTC_ERROR, "ladder line overran", sup.clock.now())
         out.append(dict(dz_mm=dz, y_mm=float(lay.segs[0, 1]), P_W=P_W, energy_J=planned["energy_J"]))
     sup.move(m.piston, mo.piston_build_start_mm, mo.piston_step_speed)
-    sup.log.event("commission", "FOCUS_LADDER", f"{len(out)} lines at {P_W:.0f} W, x0 = {x0} mm")
+    sup.log.event("commission", "FOCUS_LADDER", f"{len(out)} lines at {P_W:.0f} W, x0 = {x0} mm, plate heights "
+                  f"{min(dz_mm):+.1f} to {max(dz_mm):+.1f} mm about the build start")
     return out
 
 
+@_safe_stop_on_fault
 def hot_piston_test(sup, strokes: int = 10, stroke_mm: float = 15.0,
                     currents=(1.0, 0.6, 0.45, 0.35, 0.3, 0.25, 0.2, 0.15)) -> dict:
     """Run after HEAT (plate and block at 200 C). Returns stroke times and the stall margin."""
@@ -66,16 +145,20 @@ def hot_piston_test(sup, strokes: int = 10, stroke_mm: float = 15.0,
         times.append(sup.move(m.piston, bottom, mo.piston_step_speed))
         times.append(sup.move(m.piston, top, mo.piston_step_speed))
     lowest_ok = None
-    for frac in currents:
-        m.piston.set_run_current(frac)
-        try:
-            sup.move(m.piston, bottom, mo.piston_step_speed)
-            sup.move(m.piston, top, mo.piston_step_speed)
-            lowest_ok = frac
-        except Fault:
-            m.piston.clear_flags()
-            break
-    m.piston.set_run_current(1.0)
+    try:
+        for frac in currents:
+            m.piston.set_run_current(frac)
+            try:
+                sup.move(m.piston, bottom, mo.piston_step_speed)
+                sup.move(m.piston, top, mo.piston_step_speed)
+                lowest_ok = frac
+            except Fault as f:
+                if f.code != Code.STAGE_FAULT:   # a stall is a STAGE_FAULT; the lid, the E-stop or anything else is
+                    raise                        # not, and ends the test (C-38 recheck)
+                m.piston.clear_flags()
+                break
+    finally:
+        m.piston.set_run_current(1.0)
     thrust = getattr(m.piston, "thrust_N", 100.0)
     res = dict(strokes=strokes, stroke_mm=stroke_mm, mean_stroke_s=statistics.mean(times),
                spread_stroke_s=max(times) - min(times), lowest_current_that_moved=lowest_ok,
@@ -92,6 +175,7 @@ def layer_mass_g(plate_d_mm: float = 39.8, layer_mm: float = 0.030, rho_kg_m3: f
     return math.pi * plate_d_mm ** 2 / 4 * layer_mm * packing * rho_kg_m3 * 1e-6
 
 
+@_safe_stop_on_fault
 def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
                      pulses: Iterable[float] = (0.0, 0.03, 0.06, 0.11, 0.16, 0.25), repeats: int = 3,
                      target_layers: float = 2.0, free_flow_layers: float = 0.5) -> dict:
@@ -152,6 +236,7 @@ def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
     return res
 
 
+@_safe_stop_on_fault
 def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_limit: float = 0.15) -> dict:
     """The hopper doses and spreads over the plate lowered by one layer each cycle; the operator (or a balance)
     weighs what reaches the overflow cup each cycle. Pass if the coefficient of variation is under cv_limit.
@@ -171,18 +256,39 @@ def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_li
     return res
 
 
+@_safe_stop_on_fault
 def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
                      operate: Optional[Callable[[str, bool], None]] = None, timeout: float = 120.0) -> List[dict]:
     """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
-    operate(device, open) is the operator (or the simulation)."""
+    operate(device, open) is the operator (or the simulation).
+
+    The heaters are switched off first and stay off: heat again afterwards.
+
+    The lid also has its own input, LID_CLOSED, which is what stops the stages and the heaters before the laser is armed
+    (C-38). Its row carries lid_input: True if LID_CLOSED read low with the lid open (and a LID_INPUT warning if not: an
+    input stuck closed, which the chain's own test can't show)."""
     sup.m.laser.emission(False)
     sup.armed = False                    # the chain is about to open on purpose
-    out = []
-    for dev in devices:
-        sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
-        operate(dev, True)
-        dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
-        operate(dev, False)
-        sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
-        out.append(dict(device=dev, opened_chain=dropped))
+    if sup.heating:                      # and so is the lid: nothing heats with it open, in this test either (run
+        sup.heaters(False)               # after start-up, it used to leave the plate heating at 200 C, lid open)
+        sup.log.event("info", "PROOF_HEAT_OFF", "heaters off for the chain proof test: the lid is opened in it")
+    sup.chain_test = True                # and so are the lid and the E-stop: no lid or E-stop fault during the test
+    out = []                             # (Supervisor._check_lid_estop). Nothing here moves a stage
+    try:
+        for dev in devices:
+            sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
+            operate(dev, True)
+            dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
+            row = dict(device=dev, opened_chain=dropped)
+            if dev == "lid":
+                row["lid_input"] = sup.wait_until(lambda: not sup.snap["LID_CLOSED"], 1.0, poll=0.2)
+                if not row["lid_input"]:
+                    sup.log.event("warning", "LID_INPUT", "the lid was opened and LID_CLOSED still read closed: the "
+                                                          "lid's own input (or its opto channel) is stuck, so an open "
+                                                          "lid would not stop the stages or the heaters before arming")
+            operate(dev, False)
+            sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
+            out.append(row)
+    finally:
+        sup.chain_test = False
     return out

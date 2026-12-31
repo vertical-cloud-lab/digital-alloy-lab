@@ -1,0 +1,88 @@
+{
+ "rules": "(stated so they can be argued with):\n- set: the smallest torque, in 0.25 N m steps, at which the loosest bore (barrel + 0.05) still presses 333 N a\n  finger on the barrel (a 50 N snag on the fiber, safety 2, friction 0.15) with a dry screw (K 0.25, the least\n  preload) and the torque tool reading 6 % high (ISO 6789's limit for a torque screwdriver).\n- never over: the largest torque, in 0.25 N m steps, at which the finger's body stays at or under 140 MPa (half of\n  6061-T6's yield) with an oiled screw (K 0.15, the most preload) and the tool reading 6 % low, in both the\n  tightest bore (barrel + 0.03) and with no collimator in the bore at all (someone tightening an empty sleeve).",
+ "by_barrel": [
+  {
+   "barrel_mm": 25.6,
+   "set_Nm": 1.25,
+   "never_over_Nm": 1.5,
+   "at_set": {
+    "barrel_N_dry_low": 525,
+    "barrel_N_K020": 892,
+    "body_MPa_oiled_high_tight": 55
+   },
+   "at_never": {
+    "body_MPa_tight": 60,
+    "body_MPa_no_barrel": 136
+   },
+   "body_MPa_per_kN_squeeze_no_barrel": 38.4,
+   "readme_dec30": {
+    "set_Nm": 1.0,
+    "never_over_Nm": 1.5,
+    "barrel_N_at_set_dry_low": 323,
+    "barrel_N_at_set_K020": 590,
+    "body_MPa_no_barrel_at_never_oiled": 136
+   }
+  },
+  {
+   "barrel_mm": 27.0,
+   "set_Nm": 1.0,
+   "never_over_Nm": 1.25,
+   "at_set": {
+    "barrel_N_dry_low": 401,
+    "barrel_N_K020": 679,
+    "body_MPa_oiled_high_tight": 47
+   },
+   "at_never": {
+    "body_MPa_tight": 53,
+    "body_MPa_no_barrel": 130
+   },
+   "body_MPa_per_kN_squeeze_no_barrel": 44.3,
+   "readme_dec30": {
+    "set_Nm": 1.0,
+    "never_over_Nm": 1.25,
+    "barrel_N_at_set_dry_low": 401,
+    "barrel_N_at_set_K020": 679,
+    "body_MPa_no_barrel_at_never_oiled": 130
+   }
+  },
+  {
+   "barrel_mm": 29.5,
+   "set_Nm": 1.0,
+   "never_over_Nm": 0.75,
+   "at_set": {
+    "barrel_N_dry_low": 555,
+    "barrel_N_K020": 864,
+    "body_MPa_oiled_high_tight": 42
+   },
+   "at_never": {
+    "body_MPa_tight": 36,
+    "body_MPa_no_barrel": 109
+   },
+   "body_MPa_per_kN_squeeze_no_barrel": 61.8,
+   "readme_dec30": {
+    "set_Nm": 0.75,
+    "never_over_Nm": 1.0,
+    "barrel_N_at_set_dry_low": 320,
+    "barrel_N_at_set_K020": 552,
+    "body_MPa_no_barrel_at_never_oiled": 145
+   }
+  }
+ ],
+ "use": {
+  "rule": "set 1.00 N m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25, never over 1.50, under 25.8. Never tighten the collar on an empty sleeve.",
+  "bands": [
+   {
+    "below_mm": 25.8,
+    "set_Nm": 1.25,
+    "never_over_Nm": 1.5
+   },
+   {
+    "from_mm": 25.8,
+    "set_Nm": 1.0,
+    "never_over_Nm": 1.25
+   }
+  ],
+  "why": "Dec 30 re-check (recheck/fe_model.py, scikit-fem, barrel contact in the model). The set torque holds 333 N a finger on the loosest bore with a dry screw (K 0.25) and the tool 6 % low: 401 N at 27.0, 555 N at 29.5, and at 1.00 N m 323 N at 25.6, so 1.25 under 25.8 mm. With the collimator in, the finger's body stays under 60 MPa at the never-over torque with an oiled screw (K 0.15) and the tool 6 % high. On an empty sleeve it would reach 113 to 182 MPa (25.6 to 29.5), which is why the collar is never tightened without the collimator in.",
+  "replaces": "README Dec 30 (from fea.json): set 1.00 / 1.00 / 0.75, never over 1.50 / 1.25 / 1.00 at 25.6 / 27.0 / 29.5"
+ }
+}

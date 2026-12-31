@@ -69,7 +69,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Laser and beam path
 
-48 lines, $6,181 in FT-1.
+48 lines, $5,881 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-18 | made part (outside) | MK-18b Target plate 80 x 80 x 1/8 in., black anodised: OSH Cut's flat version (laser-cut, tapped and countersunk as quoted) | OSH Cut | OSH Cut cart 'variant 1', Standard: MK-18b.dxf | 1 each | 1 | 1 | $29.51 | CAD | B0058 |
 | L12 | made part (outside) | Reel disc, 5052-H32 aluminum 1/4 in., Ø380 with 4 x M6 clearance holes, laser cut (SendCutSend class) | SendCutSend |  | 1 each | 1 | 1 | $60.00 | CAD | B0059 |
 | L3 | major | 2-axis scan head SCANLAB hurrySCAN 25, 25 mm aperture, 1064 nm, used, with its input stack (focusing turret, 45 deg mirror block) | eBay (Leander TX) | SCANLAB hurrySCAN 25 | 1 each | 1 | 1 | $1,286 | CAD | B0072 |
-| L1 | major | 400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator | eBay: OCO Industrial (El Paso TX) | IPG YLR-400-SM-EOS (M6860) | 1 each | 1 | 1 | $2,400 | CAD | B0073 |
+| L1 | major | 400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator | eBay: OCO Industrial (El Paso TX) | IPG YLR-400-SM-EOS (M6860) | 1 each | 1 | 1 | $2,100 | CAD | B0073 |
 | L4 | major | f-theta lens LINOS F-Theta-Ronar f = 254 mm, 1064 nm, M85 x 1, used (30-day warranty) | eBay | LINOS F-Theta-Ronar 4401-288-000-20 | 1 each | 1 | 1 | $540 | CAD | B0071 |
 | B5 | nut | Unistrut P1010 channel nut with spring, 1/2-13, electro-galvanized | Unistrut (Unistrut Ohio) | P1010 | 2 each | 2 | 2 | $6.00 | CAD | B0074 |
 | L6 | power supply | Mean Well HDR-150-15 DIN-rail supply, 15 V 9.5 A, adjustable 13.5-18 V (two in series, center tap to 0 V: the head's +-15 V) | TRC Electronics | HDR-150-15 | 2 each | 2 | 2 | $96.36 | CAD | B0075 |
