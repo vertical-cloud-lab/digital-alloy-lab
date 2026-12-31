@@ -15,6 +15,8 @@ I read `control/ftctl/supervisor.py` and `commission.py` and ran the tests befor
 - **Targeted cases** the sweep can't reach ([`c38-fable/probe.py`](c38-fable/probe.py),
   [`probe_x.py`](c38-fable/probe_x.py)): below.
 - **PR 556 with patches 0001 and 0002 as they stood:** 635 passed, 1 skipped, 2 failed, as the notes say.
+- **PR 556 with 0001 and the new 0002** (the three fixes below ported, on a clean `6b4855a3`): 639 passed, 1 skipped,
+  2 failed. The two failures are the same two: PR 510's "1a hold, lid" case, which is decision 20.
 
 ## 2. Found and fixed
 
