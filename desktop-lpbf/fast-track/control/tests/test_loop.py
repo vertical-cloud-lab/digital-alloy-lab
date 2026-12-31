@@ -315,7 +315,9 @@ def test_a_failed_write_at_the_vent_still_shuts_the_boost(rig):
         return orig(name, on)
     r.m.io.set = flaky
     s = r.run(4)
-    assert s["fault"]["code"] == "INTERNAL_ERROR" and failed == [True]
+    # IO_LINK_LOST: a write the Pi doesn't answer is the lost link by its name (INTERNAL_ERROR before PR 683's fault
+    # campaign, fault-campaign.md finding 4); the rest is as #426 had it
+    assert s["fault"]["code"] == "IO_LINK_LOST" and failed == [True]
     out = r.m.io.out
     assert not out["ARGON"] and out["ARGON_LOW"] and not out["BLOWER"] and not out["VENT"] and not r.sup._makeup
 
@@ -333,7 +335,9 @@ def test_a_failed_write_at_rest_still_shuts_the_boost(rig):
         return orig(name, on)
     r.m.io.set = flaky
     s = r.run(4, finish=False)
-    assert s["fault"]["code"] == "INTERNAL_ERROR" and failed == [True]
+    # IO_LINK_LOST: a write the Pi doesn't answer is the lost link by its name (INTERNAL_ERROR before PR 683's fault
+    # campaign, fault-campaign.md finding 4); the rest is as #426 had it
+    assert s["fault"]["code"] == "IO_LINK_LOST" and failed == [True]
     out = r.m.io.out
     assert not out["ARGON"] and out["ARGON_LOW"] and not out["BLOWER"] and not r.sup._makeup
 

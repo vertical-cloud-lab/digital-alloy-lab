@@ -185,6 +185,29 @@ def test_zaber_axis_units_and_flags():
 
 
 # ---------------------------------------------------------------------------------------------------- Pi node
+def test_pi_pin_map_keeps_off_the_hats_pins():
+    """FT-1 audit 7 C-14, audit 6 E2: the MCC 128 owns GPIO 16 (reset) and 20 (interrupt) besides the SPI, address and
+    ID pins, so no field signal may sit on any of them, and no pin may be used twice."""
+    from ftctl.hw.interfaces import INPUTS, OUTPUTS
+    from ftctl.hw.pinode import DI_CHANNELS, HAT_PINS, ID_CHANNEL, IN_PINS, MA_CHANNELS, MODBUS_DI, OUT_PINS
+    assert {16, 20} <= HAT_PINS
+    used = list(OUT_PINS.values()) + list(IN_PINS.values())
+    assert len(used) == len(set(used)), "a pin is used twice"
+    assert not set(used) & HAT_PINS, f"field signals on the HATs' pins: {sorted(set(used) & HAT_PINS)}"
+    assert all(0 <= p <= 27 for p in used)
+    assert IN_PINS["LASER_EMISSION"] == 5 and IN_PINS["LIMIT_OK"] == 6
+    # every name the supervisor uses has a pin or an analog channel, except the two options FT-1 was not bought with
+    assert set(OUTPUTS) - set(OUT_PINS) == {"BLOWER"}
+    # (PR 510's: the RS-485 input module's inputs and its status, and the UPS's two NUT readings)
+    assert set(INPUTS) - set(IN_PINS) - set(DI_CHANNELS) - set(MODBUS_DI) - {"DI_OK", "LOW_BATTERY", "UPS_OK"} \
+        == {"SIGN_LIT"}
+    assert not set(IN_PINS) & set(MODBUS_DI)
+    # the MCC 128's channels: the 4-20 mA loops, the two digital ones, and the build module's ID (M-29), clear of
+    # channel 6, which PR 675's wire list (610-1) keeps for the lit sign
+    channels = [c for c, _, _ in MA_CHANNELS.values()] + list(DI_CHANNELS.values()) + [ID_CHANNEL]
+    assert len(channels) == len(set(channels)) and all(0 <= c <= 7 for c in channels) and 6 not in channels
+
+
 def test_pi_node_over_tcp_with_mock_pins():
     from gpiozero.pins.mock import MockFactory
     from ftctl.hw.pinode import IN_PINS, OUT_PINS, PiIoNode, RemoteIoNode, RemoteZone, serve
@@ -207,7 +230,9 @@ def test_pi_node_over_tcp_with_mock_pins():
     f = MockFactory()
     volts = {0: 4.0 * 250 / 1000 + 0.05 * 250 / 1000 * 0, 1: 1.0, 2: 0.0,     # 4 mA = 0 ppm; 4 mA; 0 mA (open loop)
              3: 24.0 * 10 / 43, 4: 0.0,                                    # #426: loop flow switch closed; box pressure switch open
-             5: 6.88 * 250 / 1000}                                         # #426: 6.88 mA = -62 C frost point
+             5: 6.88 * 250 / 1000,                                         # #426: 6.88 mA = -62 C frost point
+             6: 0.0,                                                       # the optional lit sign's channel (610-1)
+             7: 3.3 * 10_000 / 20_000}                                     # issue 544: the tall Ø40's 10 k ID (M-29)
     zone = Zone()
     node = PiIoNode(pin_factory=f, tc_reader=lambda ch: [41.0, 25.0, 38.5, -9999.0][ch],
                     volt_reader=lambda ch: volts[ch], zones={"plate": zone}, watchdog_s=0.6)
@@ -227,16 +252,22 @@ def test_pi_node_over_tcp_with_mock_pins():
         assert s["o2_ppm"] == 0.0 and s["room_o2_pct"] != s["room_o2_pct"]   # 0 mA -> NaN (broken loop)
         assert s["LOOP_FLOW_OK"] is True and s["BOX_P_OK"] is False         # 24 V through the divider; open
         assert abs(s["h2o_fp_C"] - -62.0) < 0.01                               # the dew-point transmitter's scale
-        pc.set("BLOWER", True)
-        assert f.pin(OUT_PINS["BLOWER"]).state
+        assert abs(s["module_ohm"] - 10_000.0) < 1.0                           # issue 544: the module's ID resistor
+        pc.set("VIBRATOR", True)
+        assert f.pin(OUT_PINS["VIBRATOR"]).state
+        pc.set("BLOWER", False)                                 # no pin on this build: off is accepted, on is refused
+        with pytest.raises(Exception, match="BLOWER has no pin"):
+            pc.set("BLOWER", True)
+        assert s["SIGN_LIT"] is False                           # the lit sign has no pin either: never read as made
         rz = RemoteZone(pc, "plate")
         rz.set_sv(200.0)
         rz.run(True)
         assert zone.sv == 200.0 and zone.on and rz.pv() == 199.6
-        # watchdog: no request for 0.6 s -> HEAT_EN and the loop's blower drop on the Pi by themselves; argon stays on
+        # watchdog: no request for 0.6 s -> HEAT_EN and the vibrator drop on the Pi by themselves; argon stays on
         time.sleep(1.0)
         assert not f.pin(OUT_PINS["HEAT_EN"]).state
-        assert not f.pin(OUT_PINS["BLOWER"]).state
+        assert not f.pin(OUT_PINS["VIBRATOR"]).state
+        assert node.tripped                                     # the watchdog ran to its end with BLOWER unfitted
         assert f.pin(OUT_PINS["ARGON"]).state
         pc.close()
     finally:

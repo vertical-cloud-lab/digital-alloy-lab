@@ -416,7 +416,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | L10w | other | Rotary-vane pump, stainless, 190 gph (12.2 L/min at 50 psi), 1/2 in. NPT, clamp-on, no relief (cooling loop W2) | Fresh Water Systems | Procon 115B190F31XX | 1 each | 1 | 1 | $219 | estimate | B0323 |
 | L10w | other | Skid base on the tray: HDPE or plywood board with the pump, tank and heat exchanger mounts (cooling loop W36) | (made) |  | 1 each | 1 | 1 | $60.00 | estimate | B0319 |
 | L10w | other | V-band clamp (pump to motor) (cooling loop W4) | Fresh Water Systems | Procon 1113 | 1 each | 1 | 1 | $2.05 | estimate | B0322 |
-| L10w | relay | Force-guided relay, 24 VDC, 2 NO + 1 NC (K5: the cooling string into both G9SE channels) (cooling loop W28) | (Digi-Key) | Omron G7SA-3A1B + socket | 1 each | 1 | 1 | $65.00 | estimate | B0327 |
+| L10w | relay | Force-guided relay, 24 VDC, 3 NO + 1 NC (K6: the cooling string into both G9SE channels) (cooling loop W28) | (Digi-Key) | Omron G7SA-3A1B + socket | 1 each | 1 | 1 | $65.00 | estimate | B0327 |
 | L10w | relay | PID controller, 1/16 DIN, RTD input, 0-10 V output to W8, two alarm relays (the low and high trips) (cooling loop W9) | AutomationDirect | AutomationDirect SOLO SL4848-LR (24 VDC version -D if listed) | 1 each | 1 | 1 | $143 | estimate | B0328 |
 | L10w | relay | Water leak detector, line powered 24 V, DPDT relay (cooling loop W27) | Zoro | Dwyer WD3-LP-D2 | 1 each | 1 | 1 | $56.59 | estimate | B0329 |
 | MK-31 | screw | Flat head socket cap screw M6 x 1.0 x 30 mm, 18-8 stainless | Bolt Depot | 6690 | 1 each | 1 | 1 | $0.31 | estimate | B0330 |

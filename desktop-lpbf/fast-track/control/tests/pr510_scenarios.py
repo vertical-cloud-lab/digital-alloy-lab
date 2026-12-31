@@ -1,8 +1,9 @@
-"""Hold, resume and take-up on the joined tree that tests/pr510_join.py makes: PR 510's supervisor with this
-branch's XY2-100 driver, controller calls and test rig (the board's permit latch as logic). Run in a process of its
-own by tests/test_xy2_pr510.py, because the joined package is also called `ftctl`:
+"""Hold, resume and take-up on the joined control program: PR 510's supervisor with this branch's XY2-100 driver,
+controller calls and test rig (the board's permit latch as logic). Run in a process of its own by
+tests/test_xy2_pr510.py (it was written for the temporary joined tree of the retired tests/pr510_join.py, whose package
+was also called `ftctl`):
 
-    python pr510_scenarios.py <the joined control folder> <out.json> [fake] [core]
+    python pr510_scenarios.py <the control folder> <out.json> [fake] [core]
 
 The cases are the system review's (study-rev-a1/review/system/checks/hold_resume.py), with the operator pressing
 the board's RESET whenever the supervisor asks for it. No hardware is involved, and none of this is a safety
@@ -48,6 +49,10 @@ def result(r):
              None if x.get("scan_end") is None else int(x["scan_end"])] for x in r.log.layers]
     frames = [int(len(r.dev.list_frames(i))) for i in range(len(r.dev.executed))] if hasattr(r.dev, "list_frames") \
         else None
+    ev = r.log.events               # the heater and hold events from the first hold's fault to its resume
+    first = [i for i, e in enumerate(ev) if e["kind"] == "fault" and e.get("data", {}).get("held")]
+    last = [i for i, e in enumerate(ev) if (e["kind"], e["code"]) == ("hold", "RESUME")]
+    in_hold = ev[first[0]:last[0]] if first and last else []
     return dict(result=s["result"], fault=f.get("code"), message=(f.get("message") or "")[:300] or None,
                 layers_done=s.get("layers_done"), final_state=s.get("final_state"),
                 holds=[dict(layer=h.get("layer"), code=h.get("code"), message=(h.get("message") or "")[:200],
@@ -57,7 +62,8 @@ def result(r):
                 emission=bool(r.w.emission), prompts=list(r.prompts), reset_presses=[bool(t) for _, t in r.presses],
                 controller_ready=[e["text"] for e in r.events("scan", "CONTROLLER_READY")],
                 reports=[[e["data"].get(key) for key in ("end", "frames", "planned")]
-                         for e in r.events("list", "REPORT")])
+                         for e in r.events("list", "REPORT")],
+                hold_events=[[e["kind"], e["code"]] for e in in_hold if e["kind"] in ("heaters", "hold")])
 
 
 # ---- what happens 0.3 s into layer 1's list

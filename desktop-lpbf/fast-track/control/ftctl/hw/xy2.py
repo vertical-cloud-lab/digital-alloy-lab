@@ -1177,6 +1177,10 @@ class Xy2Scan(ScanCard):
         """Park the beam (gate off; idle only): the guide-beam checks and the calibration traces."""
         self._req(GOTO, struct.pack("<hh", *self.bits(xy_mm)), "GOTO")
 
+    def park_beam(self) -> None:
+        """The beam back to the park point (gate off; idle only), where every list starts and ends (machine.lists)."""
+        self._req(GOTO, struct.pack("<hh", *self.park()), "GOTO")
+
     def load_correction(self, table: CorrectionTable, enable: bool = True) -> None:
         blob = table.blob()
         self._req(CORR_BEGIN, struct.pack("<HH", table.n, table.step), "CORR_BEGIN")

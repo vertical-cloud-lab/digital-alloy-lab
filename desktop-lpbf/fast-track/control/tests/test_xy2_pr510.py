@@ -1,12 +1,10 @@
-"""The system review's S13: hold, resume and the take-up of an ended build, with PR 510's supervisor joined to this
+"""The system review's S13: hold, resume and the take-up of an ended build, with PR 510's supervisor and this
 branch's XY2-100 driver, its controller calls (ftctl/scanctl.py), the controller (the Python fake and the firmware's
 C core) and the scan board's permit latch as logic.
 
-PR 510 is not merged here. tests/pr510_join.py makes the joined package in a temporary folder from PR 510's pinned
-commit, and tests/pr510_scenarios.py runs the cases on it in a process of its own. Without that commit in the clone
-(`git fetch origin claude/ft1-ftctl-features-20261217`) these tests are skipped.
-
-What PR 510 needs is in pr510_join.py (RESOLVE and EXTRA), and in xy2-100/README.md §5.4.
+PR 510 is merged here (claude/ft1-joined-control, through PR 676's branch). Until then tests/pr510_join.py made the
+joined package in a temporary folder; its RESOLVE and EXTRA rules settled the merge's conflicts, and it is retired.
+tests/pr510_scenarios.py runs the cases on this branch's own control folder, in a process of its own.
 
 None of this is a safety function.
 """
@@ -17,38 +15,28 @@ import sys
 
 import pytest
 
-import pr510_join
-
 HERE = pathlib.Path(__file__).resolve().parent
 KINDS = pytest.mark.parametrize("kind", ["fake", "core"])
 # (layer, complete, held, redo) of each row of the layer table
 BUILT = [[0, 1, 0, 0], [1, 1, 0, 0], [2, 1, 0, 0], [3, 1, 0, 0]]
 HELD_ON_1 = [[0, 1, 0, 0], [1, 0, 1, 0], [1, 1, 0, 1], [2, 1, 0, 0], [3, 1, 0, 0]]
 TAKEN_UP = [[1, 1, 0, 1], [2, 1, 0, 0], [3, 1, 0, 0]]
-# DECISION 20 (open; Sterling's to make). A lid opened in the middle of a layer once PR 510 joins: PR 510's hold stops
-# everything, waits for SAFETY RESET and redoes the layer; C-38 (the lid and the E-stop before arming) ends the build
-# with INTERLOCK_OPEN and the heaters off. The two cases "1a hold, lid" (fake and core) FAIL on the joined code until
-# one is chosen. They are left failing on purpose. Don't mark them xfail, skip them, or change what they expect: the
-# choice changes what the machine does with the lid open. The options and the recommended one, (c), are row 20 of
-# desktop-lpbf/fast-track/audit-dec26/fixes/decisions.md on claude/desktop-lpbf-fast-track (PR 294), measured in
-# audit-dec26/recheck/c38-recheck.md section 4 and c38-fable-check.md section 4 there.
-DECISION_20 = ("DECISION 20 IS OPEN (Sterling's; decisions.md row 20 on PR 294's branch): the lid opened mid-layer. "
-               "PR 510's hold would redo the layer; C-38 ended the build instead. This case fails until one is chosen "
-               "(option (c) is recommended). It is left failing on purpose: it is not a merge mistake.")
+# DECISION 20, made (Sterling, 2026-12-31): option (c). A lid opened, or the E-stop pressed, in the middle of a layer
+# holds the build (PR 510's hold), and the heaters go off and stay off until the resume's SAFETY RESET; the layer is
+# then redone. The two cases "1a hold, lid" (fake and core) failed on the joined code until it was made, with C-38
+# ending the build; they pass now on that behavior, with what they expected unchanged, and they also check (c)'s
+# part: no heat in the hold (audit-dec26/recheck/c38-fable-check.md §4 on claude/desktop-lpbf-fast-track). Their lid
+# is open 60 s, inside Hold.lid_gas_s, so the box keeps its argon and the board its permit latch: one RESET.
+# test_hold.py has a lid left open past it.
 
 
 @pytest.fixture(scope="module")
 def joined(tmp_path_factory):
-    why = pr510_join.missing()
-    if why:
-        pytest.skip(why)
-    dest = tmp_path_factory.mktemp("pr510") / "control"
-    done = pr510_join.join(dest)
-    out = dest.parent / "cases.json"
-    r = subprocess.run([sys.executable, str(HERE / "pr510_scenarios.py"), str(dest), str(out)], capture_output=True,
-                       text=True, timeout=1200)
+    out = tmp_path_factory.mktemp("pr510") / "cases.json"
+    r = subprocess.run([sys.executable, str(HERE / "pr510_scenarios.py"), str(HERE.parent), str(out)],
+                       capture_output=True, text=True, timeout=1200)
     assert r.returncode == 0, r.stderr[-3000:]
-    return done, json.loads(out.read_text())
+    return None, json.loads(out.read_text())
 
 
 def case(joined, kind, name):
@@ -69,17 +57,19 @@ def left_clean(r, layers):
     assert all(r["reset_presses"]) and r["prompts"].count("scan_reset") == len(r["reset_presses"])
 
 
-def test_s13_what_the_join_needed(joined):
-    """The three files git can't merge by itself, each conflict settled by a rule, and the changes to PR 510's own
-    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4). supervisor.py's seven: three of
-    this branch's, and four of C-38's (the lid and the E-stop before arming)."""
-    done = joined[0]
-    assert done["commit"] == pr510_join.PR510
-    assert {"ftctl/hw/xy2.py", "ftctl/hw/beat.py", "ftctl/scanctl.py"} <= set(done["ours_only"])
-    assert {k: len(v) for k, v in done["conflicts"].items()} == {"ftctl/hw/sim.py": 1, "ftctl/logger.py": 1,
-                                                                 "ftctl/supervisor.py": 7}
-    assert len(done["extra"]) == sum(len(v) for v in pr510_join.EXTRA.values()) == 3
-    assert "ftctl/supervisor.py" in done["merged"] and "ftctl/hw/interfaces.py" in done["merged"]
+def test_s13_the_merge_kept_what_the_join_rules_did():
+    """The rules of the retired tests/pr510_join.py, as the merge settled them: the layer loads, starts and checks
+    each list through scanctl; C-38's lid and E-stop check runs in poll() after PR 510's own checks, and before a
+    stage is commanded in move() and home(); a scan card's refusal keeps its own name when the hold takes it; the
+    monthly interlock check runs with C-38's check exempt."""
+    sup = (HERE.parent / "ftctl" / "supervisor.py").read_text()
+    com = (HERE.parent / "ftctl" / "commission.py").read_text()
+    assert "planned = scanctl.load_list(self, k, layer)" in sup and "scanctl.start_list(self, k)" in sup
+    assert "scanctl.after_list(self, k, row)" in sup
+    assert sup.count("self._check_lid_estop(t, s)") == 1
+    assert "scanctl.refused(e, f\"layer {k}: scan card\"" in sup
+    assert "def _interlock_monitor_check(" in com and "sup.chain_test = True" in com
+    assert not (HERE / "pr510_join.py").exists()
 
 
 @KINDS
@@ -101,8 +91,6 @@ def test_s13_a_layer_cut_short_is_held_once_and_redone(joined, kind, name, code,
     the resume the layer is redone from its spread and runs to its END. The board's RESET is asked for again only
     where the latch cleared."""
     r = case(joined, kind, name)
-    if name == "1a hold, lid" and r["result"] == "fault" and r["fault"] == "INTERLOCK_OPEN":
-        pytest.fail(f"{DECISION_20} Got: {r['fault']}: {r['message']}", pytrace=False)   # labeled, and still a failure
     left_clean(r, 4)
     assert [(h["layer"], h["code"], h["next_layer"]) for h in r["holds"]] == [(1, code, 1)], r["holds"]
     assert words in r["holds"][0]["message"]
@@ -115,6 +103,12 @@ def test_s13_a_layer_cut_short_is_held_once_and_redone(joined, kind, name, code,
         assert p.index("hold") < p.index("resume_key_off") < last["safety_reset"]   # (the lid had opened the chain)
     if presses == 2:                                         # the second RESET: in the resume's arm(), after LASER START
         assert last["scan_reset"] > last["laser_start"]
+    held = [tuple(e) for e in r["hold_events"]]
+    if "lid" in name:       # decision 20 (c): cold from its start to SAFETY RESET; the argon shut while the lid was open
+        assert ("heaters", "ON") not in held and ("hold", "HEAT_ON") not in held, held
+        assert ("hold", "HEAT_OFF") in held and ("hold", "ARGON_OFF") not in held, held
+    else:                   # the other holds keep the heaters on, as PR 510 did: the box stays inert
+        assert ("heaters", "OFF") not in held and ("hold", "HEAT_OFF") not in held, held
 
 
 @KINDS
@@ -184,37 +178,3 @@ def test_s13_the_monthly_interlock_check_runs_on_the_joined_code(joined, kind):
     assert r["fault"] is None, r
     assert r["rows"] == [[d, True, True, True] for d in ("estop", "key", "lid", "beam_tube")]
     assert r["chain_test"] is False and r["heating"] is False and r["heat_en"] is False
-
-
-def test_s13_the_join_does_not_depend_on_the_users_conflict_style(tmp_path, monkeypatch):
-    """With merge.conflictStyle set to diff3 in a user's git config, and the temporary folder inside a git repository
-    (git merge-file reads the setting only there), each conflict carries a third part, the base, which the rules took
-    for this branch's side: a conflict marker was then left in the joined files. The join sets the style itself."""
-    import tempfile
-
-    why = pr510_join.missing()
-    if why:
-        pytest.skip(why)
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    subprocess.run(["git", "init", "-q", str(repo)], check=True)
-    monkeypatch.setattr(tempfile, "tempdir", str(repo))
-    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
-    monkeypatch.setenv("GIT_CONFIG_KEY_0", "merge.conflictStyle")
-    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "diff3")
-    dest = tmp_path / "control"
-    pr510_join.join(dest)
-    for p in (dest / "ftctl").rglob("*.py"):
-        text = p.read_text()
-        assert not any(mark in text for mark in ("|||||||", "<<<<<<<", ">>>>>>>")), p
-        compile(text, str(p), "exec")
-
-
-def test_s13_a_rule_that_keeps_pr510s_side_stops_if_this_branchs_side_changes():
-    """Two rules settle a conflict by taking PR 510's side whole. Each was written for one text on this branch's
-    side; a later change to that text here would be dropped without a word, so the rule stops the join instead."""
-    with pytest.raises(pr510_join.JoinError) as e:
-        pr510_join._arm_start("    def arm(self):\n        something_new()\n", "theirs")
-    assert "not the text the rule was written for" in str(e.value)
-    with pytest.raises(pr510_join.JoinError):
-        pr510_join._layer_body("changed", "theirs")
