@@ -200,13 +200,17 @@ EXTRA: Dict[str, List[Tuple[str, str, str]]] = {
         ("interlock_monitor_check(): renamed to its body, _interlock_monitor_check, for the wrapper below",
          "def interlock_monitor_check(sup, operate: Callable[[str, bool], None],\n",
          "def _interlock_monitor_check(sup, operate: Callable[[str, bool], None],\n"),
-        ("interlock_monitor_check(): C-38's lid and E-stop check exempt while it runs (Supervisor.chain_test), and the "
-         "safe stop on a fault that every commissioning routine has",
+        ("interlock_monitor_check(): C-38's lid and E-stop check exempt while it runs (Supervisor.chain_test), the heaters "
+         "switched off first as chain_proof_test does, and the safe stop on a fault that every commissioning routine has",
          "\n\ndef leak_test(sup",
          "\n\n@_safe_stop_on_fault\n"
          "def interlock_monitor_check(sup, *args, **kwargs) -> List[dict]:\n"
          "    \"\"\"The monthly check (_interlock_monitor_check) with C-38's lid and E-stop check exempt: it opens each device on\n"
-         "    purpose, as chain_proof_test does. Nothing in it moves a stage.\"\"\"\n"
+         "    purpose, as chain_proof_test does, and like it switches the heaters off first (they stay off: heat again\n"
+         "    afterwards). Nothing in it moves a stage.\"\"\"\n"
+         "    if sup.heating:                      # as chain_proof_test does (the Dec 31 check): nothing heats with the lid open\n"
+         "        sup.heaters(False)\n"
+         "        sup.log.event(\"info\", \"MONTHLY_HEAT_OFF\", \"heaters off for the monthly interlock check: the lid is opened in it\")\n"
          "    sup.chain_test = True\n"
          "    try:\n"
          "        return _interlock_monitor_check(sup, *args, **kwargs)\n"

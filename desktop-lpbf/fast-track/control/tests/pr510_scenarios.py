@@ -155,7 +155,8 @@ def monthly(kind):
     except Fault as e:
         return dict(fault=e.code.value, message=e.message[:300], chain_test=sup.chain_test)
     return dict(fault=None, rows=[[o["device"], bool(o["opened_chain"]), bool(o["named"]), bool(o["passed"])]
-                                  for o in out], chain_test=sup.chain_test, heating=sup.heating)
+                                  for o in out], chain_test=sup.chain_test, heating=sup.heating,
+                heat_en=bool(r.m.io.out["HEAT_EN"]))
 
 
 CASES = {
