@@ -414,7 +414,9 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
     w.auto_resume_s = rng.uniform(30.0, 900.0)
     mon.retry_s = rng.uniform(30.0, 600.0)
     w.answers_key_off = True
-    w.resume_hooks.append(lambda: (w.press_pump_start(), sup.request_resume()))
+    # the person resumes the program that is running: the take-up's, once there is one (mon.attach). Bound to the
+    # first run's, the take-ups' holds were never resumed and ended in HOLD_TIMEOUT (5 of the 10,000-trial run's)
+    w.resume_hooks.append(lambda: (w.press_pump_start(), mon.sup.request_resume()))
     active = collections.Counter()
 
     def begin(kind):

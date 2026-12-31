@@ -79,10 +79,10 @@ Three things are not required:
 | Violations | **0** (moving, heating, firing, gas, end), in the runs and the take-ups |
 | Decision 20 | **0 misses**: every lid or E-stop alone in the layer loop held and then finished, with no O2 fault on the way |
 | False O2 faults | **0** (the run before the fix for finding 7 had 13 false O2_HIGH holds, all in the no-sensor variant with holds on) |
-| Holds | 469, in 459 builds: 318 for the lid or the E-stop, 151 for the link. The person asked again after a lapsed resume 116 times |
+| Holds | 469, in 459 builds: 318 for the lid or the E-stop, 151 for the link. The person asked again after a lapsed resume 117 times |
 | Ends | 405 finished; 661 STAGE_FAULT (563 with K8 cut, which isn't a hold code; 98 an E-stop outside the layer loop, where the stage check sees K8 out first), 504 INTERLOCK_OPEN, 430 IO_LINK_LOST |
-| Take-ups | 388, with 596 new faults (145 lid, 124 E-stop, 172 link, 155 K8). 12 finished; most ended on their new fault, which falls in the gate, the vent, the purge or the heat, where a fault ends a run |
-| Wall time | 4.8 min on 4 cores |
+| Take-ups | 388, with 596 new faults (145 lid, 124 E-stop, 172 link, 155 K8). 14 finished, 3 of them after a hold of their own. Most ended on their new fault, which falls in the gate, the vent, the purge or the heat, where a fault ends a run |
+| Wall time | 4.7 min on 4 cores |
 
 Worst reactions measured (the simulation's step is 0.05-0.5 s):
 
@@ -112,7 +112,12 @@ trials) found 7; 8 came out of fixing 7, and a run of 10,000 trials (seed 3) fou
 | 6 | One build sat held 10 h and ended in HOLD_TIMEOUT | None needed in the program. The simulated person asked for the resume with the E-stop still in, pressed STAGES ON (which does nothing then), and never asked again after "still held; ask again". The campaign's person now asks again, and a test pins that the second request asks for STAGES ON afresh and finishes the build |
 | 7 | Without the percent sensor (decision 5's open case, FT-1 as bought), 5 of the 8 take-ups ended O2_HIGH. The box was still inert under the idle flow; the take-up's purge opened the trace cell on time, it read the box's 154 ppm, and the program took it for a cell that isn't sampling. Such a check holds only for a purge from air. A decision-20 hold resumed late (the lid open over 2 min, then the idle flow for half an hour) did the same, and went on only after a second, false O2_HIGH hold; the campaign had counted that a pass | A resume or take-up with no percent sensor and the cell shut lets the plate cool under 60 °C on the idle flow, vents the box 7 min (`Gas.air_first_s`, to 10 % O₂ at the slow-mixing estimate), then purges from air (`Supervisor._air_first`). In the simulation that adds 52 min to a take-up straight after the fault (45 of them the plate cooling from 200 °C) and 7 min once the plate is cold. With the sensor fitted, nothing changes. The campaign now counts every O2 fault as false (§2) |
 | 8 | Without the percent sensor, the check that the trace cell is sampling ran only in a purge that opened the cell. A resume after the O2_HIGH hold for a cell that really isn't sampling found the cell open, skipped the check, ended the purge on the cell's stale low reading, and printed | The verdict shuts the cell, so every resume vents, opens the cell on time and checks again, and a third fault on the layer ends the build |
-| 9 | The argon ran 123 s with the lid open in the cool-down (3 trials of 10,000), against the 2-min rule. The count started at the poll that first saw the lid open, which is up to 2 s late there. Not a hazard, but past the rule | The count starts at the poll before, and runs to the poll that sees the lid closed. So it is never short, and the argon shuts by 2 min of real open time plus one poll. The same run's three other flags were the campaign's: a lid opened again in a hold whose 2 min were used up was flagged at once, before the program's next poll |
+| 9 | The argon ran 123 s with the lid open in the cool-down (3 trials of 10,000), against the 2-min rule. The count started at the poll that first saw the lid open, which is up to 2 s late there. Not a hazard, but past the rule | The count starts at the poll before, and runs to the poll that sees the lid closed. So it is never short, and the argon shuts by 2 min of real open time plus one poll |
+
+Two more were mistakes in the campaign, now fixed there. The 10,000-trial run's three other flags were a lid opened
+again in a hold whose 2 min were used up, flagged before the program's next poll (which shut the argon). And the
+simulated person resumed the first run's program rather than the take-up's, so a take-up's hold was never resumed: 5
+of those take-ups ended in HOLD_TIMEOUT, 2 in the 2,000-trial run.
 
 ## 5. What the simulation can't tell
 

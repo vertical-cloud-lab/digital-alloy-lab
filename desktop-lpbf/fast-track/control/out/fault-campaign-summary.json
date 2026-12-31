@@ -5,7 +5,7 @@
  "decision_20_misses": 0,
  "false_o2_faults": 0,
  "crashes": 0,
- "wall_s": 286.8,
+ "wall_s": 279.4,
  "faults_by_kind": {
   "lid": 878,
   "link": 851,
@@ -49,8 +49,7 @@
   "lid in the take-up": 145,
   "then fault INTERLOCK_OPEN": 158,
   "estop in the take-up": 124,
-  "then complete": 12,
-  "then fault HOLD_TIMEOUT": 2
+  "then complete": 14
  },
  "worst_reaction_s": {
   "move after the lid opened": 0.05,
@@ -68,15 +67,15 @@
   "now-no-hold": 120.0
  },
  "counts": {
-  "EMON": 1498,
+  "EMON": 1500,
   "estop under 1 s (may fall between two polls)": 45,
   "lid under 1 s (may fall between two polls)": 37,
   "link under 5 s, not seen (the node didn't trip)": 20,
-  "list start": 3489,
-  "resume asked again": 116,
+  "list start": 3492,
+  "resume asked again": 117,
   "stage command with K8 out, not yet seen (it fails)": 41,
-  "stage home": 3562,
-  "stage move_abs": 13591
+  "stage home": 3566,
+  "stage move_abs": 13603
  },
  "by_variant": {
   "now": {
