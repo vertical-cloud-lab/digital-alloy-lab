@@ -12,12 +12,12 @@ and Python 3.9+ (standard library only).
 
 Examples:
   # Find the threads with the search API, then list the person's events.
-  python timeline.py --login ronnie-guymon --search-repo vertical-cloud-lab/caliber
+  python timeline.py --login <login> --search-repo <owner>/<repo>
 
   # Or name the threads yourself (issue and PR numbers both work).
-  python timeline.py --login gage-erickson --bot-replies --commits \
-      --thread vertical-cloud-lab/digital-alloy-lab#219 \
-      --thread vertical-cloud-lab/digital-alloy-lab#269
+  python timeline.py --login <login> --bot-replies --commits \
+      --thread <owner>/<repo>#<number> \
+      --thread <owner>/<repo>#<number>
 
 The output is a Markdown table on stdout (or --format tsv / json). It holds
 unredacted excerpts, so treat it as working material, not as something to
