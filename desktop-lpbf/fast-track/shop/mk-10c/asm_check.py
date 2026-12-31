@@ -2,11 +2,12 @@
 """MK-10c in FT-1's assembly: the lens and head, the beam tube (MK-10a as bought), the Wiegmann box and its lid's
 full swing, the set screws' key, straight paths for laser light, and where the beam tube's switches can go.
 
-    python3 -P asm_check.py          # asm.json beside this file, renders in img/; about 5 minutes
+    python3 -P asm_check.py          # asm.json beside this file; about 5 minutes
+    (switch_figure.py draws img/switches_on_the_lid.png from the same scene)
 
-Needs CadQuery, trimesh, python-fcl, embreex, pyvista (renders, under xvfb-run). FT-1's parts come from this branch's
-cad/ft_model.py, built once and cached by ../box-feet/feet_geom.py (ft1_parts), and the Wiegmann box from the maker's
-STEP (feet_geom.box_step(): AutomationDirect's public file, sha256 checked, not committed).
+Needs CadQuery, trimesh, python-fcl and embreex (switch_figure.py also needs pyvista). FT-1's parts come from this
+branch's cad/ft_model.py, built once and cached by ../box-feet/feet_geom.py (ft1_parts), and the Wiegmann box from the
+maker's STEP (feet_geom.box_step(): AutomationDirect's public file, sha256 checked, not committed).
 
 What this changes from the model as drawn, for the checks only (the model itself is not edited):
 - The LINOS lens and its protective glass are put 4.6 mm lower than ft_model draws them. ft_model's levels() seat the

@@ -14,6 +14,7 @@ Michael Keyes looks over this drawing and its setups, and the lens's ring is mea
 | [`MK-10c.step`](MK-10c.step) | The finished piece, 444 g. Each toleranced size is drawn at the middle of its band. Until Blank A is filled in, the bore is drawn for the datasheet's Ø119.8 ring (Ø121.35). The set-screw holes are drawn at the tap drill's size (Ø3.3). The drawing governs |
 | [`mk10c.py`](mk10c.py) | Makes both, plus [`checks.json`](checks.json) |
 | [`asm_check.py`](asm_check.py), [`asm.json`](asm.json) | The collar checked in the machine's model: fits, the lid's swing, light paths, key access, the half-shells sliding off, and where the switches go |
+| [`switch_figure.py`](switch_figure.py) | Draws [`img/switches_on_the_lid.png`](img/switches_on_the_lid.png) from the same model: where the switches go |
 | [`cam10c.py`](cam10c.py) | Writes the three programs, the fixtures and the simulator's job |
 | [`programs/`](programs/) | `A.nc` (O11041) and `B.nc` (O11042) for the DM-1, and `C.nc` (O31041) for the VF-4 and its rotary. They have new program numbers so they can't be confused with PR 504's |
 | [`sim/`](sim/) | The simulation of all three setups: [`sim/out/sim.md`](sim/out/sim.md) is the report, and `sim/out/stills/` and the video show it |
@@ -149,7 +150,11 @@ nothing to do with this collar. They are left off MK-10c:
   for a switch on a fixed mount, and the collar is held only by nylon-tip set screws.
 - How each half-shell carries its key depends on decision 4, which is still open.
 
-**Where they go instead: on the lid, behind the tube.** Both switches lie on the lid's top, 2.5 mm behind the window
+**Where they go instead: on the lid, behind the tube.**
+
+![The two switches on the lid behind the tube: from behind, from above, and from +x with the lid at 21 deg](img/switches_on_the_lid.png)
+
+Both switches lie on the lid's top, 2.5 mm behind the window
 flange (y 56 to 152, x ±6 to ±37, z 165 to 196). Each lies on its side, with its long axis along y, its head toward
 the tube, and the key slot in the head's face looking out (+x for the +x half-shell's switch). They can stand back to
 back on one 12 mm plate or angle along the lid's center line. Their own M4 through holes go into the plate, and the
