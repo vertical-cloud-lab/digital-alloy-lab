@@ -77,6 +77,14 @@ LID_STATES = frozenset({S.PURGE, S.HEAT, S.HOME, S.READY, S.DONE} | LAYER)
 K1_PICKUP_S = 1.0       # the heater contactor's feedback (K1_ON) is not asked about for this long after HEAT_EN goes on
 
 
+# C-01: the monitoring thermocouples that may be marked absent (Thermal.absent_tcs), and what then isn't watched
+TC_ABSENT_OK = {"window": "the window ring's temperature (WINDOW_WARM, WINDOW_HOT; its temperature switches stay in "
+                          "the chain)",
+                "beam_tube": "the beam tube's temperature (STRAY_BEAM; its temperature switches stay in the chain)",
+                "box_air": "the box air's temperature (BOX_AIR_HOT: the stages are rated 50 C)",
+                "stage": "the recoater stage body's temperature (logged only)"}
+
+
 MAX_PROPOSALS = 64                                  # more for one layer than a planner should send: none is considered
 
 
@@ -381,6 +389,8 @@ class Supervisor:
         if lost:
             raise Fault(lost[0][1], f"{lost[0][0]} signal lost (4-20 mA loop below 3.6 mA)", t)
         for k in ("plate_C", "block_C", "window", "beam_tube", "box_air", "stage"):
+            if k in th.absent_tcs:          # C-01: no probe on that channel yet (Thermal.absent_tcs)
+                continue
             if s[k] is None or math.isnan(s[k]):
                 raise Fault(Code.TC_OPEN, f"thermocouple '{k}' open", t)
         hot = max(s["plate_C"], s["block_C"])
@@ -1025,12 +1035,24 @@ class Supervisor:
         self.log.event("info", "CONNECTED", "scan card, laser, I/O node"
                        + (", PicoScope" if self.m.recorder is not None and self._rec_ok else ""))
 
+    def _absent_tcs(self) -> None:
+        """C-01: a monitoring thermocouple marked absent is named in the log at each start, with what isn't watched."""
+        absent = tuple(self.cfg.thermal.absent_tcs)
+        bad = [k for k in absent if k not in TC_ABSENT_OK]
+        if bad:
+            raise Fault(Code.TC_OPEN, f"thermocouple(s) {bad} can't be marked absent: only {sorted(TC_ABSENT_OK)} "
+                                      "(the plate's and the block's are the heater controllers')", self.clock.now())
+        for k in absent:
+            self._warn(f"TC_ABSENT_{k.upper()}", f"thermocouple '{k}' marked absent (Thermal.absent_tcs, C-01): "
+                                                 f"{TC_ABSENT_OK[k]} isn't watched")
+
     def startup(self, resume_layer: Optional[int] = None) -> None:
         """Purge, heat, home hot, arm. resume_layer k (issue 490): after a hold, or from the state file, the piston
         goes to layer k's height instead of the build start (never above it: a part is on the plate)."""
         g, th, mo = self.cfg.gas, self.cfg.thermal, self.cfg.motion
         t0 = self.clock.now()
         why = "start-up" if resume_layer is None else f"the resume of layer {resume_layer}"
+        self._absent_tcs()
         self._await_stages_power(why)   # PR 675's K8: out after an E-stop and at power-up until STAGES ON
         # before the first poll, whose stage check would fault on them (issue 490 review)
         self._clear_latches(why)

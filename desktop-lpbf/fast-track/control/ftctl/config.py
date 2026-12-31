@@ -135,6 +135,11 @@ class Thermal:
     block_offset_K: float = 0.0         # block set point = plate set point + this during the build (study option:
                                         # -20 K moves the plate-block gap by 23.6e-6/K x 20 K x 40 mm / 2 = 9 um radial)
     soft_limit_C: float = 225.0         # supervisor's plate/block over-temperature fault (estimate)
+    # audit 7 C-01 (fixes.md): monitoring thermocouples marked absent (no probe on that MCC 134 channel yet), which the
+    # supervisor then doesn't read: any of "window", "beam_tube", "box_air", "stage". Its first reading otherwise stops
+    # the run with TC_OPEN on an empty channel. The Jan 4 list buys the four (MON6-TC, MON6-PROBE); the stage's patch
+    # has a 14-week maker lead. The plate's and the block's are the controllers' and can't be marked absent
+    absent_tcs: Tuple[str, ...] = ()
     limit_C: float = 240.0              # CN708 latching limit on its own thermocouple, opens K2 (estimate)
     box_air_hold_C: float = 45.0        # hold between layers above this: Zaber stages are rated 0-50 C
     box_air_resume_C: float = 42.0

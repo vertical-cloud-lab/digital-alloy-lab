@@ -114,6 +114,9 @@ def cmd_simulate(a):
         g = cfg.gas
         print(f"no percent O2 sensor: the trace cell opens {g.timed_trace_open_s():.0f} s into the purge; "
               f"the vent is timed, {g.timed_vent_s() / 60:.0f} min")
+    if getattr(a, "absent_tc", None):  # C-01: channels with no probe yet; the simulated ones read open too
+        cfg.thermal = replace(cfg.thermal, absent_tcs=tuple(a.absent_tc))
+        print(f"thermocouple(s) marked absent: {', '.join(a.absent_tc)} (their channels read open)")
     if getattr(a, "low_between_scans", False):
         cfg.argon_low_between_scans = True
     if getattr(a, "laser", None):
@@ -147,6 +150,7 @@ def cmd_simulate(a):
         layers = [k for k in layers if k >= a.first_layer] if not getattr(a, "layer_list", None) else a.layer_list
     clock = SimClock(speed=a.speed)
     m = make_sim_machine(cfg, clock, prog.timing(), seed=a.seed, recorder=getattr(a, "recorder", False))
+    m.world.tc_open.update(cfg.thermal.absent_tcs)      # no probe on them: the channel reads open, as on the machine
     out = pathlib.Path(a.out)
     log = BuildLog(out, clock, a.name)
     env = None
@@ -355,6 +359,9 @@ def main(argv=None):
     s.add_argument("--no-pct", action="store_true",
                    help="no percent O2 sensor on the exhaust (G6 waits under the $35,000 cap, issue 544): the trace "
                         "cell opens on time and the vent is timed")
+    s.add_argument("--absent-tc", action="append", choices=("window", "beam_tube", "box_air", "stage"),
+                   help="a monitoring thermocouple with no probe yet (C-01; Thermal.absent_tcs): not read, and its "
+                        "simulated channel reads open. Repeat for more")
     s.add_argument("--low-between-scans", action="store_true",
                    help="once-through: low argon flow whenever the laser is off (#426)")
     s.add_argument("--fault", action="append", help=f"NAME@T or NAME@layerK; names: {', '.join(FAULTS)}")
