@@ -71,12 +71,10 @@ Repeat <good run> exactly, then change one thing per run:
 <!-- Where each piece of evidence lives, one line each; then the method's limits and what was left undone. -->
 - `<folder or file>`: <what it holds>
 - <limit, or something left undone>
-
-### Scoring (added when the next runs report)
-<!-- Each claim and checklist item, what happened, and supported, refuted, not tested or unanswered. -->
-| Item | What happened | Status |
-|---|---|---|
 ````
+
+Leave scoring out of the first answer. When the next runs report, add a "Scoring" section to it: each claim and
+checklist item, what happened, and supported, refuted, not tested or unanswered.
 
 ## Examples from the worked example
 
