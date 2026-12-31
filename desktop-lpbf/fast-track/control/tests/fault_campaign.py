@@ -25,7 +25,8 @@ What is checked, all the while (Monitor):
   pressed, and within the node's watchdog plus REACT_S of the link dropping. It stays off until the resume's SAFETY
   RESET (decision 20 (c)), or to the end of the run if the build ends. Not required: a lid or an E-stop over in under
   SEE_S, which can fall between two polls (counted), or one the program can't see because the link is down (then the
-  node's watchdog has the deadline).
+  node's watchdog has the deadline); nor a link drop over before the node's watchdog that the program didn't see (no
+  fault while it lasted): the node didn't trip, so nothing was lost (counted; the take-up's 2 s waits found it).
 - FIRE: EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, or in
   a hold before its resume; and no list is started with the stages' power out or a stage's position unknown.
 - GAS: in a hold and in the cool-down, the argon is shut once the lid has been open for Hold.lid_gas_s (counted over
@@ -149,6 +150,8 @@ class Monitor:
         self.violations = []
         self.lid_since = self.estop_since = self.link_since = None
         self.causes = []                     # [since, due, why, kind, react]: the heaters off by due, to the resume
+        self.n_faults = 0                    # faults the program has logged
+        self.link_faults = 0                 # ... when the link dropped
         self.cold_flagged = False
         self.unhomed = set()                 # axes that have lost their position (K8) and not been homed since
         self.k8 = True
@@ -214,6 +217,8 @@ class Monitor:
         event = sup.log.event
 
         def ev(kind, code="", text="", **data):
+            if kind == "fault":
+                self.n_faults += 1
             if kind == "fault" and data.get("held"):
                 self.hold, self.hold_lid_s, self.gas_flagged = True, 0.0, False
             if kind == "hold" and code == "RESUME":
@@ -268,10 +273,10 @@ class Monitor:
                 why += " (the link down: the Pi's watchdog)"
         self.causes.append([t, due, why, kind, None])
 
-    def _brief(self, kind, since):
+    def _brief(self, kind, since, what=None):
         """A lid or an E-stop over in under SEE_S may fall between two polls (the hold's are 1 s apart): it isn't
         required to be seen. The chain it opened stays open until SAFETY RESET, so the laser can't fire after it."""
-        self.stats[f"{kind} under {SEE_S:g} s (may fall between two polls)"] += 1
+        self.stats[what or f"{kind} under {SEE_S:g} s (may fall between two polls)"] += 1
         self.causes = [c for c in self.causes if not (c[3] == kind and c[0] == since)]
 
     # ------------------------------------------------------------------ the world, each step
@@ -294,13 +299,18 @@ class Monitor:
                 self._brief("estop", self.estop_since)
             self.estop_since = None
         if not io.link_ok and self.link_since is None and self.exited is None:
-            self.link_since = t0
+            self.link_since, self.link_faults = t0, self.n_faults
             for c in self.causes:
                 if c[0] > t0 - SEE_S and c[4] is None:      # begun just before the link went: perhaps never seen
                     c[1] = max(c[1], t0 + WATCHDOG_S + REACT_S)
                     c[2] += " (the link down: the Pi's watchdog)"
             self._need_cold(t0, WATCHDOG_S + REACT_S, "the link dropped", "link")
         elif io.link_ok:
+            if (self.link_since is not None and t0 - self.link_since < WATCHDOG_S
+                    and self.n_faults == self.link_faults):
+                # back before the node's watchdog, and not seen (between two of the 1-2 s polls of a gate, a hold, the
+                # cool-down or a take-up's wait): the node dropped nothing, and the program has nothing to hold for
+                self._brief("link", self.link_since, f"link under {WATCHDOG_S:g} s, not seen (the node didn't trip)")
             self.link_since = None
         if self.k8 and not w.k8:
             self.unhomed |= {"piston", "recoater"}

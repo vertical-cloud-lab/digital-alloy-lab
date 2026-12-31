@@ -14,7 +14,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`ftctl/`](ftctl/) | the supervisor package (below); [`ftctl/machine.py`](ftctl/machine.py) runs it on the machine (§16.4) |
 | [`ports.example.toml`](ports.example.toml) | where each device is, for the commands on the machine (every one `"sim"` here) |
 | [`pr505-commands.md`](pr505-commands.md) | a command for each of PR 505's 16 procedure steps |
-| [`fault-campaign.md`](fault-campaign.md) | 2,000 simulated builds with the lid, the E-stop, the link and K8 at random moments (§16.5) |
+| [`fault-campaign.md`](fault-campaign.md) | 2,000 simulated builds and 388 take-ups, with the lid, the E-stop, the link and K8 at random moments (§16.5) |
 | [`tests/`](tests/) | pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
@@ -1439,6 +1439,12 @@ hold code). The cases are in `tests/test_k8_stages_power.py`.
   the program doesn't count it as a fault. `simulate --now --no-pct --absent-tc stage` runs from the purge to the vent.
 - **Decision 5 is still open,** so both cases run: `--no-pct` (no percent O₂ sensor, a timed vent) and the default
   (the sensor fitted). The defaults are unchanged.
+- **A cost of the no-sensor case, for decision 5.** Without the sensor, the trace cell can't tell an inert box from a
+  cell that isn't sampling. Its check holds only for a purge that starts from air. So a resume or a take-up whose
+  cell was shut (a hold with the lid open over 2 min, or any take-up) first lets the plate cool under 60 °C on the
+  idle flow, vents the box 7 min, and then purges (`Supervisor._air_first`). In the simulation that adds 52 min to a
+  take-up straight after a fault, 45 of them the plate cooling from 200 °C, and 7 min once the plate is cold. With
+  the sensor fitted, the purge starts at once. The fault campaign found this (`fault-campaign.md`, finding 7).
 - **Decision 22** is the same: `--no-di` runs without the input module, and the default has it.
 
 ### 16.4 The commands for the machine (`ftctl/machine.py`)
@@ -1468,15 +1474,19 @@ That file asks whether Sterling wants that exception.
 ### 16.5 The fault campaign
 
 [`fault-campaign.md`](fault-campaign.md) covers 2,000 simulated builds, with the lid, the E-stop, the link and K8
-dropped at random moments, in five variants. Nothing moved, heated or fired when it shouldn't have. The campaign
-found six other things, and all six are fixed:
+dropped at random moments, in five variants, and the take-ups of the builds that ended. Nothing moved, heated or
+fired when it shouldn't have. The campaign found eight other things, and all eight are fixed:
 
 1. a list could start up to 0.5 s after K8 dropped;
 2. the argon ran with the lid open in the cool-down;
 3. with the link down, the argon ran into an open box (the Pi node now shuts it);
 4. a lost link at a write was named INTERNAL_ERROR;
 5. K8 lost in the drag check was named STROKE_LOAD;
-6. a lapsed resume was never asked for again, a fault of the simulated person.
+6. a lapsed resume was never asked for again, a fault of the simulated person;
+7. without the percent sensor, a take-up or a late resume from an inert box ended on a false O2_HIGH (it now vents
+   first, §16.3);
+8. without it, a resume after the O2_HIGH for a cell that isn't sampling skipped the cell's check and printed (the
+   verdict now shuts the cell, so each resume checks it again).
 
 `tests/test_fault_campaign.py` runs 100 trials of the campaign, and has a case for each finding.
 

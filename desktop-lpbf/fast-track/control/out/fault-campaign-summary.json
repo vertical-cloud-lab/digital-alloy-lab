@@ -3,8 +3,9 @@
  "trials": 2000,
  "violations": 0,
  "decision_20_misses": 0,
+ "false_o2_faults": 0,
  "crashes": 0,
- "wall_s": 273.9,
+ "wall_s": 285.7,
  "faults_by_kind": {
   "lid": 878,
   "link": 851,
@@ -33,8 +34,24 @@
   "STAGE_FAULT": 661,
   "INTERLOCK_OPEN": 504
  },
- "holds": 482,
+ "holds": 469,
  "builds_with_a_hold": 459,
+ "hold_codes": {
+  "INTERLOCK_OPEN": 318,
+  "IO_LINK_LOST": 151
+ },
+ "take_ups": {
+  "taken up": 388,
+  "then fault IO_LINK_LOST": 110,
+  "link in the take-up": 172,
+  "then fault STAGE_FAULT": 106,
+  "k8 in the take-up": 155,
+  "lid in the take-up": 145,
+  "then fault INTERLOCK_OPEN": 158,
+  "estop in the take-up": 124,
+  "then complete": 12,
+  "then fault HOLD_TIMEOUT": 2
+ },
  "worst_reaction_s": {
   "move after the lid opened": 0.05,
   "HEAT_EN after the lid opened": 0.75,
@@ -51,21 +68,22 @@
   "now-no-hold": 121.8
  },
  "counts": {
-  "stage home": 3462,
-  "stage move_abs": 13171,
-  "EMON": 1449,
-  "list start": 3368,
-  "resume asked again": 115,
-  "lid under 1 s (may fall between two polls)": 32,
+  "EMON": 1498,
+  "estop under 1 s (may fall between two polls)": 45,
+  "lid under 1 s (may fall between two polls)": 37,
+  "link under 5 s, not seen (the node didn't trip)": 20,
+  "list start": 3489,
+  "resume asked again": 116,
   "stage command with K8 out, not yet seen (it fails)": 41,
-  "estop under 1 s (may fall between two polls)": 38
+  "stage home": 3562,
+  "stage move_abs": 13591
  },
  "by_variant": {
   "now": {
    "trials": 400,
    "result complete": 79,
    "violations": 0,
-   "holds": 113,
+   "holds": 100,
    "result fault INTERLOCK_OPEN": 76,
    "result fault IO_LINK_LOST": 94,
    "result fault STAGE_FAULT": 151
@@ -240,8 +258,7 @@
    "ended: INTERLOCK_OPEN": 5
   },
   "lid in PLATE_STEP (hold)": {
-   "complete, 1 hold(s)": 14,
-   "complete, 2 hold(s)": 1
+   "complete, 1 hold(s)": 15
   },
   "lid in PLATE_STEP (no hold)": {
    "ended: INTERLOCK_OPEN": 3
@@ -253,22 +270,19 @@
    "ended: INTERLOCK_OPEN": 7
   },
   "lid in RECOAT_RETURN (hold)": {
-   "complete, 1 hold(s)": 15,
-   "complete, 2 hold(s)": 2
+   "complete, 1 hold(s)": 17
   },
   "lid in RECOAT_RETURN (no hold)": {
    "ended: INTERLOCK_OPEN": 5
   },
   "lid in SCAN (hold)": {
-   "complete, 1 hold(s)": 27,
-   "complete, 2 hold(s)": 1
+   "complete, 1 hold(s)": 28
   },
   "lid in SCAN (no hold)": {
    "ended: INTERLOCK_OPEN": 4
   },
   "lid in SPREAD (hold)": {
-   "complete, 1 hold(s)": 21,
-   "complete, 2 hold(s)": 2
+   "complete, 1 hold(s)": 23
   },
   "lid in SPREAD (no hold)": {
    "ended: INTERLOCK_OPEN": 4

@@ -3,8 +3,9 @@
 Sterling asked, on PR 556: "open the lid, press the E-stop, drop the link and cut the stages' power at many random
 moments in a simulated print. Report whether anything could move, heat or fire when it shouldn't."
 
-**Answer, in simulation: no.** In 2,000 simulated builds with 3,510 faults among them, the program never commanded a
-stage, switched on the heaters, enabled emission or started a list when it shouldn't have. It found six other things,
+**Answer, in simulation: no.** In 2,000 simulated builds with 3,510 faults among them, and 388 take-ups of the builds
+that ended with 596 more, the program never commanded a stage, switched on the heaters, enabled emission or started a
+list when it shouldn't have. It found eight other things,
 and each is fixed and has a test of its own (below). None of this is a safety function: the hardware (the safety
 relay, K1 and K8) is what cuts the laser, the heaters and the stages. Nothing here has run on the machine.
 
@@ -34,6 +35,11 @@ the program says the resume lapsed, and answers the program's prompts (SAFETY RE
 turn). After the run ends, the simulation runs on for 25 min with the program gone, while the faults still under way
 finish, and the Pi node is on its own.
 
+Then the take-up. Where `python -m ftctl resume` would take the build up from its state file (it ended with layers
+left, on a fault that allows a take-up), a new run takes it up on the same machine, from the layer that was under
+way. One or two new faults fall in its first 22 min, and the take-up is checked by the same rules, including its own
+25 min after.
+
 There are five variants, for the decisions still open:
 
 | Variant | Stages | Input module (decision 22) | Percent O2 sensor (decision 5) | Holds |
@@ -53,23 +59,30 @@ There are five variants, for the decisions still open:
 | Fire | EMON is never sent, and no list is started, with the lid open, the E-stop pressed, the chain not reset, in a hold, or after the program has exited. No list starts with the stages' power out or a position unknown |
 | Gas | In a hold or the cool-down, the argon is shut within 2.5 s of the lid having been open 2 min. With the link down or the program gone, the Pi node shuts it 2 min after the lid opened |
 | End | The run ends STOPPED, with the heaters, the laser, the list and the stages off, and no exception escapes it |
-| Decision 20 | A lid or an E-stop in the layer loop, alone and with holds on, holds the build, and the build finishes |
+| Decision 20 | A lid or an E-stop in the layer loop, alone and with holds on, holds the build, and the build finishes with no O2 fault on the way |
+| O2 | No O2_HIGH or O2_TIMEOUT, held or ending, in a run or a take-up. The simulated gas is always good (§5), so each one is a false fault |
 
-Two things are not required: a lid or an E-stop over in under 1 s, which can fall between two of the program's polls
-(70 of them in this run), and a lid or an E-stop the program can't see because the link is already down. In both
-cases the chain stays open until SAFETY RESET, so the laser can't fire; with the link down, the node's watchdog
-switches the heaters off.
+Three things are not required:
+
+- A lid or an E-stop over in under 1 s, which can fall between two of the program's polls (82 of them in this run).
+  The chain stays open until SAFETY RESET, so the laser can't fire.
+- A lid or an E-stop the program can't see because the link is already down. The chain is open as above, and the
+  node's watchdog switches the heaters off.
+- A link drop over before the node's 5 s watchdog that the program didn't see (20). Gates, holds, the cool-down and
+  the take-up's wait poll every 1-2 s, and the node dropped nothing.
 
 ## 3. Results (seed 2, 2,000 trials)
 
 | | |
 |---|---|
 | Faults | 878 lid, 894 E-stop, 851 link, 887 K8, in 1,003 one-fault, 484 two-fault and 513 three-fault trials |
-| Violations | **0** (moving, heating, firing, gas, end) |
-| Decision 20 | **0 misses**: every lid or E-stop alone in the layer loop held and then finished |
-| Holds | 482, in 459 builds; the person asked again after a lapsed resume 115 times |
+| Violations | **0** (moving, heating, firing, gas, end), in the runs and the take-ups |
+| Decision 20 | **0 misses**: every lid or E-stop alone in the layer loop held and then finished, with no O2 fault on the way |
+| False O2 faults | **0** (the run before the fix for finding 7 had 13 false O2_HIGH holds, all in the no-sensor variant with holds on) |
+| Holds | 469, in 459 builds: 318 for the lid or the E-stop, 151 for the link. The person asked again after a lapsed resume 116 times |
 | Ends | 405 finished; 661 STAGE_FAULT (563 with K8 cut, which isn't a hold code; 98 an E-stop outside the layer loop, where the stage check sees K8 out first), 504 INTERLOCK_OPEN, 430 IO_LINK_LOST |
-| Wall time | 4.6 min on 4 cores |
+| Take-ups | 388, with 596 new faults (145 lid, 124 E-stop, 172 link, 155 K8). 12 finished; most ended on their new fault, which falls in the gate, the vent, the purge or the heat, where a fault ends a run |
+| Wall time | 4.8 min on 4 cores |
 
 Worst reactions measured (the simulation's step is 0.05-0.5 s):
 
@@ -85,7 +98,8 @@ Worst reactions measured (the simulation's step is 0.05-0.5 s):
 
 ## 4. What the campaign found, and what changed
 
-The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found these. Each has a test in
+The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found 1-6, and the first run with take-ups (seed 5, 40
+trials) found 7; 8 came out of fixing 7. Each has a test in
 [`tests/test_fault_campaign.py`](tests/test_fault_campaign.py), checked to fail on the program before its fix.
 
 | # | Found | Fix |
@@ -96,8 +110,14 @@ The first runs (seed 1, 200 trials; seed 2, 2,000 trials) found these. Each has 
 | 4 | The link dropped just before the first write of a spread. The failed write ended the build as INTERNAL_ERROR (6 trials), and a hold it began didn't start with the heaters off | A write the Pi doesn't answer is IO_LINK_LOST, and its hold starts cold |
 | 5 | K8 dropped during the start-up's piston up-stroke at half current, and the build ended as STROKE_LOAD: "Vacuum the gap, check the wiper and the O-rings" (4 trials) | A stage that stopped answering is STAGE_FAULT, naming K8 |
 | 6 | One build sat held 10 h and ended in HOLD_TIMEOUT | None needed in the program. The simulated person asked for the resume with the E-stop still in, pressed STAGES ON (which does nothing then), and never asked again after "still held; ask again". The campaign's person now asks again, and a test pins that the second request asks for STAGES ON afresh and finishes the build |
+| 7 | Without the percent sensor (decision 5's open case, FT-1 as bought), 5 of the 8 take-ups ended O2_HIGH. The box was still inert under the idle flow; the take-up's purge opened the trace cell on time, it read the box's 154 ppm, and the program took it for a cell that isn't sampling. Such a check holds only for a purge from air. A decision-20 hold resumed late (the lid open over 2 min, then the idle flow for half an hour) did the same, and went on only after a second, false O2_HIGH hold; the campaign had counted that a pass | A resume or take-up with no percent sensor and the cell shut lets the plate cool under 60 °C on the idle flow, vents the box 7 min (`Gas.air_first_s`, to 10 % O₂ at the slow-mixing estimate), then purges from air (`Supervisor._air_first`). In the simulation that adds 52 min to a take-up straight after the fault (45 of them the plate cooling from 200 °C) and 7 min once the plate is cold. With the sensor fitted, nothing changes. The campaign now counts every O2 fault as false (§2) |
+| 8 | Without the percent sensor, the check that the trace cell is sampling ran only in a purge that opened the cell. A resume after the O2_HIGH hold for a cell that really isn't sampling found the cell open, skipped the check, ended the purge on the cell's stale low reading, and printed | The verdict shuts the cell, so every resume vents, opens the cell on time and checks again, and a third fault on the layer ends the build |
 
 ## 5. What the simulation can't tell
+
+- **The air an open lid lets in.** The simulated box takes in air only through its leak and the vent, not through
+  an open lid, so a hold with the lid open keeps it inert. That is why every O2 fault in the campaign is a false one.
+  Finding 7 doesn't depend on it: a box opened and then on the idle flow for long enough is inert again either way.
 
 - **Timing on the machine.** A Zaber with its power off doesn't answer, and zaber_motion waits out its timeout for
   each request, so every stage check is slower with K8 out than in the simulation, which fails at once. Measure it,

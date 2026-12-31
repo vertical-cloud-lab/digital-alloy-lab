@@ -2,8 +2,8 @@
 
 Sterling's request: "open the lid, press the E-stop, drop the link and cut the stages' power at many random moments in
 a simulated print. Report whether anything could move, heat or fire when it shouldn't." tests/fault_campaign.py holds
-the rules each trial is checked against; fault-campaign.md has the full run (2,000 trials). This runs 100 trials of
-another seed, in ten parts so the workers share them.
+the rules each trial is checked against; fault-campaign.md has the full run (2,000 trials, each with the take-up of a
+build that ended). This runs 100 trials of another seed, in ten parts so the workers share them.
 """
 import json
 import pathlib
@@ -26,6 +26,7 @@ def test_nothing_moves_heats_or_fires_when_it_shouldnt(part, tmp_path):
     bad = [(r["variant"], r["seed"], r["faults"], v) for r in res["trials"] for v in r["violations"]]
     assert not bad, bad[:5]
     assert not res["summary"]["decision_20_misses"], res["summary"]["decision_20_misses"][:5]
+    assert not res["summary"]["false_o2_faults"], res["summary"]["false_o2_faults"][:5]
     assert all(r["crash"] is None for r in res["trials"])
 
 
