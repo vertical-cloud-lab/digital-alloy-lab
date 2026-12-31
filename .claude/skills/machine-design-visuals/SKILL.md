@@ -72,6 +72,8 @@ pictures last, from checks that already pass.
 - Before computing, write each check's criterion with a number and a source (datasheet limit, code, rule of
   thumb, stated as such). Put it in the results table next to the result. A criterion picked after seeing the
   result tends to move to meet it.
+- Keep the criteria in the parameter source and let the script compute each verdict from result and
+  criterion. A typed-in PASS goes stale after a change, just like a typed-in number.
 - Turn vague requirements into checks with thresholds: "nothing collides" becomes "no two bodies closer than
   1.5 mm at any frame of any motion"; "safe to touch" becomes "outer skin at or below 60 C at steady state".
 - A criterion borrowed from the literature must fit your material and regime. In the example, a published
@@ -108,6 +110,8 @@ pass, fail or marginal. Then:
 - a go/no-go and the changes in priority order;
 - what was not checked, and what to measure at first use (first heat, first pressurization, first motion)
   before trusting the model.
+
+Write it for someone who hasn't seen these instructions: don't cite this skill or its reference files.
 
 ## Pictures that show a check
 
