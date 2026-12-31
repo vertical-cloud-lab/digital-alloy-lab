@@ -11,7 +11,10 @@ Visit 1: Audrey Christiansen, Dec 29 (Provo time), on the Dec 24 printout (the t
 annotated in blue and posted on PR 647 on 2026-12-30 UTC. Her photos came separately (atomizer_measurements.zip);
 photo_readings_2026-12-29.md reads them, and what they settle is folded in below. Her answers to the questions
 the photos left open came on 2026-12-30 (ANSWERS below): stay out of everything right of the couplings, from the
-couplings down to the floor, and every height at Mark A is to the concrete.
+couplings down to the floor, and every height at Mark A is to the concrete. Her finished post of 2026-12-31 UTC
+(Dec 30 in Provo) answers the rest: the rails' 460 and 205 are to their inside faces, remeasured 463 and 205; E3 is
+compressed air; E6 is the touchscreen, installed, on a swing arm. It came with a photo of the hoses from the right
+and 13 photos of the touchscreen's arm, read in photo_readings_2026-12-30.md.
 """
 
 import json
@@ -107,9 +110,14 @@ ANSWERS = [
     ("5", "Was the 246 mm to the concrete? Where does the mat start?", "yes: every height at Mark A is to the "
      "concrete; \"adjust for the mat accordingly\". Where the mat starts: still open"),
     ("6", "A photo of the hoses from the side or above", "the closer hose hangs in the plane through the axis (the "
-     "0° line); the other is in the stay-out zone. The photo didn't come through, and isn't needed now"),
-    ("7", "The rails' 460 and 205: inside faces or centers?", "still open"),
-    ("8, 9", "E3's copper line: ground or gas? E6: the touchscreen?", "still open"),
+     "0° line); the other is in the stay-out zone. The photo came with her finished post, \"in case we have to "
+     "revisit it later\" ([`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md), photo F)"),
+    ("7", "The rails' 460 and 205: inside faces or centers?", "inside faces; remeasured, about **463** and 205. The "
+     "670 between the feet is a little more because of the soft feet"),
+    ("8", "E3's copper line: ground or gas?", "**compressed air** into the atomizer: not a ground"),
+    ("9", "E6: the touchscreen the sheet calls \"not yet installed\"?", "yes, it's the touchscreen, and it is "
+     "installed; the note meant some camera screens that aren't. It's on a swing arm, so its distance from Mark A "
+     "varies (13 photos of the arm: photos G-L)"),
 ]
 
 # The readings as numbers (mm), for the checks and the plan
@@ -119,7 +127,8 @@ M = dict(
     chamber_front_y=-120.0, chamber_bot_above_face=179.0,
     handles_drop=90.0, underside_w=240.0, handles_swing=180.0,
     cabinet_front_y=148.0, cabinet_bot=134.0,
-    rail_left_x=-460.0, rail_right_x=205.0, rail_top=134.0, rail_bot=92.0, rail_front_y=4.0,
+    # the rails' inside faces (Dec 30: 460 and 205 were to the inside faces; 463 remeasured); rail_w is estimated
+    rail_left_in=-463.0, rail_right_in=205.0, rail_w=40.0, rail_top=134.0, rail_bot=92.0, rail_front_y=4.0,
     tower_cable_low=620.0,
     wall_left_x=-3685.0, wall_right_x=1730.0, ceiling_over_top=1140.0, height_as_written=6603.0,
     outlet=(-1100.0, 1150.0, 400.0), red_switch=(-1200.0, 970.0, 510.0),
@@ -127,7 +136,14 @@ M = dict(
     door_swing_r=300.0,
     # Dec 30: the stay-out zone is right of the coupling's closest edge, from the couplings down to the floor
     stay_out_x=65.97, coupling_bot_below_face=63.0, hose_near_x=166.0, hose_d=18.0,
+    # Dec 30 photos G-L (photo_readings_2026-12-30.md): the touchscreen's swing arm, read off her tapes; heights are
+    # above the tape's lower end in photo H (the floor, or the base rail: question back 8)
+    hmi_plate_z=(1160.0, 1330.0), hmi_link1=200.0, hmi_link2=142.0, hmi_top_to_tilt=222.0, hmi_screen_h=300.0,
+    hmi_screen_d=59.0, red_rotary_z=(990.0, 1070.0),
 )
+# the rails' centers, as scene3d.py draws them (a box rail_w wide on each center)
+M["rail_left_x"] = M["rail_left_in"] - M["rail_w"] / 2      # -483
+M["rail_right_x"] = M["rail_right_in"] + M["rail_w"] / 2    # 225
 
 
 # ------------------------------------------------------------------------------------------------- checks
@@ -308,7 +324,7 @@ def plan(c):
     S.note(ax, v1, (M["wall_right_x"], 600, 160), "right wall, 1.73 m", (-60, -60), color=K_, fs=10)
     # the close-up
     for (m, t, d, col) in ((m_wk, "400 to the walkway", (-150, 10), R_), (m_cpl, "66 to the coupling", (150, 40), R_),
-                           (m_rl, "460 to the left rail", (-60, 45), R_), (m_cab, "148 to the cabinet", (-150, -10), R_),
+                           (m_rl, "463 to the left rail", (-60, 45), R_), (m_cab, "148 to the cabinet", (-150, -10), R_),
                            (m_face, "246: floor to KF face", (-170, -95), R_)):
         S.note(bx, v2, m, t, d, color=col, fs=11, weight="bold")
     S.note(bx, v2, (sum(S.RAILS["left"]) / 2, S.RAILS["y0"], S.RAILS["z"][1]), "the rails end 4 behind A", (-60, -80),
@@ -395,8 +411,9 @@ def write_md(c):
     w("5. **The side port is at 0°, with the couplings.** The KF clamp's wing nut already points the other way "
       "(left, 180°) in the design, and the whole left side stays free for the arm.\n")
     w(f"6. **More room than assumed in front and on the left.** The base rails end about 4 mm behind the axis "
-      f"(not 150 mm in front), and the left one is 460 mm out (not 388). The chamber's front is where the model "
-      f"put it (120 mm ahead), and its underside is 3 mm higher (179). The blue cabinet is 17 mm closer (148 "
+      f"(not 150 mm in front), and the left one's inside face is {-M['rail_left_in']:.0f} mm out (not 388; "
+      f"Dec 30: the 460 and 205 were to the inside faces, and 463 is remeasured). The chamber's front is where the "
+      f"model put it (120 mm ahead), and its underside is 3 mm higher (179). The blue cabinet is 17 mm closer (148 "
       f"behind), but nothing of the cup or support reaches past y {c['back_reach']:.0f}, which leaves "
       f"{c['cabinet_gap']:.0f} mm. The handles under the chamber come down to {c['handles_bottom']:.0f} mm above "
       f"the KF face, higher than the model's cone latches ({c['latch_bottom_cad']:.0f}), so the arm checks were "
@@ -406,6 +423,23 @@ def write_md(c):
       f"floor by your reading (179 + 980 above the KF face, 246 up), {-k['x']:.0f} mm left; the model has it "
       f"{kc['above_floor']:.0f} mm up and {-kc['x']:.0f} left. That fits the model's known 56 mm offset at the "
       "cone.\n")
+    p1, p2 = M["hmi_plate_z"]
+    reach = M["hmi_link1"] + M["hmi_link2"]
+    w(f"8. **The touchscreen is installed, on a swing arm (Dec 30).** E6 is the atomizer's touchscreen; the \"not "
+      "installed yet\" note meant some camera screens. It hangs on a two-link arm (a full-motion monitor mount) "
+      "bolted to the blue cabinet beside the chamber's round right end, with the red rotary switch on its yellow "
+      f"plate just below. From her tapes ([photos G-L](photo_readings_2026-12-30.md)): the wall plate spans about "
+      f"{p1 / 1000:.2f}-{p2 / 1000:.2f} m up (above the tape's lower end: question back 8); the first link (two "
+      f"parallel bars) is about {M['hmi_link1']:.0f} mm between pivots and the second about "
+      f"{round(M['hmi_link2'], -1):.0f}, so the screen's head swings up to about {round(reach, -1):.0f} mm from the "
+      f"wall plate's pivots; the screen is about {M['hmi_screen_h']:.0f} mm tall and "
+      f"{M['hmi_screen_d']:.0f} deep, its tilt pivot {M['hmi_top_to_tilt']:.0f} mm below its top edge. So there "
+      "is no one distance from Mark A: the screen can be swung toward whatever presses it. The Dec 24 arm study "
+      "drew it fixed on the far side and couldn't reach it; the new base study (waiting on F1) should take the "
+      "screen's swing into account. Still needed: where the wall plate is from Mark A (added to F7).\n")
+    w("9. **E3 is compressed air, not a ground (Dec 30).** The copper line into the cabinet's top is the "
+      "atomizer's air supply, so it isn't a ground point. F6 starts with the steel conduit (E4), or a ground stud "
+      "on the atomizer itself.\n")
     w("### Every reading\n")
     w("| Dec 24 item | Current item | What | Reading | The design assumed |")
     w("|---|---|---|---|---|")
@@ -415,10 +449,14 @@ def write_md(c):
     w("Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the current sheet. The cone "
       "flange's OD (74.0, 73.71, 73.7) is round to 0.3 mm and a KF-50 either way; it is 2 mm under Gage's 75.89 "
       "of Dec 4, perhaps a chord rather than a full diameter. Nothing in the catalog cup depends on it.\n")
+    w("Corrected since, by her answers of Dec 30: the rails' 460 and 205 are to their inside faces (463 remeasured), "
+      "and the touchscreen is installed (\"not installed yet\" meant some camera screens).\n")
     w("### Her answers, Dec 30\n")
     w("To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-"
       "for-audrey), where they're quoted). In short: the numbers to use for the hoses are the 65.97 mm and "
-      "\"blocked to the floor\"; the rest were steps toward them, or are for a place we won't go.\n")
+      "\"blocked to the floor\"; the rest were steps toward them, or are for a place we won't go. Her finished "
+      "post (late on Dec 30, Provo time) answers 7-9 too, and adds a photo of the hoses from the right and 13 photos "
+      "of the touchscreen's arm, read in [`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md).\n")
     w("| Photo question | Asked | Answer |")
     w("|---|---|---|")
     for n, q, a in ANSWERS:
@@ -435,8 +473,12 @@ def write_md(c):
       "way here.)")
     w("5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.")
     w("6. The photo questions in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-"
-      "audrey): 1-6 are answered (above); 7-9 are still open: the rails' 460 and 205 (inside faces or centers?), "
-      "E3's copper line (ground or gas?) and E6's screen (the touchscreen?).\n")
+      "audrey): all nine are answered (above).")
+    w(f"7. The big red switch on the Dec 29 sheet (about 1.2 m left, 0.97 m back, 0.51 m up): is it a different "
+      f"switch from the red rotary switch under the touchscreen? That one is on the right of the chamber, about "
+      f"{M['red_rotary_z'][0] / 1000:.2f}-{M['red_rotary_z'][1] / 1000:.2f} m up (photos G and H).")
+    w("8. Photo H (8214): does the tape start on the floor, or on the base rail? The heights of the touchscreen's "
+      "wall plate and the red switch are read from it.\n")
     w("### Still to measure, with picture guides\n")
     w("All of this, with the questions above, is on a two-page sheet for the next visit: "
       "[`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`). Item 1, the hoses, "
@@ -460,8 +502,10 @@ def write_md(c):
         ("16", "-", "room for the toggle to open, left of the cone", ""),
         ("17", "-", "the melt rate, from a run log (at a desk)", ""),
         ("F1", "F1", "free floor beside the atomizer, inside the 400 mm line (left first)", "the plan above"),
-        ("F6", "F6", "a ground point, and ohms to the frame", "ground_guide.png"),
-        ("F7", "F7", "the furnace lid's latch", "latch_guide.png"),
+        ("F6", "F6", "a ground point (E4's conduit first: E3 is compressed air), and ohms to the frame",
+         "ground_guide.png"),
+        ("F7", "F7", "the furnace lid's latch; where the touchscreen arm's wall plate is from Mark A (photos G-L give "
+         "its height)", "latch_guide.png"),
     ]
     for now, d24, what, guide in rows:
         g = f"[`{guide.split()[0]}`]({GUIDES}{guide.split()[0]})" + (" " + " ".join(guide.split()[1:]) if " " in

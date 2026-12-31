@@ -10,12 +10,15 @@ readings she used to work out the numbers on the sheet. This file says:
 - what the photos settle among `readings.md`'s questions;
 - what they add, and what's still unclear;
 - Audrey's answers of 2026-12-30 to the questions they left open ([below](#questions-for-audrey)), which are
-  folded into the table and the sections above them.
+  folded into the table and the sections above them. Her finished post answered the last three, with a photo of the
+  hoses from the right and 13 photos of the touchscreen's arm: those are read in
+  [`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md).
 
 **Her answers in short:** stay out of the area right of the couplings, from the couplings down to the floor. The
 numbers to use are the 65.97 mm to the coupling's closest edge, and "blocked to the floor". The other hose numbers
 were steps toward the 65.97, or are for a place we won't go. Every height at Mark A, the 246 mm included, is to the
-concrete.
+concrete. The rails' 460 and 205 are to their inside faces (463 remeasured), E3 is compressed air, and E6 is the
+touchscreen, installed, on a swing arm.
 
 ![labeled photos](out/img/photo_key_2026-12-29.jpg)
 
@@ -46,10 +49,10 @@ brackets.
 | D3 | Cracks in the floor | Bare concrete with cracks | F4 | The sheet's "bare concrete, some cracks" |
 | E1 | Flat steel-sheet panels, LED lights, a round vent, a small round white disk (a sprinkler cover or a detector) | The ceiling over the atomizer | F3 | "Some lights but there is a large open space." No beam or strut channel shows, so an arm hung from the ceiling would need new structure |
 | E2 | Two white pipes | From the blue cabinet's top up into the ceiling | F3 | |
-| E3 | A thin copper line | From the ceiling into the top of the blue cabinet | F6? | A ground wire or a gas line (question 8). If it's a ground wire, it's the bonding point F6 asks for: see [`ground_guide.png`](out/img/ground_guide.png) |
+| E3 | A thin copper line | From the ceiling into the top of the blue cabinet | - | Compressed air going into the atomizer (Dec 30), so not a ground point for F6 |
 | E4 | Steel electrical conduit | Down the wall to the cabinet's top | F6 | Bonded conduit counts as a ground point for F6 (the guide's kind 3: look for a ground clamp on it) |
 | E5 | Two outlet boxes, about 0.4 m up | On the back wall, behind the furnace | F5 | Probably the sheet's "nearest outlet: 1.15 m back, 1.1 m left, and 0.4 m up" |
-| E6 | A screen on the cabinet's front | Is this the touchscreen? | F7 | The sheet says "not yet installed" (question 9) |
+| E6 | A screen on the cabinet's front | The touchscreen (Dec 30) | F7 | It is installed ("not yet installed" meant some camera screens), on a swing arm: [`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md) |
 | E7 | The red switch, on a yellow plate | The big red switch | F7 | The sheet's 0.97 m back, 1.2 m left, 0.51 m up |
 
 ## What they settle among `readings.md`'s questions
@@ -103,10 +106,10 @@ brackets.
   - **The upper clamp's band** (112 mm across, so 56 mm from the axis) stays 10 mm clear of the coupling.
   - **Nothing can come in from the right.** No arm base, reach or stand goes in the zone, so the arm reaches the cup
     from the left or the front. The left side stays free, as `readings.md` concludes.
-- **The rails sit off-center.** The left rail is 460 mm from the axis and the right one 205 mm. That adds up to 665 mm,
-  within 5 mm of the 670 mm between the feet (D1), so the 460 and 205 may be to the rails' inside faces rather than
-  their centers (question 7, still open). Either way, the cone sits about 128 mm right of the midpoint between the
-  rails, which leaves the room on the left, where the pot slides out.
+- **The rails sit off-center.** The left rail's inside face is 463 mm from the axis and the right one's 205 mm
+  (question 7, answered Dec 30: inside faces, and 463 remeasured; the 670 mm between the feet, D1, is a little more
+  because of the soft feet). So the cone sits about 129 mm right of the midpoint between the rails, which leaves the
+  room on the left, where the pot slides out.
 - **A rail's front end (C).** The rail is a closed blue section with a leveling foot on a gray block at its side.
   `readings.md` (item 6) asks for a photo of the left rail's front end, to see how the support could be tied to it
   without drilling. Which rail C shows isn't clear from the photo, so that photo may still be needed.
@@ -119,7 +122,8 @@ brackets.
 
 ## Questions for Audrey
 
-Her answers came on 2026-12-30, in a comment on PR 647. They are quoted or summarized below. She also mentioned a photo of the hoses for later, but no attachment came through.
+Her answers came on 2026-12-30, in a comment on PR 647, and in full in a second post (2026-12-31 UTC), with the
+photo of the hoses and 13 photos of the touchscreen's arm. They are quoted or summarized below.
 
 1. **A3, 70.145 mm:** from the axis to what? The lowest point of the coupling's metal, the hose, or something else?
    - *Answer:* the horizontal distance from the axis to the hose's closest edge, at a point that isn't on the tube's
@@ -138,12 +142,17 @@ Her answers came on 2026-12-30, in a comment on PR 647. They are quoted or summa
      Please adjust for the mat accordingly." **Still open:** where the mat starts.
 6. **One photo of the hoses from the right side or from above,** showing how far they spread front to back, with a
    tape on the floor along the 0° line.
-   - *Answer:* "The closer hose is in plane with the axis. The other is in the stay out zone." The photo didn't come
-     through, and isn't needed now.
+   - *Answer:* "The closer hose is in plane with the axis. The other is in the stay out zone." Her photo, "in case we
+     have to revisit it later", is photo F in [`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md).
 7. **The rails' 460 and 205 mm:** to each rail's inside face, or its center?
-   - **Still open.**
+   - *Answer:* inside faces. The 665 against the 670 between the feet comes from "the soft little footers that get
+     in the way a bit"; remeasured, "about 463mm and 205mm".
 
-Smaller points, **still open**:
+Smaller points:
 
 8. Is E3's copper line a ground wire or a gas line?
+   - *Answer:* "E3 is compressed air going into the atomizer."
 9. Is E6 the touchscreen the sheet means by "not yet installed"?
+   - *Answer:* yes, it's the touchscreen; "not yet installed" meant some camera touchscreens that aren't installed
+     yet. "The distance to the center of that from Mark A is variable because it can swing and tilt." Her photos of
+     its arm are read in [`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md).

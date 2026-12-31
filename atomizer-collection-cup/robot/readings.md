@@ -27,9 +27,13 @@ The printout was the twist collar's sheet (commit 4b624328), so its item numbers
 
 5. **The side port is at 0°, with the couplings.** The KF clamp's wing nut already points the other way (left, 180°) in the design, and the whole left side stays free for the arm.
 
-6. **More room than assumed in front and on the left.** The base rails end about 4 mm behind the axis (not 150 mm in front), and the left one is 460 mm out (not 388). The chamber's front is where the model put it (120 mm ahead), and its underside is 3 mm higher (179). The blue cabinet is 17 mm closer (148 behind), but nothing of the cup or support reaches past y 76, which leaves 72 mm. The handles under the chamber come down to 89 mm above the KF face, higher than the model's cone latches (70), so the arm checks were on the safe side. When a person uses them they sweep out to about ±300 mm, above the KF face; nothing fixed stands there, and the arm must keep out while they're used.
+6. **More room than assumed in front and on the left.** The base rails end about 4 mm behind the axis (not 150 mm in front), and the left one's inside face is 463 mm out (not 388; Dec 30: the 460 and 205 were to the inside faces, and 463 is remeasured). The chamber's front is where the model put it (120 mm ahead), and its underside is 3 mm higher (179). The blue cabinet is 17 mm closer (148 behind), but nothing of the cup or support reaches past y 76, which leaves 72 mm. The handles under the chamber come down to 89 mm above the KF face, higher than the model's cone latches (70), so the arm checks were on the safe side. When a person uses them they sweep out to about ±300 mm, above the KF face; nothing fixed stands there, and the arm must keep out while they're used.
 
 7. **The model is about 58 mm high near the top too.** The lid knob is 1405 mm above the floor by your reading (179 + 980 above the KF face, 246 up), 180 mm left; the model has it 1463 mm up and 160 left. That fits the model's known 56 mm offset at the cone.
+
+8. **The touchscreen is installed, on a swing arm (Dec 30).** E6 is the atomizer's touchscreen; the "not installed yet" note meant some camera screens. It hangs on a two-link arm (a full-motion monitor mount) bolted to the blue cabinet beside the chamber's round right end, with the red rotary switch on its yellow plate just below. From her tapes ([photos G-L](photo_readings_2026-12-30.md)): the wall plate spans about 1.16-1.33 m up (above the tape's lower end: question back 8); the first link (two parallel bars) is about 200 mm between pivots and the second about 140, so the screen's head swings up to about 340 mm from the wall plate's pivots; the screen is about 300 mm tall and 59 deep, its tilt pivot 222 mm below its top edge. So there is no one distance from Mark A: the screen can be swung toward whatever presses it. The Dec 24 arm study drew it fixed on the far side and couldn't reach it; the new base study (waiting on F1) should take the screen's swing into account. Still needed: where the wall plate is from Mark A (added to F7).
+
+9. **E3 is compressed air, not a ground (Dec 30).** The copper line into the cabinet's top is the atomizer's air supply, so it isn't a ground point. F6 starts with the steel conduit (E4), or a ground stud on the atomizer itself.
 
 ### Every reading
 
@@ -71,9 +75,11 @@ The printout was the twist collar's sheet (commit 4b624328), so its item numbers
 
 Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the current sheet. The cone flange's OD (74.0, 73.71, 73.7) is round to 0.3 mm and a KF-50 either way; it is 2 mm under Gage's 75.89 of Dec 4, perhaps a chord rather than a full diameter. Nothing in the catalog cup depends on it.
 
+Corrected since, by her answers of Dec 30: the rails' 460 and 205 are to their inside faces (463 remeasured), and the touchscreen is installed ("not installed yet" meant some camera screens).
+
 ### Her answers, Dec 30
 
-To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey), where they're quoted). In short: the numbers to use for the hoses are the 65.97 mm and "blocked to the floor"; the rest were steps toward them, or are for a place we won't go.
+To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey), where they're quoted). In short: the numbers to use for the hoses are the 65.97 mm and "blocked to the floor"; the rest were steps toward them, or are for a place we won't go. Her finished post (late on Dec 30, Provo time) answers 7-9 too, and adds a photo of the hoses from the right and 13 photos of the touchscreen's arm, read in [`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md).
 
 | Photo question | Asked | Answer |
 |---|---|---|
@@ -82,9 +88,10 @@ To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readin
 | 3 | B2 and B3, 33.64 and 20 mm: across or along? | diameters; not needed |
 | 4 | A1, 166 mm: to the hose's near or far side? | the near side, so the loop's far leg spans 166-184 mm. Not needed: "too messy an area" to go to |
 | 5 | Was the 246 mm to the concrete? Where does the mat start? | yes: every height at Mark A is to the concrete; "adjust for the mat accordingly". Where the mat starts: still open |
-| 6 | A photo of the hoses from the side or above | the closer hose hangs in the plane through the axis (the 0° line); the other is in the stay-out zone. The photo didn't come through, and isn't needed now |
-| 7 | The rails' 460 and 205: inside faces or centers? | still open |
-| 8, 9 | E3's copper line: ground or gas? E6: the touchscreen? | still open |
+| 6 | A photo of the hoses from the side or above | the closer hose hangs in the plane through the axis (the 0° line); the other is in the stay-out zone. The photo came with her finished post, "in case we have to revisit it later" ([`photo_readings_2026-12-30.md`](photo_readings_2026-12-30.md), photo F) |
+| 7 | The rails' 460 and 205: inside faces or centers? | inside faces; remeasured, about **463** and 205. The 670 between the feet is a little more because of the soft feet |
+| 8 | E3's copper line: ground or gas? | **compressed air** into the atomizer: not a ground |
+| 9 | E6: the touchscreen the sheet calls "not yet installed"? | yes, it's the touchscreen, and it is installed; the note meant some camera screens that aren't. It's on a swing arm, so its distance from Mark A varies (13 photos of the arm: photos G-L) |
 
 ### Questions back
 
@@ -93,7 +100,9 @@ To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readin
 3. F2: "use distance to wall of enclosure from above": which distance is that?
 4. F7: the knob is "7 cm back from underside of chamber": back from the chamber's front face? (Taken that way here.)
 5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.
-6. The photo questions in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey): 1-6 are answered (above); 7-9 are still open: the rails' 460 and 205 (inside faces or centers?), E3's copper line (ground or gas?) and E6's screen (the touchscreen?).
+6. The photo questions in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey): all nine are answered (above).
+7. The big red switch on the Dec 29 sheet (about 1.2 m left, 0.97 m back, 0.51 m up): is it a different switch from the red rotary switch under the touchscreen? That one is on the right of the chamber, about 0.99-1.07 m up (photos G and H).
+8. Photo H (8214): does the tape start on the floor, or on the base rail? The heights of the touchscreen's wall plate and the red switch are read from it.
 
 ### Still to measure, with picture guides
 
@@ -114,6 +123,6 @@ All of this, with the questions above, is on a two-page sheet for the next visit
 | 16 | - | room for the toggle to open, left of the cone |  |
 | 17 | - | the melt rate, from a run log (at a desk) |  |
 | F1 | F1 | free floor beside the atomizer, inside the 400 mm line (left first) | the plan above |
-| F6 | F6 | a ground point, and ohms to the frame | [`ground_guide.png`](out/img/ground_guide.png) |
-| F7 | F7 | the furnace lid's latch | [`latch_guide.png`](out/img/latch_guide.png) |
+| F6 | F6 | a ground point (E4's conduit first: E3 is compressed air), and ohms to the frame | [`ground_guide.png`](out/img/ground_guide.png) |
+| F7 | F7 | the furnace lid's latch; where the touchscreen arm's wall plate is from Mark A (photos G-L give its height) | [`latch_guide.png`](out/img/latch_guide.png) |
 
