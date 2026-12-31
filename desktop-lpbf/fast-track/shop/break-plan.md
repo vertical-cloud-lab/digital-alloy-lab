@@ -139,6 +139,11 @@ on issue 455 that evening.
   (about 30 min, [work instruction](box-feet/work-instruction.md) steps 7 to 10). Trimming the back tabs and drilling the
   four holes add about 1 h to the box's VF-4 setup (not yet in this plan's hours). If the box is late, S2 bolts it with the
   head in place, the window stack off and a 160 mm ball-end key.
+  - **The other two conditions:** keep the two front feet whole, held by screws through their tabs outside the box. Shim
+    any foot that a 0.1 mm feeler goes under before its screw is tightened (measuring sheet row B5).
+  - **Nobody leans on the lid,** closed or open. 1,000 N on its front edge takes it past its working limit in the model,
+    and pushing the open lid backward strains the flange under the hinge (box-feet §5). Label the lid's front when the
+    box is bolted (work instruction step 10).
 - **Earliest first tracks (FT-0): about Thu Jan 14. Earliest first coupons (FT-1): about Thu Feb 4.**
   - Before the shops closed, the published plan had Wed Jan 13 and Mon Jan 25. Before the ordering lag, it had Thu Jan 14
     and Tue Jan 26. (Scenario A re-runs the pre-closure plan with the lag and today's hours.)
