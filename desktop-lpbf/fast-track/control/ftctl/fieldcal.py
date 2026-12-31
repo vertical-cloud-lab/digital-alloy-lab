@@ -22,34 +22,87 @@ from typing import Tuple
 
 import numpy as np
 
+from . import backref
 from .scanprog import Layer
 
 
+ARM_MM = 0.6                # half a cross's stroke
+
+
+def _keepout(axis, r_min_mm):
+    """The lens axis (machine mm) and the back-reflection keep-out about it: the configured ones unless given.
+    r_min_mm 0 switches the keep-out off (points for a guide-beam trace, or a study)."""
+    if axis is None or r_min_mm is None:
+        from .config import Config
+        cfg = Config()
+        axis = backref.axis_xy(cfg.scan) if axis is None else axis
+        r_min_mm = cfg.backref.r_min_mm if r_min_mm is None else r_min_mm
+    return (float(axis[0]), float(axis[1])), float(r_min_mm)
+
+
+def cross_axis_distance(points, axis, arm_mm: float = ARM_MM) -> np.ndarray:
+    """Least distance (mm) from the lens axis to each node's cross: two strokes of +-arm_mm, along X and along Y."""
+    P = np.asarray(points, float).reshape(-1, 2)
+    dx, dy = np.abs(P[:, 0] - axis[0]), np.abs(P[:, 1] - axis[1])
+    return np.minimum(np.hypot(np.maximum(dx - arm_mm, 0.0), dy), np.hypot(dx, np.maximum(dy - arm_mm, 0.0)))
+
+
 def grid_points(pitch_mm: float = 5.0, field_d_mm: float = 60.0, center=(0.0, 0.0),
-                half_width_mm: float = 38.0) -> np.ndarray:
+                half_width_mm: float = 38.0, *, shift_mm: float = 0.0, axis=None, r_min_mm=None,
+                arm_mm: float = ARM_MM) -> np.ndarray:
     """Grid nodes (machine mm) inside the state's field circle (about `center`) and inside the target: MK-18b is 80 x
-    80 mm, so +-38 mm leaves 2 mm to its edge."""
+    80 mm, so +-38 mm leaves 2 mm to its edge.
+
+    No node is kept whose cross would come within the back-reflection keep-out of the lens axis (`axis`, `r_min_mm`:
+    by default config.Scan's offsets and config.BackReflection.r_min_mm). The rule holds for a calibration burn as
+    for a build: FT-1's lens axis is 30 mm from the plate's center, inside the target, and the grid used to put a
+    cross on it (the Dec 26 audits, optics F14 and controls C-26). shift_mm moves every node in +X and +Y after the
+    field circle is applied and before the keep-out is (the check grid, half a pitch off)."""
     n = int(math.floor(half_width_mm / pitch_mm + 1e-9))
     g = np.arange(-n, n + 1) * pitch_mm
     X, Y = np.meshgrid(g, g)
     P = np.c_[X.ravel(), Y.ravel()] + np.asarray(center, float)
     keep = np.hypot(P[:, 0] - center[0], P[:, 1] - center[1]) <= field_d_mm / 2 + 1e-9
-    return P[keep]
+    P = P[keep] + float(shift_mm)
+    axis, r_min_mm = _keepout(axis, r_min_mm)
+    if r_min_mm > 0:
+        P = P[cross_axis_distance(P, axis, arm_mm) >= r_min_mm - backref.TOL_MM]
+    return P
 
 
-def grid_layer(points: np.ndarray, P_W: float = 40.0, v_mm_s: float = 500.0, arm_mm: float = 0.6,
-               mark_origin: bool = True) -> Layer:
-    """Crosses (two strokes each) at the grid points; with mark_origin, an L beside the lowest-left point, its long
-    leg along +Y and its short leg along +X, so a scan of the plate shows which way the axes run."""
+def _orientation_mark(points: np.ndarray, axis):
+    """The L's two strokes: long leg along +Y, short leg along +X, as before, so a scan of the plate shows which way
+    the axes run. It sits in the grid cell beside the node farthest from the lens axis, on the side toward the
+    grid's middle (it was beside the lowest-left node, which on FT-1 is the lens axis itself)."""
+    d = np.hypot(points[:, 0] - axis[0], points[:, 1] - axis[1])
+    far = np.flatnonzero(d >= d.max() - 1e-9)
+    x0, y0 = points[far[np.lexsort((points[far, 0], points[far, 1]))[0]]]
+    mx, my = points.mean(0)
+    ox = x0 + 1.5 if x0 <= mx + 1e-9 else x0 - 3.0           # the L's corner; it spans 1.5 mm in X and 3 mm in Y
+    oy = y0 + 1.5 if y0 <= my + 1e-9 else y0 - 4.5
+    return [(ox, oy + 3.0, ox, oy), (ox, oy, ox + 1.5, oy)]
+
+
+def grid_layer(points: np.ndarray, P_W: float = 40.0, v_mm_s: float = 500.0, arm_mm: float = ARM_MM,
+               mark_origin: bool = True, *, axis=None, r_min_mm=None) -> Layer:
+    """Crosses (two strokes each) at the grid points; with mark_origin, an L beside the node farthest from the lens
+    axis (_orientation_mark). Refuses to build a layer with a stroke inside the back-reflection keep-out: make the
+    points with grid_points(), which leaves those nodes out."""
+    points = np.asarray(points, float).reshape(-1, 2)
+    axis, r_min_mm = _keepout(axis, r_min_mm)
     segs = []
     for x, y in points:
         segs.append((x - arm_mm, y, x + arm_mm, y))
         segs.append((x, y - arm_mm, x, y + arm_mm))
     if mark_origin:
-        x0, y0 = points[np.lexsort((points[:, 0], points[:, 1]))[0]]
-        ox, oy = x0 + 1.5, y0 + 1.5
-        segs += [(ox, oy + 3.0, ox, oy), (ox, oy, ox + 1.5, oy)]
+        segs += _orientation_mark(points, axis)
     S = np.array(segs, float)
+    if r_min_mm > 0:
+        near = backref.axis_distance(S, axis) < r_min_mm - backref.TOL_MM
+        if near.any():
+            raise ValueError(f"{int(near.sum())} of the grid's {len(S)} strokes come within {r_min_mm:g} mm of the "
+                             f"lens axis at ({axis[0]:g}, {axis[1]:g}) (back-reflection keep-out): build the points "
+                             "with grid_points(axis=..., r_min_mm=...)")
     n = len(S)
     return Layer(index=0, z_mm=0.0, segs=S, power_W=np.full(n, float(P_W)), speed_mm_s=np.full(n, float(v_mm_s)),
                  kind=np.ones(n, np.uint8), part=np.zeros(n, np.uint8))
@@ -170,7 +223,7 @@ def residuals(target: np.ndarray, measured: np.ndarray) -> dict:
 
 def simulate(pitch_mm: float = 5.0, field_d_mm: float = 60.0, center=(0.0, 0.0), sigma_um: float = 15.0,
              deg: int = 4, seed: int = 0, scan=None, distortion_mm: float = 0.4, k_err: float = -0.003,
-             axis_err_mm=(0.35, -0.25), rot_mrad: float = 2.6) -> dict:
+             axis_err_mm=(0.35, -0.25), rot_mrad: float = 2.6, r_min_mm=None) -> dict:
     """The whole loop on a made-up head, to size the grid: burn with the configured K and offsets, measure with
     sigma_um of noise, fit, update the config, load the table, then check on points half a pitch off the grid.
 
@@ -188,7 +241,8 @@ def simulate(pitch_mm: float = 5.0, field_d_mm: float = 60.0, center=(0.0, 0.0),
     K16 = scan.K() / 16.0
     K16_true = K16 * (1 + k_err)
     true_axis = np.array([scan.x_offset_mm + axis_err_mm[0], scan.y_offset_mm + axis_err_mm[1]])
-    grid = grid_points(pitch_mm, field_d_mm, center)
+    axis, r_min_mm = _keepout(backref.axis_xy(scan), r_min_mm)        # both grids leave the keep-out alone
+    grid = grid_points(pitch_mm, field_d_mm, center, axis=axis, r_min_mm=r_min_mm)
     c_field = to_field(scan, grid)
     R0 = float(np.max(np.hypot(*c_field.T)))                          # the grid's farthest point from the lens axis
     th = rot_mrad * 1e-3
@@ -218,8 +272,9 @@ def simulate(pitch_mm: float = 5.0, field_d_mm: float = 60.0, center=(0.0, 0.0),
     new = copy.deepcopy(scan)
     new.K_bits_per_mm, new.x_offset_mm, new.y_offset_mm = up["K_bits_per_mm"], up["x_offset_mm"], up["y_offset_mm"]
     tab = table(ff, K16)
-    check = grid_points(pitch_mm, field_d_mm - pitch_mm, center) + pitch_mm / 2
-    return dict(n_points=len(grid), before=residuals(grid, m_before), fit_rms_um=float(np.sqrt(np.mean(ff.resid_um ** 2))),
+    check = grid_points(pitch_mm, field_d_mm - pitch_mm, center, shift_mm=pitch_mm / 2, axis=axis, r_min_mm=r_min_mm)
+    return dict(n_points=len(grid), n_check=len(check), before=residuals(grid, m_before),
+                fit_rms_um=float(np.sqrt(np.mean(ff.resid_um ** 2))),
                 after_true=residuals(check, truth(command(new, check, tab))),
                 after_measured=residuals(check, noise(truth(command(new, check, tab)))),
                 K_err_after=float(new.K() / 16.0 / K16_true - 1), axis_err_after_um=float(np.hypot(

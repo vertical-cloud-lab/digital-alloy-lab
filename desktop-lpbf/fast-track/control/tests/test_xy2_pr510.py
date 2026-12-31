@@ -25,6 +25,16 @@ KINDS = pytest.mark.parametrize("kind", ["fake", "core"])
 BUILT = [[0, 1, 0, 0], [1, 1, 0, 0], [2, 1, 0, 0], [3, 1, 0, 0]]
 HELD_ON_1 = [[0, 1, 0, 0], [1, 0, 1, 0], [1, 1, 0, 1], [2, 1, 0, 0], [3, 1, 0, 0]]
 TAKEN_UP = [[1, 1, 0, 1], [2, 1, 0, 0], [3, 1, 0, 0]]
+# DECISION 20 (open; Sterling's to make). A lid opened in the middle of a layer once PR 510 joins: PR 510's hold stops
+# everything, waits for SAFETY RESET and redoes the layer; C-38 (the lid and the E-stop before arming) ends the build
+# with INTERLOCK_OPEN and the heaters off. The two cases "1a hold, lid" (fake and core) FAIL on the joined code until
+# one is chosen. They are left failing on purpose. Don't mark them xfail, skip them, or change what they expect: the
+# choice changes what the machine does with the lid open. The options and the recommended one, (c), are row 20 of
+# desktop-lpbf/fast-track/audit-dec26/fixes/decisions.md on claude/desktop-lpbf-fast-track (PR 294), measured in
+# audit-dec26/recheck/c38-recheck.md section 4 and c38-fable-check.md section 4 there.
+DECISION_20 = ("DECISION 20 IS OPEN (Sterling's; decisions.md row 20 on PR 294's branch): the lid opened mid-layer. "
+               "PR 510's hold would redo the layer; C-38 ended the build instead. This case fails until one is chosen "
+               "(option (c) is recommended). It is left failing on purpose: it is not a merge mistake.")
 
 
 @pytest.fixture(scope="module")
@@ -61,13 +71,14 @@ def left_clean(r, layers):
 
 def test_s13_what_the_join_needed(joined):
     """The three files git can't merge by itself, each conflict settled by a rule, and the changes to PR 510's own
-    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4)."""
+    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4). supervisor.py's seven: three of
+    this branch's, and four of C-38's (the lid and the E-stop before arming)."""
     done = joined[0]
     assert done["commit"] == pr510_join.PR510
     assert {"ftctl/hw/xy2.py", "ftctl/hw/beat.py", "ftctl/scanctl.py"} <= set(done["ours_only"])
     assert {k: len(v) for k, v in done["conflicts"].items()} == {"ftctl/hw/sim.py": 1, "ftctl/logger.py": 1,
-                                                                 "ftctl/supervisor.py": 3}
-    assert len(done["extra"]) == sum(len(v) for v in pr510_join.EXTRA.values()) == 1
+                                                                 "ftctl/supervisor.py": 7}
+    assert len(done["extra"]) == sum(len(v) for v in pr510_join.EXTRA.values()) == 3
     assert "ftctl/supervisor.py" in done["merged"] and "ftctl/hw/interfaces.py" in done["merged"]
 
 
@@ -90,6 +101,8 @@ def test_s13_a_layer_cut_short_is_held_once_and_redone(joined, kind, name, code,
     the resume the layer is redone from its spread and runs to its END. The board's RESET is asked for again only
     where the latch cleared."""
     r = case(joined, kind, name)
+    if name == "1a hold, lid" and r["result"] == "fault" and r["fault"] == "INTERLOCK_OPEN":
+        pytest.fail(f"{DECISION_20} Got: {r['fault']}: {r['message']}", pytrace=False)   # labeled, and still a failure
     left_clean(r, 4)
     assert [(h["layer"], h["code"], h["next_layer"]) for h in r["holds"]] == [(1, code, 1)], r["holds"]
     assert words in r["holds"][0]["message"]
@@ -156,6 +169,21 @@ def test_s13_an_ended_build_is_taken_up_from_its_state_file(joined, kind, name, 
     assert [row[:4] for row in second["rows"]] == TAKEN_UP and second["holds"] == []
     assert second["lists_run"] == lists                      # a spare board has run only the take-up's three
     assert len(second["reset_presses"]) == 2                 # the first run's, and the take-up's
+
+
+@KINDS
+def test_s13_the_monthly_interlock_check_runs_on_the_joined_code(joined, kind):
+    """C-38 recheck: PR 510's monthly check opens the E-stop, the key, the lid and the beam tube on purpose. On the
+    joined code C-38's lid and E-stop check ended it at the first device (INTERLOCK_OPEN, E-stop pressed in READY);
+    the join's commission.py rule runs it with the check exempt, as chain_proof_test is, and the exemption ends with it.
+
+    Dec 31: exempt and run hot, it left the plate heating at its setpoint with the lid open (this test used to expect
+    `heating is True`). The rule now switches the heaters off before the first device is opened, as the Dec 31 check
+    made chain_proof_test do, and they stay off."""
+    r = case(joined, kind, "3 monthly interlock check, hot")
+    assert r["fault"] is None, r
+    assert r["rows"] == [[d, True, True, True] for d in ("estop", "key", "lid", "beam_tube")]
+    assert r["chain_test"] is False and r["heating"] is False and r["heat_en"] is False
 
 
 def test_s13_the_join_does_not_depend_on_the_users_conflict_style(tmp_path, monkeypatch):

@@ -27,7 +27,7 @@ hw/rtc5.py's field = machine - offset puts it ((0, -30) in CAD v2).
 """
 from __future__ import annotations
 
-from typing import Iterable, List, Tuple
+from typing import Iterable, List, Optional, Tuple
 
 import numpy as np
 
@@ -119,6 +119,23 @@ def violations(rules, axis, segs, P, v, kind, index: int):
                            "(the melt pool's front wall can face the lens: scan hatch toward the axis)", out)
                 (errors if rules.direction in ("enforce", "inward") else warnings).append(msg)
     return errors, warnings
+
+
+def keepout_error(rules, axis, layer) -> Optional[str]:
+    """The keep-out rule alone, for a driver's load_layer(): None, or the line check_layer() gives for it. The
+    direction rule is left to the supervisor, which turns the hatch before it checks; the keep-out has no such step,
+    so a layer that breaks it is wrong whoever loads it."""
+    segs = _layer_arrays(layer)[0]
+    if len(segs) == 0 or not rules.r_min_mm > 0:
+        return None
+    with np.errstate(invalid="ignore"):
+        near = ~(axis_distance(segs, axis) >= rules.r_min_mm - TOL_MM)              # NaN: refused
+    if not near.any():
+        return None
+    s = segs[int(np.flatnonzero(near)[0])]
+    return (f"layer {int(layer.index)}: {int(near.sum())} of {len(near)} vectors within {rules.r_min_mm:g} mm of the "
+            f"lens axis at ({axis[0]:g}, {axis[1]:g}) (back-reflection keep-out); the first ({s[0]:.2f}, {s[1]:.2f}) "
+            f"-> ({s[2]:.2f}, {s[3]:.2f}) mm")
 
 
 def check_layer(rules, axis, layer):

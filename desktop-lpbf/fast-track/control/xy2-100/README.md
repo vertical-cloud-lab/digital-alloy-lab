@@ -483,7 +483,14 @@ controller's own name and cause in the message:
 file, and [`tests/test_xy2_pr510.py`](../tests/test_xy2_pr510.py) runs the review's cases on the result: a layer cut
 by the lid, by the O₂ relay, by the board's gate-on time limit and by a lost reply is held once and redone; a hold a
 person asked for; the host beat through a 200 s hold; an ended build taken up on the same board and on a spare one.
-All pass, and PR 510's own 301 tests pass on the joined copy (300 passed, 1 skipped). For that, PR 510 needs:
+All pass but one, and PR 510's own 301 tests pass on the joined copy (300 passed, 1 skipped). **The one that fails is
+the layer cut by the lid** (`1a hold, lid`, on the fake and on the C core: 2 failed of 642, with 639 passed and 1
+skipped, Dec 31). It fails on purpose. Since the Dec 26 audit's C-38 fix an open lid is a fault before the laser is
+armed too, so on the joined code a lid opened mid-layer ends the build (`INTERLOCK_OPEN`, heaters off) where PR 510's
+hold would wait for SAFETY RESET and redo the layer. Which one the machine does is **decision 20, open and Sterling's**
+(row 20 of `audit-dec26/fixes/decisions.md` on PR 294's branch; option (c), the hold with the heaters off until
+SAFETY RESET, is recommended and measured there). The two cases print that label when they fail. Don't mark them
+xfail or change what they expect before the decision. For the rest, PR 510 needs:
 
 1. Five conflicts settled when the branches meet (`RESOLVE` in `pr510_join.py`): both branches' imports in
    `hw/sim.py`; both sets of new columns in `logger.py`'s `LAYER_FIELDS`; in `supervisor.arm()`, PR 510's dew-point
@@ -601,13 +608,13 @@ Full plan: [`calibration.md`](calibration.md). Code: `../ftctl/fieldcal.py`, tes
 
 - **The step:** the plan's S2 grid burn, unchanged: through the window and cover slide, onto MK-18b. Only correXion
   is replaced.
-- **The grid:** crosses at a 5 mm pitch inside S2's Ø62.1 field and the 80 mm target, **113 points**. The minimum is
-  10 mm, 29 points.
+- **The grid:** crosses at a 5 mm pitch inside S2's Ø62.1 field and the 80 mm target, and none within the 15 mm
+  back-reflection keep-out about the lens axis: **101 points**. The minimum is 10 mm, 25 points.
 - **The fit** gives K, where the lens axis really is, and a fourth-order polynomial. The polynomial becomes a
   65 × 65 table, the RTC4's size, which the controller applies to every 10 µs point.
-- **Expected residual:** about **9 µm RMS and 21 µm at worst**, from about 320 µm RMS uncorrected. This is
+- **Expected residual:** about **8 µm RMS and 13 µm at worst**, from about 310 µm RMS uncorrected. This is
   simulated, with the crosses measured to ±15 µm an axis on a flatbed scanner against a glass reference grid. With
-  29 points it is 13 µm RMS.
+  25 points it is 17 µm RMS.
 - **Acceptance:** a check burn half a pitch off reads ≤ 30 µm RMS and ≤ 75 µm at any point inside the bed.
 - **What sets the residual:** the measurement, not the controller. correXion would meet the same limit.
 - **Not in the table:** the 2003 galvos' drift. The warm-up and the plan's reference cross watch it.

@@ -148,12 +148,34 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.
+- **The lid and the E-stop count before the laser is armed too** (the Dec 26 controls audit, C-38). An open lid is a
+  fault from the purge to the end of the build, and in any stage move outside a build (`Supervisor.move` asks before
+  it commands the stage, and stops it if the lid opens on the way). The log names the lid. An E-stop has no input of
+  its own on this I/O list: it shows as the heater contactor off while heat is commanded, or, in a stage move begun
+  with the safety chain closed, as the chain opening (the E-stop is in the chain and the G9SE holds it open). **With
+  the heaters off and the laser not armed, an E-stop is seen only if it is pressed while a stage is on its way in a
+  move begun with the chain closed.** Pressed with the chain already open (never reset, or the key off), or while
+  the stages rest between two strokes (a person weighing the cup in `dose_spread_test`: the next strokes run), it is
+  not seen until `ESTOP_OK` is wired (PR 510; the check reads it when it is there) or the stages' 48 V goes through
+  the E-stop (decision 15). In the cooldown and the vent the heaters are off and no stage is commanded, so an open
+  lid is logged as a warning and the gas sequence runs on. `commission.chain_proof_test` opens both on purpose and is
+  exempt; it switches the heaters off first.
+- **Wherever the fault is caught** (Dec 30 recheck of C-38, `audit-dec26/recheck/c38-recheck.md` on PR 294's branch):
+  the lid and E-stop check stops both stages, the vibrator and the heaters before it raises, so a person's own
+  `Supervisor.move` from a shell stops them too. Each `commission.py` routine runs `safe_stop` on any fault or
+  exception before passing it on, as `run()` does, and the hot piston test counts only a STAGE_FAULT as a stall (it
+  used to take a lid fault for one, report a margin and leave the heaters on).
+- **Three more, from the Dec 31 check** (`audit-dec26/recheck/c38-fable-check.md` on PR 669's branch):
+  `heaters(False)` drops `HEAT_EN` first and then tells each controller on its own (with the plate's SOLO not
+  answering, a lid fault used to leave `HEAT_EN` on and both loops running); an open lid stops any stage that is
+  moving, whoever started it (a cold homing sent straight to the axes used to run on with a warning); and the proof
+  test switches the heaters off before the lid is opened in it.
 
 ### 1.2 Faults (each has a test in `tests/test_faults.py`, the loop's in `tests/test_loop.py`)
 
 | Code | Detected by | The hardware acts on its own |
 |---|---|---|
-| INTERLOCK_OPEN | G9SE status output low | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low |
+| INTERLOCK_OPEN | while armed: G9SE status output low. Armed or not, from the purge to the end of the build and in any stage move: the lid's own input low (LID_CLOSED), or the heater contactor off with heat commanded (K1_ON: the E-stop's third contact); and in a stage move begun with the chain closed, the chain opening. Tests in `tests/test_unarmed_stops.py` | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low. Nothing in hardware stops the stages: neither the lid nor the E-stop removes their 48 V |
 | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`); or the Pico 2 controller's HEAD_STATUS fault or HEAD refusal | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
@@ -427,8 +449,11 @@ What that means:
   the lid. Its two NC contacts go to the two channels and its NO to the Pi's LID_CLOSED input. If a second switch is
   wanted on the lid, wire it to the Pi only.
 - **A short proof test before each day's work** (`commission.chain_proof_test`): with the laser off, open the E-stop,
-  the key, the lid and the beam tube one at a time and check that the chain opens and re-arms. In a series chain this
-  is the only way a stuck contact in another device shows up.
+  the key, the lid and the beam tube one at a time and check that the chain opens and re-arms. Run it cold, before
+  the purge: it switches the heaters off if they are on, and they stay off. In a series chain this
+  is the only way a stuck contact in another device shows up. The lid's row also says whether LID_CLOSED read open
+  (`lid_input`; a LID_INPUT warning if not): an input stuck closed would leave an open lid stopping nothing before
+  arming, and the chain's own test can't show it.
 - Reed-type coded switches (Schmersal BNS 260, IDEC HS7A-DMC) are specified with their makers' own relays. Pilz's
   PSEN 1.1p lists criteria for third-party relays, and the G9SE probably meets them (estimate). The D4NS is the
   documented match.
@@ -615,7 +640,7 @@ run simulates 67 layers and takes the second half as steady.
 | Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
 | Window ring | thermocouple on the ring, logged with every build | warning 55 °C, stop 65 °C |
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
-| Interlock proof test | each device alone opens the chain | daily |
+| Interlock proof test | each device alone opens the chain; the lid's own input (LID_CLOSED) reads it open | daily |
 
 The hopper's vibrator runs only for `dose_s` at the start of the spread stroke (§1.5), never while a list runs. That
 matters because the FEA worker puts the scan-head plate's first modes at 13-30 Hz as drawn.

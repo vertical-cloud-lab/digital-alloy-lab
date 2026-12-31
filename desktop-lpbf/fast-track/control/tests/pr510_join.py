@@ -110,6 +110,60 @@ def _layer_body(ours: str, theirs: str) -> str:
                          "_layer(): the list's end")
 
 
+# C-38 (the Dec 26 controls audit; PR 294's audit-fix branch): the lid and the E-stop count before the laser is armed.
+# Its four places in supervisor.py meet four of PR 510's changes. Each rule keeps both.
+def _c38_imports(ours: str, theirs: str) -> str:
+    """supervisor.py's imports: PR 510's stroke import, and LAYER from states for C-38's LID_STATES."""
+    return _replace_once(theirs, "from .states import S, StateMachine\n", "from .states import LAYER, S, StateMachine\n",
+                         "supervisor.py: the states import")
+
+
+def _c38_poll(ours: str, theirs: str) -> str:
+    """poll(): PR 510's power, chain-watch, dew and link checks, then C-38's lid and E-stop check."""
+    if "_check_lid_estop" not in ours:
+        raise JoinError("poll(): C-38's check is no longer this branch's side of the conflict")
+    return theirs + ours
+
+
+def _c38_move(ours: str, theirs: str) -> str:
+    """move(): PR 510's stroke sampling inside C-38's guard: the move is counted, the lid and the E-stop are asked about
+    before the stage is commanded, the chain's state is noted (C-38 recheck: the chain opening on the way stops a move
+    begun with it closed), and a fault raised in the wait stops the stage."""
+    if ("self.moving += 1" not in ours or "self._chain_at_move = bool(" not in ours
+            or "def done():" not in theirs):
+        raise JoinError("move(): the two sides are no longer the texts this rule was written for")
+    body = theirs.replace("            ax.stop()\n            raise Fault(Code.STAGE_FAULT",
+                          "            raise Fault(Code.STAGE_FAULT")
+    body = "".join(("    " + ln) if ln.strip() else ln for ln in body.splitlines(True))
+    return ("        self.moving += 1\n"
+            "        try:\n"
+            "            self.poll()                 # C-38: the lid and the E-stop are asked about before the stage is "
+            "commanded\n"
+            "            self._chain_at_move = bool(self.snap.get(\"SAFETY_OK\"))      # and the chain opening on the "
+            "way, if closed\n"
+            + body +
+            "        except Fault:                   # an overrun, or a fault raised inside the wait: this stage stops "
+            "here,\n"
+            "            try:                        # whoever catches the fault (run()'s safe stop, or a commissioning "
+            "routine)\n"
+            "                ax.stop()\n"
+            "            except Exception as e:                               # noqa: BLE001\n"
+            "                self.log.event(\"error\", \"MOVE_STOP\", f\"{ax.name}.stop: {e}\")\n"
+            "            raise\n"
+            "        finally:\n"
+            "            self.moving -= 1\n"
+            "            self._chain_at_move = False\n")
+
+
+def _c38_home(ours: str, theirs: str) -> str:
+    """home(): PR 510's resume-aware home, with C-38's poll between the state change and the first command."""
+    if "self.poll()" not in ours:
+        raise JoinError("home(): C-38's poll is no longer this branch's side of the conflict")
+    return _replace_once(theirs, '{z0:.3f} mm")\n',
+                         '{z0:.3f} mm")\n        self.poll()                     # C-38: the lid and the E-stop are '
+                         'asked about before the stages are commanded\n', "home(): the state change")
+
+
 # sha256 (16 hex digits) of this branch's side of the two conflicts whose rules keep PR 510's side whole (_ours_is)
 ARM_START_OURS = "514378f7abf45686"
 LAYER_BODY_OURS = "e4430d07df6409c5"
@@ -120,7 +174,12 @@ RESOLVE: Dict[str, List[Tuple[str, Callable[[str, str], str]]]] = {
     "ftctl/logger.py": [('"scan_end"', _layer_fields)],
     "ftctl/supervisor.py": [("Operator closes the chain (SAFETY RESET)", _arm_start),
                             ('self.log.event("armed", "EMON"', _armed_event),
-                            ("def _layer(self, k: int, first: bool)", _layer_body)],
+                            ("def _layer(self, k: int, first: bool)", _layer_body),
+                            ("from .states import LAYER, S, StateMachine", _c38_imports),
+                            ("self._check_lid_estop(t, s)", _c38_poll),
+                            ("self.moving += 1", _c38_move),
+                            ("# C-38: the lid and the E-stop are asked about before the stages are commanded",
+                             _c38_home)],
 }
 
 # file -> [(what and why, old text, new text)], applied after the merge. Each old text must be found exactly once.
@@ -134,6 +193,30 @@ EXTRA: Dict[str, List[Tuple[str, str, str]]] = {
          "                    f = (scanctl.refused(e, f\"layer {k}: scan card\", None, self.clock.now())\n"
          "                         if isinstance(e, ScanCardError) else\n"
          "                         Fault(Code.INTERNAL_ERROR, f\"unexpected: {e!r}\", self.clock.now()))\n"),
+    ],
+    # C-38 recheck (Dec 30): PR 510's monthly check opens the E-stop, the key, the lid and the beam tube on purpose, as
+    # chain_proof_test does, so it runs with C-38's check exempt; without this C-38 ended it at its first device
+    "ftctl/commission.py": [
+        ("interlock_monitor_check(): renamed to its body, _interlock_monitor_check, for the wrapper below",
+         "def interlock_monitor_check(sup, operate: Callable[[str, bool], None],\n",
+         "def _interlock_monitor_check(sup, operate: Callable[[str, bool], None],\n"),
+        ("interlock_monitor_check(): C-38's lid and E-stop check exempt while it runs (Supervisor.chain_test), the heaters "
+         "switched off first as chain_proof_test does, and the safe stop on a fault that every commissioning routine has",
+         "\n\ndef leak_test(sup",
+         "\n\n@_safe_stop_on_fault\n"
+         "def interlock_monitor_check(sup, *args, **kwargs) -> List[dict]:\n"
+         "    \"\"\"The monthly check (_interlock_monitor_check) with C-38's lid and E-stop check exempt: it opens each device on\n"
+         "    purpose, as chain_proof_test does, and like it switches the heaters off first (they stay off: heat again\n"
+         "    afterwards). Nothing in it moves a stage.\"\"\"\n"
+         "    if sup.heating:                      # as chain_proof_test does (the Dec 31 check): nothing heats with the lid open\n"
+         "        sup.heaters(False)\n"
+         "        sup.log.event(\"info\", \"MONTHLY_HEAT_OFF\", \"heaters off for the monthly interlock check: the lid is opened in it\")\n"
+         "    sup.chain_test = True\n"
+         "    try:\n"
+         "        return _interlock_monitor_check(sup, *args, **kwargs)\n"
+         "    finally:\n"
+         "        sup.chain_test = False\n"
+         "\n\ndef leak_test(sup"),
     ],
 }
 

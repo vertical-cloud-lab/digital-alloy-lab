@@ -34,6 +34,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from .. import backref
 from ..config import FIELDS, Config
 from ..scanprog import layer_time, polylines
 from .interfaces import ScanCard
@@ -1363,6 +1364,15 @@ class Xy2Scan(ScanCard):
         # hold): planned from the park point, the first jump of the list after a cut one came out a few frames
         # wrong, and the end-of-list report then read a whole layer as cut short. A list loaded while the other one
         # runs starts at that one's end, the park point.
+        # The back-reflection keep-out is this driver's rule too (the Dec 26 audits, optics F14 and controls C-26). The
+        # supervisor checks every layer before it releases it, but a bench script that calls load_layer() itself
+        # skipped that check, and the controller's limits block does not know the keep-out: a calibration grid with a
+        # cross on the lens axis loaded and ran.
+        near = backref.keepout_error(self.cfg.backref, backref.axis_xy(self.cfg.scan), layer)
+        if near is not None:
+            e = Xy2Error(f"the layer breaks the back-reflection keep-out: {near}")
+            e.refusal = "BR_RULE"
+            raise e
         st = self.status()
         start = self.park() if st["flags"] & FL_BUSY else (st["x"], st["y"])
         blob, info = self.build_records(layer, start=start)
