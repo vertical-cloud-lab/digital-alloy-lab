@@ -601,13 +601,13 @@ Full plan: [`calibration.md`](calibration.md). Code: `../ftctl/fieldcal.py`, tes
 
 - **The step:** the plan's S2 grid burn, unchanged: through the window and cover slide, onto MK-18b. Only correXion
   is replaced.
-- **The grid:** crosses at a 5 mm pitch inside S2's Ø62.1 field and the 80 mm target, **113 points**. The minimum is
-  10 mm, 29 points.
+- **The grid:** crosses at a 5 mm pitch inside S2's Ø62.1 field and the 80 mm target, and none within the 15 mm
+  back-reflection keep-out about the lens axis: **101 points**. The minimum is 10 mm, 25 points.
 - **The fit** gives K, where the lens axis really is, and a fourth-order polynomial. The polynomial becomes a
   65 × 65 table, the RTC4's size, which the controller applies to every 10 µs point.
-- **Expected residual:** about **9 µm RMS and 21 µm at worst**, from about 320 µm RMS uncorrected. This is
+- **Expected residual:** about **8 µm RMS and 13 µm at worst**, from about 310 µm RMS uncorrected. This is
   simulated, with the crosses measured to ±15 µm an axis on a flatbed scanner against a glass reference grid. With
-  29 points it is 13 µm RMS.
+  25 points it is 17 µm RMS.
 - **Acceptance:** a check burn half a pitch off reads ≤ 30 µm RMS and ≤ 75 µm at any point inside the bed.
 - **What sets the residual:** the measurement, not the controller. correXion would meet the same limit.
 - **Not in the table:** the 2003 galvos' drift. The warm-up and the plan's reference cross watch it.
