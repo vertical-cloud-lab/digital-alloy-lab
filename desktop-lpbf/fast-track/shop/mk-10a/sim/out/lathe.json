@@ -1,0 +1,206 @@
+{
+ "L1A": {
+  "op": "L1A",
+  "program": "programs/L1A.nc",
+  "o": 21043,
+  "moves": 33,
+  "collisions": [],
+  "rapids_into_stock": [],
+  "min_clearance": {
+   "bar to chuck": {
+    "mm": 140.25,
+    "move": 16
+   },
+   "bar to soft jaws": {
+    "mm": 90.54,
+    "move": 28
+   },
+   "bar to stock": {
+    "mm": 2.24,
+    "move": 29
+   },
+   "holder to chuck": {
+    "mm": 144.15,
+    "move": 12
+   },
+   "holder to soft jaws": {
+    "mm": 94.15,
+    "move": 12
+   },
+   "holder to stock": {
+    "mm": 4.1,
+    "move": 9
+   },
+   "insert to chuck": {
+    "mm": 138.25,
+    "move": 16
+   },
+   "insert to soft jaws": {
+    "mm": 88.39,
+    "move": 28
+   },
+   "turret block to chuck": {
+    "mm": 182.9,
+    "move": 15
+   },
+   "turret block to soft jaws": {
+    "mm": 132.9,
+    "move": 15
+   }
+  },
+  "removed_mm2": 12.797500000000003,
+  "gouges": {
+   "cells": 0,
+   "mm2": 0.0,
+   "deepest_mm": 0.0
+  },
+  "material_left": {
+   "cells": 11,
+   "mm2": 0.0275,
+   "thickest_mm": 0.071
+  },
+  "missing_target": 0,
+  "geometry": {
+   "z_back": -111.80000000000001,
+   "z_front": 1.1000000000000014,
+   "jaw_front": -91.80000000000001
+  },
+  "verdict": "PASS"
+ },
+ "L1B": {
+  "op": "L1B",
+  "program": "programs/L1B.nc",
+  "o": 21044,
+  "moves": 17,
+  "collisions": [],
+  "rapids_into_stock": [],
+  "min_clearance": {
+   "bar to chuck": {
+    "mm": 140.7,
+    "move": 18
+   },
+   "bar to soft jaws": {
+    "mm": 91.29,
+    "move": 18
+   },
+   "bar to stock": {
+    "mm": 2.84,
+    "move": 16
+   },
+   "holder to chuck": {
+    "mm": 143.05,
+    "move": 12
+   },
+   "holder to soft jaws": {
+    "mm": 93.05,
+    "move": 12
+   },
+   "holder to stock": {
+    "mm": 4.1,
+    "move": 9
+   },
+   "insert to chuck": {
+    "mm": 138.7,
+    "move": 18
+   },
+   "insert to soft jaws": {
+    "mm": 89.09,
+    "move": 19
+   },
+   "turret block to chuck": {
+    "mm": 181.8,
+    "move": 15
+   },
+   "turret block to soft jaws": {
+    "mm": 131.8,
+    "move": 15
+   }
+  },
+  "removed_mm2": 7.260000000000002,
+  "gouges": {
+   "cells": 0,
+   "mm2": 0.0,
+   "deepest_mm": 0.0
+  },
+  "material_left": {
+   "cells": 0,
+   "mm2": 0.0,
+   "thickest_mm": 0.0
+  },
+  "missing_target": 0,
+  "geometry": {
+   "z_back": -110.7,
+   "z_front": 1.1000000000000014,
+   "jaw_front": -90.7
+  },
+  "verdict": "PASS"
+ },
+ "L2": {
+  "op": "L2",
+  "program": "programs/L2.nc",
+  "o": 21045,
+  "moves": 21,
+  "collisions": [],
+  "rapids_into_stock": [],
+  "min_clearance": {
+   "bar to chuck": {
+    "mm": 138.7,
+    "move": 22
+   },
+   "bar to soft jaws": {
+    "mm": 89.31,
+    "move": 23
+   },
+   "bar to stock": {
+    "mm": 2.84,
+    "move": 20
+   },
+   "holder to chuck": {
+    "mm": 141.05,
+    "move": 16
+   },
+   "holder to soft jaws": {
+    "mm": 91.05,
+    "move": 16
+   },
+   "holder to stock": {
+    "mm": 4.1,
+    "move": 13
+   },
+   "insert to chuck": {
+    "mm": 136.7,
+    "move": 22
+   },
+   "insert to soft jaws": {
+    "mm": 87.1,
+    "move": 23
+   },
+   "turret block to chuck": {
+    "mm": 180.7,
+    "move": 19
+   },
+   "turret block to soft jaws": {
+    "mm": 130.7,
+    "move": 19
+   }
+  },
+  "removed_mm2": 12.975,
+  "gouges": {
+   "cells": 0,
+   "mm2": 0.0,
+   "deepest_mm": 0.0
+  },
+  "material_left": {
+   "cells": 0,
+   "mm2": 0.0,
+   "thickest_mm": 0.0
+  },
+  "missing_target": 0,
+  "geometry": {
+   "z_back": -108.7,
+   "z_front": 2.0,
+   "jaw_front": -88.7
+  },
+  "verdict": "PASS"
+ }
+}

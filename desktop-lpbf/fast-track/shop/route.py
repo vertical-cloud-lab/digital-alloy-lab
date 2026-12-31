@@ -63,11 +63,19 @@ for pid in ("MK-01", "MK-01c", "MK-09a", "MK-09d", "MK-09f", "MK-15a"):
           fallback="the flat route (../flat/): OSH Cut cuts the outline and holes, BYU taps and counterbores",
           why="blank over 200 mm: two vises or a fixture plate on the VF-4's 52 in. table; the programs are written "
               "for a VF-4 class mill (../fab/tools.py)")
-route("MK-10c", [("saw", "blank from 1-3/4 in. plate"), ("VF-4", "lens seat and spigot as programmed; the radial "
-                 "set-screw and switch taps on the 4th axis instead of the on-its-side setup")],
+# MK-10c was redrawn Dec 31 (PR 680, shop/mk-10c/): its steps below point there. Its machine and hours are still the
+# Dec 15 fab model's (the redraw's A and B are written for the DM-1), so the load and the break plan don't move.
+route("MK-10c", [("saw", "6 in. of 1-3/4 x 5-1/2 in. flat bar (L034)"),
+                 ("VF-4", "REDRAWN Dec 31: cut only from shop/mk-10c/. Setups A and B are written for the DM-1; C is "
+                          "this machine's rotary: three M4 set screws at 120 deg. No switch holes")],
+      fallback="setup C's three holes on the DM-1, the collar in a V-block (shop/mk-10c/README.md)",
+      why="the lens bore (Blank A) and the spigot by interpolation; the rotary indexes the set screws")
+route("MK-10d", [("saw", "blank from 1-3/4 in. plate"),
+                 ("VF-4", "NOT REDRAWN: redraw it as MK-10c was on Dec 31 (shop/mk-10c/: three set screws at 120 deg, "
+                          "no switch taps) before cutting. Dec 15: lens seat and spigot as programmed; the radial "
+                          "set-screw and switch taps on the 4th axis instead of the on-its-side setup")],
       fallback="the drill-press version of the radial holes (../flat/README.md)",
       why="Ø121.2 x 34 lens seat by interpolation; the rotary does the radial taps in the same clamping")
-R["MK-10d"] = dict(R["MK-10c"])
 
 # ---- tilted features: the VF-4's 4th axis or a sine plate on its table ----
 route("MK-13", [("VF-4", "spot face 104 x 0.3 and the Ø53 bore (fly-cut or finish pass for Ra 0.4); the 24.8 deg "
@@ -136,14 +144,26 @@ for pid, ang in (("MK-19b", "33.9 and 24.8 deg"), ("MK-21a", "15.0 and 30.0 deg"
                                  "Thorlabs SM1 lens tube; the tilt by the rotary's index",
           fallback="outside, as the BYU-built study has it (Xometry)",
           why="the rotary's index replaces the sine plate's gauge blocks (tolerance +-0.25 deg)")
-route("MK-10a", [("saw", "3-3/4 in. tube"), ("ST-25Y", "face both ends to 108.9, counterbore Ø92 x 3.5 (full-wrap "
-                  "soft jaws on the thin wall); the 8 x M3 toggle-clamp holes with a radial live tool before slitting"),
+# MK-10a was redrawn Dec 31 (PR 680, shop/mk-10a/): its steps below point there, on the same machines. Its hours are
+# still the Dec 15 fab model's, so the load and the break plan don't move.
+route("MK-10a", [("saw", "4 x 0.250 in. tube (L043): two 112.9 blanks, the second to prove the seams"),
+                 ("ST-25Y", "REDRAWN Dec 31: cut only from shop/mk-10a/. L1A faces the foot and bores the Ø92 x 3.5 "
+                            "counterbore; L1B faces the top end to 110.7; L2 faces it to Blank B once row B4 is "
+                            "measured. The OD and bore stay as bought. No holes until decision 4"),
+                 ("VF-4", "R: both seams with a 2-1/2 x 1/32 in. slitting saw, the foot in the rotary's chuck at A0, "
+                          "one seam from each side with no index; tabs hold the halves"),
+                 ("hand", "saw the four tabs; epoxy two flat 0.5 mm strips over the seams, on the +x half")],
+      why="the tube as bought; the lathe holds the ends square and the counterbore concentric, and both seams are cut "
+          "in one chucking")
+route("MK-10b", [("saw", "2-3/8 in. tube"),
+                 ("ST-25Y", "NOT REDRAWN: redraw it as MK-10a was on Dec 31 (shop/mk-10a/: tabbed seams, no clamp "
+                            "holes until decision 4) before cutting. Dec 15: face both ends, counterbore the foot "
+                            "(full-wrap soft jaws on the thin wall); the toggle-clamp holes with a radial live tool "
+                            "before slitting"),
                  ("VF-4", "slit both seams with a 0.8 mm slitting saw, the tube in its fixture on the 4th axis "
                           "(index 180 deg between seams)"),
                  ("hand", "deburr, bond the bare-aluminum light baffle (issue 451)")],
       why="the lathe holds the ends square and the counterbore concentric; the rotary indexes the second seam")
-R["MK-10b"] = dict(R["MK-10a"])
-R["MK-10b"]["ops"] = [("saw", "2-3/8 in. tube"), R["MK-10a"]["ops"][1], R["MK-10a"]["ops"][2], R["MK-10a"]["ops"][3]]
 for pid in ("MK-03s", "MK-24s"):
     route(pid, [("ST-25Y", "Macor rod: carbide, slow, flood coolant; face, drill, part off (ask first: Macor's "
                            "slurry is abrasive)"), ("hand", "or by hand: diamond saw and drill press, as fab plans")],

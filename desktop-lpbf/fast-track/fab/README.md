@@ -31,6 +31,12 @@ hours, shop plan and voxel check are in [`out/v1/`](out/v1/). See [Round 3](#rou
 [FT-1T3](#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b).
 
 > [!WARNING]
+> **MK-10a was redrawn on Dec 31 (PR 680)** for the tube the Jan 4 list buys, 4 x 0.250 in. (`L043`), used as bought: its length is Blank B (row B4, the last facing cut waits for it), the seams stop short of both ends so tabs hold the halves, flat baffle strips go over the seams outside, and decision 4's holes wait. The piece described below (Ø95, 3-3/4 in. tube, 8 x M3), its programs (`gcode/MK-10a_*.ngc`), its setup sheet, `flat/out/step-machined/MK-10a-OUTDATED.step` and the Xometry STEPs (`out/xometry/step/MK-10a-unslit.step`, `out/xometry/step/current/MK-10a.step`) are the superseded Dec 15 design. `drawings/MK-10a.pdf` is now a copy of the new drawing. The source is [`../shop/mk-10a/`](../shop/mk-10a/README.md).
+
+> [!WARNING]
+> **MK-10c was redrawn on Dec 31 (PR 680)** for a level head: three M4 set screws at 120°, no switch holes (the beam tube's switches go on the lid), a Ø76 floor bore and the lens bore as Blank A. The piece described below, its programs (`gcode/MK-10c_*.ngc`), its setup sheet and `flat/out/step-machined/MK-10c-OUTDATED.step` are the superseded Dec 9 design. `drawings/MK-10c.pdf` is now a copy of the new drawing. The source is [`../shop/mk-10c/`](../shop/mk-10c/README.md).
+
+> [!WARNING]
 > **MK-22b was redrawn on Dec 29 (PR 294)** as a plain Ø35 sleeve, sawn across both walls and closed by a bought two-piece collar. The piece described below, its programs (`gcode/MK-22b_*.ngc`), its setup sheet and `out/xometry/step/MK-22b-pr364.step` are the superseded boss-and-M4 design. `drawings/MK-22b.pdf` is now a copy of the new drawing. The source is [`../shop/mk-22b/`](../shop/mk-22b/README.md).
 
 **#348, #363 (2026-12-10, 11): MK-22b is the collimator adapter on the hurrySCAN's input plate.** The laser's fiber

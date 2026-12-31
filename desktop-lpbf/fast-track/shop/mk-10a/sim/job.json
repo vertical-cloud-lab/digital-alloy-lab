@@ -1,0 +1,181 @@
+{
+ "piece": "MK-10a beam tube: the seams (redraw, Dec 31)",
+ "out": "out",
+ "units": "mm",
+ "blank_stl": "blank.stl",
+ "target_stl": "target.stl",
+ "voxel_mm": 0.5,
+ "machine": {
+  "name": "Haas VF-4 with an HRT210 rotary",
+  "travel": {
+   "X": [
+    -1270,
+    0
+   ],
+   "Y": [
+    -508,
+    0
+   ],
+   "Z": [
+    -635,
+    0
+   ]
+  },
+  "table": {
+   "size": [
+    1321,
+    457
+   ],
+   "top_z_machine": -737.0,
+   "center_xy_machine": [
+    -635,
+    -254
+   ]
+  },
+  "spindle_nose": [
+   [
+    0,
+    60,
+    70
+   ],
+   [
+    60,
+    400,
+    110
+   ]
+  ],
+  "rapid_mm_min": 25400,
+  "rapid_a_deg_s": 90.0
+ },
+ "setups": [
+  {
+   "name": "R",
+   "title": "Setup R: the two seams on the VF-4, the rotary at A0 as a horizontal chuck",
+   "gcode": "../programs/R.nc",
+   "part_to_wcs": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -950.0,
+    -254.0,
+    -584.6
+   ],
+   "rotary": {
+    "axis": "X"
+   },
+   "fixtures": [
+    {
+     "name": "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up",
+     "stl": "fix_R_0.stl",
+     "frame": "rotary",
+     "color": "#8a7f6a"
+    },
+    {
+     "name": "6 in. 3-jaw chuck",
+     "stl": "fix_R_1.stl",
+     "frame": "rotary",
+     "color": "#4f5d6b"
+    },
+    {
+     "name": "HRT210 faceplate",
+     "stl": "fix_R_2.stl",
+     "frame": "rotary",
+     "color": "#59656f"
+    },
+    {
+     "name": "HRT210 rotary body",
+     "stl": "fix_R_3.stl",
+     "frame": "wcs",
+     "color": "#3d4954"
+    }
+   ],
+   "tools": {
+    "20": {
+     "name": "T20 slitting saw 2-1/2 x 1/32 in. HSS, 7/8 in. arbor hole, on a 1 in. arbor",
+     "type": "face",
+     "d": 63.5,
+     "flute_len": 0.79,
+     "shank_d": 38.1,
+     "gauge_len": 110.0,
+     "holder": [
+      [
+       10.0,
+       60.0,
+       15.9
+      ],
+      [
+       60.0,
+       110.0,
+       31.75
+      ]
+     ]
+    }
+   },
+   "machine": {
+    "name": "Haas VF-4 with an HRT210 rotary",
+    "travel": {
+     "X": [
+      -1270,
+      0
+     ],
+     "Y": [
+      -508,
+      0
+     ],
+     "Z": [
+      -635,
+      0
+     ]
+    },
+    "table": {
+     "size": [
+      1321,
+      457
+     ],
+     "top_z_machine": -737.0,
+     "center_xy_machine": [
+      -635,
+      -254
+     ]
+    },
+    "spindle_nose": [
+     [
+      0,
+      60,
+      70
+     ],
+     [
+      60,
+      400,
+      110
+     ]
+    ],
+    "rapid_mm_min": 25400,
+    "rapid_a_deg_s": 90.0
+   }
+  }
+ ]
+}

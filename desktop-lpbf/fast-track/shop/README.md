@@ -123,7 +123,7 @@ aluminum. Drilling and short slots are fine, and the MK-10a/b slitting stays on 
 | MK-07, rod gland | from a Ø3-1/2 in. bar slug in the chuck (the 60 x 60 square's diagonal is 85 mm, and bar feeds only to 3 in.): the throat and the two AS568-112 grooves with an internal grooving insert, and the top face faced (circular lay for the face seal). The 60 x 60 outline and bolt holes with Y-axis live tools, then part off |
 | MK-02a, MK-02g, MK-02b, MK-02h, window rings and flanges | from round bar in place of the plate blank. The seat floor, seat bore and base face in one chucking, which gives the circular lay that MK-02g's drawing asks for. The spigots and bores are concentric. Holes with live tools |
 | MK-02f, drop tube | flanges, tube and bore turned, its milled features with live tools |
-| MK-10a, MK-10b, beam tubes | face both ends to length and bore the Ø92 counterbore, with full-wrap soft jaws on the thin wall. Put the M3 toggle-clamp holes in with a radial live tool. The seams are slit on the VF-4 |
+| MK-10a, MK-10b, beam tubes | **MK-10a was redrawn Dec 31: cut it only from [`mk-10a/`](mk-10a/).** The 4 x 0.250 in. tube is used as bought: L1A faces the foot and bores the Ø92 counterbore, L1B and L2 face the top end, and there are no holes until decision 4. The seams are slit on the VF-4, with tabs holding the halves. MK-10b is not redrawn yet, and should be redrawn the same way before it is cut. Its Dec 15 plan has full-wrap soft jaws and M3 toggle-clamp holes from a radial live tool |
 | MK-19b, MK-21a, port blocks | turn the collar, boss, bore and seat, and single-point the SM1 thread (1.035-40) inside. The flange plane goes to the VF-4 |
 | MK-03s, MK-24s, Macor standoffs | carbide, slow, flood coolant, if the shop allows ceramic on the lathe; otherwise by hand as the fab plan has it |
 
@@ -143,7 +143,7 @@ machine as they are: the DM-1 is also 40 taper and spins to 10,000 rpm. Two thin
   and 2 mm cutters and MK-27a's 30 Ø1.5 holes. Every piece fits its travel.
 - **VF-4 (10 here):**
   - the cube's deck MK-01c (a 245 mm blank, too big for a vise);
-  - the lens collars MK-10c/d, whose radial taps the rotary does in the same clamping instead of an on-its-side setup;
+  - the lens collars MK-10c/d, whose radial taps the rotary does instead of an on-its-side setup. **MK-10c was redrawn Dec 31: cut it only from [`mk-10c/`](mk-10c/).** Its setups A and B are on the DM-1, and C, the three set screws at 120°, is on the VF-4's rotary. MK-10d is not redrawn yet;
   - the cube's plates MK-13, MK-14 and MK-21c, whose tilted bores are done on a sine plate or tilting table (a 302 mm
     plate can't swing on a rotary table);
   - the port blocks' flange planes: the rotary indexes to each tilt (33.9, 24.8, 15.0 and 30.0 deg) in place of the

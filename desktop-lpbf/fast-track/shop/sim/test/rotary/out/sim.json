@@ -1,0 +1,385 @@
+{
+ "piece": "gsim self-test (rotary)",
+ "job": "test/rotary/job.json",
+ "generated_utc": "2026-12-31 17:16 UTC",
+ "machine": "Haas VF-4",
+ "voxel_mm": 0.4,
+ "grid": [
+  190,
+  102,
+  102
+ ],
+ "grid_voxels_m": 1.98,
+ "grid_lo_part": [
+  -45.4,
+  -20.4,
+  -20.4
+ ],
+ "grid_note": null,
+ "setups": [
+  {
+   "name": "R",
+   "title": "Setup R: holes at A0 and A90, then an A index with the drill too low",
+   "gcode": "R.nc",
+   "warnings": [],
+   "lines": 27,
+   "moves": 34,
+   "rotary": true,
+   "time_s": {
+    "feed": 10.4,
+    "rapid": 2.9,
+    "tool_changes": 3.0,
+    "dwell": 0.0,
+    "a_index": 2.0,
+    "total": 18.3
+   },
+   "tool_changes": 1,
+   "feed_mm": 34.6,
+   "rapid_mm": 1238.6,
+   "pieces": 143,
+   "removed_mm3": 416.5,
+   "tools_used": [
+    4
+   ],
+   "tools": {
+    "4": "T4 5 mm jobber drill"
+   },
+   "collisions": [],
+   "rapids_into_stock": [],
+   "a_moves": [
+    {
+     "line": 12,
+     "n": null,
+     "src": "G00 A90.",
+     "from_deg": 0.0,
+     "to_deg": 90.0,
+     "tip_wcs": [
+      10.0,
+      0.0,
+      50.0
+     ],
+     "radial_clearance_mm": {
+      "stock": 21.652,
+      "chuck": 85.0
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 20,
+     "n": null,
+     "src": "G00 A135.",
+     "from_deg": 90.0,
+     "to_deg": 135.0,
+     "tip_wcs": [
+      -10.0,
+      0.0,
+      22.0
+     ],
+     "radial_clearance_mm": {
+      "stock": -6.348,
+      "chuck": 50.775
+     },
+     "collisions": [
+      {
+       "body": "cutter",
+       "hit": "stock",
+       "at_deg": 111.06
+      }
+     ],
+     "ok": false
+    },
+    {
+     "line": 21,
+     "n": null,
+     "src": "G00 A90.",
+     "from_deg": 135.0,
+     "to_deg": 90.0,
+     "tip_wcs": [
+      -10.0,
+      0.0,
+      22.0
+     ],
+     "radial_clearance_mm": {
+      "stock": -6.348,
+      "chuck": 50.775
+     },
+     "collisions": [
+      {
+       "body": "cutter",
+       "hit": "stock",
+       "at_deg": 135.0
+      }
+     ],
+     "ok": false
+    }
+   ],
+   "gouging_lines": [],
+   "n_gouging_lines": 0,
+   "cuts_with_spindle_off": [],
+   "brake": {},
+   "clearance": {
+    "cutter": {
+     "chuck": {
+      "mm": 29.223,
+      "line": 15,
+      "n": null,
+      "src": "G98 G83 X-10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE +Y FACE AT A90",
+      "tool": 4,
+      "tip_wcs": [
+       -10.0,
+       0.0,
+       31.333
+      ],
+      "at_wcs_xy": [
+       -34.8,
+       -19.781
+      ],
+      "a": 90.0
+     }
+    },
+    "cutter (G00)": {
+     "stock": {
+      "mm": 1.27,
+      "line": 8,
+      "n": null,
+      "src": "G98 G83 X10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE TOP AT A0",
+      "tool": 4,
+      "tip_wcs": [
+       10.0,
+       0.0,
+       19.27
+      ],
+      "at_wcs_xy": [
+       11.2,
+       -0.2
+      ],
+      "a": 0.0
+     }
+    },
+    "holder": {
+     "chuck": {
+      "mm": 24.8,
+      "line": 15,
+      "n": null,
+      "src": "G98 G83 X-10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE +Y FACE AT A90",
+      "tool": 4,
+      "tip_wcs": [
+       -10.0,
+       0.0,
+       8.498
+      ],
+      "at_wcs_xy": [
+       -44.8,
+       -0.181
+      ],
+      "a": 90.0
+     },
+     "stock": {
+      "mm": 38.498,
+      "line": 8,
+      "n": null,
+      "src": "G98 G83 X10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE TOP AT A0",
+      "tool": 4,
+      "tip_wcs": [
+       10.0,
+       0.0,
+       8.498
+      ],
+      "at_wcs_xy": [
+       0.4,
+       -2.6
+      ],
+      "a": 0.0
+     }
+    },
+    "shank": {
+     "chuck": {
+      "mm": 29.567,
+      "line": 15,
+      "n": null,
+      "src": "G98 G83 X-10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE +Y FACE AT A90",
+      "tool": 4,
+      "tip_wcs": [
+       -10.0,
+       0.0,
+       8.498
+      ],
+      "at_wcs_xy": [
+       -34.8,
+       -19.781
+      ],
+      "a": 90.0
+     },
+     "stock": {
+      "mm": 24.498,
+      "line": 8,
+      "n": null,
+      "src": "G98 G83 X10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE TOP AT A0",
+      "tool": 4,
+      "tip_wcs": [
+       10.0,
+       0.0,
+       8.498
+      ],
+      "at_wcs_xy": [
+       8.8,
+       -2.2
+      ],
+      "a": 0.0
+     }
+    },
+    "spindle nose": {
+     "chuck": {
+      "mm": 43.503,
+      "line": 15,
+      "n": null,
+      "src": "G98 G83 X-10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE +Y FACE AT A90",
+      "tool": 4,
+      "tip_wcs": [
+       -10.0,
+       0.0,
+       8.498
+      ],
+      "at_wcs_xy": [
+       -72.8,
+       -0.581
+      ],
+      "a": 90.0
+     },
+     "stock": {
+      "mm": 83.498,
+      "line": 8,
+      "n": null,
+      "src": "G98 G83 X10. Y0. Z8.498 R22. Q4. F200.",
+      "op": "DRILL THE TOP AT A0",
+      "tool": 4,
+      "tip_wcs": [
+       10.0,
+       0.0,
+       8.498
+      ],
+      "at_wcs_xy": [
+       -44.8,
+       -19.8
+      ],
+      "a": 0.0
+     }
+    }
+   },
+   "table": {
+    "top_z_wcs": -152.4,
+    "min_clearance": {
+     "shank": {
+      "mm": 196.898,
+      "line": 15,
+      "n": null
+     },
+     "holder": {
+      "mm": 210.898,
+      "line": 15,
+      "n": null
+     },
+     "spindle nose": {
+      "mm": 255.898,
+      "line": 15,
+      "n": null
+     },
+     "cutter": {
+      "mm": 160.898,
+      "line": 15,
+      "n": null
+     }
+    },
+    "within_5_mm": []
+   },
+   "travel_machine": {
+    "X": {
+     "min": -645.0,
+     "max": -625.0,
+     "limits": [
+      -1270,
+      0
+     ],
+     "inside": true
+    },
+    "Y": {
+     "min": -254.0,
+     "max": -254.0,
+     "limits": [
+      -508,
+      0
+     ],
+     "inside": true
+    },
+    "Z_gauge": {
+     "min": -504.102,
+     "max": 0.0,
+     "limits": [
+      -635,
+      0
+     ],
+     "inside": true
+    },
+    "A": {
+     "min": 0.0,
+     "max": 135.0
+    }
+   },
+   "best_holder": {
+    "mm": 24.800472522691067,
+    "line": 15,
+    "obstacle": "chuck"
+   },
+   "compute_s": 0.6
+  }
+ ],
+ "final": {
+  "blank_mm3": 119680.0,
+  "stock_mm3": 119263.5,
+  "loose_pieces": [],
+  "n_loose_pieces": 0,
+  "loose_mm3": 0,
+  "target_mm3": 119263.5,
+  "removed_mm3": 416.5,
+  "gouge": {
+   "voxels": 0,
+   "mm3": 0.0,
+   "max_depth_mm": 0.0
+  },
+  "left": {
+   "voxels": 0,
+   "mm3": 0.0,
+   "max_thickness_mm": 0.0
+  },
+  "expected_removal_mm3": 416.5,
+  "removed_pct_of_expected": 100.0
+ },
+ "video": null,
+ "render_error": null,
+ "stills": [
+  "stills/R_end.png",
+  "stills/R_min_holder_clearance.png"
+ ],
+ "method_notes": [
+  "Voxels: a voxel is stock or target if its center is inside the mesh, so every surface is good to half a voxel. Gouge depth and leftover thickness: the exact distance from the target mesh to the center of the deepest removed target voxel (the thickest stock voxel left), among the 64 a distance transform ranks first. The true value lies between that and one voxel more; results under one voxel are at the noise level of the grid.",
+  "Removal is exact for the tool shapes given (flat, bull, ball, cone, a tap as a cylinder) on straight and vertical moves; arcs are split into chords (sagitta under 0.05 mm) and ramps into steps at most 0.1 mm deep.",
+  "The cutter on G00 moves (\"cutter (G00)\") is checked for material under its footprint only (the rapid's height above the stock; RAPID INTO STOCK if it goes in); pure G00 retracts are checked for overlap only.",
+  "Clearances and collisions use WCS height maps of the stock and each fixture (column spacing = voxel size, material taken as solid below its top) against each tool body as a vertical cylinder swept along each piece: continuous along the path, exact in Z for cut surfaces, half a voxel for surfaces voxelized at the start of a setup or A index. Undercuts in a fixture or the stock are filled in (conservative: clearances can only read low).",
+  "A moves: a full-turn bound on the radius of the stock and rotary fixtures over the tool's X range; when that bound is not met, the index is sampled every 0.5 mm of arc and tested against stock voxels and fixture vertices.",
+  "Rapids are straight lines at 25400 mm/min (Haas dogleg rapids are not modeled); A indexes at 90.0 deg/s; tool changes 3.0 s; Setting 22 (G73/G83 delta) 1.27 mm.",
+  "Downsampled only in the video: the stock there is re-meshed from a block average of the voxels. All checks run on the full grid."
+ ],
+ "compute_s": 1.4,
+ "verdict": [
+  "FAIL: 0 collision events, 0 rapids into stock, 2 A moves with the tool in the way, 0 axes outside travel, 0 holder/nose bodies within 5 mm of the table, 0 cutting lines with the spindle off.",
+  "Gouges: 0.00 mm3 in all, deepest 0.00 mm (voxel 0.40 mm); material left: thickest 0.00 mm."
+ ]
+}

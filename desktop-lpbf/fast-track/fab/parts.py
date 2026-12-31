@@ -1843,7 +1843,13 @@ def beam_tube_len(L):
 
 def mk10_tube(which):
     """beam-tube center sections: 'long' = the box's (FT-1T3: Ø95 x Ø88, ft_model P['win_t3'] tube_or / tube_ir, from
-    3-3/4 x 1/8 in. tube), 'short' = the cube's (round 3: Ø60.3 x Ø54)"""
+    3-3/4 x 1/8 in. tube), 'short' = the cube's (round 3: Ø60.3 x Ø54)
+
+    MK-10a (the long one) is SUPERSEDED Dec 31, 2026 (PR 680): redrawn for the 4 x 0.250 in. tube the Jan 4 list buys
+    (L043), used as bought, its length Blank B (row B4), the seams tabbed, flat baffle strips outside, decision 4's holes
+    waiting; desktop-lpbf/fast-track/shop/mk-10a/ is the piece now (STEP, drawing, programs, checks). This builder still
+    makes the Dec 15 piece, so fab/out's records keep matching what made them. Don't cut from it. MK-10b (the short one,
+    FT-1V) is not redrawn."""
     box_ = which == "long"
     L = L_BOX if box_ else L_CUBE
     if box_:
@@ -1924,7 +1930,12 @@ def mk10_tube(which):
 
 def mk10_collar(which="box"):
     """the lens collar with the beam tube's upper spigot: the box's for the Ø88 tube (FT-1T3, MK-10c) or the cube's for
-    the Ø54 one (round 3's, MK-10d)"""
+    the Ø54 one (round 3's, MK-10d)
+
+    MK-10c (the box's) is SUPERSEDED Dec 31, 2026 (PR 680): redrawn for a level head with three M4 set screws at 120 deg,
+    no switch holes A, a Ø76 floor bore and the lens bore as Blank A; desktop-lpbf/fast-track/shop/mk-10c/ is the piece
+    now (STEP, drawing, programs, checks). This builder still makes the Dec 9 piece, so fab/out's records keep matching
+    what made them. Don't cut from it. MK-10d (the cube's, FT-1V) is not redrawn yet."""
     box_ = which == "box"
     L = L_BOX if box_ else L_CUBE
     lb = L["lens_bot"]

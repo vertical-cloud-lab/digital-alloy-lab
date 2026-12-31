@@ -1,0 +1,321 @@
+{
+ "piece": "gsim self-test (vise)",
+ "out": "out",
+ "units": "mm",
+ "blank_stl": "blank.stl",
+ "target_stl": "target.stl",
+ "voxel_mm": 0.4,
+ "machine": {
+  "name": "Haas VF-4",
+  "travel": {
+   "X": [
+    -1270,
+    0
+   ],
+   "Y": [
+    -508,
+    0
+   ],
+   "Z": [
+    -635,
+    0
+   ]
+  },
+  "table": {
+   "size": [
+    1321,
+    457
+   ],
+   "top_z_machine": -760.0,
+   "center_xy_machine": [
+    -635,
+    -254
+   ]
+  },
+  "spindle_nose": [
+   [
+    0,
+    60,
+    70
+   ],
+   [
+    60,
+    400,
+    110
+   ]
+  ],
+  "rapid_mm_min": 25400
+ },
+ "setups": [
+  {
+   "name": "A",
+   "title": "Setup A: face, pocket, spot and drill (block in the vise)",
+   "gcode": "A.nc",
+   "part_to_wcs": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -635,
+    -254,
+    -600
+   ],
+   "rotary": null,
+   "fixtures": [
+    {
+     "name": "vise fixed jaw",
+     "stl": "jaw_fixed.stl",
+     "frame": "wcs",
+     "color": "#5a6b7a"
+    },
+    {
+     "name": "vise moving jaw",
+     "stl": "jaw_moving.stl",
+     "frame": "wcs",
+     "color": "#6d7f8f"
+    }
+   ],
+   "tools": {
+    "1": {
+     "name": "2 in. face mill",
+     "type": "face",
+     "d": 50.8,
+     "flute_len": 6.0,
+     "shank_d": 45.0,
+     "gauge_len": 90.0,
+     "holder": [
+      [
+       40,
+       60,
+       22.0
+      ],
+      [
+       60,
+       90,
+       31.75
+      ]
+     ]
+    },
+    "2": {
+     "name": "1/2 in. flat end mill",
+     "type": "flat",
+     "d": 12.7,
+     "flute_len": 25.4,
+     "shank_d": 12.7,
+     "gauge_len": 100.0,
+     "holder": [
+      [
+       40,
+       85,
+       16.0
+      ],
+      [
+       85,
+       100,
+       31.75
+      ]
+     ]
+    },
+    "3": {
+     "name": "10 mm 90 deg spot drill",
+     "type": "spot",
+     "d": 10.0,
+     "point_angle": 90,
+     "flute_len": 12.0,
+     "shank_d": 10.0,
+     "gauge_len": 85.0,
+     "holder": [
+      [
+       35,
+       70,
+       12.0
+      ],
+      [
+       70,
+       85,
+       31.75
+      ]
+     ]
+    },
+    "4": {
+     "name": "5 mm jobber drill",
+     "type": "drill",
+     "d": 5.0,
+     "point_angle": 118,
+     "flute_len": 36.0,
+     "shank_d": 5.0,
+     "gauge_len": 95.0,
+     "holder": [
+      [
+       50,
+       80,
+       10.0
+      ],
+      [
+       80,
+       95,
+       31.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "B",
+   "title": "Setup B: deliberate crash, the holder rapids into the fixed jaw",
+   "gcode": "B.nc",
+   "part_to_wcs": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -635,
+    -254,
+    -600
+   ],
+   "rotary": null,
+   "fixtures": [
+    {
+     "name": "vise fixed jaw",
+     "stl": "jaw_fixed.stl",
+     "frame": "wcs",
+     "color": "#5a6b7a"
+    },
+    {
+     "name": "vise moving jaw",
+     "stl": "jaw_moving.stl",
+     "frame": "wcs",
+     "color": "#6d7f8f"
+    }
+   ],
+   "tools": {
+    "1": {
+     "name": "2 in. face mill",
+     "type": "face",
+     "d": 50.8,
+     "flute_len": 6.0,
+     "shank_d": 45.0,
+     "gauge_len": 90.0,
+     "holder": [
+      [
+       40,
+       60,
+       22.0
+      ],
+      [
+       60,
+       90,
+       31.75
+      ]
+     ]
+    },
+    "2": {
+     "name": "1/2 in. flat end mill",
+     "type": "flat",
+     "d": 12.7,
+     "flute_len": 25.4,
+     "shank_d": 12.7,
+     "gauge_len": 100.0,
+     "holder": [
+      [
+       40,
+       85,
+       16.0
+      ],
+      [
+       85,
+       100,
+       31.75
+      ]
+     ]
+    },
+    "3": {
+     "name": "10 mm 90 deg spot drill",
+     "type": "spot",
+     "d": 10.0,
+     "point_angle": 90,
+     "flute_len": 12.0,
+     "shank_d": 10.0,
+     "gauge_len": 85.0,
+     "holder": [
+      [
+       35,
+       70,
+       12.0
+      ],
+      [
+       70,
+       85,
+       31.75
+      ]
+     ]
+    },
+    "4": {
+     "name": "5 mm jobber drill",
+     "type": "drill",
+     "d": 5.0,
+     "point_angle": 118,
+     "flute_len": 36.0,
+     "shank_d": 5.0,
+     "gauge_len": 95.0,
+     "holder": [
+      [
+       50,
+       80,
+       10.0
+      ],
+      [
+       80,
+       95,
+       31.75
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

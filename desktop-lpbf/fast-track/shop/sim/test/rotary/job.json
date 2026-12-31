@@ -1,0 +1,122 @@
+{
+ "piece": "gsim self-test (rotary)",
+ "out": "out",
+ "units": "mm",
+ "blank_stl": "blank.stl",
+ "target_stl": "target.stl",
+ "voxel_mm": 0.4,
+ "machine": {
+  "name": "Haas VF-4",
+  "travel": {
+   "X": [
+    -1270,
+    0
+   ],
+   "Y": [
+    -508,
+    0
+   ],
+   "Z": [
+    -635,
+    0
+   ]
+  },
+  "table": {
+   "size": [
+    1321,
+    457
+   ],
+   "top_z_machine": -760.0,
+   "center_xy_machine": [
+    -635,
+    -254
+   ]
+  },
+  "spindle_nose": [
+   [
+    0,
+    60,
+    70
+   ],
+   [
+    60,
+    400,
+    110
+   ]
+  ],
+  "rapid_mm_min": 25400,
+  "rapid_a_deg_s": 90.0
+ },
+ "setups": [
+  {
+   "name": "R",
+   "title": "Setup R: holes at A0 and A90, then an A index with the drill too low",
+   "gcode": "R.nc",
+   "part_to_wcs": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "wcs_in_machine": [
+    -635,
+    -254,
+    -607.6
+   ],
+   "rotary": {
+    "axis": "X"
+   },
+   "fixtures": [
+    {
+     "name": "chuck",
+     "stl": "chuck.stl",
+     "frame": "rotary",
+     "color": "#4f5d6b"
+    }
+   ],
+   "tools": {
+    "4": {
+     "name": "5 mm jobber drill",
+     "type": "drill",
+     "d": 5.0,
+     "point_angle": 118,
+     "flute_len": 36.0,
+     "shank_d": 5.0,
+     "gauge_len": 95.0,
+     "holder": [
+      [
+       50,
+       80,
+       10.0
+      ],
+      [
+       80,
+       95,
+       31.75
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

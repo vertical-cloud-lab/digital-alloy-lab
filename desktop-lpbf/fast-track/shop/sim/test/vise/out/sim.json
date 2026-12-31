@@ -1,0 +1,786 @@
+{
+ "piece": "gsim self-test (vise)",
+ "job": "/home/runner/work/mk10/desktop-lpbf/fast-track/shop/sim/test/vise/job.json",
+ "generated_utc": "2026-12-31 17:14 UTC",
+ "machine": "Haas VF-4",
+ "voxel_mm": 0.4,
+ "grid": [
+  152,
+  152,
+  65
+ ],
+ "grid_voxels_m": 1.5,
+ "grid_lo_part": [
+  -30.4,
+  -30.4,
+  -24.4
+ ],
+ "grid_note": null,
+ "setups": [
+  {
+   "name": "A",
+   "title": "Setup A: face, pocket, spot and drill (block in the vise)",
+   "gcode": "A.nc",
+   "warnings": [],
+   "lines": 59,
+   "moves": 69,
+   "rotary": false,
+   "time_s": {
+    "feed": 65.8,
+    "rapid": 10.4,
+    "tool_changes": 12.0,
+    "dwell": 0.0,
+    "a_index": 0.0,
+    "total": 88.2
+   },
+   "tool_changes": 4,
+   "feed_mm": 556.0,
+   "rapid_mm": 4387.9,
+   "pieces": 627,
+   "removed_mm3": 7670.3,
+   "tools_used": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tools": {
+    "1": "T1 2 in. face mill",
+    "2": "T2 1/2 in. flat end mill",
+    "3": "T3 10 mm 90 deg spot drill",
+    "4": "T4 5 mm jobber drill"
+   },
+   "collisions": [],
+   "rapids_into_stock": [],
+   "a_moves": [],
+   "gouging_lines": [],
+   "n_gouging_lines": 0,
+   "cuts_with_spindle_off": [],
+   "brake": {},
+   "clearance": {
+    "cutter": {
+     "vise fixed jaw": {
+      "mm": 8.0,
+      "line": 10,
+      "n": null,
+      "src": "G00 Y15.",
+      "op": "FACE TOP 1 MM",
+      "tool": 1,
+      "tip_wcs": [
+       65.0,
+       5.0,
+       0.0
+      ],
+      "at_wcs_xy": [
+       64.6,
+       30.2
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 8.0,
+      "line": 8,
+      "n": null,
+      "src": "G01 Z0. F800.",
+      "op": "FACE TOP 1 MM",
+      "tool": 1,
+      "tip_wcs": [
+       -65.0,
+       -15.0,
+       0.0
+      ],
+      "at_wcs_xy": [
+       -76.2,
+       -37.6
+      ],
+      "a": 0.0
+     }
+    },
+    "cutter (G00)": {
+     "stock": {
+      "mm": 1.27,
+      "line": 52,
+      "n": null,
+      "src": "G98 G83 X-22. Y0. Z-16.502 R2. Q3. F200.",
+      "op": "DRILL 5 MM 15 DEEP G83",
+      "tool": 4,
+      "tip_wcs": [
+       -22.0,
+       0.0,
+       -2.73
+      ],
+      "at_wcs_xy": [
+       -24.2,
+       -0.2
+      ],
+      "a": 0.0
+     }
+    },
+    "holder": {
+     "stock": {
+      "mm": 32.0,
+      "line": 45,
+      "n": null,
+      "src": "G98 G81 X-22. Y0. Z-3. R2. F150.",
+      "op": "SPOT DRILL 6 MM CHAMFER",
+      "tool": 3,
+      "tip_wcs": [
+       -22.0,
+       0.0,
+       -3.0
+      ],
+      "at_wcs_xy": [
+       -29.8,
+       -9.0
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 43.307,
+      "line": 36,
+      "n": null,
+      "src": "X-8.65",
+      "op": "POCKET 30 SQ 5 DEEP",
+      "tool": 2,
+      "tip_wcs": [
+       0.2,
+       8.65,
+       -5.0
+      ],
+      "at_wcs_xy": [
+       0.2,
+       29.8
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 43.332,
+      "line": 38,
+      "n": null,
+      "src": "X8.65",
+      "op": "POCKET 30 SQ 5 DEEP",
+      "tool": 2,
+      "tip_wcs": [
+       -8.6,
+       -8.65,
+       -5.0
+      ],
+      "at_wcs_xy": [
+       -8.6,
+       -30.0
+      ],
+      "a": 0.0
+     }
+    },
+    "shank": {
+     "stock": {
+      "mm": 5.955,
+      "line": 9,
+      "n": null,
+      "src": "X65.",
+      "op": "FACE TOP 1 MM",
+      "tool": 1,
+      "tip_wcs": [
+       -55.0,
+       -15.0,
+       0.0
+      ],
+      "at_wcs_xy": [
+       -29.8,
+       -18.2
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 14.0,
+      "line": 10,
+      "n": null,
+      "src": "G00 Y15.",
+      "op": "FACE TOP 1 MM",
+      "tool": 1,
+      "tip_wcs": [
+       65.0,
+       15.0,
+       0.0
+      ],
+      "at_wcs_xy": [
+       48.2,
+       29.8
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 14.0,
+      "line": 8,
+      "n": null,
+      "src": "G01 Z0. F800.",
+      "op": "FACE TOP 1 MM",
+      "tool": 1,
+      "tip_wcs": [
+       -65.0,
+       -15.0,
+       0.0
+      ],
+      "at_wcs_xy": [
+       -76.2,
+       -34.4
+      ],
+      "a": 0.0
+     }
+    },
+    "spindle nose": {
+     "stock": {
+      "mm": 78.498,
+      "line": 52,
+      "n": null,
+      "src": "G98 G83 X-22. Y0. Z-16.502 R2. Q3. F200.",
+      "op": "DRILL 5 MM 15 DEEP G83",
+      "tool": 4,
+      "tip_wcs": [
+       -22.0,
+       0.0,
+       -16.502
+      ],
+      "at_wcs_xy": [
+       -29.8,
+       -29.8
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 86.498,
+      "line": 52,
+      "n": null,
+      "src": "G98 G83 X-22. Y0. Z-16.502 R2. Q3. F200.",
+      "op": "DRILL 5 MM 15 DEEP G83",
+      "tool": 4,
+      "tip_wcs": [
+       -22.0,
+       0.0,
+       -16.502
+      ],
+      "at_wcs_xy": [
+       -76.2,
+       29.8
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 86.498,
+      "line": 52,
+      "n": null,
+      "src": "G98 G83 X-22. Y0. Z-16.502 R2. Q3. F200.",
+      "op": "DRILL 5 MM 15 DEEP G83",
+      "tool": 4,
+      "tip_wcs": [
+       -22.0,
+       0.0,
+       -16.502
+      ],
+      "at_wcs_xy": [
+       -76.2,
+       -44.0
+      ],
+      "a": 0.0
+     }
+    }
+   },
+   "table": {
+    "top_z_wcs": -160.0,
+    "min_clearance": {
+     "shank": {
+      "mm": 166.0,
+      "line": 8,
+      "n": null
+     },
+     "holder": {
+      "mm": 192.0,
+      "line": 45,
+      "n": null
+     },
+     "spindle nose": {
+      "mm": 238.498,
+      "line": 52,
+      "n": null
+     },
+     "cutter": {
+      "mm": 143.498,
+      "line": 52,
+      "n": null
+     }
+    },
+    "within_5_mm": []
+   },
+   "travel_machine": {
+    "X": {
+     "min": -700.0,
+     "max": -570.0,
+     "limits": [
+      -1270,
+      0
+     ],
+     "inside": true
+    },
+    "Y": {
+     "min": -269.0,
+     "max": -239.0,
+     "limits": [
+      -508,
+      0
+     ],
+     "inside": true
+    },
+    "Z_gauge": {
+     "min": -521.502,
+     "max": 0.0,
+     "limits": [
+      -635,
+      0
+     ],
+     "inside": true
+    },
+    "A": {
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "best_holder": {
+    "mm": 32.0,
+    "line": 45,
+    "obstacle": "stock"
+   },
+   "compute_s": 12.0
+  },
+  {
+   "name": "B",
+   "title": "Setup B: deliberate crash, the holder rapids into the fixed jaw",
+   "gcode": "B.nc",
+   "warnings": [],
+   "lines": 12,
+   "moves": 6,
+   "rotary": false,
+   "time_s": {
+    "feed": 0.0,
+    "rapid": 2.8,
+    "tool_changes": 3.0,
+    "dwell": 0.0,
+    "a_index": 0.0,
+    "total": 5.8
+   },
+   "tool_changes": 1,
+   "feed_mm": 0.0,
+   "rapid_mm": 1172.0,
+   "pieces": 120,
+   "removed_mm3": 0.0,
+   "tools_used": [
+    2
+   ],
+   "tools": {
+    "2": "T2 1/2 in. flat end mill"
+   },
+   "collisions": [
+    {
+     "line": 7,
+     "n": null,
+     "src": "G00 Z-60.",
+     "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+     "tool": 2,
+     "body": "holder",
+     "hit": "vise fixed jaw",
+     "depth_mm": 8.997,
+     "rapid": true,
+     "tip_wcs": [
+      0.0,
+      52.0,
+      -60.0
+     ],
+     "at_wcs_xy": [
+      -0.2,
+      45.0
+     ],
+     "a": 0.0
+    },
+    {
+     "line": 8,
+     "n": null,
+     "src": "G00 Z25.",
+     "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+     "tool": 2,
+     "body": "holder",
+     "hit": "vise fixed jaw",
+     "depth_mm": 8.997,
+     "rapid": true,
+     "tip_wcs": [
+      0.0,
+      52.0,
+      -60.0
+     ],
+     "at_wcs_xy": [
+      -0.2,
+      45.0
+     ],
+     "a": 0.0
+    }
+   ],
+   "rapids_into_stock": [],
+   "a_moves": [],
+   "gouging_lines": [],
+   "n_gouging_lines": 0,
+   "cuts_with_spindle_off": [],
+   "brake": {},
+   "clearance": {
+    "cutter": {
+     "vise fixed jaw": {
+      "mm": 0.653,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -12.778
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       45.0
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 75.65,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -12.778
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       -30.0
+      ],
+      "a": 0.0
+     }
+    },
+    "cutter (G00)": {
+     "stock": {
+      "mm": "> 150",
+      "line": 5,
+      "n": null,
+      "src": "G00 G90 G54 X0. Y52. S8000 M03",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       8.667,
+       500.0
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       15.0
+      ],
+      "a": 0.0
+     }
+    },
+    "holder": {
+     "stock": {
+      "mm": 6.201,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -41.111
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       29.8
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 0.0,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -50.556
+      ],
+      "at_wcs_xy": [
+       -14.2,
+       45.0
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 60.117,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -60.0
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       -30.0
+      ],
+      "a": 0.0
+     }
+    },
+    "shank": {
+     "stock": {
+      "mm": 15.851,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -31.667
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       29.8
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 0.653,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -41.111
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       45.0
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 75.65,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -41.111
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       -30.0
+      ],
+      "a": 0.0
+     }
+    },
+    "spindle nose": {
+     "stock": {
+      "mm": 40.0,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -60.0
+      ],
+      "at_wcs_xy": [
+       -29.8,
+       -11.0
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 48.0,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -60.0
+      ],
+      "at_wcs_xy": [
+       -69.4,
+       43.0
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 49.477,
+      "line": 7,
+      "n": null,
+      "src": "G00 Z-60.",
+      "op": "RAPID THE HOLDER INTO THE FIXED JAW",
+      "tool": 2,
+      "tip_wcs": [
+       0.0,
+       52.0,
+       -60.0
+      ],
+      "at_wcs_xy": [
+       -0.2,
+       -30.0
+      ],
+      "a": 0.0
+     }
+    }
+   },
+   "table": {
+    "top_z_wcs": -160.0,
+    "min_clearance": {
+     "shank": {
+      "mm": 125.4,
+      "line": 7,
+      "n": null
+     },
+     "holder": {
+      "mm": 140.0,
+      "line": 7,
+      "n": null
+     },
+     "spindle nose": {
+      "mm": 200.0,
+      "line": 7,
+      "n": null
+     },
+     "cutter": {
+      "mm": 100.0,
+      "line": 7,
+      "n": null
+     }
+    },
+    "within_5_mm": []
+   },
+   "travel_machine": {
+    "X": {
+     "min": -635.0,
+     "max": -635.0,
+     "limits": [
+      -1270,
+      0
+     ],
+     "inside": true
+    },
+    "Y": {
+     "min": -254.0,
+     "max": -202.0,
+     "limits": [
+      -508,
+      0
+     ],
+     "inside": true
+    },
+    "Z_gauge": {
+     "min": -560.0,
+     "max": 0.0,
+     "limits": [
+      -635,
+      0
+     ],
+     "inside": true
+    },
+    "A": {
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "best_holder": {
+    "mm": 0.0,
+    "line": 7,
+    "obstacle": "vise fixed jaw"
+   },
+   "compute_s": 9.1
+  }
+ ],
+ "final": {
+  "blank_mm3": 89280.0,
+  "stock_mm3": 81609.7,
+  "loose_pieces": [],
+  "n_loose_pieces": 0,
+  "loose_mm3": 0,
+  "target_mm3": 81609.7,
+  "removed_mm3": 7670.3,
+  "gouge": {
+   "voxels": 0,
+   "mm3": 0.0,
+   "max_depth_mm": 0.0
+  },
+  "left": {
+   "voxels": 0,
+   "mm3": 0.0,
+   "max_thickness_mm": 0.0
+  },
+  "expected_removal_mm3": 7670.3,
+  "removed_pct_of_expected": 100.0
+ },
+ "video": {
+  "path": "gsim_self-test_vise.mp4",
+  "frames": 893,
+  "seconds": 29.8,
+  "fps": 30,
+  "setup_seconds": [
+   13.8,
+   10.0
+  ],
+  "speedup": [
+   6.4,
+   1.0
+  ],
+  "stock_downsample": 2,
+  "mb": 0.22
+ },
+ "render_error": null,
+ "stills": [
+  "stills/A_end.png",
+  "stills/A_min_holder_clearance.png",
+  "stills/B_end.png",
+  "stills/B_min_holder_clearance.png"
+ ],
+ "method_notes": [
+  "Voxels: a voxel is stock or target if its center is inside the mesh, so every surface is good to half a voxel. Gouge depth and leftover thickness: the exact distance from the target mesh to the center of the deepest removed target voxel (the thickest stock voxel left), among the 64 a distance transform ranks first. The true value lies between that and one voxel more; results under one voxel are at the noise level of the grid.",
+  "Removal is exact for the tool shapes given (flat, bull, ball, cone, a tap as a cylinder) on straight and vertical moves; arcs are split into chords (sagitta under 0.05 mm) and ramps into steps at most 0.1 mm deep.",
+  "The cutter on G00 moves (\"cutter (G00)\") is checked for material under its footprint only (the rapid's height above the stock; RAPID INTO STOCK if it goes in); pure G00 retracts are checked for overlap only.",
+  "Clearances and collisions use WCS height maps of the stock and each fixture (column spacing = voxel size, material taken as solid below its top) against each tool body as a vertical cylinder swept along each piece: continuous along the path, exact in Z for cut surfaces, half a voxel for surfaces voxelized at the start of a setup or A index. Undercuts in a fixture or the stock are filled in (conservative: clearances can only read low).",
+  "A moves: a full-turn bound on the radius of the stock and rotary fixtures over the tool's X range; when that bound is not met, the index is sampled every 0.5 mm of arc and tested against stock voxels and fixture vertices.",
+  "Rapids are straight lines at 25400 mm/min (Haas dogleg rapids are not modeled); A indexes at 100.0 deg/s; tool changes 3.0 s; Setting 22 (G73/G83 delta) 1.27 mm.",
+  "Downsampled only in the video: the stock there is re-meshed from a block average of the voxels. All checks run on the full grid."
+ ],
+ "compute_s": 21.9,
+ "verdict": [
+  "FAIL: 2 collision events, 0 rapids into stock, 0 A moves with the tool in the way, 0 axes outside travel, 0 holder/nose bodies within 5 mm of the table, 0 cutting lines with the spindle off.",
+  "B line 7: holder hits vise fixed jaw, 9.00 mm deep (G00 Z-60.).",
+  "B line 8: holder hits vise fixed jaw, 9.00 mm deep (G00 Z25.).",
+  "Gouges: 0.00 mm3 in all, deepest 0.00 mm (voxel 0.40 mm); material left: thickest 0.00 mm."
+ ]
+}
