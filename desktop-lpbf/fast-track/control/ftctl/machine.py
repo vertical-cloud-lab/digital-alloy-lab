@@ -5,7 +5,8 @@ run, stop, jog, vent, valve, guide, lists, commission and limits; README, "The r
 A ports file (TOML; ../ports.example.toml has every key) says where each device is:
 
     [pi]       host, port      the Pi I/O node on the direct PC link (python -m ftctl.hw.pinode serves it)
-    [beat]     port            the host beat's Pico (hw/beat.py); "none" where something else drives the board's IN4
+    [beat]     port            the host beat's Pico (hw/beat.py). "none" is refused on the machine unless driven_by
+                               says, in words, what drives the board's IN4 instead (PR 689: see make_machine)
     [scan]     port, bed       the XY2-100 scan controller's USB (hw/xy2.py)
     [laser]    port, baud      the laser's RS-232 (hw/ipg.py); driver = "ylr-ac" (and host) for the YLR-AC (hw/ylr_ac.py)
     [stages]   port            the Zaber chain (hw/zaber.py): the recoater, and the X-VSR20A piston on the full FT-1
@@ -184,6 +185,19 @@ def make_machine(ports: dict, cfg: Config, timing: dict, *, clock=None, dry_run:
         found["plate"], found["block"] = m.plate.pv(), m.block.pv()
         return m
     w = where(ports, cfg)
+    if "beat" not in w and not str(_sec(ports, "beat").get("driven_by", "")).strip():
+        # PR 689's trace of the laser's off path. The driver's own 20 Hz STATUS thread keeps the controller's host
+        # watchdog fed while this program's loop hangs, so the beat, which is fed only while the loop checks in, is
+        # the one thing that cuts a running list then (within 3 s). With no beat Pico the board's IN4 must be held by
+        # something that knows nothing of this program (the bring-up kit's bench beat, a jumper), and a hung
+        # program's list runs to its end
+        raise PortsError('[beat] port is "none" (or there is no [beat]): the machine needs the host beat\'s Pico '
+                         "(xy2-100/host-beat). It is what stops a running list within 3 s when this program hangs; "
+                         "the scan controller's own host watchdog doesn't, because the driver's STATUS thread keeps "
+                         "feeding it. To go without it on purpose, add driven_by = \"...\" to [beat], saying what "
+                         "drives the board's IN4 instead")
+    if "beat" not in w:
+        found["beat"] = f"none: IN4 driven by {str(_sec(ports, 'beat')['driven_by']).strip()}"
     if cfg.motion.drive == "byu-screw":
         raise PortsError("PR 562's BYU screw drive (150 mm, for the tall Ø40's module) homes up to a switch at its top, "
                          "and the screw piston's Teensy firmware (PR 510's firmware/steppiston) homes down: the real "

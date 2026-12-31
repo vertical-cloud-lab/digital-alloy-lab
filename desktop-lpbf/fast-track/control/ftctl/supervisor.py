@@ -1386,6 +1386,22 @@ class Supervisor:
                 raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
         finally:
             self._homing -= names
+        # a home that was cut short leaves the stage idle too (K8's 24 V lost in it: the Teensy drops the home and
+        # answers "not busy"; PR 689's E-stop trace). Idle is not homed: each stage must say it has its reference
+        for ax in (self.m.recoater,) if skip_piston else (self.m.piston, self.m.recoater):
+            try:
+                fl = set(ax.flags())
+            except Exception as e:                               # noqa: BLE001
+                self._lose_stages(f"{ax.name} doesn't answer after its home")
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: no answer after its home ({e}): its power (K8) or its cable",
+                            self.clock.now()) from e
+            if "WR" in fl:
+                self._lose_stages(f"{ax.name}'s home didn't finish")
+                more = ax.describe_flags(sorted(fl - {"WR"})) if hasattr(ax, "describe_flags") and fl - {"WR"} else ""
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: its home didn't finish (it is idle with no reference"
+                                              + (f"; {more}" if more else "") + "): the stages' power (K8: press "
+                                              "STAGES ON with the E-stop out), its home switch or its cable",
+                            self.clock.now(), dict(flags=sorted(fl)))
         if keep and not skip_piston:
             self._piston_rehomed()
         if self._stages_lost:

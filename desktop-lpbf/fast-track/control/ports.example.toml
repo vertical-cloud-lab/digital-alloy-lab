@@ -13,7 +13,10 @@ port = 5055
 timeout_s = 1.0
 
 [beat]               # the host beat's Pico (hw/beat.py, xy2-100/host-beat): the board's IN4, permit P2
-port = "none"        # e.g. "/dev/serial/by-id/usb-...ft-beat...-if00"; "none" where something else drives IN4
+port = "none"        # e.g. "/dev/serial/by-id/usb-...ft-beat...-if00". It is what cuts a running list within 3 s
+#                      when this program hangs, so on the machine "none" is refused, unless the next line says
+#                      what drives IN4 instead (the simulation doesn't need it)
+# driven_by = "..."
 
 [scan]               # the XY2-100 scan controller (Pico 2), USB CDC (hw/xy2.py)
 port = "sim"         # e.g. "/dev/serial/by-id/usb-...-if00"; "core": its firmware core on this computer (limits, tests)

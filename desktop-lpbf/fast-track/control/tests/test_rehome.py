@@ -360,3 +360,58 @@ def test_the_zabers_resume_as_before(rig):
     s = r.run(5, finish=False)
     assert s["result"] == "complete", s["fault"]
     assert "STAGES_HOMED" in codes(r, "info") and "PISTON_REHOMED" not in codes(r, "info")
+
+
+# ------------------------------------------------------------------------------------------ after an E-stop (the trace)
+def test_an_estop_pressed_and_cleared_inside_a_lid_hold_still_homes_the_piston(rig):
+    """FT-1 as bought has no E-stop input. The lid begins a hold (the chain open, the heaters off), and in it the
+    E-stop is pressed, turned out again, and STAGES ON pressed, all before the resume is asked for. Nothing told the
+    program: the chain was open already, K1 was off already, and K8 is back. The piston's Teensy cleared homed when
+    K8 dropped, and that (WR) is what makes the resume home it, with the zero kept, instead of taking the piston as
+    still referenced."""
+    r = rig(held_cfg())
+    hs, sent = list_heights(r), homes(r)
+    fc = r.w.axes["piston"]
+
+    def lid(w):
+        w.lid_closed = False
+        t = w.clock.now()
+        w.at(t + 20.0, lambda w2: setattr(w2, "estop_ok", False))
+        w.at(t + 30.0, lambda w2: setattr(w2, "estop_ok", True))
+        w.at(t + 35.0, lambda w2: w2.press_stages_on())
+        w.at(t + 60.0, lambda w2: setattr(w2, "lid_closed", True))
+        w.at(t + 90.0, lambda w2: r.sup.request_resume())
+
+    at_layer(r, 2, lid)
+    s = r.run(5, finish=False)
+    assert s["result"] == "complete" and len(s["holds"]) == 1, s["fault"]
+    assert fc.homed and [len(x.split()) for x in sent] == [4, 5]             # homed again, with keep
+    assert "PISTON_KEPT" not in codes(r, "info") and "PISTON_REHOMED" in codes(r, "info")
+    assert max(abs(d) for _, d in off_layer_um(r, hs)) < TOL_UM
+
+
+def test_a_home_cut_short_is_not_taken_for_a_home(rig):
+    """K8's 24 V is lost while the start-up homes. The Teensy drops the home and answers "not busy"; the program used
+    to take idle for homed and went on to the next move, which the controller refused. Now the home itself is the
+    fault, and it says what to look at."""
+    r = rig(Config().now_set())
+
+    def cut(w):
+        w.stage_supply_ok = False
+
+    seen = {}
+    orig = r.m.piston.home
+
+    def home(*a, **kw):
+        out = orig(*a, **kw)
+        r.w.at(r.clock.now() + 1.0, cut)             # one second into the home
+        seen["t"] = r.clock.now()
+        return out
+
+    r.m.piston.home = home
+    s = r.run(3, finish=False)
+    assert s["result"] == "fault" and s["fault"]["code"] == "STAGE_FAULT", s
+    assert "t" in seen
+    msg = s["fault"]["message"]
+    assert msg.startswith("piston: its home didn't finish") and "STAGES ON" in msg, msg
+    assert r.sup._stages_lost and not r.sup._stages_homed
