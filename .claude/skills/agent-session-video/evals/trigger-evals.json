@@ -1,42 +1,42 @@
 [
   {
-    "query": "make a sped-up video of the doser dose from the PR thread with the livestream next to it, for my slides",
+    "query": "Cut my phone's screen recording of the chat with the agent together with the lab camera footage of the robot, in sync, for a one-minute slide video.",
     "should_trigger": true
   },
   {
-    "query": "cut my phone's screen recording of the @claude thread together with the bench camera, time-synced",
+    "query": "I have an OBS capture of the agent driving the instrument software and a GoPro video of the instrument. Line them up and make a side-by-side clip.",
     "should_trigger": true
   },
   {
-    "query": "record your screen while you do this in Onshape and upload it to YouTube",
+    "query": "Next week we'll film the agent running the furnace. How should we record so the screen and camera footage line up afterward?",
     "should_trigger": true
   },
   {
-    "query": "show how this Claude session progressed as a short video for the project page",
+    "query": "The lab camera's timestamp doesn't match the instrument log. Work out the offset and build an edit list for a short video of the run.",
     "should_trigger": true
   },
   {
-    "query": "make a 30 s teaser of the agent running the powder doser, thread on the left and hardware on the right",
+    "query": "Make a sped-up side-by-side of the chat recording and the printer livestream, with the follow-up message visible.",
     "should_trigger": true
   },
   {
-    "query": "render an exploded-view animation of the lid mount assembly",
+    "query": "Make an animation of our CAD assembly being put together, part by part.",
     "should_trigger": false
   },
   {
-    "query": "transcribe Gage's atomizer video and line it up with the room stream for the post-mortem",
+    "query": "Animate the GitHub thread as a scrolling chat for a slide; there's no screen recording.",
     "should_trigger": false
   },
   {
-    "query": "flowchart of everything Ronnie asked the agent in caliber, with quotes",
+    "query": "Transcribe this recording of our lab meeting.",
     "should_trigger": false
   },
   {
-    "query": "upload this mp4 to the lab YouTube channel as unlisted",
+    "query": "Find out why the furnace run failed, using the camera footage and the controller log.",
     "should_trigger": false
   },
   {
-    "query": "make a GIF of the CFD results for the LPBF gas flow",
+    "query": "Convert this .mov to .mp4 and get it under 25 MB.",
     "should_trigger": false
   }
 ]

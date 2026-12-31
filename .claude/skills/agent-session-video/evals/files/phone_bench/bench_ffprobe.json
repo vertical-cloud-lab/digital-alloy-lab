@@ -1,0 +1,24 @@
+{
+  "format": {
+    "filename": "bench_cam.mp4",
+    "duration": "720.000",
+    "tags": {
+      "creation_time": "2026-12-09T21:58:03.000000Z",
+      "encoder": "NVR export"
+    }
+  },
+  "streams": [
+    {
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "note": "camera microphone, room noise and the stage motor"
+    }
+  ]
+}

@@ -1,42 +1,42 @@
 [
   {
-    "query": "make a slide showing how a student went from asking about EDS parameters to the Mg result, with links",
+    "query": "For our methods paper, make a figure of how a postdoc worked with Copilot over a month to build the image-analysis pipeline, from the chat logs and commits rather than from memory.",
     "should_trigger": true
   },
   {
-    "query": "I need a timeline of everything one student asked the bot in the caliber repo and what it did each time",
+    "query": "I exported my Cursor chat history and the git log for our DFT workflow. Turn it into a case study for a talk: what I asked, what the agent did, what I checked, and where it went wrong.",
     "should_trigger": true
   },
   {
-    "query": "for the methods section, document how the agent was used in the atomizer post-mortem, from the record only",
+    "query": "Make a node-by-node record of how a student used Claude to troubleshoot their XRD refinement, with verbatim quotes, for a lab write-up.",
     "should_trigger": true
   },
   {
-    "query": "flowchart of the back-and-forth on issue 219 between the student, the PI and the agent",
+    "query": "We want a one-page story of how our lab used an AI agent to get the furnace controller script working, with a flowchart and the dead ends left in.",
     "should_trigger": true
   },
   {
-    "query": "pull together the dead ends and corrections from the LPBF design threads, with quotes",
+    "query": "Write up how a student and ChatGPT got from 'why is my fit bad' to a refinement they trusted, using the chat export and the notebook.",
     "should_trigger": true
   },
   {
-    "query": "why did the Oct 28 atomizer run fail?",
+    "query": "Summarize this GitHub issue thread for me.",
     "should_trigger": false
   },
   {
-    "query": "summarize PR 266 in three bullets",
+    "query": "Draw a flowchart of our sample-prep SOP.",
     "should_trigger": false
   },
   {
-    "query": "draw a Mermaid diagram of the interlock logic",
+    "query": "Show that using the AI agent increased our group's productivity this year.",
     "should_trigger": false
   },
   {
-    "query": "list the open PRs in caliber",
+    "query": "Review the code that aider wrote for our calibration tool and point out bugs.",
     "should_trigger": false
   },
   {
-    "query": "write release notes for this repo",
+    "query": "Make a video of the agent's chat replies next to the dip coater moving.",
     "should_trigger": false
   }
 ]

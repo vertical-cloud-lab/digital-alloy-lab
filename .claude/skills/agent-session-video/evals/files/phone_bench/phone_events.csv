@@ -1,0 +1,15 @@
+# What is on screen in phone_screen.mp4, noted while scrubbing (video time in seconds, +/- 0.2 s)
+video_t_s,what
+0.0,"recording starts on the chat app, channel dip-coater; own e-mail address visible in the app header"
+25.6,"first message appears as sent: 'start the dip coat with recipe B, 3 dips please'"
+34.6,second message appears as sent
+43.1,agent reply 'Starting recipe B...' appears
+95.2,notification banner slides down: text message preview from a family member
+99.0,banner gone
+128.1,agent 'Dip 1 withdrawn' appears
+158.0,starts typing the follow-up
+167.6,follow-up 'can you slow the withdrawal...' appears as sent
+179.1,agent 'OK: dip 3 will withdraw at 0.5 mm/s' appears
+224.1,agent 'Dip 2 withdrawn. Starting dip 3.' appears
+364.1,agent 'Done...' appears
+372.0,recording ends

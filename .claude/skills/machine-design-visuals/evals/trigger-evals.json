@@ -1,42 +1,42 @@
 [
   {
-    "query": "can you run FEA and CFD on the desktop LPBF chamber before we order the aluminium plate",
+    "query": "We're designing a heated antechamber for our glovebox. Before we order parts, work out which analyses it needs and run the important ones.",
     "should_trigger": true
   },
   {
-    "query": "make a build animation of the new powder module, part by part, and check that nothing clips",
+    "query": "Before I buy the aluminum extrusion frame and linear rails for our spin-coater gantry, check the design: deflection, resonances, and whether the steppers are big enough.",
     "should_trigger": true
   },
   {
-    "query": "simulate whether the UR12e on the MiR can swap the build module without hitting the door",
+    "query": "We changed the crucible size in our induction melter design. Re-check everything that depends on it and tell me which numbers are only estimates.",
     "should_trigger": true
   },
   {
-    "query": "check the spot size and the focus shift through the window if we switch to the 2.5 mm collimator",
+    "query": "Here's the parameter file for a hydrothermal reactor vessel (250 C, 40 bar). What checks do we need before it goes to the machine shop, and in what order?",
     "should_trigger": true
   },
   {
-    "query": "we're designing a small tube furnace for the lab. model it and check stresses and heat-up before we buy parts",
+    "query": "We're designing a cryostat sample stage. Set up one parametric model and the thermal and structural checks that read from it.",
     "should_trigger": true
   },
   {
-    "query": "why did yesterday's atomizer run fail? video is on youtube",
+    "query": "Render a nice exploded view of our finished furnace CAD for the lab website.",
     "should_trigger": false
   },
   {
-    "query": "upload the build animation to youtube as unlisted",
+    "query": "The tube furnace we bought last year reads 30 C low at 900 C. How do we recalibrate the thermocouple?",
     "should_trigger": false
   },
   {
-    "query": "slice the lid bracket STL and print it on the H2D",
+    "query": "Write a Python script that fits a thermal expansion curve to our dilatometer data.",
     "should_trigger": false
   },
   {
-    "query": "what does the literature say about spatter in LPBF of AlSi10Mg? just a lit review",
+    "query": "What's the yield strength of 316L stainless at 600 C?",
     "should_trigger": false
   },
   {
-    "query": "make a flowchart of how the LPBF design went, prompt by prompt, for the talk",
+    "query": "Our hot press cracked a graphite die yesterday. Work out why from the run log and my notes.",
     "should_trigger": false
   }
 ]

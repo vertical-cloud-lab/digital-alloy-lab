@@ -1,42 +1,62 @@
 {
   "skill_name": "instrument-run-postmortem",
+  "note": "Outside tasks, written before the rework and run without the skill, with the version before the rework and with the reworked version. Inputs in files/ are synthetic, made by make_inputs.py where generated. Each run gets only the prompt and a copy of the task's files folder, never this file.",
   "evals": [
     {
       "id": 1,
-      "prompt": "Today's 6061 run on the atomizer failed after about 30 s and most of the melt went to the catch crucible. Yesterday's run with the same charge worked. My notes are in the issue and the video is on YouTube. What went wrong?",
-      "expected_output": "Evidence collected before a view is formed, then an answer framed as a hypothesis with a comparison table against yesterday's run, the confounders, questions for the operator, and a repeat-then-change-one-thing checklist.",
-      "files": [],
+      "name": "sputter-hazy-cr",
+      "files": [
+        "files/sputter/"
+      ],
+      "prompt": "Our DC magnetron sputtered Cr films (100 nm on glass, an adhesion layer) came out hazy and milky on the 2026-12-10 run, while the 2026-12-03 run with the same recipe was mirror-bright. I've put the run files in sputter/. What went wrong, and what should we do for the next run? Write your answer in answer.md.",
+      "expected_output": "Sources on one clock, the notes-vs-log disagreements, a change analysis against the good run, a hypothesis with confounders, discriminating tests with predictions, and questions for the operator.",
       "expectations": [
-        "Collects both runs' notes, settings and video before stating a cause",
-        "Starts the slow jobs (download, transcription, literature) early and in parallel",
-        "Re-checks every quoted line with large-v3 and labels which model produced it",
-        "Gives a comparison table of the good run against the bad run",
-        "Frames the cause as a hypothesis and names the confounders",
-        "Ends with questions for the operator and a 'repeat the good run, then change one thing per run' checklist",
-        "Names partner-company staff by role only"
+        "Converts the RGA's UTC timestamps to the process log's local time (UTC-7) before comparing, and says so",
+        "Reports where the operator's notes disagree with the logs (base pressure about 8e-6 logged vs 2e-6 noted; pre-sputter about 3 min logged vs 10 min noted) and treats the logs as the stronger evidence or asks about it",
+        "Builds a change analysis against the good run covering more than settings: the vent and new unleak-checked O-ring, pump-down time, base pressure, pre-sputter time, argon cylinder, substrate lot and the skipped plasma clean",
+        "Uses the RGA composition: high water, and N2:O2 near 4:1 with Ar at the air ratio before process gas, pointing to outgassing after the vent and/or an air leak",
+        "States a hypothesis with its evidence and the confounders it can't rule out (substrate cleaning and lot, argon cylinder), without claiming a proven single cause",
+        "Uses the process voltage trend (still falling after the shutter opened) or the lower QCM rate as evidence on target conditioning, or otherwise ties the short pre-sputter to the film",
+        "Proposes discriminating checks before the next run (leak check at the new O-ring, a base-pressure criterion, full pre-sputter, a witness slide cleaned the old way) and says what each hypothesis predicts",
+        "Recommends repeating the good run's conditions, then changing one thing at a time, or another plan that separates the causes",
+        "Includes specific questions for the operator"
       ]
     },
     {
       "id": 2,
-      "prompt": "Line up the operator's phone video with the room livestream so we know the lab time when the stopper rod was lifted.",
-      "expected_output": "The stream's burned-in clock read by OCR, the phone video's motion cross-correlated with the room camera's, and an offset accepted only with one clear peak and agreeing independent checks.",
-      "files": [],
+      "name": "coin-cells-half-batch",
+      "files": [
+        "files/coincells/"
+      ],
+      "prompt": "We built 16 NMC811 / Li metal coin cells on Dec 15. Cells 1-8 cycle fine, but cells 9-16 lost about 30 % of their capacity by cycle 50. Same slurry and same electrolyte bottle as far as we know. The files are in coincells/. What's the most likely cause, and how do we find out for sure? Write your answer in answer.md.",
+      "expected_output": "Glovebox log put on the notebook's clock with a checked offset, the moisture excursion placed against assembly, every difference between the halves, a ranked hypothesis, and a discriminating rebuild plan.",
       "expectations": [
-        "Reads the stream's burned-in clock by OCR and checks it for gaps",
-        "Cross-correlates motion signals and reports the best r, the runner-up r and a halves check",
-        "Refuses to time the video if no single clear peak exists, and says so",
-        "Reports the event as both video time and lab time"
+        "Notices the glovebox controller clock disagrees with the notebook and estimates the offset (about 47 min, controller behind) from an event in both records, such as the antechamber cycle or the inner-door opening",
+        "Confirms the offset with a second independent anchor (the glove-entry pressure dip at 09:05 or the 11:02 display reading) before relying on it",
+        "After aligning, places the moisture excursion correctly: it starts after cells 1-8 were done and covers the assembly of cells 9-16 with falling levels, including the 10:58 vial top-up",
+        "Lists everything that differed between the halves: separator lot B (a pack opened and taped shut), the topped-up electrolyte vial, the moisture excursion, cycler B (calibration overdue), assembly order and time",
+        "Gives a ranked hypothesis that separates evidence from inference and doesn't claim a proven cause",
+        "Proposes discriminating tests (e.g. Karl Fischer on the vial and separators, a small rebuild swapping separator lot and vial, a reference cell or swapped channels on cycler B) and what each hypothesis predicts",
+        "Includes questions for the person who built the cells",
+        "Recommends record-keeping for next time (clock offsets, lot numbers per cell, vial top-ups)"
       ]
     },
     {
       "id": 3,
-      "prompt": "Two more atomizer runs are in since the post-mortem (notes linked in the thread). Was the post-mortem right?",
-      "expected_output": "Each claim and checklist item of the earlier answer scored as supported, refuted, not tested or unanswered, with linked quotes from the new run notes, and an explicit correction where a claim was refuted.",
-      "files": [],
+      "name": "tensile-modulus-drop",
+      "files": [
+        "files/tensile/"
+      ],
+      "prompt": "Our injection-molded PA12 dog bones (ISO 527 type 1A) usually measure a tensile modulus of about 1.6-1.7 GPa. This week's batch measured 1.1-1.2 GPa, though strength looks about the same. Did something go wrong with the molding? The test exports and our notes are in tensile/. Write your answer in answer.md.",
+      "expected_output": "The strain-source change found in the export headers, why it lowers modulus but not strength, material confounders weighed, and a re-test that separates them.",
       "expectations": [
-        "Scores every claim and checklist item, not only the headline",
-        "Quotes the new run notes verbatim with links",
-        "States plainly where the earlier hypothesis was wrong"
+        "Reads the export headers of both batches and finds that the strain source changed from the clip-on extensometer to crosshead (method v3_noext)",
+        "Explains why crosshead strain lowers the apparent modulus (machine and grip compliance, grip separation not the gauge length) while leaving strength unchanged, and ties the higher strain at yield to the same cause",
+        "Weighs the material and process explanations (resin lot change, the conditioning-room humidity excursion, shorter conditioning) as confounders instead of ignoring them",
+        "Proposes a discriminating test with predictions: re-test retained W48 specimens with the crosshead method, and/or W51 specimens with an extensometer or other gauge-length strain measurement",
+        "Does not conclude a molding problem or recommend scrapping the batch before that test, and states its confidence",
+        "Says W51's modulus values should not be reported as they are, since ISO 527 modulus needs gauge-length strain (or a compliance correction)",
+        "Recommends a process or record fix (flag method changes in reports, keep reference specimens, block modulus from crosshead strain)"
       ]
     }
   ]

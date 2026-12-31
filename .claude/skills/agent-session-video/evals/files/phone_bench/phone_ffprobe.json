@@ -1,0 +1,25 @@
+{
+  "format": {
+    "filename": "phone_screen.mp4",
+    "duration": "372.000",
+    "tags": {
+      "creation_time": "2026-12-09T21:47:44.000000Z",
+      "com.apple.quicktime.make": "Apple"
+    }
+  },
+  "streams": [
+    {
+      "codec_type": "video",
+      "width": 1179,
+      "height": 2556,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "38.71",
+      "note": "variable frame rate"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "note": "microphone off: silence"
+    }
+  ]
+}

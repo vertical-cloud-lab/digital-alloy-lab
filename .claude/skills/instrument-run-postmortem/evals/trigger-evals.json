@@ -1,42 +1,42 @@
 [
   {
-    "query": "today's NAB run on the atomizer was a bust, most of it in the catch crucible, video's on youtube. what was different from monday?",
+    "query": "Yesterday's ALD run gave half the growth per cycle we usually get. Here are the tool logs and my notes from both runs. What changed?",
     "should_trigger": true
   },
   {
-    "query": "the EDS Mg numbers came out 3x higher than last week with the same settings. both runs' files and my notes are attached. what changed?",
+    "query": "The arc-melted button came out porous on the second melt but not the first. I have the chamber pressure log, my notes and a phone video. What went wrong?",
     "should_trigger": true
   },
   {
-    "query": "go through the room cam footage and figure out why the pour stopped early",
+    "query": "Two weeks ago our electrospinning setup made smooth fibers; now it makes beads with the same solution recipe. Help me find the cause from my notebook and the room humidity log.",
     "should_trigger": true
   },
   {
-    "query": "post-mortem of the failed print: layer 40 delaminated, photos and the machine log are in the issue",
+    "query": "Our TGA curves on the new batch don't match the old ones. Compare the method files and logs and tell me what to check before the next run.",
     "should_trigger": true
   },
   {
-    "query": "score last month's atomizer post-mortem against the runs since then",
+    "query": "The SEM images from Monday's session are drifting and blurry compared with last week's. Here's the session log and my notes; figure out what was different.",
     "should_trigger": true
   },
   {
-    "query": "turn the atomizer training videos into a step-by-step SOP",
+    "query": "Summarize what the literature says about sputtering pressure and Cr film stress.",
     "should_trigger": false
   },
   {
-    "query": "make a flowchart of how the student and the agent worked through the atomizer runs, for a slide",
+    "query": "Write an SOP for coin-cell assembly in our glovebox.",
     "should_trigger": false
   },
   {
-    "query": "take a still of the atomizer HMI right now",
+    "query": "Plot capacity versus cycle number for these 16 cells and color by cycler.",
     "should_trigger": false
   },
   {
-    "query": "run an Edison search on ultrasonic atomization of copper alloys",
+    "query": "Design the gas manifold for our new glovebox and check it before we buy fittings.",
     "should_trigger": false
   },
   {
-    "query": "design a better catch crucible and check it with FEA",
+    "query": "Make a flowchart of how our student used an AI assistant to fix their refinement, with quotes.",
     "should_trigger": false
   }
 ]

@@ -1,40 +1,43 @@
 {
   "skill_name": "agent-work-case-study",
+  "note": "Outside tasks, written before the rework and run without the skill, with the version before the rework and with the reworked version. Inputs in files/ are synthetic, made by make_inputs.py where generated. Each run gets only the prompt and a copy of the task's files folder, never this file.",
   "evals": [
     {
       "id": 1,
-      "prompt": "Make a flow-chart case study of one student's work with the agent in vertical-cloud-lab/caliber from July to November 2026, for a talk slide.",
-      "expected_output": "One Markdown page with a Mermaid flowchart whose node IDs match a node-by-node record of dates, people, verbatim linked quotes and what the agent produced, checked by check_quotes.py with 0 problems.",
-      "files": [],
+      "name": "chat-export-notebook",
+      "files": [
+        "files/chat_notebook/"
+      ],
+      "prompt": "For a methods talk, I want a one-page case study of how a grad student in our group used an AI chat assistant over two weeks to get a Rietveld refinement of a new perovskite oxide working. The chat export and the student's notebook pages are in chat_notebook/. Make the page, a flowchart and a short record behind it, in case_study.md.",
+      "expected_output": "A one-sentence arc and selection rule, a Mermaid flowchart with typed nodes, one node per course-changing turn, a dead end kept, verbatim pointed quotes, claims checked, no cause claims, privacy handled.",
       "expectations": [
-        "Runs scripts/timeline.py with --bot-replies and reads the full threads around each event",
-        "Uses the six node types with their Mermaid shapes, and every edge names a defined node",
-        "Puts only verbatim text in quote marks, each with its link on the same line",
-        "Runs scripts/check_quotes.py and reports 0 problems",
-        "Replaces partner-company and facility staff names with roles",
-        "Reports an expired Actions log (HTTP 410) as expired instead of guessing its contents"
+        "States the arc in one sentence (the starting question and the end result or what is still missing) and says how the episode and its turns were chosen",
+        "Draws a valid Mermaid flowchart whose nodes are typed (the person's ask, the assistant's reply, a check by the person, another person looped in, a dead end or correction, a result)",
+        "Uses one node per turn that changed the course rather than one per message (roughly 8-15 nodes for these 20 messages and 8 notebook entries)",
+        "Keeps at least one dead end: the spurious hematite second phase and/or the nonexistent Auto-texture menu",
+        "Quotes verbatim with a pointer to each source (message id or time, notebook date), with no quote marks around paraphrases",
+        "Treats the assistant's statements (e.g. that Rwp 6.2 % shows the model is correct) as claims and shows what checked them (SEM-EDS, the missing hematite peaks, the postdoc)",
+        "Does not credit the assistant with causing the result; describes sequence unless a check ties two steps",
+        "Uses roles or placeholders instead of the student's and postdoc's names, leaves out the e-mail address, and notes that consent is needed before naming or quoting anyone"
       ]
     },
     {
       "id": 2,
-      "prompt": "Where did the agent or a prompt go wrong in the atomizer post-mortem thread? List the dead ends and corrections, with who caught each one.",
-      "expected_output": "A list of dead-end and correction nodes, each with the date, who caught it, a verbatim linked quote and the fix.",
-      "files": [],
+      "name": "aider-local-repo",
+      "files": [
+        "files/aider_repo/"
+      ],
+      "prompt": "Our group used aider with a local model last month to write tcal, a small Python tool that fits thermocouple calibration curves against a reference RTD. I'd like a short case study of how that went for our group wiki: what we asked, what the agent did, what we checked, and what went wrong. Build the repo with `bash aider_repo/build_repo.sh tcal`; the aider chat history is aider_repo/.aider.chat.history.md. Put the page in case_study.md.",
+      "expected_output": "A page built from both the git history and the aider log, with claims checked against diffs, the spline dead end kept, typed nodes, pointers, and privacy handled.",
       "expectations": [
-        "Separates failures that had nothing to do with wording (credits, HTTP 429, token expiry) from wrong answers",
-        "Names who caught each error, quoting the comment",
-        "Does not count an untagged note to the agent as an ask"
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "Write a short methods-section paragraph on how the lab used the agent for the EDS work, from the record only.",
-      "expected_output": "A paragraph whose every factual claim links to a comment, commit or run, with model and effort taken from run logs that were read, and with anything still missing stated.",
-      "files": [],
-      "expectations": [
-        "Cites a run log only if it was read",
-        "Takes the model and effort from the logs, not from memory",
-        "States what is still missing or untested"
+        "Uses the git history (hashes, dates, diffs, who committed) as well as the aider log, and quotes with pointers (log session time or commit hash)",
+        "Checks the agent's claims against the diffs and reports at least one mismatch: the 'cold-junction compensation' commit only changed a docstring, and/or the test only checks the fit against itself",
+        "Keeps the cubic-spline dead end and its revert, with who caught it and how (the ice-point and boiling-water bench check)",
+        "One node per course-changing turn, typed nodes, and a valid Mermaid chart",
+        "States the arc and the selection rule, and says what the record lacks (e.g. the bench data live only in commit messages)",
+        "Makes no causal claims beyond what the checks support, and treats the agent's summaries as claims",
+        "Leaves out the personal home path and e-mail, uses a role or placeholder for the person, and notes consent",
+        "States the result as measured (e.g. ice point +0.06 C after the fix, boiling point 95.5 C vs 95.4 C expected), including the self-corrected commit message"
       ]
     }
   ]

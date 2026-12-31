@@ -1,0 +1,9 @@
+# OCR of the status-bar clock (HH:MM only) in phone_screen.mp4, read every 0.5 s of video time; rows where the text changes
+video_t_s,statusbar_text
+0.0,14:41
+27.5,14:42
+87.5,14:43
+147.5,14:44
+207.5,14:45
+267.5,14:46
+327.5,14:47
