@@ -12,7 +12,7 @@ For [issue #363](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 
 | Stage | Steps | Parts placed | Fasteners | T-nuts | Table builds | Removed | Lines laid |
 |---|---|---|---|---|---|---|---|
-| S1 | 370 | 222 | 303 | 72 | 7 | 0 | 7 |
+| S1 | 370 | 222 | 304 | 72 | 7 | 0 | 7 |
 | S2 | 104 | 101 | 27 | 0 | 4 | 2 | 7 |
 | FT-0 | 296 | 341 | 36 | 0 | 5 | 20 | 5 |
 | FT-1 | 144 | 120 | 52 | 0 | 4 | 31 | 13 |
@@ -49,7 +49,6 @@ For [issue #363](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 | hose nut (5/8-18 or 9/16-18, as the step names) | 6 | wrench |
 | M2 x 3 button head (ISO 7380), 18-8 | 6 | 1.3 mm hex key |
 | #10-32 x 3/4 in. socket head, 18-8, on a #10 washer | 6 | 5/32 in. hex key |
-| M4 x 12 socket head (ISO 4762), 18-8 | 5 | 3 mm hex key |
 | 80/20 M8 slide-in T-nut 13025 (30 series) | 4 | hand (drop in, turn 90°) |
 | 80/20 M8 slide-in T-nut 13049 (45 series) | 4 | hand (drop in, turn 90°) |
 | M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595) | 4 | 5 mm hex key |
@@ -59,6 +58,7 @@ For [issue #363](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 | 4-40 x 5/16 in. socket head, 18-8 | 4 | 3/32 in. hex key |
 | the rods' own 4-40 studs | 4 | by hand |
 | 4-40 x 1/4 in. socket head, 18-8 | 4 | 3/32 in. hex key |
+| M4 x 12 socket head (ISO 4762), 18-8 | 4 | 3 mm hex key |
 | M6 x 20 socket head (ISO 4762), 18-8 | 4 | 5 mm hex key |
 | M5 x 20 flat head (ISO 10642), 18-8 | 4 | 3 mm hex key |
 | M5 x 12 socket head (ISO 4762), 18-8 | 4 | 4 mm hex key |
@@ -80,6 +80,7 @@ For [issue #363](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 | M2 x 8 flat head (ISO 10642), 316 | 3 | 1.3 mm hex key |
 | Brennan N2406 tube nut, 1/2 in. | 3 | wrench |
 | M12 x 35 flat head (ISO 10642), 18-8 | 2 | 8 mm hex key |
+| M6 x 16 socket head (ISO 4762) (supplied with the collar) | 2 | 5 mm hex bit, no wider than 8 mm |
 | Saginaw SCE-DLSBB quarter-turn latch: body, seal and O-ring, earth nut | 2 | hand, then 1/8 turn with an adjustable wrench |
 | M8 x 1.25 x 20 banjo bolt (Stafford) with its sealing washers | 2 | 13 mm wrench; a 13 mm crowfoot on TW-1 for the torque |
 | 3/8-16 hex nut, 18-8 | 2 | 9/16 in. socket wrench |
@@ -524,7 +525,7 @@ behind the front knee braces and the 8 carriage screws under the shield).
 | S1-287 | place | Collimator adapter on the input plate's port (MK-22b) |  | hurrySCAN input plate | hand |  | our collimator adapter (MK-22b): clamps the collimator in the head's input port. IPG YLR series user guide (not public): estimate |
 | S1-287a | fasten | MK-22b to the input plate: 4 x M4 x 12 | S1-287 |  | 3 mm hex key | 4 x M4 x 12 socket head (ISO 4762), 18-8; 1.6 N·m (model: fasteners/torques.csv AL-M4-SH); TD-3 | MK-22b's flange to the hurrySCAN input plate: issue 485: the fastener schedule's joint MK22B-FLANGE. fasteners/torques.csv AL-M4-SH |
 | S1-288 | place | Collimator | S1-287 | Collimator adapter on the input plate's  | hand |  | IPG collimator on the process fiber: turns the fiber's light into a parallel beam and points it down into the head's input port. IPG YLR series user guide (not public): estimate |
-| S1-288a | fasten | Collimator clamp: the M4 x 12 across MK-22b's slit, just until the collimator can't turn | S1-288 |  | 3 mm hex key | 1 x M4 x 12 socket head (ISO 4762), 18-8; 0.45 N·m (estimate: fasteners/torques.csv AL-M4-SLIT); TD-2 | the slit sleeve's clamp on the collimator: issue 485: the fastener schedule's joint MK22B-CLAMP. fasteners/torques.csv AL-M4-SLIT |
+| S1-288a | fasten | Collar, collimator in (never on an empty sleeve): both M6 to 1.00 N·m, 1.25 under a 25.8 mm barrel | S1-288 |  | 5 mm hex bit, no wider than 8 mm | 2 x M6 x 16 socket head (ISO 4762) (supplied with the collar); 1 N·m (model: fasteners/torques.csv CL-M6-COLLAR); TD-2 | the bought collar on the sawn sleeve, clamping the collimator: issue 485: the fastener schedule's joint MK22B-CLAMP. fasteners/torques.csv CL-M6-COLLAR |
 | S1-289 | place | Head-plate top flange on both cross-beams (MK-09) | S1-113, S1-123 | +-15 V cable, the cabinet's HDR-150-15 p; Flange-to-beam angle brackets; Flange-to-beam angle brackets | hand |  | our 1/2 in. 6061 top flange (MK-09): sits on both cross-beams and carries the gussets. our part: cad/ft_model.py MADE (positions from the model) |
 | S1-289a | fasten | Top flange (MK-09d) to the cross-beams: 4 x M6 x 20 into 13117 T-nuts | S1-289 |  | 5 mm hex key | 4 x M6 x 20 socket head (ISO 4762), 18-8; 4.5 N·m (model: fasteners/torques.csv TS-M6-SH); TD-4 | the top flange (MK-09d) to both cross-beams' top slots: issue 485: the fastener schedule's joint MK09D-A. fasteners/torques.csv TS-M6-SH |
 | S1-290 | module-start | Scan-head flange plate (MK-09) with the hurrySCAN: laid out on the assembly table (exploded) |  | assembly table |  |  | Scan-head flange plate (MK-09) with the hurrySCAN: built on the table part by part, then carried to the machine as one.  |

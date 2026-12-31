@@ -317,10 +317,13 @@ cls("OP-4-40-AL", "4-40 x 5/16 in. socket head (18-8) through a #4 counterbored 
     "cage tap (aluminum, 3 mm deep)", thread="#4-40", head="SHCS", grade="A2-70", d_w=4.6, tap=("6061-T6", 2.9))
 cls("AL-M4-BH", "M4 button head into a 6061 tap (5 mm or more of thread)", thread="M4", head="BH", grade="A2-70",
     tap=("6061-T6", 5.0))
-cls("AL-M4-SLIT", "M4 socket head across a slit sleeve, clamping a bought collimator's body (MK-22b)",
-    thread="M4", head="SHCS", grade="A2-70", tap=("6061-T6", 5.0),
-    cap=(700.0, "it only has to stop the collimator turning or sliding; more squeezes a precision optic's barrel "
-         "(estimate)"))
+cls("CL-M6-COLLAR", "MK-22b's bought two-piece collar (Climax GM2C-35-B): its two M6 x 16 socket heads, on the sleeve "
+    "sawn across both walls, clamping the collimator's barrel", torque=1.0, label="model",
+    basis="shop/mk-22b/README.md, 'The collar and its torque' (Dec 30 model, checked Dec 31 in fable-check.md): set "
+    "1.00 N m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25 (TD-3), never over 1.50, under 25.8 mm. "
+    "Never on an empty sleeve: the collimator goes in first. Both screws together in 0.25 N m steps; the split gaps "
+    "equal within 0.1 mm; then the grip check. A 5 mm bit no wider than 8 mm (one screw is 4 to 5 mm from MK-09's "
+    "flange). Replaces AL-M4-SLIT, the M4 across the old slit (MK-22b redrawn Dec 29)")
 cls("SP-M4-PAN", "M4 x 8 pan head (18-8) and a DIN 125 washer into an M4 hole tapped in the cabinet's steel back "
     "panel (wiring duct)", thread="M4", head="pan", grade="A2-70", tap=("steel nut", 2.7), d_w=8.0,
     cap=(500.0, "the duct is PVC: 0.5 kN under a DIN 125 washer, then stop (estimate)"))
@@ -369,7 +372,7 @@ cls("RN-M4", "M4 x 8 socket head (18-8) and washer into a closed-end stainless M
 # so it is labeled estimate. The other caps are worked out (maple: half its published bearing strength; the inserts:
 # half the maker's pull-out; AL-M2-FH-HOT: the hot growth; AL-M3-FH-SEAL: the gaskets' squeeze).
 EST_CAP = {"TS-M8-SLIDE", "AL-M3-SH-HOT", "CE-M3-SH", "VN-M6-SH", "VN-M5-SH", "ST-3/8-NUT", "OP-4-40-ROD",
-           "AL-M4-SLIT", "SP-M4-PAN", "IV-1/4-SH"}
+           "SP-M4-PAN", "IV-1/4-SH"}
 
 
 def calc(c):
@@ -749,10 +752,14 @@ J("MK22-ST1XY", "Photodiode branch (MON4)", "the ST1XY-S's back plate onto the r
 J("MK22B-FLANGE", "Collimator adapter (MK-22b)", "MK-22b's flange to the hurrySCAN input plate",
   "M4 x 12 socket head, 18-8", "-", "the input plate's M4 taps", 4, "AL-M4-SH", "3 mm hex key", bom="B0197",
   holes=[33], beats=["3.0061"], new=[N("S1-287", 4, "MK-22b to the input plate: 4 x M4 x 12")])
-J("MK22B-CLAMP", "Collimator adapter (MK-22b)", "the slit sleeve's clamp on the collimator",
-  "M4 x 12 socket head, 18-8", "-", "MK-22b's own M4 tap across the slit (B)", 1, "AL-M4-SLIT", "3 mm hex key",
-  bom="B0197", holes=[34], beats=["3.0061"],
-  new=[N("S1-288", 1, "Collimator clamp: the M4 x 12 across MK-22b's slit, just until the collimator can't turn")])
+J("MK22B-CLAMP", "Collimator adapter (MK-22b)", "the bought collar on the sawn sleeve, clamping the collimator",
+  "M6 x 16 socket head (supplied with the collar)", "-", "the collar's own threaded half (Climax GM2C-35-B)", 2,
+  "CL-M6-COLLAR", "5 mm hex bit, no wider than 8 mm", holes=[34], beats=["3.0061"],
+  new=[N("S1-288", 2, "Collar, collimator in (never on an empty sleeve): both M6 to 1.00 N·m, 1.25 under a 25.8 mm "
+         "barrel")],
+  note="MK-22b was redrawn Dec 29 (shop/mk-22b): no M4 across a slit, so the old hole B and its screw are gone. "
+       "Hole group 34 (B, the old M4 tap) stays assigned here only because bom-full's hole table at BOM_REF still "
+       "lists it: don't drill it")
 J("MK18-STAND", "Guide-laser target stand (MK-18)", "the stand into the deck's gland taps",
   "M5 x 20 socket head, 18-8", "M5 flat washer, 18-8", "MK-01's M5 gland taps", 4, "AL-M5-SH", "4 mm hex key",
   bom="B0080 B0087", new=[N("S1-320", 4, "Target stand (MK-18) to the deck: 4 x M5 x 20 on washers")])
@@ -1121,8 +1128,8 @@ ANSWERS = {
               "studs in the cube's top taps; ST1XY-S on 4-40 x 1/4, 0.35 N·m",
     "3.0060": "The SM1L15 threads into the cube's top port by hand (Thorlabs gives no number), before the ST1XY-S: "
               "v4's S1-285 moves ahead of S1-284",
-    "3.0061": "Added: MK-22b on 4 x M4 x 12 (1.6 N·m); its slit clamp's M4 x 12 at 0.45 N·m, just so the collimator "
-              "can't turn",
+    "3.0061": "Added: MK-22b on 4 x M4 x 12 (1.6 N·m); its bought collar's two M6 at 1.00 N·m, never over 1.25 "
+              "(1.25 and 1.50 under a 25.8 mm barrel), with the collimator in (MK-22b redrawn Dec 29)",
     "3.0062": "Added: the top flange on 4 x M6 x 20 into T-nuts (4.5 N·m) and 10 x M5 down into the plate and "
               "gussets (3.0 N·m)",
     "3.0063": "Added: the flange plate's brackets (M5 x 10 at 3.0, M6 x 12 into T-nuts at 4.5) and the head on 4 x M6 "

@@ -21,7 +21,7 @@ BOM ([`../bom-full/`](../bom-full/README.md)).
 | File | What it holds |
 |---|---|
 | [`schedule.py`](schedule.py) | The data and the checks: torque classes, joints, answers to the banners. Writes the four CSVs below and `out/check.json`. |
-| [`torques.csv`](torques.csv) | 74 torque classes: the value and its label (35 model, 15 source, 24 estimate), how it is made up, the drag a nylon-insert nut may add, the tool, the basis and the source URL. |
+| [`torques.csv`](torques.csv) | 74 torque classes: the value and its label (36 model, 15 source, 23 estimate), how it is made up, the drag a nylon-insert nut may add, the tool, the basis and the source URL. |
 | [`schedule.csv`](schedule.csv) | 126 joints: screw, washer, nut or thread, count on FT-1, class, torque, tool, drive, the full BOM's lines (`bom_id` at `BOM_REF`, and each line's vendor and part number, which don't move), the holes they fill, v4's steps, new steps. |
 | [`holes.csv`](holes.csv) | The full BOM's 183 empty holes in 49 groups, each with the joint that fills it. |
 | [`ch3-banners.csv`](ch3-banners.csv) | Each of chapter 3's 51 banners with its answer and status. |
