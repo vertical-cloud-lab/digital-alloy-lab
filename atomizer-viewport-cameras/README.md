@@ -362,6 +362,11 @@ models:
    side is flush with it as drawn), where its front edge is at the top (the 148 was read low down), and that it is flat
    steel where the base goes.
 
+The field sheet in [`measure/guide/`](measure/guide/field_sheet.csv) already asks for most of these (F1–F16 at the
+front port, F7 for the top swing bolt, L1–L8 at the door, T1–T11 at the lid window, M3, M4 and M6). It doesn't yet ask
+for the bore behind the port glass, the top knob against the sight glass ring, the door hinge's axis and what the 30 cm
+was measured to, or where the cabinet top's left edge is.
+
 **The animation** ([`cad/assembly.py`](cad/assembly.py)) uses atomizer-training/viz3d's `Scene` framework, so it looks
 and runs like the atomizer step animations in `atomizer-training/viz3d/`. `assembly.py` now draws the refined model, but
 the committed GIF and MP4 are from the old copy and haven't been drawn again. It follows [Assembly, briefly](#assembly-briefly),
