@@ -64,8 +64,9 @@ PAGE = C10.PAGE
 RED, YEL = C10.RED, C10.YEL
 
 
-B4_RANGE = (B4_EXP - FACE_LAST, B4_EXP + TAB_TOP)   # 223.7 to 231.7: the top end left FACE_LAST long can't grow, and
-#                                                    past TAB_TOP the last facing cut takes the top tabs' outside part
+B4_RANGE = (B4_EXP - FACE_LAST, B4_EXP + TAB_TOP - FACE_LAST)   # 223.7 to 229.7: the top end left FACE_LAST long
+#   can't grow; and the last facing cut takes FACE_LAST + (B4 - B4_EXP) off the top end, so past TAB_TOP - FACE_LAST
+#   over B4_EXP it would take the top tabs' outside part (TAB_TOP as slit)
 
 
 def length(b4):

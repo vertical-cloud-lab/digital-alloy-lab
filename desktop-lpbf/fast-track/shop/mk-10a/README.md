@@ -58,10 +58,11 @@ extra 280 g sits on the window flange, not on the head.
 
 Measure row B4 on the measuring sheet: the lid's inner face above the box floor, all four clamps tight (225.7
 expected). Then run a focus test. Put B4 in `mk10a.py` (`BLANK_B4`) and run `mk10a.py` and `cam10a.py`. That rewrites
-the drawing, the STEP and `L2.nc`. The script refuses a B4 outside 223.7 to 231.7:
+the drawing, the STEP and `L2.nc`. The script refuses a B4 outside 223.7 to 229.7:
 
 - below 223.7 the tube, left 110.7 long after L1B, would already be too short;
-- above 231.7 the last facing cut would take the top tabs' outside part.
+- above 229.7 the last facing cut, which takes 2.0 + (B4 - 225.7) off the top end, would take the top tabs' outside
+  part (6.0 as slit).
 
 Until then the drawing and the STEP show 108.7.
 
@@ -140,7 +141,8 @@ goes through L1A, L1B and R first, and its seams are checked before the real bla
 - **Measure:** the length is Blank B ±0.2 from the foot, square to the bore within 0.1.
 
 **H, by hand.**
-1. Saw the four tabs through down the kerf with a 32 tpi hacksaw: 4 to 6 mm of wall outside, 17 to 19 mm at the bore.
+1. Saw the four tabs through down the kerf with a 32 tpi hacksaw. At the expected B4 each is 4 mm long outside and
+   16.8 at the bore. The top two are shorter if B4 came in high.
 2. File the seam faces flat and deburr. Scribe +x and -x on each half's foot.
 3. Strips (drawing note 5, detail E): cut two flat strips of 0.5 mm aluminum, 12 wide. The -y strip runs from 0.2
    above the foot to the top end; the +y strip runs 3.0 past the top end. Don't form them to the tube.
