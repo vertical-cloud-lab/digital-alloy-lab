@@ -1,0 +1,12 @@
+run,test,stage,date,spread_mm_s,return_mm_s,indicator,resolution_um,moving_mass_g,baseline,room_C_start,room_C_end,operator,notes
+SYN-T0,T0,none,2026-12-30,,,1 um indicator #1,1,,,21.4,21.5,XX,SYNTHETIC
+SYN-zaber-26,T1,zaber,2026-12-30,26,26,1 um indicator #1,1,520,,21.5,21.9,XX,SYNTHETIC
+SYN-byu-40,T1,byu,2027-01-12,40,104,1 um indicator #1,1,520,,21.2,21.6,XX,SYNTHETIC
+SYN-byu-26,T1,byu,2027-01-12,26,26,1 um indicator #1,1,520,,21.6,21.8,XX,SYNTHETIC
+SYN-byu-40-postT2,T1,byu,2027-01-15,40,104,1 um indicator #1,1,520,SYN-byu-40,21.3,21.5,XX,SYNTHETIC
+SYN-T2,T2,byu,2027-01-13,40,104,,,520,,21.0,21.9,XX,SYNTHETIC: surrogate
+SYN-zaber-t1b,T1b,zaber,2026-12-30,,,1 um indicator #1,1,520,,21.9,22.0,XX,SYNTHETIC
+SYN-byu-t1b,T1b,byu,2027-01-12,,,1 um indicator #1,1,520,,21.8,21.9,XX,SYNTHETIC
+SYN-byu-dose,T1b,byu,2027-01-12,40,104,1 um indicator #1,1,520,,21.9,22.0,XX,SYNTHETIC
+SYN-byu-dose-bench,T1b,byu,2027-01-08,,,1 um indicator #1,1,520,,21.0,21.1,XX,"SYNTHETIC: the early seat check, MK-43 on the bench"
+SYN-byu-dose-bench-3000,T1b,byu,2027-01-08,,,1 um indicator #1,1,520,SYN-byu-dose-bench,21.3,21.3,XX,"SYNTHETIC: the same, after 3,000 doses"

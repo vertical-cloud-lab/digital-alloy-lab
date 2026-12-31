@@ -1,0 +1,100 @@
+{
+ "bed": "d40",
+ "sheet_mm": 0.91,
+ "elements": 49348,
+ "arm": {
+  "foot": [
+   -25.0,
+   25.0,
+   108.0,
+   140.0,
+   27.030127018922194,
+   35.030127018922194
+  ],
+  "arm": [
+   -8.0,
+   8.0,
+   46.0,
+   108.0,
+   27.030127018922194,
+   35.030127018922194
+  ]
+ },
+ "balls_local_xy": [
+  [
+   6.735557395310443e-16,
+   134.0
+  ],
+  [
+   -9.526279441628825,
+   117.5
+  ],
+  [
+   9.526279441628823,
+   117.5
+  ]
+ ],
+ "hit_50N_x": {
+  "SS": {
+   "max_MPa": 168.10430955624017,
+   "max_away_from_balls_MPa": 168.10430955624017,
+   "p999_away_MPa": 60.094473076726054,
+   "where_max_away": [
+    -1.6,
+    45.0,
+    2.6
+   ]
+  },
+  "AL": {
+   "max_MPa": 78.1204130889458,
+   "max_away_from_balls_MPa": 78.1204130889458,
+   "p999_away_MPa": 35.59756879854629,
+   "where_max_away": [
+    -7.8,
+    46.6,
+    27.2
+   ]
+  }
+ },
+ "load_x": {
+  "blade_nodes": 301,
+  "fixed_nodes_per_ball": [
+   161,
+   165,
+   162
+  ],
+  "elements": 49348,
+  "nodes": 92305,
+  "ux_um_per_N_mean": 3.3830663322259134,
+  "uz_um_per_N_mean": -0.23925933869767443,
+  "ux_um_per_N_max": 4.745438,
+  "uz_um_per_N_max": 0.5282384999999999,
+  "ccx_ok": true
+ },
+ "load_z": {
+  "blade_nodes": 301,
+  "fixed_nodes_per_ball": [
+   161,
+   165,
+   162
+  ],
+  "elements": 49348,
+  "nodes": 92305,
+  "ux_um_per_N_mean": -0.23925933720029569,
+  "uz_um_per_N_mean": 6.905341438538207,
+  "ux_um_per_N_max": 0.5030836,
+  "uz_um_per_N_max": 9.804094,
+  "ccx_ok": true
+ },
+ "seat": {
+  "contact_N": 9.834430525304303,
+  "k_contact_N_per_um": 11.057483778336124,
+  "k_ball_vertical_N_per_um": 16.586225667504184,
+  "k_tilt_Nm_per_rad": 3010.399958652009,
+  "blade_to_seat_mm": 100.0,
+  "lift_um_per_N": 3.3419147416228614
+ },
+ "total_lift_um_per_N_mean": 10.247256180161068,
+ "base_fe_lift_um_per_N_mean": 10.962072445182725,
+ "base_fe_lift_um_per_N_max": 14.84014
+}
