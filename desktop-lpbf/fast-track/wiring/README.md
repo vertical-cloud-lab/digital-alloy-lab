@@ -369,8 +369,11 @@ to K7 are the argon permit, the door sign, the cooling string and the loop pump.
 - **Where it goes:** in its own small box, the stages box, beside the Zaber PS14S (cores.py `box48`).
   - No rail in the cabinet has 45 mm: A has 3.5 mm free, B 0.8 and C 2.2 after F7 (§4.1).
   - The box also keeps the 48 V out of the cabinet: the PS14S is a brick on the bench, with its own cord to circuit B.
-  - One DIN rail carries K8 (45 mm) with its DIB-C33 on the coil, G6, F8 and the feed-through terminals T1-T9.
-    STAGES ON sits in the lid.
+  - The box is a Bud PTR-28486-C, 308.5 × 200 × 130 mm, with an ABS body, a clear polycarbonate cover and its
+    PTX-18486-P panel (the Jan 4 list's D15-K8-BOX, PR 685). About 250 mm of DIN rail (192 mm loaded) carries K8 (45 mm)
+    with its DIB-C33 on the coil, G6 (52.5 mm), F8 and the feed-through terminals T1-T9 (DN-T12-A, 5.0 mm).
+  - STAGES ON goes in the cover over the terminals, not over K8: K8 stands 99 mm off the panel, and the box is about
+    125 mm deep.
 - **The piston's voltage: 24 V (settled Dec 31).**
   - StepperOnline's CL42T(V4.1) manual (Rev. 4.1, sections 2.1 and 4.2) gives 18-50 VDC and recommends 24-48 VDC,
     leaving room for line swings and back-EMF. It adds: "If the motion speed requirement is low, it's better to use
@@ -387,18 +390,25 @@ to K7 are the argon permit, the door sign, the cooling string and the loop pump.
     cabinet rail and no second cord. The PS14S then gives the recoater's 0.35 A and at most 1.4 A into G6: 1.75 A of
     its 3.75 A. Set G6's trimmer to 24.0 V.
   - **The fuse is F8, 2 A slow** (5 × 20 mm in a UT 4-HESI), between G6 and pole 2. The driver draws an estimated
-    0.6-1.7 A at 24 V, so F8 opens on a fault in the driver or its cable before G6 goes into hiccup.
+    0.6-1.7 A at 24 V. G6 limits its own output at 2.6-3.4 A (constant current, Mean Well's data sheet), and that limit
+    is what protects the 18 AWG cable. At 1.3-1.7 times its rating F8 may take a long time to open (IEC 60127-2 makes it
+    open within 2 minutes only at 2.1 times), so it's a backup for a driver that fails short, not fast protection.
+  - G6 draws about 20 A for a moment (typical inrush) when the PS14S comes on. K8 is open then, since it latches, so
+    the recoater never sees the dip.
   - Issue 552's piston and hopper board ([`control/custom-pcbs`](../control/custom-pcbs/README.md), not built for FT-1
     now: FT-1 uses the Teensy board, C18-PISTON-BOARD) feeds both stages from one 48 V input, J5. If it is built, its
     CL42T path (F2, U13, J6) needs its own 24 V input from T5.
 - **The wires** (cores.py `k8`, `box48` and `piston24`):
-  - **Cabinet to the box:** the `k8` cable, 4G0.5, through a new M16 gland on the right side (row 270 in
+  - **Cabinet to the box:** the `k8` cable, Lapp OLFLEX 190 4 × 20 AWG (7.4 mm, AutomationDirect L602004-1), through
+    a new M16 gland on the right side (row 270 in
     [`drawings/cabinet-right-side`](drawings/README.md)). Core 1 runs from F7's lower clamp to T7; core 2 from X3:29's
     0 V to T8 and K8 A2; core 3 is spare.
   - **The 48 V:** T1, the PS14S's +, goes to K8 pole 1 and G6's +Vin, and on from pole 1 through T2 to the recoater.
-    The 0 V runs straight through T3-T4, and to G6's −Vin.
-  - **The piston:** G6's +Vout goes through F8 and pole 2 to T5, then on core 1 of the new piston cable (4G0.75, route
-    not modeled: measure) to the CL42T's +VDC. G6's −Vout goes through T6 and core 2 to the CL42T's GND. G6 isolates
+    The 0 V runs straight through T3-T4, and to G6's −Vin. The recoater's lead from T2-T4 to JB1 is the PS14S's own DC
+    lead cut in two, if it is long enough; if not, two cores of the piston cable's 20 ft cut (about 3 m is left over).
+    Check that JB1's gland takes it.
+  - **The piston:** G6's +Vout goes through F8 and pole 2 to T5, then on core 1 of the new piston cable (Lapp OLFLEX
+    190 4 × 18 AWG, 7.9 mm, AutomationDirect L601804-1; route not modeled: measure) to the CL42T's +VDC. G6's −Vout goes through T6 and core 2 to the CL42T's GND. G6 isolates
     this 0 V from the 48 V and from the control 0 V.
   - **Pole 3** is K8's seal-in, below.
 - **F7** sits at rail C's right end after K2, with its own end cover, so K1 and K2 keep their 25.7 mm over X2. Beside F5
@@ -477,12 +487,11 @@ F1 (105 mm tall) didn't fit on rail C over the side-mounted HRP-600-24, and K1's
     whatever its length. A short anywhere along it holds the HRP-600-24 at 28-36.5 A until someone notices the heaters
     are off. F1 never sees it. Length doesn't change the wire's temperature, and 87 °C in a duct is under the
     insulation's rating.
-  - **The correction:** that rating is 90 °C, not 105 °C, unless the wire's print says otherwise. The Jan 4 list's lead
-    is McMaster 9874T15, MTW, and MTW is a 90 °C wire. So the duct case has 3 °C of margin, not 18.
-  - **What to do:** read the print. If it says 90 °C, run `400-1` along the duct's edge, tied, outside the bundle
-    (68 °C in free air at 36.5 A, AUDIT6.md). Or fit a 20 A fuse rated 32 VDC or more in an in-line holder at G5:+V,
-    which makes the unfused length about 0.1 m, as PR 500 asks.
-  - The Jan 4 line's "about 1 m of each used" is short: `400-1` is 1.5 m. The 10 ft cut still covers it.
+  - **The correction:** that rating is 90 °C, not 105 °C. The Jan 4 list's lead was McMaster 9874T15, MTW, a 90 °C
+    wire, so the duct case had 3 °C of margin.
+  - **Fixed Dec 31 (PR 685):** the Jan 4 line (A8-A494-4-PR-500) now buys UL 1015, 105 °C, 600 V, 10 AWG from
+    Digi-Key: 10 ft red (SAB 31671187) and 10 ft black (Prysmian C2107A.48.01). That's 18 °C of margin at 87 °C, so
+    `400-1` stays in the duct as drawn. The 10 ft cut covers its 1.5 m.
 - **K1 and K2** move to rail C's right end, over X2: 25.7 mm from their poles 1 and 2 down to X2's blocks. K2's
   pole 3, unused, sits 3.1 mm over the DDR-30G-12.
 - **X3** moves left: its first 165 mm (about positions 1-30) are over the HRP-600, 24.6 mm above its case. The field
@@ -514,8 +523,9 @@ rails, and moving the PC link and the second plug lockout to `later` pay for mos
 
 `bom-full/check.py --cap` passes:
 - now: $34,306 against $35,000, $694 of headroom, after PR 294's branch was merged in on Dec 31 (PR 294's branch alone:
-  $34,242). PR 294's Jan 4 list counts more than this check does: by its `shop/out/jan4-cap.md` the plan is $1,127
-  to $2,563 over the cap, with the powder, gas and safety supplies outside it;
+  $34,242). This check carries neither K8 nor its box. PR 294's Jan 4 list counts more than this check does: by its
+  `shop/out/jan4-cap.md`, with K8's lines (PR 685), the plan is $1,323 to $2,769 over the cap, with the powder, gas and
+  safety supplies outside it;
 - the main needle valve takes $46 of the $50 the first pass left.
 
 [`GAS.md`](GAS.md) §1 gives that valve's fallback: the regulator sets the T3's flow through the choked orifice.

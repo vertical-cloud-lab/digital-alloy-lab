@@ -505,8 +505,9 @@ w(230, "KA2:11", "U10.6:IN+", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (r
 #     terminal 1 (E14: the Crydom D1D20's output is 1 (-) and 2 (+), its input 3 (+) and 4 (-)), and a 5 A fuse a
 #     heater (X3:1-4, 9-12). Both zone leads go bare under F1's load clamp (E10: no ferrules in the breakers)
 w(400, "G5:+V", "F1:1", "10 AWG", "red", "heater supply + -> F1 line (20 A B-curve, FAZ-B20-1-NA-L-SP)", "PR 500 asks "
-  "for under 0.3 m: with F1 on rail A it is longer (the length column); 10 AWG stays under 90 C at the supply's "
-  "36.5 A limit in a duct (audit 6 elec_conductor_protection.py)")
+  "for under 0.3 m: with F1 on rail A it is longer (the length column). UL 1015, 105 C (the Jan 4 list's "
+  "A8-A494-4-PR-500 since Dec 31: SAB 31671187 red), 18 C over the 87 C audit 6 models in a duct at the supply's 36.5 A "
+  "limit (elec_conductor_protection.py)")
 w(401, "F1:2", "K1:1", "12 AWG", "red", "F1 load -> K1 pole 1 line (zone 1, plate)", "bare, with 401-2, under F1's load "
   "clamp")
 w(401, "F1:2", "K1:3", "12 AWG", "red", "F1 load -> K1 pole 2 line (zone 2, block)")
@@ -932,7 +933,8 @@ def build_field():
        "measure)", None, (5000, 7500, 10000), status="option", notes="length set by the room: measure before "
        "ordering")
     fc("k8", "K8 coil cable (decision 15): the E-stop's NC3 out to the stages' contactor in the stages box",
-       "LAPP OELFLEX CLASSIC 110 4G0.5 (the door-sign cable's family; part number to read)", 5.9, False, "k8",
+       "Lapp OLFLEX 190, 4 x 20 AWG (3 + G/Y), AutomationDirect L602004-1 (the Jan 4 list's D15-K8-CABLE)", 7.4, False,
+       "k8",
        "F7:2", "the stages box beside the Zaber PS14S on the bench (measure)", None, (2000, 3000, 5000),
        status="new (decision 15)", notes="length set by where the PS14S sits: measure before cutting. Core 1 feeds "
        "K8's coil through STAGES ON or K8's seal-in, and STAGES_ON's contact; core 3 is spare (STAGES_ON goes to the "
@@ -1054,7 +1056,8 @@ def build_offcab():
        "station to the controller's box. The button's +24 V and 0 V come from the station next door (cores.py "
        "'permit_reset'), so two cores carry the pressed signal and its return, and the lamp needs no third")
     oc("piston24", "Piston cable (decision 15): the stages box (T5, T6, T9) -> the CL42T's P4 and the Teensy "
-       "board's STAGES_ON input", "4 x 0.75 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.75 class (about 3 m)",
+       "board's STAGES_ON input", "Lapp OLFLEX 190, 4 x 18 AWG (3 + G/Y), 7.9 mm, AutomationDirect L601804-1 (the Jan 4 "
+       "list's D15-K8-PISTON-CABLE, 20 ft: about 3 m)",
        (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), None, (3000, 5000), status="new (decision 15)", notes="route not modeled: "
        "measure from the box beside the PS14S to where the CL42T and the Teensy board are mounted. Core 1 is the "
        "piston's +24 V after F8 and K8 pole 2, core 2 its 0 V from G6, core 3 STAGES_ON from K8's aux NO (cores.py "

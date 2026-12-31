@@ -443,7 +443,7 @@ Cabinet end: cabinet X3, M16 gland 'door_sign'. Far end: the door-sign box by th
 | 4 | X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider) | the sign's interlock NO (ring) | SIGN_LIT | io-list S-17: no GPIO (audit 6 E2, PR 669) |
 | G/Y | PE | the door-sign box's PE |  | the box also carries the sign's 120 V through K5 and F2 |
 
-### k8: K8 coil cable (decision 15), 4 x 0.5 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.5 class
+### k8: K8 coil cable (decision 15), 4 x 20 AWG (3 + G/Y), Lapp OLFLEX 190, 7.4 mm (AutomationDirect L602004-1, the Jan 4 list's D15-K8-CABLE)
 
 Cabinet end: cabinet F7 and X3 (rail C), M16 gland 'k8'. Far end: the stages box beside the Zaber PS14S.
 
@@ -452,20 +452,20 @@ Cabinet end: cabinet F7 and X3 (rail C), M16 gland 'k8'. Far end: the stages box
 | 1 | F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow) | box T7 | +24 V while the E-stop is out: K8's coil feed (through STAGES ON or K8's own seal-in) and STAGES_ON's source | decision 15 (Sterling, Dec 31). Dead while the E-stop is pressed, so STAGES ON can't pick K8 up then |
 | 2 | X3:29 (0 V; twin ferrule with the fan's -) | box T8 (K8 coil A2) | control 0 V |  |
 | 3 | not landed | not landed | spare | STAGES_ON goes to the Teensy board on the piston cable instead (box T9): every Pi GPIO and U12's eight inputs are taken |
-| G/Y | cut back and insulated | cut back and insulated | not used: the box carries only 24 V and 48 V and is polycarbonate |  |
+| G/Y | cut back and insulated | cut back and insulated | not used: the box carries only 24 V and 48 V and is plastic (ABS body, polycarbonate cover) |  |
 
-### box48: The stages box (decision 15): K8, WEG CWB9-11-30C03 (45 mm, 24 VDC coil 5.8 W), with a WEG DIB-C33 diode on its coil; G6, a Mean Well DDR-60L-24 DC-DC (48 V in, 24 V 2.5 A out, isolated) for the piston driver; F8, a UT 4-HESI with a 2 A slow 5 x 20 fuse; feed-through terminals T1-T9 on one DIN rail, in a small polycarbonate box beside the PS14S; STAGES ON (IDEC HW1B-M1F10-S, blue, momentary 1 NO) in the lid. 18 AWG inside
+### box48: The stages box (decision 15): K8, WEG CWB9-11-30C03 (45 mm, 24 VDC coil 5.8 W), with a WEG DIB-C33 diode on its coil; G6, a Mean Well DDR-60L-24 DC-DC (48 V in, 24 V 2.5 A out, isolated, 52.5 mm) for the piston driver; F8, a UT 4-HESI with a 2 A slow 5 x 20 fuse; feed-through terminals T1-T9 (DN-T12-A, 5.0 mm) on about 250 mm of DIN rail (192 mm loaded), in a Bud PTR-28486-C (ABS body, clear polycarbonate cover, IP66/67, 308.5 x 200 x 130 mm) on its PTX-18486-P panel beside the PS14S; STAGES ON (IDEC HW1B-M1F10-S, blue, momentary 1 NO) in the cover over the terminals (K8 stands 99 mm off the panel). 18 AWG inside
 
 Cabinet end: terminal or contact. Far end: what lands on it.
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
 | T1 | the PS14S's DC lead + (its own gland) | K8 1 (L1); G6 +Vin (twin ferrule) | +48 V in | the PS14S arrives Jan 4: check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug goes on the lead out; if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out |
-| T2 | K8 2 (T1) | the recoater's 48 V lead + (to the X-LSM150A, through JB1) | +48 V, switched | 0.35 A at most (io-list M-02) |
+| T2 | K8 2 (T1) | the recoater's 48 V lead + (to the X-LSM150A, through JB1) | +48 V, switched | 0.35 A at most (io-list M-02). The lead out to JB1 is the PS14S's own DC lead cut in two if it is long enough, else two cores of the piston cable's 20 ft cut (about 3 m left over); check JB1's gland |
 | T3 | the PS14S's DC lead - | T4 (bridged); G6 -Vin (twin ferrule) | 0 V 48 | not switched |
 | T4 | T3 | the recoater's 48 V lead - | 0 V 48 |  |
 | G6 +V | G6 (DDR-60L-24) +Vout | F8 upper clamp | +24 V piston | G6 runs whenever the PS14S does; set its trimmer to 24.0 V (the CL42T takes 18-50 V; StepperOnline's V4.1 manual recommends 24-48 V and lower voltage at low speed) |
-| F8 | G6 +Vout (upper clamp) | K8 3 (L2) (lower clamp) | +24 V piston, fused: 2 A slow | above the driver's estimated 0.6-1.7 A, below G6's 2.5 A, so a fault in the driver or its cable opens F8 instead of leaving G6 in hiccup |
+| F8 | G6 +Vout (upper clamp) | K8 3 (L2) (lower clamp) | +24 V piston, fused: 2 A slow | above the driver's estimated 0.6-1.7 A. G6 limits its own output at 2.6-3.4 A (constant current, Mean Well), which protects the 18 AWG cable by itself; at 1.3-1.7 times its rating F8 may take long to open (IEC 60127-2 makes it open within 2 min only at 2.1 times), so it is a backup for a driver that fails short |
 | T5 | K8 4 (T2) | piston cable core 1 -> the CL42T's +VDC (P4) | +24 V piston, switched | K8 pole 2: the E-stop takes the piston's power off |
 | T6 | G6 -Vout | piston cable core 2 -> the CL42T's GND (P4) | 0 V piston | isolated by G6 from 0 V 48 and the control 0 V; not bonded (the CL42T's optos isolate its signals) |
 | T7 | k8 core 1 (F7:2) | STAGES ON (3); K8 5 (L3); K8 13 (links in the box) | +24 V while the E-stop is out |  |
@@ -477,7 +477,7 @@ Cabinet end: terminal or contact. Far end: what lands on it.
 | T9 | K8 14 | piston cable core 3 -> the Teensy board's STAGES_ON divider (4.7 kohm / 680 ohm, 4.5 mA through the contact) -> a free Teensy pin (8 in PR 510's map) | STAGES_ON: 24 V while K8 is on | control 0 V reference: the Teensy's ground (USB to the Pi, X3:39 to X2:7), as HOME and OT. The program stops the piston's pulses, drops any move and clears homed when it falls (PR 683) |
 | K8 21-22 | - | - | aux NC: spare | WEG's note against the DIB with N.C. add-on blocks (BLB, BFB) doesn't apply to this built-in NC |
 
-### piston24: Piston cable (decision 15): the stages box to the CL42T and the Teensy board, 4 x 0.75 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.75 class
+### piston24: Piston cable (decision 15): the stages box to the CL42T and the Teensy board, 4 x 18 AWG (3 + G/Y), Lapp OLFLEX 190, 7.9 mm (AutomationDirect L601804-1, the Jan 4 list's D15-K8-PISTON-CABLE)
 
 Cabinet end: the stages box. Far end: the CL42T's P4 and the Teensy board.
 
@@ -584,7 +584,7 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | tc_ch2 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch2 | M16 | new | 789 | 562 | 1719 | 5000 | new |
 | tc_ch3 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch3 | M16 | new | 1110 | 562 | 2056 | 5000 | new |
 | door_sign | LAPP OELFLEX CLASSIC 110 5G0.5 (1119005) | 6.4 | door_sign | M16 | new |  | 356 |  |  | new |
-| k8 | LAPP OELFLEX CLASSIC 110 4G0.5 (the door-sign cable's family; part number to read) | 5.9 | k8 | M16 | new |  | 293 |  |  | new |
+| k8 | Lapp OLFLEX 190, 4 x 20 AWG (3 + G/Y), AutomationDirect L602004-1 (the Jan 4 list's D15-K8-CABLE) | 7.4 | k8 | M16 | new |  | 293 |  |  | new |
 | camera | HDMI cable, 2 m class, CL2 (est.) | 7.0 | camera | M32 | new | 1302 | 747 | 2451 | 3000 | new |
 
 Off-cabinet cables (no gland):
@@ -600,7 +600,7 @@ Off-cabinet cables (no gland):
 | laser_serial | Laser RS-232: PC USB -> FTDI USB-RS232 adapter (DB9 M) -> straight DB9 M-F extension -> laser RS-232 (57,600 8N1) | USB-RS232 adapter, FTDI chip, 1.8 m + DB9 M-F straight extension, 2 m class | 914 | 960 | 1800 | new | laser end: the standard YLR puts Tx/Rx/common on pins 5/6/7 of its control connector; the EOS unit's port is open until it arrives |
 | pd_supply | Photodiode +-12 V: Thorlabs LDS12B's own cord to the PDA36A2 | LDS12B (supplied cord; length to check on arrival) | 1037 | 1089 | 1800 | new | down the gantry's left front post to the supply on the bench; check the cord's length |
 | permit_reset | PERMIT RESET (decision 11): the small box beside the station -> the scan controller's box (R6-RESET-OPTO across J9) | 2 x 22 AWG, shielded (R6-RESET-CABLE; about 3 m) |  |  |  | new (decision 11) | route not modeled: measure from the station to the controller's box. The button's +24 V and 0 V come from the station next door (cores.py 'permit_reset'), so two cores carry the pressed signal and its return, and the lamp needs no third |
-| piston24 | Piston cable (decision 15): the stages box (T5, T6, T9) -> the CL42T's P4 and the Teensy board's STAGES_ON input | 4 x 0.75 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.75 class (about 3 m) |  |  |  | new (decision 15) | route not modeled: measure from the box beside the PS14S to where the CL42T and the Teensy board are mounted. Core 1 is the piston's +24 V after F8 and K8 pole 2, core 2 its 0 V from G6, core 3 STAGES_ON from K8's aux NO (cores.py 'piston24') |
+| piston24 | Piston cable (decision 15): the stages box (T5, T6, T9) -> the CL42T's P4 and the Teensy board's STAGES_ON input | Lapp OLFLEX 190, 4 x 18 AWG (3 + G/Y), 7.9 mm, AutomationDirect L601804-1 (the Jan 4 list's D15-K8-PISTON-CABLE, 20 ft: about 3 m) |  |  |  | new (decision 15) | route not modeled: measure from the box beside the PS14S to where the CL42T and the Teensy board are mounted. Core 1 is the piston's +24 V after F8 and K8 pole 2, core 2 its 0 V from G6, core 3 STAGES_ON from K8's aux NO (cores.py 'piston24') |
 | ae_supply | AE decoupler's 28 V supply (Vallen DCPL2 class: 28-30 VDC, 70 mA) | wall adapter, 28 V (not chosen) | 151 | 159 | 1800 | not chosen | io-list P-08: no supply is listed for the decoupler |
 
 ## 4. Back panel hole table

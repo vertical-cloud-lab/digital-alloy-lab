@@ -359,7 +359,8 @@ CORES = {
             ("G/Y", "PE", "the door-sign box's PE", "", "the box also carries the sign's 120 V through K5 and F2"),
         ]),
     "k8": dict(
-        cable="K8 coil cable (decision 15), 4 x 0.5 mm2 (3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.5 class",
+        cable="K8 coil cable (decision 15), 4 x 20 AWG (3 + G/Y), Lapp OLFLEX 190, 7.4 mm (AutomationDirect "
+              "L602004-1, the Jan 4 list's D15-K8-CABLE)",
         ends=("cabinet F7 and X3 (rail C), M16 gland 'k8'", "the stages box beside the Zaber PS14S"),
         rows=[
             ("1", "F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow)", "box T7", "+24 V while the E-stop "
@@ -369,29 +370,34 @@ CORES = {
             ("3", "not landed", "not landed", "spare", "STAGES_ON goes to the Teensy board on the piston cable "
              "instead (box T9): every Pi GPIO and U12's eight inputs are taken"),
             ("G/Y", "cut back and insulated", "cut back and insulated", "not used: the box carries only 24 V and 48 V "
-             "and is polycarbonate", ""),
+             "and is plastic (ABS body, polycarbonate cover)", ""),
         ]),
     "box48": dict(
         cable="The stages box (decision 15): K8, WEG CWB9-11-30C03 (45 mm, 24 VDC coil 5.8 W), with a WEG DIB-C33 "
-              "diode on its coil; G6, a Mean Well DDR-60L-24 DC-DC (48 V in, 24 V 2.5 A out, isolated) for the "
-              "piston driver; F8, a UT 4-HESI with a 2 A slow 5 x 20 fuse; feed-through terminals T1-T9 on one DIN "
-              "rail, in a small polycarbonate box beside the PS14S; STAGES ON (IDEC HW1B-M1F10-S, blue, momentary "
-              "1 NO) in the lid. 18 AWG inside",
+              "diode on its coil; G6, a Mean Well DDR-60L-24 DC-DC (48 V in, 24 V 2.5 A out, isolated, 52.5 mm) "
+              "for the piston driver; F8, a UT 4-HESI with a 2 A slow 5 x 20 fuse; feed-through terminals T1-T9 "
+              "(DN-T12-A, 5.0 mm) on about 250 mm of DIN rail (192 mm loaded), in a Bud PTR-28486-C (ABS body, "
+              "clear polycarbonate cover, IP66/67, 308.5 x 200 x 130 mm) on its PTX-18486-P panel beside the PS14S; "
+              "STAGES ON (IDEC HW1B-M1F10-S, blue, momentary 1 NO) in the cover over the terminals (K8 stands 99 mm "
+              "off the panel). 18 AWG inside",
         ends=("terminal or contact", "what lands on it"),
         rows=[
             ("T1", "the PS14S's DC lead + (its own gland)", "K8 1 (L1); G6 +Vin (twin ferrule)", "+48 V in",
              "the PS14S arrives Jan 4: check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug "
              "goes on the lead out; if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out"),
             ("T2", "K8 2 (T1)", "the recoater's 48 V lead + (to the X-LSM150A, through JB1)", "+48 V, switched",
-             "0.35 A at most (io-list M-02)"),
+             "0.35 A at most (io-list M-02). The lead out to JB1 is the PS14S's own DC lead cut in two if it is long "
+             "enough, else two cores of the piston cable's 20 ft cut (about 3 m left over); check JB1's gland"),
             ("T3", "the PS14S's DC lead -", "T4 (bridged); G6 -Vin (twin ferrule)", "0 V 48", "not switched"),
             ("T4", "T3", "the recoater's 48 V lead -", "0 V 48", ""),
             ("G6 +V", "G6 (DDR-60L-24) +Vout", "F8 upper clamp", "+24 V piston", "G6 runs whenever the PS14S does; "
              "set its trimmer to 24.0 V (the CL42T takes 18-50 V; StepperOnline's V4.1 manual recommends 24-48 V and "
              "lower voltage at low speed)"),
             ("F8", "G6 +Vout (upper clamp)", "K8 3 (L2) (lower clamp)", "+24 V piston, fused: 2 A slow",
-             "above the driver's estimated 0.6-1.7 A, below G6's 2.5 A, so a fault in the driver or its cable opens "
-             "F8 instead of leaving G6 in hiccup"),
+             "above the driver's estimated 0.6-1.7 A. G6 limits its own output at 2.6-3.4 A (constant current, Mean "
+             "Well), which protects the 18 AWG cable by itself; at 1.3-1.7 times its rating F8 may take long to open "
+             "(IEC 60127-2 makes it open within 2 min only at 2.1 times), so it is a backup for a driver that fails "
+             "short"),
             ("T5", "K8 4 (T2)", "piston cable core 1 -> the CL42T's +VDC (P4)", "+24 V piston, switched",
              "K8 pole 2: the E-stop takes the piston's power off"),
             ("T6", "G6 -Vout", "piston cable core 2 -> the CL42T's GND (P4)", "0 V piston", "isolated by G6 from "
@@ -413,8 +419,9 @@ CORES = {
              "doesn't apply to this built-in NC"),
         ]),
     "piston24": dict(
-        cable="Piston cable (decision 15): the stages box to the CL42T and the Teensy board, 4 x 0.75 mm2 "
-              "(3 + G/Y), LAPP OELFLEX CLASSIC 110 4G0.75 class",
+        cable="Piston cable (decision 15): the stages box to the CL42T and the Teensy board, 4 x 18 AWG "
+              "(3 + G/Y), Lapp OLFLEX 190, 7.9 mm (AutomationDirect L601804-1, the Jan 4 list's "
+              "D15-K8-PISTON-CABLE)",
         ends=("the stages box", "the CL42T's P4 and the Teensy board"),
         rows=[
             ("1", "T5 (K8 pole 2's load side)", "CL42T P4 +VDC", "+24 V piston, switched", "F8 (2 A slow) protects it"),

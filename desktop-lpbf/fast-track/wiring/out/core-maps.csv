@@ -154,13 +154,13 @@ door_sign,G/Y,PE,the door-sign box's PE,,the box also carries the sign's 120 V t
 k8,1,"F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow)",box T7,+24 V while the E-stop is out: K8's coil feed (through STAGES ON or K8's own seal-in) and STAGES_ON's source,"decision 15 (Sterling, Dec 31). Dead while the E-stop is pressed, so STAGES ON can't pick K8 up then"
 k8,2,X3:29 (0 V; twin ferrule with the fan's -),box T8 (K8 coil A2),control 0 V,
 k8,3,not landed,not landed,spare,STAGES_ON goes to the Teensy board on the piston cable instead (box T9): every Pi GPIO and U12's eight inputs are taken
-k8,G/Y,cut back and insulated,cut back and insulated,not used: the box carries only 24 V and 48 V and is polycarbonate,
+k8,G/Y,cut back and insulated,cut back and insulated,"not used: the box carries only 24 V and 48 V and is plastic (ABS body, polycarbonate cover)",
 box48,T1,the PS14S's DC lead + (its own gland),K8 1 (L1); G6 +Vin (twin ferrule),+48 V in,"the PS14S arrives Jan 4: check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug goes on the lead out; if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out"
-box48,T2,K8 2 (T1),"the recoater's 48 V lead + (to the X-LSM150A, through JB1)","+48 V, switched",0.35 A at most (io-list M-02)
+box48,T2,K8 2 (T1),"the recoater's 48 V lead + (to the X-LSM150A, through JB1)","+48 V, switched","0.35 A at most (io-list M-02). The lead out to JB1 is the PS14S's own DC lead cut in two if it is long enough, else two cores of the piston cable's 20 ft cut (about 3 m left over); check JB1's gland"
 box48,T3,the PS14S's DC lead -,T4 (bridged); G6 -Vin (twin ferrule),0 V 48,not switched
 box48,T4,T3,the recoater's 48 V lead -,0 V 48,
 box48,G6 +V,G6 (DDR-60L-24) +Vout,F8 upper clamp,+24 V piston,G6 runs whenever the PS14S does; set its trimmer to 24.0 V (the CL42T takes 18-50 V; StepperOnline's V4.1 manual recommends 24-48 V and lower voltage at low speed)
-box48,F8,G6 +Vout (upper clamp),K8 3 (L2) (lower clamp),"+24 V piston, fused: 2 A slow","above the driver's estimated 0.6-1.7 A, below G6's 2.5 A, so a fault in the driver or its cable opens F8 instead of leaving G6 in hiccup"
+box48,F8,G6 +Vout (upper clamp),K8 3 (L2) (lower clamp),"+24 V piston, fused: 2 A slow","above the driver's estimated 0.6-1.7 A. G6 limits its own output at 2.6-3.4 A (constant current, Mean Well), which protects the 18 AWG cable by itself; at 1.3-1.7 times its rating F8 may take long to open (IEC 60127-2 makes it open within 2 min only at 2.1 times), so it is a backup for a driver that fails short"
 box48,T5,K8 4 (T2),piston cable core 1 -> the CL42T's +VDC (P4),"+24 V piston, switched",K8 pole 2: the E-stop takes the piston's power off
 box48,T6,G6 -Vout,piston cable core 2 -> the CL42T's GND (P4),0 V piston,isolated by G6 from 0 V 48 and the control 0 V; not bonded (the CL42T's optos isolate its signals)
 box48,T7,k8 core 1 (F7:2),STAGES ON (3); K8 5 (L3); K8 13 (links in the box),+24 V while the E-stop is out,
