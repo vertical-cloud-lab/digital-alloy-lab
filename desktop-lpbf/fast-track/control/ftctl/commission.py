@@ -174,9 +174,14 @@ def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_li
 def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
                      operate: Optional[Callable[[str, bool], None]] = None, timeout: float = 120.0) -> List[dict]:
     """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
-    operate(device, open) is the operator (or the simulation)."""
+    operate(device, open) is the operator (or the simulation).
+
+    The heaters are switched off first and stay off: heat again afterwards."""
     sup.m.laser.emission(False)
     sup.armed = False                    # the chain is about to open on purpose
+    if sup.heating:                      # and so is the lid: nothing heats with it open, in this test either (run
+        sup.heaters(False)               # after start-up, it used to leave the plate heating at 200 C, lid open)
+        sup.log.event("info", "PROOF_HEAT_OFF", "heaters off for the chain proof test: the lid is opened in it")
     out = []
     for dev in devices:
         sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
