@@ -1,0 +1,1162 @@
+{
+ "sources": {
+  "step": "https://ftp.automationdirect.com/support/drawings/3d/step/SSN4161208.STEP",
+  "step_sha256": "6d8ed7eec687f8226c30e99d8b4fe09935d48bc37b34c96f27e8fb9ab736384f",
+  "drawing": "https://hubbellcdn.com/salesdrawings/HWDSSN4161208-S.pdf",
+  "model": "cad/ft_model.py build('FT-1') at this branch"
+ },
+ "A_as_received": {
+  "0": {
+   "where": "front",
+   "bb_model": [
+    -262.95,
+    -101.05,
+    -64.61,
+    -199.45,
+    -50.25,
+    -61.44
+   ],
+   "hits": [
+    {
+     "part": 7,
+     "solid": 1,
+     "name": "T-slot base and support rails",
+     "common_mm3": 4.6,
+     "gap_mm": 0.0
+    }
+   ]
+  },
+  "1": {
+   "where": "back",
+   "bb_model": [
+    143.45,
+    140.25,
+    -64.61,
+    206.95,
+    191.05,
+    -61.44
+   ],
+   "hits": [
+    {
+     "part": 29,
+     "solid": 17,
+     "name": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails",
+     "common_mm3": 1954.7,
+     "gap_mm": 0.0
+    },
+    {
+     "part": 30,
+     "solid": 34,
+     "name": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "common_mm3": 89.8,
+     "gap_mm": 0.0
+    },
+    {
+     "part": 7,
+     "solid": 3,
+     "name": "T-slot base and support rails",
+     "common_mm3": 4.6,
+     "gap_mm": 0.0
+    },
+    {
+     "part": 31,
+     "solid": 34,
+     "name": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "common_mm3": 0.0,
+     "gap_mm": 2.37
+    },
+    {
+     "part": 8,
+     "solid": 1,
+     "name": "Gantry uprights",
+     "common_mm3": 0.0,
+     "gap_mm": 2.55
+    }
+   ]
+  },
+  "2": {
+   "where": "back",
+   "bb_model": [
+    -262.95,
+    140.25,
+    -64.61,
+    -199.45,
+    191.05,
+    -61.44
+   ],
+   "hits": [
+    {
+     "part": 29,
+     "solid": 16,
+     "name": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails",
+     "common_mm3": 1718.8,
+     "gap_mm": 0.0
+    },
+    {
+     "part": 30,
+     "solid": 32,
+     "name": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+     "common_mm3": 89.8,
+     "gap_mm": 0.0
+    },
+    {
+     "part": 7,
+     "solid": 3,
+     "name": "T-slot base and support rails",
+     "common_mm3": 4.6,
+     "gap_mm": 0.0
+    },
+    {
+     "part": 31,
+     "solid": 32,
+     "name": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+     "common_mm3": 0.0,
+     "gap_mm": 2.37
+    },
+    {
+     "part": 8,
+     "solid": 0,
+     "name": "Gantry uprights",
+     "common_mm3": 0.0,
+     "gap_mm": 2.55
+    }
+   ]
+  },
+  "4": {
+   "where": "front",
+   "bb_model": [
+    143.45,
+    -101.05,
+    -64.61,
+    206.95,
+    -50.25,
+    -61.44
+   ],
+   "hits": [
+    {
+     "part": 7,
+     "solid": 1,
+     "name": "T-slot base and support rails",
+     "common_mm3": 4.6,
+     "gap_mm": 0.0
+    }
+   ]
+  }
+ },
+ "B_trimmed": {
+  "stub_0": {
+   "1": {
+    "min_gap_bracket": 4.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.1,
+      "gap_mm": 0.0
+     }
+    ]
+   },
+   "2": {
+    "min_gap_bracket": 4.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.5,
+      "gap_mm": 0.0
+     }
+    ]
+   }
+  },
+  "stub_0.5": {
+   "1": {
+    "min_gap_bracket": 3.8,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.2,
+      "gap_mm": 0.0
+     }
+    ]
+   },
+   "2": {
+    "min_gap_bracket": 3.8,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.5,
+      "gap_mm": 0.0
+     }
+    ]
+   }
+  },
+  "stub_1": {
+   "1": {
+    "min_gap_bracket": 3.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.2,
+      "gap_mm": 0.0
+     }
+    ]
+   },
+   "2": {
+    "min_gap_bracket": 3.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.6,
+      "gap_mm": 0.0
+     }
+    ]
+   }
+  },
+  "stub_2": {
+   "1": {
+    "min_gap_bracket": 2.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.3,
+      "gap_mm": 0.0
+     }
+    ]
+   },
+   "2": {
+    "min_gap_bracket": 2.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.7,
+      "gap_mm": 0.0
+     }
+    ]
+   }
+  },
+  "stub_3": {
+   "1": {
+    "min_gap_bracket": 1.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.4,
+      "gap_mm": 0.0
+     }
+    ]
+   },
+   "2": {
+    "min_gap_bracket": 1.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.8,
+      "gap_mm": 0.0
+     }
+    ]
+   }
+  },
+  "stub_4": {
+   "1": {
+    "min_gap_bracket": 0.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.5,
+      "gap_mm": 0.0
+     }
+    ]
+   },
+   "2": {
+    "min_gap_bracket": 0.3,
+    "min_gap_post": null,
+    "min_gap_screw": null,
+    "clash": [
+     {
+      "part": 7,
+      "solid": 3,
+      "name": "T-slot base and support rails",
+      "common_mm3": 2.8,
+      "gap_mm": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "B2_box_vs_frame": [
+  {
+   "box_solid": 0,
+   "part": 7,
+   "solid": 1,
+   "name": "T-slot base and support rails",
+   "common_mm3": 4.6,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 1,
+   "part": 7,
+   "solid": 3,
+   "name": "T-slot base and support rails",
+   "common_mm3": 2.2,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 2,
+   "part": 7,
+   "solid": 3,
+   "name": "T-slot base and support rails",
+   "common_mm3": 2.5,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 4,
+   "part": 7,
+   "solid": 1,
+   "name": "T-slot base and support rails",
+   "common_mm3": 4.6,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 5,
+   "part": 556,
+   "solid": 1,
+   "name": "120 mm fan blowing on the enclosure: bracket",
+   "common_mm3": 0.0,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 5,
+   "part": 556,
+   "solid": 2,
+   "name": "120 mm fan blowing on the enclosure: bracket",
+   "common_mm3": 0.0,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 5,
+   "part": 556,
+   "solid": 3,
+   "name": "120 mm fan blowing on the enclosure: bracket",
+   "common_mm3": 0.0,
+   "gap_mm": 0.0
+  },
+  {
+   "box_solid": 5,
+   "part": 556,
+   "solid": 4,
+   "name": "120 mm fan blowing on the enclosure: bracket",
+   "common_mm3": 0.0,
+   "gap_mm": 0.0
+  }
+ ],
+ "C_hold_down": {
+  "screws": [
+   {
+    "name": "back -Y end",
+    "X": -133.35,
+    "Y": -184.15,
+    "through": "pad+floor",
+    "screw": "M6 x 16 button head",
+    "under_head_mm": 8.16,
+    "tip_below_rail_top_mm": 7.84,
+    "thread_in_tnut_mm": 5.46,
+    "clear_of_slot_core_mm": 1.34,
+    "ok": true,
+    "lengths": {
+     "M6x10": {
+      "thread": -0.54,
+      "bottoms": false
+     },
+     "M6x12": {
+      "thread": 1.46,
+      "bottoms": false
+     },
+     "M6x14": {
+      "thread": 3.46,
+      "bottoms": false
+     },
+     "M6x16": {
+      "thread": 5.46,
+      "bottoms": false
+     },
+     "M6x20": {
+      "thread": 6.0,
+      "bottoms": true
+     }
+    },
+    "contacts_under_1mm": [
+     {
+      "item": "seal",
+      "against": "box5",
+      "what": "box5",
+      "gap_mm": 0.0
+     },
+     {
+      "item": "tnut",
+      "against": "ft7",
+      "what": "T-slot base and support rails",
+      "gap_mm": 0.07
+     }
+    ]
+   },
+   {
+    "name": "front -Y end",
+    "X": 133.35,
+    "Y": -219.075,
+    "through": "tab",
+    "screw": "M6 x 12 button head",
+    "under_head_mm": 4.78,
+    "tip_below_rail_top_mm": 7.22,
+    "thread_in_tnut_mm": 4.84,
+    "clear_of_slot_core_mm": 1.96,
+    "ok": true,
+    "lengths": {
+     "M6x10": {
+      "thread": 2.84,
+      "bottoms": false
+     },
+     "M6x12": {
+      "thread": 4.84,
+      "bottoms": false
+     },
+     "M6x14": {
+      "thread": 6.0,
+      "bottoms": true
+     },
+     "M6x16": {
+      "thread": 6.0,
+      "bottoms": true
+     },
+     "M6x20": {
+      "thread": 6.0,
+      "bottoms": true
+     }
+    },
+    "contacts_under_1mm": [
+     {
+      "item": "washer",
+      "against": "box0",
+      "what": "box0",
+      "gap_mm": 0.0
+     },
+     {
+      "item": "tnut",
+      "against": "ft7",
+      "what": "T-slot base and support rails",
+      "gap_mm": 0.07
+     }
+    ]
+   },
+   {
+    "name": "back +Y end",
+    "X": -133.35,
+    "Y": 184.15,
+    "through": "pad+floor",
+    "screw": "M6 x 16 button head",
+    "under_head_mm": 8.16,
+    "tip_below_rail_top_mm": 7.84,
+    "thread_in_tnut_mm": 5.46,
+    "clear_of_slot_core_mm": 1.34,
+    "ok": true,
+    "lengths": {
+     "M6x10": {
+      "thread": -0.54,
+      "bottoms": false
+     },
+     "M6x12": {
+      "thread": 1.46,
+      "bottoms": false
+     },
+     "M6x14": {
+      "thread": 3.46,
+      "bottoms": false
+     },
+     "M6x16": {
+      "thread": 5.46,
+      "bottoms": false
+     },
+     "M6x20": {
+      "thread": 6.0,
+      "bottoms": true
+     }
+    },
+    "contacts_under_1mm": [
+     {
+      "item": "seal",
+      "against": "box5",
+      "what": "box5",
+      "gap_mm": 0.0
+     },
+     {
+      "item": "tnut",
+      "against": "ft7",
+      "what": "T-slot base and support rails",
+      "gap_mm": 0.07
+     }
+    ]
+   },
+   {
+    "name": "front +Y end",
+    "X": 133.35,
+    "Y": 219.075,
+    "through": "tab",
+    "screw": "M6 x 12 button head",
+    "under_head_mm": 4.78,
+    "tip_below_rail_top_mm": 7.22,
+    "thread_in_tnut_mm": 4.84,
+    "clear_of_slot_core_mm": 1.96,
+    "ok": true,
+    "lengths": {
+     "M6x10": {
+      "thread": 2.84,
+      "bottoms": false
+     },
+     "M6x12": {
+      "thread": 4.84,
+      "bottoms": false
+     },
+     "M6x14": {
+      "thread": 6.0,
+      "bottoms": true
+     },
+     "M6x16": {
+      "thread": 6.0,
+      "bottoms": true
+     },
+     "M6x20": {
+      "thread": 6.0,
+      "bottoms": true
+     }
+    },
+    "contacts_under_1mm": [
+     {
+      "item": "washer",
+      "against": "box4",
+      "what": "box4",
+      "gap_mm": 0.0
+     },
+     {
+      "item": "tnut",
+      "against": "ft7",
+      "what": "T-slot base and support rails",
+      "gap_mm": 0.07
+     }
+    ]
+   }
+  ],
+  "ligaments": {
+   "back -Y end (pad)": {
+    "to_closed_hole": 4.23,
+    "to_slot": 28.3,
+    "to_openings": 4.23,
+    "to_side_edges": 9.4,
+    "to_ends": 9.4
+   },
+   "front -Y end (tab)": {
+    "to_closed_hole": 25.33,
+    "to_slot": 3.83,
+    "to_openings": 3.83,
+    "to_side_edges": 9.4,
+    "to_ends": 12.57
+   },
+   "back +Y end (pad)": {
+    "to_closed_hole": 28.3,
+    "to_slot": 3.83,
+    "to_openings": 3.83,
+    "to_side_edges": 9.4,
+    "to_ends": 9.4
+   },
+   "front +Y end (tab)": {
+    "to_closed_hole": 3.83,
+    "to_slot": 25.33,
+    "to_openings": 3.83,
+    "to_side_edges": 9.4,
+    "to_ends": 12.57
+   },
+   "front -Y end (pad)": {
+    "to_closed_hole": 4.23,
+    "to_slot": 28.3,
+    "to_openings": 4.23,
+    "to_side_edges": 9.4,
+    "to_ends": 9.4
+   },
+   "front +Y end (pad)": {
+    "to_closed_hole": 28.3,
+    "to_slot": 3.83,
+    "to_openings": 3.83,
+    "to_side_edges": 9.4,
+    "to_ends": 9.4
+   }
+  }
+ },
+ "D_reach": {
+  "back -Y end": {
+   "key, as drawn": {
+    "min_tilt_deg": 9,
+    "n_ok": 82,
+    "of": 936,
+    "at_min": [
+     [
+      9,
+      40,
+      1.6
+     ],
+     [
+      9,
+      50,
+      1.6
+     ]
+    ]
+   },
+   "key, deck on the seats": {
+    "min_tilt_deg": 9,
+    "n_ok": 82,
+    "of": 936,
+    "at_min": [
+     [
+      9,
+      40,
+      1.6
+     ],
+     [
+      9,
+      50,
+      1.6
+     ]
+    ]
+   },
+   "driver, as drawn": {
+    "min_tilt_deg": 11,
+    "n_ok": 62,
+    "of": 936,
+    "at_min": [
+     [
+      11,
+      40,
+      2.0
+     ],
+     [
+      11,
+      50,
+      2.0
+     ]
+    ]
+   },
+   "driver, deck on the seats": {
+    "min_tilt_deg": 11,
+    "n_ok": 62,
+    "of": 936,
+    "at_min": [
+     [
+      11,
+      40,
+      2.0
+     ],
+     [
+      11,
+      50,
+      2.0
+     ]
+    ]
+   }
+  },
+  "front -Y end": {
+   "key, outside": {
+    "min_tilt_deg": 0,
+    "n_ok": 619,
+    "of": 936,
+    "at_min": [
+     [
+      0,
+      0,
+      5.9
+     ],
+     [
+      0,
+      10,
+      5.9
+     ],
+     [
+      0,
+      20,
+      5.9
+     ],
+     [
+      0,
+      30,
+      5.9
+     ],
+     [
+      0,
+      40,
+      5.9
+     ],
+     [
+      0,
+      50,
+      5.9
+     ]
+    ]
+   },
+   "driver, outside": {
+    "min_tilt_deg": 0,
+    "n_ok": 513,
+    "of": 936,
+    "at_min": [
+     [
+      0,
+      0,
+      5.4
+     ],
+     [
+      0,
+      10,
+      5.4
+     ],
+     [
+      0,
+      20,
+      5.4
+     ],
+     [
+      0,
+      30,
+      5.4
+     ],
+     [
+      0,
+      40,
+      5.4
+     ],
+     [
+      0,
+      50,
+      5.4
+     ]
+    ]
+   }
+  },
+  "back +Y end": {
+   "key, as drawn": {
+    "min_tilt_deg": 9,
+    "n_ok": 84,
+    "of": 936,
+    "at_min": [
+     [
+      9,
+      310,
+      1.6
+     ],
+     [
+      9,
+      320,
+      1.6
+     ]
+    ]
+   },
+   "key, deck on the seats": {
+    "min_tilt_deg": 9,
+    "n_ok": 84,
+    "of": 936,
+    "at_min": [
+     [
+      9,
+      310,
+      1.6
+     ],
+     [
+      9,
+      320,
+      1.6
+     ]
+    ]
+   },
+   "driver, as drawn": {
+    "min_tilt_deg": 11,
+    "n_ok": 70,
+    "of": 936,
+    "at_min": [
+     [
+      11,
+      310,
+      2.0
+     ],
+     [
+      11,
+      320,
+      2.0
+     ]
+    ]
+   },
+   "driver, deck on the seats": {
+    "min_tilt_deg": 11,
+    "n_ok": 70,
+    "of": 936,
+    "at_min": [
+     [
+      11,
+      310,
+      2.0
+     ],
+     [
+      11,
+      320,
+      2.0
+     ]
+    ]
+   }
+  },
+  "front +Y end": {
+   "key, outside": {
+    "min_tilt_deg": 0,
+    "n_ok": 620,
+    "of": 936,
+    "at_min": [
+     [
+      0,
+      0,
+      5.9
+     ],
+     [
+      0,
+      10,
+      5.9
+     ],
+     [
+      0,
+      20,
+      5.9
+     ],
+     [
+      0,
+      30,
+      5.9
+     ],
+     [
+      0,
+      40,
+      5.9
+     ],
+     [
+      0,
+      50,
+      5.9
+     ]
+    ]
+   },
+   "driver, outside": {
+    "min_tilt_deg": 0,
+    "n_ok": 529,
+    "of": 936,
+    "at_min": [
+     [
+      0,
+      0,
+      5.4
+     ],
+     [
+      0,
+      10,
+      5.4
+     ],
+     [
+      0,
+      20,
+      5.4
+     ],
+     [
+      0,
+      30,
+      5.4
+     ],
+     [
+      0,
+      40,
+      5.4
+     ],
+     [
+      0,
+      50,
+      5.4
+     ]
+    ]
+   }
+  }
+ },
+ "E_tools": {
+  "hacksaw": {
+   "tool": "12 in. hacksaw, bi-metal blade 12 x 1/2 x 0.025 in., 24 TPI (frame: 100 mm throat)",
+   "blade_gap_to_wall_mm": 0.3,
+   "cutting_edge_min_gap": 0.53,
+   "frame_and_handle_min_gap": 8.02,
+   "stroke_each_way_before_front_tab_mm": 63.4,
+   "covers_cut": true,
+   "stub_mm": 0.3,
+   "orientation": "box upside down (back up) on a padded bench"
+  },
+  "multitool": {
+   "tool": "Oscillating multi-tool, 32 mm bi-metal or carbide plunge blade, cranked (flush-cut) shank",
+   "cutting_edge_min_gap": 0.65,
+   "head_and_body_min_gap": 35.82,
+   "plunges": 2,
+   "covers_cut": true,
+   "stub_mm": 0.2,
+   "orientation": "any; upright with the end over the bench edge, or upside down"
+  },
+  "grinder": {
+   "tool": "4-1/2 in. angle grinder, 115 x 1.0 mm cut-off wheel, type 1A guard",
+   "wheel_gap_to_wall_mm": 1.0,
+   "cutting_edge_min_gap": 1.0,
+   "nut_gear_guard_body_min_gap": 19.34,
+   "covers_cut": true,
+   "rim_past_back_plane_mm": 3.5,
+   "tilt_that_puts_the_wheel_on_the_wall_deg": 1.06,
+   "stub_mm": 1.0,
+   "orientation": "box upside down; wheel center 54 mm out from the back"
+  },
+  "endmill": {
+   "tool": "Haas DM-1 T6: 1/2 in. bull-nose end mill, 1.25 LOC, 0.06 R, in an ER32 holder",
+   "cutting_edge_min_gap": 0.85,
+   "shank_holder_min_gap": 24.32,
+   "covers_cut": true,
+   "stub_mm": 0.1,
+   "orientation": "box upside down on the DM-1, in the floor program's setup"
+  },
+  "bandsaw": {
+   "tool": "Vertical band saw, 1/2 in. blade, guide 60 x 60 mm",
+   "height_under_guide_needed_mm": {
+    "upright": 232.6,
+    "upside_down": 241.2
+   },
+   "note": "a 14 in. band saw cuts 152 mm (6 in.) under its guide, 305 mm with a riser block"
+  },
+  "drill": {
+   "tool": "6.6 mm cobalt jobber drill (DIN 338: 101 long, 63 flute) in a 1/2 in. keyed chuck (\u00d847.6 x 82)",
+   "from_outside": {
+    "back -Y end": {
+     "chuck_min_gap": 62.9
+    },
+    "front -Y end": {
+     "chuck_min_gap": 64.8
+    },
+    "back +Y end": {
+     "chuck_min_gap": 62.9
+    },
+    "front +Y end": {
+     "chuck_min_gap": 64.8
+    }
+   },
+   "from_inside": [
+    {
+     "hole": "back -Y end",
+     "straight_down_from_inside_hits_the_box": true,
+     "hole_axis_inboard_of_the_opening_mm": 15.87
+    },
+    {
+     "hole": "back +Y end",
+     "straight_down_from_inside_hits_the_box": true,
+     "hole_axis_inboard_of_the_opening_mm": 15.87
+    }
+   ]
+  }
+ },
+ "F_tolerances": {
+  "as the maker draws it, hacksaw and file, drill press": {
+   "bracket_gap_mm": {
+    "p0_1": 1.41,
+    "p1": 1.65,
+    "median": 3.2,
+    "share_under_0_5": 0.0
+   },
+   "hole_to_foot_opening_mm": {
+    "p1": 2.25,
+    "median": 2.86,
+    "share_under_1_5": 0.0,
+    "share_broken_through": 0.0
+   },
+   "pad_bearing_outboard_of_slot_mm": {
+    "min": 7.04
+   },
+   "screw_misses_slot_share": 0.0
+  },
+  "feet off by up to 3 mm, hacksaw and file, drill press": {
+   "bracket_gap_mm": {
+    "p0_1": 1.38,
+    "p1": 1.68,
+    "median": 3.19,
+    "share_under_0_5": 0.0
+   },
+   "hole_to_foot_opening_mm": {
+    "p1": 0.87,
+    "median": 1.98,
+    "share_under_1_5": 0.2973,
+    "share_broken_through": 0.0
+   },
+   "pad_bearing_outboard_of_slot_mm": {
+    "min": 5.64
+   },
+   "screw_misses_slot_share": 0.0
+  },
+  "feet off by up to 3 mm, grinder stub left unfiled, hand drill": {
+   "bracket_gap_mm": {
+    "p0_1": 0.47,
+    "p1": 0.78,
+    "median": 2.42,
+    "share_under_0_5": 0.0012
+   },
+   "hole_to_foot_opening_mm": {
+    "p1": 0.87,
+    "median": 1.99,
+    "share_under_1_5": 0.2915,
+    "share_broken_through": 0.0
+   },
+   "pad_bearing_outboard_of_slot_mm": {
+    "min": 5.64
+   },
+   "screw_misses_slot_share": 0.0
+  },
+  "feet off by up to 3 mm, DM-1 end mill and drill": {
+   "bracket_gap_mm": {
+    "p0_1": 1.61,
+    "p1": 1.85,
+    "median": 3.35,
+    "share_under_0_5": 0.0
+   },
+   "hole_to_foot_opening_mm": {
+    "p1": 0.87,
+    "median": 1.97,
+    "share_under_1_5": 0.3005,
+    "share_broken_through": 0.0
+   },
+   "pad_bearing_outboard_of_slot_mm": {
+    "min": 5.64
+   },
+   "screw_misses_slot_share": 0.0
+  },
+  "notes": "Holes stay at the drawn places (box X +-133.35, the rails' slot lines; Y +-184.15 through the back pads, +-219.075 through the front tabs). A hole may sit 1.37 mm off the slot's center line (8.13 slot, M6, 6.6 hole). Bracket gap: 4.3 mm drawn, less the stub, half the box's length error, the box's place along the rails and each bracket's place as assembled."
+ },
+ "F_best_hole_place": {
+  "back -Y end": [
+   {
+    "foot_off_mm": 3.0,
+    "best_Y": -193.5,
+    "ligament_there": 8.01,
+    "ligament_at_drawn_Y": 7.15
+   },
+   {
+    "foot_off_mm": -0.0,
+    "best_Y": -180.4,
+    "ligament_there": 5.6,
+    "ligament_at_drawn_Y": 4.23
+   },
+   {
+    "foot_off_mm": -3.0,
+    "best_Y": -178.8,
+    "ligament_there": 4.04,
+    "ligament_at_drawn_Y": 1.34
+   }
+  ],
+  "front -Y end": [
+   {
+    "foot_off_mm": -3.0,
+    "best_Y": -209.7,
+    "ligament_there": 9.42,
+    "ligament_at_drawn_Y": 6.83
+   },
+   {
+    "foot_off_mm": 0.0,
+    "best_Y": -209.7,
+    "ligament_there": 6.92,
+    "ligament_at_drawn_Y": 3.83
+   },
+   {
+    "foot_off_mm": 3.0,
+    "best_Y": -209.7,
+    "ligament_there": 4.63,
+    "ligament_at_drawn_Y": 0.83
+   }
+  ],
+  "back +Y end": [
+   {
+    "foot_off_mm": 3.0,
+    "best_Y": 193.5,
+    "ligament_there": 8.01,
+    "ligament_at_drawn_Y": 6.83
+   },
+   {
+    "foot_off_mm": -0.0,
+    "best_Y": 193.5,
+    "ligament_there": 5.27,
+    "ligament_at_drawn_Y": 3.83
+   },
+   {
+    "foot_off_mm": -3.0,
+    "best_Y": 193.5,
+    "ligament_there": 2.64,
+    "ligament_at_drawn_Y": 0.83
+   }
+  ],
+  "front +Y end": [
+   {
+    "foot_off_mm": -3.0,
+    "best_Y": 209.7,
+    "ligament_there": 9.42,
+    "ligament_at_drawn_Y": 6.83
+   },
+   {
+    "foot_off_mm": 0.0,
+    "best_Y": 209.7,
+    "ligament_there": 6.92,
+    "ligament_at_drawn_Y": 3.83
+   },
+   {
+    "foot_off_mm": 3.0,
+    "best_Y": 209.7,
+    "ligament_there": 4.63,
+    "ligament_at_drawn_Y": 0.83
+   }
+  ]
+ }
+}

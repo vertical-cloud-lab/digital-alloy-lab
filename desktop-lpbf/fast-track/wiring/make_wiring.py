@@ -165,7 +165,7 @@ def _add_new():
     LAYOUT["railB_end_clamp"] = (round(u, 1), round(u + 9.0, 1))
     LAYOUT["railB_free"] = round(RB["u1"] - (u + 9.0), 1)
     # rail C: SSR1, SSR2 (front terminals: nothing to reach from below) over the heater supply, then X3 (eight of its
-    # positions now fuse terminals, two end covers), F5 and its cover, K1, K2, the end clamp
+    # positions now fuse terminals, two end covers), F5 and its cover, K1, K2, F7 and its cover, the end clamp
     x3 = model_box("X3")
     pitch = (x3["u1"] - x3["u0"]) / 48
     u = model_box("K1")["u0"]
@@ -182,6 +182,13 @@ def _add_new():
         b = model_box(d)
         NEW_DEV[d] = dict(b, u0=u, u1=u + b["u1"] - b["u0"])
         u += b["u1"] - b["u0"] + 1.0
+    # F7 (decision 15, Sterling, Dec 31): K8's coil feed, 0.5 A slow, after K2 with its own end cover, so K1 and K2
+    # keep their room over X2 (beside F5 it would put K2's pole 2 3.1 mm over the DDR-30G-12)
+    NEW_DEV["F7"] = dict(u0=u, u1=u + FUSE_W, v0=x3["v0"] - 2.0, v1=x3["v1"] + 2.0, door=False)
+    u += FUSE_W + FUSE_END
+    under_f7 = [x["v1"] for _, x in (("G5", model_box("G5")), ("X2", model_box("X2")), ("G6", model_box("G6")))
+                if x["u0"] <= (NEW_DEV["F7"]["u0"] + NEW_DEV["F7"]["u1"]) / 2 <= x["u1"]]
+    LAYOUT["f7_room"] = round(NEW_DEV["F7"]["v0"] - max(under_f7), 1) if under_f7 else None
     LAYOUT["railC_end_clamp"] = (round(u, 1), round(u + 9.0, 1))
     LAYOUT["railC_free"] = round(POS["rails"]["C"]["u1"] - (u + 9.0), 1)
     # what lies under K1's and K2's poles (the HRP-600's top, X2's blocks, the DDR-30G-12): the room to bend a wire
@@ -259,7 +266,7 @@ X3 = [
     ("23", "VIB+", "vibration motor (M3) <- KA5:11 (COM)"), ("24", "LED+", "LED drivers' trigger <- KA7:14 (+5 V)"),
     ("25", "0V", "G-01 -; bridged 25-30; one wire to X2:7"), ("26", "0V", "G-02 -; top: the opto board's input "
      "common"), ("27", "0V", "G-03 -"),
-    ("28", "0V", "G-04 -"), ("29", "0V", "fan -"), ("30", "0V", "water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan "
+    ("28", "0V", "G-04 -"), ("29", "0V", "fan -; k8 core 2 (K8's coil 0 V, decision 15) in a twin ferrule"), ("30", "0V", "water core 3 (the booster's power relay: control -; audit 6 C4); top: the scan "
      "controller's 0 V (X4:32)"),
     ("31", "VIB-", "vibration motor return -> G6:Vout- (and KA5:12, the brake)"),
     ("32", "LED-", "LED drivers' trigger return -> X2:16 (Pi GND)"),
@@ -498,8 +505,9 @@ w(230, "KA2:11", "U10.6:IN+", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (r
 #     terminal 1 (E14: the Crydom D1D20's output is 1 (-) and 2 (+), its input 3 (+) and 4 (-)), and a 5 A fuse a
 #     heater (X3:1-4, 9-12). Both zone leads go bare under F1's load clamp (E10: no ferrules in the breakers)
 w(400, "G5:+V", "F1:1", "10 AWG", "red", "heater supply + -> F1 line (20 A B-curve, FAZ-B20-1-NA-L-SP)", "PR 500 asks "
-  "for under 0.3 m: with F1 on rail A it is longer (the length column); 10 AWG stays under 90 C at the supply's "
-  "36.5 A limit in a duct (audit 6 elec_conductor_protection.py)")
+  "for under 0.3 m: with F1 on rail A it is longer (the length column). UL 1015, 105 C (the Jan 4 list's "
+  "A8-A494-4-PR-500 since Dec 31: SAB 31671187 red), 18 C over the 87 C audit 6 models in a duct at the supply's 36.5 A "
+  "limit (elec_conductor_protection.py)")
 w(401, "F1:2", "K1:1", "12 AWG", "red", "F1 load -> K1 pole 1 line (zone 1, plate)", "bare, with 401-2, under F1's load "
   "clamp")
 w(401, "F1:2", "K1:3", "12 AWG", "red", "F1 load -> K1 pole 2 line (zone 2, block)")
@@ -617,6 +625,12 @@ for i, (term, what) in enumerate((("X4:24", "beam-tube switch NO 33-34 (BEAM_TUB
                                   ("(none)", "spare"), ("(none)", "spare"))):
     w(810 + i, term, "(input chosen by the supervisor run)", "18 AWG", DCP, f"reserved: {what}",
       "no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)")
+# decision 15 (Sterling, Dec 31): K8, the stages' contactor, in the stages box beside the Zaber supply (cores.py "k8",
+# "box48", "piston24"). The Jan 4 list called it K3, a name the RTC /STOP relay already has here. Rail B has 0.8 mm
+# free, so the k8 cable lands on F7's lower clamp (rail C) and on X3:29's 0 V, not on new X4 terminals. K8 seals in
+# through its pole 3 and is picked up by STAGES ON in the box's lid, so turning the E-stop out doesn't power the stages
+w(310, "X4:10", "F7:1", "18 AWG", DCP, "E-stop NC3 -> F7 (0.5 A slow), K8's coil feed (decision 15); twin ferrule at "
+  "X4:10's internal side. Taken before HEAT_EN, so only the E-stop drops K8, never the program", new=True)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -758,6 +772,7 @@ NEW_GLANDS = [
     ("tc_ch2", "right", 180.0, 115.0, "M16"), ("tc_ch3", "right", 180.0, 150.0, "M16"),
     ("door_sign", "right", 225.0, 45.0, "M16"), ("scan_status", "right", 225.0, 80.0, "M20"),
     ("scan_24v", "right", 225.0, 115.0, "M16"), ("pe_bonds", "right", 225.0, 150.0, "M25"),
+    ("k8", "right", 270.0, 45.0, "M16"),
     ("camera", "bottom", None, None, "M32"),
 ]
 for name, face, v, wv, th in NEW_GLANDS:
@@ -917,6 +932,13 @@ def build_field():
        "5G0.5 (1119005)", 6.4, False, "door_sign", "X3:48", "the door-sign box by the strip doors (room layout: "
        "measure)", None, (5000, 7500, 10000), status="option", notes="length set by the room: measure before "
        "ordering")
+    fc("k8", "K8 coil cable (decision 15): the E-stop's NC3 out to the stages' contactor in the stages box",
+       "Lapp OLFLEX 190, 4 x 20 AWG (3 + G/Y), AutomationDirect L602004-1 (the Jan 4 list's D15-K8-CABLE)", 7.4, False,
+       "k8",
+       "F7:2", "the stages box beside the Zaber PS14S on the bench (measure)", None, (2000, 3000, 5000),
+       status="new (decision 15)", notes="length set by where the PS14S sits: measure before cutting. Core 1 feeds "
+       "K8's coil through STAGES ON or K8's seal-in, and STAGES_ON's contact; core 3 is spare (STAGES_ON goes to the "
+       "Teensy board on the piston cable)")
     cam = bbox("Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)")
     fc("camera", "Layer camera link: CSI-2 over HDMI (an extension pair at each end)", "HDMI cable, 2 m class, CL2 "
        "(est.)", 7.0, True, "camera", "A2:CAM0", "the HQ camera on its post (model)",
@@ -1028,6 +1050,18 @@ def build_offcab():
        "to check on arrival)", ((pd[0] + pd[3]) / 2, pd[1], pd[5]), (-330.0, -300.0, BENCH + 30.0),
        [(-330.0, (pd[1] + pd[4]) / 2, pd[5]), (-330.0, -300.0, pd[5])], (1800,), fixed=True,
        notes="down the gantry's left front post to the supply on the bench; check the cord's length")
+    oc("permit_reset", "PERMIT RESET (decision 11): the small box beside the station -> the scan controller's box "
+       "(R6-RESET-OPTO across J9)", "2 x 22 AWG, shielded (R6-RESET-CABLE; about 3 m)", (0.0, 0.0, 0.0),
+       (0.0, 0.0, 0.0), None, (3000, 5000), status="new (decision 11)", notes="route not modeled: measure from the "
+       "station to the controller's box. The button's +24 V and 0 V come from the station next door (cores.py "
+       "'permit_reset'), so two cores carry the pressed signal and its return, and the lamp needs no third")
+    oc("piston24", "Piston cable (decision 15): the stages box (T5, T6, T9) -> the CL42T's P4 and the Teensy "
+       "board's STAGES_ON input", "Lapp OLFLEX 190, 4 x 18 AWG (3 + G/Y), 7.9 mm, AutomationDirect L601804-1 (the Jan 4 "
+       "list's D15-K8-PISTON-CABLE, 20 ft: about 3 m)",
+       (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), None, (3000, 5000), status="new (decision 15)", notes="route not modeled: "
+       "measure from the box beside the PS14S to where the CL42T and the Teensy board are mounted. Core 1 is the "
+       "piston's +24 V after F8 and K8 pole 2, core 2 its 0 V from G6, core 3 STAGES_ON from K8's aux NO (cores.py "
+       "'piston24')")
     oc("ae_supply", "AE decoupler's 28 V supply (Vallen DCPL2 class: 28-30 VDC, 70 mA)", "wall adapter, 28 V (not "
        "chosen)", (420.0, -150.0, BENCH + 20.0), (420.0, -300.0, BENCH), [], (1800,), status="not chosen",
        notes="io-list P-08: no supply is listed for the decoupler")

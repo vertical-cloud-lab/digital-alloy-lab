@@ -42,6 +42,8 @@ def test_lid_opened_mid_scan(rig):
     r = run_with(rig, 4, lambda w: setattr(w, "lid_closed", False))
     r.assert_safe()
     assert r.summary["fault"]["code"] == "INTERLOCK_OPEN"
+    assert "lid open" in r.summary["fault"]["message"]              # the lid's own input says which device (C-38)
+    r.clock.sleep(0.1)      # the program now stops on LID_CLOSED, before the simulated relay's next step
     assert not r.w.g9se and not r.w.laser_ps          # the hard-wired chain dropped the laser on its own
 
 

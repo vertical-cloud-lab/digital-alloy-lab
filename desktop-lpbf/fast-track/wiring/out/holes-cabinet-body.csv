@@ -31,3 +31,4 @@ door_sign,M16,16.5,right side,225.0,45.0,a: up from the bottom's outside; b: fro
 scan_status,M20,20.5,right side,225.0,80.0,a: up from the bottom's outside; b: from the back's outside,new,"this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand"
 scan_24v,M16,16.5,right side,225.0,115.0,a: up from the bottom's outside; b: from the back's outside,new,"this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand"
 pe_bonds,M25,25.5,right side,225.0,150.0,a: up from the bottom's outside; b: from the back's outside,new,"this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand"
+k8,M16,16.5,right side,270.0,45.0,a: up from the bottom's outside; b: from the back's outside,new,"this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand"

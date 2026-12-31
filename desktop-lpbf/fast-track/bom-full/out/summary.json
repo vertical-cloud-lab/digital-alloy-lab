@@ -3,36 +3,36 @@
  "lines": 743,
  "totals": {
   "FT-0": {
-   "shop": 55691.75,
-   "outside": 52109.65,
+   "shop": 55391.75,
+   "outside": 51809.65,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 72040.25,
-   "outside": 65427.17,
+   "shop": 71740.25,
+   "outside": 65127.17,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 78726.09,
-   "outside": 73095.31,
+   "shop": 78426.09,
+   "outside": 72795.31,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
  },
  "parts_csv": {
   "FT-0": {
-   "low": 34814.4,
-   "high": 57538.31
+   "low": 37014.4,
+   "high": 60028.32
   },
   "FT-1": {
-   "low": 48304.52,
-   "high": 77851.28
+   "low": 50504.52,
+   "high": 80341.29
   },
   "FT-1V": {
-   "low": 54630.15,
-   "high": 82068.52
+   "low": 56830.15,
+   "high": 84558.53
   }
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",

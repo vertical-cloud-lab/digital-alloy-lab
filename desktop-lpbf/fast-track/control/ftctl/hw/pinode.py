@@ -7,7 +7,7 @@ On the PC:   RemoteIoNode(host, 5055) and RemoteZone(node, "plate"), RemoteZone(
 Hardware (io-list.csv): gpiozero with the lgpio pin factory (the only one that works on a Pi 5, gpiozero docs);
 MCC 134 thermocouple HAT (isolated inputs; daqhats returns -9999.0 for an open thermocouple) and MCC 128 analog HAT
 (+/-10 V; 4-20 mA through 250 ohm shunts = 1-5 V); the HATs use GPIO 8-11, 12, 13 and 26 (MCC electrical specs),
-which the pin map below avoids. Two AutomationDirect SOLO SL4848-VR-D PID controllers on RS-485 Modbus RTU: PV at
+and the MCC 128 also GPIO 16 and 20 (its reset and interrupt), all of which the pin map below avoids. Two AutomationDirect SOLO SL4848-VR-D PID controllers on RS-485 Modbus RTU: PV at
 0x1000 (read only; 0x8002-0x8007 = sensor errors), SV at 0x1001 in 0.1 C, written only with P3-12 CoSH = ON (SOLO user
 manual). Stopping a zone writes SV = 0 C (no unconfirmed run/stop register is used); K1 cuts the heater supply anyway.
 
@@ -28,11 +28,23 @@ from .interfaces import ANALOG, INPUTS, OUTPUTS, TEMPS, HeaterZone, IoNode
 
 # BCM numbers. Outputs drive a ULN2803A into 24 V DIN-rail interface relays (active high); inputs come from an
 # opto-isolated 24 V input board whose outputs pull the pin low when the 24 V signal is present (active low).
+#
+# Pins the HATs own, which no field signal may use: the ID EEPROM (0, 1), SPI (8-11), the board address (12, 13, 26)
+# and, for the MCC 128, GPIO 16 and 20. MCC's library drives 16 as that board's reset and reads 20 as its interrupt
+# (daqhats lib/mcc128.c: RESET_GPIO 16, IRQ_GPIO 20). LASER_EMISSION and LIMIT_OK used to sit on those two, where a
+# field input pulled high can hold the HAT in reset (FT-1 audit 7 C-14, audit 6 E2). They now take GPIO 5 and 6.
+#
+# That uses the last two pins. FT-1 as bought has neither option that had them: the lit door sign (#412, SIGN_LIT, was
+# GPIO 5) and the gas loop's blower (#426, BLOWER, was GPIO 6). So neither has a pin here: SIGN_LIT reads False and
+# BLOWER can only be switched off. To fit the lit sign, bring its relay contact to a spare MCC 128 channel through a
+# 33k/10k divider and add "SIGN_LIT": 6 to DI_CHANNELS below (channels 6 and 7 are spare). The blower's relay needs
+# an output from somewhere else (a relay board on I2C, say) before the loop can be fitted.
+HAT_PINS = frozenset({0, 1, 8, 9, 10, 11, 12, 13, 16, 20, 26})
 OUT_PINS = {"ARGON": 17, "ARGON_LOW": 27, "VENT": 22, "TRACE_SAMPLE": 23, "VIBRATOR": 24, "HEAT_EN": 25, "LEDS": 4,
-            "BEACON": 18, "BLOWER": 6}   # #426: GPIO 6, the last free pin (the HATs use 8-13 and 26), a ninth MOS module
-IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 16, "LASER_READY": 19, "LIMIT_OK": 20,
-           "ROOM_O2_OK": 21, "WATER_OK": 2, "LID_CLOSED": 3, "K1_ON": 7,   # GPIO 7 needs dtoverlay=spi0-1cs
-           "SIGN_LIT": 5}   # #412: the lit door sign's interlock relay (io-list S-17)
+            "BEACON": 18}
+IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 5, "LASER_READY": 19, "LIMIT_OK": 6,
+           "ROOM_O2_OK": 21, "WATER_OK": 2, "LID_CLOSED": 3, "K1_ON": 7}   # GPIO 7 needs dtoverlay=spi0-1cs
+WATCHDOG_OFF = ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER")   # dropped by the node itself when the PC goes quiet
 TC_CHANNELS = {"window": 0, "beam_tube": 1, "box_air": 2, "stage": 3}      # MCC 134, type K
 MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_pct": (2, 0.0, 25.0),  # MCC 128
                "h2o_fp_C": (5, -80.0, 20.0)}   # #426: the loop's dew-point transmitter, 4-20 mA = -80 to +20 C frost
@@ -118,8 +130,9 @@ class PiIoNode(IoNode):
     def _watchdog(self):
         while not self._stop.wait(0.2):
             if time.monotonic() - self.last_request > self.watchdog_s and not self.tripped:
-                for n in ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER"):     # BLOWER: #426, the loop at rest
-                    self.outs[n].off()
+                for n in WATCHDOG_OFF:          # BLOWER (#426, the loop at rest) only where it has a pin
+                    if n in self.outs:
+                        self.outs[n].off()
                 self.tripped = True
 
     def touch(self):
@@ -127,11 +140,21 @@ class PiIoNode(IoNode):
         self.tripped = False
 
     def set(self, name, on):
+        if name not in self.outs:                       # an option with no pin on this build (BLOWER)
+            if name not in OUTPUTS:
+                raise KeyError(name)
+            if on:
+                raise ValueError(f"{name} has no pin on this Pi (pinode.OUT_PINS): it cannot be switched on")
+            return
         self.outs[name].on() if on else self.outs[name].off()
 
     def get(self, name):
         if name in DI_CHANNELS:
             return self.volt_reader(DI_CHANNELS[name]) > DI_THRESHOLD_V
+        if name not in self.ins:                        # an option with no pin on this build (SIGN_LIT): never made
+            if name not in INPUTS:
+                raise KeyError(name)
+            return False
         return bool(self.ins[name].value)               # pull_up=True: gpiozero reads a low pin (24 V present) as 1
 
     def temps(self):
@@ -291,4 +314,5 @@ if __name__ == "__main__":
     main()
 
 
-__all__ = ["PiIoNode", "RemoteIoNode", "RemoteZone", "SoloPid", "serve", "OUT_PINS", "IN_PINS", "INPUTS", "OUTPUTS"]
+__all__ = ["PiIoNode", "RemoteIoNode", "RemoteZone", "SoloPid", "serve", "OUT_PINS", "IN_PINS", "HAT_PINS", "INPUTS",
+           "OUTPUTS"]

@@ -1,0 +1,103 @@
+{
+ "cap_usd": 35000,
+ "paid_usd": 8498,
+ "committed_usd": 850,
+ "buy_usd": 20660,
+ "hold_usd": 9483,
+ "pick_usd": 361,
+ "only_if_in_plan_usd": 905,
+ "plan_before_charges_usd": 40757,
+ "shipping_usd": [
+  801,
+  1605
+ ],
+ "tax_usd": [
+  0,
+  104
+ ],
+ "tariff_usd": [
+  252,
+  629
+ ],
+ "tariff_flagged_goods_usd": 2516,
+ "plan_all_in_usd": [
+  41810,
+  43096
+ ],
+ "supplies_usd": 4147,
+ "cuts": [
+  {
+   "key": "bench",
+   "saves": 0,
+   "recommend": true
+  },
+  {
+   "key": "header",
+   "saves": 474,
+   "recommend": true
+  },
+  {
+   "key": "tall",
+   "saves": 531,
+   "recommend": true
+  },
+  {
+   "key": "pvc",
+   "saves": 150,
+   "recommend": true
+  },
+  {
+   "key": "mon6",
+   "saves": 158,
+   "recommend": false
+  },
+  {
+   "key": "lab-has",
+   "saves": 1203,
+   "recommend": true
+  },
+  {
+   "key": "sager",
+   "saves": 81,
+   "recommend": true
+  },
+  {
+   "key": "generic",
+   "saves": 200,
+   "recommend": false
+  },
+  {
+   "key": "lockout",
+   "saves": 150,
+   "recommend": false
+  },
+  {
+   "key": "glasses",
+   "saves": 217,
+   "recommend": false
+  },
+  {
+   "key": "bags",
+   "saves": 260,
+   "recommend": false
+  },
+  {
+   "key": "supports",
+   "saves": 218,
+   "recommend": false
+  },
+  {
+   "key": "window",
+   "saves": 310,
+   "recommend": false
+  }
+ ],
+ "recommended_cuts_usd": [
+  2589,
+  2739
+ ],
+ "after_recommended_usd": [
+  39071,
+  40507
+ ]
+}

@@ -1,0 +1,47 @@
+BOM rows 84, designators 190; CPL rows 190, unique 190
+In BOM not CPL: []
+In CPL not BOM: []
+CPL layers: ['Top']
+--- BOM vs schematic/board mismatches ---
+none
+--- schematic parts not in BOM ---
+C12: value '10uF' fp C_0805_2012Metric sch flags ['dnp', 'exclude_from_bom'] board attrs ['smd', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field ''
+C13: value '22uF' fp C_1206_3216Metric sch flags ['dnp', 'exclude_from_bom'] board attrs ['smd', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field ''
+C51: value '10nF 100V' fp C_0805_2012Metric sch flags ['dnp', 'exclude_from_bom'] board attrs ['smd', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field ''
+D24: value 'SM712' fp SOT-23 sch flags ['dnp', 'exclude_from_bom'] board attrs ['smd', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field 'C32677'
+J6: value 'W5500 module' fp PinHeader_2x05_P2.54mm_Vertical sch flags ['dnp', 'exclude_from_bom'] board attrs ['through_hole', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field ''
+J7: value 'AUX' fp PinHeader_1x04_P2.54mm_Vertical sch flags ['dnp', 'exclude_from_bom'] board attrs ['through_hole', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field ''
+MH1: value 'M3' fp MountingHole_3.2mm_M3_Pad_Via sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+MH2: value 'M3' fp MountingHole_3.2mm_M3_Pad_Via sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+MH3: value 'M3' fp MountingHole_3.2mm_M3_Pad_Via sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+MH4: value 'M3' fp MountingHole_3.2mm_M3_Pad_Via sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP1: value '24V' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP2: value '5V' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP3: value 'GND' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP10: value 'CLK' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP11: value 'SYNC' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP12: value 'X' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP13: value 'Y' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP14: value 'HB' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP15: value 'ARM' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP16: value 'GREQ' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP17: value 'GDRV' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP18: value '3V3' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP19: value 'GOUT' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP20: value 'PRMT' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP21: value 'DWL' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP22: value 'HOST' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP30: value '3V3H' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP31: value 'GNDH' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP40: value '12VL' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP41: value '5VL' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP42: value 'DAC' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP43: value 'AOUT' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP44: value 'GATE' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+TP45: value 'GNDL' fp TestPoint_Pad_D1.5mm sch flags ['exclude_from_bom'] board attrs ['exclude_from_pos_files', 'exclude_from_bom'] LCSC field ''
+U2: value 'AMS1117-3.3' fp SOT-223-3_TabPin2 sch flags ['dnp', 'exclude_from_bom'] board attrs ['smd', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field 'C6186'
+U37: value 'SP3485EN' fp SOIC-8_3.9x4.9mm_P1.27mm sch flags ['dnp', 'exclude_from_bom'] board attrs ['smd', 'exclude_from_pos_files', 'exclude_from_bom', 'dnp'] LCSC field 'C8963'
+--- board footprints not in schematic ---
+none
+--- board footprints that are not DNP/excluded but are missing from BOM ---
+none

@@ -703,35 +703,45 @@ def ipg_collimator():
     return body, boot, (0.0, 0.0, zb - bl)
 
 
-ADAPTER = dict(flange=(84.0, 8.0, 4.0), sleeve=(42.0, 28.0), holes=35.0, lip=3.0)   # #363: holes on the plate's Ø70
+ADAPTER = dict(flange=(84.0, 8.0, 4.0), sleeve=(35.0, 28.0), holes=35.0, lip=3.0, bore_over=0.03, saw=(1.5, 10.0),
+               collar=(35.0, 57.0, 15.0))   # Dec 29 (PR 294): plain sleeve, one saw cut, a bought collar (shop/mk-22b)
 
 
 def collimator_adapter():
-    """MK-22b, redrawn for the input plate: an 84 x 84 x 8 flange on the plate's 4 tapped holes round the port, measured
-    on a Ø70 circle on the stack's a and c axes (#363, recon/hs25/bp.py, +-0.5; was 56 x 56 on a 44 mm square, est.),
-    so it overhangs the plate's -c edge by 3.3 mm (the plate spans c -38.7 to 42.3 about the port), and a slit sleeve
-    Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
-    M4 clamp boss. Local frame as ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve
-    toward -z; local x along the stack's s (away from the head), y along v. The boss runs the sleeve's full length (no
-    undercut under it), and the slit runs from the bore out through the boss, stopping 2 mm short of the flange; the
-    clamp screw crosses it along y (Ø4.5 in the -y half, tapped M4 in the +y half). fab/parts.py's mk22_adapter() is the
-    same piece (#364: 84 x 84 x 8, from 3-1/2 in. square bar)."""
+    """MK-22b, redrawn Dec 29 (PR 294, shop/mk-22b/mk22b.py is the source): an 84 x 84 x 8 flange on the input plate's
+    4 tapped holes round the port, on a Ø70 circle on the stack's a and c axes (#363, recon/hs25/bp.py, +-0.5), so it
+    overhangs the plate's -c edge by 3.3 mm; a plain Ø35 sleeve 28 tall, bored to the collimator (the barrel + 0.03,
+    +0.02/0; Ø27.03 on the photo's 27.0 until row L8 is measured) down to a 3 mm lip with the Ø18 beam hole through it;
+    one straight saw cut across both walls in the plane y = 0, from the open end to 10 mm from the plate face (2 mm
+    above the flange). A bought two-piece collar (collimator_collar()) closes the two fingers. Local frame as
+    ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve toward -z; local x along the
+    stack's s (away from the head), y along v. Was a Ø42 sleeve with an M4 clamp boss and a slit (#364); fab/parts.py's
+    mk22_adapter() still draws that piece (superseded)."""
     C, A = COLL, ADAPTER
     fw, ft, fr = A["flange"]
+    sd, sh = A["sleeve"]
     fl = cq.Workplane("XY").box(fw, fw, ft).edges("|Z").fillet(fr).val().translate(V(0, 0, -ft / 2))
-    sl = _cyl(21.0, (0, 0, -36.0), (0, 0, 1), 28.0)
-    boss = _box(19.0, 29.0, -6.0, 6.0, -36.0, -8.0)
-    a = _fuse([fl, sl, boss])
-    a = a.cut(_cyl(C["d1"] / 2 + 0.05, (0, 0, -37.0), (0, 0, 1), 34.0))                    # bore, 3 mm lip at the plate
-    a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -4.0), (0, 0, 1), 5.0))                     # beam hole through the lip
-    # (#364: it started at z -1, 2 mm short of the bore, so 2 mm of the lip stayed across the beam; fab's piece is through)
-    a = a.cut(_box(13.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit, bore to boss
-    a = a.cut(_cyl(1.65, (24.0, -7.0, -22.0), (0, 1, 0), 14.0))                             # clamp screw: M4 tap
-    a = a.cut(_cyl(2.25, (24.0, -7.0, -22.0), (0, 1, 0), 6.3))                              # drill, -y half 4.5
+    sl = _cyl(sd / 2, (0, 0, -ft - sh), (0, 0, 1), sh + 0.01)
+    a = _fuse([fl, sl])
+    a = a.cut(_cyl((C["d1"] + A["bore_over"]) / 2, (0, 0, -ft - sh - 1.0), (0, 0, 1), ft + sh + 1.0 - A["lip"]))
+    a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -A["lip"] - 0.5), (0, 0, 1), A["lip"] + 1.5))   # beam hole Ø18
+    w, z0 = A["saw"]
+    a = a.cut(_box(-sd / 2 - 1.0, sd / 2 + 1.0, -w / 2, w / 2, -ft - sh - 1.0, -z0))          # the saw cut, both walls
     r = A["holes"]
     for hx, hy in ((r, 0.0), (-r, 0.0), (0.0, r), (0.0, -r)):                               # M4 clearance, on the
         a = a.cut(_cyl(2.25, (hx, hy, -9.0), (0, 0, 1), 10.0))                               # plate's Ø70, on its axes
     return a
+
+
+def collimator_collar():
+    """The bought collar on MK-22b's sleeve (Climax GM2C-35-B, read at Motion Dec 29: 35 bore, 57 OD, 15 wide, two M6),
+    its top face flush with the sleeve's end; drawn as a plain ring with its 1 mm split on the saw cut (y = 0). Same
+    local frame as collimator_adapter()."""
+    A = ADAPTER
+    b, od, w = A["collar"]
+    z1 = -A["flange"][1] - A["sleeve"][1]
+    ring = _cyl(od / 2, (0, 0, z1), (0, 0, 1), w).cut(_cyl(b / 2, (0, 0, z1 - 1.0), (0, 0, 1), w + 2.0))
+    return ring.cut(_box(-od / 2 - 1.0, od / 2 + 1.0, -0.5, 0.5, z1 - 1.0, z1 + w + 1.0))
 
 
 # --------------------------------------------------------------------------------------------------
@@ -1188,6 +1198,7 @@ BUILDERS = {
                                                               "mount", "plate", "rail")]),
     "ipg_collimator": lambda: ipg_collimator()[0],
     "collimator_adapter": collimator_adapter,
+    "collimator_collar": collimator_collar,
     "linos_4401_288": lambda: linos_4401_288()[0],
     "eksma_990_0820": lambda: eksma_990_0820()["body"],
     "eksma_fittings": lambda: cq.Compound.makeCompound(eksma_fittings()),

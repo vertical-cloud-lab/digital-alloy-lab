@@ -4,7 +4,7 @@ station,2,X4:2 (-> lid core 1),key NO1 (14),"safety chain 1, back",
 station,3,X4:5 (A1 T21 -> chain 2 out),E-stop NC2 (1),"safety chain 2, out",link E-stop NC2 (2) -> key NO2 (13)
 station,4,X4:6 (-> lid core 3),key NO2 (14),"safety chain 2, back",
 station,5,X4:9 (+24 V),E-stop NC3 (1),+24 V to the E-stop's third contact,
-station,6,"X4:10 (-> KA6 COM, K1 coil)",E-stop NC3 (2),K1 coil circuit (io-list S-08: NC3 in K1's coil circuit),
+station,6,"X4:10 (-> KA6 COM, K1 coil; -> F7, K8 coil)",E-stop NC3 (2),"K1 coil circuit (io-list S-08: NC3 in K1's coil circuit) and K8's, the stages' power (decision 15)","NC3 carries both coils: 2 x 5.8 W = 0.48 A at 24 VDC, each with a diode; IDEC XW: 1 A DC-13 at 30 V"
 station,7,X4:13 (-> laser status core 5),key NO3 (13),"laser remote key, a",io-list L-08
 station,8,X4:14 (-> laser status core 6),key NO3 (14),"laser remote key, b",
 station,9,X4:11 (A1 T31),RESET NO (3),"G9SE manual reset, out",io-list S-04
@@ -12,8 +12,8 @@ station,10,X4:12 (-> A1 T32),RESET NO (4),"G9SE manual reset, back",
 station,11,X4:15 (-> laser status core 7),START NO (3),"laser remote START, a","io-list L-09, S-14"
 station,12,X4:16 (-> laser status core 8),START NO (4),"laser remote START, b",
 station,13,X4:19 (laser Emission ON),EMISSION lamp +,"red EMISSION lamp, driven by the laser's Emission ON output",io-list S-15
-station,14,X4:20 (laser common),EMISSION lamp -,lamp return to the laser's common,
-station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (13), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21)"
+station,14,X4:20 (laser common),EMISSION lamp -,lamp return to the laser's common,also the PERMIT RESET box's 0 V (link 2 in 'permit_reset')
+station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (13), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21); also the PERMIT RESET box's +24 V (link 1 in 'permit_reset')"
 station,16,X4:25 (reserved -> ESTOP_OK),E-stop NC4 (2),E-stop monitor (reserved),a fourth clip-on NC block on the E-stop (PR 510 S-18)
 station,17,X4:26 (reserved -> KEY_ON),key NO4 (14),key monitor (reserved),"PR 510 S-21. OPEN: the XB5AG21 takes three blocks (NO1-NO3 used); a fourth contact needs a double block in one slot (Schneider ZBE205 class, to check) or a second operator"
 station,G/Y,PE (X1:12 group),cut back and insulated,not used: the station is polycarbonate and every circuit is 24 V,G/Y is never used for a signal
@@ -151,6 +151,37 @@ door_sign,2,"X3:47 (K5-, 0 V)",K5 coil A2,,
 door_sign,3,X3:18 (+24 V),"the sign's interlock contact, common (tip of its 2.5 mm jack)",+24 V,
 door_sign,4,"X3:48 (SIGN -> MCC 128 CH6, 33k/10k divider)",the sign's interlock NO (ring),SIGN_LIT,"io-list S-17: no GPIO (audit 6 E2, PR 669)"
 door_sign,G/Y,PE,the door-sign box's PE,,the box also carries the sign's 120 V through K5 and F2
+k8,1,"F7:2, lower clamp (the E-stop's NC3 through F7, 0.5 A slow)",box T7,+24 V while the E-stop is out: K8's coil feed (through STAGES ON or K8's own seal-in) and STAGES_ON's source,"decision 15 (Sterling, Dec 31). Dead while the E-stop is pressed, so STAGES ON can't pick K8 up then"
+k8,2,X3:29 (0 V; twin ferrule with the fan's -),box T8 (K8 coil A2),control 0 V,
+k8,3,not landed,not landed,spare,STAGES_ON goes to the Teensy board on the piston cable instead (box T9): every Pi GPIO and U12's eight inputs are taken
+k8,G/Y,cut back and insulated,cut back and insulated,"not used: the box carries only 24 V and 48 V and is plastic (ABS body, polycarbonate cover)",
+box48,T1,the PS14S's DC lead + (its own gland),K8 1 (L1); G6 +Vin (twin ferrule),+48 V in,"the PS14S arrives Jan 4: check its 2-pin 5 mm plug. If it unscrews, its wires land here and the plug goes on the lead out; if it is molded, fit a matching 2-pin 5.0 mm plug to the lead out"
+box48,T2,K8 2 (T1),"the recoater's 48 V lead + (to the X-LSM150A, through JB1)","+48 V, switched","0.35 A at most (io-list M-02). The lead out to JB1 is the PS14S's own DC lead cut in two if it is long enough, else two cores of the piston cable's 20 ft cut (about 3 m left over); check JB1's gland"
+box48,T3,the PS14S's DC lead -,T4 (bridged); G6 -Vin (twin ferrule),0 V 48,not switched
+box48,T4,T3,the recoater's 48 V lead -,0 V 48,
+box48,G6 +V,G6 (DDR-60L-24) +Vout,F8 upper clamp,+24 V piston,G6 runs whenever the PS14S does; set its trimmer to 24.0 V (the CL42T takes 18-50 V; StepperOnline's V4.1 manual recommends 24-48 V and lower voltage at low speed)
+box48,F8,G6 +Vout (upper clamp),K8 3 (L2) (lower clamp),"+24 V piston, fused: 2 A slow","above the driver's estimated 0.6-1.7 A. G6 limits its own output at 2.6-3.4 A (constant current, Mean Well), which protects the 18 AWG cable by itself; at 1.3-1.7 times its rating F8 may take long to open (IEC 60127-2 makes it open within 2 min only at 2.1 times), so it is a backup for a driver that fails short"
+box48,T5,K8 4 (T2),piston cable core 1 -> the CL42T's +VDC (P4),"+24 V piston, switched",K8 pole 2: the E-stop takes the piston's power off
+box48,T6,G6 -Vout,piston cable core 2 -> the CL42T's GND (P4),0 V piston,isolated by G6 from 0 V 48 and the control 0 V; not bonded (the CL42T's optos isolate its signals)
+box48,T7,k8 core 1 (F7:2),STAGES ON (3); K8 5 (L3); K8 13 (links in the box),+24 V while the E-stop is out,
+box48,STAGES ON 3-4,T7,K8 A1 (with K8 6),momentary NO: picks K8 up,"turning the E-stop out no longer powers the stages: someone presses this, after the E-stop is out"
+box48,K8 5-6,T7,K8 A1 (with STAGES ON 4),pole 3: K8's seal-in,"carries the coil's 0.24 A; it never breaks it (NC3, F7 or a lost 24 V does, and K8 then stays off until STAGES ON)"
+box48,K8 A1,STAGES ON 4 and K8 6,the DIB-C33 diode (+),coil +,
+box48,T8,"k8 core 2 (X3:29, 0 V)",K8 A2,coil 0 V,
+box48,K8 13-14,T7,T9,aux NO: STAGES_ON,closed while K8 is on
+box48,T9,K8 14,"piston cable core 3 -> the Teensy board's STAGES_ON divider (4.7 kohm / 680 ohm, 4.5 mA through the contact) -> a free Teensy pin (8 in PR 510's map)",STAGES_ON: 24 V while K8 is on,"control 0 V reference: the Teensy's ground (USB to the Pi, X3:39 to X2:7), as HOME and OT. The program stops the piston's pulses, drops any move and clears homed when it falls (PR 683)"
+box48,K8 21-22,-,-,aux NC: spare,"WEG's note against the DIB with N.C. add-on blocks (BLB, BFB) doesn't apply to this built-in NC"
+piston24,1,T5 (K8 pole 2's load side),CL42T P4 +VDC,"+24 V piston, switched",F8 (2 A slow) protects it
+piston24,2,T6 (G6 -Vout),CL42T P4 GND,0 V piston,
+piston24,3,T9 (K8 14),"the Teensy board: STAGES_ON terminal -> 4.7 kohm -> pin, 680 ohm to GND",STAGES_ON,3.0 V at the pin from 24 V (the Teensy's inputs take 3.3 V at most)
+piston24,G/Y,cut back and insulated,cut back and insulated,not used,
+permit_reset,link 1,"station: E-stop NC4 (1) / key NO4 (13), +24 V (station core 15, X4:22)",button NO (3),+24 V,0.5 mm2 wire through the two boxes' facing knockouts (an M16 nipple or two glands). Not a tap on the chain: core 15 is the monitor contacts' common
+permit_reset,link 2,"station: EMISSION lamp - (station core 14, X4:20, 0 V)",the lamp's X2,0 V,
+permit_reset,-,-,button NO (4) -> the lamp's X1,pressed,"the lamp is on the switched side: it lights while the contact is closed, so a stuck contact or a wire on 24 V shows"
+permit_reset,1,R6-RESET-OPTO: LED + through its 24 V series resistor,button NO (4) (twin ferrule with the lamp's X1),PERMIT RESET pressed,"a resistor across the LED, so leakage can't press it"
+permit_reset,2,R6-RESET-OPTO: LED - (a reverse diode across the LED),"the lamp's X2 (0 V, link 2)",return,
+permit_reset,shield,the scan controller's box ground only,cut back,,one end only
+permit_reset,out,"R6-RESET-OPTO's transistor: collector to J9 BTN_RC, emitter to J9 GND",-,PERMIT RESET at J9,round 6 leaves J9 a bare 3.3 V header
 scan_status,1,"X4:27 (SC_O2, from ao3000 core 6)",J4 IN1,O2_OK: the AO3000's alarm contact,issue 551
 scan_status,2,"X4:28 (SC_TS, from X3:22)",J4 IN2,TRACE_SAMPLE: G-04's coil voltage,
 scan_status,3,"X4:29 (SC_SOK, from A1 X1)",J4 IN3,SAFETY_OK,

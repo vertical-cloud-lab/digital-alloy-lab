@@ -170,6 +170,12 @@ above, except the tube (+2.42) and the collar's Ø84 spigot and Ø88 floor hole 
   - both end strips (|x| 52–56) for y −16.9 to 33.9.
 
   Focus ladders and reference crosses can go anywhere in those strips, but not on the front 3 mm.
+- **Correction (Dec 19 rubber-duck, `shop/rubber-duck-dec18.md` §2, `shop/duck/window_cone.py`): this section gives
+  both galvos one k.** The hurrySCAN 25's X mirror sits 29.88 mm further up the beam than its Y mirror, so with each
+  galvo pivoting on its own mirror (as `beamline.py` does) k1 = k2 − 29.88/254.4 = k2 − 0.117, on the blanks' long
+  axis. Traced that way, MK-02b's bore sets the blanks' margin: −1.78 mm at k2 0.58, −0.84 at 0.60, 0 at 0.618,
+  +4.72 at 0.72. The whole plate clears only from k2 0.727. Until k is measured along both galvos (§6's crosses,
+  along x as well as y), keep focus ladders and reference crosses inside the blanks' outline, not in the strips.
 - **PR 339's needs (holder Ø85, window Ø80, tube Ø77) agree with the best-centered column here** (85.8, 80.1, 77.3).
   Neither includes a margin.
 - **What the alternatives gave on the stack as first drawn** (worst margin over the blanks, k 0.58). The CAD took the

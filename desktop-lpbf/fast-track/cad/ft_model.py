@@ -463,10 +463,11 @@ MADE = {
     "MK-20": "camera post, clamp and Scheimpflug wedges: 1.7 deg (8 mm lens, FT-1's T3 plate) and 3.4 deg (16 mm lens, "
              "FT-0 and the Ø40 or Ø25 swaps) in the box, 2.3 deg in the cube",
     "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
-    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange; collimator adapter (MK-22b, #348, #363: a "
-             "84 x 84 x 8 flange on the input plate's 4 tapped M4 round its port (a Ø70 circle on the stack's axes), a Ø42 "
-             "slit sleeve bored to the collimator's measured diameter, an M4 clamp; fab/parts.py mk22_adapter() is the "
-             "same piece, from 3-1/2 in. square bar, #364)",
+    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange; collimator adapter (MK-22b, #348, #363, "
+             "redrawn Dec 29 on PR 294: an 84 x 84 x 8 flange on the input plate's 4 tapped M4 round its port (a Ø70 "
+             "circle on the stack's axes), a plain Ø35 sleeve bored to the collimator's measured diameter + 0.03, one "
+             "saw cut across both walls, closed by a bought two-piece collar (Climax GM2C-35-B); shop/mk-22b/ is the "
+             "source, from 3-1/2 in. square bar; fab/parts.py mk22_adapter() is the superseded boss-and-M4 piece)",
     "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
     "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
              "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "
@@ -1187,6 +1188,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     eyc = dB.cross(s_)
     add("Collimator adapter on the input plate's port (MK-22b)", LO.place(LO.collimator_adapter(), port.toTuple(), s_,
                                                                           eyc), C["alu_dark"], "MK-22b", "optics")
+    add("Clamp collar on MK-22b's sleeve (Climax GM2C-35-B, bought)", LO.place(LO.collimator_collar(), port.toTuple(),
+                                                                                 s_, eyc), C["black"], "MK-22b", "optics")
     cbody, cboot, ctail = LO.ipg_collimator()
     co = port + dB * -3.0                                                    # its output face on the adapter's lip
     add("Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)",

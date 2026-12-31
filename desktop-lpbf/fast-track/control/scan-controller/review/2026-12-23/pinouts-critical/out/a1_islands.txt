@@ -1,0 +1,14 @@
+TP2/3 (9.5,49.8)         island area=2.17 mm2 bbox=1.50x1.50 drills_in_island=[] nearest_other_copper=0.300 mm
+TP2/3 (11.5,49.8)        island area=2.17 mm2 bbox=1.50x1.50 drills_in_island=[] nearest_other_copper=0.300 mm
+TP1 GND (10.5,46.5)      island area=2.17 mm2 bbox=1.50x1.50 drills_in_island=[] nearest_other_copper=0.300 mm
+TP4 GPIO23/PS (8,43)     island area=2.17 mm2 bbox=1.50x1.50 drills_in_island=[] nearest_other_copper=0.300 mm
+TP5 LED (8,40.5)         island area=2.17 mm2 bbox=1.50x1.50 drills_in_island=[] nearest_other_copper=0.300 mm
+TP6 BOOTSEL (8,38)       island area=2.17 mm2 bbox=1.50x1.50 drills_in_island=[] nearest_other_copper=0.300 mm
+A shell                  island area=1.72 mm2 bbox=1.80x1.10 drills_in_island=[] nearest_other_copper=0.300 mm
+B shell                  island area=1.72 mm2 bbox=1.80x1.10 drills_in_island=[] nearest_other_copper=0.300 mm
+C shell                  island area=1.28 mm2 bbox=1.45x1.05 drills_in_island=[] nearest_other_copper=0.300 mm
+D shell                  island area=1.28 mm2 bbox=1.45x1.05 drills_in_island=[] nearest_other_copper=0.300 mm
+SWD left (7.96,1.1)      island area=4.57 mm2 bbox=3.20x1.60 drills_in_island=[] nearest_other_copper=0.300 mm
+SWD mid (10.5,1.2)       island area=4.82 mm2 bbox=3.20x1.60 drills_in_island=[] nearest_other_copper=0.304 mm
+SWD right (13.04,1.1)    island area=4.57 mm2 bbox=3.20x1.60 drills_in_island=[] nearest_other_copper=0.300 mm
+TP7 1V1 (11.5,30.5)      no F.Cu at the point

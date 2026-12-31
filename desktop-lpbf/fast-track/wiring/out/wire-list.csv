@@ -115,7 +115,7 @@ TC-L-2,TC-L,harness TC-L - (red),A5:2,"type K, harness pair 2, - leg",red,,,plat
 230-1,230,K4:14,KA1:11,18 AWG,blue,1.0 mm2,330.0,argon permit (K4 NO) -> ARGON relay COM,
 230-2,230,KA1:11,KA2:11,18 AWG,blue,1.0 mm2,330.0,argon permit -> ARGON_LOW relay COM,
 230-3,230,KA2:11,U10.6:IN+,18 AWG,blue,1.0 mm2,730.0,argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: K4 is drawn with one CO),
-400-1,400,G5:+V,F1:1,10 AWG,red,"6 mm2; none at F1:1 (bare, E10)",1480.0,"heater supply + -> F1 line (20 A B-curve, FAZ-B20-1-NA-L-SP)",PR 500 asks for under 0.3 m: with F1 on rail A it is longer (the length column); 10 AWG stays under 90 C at the supply's 36.5 A limit in a duct (audit 6 elec_conductor_protection.py)
+400-1,400,G5:+V,F1:1,10 AWG,red,"6 mm2; none at F1:1 (bare, E10)",1480.0,"heater supply + -> F1 line (20 A B-curve, FAZ-B20-1-NA-L-SP)","PR 500 asks for under 0.3 m: with F1 on rail A it is longer (the length column). UL 1015, 105 C (the Jan 4 list's A8-A494-4-PR-500 since Dec 31: SAB 31671187 red), 18 C over the 87 C audit 6 models in a duct at the supply's 36.5 A limit (elec_conductor_protection.py)"
 401-1,401,F1:2,K1:1,12 AWG,red,"4 mm2; none at F1:2 (bare, E10)",970.0,"F1 load -> K1 pole 1 line (zone 1, plate)","bare, with 401-2, under F1's load clamp"
 401-2,401,F1:2,K1:3,12 AWG,red,"4 mm2; none at F1:2 (bare, E10)",970.0,"F1 load -> K1 pole 2 line (zone 2, block)",
 402-1,402,K1:2,K2:1,12 AWG,red,4 mm2,600.0,K1 pole 1 load -> K2 pole 1 line (zone 1),
@@ -220,3 +220,4 @@ D2-1,D2,G3:+V,G3:-V,"15SQ045 diode (D2), cathode to +V",-,,,reverse diode across
 813-1,813,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare: lid switch is already on LID_CLOSED,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 814-1,814,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 815-1,815,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
+310-2,310,X4:10,F7:1,18 AWG,blue,1.0 mm2,400.0,"E-stop NC3 -> F7 (0.5 A slow), K8's coil feed (decision 15); twin ferrule at X4:10's internal side. Taken before HEAT_EN, so only the E-stop drops K8, never the program",

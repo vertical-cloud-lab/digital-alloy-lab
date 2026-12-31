@@ -1,0 +1,47 @@
+{
+ "A_no_vias": {
+  "opens": 82,
+  "shorts": 0
+ },
+ "B_drop_J1_pad1_hole": {
+  "holes": 444,
+  "opens": [],
+  "shorts": 0,
+  "pad_checks": 1
+ },
+ "C_bridge_C31": {
+  "opens": 0,
+  "shorts": [
+   [
+    "+3V3_H",
+    "GND_H"
+   ]
+  ]
+ },
+ "D_flash_accounting": {
+  "F_Cu": {
+   "flashes": 1076,
+   "without_owner": 0,
+   "owned_by_two_pads": 0,
+   "owned_by_two_holes": 0
+  },
+  "In1_Cu": {
+   "flashes": 445,
+   "without_owner": 0,
+   "owned_by_two_pads": 0,
+   "owned_by_two_holes": 0
+  },
+  "In2_Cu": {
+   "flashes": 445,
+   "without_owner": 0,
+   "owned_by_two_pads": 0,
+   "owned_by_two_holes": 0
+  },
+  "B_Cu": {
+   "flashes": 445,
+   "without_owner": 0,
+   "owned_by_two_pads": 0,
+   "owned_by_two_holes": 0
+  }
+ }
+}
