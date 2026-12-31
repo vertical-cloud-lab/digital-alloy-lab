@@ -26,9 +26,10 @@ at the end while you work, then write the answer from the table rather than from
    allows; a short flow script fit it to a 0.7–0.9 mm bore. The answer wrote "So either the bore opened up, or the
    turbo was used without being mentioned" and asked "Was the turbo pressed at any point?" The operator later
    reported that the old nozzle was slightly larger than the new one.
-3. **A lead difference plus confounders, never a single cause.** With one good run and one bad one, every
-   difference is confounded with the outcome. Name the clearest difference, then every other change, each with its
-   own evidence, and rank them.
+3. **A lead difference plus confounders, unless the evidence settles it.** With one good run and one bad one,
+   every difference is confounded with the outcome. Name the clearest difference, then every other change, each
+   with its own evidence, and rank them. Call one the cause only when it explains the result by itself, in size as
+   well as direction, and the evidence rules out the rest; then say so plainly.
 4. **Rule things out with numbers,** against the good run's value from the same kind of source.
    *Atomizer example:* "Oxygen wasn't it either: 11–33 ppm around the start of the pour, against 240 ppm in the
    middle of [the good run's]."

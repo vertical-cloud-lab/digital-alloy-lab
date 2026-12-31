@@ -2,21 +2,18 @@
 
 **Contents:** [Skeleton](#skeleton) · [Examples from the worked example](#examples-from-the-worked-example) · [Notes on the sections](#notes-on-the-sections)
 
-Keep the answer to what the operator needs before the next run, and put the long material (the full timeline,
-transcripts, procedures) in a run record saved with the evidence. Each section of the skeleton has a one-line
-instruction as a comment; angle brackets are placeholders. With no good run to compare against, drop the comparison
-table and the "repeat" half of the checklist; the rest still applies.
+Keep the answer to what the operator needs before the next run: the verdict in the first lines, the account of
+what you did at the end, and the long material (the full timeline, transcripts, procedures) in a run record saved
+with the evidence. Each section of the skeleton has a one-line instruction as a comment; angle brackets are
+placeholders. Leave out sections that don't apply. With no good run to compare against, drop the comparison table
+and the "repeat" half of the checklist; the rest still applies.
 
 ## Skeleton
 
 ````markdown
-### What was done
-<!-- A checked list of what you read, downloaded, transcribed, timed and queried, each with its key number. -->
-- [x] <step>: <what was done>, <key number or result>
-
 ### Short answer
-<!-- One bold sentence on where it failed, then the clearest difference from the good run; never "the cause is X". -->
-**Short answer: <where it failed, in plain words>.** <What worked and what didn't, with one reading and one quote.>
+<!-- The first lines the reader sees. One bold sentence on what failed and why, as sure as the evidence allows: "the cause is X" (settled), "almost certainly X" (leaning), or the leading candidate and its rivals (open). Then the clearest difference from the good run. -->
+**Short answer: <what failed and why, in plain words>.** <What worked and what didn't, with one reading and one quote.>
 The clearest difference from <good run> is **<difference>**.
 - <Good run>: <reading, with its source>; "<quote>" (<source>, <time>)
 - <Bad run>: <reading, with its source>; "<quote>" (<source>, <time>)
@@ -24,7 +21,7 @@ The clearest difference from <good run> is **<difference>**.
 <Guidance from the SOP, a trainer or the vendor that predicts this difference, quoted with its source.>
 
 ### What else changed
-<!-- Number every confounder, each with its own evidence and what the literature made of it. -->
+<!-- Only while the cause is open: number every change the evidence doesn't rule out, each with its own evidence. -->
 <N> other things changed at the same time, and each could <cause this failure>, so I can't put it all on one cause:
 1. <change>: <evidence>. <What the literature says, if anything.>
 
@@ -53,8 +50,7 @@ I asked <tool> before <what you hadn't yet done>, so it didn't know <facts>.
 - <claim>: <why it's discounted, or that it's kept>
 
 ### Before the next run
-<!-- One action per item, a measurement wherever a hypothesis needs one, then predictions written before the run. -->
-Repeat <good run> exactly, then change one thing per run:
+<!-- Settled: the fix and the check that confirms it. Open: the cheapest test that splits the hypotheses, or repeat the good run and change one thing per run. Then predictions written before the run. -->
 - [ ] <one action>
 - [ ] Measure <what a hypothesis needs measured>.
 - [ ] Record each consumable's identity and use count, and <readings> every <interval>.
@@ -67,8 +63,9 @@ Repeat <good run> exactly, then change one thing per run:
 <!-- Each answerable in a word, with the source time and common-clock time, and what changes with each answer. -->
 - **<Question>?** <The evidence that raised it> (<source time>; <common-clock time>). <What changes if yes, and if no.>
 
-### Files and notes
-<!-- Where each piece of evidence lives, one line each; then the method's limits and what was left undone. -->
+### What I checked
+<!-- Last: a checked list of what you read, downloaded, transcribed, timed and queried, each with its key number; where each piece of evidence lives; then the method's limits and what was left undone. -->
+- [x] <step>: <what was done>, <key number or result>
 - `<folder or file>`: <what it holds>
 - <limit, or something left undone>
 ````
@@ -87,7 +84,8 @@ Three lines from the atomizer answer, with a date replaced in brackets:
 
 ## Notes on the sections
 
-- **What was done:** if you post progress before the end, label it "Early findings (may change once the rest is in)".
+- **Progress posted before the end:** label it "Early findings (may change once the rest is in)", and lead with the
+  findings, not the list of steps.
 - **Short answer:** if the operator reached the same conclusion, quote them, after checking the quote against the
   audio.
 - **Comparison:** this is a change analysis (Kepner–Tregoe "is / is not"). List everything that differed since the
@@ -105,6 +103,6 @@ Three lines from the atomizer answer, with a date replaced in brackets:
 - **On GitHub,** write "No. 76", not "#76", for drill sizes and the like: GitHub turns `#76` into an issue link.
 - **Questions:** ask each in a form that takes one word to answer (untested), and carry unanswered ones into the
   next run's checklist.
-- **Files:** save the evidence next to the answer, as you go and somewhere that outlives the machine you worked on:
-  transcripts, cited frames, clock offsets and contact sheets, estimate and fetch scripts, and literature answers
-  with redacted trajectories. Link each from the answer.
+- **What I checked:** save the evidence next to the answer, as you go and somewhere that outlives the machine you
+  worked on: transcripts, cited frames, clock offsets and contact sheets, estimate and fetch scripts, and literature
+  answers with redacted trajectories. Link each from the answer.

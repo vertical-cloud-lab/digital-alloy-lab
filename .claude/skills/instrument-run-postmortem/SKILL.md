@@ -1,6 +1,6 @@
 ---
 name: instrument-run-postmortem
-description: Works out why an instrument run or experiment failed, or came out differently from an earlier run that looked the same, from whatever record exists (notes, instrument and environment logs, displays and photos, test exports, videos, earlier runs, the literature). Puts every record on one clock, compares the bad run with the last good one item by item, checks the measurement and the inputs before blaming the process, ties each claim to evidence, and answers with a hypothesis, its confounders, tests that tell them apart, predictions and questions for the operator. Use after a failed, half-working or puzzling run of any instrument or process. Not for planning a new experiment from scratch or for a pure literature question.
+description: Works out why an instrument run or experiment failed, or came out differently from an earlier run that looked the same, from whatever record exists (notes, instrument and environment logs, displays and photos, test exports, videos, earlier runs, the literature). Puts every record on one clock, compares the bad run with the last good one item by item, checks the measurement and the inputs before blaming the process, and answers with the likely cause as plainly as the evidence allows, the confounders still open, tests that tell them apart and questions for the operator. Use after a failed, half-working or puzzling run of any instrument or process. Not for planning a new experiment from scratch or for a pure literature question.
 ---
 
 # Instrument-run post-mortem
@@ -8,8 +8,10 @@ description: Works out why an instrument run or experiment failed, or came out d
 When a run that used to work stops working, the cause is usually one of several things that changed at the same
 time, and the record of what changed is scattered across notes, logs and memories that disagree. The job is to
 rebuild one trustworthy timeline, list every difference from the last good run, and say which explanations the
-evidence supports, which it rules out, and what test would settle the rest. A confident single cause is
-usually wrong; a ranked hypothesis with a cheap discriminating test is useful.
+evidence supports, which it rules out, and what test would settle the rest. When several things changed at once,
+a confident single cause is usually wrong, and a ranked hypothesis with a cheap test that splits it is more
+useful. When one difference explains the result on its own and the evidence rules out the rest, say so plainly.
+Either way, the reader gets the verdict first and the account of how you reached it last.
 
 The method was built on one case, a failed run of an ultrasonic metal atomizer that had worked the day before
 ([worked-example.md](worked-example.md)), so treat its details as one example, not a rule.
@@ -22,7 +24,7 @@ The method was built on one case, a failed run of an ultrasonic metal atomizer t
 - [ ] 3. Check the inputs and the measurement before the process
 - [ ] 4. Change analysis: every difference from the good run
 - [ ] 5. Tie each claim to evidence; turn contradictions into questions
-- [ ] 6. Hypothesis, confounders, what it probably wasn't
+- [ ] 6. The answer: verdict first, at the confidence the evidence supports
 - [ ] 7. Next-run plan with written predictions
 - [ ] 8. Later: score the hypotheses against what happened
 ```
@@ -72,18 +74,23 @@ question for the operator. Keep the evidence next to the answer: the aligned tim
 log excerpts, and every script that produced a number, with its inputs and tool versions.
 [evidence.md](evidence.md) has the habits and an evidence table to fill in.
 
-### 6. Write the answer as a hypothesis
+### 6. Write the answer: verdict first
 
-Follow [answer-template.md](answer-template.md):
+Open with the short answer, at the confidence the evidence supports:
 
-- the short answer and the clearest difference from the good run;
-- "N other things changed at the same time, so I can't put it all on one cause", with each confounder and
-  its evidence;
-- what it probably wasn't, and why;
-- the change-analysis table;
-- an explicit correction of your own earlier advice, if any of it became one of the changes;
-- where you discount outside sources (literature, a vendor, an AI tool) and why;
-- questions for the operator, each one that would change the answer.
+- **Settled:** one difference explains the result by itself, in size as well as direction, and the evidence
+  rules out the others. Write "the cause is X", with the evidence.
+- **Leaning:** one difference explains it well, but another can't be excluded yet. Write "almost certainly X"
+  or "most likely X", say why, and name the test that would settle it.
+- **Open:** several changes could each explain it. Say which one leads and why, and list the rest as
+  confounders for the next run to separate.
+
+Hedge where the evidence is open and nowhere else: caveats on settled points bury the verdict. Then follow
+[answer-template.md](answer-template.md): the evidence, the confounders still open, what it probably wasn't, the
+change-analysis table, a plain correction of any earlier advice of yours that became one of the changes, where
+you discount outside sources (literature, a vendor, an AI tool) and why, and questions for the operator that
+would change the answer. What you checked and how (sources, clock offsets, scripts, where the evidence is kept)
+goes last.
 
 ### 7. Plan the next run
 
