@@ -1,0 +1,156 @@
+[
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "hey quick q - with the new python pipeline my fused silica Er comes out ~62.5 GPa (H is fine, 9.4). Okafor thinks the area function drifted so I tried recalibrating it (bayesian, Claude wrote it) but C1 came out negative and the error bars are huge. any ideas?",
+  "ts": "1793304131.000100",
+  "client_msg_id": "5a3c9e10-4b1d-4e2a-9c3f-001f00a0b0c0",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "are you fitting the whole unloading curve? TriboScan fits 20–95% of Pmax by default. the bottom of the unload is never a clean power law",
+  "ts": "1793304580.000137",
+  "client_msg_id": "5a3cbcff-4b1d-4e2a-9c3f-001f00a0b143",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "and you can't calibrate an area function from one load anyway, you need a load series (0.2–10 mN) to pin down C1/C2. that's why your posteriors are huge",
+  "ts": "1793304662.000174",
+  "client_msg_id": "5a3cdbee-4b1d-4e2a-9c3f-001f00a0b1c6",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "ohh. yes it fits all of it. I'll have Claude change it tonight",
+  "ts": "1793304930.000211",
+  "client_msg_id": "5a3cfadd-4b1d-4e2a-9c3f-001f00a0b249",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "I'm out tomorrow + Friday, finally getting the knee surgery :upside_down_face: send me the repo and I'll look Monday",
+  "ts": "1793305127.000248",
+  "client_msg_id": "5a3d19cc-4b1d-4e2a-9c3f-001f00a0b2cc",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "good luck!! <https://gitlab.mtn-state.edu/lmarquez/nanoindent-tools> - gave you developer access",
+  "ts": "1793305865.000285",
+  "client_msg_id": "5a3d38bb-4b1d-4e2a-9c3f-001f00a0b34f",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "fit range changed last night, Er 66.8 now. but H dropped to 8.47?",
+  "ts": "1793369120.000322",
+  "client_msg_id": "5a3d57aa-4b1d-4e2a-9c3f-001f00a0b3d2",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "back :leg: found it. load_area_function() does sorted(glob('calibration/*.txt'))[0], which is TI-0391 - that's the tip that chipped in September. we've been on TI-0427 since 9/8",
+  "ts": "1793638503.000359",
+  "client_msg_id": "5a3d7699-4b1d-4e2a-9c3f-001f00a0b455",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "with 0427 I get FS Er 69.7 / H 9.21. it even says Tip: TI-0427 in the header of every export lol",
+  "ts": "1793638600.000396",
+  "client_msg_id": "5a3d9588-4b1d-4e2a-9c3f-001f00a0b4d8",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "pushed a fix (tip id is now required). you can drop the bayes calibration, the area function was never the problem",
+  "ts": "1793641392.000433",
+  "client_msg_id": "5a3db477-4b1d-4e2a-9c3f-001f00a0b55b",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "you're a hero. reverting it after lunch",
+  "ts": "1793641831.000470",
+  "client_msg_id": "5a3dd366-4b1d-4e2a-9c3f-001f00a0b5de",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "confirmed 69.7 / 9.21 on my end, bayes stuff reverted",
+  "ts": "1793653450.000507",
+  "client_msg_id": "5a3df255-4b1d-4e2a-9c3f-001f00a0b661",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U03LMRQZ8",
+  "text": "pushed the Kestrel results, can you sanity check summary.csv before Thursday?",
+  "ts": "1793805164.000544",
+  "client_msg_id": "5a3e1144-4b1d-4e2a-9c3f-001f00a0b6e4",
+  "user_profile": {
+   "real_name": "Lena Marquez",
+   "display_name": "lena"
+  }
+ },
+ {
+  "type": "message",
+  "user": "U01PRMN4K",
+  "text": "lgtm. ref film ~30 GPa is in line with Kestrel's own Fischerscope numbers. careful with the 10Si one, n is low",
+  "ts": "1793817002.000581",
+  "client_msg_id": "5a3e3033-4b1d-4e2a-9c3f-001f00a0b767",
+  "user_profile": {
+   "real_name": "Priya Raman",
+   "display_name": "priya"
+  }
+ }
+]

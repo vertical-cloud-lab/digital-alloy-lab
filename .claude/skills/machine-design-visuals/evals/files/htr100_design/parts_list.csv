@@ -1,0 +1,21 @@
+item,part_no,description,qty,unit_usd,ext_usd,source,notes
+1,MR-100-316,"Mini reactor 100 mL, 316L body and standard head; incl. thermowell, dip tube, impeller, 1x OR-100-FKM",1,7450,7450,Kestrel quote KPS-26-0412,
+2,LN-100,PTFE liner,2,420,840,Kestrel quote KPS-26-0412,for ZrOCl2/HCl runs; one spare
+3,MD-02,Magnetic stirrer drive with 24 V supply,1,1980,1980,Kestrel quote KPS-26-0412,
+4,HM-100,"Heater mantle 400 W, 120 V",1,520,520,Kestrel quote KPS-26-0412,
+5,RC-1,"Controller, PID ramp/soak, 10 A SSR, alarm relay",1,1350,1350,Kestrel quote KPS-26-0412,alarm relay to a buzzer
+6,TC-J-18,"Type J thermocouple, 1/8 in., for thermowell",1,65,65,Kestrel quote KPS-26-0412,
+7,RD-18,Rupture disc safety head 1/8 in. NPT,1,310,310,Kestrel quote KPS-26-0412,
+8,RD-18-1450,"Rupture disc, 316 SS, 100 bar (1,450 psig) marked",3,95,285,Kestrel quote KPS-26-0412,1.5x design max of 65 bar
+9,PG-63-100,"Pressure gauge 0-100 bar, 63 mm, 316 SS",1,160,160,Kestrel quote KPS-26-0412,
+10,NV-18,"Needle valve, 316 SS, PTFE packing",2,145,290,Kestrel quote KPS-26-0412,gas inlet and gas release
+11,TUBE-18-316,"Tubing 1/8 in. x 0.028 in., 316 SS (m)",3,16,48,Kestrel quote KPS-26-0412,H2 line and disc vent line
+12,FK-MR,Compression fitting kit,1,210,210,Kestrel quote KPS-26-0412,
+13,OR-100-FKM,FKM O-ring (spares),5,12,60,Kestrel quote KPS-26-0412,
+14,REG-H2-2S,"Two-stage H2 regulator, CGA 350, 0-100 bar outlet",1,890,890,gas supplier,
+,,,,,,,
+,,Subtotal,,,14458,,
+,,"Shipping (Kestrel, est.)",,,350,,
+,,Total,,,14808,,budget 16000
+,,,,,,,
+,,"Not ordered: HLM-1 high-limit module ($690), CS-02 cooling sleeve ($540), FS-02 flow switch ($260)",,,,,add later if needed
