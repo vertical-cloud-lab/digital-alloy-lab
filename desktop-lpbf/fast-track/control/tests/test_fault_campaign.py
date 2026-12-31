@@ -191,7 +191,7 @@ def test_k8_dropped_in_the_drag_check_is_a_lost_stage_not_drag(rig, now):
     assert f["code"] == "STAGE_FAULT" and "K8" in f["message"], f
 
 
-def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet():
+def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet(monkeypatch):
     """Found by the campaign (four trials of the second run): with the link down in a hold, the program can't see the
     lid or reach the valves, and the idle flow ran into the open box; once link_wait_s ended the build, nothing would
     ever have shut it. The node now applies the hold's rule itself while the PC is quiet: the lid open lid_gas_s
@@ -201,9 +201,12 @@ def test_the_pi_node_shuts_the_gas_with_the_lid_open_and_the_pc_quiet():
     from ftctl.hw.pinode import IN_PINS, OUT_PINS, PiIoNode
 
     f = MockFactory()
+    # its thread does nothing: watch() is driven by hand below. (Stopping it after the constructor left a race: on a
+    # loaded machine its first watch(), on the real clock, could run before the stop and upset the timeline.)
+    monkeypatch.setattr(PiIoNode, "_watchdog", lambda self: None)
     node = PiIoNode(pin_factory=f, tc_reader=lambda ch: 25.0, volt_reader=lambda ch: 1.0, watchdog_s=5.0,
                     legacy_inputs=True, lid_gas_s=120.0)
-    node._stop.set()                        # its thread stopped: watch() is driven by hand below
+    node._stop.set()
     try:
         for n in ("ARGON_LOW", "TRACE_SAMPLE", "VENT", "HEAT_EN"):
             node.set(n, True)
