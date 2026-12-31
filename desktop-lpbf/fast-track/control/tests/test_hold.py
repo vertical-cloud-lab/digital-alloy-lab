@@ -39,9 +39,23 @@ def ended_safely(r, code):
     assert not m.plate.running and not m.block.running
 
 
+def record_writes(r):
+    """Every output write: (held, name, on)."""
+    writes = []
+    orig = r.m.io.set
+
+    def set_(name, on):
+        writes.append((r.sup.held, name, bool(on)))
+        return orig(name, on)
+
+    r.m.io.set = set_
+    return writes
+
+
 def test_lid_opened_mid_scan_is_held_then_resumed(rig):
     r = rig(held_cfg())
     seen = watch_piston(r)
+    writes = record_writes(r)
 
     def open_lid(w):
         w.lid_closed = False
@@ -62,8 +76,20 @@ def test_lid_opened_mid_scan_is_held_then_resumed(rig):
     assert S.HELD.value in vis
     i = r.sup.sm.visited().index(S.HELD)
     assert [x.value for x in r.sup.sm.visited()[i:i + 5]] == ["HELD", "PURGE", "HEAT", "HOME", "READY"]
-    # the heaters stayed on through the hold (the box stayed inert), and the piston never went above layer 3's height
-    assert not [e for e in r.log.events if e["kind"] == "heaters" and e["code"] == "OFF"]
+    # decision 20 (c) (Sterling, 2026-12-31). PR 510 kept the heaters on through this hold (the box stayed inert); now
+    # the lid switches them off (C-38's stop, before the hold) and the hold starts cold: HEAT_EN is never written on in
+    # it, and the heat comes back only in the resume's HEAT, after SAFETY RESET. The lid is open 60 s, inside
+    # Hold.lid_gas_s, so the idle flow runs on (test_a_lid_left_open_in_a_hold_shuts_the_argon)
+    ev = r.log.events
+    i0 = next(i for i, e in enumerate(ev) if (e["kind"], e["code"]) == ("prompt", "HOLD"))
+    i1 = next(i for i, e in enumerate(ev) if (e["kind"], e["code"]) == ("hold", "RESUME"))
+    held = [(e["kind"], e["code"]) for e in ev[i0:i1] if e["kind"] in ("heaters", "hold")]
+    assert ("heaters", "ON") not in held and ("hold", "HEAT_ON") not in held and ("hold", "ARGON_OFF") not in held
+    assert [(e["kind"], e["code"]) for e in ev[:i0] if e["kind"] == "heaters"][-1] == ("heaters", "OFF")
+    assert ("hold", "HEAT_OFF") in [(e["kind"], e["code"]) for e in ev[:i1]]
+    assert writes and not [w for w in writes if w == (True, "HEAT_EN", True)]
+    assert r.m.plate.running                          # heating again after the resume
+    # and the piston never went above layer 3's height
     z3 = r.sup.layer_z(3)
     assert seen and all(p <= z3 + 1e-9 for p in seen) and 0.0 in seen       # homed, then up to layer 3 only
     # SAFETY RESET and LASER START by hand again
@@ -71,6 +97,39 @@ def test_lid_opened_mid_scan_is_held_then_resumed(rig):
     assert prompts.count("laser_start") == 2 and "HOLD" in prompts
     # the lid had opened the chain already, so no key turn: SAFETY RESET in the hold, then LASER START in arm()
     assert prompts[prompts.index("HOLD"):] == ["HOLD", "RESUME_RESET", "laser_start"]
+
+
+def test_a_lid_left_open_in_a_hold_shuts_the_argon(rig):
+    """c38-fable-check §4: not hours of argon into the room. The lid left open 15 min in a hold: past Hold.lid_gas_s
+    both argon valves and the trace sample shut, the heaters stay off, the idle flow comes back when the lid is
+    closed, and the resume purges, heats and redoes the layer."""
+    r = rig(held_cfg())
+    writes = record_writes(r)
+    t_open = {}
+
+    def open_lid(w):
+        w.lid_closed = False
+        t_open["t"] = t = w.clock.now()
+        w.at(t + 900.0, lambda w2: setattr(w2, "lid_closed", True))
+        w.at(t + 960.0, lambda w2: r.sup.request_resume())
+
+    r.w.on_layer(2, open_lid)
+    s = r.run(4, finish=False)
+    assert s["result"] == "complete" and s["layers_done"] == 4, s["fault"]
+    ev = r.log.events
+    off = next(e for e in ev if (e["kind"], e["code"]) == ("hold", "ARGON_OFF"))
+    idle = next(e for e in ev if (e["kind"], e["code"]) == ("hold", "ARGON_IDLE"))
+    lim = r.cfg.hold.lid_gas_s
+    assert lim <= off["t"] - t_open["t"] <= lim + 2 * r.cfg.hold.poll_s
+    assert 900.0 <= idle["t"] - t_open["t"] <= 900.0 + 2 * r.cfg.hold.poll_s
+    shut = [w for w in writes if w[0] and w[1] in ("ARGON", "ARGON_LOW", "TRACE_SAMPLE")]
+    assert (True, "ARGON_LOW", False) in shut and (True, "TRACE_SAMPLE", False) in shut
+    assert not [w for w in writes if w == (True, "HEAT_EN", True)]
+    # nothing argon was opened while the lid stood open past the limit: the first opening after ARGON_OFF is the
+    # idle flow's, once the lid was closed
+    i = next(i for i, w in enumerate(writes) if w == (True, "TRACE_SAMPLE", False))
+    assert next(w for w in writes[i:] if w[2] and w[1] in ("ARGON", "ARGON_LOW", "TRACE_SAMPLE")) == \
+        (True, "ARGON_LOW", True)
 
 
 def test_hold_is_off_by_default(rig):

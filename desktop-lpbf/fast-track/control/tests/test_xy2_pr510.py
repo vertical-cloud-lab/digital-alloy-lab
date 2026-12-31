@@ -21,16 +21,13 @@ KINDS = pytest.mark.parametrize("kind", ["fake", "core"])
 BUILT = [[0, 1, 0, 0], [1, 1, 0, 0], [2, 1, 0, 0], [3, 1, 0, 0]]
 HELD_ON_1 = [[0, 1, 0, 0], [1, 0, 1, 0], [1, 1, 0, 1], [2, 1, 0, 0], [3, 1, 0, 0]]
 TAKEN_UP = [[1, 1, 0, 1], [2, 1, 0, 0], [3, 1, 0, 0]]
-# DECISION 20 (open; Sterling's to make). A lid opened in the middle of a layer once PR 510 joins: PR 510's hold stops
-# everything, waits for SAFETY RESET and redoes the layer; C-38 (the lid and the E-stop before arming) ends the build
-# with INTERLOCK_OPEN and the heaters off. The two cases "1a hold, lid" (fake and core) FAIL on the joined code until
-# one is chosen. They are left failing on purpose. Don't mark them xfail, skip them, or change what they expect: the
-# choice changes what the machine does with the lid open. The options and the recommended one, (c), are row 20 of
-# desktop-lpbf/fast-track/audit-dec26/fixes/decisions.md on claude/desktop-lpbf-fast-track (PR 294), measured in
-# audit-dec26/recheck/c38-recheck.md section 4 and c38-fable-check.md section 4 there.
-DECISION_20 = ("DECISION 20 IS OPEN (Sterling's; decisions.md row 20 on PR 294's branch): the lid opened mid-layer. "
-               "PR 510's hold would redo the layer; C-38 ended the build instead. This case fails until one is chosen "
-               "(option (c) is recommended). It is left failing on purpose: it is not a merge mistake.")
+# DECISION 20, made (Sterling, 2026-12-31): option (c). A lid opened, or the E-stop pressed, in the middle of a layer
+# holds the build (PR 510's hold), and the heaters go off and stay off until the resume's SAFETY RESET; the layer is
+# then redone. The two cases "1a hold, lid" (fake and core) failed on the joined code until it was made, with C-38
+# ending the build; they pass now on that behavior, with what they expected unchanged, and they also check (c)'s
+# part: no heat in the hold (audit-dec26/recheck/c38-fable-check.md §4 on claude/desktop-lpbf-fast-track). Their lid
+# is open 60 s, inside Hold.lid_gas_s, so the box keeps its argon and the board its permit latch: one RESET.
+# test_hold.py has a lid left open past it.
 
 
 @pytest.fixture(scope="module")
@@ -94,8 +91,6 @@ def test_s13_a_layer_cut_short_is_held_once_and_redone(joined, kind, name, code,
     the resume the layer is redone from its spread and runs to its END. The board's RESET is asked for again only
     where the latch cleared."""
     r = case(joined, kind, name)
-    if name == "1a hold, lid" and r["result"] == "fault" and r["fault"] == "INTERLOCK_OPEN":
-        pytest.fail(f"{DECISION_20} Got: {r['fault']}: {r['message']}", pytrace=False)   # labeled, and still a failure
     left_clean(r, 4)
     assert [(h["layer"], h["code"], h["next_layer"]) for h in r["holds"]] == [(1, code, 1)], r["holds"]
     assert words in r["holds"][0]["message"]
@@ -108,6 +103,12 @@ def test_s13_a_layer_cut_short_is_held_once_and_redone(joined, kind, name, code,
         assert p.index("hold") < p.index("resume_key_off") < last["safety_reset"]   # (the lid had opened the chain)
     if presses == 2:                                         # the second RESET: in the resume's arm(), after LASER START
         assert last["scan_reset"] > last["laser_start"]
+    held = [tuple(e) for e in r["hold_events"]]
+    if "lid" in name:       # decision 20 (c): cold from its start to SAFETY RESET; the argon shut while the lid was open
+        assert ("heaters", "ON") not in held and ("hold", "HEAT_ON") not in held, held
+        assert ("hold", "HEAT_OFF") in held and ("hold", "ARGON_OFF") not in held, held
+    else:                   # the other holds keep the heaters on, as PR 510 did: the box stays inert
+        assert ("heaters", "OFF") not in held and ("hold", "HEAT_OFF") not in held, held
 
 
 @KINDS

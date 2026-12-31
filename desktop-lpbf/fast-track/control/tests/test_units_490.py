@@ -228,8 +228,10 @@ def test_picoscope_streams_a_layer_into_its_group(tmp_path):
 def test_pi_node_monitor_inputs_room_loop_and_camera():
     from gpiozero.pins.mock import MockFactory
     from ftctl.hw.pinode import MODBUS_DI, IN_PINS, PiCamera, PiIoNode, RemoteCamera, RemoteIoNode, serve
-    assert "WATER_OK" not in IN_PINS and "LID_CLOSED" not in IN_PINS          # GPIO 2 and 3: I2C1 now
-    assert set(IN_PINS.values()).isdisjoint({2, 3})
+    # PR 675's wire list: WATER_OK and LID_CLOSED on GPIO 2 and 3, with or without the module (PR 510 had moved them
+    # to the module for the SHT45's I2C1)
+    assert IN_PINS["WATER_OK"] == 2 and IN_PINS["LID_CLOSED"] == 3
+    assert not {"WATER_OK", "LID_CLOSED"} & set(MODBUS_DI)
     bits = [True] * 8
     bits[MODBUS_DI["TUBE_CLOSED"]] = False
     state = {"di": True}
@@ -252,12 +254,16 @@ def test_pi_node_monitor_inputs_room_loop_and_camera():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         pc = RemoteIoNode("127.0.0.1", port)
+        f.pin(2).drive_low()                          # 24 V on both: the cooling string closed, the lid closed
+        f.pin(3).drive_low()
         s = pc.snapshot()
         assert s["DI_OK"] is True and s["ESTOP_OK"] is True and s["TUBE_CLOSED"] is False
+        assert s["WATER_OK"] is True and s["LID_CLOSED"] is True
         assert s["room_C"] == 22.5 and s["room_rh_pct"] == 48.0 and s["loop_supply_C"] == 21.9
         state["di"] = False                                                      # the module stops answering
         s = pc.snapshot()
-        assert s["DI_OK"] is False and s["WATER_OK"] is False and s["ESTOP_OK"] is False
+        assert s["DI_OK"] is False and s["ESTOP_OK"] is False                 # the module's inputs read open
+        assert s["WATER_OK"] is True and s["LID_CLOSED"] is True              # the GPIO ones don't depend on it
         cam = RemoteCamera("127.0.0.1", port, out_dir=f"/tmp/ftctl-cam-{port}")
         shot = cam.capture("powder", 7)
         assert shot["image"].shape == (20, 30) and abs(float(shot["image"].mean()) - 128 / 255) < 1e-6

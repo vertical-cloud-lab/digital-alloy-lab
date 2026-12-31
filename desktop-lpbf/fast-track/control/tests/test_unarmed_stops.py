@@ -6,6 +6,7 @@ device takes the stages' 48 V away, so the program is what stops them."""
 import pytest
 
 from ftctl import commission
+from ftctl.config import Config
 from ftctl.faults import Code, Fault
 from ftctl.states import S
 from ftctl.supervisor import K1_PICKUP_S
@@ -53,10 +54,21 @@ def press_estop(w):
     w.estop_ok = False
 
 
-@pytest.mark.parametrize("what, fn, words", [("lid", open_lid, ("lid open", "LID_CLOSED")),
-                                             ("estop", press_estop, ("K1", "E-stop"))])
-def test_stops_while_the_stages_home(rig, what, fn, words):
-    r = rig()
+def no_module():
+    """FT-1 as bought, decision 22 open: no RS-485 input module, so no ESTOP_OK input (the Pi node's --no-di). The
+    E-stop tests below were written for this (PR 556 had no ESTOP_OK); the joined program reads ESTOP_OK where the
+    module is fitted (Config().contacts.monitored, PR 510's default), and each has a variant for that."""
+    cfg = Config()
+    cfg.contacts.monitored = False
+    return cfg
+
+
+@pytest.mark.parametrize("what, fn, words, module", [
+    ("lid", open_lid, ("lid open", "LID_CLOSED", "the lid is open"), True),
+    ("estop", press_estop, ("K1", "E-stop"), False),
+    ("estop, module", press_estop, ("E-stop pressed (ESTOP_OK low)", "K1", "K8", "the E-stop is pressed"), True)])
+def test_stops_while_the_stages_home(rig, what, fn, words, module):
+    r = rig(None if module else no_module())
     seen = when_state(r, S.HOME, 0.5, fn)
     r.run(3, finish=False)
     r.assert_safe()                                   # nothing moving, heaters off, STOPPED
@@ -82,7 +94,7 @@ def test_lid_opened_in_the_heat_up_stops_the_heaters(rig):
 
 
 def test_estop_in_the_heat_up_is_seen_on_the_heater_contactor(rig):
-    r = rig()
+    r = rig(no_module())
     seen = when_state(r, S.HEAT, 60.0, press_estop)
     r.run(3, finish=False)
     r.assert_safe()
@@ -90,6 +102,29 @@ def test_estop_in_the_heat_up_is_seen_on_the_heater_contactor(rig):
     assert f["code"] == "INTERLOCK_OPEN" and "K1" in f["message"] and "E-stop" in f["message"]
     assert f["t"] - seen["t"] <= 1.0
     assert S.HOME.value not in r.summary["states"]
+
+
+def test_estop_in_the_heat_up_with_the_input_module_is_named(rig):
+    """The same with the input module (decision 22): ESTOP_OK names it at the next poll, with no K1 pickup wait."""
+    r = rig()
+    seen = when_state(r, S.HEAT, 60.0, press_estop)
+    r.run(3, finish=False)
+    r.assert_safe()
+    f = r.summary["fault"]
+    assert f["code"] == "INTERLOCK_OPEN" and "ESTOP_OK low" in f["message"] and "HEAT" in f["message"]
+    assert "the E-stop is pressed" in f["message"]
+    assert f["t"] - seen["t"] <= 0.5 + 1e-6
+    assert S.HOME.value not in r.summary["states"]
+
+
+def test_the_input_module_down_is_not_an_estop(rig):
+    """With the module fitted but not answering (DI_OK False), ESTOP_OK reads open like all its inputs: that is the
+    DI_LINK warning, not an E-stop, and the build runs on the lid's and the chain's own inputs."""
+    r = rig()
+    when_state(r, S.HEAT, 30.0, lambda w: setattr(w, "di_ok", False))
+    s = r.run(3, finish=True)
+    assert s["result"] == "complete", s["fault"]
+    assert any(e["code"] == "DI_LINK" for e in r.log.events if e["kind"] == "warning")
 
 
 def test_lid_open_at_the_start_stops_before_the_argon_valve_opens(rig):
@@ -258,7 +293,7 @@ def test_an_estop_in_a_cold_bench_move_stops_the_stage_once_the_chain_is_reset(r
     """The heaters off and the laser not armed, so neither K1 nor the armed check sees the E-stop, and FT-1 has no
     ESTOP_OK input: the recoater ran all 60 mm. The E-stop is in the safety chain, and the safety relay holds it open:
     a move begun with the chain closed now stops when it opens."""
-    r = homed(rig())
+    r = homed(rig(no_module()))
     reset_chain(r)
     x0 = r.m.recoater.position()
     r.w.at(r.clock.now() + 0.3, press_estop)
@@ -267,6 +302,20 @@ def test_an_estop_in_a_cold_bench_move_stops_the_stage_once_the_chain_is_reset(r
     assert e.value.code == Code.INTERLOCK_OPEN and "safety chain opened" in e.value.message
     assert not r.m.recoater.busy() and abs(r.m.recoater.position() - x0) < 12.0
     assert r.sup.moving == 0 and r.sup._chain_at_move is False
+
+
+def test_an_estop_in_a_cold_bench_move_with_the_input_module_stops_it(rig):
+    """The same move with the input module fitted (decision 22): ESTOP_OK names the E-stop at the move's next poll,
+    whether the chain was closed or not."""
+    r = homed(rig())
+    x0 = r.m.recoater.position()
+    r.w.at(r.clock.now() + 0.3, press_estop)
+    with pytest.raises(Fault) as e:
+        r.sup.move(r.m.recoater, x0 + 60.0, 20.0)
+    assert e.value.code == Code.INTERLOCK_OPEN and "ESTOP_OK low" in e.value.message
+    assert e.value.data["open"] == ["the E-stop is pressed"]
+    assert not r.m.recoater.busy() and abs(r.m.recoater.position() - x0) < 12.0
+    assert r.sup.moving == 0
 
 
 def test_a_lid_opened_and_shut_inside_one_poll_of_a_move_is_still_seen(rig):

@@ -377,7 +377,12 @@ class ScanField:
 # passes its bed (the Ø40 needs Ø40; the T3 blanks 104 x 45 mm, Ø113.3 round their centre).
 _T3_RECT = (-52.0, 52.0, -14.0, 31.0)
 FIELDS = {
-    ("S2", None): ScanField("S2", None, 62.1, "the dump's aperture, Ø66.3 (EKSMA 990-0820)"),
+    # S2: this Ø62.1 was sized for the mouth of the EKSMA dump (Ø66.3), which was not bought. It is kept as the field of
+    # S2's calibration grid (PR 556's 's2cal' bed takes its diameter from here). It is NOT a limit for lists aimed into
+    # the Kentek dump that was bought: its lens has a 5.4 mm clear aperture, so the power check's list needs its own
+    # limit, a circle of 1 mm or less about the lens's center (FT-1 audit 1 C-08a, C-08c; the builder is on PR 508).
+    ("S2", None): ScanField("S2", None, 62.1, "S2's calibration field (not the Kentek dump, which takes a circle of "
+                                              "1 mm or less on the lens's center)"),
     ("FT-0", "d40"): ScanField("FT-0", "d40", 106.0, "the cover-slide holder, Ø92", area=("circle", 39.8)),
     ("FT-1", "t3"): ScanField("FT-1", "t3", 120.3, "the cover-slide holder, Ø92",
                               center=((_T3_RECT[0] + _T3_RECT[1]) / 2, (_T3_RECT[2] + _T3_RECT[3]) / 2),
@@ -506,6 +511,10 @@ class Hold:
     poll_s: float = 1.0                 # the hold's poll period
     gate_timeout_s: float = 900.0       # a resume asked for must be finished at the machine within this (the key off
     #                                     and on, then SAFETY RESET), or the build stays held (estimate)
+    lid_gas_s: float = 120.0            # decision 20 (c), c38-fable-check §4: once the lid has been open this long in a
+    #                                     hold (all its openings together), the argon and the trace sample shut until
+    #                                     it is closed: not hours of argon into the room. A lid lifted for a look keeps
+    #                                     the box inert (estimate: 2 min of the 5 L/min idle flow is 10 L)
 
 
 @dataclass

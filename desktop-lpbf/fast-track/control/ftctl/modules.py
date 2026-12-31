@@ -10,7 +10,7 @@ module, and each module allows only its own stroke below it:
 
 - the supervisor never moves the plate lower than that (Motion.piston_min_mm, set by Motion.for_bed);
 - a recipe taller than the module's build height is refused before the purge (Supervisor.check_recipe);
-- the module's plug carries a 1 % resistor across two ID pins, read on the Pi's MCC 128 channel 6 (io-list.csv M-01),
+- the module's plug carries a 1 % resistor across two ID pins, read on the Pi's MCC 128 channel 7 (io-list.csv M-29),
   and a module that doesn't match the recipe's bed stops the run before anything moves or heats (MODULE_MISMATCH).
 
 The tall Ø40 (v40) leaves about 0.14 L of air in its tube under the plate after a swap, about 1,200 ppm if it mixed

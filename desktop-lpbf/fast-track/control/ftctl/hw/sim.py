@@ -653,12 +653,15 @@ class SimIo(IoNode):
             return w.monitor_stuck[name]
         loop = w.cfg.cooling.water_loop
         k6 = w.k6_energized()
-        di = w.di_ok           # the RS-485 input module (io-list P-10): not answering, all its inputs read open
+        # the RS-485 input module (io-list P-10), where it is fitted (Contacts.monitored; decision 22): not answering
+        # (fault injection) or not fitted, all its inputs read open and DI_OK is False, as on the real node (--no-di)
+        di = w.di_ok and w.cfg.contacts.monitored
         return {
             "SAFETY_OK": w.g9se,
-            "WATER_OK": di and (k6 if loop else w.water_ok),     # K6's third NO (issue 490); without the loop, the
-            #                                                       head's flow switch alone, as before
-            "LID_CLOSED": di and w.lid_closed,
+            # PR 675's wire list: WATER_OK and LID_CLOSED on the Pi's GPIO 2 and 3, read with or without the module
+            "WATER_OK": k6 if loop else w.water_ok,     # K6's third NO (issue 490); without the loop, the head's
+            #                                             flow switch alone, as before
+            "LID_CLOSED": w.lid_closed,
             # issue 490: the monitor inputs (the devices' own auxiliary contacts, io-list S-18 to S-21, W-01, W-02,
             # U-01)
             "ESTOP_OK": di and w.estop_ok,

@@ -185,7 +185,7 @@ TABLE = {
                          "between layers: the scan under way finishes, then hold (Config.hold.enabled); with holds "
                          "off, a warning and nothing else (request_stop ends a build)", "-"),
     Code.MODULE_MISMATCH: ("issue 544 (modules.py), before the purge: the build module's plug (its ID resistor on MCC 128 "
-                           "channel 6) names another module than the recipe's bed, reads open (none plugged in) or no "
+                           "channel 7) names another module than the recipe's bed, reads open (none plugged in) or no "
                            "known value, or reads nothing on the BYU screw drive, whose piston window depends on the "
                            "module; or the recipe is taller than the module builds",
                            "nothing moves or heats: the run stops before the purge",

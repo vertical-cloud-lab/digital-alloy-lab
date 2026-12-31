@@ -14,6 +14,10 @@ arming, in a fault and in the proof tests:
   WATER_OK      K6's third NO: low = the cooling string is open; K6_RELEASED, its NC, must read the opposite
   PUMP_ON       the pump contactor K7's aux NO: low = the loop's pump is off
 
+In the joined program (PR 675's wire list) LID_CLOSED and WATER_OK are on the Pi's GPIO 3 and 2, so they are read
+with or without the RS-485 input module; ESTOP_OK, TUBE_CLOSED, KEY_ON, K6_RELEASED and PUMP_ON are on the module,
+which is optional (decision 22, Contacts.monitored) and can stop answering (DI_OK False: its inputs then read open).
+
 The four bimetal switches (Sensata-Airpax 67L075, single NC, io-list S-12) have no spare contact. They sit on the
 window ring and the beam tube, which carry the MCC 134's thermocouples, so a part within Contacts.ts_near_K of the
 switches' 75 C names its pair. A chain that opens with every monitored contact closed and both parts cool is a
@@ -40,8 +44,9 @@ def _f(s, k):
 def cooling_diagnosis(s: dict, cfg) -> str:
     """Why the cooling string (K6) is open, as far as the inputs tell."""
     co = cfg.cooling
-    if s.get("DI_OK") is False:
-        return "the RS-485 input module (io-list P-10) isn't answering, so WATER_OK reads open"
+    if s.get("DI_OK") is False:     # WATER_OK is on GPIO 2; K6's NC and the pump's aux are on the module
+        return ("the RS-485 input module (io-list P-10) isn't answering, so K6's NC and the pump's contact can't be "
+                "read: a flow switch, the tank's low-level switch, the loop SOLO's alarm or the pump")
     if bool(s.get("WATER_OK")) == bool(s.get("K6_RELEASED")):
         return ("K6's contacts disagree (its third NO and its NC read the same): a welded contact, a broken wire or "
                 "the relay out of its socket. Replace K6 before the next build")
@@ -59,15 +64,14 @@ def cooling_diagnosis(s: dict, cfg) -> str:
 def open_contacts(s: dict, cfg) -> List[str]:
     """The open devices the inputs name, in the chain's order. Empty if none is named."""
     out = []
-    if cfg.contacts.monitored and s.get("DI_OK") is False:
-        out.append("the RS-485 input module (io-list P-10) isn't answering, so the open contact can't be read")
-    elif cfg.contacts.monitored:
-        for key, text in MONITORED:
-            if key in s and not s.get(key):
-                out.append(text)
-    elif "LID_CLOSED" in s and not s.get("LID_CLOSED"):
-        out.append("the lid is open")
-    if cfg.cooling.water_loop and "WATER_OK" in s and not s.get("WATER_OK") and s.get("DI_OK") is not False:
+    module = cfg.contacts.monitored and s.get("DI_OK") is not False
+    for key, text in MONITORED:     # the lid on its GPIO always; the others only from a fitted, answering module
+        if key in s and not s.get(key) and (key == "LID_CLOSED" or module):
+            out.append(text)
+    if cfg.contacts.monitored and not module:
+        out.append("the RS-485 input module (io-list P-10) isn't answering, so the E-stop, the beam tube and the key "
+                   "can't be read")
+    if cfg.cooling.water_loop and "WATER_OK" in s and not s.get("WATER_OK"):
         out.append("the cooling string is open (K6): " + cooling_diagnosis(s, cfg))
     near = cfg.thermal.stray_switch_C - cfg.contacts.ts_near_K
     for k, part in (("window", "the window ring"), ("beam_tube", "the beam tube")):

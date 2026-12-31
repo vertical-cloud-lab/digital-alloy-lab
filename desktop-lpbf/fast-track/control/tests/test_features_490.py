@@ -39,7 +39,10 @@ def test_the_open_device_is_named(rig, attr, text):
     (lambda w: setattr(w, "tank_low", True), "low-level switch"),
     (lambda w: setattr(w, "loop_supply_C", 26.0), "26.0 C"),               # the loop SOLO's high alarm
     (lambda w: (setattr(w, "k6_welded", True), setattr(w, "water_ok", False)), "disagree"),
-    (lambda w: setattr(w, "di_ok", False), "input module"),
+    # PR 675's wire list puts WATER_OK on GPIO 2, so the input module not answering no longer reads the cooling string
+    # open (PR 510 had WATER_OK on the module): here the flow is lost too, with the module down, and the diagnosis
+    # says it can't read K6's NC or the pump (test_unarmed_stops: the module down alone is a warning)
+    (lambda w: (setattr(w, "di_ok", False), setattr(w, "water_ok", False)), "input module"),
 ])
 def test_cooling_string_names_its_part(rig, fn, text):
     r = run_with(rig, 2, fn)

@@ -66,8 +66,10 @@ STA_BACK_REFLECTION = 3
 STA_EMISSION = 2
 
 # The lid and the E-stop, armed or not (the Dec 26 controls audit, finding C-38). A person may be at the box whenever
-# its lid is open or the E-stop is in, and neither device takes the stages' 48 V away, so the program is what stops
-# them. From the purge to the end of the build the plate is heated and the stages move without warning: an open lid is
+# its lid is open or the E-stop is in. The lid takes nothing away from the stages, so the program is what stops them;
+# the E-stop drops their 48 V contactor K8 (PR 675's wire list: K8 is fed from its NC3), and the program must then
+# notice that their positions are lost (_stages_lost). In a hold, decision 20 (c) applies instead (_held_lid_estop).
+# From the purge to the end of the build the plate is heated and the stages move without warning: an open lid is
 # a fault in these states whatever else is true. It is one in any other state too while heat is commanded, the laser
 # is armed or a stage is being moved (Supervisor.move). In COOLDOWN and VENT the heaters are off and no stage is
 # commanded, so an open lid there is logged as a warning and the gas sequence runs on.
@@ -135,6 +137,10 @@ class Supervisor:
         self.chain_test = False         # commission.chain_proof_test: the lid and the E-stop are opened on purpose
         self._t_heat = -1e9             # when HEAT_EN last went on (K1_PICKUP_S)
         self._chain_at_move = False     # the safety chain was closed as the stage move under way began (move())
+        self._hold_cold = False         # decision 20 (c): in this hold the heaters stay off until SAFETY RESET
+        self._hold_lid = False          # the lid is open in this hold: the argon and the trace sample are shut
+        self._lid_open_s = 0.0          # how long the lid has been open in this hold, all its openings together
+        self._lid_seen_t = None         # the last poll that saw it open
         self.snap: dict = {}
         self.outputs = {}
         self.stop_request: Optional[str] = None
@@ -408,8 +414,9 @@ class Supervisor:
                                    "a power cut would go unseen until the controls lose power; the state file still "
                                    "has the layer to resume from")
         if self.cfg.contacts.monitored and s.get("DI_OK") is False:
-            self._warn("DI_LINK", "the RS-485 input module (io-list P-10) isn't answering: its inputs read open, so an "
-                                  "open chain can't be named, and WATER_OK reads low")
+            self._warn("DI_LINK", "the RS-485 input module (io-list P-10) isn't answering: its inputs read open, so "
+                                  "the E-stop, the beam tube and the key can't be named (the lid and WATER_OK are on "
+                                  "the Pi's own GPIO 3 and 2)")
         if not self.chain_test:         # C-38: the lid and the E-stop count before the laser is armed too
             self._check_lid_estop(t, s)
         if self.armed:
@@ -447,34 +454,120 @@ class Supervisor:
         heats or moves anything (LID_STATES and the comment above it). Before this the chain was first asked about in
         arm(), after the heat-up and the homing, and nothing read LID_CLOSED.
 
-        The lid has its own input. The E-stop has one only where the I/O list carries ESTOP_OK (PR 510); without it
-        an E-stop shows as the heater contactor off while heat is commanded (K1_ON: the E-stop's third contact), or,
-        in a stage move begun with the safety chain closed, as the chain opening (SAFETY_OK low: the E-stop is in the
-        chain, and the safety relay holds it open until SAFETY RESET). An E-stop pressed with the heaters off, the
-        laser not armed and the chain open already (never reset, or the key off) is still not seen here.
+        The lid has its own input (GPIO 3 in PR 675's wire list). The E-stop has one only where the RS-485 input
+        module is fitted and answering (ESTOP_OK, _estop_input; decision 22); without it an E-stop shows as the heater
+        contactor off while heat is commanded (K1_ON: the E-stop's third contact), or, in a stage move begun with the
+        safety chain closed, as the chain opening (SAFETY_OK low: the E-stop is in the chain, and the safety relay
+        holds it open until SAFETY RESET). An E-stop pressed with the heaters off, the laser not armed and the chain
+        open already (never reset, or the key off) is still not seen here without the module.
 
         Each fault stops both stages, the vibrator and the heaters before it is raised (_halt), so they are stopped
-        whoever catches it: run()'s safe stop, a commissioning routine, or a person's own call to move()."""
+        whoever catches it: run()'s safe stop, a commissioning routine, or a person's own call to move(). It names the
+        open devices in PR 510's words (contacts.py) and carries them in its data, with cold=True: a hold it begins
+        starts with the heaters off (decision 20 (c)). In a hold, and in a take-up's gate, nothing is raised here
+        (_held_lid_estop)."""
+        if self.held or self._gating:
+            self._held_lid_estop(t, s)
+            return
         state = self.sm.state
+
+        def fault(text):
+            names = contacts_mod.open_contacts(s, self.cfg)
+            return self._halt(Fault(Code.INTERLOCK_OPEN, text + (". Open: " + "; ".join(names) if names else ""), t,
+                                    dict(open=names, cold=True)))
         if not s["LID_CLOSED"]:
             if state in LID_STATES or self.armed or self.heating or self.moving or self._stage_busy():
-                raise self._halt(Fault(Code.INTERLOCK_OPEN, f"lid open (LID_CLOSED low) in {state.value}: the stages "
-                                                            "and the heaters are stopped", t))
+                raise fault(f"lid open (LID_CLOSED low) in {state.value}: the stages and the heaters are stopped")
             self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is moving")
-        if not s.get("ESTOP_OK", True):
-            raise self._halt(Fault(Code.INTERLOCK_OPEN, f"E-stop pressed (ESTOP_OK low) in {state.value}: the stages "
-                                                        "and the heaters are stopped", t))
+        if self._estop_input(s) is False:
+            raise fault(f"E-stop pressed (ESTOP_OK low) in {state.value}: it drops the heater contactor K1 and the "
+                        "stages' contactor K8 itself; the stages and the heaters are stopped")
         if self.heating and not s["K1_ON"] and t - self._t_heat >= K1_PICKUP_S:
-            raise self._halt(Fault(Code.INTERLOCK_OPEN, f"heater contactor K1 is off with heat commanded, in "
-                                                        f"{state.value}: the E-stop is pressed (its third contact), "
-                                                        "or K1 or its coil supply has failed. The stages and the "
-                                                        "heaters are stopped", t))
+            raise fault(f"heater contactor K1 is off with heat commanded, in {state.value}: the E-stop is pressed (its "
+                        "third contact), or K1 or its coil supply has failed. The stages and the heaters are stopped")
         if self.moving and self._chain_at_move and not s["SAFETY_OK"] and not self.armed:
             # armed, the block after this check takes it
-            raise self._halt(Fault(Code.INTERLOCK_OPEN, f"safety chain opened (SAFETY_OK low) in a stage move in "
-                                                        f"{state.value}, the lid closed: the E-stop, the key, the "
-                                                        "beam tube or a temperature switch. The stages and the "
-                                                        "heaters are stopped", t))
+            raise fault(f"safety chain opened (SAFETY_OK low) in a stage move in {state.value}, the lid closed: the "
+                        "E-stop, the key, the beam tube or a temperature switch. The stages and the heaters are "
+                        "stopped")
+
+    def _estop_input(self, s) -> Optional[bool]:
+        """ESTOP_OK where it can be read: False pressed, True released, None with no input to read. It is on the RS-485
+        input module (io-list P-10; wire 811-1 in PR 675's list), which is optional (Contacts.monitored: decision 22,
+        --no-di on the Pi node) and can stop answering (DI_OK False: its inputs then all read open, which is the
+        DI_LINK warning and not an E-stop)."""
+        if not self.cfg.contacts.monitored or s.get("DI_OK") is False or "ESTOP_OK" not in s:
+            return None
+        return bool(s["ESTOP_OK"])
+
+    def _held_lid_estop(self, t, s) -> None:
+        """Decision 20, option (c) (Sterling, 2026-12-31; audit-dec26/recheck/c38-fable-check.md §4). In a hold the
+        lid, the E-stop and K1 don't end the build: the hold keeps it, and the heaters go off and stay off until the
+        resume's SAFETY RESET (_hold_cold), whatever the box's O2. What switches them off: the lid open; ESTOP_OK low;
+        K1 off with heat commanded past its pickup time (K1_PICKUP_S, as in the main check); and, with no E-stop
+        input, the safety chain open while the heaters are off (K1 can't show an E-stop then, and the safety relay
+        holds the chain open until SAFETY RESET, so one pressed and released is still seen). A stage on its way is
+        stopped. With the lid open long enough the argon and the trace sample are shut (_hold_gas). In a take-up's gate
+        (_await_gate) nothing heats: a stage on its way is stopped, and the gate waits for SAFETY RESET."""
+        lid_open = not s["LID_CLOSED"]
+        estop = self._estop_input(s)
+        if (lid_open or estop is False) and self._stage_busy():
+            self._stop_stages()
+        if not self.held:
+            return
+        why = []
+        if lid_open:
+            why.append("the lid is open")
+        if estop is False:
+            why.append("the E-stop is pressed")
+        if self.heating and not s["K1_ON"] and t - self._t_heat >= K1_PICKUP_S:
+            why.append("K1 is off with heat commanded (the E-stop, or K1 or its coil supply)")
+        if estop is None and not self.heating and not s["SAFETY_OK"]:
+            why.append("the safety chain is open and there is no E-stop input to say whether the E-stop is in")
+        if why or (self._hold_cold and (self.heating or self.outputs.get("HEAT_EN"))):
+            self._go_cold("; ".join(why) or "an earlier off didn't reach the heaters")
+        self._hold_gas(t, lid_open)
+
+    def _go_cold(self, why: str) -> None:
+        """Decision 20 (c): the heaters off now, and kept off in this hold until the resume's SAFETY RESET (HEAT_EN
+        first: heaters(False)). An off that doesn't land is tried again at the next poll (_held_lid_estop)."""
+        if not self._hold_cold:
+            self._hold_cold = True
+            self.log.event("hold", "HEAT_OFF", f"{why}: heaters off until the resume's SAFETY RESET")
+        if self.heating or self.outputs.get("HEAT_EN"):
+            try:
+                self.heaters(False)
+            except Exception as e:                               # noqa: BLE001
+                self.log.event("error", "HOLD_STEP", f"heaters off: {e}")
+
+    def _hold_gas(self, t, lid_open: bool) -> None:
+        """c38-fable-check §4: the hold's idle flow is not left running into the room for up to Hold.timeout_s while
+        the lid is open. Once it has been open for Hold.lid_gas_s in this hold (all its openings together), both argon
+        valves and the trace sample shut while it is open (the room O2 monitor still watches); once it is closed again
+        the idle flow comes back (the bleed, or the loop at rest), and the trace cell stays shut until the resume's
+        purge opens it: the box has had air in it. A lid lifted for less than that keeps the box inert, and the scan
+        board's permit, which needs the sample valve open, stays latched."""
+        if lid_open:
+            if self._lid_seen_t is not None:
+                self._lid_open_s += t - self._lid_seen_t
+            self._lid_seen_t = t
+        else:
+            self._lid_seen_t = None
+        if lid_open and not self._hold_lid and self._lid_open_s >= self.cfg.hold.lid_gas_s:
+            self._hold_lid = True
+            for name in ("ARGON", "ARGON_LOW", "TRACE_SAMPLE"):
+                try:
+                    self.set_out(name, False)
+                except Exception as e:                           # noqa: BLE001
+                    self.log.event("error", "HOLD_STEP", f"{name} off: {e}")
+            self.log.event("hold", "ARGON_OFF", f"the lid has been open {self._lid_open_s:.0f} s in this hold: the argon "
+                                                "and the trace sample are shut until it is closed again")
+        elif not lid_open and self._hold_lid:
+            self._hold_lid = False
+            self.set_out("ARGON", False)
+            self.set_out("ARGON_LOW", True)
+            self.log.event("hold", "ARGON_IDLE", "the lid is closed again: the idle flow is back on; the trace cell "
+                                                 "opens in the resume's purge")
 
     def _stage_busy(self) -> bool:
         """A stage on its way that move() did not start: a homing or a jog sent straight to the axis, as on a
@@ -492,14 +585,21 @@ class Supervisor:
     def _halt(self, fault: Fault) -> Fault:
         """C-38 recheck: the stages, the vibrator and the heaters stopped now, for a lid or E-stop fault about to be
         raised; the state and the log are left to whoever catches it. Returns the fault."""
-        for name, fn in (("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
-                         ("vibrator off", lambda: self.set_out("VIBRATOR", False)),
+        self._stop_stages("HALT_STEP")
+        for name, fn in (("vibrator off", lambda: self.set_out("VIBRATOR", False)),
                          ("heaters off", lambda: self.heaters(False))):
             try:
                 fn()
             except Exception as e:                               # noqa: BLE001
                 self.log.event("error", "HALT_STEP", f"{name}: {e}")
         return fault
+
+    def _stop_stages(self, code: str = "HOLD_STEP") -> None:
+        for name, fn in (("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop)):
+            try:
+                fn()
+            except Exception as e:                               # noqa: BLE001
+                self.log.event("error", code, f"{name}: {e}")
 
     def _check_sta(self, t, sta: int, ready: bool = True):
         if sta & (1 << STA_BACK_REFLECTION):
@@ -1036,7 +1136,7 @@ class Supervisor:
         ohm = s.get("module_ohm", float("nan"))
         if ohm is None or math.isnan(ohm):
             if self.cfg.motion.drive == "byu-screw":
-                raise Fault(Code.MODULE_MISMATCH, f"no module ID reading (MCC 128 channel 6): on the BYU drive the "
+                raise Fault(Code.MODULE_MISMATCH, f"no module ID reading (MCC 128 channel 7): on the BYU drive the "
                                                   f"{want.name} must identify itself", t)
             self.log.event("warning", "MODULE_ID", f"module ID not wired: trusting the recipe's bed ({want.bed})")
             return
@@ -1597,6 +1697,12 @@ class Supervisor:
         """Hold: the beam off and the list stopped, the stages and the vibrator stopped, the PicoScope stopped, the argon
         at the idle flow (the loop at rest), the heaters on while O2 < Hold.heat_max_ppm; then wait for a person.
 
+        Decision 20 (c): the lid open, the E-stop pressed or K1 off with heat commanded switch the heaters off for the
+        rest of the hold, until the resume's SAFETY RESET (_held_lid_estop), and a hold one of them began starts that
+        way, HEAT_EN never written on (c38-fable-check §4). So does one the Pi's link began, and the Pi lost in a hold:
+        the lid and the E-stop can't be seen without it. A lid left open past Hold.lid_gas_s shuts the argon and the
+        trace sample (_hold_gas).
+
         Returns once a resume has been asked for (`python -m ftctl resume`, or request_resume()) and finished by hand at
         the machine: the key turned off, so SAFETY_OK and LASER_PS_ACTIVE both read low, then the chain closed again
         with SAFETY RESET (_gate_step). Only then does anything move, heat up or emit again; arm() then asks for LASER
@@ -1647,6 +1753,13 @@ class Supervisor:
                                           f"({emoff['error']!r}), so the build ends instead ({f.code.value}: "
                                           f"{f.message})", self.clock.now())
         self.held = True
+        self._hold_cold = self._hold_lid = False
+        self._lid_open_s, self._lid_seen_t = 0.0, None
+        names = f.data.get("open") or []
+        if f.data.get("cold") or "the lid is open" in names or "the E-stop is pressed" in names:
+            self._go_cold(f"{f.code.value} (the lid, the E-stop or K1) began the hold")
+        elif f.code == Code.IO_LINK_LOST:
+            self._go_cold("the Pi isn't answering, so the lid and the E-stop can't be seen")
         if self.sm.state != S.HELD:
             self.sm.go(S.HELD, f"{f.code.value} on layer {k}")
         rec = dict(layer=k, code=f.code.value, message=f.message, t_start=round(t0, 3), next_layer=nxt)
@@ -1673,7 +1786,9 @@ class Supervisor:
                 except Fault as e2:
                     if e2.code != Code.IO_LINK_LOST:
                         raise
-                    lost_since = lost_since if lost_since is not None else now
+                    if lost_since is None:          # the lid and the E-stop can't be seen: heaters off at its start
+                        lost_since = now
+                        self._go_cold("the Pi isn't answering, so the lid and the E-stop can't be seen")
                     if now - lost_since > h.link_wait_s:
                         raise
                 self._run_due()
@@ -1718,6 +1833,7 @@ class Supervisor:
             rec["t_end"] = round(self.clock.now(), 3)
             rec["s"] = round(rec["t_end"] - t0, 3)
         self.held = False
+        self._hold_cold = self._hold_lid = False        # the chain closed by hand: SAFETY RESET (_gate_step)
         self._chain_watch = True
         self._clear_request_file()
         self._save_state("resuming", remaining, fault=f)
@@ -1791,9 +1907,11 @@ class Supervisor:
         self.log.event("hold", "RESUME", f"layer {k}: the chain closed by hand at the machine")
 
     def _hold_heaters(self) -> None:
-        """In a hold: the heaters on only while the box's O2 (the percent sensor) is under Hold.heat_max_ppm."""
-        o2 = self.snap.get("o2_pct", float("nan"))
-        ppm = o2 * 1e4 if o2 is not None and math.isfinite(o2) else float("inf")
+        """In a hold: the heaters on only while the box's O2 is under Hold.heat_max_ppm (_hold_o2_ppm), and never after
+        the lid, the E-stop, K1 or a lost Pi until the resume's SAFETY RESET (decision 20 (c): _hold_cold)."""
+        if self._hold_cold:
+            return
+        ppm = self._hold_o2_ppm()
         lim = self.cfg.hold.heat_max_ppm
         if self.heating and ppm > lim:
             self.heaters(False)
@@ -1802,6 +1920,22 @@ class Supervisor:
             self.heaters(True)
             self._block_offset()
             self.log.event("hold", "HEAT_ON", f"O2 {ppm:.0f} ppm in the hold: heaters on")
+
+    def _hold_o2_ppm(self) -> float:
+        """The box's O2 in a hold, in ppm: the percent sensor's; without it (Gas.pct_fitted False: decision 5 is open)
+        the trace cell's while it samples, has settled and reads under the top of its range. Otherwise unknown (inf),
+        and the heaters stay off. (PR 510's hold read the percent sensor alone: on --no-pct its open channel, NaN,
+        kept the heaters off in every hold.)"""
+        g = self.cfg.gas
+        if g.pct_fitted:
+            o2 = self.snap.get("o2_pct", float("nan"))
+            return o2 * 1e4 if o2 is not None and math.isfinite(o2) else float("inf")
+        ppm = self.snap.get("o2_ppm", float("nan"))
+        if (not self.outputs.get("TRACE_SAMPLE") or self._trace_t is None
+                or self.clock.now() - self._trace_t < g.trace_settle_s
+                or ppm is None or not math.isfinite(ppm) or ppm >= 0.99 * g.analyzer_range_ppm):
+            return float("inf")
+        return ppm
 
     def _reassert_outputs(self) -> None:
         """The Pi is back after a link loss in a hold: write each output as last set. The vibrator only ever goes off
@@ -1910,8 +2044,9 @@ class Supervisor:
             if makeup and fault.code != Code.ROOM_O2_LOW:
                 steps += [("boost off", lambda: self.set_out("ARGON", False)),
                           ("bleed on", lambda: self.set_out("ARGON_LOW", True))]
-        if fault.code != Code.IO_LINK_LOST:
-            steps.append(("heaters off", lambda: self.heaters(False)))
+        # the heaters off on a lost link too: HEAT_EN's write may fail (the Pi's watchdog drops it), but the two
+        # controllers are on the PC's own port and stop their loops
+        steps.append(("heaters off", lambda: self.heaters(False)))
         if fault.code == Code.ROOM_O2_LOW:
             steps += [("argon off", lambda: self.set_out("ARGON", False)),
                       ("argon low off", lambda: self.set_out("ARGON_LOW", False))]
@@ -1924,6 +2059,7 @@ class Supervisor:
                 self.log.event("error", "SAFE_STOP_STEP", f"{name}: {e}")
         self.armed = False
         self.held = False
+        self._hold_cold = self._hold_lid = False
         self._chain_watch = False
         if self._plan is not None and self.sm.state not in (S.DONE, S.COOLDOWN, S.VENT, S.SAFE_TO_OPEN):
             # issue 490: mid-build, so the state file says which layer to redo (python -m ftctl resume). A layer
