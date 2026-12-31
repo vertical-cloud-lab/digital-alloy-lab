@@ -35,6 +35,7 @@ import time
 import zlib
 from typing import Callable, Dict, List, Optional
 
+from ..modules import ohm_from_volts
 from .interfaces import ANALOG, INPUTS, OUTPUTS, TEMPS, Camera, HeaterZone, IoNode
 
 # BCM numbers. Outputs drive a ULN2803A into 24 V DIN-rail interface relays (active high); inputs come from an
@@ -61,6 +62,9 @@ MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_
 # #426: the loop's two switches have no GPIO left, so each 24 V contact reaches a spare MCC 128 channel through a
 # 33k/10k divider (24 V -> 5.6 V; open -> 0 V): high = closed (io-list G-11, G-12)
 DI_CHANNELS = {"LOOP_FLOW_OK": 3, "BOX_P_OK": 4}
+# Issue 544: the build module's ID resistor (modules.py), from the drive carriage's plug: the Pi's 3.3 V through 10 kOhm
+# to the ID pin, the module's 1 % resistor to ground, read on the MCC 128's spare channel 6 (io-list M-01)
+ID_CHANNEL = 6
 DI_THRESHOLD_V = 2.5
 OPEN_TC = -9999.0
 
@@ -292,6 +296,7 @@ class PiIoNode(IoNode):
         except Exception:                                # noqa: BLE001
             sup = nan
         out.update(room_C=float(room[0]), room_rh_pct=float(room[1]), loop_supply_C=sup)
+        out["module_ohm"] = ohm_from_volts(self.volt_reader(ID_CHANNEL))
         return out
 
     def capture(self, binning=None):

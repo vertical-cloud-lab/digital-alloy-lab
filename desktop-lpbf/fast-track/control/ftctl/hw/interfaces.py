@@ -22,8 +22,10 @@ MONITOR_INPUTS = ("ESTOP_OK", "LID_CLOSED", "TUBE_CLOSED", "KEY_ON", "WATER_OK",
 TEMPS = ("window", "beam_tube", "box_air", "stage")
 ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C",   # h2o_fp_C: the loop's dew-point transmitter (#426); NaN
                                                            # without it
-          "room_C", "room_rh_pct", "loop_supply_C")      # issue 490: the SHT45 (room air) and the chilled-water loop
+          "room_C", "room_rh_pct", "loop_supply_C",      # issue 490: the SHT45 (room air) and the chilled-water loop
           # SOLO's PV (its supply after the heat exchanger); NaN when not fitted or not answering
+          "module_ohm")                                    # issue 544 (modules.py): the build module's ID resistor;
+                                                           # NaN where it isn't wired
 
 
 class ScanCardError(RuntimeError):

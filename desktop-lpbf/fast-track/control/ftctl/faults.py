@@ -45,6 +45,7 @@ class Code(str, Enum):
     POWER_LOST = "POWER_LOST"           # the UPS is on battery: mains is gone
     HOLD_TIMEOUT = "HOLD_TIMEOUT"       # a held build not resumed in Hold.timeout_s
     OPERATOR_HOLD = "OPERATOR_HOLD"     # a person held the build between layers (an argon cylinder change)
+    MODULE_MISMATCH = "MODULE_MISMATCH"  # issue 544: the build module in the machine doesn't suit the recipe
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -183,6 +184,13 @@ TABLE = {
     Code.OPERATOR_HOLD: ("a person asks for a hold (request_hold: an argon cylinder change, a look at the bed)",
                          "between layers: the scan under way finishes, then hold (Config.hold.enabled); with holds "
                          "off, a warning and nothing else (request_stop ends a build)", "-"),
+    Code.MODULE_MISMATCH: ("issue 544 (modules.py), before the purge: the build module's plug (its ID resistor on MCC 128 "
+                           "channel 6) names another module than the recipe's bed, reads open (none plugged in) or no "
+                           "known value, or reads nothing on the BYU screw drive, whose piston window depends on the "
+                           "module; or the recipe is taller than the module builds",
+                           "nothing moves or heats: the run stops before the purge",
+                           "each plate's own stroke: driven past it, the plate lands on its port plate at the drive's "
+                           "thrust and the closed-loop driver's position alarm stops the motor"),
 }
 
 

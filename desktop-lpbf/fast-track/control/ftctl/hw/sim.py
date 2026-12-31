@@ -27,6 +27,7 @@ from dataclasses import replace
 from typing import Callable, Dict, List, Optional, Set
 
 from ..config import Config, frost_point_C
+from ..modules import MODULES
 from ..scanprog import layer_time
 from ..stroke import error_for_load
 from .interfaces import ANALOG, INPUTS, OUTPUTS, Axis, Camera, HeaterZone, IoNode, Laser, Machine, Recorder, ScanCard
@@ -50,6 +51,10 @@ class SimWorld:
         self.leak_Lpm = g.floor_ppm * g.build_flow_Lpm / (g.air_o2_ppm - g.floor_ppm)
         self.extra_leak_Lpm = 0.0
         self.room_o2_pct = 20.9
+        # issue 544: the build module in the machine, by its plug's ID resistor (the recipe's bed's unless a test
+        # swaps it; NaN: the ID not wired)
+        _mod = MODULES.get(cfg.scan_field.bed or "")
+        self.module_ohm = _mod.id_ohm if _mod is not None else float("nan")
         self.argon_used_L = 0.0
         self.trace_cell_air_s = 0.0
         # #493: a box full of air is purged through G9's low diffuser (nozzle off, the top vent open) until it first
@@ -407,8 +412,9 @@ class SimLaser(Laser):
 class SimAxis(Axis):
     def __init__(self, world: SimWorld, name: str, travel: float, vmax: float, amax: float, pos: float = 0.0,
                  thrust_N: float = 100.0, load_N: float = 0.0, full_step_um: float = float("nan"),
-                 count_um: float = float("nan")):
+                 count_um: float = float("nan"), home_pos: float = 0.0):
         self.w = world
+        self.home_pos = home_pos          # where its home switch is: 0 (the Zabers), or the top (the BYU screw drive)
         self.thrust_N = thrust_N          # continuous thrust at full run current (Zaber specs)
         self.load_N = load_N              # drag + weight it must overcome (estimate)
         self.full_step_um = full_step_um  # issue 490: the load angle's scale (ftctl/stroke.py)
@@ -474,7 +480,7 @@ class SimAxis(Axis):
         return max(round(e), 0) * self.count_um
 
     def home(self, wait=True):
-        self.move_abs(0.0, self.vmax / 2, self.amax, wait=wait, _homing=True)
+        self.move_abs(self.home_pos, self.vmax / 2, self.amax, wait=wait, _homing=True)
         self.homed = True
         self._flags.discard("WR")
 
@@ -692,7 +698,8 @@ class SimIo(IoNode):
         w = self.w
         nan = float("nan")
         return {"o2_ppm": nan if "o2_ppm" in w.loops_broken else min(w.o2_reading, w.cfg.gas.analyzer_range_ppm),
-                "o2_pct": nan if "o2_pct" in w.loops_broken else w.o2_pct_reading,
+                "o2_pct": (nan if "o2_pct" in w.loops_broken or not w.cfg.gas.pct_fitted     # issue 544: G6 later
+                           else w.o2_pct_reading),
                 "room_o2_pct": nan if "room_o2_pct" in w.loops_broken else w.room_o2_pct,
                 "h2o_fp_C": (frost_point_C(w.h2o) if w.cfg.gas.loop and "h2o_fp_C" not in w.loops_broken
                              else nan),       # the dew-point transmitter comes with the loop
@@ -700,7 +707,8 @@ class SimIo(IoNode):
                 "room_C": w.room_C if w.cfg.cooling.room_sensor and w.sht45_ok else nan,
                 "room_rh_pct": w.room_rh_pct if w.cfg.cooling.room_sensor and w.sht45_ok else nan,
                 "loop_supply_C": (w.loop_supply_C if w.cfg.cooling.water_loop and w.cfg.cooling.supply_from_solo
-                                  and w.loop_solo_ok else nan)}
+                                  and w.loop_solo_ok else nan),
+                "module_ohm": w.module_ohm}   # issue 544: the build module's ID resistor
 
 class SimCamera(Camera):
     """The layer camera. For 'powder' it hands over a synthetic frame of the fresh spread (ftctl/spread.py) when the
@@ -776,7 +784,15 @@ def make_sim_machine(cfg: Config, clock, timing: dict, seed: int = 1, recorder: 
     m = cfg.motion
     th = cfg.thermal
     io = SimIo(w)
-    if cfg.stages.piston == "screw":            # issue 544: the BYU-built screw piston on its Teensy (hw/stepdir.py)
+    if m.drive == "byu-screw":
+        # issue 544 (PR 562): the BYU screw drive with swappable modules, 150 mm, homes up to a switch at its top
+        # (build-modules/README.md): its home at the bottom would drive a shallow module's plate 130 mm under its well.
+        # PR 510's Teensy firmware (hw/stepdir.py, firmware/steppiston) homes down, so the real backend can't run this
+        # drive yet (machine.py refuses it); the simulation keeps PR 562's model. It starts where the X-VSR20A's 8.0 mm
+        # would put the plate.
+        piston = SimAxis(w, "piston", m.piston_travel_mm, 48.0, m.piston_accel, pos=m.piston_build_start_mm - 7.5,
+                         thrust_N=100.0, load_N=23.0, home_pos=m.piston_travel_mm)
+    elif cfg.stages.piston == "screw":          # issue 544: the BYU-built screw piston on its Teensy (hw/stepdir.py)
         from .stepdir import FakeController, FakeLink, StepDirAxis
         sc = replace(cfg.screw, travel_mm=m.piston_travel_mm)
         # a stream of its own: how often ftctl reads the controller (each ? draws the scale's noise) mustn't change the

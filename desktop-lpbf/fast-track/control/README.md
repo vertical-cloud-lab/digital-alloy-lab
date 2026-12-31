@@ -46,7 +46,7 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   the two buttons, EMON and LASERON from every reachable state), never emits with a contact open, and none of 16
   single faults (a stuck contact, a welded output) leaves the beam on.
 - **The supervisor runs the whole build** (purge → heat → home → arm → layer loop → cool → vent → safe to open), with
-  32 fault codes, each tested to end in a safe stop or a hold, and one log on one time base (HDF5). Every device has a
+  33 fault codes, each tested to end in a safe stop or a hold, and one log on one time base (HDF5). Every device has a
   simulated backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build
   (500 layers) in 13 s.
 - **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 3.6 min, ready at 17.2 min (the
@@ -97,7 +97,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop; the closed-loop release of each layer (§12) |
 | `envelope.py` | the closed-loop envelope (signed, hashed, narrowed never widened), the planner's proposals and their check (§12) |
 | `states.py` | the 19 states (HELD added for issue 490, §14.1) and the only transitions allowed between them |
-| `faults.py` | the 32 fault codes with how each is detected, what the supervisor does, and what acts without it |
+| `faults.py` | the 33 fault codes with how each is detected, what the supervisor does, and what acts without it |
 | `config.py` | every parameter with its source or "estimate" |
 | `scanprog.py` | reads the process worker's NPZ; RTC5 list timing (10 µs clock, delays) per layer |
 | `logger.py` | events as JSON lines while running; samples, layers, events, markers and the `/control` record in one HDF5 at the end |
@@ -145,6 +145,19 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 - **End of a build.** EMOFF, heaters off, argon at the hold flow until the plate is < 60 °C. Then argon off, trace cell
   isolated, air in through the inlet filter at ~10 L/min until the percent sensor reads ≥ 19.5 % (NIST AMMT's rule),
   then SAFE TO OPEN.
+- **Without the percent sensor** (`Gas.pct_fitted` False, `--no-pct`; issue 544). The $35,000 plan defers the
+  percent sensor (G6) until after the first coupons, so FT-1 as bought runs this way:
+  - its open 4-20 mA channel isn't a lost signal;
+  - the trace cell opens 103 s into the purge, when even the diffuser's displacement purge leaves the box at the top
+    of the cell's range, and it must then read at least 2,000 ppm or the run stops with O2_HIGH (a working cell
+    sealed in argon reads about 5,600 ppm);
+  - the heaters and the tall module's flush wait for the cell's settled, in-range reading;
+  - the vent runs a fixed 28 min (`Gas.timed_vent_s`) and then gives SAFE TO OPEN.
+
+  The cost: on a purge that mixes rather than displaces, the cell may see 5-13 % for a few minutes (about 6 min
+  above 2 % on the recirculating loop's simulated purge, so fit G6 with the loop)
+  ([`build-modules/README.md`](../build-modules/README.md#ftctl-changes-for-a-swap-done-tested)). Tests:
+  `tests/test_no_pct.py`.
 - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.
@@ -205,6 +218,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | POWER_LOST | the UPS's on-battery signal (NUT's OB flag, or the relay card's contact, io-list U-01): mains is gone (§14.2) | the laser, the pump and the heater supply are off the UPS, so emission and heating stop |
 | HOLD_TIMEOUT | a held build not resumed within 10 h (§14.1) | - |
 | OPERATOR_HOLD | a person asks for a hold between layers, for an argon cylinder change or a look at the bed (§14.1) | - |
+| MODULE_MISMATCH | before the purge (issue 544, `ftctl/modules.py`): the build module's ID resistor (MCC 128 channel 6) names another module than the recipe's bed, reads open or no known value, or reads nothing on the BYU screw drive; or the recipe is taller than the module builds (tested in `tests/test_modules.py`) | each plate's own stroke: driven past it, the plate lands on its port plate and the closed-loop driver's position alarm stops the motor |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at

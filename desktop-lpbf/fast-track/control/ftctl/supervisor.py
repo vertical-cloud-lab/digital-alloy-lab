@@ -53,6 +53,7 @@ from .hw.interfaces import Machine, ScanCardError
 from .logger import BuildLog
 from .hw.sht45 import dew_point_C
 from .runlock import RunLock, write_durably
+from .modules import MODULES, module_for_ohm, powder_plan
 from .scanprog import ScanProgram
 from .states import LAYER, S, StateMachine
 from .stroke import StrokeWatch
@@ -195,6 +196,7 @@ class Supervisor:
         self._field_checked = None
         self._br_checked = None
         self._rules_checked = None
+        self._module_checked = None
         self._oneshots = []                                     # [(t, fn)]: after()
         self.log.control_attrs["envelopes"] = "[]"
         self.log.control_attrs["mode"] = "0"
@@ -360,9 +362,10 @@ class Supervisor:
             raise Fault(Code.OPERATOR_STOP, "abort requested", t)
         if not s["ROOM_O2_OK"] or s["room_o2_pct"] < g.room_alarm_pct:
             raise Fault(Code.ROOM_O2_LOW, f"room O2 {s['room_o2_pct']:.1f} %", t)
-        # a broken 4-20 mA loop reads NaN (below 3.6 mA): never treat a lost O2 signal as a good one
+        # a broken 4-20 mA loop reads NaN (below 3.6 mA): never treat a lost O2 signal as a good one. Without the
+        # percent sensor (Gas.pct_fitted False, issue 544) its channel is open by design: the trace cell stands in
         lost = [(k, c) for k, c in (("room_o2_pct", Code.ROOM_O2_LOW), ("o2_pct", Code.O2_HIGH))
-                if s[k] is None or math.isnan(s[k])]
+                if (k != "o2_pct" or g.pct_fitted) and (s[k] is None or math.isnan(s[k]))]
         if self.outputs.get("TRACE_SAMPLE") and (s["o2_ppm"] is None or math.isnan(s["o2_ppm"])):
             lost.append(("o2_ppm", Code.O2_HIGH))
         if lost:
@@ -846,21 +849,38 @@ class Supervisor:
             self.set_out("ARGON_LOW", False)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
+        # issue 544: without the percent sensor (Gas.pct_fitted False, G6 later) the trace cell opens on time
+        t_open = None if g.pct_fitted else t0 + g.timed_trace_open_s()
+        opened = {"here": False}
+
+        def box_pct():
+            """The box's O2 in %: the percent sensor's, or without it the trace cell's once it has sampled for
+            trace_settle_s (NaN before that; inf at the top of its range, which only says 'at least that')."""
+            if g.pct_fitted:
+                return self.snap["o2_pct"]
+            if self._trace_t is None or self.clock.now() - self._trace_t < g.trace_settle_s:
+                return math.nan
+            ppm = self.snap["o2_ppm"]
+            return math.inf if ppm >= 0.99 * g.analyzer_range_ppm else ppm / 1e4
 
         def purged():
-            pct = self.snap["o2_pct"]
-            if not self.outputs.get("TRACE_SAMPLE") and pct < g.trace_open_below_pct:
+            now = self.clock.now()
+            pct = box_pct()
+            if not self.outputs.get("TRACE_SAMPLE") and (pct < g.trace_open_below_pct if g.pct_fitted
+                                                         else now >= t_open):
                 self.set_out("TRACE_SAMPLE", True)      # the trace cell sees the box only once it is near its range
-                self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %")
+                opened["here"] = True
+                self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %" if g.pct_fitted else
+                               f"trace O2 cell sampling {now - t0:.0f} s into the purge (no percent sensor: on time)")
             if self.cfg.overlap_heat_with_purge and not self.heating and pct * 1e4 < g.heat_below_ppm:
                 self.heaters(True)
             if not self.outputs.get("TRACE_SAMPLE", False):
                 return False
-            now = self.clock.now()
             if self._trace_t is None:                   # opened before this purge (run(startup=False) and the like)
                 self._trace_t = now
-            if self._trace_open_ppm is None:            # the box as the cell opened, by the percent sensor
-                self._trace_open_ppm = pct * 1e4
+            if self._trace_open_ppm is None:            # the box as the cell opened: by the percent sensor, or
+                # without it the least the fastest purge leaves then (the top of the cell's range)
+                self._trace_open_ppm = pct * 1e4 if g.pct_fitted else g.analyzer_range_ppm
             elif now > self._trace_t:                   # the cell's readings since it opened
                 self._trace_max = max(self._trace_max or 0.0, self.snap["o2_ppm"])
             # a cell left sealed in argon reads low at first: its reading counts only after trace_settle_s of sampling
@@ -868,13 +888,31 @@ class Supervisor:
                 return False
             # and it must have shown the box: one that opens on a purge from air (~1.5 %) rises toward its range. If
             # it never rose, it isn't sampling (the valve, its relay, the line): a lost signal, never a good one
-            if (self._trace_open_ppm >= 0.5 * g.trace_open_below_pct * 1e4
-                    and (self._trace_max or 0.0) < 0.5 * min(self._trace_open_ppm, g.analyzer_range_ppm)):
+            if g.pct_fitted:
+                blind = (self._trace_open_ppm >= 0.5 * g.trace_open_below_pct * 1e4
+                         and (self._trace_max or 0.0) < 0.5 * min(self._trace_open_ppm, g.analyzer_range_ppm))
+                seen = f"on a box at {self._trace_open_ppm / 1e4:.2f} % (the percent sensor)"
+            else:                                       # opened on time, when the box is surely at its range or above
+                blind = opened["here"] and (self._trace_max or 0.0) < g.trace_rise_ppm
+                seen = (f"{t_open - t0:.0f} s into the purge, when even the fastest purge leaves the box at about "
+                        f"{g.analyzer_range_ppm / 1e4:.1f} % (no percent sensor)")
+            if blind:
                 raise Fault(Code.O2_HIGH, f"the trace O2 cell read at most {self._trace_max or 0.0:.0f} ppm in the "
-                                          f"{now - self._trace_t:.0f} s since its sample valve opened on a box at "
-                                          f"{self._trace_open_ppm / 1e4:.2f} % (the percent sensor): it isn't seeing "
-                                          "the box (the sample valve, its relay or the sample line)", now)
+                                          f"{now - self._trace_t:.0f} s since its sample valve opened {seen}: it "
+                                          "isn't seeing the box (the sample valve, its relay or the sample line)", now)
             return self.snap["o2_ppm"] < g.o2_start_ppm
+
+        mod = self.module()
+        if mod is not None and mod.deadleg_strokes:     # issue 544: the tall Ø40's tube, while the plate is bare
+            # once the box is mostly argon: each up-stroke then draws the box's argon under the plate. Stroked at
+            # the start of the purge, the tube would end near the box's O2 of that moment (about 10 % after 30 s).
+            # purged() runs meanwhile: it opens the trace cell, which tells the box's O2 without the percent sensor
+            if not self.wait_until(lambda: purged() or box_pct() < g.deadleg_below_pct, g.purge_timeout_s, poll=0.5):
+                pct = box_pct()
+                at = f"at {pct:.2f} %" if math.isfinite(pct) else "the trace cell not yet in its range"
+                raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.deadleg_below_pct:.1f} % for the tall module's "
+                                             f"flush in {g.purge_timeout_s:.0f} s ({at})", self.clock.now())
+            self.flush_deadleg(mod)
 
         if not self.wait_until(purged, g.purge_timeout_s, poll=0.5):
             raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.o2_start_ppm:.0f} ppm in {g.purge_timeout_s:.0f} s "
@@ -911,14 +949,7 @@ class Supervisor:
         self.poll()                     # C-38: the lid and the E-stop are asked about before the stages are commanded
         if resume_layer is not None and self._drift_api() and self._recoater_homed:
             self._recoater_drift("before the resume's home", judge=False)
-        for ax in (self.m.piston, self.m.recoater):
-            try:
-                ax.home(wait=False)
-            except RuntimeError as e:                   # the controller refused the home (hw/stepdir.py: ER ...)
-                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
-        self._recoater_homed = True
-        if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
-            raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
+        self.home_stages()
         self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
         self._piston_up(z0)
         self.times["home_s"] = self.clock.now() - t2
@@ -963,6 +994,75 @@ class Supervisor:
         finally:
             if check:
                 ax.set_run_current(1.0)
+
+    def home_stages(self) -> None:
+        """Both stages to their home switches. The BYU screw drive (issue 544) homes up, to a switch at the top of its
+        150 mm: at its bottom a shallow module's plate would be 130 mm under its well and the tall Ø40's in its gland
+        cap. Homing up lifts the plate 5 mm over the powder plane, so the recoater homes first and is clear of it."""
+        def home(ax):
+            try:
+                ax.home(wait=False)
+            except RuntimeError as e:                   # the controller refused the home (hw/stepdir.py: ER ...)
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
+
+        if self.cfg.motion.drive == "byu-screw":
+            home(self.m.recoater)
+            if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
+                raise Fault(Code.STAGE_FAULT, "recoater homing overran 60 s", self.clock.now())
+            home(self.m.piston)
+        else:
+            home(self.m.piston)
+            home(self.m.recoater)
+        self._recoater_homed = True
+        if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
+            raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
+
+    def module(self):
+        """The build module the recipe's bed needs (modules.MODULES), or None (S2: no bed)."""
+        return MODULES.get(self.cfg.scan_field.bed or "")
+
+    def check_module(self) -> None:
+        """Issue 544: the module in the machine is the recipe's, by its plug's ID resistor, before anything moves or
+        heats. A node without the ID wired reads NaN: trusted on the X-VSR20A (20 mm, every module's whole stroke),
+        refused on the BYU screw drive, whose piston window depends on knowing the module."""
+        want = self.module()
+        if want is None:
+            return
+        t = self.clock.now()
+        try:                            # the I/O node alone, not poll(): its stage check would fault on a latch that
+            s = dict(self.m.io.snapshot())      # startup() clears first (PR 510's issue 490 review), and the lid and the
+        except Exception as e:                  # rest are asked about at startup's first poll, before anything moves
+            raise Fault(Code.IO_LINK_LOST, f"Pi I/O node: {e}", t)               # noqa: BLE001
+        ohm = s.get("module_ohm", float("nan"))
+        if ohm is None or math.isnan(ohm):
+            if self.cfg.motion.drive == "byu-screw":
+                raise Fault(Code.MODULE_MISMATCH, f"no module ID reading (MCC 128 channel 6): on the BYU drive the "
+                                                  f"{want.name} must identify itself", t)
+            self.log.event("warning", "MODULE_ID", f"module ID not wired: trusting the recipe's bed ({want.bed})")
+            return
+        got = module_for_ohm(ohm)
+        if got is None:
+            raise Fault(Code.MODULE_MISMATCH, "no module plugged in: the ID reads open" if math.isinf(ohm) else
+                        f"module ID {ohm:.0f} ohm is no known module", t)
+        if got.bed != want.bed:
+            raise Fault(Code.MODULE_MISMATCH, f"the {got.name} is in the machine; the recipe is for the {want.name}", t)
+        self.log.event("info", "MODULE", f"{got.name} (ID {ohm:.0f} ohm)")
+
+    def flush_deadleg(self, mod) -> None:
+        """Issue 544 (modules.py): in the purge, with the plate bare and the box below Gas.deadleg_below_pct, stroke
+        it through its whole travel so the air left in the tall module's tube under it after a swap goes out through
+        the rope wiper into the box being purged. The stages home first (HOME homes them again hot), and the recoater
+        parks clear of the plate."""
+        mo = self.cfg.motion
+        t0 = self.clock.now()
+        self.log.event("info", "DEADLEG", f"{mod.deadleg_strokes} flush strokes of the {mod.name}'s plate, "
+                                          f"{mo.piston_min_mm:.1f}-{mo.piston_build_start_mm - 1.0:.1f} mm")
+        self.home_stages()
+        self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
+        for _ in range(mod.deadleg_strokes):
+            self.move(self.m.piston, mo.piston_min_mm, mo.deadleg_speed)
+            self.move(self.m.piston, mo.piston_build_start_mm - 1.0, mo.deadleg_speed)
+        self.times["deadleg_s"] = self.clock.now() - t0
 
     def arm(self) -> None:
         """Operator closes the chain (SAFETY RESET) and starts the laser's supply (LASER START); then EMON. Issue 490:
@@ -1262,7 +1362,7 @@ class Supervisor:
         self.move(self.m.piston, z, mo.piston_step_speed, watch="step")
         self.clock.sleep(mo.settle_s)
         row["vibrator_s"] = self.spread()
-        row["t_recoat_end"] = self.clock.now()
+        row["t_recoat_end"] = t_still = self.clock.now()
         row["recoat_s"] = row["t_recoat_end"] - t_rc
         self._spread_check(k, self._photo("powder", k))
         layer, extras = self.release(k, layer)
@@ -1271,6 +1371,7 @@ class Supervisor:
             self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
             self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
             row["vibrator_s"] += self.spread("second spread (closed loop)")
+            t_still = self.clock.now()
         if extras["dwell_s"] > 0:
             self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
             self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
@@ -1290,6 +1391,10 @@ class Supervisor:
             self.set_out("ARGON", True)
             self.set_out("ARGON_LOW", False)
             self.wait_until(lambda: False, self.cfg.layer_settle_s, poll=0.1)
+        settle = self.cfg.scan_settle_s - (self.clock.now() - t_still)
+        if settle > 0:                                # issue 544: the frame's ring from the recoater's stop
+            self.wait_until(lambda: False, settle, poll=0.05)
+        row["settle_s"] = max(settle, 0.0)
         self.sm.go(S.SCAN)
         planned = scanctl.load_list(self, k, layer)
         row["planned_scan_s"] = planned["t_list"]
@@ -1771,10 +1876,19 @@ class Supervisor:
         self.set_out("ARGON_LOW", False)
         self._makeup = False            # after the argon's writes: if one fails, safe_stop shuts the boost
         self.set_out("VENT", True)
-        if not self.wait_until(lambda: self.snap["o2_pct"] * 1e4 >= g.open_o2_ppm, 3 * 3600.0, poll=2.0):
-            raise Fault(Code.O2_TIMEOUT, "vent did not reach 19.5 % O2 in 3 h", self.clock.now())
+        if g.pct_fitted:
+            if not self.wait_until(lambda: self.snap["o2_pct"] * 1e4 >= g.open_o2_ppm, 3 * 3600.0, poll=2.0):
+                raise Fault(Code.O2_TIMEOUT, "vent did not reach 19.5 % O2 in 3 h", self.clock.now())
+            why = f"O2 {self.snap['o2_pct']:.1f} %"
+        else:       # issue 544: no percent sensor (G6 later): budget-35k's timed air purge, the trace cell isolated
+            vent_s = g.timed_vent_s()
+            self.log.event("info", "TIMED_VENT", f"no percent sensor: venting {vent_s / 60:.0f} min, {g.vent_margin:g} x "
+                                                 f"the slow-mixing time to {g.open_o2_ppm / 1e4:.1f} % at "
+                                                 f"{g.vent_flow_Lpm:g} L/min")
+            self.wait_until(lambda: False, vent_s, poll=2.0)     # the faults are still checked while it runs
+            why = f"timed vent, {vent_s / 60:.0f} min (no percent sensor)"
         self.times["vent_s"] = self.clock.now() - t1
-        self.sm.go(S.SAFE_TO_OPEN, f"O2 {self.snap['o2_pct']:.1f} %, plate {self.snap['plate_C']:.0f} C")
+        self.sm.go(S.SAFE_TO_OPEN, f"{why}, plate {self.snap['plate_C']:.0f} C")
         self.set_out("BEACON", True)
         self.sm.go(S.STOPPED)
 
@@ -1867,6 +1981,26 @@ class Supervisor:
         if self._rules_checked != tuple(layers):               # the scan controller's own list rules, if it has any
             scanctl.check_program(self, layers)
             self._rules_checked = tuple(layers)
+        mod = self.module()
+        mkey = (mod, self.cfg.motion.piston_build_start_mm, self.cfg.motion.piston_min_mm, tuple(layers))
+        if mod is not None and layers and self._module_checked != mkey:
+            mo, n = self.cfg.motion, max(layers) + 1
+            room = min(mod.build_mm, mo.piston_build_start_mm - mo.piston_min_mm)
+            if n * self.prog.layer_mm > room + 1e-9:
+                raise Fault(Code.MODULE_MISMATCH, f"the recipe is {n * self.prog.layer_mm:.2f} mm tall ({n} layers); "
+                            f"the {mod.name} builds at most {room:.1f} mm", self.clock.now())
+            th = self.cfg.thermal
+            well = th.setpoint_C + max(0.0, th.block_offset_K)
+            if well > mod.max_setpoint_C + 1e-9:
+                raise Fault(Code.MODULE_MISMATCH, f"the recipe runs the {mod.name}'s well at {well:.0f} C; its FKM "
+                            f"seals (port plate T, the gland cap) allow {mod.max_setpoint_C:.0f} C", self.clock.now())
+            pp = powder_plan(mod, len(layers), self.prog.layer_mm)
+            self.log.event("recipe", "POWDER", f"{pp['dosed_g']:.0f} g dosed over {len(layers)} layers "
+                           f"({pp['lots']:.2f} of a 0.5 kg lot); the hopper holds {mod.hopper_g:.0f} g" +
+                           ("" if pp["hopper_dry_after_layer"] is None else
+                            f": it runs dry after layer {pp['hopper_dry_after_layer']}, so plan "
+                            f"{pp['refills']} refill pause(s) in a grip, not the gauge"))
+            self._module_checked = mkey
         if self.envelope is None:
             return
         key = (self.envelope.digest(), tuple(layers))
@@ -1909,6 +2043,7 @@ class Supervisor:
             self._holds_on[resume_layer] = self._holds_on.get(resume_layer, 0) + 1
         try:
             self.connect()
+            self.check_module()                            # issue 544: the module in the machine is the recipe's
             self.check_recipe(layers)                      # before the purge, the heaters and arming
             if startup and resume_layer is not None:
                 self._await_gate(resume_layer)             # a take-up: the key off and on and SAFETY RESET first
