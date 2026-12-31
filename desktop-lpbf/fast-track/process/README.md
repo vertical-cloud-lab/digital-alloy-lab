@@ -114,7 +114,10 @@ raised. Four tests in `control/tests` now run more layers, because they wait on 
 3. **Contours are cut into runs.** A contour longer than 0.8 × 67.77 ms of gate-on is cut into equal runs that
    overlap by 50 µm, and the seams move along the contour by the golden ratio each layer. Only T3's contours are long
    enough to cut: six runs of 38.9 mm (48.7 ms) each. T3 therefore passes with the board's JP2 open, and no longer
-   waits for the JP2 block.
+   waits for the JP2 block. No seam is closer than 1 mm to a corner (`scan_rules.CORNER_CLEAR_MM`, added later on
+   Dec 31): one that would be is moved along the contour, which makes that run 37.9 to 39.9 mm long. Before this, a
+   run that started or ended within 0.7 mm of a corner did so with the mirrors still turning, up to 90 µm short
+   ([`../control/program-runs.md`](../control/program-runs.md)).
 4. **Coupons.** At 30 mm the five-coupon layout doesn't clear: C's contour comes within 18.2 mm of the axis, and d's
    and e's within 24.1 mm. `out/` therefore builds a row of three 7 × 7 mm coupons: A (nominal), B (wide hatch) and C (slow)
    at x = −9, 0 and 9 mm, y 0.45–7.45 mm, 15 mm tall. `--keepout 15` writes the five-coupon layout to
@@ -175,7 +178,7 @@ now carry, so only the layout differs.
     hottest line of all is a 3.35 mm piece of B, 25 K warm at its end, at the foot where the other half of its line
     has just ended.
   - Rungs: at most 7 K, against 15 K before (the lines are farther apart now).
-  - T3: under 3 K between hatch lines. Each contour run starts at most 13 K warm on the end of the run before it,
+  - T3: under 3 K between hatch lines. Each contour run starts at most 12 K warm on the end of the run before it,
     at Ke 7.6.
 - **The ends with sky-writing:** [§The ends](#the-ends-with-sky-writing-dec-31), next.
 - **Where marks meet:**
@@ -183,7 +186,7 @@ now carry, so only the layout differs.
     58 µm past its end, so the two melt into each other with 86–126 µm of overlap, allowing ±10 µm on each end. No
     gap.
   - Contour seams: T3's 12 seams overlap 50 µm, and the run before reaches 55 µm past its end, so 85–125 µm melts
-    twice at each seam, at most 13 K warm.
+    twice at each seam, at most 12 K warm.
   - Hatch ends land 0.13–0.15 mm in from the outline, inside the contour's pool (0.007–0.153 mm from it), with
     3–23 µm to spare where a line starts and 61–81 µm where one ends. Nothing is left between the hatch and the
     contour.

@@ -455,7 +455,7 @@
      "tang_max": 0.453,
      "runs_tang_over_1": 0,
      "hottest": {
-      "part": "bar 2",
+      "part": "bar 3",
       "P": 255.0,
       "v_mm_s": 1250.0,
       "length_mm": 51.85,
@@ -466,21 +466,21 @@
     },
     "contour": {
      "n": 12,
-     "dT_median": 10.3,
-     "dT_p95": 13.0,
-     "dT_max": 13.0,
+     "dT_median": 9.7,
+     "dT_p95": 11.6,
+     "dT_max": 11.6,
      "Ke_min": 7.37,
-     "Ke_max": 7.59,
+     "Ke_max": 7.56,
      "runs_Ke_over_12": 0,
      "runs_Ke_over_20": 0,
      "NH_max": 16.3,
      "W_um": [
       146.3,
-      149.1
+      148.7
      ],
      "D_um": [
       66.0,
-      67.5
+      67.3
      ],
      "tang_max": null,
      "runs_tang_over_1": null,
@@ -489,9 +489,9 @@
       "P": 150.0,
       "v_mm_s": 800.0,
       "length_mm": 38.94,
-      "dT_start": 13.0,
-      "dT_middle": 0.4,
-      "dT_end": 0.4
+      "dT_start": 11.6,
+      "dT_middle": 1.9,
+      "dT_end": 1.6
      }
     }
    },
@@ -521,7 +521,7 @@
      "tang_max": 0.453,
      "runs_tang_over_1": 0,
      "hottest": {
-      "part": "bar 2",
+      "part": "bar 1",
       "P": 255.0,
       "v_mm_s": 1250.0,
       "length_mm": 51.85,
@@ -532,21 +532,21 @@
     },
     "contour": {
      "n": 18,
-     "dT_median": 10.3,
-     "dT_p95": 13.0,
-     "dT_max": 13.0,
+     "dT_median": 9.7,
+     "dT_p95": 11.6,
+     "dT_max": 11.6,
      "Ke_min": 7.37,
-     "Ke_max": 7.59,
+     "Ke_max": 7.56,
      "runs_Ke_over_12": 0,
      "runs_Ke_over_20": 0,
      "NH_max": 16.3,
      "W_um": [
       146.3,
-      149.1
+      148.7
      ],
      "D_um": [
       66.0,
-      67.5
+      67.3
      ],
      "tang_max": null,
      "runs_tang_over_1": null,
@@ -555,9 +555,9 @@
       "P": 150.0,
       "v_mm_s": 800.0,
       "length_mm": 38.94,
-      "dT_start": 13.0,
-      "dT_middle": 0.4,
-      "dT_end": 0.4
+      "dT_start": 11.6,
+      "dT_middle": 1.9,
+      "dT_end": 1.6
      }
     }
    }
@@ -1427,8 +1427,8 @@
     "dT_end": 24.8
    },
    "coupons_hatch_Ke_max": 11.91,
-   "t3_contour_dT_max": 13.0,
-   "t3_contour_Ke_max": 7.59
+   "t3_contour_dT_max": 11.6,
+   "t3_contour_Ke_max": 7.56
   }
  }
 }
