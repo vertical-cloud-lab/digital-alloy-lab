@@ -49,6 +49,17 @@ SEAM_OVERLAP_MM = 0.05        # contour runs overlap this much at each seam
 SNAP_MM = 0.1                 # a contour cut within this of a corner moves onto the corner (no sliver of a segment)
 GOLDEN = (math.sqrt(5.0) - 1.0) / 2.0
 
+# Sky-writing for the XY2-100 controller (Xy2Scan(skywriting=...); PR 556), carried in each program's metadata so the
+# check and the driver use the same: run-in and run-out at the mark speed with the gate off, and the gate's lag behind
+# the command (the laser on and off delays). process/sky_ends.py chose it on a galvo model (critically damped, 0.5 ms
+# tracking error): over every layer of both coupon programs, every end of every run lands within 6.4 um of where it
+# is commanded and the mirrors are at 98 % of the mark speed or more when the gate turns on and off. The quarter-frame
+# values matter: the controller rounds each move up to whole 10 us frames, and 1600 / 500 us leave half the lines a
+# frame slow (97.3 %). The timelag is the limits block's ceiling (on_delay_max, 500 us). Without sky-writing (RTC-style
+# delays) the model leaves the hatch ends 0.17 mm short and every pair of pieces that meet at a foot unmelted between
+# them; with the driver tests' 200 / 200 / 250 us, 0.5-0.6 mm gaps there. Retune on the bench with a delay pattern.
+SKYWRITING = dict(run_in_s=1597.5e-6, run_out_s=497.5e-6, timelag_s=500e-6)
+
 
 def floor_mm(v_mm_s: float, off_minus_on_s: float = OFF_MINUS_ON_MAX_S, v_floor: float = SPEED_FLOOR_MM_S) -> float:
     """The shortest single mark at v that passes RUN_SLOW with the given laser-off minus laser-on delay: travel L over

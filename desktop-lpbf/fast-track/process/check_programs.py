@@ -15,7 +15,7 @@ Every layer of every program goes through:
      `firmware/test/xy2core.py`; skipped with a note if there is no C compiler). The two must agree.
    Each layer is checked as stored, and as the supervisor hands it over (hatch turned toward the lens axis,
    `backref.inward_program`), each with the RTC-style laser delays and with sky-writing (the program's own setting,
-   `meta["skywriting"]`, else the driver tests' 200 / 200 / 250 us).
+   `meta["skywriting"]`, else scan_rules.SKYWRITING, the setting the programs now carry).
 2. The controller's own back-reflection rules (`backref.check_layer` under `config.BackReflection`: no vector within
    r_min_mm = 15 mm of the lens axis, none slower than 100 mm/s, hatch scanned toward the axis), on the layers as
    handed over.
@@ -61,9 +61,12 @@ from ftctl.hw import xy2  # noqa: E402
 from ftctl.scanprog import Layer, ScanProgram, load_npz  # noqa: E402
 
 from keepout import KEEPOUT_ABOVE_W, KEEPOUT_MM  # noqa: E402
+from scan_rules import SKYWRITING  # noqa: E402
 
-# The driver tests' sky-writing (control/tests/test_xy2_firmware.py), used when a program doesn't carry its own
-SKY_DEFAULT = dict(run_in_s=200e-6, run_out_s=200e-6, timelag_s=250e-6)
+# For a program that doesn't carry its own sky-writing (the files before Dec 31): the one the programs now carry, so
+# that before and after are timed alike. (The driver tests use 200 / 200 / 250 us, which sky_ends.py shows leave
+# 0.25-0.31 mm short ends on these lines.)
+SKY_DEFAULT = dict(SKYWRITING)
 JP2_FITTED_S = 0.430          # a board measured at the nominal time with JP2 fitted (xy2.BOARD_DWELL_S)
 P_LASER_MAX_W = 400.0         # the YLR-400's rated power: the ceiling the over-300 W files are diagnosed under
 

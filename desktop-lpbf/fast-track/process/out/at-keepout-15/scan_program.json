@@ -66,7 +66,7 @@
   "backref": "pass",
   "keepout": "clear of 15 mm",
   "list_s_rtc": 1992.06,
-  "list_s_sky": 1974.08,
+  "list_s_sky": 2511.88,
   "hatch_vectors_the_supervisor_turns": 0,
   "c_core": "checked, agrees with Python"
  },

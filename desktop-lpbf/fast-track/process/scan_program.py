@@ -113,10 +113,8 @@ class Timing:
                    "from the tracking error; tune with a delay test pattern")
 
 
-# Sky-writing for the XY2-100 controller (Xy2Scan(skywriting=...); PR 556), carried in each program's metadata so the
-# check and the driver use the same: run-in and run-out at the mark speed with the gate off, and the gate's lag behind
-# the command. process/sky_ends.py checks the ends it leaves against a galvo model (README §3.4).
-SKYWRITING = dict(run_in_s=200e-6, run_out_s=200e-6, timelag_s=250e-6)
+# The sky-writing every program carries in its metadata (scan_rules.SKYWRITING has the why).
+SKYWRITING = dict(SR.SKYWRITING)
 
 
 @dataclass

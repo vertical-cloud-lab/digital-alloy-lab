@@ -9,9 +9,9 @@
   "vectors_handed_over": 138456,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,
@@ -26,7 +26,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 855.34
+   "list_s": 1124.76
   },
   "handed_over/rtc": {
    "refused": 0,
@@ -38,7 +38,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 855.34
+   "list_s": 1124.76
   },
   "backref_rules": {
    "layers_refused": 0,
@@ -64,9 +64,9 @@
   "vectors_handed_over": 14,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,
@@ -81,7 +81,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 0.31
+   "list_s": 0.33
   },
   "handed_over/rtc": {
    "refused": 0,
@@ -93,7 +93,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 0.31
+   "list_s": 0.33
   },
   "backref_rules": {
    "layers_refused": 0,
@@ -119,9 +119,9 @@
   "vectors_handed_over": 15,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,
@@ -136,7 +136,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 0.17
+   "list_s": 0.19
   },
   "handed_over/rtc": {
    "refused": 0,
@@ -148,7 +148,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 0.17
+   "list_s": 0.19
   },
   "backref_rules": {
    "layers_refused": 0,
@@ -174,9 +174,9 @@
   "vectors_handed_over": 534014,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,
@@ -191,7 +191,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 9953.19
+   "list_s": 11008.88
   },
   "handed_over/rtc": {
    "refused": 0,
@@ -203,7 +203,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 9953.19
+   "list_s": 11008.88
   },
   "backref_rules": {
    "layers_refused": 0,
@@ -229,9 +229,9 @@
   "vectors_handed_over": 534014,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,
@@ -246,7 +246,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 9953.19
+   "list_s": 11008.88
   },
   "handed_over/rtc": {
    "refused": 0,
@@ -258,7 +258,7 @@
    "refused": 0,
    "by_rule": {},
    "first_layer": {},
-   "list_s": 9953.19
+   "list_s": 11008.88
   },
   "backref_rules": {
    "layers_refused": 0,
@@ -284,9 +284,9 @@
   "vectors_handed_over": 4,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,
@@ -363,9 +363,9 @@
   "vectors_handed_over": 10,
   "hatch_vectors_turned": 0,
   "skywriting": {
-   "run_in_s": 0.0002,
-   "run_out_s": 0.0002,
-   "timelag_s": 0.00025
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
   },
   "keepout_mm": 30.0,
   "keepout_above_W": 50.0,

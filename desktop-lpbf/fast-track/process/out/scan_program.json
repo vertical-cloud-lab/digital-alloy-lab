@@ -180,7 +180,7 @@
  },
  "npz": {
   "path": "build_first_coupons_15mm.npz",
-  "kB": 126.712,
+  "kB": 126.723,
   "vectors": 138456,
   "layers": 500
  },
@@ -207,14 +207,14 @@
   "backref": "pass",
   "keepout": "clear of 30 mm",
   "list_s_rtc": 864.18,
-  "list_s_sky": 855.34,
+  "list_s_sky": 1124.76,
   "hatch_vectors_the_supervisor_turns": 0,
   "c_core": "checked, agrees with Python"
  },
  "skywriting": {
-  "run_in_s": 0.0002,
-  "run_out_s": 0.0002,
-  "timelag_s": 0.00025
+  "run_in_s": 0.0015975,
+  "run_out_s": 0.0004975,
+  "timelag_s": 0.0005
  },
  "ladder_programs": {
   "rung1_bare_plate": {
