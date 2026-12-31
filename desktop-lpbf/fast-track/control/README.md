@@ -14,7 +14,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`ftctl/`](ftctl/) | the supervisor package (below); [`ftctl/machine.py`](ftctl/machine.py) runs it on the machine (§16.4) |
 | [`ports.example.toml`](ports.example.toml) | where each device is, for the commands on the machine (every one `"sim"` here) |
 | [`pr505-commands.md`](pr505-commands.md) | a command for each of PR 505's 16 procedure steps |
-| [`fault-campaign.md`](fault-campaign.md) | 2,000 simulated builds and 388 take-ups, with the lid, the E-stop, the link and K8 at random moments (§16.5) |
+| [`fault-campaign.md`](fault-campaign.md) | 12,000 simulated builds and 2,293 take-ups, with the lid, the E-stop, the link and K8 at random moments (§16.5) |
 | [`tests/`](tests/) | pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
@@ -1475,8 +1475,8 @@ That file asks whether Sterling wants that exception.
 
 ### 16.5 The fault campaign
 
-[`fault-campaign.md`](fault-campaign.md) covers 2,000 simulated builds, with the lid, the E-stop, the link and K8
-dropped at random moments, in five variants, and the take-ups of the builds that ended. Nothing moved, heated or
+[`fault-campaign.md`](fault-campaign.md) covers 12,000 simulated builds in two runs, with the lid, the E-stop, the
+link and K8 dropped at random moments, in five variants, and the take-ups of the builds that ended. Nothing moved, heated or
 fired when it shouldn't have. The campaign found nine other things, and all nine are fixed:
 
 1. a list could start up to 0.5 s after K8 dropped;

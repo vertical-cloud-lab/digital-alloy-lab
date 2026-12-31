@@ -3,19 +3,21 @@
 Sterling asked, on PR 556: "open the lid, press the E-stop, drop the link and cut the stages' power at many random
 moments in a simulated print. Report whether anything could move, heat or fire when it shouldn't."
 
-**Answer, in simulation: no.** In 2,000 simulated builds with 3,510 faults among them, and 388 take-ups of the builds
-that ended with 596 more, the program never commanded a stage, switched on the heaters, enabled emission or started a
-list when it shouldn't have. It found nine other things,
-and each is fixed and has a test of its own (below). None of this is a safety function: the hardware (the safety
-relay, K1 and K8) is what cuts the laser, the heaters and the stages. Nothing here has run on the machine.
+**Answer, in simulation: no.** In two runs, 12,000 simulated builds with 20,889 faults among them, and 2,293 take-ups
+of the builds that ended with 3,443 more, the program never commanded a stage, switched on the heaters, enabled
+emission or started a list when it shouldn't have. It found nine other things, and each is fixed and has a test of
+its own (below). None of this is a safety function: the hardware (the safety relay, K1 and K8) is what cuts the
+laser, the heaters and the stages. Nothing here has run on the machine.
 
 ```bash
 python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4 --out /tmp/fault-campaign.json   # about 5 min
+python tests/fault_campaign.py --trials 10000 --seed 3 --jobs 4                                    # about 23 min
 python -m pytest tests/test_fault_campaign.py      # 100 trials of another seed, and a case for each finding
 ```
 
-[`out/fault-campaign-summary.json`](out/fault-campaign-summary.json) has this run's summary; the full trial list is
-rebuilt by the command above (it is 1 MB, so it isn't kept).
+[`out/fault-campaign-summary.json`](out/fault-campaign-summary.json) and
+[`out/fault-campaign-summary-10000.json`](out/fault-campaign-summary-10000.json) have the two runs' summaries. The full
+trial lists are rebuilt by the commands above (they are 1 MB and 6 MB, so they aren't kept).
 
 ## 1. What each trial does
 
@@ -71,7 +73,9 @@ Three things are not required:
 - A link drop over before the node's 5 s watchdog that the program didn't see (20). Gates, holds, the cool-down and
   the take-up's wait poll every 1-2 s, and the node dropped nothing.
 
-## 3. Results (seed 2, 2,000 trials)
+## 3. Results
+
+### The first run (seed 2, 2,000 trials)
 
 | | |
 |---|---|
@@ -95,6 +99,14 @@ Worst reactions measured (the simulation's step is 0.05-0.5 s):
 | the lid opened, with the link down | HEAT_EN off (the Pi's watchdog) | 5.1 s |
 | the E-stop pressed, with the link down | HEAT_EN off (the Pi's watchdog; K1 is out anyway) | 3.75 s |
 | the lid open in a hold or the cool-down | the argon shut | 121.2 s (the rule: 120 s; finding 9) |
+
+### The second run (seed 3, 10,000 trials)
+
+4,347 lid, 4,390 E-stop, 4,356 link and 4,286 K8 faults, and 1,905 take-ups with 2,847 more: **0 violations, 0
+decision-20 misses, 0 false O2 faults, 0 crashes.** 2,410 holds, in 2,353 builds; 2,060 builds finished, and 47
+take-ups. The worst reactions kept to the same rules: HEAT_EN off 1.0 s after the lid opened, 0.75 s after the E-stop,
+and 5.5 s after the link dropped (the Pi's watchdog); the argon with the lid open, 120.8 s. 23 min on 4 cores. This
+run found finding 9 (below) before its fix.
 
 ## 4. What the campaign found, and what changed
 

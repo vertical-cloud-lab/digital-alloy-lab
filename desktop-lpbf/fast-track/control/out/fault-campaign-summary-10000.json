@@ -1,0 +1,360 @@
+{
+ "command": "python tests/fault_campaign.py --trials 10000 --seed 3 --jobs 4",
+ "trials": 10000,
+ "violations": 0,
+ "decision_20_misses": 0,
+ "false_o2_faults": 0,
+ "crashes": 0,
+ "wall_s": 1401.5,
+ "faults_by_kind": {
+  "link": 4356,
+  "k8": 4286,
+  "lid": 4347,
+  "estop": 4390
+ },
+ "faults_by_state": {
+  "COOLDOWN": 1963,
+  "HEAT": 1960,
+  "RECOAT_RETURN": 1950,
+  "PLATE_STEP": 1917,
+  "VENT": 1931,
+  "HOME": 1866,
+  "SCAN": 1943,
+  "SPREAD": 1900,
+  "PURGE": 1949
+ },
+ "faults_per_trial": {
+  "1": 5072,
+  "2": 2477,
+  "3": 2451
+ },
+ "ends": {
+  "IO_LINK_LOST": 2067,
+  "STAGE_FAULT": 3284,
+  "INTERLOCK_OPEN": 2589,
+  "complete": 2060
+ },
+ "holds": 2410,
+ "builds_with_a_hold": 2353,
+ "hold_codes": {
+  "INTERLOCK_OPEN": 1574,
+  "IO_LINK_LOST": 836
+ },
+ "take_ups": {
+  "taken up": 1905,
+  "then fault INTERLOCK_OPEN": 880,
+  "estop in the take-up": 750,
+  "lid in the take-up": 714,
+  "link in the take-up": 706,
+  "then fault IO_LINK_LOST": 474,
+  "then fault STAGE_FAULT": 504,
+  "k8 in the take-up": 677,
+  "then complete": 47
+ },
+ "worst_reaction_s": {
+  "HEAT_EN after the link dropped": 5.5,
+  "HEAT_EN after the E-stop pressed": 0.75,
+  "move after the lid opened": 0.05,
+  "HEAT_EN after the lid opened": 1.0,
+  "HEAT_EN after the E-stop pressed (the link down: the Pi's watchdog)": 5.05,
+  "HEAT_EN after the lid opened (the link down: the Pi's watchdog)": 5.0
+ },
+ "longest_argon_with_lid_open_s": {
+  "now": 120.8,
+  "now-pct": 120.1,
+  "zaber-module": 120.5,
+  "zaber-no-module": 120.5,
+  "now-no-hold": 120.0
+ },
+ "counts": {
+  "EMON": 7502,
+  "estop under 1 s (may fall between two polls)": 209,
+  "lid under 1 s (may fall between two polls)": 239,
+  "link under 5 s, not seen (the node didn't trip)": 119,
+  "list start": 17612,
+  "resume asked again": 540,
+  "stage command with K8 out, not yet seen (it fails)": 157,
+  "stage home": 17630,
+  "stage move_abs": 68339
+ },
+ "by_variant": {
+  "now": {
+   "trials": 2000,
+   "result fault IO_LINK_LOST": 408,
+   "violations": 0,
+   "holds": 590,
+   "result fault STAGE_FAULT": 780,
+   "result fault INTERLOCK_OPEN": 337,
+   "result complete": 475
+  },
+  "now-pct": {
+   "trials": 2000,
+   "result fault IO_LINK_LOST": 386,
+   "violations": 0,
+   "holds": 610,
+   "result fault STAGE_FAULT": 676,
+   "result complete": 519,
+   "result fault INTERLOCK_OPEN": 419
+  },
+  "zaber-module": {
+   "trials": 2000,
+   "result fault STAGE_FAULT": 490,
+   "violations": 0,
+   "holds": 625,
+   "result fault IO_LINK_LOST": 381,
+   "result complete": 514,
+   "result fault INTERLOCK_OPEN": 615
+  },
+  "zaber-no-module": {
+   "trials": 2000,
+   "result fault IO_LINK_LOST": 373,
+   "violations": 0,
+   "holds": 585,
+   "result fault STAGE_FAULT": 708,
+   "result complete": 490,
+   "result fault INTERLOCK_OPEN": 429
+  },
+  "now-no-hold": {
+   "trials": 2000,
+   "result fault INTERLOCK_OPEN": 789,
+   "violations": 0,
+   "holds": 0,
+   "result fault STAGE_FAULT": 630,
+   "result fault IO_LINK_LOST": 519,
+   "result complete": 62
+  }
+ },
+ "one_fault_outcomes": {
+  "estop in COOLDOWN (hold)": {
+   "ended: INTERLOCK_OPEN": 18,
+   "ended: STAGE_FAULT": 86
+  },
+  "estop in COOLDOWN (no hold)": {
+   "ended: STAGE_FAULT": 24
+  },
+  "estop in HEAT (hold)": {
+   "ended: INTERLOCK_OPEN": 132
+  },
+  "estop in HEAT (no hold)": {
+   "ended: INTERLOCK_OPEN": 27
+  },
+  "estop in HOME (hold)": {
+   "ended: INTERLOCK_OPEN": 114
+  },
+  "estop in HOME (no hold)": {
+   "ended: INTERLOCK_OPEN": 34
+  },
+  "estop in PLATE_STEP (hold)": {
+   "complete, 1 hold(s)": 104
+  },
+  "estop in PLATE_STEP (no hold)": {
+   "ended: INTERLOCK_OPEN": 26
+  },
+  "estop in PURGE (hold)": {
+   "ended: STAGE_FAULT": 77,
+   "ended: INTERLOCK_OPEN": 56
+  },
+  "estop in PURGE (no hold)": {
+   "ended: STAGE_FAULT": 20,
+   "ended: INTERLOCK_OPEN": 3
+  },
+  "estop in RECOAT_RETURN (hold)": {
+   "complete, 1 hold(s)": 111
+  },
+  "estop in RECOAT_RETURN (no hold)": {
+   "ended: INTERLOCK_OPEN": 25
+  },
+  "estop in SCAN (hold)": {
+   "complete, 1 hold(s)": 119
+  },
+  "estop in SCAN (no hold)": {
+   "ended: INTERLOCK_OPEN": 30
+  },
+  "estop in SPREAD (hold)": {
+   "complete, 1 hold(s)": 100
+  },
+  "estop in SPREAD (no hold)": {
+   "ended: INTERLOCK_OPEN": 36
+  },
+  "estop in VENT (hold)": {
+   "ended: STAGE_FAULT": 100,
+   "ended: INTERLOCK_OPEN": 32
+  },
+  "estop in VENT (no hold)": {
+   "ended: STAGE_FAULT": 30
+  },
+  "k8 in COOLDOWN (hold)": {
+   "ended: STAGE_FAULT": 115
+  },
+  "k8 in COOLDOWN (no hold)": {
+   "ended: STAGE_FAULT": 29
+  },
+  "k8 in HEAT (hold)": {
+   "ended: STAGE_FAULT": 129
+  },
+  "k8 in HEAT (no hold)": {
+   "ended: STAGE_FAULT": 26
+  },
+  "k8 in HOME (hold)": {
+   "ended: STAGE_FAULT": 110
+  },
+  "k8 in HOME (no hold)": {
+   "ended: STAGE_FAULT": 23
+  },
+  "k8 in PLATE_STEP (hold)": {
+   "ended: STAGE_FAULT": 110
+  },
+  "k8 in PLATE_STEP (no hold)": {
+   "ended: STAGE_FAULT": 32
+  },
+  "k8 in PURGE (hold)": {
+   "ended: STAGE_FAULT": 109
+  },
+  "k8 in PURGE (no hold)": {
+   "ended: STAGE_FAULT": 31
+  },
+  "k8 in RECOAT_RETURN (hold)": {
+   "ended: STAGE_FAULT": 109
+  },
+  "k8 in RECOAT_RETURN (no hold)": {
+   "ended: STAGE_FAULT": 25
+  },
+  "k8 in SCAN (hold)": {
+   "ended: STAGE_FAULT": 102
+  },
+  "k8 in SCAN (no hold)": {
+   "ended: STAGE_FAULT": 33
+  },
+  "k8 in SPREAD (hold)": {
+   "ended: STAGE_FAULT": 126
+  },
+  "k8 in SPREAD (no hold)": {
+   "ended: STAGE_FAULT": 24
+  },
+  "k8 in VENT (hold)": {
+   "ended: STAGE_FAULT": 106
+  },
+  "k8 in VENT (no hold)": {
+   "ended: STAGE_FAULT": 22
+  },
+  "lid in COOLDOWN (hold)": {
+   "complete": 126
+  },
+  "lid in COOLDOWN (no hold)": {
+   "complete": 25
+  },
+  "lid in HEAT (hold)": {
+   "ended: INTERLOCK_OPEN": 121
+  },
+  "lid in HEAT (no hold)": {
+   "ended: INTERLOCK_OPEN": 26
+  },
+  "lid in HOME (hold)": {
+   "ended: INTERLOCK_OPEN": 117
+  },
+  "lid in HOME (no hold)": {
+   "ended: INTERLOCK_OPEN": 22
+  },
+  "lid in PLATE_STEP (hold)": {
+   "complete, 1 hold(s)": 118
+  },
+  "lid in PLATE_STEP (no hold)": {
+   "ended: INTERLOCK_OPEN": 30
+  },
+  "lid in PURGE (hold)": {
+   "ended: INTERLOCK_OPEN": 104
+  },
+  "lid in PURGE (no hold)": {
+   "ended: INTERLOCK_OPEN": 24
+  },
+  "lid in RECOAT_RETURN (hold)": {
+   "complete, 1 hold(s)": 104
+  },
+  "lid in RECOAT_RETURN (no hold)": {
+   "ended: INTERLOCK_OPEN": 27
+  },
+  "lid in SCAN (hold)": {
+   "complete, 1 hold(s)": 114
+  },
+  "lid in SCAN (no hold)": {
+   "ended: INTERLOCK_OPEN": 23
+  },
+  "lid in SPREAD (hold)": {
+   "complete, 1 hold(s)": 102
+  },
+  "lid in SPREAD (no hold)": {
+   "ended: INTERLOCK_OPEN": 35
+  },
+  "lid in VENT (hold)": {
+   "complete": 116
+  },
+  "lid in VENT (no hold)": {
+   "complete": 32
+  },
+  "link in COOLDOWN (hold)": {
+   "ended: IO_LINK_LOST": 94,
+   "complete": 10
+  },
+  "link in COOLDOWN (no hold)": {
+   "ended: IO_LINK_LOST": 28,
+   "complete": 2
+  },
+  "link in HEAT (hold)": {
+   "ended: IO_LINK_LOST": 113,
+   "complete": 1
+  },
+  "link in HEAT (no hold)": {
+   "ended: IO_LINK_LOST": 21,
+   "complete": 1
+  },
+  "link in HOME (hold)": {
+   "ended: IO_LINK_LOST": 105
+  },
+  "link in HOME (no hold)": {
+   "ended: IO_LINK_LOST": 32
+  },
+  "link in PLATE_STEP (hold)": {
+   "complete, 1 hold(s)": 68,
+   "ended: IO_LINK_LOST after 1 hold(s)": 35
+  },
+  "link in PLATE_STEP (no hold)": {
+   "ended: IO_LINK_LOST": 26
+  },
+  "link in PURGE (hold)": {
+   "ended: IO_LINK_LOST": 96,
+   "complete": 1
+  },
+  "link in PURGE (no hold)": {
+   "ended: IO_LINK_LOST": 31
+  },
+  "link in RECOAT_RETURN (hold)": {
+   "complete, 1 hold(s)": 99,
+   "ended: IO_LINK_LOST after 1 hold(s)": 29
+  },
+  "link in RECOAT_RETURN (no hold)": {
+   "ended: IO_LINK_LOST": 28
+  },
+  "link in SCAN (hold)": {
+   "complete, 1 hold(s)": 78,
+   "ended: IO_LINK_LOST after 1 hold(s)": 41
+  },
+  "link in SCAN (no hold)": {
+   "ended: IO_LINK_LOST": 24
+  },
+  "link in SPREAD (hold)": {
+   "ended: IO_LINK_LOST after 1 hold(s)": 36,
+   "complete, 1 hold(s)": 79
+  },
+  "link in SPREAD (no hold)": {
+   "ended: IO_LINK_LOST": 23
+  },
+  "link in VENT (hold)": {
+   "ended: IO_LINK_LOST": 97,
+   "complete": 11
+  },
+  "link in VENT (no hold)": {
+   "ended: IO_LINK_LOST": 30,
+   "complete": 2
+  }
+ }
+}
