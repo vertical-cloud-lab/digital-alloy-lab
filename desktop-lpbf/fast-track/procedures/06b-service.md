@@ -45,6 +45,8 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
   no-emission check on arrival, [P-06d](06d-alignment.md) §2 rule 1), and how it is switched on with no PC (P-06d
   §6). It needs the laser's mains (E1) on, so guide-laser work is never done under a lockout: it is P-06d's open-box
   work, with the key in the aligner's pocket and the chain open ([P-06f](06f-lockout-tagout.md) §6).
+- **Don't lean into the box on the open lid** or push it back against its stop: that strains the flange under the
+  hinge past its working limit (*model*: [box-feet](../shop/box-feet/README.md) §5). Reach in from the front.
 
 ## 3. Before any service
 
