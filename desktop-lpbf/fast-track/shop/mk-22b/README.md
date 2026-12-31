@@ -274,10 +274,15 @@ don't cut from them.
 
 - `../../fab/out/xometry/step/MK-22b-pr364.step`, `../../fab/gcode/MK-22b_A.ngc`, `_B.ngc`, `_C.ngc`, and MK-22b's
   section of `../../fab/out/setup-sheets.md`: the boss-and-M4 piece (PR 364).
-- `../../fab/drawings/MK-22b.pdf` is not the old piece: it is a copy of this folder's drawing as it was at commit
-  `0bd091e0` (Dec 30, before the recheck). Use `MK-22b.pdf` here; the copy is out of date until it is copied again.
-- The Haas posts O12221 to O12223 on PR 504: the same piece. That PR's branch isn't this one, so they are only
-  listed here.
+- `../../fab/drawings/MK-22b.pdf` is not the old piece: it is a copy of this folder's drawing, the same file as
+  `MK-22b.pdf` here on Dec 31. Use the one here; copy it again whenever `mk22b.py` is re-run.
+- The Haas posts O12221 to O12223 on PR 504: the same old piece. On PR 504's sub-branch (PR 679, Dec 31) each now
+  ends (M30) before any motion, and `haas_post.py` writes them that way.
+- PR 498's fastener schedule had the old piece's M4 across the slit at 0.45 N·m (step S1-288a). Its sub-branch
+  (PR 678, Dec 31) gives the collar's two M6 and the torque above.
+- `../../fab/parts.py`'s MK-22b (and what it feeds: `fab/out/` hours and holes, `bom-full`'s holes B and C and the fifth
+  M4 x 12, `shop/out/cnc-compare.csv`) still draws the boss-and-M4 piece. Only the routing (`../route.py`) is
+  updated. Redrawing it there re-runs the fab and bom-full pipelines, so it is listed, not done.
 - `../../flat/out/step-machined/MK-22b-OUTDATED.step` (renamed Dec 29 from `MK-22b.step`): the 80 x 67.5 x 25.4 mm clamp block from before PR 364. That folder's [README](../../flat/out/step-machined/README.md) lists which of its other files are out of date.
 - `../../cad/vendor/laser-optics/lo_parts.py` `collimator_adapter()` (and `out/lo-collimator_adapter.step`):
   the assembly model's copy, redrawn to the sleeve and collar here (see that file).

@@ -1,6 +1,6 @@
 # Envelope and material checks (`route.py`)
 
-195 steps on 79 pieces; **0 fail**. Envelopes and no-lists are machines.csv's. A mill step checks the piece's two largest sizes against X and Y travel and its smallest against Z less 200 mm for the holder and tool; a lathe step checks the swing (a square plate's diagonal) and length; a router, laser or printer step checks the bed or build volume. Steps off the list (saw, hand, vendors) aren't checked.
+196 steps on 79 pieces; **0 fail**. Envelopes and no-lists are machines.csv's. A mill step checks the piece's two largest sizes against X and Y travel and its smallest against Z less 200 mm for the holder and tool; a lathe step checks the swing (a square plate's diagonal) and length; a router, laser or printer step checks the bed or build volume. Steps off the list (saw, hand, vendors) aren't checked.
 
 | Piece | Machine | Fits | Check |
 |---|---|---|---|

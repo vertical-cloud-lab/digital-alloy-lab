@@ -304,7 +304,7 @@ Pieces of S1, S2, FT-0 and FT-1 (the Ø40 coupons) and of FT-1T3, from [`fab/out
 | MK-18a | S1 | 1 | Guide-laser target stand | A\* | height ±0.05, parallel 0.03 (0.0012 in.) |
 | MK-18b | S1 | 2 | Target plate 80 × 80 × 1/8 in., black anodize | S | 6061-T6 0.125 is a standard gauge; Type II black is standard |
 | MK-22a | S1 | 1 | Coaxial branch plate | A | |
-| MK-22b | S1 | 1 | Collimator clamp block, saw slit | A\* | bore 40.10 +0.05/0 is ±0.001 in. exactly |
+| MK-22b | S1 | 1 | Collimator adapter: 84 mm flange, Ø35 sleeve sawn across both walls, bought collar (redrawn Dec 29; [`shop/mk-22b/`](shop/mk-22b/README.md)) | A\* | bore = the measured barrel (Blank A) + 0.03, +0.02/0; cut at BYU (117 EB), not quoted |
 | MK-02a | S2 | 1 | Window ring Ø120, Ø100.5 seat, two face grooves | **B** | seat floor flatness 0.02 and Ra 0.8 in `fab/out/pieces.json`, which the drawing is drawn from (`fab/README.md`'s round-2 critical-tolerance table says 0.01 and 16 RMS; confirm which governs); base face 0.05; O-ring face grooves |
 | MK-02b | S2 | 1 | Window flange, Ø88 bore, Ø91 spigot | A\* | recess 0.70 +0.05/0; concentricity 0.05 |
 | MK-02c | S2 | 1 | Inner clamp ring | A | 12 taps M3 and M4 |
