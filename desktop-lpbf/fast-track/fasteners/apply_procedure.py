@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put FT-1's fastener schedule (issue 485) into v4's assembly procedure, keeping every step's ID.
+"""Put FT-1's fastener schedule (issue 485) into v4's assembly procedure, then renumber S1 and S2.
 
     python desktop-lpbf/fast-track/fasteners/apply_procedure.py           # rewrites ../video/v4/procedure.yaml
     python desktop-lpbf/fast-track/fasteners/apply_procedure.py --check   # writes nothing; exit 1 if it would change
@@ -15,16 +15,25 @@ would renumber every step and break the every-step video's timeline and the chap
 procedure4.py runs label() below before it writes, so a full regeneration keeps the torques and label fixes; the order
 fixes and new steps are keyed to v4's step ids and would need mapping by hand.
 
+Step IDs: FT-0 to FT-1V keep v4's. S1 and S2 are renumbered in their new order (RENUMBER, 2026-12-31: the box moved
+from S2 into S1, and Sterling asked to "move that step and renumber"). Each step whose ID changes keeps v4's ID in
+`v4_id`, which is what v4's out/timeline.json, the every-step video and the chapter READMEs cite. MOVES and the
+joints' new steps (schedule.py) stay keyed to v4's IDs, and so do the rows of out/procedure-changes.csv; its
+"renumbered" rows give each new ID.
+
 What it does, from schedule.py's JOINTS:
   * sets the torque on every fastener step a joint matches (S1 to FT-1V), with the joint's ID;
   * fixes the labels the schedule names: the window stack's M3 flat heads (typed 'washer', tool 'hand'), the latches
     and rivets (typed 'nut', 'wrench'), the hinge screws ('M?'), the 16 brace pivot screws (all typed M8), the T-nuts
     by where they sit (13129 or 13117; 13049 or 13025), the bracket screws' lengths, the box screws' and banjos'
     counts;
-  * fixes the order where v4 drives a screw before the part it goes into (MOVES below);
+  * fixes the order where v4 drives a screw before the part it goes into, and bolts the box to the frame before the
+    scan head goes on (MOVES below; a step moved into another stage takes that stage);
   * adds a step for each joint v4 doesn't have (#409's B2 brackets' post legs, B3, B4, B8, B9, B10, C6b; the screws
     of the parts that float in the model; the cassette's, stages' and ports' screws). New steps get a letter after the
-    step they follow (S1-181a), no model units ('drawn: false'), and the joint's ID.
+    step they follow (S1-181a), no model units ('drawn: false'), and the joint's ID;
+  * renumbers S1 and S2 (RENUMBER): each v4 step takes the next number, and each new step keeps its letter after its
+    anchor's new number.
 B2's plates, M12 flat heads, plate-leg screws, T-nuts and through-bolts are PR 509's rewrite of v4's feet steps
 (S1-031 to S1-041, S1-181, S1-182; issue 493): this script sets their torques and screw lengths only.
 Every change is listed in out/procedure-changes.csv.
@@ -56,12 +65,19 @@ LEAVE = set()   # step ids left alone (was S1-031, S1-181, S1-182 until PR 509 s
 WRONG_PART = {"WINDOW", "LATCH", "RIVET", "HINGE", "E4-PIVOT-M6", "E4-TNUT", "E4-PIVOT-TNUT", "E4-KNEE-TNUT", "V-KF",
               "V-WINDOW"}
 ISO = {"button head": "ISO 7380", "socket head": "ISO 4762", "flat head": "ISO 10642"}
-# (steps to move, in order) -> after which step; prereqs to drop (artifacts of v4's support guess) and to add
+# (steps to move, in order) -> after which step; prereqs to drop (artifacts of v4's support guess) and to add.
+# All in v4's IDs: the renumbering comes after the moves
 MOVES = [
     (["S1-285"], "S1-283", {}, {},
      "the SM1L15 goes into the cube's top port before the ST1XY-S closes it (its Ø26.4 bore won't pass the tube)"),
-    (["S2-009", "S2-010", "S2-011", "S2-012"], "S2-033", {}, {"S2-009": ["S2-033"], "S2-011": ["S2-033"]},
-     "the box mounting screws go through the box's back: after the box is placed"),
+    # the box (v4's S2-033) and its mounting screws (S2-009 to S2-012, which v4 drove before the box) open S1's optics,
+    # after the frame is squared and leveled (S1-036, S1-180) and before the scan head's supports (S1-275) and plate
+    # (S1-290 to S1-312): shop/box-feet (decision 8 (a), 2026-12-31) and the break plan's Jan 8
+    (["S2-033", "S2-009", "S2-010", "S2-011", "S2-012"], "S1-257", {},
+     {"S2-033": ["S1-036", "S1-079", "S1-083", "S1-180"], "S2-009": ["S2-033"], "S2-011": ["S2-033"]},
+     "the box goes on the support rails and is bolted down before the scan head goes on: with the head on, its lid "
+     "opens only about 30° and only an extra-long ball-end key reaches the back screws (shop/box-feet, decision 8 (a)); "
+     "the screws go through the box's back, so they follow it"),
     (["S2-008", "S2-013"], "S2-031", {"S2-022": ["S2-008"]}, {"S2-008": ["S2-022"]},
      "the holder hangs from the inner clamp ring (MK-02c) on 4 x M4: after the ring and the window stack"),
     (["FT-0-040", "FT-0-041"], "FT-0-048", {"FT-0-045": ["FT-0-040"], "FT-0-048": ["FT-0-040"]},
@@ -77,6 +93,27 @@ MOVES = [
     (["FT-1-031"], "FT-1-040", {}, {"FT-1-031": ["FT-1-040"]},
      "the bracket plate's screws go into the base rails' T-nuts: after the module is on the machine"),
 ]
+# stages whose steps are renumbered in their final order (the box's move takes five steps from S2 into S1)
+RENUMBER = ("S1", "S2")
+STEP_ID = re.compile(r"^(?P<base>.+-\d{3})(?P<letter>[a-z]*)$")
+
+
+def renumber(st, stages=RENUMBER):
+    """{old id: new id} for the steps of `stages`, numbered in their order in st: a v4 step takes the stage's next
+    number, a new step (a letter after the step it follows) keeps its letter after that step's new number."""
+    new = {}
+    for stage in stages:
+        n = 0
+        for s in st:
+            if s["stage"] != stage:
+                continue
+            m = STEP_ID.match(s["id"])
+            if m.group("letter"):
+                new[s["id"]] = new[m.group("base")] + m.group("letter")
+            else:
+                n += 1
+                new[s["id"]] = "%s-%03d" % (stage, n)
+    return {k: v for k, v in new.items() if k != v}
 
 
 def norm_type(t):
@@ -193,6 +230,9 @@ def main(argv=None):
         st[k:k] = blk
         for b in blk:
             note(b["id"], "moved", "", "after %s: %s" % (after, why))
+            if b["stage"] != st[pos(after)]["stage"]:          # into another stage (the box: S2 to S1)
+                note(b["id"], "stage", b["stage"], st[pos(after)]["stage"])
+                b["stage"] = st[pos(after)]["stage"]
         for sid, ps in drop.items():
             s = st[pos(sid)]
             s["prereq"] = [p for p in s.get("prereq", []) if p not in ps]
@@ -243,8 +283,24 @@ def main(argv=None):
     if dup:
         sys.exit("duplicate step ids: %s" % dup)
 
+    # 5. S1 and S2 renumbered in their new order; a step whose id changes keeps v4's in v4_id
+    ren = renumber(st)
+    cited = re.compile(r"\b(%s)\b" % "|".join(sorted(map(re.escape, ren), key=len, reverse=True))) if ren else None
+    for s in st:
+        if s["id"] in ren:
+            note(s["id"], "renumbered", s["id"], ren[s["id"]])
+            s["v4_id"], s["id"] = s["id"], ren[s["id"]]
+        s["prereq"] = [ren.get(p, p) for p in s.get("prereq", [])]
+        for k in ("title", "what", "why"):                     # a step cited in the text ("as S1-180 says")
+            if cited and isinstance(s.get(k), str):
+                s[k] = cited.sub(lambda m: ren[m.group(1)], s[k])
+    ids = [s["id"] for s in st]
+    if len(set(ids)) != len(ids):
+        sys.exit("duplicate step ids after renumbering: %s" % sorted({i for i in ids if ids.count(i) > 1}))
+
     doc["meta"]["fasteners_by"] = "desktop-lpbf/fast-track/fasteners/apply_procedure.py (issue 485): torques, label " \
-                                  "and order fixes, and new steps (ids with a letter, drawn: false) on v4's steps"
+                                  "and order fixes, and new steps (ids with a letter, drawn: false) on v4's steps; " \
+                                  "S1 and S2 renumbered, each changed step keeping v4's id in v4_id"
     out = yaml.safe_dump(doc, sort_keys=False, width=140, allow_unicode=True)
     rows = log + [dict(step=x.split()[0], change="prereq after its step", before="", after=x) for x in late]
     with open(HERE / "out" / "procedure-changes.csv", "w", newline="") as fh:

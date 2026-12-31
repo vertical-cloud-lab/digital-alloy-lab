@@ -22,7 +22,7 @@ been redacted from the committed task files.
 | 19 | The HEPA housing went on before its cradle; the "filter on its cradle" module held only the cradle | The module is the cradle, then the housing with its element |
 | 20 | Sample lines before their tap fitting | The fittings first |
 | 25 | The stage shield (MK-12) went on before the four carriage screws it covers (FT-1, FT-1V) | The shield waits for the hopper and its carriage screws. When the support graph has a cycle, the generator now picks the first part whose explicit order is met, instead of simply the lowest |
-| 1, 14, 15, 22, 24, 36, 40 | Safety checks were placement steps, with no test before power, gas or motion | A hold point ends every stage (S1-335, S2-102, FT-0-285, FT-1-136, FT-1T3-101, FT-1V-424): the frame square and level under load; protective earth and the interlock chain with emission inhibited (guide laser only); gas leak check, O2 monitors and heater cutout; powder-free motion; the same after each swap; pump-down and leak rate |
+| 1, 14, 15, 22, 24, 36, 40 | Safety checks were placement steps, with no test before power, gas or motion | A hold point ends every stage (S1-340, S2-097, FT-0-285, FT-1-136, FT-1T3-101, FT-1V-424): the frame square and level under load; protective earth and the interlock chain with emission inhibited (guide laser only); gas leak check, O2 monitors and heater cutout; powder-free motion; the same after each swap; pump-down and leak rate |
 
 Before these changes the check found 35 blocked screws; after them, 19 (the 16 that went were the 8 bracket screws
 behind the front knee braces and the 8 carriage screws under the shield).

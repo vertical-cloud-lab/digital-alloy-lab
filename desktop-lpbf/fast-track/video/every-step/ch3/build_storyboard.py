@@ -38,6 +38,13 @@ BOM_REF = "c9a5bbda8f87673dbb566c1c22037f3af796c640"      # origin/claude/full-b
 ASSET = REL / "assets"
 
 PROC = yaml.safe_load((ROOT / V4 / "procedure.yaml").read_text())
+# fasteners/apply_procedure.py renumbered S1 and S2 on 2026-12-31 (the box now goes on in S1, before the scan head).
+# This chapter's beats and v4's timeline cite v4's IDs, which each renumbered step keeps in v4_id, so read the
+# procedure and its check in those
+V4ID = {s["id"]: s["v4_id"] for s in PROC["steps"] if s.get("v4_id")}
+for s in PROC["steps"]:
+    s["id"] = V4ID.get(s["id"], s["id"])
+    s["prereq"] = [V4ID.get(p, p) for p in s.get("prereq") or []]
 STEPS = [s for s in PROC["steps"] if s["stage"] in ("S1", "S2", "FT-0", "FT-1")]
 BY_ID = {s["id"]: s for s in STEPS}
 ORDER = [s["id"] for s in STEPS]
@@ -50,6 +57,8 @@ for ch, c in TL.items():
 GATE = json.loads((ROOT / V4 / "out/gate.json").read_text())
 ACCESS = json.loads((ROOT / V4 / "out/access_known.json").read_text())
 CHECK = json.loads((ROOT / V4 / "out/check.json").read_text())
+CHECK["findings"] = {k: [re.sub(r"^\S+", lambda m: V4ID.get(m.group(0), m.group(0)), x) for x in v]
+                     for k, v in CHECK["findings"].items()}
 PARTS = {r["id"]: r for r in csv.DictReader(open(ROOT / FT / "parts.csv", encoding="utf-8"))}
 
 

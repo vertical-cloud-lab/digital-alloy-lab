@@ -11,7 +11,7 @@ meta:
   - FT-1V
   check_ok: false
   fasteners_by: 'desktop-lpbf/fast-track/fasteners/apply_procedure.py (issue 485): torques, label and order fixes, and new steps (ids with a letter,
-    drawn: false) on v4''s steps'
+    drawn: false) on v4''s steps; S1 and S2 renumbered, each changed step keeping v4''s id in v4_id'
 steps:
 - kind: unpack
   section: unpack
@@ -6048,6 +6048,117 @@ steps:
   stage: S1
   id: S1-257
 - kind: place
+  section: box
+  title: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
+  units:
+  - Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
+  device: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
+  tool: hand
+  prereq:
+  - S1-036
+  - S1-079
+  - S1-083
+  - S1-180
+  support:
+  - T-slot base and support rails [2/10]
+  - T-slot base and support rails [4/10]
+  module: null
+  what: Saginaw 16 x 12 x 8 in. 304 stainless NEMA 4X box (E1)
+  why: the argon-purged build chamber; it sits on the support rails, under the head
+  source: Saginaw Control & Engineering product pages
+  url: https://www.saginawcontrol.com
+  pid: E1
+  stage: S1
+  id: S1-258
+  v4_id: S2-033
+- kind: fasten
+  section: box
+  title: '2 x M6 x 12 button head: T-slot base and support rails [2/10]'
+  units:
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [2/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [3/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [8/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [9/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [1/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [7/12]'
+  device: 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts'
+  tool: 4 mm hex key
+  fasteners:
+    type: M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer
+    count: 2
+    tool: 4 mm hex key
+    torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH-SEAL)'
+    source: ISO 7380
+    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
+  prereq:
+  - S1-258
+  support:
+  - T-slot base and support rails [2/10]
+  what: 80/20 drop-in T-nut
+  why: drops into the slot anywhere along it and turns to lock; a screw threads into it
+  stage: S1
+  id: S1-259
+  joint: BOX-MOUNT
+  v4_id: S2-009
+- kind: takeoff
+  section: box
+  title: 'Take off Bracket screws, M6 button heads: x 12 (42), x 16… for the hex key''s reach'
+  units: &id001
+  - 'Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) [35/52]'
+  device: 'Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) [35/52]'
+  tool: hand
+  prereq: []
+  support: []
+  what: M6 button head screw (ISO 7380)
+  why: it sits on the screws' axis; it goes back right after
+  stage: S1
+  id: S1-260
+  v4_id: S2-010
+- kind: fasten
+  section: box
+  title: '2 x M6 x 12 button head: T-slot base and support rails [4/10]'
+  units:
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [5/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [6/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [11/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [12/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [4/12]'
+  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [10/12]'
+  device: 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts'
+  tool: 4 mm hex key
+  fasteners:
+    type: M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer
+    count: 2
+    tool: 4 mm hex key
+    torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH-SEAL)'
+    source: ISO 7380
+    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
+  prereq:
+  - S1-258
+  support:
+  - T-slot base and support rails [4/10]
+  what: 80/20 drop-in T-nut
+  why: drops into the slot anywhere along it and turns to lock; a screw threads into it
+  stage: S1
+  id: S1-261
+  takeoff: *id001
+  joint: BOX-MOUNT
+  v4_id: S2-011
+- kind: refit
+  section: box
+  title: 'Refit Bracket screws, M6 button heads: x 12 (42), x 16 into the 4…'
+  units: *id001
+  device: 'Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) [35/52]'
+  tool: hand
+  prereq:
+  - S1-261
+  support: []
+  what: M6 button head screw (ISO 7380)
+  why: back where it was
+  stage: S1
+  id: S1-262
+  v4_id: S2-012
+- kind: place
   section: optics
   title: 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   units:
@@ -6064,7 +6175,8 @@ steps:
   url: https://8020.net/30-4302.html
   pid: L12
   stage: S1
-  id: S1-258
+  id: S1-263
+  v4_id: S1-258
 - kind: tnut
   section: optics
   title: '1 T-nut into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6079,14 +6191,15 @@ steps:
     torque: ''
     source: https://8020.net/13117.html
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   what: 80/20 drop-in T-nut
   why: the bracket's screws thread into it
   stage: S1
-  id: S1-259
+  id: S1-264
   joint: L12-TNUT
+  v4_id: S1-259
 - kind: place
   section: optics
   title: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [2]'
@@ -6095,7 +6208,7 @@ steps:
   device: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [2]'
   tool: hand
   prereq:
-  - S1-258
+  - S1-263
   support:
   - Bench top
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6106,7 +6219,8 @@ steps:
   url: https://8020.net/30-4302.html
   pid: L12
   stage: S1
-  id: S1-260
+  id: S1-265
+  v4_id: S1-260
 - kind: fasten
   section: optics
   title: '1 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [2]'
@@ -6122,15 +6236,16 @@ steps:
     source: ISO 7380
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S1-259
-  - S1-260
+  - S1-264
+  - S1-265
   support:
   - 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [2/5]'
   what: screw
   why: fastens the parts it passes through
   stage: S1
-  id: S1-261
+  id: S1-266
   joint: L12-BRK
+  v4_id: S1-261
 - kind: tnut
   section: optics
   title: '1 T-nut into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6145,14 +6260,15 @@ steps:
     torque: ''
     source: https://8020.net/13117.html
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   what: 80/20 drop-in T-nut
   why: the bracket's screws thread into it
   stage: S1
-  id: S1-262
+  id: S1-267
   joint: L12-TNUT
+  v4_id: S1-262
 - kind: place
   section: optics
   title: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [1]'
@@ -6161,7 +6277,7 @@ steps:
   device: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [1]'
   tool: hand
   prereq:
-  - S1-258
+  - S1-263
   support:
   - Bench top
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6172,7 +6288,8 @@ steps:
   url: https://8020.net/30-4302.html
   pid: L12
   stage: S1
-  id: S1-263
+  id: S1-268
+  v4_id: S1-263
 - kind: fasten
   section: optics
   title: '1 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [1]'
@@ -6188,15 +6305,16 @@ steps:
     source: ISO 7380
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S1-262
-  - S1-263
+  - S1-267
+  - S1-268
   support:
   - 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [1/5]'
   what: screw
   why: fastens the parts it passes through
   stage: S1
-  id: S1-264
+  id: S1-269
   joint: L12-BRK
+  v4_id: S1-264
 - kind: place
   section: optics
   title: 'Fiber supports: the spare''s reel, 12 in. PVC ring on a 5052 disc (L12)'
@@ -6205,7 +6323,7 @@ steps:
   device: 'Fiber supports: the spare''s reel, 12 in. PVC ring on a 5052 disc (L12)'
   tool: hand
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   module: null
@@ -6215,7 +6333,8 @@ steps:
   url: ''
   pid: L12
   stage: S1
-  id: S1-265
+  id: S1-270
+  v4_id: S1-265
 - kind: fasten
   section: optics
   title: 'The reel''s disc to the mast (L12): 4 x M6 x 16 button heads on fender washers into 13117'
@@ -6232,14 +6351,15 @@ steps:
     washer: M6 fender washer 6 x 18
     into: 80/20 13117 in the mast's slot
   prereq:
-  - S1-265
+  - S1-270
   support: []
   what: 'the spare''s reel: its 3 mm 5052 disc to the mast'
   why: 'issue 485: the fastener schedule''s joint L12-REEL'
   stage: S1
-  id: S1-265a
+  id: S1-270a
   drawn: false
   joint: L12-REEL
+  v4_id: S1-265a
 - kind: tnut
   section: optics
   title: '2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6255,14 +6375,15 @@ steps:
     torque: ''
     source: https://8020.net/13117.html
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   what: 80/20 drop-in T-nut
   why: the bracket's screws thread into it
   stage: S1
-  id: S1-266
+  id: S1-271
   joint: L12-TNUT
+  v4_id: S1-266
 - kind: place
   section: optics
   title: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [3]'
@@ -6271,7 +6392,7 @@ steps:
   device: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [3]'
   tool: hand
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   module: null
@@ -6281,7 +6402,8 @@ steps:
   url: https://8020.net/30-4302.html
   pid: L12
   stage: S1
-  id: S1-267
+  id: S1-272
+  v4_id: S1-267
 - kind: fasten
   section: optics
   title: '2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [3]'
@@ -6298,15 +6420,16 @@ steps:
     source: ISO 7380
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S1-266
-  - S1-267
+  - S1-271
+  - S1-272
   support:
   - 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [3/5]'
   what: screw
   why: fastens the parts it passes through
   stage: S1
-  id: S1-268
+  id: S1-273
   joint: L12-BRK
+  v4_id: S1-268
 - kind: tnut
   section: optics
   title: '2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6322,14 +6445,15 @@ steps:
     torque: ''
     source: https://8020.net/13117.html
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   what: 80/20 drop-in T-nut
   why: the bracket's screws thread into it
   stage: S1
-  id: S1-269
+  id: S1-274
   joint: L12-TNUT
+  v4_id: S1-269
 - kind: place
   section: optics
   title: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [4]'
@@ -6338,7 +6462,7 @@ steps:
   device: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [4]'
   tool: hand
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   module: null
@@ -6348,7 +6472,8 @@ steps:
   url: https://8020.net/30-4302.html
   pid: L12
   stage: S1
-  id: S1-270
+  id: S1-275
+  v4_id: S1-270
 - kind: fasten
   section: optics
   title: '2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [4]'
@@ -6365,15 +6490,16 @@ steps:
     source: ISO 7380
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S1-269
-  - S1-270
+  - S1-274
+  - S1-275
   support:
   - 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [4/5]'
   what: screw
   why: fastens the parts it passes through
   stage: S1
-  id: S1-271
+  id: S1-276
   joint: L12-BRK
+  v4_id: S1-271
 - kind: tnut
   section: optics
   title: '2 T-nuts into the slot: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -6389,14 +6515,15 @@ steps:
     torque: ''
     source: https://8020.net/13117.html
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   what: 80/20 drop-in T-nut
   why: the bracket's screws thread into it
   stage: S1
-  id: S1-272
+  id: S1-277
   joint: L12-TNUT
+  v4_id: S1-272
 - kind: place
   section: optics
   title: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [5]'
@@ -6405,7 +6532,7 @@ steps:
   device: 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [5]'
   tool: hand
   prereq:
-  - S1-258
+  - S1-263
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   module: null
@@ -6415,7 +6542,8 @@ steps:
   url: https://8020.net/30-4302.html
   pid: L12
   stage: S1
-  id: S1-273
+  id: S1-278
+  v4_id: S1-273
 - kind: fasten
   section: optics
   title: '2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [5]'
@@ -6432,15 +6560,16 @@ steps:
     source: ISO 7380
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S1-272
-  - S1-273
+  - S1-277
+  - S1-278
   support:
   - 'Fiber supports: 80/20 30-4302 brackets (5) (L12) [5/5]'
   what: screw
   why: fastens the parts it passes through
   stage: S1
-  id: S1-274
+  id: S1-279
   joint: L12-BRK
+  v4_id: S1-274
 - kind: place
   section: optics
   title: Head far-side support plate, between both cross-beams (MK-09)
@@ -6462,7 +6591,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-275
+  id: S1-280
+  v4_id: S1-275
 - kind: place
   section: optics
   title: Far-side support angle brackets (MK-09) [3]
@@ -6472,7 +6602,7 @@ steps:
   tool: hand
   prereq:
   - S1-123
-  - S1-275
+  - S1-280
   support:
   - Gantry cross-beam, front (under the head plate's front end)
   - Head far-side support plate, between both cross-beams (MK-09)
@@ -6483,7 +6613,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-276
+  id: S1-281
+  v4_id: S1-276
 - kind: place
   section: optics
   title: Far-side support angle brackets (MK-09) [1]
@@ -6493,7 +6624,7 @@ steps:
   tool: hand
   prereq:
   - S1-113
-  - S1-275
+  - S1-280
   support:
   - Gantry cross-beam (clamped at the head height)
   - Head far-side support plate, between both cross-beams (MK-09)
@@ -6504,7 +6635,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-277
+  id: S1-282
+  v4_id: S1-277
 - kind: place
   section: optics
   title: Far-side support angle brackets (MK-09) [4]
@@ -6514,7 +6646,7 @@ steps:
   tool: hand
   prereq:
   - S1-123
-  - S1-275
+  - S1-280
   support:
   - Gantry cross-beam, front (under the head plate's front end)
   - Head far-side support plate, between both cross-beams (MK-09)
@@ -6525,7 +6657,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-278
+  id: S1-283
+  v4_id: S1-278
 - kind: place
   section: optics
   title: Far-side support angle brackets (MK-09) [2]
@@ -6535,7 +6668,7 @@ steps:
   tool: hand
   prereq:
   - S1-113
-  - S1-275
+  - S1-280
   support:
   - Gantry cross-beam (clamped at the head height)
   - Head far-side support plate, between both cross-beams (MK-09)
@@ -6546,7 +6679,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-279
+  id: S1-284
+  v4_id: S1-279
 - kind: fasten
   section: optics
   title: 'Far-side brackets (MK-09c) to the far-side plate: M5 x 10 into its taps'
@@ -6562,14 +6696,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: MK-09f's M5 taps (holes B)
   prereq:
-  - S1-279
+  - S1-284
   support: []
   what: the far-side plate's 2 angle brackets (MK-09c) to the plate
   why: 'issue 485: the fastener schedule''s joint MK09-FAR-M5'
   stage: S1
-  id: S1-279a
+  id: S1-284a
   drawn: false
   joint: MK09-FAR-M5
+  v4_id: S1-279a
 - kind: fasten
   section: optics
   title: 'Far-side brackets to the cross-beams: M6 x 12 into 13117 T-nuts'
@@ -6585,14 +6720,15 @@ steps:
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
     into: 80/20 13117 drop-in
   prereq:
-  - S1-279
+  - S1-284
   support: []
   what: the far-side plate's brackets to the cross-beams' face slots
   why: 'issue 485: the fastener schedule''s joint MK09-FAR-M6'
   stage: S1
-  id: S1-279b
+  id: S1-284b
   drawn: false
   joint: MK09-FAR-M6
+  v4_id: S1-279b
 - kind: place
   section: optics
   title: 'Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror bl…'
@@ -6611,7 +6747,8 @@ steps:
   url: https://www.thorlabs.com
   pid: MK-22
   stage: S1
-  id: S1-280
+  id: S1-285
+  v4_id: S1-280
 - kind: place
   section: optics
   title: 'Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror bl…'
@@ -6630,7 +6767,8 @@ steps:
   url: https://www.thorlabs.com
   pid: MK-22
   stage: S1
-  id: S1-281
+  id: S1-286
+  v4_id: S1-281
 - kind: place
   section: optics
   title: Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)
@@ -6648,7 +6786,8 @@ steps:
   url: https://www.thorlabs.com
   pid: MK-22
   stage: S1
-  id: S1-282
+  id: S1-287
+  v4_id: S1-282
 - kind: fasten
   section: optics
   title: 'MK-22a onto its 4 standoffs: M4 x 10 through the counterbores (the standoffs by hand first)'
@@ -6664,14 +6803,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: 4 x round M4 male-female standoffs, 17 mm, 18-8
   prereq:
-  - S1-282
+  - S1-287
   support: []
   what: MK-22a on 4 standoffs off the mirror block's back face
   why: 'issue 485: the fastener schedule''s joint MK22-STANDOFF'
   stage: S1
-  id: S1-282a
+  id: S1-287a
   drawn: false
   joint: MK22-STANDOFF
+  v4_id: S1-282a
 - kind: place
   section: optics
   title: 'Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in…'
@@ -6680,7 +6820,7 @@ steps:
   device: 'Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, est.; MON4)'
   tool: hand
   prereq:
-  - S1-282
+  - S1-287
   support:
   - Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)
   module: null
@@ -6690,7 +6830,8 @@ steps:
   url: https://www.idealvac.com
   pid: MON4
   stage: S1
-  id: S1-283
+  id: S1-288
+  v4_id: S1-283
 - kind: fasten
   section: optics
   title: 'Cube to MK-22a: 4 x 4-40 x 5/16 socket heads from the plate''s block side into the cube''s cage taps (or fit the cube to the plate on
@@ -6707,14 +6848,15 @@ steps:
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: the cube's +x face 4-40 cage taps (3 mm deep)
   prereq:
-  - S1-283
+  - S1-288
   support: []
   what: the CCM1-P01 cube to MK-22a, flush on its -x face
   why: 'issue 485: the fastener schedule''s joint MK22-CUBE'
   stage: S1
-  id: S1-283a
+  id: S1-288a
   drawn: false
   joint: MK22-CUBE
+  v4_id: S1-283a
 - kind: place
   section: optics
   title: 'Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40'
@@ -6731,7 +6873,8 @@ steps:
   url: https://www.thorlabs.com
   pid: MON4
   stage: S1
-  id: S1-285
+  id: S1-289
+  v4_id: S1-285
 - kind: fasten
   section: optics
   title: The SM1L15 into the cube's top port by hand, before the ST1XY-S closes the top
@@ -6746,14 +6889,15 @@ steps:
     source: https://www.thorlabs.com/retaining-rings
     into: the CCM1-P01's top SM1 port
   prereq:
-  - S1-285
+  - S1-289
   support: []
   what: the SM1L15 (doublet, filters on SM1RRs) into the cube's top port
   why: 'issue 485: the fastener schedule''s joint MK22-OPTICS'
   stage: S1
-  id: S1-285a
+  id: S1-289a
   drawn: false
   joint: MK22-OPTICS
+  v4_id: S1-285a
 - kind: place
   section: optics
   title: 'Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)'
@@ -6770,7 +6914,8 @@ steps:
   url: https://www.thorlabs.com
   pid: MON4
   stage: S1
-  id: S1-284
+  id: S1-290
+  v4_id: S1-284
 - kind: fasten
   section: optics
   title: 'Cage rods: each ER2''s 4-40 stud into the cube''s top cage taps, by hand'
@@ -6785,14 +6930,15 @@ steps:
     source: fasteners/torques.csv OP-4-40-SET
     into: the CCM1-P01's 4-40 cage taps
   prereq:
-  - S1-284
+  - S1-290
   support: []
   what: 4 x ER2 (cut to 41) into the cube's top-face cage taps
   why: 'issue 485: the fastener schedule''s joint MK22-RODS'
   stage: S1
-  id: S1-284a
+  id: S1-290a
   drawn: false
   joint: MK22-RODS
+  v4_id: S1-284a
 - kind: fasten
   section: optics
   title: 'ST1XY-S onto the rods: 4 x 4-40 x 1/4 socket heads through its back plate''s #4 holes'
@@ -6808,14 +6954,15 @@ steps:
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: the rods' 4-40 tapped ends (stainless)
   prereq:
-  - S1-284
+  - S1-290
   support: []
   what: the ST1XY-S's back plate onto the rods' top ends
   why: 'issue 485: the fastener schedule''s joint MK22-ST1XY'
   stage: S1
-  id: S1-284b
+  id: S1-290b
   drawn: false
   joint: MK22-ST1XY
+  v4_id: S1-284b
 - kind: place
   section: optics
   title: 'Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, th…'
@@ -6824,7 +6971,7 @@ steps:
   device: 'Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)'
   tool: hand
   prereq:
-  - S1-284
+  - S1-290
   support:
   - 'Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)'
   module: null
@@ -6834,7 +6981,8 @@ steps:
   url: https://www.thorlabs.com
   pid: MON4
   stage: S1
-  id: S1-286
+  id: S1-291
+  v4_id: S1-286
 - kind: place
   section: optics
   title: Collimator adapter on the input plate's port (MK-22b)
@@ -6852,7 +7000,8 @@ steps:
   url: ''
   pid: MK-22b
   stage: S1
-  id: S1-287
+  id: S1-292
+  v4_id: S1-287
 - kind: fasten
   section: optics
   title: 'MK-22b to the input plate: 4 x M4 x 12'
@@ -6868,14 +7017,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: the input plate's M4 taps
   prereq:
-  - S1-287
+  - S1-292
   support: []
   what: MK-22b's flange to the hurrySCAN input plate
   why: 'issue 485: the fastener schedule''s joint MK22B-FLANGE'
   stage: S1
-  id: S1-287a
+  id: S1-292a
   drawn: false
   joint: MK22B-FLANGE
+  v4_id: S1-287a
 - kind: place
   section: optics
   title: Collimator
@@ -6884,7 +7034,7 @@ steps:
   device: 'Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)'
   tool: hand
   prereq:
-  - S1-287
+  - S1-292
   support:
   - Collimator adapter on the input plate's port (MK-22b)
   module: null
@@ -6894,7 +7044,8 @@ steps:
   url: ''
   pid: L1
   stage: S1
-  id: S1-288
+  id: S1-293
+  v4_id: S1-288
 - kind: fasten
   section: optics
   title: 'Collimator clamp: the M4 x 12 across MK-22b''s slit, just until the collimator can''t turn'
@@ -6910,14 +7061,15 @@ steps:
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: MK-22b's own M4 tap across the slit (B)
   prereq:
-  - S1-288
+  - S1-293
   support: []
   what: the slit sleeve's clamp on the collimator
   why: 'issue 485: the fastener schedule''s joint MK22B-CLAMP'
   stage: S1
-  id: S1-288a
+  id: S1-293a
   drawn: false
   joint: MK22B-CLAMP
+  v4_id: S1-288a
 - kind: place
   section: optics
   title: Head-plate top flange on both cross-beams (MK-09)
@@ -6949,7 +7101,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-289
+  id: S1-294
+  v4_id: S1-289
 - kind: fasten
   section: optics
   title: 'Top flange (MK-09d) to the cross-beams: 4 x M6 x 20 into 13117 T-nuts'
@@ -6965,14 +7118,15 @@ steps:
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
     into: 80/20 13117 drop-in
   prereq:
-  - S1-289
+  - S1-294
   support: []
   what: the top flange (MK-09d) to both cross-beams' top slots
   why: 'issue 485: the fastener schedule''s joint MK09D-A'
   stage: S1
-  id: S1-289a
+  id: S1-294a
   drawn: false
   joint: MK09D-A
+  v4_id: S1-289a
 - kind: module-start
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN: laid out on the assembly table (exploded)'
@@ -7007,7 +7161,8 @@ steps:
   what: Scan-head flange plate (MK-09) with the hurrySCAN
   why: built on the table part by part, then carried to the machine as one
   stage: S1
-  id: S1-290
+  id: S1-295
+  v4_id: S1-290
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 1/21: Scan-head flange plate (MK-09)'
@@ -7025,7 +7180,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-291
+  id: S1-296
+  v4_id: S1-291
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 2/21: Flange-to-beam angle brackets (MK-09) [1]'
@@ -7035,7 +7191,7 @@ steps:
   tool: hand
   prereq:
   - S1-113
-  - S1-291
+  - S1-296
   support:
   - Gantry cross-beam (clamped at the head height)
   - Scan-head flange plate (MK-09)
@@ -7046,7 +7202,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-292
+  id: S1-297
+  v4_id: S1-292
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 3/21: Flange-to-beam angle brackets (MK-09) [2]'
@@ -7056,8 +7213,8 @@ steps:
   tool: hand
   prereq:
   - S1-113
-  - S1-289
-  - S1-291
+  - S1-294
+  - S1-296
   support:
   - Gantry cross-beam (clamped at the head height)
   - Head-plate top flange on both cross-beams (MK-09)
@@ -7069,7 +7226,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-293
+  id: S1-298
+  v4_id: S1-293
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 4/21: Flange-to-beam angle brackets (MK-09) [3]'
@@ -7079,8 +7237,8 @@ steps:
   tool: hand
   prereq:
   - S1-113
-  - S1-289
-  - S1-292
+  - S1-294
+  - S1-297
   support:
   - Flange-to-beam angle brackets (MK-09) [1/6]
   - Gantry cross-beam (clamped at the head height)
@@ -7092,7 +7250,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-294
+  id: S1-299
+  v4_id: S1-294
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 5/21: Flange-to-beam angle brackets (MK-09) [4]'
@@ -7102,7 +7261,7 @@ steps:
   tool: hand
   prereq:
   - S1-123
-  - S1-291
+  - S1-296
   support:
   - Gantry cross-beam, front (under the head plate's front end)
   - Scan-head flange plate (MK-09)
@@ -7113,7 +7272,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-295
+  id: S1-300
+  v4_id: S1-295
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 6/21: Flange-to-beam angle brackets (MK-09) [5]'
@@ -7123,8 +7283,8 @@ steps:
   tool: hand
   prereq:
   - S1-123
-  - S1-289
-  - S1-291
+  - S1-294
+  - S1-296
   support:
   - Gantry cross-beam, front (under the head plate's front end)
   - Head-plate top flange on both cross-beams (MK-09)
@@ -7136,7 +7296,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-296
+  id: S1-301
+  v4_id: S1-296
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 7/21: Flange-to-beam angle brackets (MK-09) [6]'
@@ -7146,8 +7307,8 @@ steps:
   tool: hand
   prereq:
   - S1-123
-  - S1-289
-  - S1-295
+  - S1-294
+  - S1-300
   support:
   - Flange-to-beam angle brackets (MK-09) [4/6]
   - Gantry cross-beam, front (under the head plate's front end)
@@ -7159,7 +7320,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-297
+  id: S1-302
+  v4_id: S1-297
 - kind: module-fasten
   section: optics
   title: 'Flange-plate brackets (MK-09c): M5 x 10 into MK-09a''s taps'
@@ -7175,14 +7337,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: MK-09a's M5 taps (holes B)
   prereq:
-  - S1-297
+  - S1-302
   support: []
   what: the flange plate's 2 angle brackets (MK-09c) to the plate
   why: 'issue 485: the fastener schedule''s joint MK09-FLANGE-M5'
   stage: S1
-  id: S1-297a
+  id: S1-302a
   drawn: false
   joint: MK09-FLANGE-M5
+  v4_id: S1-297a
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 8/21: Head-plate gussets, 3 (MK-09; the two over the input stack stop above…'
@@ -7191,8 +7354,8 @@ steps:
   device: Head-plate gussets, 3 (MK-09; the two over the input stack stop above it) [3]
   tool: hand
   prereq:
-  - S1-289
-  - S1-291
+  - S1-294
+  - S1-296
   support:
   - Head-plate top flange on both cross-beams (MK-09)
   - Scan-head flange plate (MK-09)
@@ -7203,7 +7366,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-298
+  id: S1-303
+  v4_id: S1-298
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 9/21: Head-plate gussets, 3 (MK-09; the two over the input stack stop above…'
@@ -7212,8 +7376,8 @@ steps:
   device: Head-plate gussets, 3 (MK-09; the two over the input stack stop above it) [1]
   tool: hand
   prereq:
-  - S1-289
-  - S1-291
+  - S1-294
+  - S1-296
   support:
   - Head-plate top flange on both cross-beams (MK-09)
   - Scan-head flange plate (MK-09)
@@ -7224,7 +7388,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-299
+  id: S1-304
+  v4_id: S1-299
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 10/21: Head-plate gussets, 3 (MK-09; the two over the input stack stop above…'
@@ -7233,8 +7398,8 @@ steps:
   device: Head-plate gussets, 3 (MK-09; the two over the input stack stop above it) [2]
   tool: hand
   prereq:
-  - S1-289
-  - S1-291
+  - S1-294
+  - S1-296
   support:
   - Head-plate top flange on both cross-beams (MK-09)
   - Scan-head flange plate (MK-09)
@@ -7245,7 +7410,8 @@ steps:
   url: ''
   pid: MK-09
   stage: S1
-  id: S1-300
+  id: S1-305
+  v4_id: S1-300
 - kind: module-fasten
   section: optics
   title: 'Flange plate into the gussets: 4 x M5 x 20 flat heads, flush'
@@ -7261,14 +7427,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: the gussets' 10 mm M5 taps
   prereq:
-  - S1-300
+  - S1-305
   support: []
   what: the flange plate into the gussets (MK-09e, MK-09g)
   why: 'issue 485: the fastener schedule''s joint MK09A-C'
   stage: S1
-  id: S1-300a
+  id: S1-305a
   drawn: false
   joint: MK09A-C
+  v4_id: S1-300a
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 11/21: hurrySCAN 45 deg input-mirror block (fitted to listing photos)'
@@ -7285,7 +7452,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-301
+  id: S1-306
+  v4_id: S1-301
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 12/21: hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 sprin…'
@@ -7294,7 +7462,7 @@ steps:
   device: 'hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws'
   tool: hand
   prereq:
-  - S1-301
+  - S1-306
   support:
   - hurrySCAN 45 deg input-mirror block (fitted to listing photos)
   module: head-plate
@@ -7304,7 +7472,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-302
+  id: S1-307
+  v4_id: S1-302
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 13/21: SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)'
@@ -7322,7 +7491,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-303
+  id: S1-308
+  v4_id: S1-303
 - kind: module-fasten
   section: optics
   title: 'The hurrySCAN to the flange plate (MK-09a): 4 x M6 x 12 into the head''s entrance face'
@@ -7338,14 +7508,15 @@ steps:
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
     into: the head's M6 taps (pattern estimated)
   prereq:
-  - S1-303
+  - S1-308
   support: []
   what: the hurrySCAN's entrance face to the flange plate
   why: 'issue 485: the fastener schedule''s joint MK09A-A'
   stage: S1
-  id: S1-303a
+  id: S1-308a
   drawn: false
   joint: MK09A-A
+  v4_id: S1-303a
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 14/21: hurrySCAN input turret (focusing lens) and its base plate'
@@ -7354,7 +7525,7 @@ steps:
   device: hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)
   tool: hand
   prereq:
-  - S1-291
+  - S1-296
   support:
   - Scan-head flange plate (MK-09)
   module: head-plate
@@ -7364,7 +7535,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-304
+  id: S1-309
+  v4_id: S1-304
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 15/21: hurrySCAN input mirror (in the block)'
@@ -7381,7 +7553,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-305
+  id: S1-310
+  v4_id: S1-305
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 16/21: hurrySCAN turret''s lens cell'
@@ -7390,8 +7563,8 @@ steps:
   device: hurrySCAN turret's lens cell
   tool: hand
   prereq:
-  - S1-301
-  - S1-304
+  - S1-306
+  - S1-309
   support:
   - hurrySCAN 45 deg input-mirror block (fitted to listing photos)
   - hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)
@@ -7402,7 +7575,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-306
+  id: S1-311
+  v4_id: S1-306
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 17/21: hurrySCAN labels: type plate, SCAN check, socket names'
@@ -7411,7 +7585,7 @@ steps:
   device: 'hurrySCAN labels: type plate, SCAN check, socket names'
   tool: hand
   prereq:
-  - S1-303
+  - S1-308
   support:
   - 'SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)'
   module: head-plate
@@ -7421,7 +7595,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-307
+  id: S1-312
+  v4_id: S1-307
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 18/21: hurrySCAN input plate''s rail (on the head''s 2 x M6)'
@@ -7430,8 +7605,8 @@ steps:
   device: hurrySCAN input plate's rail (on the head's 2 x M6)
   tool: hand
   prereq:
-  - S1-291
-  - S1-304
+  - S1-296
+  - S1-309
   support:
   - Scan-head flange plate (MK-09)
   - hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)
@@ -7442,7 +7617,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-308
+  id: S1-313
+  v4_id: S1-308
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 19/21: hurrySCAN input plate (Ø48.7 port, facing up)'
@@ -7451,10 +7627,10 @@ steps:
   device: hurrySCAN input plate (Ø48.7 port, facing up)
   tool: hand
   prereq:
-  - S1-287
-  - S1-291
-  - S1-301
-  - S1-308
+  - S1-292
+  - S1-296
+  - S1-306
+  - S1-313
   support:
   - Collimator adapter on the input plate's port (MK-22b)
   - Scan-head flange plate (MK-09)
@@ -7467,7 +7643,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-309
+  id: S1-314
+  v4_id: S1-309
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 20/21: hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN'
@@ -7476,8 +7653,8 @@ steps:
   device: 'hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)'
   tool: hand
   prereq:
-  - S1-303
-  - S1-307
+  - S1-308
+  - S1-312
   support:
   - +-15 V plug at the head (DB-9) [plug]
   - 'SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)'
@@ -7490,7 +7667,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-310
+  id: S1-315
+  v4_id: S1-310
 - kind: module-part
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN 21/21: hurrySCAN push-ins: water in and out, air'
@@ -7499,7 +7677,7 @@ steps:
   device: 'hurrySCAN push-ins: water in and out, air'
   tool: hand
   prereq:
-  - S1-303
+  - S1-308
   support:
   - Head cooling water in hose, Ø6 PU (L7)
   - Head cooling water out hose, Ø6 PU (L7)
@@ -7512,7 +7690,8 @@ steps:
   url: https://www.scanlab.de/en/products/scan-heads/hurryscan-series
   pid: L3
   stage: S1
-  id: S1-311
+  id: S1-316
+  v4_id: S1-311
 - kind: install
   section: optics
   title: 'Scan-head flange plate (MK-09) with the hurrySCAN: onto the machine'
@@ -7543,8 +7722,8 @@ steps:
   prereq:
   - S1-113
   - S1-123
-  - S1-287
-  - S1-289
+  - S1-292
+  - S1-294
   support:
   - +-15 V plug at the head (DB-9) [plug]
   - Collimator adapter on the input plate's port (MK-22b)
@@ -7560,7 +7739,8 @@ steps:
   what: Scan-head flange plate (MK-09) with the hurrySCAN
   why: carried from the table and set in place
   stage: S1
-  id: S1-312
+  id: S1-317
+  v4_id: S1-312
 - kind: fasten
   section: optics
   title: 'Top flange down into the flange plate and gussets: 10 x M5 socket heads'
@@ -7576,14 +7756,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: MK-09a's and the gussets' taps
   prereq:
-  - S1-312
+  - S1-317
   support: []
   what: the top flange down into the flange plate's top edge (4) and the gussets (6)
   why: 'issue 485: the fastener schedule''s joint MK09D-BC'
   stage: S1
-  id: S1-312a
+  id: S1-317a
   drawn: false
   joint: MK09D-BC
+  v4_id: S1-312a
 - kind: fasten
   section: optics
   title: 'Flange-plate brackets to the cross-beams: M6 x 12 into 13117 T-nuts'
@@ -7599,14 +7780,15 @@ steps:
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
     into: 80/20 13117 drop-in
   prereq:
-  - S1-312
+  - S1-317
   support: []
   what: the flange plate's brackets to the cross-beams' face slots
   why: 'issue 485: the fastener schedule''s joint MK09-FLANGE-M6'
   stage: S1
-  id: S1-312b
+  id: S1-317b
   drawn: false
   joint: MK09-FLANGE-M6
+  v4_id: S1-312b
 - kind: fasten
   section: optics
   title: 'Far-side plate (MK-09f) to the head: 4 x M5 x 12 (pattern estimated)'
@@ -7622,14 +7804,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: the head's far face (no holes known there)
   prereq:
-  - S1-312
+  - S1-317
   support: []
   what: the far-side plate to the hurrySCAN's far face
   why: 'issue 485: the fastener schedule''s joint MK09F-A'
   stage: S1
-  id: S1-312c
+  id: S1-317c
   drawn: false
   joint: MK09F-A
+  v4_id: S1-312c
 - kind: place
   section: optics
   title: LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)
@@ -7638,7 +7821,7 @@ steps:
   device: LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)
   tool: hand
   prereq:
-  - S1-303
+  - S1-308
   support:
   - 'SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)'
   module: null
@@ -7648,7 +7831,8 @@ steps:
   url: https://www.excelitas.com/product-category/f-theta-ronar-lenses
   pid: L4
   stage: S1
-  id: S1-313
+  id: S1-318
+  v4_id: S1-313
 - kind: place
   section: optics
   title: LINOS label
@@ -7657,7 +7841,7 @@ steps:
   device: LINOS label
   tool: hand
   prereq:
-  - S1-313
+  - S1-318
   support:
   - LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)
   module: null
@@ -7667,7 +7851,8 @@ steps:
   url: https://www.excelitas.com/product-category/f-theta-ronar-lenses
   pid: L4
   stage: S1
-  id: S1-314
+  id: S1-319
+  v4_id: S1-314
 - kind: place
   section: optics
   title: Collimator strain relief (fiber boot)
@@ -7676,7 +7861,7 @@ steps:
   device: Collimator strain relief (fiber boot)
   tool: hand
   prereq:
-  - S1-288
+  - S1-293
   support:
   - 'Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)'
   - Process fiber
@@ -7687,7 +7872,8 @@ steps:
   url: ''
   pid: L1
   stage: S1
-  id: S1-315
+  id: S1-320
+  v4_id: S1-315
 - kind: place
   section: deck
   title: Deck plate, 306 x 245 (MK-01)
@@ -7708,7 +7894,8 @@ steps:
   url: ''
   pid: MK-01
   stage: S1
-  id: S1-316
+  id: S1-321
+  v4_id: S1-316
 - kind: module-start
   section: deck
   title: 'Guide-laser target stand (MK-18): laid out on the assembly table (exploded)'
@@ -7724,7 +7911,8 @@ steps:
   what: Guide-laser target stand (MK-18)
   why: built on the table part by part, then carried to the machine as one
   stage: S1
-  id: S1-317
+  id: S1-322
+  v4_id: S1-317
 - kind: module-part
   section: deck
   title: 'Guide-laser target stand (MK-18) 1/2: Guide-laser target stand (MK-18)'
@@ -7733,7 +7921,7 @@ steps:
   device: Guide-laser target stand (MK-18)
   tool: hand
   prereq:
-  - S1-316
+  - S1-321
   support:
   - assembly table
   module: target-stand
@@ -7743,7 +7931,8 @@ steps:
   url: ''
   pid: MK-18
   stage: S1
-  id: S1-318
+  id: S1-323
+  v4_id: S1-318
 - kind: module-part
   section: deck
   title: 'Guide-laser target stand (MK-18) 2/2: Anodised target, 80 x 80 x 3 mm'
@@ -7752,7 +7941,7 @@ steps:
   device: Anodised target, 80 x 80 x 3 mm
   tool: hand
   prereq:
-  - S1-318
+  - S1-323
   support:
   - Guide-laser target stand (MK-18)
   module: target-stand
@@ -7762,7 +7951,8 @@ steps:
   url: ''
   pid: MK-18
   stage: S1
-  id: S1-319
+  id: S1-324
+  v4_id: S1-319
 - kind: module-fasten
   section: deck
   title: 'Target plate onto the stand: 4 x M3 x 8 button heads'
@@ -7778,14 +7968,15 @@ steps:
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: MK-18a's M3 taps (B)
   prereq:
-  - S1-319
+  - S1-324
   support: []
   what: the anodized target plate onto the stand
   why: 'issue 485: the fastener schedule''s joint MK18-TARGET'
   stage: S1
-  id: S1-319a
+  id: S1-324a
   drawn: false
   joint: MK18-TARGET
+  v4_id: S1-319a
 - kind: install
   section: deck
   title: 'Guide-laser target stand (MK-18): onto the machine'
@@ -7795,14 +7986,15 @@ steps:
   device: target-stand
   tool: hand
   prereq:
-  - S1-316
+  - S1-321
   support:
   - Deck plate, 306 x 245 (MK-01)
   module: target-stand
   what: Guide-laser target stand (MK-18)
   why: carried from the table and set in place
   stage: S1
-  id: S1-320
+  id: S1-325
+  v4_id: S1-320
 - kind: fasten
   section: deck
   title: 'Target stand (MK-18) to the deck: 4 x M5 x 20 on washers'
@@ -7819,14 +8011,15 @@ steps:
     washer: M5 flat washer, 18-8
     into: MK-01's M5 gland taps
   prereq:
-  - S1-320
+  - S1-325
   support: []
   what: the stand into the deck's gland taps
   why: 'issue 485: the fastener schedule''s joint MK18-STAND'
   stage: S1
-  id: S1-320a
+  id: S1-325a
   drawn: false
   joint: MK18-STAND
+  v4_id: S1-320a
 - kind: place
   section: electrical
   title: XY2-100 plug at the RTC4 (DB-25)
@@ -7848,7 +8041,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-321
+  id: S1-326
+  v4_id: S1-321
 - kind: place
   section: electrical
   title: Laser control plug at the RTC4 (DE-9, slim hood)
@@ -7870,7 +8064,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-322
+  id: S1-327
+  v4_id: S1-322
 - kind: place
   section: electrical
   title: Laser control plug at the laser (DB-25, socket position est.)
@@ -7889,7 +8084,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-323
+  id: S1-328
+  v4_id: S1-323
 - kind: place
   section: electrical
   title: Laser control cable, RTC4 LASER (DE-9) to the laser's control socket…
@@ -7898,8 +8094,8 @@ steps:
   device: Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded
   tool: hand
   prereq:
-  - S1-322
-  - S1-323
+  - S1-327
+  - S1-328
   support:
   - Laser control plug at the RTC4 (DE-9, slim hood) [plug]
   - Laser control plug at the laser (DB-25, socket position est.) [plug]
@@ -7910,7 +8106,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-324
+  id: S1-329
+  v4_id: S1-324
 - kind: place
   section: electrical
   title: +-15 V plug at the head (DB-9)
@@ -7929,7 +8126,8 @@ steps:
   url: ''
   pid: L6
   stage: S1
-  id: S1-325
+  id: S1-330
+  v4_id: S1-325
 - kind: place
   section: electrical
   title: XY2-100 plug at the head (DB-25)
@@ -7939,7 +8137,7 @@ steps:
   device: XY2-100 plug at the head (DB-25)
   tool: hand
   prereq:
-  - S1-310
+  - S1-315
   support:
   - XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs
   - 'hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)'
@@ -7950,7 +8148,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-326
+  id: S1-331
+  v4_id: S1-326
 - kind: lay
   section: lines
   title: Mains cord to the PC (IEC C13, 18 AWG)
@@ -7968,7 +8167,8 @@ steps:
   url: ''
   pid: C1
   stage: S1
-  id: S1-327
+  id: S1-332
+  v4_id: S1-327
 - kind: lay
   section: lines
   title: Head cooling water in hose, Ø6 PU (L7)
@@ -7986,7 +8186,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-328
+  id: S1-333
+  v4_id: S1-328
 - kind: lay
   section: lines
   title: Head cooling water out hose, Ø6 PU (L7)
@@ -8004,7 +8205,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-329
+  id: S1-334
+  v4_id: S1-329
 - kind: lay
   section: lines
   title: Head purge air hose, Ø6 PU (L7)
@@ -8022,7 +8224,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-330
+  id: S1-335
+  v4_id: S1-330
 - kind: lay
   section: lines
   title: XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25…
@@ -8031,7 +8234,7 @@ steps:
   device: XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs
   tool: hand
   prereq:
-  - S1-321
+  - S1-326
   support:
   - XY2-100 plug at the RTC4 (DB-25) [plug]
   module: null
@@ -8041,7 +8244,8 @@ steps:
   url: ''
   pid: L7
   stage: S1
-  id: S1-331
+  id: S1-336
+  v4_id: S1-331
 - kind: lay
   section: lines
   title: Process fiber
@@ -8060,7 +8264,8 @@ steps:
   url: ''
   pid: L1
   stage: S1
-  id: S1-332
+  id: S1-337
+  v4_id: S1-332
 - kind: fasten
   section: lines
   title: '5 x M5 x 10 button head: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
@@ -8080,16 +8285,17 @@ steps:
     source: ISO 7380
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
   prereq:
-  - S1-258
-  - S1-332
+  - S1-263
+  - S1-337
   support:
   - 'Fiber supports: 80/20 30-3030 mast, boom and drop (L12)'
   - Process fiber
   what: cushioned loop clamps, 1/4 in. (L12)
   why: hold the fiber to the mast without crushing it
   stage: S1
-  id: S1-333
+  id: S1-338
   joint: L12-LOOP
+  v4_id: S1-333
 - kind: lay
   section: lines
   title: +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (D…
@@ -8106,7 +8312,8 @@ steps:
   url: ''
   pid: L6
   stage: S1
-  id: S1-334
+  id: S1-339
+  v4_id: S1-334
 - kind: check
   section: check
   title: 'Hold point: the frame square, level and plumb under load; every joint reached and tight; nothing energized'
@@ -8114,12 +8321,13 @@ steps:
   device: ''
   tool: tape, level, hex keys
   prereq:
-  - S1-334
+  - S1-339
   support: []
   what: hold point (Edison's review)
   why: 'fixes 1, 3 and 40: de-energized mechanical sign-off before S2 (estimate: diagonals within 1 mm, level 0.5 mm/m)'
   stage: S1
-  id: S1-335
+  id: S1-340
+  v4_id: S1-335
 - kind: remove
   section: remove
   title: 'Remove: Anodised target, 80 x 80 x 3 mm'
@@ -8223,7 +8431,8 @@ steps:
   url: ''
   pid: E1
   stage: S2
-  id: S2-014
+  id: S2-008
+  v4_id: S2-014
 - kind: place
   section: box
   title: 'Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: th…'
@@ -8242,7 +8451,8 @@ steps:
   url: ''
   pid: E8
   stage: S2
-  id: S2-015
+  id: S2-009
+  v4_id: S2-015
 - kind: place
   section: box
   title: Saginaw ground stud on the hinge wall, 1/4 in.
@@ -8260,7 +8470,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-016
+  id: S2-010
+  v4_id: S2-016
 - kind: place
   section: box
   title: Quarter-turn latch cams (2, under the flange)
@@ -8278,7 +8489,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-017
+  id: S2-011
+  v4_id: S2-017
 - kind: place
   section: box
   title: Concealed hinges SCE-3918SS (2)
@@ -8297,7 +8509,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-018
+  id: S2-012
+  v4_id: S2-018
 - kind: place
   section: box
   title: Concealed hinges' L-pins (2)
@@ -8306,7 +8519,7 @@ steps:
   device: Concealed hinges' L-pins (2)
   tool: hand
   prereq:
-  - S2-018
+  - S2-012
   support:
   - Concealed hinges SCE-3918SS (2)
   module: null
@@ -8316,7 +8529,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-019
+  id: S2-013
+  v4_id: S2-019
 - kind: place
   section: box
   title: Box door ground stud, 1/4 in.
@@ -8334,7 +8548,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-020
+  id: S2-014
+  v4_id: S2-020
 - kind: place
   section: box
   title: Poured-in-place door gasket
@@ -8353,7 +8568,8 @@ steps:
   url: ''
   pid: E1
   stage: S2
-  id: S2-021
+  id: S2-015
+  v4_id: S2-021
 - kind: place
   section: box
   title: Inner clamp ring, Ø120 (MK-02)
@@ -8372,7 +8588,8 @@ steps:
   url: ''
   pid: MK-02
   stage: S2
-  id: S2-022
+  id: S2-016
+  v4_id: S2-022
 - kind: place
   section: box
   title: Box door label, 2 x 3 in. (inside)
@@ -8390,7 +8607,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-023
+  id: S2-017
+  v4_id: S2-023
 - kind: module-start
   section: box
   title: 'Window stack (MK-02): laid out on the assembly table (exploded)'
@@ -8407,7 +8625,8 @@ steps:
   what: Window stack (MK-02)
   why: built on the table part by part, then carried to the machine as one
   stage: S2
-  id: S2-024
+  id: S2-018
+  v4_id: S2-024
 - kind: module-part
   section: box
   title: 'Window stack (MK-02) 1/3: Window ring, Ø100 seat (MK-02)'
@@ -8425,7 +8644,8 @@ steps:
   url: ''
   pid: MK-02
   stage: S2
-  id: S2-025
+  id: S2-019
+  v4_id: S2-025
 - kind: module-part
   section: box
   title: 'Window stack (MK-02) 2/3: Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)'
@@ -8434,7 +8654,7 @@ steps:
   device: 'Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)'
   tool: hand
   prereq:
-  - S2-025
+  - S2-019
   support:
   - Window retaining flange (MK-02)
   - Window ring, Ø100 seat (MK-02)
@@ -8445,7 +8665,8 @@ steps:
   url: ''
   pid: L8b
   stage: S2
-  id: S2-026
+  id: S2-020
+  v4_id: S2-026
 - kind: module-part
   section: box
   title: 'Window stack (MK-02) 3/3: Window retaining flange (MK-02)'
@@ -8454,8 +8675,8 @@ steps:
   device: Window retaining flange (MK-02)
   tool: hand
   prereq:
-  - S2-025
-  - S2-026
+  - S2-019
+  - S2-020
   support:
   - Beam tube centre section, split, long (MK-10)
   - 'Surface thermocouples: beam tube, window ring (MON6)'
@@ -8468,7 +8689,8 @@ steps:
   url: ''
   pid: MK-02
   stage: S2
-  id: S2-027
+  id: S2-021
+  v4_id: S2-027
 - kind: module-fasten
   section: box
   title: '7 x M3 x 20 flat head: Window retaining flange (MK-02)'
@@ -8490,15 +8712,16 @@ steps:
     source: ''
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
   prereq:
-  - S2-027
+  - S2-021
   support:
   - Window retaining flange (MK-02)
   what: M3 x 20 flat head (ISO 10642), 18-8
   why: fastens the parts it passes through
   stage: S2
-  id: S2-028
+  id: S2-022
   module: window-stack
   joint: WINDOW
+  v4_id: S2-028
 - kind: install
   section: box
   title: 'Window stack (MK-02): onto the machine'
@@ -8524,7 +8747,8 @@ steps:
   what: Window stack (MK-02)
   why: carried from the table and set in place
   stage: S2
-  id: S2-029
+  id: S2-023
+  v4_id: S2-029
 - kind: place
   section: box
   title: Beam tube centre section, split, long (MK-10)
@@ -8533,7 +8757,7 @@ steps:
   device: Beam tube centre section, split, long (MK-10)
   tool: hand
   prereq:
-  - S2-027
+  - S2-021
   support:
   - 'Surface thermocouples: beam tube, window ring (MON6)'
   - Window retaining flange (MK-02)
@@ -8544,7 +8768,8 @@ steps:
   url: ''
   pid: MK-10
   stage: S2
-  id: S2-030
+  id: S2-024
+  v4_id: S2-030
 - kind: fasten
   section: box
   title: '1 x M3 x 20 flat head: Beam tube centre section, split, long (MK-10)'
@@ -8560,16 +8785,17 @@ steps:
     source: ''
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
   prereq:
-  - S2-027
-  - S2-030
+  - S2-021
+  - S2-024
   support:
   - Beam tube centre section, split, long (MK-10)
   - Window retaining flange (MK-02)
   what: M3 x 20 flat head (ISO 10642), 18-8
   why: fastens the parts it passes through
   stage: S2
-  id: S2-031
+  id: S2-025
   joint: WINDOW
+  v4_id: S2-031
 - kind: place
   section: box
   title: Cover-slide holder, Ø92 opening (MK-02)
@@ -8578,7 +8804,7 @@ steps:
   device: Cover-slide holder, Ø92 opening (MK-02)
   tool: hand
   prereq:
-  - S2-022
+  - S2-016
   support: []
   module: null
   what: Cover-slide holder, Ø92 opening (MK-02)
@@ -8587,7 +8813,8 @@ steps:
   url: ''
   pid: MK-02
   stage: S2
-  id: S2-008
+  id: S2-026
+  v4_id: S2-008
 - kind: fasten
   section: box
   title: 'The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5'
@@ -8604,14 +8831,15 @@ steps:
     washer: 3 x DIN 125 M4 under each head, as spacers
     into: MK-02c's 4 M4 taps (6 mm deep)
   prereq:
-  - S2-008
+  - S2-026
   support: []
   what: the holder hung under the inner clamp ring (MK-02c)
   why: 'issue 485: the fastener schedule''s joint HOLDER'
   stage: S2
-  id: S2-008a
+  id: S2-026a
   drawn: false
   joint: HOLDER
+  v4_id: S2-008a
 - kind: place
   section: box
   title: Cover slide, Ø101.6 x 1 mm (Ø4 in.)
@@ -8620,7 +8848,7 @@ steps:
   device: Cover slide, Ø101.6 x 1 mm (Ø4 in.)
   tool: hand
   prereq:
-  - S2-008
+  - S2-026
   support:
   - Cover-slide holder, Ø92 opening (MK-02)
   module: null
@@ -8630,7 +8858,8 @@ steps:
   url: ''
   pid: L8b
   stage: S2
-  id: S2-013
+  id: S2-027
+  v4_id: S2-013
 - kind: place
   section: box
   title: Beam-tube lens collar, clamped on the lens (MK-10)
@@ -8639,7 +8868,7 @@ steps:
   device: Beam-tube lens collar, clamped on the lens (MK-10)
   tool: hand
   prereq:
-  - S2-030
+  - S2-024
   support:
   - Beam tube centre section, split, long (MK-10)
   module: null
@@ -8649,109 +8878,8 @@ steps:
   url: ''
   pid: MK-10
   stage: S2
-  id: S2-032
-- kind: place
-  section: box
-  title: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
-  units:
-  - Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
-  device: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
-  tool: hand
-  prereq: []
-  support:
-  - T-slot base and support rails [2/10]
-  - T-slot base and support rails [4/10]
-  module: null
-  what: Saginaw 16 x 12 x 8 in. 304 stainless NEMA 4X box (E1)
-  why: the argon-purged build chamber; it sits on the support rails, under the head
-  source: Saginaw Control & Engineering product pages
-  url: https://www.saginawcontrol.com
-  pid: E1
-  stage: S2
-  id: S2-033
-- kind: fasten
-  section: box
-  title: '2 x M6 x 12 button head: T-slot base and support rails [2/10]'
-  units:
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [2/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [3/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [8/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [9/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [1/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [7/12]'
-  device: 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts'
-  tool: 4 mm hex key
-  fasteners:
-    type: M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer
-    count: 2
-    tool: 4 mm hex key
-    torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH-SEAL)'
-    source: ISO 7380
-    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
-  prereq:
-  - S2-033
-  support:
-  - T-slot base and support rails [2/10]
-  what: 80/20 drop-in T-nut
-  why: drops into the slot anywhere along it and turns to lock; a screw threads into it
-  stage: S2
-  id: S2-009
-  joint: BOX-MOUNT
-- kind: takeoff
-  section: box
-  title: 'Take off Bracket screws, M6 button heads: x 12 (42), x 16… for the hex key''s reach'
-  units: &id001
-  - 'Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) [35/52]'
-  device: 'Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) [35/52]'
-  tool: hand
-  prereq: []
-  support: []
-  what: M6 button head screw (ISO 7380)
-  why: it sits on the screws' axis; it goes back right after
-  stage: S2
-  id: S2-010
-- kind: fasten
-  section: box
-  title: '2 x M6 x 12 button head: T-slot base and support rails [4/10]'
-  units:
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [5/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [6/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [11/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [12/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [4/12]'
-  - 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts [10/12]'
-  device: 'Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back''s holes into the support rails'' T-nuts'
-  tool: 4 mm hex key
-  fasteners:
-    type: M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer
-    count: 2
-    tool: 4 mm hex key
-    torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH-SEAL)'
-    source: ISO 7380
-    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
-  prereq:
-  - S2-033
-  support:
-  - T-slot base and support rails [4/10]
-  what: 80/20 drop-in T-nut
-  why: drops into the slot anywhere along it and turns to lock; a screw threads into it
-  stage: S2
-  id: S2-011
-  takeoff: *id001
-  joint: BOX-MOUNT
-- kind: refit
-  section: box
-  title: 'Refit Bracket screws, M6 button heads: x 12 (42), x 16 into the 4…'
-  units: *id001
-  device: 'Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) [35/52]'
-  tool: hand
-  prereq:
-  - S2-011
-  support: []
-  what: M6 button head screw (ISO 7380)
-  why: back where it was
-  stage: S2
-  id: S2-012
+  id: S2-028
+  v4_id: S2-032
 - kind: fasten
   section: box
   title: '4 x #10-32 x 3/8 in. button head Torx: Concealed hinges SCE-3918SS (2)'
@@ -8770,16 +8898,17 @@ steps:
     source: https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-3918SS.pdf
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
   prereq:
-  - S2-018
-  - S2-033
+  - S2-012
+  - S1-258
   support:
   - Concealed hinges SCE-3918SS (2)
   - Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
   what: '#10-32 x 3/8 in. button head Torx, stainless (Saginaw 102483), into a 10-32 nut plate'
   why: fastens the parts it passes through
   stage: S2
-  id: S2-034
+  id: S2-029
   joint: HINGE
+  v4_id: S2-034
 - kind: place
   section: box
   title: 'Box door (the lid): window bore, camera port'
@@ -8788,7 +8917,7 @@ steps:
   device: 'Box door (the lid): window bore, camera port'
   tool: hand
   prereq:
-  - S2-018
+  - S2-012
   support:
   - Concealed hinges SCE-3918SS (2)
   - 'Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)'
@@ -8799,7 +8928,8 @@ steps:
   url: https://www.saginawcontrol.com
   pid: E1
   stage: S2
-  id: S2-035
+  id: S2-030
+  v4_id: S2-035
 - kind: fasten
   section: box
   title: '1 x Saginaw SCE-DLSBB quarter-turn latch: body: Box door (the lid): window bore, camera port'
@@ -8814,10 +8944,10 @@ steps:
     torque: by hand, then 1/8 turn with an adjustable wrench (estimate)
     source: https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-DLSBB.pdf
   prereq:
-  - S2-017
-  - S2-021
-  - S2-033
-  - S2-035
+  - S2-011
+  - S2-015
+  - S1-258
+  - S2-030
   support:
   - 'Box door (the lid): window bore, camera port'
   - Poured-in-place door gasket
@@ -8826,8 +8956,9 @@ steps:
   what: 'Saginaw SCE-DLSBB quarter-turn latch: body, seal and O-ring, earth nut'
   why: the screw threads into it
   stage: S2
-  id: S2-036
+  id: S2-031
   joint: LATCH
+  v4_id: S2-036
 - kind: fasten
   section: box
   title: '1 x Saginaw SCE-DLSBB quarter-turn latch: body: Box door (the lid): window bore, camera port'
@@ -8842,16 +8973,17 @@ steps:
     torque: by hand, then 1/8 turn with an adjustable wrench (estimate)
     source: https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-DLSBB.pdf
   prereq:
-  - S2-017
-  - S2-035
+  - S2-011
+  - S2-030
   support:
   - 'Box door (the lid): window bore, camera port'
   - Quarter-turn latch cams (2, under the flange)
   what: 'Saginaw SCE-DLSBB quarter-turn latch: body, seal and O-ring, earth nut'
   why: the screw threads into it
   stage: S2
-  id: S2-037
+  id: S2-032
   joint: LATCH
+  v4_id: S2-037
 - kind: place
   section: dump
   title: Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega T…
@@ -8869,7 +9001,8 @@ steps:
   url: ''
   pid: L9
   stage: S2
-  id: S2-038
+  id: S2-033
+  v4_id: S2-038
 - kind: place
   section: dump
   title: Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 b…
@@ -8887,7 +9020,8 @@ steps:
   url: ''
   pid: L9
   stage: S2
-  id: S2-039
+  id: S2-034
+  v4_id: S2-039
 - kind: place
   section: dump
   title: 'Step-response detector''s post: TR75/M on the deck, SWC/M swivel clamp…'
@@ -8906,7 +9040,8 @@ steps:
   url: https://www.thorlabs.com
   pid: L9b
   stage: S2
-  id: S2-040
+  id: S2-035
+  v4_id: S2-040
 - kind: place
   section: dump
   title: 'Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)'
@@ -8915,7 +9050,7 @@ steps:
   device: 'Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)'
   tool: hand
   prereq:
-  - S2-040
+  - S2-035
   support:
   - 'Step-response detector''s post: TR75/M on the deck, SWC/M swivel clamp, TR20/M arm (L9b)'
   module: null
@@ -8925,7 +9060,8 @@ steps:
   url: https://www.thorlabs.com
   pid: L9b
   stage: S2
-  id: S2-041
+  id: S2-036
+  v4_id: S2-041
 - kind: module-start
   section: dump
   title: 'Beam dump on its stand (L9, MK-31): laid out on the assembly table (exploded)'
@@ -8941,7 +9077,8 @@ steps:
   what: Beam dump on its stand (L9, MK-31)
   why: built on the table part by part, then carried to the machine as one
   stage: S2
-  id: S2-042
+  id: S2-037
+  v4_id: S2-042
 - kind: module-part
   section: dump
   title: 'Beam dump on its stand (L9, MK-31) 1/2: Water-cooled beam dump, 1 kW'
@@ -8959,7 +9096,8 @@ steps:
   url: ''
   pid: L9
   stage: S2
-  id: S2-043
+  id: S2-038
+  v4_id: S2-043
 - kind: module-fasten
   section: dump
   title: '1 x M8 x 1.25 x 20 banjo bolt: Water-cooled beam dump, 1 kW'
@@ -8984,15 +9122,16 @@ steps:
     source: estimate
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
-  - S2-043
+  - S2-038
   support:
   - Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)
   what: screw
   why: fastens the parts it passes through
   stage: S2
-  id: S2-044
+  id: S2-039
   module: dump
   joint: BANJO
+  v4_id: S2-044
 - kind: module-part
   section: dump
   title: 'Beam dump on its stand (L9, MK-31) 2/2: Dump stand (MK-31)'
@@ -9001,7 +9140,7 @@ steps:
   device: Dump stand (MK-31)
   tool: hand
   prereq:
-  - S2-043
+  - S2-038
   support:
   - Deck plate, 306 x 245 (MK-01)
   - Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)
@@ -9012,7 +9151,8 @@ steps:
   url: ''
   pid: MK-31
   stage: S2
-  id: S2-045
+  id: S2-040
+  v4_id: S2-045
 - kind: module-fasten
   section: dump
   title: 'Dump to its stand (MK-31): the M6 x 30 flat head up into the dump'
@@ -9028,14 +9168,15 @@ steps:
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: the dump's M6 tap (about 2 mm of thread)
   prereq:
-  - S2-045
+  - S2-040
   support: []
   what: the dump up onto its stand
   why: 'issue 485: the fastener schedule''s joint MK31'
   stage: S2
-  id: S2-045a
+  id: S2-040a
   drawn: false
   joint: MK31
+  v4_id: S2-045a
 - kind: install
   section: dump
   title: 'Beam dump on its stand (L9, MK-31): onto the machine'
@@ -9061,7 +9202,8 @@ steps:
   what: Beam dump on its stand (L9, MK-31)
   why: carried from the table and set in place
   stage: S2
-  id: S2-046
+  id: S2-041
+  v4_id: S2-046
 - kind: place
   section: safety
   title: 'Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on t…'
@@ -9070,7 +9212,7 @@ steps:
   device: 'Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box''s latch-side wall'
   tool: hand
   prereq:
-  - S2-033
+  - S1-258
   support:
   - Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
   module: null
@@ -9080,7 +9222,8 @@ steps:
   url: https://www.ia.omron.com
   pid: S5
   stage: S2
-  id: S2-047
+  id: S2-042
+  v4_id: S2-047
 - kind: place
   section: safety
   title: 'Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)'
@@ -9089,8 +9232,8 @@ steps:
   device: 'Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)'
   tool: hand
   prereq:
-  - S2-035
-  - S2-047
+  - S2-030
+  - S2-042
   support:
   - 'Box door (the lid): window bore, camera port'
   - 'Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box''s latch-side wall'
@@ -9101,7 +9244,8 @@ steps:
   url: https://www.ia.omron.com
   pid: S5
   stage: S2
-  id: S2-048
+  id: S2-043
+  v4_id: S2-048
 - kind: place
   section: safety
   title: 'Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar'
@@ -9110,7 +9254,7 @@ steps:
   device: 'Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)'
   tool: hand
   prereq:
-  - S2-032
+  - S2-028
   support:
   - Beam-tube lens collar, clamped on the lens (MK-10)
   module: null
@@ -9120,7 +9264,8 @@ steps:
   url: https://www.ia.omron.com
   pid: S5
   stage: S2
-  id: S2-049
+  id: S2-044
+  v4_id: S2-049
 - kind: module-start
   section: safety
   title: 'Interlock station (IDEC FB3W): laid out on the assembly table (exploded)'
@@ -9155,7 +9300,8 @@ steps:
   what: Interlock station (IDEC FB3W)
   why: built on the table part by part, then carried to the machine as one
   stage: S2
-  id: S2-050
+  id: S2-045
+  v4_id: S2-050
 - kind: module-part
   section: safety
   title: 'Interlock station (IDEC FB3W) 1/6: Safety relay box: interlock station, IDEC FB3W-413Z'
@@ -9176,7 +9322,8 @@ steps:
   url: https://us.idec.com
   pid: S1
   stage: S2
-  id: S2-051
+  id: S2-046
+  v4_id: S2-051
 - kind: module-part
   section: safety
   title: 'Interlock station (IDEC FB3W) 2/6: E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R'
@@ -9188,7 +9335,7 @@ steps:
   device: E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R
   tool: hand
   prereq:
-  - S2-051
+  - S2-046
   support:
   - 'Safety relay box: interlock station, IDEC FB3W-413Z [cover]'
   module: station
@@ -9198,7 +9345,8 @@ steps:
   url: https://us.idec.com
   pid: S1
   stage: S2
-  id: S2-052
+  id: S2-047
+  v4_id: S2-052
 - kind: module-part
   section: safety
   title: 'Interlock station (IDEC FB3W) 3/6: Key switch, 2 position, IDEC HW1K-2PB11'
@@ -9211,7 +9359,7 @@ steps:
   device: Key switch, 2 position, IDEC HW1K-2PB11
   tool: hand
   prereq:
-  - S2-051
+  - S2-046
   support:
   - 'Safety relay box: interlock station, IDEC FB3W-413Z [cover]'
   module: station
@@ -9221,7 +9369,8 @@ steps:
   url: https://us.idec.com
   pid: S1
   stage: S2
-  id: S2-053
+  id: S2-048
+  v4_id: S2-053
 - kind: module-part
   section: safety
   title: 'Interlock station (IDEC FB3W) 4/6: RESET push button (blue), IDEC HW1B-M1F10-S'
@@ -9233,7 +9382,7 @@ steps:
   device: RESET push button (blue), IDEC HW1B-M1F10-S
   tool: hand
   prereq:
-  - S2-051
+  - S2-046
   support:
   - 'Safety relay box: interlock station, IDEC FB3W-413Z [cover]'
   module: station
@@ -9243,7 +9392,8 @@ steps:
   url: https://us.idec.com
   pid: S1
   stage: S2
-  id: S2-054
+  id: S2-049
+  v4_id: S2-054
 - kind: module-part
   section: safety
   title: 'Interlock station (IDEC FB3W) 5/6: EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V'
@@ -9254,7 +9404,7 @@ steps:
   device: EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V
   tool: hand
   prereq:
-  - S2-051
+  - S2-046
   support:
   - 'Safety relay box: interlock station, IDEC FB3W-413Z [cover]'
   module: station
@@ -9264,7 +9414,8 @@ steps:
   url: https://us.idec.com
   pid: S1
   stage: S2
-  id: S2-055
+  id: S2-050
+  v4_id: S2-055
 - kind: module-part
   section: safety
   title: 'Interlock station (IDEC FB3W) 6/6: Station gland M20 (right end''s knockout)'
@@ -9273,7 +9424,7 @@ steps:
   device: Station gland M20 (right end's knockout)
   tool: hand
   prereq:
-  - S2-051
+  - S2-046
   support:
   - 'Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant'
   - 'Safety relay box: interlock station, IDEC FB3W-413Z [base]'
@@ -9284,7 +9435,8 @@ steps:
   url: ''
   pid: S1
   stage: S2
-  id: S2-056
+  id: S2-051
+  v4_id: S2-056
 - kind: install
   section: safety
   title: 'Interlock station (IDEC FB3W): onto the machine'
@@ -9320,7 +9472,8 @@ steps:
   what: Interlock station (IDEC FB3W)
   why: carried from the table and set in place
   stage: S2
-  id: S2-057
+  id: S2-052
+  v4_id: S2-057
 - kind: module-start
   section: safety
   title: 'Emission lamp (PATLITE LR4): laid out on the assembly table (exploded)'
@@ -9342,7 +9495,8 @@ steps:
   what: Emission lamp (PATLITE LR4)
   why: built on the table part by part, then carried to the machine as one
   stage: S2
-  id: S2-058
+  id: S2-053
+  v4_id: S2-058
 - kind: module-part
   section: safety
   title: 'Emission lamp (PATLITE LR4) 1/2: Emission lamp: stack-light plate, 3 mm 6061 (this model)'
@@ -9360,7 +9514,8 @@ steps:
   url: https://www.patlite.com
   pid: S1
   stage: S2
-  id: S2-059
+  id: S2-054
+  v4_id: S2-059
 - kind: module-part
   section: safety
   title: 'Emission lamp (PATLITE LR4) 2/2: Emission lamp: PATLITE LR4-302WJNW-RYG'
@@ -9384,7 +9539,8 @@ steps:
   url: https://www.patlite.com
   pid: S1
   stage: S2
-  id: S2-060
+  id: S2-055
+  v4_id: S2-060
 - kind: install
   section: safety
   title: 'Emission lamp (PATLITE LR4): onto the machine'
@@ -9407,7 +9563,8 @@ steps:
   what: Emission lamp (PATLITE LR4)
   why: carried from the table and set in place
   stage: S2
-  id: S2-061
+  id: S2-056
+  v4_id: S2-061
 - kind: place
   section: bench
   title: SDR-240-24, 24 V control supply
@@ -9429,7 +9586,8 @@ steps:
   url: ''
   pid: C5
   stage: S2
-  id: S2-062
+  id: S2-057
+  v4_id: S2-062
 - kind: place
   section: monitoring
   title: 'Surface thermocouples: beam tube, window ring (MON6)'
@@ -9438,7 +9596,7 @@ steps:
   device: 'Surface thermocouples: beam tube, window ring (MON6)'
   tool: hand
   prereq:
-  - S2-035
+  - S2-030
   support:
   - 'Box door (the lid): window bore, camera port'
   module: null
@@ -9448,7 +9606,8 @@ steps:
   url: ''
   pid: MON6
   stage: S2
-  id: S2-063
+  id: S2-058
+  v4_id: S2-063
 - kind: place
   section: monitoring
   title: Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
@@ -9457,7 +9616,7 @@ steps:
   device: Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
   tool: hand
   prereq:
-  - S2-035
+  - S2-030
   support:
   - 'Box door (the lid): window bore, camera port'
   - Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)
@@ -9468,7 +9627,8 @@ steps:
   url: ''
   pid: MON6
   stage: S2
-  id: S2-064
+  id: S2-059
+  v4_id: S2-064
 - kind: place
   section: electrical
   title: 'Safety relay box: Omron G9SE-201'
@@ -9488,7 +9648,8 @@ steps:
   url: https://www.ia.omron.com
   pid: S1
   stage: S2
-  id: S2-065
+  id: S2-060
+  v4_id: S2-065
 - kind: place
   section: electrical
   title: Laser INTERLOCK plug
@@ -9507,7 +9668,8 @@ steps:
   url: ''
   pid: S1
   stage: S2
-  id: S2-066
+  id: S2-061
+  v4_id: S2-066
 - kind: place
   section: electrical
   title: Thermocouple socket, Labfacility IM-K-F, on the window ring patch's p…
@@ -9516,8 +9678,8 @@ steps:
   device: Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)
   tool: hand
   prereq:
-  - S2-035
-  - S2-064
+  - S2-030
+  - S2-059
   support:
   - 'Box door (the lid): window bore, camera port'
   - Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
@@ -9529,7 +9691,8 @@ steps:
   url: ''
   pid: C7
   stage: S2
-  id: S2-067
+  id: S2-062
+  v4_id: S2-067
 - kind: place
   section: electrical
   title: Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug
@@ -9538,8 +9701,8 @@ steps:
   device: Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)
   tool: hand
   prereq:
-  - S2-035
-  - S2-064
+  - S2-030
+  - S2-059
   support:
   - 'Box door (the lid): window bore, camera port'
   - Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
@@ -9551,7 +9714,8 @@ steps:
   url: ''
   pid: C7
   stage: S2
-  id: S2-068
+  id: S2-063
+  v4_id: S2-068
 - kind: lay
   section: lines
   title: 'Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RE…'
@@ -9560,7 +9724,7 @@ steps:
   device: 'Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant'
   tool: hand
   prereq:
-  - S2-056
+  - S2-051
   support:
   - Station gland M20 (right end's knockout)
   module: null
@@ -9570,7 +9734,8 @@ steps:
   url: https://us.idec.com
   pid: S1
   stage: S2
-  id: S2-069
+  id: S2-064
+  v4_id: S2-069
 - kind: lay
   section: lines
   title: Dump water lines
@@ -9588,7 +9753,8 @@ steps:
   url: ''
   pid: L9
   stage: S2
-  id: S2-070
+  id: S2-065
+  v4_id: S2-070
 - kind: fasten
   section: lines
   title: '1 x M8 x 1.25 x 20 banjo bolt: Dump water lines'
@@ -9605,15 +9771,16 @@ steps:
     source: estimate
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
-  - S2-044
-  - S2-070
+  - S2-039
+  - S2-065
   support:
   - Dump water lines
   what: screw
   why: fastens the parts it passes through
   stage: S2
-  id: S2-071
+  id: S2-066
   joint: BANJO
+  v4_id: S2-071
 - kind: lay
   section: lines
   title: Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser…
@@ -9622,7 +9789,7 @@ steps:
   device: Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield
   tool: hand
   prereq:
-  - S2-066
+  - S2-061
   support:
   - Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]
   module: null
@@ -9632,7 +9799,8 @@ steps:
   url: ''
   pid: S1
   stage: S2
-  id: S2-072
+  id: S2-067
+  v4_id: S2-072
 - kind: lay
   section: lines
   title: Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)
@@ -9649,7 +9817,8 @@ steps:
   url: ''
   pid: S1
   stage: S2
-  id: S2-073
+  id: S2-068
+  v4_id: S2-073
 - kind: lay
   section: lines
   title: Type K extension cable, window ring patch to the MCC 134 ch0 (C7)
@@ -9666,7 +9835,8 @@ steps:
   url: ''
   pid: C7
   stage: S2
-  id: S2-074
+  id: S2-069
+  v4_id: S2-074
 - kind: lay
   section: lines
   title: Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)
@@ -9683,7 +9853,8 @@ steps:
   url: ''
   pid: C7
   stage: S2
-  id: S2-075
+  id: S2-070
+  v4_id: S2-075
 - kind: lay
   section: lines
   title: Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)
@@ -9692,8 +9863,8 @@ steps:
   device: Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)
   tool: hand
   prereq:
-  - S2-063
-  - S2-064
+  - S2-058
+  - S2-059
   support:
   - Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)
   - 'Surface thermocouples: beam tube, window ring (MON6)'
@@ -9704,7 +9875,8 @@ steps:
   url: ''
   pid: MON6
   stage: S2
-  id: S2-076
+  id: S2-071
+  v4_id: S2-076
 - kind: place
   section: cassette
   title: Deck clamp cups on the front panel studs (2, our turned 6061) [1]
@@ -9713,7 +9885,7 @@ steps:
   device: Deck clamp cups on the front panel studs (2, our turned 6061) [1]
   tool: hand
   prereq:
-  - S2-014
+  - S2-008
   support:
   - Deck plate, 306 x 245 (MK-01)
   - 'Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage''s ends)'
@@ -9724,7 +9896,8 @@ steps:
   url: ''
   pid: MK-01
   stage: S2
-  id: S2-077
+  id: S2-072
+  v4_id: S2-077
 - kind: fasten
   section: cassette
   title: '1 x 3/8-16 hex nut: Deck clamp cups on the front panel studs (2, our turned 6061) [1]'
@@ -9740,16 +9913,17 @@ steps:
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S2-014
-  - S2-077
+  - S2-008
+  - S2-072
   support:
   - Deck clamp cups on the front panel studs (2, our turned 6061) [1/2]
   - 'Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage''s ends)'
   what: nut
   why: the screw threads into it
   stage: S2
-  id: S2-078
+  id: S2-073
   joint: STUD
+  v4_id: S2-078
 - kind: place
   section: cassette
   title: Deck clamp cups on the front panel studs (2, our turned 6061) [2]
@@ -9758,7 +9932,7 @@ steps:
   device: Deck clamp cups on the front panel studs (2, our turned 6061) [2]
   tool: hand
   prereq:
-  - S2-014
+  - S2-008
   support:
   - Deck plate, 306 x 245 (MK-01)
   - 'Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage''s ends)'
@@ -9769,7 +9943,8 @@ steps:
   url: ''
   pid: MK-01
   stage: S2
-  id: S2-079
+  id: S2-074
+  v4_id: S2-079
 - kind: fasten
   section: cassette
   title: '1 x 3/8-16 hex nut: Deck clamp cups on the front panel studs (2, our turned 6061) [2]'
@@ -9785,16 +9960,17 @@ steps:
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
-  - S2-014
-  - S2-079
+  - S2-008
+  - S2-074
   support:
   - Deck clamp cups on the front panel studs (2, our turned 6061) [2/2]
   - 'Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage''s ends)'
   what: nut
   why: the screw threads into it
   stage: S2
-  id: S2-080
+  id: S2-075
   joint: STUD
+  v4_id: S2-080
 - kind: place
   section: cabinet
   title: End clamp, rail B left
@@ -9803,7 +9979,7 @@ steps:
   device: End clamp, rail B left
   tool: hand
   prereq:
-  - S2-065
+  - S2-060
   support:
   - DIN rail B
   - 'Safety relay box: Omron G9SE-201 [body]'
@@ -9814,7 +9990,8 @@ steps:
   url: https://www.automationdirect.com
   pid: C6
   stage: S2
-  id: S2-081
+  id: S2-076
+  v4_id: S2-081
 - kind: place
   section: cabinet
   title: 'K3, K4: PLC-RSC-24DC/21 relays'
@@ -9828,7 +10005,7 @@ steps:
   device: 'K3, K4: PLC-RSC-24DC/21 relays'
   tool: hand
   prereq:
-  - S2-065
+  - S2-060
   support:
   - 'Safety relay box: Omron G9SE-201 [body]'
   module: null
@@ -9838,7 +10015,8 @@ steps:
   url: ''
   pid: C4
   stage: S2
-  id: S2-082
+  id: S2-077
+  v4_id: S2-082
 - kind: place
   section: cabinet
   title: End clamp, rail B right
@@ -9847,7 +10025,7 @@ steps:
   device: End clamp, rail B right
   tool: hand
   prereq:
-  - S2-082
+  - S2-077
   support:
   - DIN rail B
   - 'K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]'
@@ -9858,7 +10036,8 @@ steps:
   url: https://www.automationdirect.com
   pid: C6
   stage: S2
-  id: S2-083
+  id: S2-078
+  v4_id: S2-083
 - kind: move
   section: cassette
   title: 'Move: Deck plate, 306 x 245 (MK-01)'
@@ -9867,7 +10046,7 @@ steps:
   device: Deck plate, 306 x 245 (MK-01)
   tool: hand
   prereq:
-  - S2-033
+  - S1-258
   support:
   - Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)
   module: null
@@ -9877,7 +10056,8 @@ steps:
   url: ''
   pid: MK-01
   stage: S2
-  id: S2-084
+  id: S2-079
+  v4_id: S2-084
 - kind: move
   section: cabinet
   title: 'Move: HDR-150-15, the head''s +15 V rail'
@@ -9887,7 +10067,7 @@ steps:
   device: HDR-150-15, the head's +15 V rail
   tool: hand
   prereq:
-  - S2-062
+  - S2-057
   support:
   - SDR-240-24, 24 V control supply [case]
   module: null
@@ -9897,7 +10077,8 @@ steps:
   url: ''
   pid: L6
   stage: S2
-  id: S2-085
+  id: S2-080
+  v4_id: S2-085
 - kind: move
   section: cabinet
   title: 'Move: HDR-150-15, the head''s +15 V rail [1]'
@@ -9906,7 +10087,107 @@ steps:
   device: HDR-150-15, the head's +15 V rail [1]
   tool: hand
   prereq:
-  - S2-085
+  - S2-080
+  support:
+  - HDR-150-15, the head's +15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-081
+  v4_id: S2-086
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s +15 V rail [2]'
+  units:
+  - HDR-150-15, the head's +15 V rail [screws] [2/6]
+  device: HDR-150-15, the head's +15 V rail [2]
+  tool: hand
+  prereq:
+  - S2-080
+  support:
+  - HDR-150-15, the head's +15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-082
+  v4_id: S2-087
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s +15 V rail [3]'
+  units:
+  - HDR-150-15, the head's +15 V rail [screws] [3/6]
+  device: HDR-150-15, the head's +15 V rail [3]
+  tool: hand
+  prereq:
+  - S2-080
+  support:
+  - HDR-150-15, the head's +15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-083
+  v4_id: S2-088
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s +15 V rail [4]'
+  units:
+  - HDR-150-15, the head's +15 V rail [screws] [4/6]
+  device: HDR-150-15, the head's +15 V rail [4]
+  tool: hand
+  prereq:
+  - S2-080
+  support:
+  - HDR-150-15, the head's +15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-084
+  v4_id: S2-089
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s +15 V rail [5]'
+  units:
+  - HDR-150-15, the head's +15 V rail [screws] [5/6]
+  device: HDR-150-15, the head's +15 V rail [5]
+  tool: hand
+  prereq:
+  - S2-080
+  support:
+  - HDR-150-15, the head's +15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-085
+  v4_id: S2-090
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s +15 V rail [6]'
+  units:
+  - HDR-150-15, the head's +15 V rail [screws] [6/6]
+  device: HDR-150-15, the head's +15 V rail [6]
+  tool: hand
+  prereq:
+  - S2-080
   support:
   - HDR-150-15, the head's +15 V rail [body]
   module: null
@@ -9917,101 +10198,7 @@ steps:
   pid: L6
   stage: S2
   id: S2-086
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s +15 V rail [2]'
-  units:
-  - HDR-150-15, the head's +15 V rail [screws] [2/6]
-  device: HDR-150-15, the head's +15 V rail [2]
-  tool: hand
-  prereq:
-  - S2-085
-  support:
-  - HDR-150-15, the head's +15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-087
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s +15 V rail [3]'
-  units:
-  - HDR-150-15, the head's +15 V rail [screws] [3/6]
-  device: HDR-150-15, the head's +15 V rail [3]
-  tool: hand
-  prereq:
-  - S2-085
-  support:
-  - HDR-150-15, the head's +15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-088
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s +15 V rail [4]'
-  units:
-  - HDR-150-15, the head's +15 V rail [screws] [4/6]
-  device: HDR-150-15, the head's +15 V rail [4]
-  tool: hand
-  prereq:
-  - S2-085
-  support:
-  - HDR-150-15, the head's +15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-089
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s +15 V rail [5]'
-  units:
-  - HDR-150-15, the head's +15 V rail [screws] [5/6]
-  device: HDR-150-15, the head's +15 V rail [5]
-  tool: hand
-  prereq:
-  - S2-085
-  support:
-  - HDR-150-15, the head's +15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-090
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s +15 V rail [6]'
-  units:
-  - HDR-150-15, the head's +15 V rail [screws] [6/6]
-  device: HDR-150-15, the head's +15 V rail [6]
-  tool: hand
-  prereq:
-  - S2-085
-  support:
-  - HDR-150-15, the head's +15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-091
+  v4_id: S2-091
 - kind: move
   section: cabinet
   title: 'Move: HDR-150-15, the head''s -15 V rail'
@@ -10029,7 +10216,8 @@ steps:
   url: ''
   pid: L6
   stage: S2
-  id: S2-092
+  id: S2-087
+  v4_id: S2-092
 - kind: move
   section: cabinet
   title: 'Move: HDR-150-15, the head''s -15 V rail [1]'
@@ -10038,7 +10226,107 @@ steps:
   device: HDR-150-15, the head's -15 V rail [1]
   tool: hand
   prereq:
-  - S2-092
+  - S2-087
+  support:
+  - HDR-150-15, the head's -15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-088
+  v4_id: S2-093
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s -15 V rail [2]'
+  units:
+  - HDR-150-15, the head's -15 V rail [screws] [2/6]
+  device: HDR-150-15, the head's -15 V rail [2]
+  tool: hand
+  prereq:
+  - S2-087
+  support:
+  - HDR-150-15, the head's -15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-089
+  v4_id: S2-094
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s -15 V rail [3]'
+  units:
+  - HDR-150-15, the head's -15 V rail [screws] [3/6]
+  device: HDR-150-15, the head's -15 V rail [3]
+  tool: hand
+  prereq:
+  - S2-087
+  support:
+  - HDR-150-15, the head's -15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-090
+  v4_id: S2-095
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s -15 V rail [4]'
+  units:
+  - HDR-150-15, the head's -15 V rail [screws] [4/6]
+  device: HDR-150-15, the head's -15 V rail [4]
+  tool: hand
+  prereq:
+  - S2-087
+  support:
+  - HDR-150-15, the head's -15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-091
+  v4_id: S2-096
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s -15 V rail [5]'
+  units:
+  - HDR-150-15, the head's -15 V rail [screws] [5/6]
+  device: HDR-150-15, the head's -15 V rail [5]
+  tool: hand
+  prereq:
+  - S2-087
+  support:
+  - HDR-150-15, the head's -15 V rail [body]
+  module: null
+  what: Mean Well HDR-150-15 supply
+  why: the scan head's ±15 V rails
+  source: estimate (positions from the model)
+  url: ''
+  pid: L6
+  stage: S2
+  id: S2-092
+  v4_id: S2-097
+- kind: move
+  section: cabinet
+  title: 'Move: HDR-150-15, the head''s -15 V rail [6]'
+  units:
+  - HDR-150-15, the head's -15 V rail [screws] [6/6]
+  device: HDR-150-15, the head's -15 V rail [6]
+  tool: hand
+  prereq:
+  - S2-087
   support:
   - HDR-150-15, the head's -15 V rail [body]
   module: null
@@ -10049,101 +10337,7 @@ steps:
   pid: L6
   stage: S2
   id: S2-093
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s -15 V rail [2]'
-  units:
-  - HDR-150-15, the head's -15 V rail [screws] [2/6]
-  device: HDR-150-15, the head's -15 V rail [2]
-  tool: hand
-  prereq:
-  - S2-092
-  support:
-  - HDR-150-15, the head's -15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-094
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s -15 V rail [3]'
-  units:
-  - HDR-150-15, the head's -15 V rail [screws] [3/6]
-  device: HDR-150-15, the head's -15 V rail [3]
-  tool: hand
-  prereq:
-  - S2-092
-  support:
-  - HDR-150-15, the head's -15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-095
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s -15 V rail [4]'
-  units:
-  - HDR-150-15, the head's -15 V rail [screws] [4/6]
-  device: HDR-150-15, the head's -15 V rail [4]
-  tool: hand
-  prereq:
-  - S2-092
-  support:
-  - HDR-150-15, the head's -15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-096
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s -15 V rail [5]'
-  units:
-  - HDR-150-15, the head's -15 V rail [screws] [5/6]
-  device: HDR-150-15, the head's -15 V rail [5]
-  tool: hand
-  prereq:
-  - S2-092
-  support:
-  - HDR-150-15, the head's -15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-097
-- kind: move
-  section: cabinet
-  title: 'Move: HDR-150-15, the head''s -15 V rail [6]'
-  units:
-  - HDR-150-15, the head's -15 V rail [screws] [6/6]
-  device: HDR-150-15, the head's -15 V rail [6]
-  tool: hand
-  prereq:
-  - S2-092
-  support:
-  - HDR-150-15, the head's -15 V rail [body]
-  module: null
-  what: Mean Well HDR-150-15 supply
-  why: the scan head's ±15 V rails
-  source: estimate (positions from the model)
-  url: ''
-  pid: L6
-  stage: S2
-  id: S2-098
+  v4_id: S2-098
 - kind: move
   section: cabinet
   title: 'Move: End clamp, rail A right'
@@ -10152,7 +10346,7 @@ steps:
   device: End clamp, rail A right
   tool: hand
   prereq:
-  - S2-092
+  - S2-087
   support:
   - DIN rail A
   - HDR-150-15, the head's -15 V rail [body]
@@ -10163,7 +10357,8 @@ steps:
   url: https://www.automationdirect.com
   pid: C6
   stage: S2
-  id: S2-099
+  id: S2-094
+  v4_id: S2-099
 - kind: move
   section: cabinet
   title: 'Move: Field terminals, DN-T12-A'
@@ -10183,7 +10378,8 @@ steps:
   url: https://www.automationdirect.com
   pid: C6
   stage: S2
-  id: S2-100
+  id: S2-095
+  v4_id: S2-100
 - kind: move
   section: cabinet
   title: 'Move: End clamp, rail C right'
@@ -10192,7 +10388,7 @@ steps:
   device: End clamp, rail C right
   tool: hand
   prereq:
-  - S2-100
+  - S2-095
   support:
   - DIN rail C
   - Field terminals, DN-T12-A [blocks]
@@ -10203,7 +10399,8 @@ steps:
   url: https://www.automationdirect.com
   pid: C6
   stage: S2
-  id: S2-101
+  id: S2-096
+  v4_id: S2-101
 - kind: check
   section: check
   title: 'Hold point: protective earth, then the interlock chain with the laser''s emission inhibited; guide laser only'
@@ -10211,13 +10408,14 @@ steps:
   device: ''
   tool: multimeter, guide laser
   prereq:
-  - S2-101
+  - S2-096
   support: []
   what: hold point (Edison's review)
   why: 'fixes 14 and 15: earth continuity on frame, box, door and cabinet; interlocks, E-stop, key and reset proven; the LSO signs off before
     any process emission'
   stage: S2
-  id: S2-102
+  id: S2-097
+  v4_id: S2-102
 - kind: remove
   section: remove
   title: 'Remove: Dump water lines'
