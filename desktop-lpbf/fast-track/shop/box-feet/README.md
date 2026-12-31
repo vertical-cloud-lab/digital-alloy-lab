@@ -6,7 +6,7 @@
 - **Shim any foot** that a 0.1 mm feeler goes under.
 - Keep the two front feet whole, and hold them by screws through their tabs, outside the box.
 
-Nothing in the frame changes, so **`L079` and `L082` can be ordered as drawn on Mon Jan 4.** `L082` still needs its own note: audit 1's M12 end tap on the back-right post.
+Nothing in the frame changes, so **`L079` and `L082` can be ordered as they stand in the list on Mon Jan 4** (the frame as drawn, with audit 2's 25 mm longer gantry posts). `L082` still needs its own note: audit 1's M12 end tap on the back-right post.
 
 **On a bench** (Sterling's follow-up): the screws and feet pass on every bench modeled, from the maple bench #409 drew to a thin laminate top, so the bench is chosen for the rest of the printer (measuring-sheet row W1). Don't lean your weight on the lid (section 5).
 
@@ -212,7 +212,7 @@ The cases cover the maker's ±1.6 mm and feet off by up to 3 mm, the box's lengt
 
 Recorded on Dec 31, once the Fable run was done ([`jan4-final/ops.csv`](../jan4-final/ops.csv), ops 406 to 451, with Sterling's other Dec 30 choices):
 
-- **`L079`, `L082`:** BUY at the drawn lengths (the gantry posts 25 mm long). `L082` still needs the back-right post's M12 end tap on the sheet (audit 1 C-42), tapped in 117 EB.
+- **`L079`, `L082`:** BUY at the lengths in the list: the 30-3030 pieces as drawn, and the gantry posts each 25 mm longer than drawn, as audit 2 M-15 asked (the extra length is room for focus; the box is far below the posts' tops, and the lid's swing depends on where the lens sits, which focus sets, not the posts' length). `L082` still needs the back-right post's M12 end tap on the sheet (audit 1 C-42), tapped in 117 EB.
 - **`L160`:** PICK, two M6 bonded seals (Dowty type, 18 mm outside at most). The listed part is a 1/4 in. washer.
 - **Screws:** `L131` 26 to 24 (two M6 × 16, inside). The two front M6 × 12 come from `L215`'s packs of 100: an M6 × 16 there would bottom in the slot. `L101` already has the four washers.
 - **Not changed:** the CAD's `ef_parts.box_mounting` still draws the older layout (four M6 × 12 inside, on 14.50 in.). Redraw it to this one when the frame CAD is next touched.
