@@ -94,8 +94,8 @@ python3 -c "import re,sys; s=open(sys.argv[1]).read(); open('flow.mmd','w').writ
 ## Page skeleton
 
 ```markdown
-# <Role, or name if they agreed>: <the arc in one line>
-**Who · Where · Agent and model · Selection and denominator · Volume · Time zone · Quote conventions · Consent**
+# <Name if it's the asker's own page, otherwise a role>: <the arc in one line>
+<The story in two or three sentences: who set out to do what, the turn that mattered, how it ended.>
 ## The flow
 <mermaid block>, then one line on what the shapes mean
 ## Node by node
@@ -105,6 +105,8 @@ python3 -c "import re,sys; s=open(sys.argv[1]).read(); open('flow.mmd','w').writ
 
 **G1 · Agent did · <duration>** · <what it ran, changed or committed, with links; which claims you checked, how>
 ## The result, and what it is not
+## How this page was made
+Sources and pointers · Agent and model · Selection and denominator · Volume · Time zone · Quote conventions · Consent
 ```
 
 ## Privacy checklist
@@ -116,5 +118,6 @@ python3 -c "import re,sys; s=open(sys.argv[1]).read(); open('flow.mmd','w').writ
 - [ ] No e-mail addresses or phone numbers, including inside quotes and pasted signatures.
 - [ ] No `@handles` in quotes: on GitHub they notify the person, or start an agent run. Use `[role]`.
 - [ ] Raw exports, timeline output, transcripts and run logs kept out of what you publish (logs can hold secrets).
-- [ ] The person's OK to be named and quoted. A public post is not consent to republish it under a name (AoIR,
+- [ ] The OK of everyone named or quoted. The person asking can be named in their own talk or page; everyone else
+      appears by role unless they agreed. A public post is not consent to republish it under a name (AoIR,
       *Internet Research: Ethical Guidelines 3.0*, 2019); for a paper, ask your IRB.

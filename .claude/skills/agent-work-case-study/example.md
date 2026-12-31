@@ -1,14 +1,8 @@
 # The operator: two bronze atomizer runs, the agent's post-mortem, and the runs after it
 
-**Contents:** [The flow](#the-flow) · [Node by node](#node-by-node) · [The result, and what it is not](#the-result-and-what-it-is-not)
+**Contents:** [The flow](#the-flow) · [Node by node](#node-by-node) · [The result, and what it is not](#the-result-and-what-it-is-not) · [How this page was made](#how-this-page-was-made)
 
-**Arc:** from a run plan the agent checked for the wrong alloy and a failed second run, through the agent's post-mortem, to a sieved 91 % yield for run 1 and a good run with a new plate.
-
-- **Who:** the operator, a student who runs the lab's ultrasonic atomizer; the operator's lab partner; the PI.
-- **Where:** one public [issue thread](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219) of 54 comments, Oct 27 – Nov 25, 2026, the agent's [post-mortem PR](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/230), and the operator's [follow-up issue](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269).
-- **Agent:** Claude Code (`anthropics/claude-code-action`) answering mentions in the thread, Opus at max effort or at medium when the mention asked for it; literature searches through Edison Scientific.
-- **Selection:** one of the two arcs the method was worked out on, not a sample. Condensed: most failed agent runs, loop-ins and later runs are left out.
-- **Times** are UTC, from comment timestamps. **Quotes** are verbatim, typos kept; [brackets] replace names with roles. **Consent:** none is recorded for the original page, so people appear by role.
+The agent first checked the run plan for the wrong alloy, because the plan named it, and the PI caught the mistake after run 1. Run 2 then failed, with most of the melt in the catch crucible. The agent's post-mortem, from the operator's video, the room livestream and the literature, concluded that the plate never got going, listed five other changes it couldn't separate, and corrected its own advice to keep the plate. The operator then found the plate's tungsten worn away and sieved run 1 to 91 %; with a new plate, the Nov 10 run went well.
 
 ## The flow
 
@@ -78,3 +72,11 @@ flowchart TD
 The post-mortem's diagnosis (no strong turbo start, a reused plate and nozzle) fits what the operator then found at the bench, worn tungsten on the plate (C3). For the manuscript, G4 backed 91 % sieved and weighed for run 1 in place of 97 % by eye; the 75 % on Nov 10 is by eye.
 Runs stayed unpredictable: on Nov 13 the bronze came out as pellets, not powder ([comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6869334131)), and the operator opened [an issue](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) for a post-mortem of his own, from whose frames he found that “the splash plate was installed backwards.” ([comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269#issuecomment-6996075424))
 This is one instrument and a few runs, in sequence: it doesn't show that the agent's advice made the Nov 10 run work.
+
+## How this page was made
+
+- **Who:** the operator, a student who runs the lab's ultrasonic atomizer; the operator's lab partner; the PI.
+- **Where:** one public [issue thread](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219) of 54 comments, Oct 27 – Nov 25, 2026, the agent's [post-mortem PR](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/230), and the operator's [follow-up issue](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269).
+- **Agent:** Claude Code (`anthropics/claude-code-action`) answering mentions in the thread, Opus at max effort or at medium when the mention asked for it; literature searches through Edison Scientific.
+- **Selection:** one of the two arcs the method was worked out on, not a sample. Condensed: most failed agent runs, loop-ins and later runs are left out.
+- **Times** are UTC, from comment timestamps. **Quotes** are verbatim, typos kept; [brackets] replace names with roles. **Consent:** none is recorded for the original page, so people appear by role.

@@ -21,7 +21,7 @@ It applies to any agent and any record: a chat export, an IDE agent's history, a
 - [ ] 3. What the agent actually did, read from diffs, outputs and logs
 - [ ] 4. Nodes: one per turn that changed the course
 - [ ] 5. Quotes: verbatim, pointed, claims marked as claims
-- [ ] 6. The chart and the page
+- [ ] 6. The page: the story first, method notes last
 - [ ] 7. Privacy and consent
 - [ ] 8. Check every quote and node against its source
 ```
@@ -30,8 +30,8 @@ It applies to any agent and any record: a chat export, an IDE agent's history, a
 
 Write one sentence: who, the question at the start, and the result at the end (a measured outcome, or a plain
 statement of what is still missing). Write down how you chose this arc and the denominator (for example, "one
-of four refinement projects that used the assistant; the other three are not shown"). Decide now that at least
-one dead end stays in.
+of four refinement projects that used the assistant; the other three are not shown"); it goes in the method
+notes at the end of the page. Decide now that at least one dead end stays in.
 
 ### 2. Pull the record into one timeline
 
@@ -71,20 +71,23 @@ Verbatim only, with the pointer on the same line. Shortest span that carries the
 replaced text in [brackets] and mark cuts with an ellipsis. Never put quote marks around a paraphrase. Write
 "then", not "so", between nodes unless a check ties them.
 
-### 6. The chart and the page
+### 6. The page: the story first
 
-One Mermaid `flowchart`, one subgraph per phase, short quoted labels with no quote marks or `#` inside, node
-IDs that match the entries below. Then one entry per node: date, who, the quote and pointer, and what the
-agent produced. End with the result and what it is not. Template and page skeleton:
+Open with the story in two or three plain sentences: who set out to do what, the turn that mattered, and how it
+ended or what is still missing. Then one Mermaid `flowchart`, one subgraph per phase, short quoted labels with
+no quote marks or `#` inside, node IDs that match the entries below. Then one entry per node: date, who, the
+quote and pointer, and what the agent produced. Then the result and what it is not. Method notes go last:
+sources, selection rule and denominator, time zone, quote conventions, consent. Template and page skeleton:
 [reference.md](reference.md#mermaid-template).
 
 ### 7. Privacy and consent
 
-Use roles or placeholders for people unless they agreed to be named ("a second-year student", "the
-postdoc"). Remove e-mail addresses, phone numbers, home directories and user names, hostnames, prices and
-private links, including inside quotes. Show the page to the person before it is used and get their OK to be
-quoted; public posts are not consent to republish them under a name. Keep their corrections next to your
-reading rather than in its place.
+The person asking can be named in their own talk or page; ask how they want to appear. Everyone else appears
+by role or placeholder ("the postdoc", "the facility's technician") unless they agreed to be named. Remove
+e-mail addresses, phone numbers, home directories and user names, hostnames, prices and private links,
+including inside quotes. Show the page to each person quoted before it is used and get their OK; public posts
+are not consent to republish them under a name. Keep their corrections next to your reading rather than in its
+place.
 
 ### 8. Check it
 
