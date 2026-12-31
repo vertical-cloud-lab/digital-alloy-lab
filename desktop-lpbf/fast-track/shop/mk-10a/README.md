@@ -21,7 +21,7 @@ must happen before the last cut, and the first before any cut:
 | [`cam10a.py`](cam10a.py) | Writes the four programs, the fixtures and the simulator's jobs |
 | [`programs/`](programs/) | For the ST-25Y: `L1A.nc` (O21043), `L1B.nc` (O21044) and `L2.nc` (O21045). For the VF-4: `R.nc` (O31042). New numbers, so they can't be confused with PR 504's |
 | [`sim/`](sim/) | The slitting run on the VF-4 in 3D ([`sim/out/sim.md`](sim/out/sim.md)), and the lathe runs in 2D ([`lathe_check.py`](lathe_check.py), [`sim/out/lathe.md`](sim/out/lathe.md)). Stills are in `sim/out/stills/` |
-| [`make_video.py`](make_video.py) | Joins both into [`sim/out/MK-10a_machining_simulated_Dec_31.mp4`](sim/out/MK-10a_machining_simulated_Dec_31.mp4) (on YouTube, unlisted: link in PR 680) |
+| [`make_video.py`](make_video.py) | Joins both into [`sim/out/MK-10a_machining_simulated_Dec_31.mp4`](sim/out/MK-10a_machining_simulated_Dec_31.mp4) ([on YouTube, unlisted](https://www.youtube.com/watch?v=QjfT5267GoE)) |
 | [`../mk-10c/asm_check.py`](../mk-10c/asm_check.py) | MK-10c's check in the machine's model already uses this tube. It covers the fits, the lid, light paths and the halves sliding off |
 
 ## What changed from the Dec 15 drawing
