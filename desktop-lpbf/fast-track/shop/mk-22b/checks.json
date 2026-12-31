@@ -1,0 +1,338 @@
+{
+ "made_by": "shop/mk-22b/mk22b.py",
+ "date": "2026-12-30",
+ "design": "plain round sleeve, one saw cut across both walls, bought two-piece clamp collar (Sterling, Dec 29)",
+ "blanks": {
+  "A": "open",
+  "B": "open"
+ },
+ "numbers_used": {
+  "barrel_mm": 27.0,
+  "bore_mm": 27.03,
+  "bore_tolerance_mm": [
+   0.02,
+   0.0
+  ],
+  "sleeve_mm": [
+   35.0,
+   -0.02,
+   -0.06
+  ],
+  "saw_cut": {
+   "plane": "y = 0",
+   "ends_at_z_mm": 10.0,
+   "kerf_mm": [
+    1.0,
+    1.6
+   ]
+  },
+  "holes_a_spacing_mm": [
+   70.0,
+   70.0
+  ],
+  "placeholders": [
+   "bore",
+   "holes A"
+  ]
+ },
+ "step": {
+  "file": "MK-22b.step",
+  "bytes": 33418,
+  "read_back": {
+   "bbox": [
+    -42.0,
+    42.0,
+    -42.0,
+    42.0,
+    0.0,
+    36.0
+   ],
+   "volume_mm3": 62637.8,
+   "cylinders": {
+    "D18.000 along z": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "D27.040 along z": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "D34.960 along z": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "D4.700 along z": [
+     [
+      -35.0,
+      0.0
+     ],
+     [
+      0.0,
+      -35.0
+     ],
+     [
+      0.0,
+      35.0
+     ],
+     [
+      35.0,
+      0.0
+     ]
+    ],
+    "D8.000 along z": [
+     [
+      -38.0,
+      -38.0
+     ],
+     [
+      -38.0,
+      38.0
+     ],
+     [
+      38.0,
+      -38.0
+     ],
+     [
+      38.0,
+      38.0
+     ]
+    ]
+   },
+   "planes": {
+    "x": [
+     -42.0,
+     42.0
+    ],
+    "y": [
+     -42.0,
+     -0.75,
+     0.75,
+     42.0
+    ],
+    "z": [
+     0.0,
+     3.0,
+     8.0,
+     10.0,
+     36.0
+    ]
+   }
+  },
+  "matches_the_drawing": true,
+  "mass_g": 169.1
+ },
+ "drawing": {
+  "file": "MK-22b.pdf",
+  "pages": 1,
+  "bytes": 64190
+ },
+ "saw_cut": {
+  "pieces_at_z_20": 2,
+  "pieces_at_z_30": 2,
+  "pieces_at_z_9": 1,
+  "ok": true,
+  "note": "two fingers above the cut's end (z 10.0), one ring below it"
+ },
+ "collar_fit": {
+  "collar": {
+   "name": "Climax GM2C-35-B",
+   "bore": 35.0,
+   "od": 57.0,
+   "width": 15.0,
+   "screws": "2 x M6 x 16 socket head (supplied)",
+   "screw_x": 23.0
+  },
+  "sits_at_z_mm": [
+   21.0,
+   36.0
+  ],
+  "sleeve_od_mm": "35.00 -0.02/-0.06 in the collar's 35.0 bore",
+  "collar_bore_tolerance": "not published by Climax (product page and catalog read 2026-12-30). Ruland's MSP-35 (the equal Motion names) gives +0.012/+0.050 and its screw location R 23.24, so the sleeve has 0.032 to 0.110 mm of diametral clearance in it",
+  "to_flange_top_mm": 13.0,
+  "to_m4_heads_mm": 9.49,
+  "to_m4_heads_radially_mm": 3.0,
+  "to_a_3mm_key_straight_down_mm": 4.77,
+  "m4_heads_above_flange_top_mm": 4.0,
+  "collar_bottom_above_m4_heads_mm": 9.0,
+  "collar_screws": "along y, at x about +-23, 28.5 above A; a 5 mm key comes in from the side over the flange, 18 mm above its top face",
+  "order": "M4 screws first (collar off), then the collar, then the collimator; the M4 heads stay reachable with the collar on, so the adapter can come off the plate without loosening the collimator"
+ },
+ "grip": {
+  "model": "sleeve_fea.py (CalculiX, linear, a quarter of the piece, the collar half as a rigid ring free to rock and to slide along the sleeve)",
+  "nearest_run_barrel_mm": 27.0,
+  "radial_clearance_mm": [
+   0.015,
+   0.025
+  ],
+  "finger_stiffness": "51 kN of squeeze per mm the crown closes, mid-band",
+  "torque": {
+   "set_Nm": 1.0,
+   "never_over_Nm": 1.25,
+   "hold_needs_Nm": 0.84,
+   "body_limit_Nm": 1.46,
+   "rule": "set = what the loosest bore needs to hold, rounded up to 0.25 N m; never over = where the finger's body reaches 140 MPa (half of yield), rounded down; interpolate on the barrel diameter (mk22b.py does)",
+   "table": [
+    {
+     "barrel_mm": 25.6,
+     "first_touch_Nm": [
+      0.38,
+      0.63
+     ],
+     "hold_needs_Nm": 0.91,
+     "body_limit_Nm": 1.66,
+     "set_Nm": 1.0,
+     "never_over_Nm": 1.5,
+     "body_MPa_at_never_over": {
+      "dry_K": 126,
+      "oiled_K": 169
+     }
+    },
+    {
+     "barrel_mm": 27.0,
+     "first_touch_Nm": [
+      0.34,
+      0.56
+     ],
+     "hold_needs_Nm": 0.84,
+     "body_limit_Nm": 1.46,
+     "set_Nm": 1.0,
+     "never_over_Nm": 1.25,
+     "body_MPa_at_never_over": {
+      "dry_K": 120,
+      "oiled_K": 160
+     }
+    },
+    {
+     "barrel_mm": 29.5,
+     "first_touch_Nm": [
+      0.26,
+      0.43
+     ],
+     "hold_needs_Nm": 0.7,
+     "body_limit_Nm": 1.05,
+     "set_Nm": 0.75,
+     "never_over_Nm": 1.0,
+     "body_MPa_at_never_over": {
+      "dry_K": 133,
+      "oiled_K": 178
+     }
+    }
+   ],
+   "source": "recheck/torque.json (Dec 30)",
+   "rule_dec30": "set 1.00 N m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25, never over 1.50, under 25.8. Never tighten the collar on an empty sleeve.",
+   "tool": "a torque screwdriver whose range takes 1.00 to 1.50 N m (an adjustable 0.8 to 5 N m one does; a 0.3 to 1.2 N m one does not reach 1.25), with a 5 mm hex bit no wider than 8 mm: on the machine one collar screw sits 4 to 5 mm from MK-09's flange (recheck-dec30.md). Not on the Jan 4 list: check 117 EB first"
+  },
+  "holds": {
+   "contact_each_finger_N": 333,
+   "axial_N": 100,
+   "against": "the fiber cable snagged with 50 N, safety 2, friction 0.15; clamp the cable to the frame within 300 mm of the collimator so a pull on it stops there",
+   "turning_Nm": 1.35,
+   "fiber": "the clamp is on the barrel's front 33 mm; nothing touches the fiber or its boot"
+  },
+  "evenness": {
+   "fingers": "the two fingers close the same (symmetry), as long as the two screws are brought up together in steps; check the collar's two split gaps match within 0.1 mm",
+   "along_the_band": "not even, a departure from the brief: free to rock, the band's top closes 2.11 x its bottom, so the grip is two line contacts on the crowns (the middle of each finger, on +-y) just under the bore's top edge break, spreading down as the screws come up; full-length contact would take 3.6/6.0 N m, past the limit",
+   "around": "the crowns close, the edges at the cut hardly move (0.0039 against 0.0263 mm at 1 kN): the barrel is held on two lines along y and kept within the clearance along x"
+  },
+  "square": {
+   "how": "push the collimator down until its front face sits on the lip, and hold it there while the screws come up: the lip face (parallel to A within 0.02, cut with the bore) sets its angle",
+   "loose_fit_tilt_mrad": 1.52,
+   "note": "if the face did not sit, the bore's clearance alone would let it lean at most this much over the 33 mm the bore holds it; at the work plane that moves the field by f x tilt (0.38 mm at f 254), which the calibration grid takes out"
+  },
+  "stress": {
+   "per_kN_of_squeeze_MPa": {
+    "finger_body": 57.5,
+    "saw_cut_root": 113.5,
+    "band": 55.8,
+    "flange": 52.0
+   },
+   "finger_body_MPa_per_kN_here": 57.5,
+   "at_set_torque_finger_body_MPa": 96,
+   "at_never_over_finger_body_MPa": {
+    "dry": 120,
+    "oiled": 160
+   },
+   "note": "fea.json's figures are for a finger with no barrel in the bore (case A), so they are the empty-sleeve case: the collar is never tightened without the collimator in. The saw cut's square end is a stress raiser: the model's sharp corner reads about 2.0 x the body, a flag rather than a number in a linear model. Clamp it a few times, not hundreds"
+  },
+  "stress_dec30": {
+   "model": "recheck/fe_model.py (scikit-fem, 27-node hexes, a quarter of the piece; the collar half rigid, free to move in y and rock; the barrel a rigid cylinder; both contacts solved in the model)",
+   "nearest_barrel_mm": 27.0,
+   "barrel_N_at_set_dry_tool_low": 401,
+   "barrel_N_at_set_K020": 679,
+   "body_MPa_with_collimator_at_never_over_oiled": 53,
+   "body_MPa_empty_sleeve_per_kN_squeeze": 44.3,
+   "note": "its own rule's figures; recheck/torque.json has the rule and recheck-dec30-torque.md the comparison"
+  }
+ },
+ "stock": {
+  "bar_mm": 88.9,
+  "sawn_mm": 41.3,
+  "shortest_mm": 39.5,
+  "over_the_flange_a_side_mm": 2.45,
+  "faced_in_setup_A_mm": 2.74,
+  "faced_in_setup_B_mm": 2.53,
+  "source": "the shop's setup A sheet (shop-exchange from-shop/MK-22b/MK-22b-setup-A.md, Dec 29): 1-5/8 in. long with Z0 on the raw top",
+  "on_the_jan4_list": "line L042: 4 in. (audit 2, P-19): two 41.3 mm blanks and about 19 mm for the saw and squaring"
+ },
+ "work_zeros": {
+  "rule": "every zero on a surface that exists and can be probed (T19) before the setup's first cut",
+  "setup_A": "X0 Y0 the bar's center (four sides); Z0 the raw top, lowest of five readings; datum A is 0.108 in. below it (the shop's sheet, rebuilt Dec 29 after Michael's look)",
+  "setup_B": "Z0 datum A, probed on a parallel's top beside the part; X0 Y0 first on the raw bar's sides, then again on the 84 mm edges once the 2.45 mm overhang above them is roughed off to about z 9"
+ },
+ "tools_dm1": {
+  "source": "shop-exchange to-shop/shop-info/cnc-tool-numbers.md and from-shop/MK-22b/HAAS-DM-1-TOOLING.csv",
+  "face": "T15 2 in. face mill",
+  "outline_rough_sleeve_flange_top_bore_rough": "T6 1/2 in. bull nose, flute 31.75, reach 38.1, corner R1.52",
+  "beam_hole_and_outline_finish": "T7 3/8 in. square, flute 25.4, reach 31.75",
+  "edge_breaks": "T13 1/4 in. 90 deg chamfer mill",
+  "holes_a": "T5 spot drill, T1 3/16 in. drill (the drawing allows 4.5 +0.4/0)",
+  "bore_finish": "none standing: depth 33.0 below the sleeve's end, corner R0.2 max at the lip. T6 leaves R1.52; T7 reaches 31.75; no boring head. A boring head from the crib or a bought 1/2 in. square end mill with 1-1/2 in. of flute"
+ },
+ "setup_c_holder_P04": "moot: setup C (the cross-drilled M4) is gone with the redraw",
+ "bore_stop_O8": {
+  "rough_no_larger_than_mm": 25.0,
+  "photo_band_mm": [
+   25.6,
+   29.5
+  ],
+  "finish_to": "row L8's largest reading + 0.03, +0.02/0"
+ },
+ "older_files": {
+  "fab_parts_py": {
+   "volume_mm3": 76874.4,
+   "only_in_one_mm3": 14406.74,
+   "where": "x -37.35 to 37.35, y -37.35 to 37.35, z 0.00 to 36.00",
+   "note": "the boss-and-M4 piece (PR 364): superseded by this one"
+  },
+  "fab_out_xometry_step_MK-22b-pr364": {
+   "bbox": [
+    -42.0,
+    42.0,
+    -42.0,
+    42.0,
+    0.0,
+    36.0
+   ],
+   "volume_mm3": 76874.4,
+   "note": "the boss-and-M4 piece (PR 364): superseded by this one"
+  },
+  "flat_out_step-machined_MK-22b": {
+   "bbox": [
+    -40.0,
+    40.0,
+    -36.0,
+    31.5,
+    0.0,
+    25.4
+   ],
+   "volume_mm3": 97262.1,
+   "note": "the clamp block from before PR 364: superseded twice"
+  }
+ }
+}

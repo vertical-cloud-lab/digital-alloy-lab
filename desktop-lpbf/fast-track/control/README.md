@@ -144,12 +144,34 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.
+- **The lid and the E-stop count before the laser is armed too** (the Dec 26 controls audit, C-38). An open lid is a
+  fault from the purge to the end of the build, and in any stage move outside a build (`Supervisor.move` asks before
+  it commands the stage, and stops it if the lid opens on the way). The log names the lid. An E-stop has no input of
+  its own on this I/O list: it shows as the heater contactor off while heat is commanded, or, in a stage move begun
+  with the safety chain closed, as the chain opening (the E-stop is in the chain and the G9SE holds it open). **With
+  the heaters off and the laser not armed, an E-stop is seen only if it is pressed while a stage is on its way in a
+  move begun with the chain closed.** Pressed with the chain already open (never reset, or the key off), or while
+  the stages rest between two strokes (a person weighing the cup in `dose_spread_test`: the next strokes run), it is
+  not seen until `ESTOP_OK` is wired (PR 510; the check reads it when it is there) or the stages' 48 V goes through
+  the E-stop (decision 15). In the cooldown and the vent the heaters are off and no stage is commanded, so an open
+  lid is logged as a warning and the gas sequence runs on. `commission.chain_proof_test` opens both on purpose and is
+  exempt; it switches the heaters off first.
+- **Wherever the fault is caught** (Dec 30 recheck of C-38, `audit-dec26/recheck/c38-recheck.md`): the lid and E-stop
+  check stops both stages, the vibrator and the heaters before it raises, so a person's own `Supervisor.move` from a
+  shell stops them too. Each `commission.py` routine runs `safe_stop` on any fault or exception before passing it on,
+  as `run()` does, and the hot piston test counts only a STAGE_FAULT as a stall (it used to take a lid fault for one,
+  report a margin and leave the heaters on).
+- **Three more, from the Dec 31 check** (`audit-dec26/recheck/c38-fable-check.md`): `heaters(False)` drops `HEAT_EN`
+  first and then tells each controller on its own (with the plate's SOLO not answering, a lid fault used to leave
+  `HEAT_EN` on and both loops running); an open lid stops any stage that is moving, whoever started it (a cold homing
+  sent straight to the axes used to run on with a warning); and the proof test switches the heaters off before the
+  lid is opened in it.
 
 ### 1.2 Faults (each has a test in `tests/test_faults.py`, the loop's in `tests/test_loop.py`)
 
 | Code | Detected by | The hardware acts on its own |
 |---|---|---|
-| INTERLOCK_OPEN | G9SE status output low | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low |
+| INTERLOCK_OPEN | while armed: G9SE status output low. Armed or not, from the purge to the end of the build and in any stage move: the lid's own input low (LID_CLOSED), or the heater contactor off with heat commanded (K1_ON: the E-stop's third contact); and in a stage move begun with the chain closed, the chain opening. Tests in `tests/test_unarmed_stops.py` | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low. Nothing in hardware stops the stages: neither the lid nor the E-stop removes their 48 V |
 | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
@@ -219,7 +241,7 @@ bigger bed is refused.
 
 | State, bed | Round field | Set by | Bed |
 |---|---|---|---|
-| S2 | Ø62.1 about (0, 0) | the dump's aperture, Ø66.3 (EKSMA 990-0820) | none: the beam goes into the dump |
+| S2 | Ø62.1 about (0, 0) | S2's calibration grid. It was sized for the EKSMA dump's Ø66.3 mouth; that dump was not bought, and the Kentek's lens takes only a circle of 1 mm or less on its center, which is the power check's own limit to set (audit 1 C-08c) | none |
 | FT-0, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
 | FT-1, T3 | Ø120.3 about (0, 8.5) | the cover-slide holder, Ø92 | the three blanks: x −52..52, y −14..31 |
 | FT-1, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
@@ -320,7 +342,8 @@ and the box at +13 mbar, so every joint leaks argon out, not air in. The two arg
   `h2o_fp_C` in the log). While armed, a frost point over `h2o_warn_fp_C` (−62 °C, about 10 ppm) logs H2O_HIGH. It
   is a warning, not an interlock, until A/B builds set a limit. The O₂ start (1000 ppm) and trip (1500 ppm)
   thresholds don't change.
-- **BLOWER** is a ninth relay output on GPIO 6, the last free pin (`io-list.csv` G-10). Its coil is fed through K4's
+- **BLOWER** is a ninth relay output (`io-list.csv` G-10). The Pi has no pin left for it since GPIO 6 took LIMIT_OK
+  (the pin map in §4), so fitting the loop needs a relay output from elsewhere first. Its coil is fed through K4's
   NO1, like the argon valves, and through the box pressure switch (G-12). So the room O₂ alarm stops it, and so does a
   box that can't hold +2 mbar (a hose off, the lid open), without the Pi. With no GPIO left, the two switches reach
   spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK (G-11, the nozzle's differential pressure) on
@@ -419,8 +442,11 @@ What that means:
   the lid. Its two NC contacts go to the two channels and its NO to the Pi's LID_CLOSED input. If a second switch is
   wanted on the lid, wire it to the Pi only.
 - **A short proof test before each day's work** (`commission.chain_proof_test`): with the laser off, open the E-stop,
-  the key, the lid and the beam tube one at a time and check that the chain opens and re-arms. In a series chain this
-  is the only way a stuck contact in another device shows up.
+  the key, the lid and the beam tube one at a time and check that the chain opens and re-arms. Run it cold, before
+  the purge: it switches the heaters off if they are on, and they stay off. In a series chain this
+  is the only way a stuck contact in another device shows up. The lid's row also says whether LID_CLOSED read open
+  (`lid_input`; a LID_INPUT warning if not): an input stuck closed would leave an open lid stopping nothing before
+  arming, and the chain's own test can't show it.
 - Reed-type coded switches (Schmersal BNS 260, IDEC HS7A-DMC) are specified with their makers' own relays. Pilz's
   PSEN 1.1p lists criteria for third-party relays, and the G9SE probably meets them (estimate). The D4NS is the
   documented match.
@@ -462,13 +488,18 @@ available fault current.
 | POWER | 4 | laser mains, scan head ±15 V, Zaber supply |
 | CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
-**Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
+**Pi 5 pin map** (BCM; the MCC HATs use GPIO 8-11, 12, 13 and 26, and the MCC 128 also 16 and 20, its reset and its
+interrupt in MCC's library, `lib/mcc128.c`; `pinode.HAT_PINS` lists them and a test keeps every signal off them):
 - outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24
-  (a changeover relay: its NC contact brakes the motor, §1.5),
-  HEAT_EN 25, LEDS 4, BEACON 18, and with the loop (§1.6) BLOWER 6, the last free pin;
-- opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
-  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
-  door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now);
+  (a changeover relay: its NC contact brakes the motor, §1.5), HEAT_EN 25, LEDS 4, BEACON 18;
+- opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 5, LASER_READY 19, LIMIT_OK 6,
+  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`); one 16-channel opto board.
+  LASER_EMISSION and LIMIT_OK were on GPIO 16 and 20 until the Dec 26 audits (audit 7 C-14, audit 6 E2): a field
+  input pulled high on GPIO 16 can hold the MCC 128 in reset;
+- no pin is left for the two options FT-1 was not bought with. The lit door sign's SIGN_LIT (#412, was GPIO 5) reads
+  False; to fit the sign, bring its relay contact to a spare MCC 128 channel through a 33k/10k divider, add
+  `"SIGN_LIT": 6` to `pinode.DI_CHANNELS` and set `Config.door_sign = True`. The loop's BLOWER (§1.6, was GPIO 6) can
+  only be switched off from this node, and needs a relay output from elsewhere before the loop is fitted;
 - with the loop, two contacts on spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK ch 3, BOX_P_OK ch 4;
   and the dew-point transmitter's 4-20 mA on ch 5.
 
@@ -518,7 +549,12 @@ no latency and is too slow for in-layer control. Both step responses are measure
 5. Connect the RTC5's LASERON and ANALOG OUT1 and run a test list with the key off; scope both to check levels and the
    laser delays.
 6. First light (`commission.focus_ladder`): 50 W, 5 mm lines 8 mm off the field centre on an anodised or bead-blasted
-   plate, one line per plate height from -1 to +1 mm (Edison round 2), still in the closed box.
+   plate, one line per plate height (Edison round 2), still in the closed box. The heights run from -8 mm to +8 mm
+   about the powder plane in 1 mm steps, as far as the piston reaches (+4 mm with the build start at 15.5 mm): the
+   beam's Rayleigh range is 3.9 mm, so the old -1 to +1 mm ladder could not show where the focus is (audit 3 F3,
+   Dec 26). Read each line's width under a microscope and give them to `commission.fit_focus`: it passes when the
+   focus is within 1 mm of the powder plane, and otherwise says which way to move the head. Run it cold, and again
+   straight after five minutes of hatching, with the window and the cover slide in.
 
 **Scan head on arrival:**
 - check the POWER IN pins against SCANLAB's sheet by continuity first: -15 V on 1, 2, 6; GND on 3, 7, 8; +15 V on
@@ -602,7 +638,7 @@ run simulates 67 layers and takes the second half as steady.
 | Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
 | Window ring | thermocouple on the ring, logged with every build | warning 55 °C, stop 65 °C |
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
-| Interlock proof test | each device alone opens the chain | daily |
+| Interlock proof test | each device alone opens the chain; the lid's own input (LID_CLOSED) reads it open | daily |
 
 The hopper's vibrator runs only for `dose_s` at the start of the spread stroke (§1.5), never while a list runs. That
 matters because the FEA worker puts the scan-head plate's first modes at 13-30 Hz as drawn.

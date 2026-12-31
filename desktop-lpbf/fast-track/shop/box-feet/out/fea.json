@@ -1,0 +1,5033 @@
+{
+ "meta": {
+  "script": "desktop-lpbf/fast-track/shop/box-feet/feet_fea.py",
+  "units": "N, mm, MPa; displacements in um where named _um",
+  "material": {
+   "E_MPa": 193000.0,
+   "nu": 0.29,
+   "yield_MPa": 205.0,
+   "working_limit_MPa": 140.0
+  },
+  "box_mass_kg": 10.9,
+  "contents_kg": 10.0,
+  "preloads_N": [
+   3000.0,
+   4000.0,
+   5000.0
+  ],
+  "torque_Nm": {
+   "3000": 3.6,
+   "4000": 4.8,
+   "5000": 6.0
+  },
+  "nut_factor": 0.2,
+  "k_bolt_N_per_mm": 150000.0,
+  "k_shear_N_per_mm": 20000.0,
+  "k_tie_N_per_mm": 1000000.0,
+  "close_tolerance_mm": 0.01,
+  "pads": "0 (+X,+Y), 1 (+X,-Y), 2 (-X,-Y), 3 (-X,+Y); raised pad is 0 unless stated; 0-2 and 1-3 are diagonals; seats in the same order",
+  "rails": {
+   "E_MPa": 69000.0,
+   "I_mm4": 27900.0,
+   "supports_y_mm": 275.0
+  },
+  "wall_time_s": 548.6
+ },
+ "step": {
+  "path": "/tmp/wieg-step/SSN4161208.STEP",
+  "tub_bbox": [
+   -152.4,
+   152.4,
+   -203.2,
+   203.2,
+   -0.0,
+   223.55
+  ],
+  "tub_volume_mm3": 891904,
+  "n_solids": 37,
+  "n_feet": 4
+ },
+ "mesh": {
+  "lid open": {
+   "elements": 33592,
+   "nodes": 62670,
+   "dof": 188010,
+   "interface_dof": 1192,
+   "contact_nodes_per_pad": [
+    252,
+    252,
+    252,
+    252
+   ],
+   "density_scale": 1.1870980028879259,
+   "lid_mass_kg": 2.218184615068585,
+   "ties": null
+  },
+  "lid closed": {
+   "elements": 36838,
+   "nodes": 69358,
+   "dof": 208074,
+   "interface_dof": 1192,
+   "contact_nodes_per_pad": [
+    252,
+    252,
+    252,
+    252
+   ],
+   "density_scale": 1.1870980028879259,
+   "lid_mass_kg": 2.218184615068585,
+   "ties": [
+    [
+     "hinge",
+     49
+    ],
+    [
+     "clamp",
+     3
+    ],
+    [
+     "clamp",
+     3
+    ],
+    [
+     "clamp",
+     3
+    ],
+    [
+     "clamp",
+     3
+    ]
+   ]
+  }
+ },
+ "cases": {
+  "1_gravity": {
+   "lid open": {
+    "unbolted": {
+     "pads": [
+      {
+       "contact_N": 45.271765409593336,
+       "n_contact": 5,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00034748037680281063,
+       "min_gap_mm": -2.0145183101805905e-17
+      },
+      {
+       "contact_N": 45.2717654078929,
+       "n_contact": 5,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00034748037673167396,
+       "min_gap_mm": -1.9860034623965497e-14
+      },
+      {
+       "contact_N": 57.24273460128316,
+       "n_contact": 26,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00027515878781688715,
+       "min_gap_mm": -2.6194426895574236e-14
+      },
+      {
+       "contact_N": 57.24273460222989,
+       "n_contact": 26,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00027515878784356573,
+       "min_gap_mm": -4.921250055969361e-15
+      }
+     ],
+     "screw_N": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screw_shear_N": [
+      2.178913732937017,
+      2.178913733796796,
+      2.501310522043403,
+      2.5013105209925723
+     ],
+     "seat_dz_um": [
+      -24.470019051052727,
+      -24.470019049394725,
+      -24.31603831696975,
+      -24.316038318308866
+     ],
+     "seat_plane_residual_um": 7.97244215089421e-11,
+     "seat_fourth_point_um": 3.188976860357684e-10,
+     "seat_max_dz_um": 24.470019051052727,
+     "seat_spread_um": 0.15398073408297644,
+     "seat_tilt_mrad_max": 0.7773891734430266,
+     "seat_top_lateral_um_max": 19.745685005452874,
+     "floor_flatness_pv_um": 76.77871109777394,
+     "washer": [
+      {
+       "slope_mrad": 0.005607865705531172,
+       "wedge_over_14mm_um": 0.0785101198774364,
+       "out_of_flat_um": 0.04129193525553328
+      },
+      {
+       "slope_mrad": 0.005607865706098891,
+       "wedge_over_14mm_um": 0.07851011988538448,
+       "out_of_flat_um": 0.041291935252520444
+      },
+      {
+       "slope_mrad": 0.009650083231678108,
+       "wedge_over_14mm_um": 0.1351011652434935,
+       "out_of_flat_um": 0.042092444842185606
+      },
+      {
+       "slope_mrad": 0.009650083231996988,
+       "wedge_over_14mm_um": 0.13510116524795784,
+       "out_of_flat_um": 0.04209244484451228
+      }
+     ],
+     "max_vm_tub_MPa": 19.94198226928711,
+     "max_vm_tub_at": [
+      -94.5,
+      -170.5,
+      0.9
+     ],
+     "max_vm_feet_MPa": 22.273698806762695,
+     "max_vm_feet_at": [
+      -96.4,
+      -172.3,
+      -0.5
+     ],
+     "max_vm_tub_away_from_feet_MPa": 6.910045146942139,
+     "max_vm_tub_away_from_feet_at": [
+      92.9,
+      139.9,
+      0.9
+     ],
+     "pad_A_corner_dz_um": 0.31839773129742266,
+     "contact_iterations": 9
+    },
+    "bolted_4kN": {
+     "pads": [
+      {
+       "contact_N": 4045.5036066492016,
+       "n_contact": 70,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0007129999278370734,
+       "min_gap_mm": -7.725964108971975e-15
+      },
+      {
+       "contact_N": 4045.5036066485145,
+       "n_contact": 70,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0007129999275033486,
+       "min_gap_mm": -1.697257310895986e-12
+      },
+      {
+       "contact_N": 4057.010893361149,
+       "n_contact": 71,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0006290521529231295,
+       "min_gap_mm": -2.0138919985563226e-12
+      },
+      {
+       "contact_N": 4057.01089336188,
+       "n_contact": 71,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0006290521538536743,
+       "min_gap_mm": -6.299565656229203e-13
+      }
+     ],
+     "screw_N": [
+      4000.0,
+      4000.0,
+      4000.0,
+      4000.0
+     ],
+     "screw_shear_N": [
+      3.2460842171700564,
+      3.246084217714941,
+      3.4579092947179517,
+      3.4579092944100296
+     ],
+     "seat_dz_um": [
+      -23.840967956853568,
+      -23.840967955393673,
+      -23.789503080578815,
+      -23.789503082505888
+     ],
+     "seat_plane_residual_um": 1.1679546219056647e-10,
+     "seat_fourth_point_um": 4.671818487622659e-10,
+     "seat_max_dz_um": 23.840967956853568,
+     "seat_spread_um": 0.05146487627475521,
+     "seat_tilt_mrad_max": 0.77161558099654,
+     "seat_top_lateral_um_max": 19.599035757312116,
+     "floor_flatness_pv_um": 76.30527812987101,
+     "washer": [
+      {
+       "slope_mrad": 0.0018454775339122806,
+       "wedge_over_14mm_um": 0.025836685474771928,
+       "out_of_flat_um": 0.8215520606338137
+      },
+      {
+       "slope_mrad": 0.0018454775141480034,
+       "wedge_over_14mm_um": 0.025836685198072046,
+       "out_of_flat_um": 0.8215520609133748
+      },
+      {
+       "slope_mrad": 0.0019054457912727302,
+       "wedge_over_14mm_um": 0.026676241077818224,
+       "out_of_flat_um": 0.8177869619303383
+      },
+      {
+       "slope_mrad": 0.0019054457702746212,
+       "wedge_over_14mm_um": 0.026676240783844698,
+       "out_of_flat_um": 0.8177869617915223
+      }
+     ],
+     "max_vm_tub_MPa": 50.949951171875,
+     "max_vm_tub_at": [
+      -125.6,
+      -183.3,
+      0.9
+     ],
+     "max_vm_feet_MPa": 63.956947326660156,
+     "max_vm_feet_at": [
+      138.1,
+      183.3,
+      -2.7
+     ],
+     "max_vm_tub_away_from_feet_MPa": 6.915545463562012,
+     "max_vm_tub_away_from_feet_at": [
+      92.9,
+      139.9,
+      0.9
+     ],
+     "pad_A_corner_dz_um": -1.0376275390502112,
+     "contact_iterations": 5
+    },
+    "unbolted_beam_rails": {
+     "pads": [
+      {
+       "contact_N": 48.491267330172974,
+       "n_contact": 10,
+       "n_nodes": 252,
+       "max_gap_mm": 0.008689918415715779,
+       "min_gap_mm": -6.245004513516506e-16
+      },
+      {
+       "contact_N": 48.49126731720497,
+       "n_contact": 10,
+       "n_nodes": 252,
+       "max_gap_mm": 0.008689918416630825,
+       "min_gap_mm": 2.344686944599772e-13
+      },
+      {
+       "contact_N": 54.02323269997849,
+       "n_contact": 10,
+       "n_nodes": 252,
+       "max_gap_mm": 0.009506887120582688,
+       "min_gap_mm": 6.011163788954832e-13
+      },
+      {
+       "contact_N": 54.02323269022034,
+       "n_contact": 10,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00950688712015775,
+       "min_gap_mm": -1.0380585280245214e-14
+      }
+     ],
+     "screw_N": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screw_shear_N": [
+      7.732315783392943,
+      7.732315786609433,
+      8.387134824564852,
+      8.387134820578726
+     ],
+     "seat_dz_um": [
+      -66.98247024990364,
+      -66.98247024556429,
+      -69.35653608000474,
+      -69.35653608420384
+     ],
+     "seat_plane_residual_um": 3.5083047578154947e-11,
+     "seat_fourth_point_um": 1.4033219031261979e-10,
+     "seat_max_dz_um": 69.35653608420384,
+     "seat_spread_um": 2.374065838639555,
+     "seat_tilt_mrad_max": 0.8113942206854051,
+     "seat_top_lateral_um_max": 20.60941320540929,
+     "floor_flatness_pv_um": 91.20262128096107,
+     "washer": [
+      {
+       "slope_mrad": 0.22186403626546788,
+       "wedge_over_14mm_um": 3.1060965077165505,
+       "out_of_flat_um": 0.30798829111035664
+      },
+      {
+       "slope_mrad": 0.22186403622830922,
+       "wedge_over_14mm_um": 3.106096507196329,
+       "out_of_flat_um": 0.3079882910691986
+      },
+      {
+       "slope_mrad": 0.20777728048579322,
+       "wedge_over_14mm_um": 2.9088819268011052,
+       "out_of_flat_um": 0.2990128473682255
+      },
+      {
+       "slope_mrad": 0.20777728049803612,
+       "wedge_over_14mm_um": 2.908881926972506,
+       "out_of_flat_um": 0.29901284739510675
+      }
+     ],
+     "max_vm_tub_MPa": 15.561348915100098,
+     "max_vm_tub_at": [
+      96.4,
+      -170.5,
+      0.9
+     ],
+     "max_vm_feet_MPa": 17.798046112060547,
+     "max_vm_feet_at": [
+      96.4,
+      172.3,
+      -0.5
+     ],
+     "max_vm_tub_away_from_feet_MPa": 8.087118148803711,
+     "max_vm_tub_away_from_feet_at": [
+      92.9,
+      -139.9,
+      0.9
+     ],
+     "pad_A_corner_dz_um": -32.50645836127945,
+     "contact_iterations": 14
+    }
+   },
+   "lid closed": {
+    "unbolted": {
+     "pads": [
+      {
+       "contact_N": 51.29429884582423,
+       "n_contact": 24,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00029022940399397367,
+       "min_gap_mm": -1.4330582554871585e-15
+      },
+      {
+       "contact_N": 51.29429884487244,
+       "n_contact": 24,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00029022940397042274,
+       "min_gap_mm": 9.235904395962533e-16
+      },
+      {
+       "contact_N": 51.22020115980311,
+       "n_contact": 24,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0002919650590432409,
+       "min_gap_mm": -2.6394494006255194e-15
+      },
+      {
+       "contact_N": 51.220201161380906,
+       "n_contact": 24,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0002919650590756475,
+       "min_gap_mm": 1.1221963086734971e-15
+      }
+     ],
+     "screw_N": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screw_shear_N": [
+      2.19577094290569,
+      2.195770944368856,
+      2.1265460709864863,
+      2.126546069590784
+     ],
+     "seat_dz_um": [
+      -24.275781383593053,
+      -24.275781381884165,
+      -24.264377002268645,
+      -24.264377004852253
+     ],
+     "seat_plane_residual_um": 2.186861802755402e-10,
+     "seat_fourth_point_um": 8.747447211021608e-10,
+     "seat_max_dz_um": 24.275781383593053,
+     "seat_spread_um": 0.01140438132440913,
+     "seat_tilt_mrad_max": 0.7737079913267546,
+     "seat_top_lateral_um_max": 19.652182979699568,
+     "floor_flatness_pv_um": 76.26976565015596,
+     "washer": [
+      {
+       "slope_mrad": 0.009490187567609363,
+       "wedge_over_14mm_um": 0.1328626259465311,
+       "out_of_flat_um": 0.04154618240828156
+      },
+      {
+       "slope_mrad": 0.009490187566868672,
+       "wedge_over_14mm_um": 0.1328626259361614,
+       "out_of_flat_um": 0.04154618240523247
+      },
+      {
+       "slope_mrad": 0.00951741921131864,
+       "wedge_over_14mm_um": 0.13324386895846096,
+       "out_of_flat_um": 0.04150431347744307
+      },
+      {
+       "slope_mrad": 0.009517419212275764,
+       "wedge_over_14mm_um": 0.1332438689718607,
+       "out_of_flat_um": 0.04150431348166645
+      }
+     ],
+     "max_vm_tub_MPa": 19.880207061767578,
+     "max_vm_tub_at": [
+      94.5,
+      170.5,
+      0.9
+     ],
+     "max_vm_feet_MPa": 22.2078914642334,
+     "max_vm_feet_at": [
+      96.4,
+      -172.3,
+      -0.5
+     ],
+     "max_vm_lid_MPa": 2.6629467010498047,
+     "max_vm_lid_at": [
+      134.2,
+      107.1,
+      209.3
+     ],
+     "max_vm_tub_away_from_feet_MPa": 6.892881870269775,
+     "max_vm_tub_away_from_feet_at": [
+      -92.9,
+      139.9,
+      0.9
+     ],
+     "pad_A_corner_dz_um": 0.21520871348706086,
+     "contact_iterations": 7
+    },
+    "bolted_4kN": {
+     "pads": [
+      {
+       "contact_N": 4051.2915947547417,
+       "n_contact": 71,
+       "n_nodes": 252,
+       "max_gap_mm": 0.000669402939241206,
+       "min_gap_mm": -6.757063207586052e-14
+      },
+      {
+       "contact_N": 4051.2915947559927,
+       "n_contact": 71,
+       "n_nodes": 252,
+       "max_gap_mm": 0.000669402939515635,
+       "min_gap_mm": 6.855612397387306e-14
+      },
+      {
+       "contact_N": 4051.222905248624,
+       "n_contact": 71,
+       "n_nodes": 252,
+       "max_gap_mm": 0.000669083461693277,
+       "min_gap_mm": 7.930694363793327e-13
+      },
+      {
+       "contact_N": 4051.222905252175,
+       "n_contact": 71,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0006690834613956159,
+       "min_gap_mm": 6.807233730921802e-13
+      }
+     ],
+     "screw_N": [
+      4000.0,
+      4000.0,
+      4000.0,
+      4000.0
+     ],
+     "screw_shear_N": [
+      3.343129857536085,
+      3.3431298584518765,
+      3.3027484172997563,
+      3.3027484164134298
+     ],
+     "seat_dz_um": [
+      -23.750237482885737,
+      -23.750237480972796,
+      -23.737584800147378,
+      -23.73758480263984
+     ],
+     "seat_plane_residual_um": 1.4488410471358293e-10,
+     "seat_fourth_point_um": 5.795364188543317e-10,
+     "seat_max_dz_um": 23.750237482885737,
+     "seat_spread_um": 0.012652682738357318,
+     "seat_tilt_mrad_max": 0.7681255061456274,
+     "seat_top_lateral_um_max": 19.510387856098934,
+     "floor_flatness_pv_um": 75.88199111332108,
+     "washer": [
+      {
+       "slope_mrad": 0.0018777696445416627,
+       "wedge_over_14mm_um": 0.026288775023583278,
+       "out_of_flat_um": 0.8196729429069812
+      },
+      {
+       "slope_mrad": 0.0018777696453719144,
+       "wedge_over_14mm_um": 0.026288775035206803,
+       "out_of_flat_um": 0.8196729429103891
+      },
+      {
+       "slope_mrad": 0.0018784169264949896,
+       "wedge_over_14mm_um": 0.026297836970929855,
+       "out_of_flat_um": 0.8197050845670399
+      },
+      {
+       "slope_mrad": 0.0018784169162768948,
+       "wedge_over_14mm_um": 0.026297836827876526,
+       "out_of_flat_um": 0.8197050846254877
+      }
+     ],
+     "max_vm_tub_MPa": 50.945796966552734,
+     "max_vm_tub_at": [
+      -125.6,
+      -183.3,
+      0.9
+     ],
+     "max_vm_feet_MPa": 63.811607360839844,
+     "max_vm_feet_at": [
+      -138.1,
+      183.3,
+      -2.7
+     ],
+     "max_vm_lid_MPa": 2.652153491973877,
+     "max_vm_lid_at": [
+      134.2,
+      107.1,
+      209.3
+     ],
+     "max_vm_tub_away_from_feet_MPa": 6.91876220703125,
+     "max_vm_tub_away_from_feet_at": [
+      92.9,
+      -139.9,
+      0.9
+     ],
+     "pad_A_corner_dz_um": -1.036707541145843,
+     "contact_iterations": 5
+    }
+   }
+  },
+  "2_pad_out_of_plane": {
+   "lid open, rigid rails": [
+    {
+     "delta_mm": 0.1,
+     "raised_pad": 0,
+     "F_touch_N": 214.84375,
+     "F_close_N": 875.0,
+     "k_touch_N_per_mm": 2148.4375,
+     "k_close_N_per_mm": 8750.0,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 2731.9960622195986,
+         "n_contact": 57,
+         "n_nodes": 252,
+         "max_gap_mm": 0.009374331577504058,
+         "min_gap_mm": -9.87820936160233e-14
+        },
+        {
+         "contact_N": 3273.3338999789316,
+         "n_contact": 104,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0008379696475991276,
+         "min_gap_mm": -1.7306108252841035e-12
+        },
+        {
+         "contact_N": 2859.4281962627038,
+         "n_contact": 61,
+         "n_nodes": 252,
+         "max_gap_mm": 0.002254044295062767,
+         "min_gap_mm": -4.57257164565024e-13
+        },
+        {
+         "contact_N": 3340.27084156955,
+         "n_contact": 65,
+         "n_nodes": 252,
+         "max_gap_mm": 0.006516678415130192,
+         "min_gap_mm": 1.5098295444622552e-14
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        5.6019484750821205,
+        11.113596033628673,
+        3.893054680830144,
+        10.560610416036038
+       ],
+       "seat_dz_um": [
+        -113.13499537226788,
+        -28.126527575654052,
+        -24.903250117522933,
+        -28.950191281987934
+       ],
+       "seat_plane_residual_um": 20.240381658037222,
+       "seat_fourth_point_um": 80.96152663214889,
+       "seat_max_dz_um": 113.13499537226788,
+       "seat_spread_um": 88.23174525474495,
+       "seat_tilt_mrad_max": 0.9954773470752807,
+       "seat_top_lateral_um_max": 25.285124615712128,
+       "floor_flatness_pv_um": 106.23389959733947,
+       "washer": [
+        {
+         "slope_mrad": 0.024038624988521117,
+         "wedge_over_14mm_um": 0.33654074983929566,
+         "out_of_flat_um": 0.9149280137805138
+        },
+        {
+         "slope_mrad": 0.0014339081228271096,
+         "wedge_over_14mm_um": 0.020074713719579536,
+         "out_of_flat_um": 0.6031023373212544
+        },
+        {
+         "slope_mrad": 0.0030818777363757787,
+         "wedge_over_14mm_um": 0.0431462883092609,
+         "out_of_flat_um": 0.7162104589917477
+        },
+        {
+         "slope_mrad": 0.0186041761348795,
+         "wedge_over_14mm_um": 0.260458465888313,
+         "out_of_flat_um": 1.0297700674372379
+        }
+       ],
+       "max_vm_tub_MPa": 63.424949645996094,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 96.14727783203125,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 16.744400024414062,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -100.80339268531921,
+       "contact_iterations": 7,
+       "gap_closed": true,
+       "pad_touched": true,
+       "pad_flat_within_10um": true,
+       "pad_gap_under_washer_um": 0.06721302979167953
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 3731.6577561777085,
+         "n_contact": 58,
+         "n_nodes": 252,
+         "max_gap_mm": 0.009329856215731874,
+         "min_gap_mm": -2.017830347256222e-14
+        },
+        {
+         "contact_N": 4273.013164770335,
+         "n_contact": 98,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0009615576510342473,
+         "min_gap_mm": 7.82498528851994e-13
+        },
+        {
+         "contact_N": 3859.1616381032477,
+         "n_contact": 62,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0023827972990324003,
+         "min_gap_mm": -7.913493475585072e-14
+        },
+        {
+         "contact_N": 4341.196440979413,
+         "n_contact": 68,
+         "n_nodes": 252,
+         "max_gap_mm": 0.006493615996579199,
+         "min_gap_mm": -1.0889165240100843e-12
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        5.405724121790248,
+        11.36228591608019,
+        3.8238154137148803,
+        10.69793740858567
+       ],
+       "seat_dz_um": [
+        -112.77937701879013,
+        -28.058228562016673,
+        -24.807341380654524,
+        -28.852707014465686
+       ],
+       "seat_plane_residual_um": 20.168945705740597,
+       "seat_fourth_point_um": 80.67578282296239,
+       "seat_max_dz_um": 112.77937701879013,
+       "seat_spread_um": 87.97203563813561,
+       "seat_tilt_mrad_max": 0.9940354536290125,
+       "seat_top_lateral_um_max": 25.248500522176915,
+       "floor_flatness_pv_um": 106.00609879848476,
+       "washer": [
+        {
+         "slope_mrad": 0.018317334772493997,
+         "wedge_over_14mm_um": 0.25644268681491594,
+         "out_of_flat_um": 1.1137425769080362
+        },
+        {
+         "slope_mrad": 0.0014406758477935602,
+         "wedge_over_14mm_um": 0.020169461869109843,
+         "out_of_flat_um": 0.8028322377373189
+        },
+        {
+         "slope_mrad": 0.00223753275656913,
+         "wedge_over_14mm_um": 0.031325458591967816,
+         "out_of_flat_um": 0.9197332152975156
+        },
+        {
+         "slope_mrad": 0.012157164405547906,
+         "wedge_over_14mm_um": 0.1702003016776707,
+         "out_of_flat_um": 1.2014002073402257
+        }
+       ],
+       "max_vm_tub_MPa": 62.58832931518555,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 94.81060791015625,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 16.740039825439453,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -101.08133438719432,
+       "contact_iterations": 7,
+       "gap_closed": true,
+       "pad_touched": true,
+       "pad_flat_within_10um": true,
+       "pad_gap_under_washer_um": 1.1599055049771323e-10
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 4731.969014845753,
+         "n_contact": 55,
+         "n_nodes": 252,
+         "max_gap_mm": 0.009300261924340941,
+         "min_gap_mm": -4.9335535656780394e-14
+        },
+        {
+         "contact_N": 5272.591123028342,
+         "n_contact": 93,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0011080712405874913,
+         "min_gap_mm": -2.5687507921654166e-12
+        },
+        {
+         "contact_N": 4858.958253944037,
+         "n_contact": 64,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0025573000299685586,
+         "min_gap_mm": -4.27254459957127e-13
+        },
+        {
+         "contact_N": 5341.510608212509,
+         "n_contact": 71,
+         "n_nodes": 252,
+         "max_gap_mm": 0.006518101047792497,
+         "min_gap_mm": 7.563509737384722e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        5.252391322764272,
+        11.60725835542368,
+        3.7920778960747787,
+        10.888459195613613
+       ],
+       "seat_dz_um": [
+        -112.32466615136163,
+        -27.96358960648536,
+        -24.69130716738835,
+        -28.740198350386617
+       ],
+       "seat_plane_residual_um": 20.078046340469502,
+       "seat_fourth_point_um": 80.31218536187801,
+       "seat_max_dz_um": 112.32466615136163,
+       "seat_spread_um": 87.63335898397327,
+       "seat_tilt_mrad_max": 0.9924384113778981,
+       "seat_top_lateral_um_max": 25.20793564899861,
+       "floor_flatness_pv_um": 105.73740286599943,
+       "washer": [
+        {
+         "slope_mrad": 0.013535916539369636,
+         "wedge_over_14mm_um": 0.1895028315511749,
+         "out_of_flat_um": 1.3201796297065833
+        },
+        {
+         "slope_mrad": 0.0015251256674599406,
+         "wedge_over_14mm_um": 0.02135175934443917,
+         "out_of_flat_um": 1.004001050504519
+        },
+        {
+         "slope_mrad": 0.0023641774050584,
+         "wedge_over_14mm_um": 0.0330984836708176,
+         "out_of_flat_um": 1.1237241145811012
+        },
+        {
+         "slope_mrad": 0.009559119607538068,
+         "wedge_over_14mm_um": 0.13382767450553296,
+         "out_of_flat_um": 1.3675100754800769
+        }
+       ],
+       "max_vm_tub_MPa": 66.5770263671875,
+       "max_vm_tub_at": [
+        141.3,
+        -183.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 99.9578857421875,
+       "max_vm_feet_at": [
+        -138.1,
+        185.0,
+        -2.7
+       ],
+       "max_vm_tub_away_from_feet_MPa": 16.733715057373047,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -101.3560946055243,
+       "contact_iterations": 7,
+       "gap_closed": true,
+       "pad_touched": true,
+       "pad_flat_within_10um": true,
+       "pad_gap_under_washer_um": 8.988643163121424e-11
+      }
+     }
+    },
+    {
+     "delta_mm": 0.25,
+     "raised_pad": 0,
+     "F_touch_N": 617.1875,
+     "F_close_N": 4375.0,
+     "k_touch_N_per_mm": 2468.75,
+     "k_close_N_per_mm": 17500.0,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 2280.1866838796996,
+         "n_contact": 39,
+         "n_nodes": 252,
+         "max_gap_mm": 0.02414047555234572,
+         "min_gap_mm": -7.166489623955385e-14
+        },
+        {
+         "contact_N": 3615.275145702394,
+         "n_contact": 99,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0017260889772145929,
+         "min_gap_mm": -1.5106990452244057e-12
+        },
+        {
+         "contact_N": 2563.726578878964,
+         "n_contact": 49,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0058843998882488644,
+         "min_gap_mm": -1.3117024832500896e-12
+        },
+        {
+         "contact_N": 3745.840591584528,
+         "n_contact": 47,
+         "n_nodes": 252,
+         "max_gap_mm": 0.017031564674225515,
+         "min_gap_mm": -1.116521945379325e-12
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        18.54919797746782,
+        23.75105269903761,
+        14.03969399299342,
+        22.561282775051207
+       ],
+       "seat_dz_um": [
+        -245.18514691012655,
+        -34.428939989625505,
+        -26.61536359653556,
+        -36.60722234264109
+       ],
+       "seat_plane_residual_um": 50.191087043598905,
+       "seat_fourth_point_um": 200.76434817439562,
+       "seat_max_dz_um": 245.18514691012655,
+       "seat_spread_um": 218.56978331359102,
+       "seat_tilt_mrad_max": 1.364304336360939,
+       "seat_top_lateral_um_max": 34.65333014356785,
+       "floor_flatness_pv_um": 165.66139277887748,
+       "washer": [
+        {
+         "slope_mrad": 0.15597729183111927,
+         "wedge_over_14mm_um": 2.18368208563567,
+         "out_of_flat_um": 1.7229133662334806
+        },
+        {
+         "slope_mrad": 0.004151532655552808,
+         "wedge_over_14mm_um": 0.05812145717773931,
+         "out_of_flat_um": 0.6195515620171432
+        },
+        {
+         "slope_mrad": 0.02712686189147567,
+         "wedge_over_14mm_um": 0.37977606648065937,
+         "out_of_flat_um": 0.9581333056228666
+        },
+        {
+         "slope_mrad": 0.1424788119694514,
+         "wedge_over_14mm_um": 1.9947033675723196,
+         "out_of_flat_um": 1.8953838893944135
+        }
+       ],
+       "max_vm_tub_MPa": 159.79991149902344,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 241.5585174560547,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 41.504215240478516,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -250.506685500296,
+       "contact_iterations": 8,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 1.8134176306549565
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 3273.7700892647954,
+         "n_contact": 42,
+         "n_nodes": 252,
+         "max_gap_mm": 0.023891200748616087,
+         "min_gap_mm": -5.3790305543088834e-14
+        },
+        {
+         "contact_N": 4615.118180096728,
+         "n_contact": 99,
+         "n_nodes": 252,
+         "max_gap_mm": 0.001810455040359855,
+         "min_gap_mm": -1.7238093802598345e-12
+        },
+        {
+         "contact_N": 3563.8214741110696,
+         "n_contact": 52,
+         "n_nodes": 252,
+         "max_gap_mm": 0.005713217564413453,
+         "min_gap_mm": -9.293828688373654e-13
+        },
+        {
+         "contact_N": 4752.319256572894,
+         "n_contact": 51,
+         "n_nodes": 252,
+         "max_gap_mm": 0.016751515624222828,
+         "min_gap_mm": 4.2162348350566707e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        18.368858894782633,
+        23.972761174453765,
+        13.965505514132808,
+        22.601287792565582
+       ],
+       "seat_dz_um": [
+        -244.970798006515,
+        -34.362193131937666,
+        -26.447330050480517,
+        -36.443121248483266
+       ],
+       "seat_plane_residual_um": 50.1532034191437,
+       "seat_fourth_point_um": 200.6128136765748,
+       "seat_max_dz_um": 244.970798006515,
+       "seat_spread_um": 218.52346795603447,
+       "seat_tilt_mrad_max": 1.3633103503960369,
+       "seat_top_lateral_um_max": 34.62808290005933,
+       "floor_flatness_pv_um": 165.3692259630359,
+       "washer": [
+        {
+         "slope_mrad": 0.11983230617600864,
+         "wedge_over_14mm_um": 1.677652286464121,
+         "out_of_flat_um": 1.745824714326133
+        },
+        {
+         "slope_mrad": 0.0039342420149802385,
+         "wedge_over_14mm_um": 0.05507938820972334,
+         "out_of_flat_um": 0.81797597673075
+        },
+        {
+         "slope_mrad": 0.017083494649163505,
+         "wedge_over_14mm_um": 0.23916892508828907,
+         "out_of_flat_um": 1.1284514220001551
+        },
+        {
+         "slope_mrad": 0.1004134832076042,
+         "wedge_over_14mm_um": 1.4057887649064587,
+         "out_of_flat_um": 2.0388572993217684
+        }
+       ],
+       "max_vm_tub_MPa": 159.2675018310547,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 240.60777282714844,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 41.53213882446289,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -250.9084818047761,
+       "contact_iterations": 8,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 1.1997461515529662
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 4269.956103092358,
+         "n_contact": 46,
+         "n_nodes": 252,
+         "max_gap_mm": 0.02370821169611287,
+         "min_gap_mm": -2.8055335832277706e-13
+        },
+        {
+         "contact_N": 5614.7694726702475,
+         "n_contact": 102,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0019178615800067062,
+         "min_gap_mm": -2.901563962994907e-12
+        },
+        {
+         "contact_N": 4563.853659438128,
+         "n_contact": 57,
+         "n_nodes": 252,
+         "max_gap_mm": 0.005759125257098985,
+         "min_gap_mm": -3.4867052220379747e-12
+        },
+        {
+         "contact_N": 5756.449764844683,
+         "n_contact": 56,
+         "n_nodes": 252,
+         "max_gap_mm": 0.016585030466912346,
+         "min_gap_mm": -1.3722525548342572e-12
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        18.156684214138643,
+        24.18214020690343,
+        13.84537779525249,
+        22.66457646325367
+       ],
+       "seat_dz_um": [
+        -244.64607494033706,
+        -34.28210187571618,
+        -26.31230592109647,
+        -36.25327912844269
+       ],
+       "seat_plane_residual_um": 50.10574996431867,
+       "seat_fourth_point_um": 200.42299985727468,
+       "seat_max_dz_um": 244.64607494033706,
+       "seat_spread_um": 218.33376901924058,
+       "seat_tilt_mrad_max": 1.3621009998945304,
+       "seat_top_lateral_um_max": 34.59736539732107,
+       "floor_flatness_pv_um": 165.0057153071543,
+       "washer": [
+        {
+         "slope_mrad": 0.09660463028404533,
+         "wedge_over_14mm_um": 1.3524648239766346,
+         "out_of_flat_um": 1.9225621348027966
+        },
+        {
+         "slope_mrad": 0.0036705673077321037,
+         "wedge_over_14mm_um": 0.05138794230824945,
+         "out_of_flat_um": 1.0173637769242418
+        },
+        {
+         "slope_mrad": 0.014091107626675254,
+         "wedge_over_14mm_um": 0.19727550677345354,
+         "out_of_flat_um": 1.321727586731263
+        },
+        {
+         "slope_mrad": 0.07703919163984514,
+         "wedge_over_14mm_um": 1.078548682957832,
+         "out_of_flat_um": 2.1716430949654897
+        }
+       ],
+       "max_vm_tub_MPa": 158.68585205078125,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 239.5918426513672,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 41.53675079345703,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -251.25472971916375,
+       "contact_iterations": 7,
+       "gap_closed": true,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 0.7333675024597253
+      }
+     }
+    },
+    {
+     "delta_mm": 0.5,
+     "raised_pad": 0,
+     "F_touch_N": 1296.875,
+     "F_close_N": 11996.09375,
+     "k_touch_N_per_mm": 2593.75,
+     "k_close_N_per_mm": 23992.1875,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 1573.7556846098803,
+         "n_contact": 24,
+         "n_nodes": 252,
+         "max_gap_mm": 0.04953948104786715,
+         "min_gap_mm": -2.4646951146678475e-14
+        },
+        {
+         "contact_N": 4187.306601668734,
+         "n_contact": 89,
+         "n_nodes": 252,
+         "max_gap_mm": 0.003511037141981078,
+         "min_gap_mm": -4.925437664187169e-13
+        },
+        {
+         "contact_N": 2057.924151964052,
+         "n_contact": 41,
+         "n_nodes": 252,
+         "max_gap_mm": 0.013998233336804076,
+         "min_gap_mm": -1.2094617513269e-12
+        },
+        {
+         "contact_N": 4386.042561827239,
+         "n_contact": 40,
+         "n_nodes": 252,
+         "max_gap_mm": 0.03692831594154099,
+         "min_gap_mm": -9.392552529458659e-13
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        39.28808334191525,
+        44.98640793474,
+        30.81976673589108,
+        42.415161088439966
+       ],
+       "seat_dz_um": [
+        -463.60969713368473,
+        -44.98050304256215,
+        -29.821595269711025,
+        -49.820967644385846
+       ],
+       "seat_plane_residual_um": 99.65745542911198,
+       "seat_fourth_point_um": 398.6298217164479,
+       "seat_max_dz_um": 463.60969713368473,
+       "seat_spread_um": 433.7881018639737,
+       "seat_tilt_mrad_max": 2.0163312297812466,
+       "seat_top_lateral_um_max": 51.21481323644366,
+       "floor_flatness_pv_um": 303.60031702419866,
+       "washer": [
+        {
+         "slope_mrad": 0.5638075003701141,
+         "wedge_over_14mm_um": 7.893305005181597,
+         "out_of_flat_um": 3.400656082451603
+        },
+        {
+         "slope_mrad": 0.00780464417896827,
+         "wedge_over_14mm_um": 0.10926501850555578,
+         "out_of_flat_um": 0.6401895724247387
+        },
+        {
+         "slope_mrad": 0.14796397893238825,
+         "wedge_over_14mm_um": 2.0714957050534353,
+         "out_of_flat_um": 1.508230582023548
+        },
+        {
+         "slope_mrad": 0.7754707038155525,
+         "wedge_over_14mm_um": 10.856589853417734,
+         "out_of_flat_um": 3.085917472541967
+        }
+       ],
+       "max_vm_tub_MPa": 318.9604187011719,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 482.2100524902344,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 82.70172119140625,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -499.0481395990992,
+       "contact_iterations": 9,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 7.043995465127906
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 2548.235921162497,
+         "n_contact": 30,
+         "n_nodes": 252,
+         "max_gap_mm": 0.04902505245805466,
+         "min_gap_mm": -1.8829382497642655e-13
+        },
+        {
+         "contact_N": 5186.086161313855,
+         "n_contact": 91,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0034728078892941354,
+         "min_gap_mm": -2.9841515510582912e-12
+        },
+        {
+         "contact_N": 3063.8326111932547,
+         "n_contact": 43,
+         "n_nodes": 252,
+         "max_gap_mm": 0.012925907405103224,
+         "min_gap_mm": -3.627789420347195e-12
+        },
+        {
+         "contact_N": 5406.874306400343,
+         "n_contact": 40,
+         "n_nodes": 252,
+         "max_gap_mm": 0.03567355602190178,
+         "min_gap_mm": -1.3653557489142337e-12
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        39.617129525924376,
+        45.116919952168956,
+        30.830918963197828,
+        42.62491861421145
+       ],
+       "seat_dz_um": [
+        -464.15953995230086,
+        -44.89890149974576,
+        -29.476243257556728,
+        -49.455617214963134
+       ],
+       "seat_plane_residual_um": 99.82031612378728,
+       "seat_fourth_point_um": 399.2812644951491,
+       "seat_max_dz_um": 464.15953995230086,
+       "seat_spread_um": 434.6832966947442,
+       "seat_tilt_mrad_max": 2.014982795195692,
+       "seat_top_lateral_um_max": 51.18056299797057,
+       "floor_flatness_pv_um": 303.69630815458294,
+       "washer": [
+        {
+         "slope_mrad": 0.4499439364655514,
+         "wedge_over_14mm_um": 6.29921511051772,
+         "out_of_flat_um": 3.4324770465939958
+        },
+        {
+         "slope_mrad": 0.007853055324478211,
+         "wedge_over_14mm_um": 0.10994277454269495,
+         "out_of_flat_um": 0.8415763051246423
+        },
+        {
+         "slope_mrad": 0.09744441686022623,
+         "wedge_over_14mm_um": 1.3642218360431673,
+         "out_of_flat_um": 1.6256299632725295
+        },
+        {
+         "slope_mrad": 0.5487780969287476,
+         "wedge_over_14mm_um": 7.682893357002466,
+         "out_of_flat_um": 3.3829548602407122
+        }
+       ],
+       "max_vm_tub_MPa": 318.9512634277344,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 481.8370056152344,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 82.7598876953125,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -499.9000289057998,
+       "contact_iterations": 9,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 5.565073883073479
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 3527.4238303254488,
+         "n_contact": 34,
+         "n_nodes": 252,
+         "max_gap_mm": 0.04860959265012604,
+         "min_gap_mm": -2.7566837701442637e-13
+        },
+        {
+         "contact_N": 6184.611504193872,
+         "n_contact": 97,
+         "n_nodes": 252,
+         "max_gap_mm": 0.003482102767359428,
+         "min_gap_mm": -3.4880085466685933e-12
+        },
+        {
+         "contact_N": 4069.854032515798,
+         "n_contact": 46,
+         "n_nodes": 252,
+         "max_gap_mm": 0.012311800065433302,
+         "min_gap_mm": -2.4723938466426035e-12
+        },
+        {
+         "contact_N": 6423.13963303498,
+         "n_contact": 43,
+         "n_nodes": 252,
+         "max_gap_mm": 0.034585839524689695,
+         "min_gap_mm": -8.017640479144408e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        39.662434334609124,
+        45.267781832344795,
+        30.72501819808944,
+        42.790621678075354
+       ],
+       "seat_dz_um": [
+        -464.3193288315053,
+        -44.805283091083005,
+        -29.235355440300577,
+        -49.130298945017245
+       ],
+       "seat_plane_residual_um": 99.9047755589264,
+       "seat_fourth_point_um": 399.6191022357056,
+       "seat_max_dz_um": 464.3193288315053,
+       "seat_spread_um": 435.08397339120467,
+       "seat_tilt_mrad_max": 2.015175762991159,
+       "seat_top_lateral_um_max": 51.185464379975436,
+       "floor_flatness_pv_um": 303.50293909414495,
+       "washer": [
+        {
+         "slope_mrad": 0.36989758335949047,
+         "wedge_over_14mm_um": 5.178566167032867,
+         "out_of_flat_um": 3.4368976237314497
+        },
+        {
+         "slope_mrad": 0.007977448889544075,
+         "wedge_over_14mm_um": 0.11168428445361706,
+         "out_of_flat_um": 1.0436240266713095
+        },
+        {
+         "slope_mrad": 0.07015690070303243,
+         "wedge_over_14mm_um": 0.982196609842454,
+         "out_of_flat_um": 1.7846577576877427
+        },
+        {
+         "slope_mrad": 0.35748595526985527,
+         "wedge_over_14mm_um": 5.004803373777974,
+         "out_of_flat_um": 3.630824050772923
+        }
+       ],
+       "max_vm_tub_MPa": 318.7968444824219,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 481.3177795410156,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 82.76277160644531,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -500.5272093483516,
+       "contact_iterations": 8,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 4.468066567856699
+      }
+     }
+    },
+    {
+     "delta_mm": 1.0,
+     "raised_pad": 0,
+     "F_touch_N": 2656.25,
+     "F_close_N": 32539.0625,
+     "k_touch_N_per_mm": 2656.25,
+     "k_close_N_per_mm": 32539.0625,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 287.09892075743585,
+         "n_contact": 3,
+         "n_nodes": 252,
+         "max_gap_mm": 0.10222805022460679,
+         "min_gap_mm": 1.6653345369377348e-15
+        },
+        {
+         "contact_N": 5317.780924801957,
+         "n_contact": 69,
+         "n_nodes": 252,
+         "max_gap_mm": 0.008685045639034026,
+         "min_gap_mm": -1.2503362509576982e-12
+        },
+        {
+         "contact_N": 1034.185928723589,
+         "n_contact": 22,
+         "n_nodes": 252,
+         "max_gap_mm": 0.04688967159925522,
+         "min_gap_mm": -1.1193338384584911e-12
+        },
+        {
+         "contact_N": 5565.963225837354,
+         "n_contact": 19,
+         "n_nodes": 252,
+         "max_gap_mm": 0.08067455859776836,
+         "min_gap_mm": -5.82423573046582e-13
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        73.10293294183633,
+        89.08542954852099,
+        60.834409085154114,
+        85.6926672031328
+       ],
+       "seat_dz_um": [
+        -897.0664673876538,
+        -66.57971096907325,
+        -41.400074696532336,
+        -90.13957817390398
+       ],
+       "seat_plane_residual_um": 195.43681323530228,
+       "seat_fourth_point_um": 781.7472529412091,
+       "seat_max_dz_um": 897.0664673876538,
+       "seat_spread_um": 855.6663926911216,
+       "seat_tilt_mrad_max": 3.6538704360790812,
+       "seat_top_lateral_um_max": 92.80830907640866,
+       "floor_flatness_pv_um": 593.7043818088779,
+       "washer": [
+        {
+         "slope_mrad": 1.7129376420299371,
+         "wedge_over_14mm_um": 23.98112698841912,
+         "out_of_flat_um": 6.091130948240875
+        },
+        {
+         "slope_mrad": 0.015237834481223301,
+         "wedge_over_14mm_um": 0.2133296827371262,
+         "out_of_flat_um": 0.797064209888511
+        },
+        {
+         "slope_mrad": 1.2092746194563502,
+         "wedge_over_14mm_um": 16.929844672388903,
+         "out_of_flat_um": 3.024923992420941
+        },
+        {
+         "slope_mrad": 2.2923999270271236,
+         "wedge_over_14mm_um": 32.09359897837973,
+         "out_of_flat_um": 3.649400464516513
+        }
+       ],
+       "max_vm_tub_MPa": 636.3651733398438,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 962.5068359375,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 162.8846893310547,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -991.9434895622505,
+       "contact_iterations": 12,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 22.99907784945876
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 1196.3851266828658,
+         "n_contact": 17,
+         "n_nodes": 252,
+         "max_gap_mm": 0.10042880593319436,
+         "min_gap_mm": -1.1013412404281553e-13
+        },
+        {
+         "contact_N": 6329.922809369942,
+         "n_contact": 77,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0075323773151758765,
+         "min_gap_mm": -1.5649440699149832e-12
+        },
+        {
+         "contact_N": 2039.297255012187,
+         "n_contact": 32,
+         "n_nodes": 252,
+         "max_gap_mm": 0.03407936507286929,
+         "min_gap_mm": -1.9818568271653246e-12
+        },
+        {
+         "contact_N": 6639.423809054655,
+         "n_contact": 19,
+         "n_nodes": 252,
+         "max_gap_mm": 0.07780737277725369,
+         "min_gap_mm": -9.962377090543498e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        78.0408676895689,
+        88.76368433680315,
+        63.83230197572785,
+        83.94561466346435
+       ],
+       "seat_dz_um": [
+        -898.4410293217691,
+        -66.15424968505035,
+        -37.19115413710111,
+        -81.73782652768945
+       ],
+       "seat_plane_residual_um": 196.93502681153262,
+       "seat_fourth_point_um": 787.7401072461305,
+       "seat_max_dz_um": 898.4410293217691,
+       "seat_spread_um": 861.249875184668,
+       "seat_tilt_mrad_max": 3.6782005525243537,
+       "seat_top_lateral_um_max": 93.42629403411858,
+       "floor_flatness_pv_um": 593.3850491688173,
+       "washer": [
+        {
+         "slope_mrad": 1.4895284817729493,
+         "wedge_over_14mm_um": 20.85339874482129,
+         "out_of_flat_um": 6.38784975305573
+        },
+        {
+         "slope_mrad": 0.01586835265076534,
+         "wedge_over_14mm_um": 0.22215693711071477,
+         "out_of_flat_um": 0.8747925560137875
+        },
+        {
+         "slope_mrad": 0.5971358419882715,
+         "wedge_over_14mm_um": 8.3599017878358,
+         "out_of_flat_um": 3.0651689518618777
+        },
+        {
+         "slope_mrad": 2.0420260232021077,
+         "wedge_over_14mm_um": 28.588364324829506,
+         "out_of_flat_um": 4.909106775562788
+        }
+       ],
+       "max_vm_tub_MPa": 636.6239013671875,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 962.6194458007812,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 164.67173767089844,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -995.2265060147909,
+       "contact_iterations": 11,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 18.718873614335998
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 2138.6539301589473,
+         "n_contact": 22,
+         "n_nodes": 252,
+         "max_gap_mm": 0.09972711178402194,
+         "min_gap_mm": 7.771561172376096e-16
+        },
+        {
+         "contact_N": 7328.851255149356,
+         "n_contact": 85,
+         "n_nodes": 252,
+         "max_gap_mm": 0.007226588024697792,
+         "min_gap_mm": -1.201845343750023e-13
+        },
+        {
+         "contact_N": 3052.8218829332563,
+         "n_contact": 39,
+         "n_nodes": 252,
+         "max_gap_mm": 0.030305725484916342,
+         "min_gap_mm": 2.661205829383434e-13
+        },
+        {
+         "contact_N": 7684.701931877022,
+         "n_contact": 35,
+         "n_nodes": 252,
+         "max_gap_mm": 0.07545020214177349,
+         "min_gap_mm": -4.736039476733313e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        80.17615361338673,
+        87.97393227201502,
+        63.911624380555175,
+        82.58370477992338
+       ],
+       "seat_dz_um": [
+        -899.8253276706373,
+        -65.94130549955628,
+        -36.05672164194561,
+        -76.23986236019184
+       ],
+       "seat_plane_residual_um": 198.4252203632088,
+       "seat_fourth_point_um": 793.7008814528352,
+       "seat_max_dz_um": 899.8253276706373,
+       "seat_spread_um": 863.7686060286917,
+       "seat_tilt_mrad_max": 3.6893753876924857,
+       "seat_top_lateral_um_max": 93.71013484738913,
+       "floor_flatness_pv_um": 592.3234961728327,
+       "washer": [
+        {
+         "slope_mrad": 1.292647349792428,
+         "wedge_over_14mm_um": 18.09706289709399,
+         "out_of_flat_um": 6.632315039413195
+        },
+        {
+         "slope_mrad": 0.015655820254589312,
+         "wedge_over_14mm_um": 0.21918148356425038,
+         "out_of_flat_um": 1.0853491492515956
+        },
+        {
+         "slope_mrad": 0.4035350092296044,
+         "wedge_over_14mm_um": 5.6494901292144615,
+         "out_of_flat_um": 3.0201898644603613
+        },
+        {
+         "slope_mrad": 1.8086902910246687,
+         "wedge_over_14mm_um": 25.321664074345364,
+         "out_of_flat_um": 5.855136585009172
+        }
+       ],
+       "max_vm_tub_MPa": 636.8333129882812,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 962.3592529296875,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 165.00662231445312,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -996.8755890612215,
+       "contact_iterations": 10,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 16.148574801514993
+      }
+     }
+    }
+   ],
+   "lid closed, rigid rails": [
+    {
+     "delta_mm": 0.1,
+     "raised_pad": 0,
+     "F_touch_N": 656.25,
+     "F_close_N": 5437.5,
+     "k_touch_N_per_mm": 6562.5,
+     "k_close_N_per_mm": 54375.0,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 1673.9679891807245,
+         "n_contact": 29,
+         "n_nodes": 252,
+         "max_gap_mm": 0.025425523009234105,
+         "min_gap_mm": -4.1924796967407474e-14
+        },
+        {
+         "contact_N": 4305.380906667696,
+         "n_contact": 156,
+         "n_nodes": 252,
+         "max_gap_mm": 0.00014631142947376128,
+         "min_gap_mm": 1.2713331813677026e-13
+        },
+        {
+         "contact_N": 1831.246226955846,
+         "n_contact": 38,
+         "n_nodes": 252,
+         "max_gap_mm": 0.02041730886208695,
+         "min_gap_mm": 2.404906856147995e-13
+        },
+        {
+         "contact_N": 4394.433877217847,
+         "n_contact": 92,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0012915514991449408,
+         "min_gap_mm": 3.6610181579039234e-14
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        28.261716943496037,
+        41.72080091614013,
+        25.089876666433497,
+        37.26858205415576
+       ],
+       "seat_dz_um": [
+        -116.96223433530442,
+        -27.70060251387858,
+        -28.66581493693725,
+        -28.362992742701547
+       ],
+       "seat_plane_residual_um": 22.3911135039154,
+       "seat_fourth_point_um": 89.5644540156616,
+       "seat_max_dz_um": 116.96223433530442,
+       "seat_spread_um": 89.26163182142584,
+       "seat_tilt_mrad_max": 0.9847641988457649,
+       "seat_top_lateral_um_max": 25.01301065068243,
+       "floor_flatness_pv_um": 109.14541190821906,
+       "washer": [
+        {
+         "slope_mrad": 0.33033090189239206,
+         "wedge_over_14mm_um": 4.624632626493489,
+         "out_of_flat_um": 2.141144179346563
+        },
+        {
+         "slope_mrad": 0.0013010665122357237,
+         "wedge_over_14mm_um": 0.01821493117130013,
+         "out_of_flat_um": 0.5869799155551465
+        },
+        {
+         "slope_mrad": 0.2870744806725317,
+         "wedge_over_14mm_um": 4.019042729415444,
+         "out_of_flat_um": 1.9524481922216868
+        },
+        {
+         "slope_mrad": 0.004076132581361667,
+         "wedge_over_14mm_um": 0.057065856139063335,
+         "out_of_flat_um": 0.7061235368271915
+        }
+       ],
+       "max_vm_tub_MPa": 93.17179870605469,
+       "max_vm_tub_at": [
+        147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 127.23440551757812,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 71.51933288574219,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 67.59879302978516,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -99.84106656773184,
+       "contact_iterations": 8,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 2.9752466549256145
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 2632.235797888884,
+         "n_contact": 35,
+         "n_nodes": 252,
+         "max_gap_mm": 0.024288316188463957,
+         "min_gap_mm": -9.144074386568946e-14
+        },
+        {
+         "contact_N": 5346.337981206085,
+         "n_contact": 156,
+         "n_nodes": 252,
+         "max_gap_mm": 0.00017247807703060176,
+         "min_gap_mm": -2.064718117609351e-13
+        },
+        {
+         "contact_N": 2789.7538540389364,
+         "n_contact": 40,
+         "n_nodes": 252,
+         "max_gap_mm": 0.019387064441696775,
+         "min_gap_mm": 5.285018189560684e-13
+        },
+        {
+         "contact_N": 5436.70136688839,
+         "n_contact": 97,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0013822518551861078,
+         "min_gap_mm": 3.6570428586283846e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        29.62620273355522,
+        43.033570129728425,
+        26.54174192387911,
+        38.577396407239206
+       ],
+       "seat_dz_um": [
+        -116.4648760124782,
+        -27.630388338260087,
+        -28.21043189105335,
+        -28.284100607812906
+       ],
+       "seat_plane_residual_um": 22.190204739364646,
+       "seat_fourth_point_um": 88.76081895745858,
+       "seat_max_dz_um": 116.4648760124782,
+       "seat_spread_um": 88.83448767421811,
+       "seat_tilt_mrad_max": 0.9836045035216169,
+       "seat_top_lateral_um_max": 24.98355438944907,
+       "floor_flatness_pv_um": 108.67396957886278,
+       "washer": [
+        {
+         "slope_mrad": 0.23746633763885597,
+         "wedge_over_14mm_um": 3.3245287269439836,
+         "out_of_flat_um": 2.1657082851304077
+        },
+        {
+         "slope_mrad": 0.0013199138546782102,
+         "wedge_over_14mm_um": 0.01847879396549494,
+         "out_of_flat_um": 0.7820984243803475
+        },
+        {
+         "slope_mrad": 0.20419080232072276,
+         "wedge_over_14mm_um": 2.8586712324901185,
+         "out_of_flat_um": 1.9623016758061091
+        },
+        {
+         "slope_mrad": 0.00470980393217194,
+         "wedge_over_14mm_um": 0.06593725505040715,
+         "out_of_flat_um": 0.895439122333592
+        }
+       ],
+       "max_vm_tub_MPa": 90.6389389038086,
+       "max_vm_tub_at": [
+        147.2,
+        183.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 128.5956573486328,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 73.80149841308594,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 69.83102416992188,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -100.56023368124056,
+       "contact_iterations": 8,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 1.9174701873396898
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 3607.1630138281876,
+         "n_contact": 42,
+         "n_nodes": 252,
+         "max_gap_mm": 0.023573846019928055,
+         "min_gap_mm": -1.8846035843012032e-14
+        },
+        {
+         "contact_N": 6370.979884909956,
+         "n_contact": 156,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0002083943639469562,
+         "min_gap_mm": -5.664500349316964e-13
+        },
+        {
+         "contact_N": 3764.607869894087,
+         "n_contact": 45,
+         "n_nodes": 252,
+         "max_gap_mm": 0.018793577550893215,
+         "min_gap_mm": -1.8667712438270702e-12
+        },
+        {
+         "contact_N": 6462.278231390148,
+         "n_contact": 99,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0014942428830413107,
+         "min_gap_mm": -7.730048068938864e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        30.34631660388192,
+        43.89829529752626,
+        27.39796944716298,
+        39.420295944086575
+       ],
+       "seat_dz_um": [
+        -116.09967490594502,
+        -27.533319750261242,
+        -27.894152383836815,
+        -28.178918078186413
+       ],
+       "seat_plane_residual_um": 22.070397365333555,
+       "seat_fourth_point_um": 88.28158946133422,
+       "seat_max_dz_um": 116.09967490594502,
+       "seat_spread_um": 88.56635515568378,
+       "seat_tilt_mrad_max": 0.9826643688058069,
+       "seat_top_lateral_um_max": 24.959674967667492,
+       "floor_flatness_pv_um": 108.31939418354972,
+       "washer": [
+        {
+         "slope_mrad": 0.18196190860431438,
+         "wedge_over_14mm_um": 2.5474667204604016,
+         "out_of_flat_um": 2.1419316581310492
+        },
+        {
+         "slope_mrad": 0.0015121075357622947,
+         "wedge_over_14mm_um": 0.021169505500672127,
+         "out_of_flat_um": 0.9782388274179397
+        },
+        {
+         "slope_mrad": 0.15755948646613355,
+         "wedge_over_14mm_um": 2.2058328105258695,
+         "out_of_flat_um": 2.029964413374329
+        },
+        {
+         "slope_mrad": 0.005411052746300897,
+         "wedge_over_14mm_um": 0.07575473844821257,
+         "out_of_flat_um": 1.0879249614844886
+        }
+       ],
+       "max_vm_tub_MPa": 98.07405090332031,
+       "max_vm_tub_at": [
+        132.3,
+        190.2,
+        0.9
+       ],
+       "max_vm_feet_MPa": 144.84117126464844,
+       "max_vm_feet_at": [
+        136.4,
+        185.0,
+        -2.7
+       ],
+       "max_vm_lid_MPa": 75.1760482788086,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 71.17926025390625,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -101.04966931129529,
+       "contact_iterations": 7,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 1.2083431951950552
+      }
+     }
+    },
+    {
+     "delta_mm": 0.25,
+     "raised_pad": 0,
+     "F_touch_N": 1812.5,
+     "F_close_N": 16992.1875,
+     "k_touch_N_per_mm": 7250.0,
+     "k_close_N_per_mm": 67968.75,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 556.1589196837405,
+         "n_contact": 7,
+         "n_nodes": 252,
+         "max_gap_mm": 0.09575334004997757,
+         "min_gap_mm": -1.354472090042691e-14
+        },
+        {
+         "contact_N": 5282.525309608202,
+         "n_contact": 130,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0009501904198106493,
+         "min_gap_mm": -2.572658545863738e-14
+        },
+        {
+         "contact_N": 907.6191773126684,
+         "n_contact": 14,
+         "n_nodes": 252,
+         "max_gap_mm": 0.06498544575440193,
+         "min_gap_mm": 5.4287712319709696e-14
+        },
+        {
+         "contact_N": 5458.7255934300265,
+         "n_contact": 73,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0035894668731920134,
+         "min_gap_mm": 2.58397925812698e-14
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        32.02016600362436,
+        77.32232477419967,
+        28.12935956850318,
+        61.384075396746624
+       ],
+       "seat_dz_um": [
+        -272.66752904426806,
+        -33.162662710945874,
+        -43.602209947781645,
+        -35.616903584169286
+       ],
+       "seat_plane_residual_um": 61.87254317423364,
+       "seat_fourth_point_um": 247.49017269693456,
+       "seat_max_dz_um": 272.66752904426806,
+       "seat_spread_um": 239.50486633332218,
+       "seat_tilt_mrad_max": 1.383062277487202,
+       "seat_top_lateral_um_max": 35.12978184817493,
+       "floor_flatness_pv_um": 195.02883734285965,
+       "washer": [
+        {
+         "slope_mrad": 2.4220013773663776,
+         "wedge_over_14mm_um": 33.908019283129285,
+         "out_of_flat_um": 4.542111023043055
+        },
+        {
+         "slope_mrad": 0.005010720616531006,
+         "wedge_over_14mm_um": 0.07015008863143408,
+         "out_of_flat_um": 0.6113272362335315
+        },
+        {
+         "slope_mrad": 1.7630481043144932,
+         "wedge_over_14mm_um": 24.682673460402906,
+         "out_of_flat_um": 3.322063267552234
+        },
+        {
+         "slope_mrad": 0.006367763950641542,
+         "wedge_over_14mm_um": 0.08914869530898159,
+         "out_of_flat_um": 1.030378306941412
+        }
+       ],
+       "max_vm_tub_MPa": 240.4812774658203,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 368.4739990234375,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 124.54362487792969,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 118.05341339111328,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -221.52116757878173,
+       "contact_iterations": 11,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 43.46496097381306
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 1131.9551541336118,
+         "n_contact": 12,
+         "n_nodes": 252,
+         "max_gap_mm": 0.08013165208172468,
+         "min_gap_mm": -1.7819079545233762e-14
+        },
+        {
+         "contact_N": 6685.134361597473,
+         "n_contact": 143,
+         "n_nodes": 252,
+         "max_gap_mm": 0.00044373396808610556,
+         "min_gap_mm": -4.61217061018864e-13
+        },
+        {
+         "contact_N": 1505.7844035511228,
+         "n_contact": 23,
+         "n_nodes": 252,
+         "max_gap_mm": 0.060418776780514,
+         "min_gap_mm": -8.21737468840864e-13
+        },
+        {
+         "contact_N": 6882.155080753546,
+         "n_contact": 79,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0034062424479641613,
+         "min_gap_mm": -3.5993801479523464e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        52.33040606341884,
+        87.30620802708657,
+        46.981075470506795,
+        74.28080738502804
+       ],
+       "seat_dz_um": [
+        -263.51994154740083,
+        -33.24987383848976,
+        -39.75124471215878,
+        -35.11493087870261
+       ],
+       "seat_plane_residual_um": 58.72659538559183,
+       "seat_fourth_point_um": 234.9063815423673,
+       "seat_max_dz_um": 263.51994154740083,
+       "seat_spread_um": 230.27006770891106,
+       "seat_tilt_mrad_max": 1.3633026458449908,
+       "seat_top_lateral_um_max": 34.627887204462766,
+       "floor_flatness_pv_um": 184.8442194006451,
+       "washer": [
+        {
+         "slope_mrad": 1.840932927847757,
+         "wedge_over_14mm_um": 25.7730609898686,
+         "out_of_flat_um": 4.439758177809533
+        },
+        {
+         "slope_mrad": 0.004611824143062208,
+         "wedge_over_14mm_um": 0.06456553800287092,
+         "out_of_flat_um": 0.7955548976013637
+        },
+        {
+         "slope_mrad": 1.4722350284061947,
+         "wedge_over_14mm_um": 20.611290397686727,
+         "out_of_flat_um": 3.864805883585927
+        },
+        {
+         "slope_mrad": 0.006181440145033012,
+         "wedge_over_14mm_um": 0.08654016203046218,
+         "out_of_flat_um": 1.1710714067150545
+        }
+       ],
+       "max_vm_tub_MPa": 245.14414978027344,
+       "max_vm_tub_at": [
+        147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 352.51177978515625,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 147.0645751953125,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 139.9301300048828,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -236.64612615464745,
+       "contact_iterations": 11,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 25.35595882247413
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 1874.6714335971196,
+         "n_contact": 19,
+         "n_nodes": 252,
+         "max_gap_mm": 0.07078725337413996,
+         "min_gap_mm": -3.0753177782116836e-14
+        },
+        {
+         "contact_N": 7929.224862448012,
+         "n_contact": 148,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0003664800949191058,
+         "min_gap_mm": -6.596296967538652e-13
+        },
+        {
+         "contact_N": 2260.2844080085188,
+         "n_contact": 29,
+         "n_nodes": 252,
+         "max_gap_mm": 0.05736066942023402,
+         "min_gap_mm": -8.845955973474134e-13
+        },
+        {
+         "contact_N": 8140.848295982811,
+         "n_contact": 82,
+         "n_nodes": 252,
+         "max_gap_mm": 0.003315730714132173,
+         "min_gap_mm": -1.7604894121809227e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        64.24422872919894,
+        93.52599345909374,
+        56.63204412439429,
+        82.39172366064791
+       ],
+       "seat_dz_um": [
+        -258.86456920300253,
+        -33.30469285164989,
+        -38.026409706004415,
+        -34.82728974561618
+       ],
+       "seat_plane_residual_um": 57.189749077935254,
+       "seat_fourth_point_um": 228.75899631174102,
+       "seat_max_dz_um": 258.86456920300253,
+       "seat_spread_um": 225.55987635135267,
+       "seat_tilt_mrad_max": 1.3547888620477786,
+       "seat_top_lateral_um_max": 34.41163709601357,
+       "floor_flatness_pv_um": 179.64671813280842,
+       "washer": [
+        {
+         "slope_mrad": 1.3545333209722008,
+         "wedge_over_14mm_um": 18.96346649361081,
+         "out_of_flat_um": 4.708806842865454
+        },
+        {
+         "slope_mrad": 0.004296535566154643,
+         "wedge_over_14mm_um": 0.060151497926165004,
+         "out_of_flat_um": 0.9869852094103477
+        },
+        {
+         "slope_mrad": 1.195850231542616,
+         "wedge_over_14mm_um": 16.741903241596624,
+         "out_of_flat_um": 4.424253433328336
+        },
+        {
+         "slope_mrad": 0.007872049587807583,
+         "wedge_over_14mm_um": 0.11020869422930615,
+         "out_of_flat_um": 1.3245259138827812
+        }
+       ],
+       "max_vm_tub_MPa": 244.82382202148438,
+       "max_vm_tub_at": [
+        147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 334.3975524902344,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 160.8668212890625,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 153.3346710205078,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -244.5030402897486,
+       "contact_iterations": 9,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 14.923939148711707
+      }
+     }
+    },
+    {
+     "delta_mm": 0.5,
+     "raised_pad": 0,
+     "F_touch_N": 3687.5,
+     "F_close_N": 38718.75,
+     "k_touch_N_per_mm": 7375.0,
+     "k_close_N_per_mm": 77437.5,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 0.0,
+         "n_contact": 0,
+         "n_nodes": 252,
+         "max_gap_mm": 0.2742942917777892,
+         "min_gap_mm": 0.08865792505776054
+        },
+        {
+         "contact_N": 5717.700143736765,
+         "n_contact": 113,
+         "n_nodes": 252,
+         "max_gap_mm": 0.004813846155466534,
+         "min_gap_mm": -3.8070757667647497e-14
+        },
+        {
+         "contact_N": 517.2426844871904,
+         "n_contact": 3,
+         "n_nodes": 252,
+         "max_gap_mm": 0.13101494241817516,
+         "min_gap_mm": -1.0765107948961458e-13
+        },
+        {
+         "contact_N": 5970.086171821783,
+         "n_contact": 60,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0072419080511511675,
+         "min_gap_mm": -5.210218348741591e-14
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        36.846122954618174,
+        96.04542413595462,
+        13.05727511443883,
+        72.90858414492021
+       ],
+       "seat_dz_um": [
+        -453.0754053844799,
+        -39.34973613564749,
+        -73.19836196068313,
+        -43.91600354033403
+       ],
+       "seat_plane_residual_um": 110.75200691729542,
+       "seat_fourth_point_um": 443.0080276691817,
+       "seat_max_dz_um": 453.0754053844799,
+       "seat_spread_um": 413.7256692488324,
+       "seat_tilt_mrad_max": 1.8673055871412438,
+       "seat_top_lateral_um_max": 47.42956191338759,
+       "floor_flatness_pv_um": 322.6813758651222,
+       "washer": [
+        {
+         "slope_mrad": 4.672872597930426,
+         "wedge_over_14mm_um": 65.42021637102596,
+         "out_of_flat_um": 7.329096876095731
+        },
+        {
+         "slope_mrad": 0.007936766191560788,
+         "wedge_over_14mm_um": 0.11111472668185103,
+         "out_of_flat_um": 0.737274783069919
+        },
+        {
+         "slope_mrad": 3.6510502125554027,
+         "wedge_over_14mm_um": 51.114702975775636,
+         "out_of_flat_um": 4.7072707218629235
+        },
+        {
+         "slope_mrad": 0.03463948400804302,
+         "wedge_over_14mm_um": 0.48495277611260235,
+         "out_of_flat_um": 1.5740669568094219
+        }
+       ],
+       "max_vm_tub_MPa": 341.608154296875,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 555.260986328125,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 147.2255096435547,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 138.92234802246094,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -330.32185722620045,
+       "contact_iterations": 16,
+       "gap_closed": false,
+       "pad_touched": false,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 197.6195318351308
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 135.18396830590737,
+         "n_contact": 2,
+         "n_nodes": 252,
+         "max_gap_mm": 0.2203304816962569,
+         "min_gap_mm": -4.884981308350689e-15
+        },
+        {
+         "contact_N": 7488.313962654517,
+         "n_contact": 112,
+         "n_nodes": 252,
+         "max_gap_mm": 0.005096405282615456,
+         "min_gap_mm": -2.939885326479108e-13
+        },
+        {
+         "contact_N": 777.9280670351719,
+         "n_contact": 4,
+         "n_nodes": 252,
+         "max_gap_mm": 0.15429618838195286,
+         "min_gap_mm": -2.0617558671630858e-13
+        },
+        {
+         "contact_N": 7803.603002058184,
+         "n_contact": 60,
+         "n_nodes": 252,
+         "max_gap_mm": 0.008480025487815665,
+         "min_gap_mm": -2.720155213903883e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        42.69085114791395,
+        122.35289547109647,
+        14.777657163907682,
+        93.31908915750569
+       ],
+       "seat_dz_um": [
+        -542.103119460576,
+        -42.48640956430674,
+        -79.94750360128783,
+        -47.95225553677422
+       ],
+       "seat_plane_residual_um": 132.9029894901958,
+       "seat_fourth_point_um": 531.6119579607832,
+       "seat_max_dz_um": 542.103119460576,
+       "seat_spread_um": 499.6167098962693,
+       "seat_tilt_mrad_max": 2.110287228204894,
+       "seat_top_lateral_um_max": 53.601295596404306,
+       "floor_flatness_pv_um": 383.10588038967177,
+       "washer": [
+        {
+         "slope_mrad": 5.605802880826981,
+         "wedge_over_14mm_um": 78.48124033157774,
+         "out_of_flat_um": 9.030340023685357
+        },
+        {
+         "slope_mrad": 0.01087471027135292,
+         "wedge_over_14mm_um": 0.15224594379894088,
+         "out_of_flat_um": 0.9440551330642584
+        },
+        {
+         "slope_mrad": 4.319465745408363,
+         "wedge_over_14mm_um": 60.47252043571708,
+         "out_of_flat_um": 5.863171916404876
+        },
+        {
+         "slope_mrad": 0.033166526719337036,
+         "wedge_over_14mm_um": 0.4643313740707185,
+         "out_of_flat_um": 1.9135850502704268
+        }
+       ],
+       "max_vm_tub_MPa": 429.8139343261719,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 692.4629516601562,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 189.49778747558594,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 179.36083984375,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -408.76626182452117,
+       "contact_iterations": 13,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 124.89198961839682
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 579.131243116123,
+         "n_contact": 4,
+         "n_nodes": 252,
+         "max_gap_mm": 0.20562628887750206,
+         "min_gap_mm": -1.532107773982716e-14
+        },
+        {
+         "contact_N": 9017.59184414746,
+         "n_contact": 119,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0031868382676187384,
+         "min_gap_mm": -6.147940761966804e-13
+        },
+        {
+         "contact_N": 1255.5258362278996,
+         "n_contact": 7,
+         "n_nodes": 252,
+         "max_gap_mm": 0.14137629745294975,
+         "min_gap_mm": -1.0553951341436609e-12
+        },
+        {
+         "contact_N": 9352.780076564059,
+         "n_contact": 70,
+         "n_nodes": 252,
+         "max_gap_mm": 0.007783475484040483,
+         "min_gap_mm": -5.760510421337064e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        48.49971366559748,
+        138.29678665074042,
+        33.72148213087728,
+        107.30501200170279
+       ],
+       "seat_dz_um": [
+        -530.7283690636597,
+        -42.24512273248253,
+        -70.8819611642858,
+        -47.35852797567168
+       ],
+       "seat_plane_residual_um": 128.00166987994788,
+       "seat_fourth_point_um": 512.0066795197915,
+       "seat_max_dz_um": 530.7283690636597,
+       "seat_spread_um": 488.48324633117716,
+       "seat_tilt_mrad_max": 2.080974303185899,
+       "seat_top_lateral_um_max": 52.85674730092183,
+       "floor_flatness_pv_um": 371.4233788679955,
+       "washer": [
+        {
+         "slope_mrad": 5.2786066362043496,
+         "wedge_over_14mm_um": 73.90049290686089,
+         "out_of_flat_um": 9.172960537435381
+        },
+        {
+         "slope_mrad": 0.011067889809097847,
+         "wedge_over_14mm_um": 0.15495045732736987,
+         "out_of_flat_um": 1.0759023776851735
+        },
+        {
+         "slope_mrad": 3.937953621342193,
+         "wedge_over_14mm_um": 55.131350698790705,
+         "out_of_flat_um": 6.210939121678874
+        },
+        {
+         "slope_mrad": 0.01922099892996238,
+         "wedge_over_14mm_um": 0.26909398501947335,
+         "out_of_flat_um": 1.977619849543074
+        }
+       ],
+       "max_vm_tub_MPa": 462.2008056640625,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 726.3181762695312,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 219.18081665039062,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 208.21942138671875,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -427.0920034364044,
+       "contact_iterations": 12,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 105.01482513672362
+      }
+     }
+    },
+    {
+     "delta_mm": 1.0,
+     "raised_pad": 0,
+     "F_touch_N": 7500.0,
+     "F_close_N": 86250.0,
+     "k_touch_N_per_mm": 7500.0,
+     "k_close_N_per_mm": 86250.0,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 0.0,
+         "n_contact": 0,
+         "n_nodes": 252,
+         "max_gap_mm": 0.7742942917777892,
+         "min_gap_mm": 0.5886579250577606
+        },
+        {
+         "contact_N": 5717.700143736765,
+         "n_contact": 113,
+         "n_nodes": 252,
+         "max_gap_mm": 0.004813846155466534,
+         "min_gap_mm": -3.8070757667647497e-14
+        },
+        {
+         "contact_N": 517.2426844871904,
+         "n_contact": 3,
+         "n_nodes": 252,
+         "max_gap_mm": 0.13101494241817516,
+         "min_gap_mm": -1.0765107948961458e-13
+        },
+        {
+         "contact_N": 5970.086171821783,
+         "n_contact": 60,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0072419080511511675,
+         "min_gap_mm": -5.210218348741591e-14
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        36.846122954618174,
+        96.04542413595462,
+        13.05727511443883,
+        72.90858414492021
+       ],
+       "seat_dz_um": [
+        -453.0754053844799,
+        -39.34973613564749,
+        -73.19836196068313,
+        -43.91600354033403
+       ],
+       "seat_plane_residual_um": 110.75200691729542,
+       "seat_fourth_point_um": 443.0080276691817,
+       "seat_max_dz_um": 453.0754053844799,
+       "seat_spread_um": 413.7256692488324,
+       "seat_tilt_mrad_max": 1.8673055871412438,
+       "seat_top_lateral_um_max": 47.42956191338759,
+       "floor_flatness_pv_um": 322.6813758651222,
+       "washer": [
+        {
+         "slope_mrad": 4.672872597930426,
+         "wedge_over_14mm_um": 65.42021637102596,
+         "out_of_flat_um": 7.329096876095731
+        },
+        {
+         "slope_mrad": 0.007936766191560788,
+         "wedge_over_14mm_um": 0.11111472668185103,
+         "out_of_flat_um": 0.737274783069919
+        },
+        {
+         "slope_mrad": 3.6510502125554027,
+         "wedge_over_14mm_um": 51.114702975775636,
+         "out_of_flat_um": 4.7072707218629235
+        },
+        {
+         "slope_mrad": 0.03463948400804302,
+         "wedge_over_14mm_um": 0.48495277611260235,
+         "out_of_flat_um": 1.5740669568094219
+        }
+       ],
+       "max_vm_tub_MPa": 341.608154296875,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 555.260986328125,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 147.2255096435547,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 138.92234802246094,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        -128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -330.32185722620045,
+       "contact_iterations": 17,
+       "gap_closed": false,
+       "pad_touched": false,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 697.6195318351308
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 0.0,
+         "n_contact": 0,
+         "n_nodes": 252,
+         "max_gap_mm": 0.7011323430002694,
+         "min_gap_mm": 0.45608654742254406
+        },
+        {
+         "contact_N": 7593.153011142658,
+         "n_contact": 112,
+         "n_nodes": 252,
+         "max_gap_mm": 0.006312559032000818,
+         "min_gap_mm": -9.399110423892376e-13
+        },
+        {
+         "contact_N": 684.6048407914361,
+         "n_contact": 3,
+         "n_nodes": 252,
+         "max_gap_mm": 0.1728330320215377,
+         "min_gap_mm": -5.005803156942167e-14
+        },
+        {
+         "contact_N": 7927.271148122589,
+         "n_contact": 59,
+         "n_nodes": 252,
+         "max_gap_mm": 0.009570815695034676,
+         "min_gap_mm": -4.54975546570098e-15
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        48.29167280416157,
+        126.81124517983301,
+        16.803793801678175,
+        96.17843039240272
+       ],
+       "seat_dz_um": [
+        -590.8486154610479,
+        -44.14570447221767,
+        -88.50989920345611,
+        -50.20499723242378
+       ],
+       "seat_plane_residual_um": 146.25195323996564,
+       "seat_fourth_point_um": 585.0078129598626,
+       "seat_max_dz_um": 590.8486154610479,
+       "seat_spread_um": 546.7029109888301,
+       "seat_tilt_mrad_max": 2.2444742444121943,
+       "seat_top_lateral_um_max": 57.009645808069735,
+       "floor_flatness_pv_um": 418.1099263283665,
+       "washer": [
+        {
+         "slope_mrad": 6.1740153023128075,
+         "wedge_over_14mm_um": 86.4362142323793,
+         "out_of_flat_um": 9.71161990753011
+        },
+        {
+         "slope_mrad": 0.010485749110015853,
+         "wedge_over_14mm_um": 0.14680048754022196,
+         "out_of_flat_um": 0.9854631110090207
+        },
+        {
+         "slope_mrad": 4.820259413172138,
+         "wedge_over_14mm_um": 67.48363178440994,
+         "out_of_flat_um": 6.250349805790672
+        },
+        {
+         "slope_mrad": 0.04545297691149697,
+         "wedge_over_14mm_um": 0.6363416767609575,
+         "out_of_flat_um": 2.082870339566111
+        }
+       ],
+       "max_vm_tub_MPa": 453.3935241699219,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 736.5220947265625,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 194.84507751464844,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 184.30819702148438,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -437.42387159637883,
+       "contact_iterations": 17,
+       "gap_closed": false,
+       "pad_touched": false,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 599.5056905154335
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 0.0,
+         "n_contact": 0,
+         "n_nodes": 252,
+         "max_gap_mm": 0.6279684494394289,
+         "min_gap_mm": 0.32351369580654654
+        },
+        {
+         "contact_N": 9468.624516013973,
+         "n_contact": 112,
+         "n_nodes": 252,
+         "max_gap_mm": 0.007811153559592499,
+         "min_gap_mm": -2.5005573543610283e-12
+        },
+        {
+         "contact_N": 851.9497260897251,
+         "n_contact": 3,
+         "n_nodes": 252,
+         "max_gap_mm": 0.21465390342808496,
+         "min_gap_mm": -5.9703598114528e-14
+        },
+        {
+         "contact_N": 9884.454757963951,
+         "n_contact": 59,
+         "n_nodes": 252,
+         "max_gap_mm": 0.011899697628763526,
+         "min_gap_mm": -4.366406945631608e-16
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        59.763401970721276,
+        157.56467161416927,
+        20.632072902156423,
+        119.43881725696326
+       ],
+       "seat_dz_um": [
+        -728.6215446385705,
+        -48.899624522071555,
+        -103.81976687636093,
+        -56.47991643433108
+       ],
+       "seat_plane_residual_um": 181.76544263963225,
+       "seat_fourth_point_um": 727.061770558529,
+       "seat_max_dz_um": 728.6215446385705,
+       "seat_spread_um": 679.7219201164991,
+       "seat_tilt_mrad_max": 2.625121770609976,
+       "seat_top_lateral_um_max": 66.67809297349338,
+       "floor_flatness_pv_um": 513.5301445419042,
+       "washer": [
+        {
+         "slope_mrad": 7.675150837306101,
+         "wedge_over_14mm_um": 107.45211172228542,
+         "out_of_flat_um": 12.094137093840107
+        },
+        {
+         "slope_mrad": 0.013002422750190035,
+         "wedge_over_14mm_um": 0.18203391850266049,
+         "out_of_flat_um": 1.2348428229831385
+        },
+        {
+         "slope_mrad": 5.989550795276659,
+         "wedge_over_14mm_um": 83.85371113387323,
+         "out_of_flat_um": 7.793488782240315
+        },
+        {
+         "slope_mrad": 0.05626845526276287,
+         "wedge_over_14mm_um": 0.7877583736786802,
+         "out_of_flat_um": 2.5917526369244377
+        }
+       ],
+       "max_vm_tub_MPa": 565.1793212890625,
+       "max_vm_tub_at": [
+        147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 917.7881469726562,
+       "max_vm_feet_at": [
+        145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 242.4632568359375,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 230.15113830566406,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -544.5277343953882,
+       "contact_iterations": 15,
+       "gap_closed": false,
+       "pad_touched": false,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 501.38989742319364
+      }
+     }
+    }
+   ],
+   "lid closed, rigid rails, hinge-side pad raised": [
+    {
+     "delta_mm": 0.5,
+     "raised_pad": 3,
+     "F_touch_N": 3687.5,
+     "F_close_N": 38718.75,
+     "k_touch_N_per_mm": 7375.0,
+     "k_close_N_per_mm": 77437.5,
+     "at_preload": {
+      "3000": {
+       "pads": [
+        {
+         "contact_N": 5977.351808270942,
+         "n_contact": 60,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0073582303673988035,
+         "min_gap_mm": -6.224096829003818e-14
+        },
+        {
+         "contact_N": 511.80886740617063,
+         "n_contact": 3,
+         "n_nodes": 252,
+         "max_gap_mm": 0.1323752460650813,
+         "min_gap_mm": 1.4740223628375785e-13
+        },
+        {
+         "contact_N": 5715.868324381853,
+         "n_contact": 113,
+         "n_nodes": 252,
+         "max_gap_mm": 0.004961890678882602,
+         "min_gap_mm": 3.5795331738209126e-13
+        },
+        {
+         "contact_N": 0.0,
+         "n_contact": 0,
+         "n_nodes": 252,
+         "max_gap_mm": 0.2726497560933834,
+         "min_gap_mm": 0.08738404991665194
+        }
+       ],
+       "screw_N": [
+        3000.0,
+        3000.0,
+        3000.0,
+        3000.0
+       ],
+       "screw_shear_N": [
+        73.570094019245,
+        14.197481617602074,
+        95.40350652732968,
+        36.526823866979086
+       ],
+       "seat_dz_um": [
+        -43.666624961911644,
+        -74.07825829844592,
+        -39.67064814078,
+        -453.7336587370559
+       ],
+       "seat_plane_residual_um": 111.11866098320259,
+       "seat_fourth_point_um": 444.47464393281035,
+       "seat_max_dz_um": 453.7336587370559,
+       "seat_spread_um": 414.06301059627594,
+       "seat_tilt_mrad_max": 1.8578731935455641,
+       "seat_top_lateral_um_max": 47.18997911605732,
+       "floor_flatness_pv_um": 323.2756040670243,
+       "washer": [
+        {
+         "slope_mrad": 0.03599473775852652,
+         "wedge_over_14mm_um": 0.5039263286193713,
+         "out_of_flat_um": 1.5916165537385556
+        },
+        {
+         "slope_mrad": 3.6869752371165405,
+         "wedge_over_14mm_um": 51.617653319631565,
+         "out_of_flat_um": 4.736235889548135
+        },
+        {
+         "slope_mrad": 0.007837007786906729,
+         "wedge_over_14mm_um": 0.10971810901669421,
+         "out_of_flat_um": 0.7412215083078659
+        },
+        {
+         "slope_mrad": 4.660716861053779,
+         "wedge_over_14mm_um": 65.25003605475291,
+         "out_of_flat_um": 7.325267237918598
+        }
+       ],
+       "max_vm_tub_MPa": 341.65765380859375,
+       "max_vm_tub_at": [
+        -147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 555.1600341796875,
+       "max_vm_feet_at": [
+        -145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 147.91778564453125,
+       "max_vm_lid_at": [
+        134.2,
+        107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 143.27554321289062,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -331.86593798614985,
+       "contact_iterations": 15,
+       "gap_closed": false,
+       "pad_touched": false,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 195.99708480306577
+      },
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 7808.494570456488,
+         "n_contact": 60,
+         "n_nodes": 252,
+         "max_gap_mm": 0.008581880510761229,
+         "min_gap_mm": -3.661996094208052e-14
+        },
+        {
+         "contact_N": 774.2634014902598,
+         "n_contact": 4,
+         "n_nodes": 252,
+         "max_gap_mm": 0.15528115079845983,
+         "min_gap_mm": -4.804841337136478e-14
+        },
+        {
+         "contact_N": 7482.142842294499,
+         "n_contact": 113,
+         "n_nodes": 252,
+         "max_gap_mm": 0.005233657181788871,
+         "min_gap_mm": -5.684671658659074e-13
+        },
+        {
+         "contact_N": 140.12818582876395,
+         "n_contact": 2,
+         "n_nodes": 252,
+         "max_gap_mm": 0.2190168013257216,
+         "min_gap_mm": -5.4289905904170155e-14
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        94.05400040488044,
+        16.04349787823614,
+        121.39131039934693,
+        41.99259447845792
+       ],
+       "seat_dz_um": [
+        -47.53935530909247,
+        -80.71711056771701,
+        -42.839818355833714,
+        -541.1379284181226
+       ],
+       "seat_plane_residual_um": 132.8689663302284,
+       "seat_fourth_point_um": 531.4758653209136,
+       "seat_max_dz_um": 541.1379284181226,
+       "seat_spread_um": 498.29811006228886,
+       "seat_tilt_mrad_max": 2.0931824220554227,
+       "seat_top_lateral_um_max": 53.16683352020773,
+       "floor_flatness_pv_um": 382.5979262296647,
+       "washer": [
+        {
+         "slope_mrad": 0.03436052374221117,
+         "wedge_over_14mm_um": 0.48104733239095643,
+         "out_of_flat_um": 1.9290770007364157
+        },
+        {
+         "slope_mrad": 4.346341871337824,
+         "wedge_over_14mm_um": 60.848786198729535,
+         "out_of_flat_um": 5.882416900349415
+        },
+        {
+         "slope_mrad": 0.010860793142334551,
+         "wedge_over_14mm_um": 0.1520511039926837,
+         "out_of_flat_um": 0.947621307112888
+        },
+        {
+         "slope_mrad": 5.570173831922625,
+         "wedge_over_14mm_um": 77.98243364691675,
+         "out_of_flat_um": 9.000443299373606
+        }
+       ],
+       "max_vm_tub_MPa": 429.0084533691406,
+       "max_vm_tub_at": [
+        -147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 690.7129516601562,
+       "max_vm_feet_at": [
+        -145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 190.16973876953125,
+       "max_vm_lid_at": [
+        134.2,
+        107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 184.47723388671875,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -409.6079402939586,
+       "contact_iterations": 13,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 123.83480558155307
+      },
+      "5000": {
+       "pads": [
+        {
+         "contact_N": 9358.601872506842,
+         "n_contact": 70,
+         "n_nodes": 252,
+         "max_gap_mm": 0.007876695405371737,
+         "min_gap_mm": -7.725221577780516e-14
+        },
+        {
+         "contact_N": 1251.585800913054,
+         "n_contact": 7,
+         "n_nodes": 252,
+         "max_gap_mm": 0.14227439683375895,
+         "min_gap_mm": 3.9616253147259347e-13
+        },
+        {
+         "contact_N": 9010.126155620896,
+         "n_contact": 119,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0032981592208674495,
+         "min_gap_mm": -6.202299720262991e-13
+        },
+        {
+         "contact_N": 584.7151710312405,
+         "n_contact": 5,
+         "n_nodes": 252,
+         "max_gap_mm": 0.20436860878894203,
+         "min_gap_mm": -2.582378755278114e-13
+        }
+       ],
+       "screw_N": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+       ],
+       "screw_shear_N": [
+        108.15839751243487,
+        34.31727184460171,
+        137.23182299730064,
+        47.73300120387094
+       ],
+       "seat_dz_um": [
+        -46.89335377614228,
+        -71.63926575643858,
+        -42.63923341514971,
+        -529.7498048819899
+       ],
+       "seat_plane_residual_um": 127.96412086178415,
+       "seat_fourth_point_um": 511.8564834471366,
+       "seat_max_dz_um": 529.7498048819899,
+       "seat_spread_um": 487.11057146684016,
+       "seat_tilt_mrad_max": 2.0615311697037972,
+       "seat_top_lateral_um_max": 52.36289171047645,
+       "floor_flatness_pv_um": 371.0137997302698,
+       "washer": [
+        {
+         "slope_mrad": 0.019732771607967624,
+         "wedge_over_14mm_um": 0.2762588025115467,
+         "out_of_flat_um": 1.9906255344361197
+        },
+        {
+         "slope_mrad": 3.964335548148906,
+         "wedge_over_14mm_um": 55.500697674084684,
+         "out_of_flat_um": 6.2238005787830994
+        },
+        {
+         "slope_mrad": 0.01115957435361535,
+         "wedge_over_14mm_um": 0.1562340409506149,
+         "out_of_flat_um": 1.0787276950349065
+        },
+        {
+         "slope_mrad": 5.241693028030672,
+         "wedge_over_14mm_um": 73.3837023924294,
+         "out_of_flat_um": 9.139305356714257
+        }
+       ],
+       "max_vm_tub_MPa": 461.1966552734375,
+       "max_vm_tub_at": [
+        -147.2,
+        172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 724.2332763671875,
+       "max_vm_feet_at": [
+        -145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 219.9053192138672,
+       "max_vm_lid_at": [
+        134.2,
+        107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 213.37240600585938,
+       "max_vm_tub_away_from_feet_at": [
+        136.4,
+        128.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -427.84179915420316,
+       "contact_iterations": 11,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 104.04296986253463
+      }
+     }
+    }
+   ],
+   "lid open, beam rails": [
+    {
+     "delta_mm": 0.25,
+     "raised_pad": 0,
+     "F_touch_N": 238.28125,
+     "F_close_N": 2062.5,
+     "k_touch_N_per_mm": 953.125,
+     "k_close_N_per_mm": 8250.0,
+     "at_preload": {
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 3679.00986899888,
+         "n_contact": 55,
+         "n_nodes": 252,
+         "max_gap_mm": 0.01502445611600528,
+         "min_gap_mm": -8.293365993949919e-14
+        },
+        {
+         "contact_N": 4255.019454185181,
+         "n_contact": 115,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0024102421875337385,
+         "min_gap_mm": -2.467956394802684e-12
+        },
+        {
+         "contact_N": 3889.634178035683,
+         "n_contact": 71,
+         "n_nodes": 252,
+         "max_gap_mm": 0.0033878994390135315,
+         "min_gap_mm": -2.643637045385283e-12
+        },
+        {
+         "contact_N": 4381.36549883267,
+         "n_contact": 65,
+         "n_nodes": 252,
+         "max_gap_mm": 0.010391173178150415,
+         "min_gap_mm": 2.1145585282766888e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        8.719405637579927,
+        16.177973324886892,
+        3.6573385800732523,
+        20.464087303713487
+       ],
+       "seat_dz_um": [
+        -200.93044082466744,
+        -77.47748106427714,
+        -43.30451171981324,
+        -107.37539836237453
+       ],
+       "seat_plane_residual_um": 14.845518279457265,
+       "seat_fourth_point_um": 59.38207311782906,
+       "seat_max_dz_um": 200.93044082466744,
+       "seat_spread_um": 157.62592910485418,
+       "seat_tilt_mrad_max": 1.0393246882812033,
+       "seat_top_lateral_um_max": 26.398847082342563,
+       "floor_flatness_pv_um": 117.65965006094936,
+       "washer": [
+        {
+         "slope_mrad": 0.20825887066730622,
+         "wedge_over_14mm_um": 2.915624189342287,
+         "out_of_flat_um": 1.2370373289983805
+        },
+        {
+         "slope_mrad": 0.25462683800350705,
+         "wedge_over_14mm_um": 3.5647757320490987,
+         "out_of_flat_um": 0.8338635454929535
+        },
+        {
+         "slope_mrad": 0.20355205742980684,
+         "wedge_over_14mm_um": 2.8497288040172957,
+         "out_of_flat_um": 1.0255572225938407
+        },
+        {
+         "slope_mrad": 0.40962686528704223,
+         "wedge_over_14mm_um": 5.734776114018591,
+         "out_of_flat_um": 2.034990100822795
+        }
+       ],
+       "max_vm_tub_MPa": 94.00103759765625,
+       "max_vm_tub_at": [
+        -147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 129.5786895751953,
+       "max_vm_feet_at": [
+        -117.4,
+        202.3,
+        -2.7
+       ],
+       "max_vm_tub_away_from_feet_MPa": 21.7164306640625,
+       "max_vm_tub_away_from_feet_at": [
+        -141.3,
+        160.0,
+        0.9
+       ],
+       "pad_A_corner_dz_um": -197.99469791333,
+       "contact_iterations": 8,
+       "gap_closed": true,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 0.12226996227468478
+      }
+     }
+    },
+    {
+     "delta_mm": 0.5,
+     "raised_pad": 0,
+     "F_touch_N": 515.625,
+     "F_close_N": 7000.0,
+     "k_touch_N_per_mm": 1031.25,
+     "k_close_N_per_mm": 14000.0,
+     "at_preload": {
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 3340.028155926442,
+         "n_contact": 47,
+         "n_nodes": 252,
+         "max_gap_mm": 0.03425467872502652,
+         "min_gap_mm": -4.773959005888173e-14
+        },
+        {
+         "contact_N": 4468.751873967531,
+         "n_contact": 106,
+         "n_nodes": 252,
+         "max_gap_mm": 0.006478092423570343,
+         "min_gap_mm": -1.855141040785213e-12
+        },
+        {
+         "contact_N": 3718.4428710068273,
+         "n_contact": 60,
+         "n_nodes": 252,
+         "max_gap_mm": 0.009457698237926105,
+         "min_gap_mm": 3.9659837913763596e-12
+        },
+        {
+         "contact_N": 4677.8060991718685,
+         "n_contact": 53,
+         "n_nodes": 252,
+         "max_gap_mm": 0.021038408904033593,
+         "min_gap_mm": -2.487912653670321e-12
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        22.475447881424152,
+        26.075597035863687,
+        11.326907263477347,
+        31.71104115012181
+       ],
+       "seat_dz_um": [
+        -356.1964917801445,
+        -109.69139776515665,
+        -26.54616140628682,
+        -154.8876634488392
+       ],
+       "seat_plane_residual_um": 29.54089799310891,
+       "seat_fourth_point_um": 118.16359197243564,
+       "seat_max_dz_um": 356.1964917801445,
+       "seat_spread_um": 329.65033037385774,
+       "seat_tilt_mrad_max": 1.332541274895405,
+       "seat_top_lateral_um_max": 33.846548382343286,
+       "floor_flatness_pv_um": 152.53169982181353,
+       "washer": [
+        {
+         "slope_mrad": 0.46637540373863184,
+         "wedge_over_14mm_um": 6.529255652340845,
+         "out_of_flat_um": 2.0563896348625987
+        },
+        {
+         "slope_mrad": 0.37384838828589917,
+         "wedge_over_14mm_um": 5.233877436002588,
+         "out_of_flat_um": 0.9572425048077898
+        },
+        {
+         "slope_mrad": 0.1493534453512228,
+         "wedge_over_14mm_um": 2.090948234917119,
+         "out_of_flat_um": 1.1976844400778328
+        },
+        {
+         "slope_mrad": 0.6784402624119054,
+         "wedge_over_14mm_um": 9.498163673766674,
+         "out_of_flat_um": 3.2679974987661895
+        }
+       ],
+       "max_vm_tub_MPa": 151.91329956054688,
+       "max_vm_tub_at": [
+        -147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 241.13726806640625,
+       "max_vm_feet_at": [
+        -117.4,
+        202.3,
+        -2.7
+       ],
+       "max_vm_tub_away_from_feet_MPa": 35.9169807434082,
+       "max_vm_tub_away_from_feet_at": [
+        -141.3,
+        160.0,
+        0.9
+       ],
+       "pad_A_corner_dz_um": -377.60881580836764,
+       "contact_iterations": 9,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 2.725968320301364
+      }
+     }
+    },
+    {
+     "delta_mm": 1.0,
+     "raised_pad": 0,
+     "F_touch_N": 1062.5,
+     "F_close_N": 17265.625,
+     "k_touch_N_per_mm": 1062.5,
+     "k_close_N_per_mm": 17265.625,
+     "at_preload": {
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 2719.459714276912,
+         "n_contact": 37,
+         "n_nodes": 252,
+         "max_gap_mm": 0.07625922442624744,
+         "min_gap_mm": 6.661338147750939e-16
+        },
+        {
+         "contact_N": 4906.817375865962,
+         "n_contact": 90,
+         "n_nodes": 252,
+         "max_gap_mm": 0.016184967180942367,
+         "min_gap_mm": -1.4023032735011043e-11
+        },
+        {
+         "contact_N": 3354.8393590328906,
+         "n_contact": 51,
+         "n_nodes": 252,
+         "max_gap_mm": 0.025470564708625278,
+         "min_gap_mm": -3.8490877152241865e-12
+        },
+        {
+         "contact_N": 5223.912550937154,
+         "n_contact": 36,
+         "n_nodes": 252,
+         "max_gap_mm": 0.05066838115663766,
+         "min_gap_mm": -1.613265077082815e-12
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        47.048652737840385,
+        47.60612294353378,
+        30.210716972192323,
+        53.20311132291007
+       ],
+       "seat_dz_um": [
+        -675.5039000961949,
+        -179.76104675694862,
+        14.154562895880597,
+        -248.39248426171895
+       ],
+       "seat_plane_residual_um": 58.298951545411704,
+       "seat_fourth_point_um": 233.19580618164682,
+       "seat_max_dz_um": 675.5039000961949,
+       "seat_spread_um": 689.6584629920754,
+       "seat_tilt_mrad_max": 1.9844135280375454,
+       "seat_top_lateral_um_max": 50.404103612153655,
+       "floor_flatness_pv_um": 261.9788706007117,
+       "washer": [
+        {
+         "slope_mrad": 0.8160450131459669,
+         "wedge_over_14mm_um": 11.424630184043536,
+         "out_of_flat_um": 4.202831040821531
+        },
+        {
+         "slope_mrad": 0.6959324421567004,
+         "wedge_over_14mm_um": 9.743054190193805,
+         "out_of_flat_um": 1.4904237475757558
+        },
+        {
+         "slope_mrad": 0.10155870472999745,
+         "wedge_over_14mm_um": 1.4218218662199642,
+         "out_of_flat_um": 1.6941482447631744
+        },
+        {
+         "slope_mrad": 1.9054825996902525,
+         "wedge_over_14mm_um": 26.676756395663535,
+         "out_of_flat_um": 5.186856567317156
+        }
+       ],
+       "max_vm_tub_MPa": 296.7449645996094,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 447.5820617675781,
+       "max_vm_feet_at": [
+        145.1,
+        -172.3,
+        -0.5
+       ],
+       "max_vm_tub_away_from_feet_MPa": 68.71675872802734,
+       "max_vm_tub_away_from_feet_at": [
+        -119.2,
+        -160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -745.6759853225591,
+       "contact_iterations": 10,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 11.989697682948663
+      }
+     }
+    }
+   ],
+   "lid closed, beam rails": [
+    {
+     "delta_mm": 0.25,
+     "raised_pad": 0,
+     "F_touch_N": 335.9375,
+     "F_close_N": 2843.75,
+     "k_touch_N_per_mm": 1343.75,
+     "k_close_N_per_mm": 11375.0,
+     "at_preload": {
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 3546.7648204375246,
+         "n_contact": 47,
+         "n_nodes": 252,
+         "max_gap_mm": 0.016566380446178697,
+         "min_gap_mm": -5.551115123125783e-16
+        },
+        {
+         "contact_N": 4396.94635822895,
+         "n_contact": 108,
+         "n_nodes": 252,
+         "max_gap_mm": 0.004629989545381671,
+         "min_gap_mm": -3.045057261896744e-12
+        },
+        {
+         "contact_N": 3746.541495289512,
+         "n_contact": 62,
+         "n_nodes": 252,
+         "max_gap_mm": 0.00901752257752998,
+         "min_gap_mm": -2.3482240457672887e-12
+        },
+        {
+         "contact_N": 4514.776326098691,
+         "n_contact": 77,
+         "n_nodes": 252,
+         "max_gap_mm": 0.010852845057499574,
+         "min_gap_mm": -1.962263684873733e-12
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        11.64716604957155,
+        21.097010846594713,
+        5.6669771780011455,
+        23.106853752637303
+       ],
+       "seat_dz_um": [
+        -179.11355819030055,
+        -88.6167184721221,
+        -20.722646785620192,
+        -121.96822697461438
+       ],
+       "seat_plane_residual_um": 2.6871851177039456,
+       "seat_fourth_point_um": 10.748740470815783,
+       "seat_max_dz_um": 179.11355819030055,
+       "seat_spread_um": 158.39091140468037,
+       "seat_tilt_mrad_max": 1.1977863068631611,
+       "seat_top_lateral_um_max": 30.42377219432429,
+       "floor_flatness_pv_um": 98.81375998450315,
+       "washer": [
+        {
+         "slope_mrad": 0.3143792474143472,
+         "wedge_over_14mm_um": 4.40130946380086,
+         "out_of_flat_um": 1.169695483237282
+        },
+        {
+         "slope_mrad": 0.28544663777202434,
+         "wedge_over_14mm_um": 3.9962529288083406,
+         "out_of_flat_um": 0.9182359229478396
+        },
+        {
+         "slope_mrad": 0.10131088029153473,
+         "wedge_over_14mm_um": 1.4183523240814861,
+         "out_of_flat_um": 1.1248508769464114
+        },
+        {
+         "slope_mrad": 0.45332044620365125,
+         "wedge_over_14mm_um": 6.346486246851118,
+         "out_of_flat_um": 1.92815710936374
+        }
+       ],
+       "max_vm_tub_MPa": 95.04010009765625,
+       "max_vm_tub_at": [
+        -147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 130.99911499023438,
+       "max_vm_feet_at": [
+        -145.1,
+        172.3,
+        -0.5
+       ],
+       "max_vm_lid_MPa": 23.97980499267578,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 23.211091995239258,
+       "max_vm_tub_away_from_feet_at": [
+        -134.4,
+        160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -172.7902051061923,
+       "contact_iterations": 9,
+       "gap_closed": true,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 0.40928413372681716
+      }
+     }
+    },
+    {
+     "delta_mm": 0.5,
+     "raised_pad": 0,
+     "F_touch_N": 718.75,
+     "F_close_N": 8500.0,
+     "k_touch_N_per_mm": 1437.5,
+     "k_close_N_per_mm": 17000.0,
+     "at_preload": {
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 3078.18318126945,
+         "n_contact": 43,
+         "n_nodes": 252,
+         "max_gap_mm": 0.03918368755494006,
+         "min_gap_mm": -8.038014698286133e-14
+        },
+        {
+         "contact_N": 4733.668911823646,
+         "n_contact": 104,
+         "n_nodes": 252,
+         "max_gap_mm": 0.01062841311726638,
+         "min_gap_mm": -3.1358388108415625e-12
+        },
+        {
+         "contact_N": 3453.643784983656,
+         "n_contact": 54,
+         "n_nodes": 252,
+         "max_gap_mm": 0.021903357196085202,
+         "min_gap_mm": 2.7862642748566202e-12
+        },
+        {
+         "contact_N": 4939.533122004945,
+         "n_contact": 66,
+         "n_nodes": 252,
+         "max_gap_mm": 0.020903271603219142,
+         "min_gap_mm": -1.8496315590255108e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        28.104224630319862,
+        33.63567303485847,
+        16.81885730164294,
+        36.65559918667107
+       ],
+       "seat_dz_um": [
+        -307.7951713279202,
+        -125.34653724553016,
+        15.098614137628932,
+        -183.61786124650652
+       ],
+       "seat_plane_residual_um": 4.066960325436436,
+       "seat_fourth_point_um": 16.267841301745744,
+       "seat_max_dz_um": 307.7951713279202,
+       "seat_spread_um": 322.8937854655491,
+       "seat_tilt_mrad_max": 1.6256173499693545,
+       "seat_top_lateral_um_max": 41.2906806892216,
+       "floor_flatness_pv_um": 114.69615865603718,
+       "washer": [
+        {
+         "slope_mrad": 0.6294383373023865,
+         "wedge_over_14mm_um": 8.812136722233411,
+         "out_of_flat_um": 2.1867541783847644
+        },
+        {
+         "slope_mrad": 0.39792322520373974,
+         "wedge_over_14mm_um": 5.5709251528523565,
+         "out_of_flat_um": 1.153462926322124
+        },
+        {
+         "slope_mrad": 0.04696867083233586,
+         "wedge_over_14mm_um": 0.657561391652702,
+         "out_of_flat_um": 1.463507241490719
+        },
+        {
+         "slope_mrad": 0.6545617656267511,
+         "wedge_over_14mm_um": 9.163864718774516,
+         "out_of_flat_um": 3.0494858350264
+        }
+       ],
+       "max_vm_tub_MPa": 153.934326171875,
+       "max_vm_tub_at": [
+        -147.2,
+        174.1,
+        0.9
+       ],
+       "max_vm_feet_MPa": 224.83258056640625,
+       "max_vm_feet_at": [
+        -117.4,
+        202.3,
+        -2.7
+       ],
+       "max_vm_lid_MPa": 44.1479377746582,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 44.91091537475586,
+       "max_vm_tub_away_from_feet_at": [
+        -134.4,
+        160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -321.7708617237893,
+       "contact_iterations": 10,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 4.14826676839275
+      }
+     }
+    },
+    {
+     "delta_mm": 1.0,
+     "raised_pad": 0,
+     "F_touch_N": 1468.75,
+     "F_close_N": 20195.3125,
+     "k_touch_N_per_mm": 1468.75,
+     "k_close_N_per_mm": 20195.3125,
+     "at_preload": {
+      "4000": {
+       "pads": [
+        {
+         "contact_N": 2216.204971504965,
+         "n_contact": 25,
+         "n_nodes": 252,
+         "max_gap_mm": 0.09285940950299088,
+         "min_gap_mm": -1.0658141036401503e-14
+        },
+        {
+         "contact_N": 5400.540523409911,
+         "n_contact": 84,
+         "n_nodes": 252,
+         "max_gap_mm": 0.02436921154366642,
+         "min_gap_mm": -1.9787171900986777e-11
+        },
+        {
+         "contact_N": 2866.3744880131603,
+         "n_contact": 39,
+         "n_nodes": 252,
+         "max_gap_mm": 0.055166639543143714,
+         "min_gap_mm": -3.5095260031425823e-12
+        },
+        {
+         "contact_N": 5721.909017204905,
+         "n_contact": 57,
+         "n_nodes": 252,
+         "max_gap_mm": 0.04810218082663534,
+         "min_gap_mm": -1.9945156637390937e-13
+        }
+       ],
+       "screw_N": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+       ],
+       "screw_shear_N": [
+        56.386604275376456,
+        58.32102956131877,
+        38.3780504485801,
+        60.763917004060225
+       ],
+       "seat_dz_um": [
+        -571.8440919531748,
+        -197.80342003070214,
+        94.22264124327853,
+        -299.22311867534904
+       ],
+       "seat_plane_residual_um": 4.8512719990387865,
+       "seat_fourth_point_um": 19.405087996155146,
+       "seat_max_dz_um": 571.8440919531748,
+       "seat_spread_um": 666.0667331964534,
+       "seat_tilt_mrad_max": 2.5158622960666306,
+       "seat_top_lateral_um_max": 63.902902320092416,
+       "floor_flatness_pv_um": 150.88162916342813,
+       "washer": [
+        {
+         "slope_mrad": 0.8013991277271992,
+         "wedge_over_14mm_um": 11.219587788180789,
+         "out_of_flat_um": 3.9991941036240375
+        },
+        {
+         "slope_mrad": 0.6987838665407976,
+         "wedge_over_14mm_um": 9.782974131571166,
+         "out_of_flat_um": 2.12531100294977
+        },
+        {
+         "slope_mrad": 0.2922148025847607,
+         "wedge_over_14mm_um": 4.091007236186649,
+         "out_of_flat_um": 3.160336171845385
+        },
+        {
+         "slope_mrad": 1.5380757759408104,
+         "wedge_over_14mm_um": 21.533060863171343,
+         "out_of_flat_um": 4.919458837066237
+        }
+       ],
+       "max_vm_tub_MPa": 257.9066467285156,
+       "max_vm_tub_at": [
+        147.2,
+        -172.3,
+        0.9
+       ],
+       "max_vm_feet_MPa": 415.0963439941406,
+       "max_vm_feet_at": [
+        -117.4,
+        202.3,
+        -2.7
+       ],
+       "max_vm_lid_MPa": 83.17015075683594,
+       "max_vm_lid_at": [
+        134.2,
+        -107.1,
+        209.3
+       ],
+       "max_vm_tub_away_from_feet_MPa": 86.88866424560547,
+       "max_vm_tub_away_from_feet_at": [
+        -134.4,
+        160.0,
+        202.3
+       ],
+       "pad_A_corner_dz_um": -623.3482389872161,
+       "contact_iterations": 13,
+       "gap_closed": false,
+       "pad_touched": true,
+       "pad_flat_within_10um": false,
+       "pad_gap_under_washer_um": 18.870727598300107
+      }
+     }
+    }
+   ]
+  },
+  "3_leaning": {
+   "3a_500N_down_lid_front_edge": {
+    "3000": {
+     "pads": [
+      {
+       "contact_N": 3303.839919589975,
+       "n_contact": 127,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00018217100402692418,
+       "min_gap_mm": -2.4876244275894857e-17
+      },
+      {
+       "contact_N": 3303.839919567257,
+       "n_contact": 127,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00018217100402520447,
+       "min_gap_mm": -2.189212794302793e-17
+      },
+      {
+       "contact_N": 3050.986216476435,
+       "n_contact": 72,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0004954715733845591,
+       "min_gap_mm": -2.12655317693247e-17
+      },
+      {
+       "contact_N": 3050.9862165118116,
+       "n_contact": 72,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0004954715733815809,
+       "min_gap_mm": -2.253842506028468e-17
+      }
+     ],
+     "screw_N": [
+      3002.3018379823907,
+      3002.30183796085,
+      3000.009798076547,
+      3000.009798108764
+     ],
+     "screw_shear_N": [
+      4.361313967494653,
+      4.361313967396938,
+      2.5335063089507806,
+      2.5335063091140806
+     ],
+     "seat_dz_um": [
+      -19.997692809328097,
+      -19.997692808240583,
+      -22.670837989738818,
+      -22.670837991716617
+     ],
+     "seat_plane_residual_um": 2.2257196086172826e-10,
+     "seat_fourth_point_um": 8.90287843446913e-10,
+     "seat_max_dz_um": 22.670837991716617,
+     "seat_spread_um": 2.6731451834760347,
+     "seat_tilt_mrad_max": 0.71341267624865,
+     "seat_top_lateral_um_max": 18.12068197671571,
+     "floor_flatness_pv_um": 62.37538487570955,
+     "washer": [
+      {
+       "slope_mrad": 0.0018623921395375307,
+       "wedge_over_14mm_um": 0.02607348995352543,
+       "out_of_flat_um": 0.5914491197447375
+      },
+      {
+       "slope_mrad": 0.0018623921395219168,
+       "wedge_over_14mm_um": 0.026073489953306835,
+       "out_of_flat_um": 0.5914491197404917
+      },
+      {
+       "slope_mrad": 0.001511959262657676,
+       "wedge_over_14mm_um": 0.021167429677207465,
+       "out_of_flat_um": 0.612031087959119
+      },
+      {
+       "slope_mrad": 0.0015119592626914253,
+       "wedge_over_14mm_um": 0.021167429677679955,
+       "out_of_flat_um": 0.6120310879650857
+      }
+     ],
+     "max_vm_tub_MPa": 102.55361938476562,
+     "max_vm_tub_at": [
+      134.4,
+      116.1,
+      202.3
+     ],
+     "max_vm_feet_MPa": 47.75867462158203,
+     "max_vm_feet_at": [
+      -138.1,
+      -183.3,
+      -2.7
+     ],
+     "max_vm_lid_MPa": 87.40126037597656,
+     "max_vm_lid_at": [
+      134.2,
+      -107.1,
+      209.3
+     ],
+     "max_vm_tub_away_from_feet_MPa": 102.55361938476562,
+     "max_vm_tub_away_from_feet_at": [
+      134.4,
+      116.1,
+      202.3
+     ],
+     "pad_A_corner_dz_um": -0.7617013782411763,
+     "contact_iterations": 5,
+     "contact_nodes_lost": [
+      -54,
+      -54,
+      1,
+      1
+     ],
+     "any_pad_separated": false,
+     "screw_change_N": [
+      2.30183798239068,
+      2.3018379608502073,
+      0.009798076547212986,
+      0.00979810876378906
+     ]
+    },
+    "5000": {
+     "pads": [
+      {
+       "contact_N": 5303.882002821056,
+       "n_contact": 111,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00045383532649688463,
+       "min_gap_mm": -6.049006450516766e-17
+      },
+      {
+       "contact_N": 5303.882002860949,
+       "n_contact": 111,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0004538353265038623,
+       "min_gap_mm": -4.634192528836697e-17
+      },
+      {
+       "contact_N": 5051.833845528029,
+       "n_contact": 69,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0008817593481268805,
+       "min_gap_mm": -4.2271290147737966e-17
+      },
+      {
+       "contact_N": 5051.83384548534,
+       "n_contact": 69,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0008817593481130869,
+       "min_gap_mm": -4.204881897921095e-17
+      }
+     ],
+     "screw_N": [
+      5003.227940985301,
+      5003.22794102665,
+      4999.973407356067,
+      4999.973407310598
+     ],
+     "screw_shear_N": [
+      4.488501617156578,
+      4.4885016170548875,
+      3.201169011837033,
+      3.2011690120029086
+     ],
+     "seat_dz_um": [
+      -19.420694724400217,
+      -19.420694723247713,
+      -22.364416710820343,
+      -22.364416712902102
+     ],
+     "seat_plane_residual_um": 2.3231763734976596e-10,
+     "seat_fourth_point_um": 9.292705493990638e-10,
+     "seat_max_dz_um": 22.364416712902102,
+     "seat_spread_um": 2.9437219896543896,
+     "seat_tilt_mrad_max": 0.7099111795248932,
+     "seat_top_lateral_um_max": 18.03174395993229,
+     "floor_flatness_pv_um": 62.13913628609115,
+     "washer": [
+      {
+       "slope_mrad": 0.003292456997034186,
+       "wedge_over_14mm_um": 0.046094397958478604,
+       "out_of_flat_um": 1.0002254238174368
+      },
+      {
+       "slope_mrad": 0.003292456997084806,
+       "wedge_over_14mm_um": 0.04609439795918728,
+       "out_of_flat_um": 1.0002254238272035
+      },
+      {
+       "slope_mrad": 0.0023125214471253854,
+       "wedge_over_14mm_um": 0.032375300259755393,
+       "out_of_flat_um": 1.028952574607504
+      },
+      {
+       "slope_mrad": 0.002312521447125408,
+       "wedge_over_14mm_um": 0.03237530025975571,
+       "out_of_flat_um": 1.028952574595682
+      }
+     ],
+     "max_vm_tub_MPa": 102.56562042236328,
+     "max_vm_tub_at": [
+      134.4,
+      -116.1,
+      202.3
+     ],
+     "max_vm_feet_MPa": 80.01091003417969,
+     "max_vm_feet_at": [
+      -138.1,
+      183.3,
+      -2.7
+     ],
+     "max_vm_lid_MPa": 87.38924407958984,
+     "max_vm_lid_at": [
+      134.2,
+      107.1,
+      209.3
+     ],
+     "max_vm_tub_away_from_feet_MPa": 102.56562042236328,
+     "max_vm_tub_away_from_feet_at": [
+      134.4,
+      -116.1,
+      202.3
+     ],
+     "pad_A_corner_dz_um": -1.2775450819267165,
+     "contact_iterations": 5,
+     "contact_nodes_lost": [
+      -41,
+      -41,
+      1,
+      1
+     ],
+     "any_pad_separated": false,
+     "screw_change_N": [
+      3.2279409853008474,
+      3.2279410266501145,
+      -0.026592643933327054,
+      -0.02659268940169568
+     ]
+    }
+   },
+   "3b_300N_horizontal_rim": {
+    "3000": {
+     "pads": [
+      {
+       "contact_N": 2929.082909311099,
+       "n_contact": 63,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0016147313747541128,
+       "min_gap_mm": -2.230470949613356e-17
+      },
+      {
+       "contact_N": 2929.082909288383,
+       "n_contact": 63,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0016147313747407331,
+       "min_gap_mm": -3.0438524354669013e-18
+      },
+      {
+       "contact_N": 3172.432266296628,
+       "n_contact": 102,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0002457414416553325,
+       "min_gap_mm": -2.73086568620645e-17
+      },
+      {
+       "contact_N": 3172.43226632967,
+       "n_contact": 102,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0002457414416582657,
+       "min_gap_mm": -2.3536577905719726e-17
+      }
+     ],
+     "screw_N": [
+      2996.852138584824,
+      2996.8521385632966,
+      3002.148537019054,
+      3002.1485370512532
+     ],
+     "screw_shear_N": [
+      72.46932424990614,
+      72.46932425044083,
+      77.58414928662127,
+      77.58414928638877
+     ],
+     "seat_dz_um": [
+      -24.14892783416138,
+      -24.14892783248797,
+      -23.656122129256293,
+      -23.656122131769834
+     ],
+     "seat_plane_residual_um": 2.1003684902431985e-10,
+     "seat_fourth_point_um": 8.401473960972794e-10,
+     "seat_max_dz_um": 24.14892783416138,
+     "seat_spread_um": 0.4928057049050881,
+     "seat_tilt_mrad_max": 0.773013537690737,
+     "seat_top_lateral_um_max": 19.634543857344717,
+     "floor_flatness_pv_um": 76.7457955881529,
+     "washer": [
+      {
+       "slope_mrad": 0.0011202974603666664,
+       "wedge_over_14mm_um": 0.01568416444513333,
+       "out_of_flat_um": 0.6671580706732397
+      },
+      {
+       "slope_mrad": 0.0011202974603484565,
+       "wedge_over_14mm_um": 0.01568416444487839,
+       "out_of_flat_um": 0.6671580706686728
+      },
+      {
+       "slope_mrad": 0.002168203291244688,
+       "wedge_over_14mm_um": 0.030354846077425633,
+       "out_of_flat_um": 0.5946720304634152
+      },
+      {
+       "slope_mrad": 0.0021682032912757896,
+       "wedge_over_14mm_um": 0.030354846077861056,
+       "out_of_flat_um": 0.5946720304697362
+      }
+     ],
+     "max_vm_tub_MPa": 38.384300231933594,
+     "max_vm_tub_at": [
+      125.6,
+      -183.3,
+      0.9
+     ],
+     "max_vm_feet_MPa": 51.9178581237793,
+     "max_vm_feet_at": [
+      138.1,
+      185.0,
+      -2.7
+     ],
+     "max_vm_lid_MPa": 17.702289581298828,
+     "max_vm_lid_at": [
+      130.0,
+      -3.5,
+      228.5
+     ],
+     "max_vm_tub_away_from_feet_MPa": 12.230222702026367,
+     "max_vm_tub_away_from_feet_at": [
+      -8.6,
+      -186.6,
+      202.3
+     ],
+     "pad_A_corner_dz_um": -0.7961869450871443,
+     "contact_iterations": 6,
+     "contact_nodes_lost": [
+      10,
+      10,
+      -29,
+      -29
+     ],
+     "any_pad_separated": false,
+     "screw_change_N": [
+      -3.1478614151760667,
+      -3.1478614367033515,
+      2.148537019053947,
+      2.1485370512532427
+     ]
+    },
+    "5000": {
+     "pads": [
+      {
+       "contact_N": 4928.712580585315,
+       "n_contact": 64,
+       "n_nodes": 252,
+       "max_gap_mm": 0.002005183785177437,
+       "min_gap_mm": -3.564434748594942e-17
+      },
+      {
+       "contact_N": 4928.712580625781,
+       "n_contact": 64,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0020051837851741577,
+       "min_gap_mm": -2.4024154004456583e-17
+      },
+      {
+       "contact_N": 5173.577167569058,
+       "n_contact": 79,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0005376505129067494,
+       "min_gap_mm": -2.997867850310954e-17
+      },
+      {
+       "contact_N": 5173.5771675245705,
+       "n_contact": 79,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0005376505128994162,
+       "min_gap_mm": -2.8526272942594556e-17
+      }
+     ],
+     "screw_N": [
+      4996.856085636629,
+      4996.856085678019,
+      5002.919162514166,
+      5002.919162468701
+     ],
+     "screw_shear_N": [
+      71.75464632983334,
+      71.75464633033533,
+      78.29519696482299,
+      78.29519696462273
+     ],
+     "seat_dz_um": [
+      -23.94858916491504,
+      -23.948589163230224,
+      -23.286321823461975,
+      -23.28632182614157
+     ],
+     "seat_plane_residual_um": 2.4869689640993897e-10,
+     "seat_fourth_point_um": 9.947875856397559e-10,
+     "seat_max_dz_um": 23.94858916491504,
+     "seat_spread_um": 0.6622673414530683,
+     "seat_tilt_mrad_max": 0.7701922734623612,
+     "seat_top_lateral_um_max": 19.562883745943974,
+     "floor_flatness_pv_um": 76.6817018837139,
+     "washer": [
+      {
+       "slope_mrad": 0.001834327470292679,
+       "wedge_over_14mm_um": 0.025680584584097506,
+       "out_of_flat_um": 1.0765400451506335
+      },
+      {
+       "slope_mrad": 0.0018343274702946138,
+       "wedge_over_14mm_um": 0.025680584584124592,
+       "out_of_flat_um": 1.0765400451589118
+      },
+      {
+       "slope_mrad": 0.0032660584654220655,
+       "wedge_over_14mm_um": 0.04572481851590892,
+       "out_of_flat_um": 1.0038864284330513
+      },
+      {
+       "slope_mrad": 0.00326605846536767,
+       "wedge_over_14mm_um": 0.04572481851514738,
+       "out_of_flat_um": 1.0038864284203664
+      }
+     ],
+     "max_vm_tub_MPa": 63.501792907714844,
+     "max_vm_tub_at": [
+      125.6,
+      -183.3,
+      0.9
+     ],
+     "max_vm_feet_MPa": 84.12908935546875,
+     "max_vm_feet_at": [
+      138.1,
+      185.0,
+      -2.7
+     ],
+     "max_vm_lid_MPa": 17.702157974243164,
+     "max_vm_lid_at": [
+      130.0,
+      3.5,
+      228.5
+     ],
+     "max_vm_tub_away_from_feet_MPa": 12.233071327209473,
+     "max_vm_tub_away_from_feet_at": [
+      -8.6,
+      -186.6,
+      202.3
+     ],
+     "pad_A_corner_dz_um": -1.3178177837506795,
+     "contact_iterations": 7,
+     "contact_nodes_lost": [
+      6,
+      6,
+      -9,
+      -9
+     ],
+     "any_pad_separated": false,
+     "screw_change_N": [
+      -3.143914363370641,
+      -3.143914321981356,
+      2.9191625141656914,
+      2.9191624687009607
+     ]
+    }
+   },
+   "3c_200N_push_open_lid": {
+    "3000": {
+     "pads": [
+      {
+       "contact_N": 2870.7394678484566,
+       "n_contact": 60,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0023074724486560117,
+       "min_gap_mm": -1.7346618245248428e-17
+      },
+      {
+       "contact_N": 2870.7394677811744,
+       "n_contact": 60,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0023074724486626137,
+       "min_gap_mm": -4.236976513970688e-18
+      },
+      {
+       "contact_N": 3230.7851501671703,
+       "n_contact": 111,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00012590604384774324,
+       "min_gap_mm": -3.3081310762416794e-17
+      },
+      {
+       "contact_N": 3230.7851502368057,
+       "n_contact": 111,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00012590604385095565,
+       "min_gap_mm": -2.6477724482200657e-17
+      }
+     ],
+     "screw_N": [
+      2995.9431224574314,
+      2995.943122394833,
+      3003.0669955412022,
+      3003.066995604616
+     ],
+     "screw_shear_N": [
+      46.248413165652124,
+      46.248413169361335,
+      56.65068277806578,
+      56.65068277447114
+     ],
+     "seat_dz_um": [
+      -31.766943742085108,
+      -31.76694373931308,
+      -45.59375040257639,
+      -45.593750406518254
+     ],
+     "seat_plane_residual_um": 2.9246743915578577e-10,
+     "seat_fourth_point_um": 1.169869756623143e-09,
+     "seat_max_dz_um": 45.593750406518254,
+     "seat_spread_um": 13.82680666720517,
+     "seat_tilt_mrad_max": 1.7109993199238953,
+     "seat_top_lateral_um_max": 43.45938272606694,
+     "floor_flatness_pv_um": 194.33268041552742,
+     "washer": [
+      {
+       "slope_mrad": 0.0029845778191210544,
+       "wedge_over_14mm_um": 0.04178408946769476,
+       "out_of_flat_um": 0.7122343918547469
+      },
+      {
+       "slope_mrad": 0.002984577819241464,
+       "wedge_over_14mm_um": 0.041784089469380496,
+       "out_of_flat_um": 0.7122343918430348
+      },
+      {
+       "slope_mrad": 0.0015669620994926995,
+       "wedge_over_14mm_um": 0.021937469392897792,
+       "out_of_flat_um": 0.5886116822132312
+      },
+      {
+       "slope_mrad": 0.0015669620994854506,
+       "wedge_over_14mm_um": 0.021937469392796307,
+       "out_of_flat_um": 0.5886116822257454
+      }
+     ],
+     "max_vm_tub_MPa": 418.4211120605469,
+     "max_vm_tub_at": [
+      -119.2,
+      -170.5,
+      202.3
+     ],
+     "max_vm_feet_MPa": 54.86671447753906,
+     "max_vm_feet_at": [
+      138.1,
+      185.0,
+      -2.7
+     ],
+     "max_vm_tub_away_from_feet_MPa": 204.81903076171875,
+     "max_vm_tub_away_from_feet_at": [
+      -119.2,
+      -160.0,
+      202.3
+     ],
+     "pad_A_corner_dz_um": -0.8029228561782012,
+     "contact_iterations": 6,
+     "contact_nodes_lost": [
+      13,
+      13,
+      -38,
+      -38
+     ],
+     "any_pad_separated": false,
+     "screw_change_N": [
+      -4.0568775425686,
+      -4.0568776051668465,
+      3.066995541202232,
+      3.0669956046158404
+     ]
+    },
+    "5000": {
+     "pads": [
+      {
+       "contact_N": 4869.878639717931,
+       "n_contact": 64,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0026104564025805203,
+       "min_gap_mm": -3.4327687482745244e-17
+      },
+      {
+       "contact_N": 4869.878639827677,
+       "n_contact": 64,
+       "n_nodes": 252,
+       "max_gap_mm": 0.002610456402613938,
+       "min_gap_mm": -5.732884360751447e-17
+      },
+      {
+       "contact_N": 5232.434426844283,
+       "n_contact": 86,
+       "n_nodes": 252,
+       "max_gap_mm": 0.00029097102564004993,
+       "min_gap_mm": -5.534648320781199e-17
+      },
+      {
+       "contact_N": 5232.434426725536,
+       "n_contact": 86,
+       "n_nodes": 252,
+       "max_gap_mm": 0.0002909710256270969,
+       "min_gap_mm": -4.0510706749397117e-17
+      }
+     ],
+     "screw_N": [
+      4995.587948002543,
+      4995.587948116878,
+      5004.210618542648,
+      5004.210618417896
+     ],
+     "screw_shear_N": [
+      45.517596376939636,
+      45.51759638056052,
+      57.288711478911864,
+      57.28871147526585
+     ],
+     "seat_dz_um": [
+      -31.6241057699482,
+      -31.62410576716522,
+      -45.458974649094664,
+      -45.45897465304579
+     ],
+     "seat_plane_residual_um": 2.920372277337435e-10,
+     "seat_fourth_point_um": 1.168148910934974e-09,
+     "seat_max_dz_um": 45.45897465304579,
+     "seat_spread_um": 13.83486888588057,
+     "seat_tilt_mrad_max": 1.709171322689356,
+     "seat_top_lateral_um_max": 43.41295159630964,
+     "floor_flatness_pv_um": 194.31765426229947,
+     "washer": [
+      {
+       "slope_mrad": 0.0022152664282013945,
+       "wedge_over_14mm_um": 0.031013729994819522,
+       "out_of_flat_um": 1.1190275510679455
+      },
+      {
+       "slope_mrad": 0.0022152664282179785,
+       "wedge_over_14mm_um": 0.031013729995051698,
+       "out_of_flat_um": 1.1190275510922885
+      },
+      {
+       "slope_mrad": 0.002560066995849173,
+       "wedge_over_14mm_um": 0.03584093794188842,
+       "out_of_flat_um": 0.9896746852006834
+      },
+      {
+       "slope_mrad": 0.0025600669956947525,
+       "wedge_over_14mm_um": 0.035840937939726536,
+       "out_of_flat_um": 0.9896746851746807
+      }
+     ],
+     "max_vm_tub_MPa": 418.431640625,
+     "max_vm_tub_at": [
+      -119.2,
+      -170.5,
+      202.3
+     ],
+     "max_vm_feet_MPa": 86.66741943359375,
+     "max_vm_feet_at": [
+      138.1,
+      -185.0,
+      -2.7
+     ],
+     "max_vm_tub_away_from_feet_MPa": 204.8208465576172,
+     "max_vm_tub_away_from_feet_at": [
+      -119.2,
+      160.0,
+      202.3
+     ],
+     "pad_A_corner_dz_um": -1.326633581941394,
+     "contact_iterations": 6,
+     "contact_nodes_lost": [
+      5,
+      5,
+      -16,
+      -16
+     ],
+     "any_pad_separated": false,
+     "screw_change_N": [
+      -4.412051997456729,
+      -4.412051883122331,
+      4.2106185426482625,
+      4.210618417895603
+     ]
+    }
+   },
+   "load_notes": {
+    "a": "500 N down over 15 lid nodes on the top front edge (X = 135.18, |Y| <= 50)",
+    "b": "300 N in -X over 15 lid nodes on the front skirt at Z = 223.5, |Y| <= 50",
+    "c": "200 N in -X plus 53.8 N m about Y on the hinge line (lid open)"
+   }
+  }
+ },
+ "mesh_check": {
+  "lid open, coarse (h x 1.5)": {
+   "elements": 14812,
+   "dof": 85782,
+   "F_touch_N": 1312.5,
+   "F_close_N": 8695.3125,
+   "seat_plane_residual_um": 102.37653974638883,
+   "seat_max_dz_um": 467.3229923982483,
+   "pad_A_max_gap_mm": 0.049183603685881816,
+   "max_vm_tub_MPa": 312.3817138671875,
+   "max_vm_feet_MPa": 310.00347900390625,
+   "max_vm_tub_away_from_feet_MPa": 71.94824981689453,
+   "washer0_slope_mrad": 0.4492506039766594
+  },
+  "lid open, working mesh": {
+   "elements": 33592,
+   "dof": 188010,
+   "F_touch_N": 1296.875,
+   "F_close_N": 11996.09375,
+   "seat_plane_residual_um": 99.82031612378728,
+   "seat_max_dz_um": 464.15953995230086,
+   "pad_A_max_gap_mm": 0.04902505245805466,
+   "max_vm_tub_MPa": 318.9512634277344,
+   "max_vm_feet_MPa": 481.8370056152344,
+   "max_vm_tub_away_from_feet_MPa": 82.7598876953125,
+   "washer0_slope_mrad": 0.4499439364655514
+  }
+ },
+ "ccx_check": {
+  "ok": true,
+  "ccx_seconds": 7.9,
+  "washer_uz_own_mm": -0.28540445286636745,
+  "washer_uz_ccx_mm": -0.2854044525,
+  "max_rel_diff": 1.895851553720647e-07,
+  "mean_rel_diff": 9.282508269656932e-08,
+  "n_probe": 308
+ }
+}

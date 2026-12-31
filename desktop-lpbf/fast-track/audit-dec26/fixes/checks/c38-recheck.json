@@ -1,0 +1,21 @@
+{
+ "what": "The Dec 30 recheck of C-38 (audit-dec26/recheck/c38-recheck.md): places where the stages or the heaters kept going with the lid open or the E-stop pressed, before and after its fixes, and decision 20's options measured on PR 556's join of PR 510 (bda5bdc4).",
+ "tests": {
+  "pr294_control": {"before": "191 passed (0a7d1805)", "after": "199 passed (8 new in control/tests/test_unarmed_stops.py; 7 of them fail on 0a7d1805)"},
+  "pr556_6b4855a3_0001_then_0002": {"before": "625 passed, 1 skipped, 2 failed (Dec 29's 0002)", "after": "635 passed, 1 skipped, 2 failed (Dec 30's 0002)", "the_two_failures": "case '1a hold, lid' on the joined code, fake and core (decision 20)", "environment": "pioemu installed: tests/test_xy2_pio.py collects 6 (5 pass, 1 skipped for pioasm); a clean 6b4855a3 collects 616 here, 611 in the PR's count"}
+ },
+ "holes": [
+  {"case": "hot_piston_test, lid opened (or E-stop pressed) on the first stall-margin stroke", "before": "returned lowest_current_that_moved None, no fault logged, HEAT_EN on, plate zone running, state READY", "after": "INTERLOCK_OPEN raised, heaters off, piston stopped at 100 % current, state STOPPED"},
+  {"case": "focus_ladder, lid opened during the second line", "before": "INTERLOCK_OPEN raised with HEAT_EN on, the list running, scanning True, state READY", "after": "safe_stop: list stopped, EMOFF, stages and heaters off, STOPPED"},
+  {"case": "Supervisor.move from a shell with the heaters on, lid opened on the way", "before": "the stage stopped, the heaters stayed on", "after": "both stages, the vibrator and the heaters off before the fault is raised"},
+  {"case": "E-stop in a bench move, heaters off, laser unarmed, chain reset", "before": "the recoater ran all 60 mm, no fault", "after": "stopped at 5.8 mm, at the poll the button was pressed in"},
+  {"case": "daily chain_proof_test with LID_CLOSED stuck closed", "before": "passed (every row opened_chain True)", "after": "lid row lid_input False and a LID_INPUT warning"},
+  {"case": "joined code: PR 510's monthly interlock_monitor_check after startup", "before": "ended at its first device: INTERLOCK_OPEN, E-stop pressed (ESTOP_OK low) in READY", "after": "runs, every device opened the chain and was named; chain_test False afterwards"}
+ ],
+ "decision_20": {
+  "event": "case 1a: the lid opened 0.3 s into layer 1's list, shut 60 s later; for the E-stop the same timing",
+  "a_stand_down_while_held": {"result": "complete, held once on layer 1, layer redone", "lid_open_samples_with_K1_on": "31 of 31", "estop_released_in_hold": "K1 back on with SAFETY_OK 0; plate 198 C back to 201 C", "case_1a_message_check": "fails: 'lid open (LID_CLOSED low) in SCAN', the case expects 'the lid is open'"},
+  "c_hold_with_heat_off_on_lid_or_estop": {"result": "complete, held once on layer 1, layer redone", "lid_open_samples_with_K1_on": "1 of 31 (the sample before the first poll)", "estop_released_in_hold": "K1 stays off until the resume; plate 201 C to 167 C over 400 s", "case_1a_message_check": "fails the same way as (a)"},
+  "as_joined_today": "C-38 ends the build 1 s into the hold; the hold's heater rule turns the heaters back on for that one poll"
+ }
+}
