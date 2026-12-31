@@ -52,8 +52,11 @@ and contourpy). `rotary.py` and `st25y.py` read the pieces from `/tmp/ft-fab/pie
 - **The box.** Saginaw's own latch cutout stays in the door, under MK-02a's gasket face, and the stack's M3 hole at
   225° breaks into it ([`out/box.md`](out/box.md)). The key bracket's two door holes, the fan bracket's feet and G9's
   vent aren't programmed, because those parts aren't drawn yet.
-- **Left to others.** The T3 well block MK-24's bore stays with wire EDM (Xometry, per PR 557's plan). MK-22b's
-  collimator bore stays "measure before boring", because the collimator's Ø27 comes from photos. The dump stand
+- **MK-22b's three programs (O12221 to O12223) are the old piece: don't run them.** MK-22b was redrawn on Dec 29
+  (PR 294, `shop/mk-22b/`): a plain sleeve sawn across both walls and a bought collar, programmed in Mastercam from
+  that folder's STEP and drawing. Each old program now ends (M30) before any motion, behind a comment saying so, and
+  `haas_post.py` (`SUPERSEDED`) writes them that way if it is re-run.
+- **Left to others.** The T3 well block MK-24's bore stays with wire EDM (Xometry, per PR 557's plan). The dump stand
   MK-31 belongs to the remaining-gaps run.
 
 ## The video's chapter 2 gaps, and what closes them

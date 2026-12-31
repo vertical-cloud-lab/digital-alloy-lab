@@ -253,11 +253,24 @@ def fmt_words(pairs):
     return " ".join(out)
 
 
+# Pieces redrawn since their G-code was made: the post still writes them, but each program ends (M30) before any
+# motion, behind a comment that says why. MK-22b: redrawn Dec 29 on PR 294 (shop/mk-22b), a plain sleeve sawn
+# across both walls and a bought collar; its new program is written in Mastercam from that folder's STEP and drawing.
+SUPERSEDED = {
+    "MK-22b": ["SUPERSEDED 2026-12-29: MK-22B WAS REDRAWN [PR 294, SHOP/MK-22B]",
+               "THIS IS THE OLD BOSS-AND-M4 PIECE. DO NOT RUN IT.",
+               "THE M30 BELOW ENDS THE PROGRAM BEFORE ANY MOTION"],
+}
+SUPERSEDED_STOP = "M30"
+
+
 def post(setup, cam_setup=None, spec=None, z_top=None, header_extra=()):
     """Haas text for one posted setup. z_top: the stock's top in program Z (from cam.json), for the low-link rule."""
     src = (GDIR / (setup + ".ngc")).read_text()
     blocks = parse(src)
     out = ["%", "%s (%s)" % (onum(setup), clean_comment(setup + " " + (spec or {}).get("name", "")))]
+    if setup.split("_")[0] in SUPERSEDED:
+        out += ["(%s)" % m for m in SUPERSEDED[setup.split("_")[0]]] + [SUPERSEDED_STOP]
     hdr = ["POSTED %s BY SHOP/PROGRAMS/HAAS_POST.PY" % time.strftime("%Y-%m-%d"),
            "FROM FAB/GCODE/%s.NGC [FREECAD 1.0.2, VOXEL-CHECKED BY FAB/SIM.PY]" % setup.upper(),
            "HAAS DM-1 OR VF-4. SETTING 9 MUST BE MM. NOT PROVEN ON A MACHINE"]
