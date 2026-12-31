@@ -1,0 +1,13 @@
+# IMG_4472.MOV. frame and pts_time from ffmpeg -vf showinfo; readings by eye
+frame,pts_time,what,reading
+159,5.316,"HVLink status-bar clock (tester PC monitor, left edge of frame); first frame showing",14:05:40
+1953,65.300,"HVLink status-bar clock (tester PC monitor, left edge of frame); first frame showing",14:06:40
+3595,120.202,"HVLink point list: P09 row turns red, status FAILED",
+3748,125.318,"HVLink status-bar clock (tester PC monitor, left edge of frame); first frame showing",14:07:40
+4762,159.222,"HVLink point list: new row P09b appears under P11",
+5166,172.730,"stage starts a long diagonal move (toward P09b)",
+5324,178.013,"turret starts rotating indenter into place (P09b)",
+5542,185.302,"HVLink status-bar clock (tester PC monitor, left edge of frame); first frame showing",14:08:40
+6021,201.318,"HVLink point list: P09b shows 71.6",
+7208,241.006,"hand enters frame (adjusting the ring light); gone by 243.4 s",
+7337,245.319,"HVLink status-bar clock (tester PC monitor, left edge of frame); first frame showing",14:09:40
