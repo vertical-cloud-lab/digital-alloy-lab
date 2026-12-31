@@ -8,6 +8,8 @@
 
 Nothing in the frame changes, so **`L079` and `L082` can be ordered as drawn on Mon Jan 4.** `L082` still needs its own note: audit 1's M12 end tap on the back-right post.
 
+**On a bench** (Sterling's follow-up): the screws and feet pass on every bench modeled, from the maple bench #409 drew to a thin laminate top, so the bench is chosen for the rest of the printer (measuring-sheet row W1). Don't lean your weight on the lid (section 5).
+
 **The main risk is the real box.** Everything here uses the maker's STEP file and drawing. Before anyone cuts, measure what row B5 asks: the length, how the feet are welded, foot and floor thickness, and whether the box rocks (section 7).
 
 - **Video (simulation, unlisted):** [youtu.be/tAtqrc3Xvzo](https://youtu.be/tAtqrc3Xvzo) (61 s). Scripts: [`feet_video.py`](feet_video.py). Stills: [`out/stills/`](out/stills/).
@@ -126,6 +128,29 @@ At 3.3 kN of clamp, friction holds about 660 N per screw, so the shear stays far
 
 One finding is about the box rather than the feet. Pushing the open lid backward puts 205 MPa into the flange under the hinge (a hand check gives 280 MPa), if the hinge's stop takes the moment. That's over the 140 MPa working limit, so don't lean on the open lid.
 
+**On a bench** (Sterling's follow-up of Dec 30: bench 1 beside the robot arm enclosure with its wheels off, or bench 2 across from the atomizer in CB 154; neither measured yet). [`feet_bench.py`](feet_bench.py) → [`out/bench.md`](out/bench.md). A bench changes the check in two ways:
+
+- **Its height** sets where hands land. The lid's top face is 441 mm above the bench top: 1.15 m off the floor on a 28 in. bench, 1.35 m on a 36 in. one, at or above elbow height. So people lean on their forearms (about 500 N) or push. The check takes 500 and 1,000 N down on the lid's front edge and 300 N on the rim at every height.
+- **Its top bends under a lean,** and the frame's base rails, bolted to it, follow. The four support posts stop being coplanar, and the box is twisted with the frame.
+
+| Bench (CalculiX: top as shells, legs and aprons as beams) | Front edge down under a 500 N lean, worst (mid-length; `bench.md` gives it in front of the posts) | Frame twist at the posts, worst | Sway, 250 N push |
+|---|---|---|---|
+| As modeled for #409: 1-3/4 in. maple on 14 ga legs and aprons, 36 in., anchored | 0.31 mm | 0.02 mm (0.07 mm leaning on the lid's corner) | 0.17 mm |
+| The same at 30 in. (wheels off), standing on its feet | 0.30 mm | 0.02 mm (0.07) | 0.29 mm |
+| 1-1/4 in. maple, 34 in. | 0.42 mm | 0.03 mm (0.13) | 0.44 mm |
+| 1-1/8 in. laminate on board, no aprons, 30 in. | 7.4 mm | 0.65 mm (0.37) | 1.2 mm |
+
+| In the box (FE, rails as beams, screws at 3 kN) | Screw tension change | A pad lifts | Seats out of plane | Stress away from the feet |
+|---|---|---|---|---|
+| Frame twisted 0.5 mm, lid closed | 75 N | no | 12 µm | 32 MPa |
+| Frame twisted 1.0 mm, lid closed | 540 N | no | 20 µm | 59 MPa |
+| 500 N on the lid's front edge, frame twisted 0.5 mm | 65 N | no | 16 µm | 115 MPa at the clamps |
+| 1,000 N on the lid's front edge, frame twisted 0.5 mm | 170 N | no | 19 µm | 216 MPa at the clamps |
+
+- **The screws and feet pass on every bench modeled,** even the thin laminate top: its worst twist, 0.65 mm, is under the 1 mm the box takes with no pad lifting. The seals stay seated: the wedge under their washers is 30 µm or less in every case, against 200 µm of squeeze.
+- **The bench barely matters to the box:** a twist of 0.5 mm adds 13 MPa and 62 N of screw tension to a 500 N lean. So the bench is chosen for the rest of the printer (row W1): the frame's modes (#409 found the bench sets their ceiling, 33.7 Hz on the modeled one) and the opening for the piston drive.
+- **Don't lean your weight on the lid.** 1,000 N on its front edge takes the lid and the clamps past the 140 MPa working limit in the model (174 to 216 MPa where the lid is tied at the clamps, which the model overstates). The feet and screws are fine. The lid also carries the window stack. A label on the lid is enough.
+
 **The scan head frame** stands on the same support rails, just inside the support posts. Pushing it reaches the box only by bending the rails, about 0.03 mm for 500 N (a hand estimate). That is well inside what a foot takes (next point).
 
 **A foot that sits high** before tightening is the one real load case, so **shim**. Pulling a high foot down puts almost all of the misfit into the box:
@@ -185,8 +210,12 @@ The cases cover the maker's ±1.6 mm and feet off by up to 3 mm, the box's lengt
 
 ## 9. What changes elsewhere
 
-- **`L160`:** re-pick it as a bonded seal for M6, quantity 2. The listed part isn't M6.
-- **Screws:** two M6 × 16 button heads (`L131`) and two M6 × 12 button heads (the frame's M6 × 12 line), in place of four M6 × 16. Add four DIN 125 M6 washers (`L101`) and four 13117 T-nuts.
+Recorded on Dec 31, once the Fable run was done ([`jan4-final/ops.csv`](../jan4-final/ops.csv), ops 406 to 451, with Sterling's other Dec 30 choices):
+
+- **`L079`, `L082`:** BUY at the drawn lengths (the gantry posts 25 mm long). `L082` still needs the back-right post's M12 end tap on the sheet (audit 1 C-42), tapped in 117 EB.
+- **`L160`:** PICK, two M6 bonded seals (Dowty type, 18 mm outside at most). The listed part is a 1/4 in. washer.
+- **Screws:** `L131` 26 to 24 (two M6 × 16, inside). The two front M6 × 12 come from `L215`'s packs of 100: an M6 × 16 there would bottom in the slot. `L101` already has the four washers.
+- **Not changed:** the CAD's `ef_parts.box_mounting` still draws the older layout (four M6 × 12 inside, on 14.50 in.). Redraw it to this one when the frame CAD is next touched.
 - **Break plan:** the box goes onto the frame and gets bolted down before the scan head and its plate are mounted.
 - **Row B5 of the measuring sheet** gets the measurements in section 7.
 
@@ -198,6 +227,7 @@ The cases cover the maker's ±1.6 mm and feet off by up to 3 mm, the box's lengt
 | [`feet_sim.py`](feet_sim.py) → [`out/feet_sim.json`](out/feet_sim.json) | Checks A to F: as received, trimmed, hardware, reach (lid at 100°, no frame), tools swept, tolerances. About 2 min. |
 | [`feet_reach_lid.py`](feet_reach_lid.py) → [`out/reach_lid.json`](out/reach_lid.json) | The lid's limits on FT-1 and what reaches the back screws at each. About 10 min. |
 | [`feet_fea.py`](feet_fea.py) → [`out/fea.md`](out/fea.md), [`out/fea.json`](out/fea.json), [`out/fea-pad-gap.png`](out/fea-pad-gap.png) | FE: weight, a high foot, leaning, seal seating. About 9 min, scratch in `/tmp/box-feet-fea`. |
+| [`feet_bench.py`](feet_bench.py) → [`out/bench.md`](out/bench.md), [`out/bench.json`](out/bench.json) | The leaning check on a bench: the bench in CalculiX (four variants), and the box with the frame twisted and leaned on. About 9 min. |
 | [`feet_video.py`](feet_video.py) → [`out/stills/`](out/stills/) | The video and its stills (`xvfb-run`); the video itself is on YouTube |
 | [`work-instruction.md`](work-instruction.md), [`make_instruction.py`](make_instruction.py) → [`work-instruction.pdf`](work-instruction.pdf) | The one-page work instruction |
 | [`build_ft1.py`](build_ft1.py) | Builds FT-1 into the BREP cache the others read |

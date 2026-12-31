@@ -133,6 +133,12 @@ on issue 455 that evening.
   - S2's box and interlocks: Mon Jan 11;
   - FT-0 in the box: Tue Jan 12;
   - purge and heat: Wed Jan 13.
+- **The box is bolted to the frame before the scan head goes on** (decision 8 (a), Dec 31: [`box-feet`](box-feet/README.md)).
+  With the head on, the box's lid opens only about 30°, and only an extra-long ball-end key reaches its two back screws.
+  S2's pieces, the box's holes included, are done Thu Jan 7, so S1's optics on Fri Jan 8 start by bolting the box down
+  (about 30 min, [work instruction](box-feet/work-instruction.md) steps 7 to 10). Trimming the back tabs and drilling the
+  four holes add about 1 h to the box's VF-4 setup (not yet in this plan's hours). If the box is late, S2 bolts it with the
+  head in place, the window stack off and a 160 mm ball-end key.
 - **Earliest first tracks (FT-0): about Thu Jan 14. Earliest first coupons (FT-1): about Thu Feb 4.**
   - Before the shops closed, the published plan had Wed Jan 13 and Mon Jan 25. Before the ordering lag, it had Thu Jan 14
     and Tue Jan 26. (Scenario A re-runs the pre-closure plan with the lag and today's hours.)

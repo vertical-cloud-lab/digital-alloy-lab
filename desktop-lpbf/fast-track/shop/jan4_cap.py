@@ -136,7 +136,9 @@ def write(FT, rows, totals, cfg):
 
     P("## A menu of cuts\n")
     P("Each saving is the goods' price; where a cut removes a whole vendor order its shipping is shown with it. "
-      "**Recommended** marks the set I would take; none is applied to the list.\n")
+      "**Recommended** marks the set Sterling took on Dec 30 (decision 1). The bench is applied to the list (`L102` "
+      "dropped by decision 3), so it saves only its freight here; the rest of the set is held on the list (bought later, "
+      "or only if EHS or a supplier can't help), so it still counts in the plan above and comes off here.\n")
     P("| cut | saves | what it costs us | recommended |\n|---|---:|---|---|")
     rec_lo = rec_hi = rest = 0.0
     cut_rows = []
@@ -161,7 +163,7 @@ def write(FT, rows, totals, cfg):
     P(f"**With the recommended set** ({rng(rec_lo, rec_hi)}): {rng(a_lo, a_hi)} all in, "
       f"{over(a_lo, cap)} to {over(a_hi, cap).replace('over by ', '')}. So the recommended set alone does not reach "
       "the cap once shipping, tax and tariffs are in.\n")
-    P("Two ways to close the rest, both Sterling's call:\n")
+    P("Two ways to close the rest. **Sterling took the first on Dec 30 (decision 1)**, accepting what is still over:\n")
     P(f"1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended "
       f"set is {rng(a_lo - g_sup + both, a_hi - g_sup + both)} ({over(a_lo - g_sup + both, cap)} to "
       f"{over(a_hi - g_sup + both, cap)}); the supplies in the recommended cuts are counted once.")

@@ -1,0 +1,4190 @@
+{
+ "bench": {
+  "loads_note": "500 N down 10 mm in from the front edge every 100 mm; leans on the lid passed to the posts by statics; pushes 250 N at the top's front edge center",
+  "post_feet_world": [
+   [
+    247.0,
+    178.35
+   ],
+   [
+    247.0,
+    -88.35
+   ],
+   [
+    -303.0,
+    -88.35
+   ],
+   [
+    -303.0,
+    178.35
+   ]
+  ],
+  "variants": {
+   "modeled: Global 606987BL, 1-3/4 in. maple, 36 in., anchored": {
+    "variant": {
+     "top_t": 44.449999999999996,
+     "top": "maple",
+     "height": 914.4,
+     "aprons": true,
+     "base": "anchored"
+    },
+    "nodes": 9647,
+    "elements": 3378,
+    "cases": [
+     {
+      "case": "edge -816",
+      "post_feet_dz_mm": [
+       0.0027,
+       0.0026,
+       0.0041,
+       0.0042
+      ],
+      "twist_mm": -0.0,
+      "dz_under_load_mm": -0.0616,
+      "x_mm": -816.0
+     },
+     {
+      "case": "edge -716",
+      "post_feet_dz_mm": [
+       -0.0062,
+       -0.0153,
+       -0.0166,
+       -0.0053
+      ],
+      "twist_mm": -0.0022,
+      "dz_under_load_mm": -0.0551,
+      "x_mm": -716.0
+     },
+     {
+      "case": "edge -616",
+      "post_feet_dz_mm": [
+       -0.0148,
+       -0.034,
+       -0.0369,
+       -0.014
+      ],
+      "twist_mm": -0.0037,
+      "dz_under_load_mm": -0.0862,
+      "x_mm": -616.0
+     },
+     {
+      "case": "edge -516",
+      "post_feet_dz_mm": [
+       -0.0232,
+       -0.0532,
+       -0.0562,
+       -0.0219
+      ],
+      "twist_mm": -0.0043,
+      "dz_under_load_mm": -0.1297,
+      "x_mm": -516.0
+     },
+     {
+      "case": "edge -416",
+      "post_feet_dz_mm": [
+       -0.0312,
+       -0.0719,
+       -0.0735,
+       -0.0291
+      ],
+      "twist_mm": -0.0038,
+      "dz_under_load_mm": -0.1768,
+      "x_mm": -416.0
+     },
+     {
+      "case": "edge -316",
+      "post_feet_dz_mm": [
+       -0.0397,
+       -0.0922,
+       -0.0902,
+       -0.0362
+      ],
+      "twist_mm": -0.0015,
+      "dz_under_load_mm": -0.2352,
+      "x_mm": -316.0
+     },
+     {
+      "case": "edge -216",
+      "post_feet_dz_mm": [
+       -0.0457,
+       -0.1072,
+       -0.1004,
+       -0.0408
+      ],
+      "twist_mm": 0.002,
+      "dz_under_load_mm": -0.2687,
+      "x_mm": -216.0
+     },
+     {
+      "case": "edge -116",
+      "post_feet_dz_mm": [
+       -0.0498,
+       -0.118,
+       -0.1057,
+       -0.0436
+      ],
+      "twist_mm": 0.0061,
+      "dz_under_load_mm": -0.2947,
+      "x_mm": -116.0
+     },
+     {
+      "case": "edge -16",
+      "post_feet_dz_mm": [
+       -0.0521,
+       -0.1247,
+       -0.1068,
+       -0.0447
+      ],
+      "twist_mm": 0.0105,
+      "dz_under_load_mm": -0.3081,
+      "x_mm": -16.0
+     },
+     {
+      "case": "edge 84",
+      "post_feet_dz_mm": [
+       -0.0525,
+       -0.1269,
+       -0.1038,
+       -0.0441
+      ],
+      "twist_mm": 0.0146,
+      "dz_under_load_mm": -0.3081,
+      "x_mm": 84.0
+     },
+     {
+      "case": "edge 184",
+      "post_feet_dz_mm": [
+       -0.051,
+       -0.1241,
+       -0.0972,
+       -0.0419
+      ],
+      "twist_mm": 0.0177,
+      "dz_under_load_mm": -0.2946,
+      "x_mm": 184.0
+     },
+     {
+      "case": "edge 284",
+      "post_feet_dz_mm": [
+       -0.0475,
+       -0.1163,
+       -0.0875,
+       -0.0382
+      ],
+      "twist_mm": 0.0195,
+      "dz_under_load_mm": -0.2687,
+      "x_mm": 284.0
+     },
+     {
+      "case": "edge 384",
+      "post_feet_dz_mm": [
+       -0.0422,
+       -0.1039,
+       -0.0754,
+       -0.0333
+      ],
+      "twist_mm": 0.0196,
+      "dz_under_load_mm": -0.2323,
+      "x_mm": 384.0
+     },
+     {
+      "case": "edge 484",
+      "post_feet_dz_mm": [
+       -0.0355,
+       -0.0875,
+       -0.0614,
+       -0.0274
+      ],
+      "twist_mm": 0.018,
+      "dz_under_load_mm": -0.1885,
+      "x_mm": 484.0
+     },
+     {
+      "case": "edge 584",
+      "post_feet_dz_mm": [
+       -0.0274,
+       -0.068,
+       -0.0463,
+       -0.0208
+      ],
+      "twist_mm": 0.015,
+      "dz_under_load_mm": -0.1414,
+      "x_mm": 584.0
+     },
+     {
+      "case": "edge 684",
+      "post_feet_dz_mm": [
+       -0.0185,
+       -0.0464,
+       -0.0308,
+       -0.0139
+      ],
+      "twist_mm": 0.0109,
+      "dz_under_load_mm": -0.0963,
+      "x_mm": 684.0
+     },
+     {
+      "case": "edge 784",
+      "post_feet_dz_mm": [
+       -0.009,
+       -0.024,
+       -0.0157,
+       -0.0068
+      ],
+      "twist_mm": 0.0062,
+      "dz_under_load_mm": -0.061,
+      "x_mm": 784.0
+     },
+     {
+      "case": "edge 884",
+      "post_feet_dz_mm": [
+       0.0013,
+       -0.0017,
+       -0.0014,
+       0.0002
+      ],
+      "twist_mm": 0.0013,
+      "dz_under_load_mm": -0.0543,
+      "x_mm": 884.0
+     },
+     {
+      "case": "on the lid, centered",
+      "post_feet_dz_mm": [
+       -0.1311,
+       -0.1872,
+       -0.1701,
+       -0.1171
+      ],
+      "twist_mm": 0.003,
+      "dz_under_load_mm": -0.1872,
+      "x_mm": 247.0
+     },
+     {
+      "case": "on the lid's front corner",
+      "post_feet_dz_mm": [
+       -0.1554,
+       -0.2437,
+       -0.1307,
+       -0.107
+      ],
+      "twist_mm": 0.0647,
+      "dz_under_load_mm": -0.2437,
+      "x_mm": 247.0
+     },
+     {
+      "case": "300 N on the rim, front to back",
+      "post_feet_dz_mm": [
+       -0.0715,
+       0.0552,
+       0.0517,
+       -0.0678
+      ],
+      "twist_mm": -0.0071,
+      "sway_mm": 0.1732
+     },
+     {
+      "case": "300 N on the rim, sideways",
+      "post_feet_dz_mm": [
+       -0.0377,
+       -0.0339,
+       0.0171,
+       0.021
+      ],
+      "twist_mm": -0.0076,
+      "sway_mm": 0.1665
+     },
+     {
+      "case": "push 250 N sideways at the top",
+      "post_feet_dz_mm": [
+       0.0029,
+       0.003,
+       -0.0045,
+       -0.0039
+      ],
+      "twist_mm": -0.0007,
+      "sway_mm": 0.172
+     },
+     {
+      "case": "push 250 N front to back at the top",
+      "post_feet_dz_mm": [
+       0.0001,
+       0.0005,
+       -0.0001,
+       0.0004
+      ],
+      "twist_mm": -0.001,
+      "sway_mm": 0.1665
+     }
+    ],
+    "max_twist_edge_mm": 0.0196,
+    "max_twist_edge_at_x": 384.0,
+    "edge_dz_near_posts_mm": -0.2687,
+    "ratio_twist_to_edge_dz": 0.07294380349832527
+   },
+   "the same at 30 in. (wheels off), on its feet, not anchored": {
+    "variant": {
+     "top_t": 44.449999999999996,
+     "top": "maple",
+     "height": 762.0,
+     "aprons": true,
+     "base": "pinned"
+    },
+    "nodes": 9631,
+    "elements": 3370,
+    "cases": [
+     {
+      "case": "edge -816",
+      "post_feet_dz_mm": [
+       0.0026,
+       0.0027,
+       0.0043,
+       0.004
+      ],
+      "twist_mm": 0.0002,
+      "dz_under_load_mm": -0.0603,
+      "x_mm": -816.0
+     },
+     {
+      "case": "edge -716",
+      "post_feet_dz_mm": [
+       -0.0054,
+       -0.0136,
+       -0.0151,
+       -0.0048
+      ],
+      "twist_mm": -0.0021,
+      "dz_under_load_mm": -0.0535,
+      "x_mm": -716.0
+     },
+     {
+      "case": "edge -616",
+      "post_feet_dz_mm": [
+       -0.0132,
+       -0.0309,
+       -0.0343,
+       -0.0129
+      ],
+      "twist_mm": -0.0038,
+      "dz_under_load_mm": -0.0835,
+      "x_mm": -616.0
+     },
+     {
+      "case": "edge -516",
+      "post_feet_dz_mm": [
+       -0.021,
+       -0.0489,
+       -0.0527,
+       -0.0203
+      ],
+      "twist_mm": -0.0045,
+      "dz_under_load_mm": -0.1255,
+      "x_mm": -516.0
+     },
+     {
+      "case": "edge -416",
+      "post_feet_dz_mm": [
+       -0.0285,
+       -0.0667,
+       -0.0692,
+       -0.027
+      ],
+      "twist_mm": -0.004,
+      "dz_under_load_mm": -0.1709,
+      "x_mm": -416.0
+     },
+     {
+      "case": "edge -316",
+      "post_feet_dz_mm": [
+       -0.0365,
+       -0.0861,
+       -0.0851,
+       -0.0337
+      ],
+      "twist_mm": -0.0018,
+      "dz_under_load_mm": -0.2272,
+      "x_mm": -316.0
+     },
+     {
+      "case": "edge -216",
+      "post_feet_dz_mm": [
+       -0.0422,
+       -0.1006,
+       -0.0947,
+       -0.038
+      ],
+      "twist_mm": 0.0017,
+      "dz_under_load_mm": -0.2592,
+      "x_mm": -216.0
+     },
+     {
+      "case": "edge -116",
+      "post_feet_dz_mm": [
+       -0.0461,
+       -0.1111,
+       -0.0997,
+       -0.0405
+      ],
+      "twist_mm": 0.0058,
+      "dz_under_load_mm": -0.2841,
+      "x_mm": -116.0
+     },
+     {
+      "case": "edge -16",
+      "post_feet_dz_mm": [
+       -0.0484,
+       -0.1177,
+       -0.1006,
+       -0.0415
+      ],
+      "twist_mm": 0.0102,
+      "dz_under_load_mm": -0.2971,
+      "x_mm": -16.0
+     },
+     {
+      "case": "edge 84",
+      "post_feet_dz_mm": [
+       -0.0488,
+       -0.1198,
+       -0.0976,
+       -0.0409
+      ],
+      "twist_mm": 0.0143,
+      "dz_under_load_mm": -0.2971,
+      "x_mm": 84.0
+     },
+     {
+      "case": "edge 184",
+      "post_feet_dz_mm": [
+       -0.0474,
+       -0.1172,
+       -0.0911,
+       -0.0387
+      ],
+      "twist_mm": 0.0174,
+      "dz_under_load_mm": -0.2841,
+      "x_mm": 184.0
+     },
+     {
+      "case": "edge 284",
+      "post_feet_dz_mm": [
+       -0.0441,
+       -0.1098,
+       -0.0817,
+       -0.0352
+      ],
+      "twist_mm": 0.0192,
+      "dz_under_load_mm": -0.2592,
+      "x_mm": 284.0
+     },
+     {
+      "case": "edge 384",
+      "post_feet_dz_mm": [
+       -0.0392,
+       -0.098,
+       -0.07,
+       -0.0305
+      ],
+      "twist_mm": 0.0193,
+      "dz_under_load_mm": -0.2242,
+      "x_mm": 384.0
+     },
+     {
+      "case": "edge 484",
+      "post_feet_dz_mm": [
+       -0.0328,
+       -0.0823,
+       -0.0566,
+       -0.0249
+      ],
+      "twist_mm": 0.0178,
+      "dz_under_load_mm": -0.1821,
+      "x_mm": 484.0
+     },
+     {
+      "case": "edge 584",
+      "post_feet_dz_mm": [
+       -0.0253,
+       -0.0636,
+       -0.0423,
+       -0.0187
+      ],
+      "twist_mm": 0.0148,
+      "dz_under_load_mm": -0.1367,
+      "x_mm": 584.0
+     },
+     {
+      "case": "edge 684",
+      "post_feet_dz_mm": [
+       -0.017,
+       -0.0431,
+       -0.0278,
+       -0.0123
+      ],
+      "twist_mm": 0.0107,
+      "dz_under_load_mm": -0.0933,
+      "x_mm": 684.0
+     },
+     {
+      "case": "edge 784",
+      "post_feet_dz_mm": [
+       -0.0081,
+       -0.022,
+       -0.0139,
+       -0.0059
+      ],
+      "twist_mm": 0.006,
+      "dz_under_load_mm": -0.0592,
+      "x_mm": 784.0
+     },
+     {
+      "case": "edge 884",
+      "post_feet_dz_mm": [
+       0.0013,
+       -0.0012,
+       -0.001,
+       0.0004
+      ],
+      "twist_mm": 0.0011,
+      "dz_under_load_mm": -0.053,
+      "x_mm": 884.0
+     },
+     {
+      "case": "on the lid, centered",
+      "post_feet_dz_mm": [
+       -0.1251,
+       -0.1827,
+       -0.1659,
+       -0.1119
+      ],
+      "twist_mm": 0.0036,
+      "dz_under_load_mm": -0.1827,
+      "x_mm": 247.0
+     },
+     {
+      "case": "on the lid's front corner",
+      "post_feet_dz_mm": [
+       -0.1511,
+       -0.2381,
+       -0.1258,
+       -0.1034
+      ],
+      "twist_mm": 0.0646,
+      "dz_under_load_mm": -0.2381,
+      "x_mm": 247.0
+     },
+     {
+      "case": "300 N on the rim, front to back",
+      "post_feet_dz_mm": [
+       -0.0708,
+       0.0536,
+       0.0503,
+       -0.0671
+      ],
+      "twist_mm": -0.007,
+      "sway_mm": 0.2236
+     },
+     {
+      "case": "300 N on the rim, sideways",
+      "post_feet_dz_mm": [
+       -0.036,
+       -0.0321,
+       0.0148,
+       0.0189
+      ],
+      "twist_mm": -0.008,
+      "sway_mm": 0.282
+     },
+     {
+      "case": "push 250 N sideways at the top",
+      "post_feet_dz_mm": [
+       0.0043,
+       0.0054,
+       -0.008,
+       -0.0065
+      ],
+      "twist_mm": -0.0027,
+      "sway_mm": 0.2944
+     },
+     {
+      "case": "push 250 N front to back at the top",
+      "post_feet_dz_mm": [
+       0.0002,
+       0.0003,
+       -0.0004,
+       0.0005
+      ],
+      "twist_mm": -0.0011,
+      "sway_mm": 0.2098
+     }
+    ],
+    "max_twist_edge_mm": 0.0193,
+    "max_twist_edge_at_x": 384.0,
+    "edge_dz_near_posts_mm": -0.2592,
+    "ratio_twist_to_edge_dz": 0.07445987654320989
+   },
+   "1-1/4 in. maple, 34 in., on its feet": {
+    "variant": {
+     "top_t": 31.75,
+     "top": "maple",
+     "height": 863.5999999999999,
+     "aprons": true,
+     "base": "pinned"
+    },
+    "nodes": 9639,
+    "elements": 3374,
+    "cases": [
+     {
+      "case": "edge -816",
+      "post_feet_dz_mm": [
+       0.0039,
+       0.0049,
+       0.0077,
+       0.0059
+      ],
+      "twist_mm": 0.0007,
+      "dz_under_load_mm": -0.1038,
+      "x_mm": -816.0
+     },
+     {
+      "case": "edge -716",
+      "post_feet_dz_mm": [
+       -0.006,
+       -0.0164,
+       -0.0196,
+       -0.0066
+      ],
+      "twist_mm": -0.0026,
+      "dz_under_load_mm": -0.0813,
+      "x_mm": -716.0
+     },
+     {
+      "case": "edge -616",
+      "post_feet_dz_mm": [
+       -0.0159,
+       -0.0397,
+       -0.0465,
+       -0.0177
+      ],
+      "twist_mm": -0.005,
+      "dz_under_load_mm": -0.1219,
+      "x_mm": -616.0
+     },
+     {
+      "case": "edge -516",
+      "post_feet_dz_mm": [
+       -0.026,
+       -0.0644,
+       -0.0723,
+       -0.0278
+      ],
+      "twist_mm": -0.0061,
+      "dz_under_load_mm": -0.1802,
+      "x_mm": -516.0
+     },
+     {
+      "case": "edge -416",
+      "post_feet_dz_mm": [
+       -0.0358,
+       -0.0893,
+       -0.0957,
+       -0.0367
+      ],
+      "twist_mm": -0.0056,
+      "dz_under_load_mm": -0.2441,
+      "x_mm": -416.0
+     },
+     {
+      "case": "edge -316",
+      "post_feet_dz_mm": [
+       -0.0466,
+       -0.117,
+       -0.1181,
+       -0.0453
+      ],
+      "twist_mm": -0.0023,
+      "dz_under_load_mm": -0.321,
+      "x_mm": -316.0
+     },
+     {
+      "case": "edge -216",
+      "post_feet_dz_mm": [
+       -0.0544,
+       -0.138,
+       -0.1315,
+       -0.0508
+      ],
+      "twist_mm": 0.0028,
+      "dz_under_load_mm": -0.3696,
+      "x_mm": -216.0
+     },
+     {
+      "case": "edge -116",
+      "post_feet_dz_mm": [
+       -0.06,
+       -0.1534,
+       -0.1382,
+       -0.0538
+      ],
+      "twist_mm": 0.009,
+      "dz_under_load_mm": -0.4053,
+      "x_mm": -116.0
+     },
+     {
+      "case": "edge -16",
+      "post_feet_dz_mm": [
+       -0.0633,
+       -0.1632,
+       -0.1389,
+       -0.0546
+      ],
+      "twist_mm": 0.0156,
+      "dz_under_load_mm": -0.4238,
+      "x_mm": -16.0
+     },
+     {
+      "case": "edge 84",
+      "post_feet_dz_mm": [
+       -0.0642,
+       -0.1667,
+       -0.1341,
+       -0.0533
+      ],
+      "twist_mm": 0.0217,
+      "dz_under_load_mm": -0.4238,
+      "x_mm": 84.0
+     },
+     {
+      "case": "edge 184",
+      "post_feet_dz_mm": [
+       -0.0626,
+       -0.1633,
+       -0.1243,
+       -0.05
+      ],
+      "twist_mm": 0.0263,
+      "dz_under_load_mm": -0.4053,
+      "x_mm": 184.0
+     },
+     {
+      "case": "edge 284",
+      "post_feet_dz_mm": [
+       -0.0584,
+       -0.1529,
+       -0.1105,
+       -0.0448
+      ],
+      "twist_mm": 0.0288,
+      "dz_under_load_mm": -0.3696,
+      "x_mm": 284.0
+     },
+     {
+      "case": "edge 384",
+      "post_feet_dz_mm": [
+       -0.052,
+       -0.136,
+       -0.0936,
+       -0.0383
+      ],
+      "twist_mm": 0.0286,
+      "dz_under_load_mm": -0.3197,
+      "x_mm": 384.0
+     },
+     {
+      "case": "edge 484",
+      "post_feet_dz_mm": [
+       -0.0436,
+       -0.1135,
+       -0.0747,
+       -0.0307
+      ],
+      "twist_mm": 0.026,
+      "dz_under_load_mm": -0.26,
+      "x_mm": 484.0
+     },
+     {
+      "case": "edge 584",
+      "post_feet_dz_mm": [
+       -0.0336,
+       -0.0869,
+       -0.0548,
+       -0.0226
+      ],
+      "twist_mm": 0.0212,
+      "dz_under_load_mm": -0.196,
+      "x_mm": 584.0
+     },
+     {
+      "case": "edge 684",
+      "post_feet_dz_mm": [
+       -0.0224,
+       -0.058,
+       -0.0351,
+       -0.0144
+      ],
+      "twist_mm": 0.0149,
+      "dz_under_load_mm": -0.1354,
+      "x_mm": 684.0
+     },
+     {
+      "case": "edge 784",
+      "post_feet_dz_mm": [
+       -0.0106,
+       -0.0287,
+       -0.0167,
+       -0.0065
+      ],
+      "twist_mm": 0.0079,
+      "dz_under_load_mm": -0.0887,
+      "x_mm": 784.0
+     },
+     {
+      "case": "edge 884",
+      "post_feet_dz_mm": [
+       0.0023,
+       0.0001,
+       -0.0002,
+       0.001
+      ],
+      "twist_mm": 0.001,
+      "dz_under_load_mm": -0.086,
+      "x_mm": 884.0
+     },
+     {
+      "case": "on the lid, centered",
+      "post_feet_dz_mm": [
+       -0.2224,
+       -0.3248,
+       -0.2942,
+       -0.1968
+      ],
+      "twist_mm": 0.005,
+      "dz_under_load_mm": -0.3248,
+      "x_mm": 247.0
+     },
+     {
+      "case": "on the lid's front corner",
+      "post_feet_dz_mm": [
+       -0.2726,
+       -0.4402,
+       -0.2095,
+       -0.1724
+      ],
+      "twist_mm": 0.1305,
+      "dz_under_load_mm": -0.4402,
+      "x_mm": 247.0
+     },
+     {
+      "case": "300 N on the rim, front to back",
+      "post_feet_dz_mm": [
+       -0.1516,
+       0.0986,
+       0.0929,
+       -0.1421
+      ],
+      "twist_mm": -0.0152,
+      "sway_mm": 0.3181
+     },
+     {
+      "case": "300 N on the rim, sideways",
+      "post_feet_dz_mm": [
+       -0.0778,
+       -0.067,
+       0.0346,
+       0.0439
+      ],
+      "twist_mm": -0.0201,
+      "sway_mm": 0.4205
+     },
+     {
+      "case": "push 250 N sideways at the top",
+      "post_feet_dz_mm": [
+       0.0088,
+       0.0103,
+       -0.0155,
+       -0.0134
+      ],
+      "twist_mm": -0.0035,
+      "sway_mm": 0.4351
+     },
+     {
+      "case": "push 250 N front to back at the top",
+      "post_feet_dz_mm": [
+       0.001,
+       -0.0009,
+       -0.0019,
+       0.0015
+      ],
+      "twist_mm": -0.0014,
+      "sway_mm": 0.2893
+     }
+    ],
+    "max_twist_edge_mm": 0.0288,
+    "max_twist_edge_at_x": 284.0,
+    "edge_dz_near_posts_mm": -0.3696,
+    "ratio_twist_to_edge_dz": 0.07792207792207792
+   },
+   "1-1/8 in. laminate on board, no aprons, 30 in., on its feet": {
+    "variant": {
+     "top_t": 28.575,
+     "top": "board",
+     "height": 762.0,
+     "aprons": false,
+     "base": "pinned"
+    },
+    "nodes": 9631,
+    "elements": 3160,
+    "cases": [
+     {
+      "case": "edge -816",
+      "post_feet_dz_mm": [
+       0.0558,
+       0.0605,
+       0.1018,
+       0.093
+      ],
+      "twist_mm": 0.0041,
+      "dz_under_load_mm": -0.1254,
+      "x_mm": -816.0
+     },
+     {
+      "case": "edge -716",
+      "post_feet_dz_mm": [
+       -0.2493,
+       -0.3471,
+       -0.4624,
+       -0.2858
+      ],
+      "twist_mm": -0.0788,
+      "dz_under_load_mm": -0.3838,
+      "x_mm": -716.0
+     },
+     {
+      "case": "edge -616",
+      "post_feet_dz_mm": [
+       -0.676,
+       -0.9242,
+       -1.2178,
+       -0.7832
+      ],
+      "twist_mm": -0.1864,
+      "dz_under_load_mm": -1.2335,
+      "x_mm": -616.0
+     },
+     {
+      "case": "edge -516",
+      "post_feet_dz_mm": [
+       -1.1595,
+       -1.5839,
+       -2.0163,
+       -1.3074
+      ],
+      "twist_mm": -0.2844,
+      "dz_under_load_mm": -2.4189,
+      "x_mm": -516.0
+     },
+     {
+      "case": "edge -416",
+      "post_feet_dz_mm": [
+       -1.6547,
+       -2.2688,
+       -2.7486,
+       -1.7932
+      ],
+      "twist_mm": -0.3413,
+      "dz_under_load_mm": -3.7285,
+      "x_mm": -416.0
+     },
+     {
+      "case": "edge -316",
+      "post_feet_dz_mm": [
+       -2.2149,
+       -3.0617,
+       -3.4238,
+       -2.2629
+      ],
+      "twist_mm": -0.3141,
+      "dz_under_load_mm": -5.2252,
+      "x_mm": -316.0
+     },
+     {
+      "case": "edge -216",
+      "post_feet_dz_mm": [
+       -2.6425,
+       -3.69,
+       -3.7778,
+       -2.5428
+      ],
+      "twist_mm": -0.1875,
+      "dz_under_load_mm": -6.3166,
+      "x_mm": -216.0
+     },
+     {
+      "case": "edge -116",
+      "post_feet_dz_mm": [
+       -2.9598,
+       -4.183,
+       -3.8999,
+       -2.679
+      ],
+      "twist_mm": 0.0023,
+      "dz_under_load_mm": -7.0525,
+      "x_mm": -116.0
+     },
+     {
+      "case": "edge -16",
+      "post_feet_dz_mm": [
+       -3.1664,
+       -4.5367,
+       -3.8397,
+       -2.6913
+      ],
+      "twist_mm": 0.2219,
+      "dz_under_load_mm": -7.4354,
+      "x_mm": -16.0
+     },
+     {
+      "case": "edge 84",
+      "post_feet_dz_mm": [
+       -3.2418,
+       -4.7105,
+       -3.6295,
+       -2.5898
+      ],
+      "twist_mm": 0.4289,
+      "dz_under_load_mm": -7.4354,
+      "x_mm": 84.0
+     },
+     {
+      "case": "edge 184",
+      "post_feet_dz_mm": [
+       -3.1726,
+       -4.6651,
+       -3.3003,
+       -2.3902
+      ],
+      "twist_mm": 0.5823,
+      "dz_under_load_mm": -7.0525,
+      "x_mm": 184.0
+     },
+     {
+      "case": "edge 284",
+      "post_feet_dz_mm": [
+       -2.9559,
+       -4.377,
+       -2.8805,
+       -2.111
+      ],
+      "twist_mm": 0.6516,
+      "dz_under_load_mm": -6.3166,
+      "x_mm": 284.0
+     },
+     {
+      "case": "edge 384",
+      "post_feet_dz_mm": [
+       -2.6014,
+       -3.8578,
+       -2.3966,
+       -1.7722
+      ],
+      "twist_mm": 0.6319,
+      "dz_under_load_mm": -5.2872,
+      "x_mm": 384.0
+     },
+     {
+      "case": "edge 484",
+      "post_feet_dz_mm": [
+       -2.1323,
+       -3.1555,
+       -1.8743,
+       -1.3947
+      ],
+      "twist_mm": 0.5436,
+      "dz_under_load_mm": -4.0548,
+      "x_mm": 484.0
+     },
+     {
+      "case": "edge 584",
+      "post_feet_dz_mm": [
+       -1.5832,
+       -2.3365,
+       -1.3398,
+       -1.0005
+      ],
+      "twist_mm": 0.414,
+      "dz_under_load_mm": -2.7419,
+      "x_mm": 584.0
+     },
+     {
+      "case": "edge 684",
+      "post_feet_dz_mm": [
+       -0.9997,
+       -1.4756,
+       -0.8224,
+       -0.6141
+      ],
+      "twist_mm": 0.2676,
+      "dz_under_load_mm": -1.5075,
+      "x_mm": 684.0
+     },
+     {
+      "case": "edge 784",
+      "post_feet_dz_mm": [
+       -0.442,
+       -0.6622,
+       -0.3607,
+       -0.2666
+      ],
+      "twist_mm": 0.1261,
+      "dz_under_load_mm": -0.5515,
+      "x_mm": 784.0
+     },
+     {
+      "case": "edge 884",
+      "post_feet_dz_mm": [
+       -0.0,
+       -0.0268,
+       -0.0172,
+       -0.0065
+      ],
+      "twist_mm": 0.0161,
+      "dz_under_load_mm": -0.1188,
+      "x_mm": 884.0
+     },
+     {
+      "case": "on the lid, centered",
+      "post_feet_dz_mm": [
+       -2.9441,
+       -3.473,
+       -3.0103,
+       -2.5531
+      ],
+      "twist_mm": 0.0717,
+      "dz_under_load_mm": -3.473,
+      "x_mm": 247.0
+     },
+     {
+      "case": "on the lid's front corner",
+      "post_feet_dz_mm": [
+       -3.4536,
+       -4.1664,
+       -2.7797,
+       -2.4417
+      ],
+      "twist_mm": 0.3748,
+      "dz_under_load_mm": -4.1664,
+      "x_mm": 247.0
+     },
+     {
+      "case": "300 N on the rim, front to back",
+      "post_feet_dz_mm": [
+       -0.3025,
+       0.5155,
+       0.4514,
+       -0.2803
+      ],
+      "twist_mm": -0.0863,
+      "sway_mm": 0.6868
+     },
+     {
+      "case": "300 N on the rim, sideways",
+      "post_feet_dz_mm": [
+       -0.4831,
+       -0.5043,
+       0.0644,
+       0.0656
+      ],
+      "twist_mm": 0.02,
+      "sway_mm": 1.1475
+     },
+     {
+      "case": "push 250 N sideways at the top",
+      "post_feet_dz_mm": [
+       0.0507,
+       0.0555,
+       -0.0853,
+       -0.0777
+      ],
+      "twist_mm": -0.0124,
+      "sway_mm": 1.2007
+     },
+     {
+      "case": "push 250 N front to back at the top",
+      "post_feet_dz_mm": [
+       -0.0005,
+       0.0018,
+       0.0002,
+       0.0003
+      ],
+      "twist_mm": -0.0024,
+      "sway_mm": 0.5886
+     }
+    ],
+    "max_twist_edge_mm": 0.6516,
+    "max_twist_edge_at_x": 284.0,
+    "edge_dz_near_posts_mm": -6.3166,
+    "ratio_twist_to_edge_dz": 0.10315676154893454
+   }
+  }
+ },
+ "box": {
+  "preload_N": 3000.0,
+  "k_bolt_N_per_mm": 150000.0,
+  "rails": "30-3030 as beams, E 69 GPa, I 2.79 cm4, pinned on the posts at Y = -+275 mm, torsionally rigid; the posts' tops moved by the twist",
+  "cases": {
+   "lid open: preloaded, posts level": {
+    "screw_N": [
+     3000.0,
+     3000.0,
+     3000.0,
+     3000.0
+    ],
+    "screw_change_N": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "screw_shear_N": [
+     7.1,
+     7.1,
+     8.2,
+     8.2
+    ],
+    "pad_contact_N": [
+     3048.5,
+     3048.5,
+     3054.0,
+     3054.0
+    ],
+    "bearing_nodes": [
+     97,
+     97,
+     94,
+     94
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     2.3,
+     2.3,
+     2.4,
+     2.4
+    ],
+    "seat_plane_residual_um": 0.0,
+    "floor_flatness_pv_um": 85.6,
+    "max_vm_tub_away_from_feet_MPa": 7.6,
+    "max_vm_tub_away_from_feet_at": [
+     -92.9,
+     -139.9,
+     0.9
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 2.95,
+    "washer_out_of_flat_um_max": 0.75
+   },
+   "lid open: twist +0.05 mm": {
+    "screw_N": [
+     2999.8,
+     2999.7,
+     3000.1,
+     2999.3
+    ],
+    "screw_change_N": [
+     -0.2,
+     -0.3,
+     0.1,
+     -0.7
+    ],
+    "screw_shear_N": [
+     9.2,
+     4.6,
+     10.5,
+     5.8
+    ],
+    "pad_contact_N": [
+     3090.9,
+     3004.4,
+     3098.0,
+     3010.7
+    ],
+    "bearing_nodes": [
+     90,
+     72,
+     94,
+     73
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     2.8,
+     1.7,
+     3.0,
+     1.9
+    ],
+    "seat_plane_residual_um": 1.0,
+    "floor_flatness_pv_um": 89.8,
+    "max_vm_tub_away_from_feet_MPa": 7.7,
+    "max_vm_tub_away_from_feet_at": [
+     -92.9,
+     -139.9,
+     0.9
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 3.84,
+    "washer_out_of_flat_um_max": 0.8
+   },
+   "lid open: twist -0.05 mm": {
+    "screw_N": [
+     2999.7,
+     2999.8,
+     2999.3,
+     3000.1
+    ],
+    "screw_change_N": [
+     -0.3,
+     -0.2,
+     -0.7,
+     0.1
+    ],
+    "screw_shear_N": [
+     4.6,
+     9.2,
+     5.8,
+     10.5
+    ],
+    "pad_contact_N": [
+     3004.4,
+     3090.9,
+     3010.7,
+     3098.0
+    ],
+    "bearing_nodes": [
+     72,
+     90,
+     73,
+     94
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     1.7,
+     2.8,
+     1.9,
+     3.0
+    ],
+    "seat_plane_residual_um": 1.0,
+    "floor_flatness_pv_um": 89.8,
+    "max_vm_tub_away_from_feet_MPa": 7.7,
+    "max_vm_tub_away_from_feet_at": [
+     -92.9,
+     139.9,
+     0.9
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 3.84,
+    "washer_out_of_flat_um_max": 0.8
+   },
+   "lid open: twist +0.10 mm": {
+    "screw_N": [
+     3000.0,
+     2998.1,
+     3000.5,
+     2998.4
+    ],
+    "screw_change_N": [
+     -0.0,
+     -1.9,
+     0.5,
+     -1.6
+    ],
+    "screw_shear_N": [
+     11.4,
+     2.5,
+     12.7,
+     3.9
+    ],
+    "pad_contact_N": [
+     3131.7,
+     2961.8,
+     3139.4,
+     2969.2
+    ],
+    "bearing_nodes": [
+     87,
+     63,
+     88,
+     67
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     3.4,
+     1.6,
+     3.6,
+     1.8
+    ],
+    "seat_plane_residual_um": 2.1,
+    "floor_flatness_pv_um": 94.0,
+    "max_vm_tub_away_from_feet_MPa": 8.1,
+    "max_vm_tub_away_from_feet_at": [
+     -138.1,
+     -160.0,
+     0.9
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 4.67,
+    "washer_out_of_flat_um_max": 0.88
+   },
+   "lid open: twist -0.10 mm": {
+    "screw_N": [
+     2998.1,
+     3000.0,
+     2998.4,
+     3000.5
+    ],
+    "screw_change_N": [
+     -1.9,
+     -0.0,
+     -1.6,
+     0.5
+    ],
+    "screw_shear_N": [
+     2.5,
+     11.4,
+     3.9,
+     12.7
+    ],
+    "pad_contact_N": [
+     2961.8,
+     3131.7,
+     2969.2,
+     3139.4
+    ],
+    "bearing_nodes": [
+     63,
+     87,
+     67,
+     88
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     1.6,
+     3.4,
+     1.8,
+     3.6
+    ],
+    "seat_plane_residual_um": 2.1,
+    "floor_flatness_pv_um": 94.0,
+    "max_vm_tub_away_from_feet_MPa": 8.1,
+    "max_vm_tub_away_from_feet_at": [
+     -138.1,
+     160.0,
+     0.9
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 4.67,
+    "washer_out_of_flat_um_max": 0.88
+   },
+   "lid open: twist +0.20 mm": {
+    "screw_N": [
+     3000.7,
+     2996.0,
+     3001.4,
+     2996.2
+    ],
+    "screw_change_N": [
+     0.7,
+     -4.0,
+     1.4,
+     -3.8
+    ],
+    "screw_shear_N": [
+     15.6,
+     4.2,
+     16.9,
+     4.1
+    ],
+    "pad_contact_N": [
+     3210.9,
+     2880.6,
+     3219.3,
+     2888.6
+    ],
+    "bearing_nodes": [
+     88,
+     63,
+     87,
+     61
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     4.5,
+     4.8,
+     4.6,
+     4.9
+    ],
+    "seat_plane_residual_um": 4.5,
+    "floor_flatness_pv_um": 102.1,
+    "max_vm_tub_away_from_feet_MPa": 10.4,
+    "max_vm_tub_away_from_feet_at": [
+     -119.2,
+     160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 6.14,
+    "washer_out_of_flat_um_max": 1.02
+   },
+   "lid open: twist -0.20 mm": {
+    "screw_N": [
+     2996.0,
+     3000.7,
+     2996.2,
+     3001.4
+    ],
+    "screw_change_N": [
+     -4.0,
+     0.7,
+     -3.8,
+     1.4
+    ],
+    "screw_shear_N": [
+     4.2,
+     15.6,
+     4.1,
+     16.9
+    ],
+    "pad_contact_N": [
+     2880.6,
+     3210.9,
+     2888.6,
+     3219.3
+    ],
+    "bearing_nodes": [
+     63,
+     88,
+     61,
+     87
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     4.8,
+     4.5,
+     4.9,
+     4.6
+    ],
+    "seat_plane_residual_um": 4.5,
+    "floor_flatness_pv_um": 102.1,
+    "max_vm_tub_away_from_feet_MPa": 10.4,
+    "max_vm_tub_away_from_feet_at": [
+     -119.2,
+     -160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 6.14,
+    "washer_out_of_flat_um_max": 1.02
+   },
+   "lid open: twist +0.30 mm": {
+    "screw_N": [
+     3002.5,
+     2999.1,
+     3003.3,
+     2998.7
+    ],
+    "screw_change_N": [
+     2.5,
+     -0.9,
+     3.3,
+     -1.3
+    ],
+    "screw_shear_N": [
+     19.7,
+     8.7,
+     21.0,
+     8.1
+    ],
+    "pad_contact_N": [
+     3289.2,
+     2806.9,
+     3298.0,
+     2814.5
+    ],
+    "bearing_nodes": [
+     82,
+     63,
+     84,
+     61
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     5.6,
+     8.5,
+     5.8,
+     8.5
+    ],
+    "seat_plane_residual_um": 7.1,
+    "floor_flatness_pv_um": 110.2,
+    "max_vm_tub_away_from_feet_MPa": 15.3,
+    "max_vm_tub_away_from_feet_at": [
+     -119.2,
+     160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 7.51,
+    "washer_out_of_flat_um_max": 1.16
+   },
+   "lid open: twist -0.30 mm": {
+    "screw_N": [
+     2999.1,
+     3002.5,
+     2998.7,
+     3003.3
+    ],
+    "screw_change_N": [
+     -0.9,
+     2.5,
+     -1.3,
+     3.3
+    ],
+    "screw_shear_N": [
+     8.7,
+     19.7,
+     8.1,
+     21.0
+    ],
+    "pad_contact_N": [
+     2806.9,
+     3289.2,
+     2814.5,
+     3298.0
+    ],
+    "bearing_nodes": [
+     63,
+     82,
+     61,
+     84
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     8.5,
+     5.6,
+     8.5,
+     5.8
+    ],
+    "seat_plane_residual_um": 7.1,
+    "floor_flatness_pv_um": 110.2,
+    "max_vm_tub_away_from_feet_MPa": 15.3,
+    "max_vm_tub_away_from_feet_at": [
+     -119.2,
+     -160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 7.51,
+    "washer_out_of_flat_um_max": 1.16
+   },
+   "lid open: twist +0.50 mm": {
+    "screw_N": [
+     3010.1,
+     3025.9,
+     3010.8,
+     3024.0
+    ],
+    "screw_change_N": [
+     10.1,
+     25.9,
+     10.8,
+     24.0
+    ],
+    "screw_shear_N": [
+     27.8,
+     18.0,
+     29.2,
+     17.2
+    ],
+    "pad_contact_N": [
+     3446.4,
+     2684.0,
+     3455.2,
+     2690.2
+    ],
+    "bearing_nodes": [
+     74,
+     69,
+     77,
+     71
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     7.9,
+     17.0,
+     8.1,
+     17.0
+    ],
+    "seat_plane_residual_um": 12.5,
+    "floor_flatness_pv_um": 126.8,
+    "max_vm_tub_away_from_feet_MPa": 24.9,
+    "max_vm_tub_away_from_feet_at": [
+     -119.2,
+     160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 10.19,
+    "washer_out_of_flat_um_max": 1.46
+   },
+   "lid open: twist -0.50 mm": {
+    "screw_N": [
+     3025.9,
+     3010.1,
+     3024.0,
+     3010.8
+    ],
+    "screw_change_N": [
+     25.9,
+     10.1,
+     24.0,
+     10.8
+    ],
+    "screw_shear_N": [
+     18.0,
+     27.8,
+     17.2,
+     29.2
+    ],
+    "pad_contact_N": [
+     2684.0,
+     3446.4,
+     2690.2,
+     3455.2
+    ],
+    "bearing_nodes": [
+     69,
+     74,
+     71,
+     77
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     17.0,
+     7.9,
+     17.0,
+     8.1
+    ],
+    "seat_plane_residual_um": 12.5,
+    "floor_flatness_pv_um": 126.8,
+    "max_vm_tub_away_from_feet_MPa": 24.9,
+    "max_vm_tub_away_from_feet_at": [
+     -119.2,
+     -160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 10.19,
+    "washer_out_of_flat_um_max": 1.46
+   },
+   "lid open: twist +1.00 mm": {
+    "screw_N": [
+     3058.1,
+     3254.0,
+     3057.3,
+     3246.9
+    ],
+    "screw_change_N": [
+     58.1,
+     254.0,
+     57.3,
+     246.9
+    ],
+    "screw_shear_N": [
+     47.4,
+     40.9,
+     48.8,
+     39.9
+    ],
+    "pad_contact_N": [
+     3854.0,
+     2552.2,
+     3861.6,
+     2553.6
+    ],
+    "bearing_nodes": [
+     69,
+     57,
+     74,
+     57
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     13.9,
+     42.1,
+     14.1,
+     42.0
+    ],
+    "seat_plane_residual_um": 26.7,
+    "floor_flatness_pv_um": 167.9,
+    "max_vm_tub_away_from_feet_MPa": 48.5,
+    "max_vm_tub_away_from_feet_at": [
+     119.2,
+     160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 16.41,
+    "washer_out_of_flat_um_max": 2.63
+   },
+   "lid open: twist -1.00 mm": {
+    "screw_N": [
+     3254.0,
+     3058.1,
+     3246.9,
+     3057.3
+    ],
+    "screw_change_N": [
+     254.0,
+     58.1,
+     246.9,
+     57.3
+    ],
+    "screw_shear_N": [
+     40.9,
+     47.4,
+     39.9,
+     48.8
+    ],
+    "pad_contact_N": [
+     2552.2,
+     3854.0,
+     2553.6,
+     3861.6
+    ],
+    "bearing_nodes": [
+     57,
+     69,
+     57,
+     74
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     42.1,
+     13.9,
+     42.0,
+     14.1
+    ],
+    "seat_plane_residual_um": 26.7,
+    "floor_flatness_pv_um": 167.9,
+    "max_vm_tub_away_from_feet_MPa": 48.5,
+    "max_vm_tub_away_from_feet_at": [
+     119.2,
+     -160.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": null,
+    "washer_wedge_um_max": 16.41,
+    "washer_out_of_flat_um_max": 2.63
+   },
+   "lid closed: preloaded, posts level": {
+    "screw_N": [
+     3000.0,
+     3000.0,
+     3000.0,
+     3000.0
+    ],
+    "screw_change_N": [
+     0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "screw_shear_N": [
+     7.5,
+     7.5,
+     7.4,
+     7.4
+    ],
+    "pad_contact_N": [
+     3051.3,
+     3051.3,
+     3051.3,
+     3051.3
+    ],
+    "bearing_nodes": [
+     93,
+     93,
+     93,
+     93
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     2.3,
+     2.3,
+     2.3,
+     2.3
+    ],
+    "seat_plane_residual_um": 0.0,
+    "floor_flatness_pv_um": 84.9,
+    "max_vm_tub_away_from_feet_MPa": 7.6,
+    "max_vm_tub_away_from_feet_at": [
+     92.9,
+     139.9,
+     0.9
+    ],
+    "max_vm_lid_MPa": 2.9,
+    "washer_wedge_um_max": 2.81,
+    "washer_out_of_flat_um_max": 0.74
+   },
+   "lid closed: twist +0.05 mm": {
+    "screw_N": [
+     3000.4,
+     2999.1,
+     3000.4,
+     2999.1
+    ],
+    "screw_change_N": [
+     0.4,
+     -0.9,
+     0.4,
+     -0.9
+    ],
+    "screw_shear_N": [
+     10.9,
+     4.1,
+     10.8,
+     4.0
+    ],
+    "pad_contact_N": [
+     3118.3,
+     2983.8,
+     3118.2,
+     2983.8
+    ],
+    "bearing_nodes": [
+     95,
+     70,
+     95,
+     70
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     3.1,
+     1.6,
+     3.1,
+     1.6
+    ],
+    "seat_plane_residual_um": 1.9,
+    "floor_flatness_pv_um": 85.7,
+    "max_vm_tub_away_from_feet_MPa": 7.8,
+    "max_vm_tub_away_from_feet_at": [
+     92.9,
+     139.9,
+     0.9
+    ],
+    "max_vm_lid_MPa": 6.3,
+    "washer_wedge_um_max": 3.83,
+    "washer_out_of_flat_um_max": 0.81
+   },
+   "lid closed: twist -0.05 mm": {
+    "screw_N": [
+     2999.1,
+     3000.4,
+     2999.1,
+     3000.4
+    ],
+    "screw_change_N": [
+     -0.9,
+     0.4,
+     -0.9,
+     0.4
+    ],
+    "screw_shear_N": [
+     4.1,
+     10.9,
+     4.0,
+     10.8
+    ],
+    "pad_contact_N": [
+     2983.8,
+     3118.3,
+     2983.8,
+     3118.2
+    ],
+    "bearing_nodes": [
+     70,
+     95,
+     70,
+     95
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     1.6,
+     3.1,
+     1.6,
+     3.1
+    ],
+    "seat_plane_residual_um": 1.9,
+    "floor_flatness_pv_um": 85.7,
+    "max_vm_tub_away_from_feet_MPa": 7.8,
+    "max_vm_tub_away_from_feet_at": [
+     92.9,
+     -139.9,
+     0.9
+    ],
+    "max_vm_lid_MPa": 6.3,
+    "washer_wedge_um_max": 3.83,
+    "washer_out_of_flat_um_max": 0.81
+   },
+   "lid closed: twist +0.10 mm": {
+    "screw_N": [
+     3001.3,
+     2996.3,
+     3001.3,
+     2996.3
+    ],
+    "screw_change_N": [
+     1.3,
+     -3.7,
+     1.3,
+     -3.7
+    ],
+    "screw_shear_N": [
+     13.9,
+     2.0,
+     13.8,
+     1.9
+    ],
+    "pad_contact_N": [
+     3180.2,
+     2920.0,
+     3180.0,
+     2920.2
+    ],
+    "bearing_nodes": [
+     93,
+     61,
+     93,
+     61
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     3.7,
+     1.9,
+     3.7,
+     1.9
+    ],
+    "seat_plane_residual_um": 3.4,
+    "floor_flatness_pv_um": 86.6,
+    "max_vm_tub_away_from_feet_MPa": 8.6,
+    "max_vm_tub_away_from_feet_at": [
+     138.1,
+     160.0,
+     0.9
+    ],
+    "max_vm_lid_MPa": 9.6,
+    "washer_wedge_um_max": 4.7,
+    "washer_out_of_flat_um_max": 0.87
+   },
+   "lid closed: twist -0.10 mm": {
+    "screw_N": [
+     2996.3,
+     3001.3,
+     2996.3,
+     3001.3
+    ],
+    "screw_change_N": [
+     -3.7,
+     1.3,
+     -3.7,
+     1.3
+    ],
+    "screw_shear_N": [
+     2.0,
+     13.9,
+     1.9,
+     13.8
+    ],
+    "pad_contact_N": [
+     2920.0,
+     3180.2,
+     2920.2,
+     3180.0
+    ],
+    "bearing_nodes": [
+     61,
+     93,
+     61,
+     93
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     1.9,
+     3.7,
+     1.9,
+     3.7
+    ],
+    "seat_plane_residual_um": 3.4,
+    "floor_flatness_pv_um": 86.6,
+    "max_vm_tub_away_from_feet_MPa": 8.6,
+    "max_vm_tub_away_from_feet_at": [
+     138.1,
+     -160.0,
+     0.9
+    ],
+    "max_vm_lid_MPa": 9.6,
+    "washer_wedge_um_max": 4.7,
+    "washer_out_of_flat_um_max": 0.87
+   },
+   "lid closed: twist +0.20 mm": {
+    "screw_N": [
+     3003.4,
+     2996.2,
+     3003.4,
+     2996.2
+    ],
+    "screw_change_N": [
+     3.4,
+     -3.8,
+     3.4,
+     -3.8
+    ],
+    "screw_shear_N": [
+     19.6,
+     5.6,
+     19.5,
+     5.6
+    ],
+    "pad_contact_N": [
+     3299.3,
+     2802.9,
+     3298.9,
+     2803.1
+    ],
+    "bearing_nodes": [
+     90,
+     56,
+     90,
+     56
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     5.0,
+     5.7,
+     5.0,
+     5.7
+    ],
+    "seat_plane_residual_um": 6.0,
+    "floor_flatness_pv_um": 88.5,
+    "max_vm_tub_away_from_feet_MPa": 14.0,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 16.0,
+    "washer_wedge_um_max": 6.29,
+    "washer_out_of_flat_um_max": 1.0
+   },
+   "lid closed: twist -0.20 mm": {
+    "screw_N": [
+     2996.2,
+     3003.4,
+     2996.2,
+     3003.4
+    ],
+    "screw_change_N": [
+     -3.8,
+     3.4,
+     -3.8,
+     3.4
+    ],
+    "screw_shear_N": [
+     5.6,
+     19.6,
+     5.6,
+     19.5
+    ],
+    "pad_contact_N": [
+     2802.9,
+     3299.3,
+     2803.1,
+     3298.9
+    ],
+    "bearing_nodes": [
+     56,
+     90,
+     56,
+     90
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     5.7,
+     5.0,
+     5.7,
+     5.0
+    ],
+    "seat_plane_residual_um": 6.0,
+    "floor_flatness_pv_um": 88.5,
+    "max_vm_tub_away_from_feet_MPa": 14.0,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     -128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 16.0,
+    "washer_wedge_um_max": 6.29,
+    "washer_out_of_flat_um_max": 1.0
+   },
+   "lid closed: twist +0.30 mm": {
+    "screw_N": [
+     3006.9,
+     3007.1,
+     3006.9,
+     3007.0
+    ],
+    "screw_change_N": [
+     6.9,
+     7.1,
+     6.9,
+     7.0
+    ],
+    "screw_shear_N": [
+     25.2,
+     11.1,
+     25.0,
+     11.1
+    ],
+    "pad_contact_N": [
+     3416.3,
+     2700.3,
+     3415.7,
+     2700.6
+    ],
+    "bearing_nodes": [
+     95,
+     63,
+     95,
+     63
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     6.3,
+     10.4,
+     6.3,
+     10.3
+    ],
+    "seat_plane_residual_um": 8.3,
+    "floor_flatness_pv_um": 90.6,
+    "max_vm_tub_away_from_feet_MPa": 20.0,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 22.2,
+    "washer_wedge_um_max": 7.8,
+    "washer_out_of_flat_um_max": 1.12
+   },
+   "lid closed: twist -0.30 mm": {
+    "screw_N": [
+     3007.1,
+     3006.9,
+     3007.0,
+     3006.9
+    ],
+    "screw_change_N": [
+     7.1,
+     6.9,
+     7.0,
+     6.9
+    ],
+    "screw_shear_N": [
+     11.1,
+     25.2,
+     11.1,
+     25.0
+    ],
+    "pad_contact_N": [
+     2700.3,
+     3416.3,
+     2700.6,
+     3415.7
+    ],
+    "bearing_nodes": [
+     63,
+     95,
+     63,
+     95
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     10.4,
+     6.3,
+     10.3,
+     6.3
+    ],
+    "seat_plane_residual_um": 8.3,
+    "floor_flatness_pv_um": 90.6,
+    "max_vm_tub_away_from_feet_MPa": 20.0,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     -128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 22.2,
+    "washer_wedge_um_max": 7.8,
+    "washer_out_of_flat_um_max": 1.12
+   },
+   "lid closed: twist +0.50 mm": {
+    "screw_N": [
+     3016.9,
+     3074.8,
+     3016.8,
+     3074.5
+    ],
+    "screw_change_N": [
+     16.9,
+     74.8,
+     16.8,
+     74.5
+    ],
+    "screw_shear_N": [
+     35.8,
+     22.0,
+     35.6,
+     22.0
+    ],
+    "pad_contact_N": [
+     3645.4,
+     2549.0,
+     3644.4,
+     2549.3
+    ],
+    "bearing_nodes": [
+     91,
+     62,
+     92,
+     62
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     8.8,
+     21.2,
+     8.8,
+     21.2
+    ],
+    "seat_plane_residual_um": 12.2,
+    "floor_flatness_pv_um": 95.2,
+    "max_vm_tub_away_from_feet_MPa": 31.6,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 34.2,
+    "washer_wedge_um_max": 10.61,
+    "washer_out_of_flat_um_max": 1.69
+   },
+   "lid closed: twist -0.50 mm": {
+    "screw_N": [
+     3074.8,
+     3016.9,
+     3074.5,
+     3016.8
+    ],
+    "screw_change_N": [
+     74.8,
+     16.9,
+     74.5,
+     16.8
+    ],
+    "screw_shear_N": [
+     22.0,
+     35.8,
+     22.0,
+     35.6
+    ],
+    "pad_contact_N": [
+     2549.0,
+     3645.4,
+     2549.3,
+     3644.4
+    ],
+    "bearing_nodes": [
+     62,
+     91,
+     62,
+     92
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     21.2,
+     8.8,
+     21.2,
+     8.8
+    ],
+    "seat_plane_residual_um": 12.2,
+    "floor_flatness_pv_um": 95.2,
+    "max_vm_tub_away_from_feet_MPa": 31.6,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     -128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 34.2,
+    "washer_wedge_um_max": 10.61,
+    "washer_out_of_flat_um_max": 1.69
+   },
+   "lid closed: twist +1.00 mm": {
+    "screw_N": [
+     3064.1,
+     3538.4,
+     3063.8,
+     3536.7
+    ],
+    "screw_change_N": [
+     64.1,
+     538.4,
+     63.8,
+     536.7
+    ],
+    "screw_shear_N": [
+     60.5,
+     48.0,
+     60.2,
+     48.0
+    ],
+    "pad_contact_N": [
+     4214.2,
+     2491.1,
+     4212.2,
+     2490.6
+    ],
+    "bearing_nodes": [
+     88,
+     47,
+     88,
+     47
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     15.2,
+     53.5,
+     15.2,
+     53.4
+    ],
+    "seat_plane_residual_um": 19.6,
+    "floor_flatness_pv_um": 107.7,
+    "max_vm_tub_away_from_feet_MPa": 59.0,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 62.7,
+    "washer_wedge_um_max": 16.79,
+    "washer_out_of_flat_um_max": 3.62
+   },
+   "lid closed: twist -1.00 mm": {
+    "screw_N": [
+     3538.4,
+     3064.1,
+     3536.7,
+     3063.8
+    ],
+    "screw_change_N": [
+     538.4,
+     64.1,
+     536.7,
+     63.8
+    ],
+    "screw_shear_N": [
+     48.0,
+     60.5,
+     48.0,
+     60.2
+    ],
+    "pad_contact_N": [
+     2491.1,
+     4214.2,
+     2490.6,
+     4212.2
+    ],
+    "bearing_nodes": [
+     47,
+     88,
+     47,
+     88
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     53.5,
+     15.2,
+     53.4,
+     15.2
+    ],
+    "seat_plane_residual_um": 19.6,
+    "floor_flatness_pv_um": 107.7,
+    "max_vm_tub_away_from_feet_MPa": 59.0,
+    "max_vm_tub_away_from_feet_at": [
+     136.4,
+     -128.0,
+     202.3
+    ],
+    "max_vm_lid_MPa": 62.7,
+    "washer_wedge_um_max": 16.79,
+    "washer_out_of_flat_um_max": 3.62
+   },
+   "lid closed: 500 N down on the lid's front edge, twist +0.00 mm": {
+    "screw_N": [
+     3001.5,
+     3001.5,
+     2997.3,
+     2997.3
+    ],
+    "screw_change_N": [
+     1.5,
+     1.5,
+     -2.7,
+     -2.7
+    ],
+    "screw_shear_N": [
+     28.0,
+     28.0,
+     8.5,
+     8.5
+    ],
+    "pad_contact_N": [
+     3247.3,
+     3247.3,
+     3104.1,
+     3104.1
+    ],
+    "bearing_nodes": [
+     68,
+     68,
+     72,
+     72
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     8.4,
+     8.4,
+     4.8,
+     4.8
+    ],
+    "seat_plane_residual_um": 0.0,
+    "floor_flatness_pv_um": 91.8,
+    "max_vm_tub_away_from_feet_MPa": 102.1,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 87.8,
+    "washer_wedge_um_max": 11.1,
+    "washer_out_of_flat_um_max": 1.27
+   },
+   "lid closed: 500 N down on the lid's front edge, twist +0.05 mm": {
+    "screw_N": [
+     3005.8,
+     2998.0,
+     2999.4,
+     2995.9
+    ],
+    "screw_change_N": [
+     5.8,
+     -2.0,
+     -0.6,
+     -4.1
+    ],
+    "screw_shear_N": [
+     31.2,
+     25.1,
+     11.6,
+     5.4
+    ],
+    "pad_contact_N": [
+     3317.1,
+     3178.4,
+     3171.3,
+     3037.3
+    ],
+    "bearing_nodes": [
+     68,
+     66,
+     72,
+     69
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     9.3,
+     7.5,
+     5.6,
+     4.0
+    ],
+    "seat_plane_residual_um": 1.9,
+    "floor_flatness_pv_um": 92.8,
+    "max_vm_tub_away_from_feet_MPa": 103.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 90.6,
+    "washer_wedge_um_max": 12.12,
+    "washer_out_of_flat_um_max": 1.35
+   },
+   "lid closed: 500 N down on the lid's front edge, twist -0.05 mm": {
+    "screw_N": [
+     2998.0,
+     3005.8,
+     2995.9,
+     2999.4
+    ],
+    "screw_change_N": [
+     -2.0,
+     5.8,
+     -4.1,
+     -0.6
+    ],
+    "screw_shear_N": [
+     25.1,
+     31.2,
+     5.4,
+     11.6
+    ],
+    "pad_contact_N": [
+     3178.4,
+     3317.1,
+     3037.3,
+     3171.3
+    ],
+    "bearing_nodes": [
+     66,
+     68,
+     69,
+     72
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     7.5,
+     9.3,
+     4.0,
+     5.6
+    ],
+    "seat_plane_residual_um": 1.9,
+    "floor_flatness_pv_um": 92.8,
+    "max_vm_tub_away_from_feet_MPa": 103.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 90.6,
+    "washer_wedge_um_max": 12.12,
+    "washer_out_of_flat_um_max": 1.35
+   },
+   "lid closed: 500 N down on the lid's front edge, twist +0.10 mm": {
+    "screw_N": [
+     3010.4,
+     2995.5,
+     3001.9,
+     2994.5
+    ],
+    "screw_change_N": [
+     10.4,
+     -4.5,
+     1.9,
+     -5.5
+    ],
+    "screw_shear_N": [
+     34.4,
+     22.4,
+     14.6,
+     2.3
+    ],
+    "pad_contact_N": [
+     3387.7,
+     3110.7,
+     3238.8,
+     2970.1
+    ],
+    "bearing_nodes": [
+     72,
+     60,
+     74,
+     68
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     10.3,
+     6.7,
+     6.4,
+     4.3
+    ],
+    "seat_plane_residual_um": 3.9,
+    "floor_flatness_pv_um": 93.8,
+    "max_vm_tub_away_from_feet_MPa": 104.8,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 93.5,
+    "washer_wedge_um_max": 13.17,
+    "washer_out_of_flat_um_max": 1.43
+   },
+   "lid closed: 500 N down on the lid's front edge, twist -0.10 mm": {
+    "screw_N": [
+     2995.5,
+     3010.4,
+     2994.5,
+     3001.9
+    ],
+    "screw_change_N": [
+     -4.5,
+     10.4,
+     -5.5,
+     1.9
+    ],
+    "screw_shear_N": [
+     22.4,
+     34.4,
+     2.3,
+     14.6
+    ],
+    "pad_contact_N": [
+     3110.7,
+     3387.7,
+     2970.1,
+     3238.8
+    ],
+    "bearing_nodes": [
+     60,
+     72,
+     68,
+     74
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     6.7,
+     10.3,
+     4.3,
+     6.4
+    ],
+    "seat_plane_residual_um": 3.9,
+    "floor_flatness_pv_um": 93.8,
+    "max_vm_tub_away_from_feet_MPa": 104.8,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 93.5,
+    "washer_wedge_um_max": 13.17,
+    "washer_out_of_flat_um_max": 1.43
+   },
+   "lid closed: 500 N down on the lid's front edge, twist +0.20 mm": {
+    "screw_N": [
+     3022.8,
+     2990.9,
+     3008.8,
+     2993.3
+    ],
+    "screw_change_N": [
+     22.8,
+     -9.1,
+     8.8,
+     -6.7
+    ],
+    "screw_shear_N": [
+     41.2,
+     18.3,
+     20.6,
+     4.2
+    ],
+    "pad_contact_N": [
+     3532.2,
+     2977.9,
+     3373.8,
+     2837.1
+    ],
+    "bearing_nodes": [
+     68,
+     54,
+     76,
+     62
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     12.4,
+     5.1,
+     8.2,
+     5.8
+    ],
+    "seat_plane_residual_um": 7.8,
+    "floor_flatness_pv_um": 96.0,
+    "max_vm_tub_away_from_feet_MPa": 107.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 99.4,
+    "washer_wedge_um_max": 15.27,
+    "washer_out_of_flat_um_max": 1.61
+   },
+   "lid closed: 500 N down on the lid's front edge, twist -0.20 mm": {
+    "screw_N": [
+     2990.9,
+     3022.8,
+     2993.3,
+     3008.8
+    ],
+    "screw_change_N": [
+     -9.1,
+     22.8,
+     -6.7,
+     8.8
+    ],
+    "screw_shear_N": [
+     18.3,
+     41.2,
+     4.2,
+     20.6
+    ],
+    "pad_contact_N": [
+     2977.9,
+     3532.2,
+     2837.1,
+     3373.8
+    ],
+    "bearing_nodes": [
+     54,
+     68,
+     62,
+     76
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     5.1,
+     12.4,
+     5.8,
+     8.2
+    ],
+    "seat_plane_residual_um": 7.8,
+    "floor_flatness_pv_um": 96.0,
+    "max_vm_tub_away_from_feet_MPa": 107.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 99.4,
+    "washer_wedge_um_max": 15.27,
+    "washer_out_of_flat_um_max": 1.61
+   },
+   "lid closed: 500 N down on the lid's front edge, twist +0.30 mm": {
+    "screw_N": [
+     3035.4,
+     2988.9,
+     3018.7,
+     2996.5
+    ],
+    "screw_change_N": [
+     35.4,
+     -11.1,
+     18.7,
+     -3.5
+    ],
+    "screw_shear_N": [
+     47.5,
+     16.5,
+     26.4,
+     10.3
+    ],
+    "pad_contact_N": [
+     3664.6,
+     2851.6,
+     3510.0,
+     2718.4
+    ],
+    "bearing_nodes": [
+     70,
+     55,
+     79,
+     59
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     14.2,
+     6.1,
+     10.0,
+     9.5
+    ],
+    "seat_plane_residual_um": 11.0,
+    "floor_flatness_pv_um": 98.4,
+    "max_vm_tub_away_from_feet_MPa": 110.2,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 105.7,
+    "washer_wedge_um_max": 17.15,
+    "washer_out_of_flat_um_max": 1.77
+   },
+   "lid closed: 500 N down on the lid's front edge, twist -0.30 mm": {
+    "screw_N": [
+     2988.9,
+     3035.4,
+     2996.5,
+     3018.7
+    ],
+    "screw_change_N": [
+     -11.1,
+     35.4,
+     -3.5,
+     18.7
+    ],
+    "screw_shear_N": [
+     16.5,
+     47.5,
+     10.3,
+     26.4
+    ],
+    "pad_contact_N": [
+     2851.6,
+     3664.6,
+     2718.4,
+     3510.0
+    ],
+    "bearing_nodes": [
+     55,
+     70,
+     59,
+     79
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     6.1,
+     14.2,
+     9.5,
+     10.0
+    ],
+    "seat_plane_residual_um": 11.0,
+    "floor_flatness_pv_um": 98.4,
+    "max_vm_tub_away_from_feet_MPa": 110.2,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 105.7,
+    "washer_wedge_um_max": 17.15,
+    "washer_out_of_flat_um_max": 1.77
+   },
+   "lid closed: 500 N down on the lid's front edge, twist +0.50 mm": {
+    "screw_N": [
+     3065.2,
+     2997.2,
+     3041.2,
+     3042.5
+    ],
+    "screw_change_N": [
+     65.2,
+     -2.8,
+     41.2,
+     42.5
+    ],
+    "screw_shear_N": [
+     58.8,
+     19.7,
+     37.2,
+     21.4
+    ],
+    "pad_contact_N": [
+     3919.2,
+     2626.7,
+     3767.8,
+     2537.4
+    ],
+    "bearing_nodes": [
+     72,
+     45,
+     83,
+     56
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     17.5,
+     12.7,
+     13.2,
+     19.2
+    ],
+    "seat_plane_residual_um": 16.0,
+    "floor_flatness_pv_um": 103.2,
+    "max_vm_tub_away_from_feet_MPa": 115.1,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 117.7,
+    "washer_wedge_um_max": 20.23,
+    "washer_out_of_flat_um_max": 2.04
+   },
+   "lid closed: 500 N down on the lid's front edge, twist -0.50 mm": {
+    "screw_N": [
+     2997.2,
+     3065.2,
+     3042.5,
+     3041.2
+    ],
+    "screw_change_N": [
+     -2.8,
+     65.2,
+     42.5,
+     41.2
+    ],
+    "screw_shear_N": [
+     19.7,
+     58.8,
+     21.4,
+     37.2
+    ],
+    "pad_contact_N": [
+     2626.7,
+     3919.2,
+     2537.4,
+     3767.8
+    ],
+    "bearing_nodes": [
+     45,
+     72,
+     56,
+     83
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     12.7,
+     17.5,
+     19.2,
+     13.2
+    ],
+    "seat_plane_residual_um": 16.0,
+    "floor_flatness_pv_um": 103.2,
+    "max_vm_tub_away_from_feet_MPa": 115.1,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 117.7,
+    "washer_wedge_um_max": 20.23,
+    "washer_out_of_flat_um_max": 2.04
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist +0.00 mm": {
+    "screw_N": [
+     3031.6,
+     3031.6,
+     3009.8,
+     3009.8
+    ],
+    "screw_change_N": [
+     31.6,
+     31.6,
+     9.8,
+     9.8
+    ],
+    "screw_shear_N": [
+     49.5,
+     49.5,
+     9.6,
+     9.6
+    ],
+    "pad_contact_N": [
+     3477.1,
+     3477.1,
+     3166.9,
+     3166.9
+    ],
+    "bearing_nodes": [
+     56,
+     56,
+     58,
+     58
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     16.1,
+     16.1,
+     8.1,
+     8.1
+    ],
+    "seat_plane_residual_um": 0.0,
+    "floor_flatness_pv_um": 100.7,
+    "max_vm_tub_away_from_feet_MPa": 203.2,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 174.0,
+    "washer_wedge_um_max": 19.68,
+    "washer_out_of_flat_um_max": 1.92
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist +0.05 mm": {
+    "screw_N": [
+     3041.1,
+     3023.1,
+     3013.3,
+     3006.6
+    ],
+    "screw_change_N": [
+     41.1,
+     23.1,
+     13.3,
+     6.6
+    ],
+    "screw_shear_N": [
+     52.5,
+     46.6,
+     12.7,
+     6.5
+    ],
+    "pad_contact_N": [
+     3551.5,
+     3403.6,
+     3235.0,
+     3099.1
+    ],
+    "bearing_nodes": [
+     56,
+     52,
+     58,
+     58
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     17.2,
+     15.1,
+     8.4,
+     8.6
+    ],
+    "seat_plane_residual_um": 2.0,
+    "floor_flatness_pv_um": 101.7,
+    "max_vm_tub_away_from_feet_MPa": 204.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 176.8,
+    "washer_wedge_um_max": 20.65,
+    "washer_out_of_flat_um_max": 2.01
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist -0.05 mm": {
+    "screw_N": [
+     3023.1,
+     3041.1,
+     3006.6,
+     3013.3
+    ],
+    "screw_change_N": [
+     23.1,
+     41.1,
+     6.6,
+     13.3
+    ],
+    "screw_shear_N": [
+     46.6,
+     52.5,
+     6.5,
+     12.7
+    ],
+    "pad_contact_N": [
+     3403.6,
+     3551.5,
+     3099.1,
+     3235.0
+    ],
+    "bearing_nodes": [
+     52,
+     56,
+     58,
+     58
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     15.1,
+     17.2,
+     8.6,
+     8.4
+    ],
+    "seat_plane_residual_um": 2.0,
+    "floor_flatness_pv_um": 101.7,
+    "max_vm_tub_away_from_feet_MPa": 204.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 176.8,
+    "washer_wedge_um_max": 20.65,
+    "washer_out_of_flat_um_max": 2.01
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist +0.10 mm": {
+    "screw_N": [
+     3050.9,
+     3015.9,
+     3018.3,
+     3003.4
+    ],
+    "screw_change_N": [
+     50.9,
+     15.9,
+     18.3,
+     3.4
+    ],
+    "screw_shear_N": [
+     55.7,
+     43.9,
+     15.7,
+     3.5
+    ],
+    "pad_contact_N": [
+     3626.3,
+     3331.6,
+     3304.4,
+     3031.3
+    ],
+    "bearing_nodes": [
+     55,
+     52,
+     61,
+     55
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     18.3,
+     14.1,
+     9.4,
+     9.1
+    ],
+    "seat_plane_residual_um": 4.0,
+    "floor_flatness_pv_um": 102.7,
+    "max_vm_tub_away_from_feet_MPa": 205.9,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 179.6,
+    "washer_wedge_um_max": 21.62,
+    "washer_out_of_flat_um_max": 2.12
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist -0.10 mm": {
+    "screw_N": [
+     3015.9,
+     3050.9,
+     3003.4,
+     3018.3
+    ],
+    "screw_change_N": [
+     15.9,
+     50.9,
+     3.4,
+     18.3
+    ],
+    "screw_shear_N": [
+     43.9,
+     55.7,
+     3.5,
+     15.7
+    ],
+    "pad_contact_N": [
+     3331.6,
+     3626.3,
+     3031.3,
+     3304.4
+    ],
+    "bearing_nodes": [
+     52,
+     55,
+     55,
+     61
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     14.1,
+     18.3,
+     9.1,
+     9.4
+    ],
+    "seat_plane_residual_um": 4.0,
+    "floor_flatness_pv_um": 102.7,
+    "max_vm_tub_away_from_feet_MPa": 205.9,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 179.6,
+    "washer_wedge_um_max": 21.62,
+    "washer_out_of_flat_um_max": 2.12
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist +0.20 mm": {
+    "screw_N": [
+     3075.1,
+     3003.5,
+     3029.1,
+     3000.4
+    ],
+    "screw_change_N": [
+     75.1,
+     3.5,
+     29.1,
+     0.4
+    ],
+    "screw_shear_N": [
+     62.1,
+     38.9,
+     21.8,
+     2.7
+    ],
+    "pad_contact_N": [
+     3780.6,
+     3190.0,
+     3443.7,
+     2898.8
+    ],
+    "bearing_nodes": [
+     58,
+     51,
+     61,
+     56
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     20.6,
+     12.1,
+     11.3,
+     10.2
+    ],
+    "seat_plane_residual_um": 8.0,
+    "floor_flatness_pv_um": 105.5,
+    "max_vm_tub_away_from_feet_MPa": 208.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 185.3,
+    "washer_wedge_um_max": 23.59,
+    "washer_out_of_flat_um_max": 2.33
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist -0.20 mm": {
+    "screw_N": [
+     3003.5,
+     3075.1,
+     3000.4,
+     3029.1
+    ],
+    "screw_change_N": [
+     3.5,
+     75.1,
+     0.4,
+     29.1
+    ],
+    "screw_shear_N": [
+     38.9,
+     62.1,
+     2.7,
+     21.8
+    ],
+    "pad_contact_N": [
+     3190.0,
+     3780.6,
+     2898.8,
+     3443.7
+    ],
+    "bearing_nodes": [
+     51,
+     58,
+     56,
+     61
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     12.1,
+     20.6,
+     10.2,
+     11.3
+    ],
+    "seat_plane_residual_um": 8.0,
+    "floor_flatness_pv_um": 105.5,
+    "max_vm_tub_away_from_feet_MPa": 208.5,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 185.3,
+    "washer_wedge_um_max": 23.59,
+    "washer_out_of_flat_um_max": 2.33
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist +0.30 mm": {
+    "screw_N": [
+     3102.9,
+     2996.1,
+     3043.7,
+     2999.7
+    ],
+    "screw_change_N": [
+     102.9,
+     -3.9,
+     43.7,
+     -0.3
+    ],
+    "screw_shear_N": [
+     68.8,
+     34.9,
+     27.8,
+     9.0
+    ],
+    "pad_contact_N": [
+     3940.0,
+     3054.5,
+     3585.6,
+     2767.3
+    ],
+    "bearing_nodes": [
+     56,
+     46,
+     62,
+     56
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     23.0,
+     10.3,
+     13.3,
+     11.5
+    ],
+    "seat_plane_residual_um": 12.0,
+    "floor_flatness_pv_um": 111.7,
+    "max_vm_tub_away_from_feet_MPa": 211.2,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 191.1,
+    "washer_wedge_um_max": 25.61,
+    "washer_out_of_flat_um_max": 2.59
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist -0.30 mm": {
+    "screw_N": [
+     2996.1,
+     3102.9,
+     2999.7,
+     3043.7
+    ],
+    "screw_change_N": [
+     -3.9,
+     102.9,
+     -0.3,
+     43.7
+    ],
+    "screw_shear_N": [
+     34.9,
+     68.8,
+     9.0,
+     27.8
+    ],
+    "pad_contact_N": [
+     3054.5,
+     3940.0,
+     2767.3,
+     3585.6
+    ],
+    "bearing_nodes": [
+     46,
+     56,
+     56,
+     62
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     10.3,
+     23.0,
+     11.5,
+     13.3
+    ],
+    "seat_plane_residual_um": 12.0,
+    "floor_flatness_pv_um": 111.7,
+    "max_vm_tub_away_from_feet_MPa": 211.2,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 191.1,
+    "washer_wedge_um_max": 25.61,
+    "washer_out_of_flat_um_max": 2.59
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist +0.50 mm": {
+    "screw_N": [
+     3169.3,
+     2987.6,
+     3108.9,
+     3027.6
+    ],
+    "screw_change_N": [
+     169.3,
+     -12.4,
+     108.9,
+     27.6
+    ],
+    "screw_shear_N": [
+     81.5,
+     30.9,
+     39.3,
+     20.9
+    ],
+    "pad_contact_N": [
+     4246.1,
+     2800.7,
+     3899.7,
+     2552.0
+    ],
+    "bearing_nodes": [
+     55,
+     42,
+     71,
+     54
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     27.4,
+     11.7,
+     17.7,
+     19.1
+    ],
+    "seat_plane_residual_um": 18.6,
+    "floor_flatness_pv_um": 123.8,
+    "max_vm_tub_away_from_feet_MPa": 216.4,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 202.5,
+    "washer_wedge_um_max": 29.47,
+    "washer_out_of_flat_um_max": 3.02
+   },
+   "lid closed: 1000 N down on the lid's front edge, twist -0.50 mm": {
+    "screw_N": [
+     2987.6,
+     3169.3,
+     3027.6,
+     3108.9
+    ],
+    "screw_change_N": [
+     -12.4,
+     169.3,
+     27.6,
+     108.9
+    ],
+    "screw_shear_N": [
+     30.9,
+     81.5,
+     20.9,
+     39.3
+    ],
+    "pad_contact_N": [
+     2800.7,
+     4246.1,
+     2552.0,
+     3899.7
+    ],
+    "bearing_nodes": [
+     42,
+     55,
+     54,
+     71
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     11.7,
+     27.4,
+     19.1,
+     17.7
+    ],
+    "seat_plane_residual_um": 18.6,
+    "floor_flatness_pv_um": 123.8,
+    "max_vm_tub_away_from_feet_MPa": 216.4,
+    "max_vm_tub_away_from_feet_at": [
+     134.4,
+     -116.1,
+     202.3
+    ],
+    "max_vm_lid_MPa": 202.5,
+    "washer_wedge_um_max": 29.47,
+    "washer_out_of_flat_um_max": 3.02
+   },
+   "lid closed: 300 N pushing the rim back, twist +0.00 mm": {
+    "screw_N": [
+     2999.2,
+     2999.2,
+     2995.5,
+     2995.5
+    ],
+    "screw_change_N": [
+     -0.8,
+     -0.8,
+     -4.5,
+     -4.5
+    ],
+    "screw_shear_N": [
+     71.6,
+     71.6,
+     80.3,
+     80.3
+    ],
+    "pad_contact_N": [
+     2965.4,
+     2965.4,
+     3131.8,
+     3131.8
+    ],
+    "bearing_nodes": [
+     71,
+     71,
+     64,
+     64
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     6.8,
+     6.8,
+     4.5,
+     4.5
+    ],
+    "seat_plane_residual_um": 0.0,
+    "floor_flatness_pv_um": 94.6,
+    "max_vm_tub_away_from_feet_MPa": 13.1,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 17.7,
+    "washer_wedge_um_max": 6.83,
+    "washer_out_of_flat_um_max": 0.92
+   },
+   "lid closed: 300 N pushing the rim back, twist +0.05 mm": {
+    "screw_N": [
+     2999.4,
+     2999.4,
+     2996.7,
+     2994.5
+    ],
+    "screw_change_N": [
+     -0.6,
+     -0.6,
+     -3.3,
+     -5.5
+    ],
+    "screw_shear_N": [
+     70.2,
+     73.1,
+     83.5,
+     77.2
+    ],
+    "pad_contact_N": [
+     3030.0,
+     2901.9,
+     3196.7,
+     3066.6
+    ],
+    "bearing_nodes": [
+     68,
+     69,
+     65,
+     63
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     6.2,
+     7.6,
+     5.1,
+     5.1
+    ],
+    "seat_plane_residual_um": 1.7,
+    "floor_flatness_pv_um": 95.6,
+    "max_vm_tub_away_from_feet_MPa": 16.1,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     -186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 18.2,
+    "washer_wedge_um_max": 7.87,
+    "washer_out_of_flat_um_max": 0.99
+   },
+   "lid closed: 300 N pushing the rim back, twist -0.05 mm": {
+    "screw_N": [
+     2999.4,
+     2999.4,
+     2994.5,
+     2996.7
+    ],
+    "screw_change_N": [
+     -0.6,
+     -0.6,
+     -5.5,
+     -3.3
+    ],
+    "screw_shear_N": [
+     73.1,
+     70.2,
+     77.2,
+     83.5
+    ],
+    "pad_contact_N": [
+     2901.9,
+     3030.0,
+     3066.6,
+     3196.7
+    ],
+    "bearing_nodes": [
+     69,
+     68,
+     63,
+     65
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     7.6,
+     6.2,
+     5.1,
+     5.1
+    ],
+    "seat_plane_residual_um": 1.7,
+    "floor_flatness_pv_um": 95.6,
+    "max_vm_tub_away_from_feet_MPa": 16.1,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 18.2,
+    "washer_wedge_um_max": 7.87,
+    "washer_out_of_flat_um_max": 0.99
+   },
+   "lid closed: 300 N pushing the rim back, twist +0.10 mm": {
+    "screw_N": [
+     2999.8,
+     3000.5,
+     2998.6,
+     2994.0
+    ],
+    "screw_change_N": [
+     -0.2,
+     0.5,
+     -1.4,
+     -6.0
+    ],
+    "screw_shear_N": [
+     68.9,
+     74.8,
+     86.4,
+     74.1
+    ],
+    "pad_contact_N": [
+     3094.4,
+     2842.7,
+     3257.9,
+     3003.0
+    ],
+    "bearing_nodes": [
+     69,
+     72,
+     68,
+     63
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     5.8,
+     9.2,
+     5.8,
+     5.7
+    ],
+    "seat_plane_residual_um": 3.3,
+    "floor_flatness_pv_um": 96.7,
+    "max_vm_tub_away_from_feet_MPa": 19.1,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     -186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 19.7,
+    "washer_wedge_um_max": 8.81,
+    "washer_out_of_flat_um_max": 1.05
+   },
+   "lid closed: 300 N pushing the rim back, twist -0.10 mm": {
+    "screw_N": [
+     3000.5,
+     2999.8,
+     2994.0,
+     2998.6
+    ],
+    "screw_change_N": [
+     0.5,
+     -0.2,
+     -6.0,
+     -1.4
+    ],
+    "screw_shear_N": [
+     74.8,
+     68.9,
+     74.1,
+     86.4
+    ],
+    "pad_contact_N": [
+     2842.7,
+     3094.4,
+     3003.0,
+     3257.9
+    ],
+    "bearing_nodes": [
+     72,
+     69,
+     63,
+     68
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     9.2,
+     5.8,
+     5.7,
+     5.8
+    ],
+    "seat_plane_residual_um": 3.3,
+    "floor_flatness_pv_um": 96.7,
+    "max_vm_tub_away_from_feet_MPa": 19.1,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 19.7,
+    "washer_wedge_um_max": 8.81,
+    "washer_out_of_flat_um_max": 1.05
+   },
+   "lid closed: 300 N pushing the rim back, twist +0.20 mm": {
+    "screw_N": [
+     3001.3,
+     3011.7,
+     3002.6,
+     2994.7
+    ],
+    "screw_change_N": [
+     1.3,
+     11.7,
+     2.6,
+     -5.3
+    ],
+    "screw_shear_N": [
+     66.8,
+     78.4,
+     92.1,
+     68.5
+    ],
+    "pad_contact_N": [
+     3221.9,
+     2737.4,
+     3376.1,
+     2879.9
+    ],
+    "bearing_nodes": [
+     67,
+     66,
+     70,
+     61
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     5.0,
+     13.5,
+     7.1,
+     7.4
+    ],
+    "seat_plane_residual_um": 6.1,
+    "floor_flatness_pv_um": 99.1,
+    "max_vm_tub_away_from_feet_MPa": 25.0,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     -186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 26.0,
+    "washer_wedge_um_max": 10.61,
+    "washer_out_of_flat_um_max": 1.17
+   },
+   "lid closed: 300 N pushing the rim back, twist -0.20 mm": {
+    "screw_N": [
+     3011.7,
+     3001.3,
+     2994.7,
+     3002.6
+    ],
+    "screw_change_N": [
+     11.7,
+     1.3,
+     -5.3,
+     2.6
+    ],
+    "screw_shear_N": [
+     78.4,
+     66.8,
+     68.5,
+     92.1
+    ],
+    "pad_contact_N": [
+     2737.4,
+     3221.9,
+     2879.9,
+     3376.1
+    ],
+    "bearing_nodes": [
+     66,
+     67,
+     61,
+     70
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     13.5,
+     5.0,
+     7.4,
+     7.1
+    ],
+    "seat_plane_residual_um": 6.1,
+    "floor_flatness_pv_um": 99.1,
+    "max_vm_tub_away_from_feet_MPa": 25.0,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 26.0,
+    "washer_wedge_um_max": 10.61,
+    "washer_out_of_flat_um_max": 1.17
+   },
+   "lid closed: 300 N pushing the rim back, twist +0.30 mm": {
+    "screw_N": [
+     3003.6,
+     3035.9,
+     3007.7,
+     2997.8
+    ],
+    "screw_change_N": [
+     3.6,
+     35.9,
+     7.7,
+     -2.2
+    ],
+    "screw_shear_N": [
+     64.9,
+     82.0,
+     97.3,
+     64.1
+    ],
+    "pad_contact_N": [
+     3343.4,
+     2651.7,
+     3490.0,
+     2764.9
+    ],
+    "bearing_nodes": [
+     71,
+     60,
+     71,
+     59
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     4.6,
+     18.3,
+     8.4,
+     10.6
+    ],
+    "seat_plane_residual_um": 8.3,
+    "floor_flatness_pv_um": 101.2,
+    "max_vm_tub_away_from_feet_MPa": 30.5,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     -186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 31.9,
+    "washer_wedge_um_max": 12.1,
+    "washer_out_of_flat_um_max": 1.28
+   },
+   "lid closed: 300 N pushing the rim back, twist -0.30 mm": {
+    "screw_N": [
+     3035.9,
+     3003.6,
+     2997.8,
+     3007.7
+    ],
+    "screw_change_N": [
+     35.9,
+     3.6,
+     -2.2,
+     7.7
+    ],
+    "screw_shear_N": [
+     82.0,
+     64.9,
+     64.1,
+     97.3
+    ],
+    "pad_contact_N": [
+     2651.7,
+     3343.4,
+     2764.9,
+     3490.0
+    ],
+    "bearing_nodes": [
+     60,
+     71,
+     59,
+     71
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     18.3,
+     4.6,
+     10.6,
+     8.4
+    ],
+    "seat_plane_residual_um": 8.3,
+    "floor_flatness_pv_um": 101.2,
+    "max_vm_tub_away_from_feet_MPa": 30.5,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 31.9,
+    "washer_wedge_um_max": 12.1,
+    "washer_out_of_flat_um_max": 1.28
+   },
+   "lid closed: 300 N pushing the rim back, twist +0.50 mm": {
+    "screw_N": [
+     3012.1,
+     3132.4,
+     3021.0,
+     3040.9
+    ],
+    "screw_change_N": [
+     12.1,
+     132.4,
+     21.0,
+     40.9
+    ],
+    "screw_shear_N": [
+     61.7,
+     89.6,
+     106.5,
+     57.7
+    ],
+    "pad_contact_N": [
+     3576.3,
+     2536.5,
+     3713.8,
+     2584.7
+    ],
+    "bearing_nodes": [
+     77,
+     58,
+     77,
+     65
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     7.1,
+     28.9,
+     10.8,
+     20.4
+    ],
+    "seat_plane_residual_um": 12.1,
+    "floor_flatness_pv_um": 105.4,
+    "max_vm_tub_away_from_feet_MPa": 40.7,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     -186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 42.9,
+    "washer_wedge_um_max": 14.7,
+    "washer_out_of_flat_um_max": 2.06
+   },
+   "lid closed: 300 N pushing the rim back, twist -0.50 mm": {
+    "screw_N": [
+     3132.4,
+     3012.1,
+     3040.9,
+     3021.0
+    ],
+    "screw_change_N": [
+     132.4,
+     12.1,
+     40.9,
+     21.0
+    ],
+    "screw_shear_N": [
+     89.6,
+     61.7,
+     57.7,
+     106.5
+    ],
+    "pad_contact_N": [
+     2536.5,
+     3576.3,
+     2584.7,
+     3713.8
+    ],
+    "bearing_nodes": [
+     58,
+     77,
+     65,
+     77
+    ],
+    "any_pad_separated": false,
+    "pad_max_gap_um": [
+     28.9,
+     7.1,
+     20.4,
+     10.8
+    ],
+    "seat_plane_residual_um": 12.1,
+    "floor_flatness_pv_um": 105.4,
+    "max_vm_tub_away_from_feet_MPa": 40.7,
+    "max_vm_tub_away_from_feet_at": [
+     -8.6,
+     186.6,
+     202.3
+    ],
+    "max_vm_lid_MPa": 42.9,
+    "washer_wedge_um_max": 14.7,
+    "washer_out_of_flat_um_max": 2.06
+   }
+  }
+ },
+ "meta": {
+  "script": "desktop-lpbf/fast-track/shop/box-feet/feet_bench.py",
+  "units": "N, mm, MPa; um where named"
+ }
+}

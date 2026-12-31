@@ -8,8 +8,7 @@
   }
  ],
  "hold_out": {
-  "L019": "the alternative to line 267: one dump lens is bought, not both",
-  "E6-CORD-L615": "the alternative to line 22: one laser cord, unless both are bought on purpose"
+  "L019": "the alternative to line 267: one dump lens is bought, not both"
  },
  "only_if_in": {
   "L014": "the chiller: the plan takes the CW-5200, the cheaper of the two",
@@ -126,7 +125,7 @@
  "cuts": [
   {
    "key": "bench",
-   "title": "Use the bench already in CB 154",
+   "title": "A lab bench, not a bought one (decision 3)",
    "ids": [
     "L102"
    ],
@@ -135,7 +134,7 @@
     300
    ],
    "recommend": true,
-   "costs": "Not real yet (Dec 30 re-check): `budget-35k/t3.md` records the lab inventory's finding that CB 154's tables are in use by the atomizer, and audit 8 (B9) calls the cut not real until a free bench is found. Someone has to find a free bench by Jan 3 (decision 3) that passes PR 562's checks (flat, stiff, 72 x 36 in. clear). If none, buy L102: the $769 and its freight come back, and S1 waits for its delivery."
+   "costs": "Taken (Sterling, Dec 30, decisions 1 and 3): no bench is bought, so `L102` is dropped and its $769 is already out of the plan ($0 here). Its freight stays in this row: the coats (`L339`, held until EHS answers) keep a Global Industrial order in the plan. Which bench: (1) beside the robot arm enclosure, wheels off; (2) across from the atomizer in CB 154; (3) a stable one from Facilities (measuring sheet, row W1). With no free bench the plan is about $900 to $1,100 higher."
   },
   {
    "key": "header",
@@ -256,11 +255,6 @@
  ],
  "adds": [
   {
-   "title": "CW-6000 chiller in place of the CW-5200",
-   "usd": 800,
-   "note": "Only on the seller's written word that it is the 110 V unit. Audit 6 C9: with the CW-5200's smallest pump the booster's suction sits at its limit."
-  },
-  {
    "title": "Percent-range oxygen transmitter for the box (a second OX-6)",
    "usd": 554,
    "note": "Decision sheet: the oxygen sensor."
@@ -284,11 +278,6 @@
    "title": "Guard-locking switches for the two half-shells",
    "usd": 206,
    "note": "Net of the two plain switches they replace. Decision sheet: the half-shell covers."
-  },
-  {
-   "title": "Second laser cord (both plug types now)",
-   "usd": 32,
-   "note": "Decision sheet: the laser's cord."
   },
   {
    "title": "Facilities' 208 V circuit",
