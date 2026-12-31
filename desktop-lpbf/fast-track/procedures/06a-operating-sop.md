@@ -161,6 +161,10 @@ piston and the recoater are moved only with hands out of the box ([P-07a](07a-ho
 - **Never open the lid during a build.** The chain cuts the laser, but the plate is at 200 °C and the box is full of
   argon and fresh condensate. A planned stop to refill the hopper or empty the overflow is not allowed yet
   ([P-07c](07c-cup-overflow-refill.md) §4).
+- **Never lean on the lid,** shut or open, and never push the open lid backward. A full lean, 1,000 N on its front edge,
+  puts 216 MPa at the clamps, and pushing the open lid back puts about 205 MPa into the flange under the hinge, both
+  past the 140 MPa working limit (*model*: [box-feet](../shop/box-feet/README.md) §5). The lid's top is at or above
+  elbow height, so put tools and forearms on the bench, not on the box.
 - **A reading that looks wrong** (the O₂ creeping up layer after layer, a temperature drifting, the flow falling, a
   noise from the recoater): stop the build gracefully (`request_stop`), let it cool and vent (§6), and log why. Once
   the layer camera is fitted, a frame that looks wrong (a streak across the bed, a part standing proud, a bare patch
