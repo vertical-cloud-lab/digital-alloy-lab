@@ -139,6 +139,25 @@ def taken_up(kind, event, new_board):
                 take_up=second)
 
 
+def monthly(kind):
+    """C-38 recheck: PR 510's monthly interlock check, run hot from READY as a person would after startup. It opens
+    each device on purpose; C-38's lid and E-stop check must leave it alone (join rule: EXTRA, commission.py)."""
+    from ftctl import commission
+    from ftctl.faults import Fault
+    r = make(kind, hold=False)
+    sup = r.supervisor()
+    sup.connect()
+    sup.startup()
+    attr = {"estop": "estop_ok", "key": "key_on", "lid": "lid_closed", "beam_tube": "tube_closed"}
+    try:
+        out = commission.interlock_monitor_check(sup, operate=lambda d, o: setattr(r.w, attr[d], not o),
+                                                 devices=tuple(attr))
+    except Fault as e:
+        return dict(fault=e.code.value, message=e.message[:300], chain_test=sup.chain_test)
+    return dict(fault=None, rows=[[o["device"], bool(o["opened_chain"]), bool(o["named"]), bool(o["passed"])]
+                                  for o in out], chain_test=sup.chain_test, heating=sup.heating)
+
+
 CASES = {
     "0 plain": plain,
     "1a hold, lid": lambda kind: held(kind, lid),
@@ -151,6 +170,7 @@ CASES = {
     "2a take-up, lid, same board": lambda kind: taken_up(kind, lid, False),
     "2a take-up, lid, spare board": lambda kind: taken_up(kind, lid, True),
     "2b take-up, relay, same board": lambda kind: taken_up(kind, relay, False),
+    "3 monthly interlock check, hot": monthly,
 }
 
 if __name__ == "__main__":

@@ -61,13 +61,14 @@ def left_clean(r, layers):
 
 def test_s13_what_the_join_needed(joined):
     """The three files git can't merge by itself, each conflict settled by a rule, and the changes to PR 510's own
-    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4)."""
+    code: if this list changes, so does what PR 510 needs (xy2-100/README.md §5.4). supervisor.py's seven: three of
+    this branch's, and four of C-38's (the lid and the E-stop before arming)."""
     done = joined[0]
     assert done["commit"] == pr510_join.PR510
     assert {"ftctl/hw/xy2.py", "ftctl/hw/beat.py", "ftctl/scanctl.py"} <= set(done["ours_only"])
     assert {k: len(v) for k, v in done["conflicts"].items()} == {"ftctl/hw/sim.py": 1, "ftctl/logger.py": 1,
-                                                                 "ftctl/supervisor.py": 3}
-    assert len(done["extra"]) == sum(len(v) for v in pr510_join.EXTRA.values()) == 1
+                                                                 "ftctl/supervisor.py": 7}
+    assert len(done["extra"]) == sum(len(v) for v in pr510_join.EXTRA.values()) == 3
     assert "ftctl/supervisor.py" in done["merged"] and "ftctl/hw/interfaces.py" in done["merged"]
 
 
@@ -156,6 +157,17 @@ def test_s13_an_ended_build_is_taken_up_from_its_state_file(joined, kind, name, 
     assert [row[:4] for row in second["rows"]] == TAKEN_UP and second["holds"] == []
     assert second["lists_run"] == lists                      # a spare board has run only the take-up's three
     assert len(second["reset_presses"]) == 2                 # the first run's, and the take-up's
+
+
+@KINDS
+def test_s13_the_monthly_interlock_check_runs_on_the_joined_code(joined, kind):
+    """C-38 recheck: PR 510's monthly check opens the E-stop, the key, the lid and the beam tube on purpose. On the
+    joined code C-38's lid and E-stop check ended it at the first device (INTERLOCK_OPEN, E-stop pressed in READY);
+    the join's commission.py rule runs it with the check exempt, as chain_proof_test is, and the exemption ends with it."""
+    r = case(joined, kind, "3 monthly interlock check, hot")
+    assert r["fault"] is None, r
+    assert r["rows"] == [[d, True, True, True] for d in ("estop", "key", "lid", "beam_tube")]
+    assert r["chain_test"] is False and r["heating"] is True
 
 
 def test_s13_the_join_does_not_depend_on_the_users_conflict_style(tmp_path, monkeypatch):
