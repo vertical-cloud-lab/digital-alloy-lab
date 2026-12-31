@@ -496,14 +496,15 @@ def figure(heat: dict):
     fig.subplots_adjust(left=0.05, right=0.99, top=0.80, bottom=0.2, wspace=0.25)
     for ax, key in zip(axs, keys):
         label = [c[1] for c in CASES if c[0] == key][0]
-        for which in ("before", "after30", "after15"):
+        # before last and dashed: handed over, the old coupons and T3 are the same lines as the 15 mm programs
+        for which in ("after30", "after15", "before"):
             if which not in heat[key]:
                 continue
             dT = np.sort([r["dT_max"] for r in heat[key][which]["rows"] if r["kind"] == 0])
             if len(dT) == 0:
                 continue
             ax.step(dT, np.arange(1, len(dT) + 1) / len(dT), where="post", color=COL[which], lw=2,
-                    label=LAB[which])
+                    ls=(0, (3, 2)) if which == "before" else "-", label=LAB[which])
         mat = MP.ALSI10MG if key in ("coupons", "t3") else MP.AL6061
         T0p = T_PLATE if key in ("coupons", "t3") else 25.0
         ax.set_title(label, fontsize=9, loc="left", color="#191919")
@@ -515,11 +516,15 @@ def figure(heat: dict):
         for s in ax.spines.values():
             s.set_color("#c8c8c8")
         if key in ("coupons", "t3"):
-            # the rise at which Gan's Ke for the hatch set reaches the transition (12)
-            Ke0 = float(MP.keyhole_number(mat, 255.0, 1.25, absorptivity(), T0p, W0))
-            dT12 = (mat.T_liq - T0p) * (1 - Ke0 / MP.KE_COND)
-            ax.axvline(dT12, color="#191919", lw=0.8, ls=(0, (4, 3)))
-            ax.text(dT12, 0.04, f" Ke 12 at +{dT12:.0f} K", fontsize=7, color="#191919", rotation=90, va="bottom")
+            # the rise at which Gan's Ke reaches the transition (12): for the 1.25 m/s hatch, and for coupon C's
+            # 1.0 m/s set, which starts nearer it
+            sets = [(1.25, "1.25 m/s")] + ([(1.0, "C's 1.0 m/s")] if key == "coupons" else [])
+            for v_m_s, name in sets:
+                Ke0 = float(MP.keyhole_number(mat, 255.0, v_m_s, absorptivity(), T0p, W0))
+                dT12 = (mat.T_liq - T0p) * (1 - Ke0 / MP.KE_COND)
+                ax.axvline(dT12, color="#191919", lw=0.8, ls=(0, (4, 3)))
+                ax.text(dT12, 0.04, f" Ke 12 at +{dT12:.0f} K ({name})", fontsize=7, color="#191919", rotation=90,
+                        va="bottom")
     axs[0].set_ylabel("share of hatch lines", fontsize=8, color="#666666")
     h, l_ = axs[0].get_legend_handles_labels()
     fig.legend(h, l_, loc="lower center", ncol=3, fontsize=8, frameon=False)

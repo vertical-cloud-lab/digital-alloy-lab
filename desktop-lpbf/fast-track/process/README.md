@@ -5,9 +5,11 @@ covers the laser path of FT-0, FT-1 and FT-1V from the fibre to the plate, the A
 program for the first coupon build. Nothing here has been run on hardware. The models are analytic or small numerical
 solves, checked against published data where it exists. Estimates are marked.
 
-Round 3 (2026-11-28) re-checked the optics on CAD v2 (the current `cad/ft_model.py`), wrote the scan program as RTC4
-lists, and redid the build times with the thermal FEA's dwell: [§R3](#round-3-2026-11-28-on-cad-v2), next. The
-sections after it are round 2's, on the round-1 (v1) geometry, and are labelled so where it matters.
+On Dec 31 (2026-12-31) the programs were re-laid so that the XY2-100 scan controller accepts every layer, with the
+back-reflection keep-out as one setting: [§Dec 31](#dec-31-2026-12-31-programs-the-scan-controller-accepts-audit-7-c-03),
+next. Round 3 (2026-11-28) re-checked the optics on CAD v2 (the current `cad/ft_model.py`), wrote the scan program as
+RTC4 lists, and redid the build times with the thermal FEA's dwell: [§R3](#round-3-2026-11-28-on-cad-v2), after it.
+The sections after that are round 2's, on the round-1 (v1) geometry, and are labelled so where it matters.
 
 | File | What it is |
 |---|---|
@@ -21,7 +23,14 @@ sections after it are round 2's, on the round-1 (v1) geometry, and are labelled 
 | [`optics_v2.py`](optics_v2.py) → [`out/optics_v2.json`](out/optics_v2.json) | round 3: the optics re-checked on CAD v2, reading the geometry from `cad/ft_model.py` (clearance of every part, scan angles, back-reflection chain and ray cast, irradiance, thermal lens, ghosts, sight lines) |
 | [`rtc4_list.py`](rtc4_list.py) → [`out/rtc4_layer1.txt`](out/rtc4_layer1.txt), [`out/rtc4_rung1_bare_plate.txt`](out/rtc4_rung1_bare_plate.txt), [`out/rtc4_rung2_single_tracks.txt`](out/rtc4_rung2_single_tracks.txt), [`out/rtc4.json`](out/rtc4.json) | round 3: the rungs 1–3 and the first layer as RTC4 lists, in the order `control/ftctl/hw/rtc4.py` loads them |
 | [`build_time_v2.py`](build_time_v2.py) → [`out/build_times_v2.csv`](out/build_times_v2.csv), [`out/build_time_v2.json`](out/build_time_v2.json) | round 3: build times on CAD v2 (X-LSM100B between v2's parks) with the thermal FEA's dwell |
-| [`optics_t3.py`](optics_t3.py) → [`out/ft1t3-optics.md`](out/ft1t3-optics.md), [`out/ft1t3-optics.json`](out/ft1t3-optics.json), [`out/heat_input_t3.csv`](out/heat_input_t3.csv), [`img/ft1t3-field.png`](img/ft1t3-field.png), [`out/build_t3_three_bars_11mm.npz`](out/build_t3_three_bars_11mm.npz) | FT-1T3: the Ø100 window stack's openings, focus shift and ghosts, three tensile bars' build time, heat input and RTC4 lists, the 8 mm layer camera ([§FT-1T3](#ft-1t3-2026-12-09-the-100-mm-window-stack-and-three-tensile-bars)) |
+| [`optics_t3.py`](optics_t3.py) → [`out/ft1t3-optics.md`](out/ft1t3-optics.md), [`out/ft1t3-optics.json`](out/ft1t3-optics.json), [`out/heat_input_t3.csv`](out/heat_input_t3.csv), [`img/ft1t3-field.png`](img/ft1t3-field.png), [`out/build_t3_two_bars_11mm.npz`](out/build_t3_two_bars_11mm.npz) (Dec 31, 30 mm keep-out; `out/build_t3_three_bars_11mm.npz` is the Dec 11 file) | FT-1T3: the Ø100 window stack's openings, focus shift and ghosts, three tensile bars' build time, heat input and RTC4 lists, the 8 mm layer camera ([§FT-1T3](#ft-1t3-2026-12-09-the-100-mm-window-stack-and-three-tensile-bars)) |
+| [`keepout.py`](keepout.py), [`scan_rules.py`](scan_rules.py) | Dec 31: the back-reflection keep-out (one setting, 30 mm until IPG answers) and the rules the generators follow so that the scan controller accepts a program (hatch toward the lens axis, no mark under the floor, contours cut into runs, the sky-writing) |
+| [`check_programs.py`](check_programs.py) → [`out/check_programs.json`](out/check_programs.json), [`out/at-keepout-15/check_programs.json`](out/at-keepout-15/check_programs.json) | Dec 31: every layer of every program through the controller's checks (Python and the firmware's C), its back-reflection rules and the keep-out; exit 1 on any refusal, and the generators call it before they write |
+| [`out/at-keepout-15/`](out/at-keepout-15/) | Dec 31: the same programs at a 15 mm keep-out (five coupons, three T3 bars), written by `--keepout 15` |
+| [`before_after.py`](before_after.py) → [`out/before_after.md`](out/before_after.md), [`out/before_after.json`](out/before_after.json), [`img/programs-coupons.png`](img/programs-coupons.png), [`img/programs-rungs.png`](img/programs-rungs.png), [`img/programs-t3.png`](img/programs-t3.png) | Dec 31: refusals by rule, parts and build time before and after, and each program drawn on its plate with the keep-out |
+| [`print_checks.py`](print_checks.py) → [`out/print_checks.json`](out/print_checks.json), [`img/print-checks.png`](img/print-checks.png) | Dec 31: the programs checked as a print: heat between lines and the pools it gives, where marks meet, dropped pieces, gas and powder |
+| [`sky_ends.py`](sky_ends.py) → [`out/sky_ends.json`](out/sky_ends.json), [`img/sky-ends.png`](img/sky-ends.png) | Dec 31: the ends of every run through a galvo model, with RTC delays and with sky-writing, and the sky-writing setting the programs carry |
+| [`clip_layer1.py`](clip_layer1.py) → [`out/clip_layer1.json`](out/clip_layer1.json) | Dec 31: the clip of layer 1 in the controller's order ([unlisted video](https://www.youtube.com/watch?v=7eoJOn1Mecs)) |
 
 ```bash
 python desktop-lpbf/fast-track/process/meltpool.py        # 42 s, 150 MB
@@ -35,7 +44,222 @@ python desktop-lpbf/fast-track/process/rtc4_list.py       # 10 s
 python desktop-lpbf/fast-track/process/build_time_v2.py   # 20 s
 # FT-1T3
 python desktop-lpbf/fast-track/process/optics_t3.py       # 2.5 min, < 1 GB
+# Dec 31 (each generator checks its programs before it writes them)
+python desktop-lpbf/fast-track/process/scan_program.py              # and --keepout 15 for out/at-keepout-15/
+python desktop-lpbf/fast-track/process/optics_t3.py program         # and program --keepout 15
+python desktop-lpbf/fast-track/process/check_programs.py            # 1.5 min; --keepout 15; exit 1 on any refusal
+python desktop-lpbf/fast-track/process/sky_ends.py                  # 1.5 min on 4 cores
+python desktop-lpbf/fast-track/process/print_checks.py              # 35 s
+python desktop-lpbf/fast-track/process/before_after.py              # 4 min
+python desktop-lpbf/fast-track/process/clip_layer1.py --out /tmp/ft1-layer1.mp4   # 2 min
 ```
+
+## Dec 31 (2026-12-31): programs the scan controller accepts (audit 7 C-03)
+
+The XY2-100 scan controller (PR 556) refused most layers of FT-1's programs. The request is
+[`requests/2-scan-programs.md`](../audit-dec26/fixes/requests/2-scan-programs.md), with the Dec 31 updates in PR 556.
+The program changes are all in this folder. `supervisor.py` is untouched, and no limit, `r_min_mm` or ceiling was
+raised. Four tests in `control/tests` now run more layers, because they wait on time and the new layers are faster
+(§What changed, item 8).
+
+### Short answer (Dec 31)
+
+- **`python process/check_programs.py` exits 0.** Every layer of the coupons, rungs 1 and 2 and T3 passes the
+  controller's list checks:
+  - both checkers: `check_list` in Python, and the firmware's `xy2_check_list` in C, which agrees on every layer;
+  - under the built-in limits block (300 W, 100 mm/s, 67.77 ms gate-on with the board's JP2 open);
+  - as stored and as the supervisor hands it over, with RTC delays and with the programs' sky-writing.
+
+  The programs then pass the controller's back-reflection rules and the 30 mm keep-out. T3 also passes under the block for
+  a board measured with JP2 fitted. The lines above 300 W are in files of their own, which nothing runs by default.
+  The check refuses those for POWER alone, as it must. `--keepout 15` gives the same for `out/at-keepout-15/`.
+- **Before and after** ([`out/before_after.md`](out/before_after.md) has every form). Refused layers are counted as
+  the supervisor hands each layer over, under the built-in block. Build time is scan_program's model (RTC delays,
+  no dwell), as handed over:
+
+  | Program | Before (`cea0178b`): refused layers, RTC delays / sky-writing | After | Parts: before → 30 mm (15 mm) | Build time: before → 30 mm (15 mm) |
+  |---|---|---|---|---|
+  | Coupons | RUN_SLOW 294, MARK_SHORT 4 / MARK_SHORT 8; all 500 layers inside 30 mm | passes | 5 → 3 (5) | 0.66 h → 0.45 h (0.66 h), 10 mm |
+  | Rung 1 | POWER / POWER; 9 of its lines inside 30 mm | passes | 18 lines → 14 + 4 above 300 W | 0.47 s → 0.36 s + 0.14 s |
+  | Rung 2 | POWER / POWER; 12 of 25 lines inside 30 mm | passes | 25 lines → 15 + 10 above 300 W | 0.35 s → 0.21 s + 0.16 s |
+  | T3, JP2 open | GATE_LONG 215, RUN_SLOW 133, MARK_SHORT 18 / GATE_LONG 342, MARK_SHORT 24; all 366 layers inside 30 mm | passes | 3 bars → 2 (3) | 4.75 h → 3.35 h (4.75 h), 11 mm |
+  | T3, JP2 fitted | RUN_SLOW 212, MARK_SHORT 30 / MARK_SHORT 48 | passes | | |
+
+  At 15 mm the programs take as long as the supervisor would have taken to run the old ones. As stored, the old files
+  came to 0.60 h and 4.06 h, but the supervisor would first have turned their back-and-forth hatch toward the lens
+  axis. The sky-writing makes each layer's list longer than with RTC delays: 30 % longer for the coupons (2.25 s a
+  layer against 1.73 s, 0.05 h over 10 mm) and 10 % longer for T3 (0.28 h at 30 mm, 0.43 h at 15 mm).
+- **C, d and e:** at 30 mm, only a row of three 7 × 7 mm coupons clears. That row is what `out/` builds now (option
+  (a) below, recommended).
+
+![The coupons before and after, layer 1, with the keep-out](img/programs-coupons.png)
+
+### What changed (Dec 31)
+
+1. **One keep-out setting.** [`keepout.py`](keepout.py) holds `KEEPOUT_MM = 30` (for vectors above 50 W) until IPG
+   answers. It is separate from the controller's `r_min_mm` (15). The generators and `check_programs.py` all read it.
+2. **The hatch runs toward the lens axis in the file.** This is `turn_inward` in [`scan_rules.py`](scan_rules.py):
+   - A vector whose end runs away from the axis is reversed.
+   - A vector that passes the foot of the perpendicular from the axis is cut there into two pieces. Each piece stops
+     5 µm short of the foot.
+   - Pieces shorter than the 60 µm floor are dropped. The floor is one bit plus the 100 mm/s speed floor over the
+     gate window, and these short pieces were the MARK_SHORT and RUN_SLOW refusals. On the 30 mm coupon build, 1,141
+     pieces totaling 30.9 mm are dropped, among 124,884 hatch vectors. 95 % of that length lies in the melt of the
+     marks that stay (§Checked as a print), and the next layer re-melts the rest.
+   - Pieces whose direction, rounded to the file's 1 µm grid, would move their foot are nudged by a µm or two
+     (3,350).
+
+   So the supervisor's own turn (`backref.inward_program`) changes nothing, and the controller checks what will
+   run.
+3. **Contours are cut into runs.** A contour longer than 0.8 × 67.77 ms of gate-on is cut into equal runs that
+   overlap by 50 µm, and the seams move along the contour by the golden ratio each layer. Only T3's contours are long
+   enough to cut: six runs of 38.9 mm (48.7 ms) each. T3 therefore passes with the board's JP2 open, and no longer
+   waits for the JP2 block.
+4. **Coupons.** At 30 mm the five-coupon layout doesn't clear: C's contour comes within 18.2 mm of the axis, and d's
+   and e's within 24.1 mm. `out/` therefore builds a row of three 7 × 7 mm coupons: A (nominal), B (wide hatch) and C (slow)
+   at x = −9, 0 and 9 mm, y 0.45–7.45 mm, 15 mm tall. `--keepout 15` writes the five-coupon layout to
+   `out/at-keepout-15/`.
+5. **Rungs.**
+   - Each line is laid along x, running toward x = 0 and ending 0.75 mm from it. So it already runs toward the
+     axis, and crosses the beam's lean sideways.
+   - Rows start from the top, so the lines are the same at 30 and 15 mm. They sit at least 1.16 mm beyond the
+     keep-out, with their far ends inside r = 14.8 mm.
+   - Lines above 300 W are in `rung1_bare_plate_over300W.npz` (4 × 400 W) and `rung2_single_tracks_over300W.npz`
+     (305 and 355 W at 5 speeds each). They use the same slots on a plate of their own, with
+     `meta.not_run_by_default`.
+6. **T3.** At 30 mm the front blank (16–29 mm from the axis) is left out, so `out/build_t3_two_bars_11mm.npz` has
+   two bars. At 15 mm, `out/at-keepout-15/build_t3_three_bars_11mm.npz` has three. `out/build_t3_three_bars_11mm.npz`
+   is the Dec 11 file, which the controller refuses. It stays because the video and layer-time scripts read it.
+7. **Each program carries its sky-writing** in `meta["skywriting"]`: run-in 1597.5 µs, run-out 497.5 µs, timelag
+   500 µs (`scan_rules.SKYWRITING`; [§The ends](#the-ends-with-sky-writing-dec-31) says why). Each generator calls
+   `check_programs.check_or_raise` before it writes, so a program that fails is never written.
+8. **Layer counts in four `control/tests` tests.** `test_loop.py`'s bleed, boost and hold tests and `test_faults.py`'s
+   O2 hold count layers, but what they wait for is time: the O2 bleeding down, the boost cycling, a leak crossing
+   1000 ppm. The supervisor's dwell scales with each layer's energy, so the three coupons' layers take less than half
+   as long as the five coupons' did. The counts go from 30, 80 and 30 to 60, 160 and 60, and from 6 to 10 layers
+   for the O2 hold. No assertion changed, and each test still passes on the five-coupon program. `custom-control`'s
+   program-limits table is regenerated from the new files.
+
+### The options for C, d and e
+
+At 30 mm, inside the Ø30 build area with 2 mm gaps and a 0.5 mm margin for where the axis really is, a row of three
+squares fits up to 7 mm, and a row of two fits up to 9.5 mm. Two 10 mm squares clear by 0.24 mm with no margin.
+
+| Option | Coupons | Gives up | |
+|---|---|---|---|
+| **(a) Three 7 × 7 mm coupons in a row** (`out/` now) | A, B, C: all three sets | d and e (the 5 mm cubes), and 3 mm of each side | **recommended** |
+| (b) Two 9.5 × 9.5 mm coupons | A, B | the slow set (C), until a second build | |
+| (c) Wait for IPG and decision 2 | all five at 15 mm (`out/at-keepout-15/`) | nothing, if 15 mm is allowed; the date, if not | |
+| (d) Coupons outside the Ø30 area | | the powder and gas the CFD studied (shear up to 0.10 Pa near the plate's edge) | not recommended |
+
+Option (a) builds now with every parameter set. A 7 × 7 × 15 mm coupon is 2.0 g, enough for Archimedes density and
+a polished section. If IPG and decision 2 allow 15 mm by Jan 4, set `KEEPOUT_MM = 15` and rerun `scan_program.py`
+to get all five back. The coupons are needed by Feb 3.
+
+### Checked as a print (Dec 31)
+
+[`print_checks.py`](print_checks.py) → [`out/print_checks.json`](out/print_checks.json),
+[`img/print-checks.png`](img/print-checks.png). Before and after are both timed with the sky-writing the programs
+now carry, so only the layout differs.
+
+- **Heat between lines.** For each run of the gate (a hatch line, a piece or a contour run), the script sums the rise
+  that its start, middle and end see from everything the layer marked before it. The sources come from the
+  controller's own timeline (`xy2.render`, every 10 µs, with the program's sky-writing). Each is treated as an
+  instantaneous Gaussian source on a semi-infinite body, with meltpool.py's A = 0.199. Then each run's Eagar–Tsai
+  pool is computed at that temperature (plate at 200 °C for the coupons and T3, 25 °C for the rungs):
+  - Coupons at 30 mm: the hatch lines run a median 23 K and at most 25 K above the plate (the hottest of start,
+    middle and end). Before, as handed over, the figures were 21 K and 25 K, as they are for the five coupons at 15 mm. The pools are 176–199 µm wide and 83–95 µm deep. Tang's
+    value stays at most 0.59, and ≤ 1 means the tracks overlap.
+  - Every line stays in conduction: Gan's Ke peaks at 11.9, on coupon C's slow set (11.1 with no heat from earlier
+    lines; the transition starts at 12). C's set would reach 12 at +27 K, and its lines see at most about 25 K. The
+    hottest line of all is a 3.35 mm piece of B, 25 K warm at its end, at the foot where the other half of its line
+    has just ended.
+  - Rungs: at most 7 K, against 15 K before (the lines are farther apart now).
+  - T3: under 3 K between hatch lines. Each contour run starts at most 13 K warm on the end of the run before it,
+    at Ke 7.6.
+- **The ends with sky-writing:** [§The ends](#the-ends-with-sky-writing-dec-31), next.
+- **Where marks meet:**
+  - Feet: layer 1 has 57 pairs in the coupons and 256 in T3, each with a 10 µm commanded gap. Each pool reaches
+    58 µm past its end, so the two melt into each other with 86–126 µm of overlap, allowing ±10 µm on each end. No
+    gap.
+  - Contour seams: T3's 12 seams overlap 50 µm, and the run before reaches 55 µm past its end, so 85–125 µm melts
+    twice at each seam, at most 13 K warm.
+  - Hatch ends land 0.13–0.15 mm in from the outline, inside the contour's pool (0.007–0.153 mm from it), with
+    3–23 µm to spare where a line starts and 61–81 µm where one ends. Nothing is left between the hatch and the
+    contour.
+- **Gas and powder for the coupons that moved.**
+  - All three stay inside the Ø30 build area that the cross-flow CFD covers (v2 k-ω SST). There the gas runs at
+    2.50 m/s 3 mm up (2.29–2.66). The bed shear is 0.055 Pa mean and 0.071 Pa max, against the 0.053 Pa that picks up
+    63 µm powder; that holds for any layout inside Ø30. All fume from 1–3 mm is caught.
+  - In the row, no coupon is downstream of another in the gas (+y). Before, A and B sat 2 mm downstream of C, d
+    and e.
+  - Along the recoat (+x) the blade passes A, then B, then C. Each layer melts 147 mm², down from 350 mm², so the
+    recoat has less than half as much shrinkage to fill each layer.
+
+![Heat between lines](img/print-checks.png)
+
+### The ends with sky-writing (Dec 31)
+
+[`sky_ends.py`](sky_ends.py) → [`out/sky_ends.json`](out/sky_ends.json), [`img/sky-ends.png`](img/sky-ends.png).
+These figures are an estimate from a galvo model: a critically damped servo with the hurrySCAN 25's 0.5 ms tracking
+error (a step settles to 10 % in 0.98 ms, near SCANLAB's 0.9 ms). It is fed the controller's own frame-by-frame
+commands, with the laser on in every gate cell.
+
+- **With the programs' sky-writing** (run-in 1597.5 µs, run-out 497.5 µs, timelag 500 µs), every run on all 500
+  layers of both coupon programs (about 400,000 runs) starts and ends within 6.4 µm of its commanded place. The
+  mirrors are at 98 % of the mark speed or more when the gate turns on and off. On layer 1:
+  - the ends are within 1.3 µm, and the energy per mm stays within 1.006 × nominal at both ends;
+  - at each of the 57 feet the two gates turn off 12 µm apart, with 0.94 × the energy of one straight pass, which
+    the 176 µm pool closes;
+  - nothing is melted twice.
+- **With the RTC-style delays** (laser on 250 µs, off 500 µs, mark 550 µs), which the supervisor runs today, the
+  hatch starts a median 0.25 mm late, while the mirrors are still swinging back from the jump (about 21 × the energy
+  there). It ends 0.17 mm short, at 40 % speed. The two pieces at every foot then stop 0.35 mm apart, unmelted
+  (0.28 mm with the five coupons).
+- **With the driver tests' sky-writing** (200 / 200 / 250 µs, which the programs carried until this check), the
+  starts land a median 12 µm late but at 19 % speed, with about 4 × the energy. The ends stop 0.25–0.31 mm short, which leaves
+  gaps of 0.51–0.63 mm at the feet.
+- Every mode cuts the contour's corners by 93 µm, at 1.9 × the energy over the corner.
+- The setting is at the edge in two ways. The 500 µs timelag is the limits block's ceiling (on_delay_max). The 2.0 mm
+  run-in at 1.25 m/s fits the BOX rule's 2 mm margin with 3 µm to spare at the bed's edge; the coupons, inside Ø30,
+  have 4.9 mm.
+- The model matters. If the real servo behaves like a first-order lag, or a second-order one with ζ = 0.7 (same
+  0.5 ms lag), the same setting leaves ends up to 22 µm off. Passing then needs a 2.3–2.7 ms run-in, more than the
+  box margin allows at the bed's edge. A 15 µs laser rise time would move the timelag to 485 µs. So the setting is a
+  starting point, to tune on the bench with a single-track test.
+- The quarter-frame values matter: the controller rounds each move up to whole 10 µs frames, and the round values
+  1600 / 500 µs leave some lines at 97.3 % speed.
+
+![The ends of a hatch line with RTC delays, the driver tests' sky-writing and the programs' sky-writing](img/sky-ends.png)
+
+### The drawings and the clip (Dec 31)
+
+- [`before_after.py`](before_after.py) → [`img/programs-coupons.png`](img/programs-coupons.png),
+  [`img/programs-rungs.png`](img/programs-rungs.png) and [`img/programs-t3.png`](img/programs-t3.png): each program
+  on its plate before and after (at 30 and 15 mm), with the keep-out shaded.
+- [`clip_layer1.py`](clip_layer1.py) → [the first layer in the controller's order](https://www.youtube.com/watch?v=7eoJOn1Mecs)
+  (unlisted, 45 s): layer 1 of the three coupons as the controller runs it, slowed 20×. It is drawn from
+  `xy2.render`'s commanded mirror position every 10 µs, with the program's sky-writing: 262 marks and 1,295
+  records, 2.21 s. It is a simulation of the commanded path, not footage. [`out/clip_layer1.json`](out/clip_layer1.json)
+  has its numbers.
+
+### What waits (Dec 31)
+
+- **IPG's back-reflection answer** (asked; IPG is closed until Jan 4) **and decision 2** (Jan 4): 30 mm or 15 mm,
+  that is, three coupons and two bars, or five coupons and three bars. It is one setting (`keepout.KEEPOUT_MM`) and a rerun of
+  `scan_program.py` and `optics_t3.py program`.
+- **Decision 16** (Jan 6 and 13): who approves the over-300 W files.
+- **The board's measured gate time** (Jan 13–18). T3 no longer needs JP2 fitted. But between contour runs the
+  board's timer must restart in a gate-off of a few ms, as it already must between hatch lines (B-6).
+- **The joined control** (`claude/ft1-joined-control`) has to pass `skywriting=prog.meta["skywriting"]` to
+  `Xy2Scan`. The programs pass with RTC delays too, but in the galvo model those leave every foot unmelted.
+- **The bench:** tune the sky-writing with a single-track delay test before the coupons, since the setting depends on
+  the servo's real response.
+- **Stale notes in `control/`:**
+  - `control/xy2-100/README.md` §5.3 says the committed program fails FW-5. It passes now.
+  - Two firmware tests that look for a refused layer in the committed program now skip, as written:
+    `test_xy2_review.py::test_s12_the_committed_program_is_refused_at_the_start` and the refused-layer case in
+    `test_xy2_firmware.py`.
 
 ## Round 3 (2026-11-28): on CAD v2
 

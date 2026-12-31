@@ -27,7 +27,7 @@ Run: python desktop-lpbf/fast-track/process/optics_t3.py   (about 2.5 min, < 1 G
      out/ft1t3-optics.json, out/heat_input_t3.csv, img/ft1t3-field.png and the T3 build program). The JSON and CSV
      in out/ are from Dec 11 (three bars, no keep-out) and were not rerun on Dec 31. out/ft1t3-optics.md is written by
      hand from the JSON. out/build_t3_three_bars_11mm.npz is the Dec 11 program, which the scan controller refuses
-     (process/README.md §3.4); it stays because the video and layer-time scripts read it.
+     (process/README.md, Dec 31); it stays because the video and layer-time scripts read it.
      python desktop-lpbf/fast-track/process/optics_t3.py program   (the build program only, checked first:
          out/build_t3_two_bars_11mm.npz at keepout.KEEPOUT_MM; add --keepout 15 for out/at-keepout-15/)
 

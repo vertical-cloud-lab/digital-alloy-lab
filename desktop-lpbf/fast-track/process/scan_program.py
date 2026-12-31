@@ -14,7 +14,7 @@ direction, +Y to the back. The cross-flow runs along +Y (nozzle in front, exhaus
 +Y to -Y and each part's hatch lines step towards -Y (into the gas flow). The lens axis offset (optics.py) is applied
 when the vectors are turned into RTC5 commands (rtc5_list.py), not here.
 
-Dec 31 (audit 7 C-03; process/README.md §3.4): the programs are laid out for the scan controller's rules and the
+Dec 31 (audit 7 C-03; process/README.md, Dec 31): the programs are laid out for the scan controller's rules and the
 back-reflection keep-out (keepout.py, 30 mm until IPG answers). Each layer's hatch is turned toward the lens axis here,
 as the supervisor would, with no mark shorter than the controller's floor (scan_rules.py); a contour too long for the
 bed's gate-on limit is cut into runs; the coupon layout and the rungs clear the keep-out; lines above 300 W go in
