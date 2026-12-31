@@ -58,11 +58,13 @@ item's wire-list rows before and after, and the check that closes it.
 - **The Jan 4 list is unchanged** (E4-FUSE, E1-PE, E5-FUSES, R6-FUSE, C15-CAPS are on it). The end covers: X3 needs
   two (after X3:4 and X3:12), and rails A, B and C one each; check the count against the list.
 - **PR 669's `control/ftctl/hw/pinode.py` and `control/README.md`** carry the pin change; this branch changes only
-  `control/io-list.csv` (and `make_tables.py`) to match it.
+  `control/io-list.csv` (and `make_tables.py`) to match it. Until PR 669 merges, this branch's `pinode.py` still reads
+  LASER_EMISSION on GPIO 16, LIMIT_OK on 20 and SIGN_LIT on 5: don't run `ftctl` from this branch on the wired
+  cabinet.
 - **Decision 13** (E3's midpoint bond, `901-3`) and **decision 22** (this Pi board) are due Jan 4 and Jan 5.
   Decisions 11 and 12 change rows later.
 - **S-O2-SUPPLY:** if the room monitor gets its own Class 2 supply, F5 comes out and core 1 moves to it.
 - **To check on the parts:** the UT 4-HESI's width (6.2 mm, from distributors' listings: rail B has 0.8 mm left); the
-  SOLO's and the CN708's thermocouple terminals; the HDR-150's second +V and −V screws for D1 and D2; the 10 AWG
+  SOLO's and the CN708's thermocouple terminals; the HDR-150's second +V and −V screws for D1 and D2, and the SDR-240's second −V screw for F6; the 10 AWG
   bonds' lengths; whether the `pe_bonds` gland's insert takes six 10 AWG wires.
 - **The CAD** still draws the old rail C and U11 on rail B. The positions here are the wire list's.
