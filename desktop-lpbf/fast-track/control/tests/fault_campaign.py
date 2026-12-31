@@ -40,7 +40,17 @@ A build that ended (holds off, or a fault that isn't held) is then taken up from
 resume` does, with one or two new faults in the take-up (take_up()). The same rules hold through it: the heaters stay
 off from the first run's lid, E-stop or link until the take-up's own SAFETY RESET.
 
+- PICKUP (Sterling's Dec 31 request on PR 683, part 3): a layer whose list a fault cut, then held or taken up, is
+  picked up where its melting stopped. Over the build and its take-up, every vector of every completed layer is melted
+  once from end to end: no gap longer than a micrometer, except the piece under the controller's 60 um floor that a
+  pickup may leave to the melt pool (counted), and nothing melted twice. What each list melted is the simulated card's
+  (SimWorld.exposures: the beam lit from the list's start until a stop, emission off or its end).
+
+--program picks the scan program: the synthetic 10 x 10 mm square (the default, as before), or PR 682's coupons or T3
+at the 30 mm keep-out (coupons-15 and t3-15: at 15 mm).
+
     python tests/fault_campaign.py --trials 400 --seed 1 --out out/fault-campaign.json
+    python tests/fault_campaign.py --program coupons --trials 400 --jobs 4 --out out/fault-campaign-coupons.json
 
 tests/test_fault_campaign.py runs a smaller campaign in the suite.
 """
@@ -56,6 +66,8 @@ import tempfile
 import time
 from dataclasses import replace
 
+import numpy as np
+
 HERE = pathlib.Path(__file__).resolve().parent
 CONTROL = HERE.parent
 if str(CONTROL) not in sys.path:
@@ -65,7 +77,7 @@ from ftctl.clock import SimClock  # noqa: E402
 from ftctl.config import Config  # noqa: E402
 from ftctl.hw.sim import make_sim_machine  # noqa: E402
 from ftctl.logger import BuildLog  # noqa: E402
-from ftctl.scanprog import synthetic  # noqa: E402
+from ftctl.scanprog import FLOOR_MM, load_npz, locate, synthetic  # noqa: E402
 from ftctl.supervisor import Supervisor  # noqa: E402
 
 LAYERS = 4
@@ -84,13 +96,34 @@ VARIANTS = {
     "zaber-no-module": dict(now=False, module=False, pct=True, hold=True),
     "now-no-hold": dict(now=True, module=False, pct=False, hold=False),
 }
+PROCESS = CONTROL.parent / "process"
+PROGRAMS = {                         # --program: (the file under process/, the bed); None: the synthetic square
+    "synthetic": (None, "d40"),
+    "coupons": ("out/build_first_coupons_15mm.npz", "d40"),
+    "t3": ("out/build_t3_two_bars_11mm.npz", "t3"),
+    "coupons-15": ("out/at-keepout-15/build_first_coupons_15mm.npz", "d40"),
+    "t3-15": ("out/at-keepout-15/build_t3_three_bars_11mm.npz", "t3"),
+}
+PROGRAM = "synthetic"                # set by --program (and campaign(program=...)) before the trials fork
+_PROGS = {}
+PICKUP_TOL_MM = 0.001                # a gap or an overlap longer than this counts
+
+
+def program(name: str = None):
+    name = name or PROGRAM
+    if name not in _PROGS:
+        path, _ = PROGRAMS[name]
+        _PROGS[name] = synthetic(30) if path is None else load_npz(PROCESS / path)
+    return _PROGS[name]
+
+
 SKIP_STATES = {"IDLE", "STOPPED", "SAFE_STOP", "HELD"}
 LAYER_STATES = {"RECOAT_RETURN", "PLATE_STEP", "SPREAD", "SCAN", "LOG", "DWELL", "HOLD"}
 
 
 def make(variant: str, seed: int, out):
     v = VARIANTS[variant]
-    cfg = Config().for_bed("d40")
+    cfg = Config().for_bed(PROGRAMS[PROGRAM][1])
     if v["now"]:
         cfg = cfg.now_set()
     else:
@@ -98,7 +131,7 @@ def make(variant: str, seed: int, out):
     if not v["pct"]:
         cfg.gas = replace(cfg.gas, pct_fitted=False)
     cfg.hold = replace(cfg.hold, enabled=v["hold"])
-    prog = synthetic(30)
+    prog = program()
     clock = SimClock()
     m = make_sim_machine(cfg, clock, prog.timing(), seed=seed)
     sup = Supervisor(m, cfg, prog, BuildLog(out, clock, f"{variant}-{seed}"), clock)
@@ -110,9 +143,9 @@ _BASELINES = {}
 
 def baseline(variant: str, out) -> list:
     """The visits to each state of a build with no fault: [(state, t0, t1)] (worked out once per process)."""
-    if variant not in _BASELINES:
-        _BASELINES[variant] = _baseline(variant, out)
-    return _BASELINES[variant]
+    if (variant, PROGRAM) not in _BASELINES:
+        _BASELINES[(variant, PROGRAM)] = _baseline(variant, out)
+    return _BASELINES[(variant, PROGRAM)]
 
 
 def _baseline(variant: str, out) -> list:
@@ -405,6 +438,56 @@ class Monitor:
             return False
 
 
+def exposure_cover(e: dict, timing: dict) -> dict:
+    """What one list of the simulated card melted: {the whole layer's vector index: [(a, b)]}, fractions of each."""
+    obj = e["obj"]
+    n = len(obj)
+    m, f = (n, 0.0) if e["ended"] else locate(obj, timing, e["lit_s"])
+    src = obj.src if obj.src is not None else range(n)
+    cov = {}
+    for i in range(min(m, n)):
+        cov.setdefault(int(src[i]), []).append((obj.f0 if i == 0 else 0.0, 1.0))
+    if m < n and f > 0.0:
+        a, b = (obj.f0, obj.f0 + f * (1.0 - obj.f0)) if m == 0 else (0.0, f)
+        cov.setdefault(int(src[m]), []).append((a, b))
+    return cov
+
+
+def pickup_check(prog, timing: dict, exposures: list, completed) -> dict:
+    """PICKUP (the module's note): over every list of the build and its take-up, each completed layer's vectors melted
+    once from end to end. Returns the layers that were cut and picked up, and the gaps and overlaps found."""
+    by = collections.defaultdict(list)
+    for e in exposures:
+        if e["obj"] is not None:
+            by[int(e["layer"])].append(e)
+    out = dict(layers_cut=0, pickups=0, gaps=[], overlaps=[], small_gaps=[], redone_whole=0)
+    for k in sorted(completed):
+        es = by.get(k, [])
+        if len(es) > 1:
+            out["layers_cut"] += 1
+            out["pickups"] += sum(1 for e in es if e["obj"].src is not None)
+            out["redone_whole"] += sum(1 for e in es[1:] if e["obj"].src is None)
+        lay = prog.layer(k)
+        L = np.hypot(lay.segs[:, 2] - lay.segs[:, 0], lay.segs[:, 3] - lay.segs[:, 1])
+        cov = collections.defaultdict(list)
+        for e in es:
+            for v, iv in exposure_cover(e, timing).items():
+                cov[v] += iv
+        for v in range(len(L)):
+            x = 0.0
+            for a, b in sorted(cov.get(v, [])):
+                if (a - x) * L[v] > PICKUP_TOL_MM:
+                    (out["small_gaps"] if (a - x) * L[v] <= FLOOR_MM + 1e-9 else out["gaps"]).append(
+                        (k, v, round(float((a - x) * L[v]), 6)))
+                elif (x - a) * L[v] > PICKUP_TOL_MM:
+                    out["overlaps"].append((k, v, round(float((min(x, b) - a) * L[v]), 6)))
+                x = max(x, b)
+            if (1.0 - x) * L[v] > PICKUP_TOL_MM:
+                (out["small_gaps"] if (1.0 - x) * L[v] <= FLOOR_MM + 1e-9 else out["gaps"]).append(
+                    (k, v, round(float((1.0 - x) * L[v]), 6)))
+    return out
+
+
 def trial(variant: str, seed: int, visits: list, out) -> dict:
     rng = random.Random(seed * 7919 + sum(map(ord, variant)))     # not hash(): it changes from run to run
     faults = schedule(rng, visits)
@@ -455,7 +538,16 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
     mon.end(summ)
     mon.after()
     took = take_up(rng, sup, m, clock, mon, out, begin, finish) if crash is None else None
-    return dict(variant=variant, seed=seed, faults=faults, result=summ.get("result"),
+    done = {int(x["layer"]) for x in sup.log.layers if x.get("complete")} | set((took or {}).get("completed", ()))
+    pick = pickup_check(sup.prog, sup.prog.timing(), w.exposures, done)
+    for k, v, mm in pick["gaps"]:
+        mon.bad(f"PICKUP: layer {k} vector {v}: {mm * 1e3:.1f} um never melted")
+    for k, v, mm in pick["overlaps"]:
+        mon.bad(f"PICKUP: layer {k} vector {v}: {mm * 1e3:.1f} um melted twice")
+    pick = dict(layers_cut=pick["layers_cut"], pickups=pick["pickups"], redone_whole=pick["redone_whole"],
+                small_gaps=len(pick["small_gaps"]), small_gap_max_um=round(1e3 * max((g[2] for g in pick["small_gaps"]),
+                                                                                     default=0.0), 1))
+    return dict(variant=variant, seed=seed, faults=faults, result=summ.get("result"), pickup=pick,
                 fault=(summ.get("fault") or {}).get("code"), layers_done=summ.get("layers_done"),
                 holds=len(summ.get("holds") or []), hold_codes=[h.get("code") for h in summ.get("holds") or []],
                 t_end=round(clock.now(), 1), crash=crash or (took or {}).get("crash"),
@@ -491,13 +583,14 @@ def take_up(rng, sup, m, clock, mon, out, begin, finish):
         m.world.at(t0 + d, lambda w, kd=kind: finish(kd))
     crash = None
     try:
-        summ = sup2.run(layers, resume_layer=k)
+        summ = sup2.run(layers, resume_layer=k, pickup=st.get("pickup"))
     except Exception as e:                                          # noqa: BLE001
         crash, summ = repr(e), {}
         mon.bad(f"an exception escaped the take-up's run(): {e!r}")
     mon.end(summ)
     mon.after()
     return dict(layer=k, faults=faults, result=summ.get("result"), fault=(summ.get("fault") or {}).get("code"),
+                completed=sorted({int(x["layer"]) for x in sup2.log.layers if x.get("complete")}),
                 layers_done=summ.get("layers_done"), holds=len(summ.get("holds") or []),
                 hold_codes=[h.get("code") for h in summ.get("holds") or []], crash=crash)
 
@@ -507,8 +600,12 @@ def _one(job):
     return trial(v, sd, vis, out)
 
 
-def campaign(trials: int, seed: int = 1, variants=None, out=None, jobs: int = 1, first: int = 0) -> dict:
-    """Trials first .. first + trials - 1 of the campaign with this seed (the variants in turn), in `jobs` processes."""
+def campaign(trials: int, seed: int = 1, variants=None, out=None, jobs: int = 1, first: int = 0,
+             program_name: str = "synthetic") -> dict:
+    """Trials first .. first + trials - 1 of the campaign with this seed (the variants in turn), in `jobs` processes,
+    on the scan program program_name (PROGRAMS)."""
+    global PROGRAM
+    PROGRAM = program_name
     variants = list(variants or VARIANTS)
     tmp = pathlib.Path(out or tempfile.mkdtemp(prefix="ft-campaign-"))
     tmp.mkdir(parents=True, exist_ok=True)
@@ -594,7 +691,15 @@ def summarize(rows) -> dict:
         for kind, _, _, s in r["faults"]:
             kinds[kind] += 1
             states[s] += 1
-    return dict(by_variant={k: dict(v) for k, v in by.items()}, violations=sum(len(r["violations"]) for r in rows),
+    pk = collections.Counter()
+    for r in rows:
+        for key, v in (r.get("pickup") or {}).items():
+            if key == "small_gap_max_um":
+                pk[key] = max(pk[key], v)
+            else:
+                pk[key] += v
+    return dict(program=PROGRAM, by_variant={k: dict(v) for k, v in by.items()},
+                violations=sum(len(r["violations"]) for r in rows), pickups=dict(pk),
                 decision_20_misses=misses, false_o2_faults=o2,
                 one_fault_outcomes={k: dict(v) for k, v in sorted(table.items())},
                 take_ups=dict(takeups),
@@ -609,9 +714,10 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--out", default=None, help="a JSON file for the trials and the summary")
     p.add_argument("--jobs", type=int, default=1, help="processes")
+    p.add_argument("--program", default="synthetic", choices=sorted(PROGRAMS))
     a = p.parse_args(argv)
     t0 = time.time()
-    res = campaign(a.trials, a.seed, jobs=a.jobs)
+    res = campaign(a.trials, a.seed, jobs=a.jobs, program_name=a.program)
     res["summary"]["wall_s"] = round(time.time() - t0, 1)
     print(json.dumps(res["summary"], indent=1))
     for r in res["trials"]:

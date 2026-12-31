@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional, Set, Tuple
 
 # Names of the Pi I/O node's channels (see io-list.csv for the wiring)
 OUTPUTS = ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER")
@@ -114,6 +114,12 @@ class ScanCard(ABC):
     def layer_check(self, layer) -> Optional[str]:
         """The controller's own rules for a list, run on this layer before anything is sent: None if it passes (or
         the card has no rules), otherwise the rule broken and the record."""
+        return None
+
+    def cut_point(self) -> Optional[Tuple[int, float]]:
+        """Where the melting stopped in the list started last: (m, f), its vectors before m melted and vector m melted
+        to the fraction f of its length; (n, 0.0) if it ran to its end, (0, 0.0) if it never started. None if the
+        card can't tell (the supervisor then redoes the whole layer, and says so)."""
         return None
 
     def use_program(self, program) -> Optional[str]:

@@ -28,7 +28,7 @@ from typing import Callable, Dict, List, Optional, Set
 
 from ..config import Config, frost_point_C
 from ..modules import MODULES
-from ..scanprog import layer_time
+from ..scanprog import layer_time, locate
 from ..stroke import error_for_load
 from .interfaces import ANALOG, INPUTS, OUTPUTS, Axis, Camera, HeaterZone, IoNode, Laser, Machine, Recorder, ScanCard
 from .ipg import ylr_mode_faults
@@ -137,6 +137,13 @@ class SimWorld:
         self.list_E = 0.0
         self.list_layer = -1
         self.list_measured = None
+        # what each list melted: when it started, how long the beam was lit (until a stop, the end of the list, or
+        # emission off, whichever came first), and the layer object it was made from (a remainder after a cut carries
+        # where it came from: scanprog.remainder). For the fault campaign's check of the pickups (tests/fault_campaign).
+        self.list_obj = None
+        self.list_dark_at = None
+        self.list_cut_at = None
+        self.exposures: List[dict] = []
         self.head = {"power": True, "temp": True, "pos_x": True, "pos_y": True}
         self.rtc_error = 0
         self.markers: List[tuple] = []     # (t, layer, edge) of DIGITAL OUT1
@@ -224,6 +231,8 @@ class SimWorld:
             return
         self._node_watchdog(t1)
         self._safety()
+        if self.list_busy and not self.emission and self.list_dark_at is None:
+            self.list_dark_at = t0           # the beam went dark in this step: taken as at its start
         self._scan(t0, t1)
         self._gas(dt)
         self._heat(t0, t1, dt)
@@ -286,6 +295,21 @@ class SimWorld:
             self.list_busy = False
             self.markers.append((self.list_t0 + self.list_dur, self.list_layer, 0))
             self.list_measured = self.list_dur
+            self._exposed(self.list_t0 + self.list_dur)
+
+    def _exposed(self, t_end: float) -> None:
+        """The list has ended (at its end, or stopped at t_end): what it melted, for the campaign's check."""
+        dark = self.list_dark_at if self.list_dark_at is not None else t_end
+        self.exposures.append(dict(layer=self.list_layer, obj=self.list_obj, t0=self.list_t0,
+                                   lit_s=max(0.0, min(t_end, dark) - self.list_t0), dur=self.list_dur,
+                                   ended=t_end >= self.list_t0 + self.list_dur and self.list_dark_at is None))
+
+    def melted_s(self) -> Optional[float]:
+        """How long the last list's beam was lit, in seconds from its start; None if it is still running."""
+        if self.list_busy:
+            return None
+        e = self.exposures[-1] if self.exposures else None
+        return None if e is None else e["lit_s"]
 
     def laser_power_now(self, t0, t1) -> float:
         """Mean laser power delivered between t0 and t1 (W)."""
@@ -386,9 +410,12 @@ class SimWorld:
                 z._control(h)
 
     # --------------------------------------------------------------- scan card
-    def start_list(self, layer_index: int, duration: float, energy: float):
+    def start_list(self, layer_index: int, duration: float, energy: float, obj=None):
         self.list_busy = True
         self.list_t0 = self.clock.now()
+        self.list_obj = obj
+        self.list_cut_at = None
+        self.list_dark_at = None if self.emission else self.list_t0
         self.list_dur = duration
         self.list_E = energy
         self.list_layer = layer_index
@@ -401,6 +428,8 @@ class SimWorld:
             self.list_busy = False
             self.markers.append((self.clock.now(), self.list_layer, 0))
             self.list_measured = self.clock.now() - self.list_t0
+            self.list_cut_at = self.clock.now()
+            self._exposed(self.list_cut_at)
 
 
 class SimScan(ScanCard):
@@ -415,12 +444,27 @@ class SimScan(ScanCard):
 
     def load_layer(self, layer, laser_cfg=None) -> dict:
         lt = layer_time(layer, self.timing)
-        self.planned = (layer.index, lt)
+        self.planned = (layer.index, lt, layer)
         return lt
 
     def start(self):
-        k, lt = self.planned
-        self.w.start_list(k, lt["t_list"], lt["energy_J"])
+        k, lt, layer = self.planned
+        self.started = layer
+        self.w.start_list(k, lt["t_list"], lt["energy_J"], obj=layer)
+
+    def cut_point(self):
+        """Where the beam was when the last list's melting stopped (a stop, emission off, or its end), by the list's
+        own timing (scanprog.locate): (m, f); (n, 0.0) once it ran to its end. None while it runs."""
+        layer = getattr(self, "started", None)
+        if layer is None:
+            return None
+        lit = self.w.melted_s()
+        if lit is None:
+            return None
+        e = self.w.exposures[-1]
+        if e["ended"]:
+            return len(layer), 0.0
+        return locate(layer, self.timing, lit)
 
     def busy(self) -> bool:
         return self.w.list_busy

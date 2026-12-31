@@ -218,7 +218,7 @@ def _build(a, cfg, prog, layers, m, clock, operator=None):
         sup.operator = lambda kind: operator(sup, kind)
     wall = time.time()
     summ = sup.run(layers, startup=not a.no_startup, finish=not a.no_finish,
-                   resume_layer=getattr(a, "resume_layer", None))
+                   resume_layer=getattr(a, "resume_layer", None), pickup=getattr(a, "pickup", None))
     wall = time.time() - wall
     summ["wall_clock_s"] = round(wall, 2)
     print(json.dumps(summ, indent=1, default=str))
@@ -306,6 +306,7 @@ def cmd_resume(a, runner=None):
     a.program = a.program or (str(src) if src.suffix == ".npz" and src.exists() else "synthetic")
     a.name, a.layers, a.height = f"{a.name}-r{n}", max(st["layers"]) + 1, 0.0
     a.first_layer, a.layer_list, a.resume_layer = k, [int(x) for x in st["layers"]], k
+    a.pickup = st.get("pickup")         # where the cut layer's melting stopped: the take-up marks only the rest
     print(f"taking up {sp.name} at layer {k} ({len(st['layers'])} layers left; fault {fault.get('code')}) as "
           f"{a.name}. At the machine: turn the key off and on (unless the chain is open already), then press SAFETY "
           "RESET; nothing moves or heats before that")

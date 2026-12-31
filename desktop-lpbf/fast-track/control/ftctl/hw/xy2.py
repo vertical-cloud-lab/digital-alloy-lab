@@ -586,6 +586,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
     placed = False                 # rule FIRST_MARK: the list has had a JUMP_ABS or MOVE_ABS, so px, py are its own
     first_end = 0                  # ... and the tick at which that first one ended its motion
     segs = []                      # (t0, n, (x0, y0), (x1, y1), kind)
+    marks = []                     # (t0, n) of every MARK_ABS and MARK_RAMP, in order, a zero-tick one too
     wins = []                      # (on_h, off_h) in 0.5 us cells from EXECUTE
     pev = []                       # ("P", t, code) or ("R", t0, n, p0, p1)
     marker = [(0, 0)]
@@ -650,6 +651,8 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
                 in_run, run_t0, travel = True, t, 0.0
             if n:
                 segs.append((t, n, (px, py), (x, y), {JUMP_ABS: "jump", MOVE_ABS: "move"}.get(op, "mark")))
+            if is_mark:
+                marks.append((t, n))
             if op == MARK_RAMP:
                 pev.append(("R", t, n, p0, p1))
             t += n
@@ -729,7 +732,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
             break
     if lim is not None and (nrec == 0 or recs[-1][0] != END):
         fail(R_NO_END, max(nrec - 1, 0))
-    return dict(ticks=t, segs=segs, wins=wins, pev=pev, marker=marker, end=(px, py), n_mark=n_mark, n_jump=n_jump,
+    return dict(ticks=t, segs=segs, marks=marks, wins=wins, pev=pev, marker=marker, end=(px, py), n_mark=n_mark, n_jump=n_jump,
                 n_move=n_move)
 
 
@@ -975,6 +978,8 @@ class Xy2Scan(ScanCard):
         self.limits: Optional[Limits] = None
         self.limits_state = None
         self.last_records = b""
+        self.last_start = None            # where the mirrors were when the last list was planned (bits)
+        self.last_n = 0                   # its vectors
         self.last_run = None              # run_records of the last list loaded (the prediction)
         self.last_report = None
         self.boot = None                  # open(): the fault the controller held from before, and whether it cleared
@@ -1397,6 +1402,8 @@ class Xy2Scan(ScanCard):
         self.upload(lst, blob)
         self.list_no = lst
         self.last_records = blob
+        self.last_start = start
+        self.last_n = len(layer)
         self.last_run = run_records(blob, start=start, corr=self.correction)
         lt = layer_time(layer, self.timing)
         lt.update(info)
@@ -1541,6 +1548,43 @@ class Xy2Scan(ScanCard):
         if n > MAX_RECORDS:
             return self.too_long_text(n)
         return self.refusal_text(blob, self.check(blob))
+
+    def cut_point(self) -> Optional[Tuple[int, float]]:
+        """Where the melting stopped in the list loaded last (ScanCard.cut_point): (m, f), its vectors before m
+        melted and vector m to the fraction f of its length; (n, 0.0) if it ran to its END, (0, 0.0) if it never
+        ran. From the controller's REPORT (the frames it sent) and this driver's plan of the same list (render, from
+        where it started): the last gate-on cell it sent, with the beam a timelag behind the commands. The timelag
+        is the sky-writing's (the laser delays are set to it, so that the gate turns on and off where the beam
+        reaches each end at the mark speed; process/sky_ends.py). None without sky-writing, whose RTC-style delays
+        don't say where the beam was, or if the report can't be read."""
+        if not self.last_records or self.sky is None or self.last_start is None:
+            return None
+        try:
+            rep = self.layer_report()
+        except Xy2Error:
+            return None
+        n = self.last_n
+        if rep["end"] == "NONE":
+            return 0, 0.0
+        if rep["end"] == "RUNNING":                    # not stopped yet: where it ends isn't known
+            return None
+        frames = int(rep["frames"])
+        if rep["end"] == "END" and frames >= int(rep["planned"]):
+            return n, 0.0
+        w = _walk(list(iter_records(self.last_records)), self.last_start)
+        if len(w["marks"]) != n:
+            return None
+        g = _gate_cells(w["wins"], w["ticks"])[:frames]
+        on = np.flatnonzero(g)
+        if not len(on):
+            return 0, 0.0
+        i = int(on[-1])
+        cell_end = i * CELLS + int(g[i]).bit_length()          # the end of the last gate-on cell, in 0.5 us cells
+        tau = (cell_end - self.half_us(self.sky["timelag_s"])) / CELLS   # the beam's place: the command, in frames
+        for m, (t0, nt) in enumerate(w["marks"]):
+            if tau < t0 + nt:
+                return m, (min(max((tau - t0) / nt, 0.0), 1.0) if nt > 0 and tau > t0 else 0.0)
+        return n, 0.0
 
     # ------------------------------------------------------------------ the program's own timing
     SKY_KEYS = ("run_in_s", "run_out_s", "timelag_s")
@@ -1841,6 +1885,8 @@ class FakeXy2Device:
         self.rep = dict(list=r["list"], list_crc=r["crc"], bed=r["bed"], end=end, fault=fault,
                         **report_of(r["fr"], frames), underruns=0, permit_drop=self.permit_drop if fault == F_PERMIT
                         else 0, records=r["nrec"] if end == 1 else 0, limits_hash=self.lim.hash)
+        if self.executed and self.executed[-1]["result"] is r["fr"]:
+            self.executed[-1].update(frames=frames, end=END_NAMES.get(end, str(end)))   # what it drew (tests)
         self.run = None
 
     def _abort(self, fault: int) -> None:

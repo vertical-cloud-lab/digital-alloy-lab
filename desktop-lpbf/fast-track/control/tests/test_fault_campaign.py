@@ -30,6 +30,17 @@ def test_nothing_moves_heats_or_fires_when_it_shouldnt(part, tmp_path):
     assert all(r["crash"] is None for r in res["trials"])
 
 
+@pytest.mark.parametrize("program", ["coupons", "t3"])
+def test_the_campaign_on_the_real_programs(program, tmp_path):
+    """A few trials on PR 682's coupons and T3 (fault-campaign.md has the full runs): the same rules, and a layer a
+    hold cut is picked up with no gap and nothing melted twice (fault_campaign.pickup_check)."""
+    res = fc.campaign(4, seed=7, out=tmp_path, program_name=program)
+    bad = [(r["variant"], r["seed"], r["faults"], v) for r in res["trials"] for v in r["violations"]]
+    assert not bad, bad[:5]
+    assert all(r["crash"] is None for r in res["trials"])
+    assert res["summary"]["program"] == program
+
+
 def test_the_campaign_is_reproducible(tmp_path):
     """The same seed gives the same faults and the same ends (the variant's name seeds it, not hash())."""
     a = fc.campaign(3, seed=11, out=tmp_path / "a")["trials"]
