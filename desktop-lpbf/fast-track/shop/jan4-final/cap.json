@@ -70,7 +70,7 @@
     0
    ]
   },
-  "note": "Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate."
+  "note": "Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate. One order per seller is counted: 14 of the sellers that charge shipping have both Jan 4 lines and held lines, so a second order at each would add about $210 to $435 (Dec 31 check)."
  },
  "tax": {
   "rate": 0.0745,
@@ -89,10 +89,9 @@
    0.25
   ],
   "extra_carts": [
-   "jlcpcb",
    "stepperonline"
   ],
-  "note": "Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; JLCPCB and StepperOnline ship from China and add duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote."
+  "note": "Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; StepperOnline ships from China and adds duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote. JLCPCB's line is left out (Dec 31 check): its $580 is the ledger's figure for the canceled order, which already holds about $190 of delivered-duty-paid shipping, duties and fees (bought.csv, row A30)."
  },
  "supplies": {
   "title": "powder, gas and safety supplies (not machine hardware)",

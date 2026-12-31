@@ -61,6 +61,10 @@ days, and every BUY line now has a seller.
 
 ## 2. The $35,000 check, re-added from the lines
 
+**Corrected Dec 31** ([`cap-fable-check.md`](cap-fable-check.md)): the scan board's duties were counted twice, so the
+all-in figure is $42,455 to $43,732, and $1,004 to $2,431 over with the recommended cuts and supplies outside the cap.
+The figures below are the Dec 30 ones.
+
 [`cap_readd.py`](cap_readd.py) adds the plan straight from `jan4-final.csv` and `budget-35k/bought.csv`. It does not
 call `jan4_cap.py`:
 
@@ -78,7 +82,7 @@ The two agree line for line except for **$110: bought.csv row L6**, two HDR-150-
 "pending, no order email through Dec 22". `jan4_cap.py` counts only rows marked bought, so it leaves them out of the
 paid total.
 
-The Jan 4 list also BUYs the same pair: `L011`, $150. If the December order went through, that was a double order.
+The Jan 4 list also BUYs the same pair: `L011`, $75. If the December order went through, that was a double order.
 **`L011` is now HOLD** until someone checks the Mouser account on Jan 4. The plan carries it either way, so the gap
 is at most $40.
 
@@ -123,7 +127,7 @@ The non-recommended cuts ($1,513: glasses, glove bags, frame supports, the uncoa
 still wrong for the reasons in `jan4-cap.md`. **The plain answer for decision 1:**
 
 - Even with every recommended cut, and with supplies counted outside the cap, the plan is $1,062 to $2,576 over.
-- If the bench and EHS cuts don't come through, it is about $3,200 to $4,850 over.
+- If no free bench is found, it is about $1,900 to $3,500 over. EHS's items are supplies, so a no from EHS adds $1,203 to the spend but nothing to this figure (corrected Dec 31; this said $3,200 to $4,850).
 - The choice is a yes on going over, or cutting into what the audits asked for.
 
 ## 4. Duplicates, things already bought, and parts that fit together (from the merge and the two picks helpers)

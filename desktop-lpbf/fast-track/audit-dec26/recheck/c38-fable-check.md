@@ -1,4 +1,4 @@
-# The lid and E-stop fix (C-38), checked by Fable (Dec 31, 02:30 UTC)
+# The lid and E-stop fix (C-38), checked by Fable (Dec 31, 01:30 UTC)
 
 **The fix is right in what it covers. I found three more places where the heaters or the stages kept going, and
 fixed them. The E-stop case left open is wider than the notes say. Decision 20's option (c) is right.**

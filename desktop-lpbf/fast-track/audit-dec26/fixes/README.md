@@ -9,7 +9,7 @@ Started Dec 29, 2026, 20:33 UTC. Re-checked Dec 30 from the sources by a second 
 | piece | file | state |
 |---|---|---|
 | the Jan 4 order list, by vendor, read live | [`../../shop/out/jan4-carts.md`](../../shop/out/jan4-carts.md) | 377 lines to buy now, about $21,300, after the re-check merged 203 rows from the eight audits, a fit check and parts named for the PICK lines (4 left) ([`cap-recheck.md`](../recheck/cap-recheck.md)) |
-| the $35,000 cap and a menu of cuts | [`../../shop/out/jan4-cap.md`](../../shop/out/jan4-cap.md) | $42,513 to $43,877 all in; with the recommended cuts and supplies outside the cap, still $1,062 to $2,576 over; two of the cuts aren't real yet; decision 1 |
+| the $35,000 cap and a menu of cuts | [`../../shop/out/jan4-cap.md`](../../shop/out/jan4-cap.md) | $42,455 to $43,732 all in; with the recommended cuts and supplies outside the cap, still $1,004 to $2,431 over (Dec 31: the scan board's duties had been counted twice); the bench cut isn't real yet; decision 1 |
 | the measuring sheet | [`measuring-sheet.md`](measuring-sheet.md) ([PDF](measuring-sheet.pdf)) | ready; one page |
 | MK-22b, the first shop part, redrawn on Sterling's follow-up | [`../../shop/mk-22b/`](../../shop/mk-22b/README.md) | drawing, STEP, setups, collar and torque, re-derived Dec 30 by hand and with a model of its own: set 1.00 N·m, never over 1.25 ([`recheck-dec30-torque.md`](../../shop/mk-22b/recheck-dec30-torque.md)); ready for Michael Keyes to look over, not to cut past setup A until rows L8 and H1 are measured and the bore's finishing tool is chosen |
 | what 117 EB can cut next, in order | [`../../shop/cut-order.md`](../../shop/cut-order.md) | ready |

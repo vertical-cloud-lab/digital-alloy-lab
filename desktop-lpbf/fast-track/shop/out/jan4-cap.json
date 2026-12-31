@@ -16,13 +16,13 @@
   95
  ],
  "tariff_usd": [
-  310,
-  774
+  252,
+  629
  ],
- "tariff_flagged_goods_usd": 3096,
+ "tariff_flagged_goods_usd": 2516,
  "plan_all_in_usd": [
-  42513,
-  43877
+  42455,
+  43732
  ],
  "supplies_usd": 4147,
  "cuts": [
@@ -97,7 +97,7 @@
   3508
  ],
  "after_recommended_usd": [
-  39006,
-  40520
+  38948,
+  40375
  ]
 }
