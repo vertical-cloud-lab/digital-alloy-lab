@@ -1,0 +1,206 @@
+{
+ "seated_overlaps": [],
+ "gaps_mm": {
+  "lower clamp to floor": 12.1,
+  "end cap to floor": 17.0,
+  "upper clamp to couplings (estimated envelope)": 29.3,
+  "adapter to couplings": 24.5,
+  "adapter to side port": 16.4,
+  "upper clamp to KF clamp": 87.7,
+  "lower clamp to the support (seated: the drop)": 3.0,
+  "spool to the V stop (seated)": 1.0,
+  "upper clamp to the bracket's tab (seated; screwed to it)": 0.0
+ },
+ "removal": {
+  "states": 21,
+  "overlaps": 0,
+  "closest_mm": {
+   "adapter": 1.5,
+   "floor": 9.12,
+   "couplings": 44.66
+  },
+  "rows": [
+   {
+    "dy": 0.0,
+    "dz": -1.5,
+    "overlaps": [],
+    "adapter": 1.5,
+    "floor": 10.6,
+    "couplings": 44.7
+   },
+   {
+    "dy": 0.0,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 46.0
+   },
+   {
+    "dy": -10,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 50.6
+   },
+   {
+    "dy": -20,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 56.5
+   },
+   {
+    "dy": -30,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 63.5
+   },
+   {
+    "dy": -40,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 71.2
+   },
+   {
+    "dy": -50,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 79.4
+   },
+   {
+    "dy": -60,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 88.0
+   },
+   {
+    "dy": -70,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 96.8
+   },
+   {
+    "dy": -80,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 105.9
+   },
+   {
+    "dy": -90,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 3.0,
+    "floor": 9.1,
+    "couplings": 115.1
+   },
+   {
+    "dy": -100,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 9.81,
+    "floor": 9.1,
+    "couplings": 124.4
+   },
+   {
+    "dy": -110,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 19.57,
+    "floor": 9.1,
+    "couplings": 133.8
+   },
+   {
+    "dy": -120,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 29.46,
+    "floor": 9.1,
+    "couplings": 143.4
+   },
+   {
+    "dy": -130,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 39.37,
+    "floor": 9.1,
+    "couplings": 152.9
+   },
+   {
+    "dy": -140,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 49.32,
+    "floor": 9.1,
+    "couplings": 162.5
+   },
+   {
+    "dy": -150,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 59.28,
+    "floor": 9.1,
+    "couplings": 172.2
+   },
+   {
+    "dy": -160,
+    "dz": -3.0,
+    "overlaps": [],
+    "adapter": 69.25,
+    "floor": 9.1,
+    "couplings": 181.9
+   },
+   {
+    "dy": -160.0,
+    "dz": 17.0,
+    "overlaps": [],
+    "adapter": 69.49,
+    "floor": 29.1,
+    "couplings": 178.2
+   },
+   {
+    "dy": -160.0,
+    "dz": 57.0,
+    "overlaps": [],
+    "adapter": 66.48,
+    "floor": 69.1,
+    "couplings": 176.6
+   },
+   {
+    "dy": -160.0,
+    "dz": 97.0,
+    "overlaps": [],
+    "adapter": 54.55,
+    "floor": 109.1,
+    "couplings": 166.4
+   }
+  ]
+ },
+ "stack": {
+  "below_face": 223.02999999999997,
+  "cap_bottom": 16.970000000000027,
+  "lowest": 12.120000000000028,
+  "after_drop": 9.120000000000028
+ },
+ "stack_244": {
+  "below_face": 223.02999999999997,
+  "cap_bottom": 20.970000000000027,
+  "lowest": 16.120000000000026,
+  "after_drop": 13.120000000000026
+ },
+ "max_cone_length_mm": 112.00000000000003
+}

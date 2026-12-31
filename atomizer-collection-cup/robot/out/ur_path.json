@@ -1,0 +1,5319 @@
+{
+"base_mm": [
+-450.0,
+-1050.0,
+162.0
+],
+"mount": "floor",
+"base_T": [
+[
+1.0,
+0.0,
+0.0,
+-0.45
+],
+[
+0.0,
+1.0,
+0.0,
+-1.05
+],
+[
+0.0,
+0.0,
+1.0,
+0.162
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"stand_full": [
+-1200.0,
+-1135.0,
+224.0
+],
+"stand_clean": [
+-1200.0,
+-965.0,
+224.0
+],
+"stand_center": [
+-1200.0,
+-1050.0
+],
+"stand_deg": 180.0,
+"nest_z": 12.0,
+"frames": [
+{
+"seg": "tool in",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -110.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -88.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -66.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -43.99999999999999,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -21.999999999999996,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -0.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool up",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": -2.25,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool up",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": -0.0,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "close",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 82.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "close",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+1.0
+],
+"psi": 0.0,
+"twist": 41.25,
+"tool": {
+"yaw": 18.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+0.5576092003250306
+],
+"psi": 0.0,
+"twist": 37.5,
+"tool": {
+"yaw": 15.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-0.09815171970747372
+],
+"psi": 0.0,
+"twist": 33.75,
+"tool": {
+"yaw": 11.25,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-0.7539126397399762
+],
+"psi": 0.0,
+"twist": 30.0,
+"tool": {
+"yaw": 7.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-1.4096735597724788
+],
+"psi": 0.0,
+"twist": 26.25,
+"tool": {
+"yaw": 3.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-2.0654344798049813
+],
+"psi": 0.0,
+"twist": 22.5,
+"tool": {
+"yaw": 0.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-2.721195399837484
+],
+"psi": 0.0,
+"twist": 18.75,
+"tool": {
+"yaw": -3.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-3.376956319869988
+],
+"psi": 0.0,
+"twist": 15.0,
+"tool": {
+"yaw": -7.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-4.032717239902491
+],
+"psi": 0.0,
+"twist": 11.25,
+"tool": {
+"yaw": -11.25,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-4.688478159934994
+],
+"psi": 0.0,
+"twist": 7.5,
+"tool": {
+"yaw": -15.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-5.344239079967497
+],
+"psi": 0.0,
+"twist": 3.75,
+"tool": {
+"yaw": -18.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "unlock",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-6.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "drop",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-8.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "drop",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-11.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "drop",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-13.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "drop",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-16.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "drop",
+"phase": "remove",
+"pot": [
+0.0,
+0.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide out",
+"phase": "remove",
+"pot": [
+0.0,
+-52.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide out",
+"phase": "remove",
+"pot": [
+0.0,
+-104.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide out",
+"phase": "remove",
+"pot": [
+0.0,
+-156.00000000000003,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide out",
+"phase": "remove",
+"pot": [
+0.0,
+-208.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide out",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+-2.1363636363636367
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+14.227272727272727
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+30.590909090909086
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+46.95454545454545
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+63.31818181818183
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+79.68181818181817
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+96.04545454545455
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+112.4090909090909
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+128.77272727272728
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+145.13636363636365
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise to the lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+161.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "up into lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+164.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "up into lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+166.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "up into lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+169.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "up into lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+171.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "up into lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+174.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+174.6557609200325
+],
+"psi": 0.0,
+"twist": 3.75,
+"tool": {
+"yaw": -18.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+175.311521840065
+],
+"psi": 0.0,
+"twist": 7.5,
+"tool": {
+"yaw": -15.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+175.9672827600975
+],
+"psi": 0.0,
+"twist": 11.25,
+"tool": {
+"yaw": -11.25,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+176.62304368013002
+],
+"psi": 0.0,
+"twist": 15.0,
+"tool": {
+"yaw": -7.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+177.27880460016252
+],
+"psi": 0.0,
+"twist": 18.75,
+"tool": {
+"yaw": -3.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+177.934565520195
+],
+"psi": 0.0,
+"twist": 22.5,
+"tool": {
+"yaw": 0.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+178.59032644022753
+],
+"psi": 0.0,
+"twist": 26.25,
+"tool": {
+"yaw": 3.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+179.24608736026002
+],
+"psi": 0.0,
+"twist": 30.0,
+"tool": {
+"yaw": 7.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+179.90184828029254
+],
+"psi": 0.0,
+"twist": 33.75,
+"tool": {
+"yaw": 11.25,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+180.55760920032503
+],
+"psi": 0.0,
+"twist": 37.5,
+"tool": {
+"yaw": 15.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+181.0
+],
+"psi": 0.0,
+"twist": 41.25,
+"tool": {
+"yaw": 18.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lock lid",
+"phase": "remove",
+"pot": [
+0.0,
+-260.0,
+180.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lidded out",
+"phase": "remove",
+"pot": [
+0.0,
+-294.0,
+180.5
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lidded out",
+"phase": "remove",
+"pot": [
+0.0,
+-328.0,
+180.5
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lidded out",
+"phase": "remove",
+"pot": [
+0.0,
+-362.0,
+180.5
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lidded out",
+"phase": "remove",
+"pot": [
+0.0,
+-396.0,
+180.5
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "lidded out",
+"phase": "remove",
+"pot": [
+0.0,
+-430.0,
+180.5
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+0.0,
+-430.0,
+205.2
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+0.0,
+-430.0,
+229.9
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+0.0,
+-430.0,
+254.60000000000002
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+0.0,
+-430.0,
+279.3
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+0.0,
+-430.0,
+304.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-64.72244748862698,
+-388.40407731835603,
+304.0
+],
+"psi": 3.215910091258242,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-133.2478315389866,
+-353.534307616599,
+304.0
+],
+"psi": 6.431820182516484,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-204.88007539931218,
+-325.7337912722303,
+304.0
+],
+"psi": 9.647730273774725,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-278.89265411275665,
+-305.27387684501616,
+304.0
+],
+"psi": 12.863640365032968,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-354.5359630603445,
+-292.35151561051543,
+304.0
+],
+"psi": 16.07955045629121,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-431.0449099110937,
+-287.08737009912124,
+304.0
+],
+"psi": 19.29546054754945,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-507.64665308948696,
+-289.524694758749,
+304.0
+],
+"psi": 22.511370638807694,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-583.5684084905574,
+-299.6289990446603,
+304.0
+],
+"psi": 25.727280730065935,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-658.0452455845849,
+-317.2884953312945,
+304.0
+],
+"psi": 28.943190821324173,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-730.3277942616944,
+-342.3153261183361,
+304.0
+],
+"psi": 32.15910091258242,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-799.6897847684002,
+-374.44755714657197,
+304.0
+],
+"psi": 35.37501100384066,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-865.4353448721879,
+-413.35191532755266,
+304.0
+],
+"psi": 38.5909210950989,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-926.905980937607,
+-458.62724290236486,
+304.0
+],
+"psi": 41.80683118635714,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-983.4871728813097,
+-509.8086320541927,
+304.0
+],
+"psi": 45.02274127761539,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1034.6145169600009,
+-566.3721973790173,
+304.0
+],
+"psi": 48.238651368873626,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1079.77935499314,
+-627.7404372371122,
+304.0
+],
+"psi": 51.45456146013187,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1118.5338338837762,
+-693.2881291288013,
+304.0
+],
+"psi": 54.67047155139011,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1150.4953451221363,
+-762.3486989199146,
+304.0
+],
+"psi": 57.886381642648345,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1175.350300278123,
+-834.2209990384979,
+304.0
+],
+"psi": 61.1022917339066,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1192.8572052462018,
+-908.1764267212421,
+304.0
+],
+"psi": 64.31820182516483,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1202.8490031305478,
+-983.4663100457816,
+304.0
+],
+"psi": 67.53411191642307,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1205.2346630773939,
+-1059.3294868762846,
+304.0
+],
+"psi": 70.75002200768132,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "carry to stand",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1134.9999999999998,
+304.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "into the nest",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+288.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "into the nest",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+272.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "into the nest",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+256.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "into the nest",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+240.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "into the nest",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": true
+},
+{
+"seg": "let go",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "let go",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 82.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "let go",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": -0.0,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "let go",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": -2.25,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -0.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -21.999999999999996,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -43.99999999999999,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -66.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -88.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "remove",
+"pot": [
+-1200.0,
+-1135.0,
+224.0
+],
+"psi": 73.96593209893956,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -110.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "on",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": -110.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": -88.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": -66.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": -43.99999999999999,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": -21.999999999999996,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool in",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": -0.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool up",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": -2.25,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool up",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": -0.0,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "close",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 82.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "close",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+224.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+240.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+256.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+272.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+288.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1200.0,
+-965.0,
+304.0
+],
+"psi": 106.03406790106044,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1189.7012133267808,
+-897.3286187856818,
+304.0
+],
+"psi": 101.42389103579694,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1173.305334388544,
+-830.8248493586468,
+304.0
+],
+"psi": 96.81371417053344,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1150.9392966054425,
+-766.0372281477368,
+304.0
+],
+"psi": 92.20353730526995,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1122.779310141282,
+-703.5008871363043,
+304.0
+],
+"psi": 87.59336044000645,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1089.0494762205274,
+-643.7331338970451,
+304.0
+],
+"psi": 82.98318357474295,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1050.020005605006,
+-587.229172546994,
+304.0
+],
+"psi": 78.37300670947945,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-1006.0050553765928,
+-534.4580010164518,
+304.0
+],
+"psi": 73.76282984421596,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-957.3602013316544,
+-485.8585186204807,
+304.0
+],
+"psi": 69.15265297895246,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-904.4795663141726,
+-441.8358762349292,
+304.0
+],
+"psi": 64.54247611368896,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-847.7926276722383,
+-402.7580994242295,
+304.0
+],
+"psi": 59.932299248425466,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-787.7607296932289,
+-368.9530126611917,
+304.0
+],
+"psi": 55.32212238316197,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-724.8733293342846,
+-340.70549033755367,
+304.0
+],
+"psi": 50.71194551789847,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-659.6440057961007,
+-318.2550576079201,
+304.0
+],
+"psi": 46.10176865263498,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-592.6062664709281,
+-301.7938612605137,
+304.0
+],
+"psi": 41.491591787371476,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-524.3091835133629,
+-291.46502778909655,
+304.0
+],
+"psi": 36.88141492210798,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-455.3128967205289,
+-287.36142267609455,
+304.0
+],
+"psi": 32.27123805684448,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-386.18401955443335,
+-289.5248216132727,
+304.0
+],
+"psi": 27.661061191580984,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-317.49098598376634,
+-297.9455010101034,
+304.0
+],
+"psi": 23.0508843263175,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-249.7993763579154,
+-312.5622516989321,
+304.0
+],
+"psi": 18.44070746105399,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-183.66726074764688,
+-333.26281626841615,
+304.0
+],
+"psi": 13.830530595790492,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-119.64059809254263,
+-359.8847469710646,
+304.0
+],
+"psi": 9.220353730526995,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+-58.24872908526663,
+-392.2166776857133,
+304.0
+],
+"psi": 4.610176865263497,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "carry to the cone",
+"phase": "refit",
+"pot": [
+1.1368683772161603e-13,
+-430.0,
+304.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+274.6818181818182
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+245.36363636363637
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+216.04545454545456
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+186.72727272727272
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+157.4090909090909
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+128.0909090909091
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+98.77272727272728
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+69.45454545454544
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+40.136363636363626
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+10.818181818181813
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "down to the lane",
+"phase": "refit",
+"pot": [
+0.0,
+-430.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-390.9090909090909,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-351.8181818181818,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-312.72727272727275,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-273.6363636363636,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-234.54545454545453,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-195.45454545454547,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-156.36363636363637,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-117.27272727272725,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-78.18181818181819,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+-39.090909090909065,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "slide in",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-18.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-16.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-13.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-11.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-8.5
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "rise",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-6.0
+],
+"psi": 0.0,
+"twist": 0.0,
+"tool": {
+"yaw": -22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-5.344239079967497
+],
+"psi": 0.0,
+"twist": 3.75,
+"tool": {
+"yaw": -18.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-4.688478159934994
+],
+"psi": 0.0,
+"twist": 7.5,
+"tool": {
+"yaw": -15.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-4.032717239902491
+],
+"psi": 0.0,
+"twist": 11.25,
+"tool": {
+"yaw": -11.25,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-3.376956319869988
+],
+"psi": 0.0,
+"twist": 15.0,
+"tool": {
+"yaw": -7.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-2.721195399837484
+],
+"psi": 0.0,
+"twist": 18.75,
+"tool": {
+"yaw": -3.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-2.0654344798049813
+],
+"psi": 0.0,
+"twist": 22.5,
+"tool": {
+"yaw": 0.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-1.4096735597724788
+],
+"psi": 0.0,
+"twist": 26.25,
+"tool": {
+"yaw": 3.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-0.7539126397399762
+],
+"psi": 0.0,
+"twist": 30.0,
+"tool": {
+"yaw": 7.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+-0.09815171970747372
+],
+"psi": 0.0,
+"twist": 33.75,
+"tool": {
+"yaw": 11.25,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.5576092003250306
+],
+"psi": 0.0,
+"twist": 37.5,
+"tool": {
+"yaw": 15.0,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+1.0
+],
+"psi": 0.0,
+"twist": 41.25,
+"tool": {
+"yaw": 18.75,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "lock",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": true
+},
+{
+"seg": "let go",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 79.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "let go",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": 0.0,
+"gap": 82.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "let go",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": -0.0,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "let go",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": 0.0,
+"dzt": -2.25,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -0.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -21.999999999999996,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -43.99999999999999,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -66.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -88.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+},
+{
+"seg": "tool out",
+"phase": "refit",
+"pot": [
+0.0,
+0.0,
+0.0
+],
+"psi": 0.0,
+"twist": 45.0,
+"tool": {
+"yaw": 22.5,
+"dyl": -110.0,
+"dzt": -4.5,
+"gap": 85.0
+},
+"lid": "station",
+"carrying": false
+}
+],
+"q_deg": [
+[
+-146.99,
+-16.45,
+77.55,
+-61.1,
+10.51,
+-180.0
+],
+[
+-145.56,
+-16.05,
+76.3,
+-60.25,
+11.94,
+-180.0
+],
+[
+-144.16,
+-15.61,
+74.95,
+-59.35,
+13.34,
+-180.0
+],
+[
+-142.78,
+-15.13,
+73.52,
+-58.39,
+14.72,
+-180.0
+],
+[
+-141.43,
+-14.61,
+71.99,
+-57.38,
+16.07,
+-180.0
+],
+[
+-140.09,
+-14.05,
+70.36,
+-56.31,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.23,
+70.49,
+-56.25,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-139.59,
+-15.6,
+73.86,
+-58.26,
+21.66,
+-180.0
+],
+[
+-138.98,
+-16.53,
+76.76,
+-60.23,
+26.02,
+-180.0
+],
+[
+-138.24,
+-17.33,
+79.38,
+-62.06,
+30.51,
+-180.0
+],
+[
+-137.37,
+-18.01,
+81.75,
+-63.74,
+35.13,
+-180.0
+],
+[
+-136.38,
+-18.59,
+83.85,
+-65.26,
+39.87,
+-180.0
+],
+[
+-135.27,
+-19.07,
+85.68,
+-66.61,
+44.73,
+-180.0
+],
+[
+-134.03,
+-19.46,
+87.24,
+-67.79,
+49.72,
+-180.0
+],
+[
+-132.68,
+-19.75,
+88.54,
+-68.78,
+54.82,
+-180.0
+],
+[
+-131.23,
+-19.97,
+89.55,
+-69.58,
+60.02,
+-180.0
+],
+[
+-129.68,
+-20.11,
+90.28,
+-70.18,
+65.32,
+-180.0
+],
+[
+-128.05,
+-20.17,
+90.73,
+-70.56,
+70.7,
+-180.0
+],
+[
+-126.36,
+-20.16,
+90.9,
+-70.73,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.94,
+90.76,
+-70.82,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.72,
+90.62,
+-70.9,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.5,
+90.49,
+-70.99,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.28,
+90.35,
+-71.07,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.06,
+90.21,
+-71.15,
+76.14,
+-180.0
+],
+[
+-128.82,
+-20.36,
+96.11,
+-75.76,
+73.68,
+-180.0
+],
+[
+-131.61,
+-21.3,
+101.63,
+-80.33,
+70.89,
+-180.0
+],
+[
+-134.78,
+-21.89,
+106.79,
+-84.9,
+67.72,
+-180.0
+],
+[
+-138.41,
+-22.12,
+111.63,
+-89.51,
+64.09,
+-180.0
+],
+[
+-142.59,
+-21.97,
+116.13,
+-94.17,
+59.91,
+-180.0
+],
+[
+-142.59,
+-23.67,
+117.13,
+-93.45,
+59.91,
+-180.0
+],
+[
+-142.59,
+-25.4,
+118.08,
+-92.69,
+59.91,
+-180.0
+],
+[
+-142.59,
+-27.14,
+119.0,
+-91.86,
+59.91,
+-180.0
+],
+[
+-142.59,
+-28.9,
+119.87,
+-90.97,
+59.91,
+-180.0
+],
+[
+-142.59,
+-30.67,
+120.7,
+-90.03,
+59.91,
+-180.0
+],
+[
+-142.59,
+-32.46,
+121.48,
+-89.03,
+59.91,
+-180.0
+],
+[
+-142.59,
+-34.26,
+122.22,
+-87.97,
+59.91,
+-180.0
+],
+[
+-142.59,
+-36.07,
+122.92,
+-86.85,
+59.91,
+-180.0
+],
+[
+-142.59,
+-37.9,
+123.56,
+-85.67,
+59.91,
+-180.0
+],
+[
+-142.59,
+-39.73,
+124.16,
+-84.43,
+59.91,
+-180.0
+],
+[
+-142.59,
+-41.58,
+124.71,
+-83.13,
+59.91,
+-180.0
+],
+[
+-142.59,
+-41.86,
+124.79,
+-82.93,
+59.91,
+-180.0
+],
+[
+-142.59,
+-42.14,
+124.87,
+-82.72,
+59.91,
+-180.0
+],
+[
+-142.59,
+-42.42,
+124.94,
+-82.52,
+59.91,
+-180.0
+],
+[
+-142.59,
+-42.71,
+125.02,
+-82.31,
+59.91,
+-180.0
+],
+[
+-142.59,
+-42.99,
+125.09,
+-82.1,
+59.91,
+-180.0
+],
+[
+-144.72,
+-42.96,
+124.44,
+-81.48,
+54.03,
+-180.0
+],
+[
+-146.68,
+-42.88,
+123.53,
+-80.65,
+48.32,
+-180.0
+],
+[
+-148.43,
+-42.74,
+122.36,
+-79.62,
+42.82,
+-180.0
+],
+[
+-149.98,
+-42.53,
+120.96,
+-78.42,
+37.52,
+-180.0
+],
+[
+-151.33,
+-42.25,
+119.33,
+-77.07,
+32.42,
+-180.0
+],
+[
+-152.47,
+-41.9,
+117.49,
+-75.6,
+27.53,
+-180.0
+],
+[
+-153.41,
+-41.46,
+115.47,
+-74.01,
+22.84,
+-180.0
+],
+[
+-154.17,
+-40.94,
+113.27,
+-72.33,
+18.33,
+-180.0
+],
+[
+-154.75,
+-40.33,
+110.91,
+-70.57,
+14.0,
+-180.0
+],
+[
+-155.16,
+-39.65,
+108.4,
+-68.76,
+9.84,
+-180.0
+],
+[
+-155.43,
+-38.86,
+105.76,
+-66.9,
+5.82,
+-180.0
+],
+[
+-155.56,
+-37.86,
+102.96,
+-65.1,
+1.94,
+-180.0
+],
+[
+-158.07,
+-38.73,
+105.5,
+-66.77,
+-0.57,
+-180.0
+],
+[
+-160.7,
+-39.48,
+107.87,
+-68.39,
+-3.2,
+-180.0
+],
+[
+-163.45,
+-40.14,
+110.07,
+-69.93,
+-5.95,
+-180.0
+],
+[
+-166.31,
+-40.72,
+112.09,
+-71.36,
+-8.81,
+-180.0
+],
+[
+-169.29,
+-41.23,
+113.93,
+-72.7,
+-11.79,
+-180.0
+],
+[
+-169.29,
+-43.64,
+114.51,
+-70.87,
+-11.79,
+-180.0
+],
+[
+-169.29,
+-46.03,
+114.97,
+-68.95,
+-11.79,
+-180.0
+],
+[
+-169.29,
+-48.39,
+115.33,
+-66.94,
+-11.79,
+-180.0
+],
+[
+-169.29,
+-50.73,
+115.58,
+-64.85,
+-11.79,
+-180.0
+],
+[
+-169.29,
+-53.03,
+115.72,
+-62.69,
+-11.79,
+-180.0
+],
+[
+-163.84,
+-53.82,
+117.65,
+-63.82,
+-9.56,
+-180.0
+],
+[
+-158.33,
+-54.6,
+119.55,
+-64.95,
+-7.27,
+-180.0
+],
+[
+-152.77,
+-55.36,
+121.43,
+-66.07,
+-4.92,
+-180.0
+],
+[
+-147.15,
+-56.09,
+123.27,
+-67.18,
+-2.52,
+-180.0
+],
+[
+-141.47,
+-56.8,
+125.09,
+-68.29,
+-0.05,
+-180.0
+],
+[
+-135.71,
+-57.47,
+126.86,
+-69.38,
+2.5,
+-180.0
+],
+[
+-129.87,
+-58.12,
+128.59,
+-70.47,
+5.12,
+-180.0
+],
+[
+-123.95,
+-58.74,
+130.27,
+-71.53,
+7.82,
+-180.0
+],
+[
+-117.93,
+-59.33,
+131.9,
+-72.58,
+10.62,
+-180.0
+],
+[
+-111.82,
+-59.88,
+133.48,
+-73.6,
+13.53,
+-180.0
+],
+[
+-105.59,
+-60.39,
+134.99,
+-74.6,
+16.54,
+-180.0
+],
+[
+-99.24,
+-60.86,
+136.42,
+-75.56,
+19.67,
+-180.0
+],
+[
+-92.76,
+-61.29,
+137.78,
+-76.49,
+22.93,
+-180.0
+],
+[
+-86.14,
+-61.68,
+139.06,
+-77.37,
+26.33,
+-180.0
+],
+[
+-79.38,
+-62.03,
+140.23,
+-78.2,
+29.88,
+-180.0
+],
+[
+-72.46,
+-62.33,
+141.31,
+-78.97,
+33.58,
+-180.0
+],
+[
+-65.39,
+-62.6,
+142.27,
+-79.67,
+37.44,
+-180.0
+],
+[
+-58.15,
+-62.82,
+143.11,
+-80.3,
+41.47,
+-180.0
+],
+[
+-50.75,
+-62.99,
+143.82,
+-80.83,
+45.65,
+-180.0
+],
+[
+-43.18,
+-63.13,
+144.4,
+-81.26,
+50.0,
+-180.0
+],
+[
+-35.47,
+-63.24,
+144.83,
+-81.6,
+54.5,
+-180.0
+],
+[
+-27.62,
+-63.3,
+145.11,
+-81.81,
+59.13,
+-180.0
+],
+[
+-19.64,
+-63.33,
+145.25,
+-81.92,
+63.89,
+-180.0
+],
+[
+-19.64,
+-60.73,
+145.13,
+-84.4,
+63.89,
+-180.0
+],
+[
+-19.64,
+-58.13,
+144.93,
+-86.81,
+63.89,
+-180.0
+],
+[
+-19.64,
+-55.53,
+144.67,
+-89.14,
+63.89,
+-180.0
+],
+[
+-19.64,
+-52.96,
+144.33,
+-91.38,
+63.89,
+-180.0
+],
+[
+-19.64,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-19.64,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-19.64,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-19.64,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-19.64,
+-50.05,
+143.87,
+-93.82,
+63.89,
+-180.0
+],
+[
+-19.64,
+-49.69,
+143.8,
+-94.11,
+63.89,
+-180.0
+],
+[
+-21.31,
+-49.31,
+146.22,
+-96.91,
+62.23,
+-180.0
+],
+[
+-23.21,
+-48.66,
+148.64,
+-99.98,
+60.32,
+-180.0
+],
+[
+-25.41,
+-47.7,
+151.09,
+-103.39,
+58.12,
+-180.0
+],
+[
+-28.0,
+-46.3,
+153.56,
+-107.26,
+55.54,
+-180.0
+],
+[
+-31.08,
+-44.31,
+156.07,
+-111.76,
+52.45,
+-180.0
+],
+[
+-44.02,
+-44.31,
+156.07,
+-111.76,
+52.45,
+-180.0
+],
+[
+-40.93,
+-46.3,
+153.56,
+-107.26,
+55.54,
+-180.0
+],
+[
+-38.34,
+-47.7,
+151.09,
+-103.39,
+58.12,
+-180.0
+],
+[
+-36.14,
+-48.66,
+148.64,
+-99.98,
+60.32,
+-180.0
+],
+[
+-34.24,
+-49.31,
+146.22,
+-96.91,
+62.23,
+-180.0
+],
+[
+-32.57,
+-49.69,
+143.8,
+-94.11,
+63.89,
+-180.0
+],
+[
+-32.57,
+-50.05,
+143.87,
+-93.82,
+63.89,
+-180.0
+],
+[
+-32.57,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-32.57,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-32.57,
+-50.4,
+143.93,
+-93.53,
+63.89,
+-180.0
+],
+[
+-32.57,
+-52.96,
+144.33,
+-91.38,
+63.89,
+-180.0
+],
+[
+-32.57,
+-55.53,
+144.67,
+-89.14,
+63.89,
+-180.0
+],
+[
+-32.57,
+-58.13,
+144.93,
+-86.81,
+63.89,
+-180.0
+],
+[
+-32.57,
+-60.73,
+145.13,
+-84.4,
+63.89,
+-180.0
+],
+[
+-32.57,
+-63.33,
+145.25,
+-81.92,
+63.89,
+-180.0
+],
+[
+-38.26,
+-63.32,
+145.19,
+-81.87,
+62.81,
+-180.0
+],
+[
+-43.95,
+-63.3,
+145.12,
+-81.82,
+61.74,
+-180.0
+],
+[
+-49.62,
+-63.29,
+145.04,
+-81.76,
+60.68,
+-180.0
+],
+[
+-55.29,
+-63.27,
+144.96,
+-81.69,
+59.62,
+-180.0
+],
+[
+-60.95,
+-63.24,
+144.87,
+-81.62,
+58.56,
+-180.0
+],
+[
+-66.61,
+-63.22,
+144.77,
+-81.55,
+57.52,
+-180.0
+],
+[
+-72.25,
+-63.2,
+144.66,
+-81.46,
+56.48,
+-180.0
+],
+[
+-77.89,
+-63.17,
+144.54,
+-81.37,
+55.45,
+-180.0
+],
+[
+-83.52,
+-63.14,
+144.42,
+-81.28,
+54.43,
+-180.0
+],
+[
+-89.15,
+-63.11,
+144.29,
+-81.18,
+53.42,
+-180.0
+],
+[
+-94.76,
+-63.07,
+144.15,
+-81.08,
+52.41,
+-180.0
+],
+[
+-100.37,
+-63.04,
+144.0,
+-80.96,
+51.42,
+-180.0
+],
+[
+-105.97,
+-63.0,
+143.85,
+-80.85,
+50.43,
+-180.0
+],
+[
+-111.56,
+-62.96,
+143.69,
+-80.73,
+49.45,
+-180.0
+],
+[
+-117.14,
+-62.92,
+143.52,
+-80.6,
+48.48,
+-180.0
+],
+[
+-122.72,
+-62.87,
+143.34,
+-80.47,
+47.51,
+-180.0
+],
+[
+-128.28,
+-62.83,
+143.16,
+-80.33,
+46.56,
+-180.0
+],
+[
+-133.84,
+-62.78,
+142.97,
+-80.19,
+45.61,
+-180.0
+],
+[
+-139.39,
+-62.73,
+142.77,
+-80.04,
+44.67,
+-180.0
+],
+[
+-144.93,
+-62.67,
+142.57,
+-79.89,
+43.74,
+-180.0
+],
+[
+-150.46,
+-62.62,
+142.35,
+-79.74,
+42.82,
+-180.0
+],
+[
+-155.98,
+-62.56,
+142.14,
+-79.58,
+41.91,
+-180.0
+],
+[
+-161.49,
+-62.5,
+141.91,
+-79.41,
+41.01,
+-180.0
+],
+[
+-161.49,
+-58.12,
+141.66,
+-83.54,
+41.01,
+-180.0
+],
+[
+-161.49,
+-53.73,
+141.18,
+-87.44,
+41.01,
+-180.0
+],
+[
+-161.49,
+-49.39,
+140.48,
+-91.09,
+41.01,
+-180.0
+],
+[
+-161.49,
+-45.13,
+139.58,
+-94.45,
+41.01,
+-180.0
+],
+[
+-161.49,
+-40.97,
+138.48,
+-97.51,
+41.01,
+-180.0
+],
+[
+-161.49,
+-36.93,
+137.19,
+-100.26,
+41.01,
+-180.0
+],
+[
+-161.49,
+-33.03,
+135.74,
+-102.71,
+41.01,
+-180.0
+],
+[
+-161.49,
+-29.27,
+134.12,
+-104.86,
+41.01,
+-180.0
+],
+[
+-161.49,
+-25.65,
+132.36,
+-106.72,
+41.01,
+-180.0
+],
+[
+-161.49,
+-22.16,
+130.46,
+-108.31,
+41.01,
+-180.0
+],
+[
+-161.49,
+-18.8,
+128.44,
+-109.64,
+41.01,
+-180.0
+],
+[
+-156.3,
+-19.88,
+125.97,
+-106.09,
+46.2,
+-180.0
+],
+[
+-151.66,
+-20.75,
+123.27,
+-102.51,
+50.84,
+-180.0
+],
+[
+-147.51,
+-21.42,
+120.36,
+-98.94,
+54.99,
+-180.0
+],
+[
+-143.8,
+-21.86,
+117.26,
+-95.4,
+58.7,
+-180.0
+],
+[
+-140.47,
+-22.09,
+113.97,
+-91.88,
+62.03,
+-180.0
+],
+[
+-137.49,
+-22.1,
+110.49,
+-88.39,
+65.01,
+-180.0
+],
+[
+-134.8,
+-21.89,
+106.83,
+-84.93,
+67.7,
+-180.0
+],
+[
+-132.38,
+-21.49,
+102.98,
+-81.49,
+70.12,
+-180.0
+],
+[
+-130.18,
+-20.88,
+98.93,
+-78.06,
+72.32,
+-180.0
+],
+[
+-128.18,
+-20.07,
+94.68,
+-74.62,
+74.32,
+-180.0
+],
+[
+-126.36,
+-19.06,
+90.21,
+-71.15,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.28,
+90.35,
+-71.07,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.5,
+90.49,
+-70.99,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.72,
+90.62,
+-70.9,
+76.14,
+-180.0
+],
+[
+-126.36,
+-19.94,
+90.76,
+-70.82,
+76.14,
+-180.0
+],
+[
+-126.36,
+-20.16,
+90.9,
+-70.73,
+76.14,
+-180.0
+],
+[
+-128.05,
+-20.17,
+90.73,
+-70.56,
+70.7,
+-180.0
+],
+[
+-129.68,
+-20.11,
+90.28,
+-70.18,
+65.32,
+-180.0
+],
+[
+-131.23,
+-19.97,
+89.55,
+-69.58,
+60.02,
+-180.0
+],
+[
+-132.68,
+-19.75,
+88.54,
+-68.78,
+54.82,
+-180.0
+],
+[
+-134.03,
+-19.46,
+87.24,
+-67.79,
+49.72,
+-180.0
+],
+[
+-135.27,
+-19.07,
+85.68,
+-66.61,
+44.73,
+-180.0
+],
+[
+-136.38,
+-18.59,
+83.85,
+-65.26,
+39.87,
+-180.0
+],
+[
+-137.37,
+-18.01,
+81.75,
+-63.74,
+35.13,
+-180.0
+],
+[
+-138.24,
+-17.33,
+79.38,
+-62.06,
+30.51,
+-180.0
+],
+[
+-138.98,
+-16.53,
+76.76,
+-60.23,
+26.02,
+-180.0
+],
+[
+-139.59,
+-15.6,
+73.86,
+-58.26,
+21.66,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.42,
+70.61,
+-56.19,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.23,
+70.49,
+-56.25,
+17.41,
+-180.0
+],
+[
+-140.09,
+-14.05,
+70.36,
+-56.31,
+17.41,
+-180.0
+],
+[
+-141.43,
+-14.61,
+71.99,
+-57.38,
+16.07,
+-180.0
+],
+[
+-142.78,
+-15.13,
+73.52,
+-58.39,
+14.72,
+-180.0
+],
+[
+-144.16,
+-15.61,
+74.95,
+-59.35,
+13.34,
+-180.0
+],
+[
+-145.56,
+-16.05,
+76.3,
+-60.25,
+11.94,
+-180.0
+],
+[
+-146.99,
+-16.45,
+77.55,
+-61.1,
+10.51,
+-180.0
+]
+]
+}

@@ -1,0 +1,1062 @@
+{
+ "model": "e80a9256e319b5fd753796754903086a032157b9",
+ "face_z": 246.0,
+ "rows": [
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "cabinet",
+   "gap": 102.6,
+   "at": [
+    0.3,
+    45.4,
+    134.4
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "rails",
+   "gap": 159.6,
+   "at": [
+    45.5,
+    0.0,
+    134.1
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "feet",
+   "gap": 176.3,
+   "at": [
+    45.2,
+    4.5,
+    134.1
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "couplings",
+   "gap": 28.5,
+   "at": [
+    37.5,
+    0.0,
+    239.1
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "cone_flange",
+   "gap": 4.0,
+   "at": [
+    -26.4,
+    -22.1,
+    242.0
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "side_port",
+   "gap": 16.4,
+   "at": [
+    29.9,
+    0.0,
+    242.0
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "cone",
+   "gap": 4.3,
+   "at": [
+    -19.1,
+    17.8,
+    242.0
+   ]
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "machine": "hoses",
+   "gap": 27.9,
+   "at": [
+    45.4,
+    0.2,
+    136.4
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "cabinet",
+   "gap": 102.9,
+   "at": [
+    0.4,
+    45.2,
+    133.7
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "rails",
+   "gap": 159.8,
+   "at": [
+    45.2,
+    0.0,
+    134.1
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "feet",
+   "gap": 176.2,
+   "at": [
+    45.0,
+    4.5,
+    132.5
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "couplings",
+   "gap": 39.9,
+   "at": [
+    45.2,
+    0.0,
+    134.1
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "cone_flange",
+   "gap": 111.9,
+   "at": [
+    -28.6,
+    24.0,
+    134.1
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "side_port",
+   "gap": 124.3,
+   "at": [
+    43.6,
+    0.3,
+    134.1
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "cone",
+   "gap": 112.5,
+   "at": [
+    36.0,
+    -5.4,
+    134.1
+   ]
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "machine": "hoses",
+   "gap": 28.1,
+   "at": [
+    45.2,
+    -0.0,
+    133.0
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "cabinet",
+   "gap": 92.1,
+   "at": [
+    1.8,
+    55.9,
+    141.9
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "rails",
+   "gap": 145.1,
+   "at": [
+    60.0,
+    0.1,
+    134.6
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "feet",
+   "gap": 160.6,
+   "at": [
+    59.9,
+    0.8,
+    124.3
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "couplings",
+   "gap": 24.3,
+   "at": [
+    60.0,
+    -0.0,
+    142.3
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "cone_flange",
+   "gap": 100.8,
+   "at": [
+    -9.1,
+    41.4,
+    145.3
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "side_port",
+   "gap": 113.1,
+   "at": [
+    42.3,
+    3.0,
+    145.3
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "cone",
+   "gap": 102.3,
+   "at": [
+    -9.1,
+    41.4,
+    145.3
+   ]
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "machine": "hoses",
+   "gap": 13.3,
+   "at": [
+    60.0,
+    -0.0,
+    124.3
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "cabinet",
+   "gap": 102.7,
+   "at": [
+    -0.1,
+    45.4,
+    132.4
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "rails",
+   "gap": 159.6,
+   "at": [
+    45.5,
+    0.0,
+    132.5
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "feet",
+   "gap": 162.5,
+   "at": [
+    45.2,
+    4.5,
+    30.9
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "couplings",
+   "gap": 40.9,
+   "at": [
+    45.5,
+    0.0,
+    132.5
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "cone_flange",
+   "gap": 113.5,
+   "at": [
+    34.2,
+    -16.4,
+    132.5
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "side_port",
+   "gap": 125.9,
+   "at": [
+    43.6,
+    0.2,
+    132.5
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "cone",
+   "gap": 114.1,
+   "at": [
+    18.7,
+    31.3,
+    132.5
+   ]
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "machine": "hoses",
+   "gap": 27.9,
+   "at": [
+    45.5,
+    0.0,
+    132.5
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "cabinet",
+   "gap": 145.7,
+   "at": [
+    -1.1,
+    45.2,
+    30.9
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "rails",
+   "gap": 171.1,
+   "at": [
+    45.2,
+    0.0,
+    30.9
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "feet",
+   "gap": 162.6,
+   "at": [
+    45.0,
+    4.5,
+    29.3
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "couplings",
+   "gap": 134.9,
+   "at": [
+    45.2,
+    0.0,
+    30.9
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "cone_flange",
+   "gap": 215.1,
+   "at": [
+    -18.1,
+    32.3,
+    30.9
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "side_port",
+   "gap": 227.5,
+   "at": [
+    44.0,
+    -0.4,
+    30.9
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "cone",
+   "gap": 215.4,
+   "at": [
+    36.0,
+    -5.4,
+    30.9
+   ]
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "machine": "hoses",
+   "gap": 44.1,
+   "at": [
+    45.2,
+    0.0,
+    30.9
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "cabinet",
+   "gap": 130.1,
+   "at": [
+    2.7,
+    55.9,
+    42.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "rails",
+   "gap": 154.4,
+   "at": [
+    60.0,
+    -0.0,
+    39.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "feet",
+   "gap": 147.8,
+   "at": [
+    59.9,
+    0.8,
+    21.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "couplings",
+   "gap": 122.1,
+   "at": [
+    55.9,
+    3.9,
+    42.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "cone_flange",
+   "gap": 203.9,
+   "at": [
+    -26.2,
+    33.3,
+    42.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "side_port",
+   "gap": 216.3,
+   "at": [
+    42.3,
+    3.0,
+    42.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "cone",
+   "gap": 204.7,
+   "at": [
+    -26.2,
+    33.3,
+    42.1
+   ]
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "machine": "hoses",
+   "gap": 27.4,
+   "at": [
+    60.0,
+    -0.0,
+    39.1
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "cabinet",
+   "gap": 146.7,
+   "at": [
+    -1.1,
+    45.4,
+    29.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "rails",
+   "gap": 171.5,
+   "at": [
+    45.5,
+    0.0,
+    29.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "feet",
+   "gap": 162.0,
+   "at": [
+    45.2,
+    4.5,
+    25.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "couplings",
+   "gap": 136.4,
+   "at": [
+    45.5,
+    0.0,
+    29.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "cone_flange",
+   "gap": 216.7,
+   "at": [
+    -8.4,
+    -37.0,
+    29.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "side_port",
+   "gap": 229.1,
+   "at": [
+    27.6,
+    0.0,
+    29.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "cone",
+   "gap": 216.7,
+   "at": [
+    -5.4,
+    -23.8,
+    29.3
+   ]
+  },
+  {
+   "part": "end cap 4322K224",
+   "machine": "hoses",
+   "gap": 44.5,
+   "at": [
+    45.5,
+    0.0,
+    29.3
+   ]
+  }
+ ],
+ "stay_out": [
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "max_x": 45.5,
+   "margin": 20.5
+  },
+  {
+   "part": "upper gasket (PTFE)",
+   "max_x": 45.2,
+   "margin": 20.8
+  },
+  {
+   "part": "upper clamp (3 in)",
+   "max_x": 60.0,
+   "margin": 6.0
+  },
+  {
+   "part": "spool 3 x 4 in",
+   "max_x": 45.5,
+   "margin": 20.5
+  },
+  {
+   "part": "lower gasket (PTFE)",
+   "max_x": 45.2,
+   "margin": 20.8
+  },
+  {
+   "part": "lower clamp (3 in)",
+   "max_x": 60.0,
+   "margin": 6.0
+  },
+  {
+   "part": "end cap 4322K224",
+   "max_x": 45.5,
+   "margin": 20.5
+  }
+ ],
+ "removal": [
+  {
+   "direction": "front (-y)",
+   "slide": 0,
+   "cabinet": 102.8,
+   "rails": 155.5,
+   "feet": 147.6,
+   "couplings": 42.2,
+   "cone_flange": 114.9,
+   "side_port": 127.3,
+   "cone": 115.5,
+   "hoses": 27.9,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 20,
+   "cabinet": 122.7,
+   "rails": 157.2,
+   "feet": 152.1,
+   "couplings": 43.8,
+   "cone_flange": 114.9,
+   "side_port": 127.3,
+   "cone": 114.9,
+   "hoses": 30.3,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 40,
+   "cabinet": 142.7,
+   "rails": 161.4,
+   "feet": 158.7,
+   "couplings": 48.7,
+   "cone_flange": 114.9,
+   "side_port": 127.3,
+   "cone": 114.9,
+   "hoses": 37.2,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 60,
+   "cabinet": 162.7,
+   "rails": 167.4,
+   "feet": 166.1,
+   "couplings": 56.9,
+   "cone_flange": 114.9,
+   "side_port": 128.9,
+   "cone": 114.9,
+   "hoses": 47.4,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 80,
+   "cabinet": 182.7,
+   "rails": 173.9,
+   "feet": 174.1,
+   "couplings": 67.9,
+   "cone_flange": 114.9,
+   "side_port": 133.0,
+   "cone": 115.4,
+   "hoses": 59.3,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 100,
+   "cabinet": 202.7,
+   "rails": 181.7,
+   "feet": 183.5,
+   "couplings": 81.2,
+   "cone_flange": 116.1,
+   "side_port": 139.4,
+   "cone": 118.8,
+   "hoses": 72.9,
+   "adapter": 9.8,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 120,
+   "cabinet": 222.7,
+   "rails": 191.1,
+   "feet": 193.9,
+   "couplings": 96.2,
+   "cone_flange": 120.7,
+   "side_port": 148.2,
+   "cone": 125.5,
+   "hoses": 87.8,
+   "adapter": 29.5,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 140,
+   "cabinet": 242.6,
+   "rails": 201.7,
+   "feet": 205.4,
+   "couplings": 112.2,
+   "cone_flange": 128.2,
+   "side_port": 158.9,
+   "cone": 134.8,
+   "hoses": 103.9,
+   "adapter": 49.3,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 160,
+   "cabinet": 262.6,
+   "rails": 213.3,
+   "feet": 218.0,
+   "couplings": 129.0,
+   "cone_flange": 138.3,
+   "side_port": 171.1,
+   "cone": 146.2,
+   "hoses": 120.7,
+   "adapter": 69.3,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 180,
+   "cabinet": 282.6,
+   "rails": 225.8,
+   "feet": 231.1,
+   "couplings": 145.8,
+   "cone_flange": 150.3,
+   "side_port": 184.6,
+   "cone": 159.4,
+   "hoses": 138.2,
+   "adapter": 89.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 200,
+   "cabinet": 302.6,
+   "rails": 239.3,
+   "feet": 245.2,
+   "couplings": 163.0,
+   "cone_flange": 164.0,
+   "side_port": 199.1,
+   "cone": 173.8,
+   "hoses": 156.0,
+   "adapter": 109.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 220,
+   "cabinet": 322.6,
+   "rails": 253.2,
+   "feet": 259.7,
+   "couplings": 180.7,
+   "cone_flange": 178.8,
+   "side_port": 214.5,
+   "cone": 189.3,
+   "hoses": 174.3,
+   "adapter": 129.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 240,
+   "cabinet": 342.6,
+   "rails": 268.0,
+   "feet": 274.7,
+   "couplings": 198.9,
+   "cone_flange": 194.5,
+   "side_port": 230.5,
+   "cone": 205.5,
+   "hoses": 192.8,
+   "adapter": 149.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 260,
+   "cabinet": 362.6,
+   "rails": 283.3,
+   "feet": 290.3,
+   "couplings": 217.2,
+   "cone_flange": 211.0,
+   "side_port": 247.2,
+   "cone": 222.4,
+   "hoses": 211.5,
+   "adapter": 169.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 280,
+   "cabinet": 382.6,
+   "rails": 299.0,
+   "feet": 306.3,
+   "couplings": 235.9,
+   "cone_flange": 228.0,
+   "side_port": 264.2,
+   "cone": 239.7,
+   "hoses": 230.3,
+   "adapter": 189.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "front (-y)",
+   "slide": 300,
+   "cabinet": 402.6,
+   "rails": 315.2,
+   "feet": 322.7,
+   "couplings": 254.7,
+   "cone_flange": 245.5,
+   "side_port": 281.7,
+   "cone": 257.5,
+   "hoses": 249.3,
+   "adapter": 209.2,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 0,
+   "cabinet": 102.8,
+   "rails": 155.5,
+   "feet": 147.6,
+   "couplings": 42.2,
+   "cone_flange": 114.9,
+   "side_port": 127.3,
+   "cone": 115.5,
+   "hoses": 27.9,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 20,
+   "cabinet": 102.7,
+   "rails": 174.3,
+   "feet": 167.4,
+   "couplings": 57.3,
+   "cone_flange": 114.9,
+   "side_port": 127.3,
+   "cone": 114.9,
+   "hoses": 47.0,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 40,
+   "cabinet": 102.8,
+   "rails": 193.3,
+   "feet": 187.1,
+   "couplings": 74.7,
+   "cone_flange": 114.9,
+   "side_port": 129.2,
+   "cone": 114.9,
+   "hoses": 65.7,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 60,
+   "cabinet": 102.7,
+   "rails": 212.5,
+   "feet": 207.0,
+   "couplings": 93.2,
+   "cone_flange": 114.9,
+   "side_port": 134.2,
+   "cone": 114.9,
+   "hoses": 84.7,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 80,
+   "cabinet": 102.8,
+   "rails": 231.9,
+   "feet": 226.8,
+   "couplings": 112.2,
+   "cone_flange": 114.9,
+   "side_port": 141.7,
+   "cone": 115.3,
+   "hoses": 103.8,
+   "adapter": 3.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 100,
+   "cabinet": 102.8,
+   "rails": 251.3,
+   "feet": 246.7,
+   "couplings": 131.4,
+   "cone_flange": 116.1,
+   "side_port": 151.6,
+   "cone": 118.8,
+   "hoses": 123.0,
+   "adapter": 10.0,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 120,
+   "cabinet": 102.8,
+   "rails": 270.5,
+   "feet": 266.6,
+   "couplings": 150.0,
+   "cone_flange": 120.6,
+   "side_port": 163.4,
+   "cone": 125.4,
+   "hoses": 142.4,
+   "adapter": 29.6,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 140,
+   "cabinet": 102.7,
+   "rails": 251.1,
+   "feet": 247.6,
+   "couplings": 168.9,
+   "cone_flange": 128.2,
+   "side_port": 176.6,
+   "cone": 134.7,
+   "hoses": 161.8,
+   "adapter": 49.5,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 160,
+   "cabinet": 102.9,
+   "rails": 231.8,
+   "feet": 228.0,
+   "couplings": 188.1,
+   "cone_flange": 138.2,
+   "side_port": 191.0,
+   "cone": 146.2,
+   "hoses": 181.3,
+   "adapter": 69.4,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 180,
+   "cabinet": 102.8,
+   "rails": 212.7,
+   "feet": 208.5,
+   "couplings": 207.4,
+   "cone_flange": 150.3,
+   "side_port": 206.3,
+   "cone": 159.3,
+   "hoses": 200.9,
+   "adapter": 89.4,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 200,
+   "cabinet": 102.8,
+   "rails": 193.7,
+   "feet": 189.0,
+   "couplings": 226.8,
+   "cone_flange": 163.9,
+   "side_port": 222.4,
+   "cone": 173.7,
+   "hoses": 220.5,
+   "adapter": 109.4,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 220,
+   "cabinet": 102.7,
+   "rails": 174.9,
+   "feet": 169.6,
+   "couplings": 246.3,
+   "cone_flange": 178.7,
+   "side_port": 239.1,
+   "cone": 189.2,
+   "hoses": 240.1,
+   "adapter": 129.3,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 240,
+   "cabinet": 102.8,
+   "rails": 156.4,
+   "feet": 150.3,
+   "couplings": 265.9,
+   "cone_flange": 194.4,
+   "side_port": 256.2,
+   "cone": 205.5,
+   "hoses": 259.8,
+   "adapter": 149.3,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 260,
+   "cabinet": 102.7,
+   "rails": 138.4,
+   "feet": 131.3,
+   "couplings": 285.5,
+   "cone_flange": 210.9,
+   "side_port": 273.8,
+   "cone": 222.3,
+   "hoses": 279.5,
+   "adapter": 169.3,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 280,
+   "cabinet": 102.9,
+   "rails": 120.9,
+   "feet": 112.6,
+   "couplings": 305.2,
+   "cone_flange": 227.9,
+   "side_port": 291.6,
+   "cone": 239.7,
+   "hoses": 299.3,
+   "adapter": 189.3,
+   "floor": 15.1
+  },
+  {
+   "direction": "left (-x)",
+   "slide": 300,
+   "cabinet": 102.9,
+   "rails": 104.4,
+   "feet": 94.3,
+   "couplings": 324.9,
+   "cone_flange": 245.4,
+   "side_port": 309.7,
+   "cone": 257.4,
+   "hoses": 319.1,
+   "adapter": 209.3,
+   "floor": 15.1
+  }
+ ],
+ "floor": {
+  "cap_bottom": 23.0,
+  "lower_clamp": 18.1,
+  "lowest": 18.1,
+  "at_240": {
+   "cap_bottom": 17.0,
+   "lower_clamp": 12.1
+  }
+ }
+}
