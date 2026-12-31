@@ -255,6 +255,10 @@ commands, with the laser on in every gate cell.
   `Xy2Scan`. The programs pass with RTC delays too, but in the galvo model those leave every foot unmelted.
 - **The bench:** tune the sky-writing with a single-track delay test before the coupons, since the setting depends on
   the servo's real response.
+- **Not rerun:** the scripts outside `process/` that read the coupon program or its heat input: the thermal FEA
+  (`analysis/fea/ft_thermal.py`, whose dwell the supervisor uses), `two-sided-recoat/layer_time.py` and the video
+  scripts. Their committed outputs are for the five coupons, which is what `out/at-keepout-15/` holds. Rerun them
+  once decision 2 settles the keep-out.
 - **Stale notes in `control/`:**
   - `control/xy2-100/README.md` §5.3 says the committed program fails FW-5. It passes now.
   - Two firmware tests that look for a refused layer in the committed program now skip, as written:
