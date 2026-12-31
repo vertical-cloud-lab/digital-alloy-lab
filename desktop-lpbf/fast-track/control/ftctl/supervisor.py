@@ -623,7 +623,8 @@ class Supervisor:
         the lid is open. Once it has been open for Hold.lid_gas_s in this hold (all its openings together), both argon
         valves and the trace sample shut while it is open (the room O2 monitor still watches); once it is closed again
         the idle flow comes back (the bleed, or the loop at rest), and the trace cell stays shut until the resume's
-        purge opens it: the box has had air in it. A lid lifted for less than that keeps the box inert, and the scan
+        purge opens it: the box has had air in it. (Without the percent sensor the resume vents the box first,
+        _air_first: by then the idle flow may have made it inert again.) A lid lifted for less than that keeps the box inert, and the scan
         board's permit, which needs the sample valve open, stays latched.
 
         where="cool-down": the same rule in the cool-down after a build (up to 4 h until the plate is under
@@ -1059,6 +1060,55 @@ class Supervisor:
         self.log.event("info", "CONNECTED", "scan card, laser, I/O node"
                        + (", PicoScope" if self.m.recorder is not None and self._rec_ok else ""))
 
+    def _air_first(self) -> float:
+        """No percent sensor (decision 5 open), a resume or a take-up whose trace cell is shut. In the purge the cell
+        opens on time and must then read high (the check that it is sampling at all), which holds only for a purge
+        that starts from air (Gas.timed_trace_open_s). Here the box may still be inert: a build ended under its idle
+        flow and taken up minutes later, or a hold that shut the cell for an open lid and then ran its idle flow for
+        an hour. The fault campaign's take-ups from an inert box all ended O2_HIGH, "it isn't seeing the box". Without
+        the percent sensor an inert box and a blind cell read the same, so the box is shown air first, as at a first
+        start: the heaters off, the cell shut, the plate and the block let cool under open_plate_C on the idle flow
+        (the end-of-build vent's rule: hot fresh condensate meets air slowly), then the argon shut and air in through
+        the inlet filter for Gas.air_first_s (about 7 min). Returns the seconds it took."""
+        g, th = self.cfg.gas, self.cfg.thermal
+        t0 = self.clock.now()
+        vent_s = g.air_first_s()
+        self.log.event("info", "AIR_FIRST", f"no percent sensor and the trace cell shut: the box may still be inert, "
+                                            "which the cell can't tell from a cell that isn't sampling, so the box is "
+                                            f"vented {vent_s / 60:.0f} min (under {th.open_plate_C:.0f} C) and the "
+                                            "purge starts from air")
+        self.heaters(False)
+        self.set_out("TRACE_SAMPLE", False)
+        if g.loop:
+            self._loop_rest()
+        else:
+            self.set_out("ARGON", False)
+            self.set_out("ARGON_LOW", True)
+
+        def hot():
+            return max(self.snap["plate_C"], self.snap["block_C"]) >= th.open_plate_C
+        if hot():
+            self.log.event("info", "AIR_FIRST_COOL", f"plate {self.snap['plate_C']:.0f} C, block "
+                                                     f"{self.snap['block_C']:.0f} C: on the idle flow until both are "
+                                                     f"under {th.open_plate_C:.0f} C")
+            if not self.wait_until(lambda: not hot(), 4 * 3600.0, poll=2.0):
+                raise Fault(Code.PLATE_OVERTEMP, "plate still hot after 4 h of cooling, before the resume's vent",
+                            self.clock.now())
+        self.set_out("ARGON", False)
+        self.set_out("ARGON_LOW", False)
+        self._makeup = False
+        self.set_out("VENT", True)
+        try:
+            self.wait_until(lambda: False, vent_s, poll=2.0)          # the faults are still checked while it runs
+        finally:
+            try:
+                self.set_out("VENT", False)
+            except Exception as e:                               # noqa: BLE001 (the fault on its way out stands)
+                self.log.event("error", "AIR_FIRST_STEP", f"VENT off: {e}")
+        took = self.clock.now() - t0
+        self.times["air_first_s"] = took
+        return took
+
     def _absent_tcs(self) -> None:
         """C-01: a monitoring thermocouple marked absent is named in the log at each start, with what isn't watched."""
         absent = tuple(self.cfg.thermal.absent_tcs)
@@ -1082,13 +1132,17 @@ class Supervisor:
         self._clear_latches(why)
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.poll()                     # C-38: an open lid stops the run here, before the argon valve opens
+        aired = 0.0
+        if resume_layer is not None and not g.pct_fitted and not self.outputs.get("TRACE_SAMPLE"):
+            aired = self._air_first()
+        t_purge = self.clock.now()      # the cell's time to open counts from here, not from before STAGES ON or a vent
         self.set_out("ARGON", True)
         if resume_layer is not None and not g.loop:     # a resume: the purge's flow replaces the hold's idle flow
             self.set_out("ARGON_LOW", False)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
         # issue 544: without the percent sensor (Gas.pct_fitted False, G6 later) the trace cell opens on time
-        t_open = None if g.pct_fitted else t0 + g.timed_trace_open_s()
+        t_open = None if g.pct_fitted else t_purge + g.timed_trace_open_s()
         opened = {"here": False}
 
         def box_pct():
@@ -1109,7 +1163,7 @@ class Supervisor:
                 self.set_out("TRACE_SAMPLE", True)      # the trace cell sees the box only once it is near its range
                 opened["here"] = True
                 self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %" if g.pct_fitted else
-                               f"trace O2 cell sampling {now - t0:.0f} s into the purge (no percent sensor: on time)")
+                               f"trace O2 cell sampling {now - t_purge:.0f} s into the purge (no percent sensor: on time)")
             if self.cfg.overlap_heat_with_purge and not self.heating and pct * 1e4 < g.heat_below_ppm:
                 self.heaters(True)
             if not self.outputs.get("TRACE_SAMPLE", False):
@@ -1132,12 +1186,21 @@ class Supervisor:
                 seen = f"on a box at {self._trace_open_ppm / 1e4:.2f} % (the percent sensor)"
             else:                                       # opened on time, when the box is surely at its range or above
                 blind = opened["here"] and (self._trace_max or 0.0) < g.trace_rise_ppm
-                seen = (f"{t_open - t0:.0f} s into the purge, when even the fastest purge leaves the box at about "
+                seen = (f"{t_open - t_purge:.0f} s into the purge, when even the fastest purge leaves the box at about "
                         f"{g.analyzer_range_ppm / 1e4:.1f} % (no percent sensor)")
             if blind:
-                raise Fault(Code.O2_HIGH, f"the trace O2 cell read at most {self._trace_max or 0.0:.0f} ppm in the "
-                                          f"{now - self._trace_t:.0f} s since its sample valve opened {seen}: it "
-                                          "isn't seeing the box (the sample valve, its relay or the sample line)", now)
+                f = Fault(Code.O2_HIGH, f"the trace O2 cell read at most {self._trace_max or 0.0:.0f} ppm in the "
+                                        f"{now - self._trace_t:.0f} s since its sample valve opened {seen}: it "
+                                        "isn't seeing the box (the sample valve, its relay or the sample line)", now)
+                if not g.pct_fitted:
+                    # the verdict must outlive this purge: shut, the cell is opened on time again by the next resume's
+                    # purge, after its vent (_air_first), and checked again. Left open, a resume after this fault's
+                    # hold skipped the check (it wasn't opened there) and printed on the cell's stale reading (PR 683)
+                    try:
+                        self.set_out("TRACE_SAMPLE", False)
+                    except Fault as e:
+                        self.log.event("error", "TRACE_SHUT", f"the trace cell's valve not shut: {e.message}")
+                raise f
             return self.snap["o2_ppm"] < g.o2_start_ppm
 
         mod = self.module()
@@ -1155,7 +1218,7 @@ class Supervisor:
         if not self.wait_until(purged, g.purge_timeout_s, poll=0.5):
             raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.o2_start_ppm:.0f} ppm in {g.purge_timeout_s:.0f} s "
                                          f"(at {self.snap['o2_ppm']:.0f} ppm)", self.clock.now())
-        self.times["purge_s"] = self.clock.now() - t0
+        self.times["purge_s"] = self.clock.now() - t0 - aired
         if g.loop:                      # #426: from here the bleed runs and the boost follows O2
             self.set_out("ARGON_LOW", True)
             self._makeup, self._boost_t = True, None

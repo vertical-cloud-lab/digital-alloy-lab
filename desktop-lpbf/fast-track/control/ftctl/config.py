@@ -52,6 +52,8 @@ class Gas:
                                         # can end: the fastest purge shows it about 5,500 ppm (test_no_pct.py), and a
                                         # cell left sealed in argon reads tens of ppm (estimate)
     vent_margin: float = 1.5            # the timed vent runs this many times the slow-mixing time (estimate)
+    air_first_ppm: float = 100_000.0    # no percent sensor: a resume's purge whose trace cell is shut starts with the box
+    #                                     vented to at least this (air_first_s; Supervisor._air_first, PR 683)
     vent_flow_Lpm: float = 10.0         # slow air vent through the inlet filter after a build (estimate)
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)
     room_alarm_pct: float = 19.5        # Macurco OX-6 low alarm (OSHA oxygen-deficient atmosphere)
@@ -104,6 +106,15 @@ class Gas:
         """No percent sensor: the vent's length, vent_margin x the slow-mixing time (mixing_factor: study 3.4's 3x the
         perfect-mixing time) for air coming in at vent_flow_Lpm to take the box from argon to open_o2_ppm."""
         exchanges = math.log(self.air_o2_ppm / (self.air_o2_ppm - self.open_o2_ppm))
+        return 60.0 * self.vent_margin * exchanges * self.mixing_factor * self.box_volume_L / self.vent_flow_Lpm
+
+    def air_first_s(self) -> float:
+        """No percent sensor: the vent before a resume's or a take-up's purge (Supervisor._air_first): vent_margin x the
+        slow-mixing time for air at vent_flow_Lpm to take the box from argon to air_first_ppm. The trace cell opened on
+        time in the purge that follows then reads at least air_first_ppm / air_o2_ppm of what it reads on a purge from
+        air: the fastest purge shows it about 5,500 ppm from air (trace_rise_ppm), so about 2,600 ppm from 10 % and
+        3,400 ppm from the 13 % the slow-mixing vent leaves, both over trace_rise_ppm."""
+        exchanges = math.log(self.air_o2_ppm / (self.air_o2_ppm - self.air_first_ppm))
         return 60.0 * self.vent_margin * exchanges * self.mixing_factor * self.box_volume_L / self.vent_flow_Lpm
 
     def with_loop(self, loop_L: float = 6.7) -> "Gas":

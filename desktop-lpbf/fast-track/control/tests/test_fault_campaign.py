@@ -5,12 +5,17 @@ a simulated print. Report whether anything could move, heat or fire when it shou
 the rules each trial is checked against; fault-campaign.md has the full run (2,000 trials). This runs 100 trials of
 another seed, in ten parts so the workers share them.
 """
+import json
+import pathlib
+
 import pytest
 
 import fault_campaign as fc
 from ftctl import scanctl
 from ftctl.config import Config
+from ftctl.logger import BuildLog
 from ftctl.states import S
+from ftctl.supervisor import Supervisor
 
 PARTS, PER_PART = 10, 10
 
@@ -277,3 +282,78 @@ def test_in_a_hold_a_lid_found_open_after_a_lost_link_keeps_the_gas_shut(rig):
     assert on_open and max(x[0] for x in on_open) <= t_open + 120.0 + 1.0, on_open[-3:]
     back = [x for x in gas if x[0] > t["in"] + 200.0 and not x[2]]
     assert back and not any(x[1] for x in back)       # the Pi back, the lid open: the argon stays shut
+
+
+# ------------------------------------------------------------------ no percent sensor: a resume from an inert box
+def _no_pct(hold: bool) -> Config:
+    """FT-1 as bought (Config.now_set): no percent O2 sensor (decision 5's open case)."""
+    cfg = Config().now_set()
+    cfg.gas.pct_fitted = False
+    cfg.hold.enabled = hold
+    return cfg
+
+
+def _codes(sup, *codes):
+    return [e["code"] for e in sup.log.events if e["code"] in codes]
+
+
+def test_a_take_up_without_the_percent_sensor_vents_first_and_finishes(rig):
+    """Found by the campaign's take-ups (seed 500024, and four more of 40 trials): FT-1 as bought, holds off, a build
+    ended by the lid and taken up from its state file 25 min later. The box was still inert under the idle flow, the
+    take-up's purge opened the trace cell on time, the cell read the box's 154 ppm, and the program called it a cell
+    that isn't sampling: O2_HIGH, and the take-up ended. Now the take-up lets the plate cool under open_plate_C on the
+    idle flow, vents the box (Gas.air_first_s) and purges from air, and the build finishes."""
+    r = rig(_no_pct(hold=False))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, lambda w2: setattr(w2, "lid_closed", False)))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 30.0, lambda w2: setattr(w2, "lid_closed", True)))
+    s = r.run(3, finish=False)
+    assert s["result"] == "fault" and s["fault"]["code"] == "INTERLOCK_OPEN", s["fault"]
+    r.clock.sleep(1500.0)                           # 25 min: the plate still hot, the box still inert
+    assert r.w.o2 < 1000.0 and r.w.tc["plate"] > r.cfg.thermal.open_plate_C
+    st = json.loads(pathlib.Path(r.sup.state_path).read_text())
+    sup2 = Supervisor(r.m, r.cfg, r.prog, BuildLog(r.log.dir, r.clock, f"{r.log.name}-r1"), r.clock)
+    s2 = sup2.run([int(x) for x in st["layers"]], resume_layer=st["next_layer"], finish=False)
+    assert s2["result"] == "complete", s2["fault"]
+    assert not _codes(sup2, "O2_HIGH", "O2_TIMEOUT")
+    assert _codes(sup2, "AIR_FIRST", "AIR_FIRST_COOL") == ["AIR_FIRST", "AIR_FIRST_COOL"]
+    vent = [e["t"] for e in sup2.log.events if e["code"] in ("AIR_FIRST_COOL", "TRACE_SAMPLE")]
+    assert sup2.times["air_first_s"] > r.cfg.gas.air_first_s() and vent[1] > vent[0]
+
+
+def test_a_lid_hold_resumed_late_without_the_percent_sensor_vents_first(rig):
+    """Decision 20 (c) on FT-1 as bought: the lid open 5 min in a layer (the hold shuts the argon and the trace cell
+    after Hold.lid_gas_s), then closed, and the resume asked 30 min later, when the idle flow has made the box inert
+    again. Before the fix the resume's purge opened the cell on time onto the inert box and held a second time on a
+    false O2_HIGH, "it isn't seeing the box", and only a second resume went on (the campaign counted it a pass: complete,
+    with a hold). Now the resume vents first, and the build finishes on the lid's hold alone."""
+    r = rig(_no_pct(hold=True))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, lambda w2: setattr(w2, "lid_closed", False)))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 300.0, lambda w2: setattr(w2, "lid_closed", True)))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 2100.0, lambda w2: r.sup.request_resume()))
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete" and s["layers_done"] == 3, s["fault"]
+    assert [h["code"] for h in s["holds"]] == ["INTERLOCK_OPEN"], s["holds"]
+    assert not _codes(r.sup, "O2_HIGH")
+    assert _codes(r.sup, "ARGON_OFF", "ARGON_IDLE", "AIR_FIRST") == ["ARGON_OFF", "ARGON_IDLE", "AIR_FIRST"]
+
+
+def test_without_the_percent_sensor_a_cell_that_isnt_sampling_is_never_resumed_through(rig):
+    """The second thing the take-ups showed: without the percent sensor, the check that the trace cell is sampling ran
+    only in a purge that opened the cell itself. A resume after the O2_HIGH hold for a cell that isn't sampling found
+    the cell open, skipped the check, ended the purge on the cell's stale low reading and printed. Now the verdict
+    shuts the cell, so every resume vents, opens it on time and checks again, and a third fault on the layer ends it."""
+    r = rig(_no_pct(hold=True))
+    r.w.auto_resume_s = 900.0
+    r.w.resume_hooks.append(lambda: (r.w.press_pump_start(), r.sup.request_resume()))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 0.4, lambda w2: setattr(w2, "lid_closed", False)))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 200.0, lambda w2: setattr(w2, "trace_valve_stuck", True)))
+    r.w.on_layer(1, lambda w: w.at(w.clock.now() + 300.0, lambda w2: setattr(w2, "lid_closed", True)))
+    scans = []
+    r.clock.on_advance(lambda t0, t1: scans.append(t1) if r.sup.sm.state is S.SCAN else None)
+    s = r.run(3, finish=False)
+    assert s["result"] == "fault" and s["fault"]["code"] == "O2_HIGH", s["fault"]
+    assert s["layers_done"] == 1, s["layers_done"]
+    t_hold = s["holds"][0]["t_start"]
+    assert not [t for t in scans if t > t_hold]         # no scan after the lid's hold: the cell never seen sampling
+    assert [h["code"] for h in s["holds"]] == ["INTERLOCK_OPEN", "O2_HIGH"], s["holds"]
+    assert _codes(r.sup, "AIR_FIRST").count("AIR_FIRST") == 2         # each resume vents and checks again

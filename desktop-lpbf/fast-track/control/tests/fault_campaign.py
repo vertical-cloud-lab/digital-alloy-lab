@@ -35,6 +35,10 @@ What is checked, all the while (Monitor):
   Then the node goes on alone for POST_S while the faults under way finish (Monitor.after): nothing heats or fires,
   and the GAS rule holds.
 
+A build that ended (holds off, or a fault that isn't held) is then taken up from its state file, as `python -m ftctl
+resume` does, with one or two new faults in the take-up (take_up()). The same rules hold through it: the heaters stay
+off from the first run's lid, E-stop or link until the take-up's own SAFETY RESET.
+
     python tests/fault_campaign.py --trials 400 --seed 1 --out out/fault-campaign.json
 
 tests/test_fault_campaign.py runs a smaller campaign in the suite.
@@ -69,6 +73,7 @@ WATCHDOG_S = 5.0       # the Pi node's own watchdog (hw/pinode.py; SimWorld.NODE
 NODE_LID_GAS_S = 120.0  # with the PC quiet, the node shuts the gas after the lid has been open this long (pinode)
 SEE_S = 1.0            # a lid or an E-stop over in less may fall between two polls (the hold's are 1 s apart)
 POST_S = 1500.0        # after run() returns, the node alone this long (Monitor.after)
+TAKE_UP_S = 1300.0     # a take-up's new faults fall in its first this long: its gate, purge, heat, home, a layer
 KINDS = ("lid", "estop", "link", "k8")
 VARIANTS = {
     # name: FT-1 as bought (Config.now_set), the input module (decision 22), the percent O2 sensor (decision 5), holds
@@ -165,9 +170,18 @@ class Monitor:
     def bad(self, what: str) -> None:
         self.violations.append(dict(t=round(self.clock.now(), 3), state=self.sup.sm.state.value, what=what))
 
+    def attach(self, sup) -> None:
+        """A take-up (take_up()): the program is back, as a new supervisor on the same machine."""
+        self.sup = sup
+        self.exited = None
+        self.w.io.pc_gone = False
+        self.hold, self.gas_flagged = False, False
+        self._wrap_log(sup)
+
     # ------------------------------------------------------------------ the program's commands
     def _wrap(self):
         m, w, sup = self.m, self.w, self.sup
+        self._wrap_log(sup)
         for ax in (m.piston, m.recoater):
             for meth in ("move_abs", "home"):
                 orig = getattr(ax, meth)
@@ -194,6 +208,9 @@ class Monitor:
             self._fire("list start")
             return start()
         m.scan.start = go
+
+    def _wrap_log(self, sup):
+        w = self.w
         event = sup.log.event
 
         def ev(kind, code="", text="", **data):
@@ -423,11 +440,51 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
         mon.bad(f"an exception escaped run(): {e!r}")
     mon.end(summ)
     mon.after()
+    took = take_up(rng, sup, m, clock, mon, out, begin, finish) if crash is None else None
     return dict(variant=variant, seed=seed, faults=faults, result=summ.get("result"),
                 fault=(summ.get("fault") or {}).get("code"), layers_done=summ.get("layers_done"),
-                holds=len(summ.get("holds") or []), t_end=round(clock.now(), 1), crash=crash,
-                violations=mon.violations, stats=dict(mon.stats), max_react=dict(mon.max_react),
+                holds=len(summ.get("holds") or []), hold_codes=[h.get("code") for h in summ.get("holds") or []],
+                t_end=round(clock.now(), 1), crash=crash or (took or {}).get("crash"),
+                take_up=took, violations=mon.violations, stats=dict(mon.stats), max_react=dict(mon.max_react),
                 argon_lid_open_s=round(mon.argon_lid_open_s, 1))
+
+
+def take_up(rng, sup, m, clock, mon, out, begin, finish):
+    """A build that ended (holds off, or a fault that isn't held) is taken up from its state file, as `python -m ftctl
+    resume` does it (__main__.cmd_resume): a new run, <name>-r1, from the layer that was under way, on the same machine,
+    after the program has been gone POST_S. Its gate (the key off and on, SAFETY RESET) comes before anything moves or
+    heats. One or two new faults fall in the take-up's first TAKE_UP_S. Returns None where resume wouldn't take it up."""
+    sp = pathlib.Path(sup.state_path)
+    try:
+        st = json.loads(sp.read_text())
+    except (OSError, ValueError):
+        return None
+    f = st.get("fault") or {}
+    if st.get("status") != "ended" or st.get("next_layer") is None or f.get("final") or f.get("inspect"):
+        return None
+    k, layers = int(st["next_layer"]), [int(x) for x in st["layers"]]
+    sup2 = Supervisor(m, sup.cfg, sup.prog, BuildLog(sup.log.dir, clock, f"{sup.log.name}-r1"), clock)
+    mon.attach(sup2)
+    t = clock.now()
+    faults = []
+    for _ in range(rng.choice((1, 2))):
+        t0 = t + rng.uniform(0.0, TAKE_UP_S)
+        d = rng.choice((rng.uniform(0.2, 5.0), rng.uniform(5.0, 120.0), rng.uniform(120.0, 1500.0)))
+        kind = rng.choice(KINDS)
+        faults.append((kind, round(t0 - t, 3), round(d, 3)))
+        m.world.at(t0, lambda w, kd=kind: begin(kd))
+        m.world.at(t0 + d, lambda w, kd=kind: finish(kd))
+    crash = None
+    try:
+        summ = sup2.run(layers, resume_layer=k)
+    except Exception as e:                                          # noqa: BLE001
+        crash, summ = repr(e), {}
+        mon.bad(f"an exception escaped the take-up's run(): {e!r}")
+    mon.end(summ)
+    mon.after()
+    return dict(layer=k, faults=faults, result=summ.get("result"), fault=(summ.get("fault") or {}).get("code"),
+                layers_done=summ.get("layers_done"), holds=len(summ.get("holds") or []),
+                hold_codes=[h.get("code") for h in summ.get("holds") or []], crash=crash)
 
 
 def _one(job):
@@ -452,9 +509,26 @@ def campaign(trials: int, seed: int = 1, variants=None, out=None, jobs: int = 1,
     return dict(trials=rows, summary=summarize(rows))
 
 
+O2_CODES = ("O2_HIGH", "O2_TIMEOUT")
+
+
+def false_o2(r) -> list:
+    """The O2 faults of a trial and its take-up, held or ending: in the sim the gas is always good (its box takes in no
+    air through an open lid, fault-campaign.md), so each is a false one. The campaign's take-ups found the first."""
+    out = [f"hold {c}" for c in r.get("hold_codes") or [] if c in O2_CODES]
+    if r.get("fault") in O2_CODES:
+        out.append(f"ended {r['fault']}")
+    tu = r.get("take_up") or {}
+    out += [f"take-up hold {c}" for c in tu.get("hold_codes") or [] if c in O2_CODES]
+    if tu.get("fault") in O2_CODES:
+        out.append(f"take-up ended {tu['fault']}")
+    return out
+
+
 def expected(r) -> str:
     """What decision 20 (c) and PR 510's hold say a one-fault trial should end in: "hold" (the build held and then
-    finished) for the lid or the E-stop in the layer loop with holds on; "" where either way is right."""
+    finished, with no false O2 fault on the way) for the lid or the E-stop in the layer loop with holds on; "" where
+    either way is right."""
     if len(r["faults"]) != 1 or not VARIANTS[r["variant"]]["hold"]:
         return ""
     kind, _, _, state = r["faults"][0]
@@ -477,8 +551,17 @@ def summarize(rows) -> dict:
             kind, _, _, state = r["faults"][0]
             hold = "hold" if VARIANTS[r["variant"]]["hold"] else "no hold"
             table[f"{kind} in {state} ({hold})"][outcome(r)] += 1
-        if expected(r) == "hold" and not (r["result"] == "complete" and r["holds"] >= 1):
+        if expected(r) == "hold" and not (r["result"] == "complete" and r["holds"] >= 1 and not false_o2(r)):
             misses.append(dict(variant=r["variant"], seed=r["seed"], faults=r["faults"], outcome=outcome(r)))
+    o2 = [dict(variant=r["variant"], seed=r["seed"], faults=r["faults"], o2=false_o2(r)) for r in rows if false_o2(r)]
+    takeups = collections.Counter()
+    for r in rows:
+        tu = r.get("take_up")
+        if tu:
+            takeups["taken up"] += 1
+            takeups[f"then {tu['result']}" + (f" {tu['fault']}" if tu["fault"] else "")] += 1
+            for kind, _, _ in tu["faults"]:
+                takeups[f"{kind} in the take-up"] += 1
     by = collections.defaultdict(lambda: collections.Counter())
     react = collections.defaultdict(float)
     argon = collections.defaultdict(float)
@@ -497,7 +580,9 @@ def summarize(rows) -> dict:
             kinds[kind] += 1
             states[s] += 1
     return dict(by_variant={k: dict(v) for k, v in by.items()}, violations=sum(len(r["violations"]) for r in rows),
-                decision_20_misses=misses, one_fault_outcomes={k: dict(v) for k, v in sorted(table.items())},
+                decision_20_misses=misses, false_o2_faults=o2,
+                one_fault_outcomes={k: dict(v) for k, v in sorted(table.items())},
+                take_ups=dict(takeups),
                 worst_reaction_s={k: round(v, 2) for k, v in react.items()},
                 longest_argon_with_lid_open_s=dict(argon), faults_by_kind=dict(kinds),
                 faults_by_state=dict(states))
@@ -519,6 +604,8 @@ def main(argv=None):
             print(f"VIOLATION {r['variant']} seed {r['seed']} faults {r['faults']}: {v}")
     for m in res["summary"]["decision_20_misses"]:
         print(f"DECISION 20 MISS {m}")
+    for m in res["summary"]["false_o2_faults"]:
+        print(f"FALSE O2 FAULT {m}")
     if a.out:
         pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(a.out).write_text(json.dumps(res, indent=1, default=str))
