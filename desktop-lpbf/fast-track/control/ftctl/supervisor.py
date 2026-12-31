@@ -29,7 +29,8 @@ Issue 490 (the every-step video's chapters 5, 7 and 8; control/README.md §14):
 - the UPS's on-battery contact is POWER_LOST;
 - hold and resume (Config.hold, off by default): a fault in Hold.codes during the layer loop holds the build (HELD)
   instead of ending it; a person clears it and asks for the resume (request_resume(), or `python -m ftctl resume`),
-  and the layer is redone from its spread after a purge, a heat-up, a hot re-home and arming by hand.
+  and the layer is redone from its spread after a purge, a heat-up, a hot home of the recoater (and of a piston
+  that lost its reference: home_stages) and arming by hand.
 """
 from __future__ import annotations
 

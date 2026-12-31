@@ -1,6 +1,7 @@
 """Hold and resume (issue 490): a fault in Config.hold.codes during the layer loop holds the build instead of ending
 it; a person clears it and asks for the resume, and the interrupted layer is redone from its spread after a purge, a
-heat-up, a hot re-home and arming by hand. And the state file, for a resume in a new process."""
+heat-up, a hot home of the recoater and arming by hand (the piston is homed again only if it lost its reference:
+tests/test_rehome.py). And the state file, for a resume in a new process."""
 import json
 
 import pytest

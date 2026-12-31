@@ -510,8 +510,9 @@ class Hold:
     (the idle flow), the heaters on while the box O2 is under heat_max_ppm. A person clears the fault, looks at the
     last camera frame and asks for the resume, then turns the key off and on and presses SAFETY RESET at the machine
     (within gate_timeout_s): nothing moves, heats or emits before that. The supervisor then purges back under
-    o2_start_ppm, heats, re-homes both stages hot, asks for LASER START by hand, and redoes the interrupted layer from
-    its spread (the plate at that layer's height; the part of a layer already scanned is scanned again). A fault in
+    o2_start_ppm, heats, homes the recoater hot (the piston only if it lost its reference, and then with the scale's
+    zero kept: Supervisor.home_stages, PR 689), asks for LASER START by hand, and redoes the interrupted layer from
+    its spread (the plate at that layer's height; only what the cut list hadn't melted is marked again). A fault in
     the dwell after a layer's scan goes on with the next layer. The layer and the pause go
     in the log and the summary: keep held builds out of fatigue tests unless the mark is machined away.
     Off by default until the first builds and the LSO's and EHS's review: then every fault ends the build, as before."""

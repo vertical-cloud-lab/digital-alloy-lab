@@ -34,6 +34,14 @@
 // on STAGES_ON falling, or when the PC goes quiet in a move). K8 takes the driver's 24 V away itself; STAGES_ON is
 // read so that a move this program held can't run on the moment STAGES ON is pressed, and so the PC knows the
 // position is gone (it clears homed; the PC homes both stages again).
+//
+// A home in the middle of a build (H with a fourth argument of 1; PR 689). The home switch repeats to 0.10 mm, over
+// three layers, so a second home must not move the build's zero. The scale is on this board's 3.3 V and reads
+// through a K8 drop: at the switch the pulses are zeroed as always, but the scale's zero from the first home stands
+// if the scale has been read without a gap over SCALE_GAP_MS since then. The status line's last two fields say so
+// (kept) and give the switch's shift against that zero in scale counts; the PC adds the shift to its moves. After a
+// reset of this board, or a gap in the scale's readings, the zero is gone: kept is 0 and the PC ends the build.
+// Check on the bench: home, pull K8 (the E-stop), press STAGES ON, home with keep: kept 1 and a shift under 0.1 mm.
 
 #include <Arduino.h>
 

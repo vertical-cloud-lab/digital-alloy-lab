@@ -980,8 +980,9 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
   loop pump's START, then SAFETY RESET. All of it must happen within `Hold.gate_timeout_s` (900 s, an estimate), or the
   request lapses with a warning (RESUME_GATE) and the build stays held. A request made while the Pi isn't answering
   waits for it.
-- **The resume:** purge back under the start O₂, heat, re-home both stages hot, and move the piston to that layer's
-  height (never above it, because a part is on the plate). Without the percent O₂ sensor, if the trace cell was shut
+- **The resume:** purge back under the start O₂, heat, home the recoater hot, and move the piston to that layer's
+  height (never above it, because a part is on the plate). A piston that still has its reference is not homed again;
+  one that lost it (the E-stop takes K8) is homed with the scale's zero kept (§17.1, PR 689). Without the percent O₂ sensor, if the trace cell was shut
   (the lid open over 2 min in the hold, or any take-up), the box is first vented under 60 °C so that the purge
   starts from air (§16.3). The screw piston's latched flags (its alarm, the
   over-travel switch, the watchdog, a home not found) are cleared first, with a warning (STAGE_LATCH_CLEARED). In the
@@ -1274,8 +1275,10 @@ models the firmware for the tests and the simulation.
 
 - **Pulses:** 4000 a turn, so 1 µm a pulse at the platen; up to 10 mm/s; a trapezoid in a 10 µs timer.
 - **Home:** down at 2 mm/s to the switch, up 1 mm, down at 0.2 mm/s, then zero the pulses and the scale. The switch
-  repeats to 0.10 mm (spec sheet). That is enough here because each layer is a move relative to the build start, and
-  the scale checks each step.
+  repeats to 0.10 mm (spec sheet, `Config.screw.home_repeat_um`). That is enough for one home, because each layer is
+  a move relative to the build start and the scale checks each step. It is not enough for a second home in the same
+  build: 0.10 mm is over three layers. So a home in the middle of a build (`H <fast> <slow> <backoff> 1`) zeroes the
+  pulses but keeps the scale's zero, and reports how far the switch tripped from it (§17.1).
 - **Stops in the firmware, within a pulse:**
   - the CL42T's ALM (a position error its loop can't correct): flag FA;
   - the over-travel switch on an upward move: flag FE;
@@ -1367,9 +1370,10 @@ RTC4 card as the fallback. So under the cap `ftctl` runs on the Pi 5. Issue 549'
 
 ### 15.4 Hold and resume on these stages
 
-A hold stops both stages where they are. A resume re-homes them hot (§14.1): the screw piston by its two-pass home,
-the X-LSM150A after its drift reading. The redone layer starts homed, so it gets no drift check of its own. The
-recovery procedure is in [`recovery.md`](recovery.md).
+A hold stops both stages where they are. A resume homes the X-LSM150A hot, after its drift reading (§14.1). The
+screw piston is left where it is if it kept its reference, and is homed with the scale's zero kept if it lost it
+(§17.1). The redone layer starts with the recoater homed, so it gets no drift check of its own. The recovery
+procedure is in [`recovery.md`](recovery.md).
 
 ### 15.5 Fault codes
 
@@ -1463,6 +1467,8 @@ hold code). The cases are in `tests/test_k8_stages_power.py`.
 A ports file says where each device is ([`ports.example.toml`](ports.example.toml): every device `"sim"`, or none of
 them). `make_machine(ports)` opens the Pi node, the host beat, the XY2-100 board, the laser, the Zaber chain and the
 screw piston. If one doesn't answer, it closes the rest and names it. Every command takes the one machine lock.
+The host beat's Pico is required: without `[beat] port`, the machine is refused unless `driven_by` says what else
+holds the board's IN4 (§17.3).
 
 | Command | What it does |
 |---|---|
@@ -1509,4 +1515,148 @@ fired when it shouldn't have. The campaign found nine other things, and all nine
 - the board's measured gate time, for `limits write`;
 - the laser's guide-beam command and its status bits;
 - which piston firmware homes which way;
-- whether an X-LSM150A refuses a move with no reference (the program refuses it anyway).
+- whether an X-LSM150A refuses a move with no reference (the program refuses it anyway);
+- §17.6's list from the final check: the home switch's measured repeatability, the kept scale zero on the real
+  Teensy, the galvo's tracking error, and the host beat's Pico in place.
+
+## 17. The final check (PR 689, 2026-12-31)
+
+Sterling's request on PR 687: fix five loose ends, then try to break the joined program, and fix what breaks. This
+section is what the second part found. All of it is in simulation and on the XY2-100 controller's C core. Nothing
+has run on the machine. The Teensy's firmware hasn't been built with Teensyduino since its change; the tests
+compile it with g++ and run it against a model of its pins (§17.5).
+
+| # | Found | Fix | Test |
+|---|---|---|---|
+| 1 | Every resume homed the screw piston again, on a switch that repeats to 0.10 mm, and its firmware zeroed the scale at each home. After any hold the plate could come back up to 0.1 mm high or low: over three layers | A piston with its reference isn't homed; one without is homed with the scale's zero kept (§17.1) | `test_rehome.py` |
+| 2 | With the layer camera fitted, the spread check would have ended a build after a hold in the middle of a scan: the melted part stays bare after the second spread | The check leaves out what the cut layer had melted (§17.2) | `test_pickup_spread.py` |
+| 3 | The ports file let the machine start without the host beat's Pico. A frozen program's list then ran to its end | The machine is refused without it (§17.3) | `test_machine.py` |
+| 4 | A home cut short when the stages' power dropped left the stage idle, and idle was taken for homed | Each homed stage must say it has its reference (§17.4) | `test_rehome.py` |
+| 5 | An E-stop pressed and cleared inside a lid hold, with STAGES ON pressed before the resume, went unseen on a machine with no E-stop input: the resume would have taken the piston as still referenced | The stage's own "no reference" flag makes the resume home it (§17.4) | `test_rehome.py` |
+| 6 | The simulation hid 1 and 2: its piston homed to ±1 µm, and its camera always saw a clean bed | The model homes within the switch's band; the simulated camera shows the melted part bare (§17.5) | the same two files |
+
+### 17.1 A home in the middle of a build
+
+The plate's height is the layer. A home puts the plate back only as well as its switch repeats.
+
+- **A piston that still has its reference is not homed** on a resume (`PISTON_KEPT` in the log). A lid hold leaves K8
+  in, so this is the usual case. The plate stays at the height the layers were spread at, and the bed isn't run down
+  its stroke and back. The recoater is still homed: its place doesn't set a layer's height.
+- **A piston that lost its reference** (the E-stop takes K8, or a new run takes the build up) is homed with
+  `H <fast> <slow> <backoff> 1`. The firmware zeroes the pulses at the switch but keeps the scale's zero from the
+  build's first home, and reports `kept` and the home's `shift` against it. The AS5311 is on the Teensy's own 3.3 V,
+  so it reads through a K8 drop. The driver adds the shift to every move, and the program logs it
+  (`PISTON_REHOMED`). On the firmware's model, 400 such homes over 40 seeds put the plate back within 0.7 µm; a plain
+  home after them left it 65 µm off.
+- **A shift over 0.3 mm** (`shift_max_um`) ends the build with a STAGE_FAULT: the switch has moved or the scale
+  slipped a pole.
+- **If the scale's zero is gone** (the Teensy was reset or lost its USB power, the scale was unreadable for over
+  20 ms, or the firmware is an older one), the build ends with a STAGE_FAULT that says so. It would go on with a
+  warning only if the switch were measured to repeat within 10 µm (`home_repeat_um` at or under `rehome_blind_um`).
+- **The Zabers** are homed as before when they have lost their reference. A Zaber piston that kept it isn't homed
+  either.
+
+### 17.2 A layer cut by a hold: three ways to go on
+
+Sterling asked whether spreading again puts the next layer on too thick, whether the recoater can hit a raised
+edge, and how this compares with the alternatives. With a 30 µm layer and powder packed to about 55 %, the blade
+leaves 54.5 µm of powder over the last solid, and the melted surface ends up about 24.5 µm under the blade's plane.
+
+| | Spread again, mark the rest (kept) | Redo the whole layer | Mark the rest without spreading |
+|---|---|---|---|
+| Next layer over the melted part | The usual 54.5 µm: the blade's plane sets the top, and the second spread can add at most the 24.5 µm the first left room for | the same | the same |
+| Next layer over the rest | the usual | the usual | Too thick wherever the hold disturbed the powder: up to 85 µm where it is gone |
+| The blade and the fresh solid | One more pass at the usual clearance, pushing powder. Every layer's return stroke passes the fresh solid at this height already | the same | no extra pass |
+| Melted twice | nothing over 1 µm (the campaign's PICKUP rule) | The whole first part, at full power with almost no powder on it. In the coupons that changes what the study measures | nothing |
+| A bed disturbed in the hold (the lid open, the purge, a stage homed) | repaired | repaired | not repaired |
+| Checked before the beam | the spread check, where the camera is fitted | the same | nothing looks at the bed |
+
+**Kept: spread again and mark the rest.** The next layer is not too thick over the melted part, and the blade (a
+silicone cord) passes a raised edge the way it does on every return stroke. What made it unsafe was the plate's
+height after the resume's home (§17.1). Two things only the machine can show: how much powder the second spread
+leaves on the melted part (it is melted into the next layer, so the first layer over a cut may be denser or rougher
+there), and the mark at the pick-up point. Keep held coupons out of fatigue tests, as §14.1 says.
+
+The spread check on that second spread masks what the cut layer had melted, grown by 0.5 mm
+(`SpreadCheck.melted_mm`, an estimate), and judges the rest as usual. If the whole part was melted, the check
+passes with nothing to judge.
+
+### 17.3 The laser's off path
+
+The laser emits only with all of these: its key and supply on, the safety chain closed (the laser's own interlock
+loops), EMON sent over RS-232 after the laser's control mode has been read back, and the XY2-100 board's gate high,
+which needs a running list, the board armed and its permits (the chain on IN3, the host beat on IN4).
+
+| What fails | What turns the laser off | Within | Tested |
+|---|---|---|---|
+| The lid or the E-stop | The chain: the safety relay opens the laser's interlock loops, and the board's IN3 drops its gate. Hardware | the relay's and the laser's times | wiring; `test_xy2_firmware.py` for the board |
+| The PC, the program's process or the board's USB dies | The board's host watchdog: no request for 250 ms aborts the list and drops the gate | 250 ms | on the C core |
+| The program freezes but its process lives | The host beat: the loop's check-ins stop, the Pico's lease runs out, and the board's permit latch drops the gate. The host watchdog doesn't see this, because the driver's own 20 Hz thread keeps feeding it | under 3 s | on the C core (`test_host_beat.py`) |
+| The Pi stops answering | The program: a read fails after the socket's 1 s timeout, the list is stopped and EMOFF sent (IO_LINK_LOST). The lid, the E-stop and the valves reach the laser and the board by wire, not through the Pi | about 1 s plus a poll | in simulation, with an instant failure (§17.5) |
+| The board loses its power or resets | Its gate output is low unpowered and at reset | at once | the board's design, PR 551 |
+| Between lists | EMON stays set with the gate low until the build ends or holds | | by design: the gate is the switch |
+
+- **What changed:** `[beat] port` used to default to `"none"`, and the board then needs something else on IN4. With
+  a signal generator there, a frozen program's list ran to its end, up to a whole layer. `make_machine`
+  now refuses real ports without the beat's Pico, unless `[beat] driven_by` names what holds IN4.
+- **Not a safety function.** The host beat and the host watchdog tell the board the program is alive. What
+  protects a person is the chain.
+- **Still open:** with the program frozen, EMON stays set (the gate is low, so no light) until a person turns the
+  key or opens the chain. The laser's own RS-232 has no watchdog that this program uses.
+
+### 17.4 After an E-stop: press, release, STAGES ON, homing
+
+| Step | Wiring (PR 675, §3.10) | Firmware | Program |
+|---|---|---|---|
+| Press | NC1 and NC2 open the safety relay: the laser's loops and K1 drop. NC3 drops K8, which takes the stages' 48 V and the driver's 24 V | The Teensy sees STAGES_ON low: stops its pulses, clears `homed`, refuses moves and homes | The chain's fault holds the build (decision 20 (c)) with the heaters off, or ends it without `--hold`. Both stages' positions are marked lost |
+| Release | Nothing comes back: the relay waits for SAFETY RESET, K8 for STAGES ON | still refuses | the hold waits for a person |
+| STAGES ON | K8 pulls in and seals through its own pole | STAGES_ON high; `homed` stays clear (flag WR) | the resume's gate asks for STAGES ON, then SAFETY RESET |
+| Homing | | A home with `keep` zeroes the pulses and keeps the scale's zero | Homes both before any move; then each stage must report its reference (no WR); the piston's shift is judged (§17.1) |
+
+Two gaps, both fixed:
+
+- **A home cut short.** If K8 drops during the home, the Teensy drops the home and answers "not busy". The program
+  took idle for homed. Now a stage that is idle with no reference is a STAGE_FAULT that names K8, the switch and
+  the cable.
+- **An E-stop inside a lid hold.** FT-1 as bought (`now_set`) doesn't have the input module that reads the E-stop
+  (decision 22), so an E-stop pressed and turned out while the lid is open, with STAGES ON pressed before the
+  resume, shows the program nothing. The Teensy's WR flag
+  survives it, and the resume now reads that flag before it decides not to home the piston.
+
+The wiring's text for this case (`wiring/README.md` §3.10) says a build stopped by the E-stop is lost. With holds
+on, it is held and resumed as above.
+
+### 17.5 Where the simulation shares an assumption with the program
+
+| Shared assumption | Could both be wrong together? | Now |
+|---|---|---|
+| A home repeats to ±1 µm (the firmware's model) | Yes: it hid finding 1 | The model homes anywhere in the switch's 0.10 mm band |
+| The piston's firmware is `FakeController`, a model of it written by hand | Yes: no test compiled or ran the sketch | `steppiston.ino` itself is compiled for the PC and driven by `StepDirAxis` ([`tests/test_steppiston_host.py`](tests/test_steppiston_host.py), 15 cases): the kept zero, K8 in a move and in a home, the watchdog, and the model beside it step by step |
+| The camera sees a clean bed after every spread | Yes: it hid finding 2 | The simulated camera shows what the layer's lists melted |
+| Where a cut list stopped: the campaign's simulated card and its checker both use `scanprog.locate` | Yes. The campaign checks the program's bookkeeping, not the controller's report | The controller's own report is checked in `test_pickup.py` and `program_runs.py`, which work out what was melted from the frames the controller sent (`tests/drawn.py`) |
+| The galvo follows 0.50 ms behind its command, critically damped | Yes: the scan programs' timelag and the end checker (`sky_ends`) use the same model | Only the delay test pattern on the machine can tell. A wrong value moves every vector's ends by the speed times the error: 0.1 ms at 1250 mm/s is 125 µm |
+| The laser's light follows its gate at once | Yes | Measure the rise time with the photodiode |
+| A dead Pi fails at once | The real socket waits 1 s, and each stage check waits out a Zaber's timeout | Measure on the machine (§16.6) |
+| The simulated card has no host watchdog | The 250 ms watchdog and a slow layer upload aren't exercised in the campaign | On the C core in `test_xy2_firmware.py` and `test_host_beat.py` |
+
+**The mirror timing's units and signs** were checked against the controller's code, not the simulation
+([`tests/test_mirror_timing.py`](tests/test_mirror_timing.py)). One-vector layers at 800 and 1250 mm/s, in five
+directions, go through `Xy2Scan` into the C core, and the test reads only the frames the core would send to the
+head: the gate opens with the command the speed times the timelag past the vector's start, and closes that far past
+its end; the gate's length is the vector's length over the speed; the run-in is before the start and the run-out
+after the end; the delays go out as cells of 0.5 µs, a positive number meaning later. All of it agrees. This checks
+the arithmetic. It can't check that 0.50 ms is this galvo's tracking error.
+
+### 17.6 What needs the machine or a decision
+
+- **Measure the home switch's repeatability** against the scale (home ten times, read the shift). If it is within
+  10 µm, set `Config.screw.home_repeat_um`, and a home without the kept zero no longer ends a build.
+- **Compile and flash the Teensy's firmware** (Teensyduino hasn't built it since the change; g++ has, in the
+  tests), then check on the bench: `SCALE_SIGN`; a home with keep after pulling K8 gives `kept 1` and a small shift;
+  the scale reads through a K8 drop.
+- **Fit the host beat's Pico** and name it in the ports file. The machine won't open without it.
+- **The delay test pattern** for the galvo's tracking error, and the laser's rise time.
+- **The spread check's mask** (`melted_mm`) and thresholds, from real frames of a cut layer.
+- **The dividers** at the Teensy's pins, with the 24 V supply at both ends of its trim.
+- **Decide:** whether a held build's coupons count in the study (their first layer over the cut differs).
+- **Not settled here:** the BYU screw drive's home direction (§16), decisions 5 and 16, and the keep-out distance.
