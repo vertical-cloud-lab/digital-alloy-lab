@@ -635,6 +635,9 @@ def latch_guide():
     S.callout(a1, v1, (95.0, -131.0, 350.0), "not this: the cone's\nhandles (done)", (560, 990), color=S.MUTED,
               fs=11)
     S.callout(a1, v1, (0.0, 0.0, 2.0), "Mark A", (600, 1190), color=R_, fs=11)
+    arm = S.RW.box("hmi_arm")                    # the touchscreen arm, as the refined model places it (videos)
+    S.callout(a1, v1, (arm[0] + 3.0, arm[3] - 20.0, (arm[4] + arm[5]) / 2), "F7d: the touchscreen's\narm: where "
+              "its wall\nplate is (Dec 30)", (885, 230), color=R_, fs=11, weight="bold", ha="right")
     # 2
     S.callout(a2, v2, (tq[0], tq[1], L["top"]), "1  height of the\nlever's top", (20, 40), color=R_, fs=12,
               weight="bold")
@@ -663,6 +666,8 @@ def latch_guide():
         ("F7c  The door's knobs", dict(bold=True, size=12.5, color=R_)),
         ("heights ______ / ______", {}),
         ("left of A ______  in front ______", {}),
+        ("F7d  The touchscreen arm's wall plate", dict(bold=True, size=12.5, color=R_)),
+        ("right of A ______  back ______, to its pivots", {}),
         ("", {}),
         ("Photos: the latch from the front and from the right.", {}),
         ("", {}),
@@ -672,7 +677,7 @@ def latch_guide():
     S.footer(fig, "robot/visit2_guides.py with robot/scene3d.py, on byu-vcl's refined model "
                   f"({S.RW.SHA[:7]}). Measured Dec 29: Mark A, the floor, the lid's knob, the door's swing, the cone's "
                   "handles. From the training videos: the furnace, the latch (photo E shows a draw latch on the "
-                  "furnace's right face), the door and its two swing bolts' knobs.")
+                  "furnace's right face), the door and its two swing bolts' knobs, the touchscreen's arm.")
     for v in (v1, v2, v3):
         S.close(v)
     S.save_guide(fig, "latch_guide.png")
