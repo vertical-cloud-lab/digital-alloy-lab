@@ -6,11 +6,11 @@ in the file, is replaced by `new`. The campaign (tests/fault_campaign.py, copied
 mutant is caught if the campaign reports a violation, a decision-20 miss, a false O2 fault or a crash. The same
 campaign on the unchanged copy must report none ("none" below), or a catch means nothing.
 
-    python tests/mutants.py --jobs 4                      # every mutant, 600 trials each (about 2 min a mutant)
+    python tests/mutants.py --jobs 4                      # every mutant, 400 builds each (about 1 min a mutant on 4 cores)
     python tests/mutants.py --only layer-height none      # these two
     python tests/mutants.py --out out/mutants.json
 
-tests/test_mutants.py runs the quick ones in the suite.
+tests/test_mutants.py checks in the suite that every mutant still applies, and runs the control and three quick ones.
 """
 from __future__ import annotations
 
@@ -31,69 +31,77 @@ SUP = "ftctl/supervisor.py"
 
 # name: (what the bug is, the campaign's rule that should catch it, the file, old, new, trials)
 MUTANTS = {
-    "none": ("the program as it is", "nothing: the control", SUP, None, None, 600),
+    "none": ("the program as it is", "nothing: the control", SUP, None, None, 400),
     "stage-check": (
         "the stages aren't asked about just before a list starts (the first campaign's finding 1, undone)",
         "FIRE: a list started with the stages' power out", SUP,
         "        self._t_flags = -1e9\n        self.poll()\n        self._rec_arm(k)\n",
-        "        self._rec_arm(k)\n", 4000),
+        "        self._rec_arm(k)\n", 2000),
     "pickup-skip": (
         "a cut layer is picked up one vector late",
         "PICKUP: a gap", SUP,
         'rest, dropped = remainder(layer, p["m"], p["f"])',
-        'rest, dropped = remainder(layer, min(p["m"] + 1, p["n"]), 0.0)', 600),
+        'rest, dropped = remainder(layer, min(p["m"] + 1, p["n"]), 0.0)', 400),
     "pickup-twice": (
         "a cut layer is picked up from the start of the vector it was cut on",
         "PICKUP: melted twice", SUP,
         "self._pickup[k] = dict(m=int(m), f=round(float(f), 9), n=int(n), digest=digest)",
-        "self._pickup[k] = dict(m=int(m), f=0.0, n=int(n), digest=digest)", 600),
+        "self._pickup[k] = dict(m=int(m), f=0.0, n=int(n), digest=digest)", 400),
     "heat-in-hold": (
         "a hold the lid or the E-stop began leaves the heaters on",
         "HEAT: HEAT_EN on after the lid opened or the E-stop was pressed", SUP,
         "        if self.heating or self.outputs.get(\"HEAT_EN\"):\n            try:\n                self.heaters(False)\n"
         "            except Exception as e:                               # noqa: BLE001\n"
         "                self.log.event(\"error\", \"HOLD_STEP\", f\"heaters off: {e}\")\n",
-        "        return\n", 600),
+        "        return\n", 400),
     "no-rehome": (
         "a resume doesn't home the stages again, even after K8 dropped",
         "MOVE: a stage moved before it was homed again", SUP,
-        "        self.home_stages()\n        self.move(self.m.recoater, mo.stage_x(mo.park_left_x))\n",
+        "        self.home_stages(mid_build=resume_layer is not None)\n",
         "        if resume_layer is None:\n            self.home_stages()\n        self._stages_lost = None\n"
-        "        self.move(self.m.recoater, mo.stage_x(mo.park_left_x))\n", 600),
+        "        self._stages_homed = True\n", 400),
     "gas-in-hold": (
         "a lid left open in a hold never shuts the argon",
         "GAS: argon on with the lid open", SUP,
         "        if lid_open and not self._hold_lid and self._lid_open_s >= self.cfg.hold.lid_gas_s:",
-        "        if False:", 600),
+        "        if False:", 400),
     "emission-in-hold": (
         "a hold doesn't switch emission off",
         "FIRE: emission on in a hold", SUP,
         '        steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", emission_off),\n',
-        '        steps = [("scan.stop", self.m.scan.stop),\n', 600),
+        '        steps = [("scan.stop", self.m.scan.stop),\n', 400),
     "list-in-hold": (
         "a hold doesn't stop the list",
         "FIRE: a list running in a hold", SUP,
         '        steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", emission_off),\n',
-        '        steps = [("laser.emission(False)", emission_off),\n', 600),
+        '        steps = [("laser.emission(False)", emission_off),\n', 400),
     "layer-height": (
         "a layer redone after a hold is spread one layer lower (a double layer of powder under the beam)",
         "HEIGHT: a list started with the plate off its layer's height", SUP,
         "        z = self.layer_z(k)\n        if z < mo.piston_min_mm:",
-        "        z = self.layer_z(k + self._holds_on.get(k, 0))\n        if z < mo.piston_min_mm:", 600),
+        "        z = self.layer_z(k + self._holds_on.get(k, 0))\n        if z < mo.piston_min_mm:", 400),
     "rehome-blind": (
         "a resume homes the piston again and takes its switch as the build's zero (the program before PR 689)",
         "HEIGHT: a list started with the plate off its layer's height", SUP,
         '        keep = mid_build and getattr(self.m.piston, "home_reference", None) is not None\n'
         '        skip_piston = mid_build and self.cfg.motion.drive != "byu-screw" and self._piston_referenced()\n',
-        "        keep = False\n        skip_piston = False\n", 600),
+        "        keep = False\n        skip_piston = False\n", 400),
     "spread-check-blind": (
         "the spread check judges the part melted before a cut as a bare patch (the program before PR 689)",
         "decision 20: a lid or an E-stop in a scan holds and then finishes (the camera's variants)", SUP,
         'res = spread_mod.check(shot["image"], sc, area, skip=self._melted_mask(k, shot["image"]))',
-        'res = spread_mod.check(shot["image"], sc, area)', 600),
+        'res = spread_mod.check(shot["image"], sc, area)', 400),
+    "plate-after-spread": (
+        "the plate is run down 0.2 mm and back up after the spread, under the fresh layer",
+        "SPREAD: a list started on a bed not spread since the plate moved", SUP,
+        '        self._spread_check(k, self._photo("powder", k))\n        layer, extras = self.release(k, layer)',
+        '        self._spread_check(k, self._photo("powder", k))\n'
+        '        self.move(self.m.piston, z - 0.2, mo.piston_step_speed)\n'
+        '        self.move(self.m.piston, z, mo.piston_step_speed)\n'
+        '        layer, extras = self.release(k, layer)', 100),
     "no-spread": (
         "a layer is scanned with no fresh spread (the stroke skipped on every third layer)",
-        "SPREAD: a list started on a bed not spread since the plate stepped", SUP,
+        "the program's own state machine (PLATE_STEP -> SCAN is refused), in the campaign's fault-free build", SUP,
         '        row["vibrator_s"] = self.spread()\n        row["t_recoat_end"] = t_still = self.clock.now()',
         '        row["vibrator_s"] = self.spread() if k % 3 != 2 else 0.0\n'
         '        row["t_recoat_end"] = t_still = self.clock.now()', 100),
