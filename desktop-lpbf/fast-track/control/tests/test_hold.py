@@ -3,6 +3,8 @@ it; a person clears it and asks for the resume, and the interrupted layer is red
 heat-up, a hot re-home and arming by hand. And the state file, for a resume in a new process."""
 import json
 
+import pytest
+
 from ftctl.config import Config
 from ftctl.states import S
 
@@ -89,9 +91,11 @@ def test_lid_opened_mid_scan_is_held_then_resumed(rig):
     assert ("hold", "HEAT_OFF") in [(e["kind"], e["code"]) for e in ev[:i1]]
     assert writes and not [w for w in writes if w == (True, "HEAT_EN", True)]
     assert r.m.plate.running                          # heating again after the resume
-    # and the piston never went above layer 3's height
+    # and the piston never went above layer 3's height. It isn't homed again (PR 689): the lid doesn't take the
+    # stages' power, so it still has its reference, and the plate stays at the height the layer was spread at
     z3 = r.sup.layer_z(3)
-    assert seen and all(p <= z3 + 1e-9 for p in seen) and 0.0 in seen       # homed, then up to layer 3 only
+    assert seen and all(p <= z3 + 1e-9 for p in seen) and 0.0 not in seen and seen[0] == pytest.approx(z3)
+    assert "PISTON_KEPT" in [e["code"] for e in r.log.events if e["kind"] == "info"]
     # SAFETY RESET and LASER START by hand again
     prompts = [e["code"] for e in r.log.events if e["kind"] == "prompt"]
     assert prompts.count("laser_start") == 2 and "HOLD" in prompts

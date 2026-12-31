@@ -597,6 +597,16 @@ class ScrewPiston:
     home_speed: float = 2.0             # mm/s, the first approach to the home switch (estimate)
     home_slow: float = 0.2              # mm/s, the second approach after backing off (estimate)
     home_backoff_mm: float = 1.0        # (estimate) the switch repeats to 0.10 mm (AutomationDirect DW spec sheet)
+    home_repeat_um: float = 100.0       # the band the home switch trips in: 0.10 mm by its spec sheet, three 30 um
+    #                                     layers. Measure it at commissioning (home 20 times, read the scale each
+    #                                     time: ftctl's home_reference) and set it. The simulation draws each home
+    #                                     from this band
+    rehome_blind_um: float = 10.0       # a home in the middle of a build whose scale zero was lost (the Teensy reset,
+    #                                     no scale) puts the plate back only as well as the switch repeats: accepted
+    #                                     only if home_repeat_um is at most this, a third of a 30 um layer (PR 689)
+    shift_max_um: float = 300.0         # a mid-build home that kept the scale's zero and tripped further than this
+    #                                     from it (three times the band): the switch has moved or the scale has
+    #                                     slipped, and the build ends for a look (estimate)
     travel_mm: float = 20.0             # the Ø40 bed's stroke; T3 needs about 85 mm (budget-35k/README.md)
     thrust_N: float = 294.0             # usable thrust on the 4 mm lead (budget-35k/README.md, a model)
     stiffness_N_um: float = 20.0        # the drive from motor to platen, axially (estimate: the jaw coupler's wind-up

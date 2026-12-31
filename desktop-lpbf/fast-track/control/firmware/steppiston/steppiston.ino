@@ -73,6 +73,19 @@ uint32_t watchdogMs = 2000, lastCmdMs = 0;
 int32_t scaleAbs = 0, scaleZero = 0;
 int lastRaw = -1;
 bool scaleOk = false;
+// The scale's zero across homes (PR 689). The home switch repeats to 0.10 mm (its spec sheet), which is three 30 um
+// layers; the scale repeats to a count. So a home in the middle of a build (H with a fourth argument, 1) keeps the
+// scale's zero from the build's first home and latches where the switch tripped this time against it (homeShift,
+// counts). The PC adds that to its moves (hw/stepdir.py), and the platen comes back to the height it was at.
+// The scale runs off the Teensy's 3.3 V, not K8, so its count lives through an E-stop. It is lost if the Teensy
+// resets, or if the scale was unreadable for SCALE_GAP_MS in one go (scaleSlip: at 10 mm/s the platen moves 0.2 mm
+// in that, and the 2 mm pole pairs unwrap up to 1 mm between reads). Then the home zeroes the scale and says so
+// (kept 0), and the PC decides.
+#define SCALE_GAP_MS 20
+bool scaleRef = false, scaleSlip = false, scaleKept = false, homeKeep = false;
+int32_t homeShift = 0;
+uint32_t scaleBadMs = 0;
+bool scaleBad = false;
 char line[96];
 int lineLen = 0;
 
@@ -151,7 +164,12 @@ static void readScale() {
   bool ocf = d & (1 << 5), cof = d & (1 << 4), lin = d & (1 << 3), inc = d & (1 << 2), dec = d & (1 << 1);
   bool parityOk = (__builtin_popcount(d >> 1) & 1) == (d & 1);
   scaleOk = ocf && !cof && !lin && !(inc && dec) && parityOk;
-  if (!scaleOk) return;
+  if (!scaleOk) {
+    if (!scaleBad) { scaleBad = true; scaleBadMs = millis(); }
+    else if (millis() - scaleBadMs > SCALE_GAP_MS) scaleSlip = true;   // its count may have slipped a pole pair
+    return;
+  }
+  scaleBad = false;
   if (lastRaw >= 0) {
     int delta = raw - lastRaw;
     if (delta > 2048) delta -= 4096;
@@ -181,7 +199,17 @@ static void homeStep() {      // the two-pass home: down fast to the switch, up 
     noInterrupts();
     pos = 0; target = 0;
     interrupts();
-    scaleZero = scaleAbs;
+    readScale();
+    if (homeKeep && scaleRef && !scaleSlip && scaleOk) {
+      homeShift = scaleAbs - scaleZero;   // where the switch tripped this time, against the scale's zero
+      scaleKept = true;
+    } else {
+      scaleZero = scaleAbs;               // a new zero: the build's first home, or the old one was lost
+      homeShift = 0;
+      scaleKept = false;
+      scaleRef = scaleOk;
+      scaleSlip = false;
+    }
     homed = true;
     err = E_NONE;
     homePhase = H_IDLE;
@@ -192,17 +220,18 @@ static void reply(const char *s) { Serial.println(s); }
 
 static void handle(char *cmd) {
   char op = cmd[0];
-  long a = 0, b = 0, c = 0;
-  int n = sscanf(cmd + 1, "%ld %ld %ld", &a, &b, &c);
-  char out[120];
+  long a = 0, b = 0, c = 0, d = 0;
+  int n = sscanf(cmd + 1, "%ld %ld %ld %ld", &a, &b, &c, &d);
+  char out[140];
   if (op == '?') {
     readScale();                  // fresh, not up to 0.5 ms old: the lag is read against this pos (issue 490 review)
     noInterrupts();
     int32_t p = pos, t = target;
     bool busy = moving || homePhase != H_IDLE;
     interrupts();
-    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d %d", (long)p, (long)t, busy, homed,
-             almLatched, homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err, stagesOn());
+    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d %d %d %ld", (long)p, (long)t, busy, homed,
+             almLatched, homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err, stagesOn(),
+             scaleKept, (long)homeShift);
     reply(out);
   } else if (op == 'E' && n >= 1) {
     setEnable(a != 0);
@@ -231,8 +260,9 @@ static void handle(char *cmd) {
     if (homePhase != H_IDLE) { reply("ER homing"); return; }
     startMove((int32_t)a, (float)b, (float)c);
     reply("OK");
-  } else if (op == 'H' && n == 3) {
+  } else if (op == 'H' && (n == 3 || n == 4)) {
     homeFast = a; homeSlow = b; homeBack = c;
+    homeKeep = (n == 4 && d != 0);      // 1: a home in the middle of a build keeps the scale's zero (see scaleRef)
     homed = false;
     err = E_NONE;                 // a stale watchdog or home-not-found code (issue 490 review)
     homeHit = false;

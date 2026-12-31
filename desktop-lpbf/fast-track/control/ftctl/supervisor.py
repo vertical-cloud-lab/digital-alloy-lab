@@ -111,9 +111,10 @@ def trapezoid_time(d: float, v: float, a: float) -> float:
 def _take_up_rule(f: Fault) -> dict:
     """What `python -m ftctl resume` may do with a build this fault ended (issue 490 review). final: never taken up,
     since HOLD_TIMEOUT means the part sat past Hold.timeout_s. inspect: only with --inspected, once a person has looked
-    at the plate and the layer: BACK_REFLECTION (faults.py), or a layer that reached Hold.max_per_layer."""
+    at the plate and the layer: BACK_REFLECTION (faults.py), a layer that reached Hold.max_per_layer, or a fault that
+    says so itself (data inspect: the piston's home in the middle of a build, _piston_rehomed)."""
     final = f.code == Code.HOLD_TIMEOUT
-    inspect = f.code == Code.BACK_REFLECTION or "hold_limit" in f.data
+    inspect = f.code == Code.BACK_REFLECTION or "hold_limit" in f.data or bool(f.data.get("inspect"))
     return dict(final=final, inspect=inspect and not final)
 
 
@@ -1264,7 +1265,7 @@ class Supervisor:
         self.poll()                     # C-38: the lid and the E-stop are asked about before the stages are commanded
         if resume_layer is not None and self._drift_api() and self._recoater_homed:
             self._recoater_drift("before the resume's home", judge=False)
-        self.home_stages()
+        self.home_stages(mid_build=resume_layer is not None)
         self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
         self._piston_up(z0)
         self.times["home_s"] = self.clock.now() - t2
@@ -1317,13 +1318,39 @@ class Supervisor:
             if check:
                 ax.set_run_current(1.0)
 
-    def home_stages(self) -> None:
+    def _piston_referenced(self) -> bool:
+        """The piston still has the reference its last home gave it: this program homed it, its power hasn't dropped
+        since (_lose_stages), and the stage itself says so (no WR)."""
+        if self._stages_lost or not self._stages_homed:
+            return False
+        try:
+            return "WR" not in self.m.piston.flags()
+        except Exception:                                        # noqa: BLE001
+            return False
+
+    def home_stages(self, mid_build: bool = False) -> None:
         """Both stages to their home switches. The BYU screw drive (issue 544) homes up, to a switch at the top of its
         150 mm: at its bottom a shallow module's plate would be 130 mm under its well and the tall Ø40's in its gland
-        cap. Homing up lifts the plate 5 mm over the powder plane, so the recoater homes first and is clear of it."""
+        cap. Homing up lifts the plate 5 mm over the powder plane, so the recoater homes first and is clear of it.
+
+        mid_build (a resume or a take-up: layers are down, and the next spread must be at the height the last one was;
+        PR 689). A home puts the plate back only as well as its switch repeats, and the screw piston's repeats to
+        0.10 mm by its spec sheet: three 30 um layers. So:
+        - a piston that still has its reference isn't homed (the recoater is: its place doesn't set a layer's height).
+          The plate stays where it is, and the bed isn't run down its stroke and back;
+        - one that lost it (K8 dropped with the E-stop, or a take-up by a new run) is homed with keep=True where the
+          stage offers it (hw/stepdir.py): the scale's zero from the build's first home stands, the home's shift
+          against it is read, and the stage's moves carry it (_piston_rehomed judges it);
+        - a stage that can't tell (the Zabers) is homed as before, on its own sensor's repeatability."""
+        keep = mid_build and getattr(self.m.piston, "home_reference", None) is not None
+        skip_piston = mid_build and self.cfg.motion.drive != "byu-screw" and self._piston_referenced()
+
         def home(ax):
             try:
-                ax.home(wait=False)
+                if ax is self.m.piston and keep:
+                    ax.home(wait=False, keep=True)
+                else:
+                    ax.home(wait=False)
             except RuntimeError as e:                   # the controller refused the home (hw/stepdir.py: ER ...)
                 raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
             except Exception as e:                      # noqa: BLE001 (no answer: K8 out, after the E-stop)
@@ -1346,17 +1373,60 @@ class Supervisor:
                     raise Fault(Code.STAGE_FAULT, "recoater homing overran 60 s", self.clock.now())
                 home(self.m.piston)
             else:
-                home(self.m.piston)
+                if skip_piston:
+                    self.log.event("info", "PISTON_KEPT", "the piston still has its reference, so it isn't homed again: "
+                                                         "the plate stays at the height the layers were spread at")
+                else:
+                    home(self.m.piston)
                 home(self.m.recoater)
             self._recoater_homed = True
             if not self.wait_until(lambda: idle(self.m.piston, self.m.recoater), 60.0):
                 raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
         finally:
             self._homing -= names
+        if keep and not skip_piston:
+            self._piston_rehomed()
         if self._stages_lost:
             self.log.event("info", "STAGES_HOMED", f"both stages homed again after: {self._stages_lost}")
         self._stages_lost = None
         self._stages_homed = True
+
+    def _piston_rehomed(self) -> None:
+        """The piston was homed in the middle of a build with keep=True (home_stages): did the scale's zero stand?
+        Kept: the shift is logged (the stage's moves carry it), and one over ScrewPiston.shift_max_um ends the build.
+        Lost: the plate's height is known only as well as the switch repeats (ScrewPiston.home_repeat_um), and the
+        build goes on only if that is within ScrewPiston.rehome_blind_um."""
+        sc, now = self.cfg.screw, self.clock.now()
+        try:
+            ref = self.m.piston.home_reference()
+        except Exception as e:                                   # noqa: BLE001
+            raise Fault(Code.STAGE_FAULT, f"piston: no answer after its home ({e})", now) from e
+        lm = self.prog.layer_mm * 1e3
+        if ref["kept"]:
+            sh = ref["shift_um"]
+            self.log.event("info", "PISTON_REHOMED", f"the piston's home switch tripped {sh:+.1f} um from where the "
+                           "build's first home found it, by the scale: its moves carry that, so the plate comes back "
+                           "to the height the layers were spread at", shift_um=round(sh, 2))
+            if abs(sh) > sc.shift_max_um:
+                raise Fault(Code.STAGE_FAULT, f"piston: its home switch tripped {sh:+.0f} um from where the build's "
+                                              f"first home found it, by the scale (over {sc.shift_max_um:.0f} um): the "
+                                              "switch or its target has moved, or the scale has slipped a pole. Look "
+                                              "before going on", now, dict(shift_um=sh, inspect=True))
+            return
+        why = ("its controller's firmware zeroes the scale at every home (flash control/firmware/steppiston)"
+               if ref["kept"] is None else
+               "the scale's zero from the build's first home was lost (the Teensy was reset or lost its power, or "
+               "the scale stopped reading)")
+        if sc.home_repeat_um <= sc.rehome_blind_um:
+            self._warn("PISTON_REHOMED", f"the piston was homed in the middle of the build and {why}: the plate is "
+                                         f"back to within the home switch's {sc.home_repeat_um:.0f} um")
+            return
+        raise Fault(Code.STAGE_FAULT, f"piston: homed in the middle of the build, and {why}. The plate's height is "
+                                      f"then known only as well as the home switch repeats, {sc.home_repeat_um:.0f} um "
+                                      f"(Config.screw.home_repeat_um), against a layer of {lm:.0f} um: the next spread "
+                                      "could be that much too thick, or the blade that much into the part. The build "
+                                      f"ends here. (It would go on if the switch were measured to repeat within "
+                                      f"{sc.rehome_blind_um:.0f} um.)", now, dict(inspect=True))
 
     def module(self):
         """The build module the recipe's bed needs (modules.MODULES), or None (S2: no bed)."""
