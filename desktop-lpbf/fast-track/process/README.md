@@ -256,7 +256,7 @@ commands, with the laser on in every gate cell.
 - **The bench:** tune the sky-writing with a single-track delay test before the coupons, since the setting depends on
   the servo's real response.
 - **Not rerun:** the scripts outside `process/` that read the coupon program or its heat input: the thermal FEA
-  (`analysis/fea/ft_thermal.py`, whose dwell the supervisor uses), `two-sided-recoat/layer_time.py` and the video
+  (`analysis/fea/ft_thermal.py`, which reads `heat_input.csv`), `two-sided-recoat/layer_time.py` and the video
   scripts. Their committed outputs are for the five coupons, which is what `out/at-keepout-15/` holds. Rerun them
   once decision 2 settles the keep-out.
 - **Stale notes in `control/`:**
