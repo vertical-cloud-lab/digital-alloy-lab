@@ -53,6 +53,8 @@ TUBE = dict(ro=101.6 / 2, ri=88.9 / 2, gap_top=1.0, cb=(46.0, 3.5))
 SW_DY = {"+x": 0.0, "-x": 0.0}              # the switches' shift along y from the first place tried (switch_sweep)
 STRIP_UP = 3.0
 STRIP = (0.5, 12.0)                        # baffle strip: thickness, width across the seam (est.)
+STRIP_GAP = 0.05                           # the strip is FLAT (not formed to the tube): its underside this far above
+#                                            the seam's crown, so the other half slides out under it (MK-10a)
 LID_DEG_NEEDED = 21.0                      # ft_model P["door_open_deg"]: the bed swap, the renders and the robot study
 
 
@@ -157,16 +159,13 @@ def scene():
         h = tube.intersect(kb)
         if sg > 0 and STRIP:                                          # issue 451's light baffle: 0.5 bare aluminum,
             zs0 = t0 + 0.2                                            # OUTSIDE over both seams, the full length (inside,
-            band = cq.Solid.makeCylinder(TUBE["ro"] + STRIP[0], t1 - zs0, V(TX, TY, zs0)).cut(   # it can't pass the
-                cq.Solid.makeCylinder(TUBE["ro"], t1 - zs0 + 2, V(TX, TY, zs0 - 1)))          # flange's spigot)
-            for ys in (1, -1):
-                w = cq.Solid.makeBox(STRIP[1], 14.0, t1 - zs0 + 2, V(-STRIP[1] / 2, TY + ys * TUBE["ro"] - 7.0, zs0 - 1))
-                h = h.fuse(band.intersect(w))
-            # at +y the 4 in. tube stands 2.8 mm past the collar's edge, so the end gap is open there: the strip
-            # stands STRIP_UP above the tube's top end (clear of the collar, whose edge is at y 37.7 here)
-            up = cq.Solid.makeCylinder(TUBE["ro"] + STRIP[0], STRIP_UP, V(TX, TY, t1 - 0.01)).cut(
-                cq.Solid.makeCylinder(TUBE["ro"], STRIP_UP + 2, V(TX, TY, t1 - 1)))
-            h = h.fuse(up.intersect(cq.Solid.makeBox(STRIP[1], 14.0, STRIP_UP + 2, V(-STRIP[1] / 2, TY + TUBE["ro"] - 7.0, t1 - 1))))
+            for ys in (1, -1):                                        # it can't pass the flange's spigot). FLAT, bonded
+                yb = TY + ys * (TUBE["ro"] + STRIP_GAP) - (STRIP[0] if ys < 0 else 0.0)   # on the +x side only: a
+                # strip formed to the tube would ride over the -x half's crown (0.36 mm) and lock the halves together.
+                # At +y the 4 in. tube stands 2.8 mm past the collar's edge, so the end gap is open there: the strip
+                # stands STRIP_UP above the tube's top end (clear of the collar, whose edge is at y 37.7 here)
+                hz = t1 - zs0 + (STRIP_UP if ys > 0 else 0.0)
+                h = h.fuse(cq.Solid.makeBox(STRIP[1], STRIP[0], hz, V(TX - STRIP[1] / 2, yb, zs0)))
         halves[lab] = mesh_of(h, tol=0.05)
     return dict(parts=parts, halves=halves, lv=lv, lb=lb, zc=zc, t0=t0, t1=t1, hinge=hinge, dz_door=dz_door,
                 lid_top=lid_top, n=n, collar_solid=col)

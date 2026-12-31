@@ -181,7 +181,7 @@ long, 1.0 mm under the collar's floor).
 | Collar to the head / MK-09's flange plate | 18.6 / 28.2 mm |
 | Spigot in the tube's 88.9 bore | 0.98 mm a side |
 | The lid's swing | Free to 24.5°, 21° needed. At 21° the hasp is 17.6 mm from the collar and 27.8 mm from the lens |
-| Light | 2.16 M straight lines from the beam's space (the tube's bore, the bed) to the joints' outer openings (the top and bottom joints, the seams, the collar's top). **None gets out**: every one meets an opaque part. That holds with a 0.5 mm strip over each seam on the +x half, running the tube's full length and standing 3 mm past its top end at +y, where the 4 in. tube stands 2.8 mm beyond the collar's edge. **MK-10a's redraw must keep that strip** |
+| Light | 2.16 M straight lines from the beam's space (the tube's bore, the bed) to the joints' outer openings (the top and bottom joints, the seams, the collar's top). **None gets out**: every one meets an opaque part. That holds with a flat 0.5 mm strip over each seam on the +x half (flat, not formed to the tube, so the -x half slides out under it: [MK-10a](../mk-10a/README.md)), running the tube's full length and standing 3 mm past its top end at +y, where the 4 in. tube stands 2.8 mm beyond the collar's edge. **MK-10a's redraw must keep that strip** |
 | Key access (set screws) | A straight 2 mm hex key with a Ø25 handle reaches all three: 19.2, 25.9 and 25.9 mm clear. Tipped 20° up, C2 and C3 are still clear. The first 120° pattern tried, 90°, 210° and 330°, left C3's key behind the front knee brace |
 | The half-shells off | As above: +x 80 mm free, −x 50 mm (47.4 needed), then tip the top out. It rises 0.8 mm into the 1.0 mm gap |
 

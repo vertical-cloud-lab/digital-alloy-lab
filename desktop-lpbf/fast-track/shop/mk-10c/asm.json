@@ -142,7 +142,7 @@
     "hurrySCAN input plate's rail (on the head's 2 x M6)": 165.0,
     "MK-10c lens collar (redraw)": 1.0
    },
-   "above_the_half_shell_mm": -1.49
+   "above_the_half_shell_mm": -1.5
   },
   "-x": {
    "bbox": [
@@ -210,8 +210,8 @@
     180.9
    ],
    "meets": [],
-   "gap_to_its_half_shell_mm": 15.0,
-   "key_bracket_reach_in_plan_mm": 28.5
+   "gap_to_its_half_shell_mm": 14.6,
+   "key_bracket_reach_in_plan_mm": 28.6
   },
   "-x": {
    "bbox": [
@@ -422,5 +422,5 @@
   "8. Checked in the machine's model (asm_check.py, 2026-12-31): lens ring to the bore 0.75 min; collar to the head 18.6;",
   "    lid free to 24.5 deg (21 needed); none of 2.2 M straight lines of light get out; a straight key reaches 3 of 3."
  ],
- "seconds": 40
+ "seconds": 33
 }

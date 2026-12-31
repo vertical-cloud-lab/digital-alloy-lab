@@ -1,0 +1,106 @@
+{
+ "made_by": "shop/mk-10a/mk10a.py",
+ "date": "2026-12-31",
+ "redraw": "Dec 31 (Sterling, PR 294): drawn for L043 as bought (P-02); the seams tabbed so the halves are held through the second seam (P-03); the length a blank for row B4 (O-9); decision 4's holes waiting",
+ "blank_b4": "open",
+ "numbers_used": {
+  "od": 101.6,
+  "id": 88.89999999999999,
+  "wall": 6.350000000000001,
+  "length": 108.7,
+  "length_formula": "108.7 - (B4 - 225.7)",
+  "left_long_until_b4": 2.0,
+  "counterbore": {
+   "d": 92.0,
+   "tol": [
+    0.1,
+    0.0
+   ],
+   "h": 3.5,
+   "htol": [
+    0.2,
+    0.0
+   ]
+  },
+  "kerf": 0.8,
+  "saw": {
+   "d": 63.5,
+   "past_bore": 0.85,
+   "center_r": 75.35,
+   "z_center_from": 24.13,
+   "z_center_to": 84.57,
+   "kerf_reach_outside": 20.13,
+   "kerf_reach_bore": 7.3
+  },
+  "tabs_outside": {
+   "foot": 4.0,
+   "top_as_slit": 6.0,
+   "top_after_last_cut": 4.0
+  },
+  "tabs_at_the_bore": {
+   "foot": 16.8,
+   "top_as_slit": 18.8
+  },
+  "strips": {
+   "t": 0.5,
+   "w": 12.0,
+   "up_at_plus_y": 3.0
+  }
+ },
+ "step": {
+  "file": "MK-10a.step",
+  "bytes": 40804,
+  "solids": 4,
+  "bbox": [
+   -50.8,
+   50.8,
+   -51.4,
+   51.4,
+   0.0,
+   111.7
+  ],
+  "mass_g_halves": 550.4,
+  "mass_g_if_turned_to_95_25": 269.5
+ },
+ "halves_slide_apart": {
+  "flat": {
+   "strips": "flat, 0.10 above the crown",
+   "first_contact": null,
+   "least_clearance": {
+    "mm": 0.102,
+    "at_mm": 5.5
+   },
+   "travel_mm": 55.0
+  },
+  "formed": {
+   "strips": "formed to R50.8",
+   "first_contact": {
+    "at_mm": 0.25,
+    "overlap_mm3": 18.345
+   },
+   "least_clearance": null,
+   "travel_mm": 10.0,
+   "first_contact_overlap_depth_mm": 0.31
+  }
+ },
+ "drawing": {
+  "file": "MK-10a.pdf",
+  "pages": 1,
+  "bytes": 67421
+ },
+ "stock": {
+  "line": "L043",
+  "tube_in": [
+   4.0,
+   0.25
+  ],
+  "bought_in": 10.0,
+  "blank_mm": 112.9,
+  "blanks_from_10_in": 2,
+  "facing_mm": {
+   "foot": 1.1,
+   "top_first": 1.1,
+   "top_last": 2.0
+  }
+ }
+}

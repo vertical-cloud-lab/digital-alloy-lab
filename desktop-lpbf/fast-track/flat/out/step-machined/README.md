@@ -4,10 +4,10 @@
 `flat/flat_a.py` exported them all on Dec 11 at 04:27 UTC (`58ae8410`). Several parts were redrawn later that day,
 and the flat study also simplifies some pieces on purpose (laser-cut blanks, a bought angle). So a file here can
 carry the right part number and still show the wrong part. This folder is the flat study's output, and other
-studies' records point at its files, so they keep their names. The exceptions are MK-22b and MK-10c: Sterling asked
-(PR 294, Dec 29) for MK-22b to be replaced or clearly marked, so it is now `MK-22b-OUTDATED.step`, and MK-10c was
-redrawn on Dec 31 (PR 680), so its file here is now `MK-10c-OUTDATED.step`. Running `flat_a.py` again would write
-both old files here once more under their plain names.
+studies' records point at its files, so they keep their names. The exceptions are MK-22b, MK-10c and MK-10a: Sterling
+asked (PR 294, Dec 29) for MK-22b to be replaced or clearly marked, so it is now `MK-22b-OUTDATED.step`, and MK-10c
+and MK-10a were redrawn on Dec 31 (PR 680), so their files here are now `MK-10c-OUTDATED.step` and
+`MK-10a-OUTDATED.step`. Running `flat_a.py` again would write the old files here once more under their plain names.
 
 The check compared each file with the drawing's own numbers, with `fab/out/pieces.json` (the drawings come from
 it), and with every other STEP of the same part, by boolean subtraction in the part's frame. The full record is
@@ -31,7 +31,7 @@ matches its drawing is not always ready to cut:** see [where each part stands](#
 | MK-06d | matches | No notches, dimple at 0°, as drawn | `flat/out/step-machined/MK-06d.step` |
 | MK-07 | matches | | `flat/out/step-machined/MK-07.step` |
 | MK-09c | **differs** | Flat-study version on a bought 1-1/2 x 1 x 3/16 in. unequal angle: 38.1 x 25.4 x 30; drawn as a 1-1/2 x 1-1/2 x 3/16 in. equal angle, 38.10 x 38.10 x 30. Its two Ø5.5 holes sit at y 16, z 8 and z 22; the fab pack has them at y 14.76 and 29.76, z 15 | none: drawing only (`fab/drawings/MK-09c.pdf`) |
-| MK-10a | **differs** | Older long tube: 124.57 long; drawn 108.9 ±0.2. Its 8 x M3 holes are 7.85 mm higher (z 54.28 and 70.28, against 46.43 and 62.43) | `fab/out/xometry/step/current/MK-10a.step`, the tube before slitting (the slits are on the drawing) |
+| MK-10a | **differs, renamed** | Older long tube: 124.57 long; drawn 108.9 ±0.2. Its 8 x M3 holes are 7.85 mm higher (z 54.28 and 70.28, against 46.43 and 62.43). Renamed `MK-10a-OUTDATED.step` on Dec 31: the Dec 15 drawing it was checked against is superseded too (3-3/4 in. tube), and so is the Xometry file once named here (`fab/out/xometry/step/current/MK-10a.step`) | [`shop/mk-10a/MK-10a.step`](../../../shop/mk-10a/MK-10a.step), the Dec 31 redraw (with [`shop/mk-10a/MK-10a.pdf`](../../../shop/mk-10a/MK-10a.pdf); its length waits for row B4) |
 | MK-10c | **renamed, outdated** | Matched the Dec 9 drawing, which is now superseded: it has switch taps A and two set screws on one side. Renamed `MK-10c-OUTDATED.step` on Dec 31 | [`shop/mk-10c/MK-10c.step`](../../../shop/mk-10c/MK-10c.step), the Dec 31 redraw |
 | MK-15c | **differs** | Flat-study version: the lead pocket is cut through the floor (16 x 28 x 4 more), so it opens at the bottom; drawn open to -y only. Also older than issue 353: no M3 hole C in the +x face | `fab/out/xometry/step/current/MK-15c.step` |
 | MK-19 | matches, but replaced | Matches `MK-19.pdf` (Dec 9). MK-19 is not in `pieces.json`. Commit `9e5f4c86` says MK-19 became the lathe piece MK-19b, and that `MK-19.pdf` stays as the Xometry test's record. `MK-21a.pdf` says MK-21a replaces it at the light ports | MK-19b: `fab/out/xometry/step/current/MK-19b.step` (the 33.9° block only). MK-21a: `fab/out/xometry/step/current/MK-21a.step` (the 15° block only) |
@@ -49,8 +49,9 @@ matches its drawing is not always ready to cut:** see [where each part stands](#
 | MK-29b | **differs** | Flat-study blank: OD Ø24.60, made of 256 flat facets; drawn Ø24.80 0/-0.021. The 2 x Ø2.4 holes are plain; drawn countersunk 90° to Ø4.4 | none: drawing only (`fab/drawings/MK-29b.pdf`) |
 | MK-29c | matches | | `flat/out/step-machined/MK-29c.step` |
 
-Two other out-of-date files are outside this folder. `fab/out/xometry/step/MK-10a-unslit.step` is the old
-124.57 mm tube. `cad/vendor/laser-optics/out/lo-collimator_adapter.step` was MK-22b in the assembly's frame; it is
+Three other out-of-date files are outside this folder. `fab/out/xometry/step/MK-10a-unslit.step` is the old
+124.57 mm tube, and `fab/out/xometry/step/current/MK-10a.step` the Dec 15 tube (3-3/4 in.); both are superseded by
+`shop/mk-10a/` (Dec 31) and keep their names because the Xometry records point at them. `cad/vendor/laser-optics/out/lo-collimator_adapter.step` was MK-22b in the assembly's frame; it is
 redrawn to the sleeve and collar now (`lo_parts.py`, Dec 29). For MK-09c, MK-26 and MK-29b, no STEP in the repo
 matches the drawing: cut from the PDF, or have the fab pack export one first (`fab/parts.py` rebuilds each exactly
 as drawn). Two more kinds of file outside this folder are not files to cut from. The pareto study's `-S` files
@@ -66,7 +67,7 @@ From [`shop/cut-order.md`](../../../shop/cut-order.md) and the recheck. MK-22b i
 |---|---|---|
 | MK-03s, MK-24s | cut order row 2 | nothing: ready, from this folder's files |
 | MK-10c | row 3, redrawn Dec 31 | use [`shop/mk-10c/`](../../../shop/mk-10c/README.md) (no holes A, three screws at 120°, Blank A). Earlier note: the old file is as drawn, with switch taps A and two set screws B on one side. A level build leaves A out and uses three screws at 120° (F-05, M-23, O-10): give the shop a redline or a redraw, not the file alone |
-| MK-10a | row 4, held | the drawing's 3-3/4 in. tube isn't the tube bought (P-02); slitting fixture (P-03); decision 4; length from row B4 |
+| MK-10a | row 4, redrawn Dec 31 | use [`shop/mk-10a/`](../../../shop/mk-10a/README.md): the 4 x 0.250 in. tube as bought (P-02), tabbed seams (P-03), the last facing cut after row B4 (Blank B), decision 4's holes waiting. Earlier note: the drawing's 3-3/4 in. tube wasn't the tube bought; slitting fixture; decision 4; length from row B4 |
 | MK-06a | row 5, held | length (decision 3) and the end callouts M-10 and P-17, not drawn yet |
 | MK-06c, MK-06d | later | MK-06c is redrawn first (M-11); both follow MK-06a's length and ends |
 | MK-25 | later | H-1's second Ø2 thermocouple hole and M-10's socket-floor callout are not drawn. The shop may plan it in simulation |
