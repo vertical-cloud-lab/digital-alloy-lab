@@ -295,10 +295,13 @@ table by [`rank.py`](rank.py).
 <!-- BEGIN program-limits -->
 | Program | Layers | Longest LASERON (ms) | Slowest mark (mm/s) | Highest power (W) | Longest mark (mm) | Zero-length marks (under 1 µm) | Marks under 50 µm | Polylines lit at under 100 mm/s on average | Longest still exposure (µs) | Most RTC4 commands in a layer (of 4,000) | Most energy in a layer (J) | Layers failing the card-unit check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `build_first_coupons_15mm.npz` | 500 | 50.2 | 800 | 255 | 13.8 | 16 | 2,137 | 1,017 | 260 | 2,558 | 756 | 0 |
+| `build_first_coupons_15mm.npz` | 500 | 35.2 | 800 | 255 | 9.4 | 0 | 0 | 0 | 0 | 1,286 | 320 | 0 |
 | `build_t3_three_bars_11mm.npz` | 366 | 292.7 | 800 | 255 | 103.8 | 114 | 1,485 | 820 | 260 | 12,606 | 8,412 | 0 |
-| `rung1_bare_plate.npz` | 1 | 20.2 | 250 | 400 | 5.0 | 0 | 0 | 0 | 0 | 156 | 79 | 0 |
-| `rung2_single_tracks.npz` | 1 | 7.5 | 620 | 355 | 4.5 | 0 | 0 | 0 | 0 | 212 | 54 | 0 |
+| `build_t3_two_bars_11mm.npz` | 366 | 50.3 | 800 | 255 | 62.5 | 0 | 2 | 0 | 0 | 7,784 | 5,598 | 0 |
+| `rung1_bare_plate.npz` | 1 | 40.2 | 250 | 300 | 10.0 | 0 | 0 | 0 | 0 | 68 | 48 | 0 |
+| `rung1_bare_plate_over300W.npz` | 1 | 40.2 | 250 | 400 | 10.0 | 0 | 0 | 0 | 0 | 28 | 30 | 0 |
+| `rung2_single_tracks.npz` | 1 | 14.8 | 620 | 255 | 9.0 | 0 | 0 | 0 | 0 | 72 | 25 | 0 |
+| `rung2_single_tracks_over300W.npz` | 1 | 14.8 | 620 | 355 | 9.0 | 0 | 0 | 0 | 0 | 52 | 27 | 0 |
 <!-- END program-limits -->
 
 Each program is checked as the supervisor would load it, with its hatch turned toward the lens axis. The polygon

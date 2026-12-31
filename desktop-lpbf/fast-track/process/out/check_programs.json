@@ -1,0 +1,435 @@
+[
+ {
+  "bed": "d40",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77,
+  "power_max_W": 300.0,
+  "layers": 500,
+  "vectors": 138456,
+  "vectors_handed_over": 138456,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 864.18
+  },
+  "stored/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 1124.76
+  },
+  "handed_over/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 864.18
+  },
+  "handed_over/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 1124.76
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": true,
+  "program": "build_first_coupons_15mm.npz",
+  "role": "run"
+ },
+ {
+  "bed": "d40",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77,
+  "power_max_W": 300.0,
+  "layers": 1,
+  "vectors": 14,
+  "vectors_handed_over": 14,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.31
+  },
+  "stored/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.33
+  },
+  "handed_over/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.31
+  },
+  "handed_over/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.33
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": true,
+  "program": "rung1_bare_plate.npz",
+  "role": "run"
+ },
+ {
+  "bed": "d40",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77,
+  "power_max_W": 300.0,
+  "layers": 1,
+  "vectors": 15,
+  "vectors_handed_over": 15,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.17
+  },
+  "stored/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.19
+  },
+  "handed_over/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.17
+  },
+  "handed_over/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 0.19
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": true,
+  "program": "rung2_single_tracks.npz",
+  "role": "run"
+ },
+ {
+  "bed": "t3",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77,
+  "power_max_W": 300.0,
+  "layers": 366,
+  "vectors": 534014,
+  "vectors_handed_over": 534014,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 9995.02
+  },
+  "stored/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 11008.88
+  },
+  "handed_over/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 9995.02
+  },
+  "handed_over/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 11008.88
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": true,
+  "program": "build_t3_two_bars_11mm.npz",
+  "role": "run"
+ },
+ {
+  "bed": "t3",
+  "board": "JP2 fitted, measured 0.43 s",
+  "gate_on_max_ms": 300.0,
+  "power_max_W": 300.0,
+  "layers": 366,
+  "vectors": 534014,
+  "vectors_handed_over": 534014,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 9995.02
+  },
+  "stored/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 11008.88
+  },
+  "handed_over/rtc": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 9995.02
+  },
+  "handed_over/sky": {
+   "refused": 0,
+   "by_rule": {},
+   "first_layer": {},
+   "list_s": 11008.88
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": true,
+  "program": "build_t3_two_bars_11mm.npz",
+  "role": "run"
+ },
+ {
+  "bed": "d40",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77,
+  "power_max_W": 300.0,
+  "layers": 1,
+  "vectors": 4,
+  "vectors_handed_over": 4,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "stored/sky": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "handed_over/rtc": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "handed_over/sky": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": false,
+  "program": "rung1_bare_plate_over300W.npz",
+  "role": "over300",
+  "power_alone": true,
+  "at_400W_ceiling_diagnosis_only": {
+   "passes": true,
+   "stored/rtc": {},
+   "stored/sky": {},
+   "handed_over/rtc": {},
+   "handed_over/sky": {}
+  }
+ },
+ {
+  "bed": "d40",
+  "board": "built-in block (JP2 open, 75.3 ms)",
+  "gate_on_max_ms": 67.77,
+  "power_max_W": 300.0,
+  "layers": 1,
+  "vectors": 10,
+  "vectors_handed_over": 10,
+  "hatch_vectors_turned": 0,
+  "skywriting": {
+   "run_in_s": 0.0015975,
+   "run_out_s": 0.0004975,
+   "timelag_s": 0.0005
+  },
+  "keepout_mm": 30.0,
+  "keepout_above_W": 50.0,
+  "c_core": true,
+  "stored/rtc": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "stored/sky": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "handed_over/rtc": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "handed_over/sky": {
+   "refused": 1,
+   "by_rule": {
+    "POWER": 1
+   },
+   "first_layer": {
+    "POWER": 0
+   },
+   "list_s": null
+  },
+  "backref_rules": {
+   "layers_refused": 0,
+   "by_rule": {},
+   "first": {}
+  },
+  "keepout": {
+   "layers_inside": 0,
+   "first": null
+  },
+  "c_and_python_disagree": [],
+  "passes": false,
+  "program": "rung2_single_tracks_over300W.npz",
+  "role": "over300",
+  "power_alone": true,
+  "at_400W_ceiling_diagnosis_only": {
+   "passes": true,
+   "stored/rtc": {},
+   "stored/sky": {},
+   "handed_over/rtc": {},
+   "handed_over/sky": {}
+  }
+ }
+]

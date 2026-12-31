@@ -14,20 +14,33 @@ direction, +Y to the back. The cross-flow runs along +Y (nozzle in front, exhaus
 +Y to -Y and each part's hatch lines step towards -Y (into the gas flow). The lens axis offset (optics.py) is applied
 when the vectors are turned into RTC5 commands (rtc5_list.py), not here.
 
-Run: python desktop-lpbf/fast-track/process/scan_program.py
+Dec 31 (audit 7 C-03; process/README.md, Dec 31): the programs are laid out for the scan controller's rules and the
+back-reflection keep-out (keepout.py, 30 mm until IPG answers). Each layer's hatch is turned toward the lens axis here,
+as the supervisor would, with no mark shorter than the controller's floor (scan_rules.py); a contour too long for the
+bed's gate-on limit is cut into runs; the coupon layout and the rungs clear the keep-out; lines above 300 W go in
+files of their own that nothing runs by default; and check_programs.py checks every program before it is written.
+
+Run: python desktop-lpbf/fast-track/process/scan_program.py                 # at keepout.KEEPOUT_MM, into out/
+     python desktop-lpbf/fast-track/process/scan_program.py --keepout 15    # the same at 15 mm, into out/at-keepout-15/
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
 import pathlib
 import shutil
+import sys
 from dataclasses import asdict, dataclass, field
 
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import scan_rules as SR  # noqa: E402
+from keepout import AXIS, KEEPOUT_MM  # noqa: E402
 OUT = HERE / "out"
 SCRATCH = pathlib.Path("/tmp/ft-process")
 
@@ -98,6 +111,10 @@ class Timing:
     list_overhead: float = 0.05     # s, per layer: list load and start (est.)
     source: str = ("SCANLAB hurrySCAN 25 data (tracking error 0.50 ms, 7.95 m/s positioning at f = 254.4); delays "
                    "from the tracking error; tune with a delay test pattern")
+
+
+# The sky-writing every program carries in its metadata (scan_rules.SKYWRITING has the why).
+SKYWRITING = dict(SR.SKYWRITING)
 
 
 @dataclass
@@ -197,40 +214,79 @@ class Part:
     pset: str
 
 
-def place_small(parts, size=5.0, height=10.0, pset="cube", step=0.1, R=USABLE_R, min_gap=2.0):
-    """Greedily add size x size squares where they fit (inside R, >= min_gap from parts, >= 1 mm from screw heads),
-    trying candidate centres from the plate centre outwards. Returns the added parts."""
+def place_small(parts, size=5.0, height=10.0, pset="cube", step=0.1, R=USABLE_R, min_gap=2.0, keepout_mm=None):
+    """Greedily add size x size squares where they fit (inside R, >= min_gap from parts, >= 1 mm from screw heads,
+    and with keepout_mm their contour clear of the keep-out by SR.KEEPOUT_MARGIN_MM), trying candidate centres from
+    the plate centre outwards. Returns the added parts."""
     added = []
     g = np.arange(-R, R + 1e-9, step)
     cand = sorted(((x, y) for x in g for y in g), key=lambda c: (round(math.hypot(*c), 3), c[1], c[0]))
     names = iter("defghijk")
     for (x, y) in cand:
         q = Part("?", float(x), float(y), size, size, height, pset)
-        if not check_layout(parts + added + [q], R, min_gap):
+        if not check_layout(parts + added + [q], R, min_gap, keepout_mm):
             q.name = next(names)
             added.append(q)
     return added
 
 
-def first_build(height=10.0, small=True):
-    """The recommended first coupon build: three 10 x 10 mm cubes with 2 mm gaps (two side by side, one centred below
-    them), all inside r = 15 mm, plus the 5 x 5 mm cubes that still fit (place_small)."""
+def five_coupons(height=10.0, small=True, keepout_mm=None):
+    """The first coupon build as laid out on Nov 27: three 10 x 10 mm cubes with 2 mm gaps (two side by side, one
+    centred below them), all inside r = 15 mm, plus the 5 x 5 mm cubes that still fit (place_small): A, B, C, d, e.
+    C's contour comes within 18.2 mm of the lens axis, d's and e's within 24.1 mm."""
     parts = [
         Part("A", -6.0, 5.15, 10.0, 10.0, height, "nominal"),
         Part("B", 6.0, 5.15, 10.0, 10.0, height, "wide"),
         Part("C", 0.0, -6.9, 10.0, 10.0, height, "slow"),
     ]
     if small:
-        parts += place_small(parts, height=height, pset="nominal")
+        parts += place_small(parts, height=height, pset="nominal", keepout_mm=keepout_mm)
     return parts
 
 
-def check_layout(parts, R=USABLE_R, min_gap=2.0):
+ROW_SIZE = 7.0          # mm: the largest three squares in a row (2 mm gaps) beyond a 30.5 mm keep-out inside r = 15
+
+
+def row_of_three(height=10.0, keepout_mm=KEEPOUT_MM, size=ROW_SIZE, gap=2.0):
+    """Three size x size cubes in one row across the gas flow, one for each set (A nominal, B wide, C slow), as low as
+    the keep-out (plus SR.KEEPOUT_MARGIN_MM) lets the middle one sit. At 30 mm: 7 x 7 mm at x -9, 0, 9 and y 0.45 to
+    7.45; three 7.5 mm cubes would leave r = 15 (scan_program.layout_options)."""
+    co = PSETS["nominal"].contour_offset
+    pitch = size + gap
+    y0 = AXIS[1] + keepout_mm + SR.KEEPOUT_MARGIN_MM - co      # the middle cube's contour sits on the keep-out's top
+    y0 = math.ceil(y0 / 0.05 - 1e-9) * 0.05
+    return [Part(n, (i - 1) * pitch, round(y0 + size / 2, 3), size, size, height, ps)
+            for i, (n, ps) in enumerate((("A", "nominal"), ("B", "wide"), ("C", "slow")))]
+
+
+def first_build(height=10.0, small=True, keepout_mm=KEEPOUT_MM):
+    """The first coupon build for a keep-out radius: the five coupons (five_coupons) where they all clear it, else the
+    row of three (row_of_three) and any 5 x 5 mm cube that still fits. None: the five, with no keep-out (Nov 27)."""
+    five = five_coupons(height, small)
+    if keepout_mm is None or not check_layout(five, keepout_mm=keepout_mm):
+        return five
+    parts = row_of_three(height, keepout_mm)
+    if small:
+        parts += place_small(parts, height=height, pset="nominal", keepout_mm=keepout_mm)
+    return parts
+
+
+def contour_clearance(p: "Part", keepout_mm: float, psets=None) -> float:
+    """How far (mm) the part's contour stays outside the keep-out about the lens axis (negative: inside it)."""
+    co = (psets or PSETS)[p.pset].contour_offset if p.pset in (psets or PSETS) else 0.08
+    x0, x1, y0, y1 = p.cx - p.sx / 2 + co, p.cx + p.sx / 2 - co, p.cy - p.sy / 2 + co, p.cy + p.sy / 2 - co
+    nx, ny = min(max(AXIS[0], x0), x1), min(max(AXIS[1], y0), y1)
+    return math.hypot(nx - AXIS[0], ny - AXIS[1]) - keepout_mm
+
+
+def check_layout(parts, R=USABLE_R, min_gap=2.0, keepout_mm=None):
     issues = []
     for p in parts:
         x0, x1, y0, y1 = p.cx - p.sx / 2, p.cx + p.sx / 2, p.cy - p.sy / 2, p.cy + p.sy / 2
         if not rect_ok(x0, x1, y0, y1, R):
             issues.append(f"{p.name} outside r = {R}")
+        if keepout_mm is not None and contour_clearance(p, keepout_mm) < SR.KEEPOUT_MARGIN_MM - 1e-9:
+            issues.append(f"{p.name} within {keepout_mm + SR.KEEPOUT_MARGIN_MM:g} mm of the lens axis")
         for (sx, sy) in screws():
             dx = max(x0 - sx, 0, sx - x1)
             dy = max(y0 - sy, 0, sy - y1)
@@ -310,9 +366,14 @@ def hatch_angle(k, rot=67.0, exclude=30.0):
     return seq[k][0]
 
 
-def layer_vectors(parts, psets, k):
+def layer_vectors(parts, psets, k, controller=True, stats=None):
     """Segments of layer k (0-based) in scan order: parts from +Y to -Y; per part hatch then contour.
-    Returns segs (n, 4) mm, kind (n,) 0 hatch / 1 contour, part index (n,)."""
+    Returns segs (n, 4) mm, kind (n,) 0 hatch / 1 contour, part index (n,).
+
+    controller=True (Dec 31): each part's hatch is turned toward the lens axis with no mark under the controller's
+    floor (SR.turn_inward), and a contour that would hold the gate on too long is cut into runs (SR.contour_runs, at the
+    longest delays the built-in limits block allows). controller=False gives the Nov 27 vectors (meander hatch, one
+    contour run), which the scan controller refuses. stats (a dict) collects SR.turn_inward's counts."""
     z_top = (k + 1)
     order = sorted(range(len(parts)), key=lambda i: (-parts[i].cy, parts[i].cx))
     S, K, I = [], [], []
@@ -327,6 +388,19 @@ def layer_vectors(parts, psets, k):
         hx = co + ps.hatch_offset
         h = hatch_rect(x0 + hx, x1 - hx, y0 + hx, y1 - hx, theta, ps.hatch)
         c = contour_rect(x0 + co, x1 - co, y0 + co, y1 - co)
+        if controller:
+            h, _, _, st = SR.turn_inward(h, np.zeros(len(h), np.uint8), np.full(len(h), i, np.uint8))
+            if stats is not None:
+                for key, val in st.items():
+                    if key == "dropped_pieces":
+                        stats.setdefault(key, []).extend((k, *q) for q in val)
+                    else:
+                        stats[key] = stats.get(key, 0) + val
+            runs = SR.contour_runs(c, ps.v_contour, SR.POLY_DELAY_MAX_S, SR.OFF_MINUS_ON_MAX_S, k)
+            if stats is not None and len(runs) > 1:
+                stats["contour_cut"] = stats.get("contour_cut", 0) + 1
+                stats["contour_runs"] = max(stats.get("contour_runs", 0), len(runs))
+            c = SR.q_um(np.vstack(runs))
         S += [h, c]
         K += [np.zeros(len(h), np.uint8), np.ones(len(c), np.uint8)]
         I += [np.full(len(h), i, np.uint8), np.full(len(c), i, np.uint8)]
@@ -339,10 +413,10 @@ def n_layers(parts, psets):
     return max(int(round(p.height / psets[p.pset].layer)) for p in parts)
 
 
-def build_vectors(parts, psets):
+def build_vectors(parts, psets, controller=True, stats=None):
     segs, kinds, pidx, ptr = [], [], [], [0]
     for k in range(n_layers(parts, psets)):
-        s, kd, ii = layer_vectors(parts, psets, k)
+        s, kd, ii = layer_vectors(parts, psets, k, controller, stats)
         segs.append(s)
         kinds.append(kd)
         pidx.append(ii)
@@ -489,23 +563,51 @@ def build_schedule(parts, psets, tm, rc, stage, segs, kinds, pidx, ptr, layer_mm
     return rows, rec
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="FT-1's coupon and rung programs (writes them only if the scan "
+                                             "controller's checks and the keep-out pass)")
+    ap.add_argument("--keepout", type=float, default=KEEPOUT_MM,
+                    help=f"keep-out about the lens axis, mm (default keepout.KEEPOUT_MM = {KEEPOUT_MM:g})")
+    a = ap.parse_args(argv)
+    keepout_mm = a.keepout
+    default = abs(keepout_mm - KEEPOUT_MM) < 1e-9
+    out_dir = OUT if default else OUT / f"at-keepout-{keepout_mm:g}"
+    out_dir.mkdir(parents=True, exist_ok=True)
     SCRATCH.mkdir(parents=True, exist_ok=True)
+    import check_programs as CP                                 # imports ftctl from ../control
     tm, rc = Timing(), Recoat()
     psets = PSETS
-    lay = layout_table()
-    (OUT / "layout.json").write_text(json.dumps(lay, indent=1))
-    for r in lay:
-        print(f"{r['size_mm']:g} mm squares, gap {r['gap_mm']:g} mm: {r['count']}")
-    parts = first_build(height=15.0)
-    print("layout issues:", check_layout(parts) or "none")
-    segs, kinds, pidx, ptr = build_vectors(parts, psets)
-    path = OUT / "build_first_coupons_15mm.npz"
-    save_build(path, parts, psets, tm, segs, kinds, pidx, ptr)
+    if default:
+        lay = layout_table()
+        (OUT / "layout.json").write_text(json.dumps(lay, indent=1))
+        for r in lay:
+            print(f"{r['size_mm']:g} mm squares, gap {r['gap_mm']:g} mm: {r['count']}")
+    parts = first_build(height=15.0, keepout_mm=keepout_mm)
+    print(f"keep-out {keepout_mm:g} mm: parts", [(p.name, p.pset, p.cx, p.cy, p.sx) for p in parts])
+    print("layout issues:", check_layout(parts, keepout_mm=keepout_mm) or "none")
+    stats = {}
+    segs, kinds, pidx, ptr = build_vectors(parts, psets, stats=stats)
+    path = out_dir / "build_first_coupons_15mm.npz"
+    meta = dict(keepout_mm=keepout_mm, skywriting=SKYWRITING,
+                layout=("five coupons (Nov 27)" if parts[0].sx == 10.0 else "row of three"),
+                hatch="turned toward the lens axis, no mark under scan_rules.FLOOR_MM (scan_rules.turn_inward)")
+    prog = _as_program(parts, psets, tm, segs, kinds, pidx, ptr, meta, path)
+    res = CP.check_or_raise(prog, "d40", path.name, keepout_mm=keepout_mm)
+    save_build(path, parts, psets, tm, segs, kinds, pidx, ptr, meta=meta)
     back = load_build(path)
     err = float(np.abs(back[0] - segs).max())
-    print(f"{len(ptr) - 1} layers, {len(segs)} vectors, {path.stat().st_size / 1e3:.0f} kB; round trip max error {err * 1e3:.2f} um")
+    dropped = stats.pop("dropped_pieces", [])
+    print(f"{len(ptr) - 1} layers, {len(segs)} vectors, {path.stat().st_size / 1e3:.0f} kB; round trip max error "
+          f"{err * 1e3:.2f} um; turn: {stats}")
+    ladder = ladder_programs(tm, keepout_mm, out_dir, check=lambda pr, bed, name, expect_power_only=False:
+                             CP.check_or_raise(pr, bed, name, keepout_mm=keepout_mm,
+                                               expect_power_only=expect_power_only))
+    print("ladder programs", ladder)
+    summary_k = dict(keepout_mm=keepout_mm, parts=[asdict(p) for p in parts], turn=stats,
+                     check=CP.summary_row(path.name, res), ladder_programs=ladder)
+    if not default:
+        (out_dir / "scan_program.json").write_text(json.dumps(summary_k, indent=1))
+        return
     layer = CUBE_SET.layer
     summary, times = {}, []
     for stage in (X_LSM100B, X_LSQ075B):
@@ -561,48 +663,108 @@ def main():
                                                           vectors=int(len(segs)), layers=int(len(ptr) - 1)),
                 energy_J_mean=float(np.mean([r["energy_J"] for r in rows])),
                 mean_W_mean=float(np.mean([r["mean_W"] for r in rows])),
-                period_s_mean=float(np.mean([r["period_s"] for r in rows])))
-    if (OUT / "process_window.json").exists():
-        info["ladder_programs"] = ladder_programs(tm)
-        print("ladder programs", info["ladder_programs"])
+                period_s_mean=float(np.mean([r["period_s"] for r in rows])),
+                keepout_mm=keepout_mm, turn=stats, check=summary_k["check"], skywriting=SKYWRITING)
+    info["ladder_programs"] = ladder
     (OUT / "scan_program.json").write_text(json.dumps(info, indent=1))
     print("heat input: mean energy per layer", info["energy_J_mean"], "J; mean W", info["mean_W_mean"])
     figures(parts, psets, segs, kinds, pidx, ptr, times)
 
 
-def ladder_programs(tm: Timing):
+P_CEILING_W = 300.0      # the scan controller's built-in power ceiling (xy2.default_limits): lines above it go in
+#                          files of their own (*_over300W.npz) that nothing runs by default (decision 16: who approves)
+RUNG_X_END = 0.75        # mm: each rung line ends this far from x = 0, the foot of the perpendicular from the lens axis
+RUNG_R_MAX = USABLE_R - 0.2   # mm: the far end of a rung line, a pool's width inside the Ø30 build area
+
+
+def rung_slots(n, L, pitch, keepout_mm, R=RUNG_R_MAX, x_end=RUNG_X_END):
+    """n line slots for a rung, in scan order. Lines run along X, sideways to the beam's tilt and to the cross-flow,
+    as before, but each lies on one side of the plate's center line and runs toward it: the right half's from +X,
+    the left half's from -X. So each runs toward the lens axis all along (the supervisor neither reverses nor splits
+    it) and no line is cut in two at x = 0. Rows go from +Y to -Y (into the cross-flow), right then left in each row,
+    from the highest row whose far end stays inside r = R, `pitch` apart; the lowest row used must keep its near end
+    beyond the keep-out by SR.KEEPOUT_MARGIN_MM. The slots don't depend on the keep-out while they fit, so the rung
+    programs are the same at 15 and 30 mm. Raises ValueError if n lines don't fit."""
+    y_hi = math.floor(math.sqrt(R * R - (x_end + L) ** 2) / 0.05) * 0.05
+    y_lo = AXIS[1] + math.sqrt((keepout_mm + SR.KEEPOUT_MARGIN_MM) ** 2 - x_end ** 2)
+    rows = int(math.floor((y_hi - y_lo) / pitch + 1e-9)) + 1
+    if 2 * rows < n:
+        raise ValueError(f"{n} lines of {L:g} mm at a {pitch:g} mm pitch don't fit beyond a {keepout_mm:g} mm keep-out "
+                         f"inside r = {R:g} ({2 * rows} slots)")
+    out = []
+    for r in range(rows):
+        y = round(y_hi - r * pitch, 4)
+        out += [(x_end + L, y, x_end, y), (-(x_end + L), y, -x_end, y)]
+    return out[:n]
+
+
+def ladder_programs(tm: Timing, keepout_mm: float = KEEPOUT_MM, out_dir: pathlib.Path = OUT, check=None):
     """One-layer programs for rungs 1-3, in the build-file format (one 'part' and one parameter set per line).
-    Rung 1: two 50 W lines first (back-reflection check, laser status logged), then 100-400 W x 0.25-2 m/s, 10 mm
+    Rung 1: two 50 W lines first (back-reflection check, laser status logged), then 100-300 W x 0.25-2 m/s, 10 mm
     lines 1.5 mm apart on a bead-blasted or anodised 6061 disc. Rungs 2 and 3: Bosio's 5 x 5 method round the cube
-    set, 9 mm tracks 1.1 mm apart on one 50 um layer. Lines run along +X (sideways to the beam tilt) and are scanned
-    from +Y to -Y (into the cross-flow)."""
+    set, 9 mm tracks 1.1 mm apart on one 50 um layer. Laid out by rung_slots (Dec 31): along X, each half running
+    toward the plate's center line, rows from +Y to -Y, beyond the keep-out. The lines above P_CEILING_W (rung 1's
+    400 W, rung 2's 305 and 355 W) go in *_over300W.npz with the same slots, for a plate of their own: nothing runs
+    them by default, and the scan controller refuses them for POWER until its ceiling is raised (decision 16).
+    check: a function(prog, bed, name) that raises if a program fails (check_programs.check_or_raise); every file is
+    checked before it is written."""
     progs = {}
     rung1 = [(50.0, 500.0), (50.0, 500.0)] + [(P, v) for P in (100.0, 200.0, 300.0, 400.0)
                                               for v in (250.0, 500.0, 1000.0, 2000.0)]
     pr = json.loads((OUT / "process_window.json").read_text())["recommended"]
     st = pr["single tracks, 25 C, one 50 um layer"]
     rung2 = [(P, v * 1000.0) for P in st["P_list"] for v in st["v_list"]]
+    files = []
     for name, lines, L, pitch, layer in (("rung1_bare_plate", rung1, 10.0, 1.5, 0.0),
                                          ("rung2_single_tracks", rung2, 9.0, 1.1, 0.050)):
+        files.append((name, [x for x in lines if x[0] <= P_CEILING_W], L, pitch, layer, False))
+        files.append((name + "_over300W", [x for x in lines if x[0] > P_CEILING_W], L, pitch, layer, True))
+    for name, lines, L, pitch, layer, over in files:
         n = len(lines)
-        ys = (n - 1) * pitch / 2 - np.arange(n) * pitch
+        slots = rung_slots(n, L, pitch, keepout_mm)
         parts, psets, segs = [], {}, []
-        for i, ((P, v), y) in enumerate(zip(lines, ys)):
+        for i, ((P, v), sl) in enumerate(zip(lines, slots)):
             key = f"{P:.0f}W_{v / 1000:.2f}ms_{i}"
             psets[key] = ParamSet(key, P_hatch=P, v_hatch=v, hatch=0.0, P_contour=0.0, v_contour=v, contour_offset=0.0,
                                   hatch_offset=0.0, layer=layer, rot_deg=0.0, exclude_deg=0.0)
-            parts.append(Part(f"line {i + 1}", 0.0, float(y), L, 0.0, layer, key))
-            segs.append((-L / 2, y, L / 2, y))
-        segs = np.array(segs, float)
+            parts.append(Part(f"line {i + 1}", (sl[0] + sl[2]) / 2, sl[1], L, 0.0, layer, key))
+            segs.append(sl)
+        segs = SR.q_um(np.array(segs, float))
         kinds = np.zeros(n, np.uint8)
         pidx = np.arange(n, dtype=np.uint8)
         ptr = np.array([0, n], np.int64)
-        r_max = max(math.hypot(L / 2, abs(y)) for y in ys)
+        r_max = float(max(math.hypot(s_[0], s_[1]) for s_ in segs))
+        clear = SR.keepout_clear([(s_[2], s_[3]) for s_ in segs], keepout_mm)
         lt = layer_time(segs, kinds, pidx, parts, psets, tm)
-        path = OUT / f"{name}.npz"
-        save_build(path, parts, psets, tm, segs, kinds, pidx, ptr, meta=dict(program=name))
-        progs[name] = dict(lines=n, r_max_mm=r_max, list_s=lt["t_list"], energy_J=lt["energy_J"], path=path.name)
+        path = out_dir / f"{name}.npz"
+        meta = dict(program=name, keepout_mm=keepout_mm, skywriting=SKYWRITING,
+                    layout="lines along X, each half running toward x = 0 (the lens axis' side), rows from +Y to -Y")
+        if over:
+            meta.update(not_run_by_default=True, power_ceiling_W=P_CEILING_W,
+                        note=("lines above the scan controller's 300 W ceiling: nothing runs this file by default, "
+                              "and the controller refuses it for POWER until the ceiling is raised; decision 16 "
+                              "(Jan 6 and 13) settles who approves that. It uses the same slots as the file without "
+                              "_over300W, so it goes on a plate (or layer) of its own"))
+        if check is not None:
+            prog = _as_program(parts, psets, tm, segs, kinds, pidx, ptr, meta, path)
+            check(prog, "d40", path.name, expect_power_only=over)
+        save_build(path, parts, psets, tm, segs, kinds, pidx, ptr, meta=meta)
+        progs[name] = dict(lines=n, r_max_mm=r_max, keepout_clear_mm=round(clear, 3), list_s=lt["t_list"],
+                           energy_J=lt["energy_J"], path=path.name, over_300W=over,
+                           powers_W=sorted({P for P, _ in lines}))
     return progs
+
+
+def _as_program(parts, psets, tm, segs, kinds, pidx, ptr, meta, path):
+    """The arrays as control/ftctl/scanprog.ScanProgram, exactly as load_npz would read them back from save_build's
+    file (the same 1 um grid), for check_programs before the file is written."""
+    sys.path.insert(0, str(HERE.parent / "control"))
+    from ftctl.scanprog import ScanProgram
+    info = dict(parts=[asdict(p) for p in parts], psets={k: asdict(v) for k, v in psets.items()}, timing=asdict(tm),
+                **(meta or {}))
+    um = np.round(np.asarray(segs, float) * 1000).astype(np.int64)
+    return ScanProgram(um.astype(float) / 1000.0, np.asarray(kinds, np.uint8), np.asarray(pidx, np.uint8),
+                       np.asarray(ptr, np.int64), json.loads(json.dumps(info)), str(path))
 
 
 def figures(parts, psets, segs, kinds, pidx, ptr, times):
