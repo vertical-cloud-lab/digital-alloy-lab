@@ -92,8 +92,11 @@ Follow [answer-template.md](answer-template.md):
   the two or three leading factors is the better design.
 - Prefer a cheap test that splits the hypotheses (a leak check, a witness sample, a re-test of retained
   specimens, swapping one consumable) over another full run.
-- For each hypothesis, write down what it predicts for the next run **before** the run, and record each
-  consumable's identity and use count, so the next run can score the hypotheses.
+- For each hypothesis, write down what it predicts for the next run **before** the run, so the next run can
+  score the hypotheses.
+- Say what to record from now on, so the next post-mortem doesn't have to reconstruct it: each device's clock
+  offset, the lot and use count of every consumable per sample, top-ups, swaps and maintenance, and any
+  setting you had to infer this time. Every "not logged" in the step 4 table belongs on this list.
 
 ### 8. Score it later
 
