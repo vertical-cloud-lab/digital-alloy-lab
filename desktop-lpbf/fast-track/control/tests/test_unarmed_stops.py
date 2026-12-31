@@ -311,3 +311,75 @@ def test_the_chain_proof_test_finds_a_stuck_lid_input(rig):
     assert all(o["opened_chain"] for o in out)       # the chain's own test still passes
     assert [o.get("lid_input") for o in out] == [None, None, False, None]
     assert [ev["code"] for ev in r.log.events if ev["kind"] == "warning"].count("LID_INPUT") == 1
+
+
+# ---------------------------------------------------------------------------------------------- the Dec 31 check
+# A third pass over the fix, from the code (audit-dec26/recheck/c38-fable-check.md): two more places where the heaters
+# or the stages went on with the lid open, the proof test run hot, and the E-stop case that still needs an input.
+
+def test_the_heater_supply_goes_off_when_a_controller_does_not_answer(rig):
+    """heaters(False) told the plate's controller first, then the block's, then dropped HEAT_EN. With the plate's
+    SOLO silent the first call raised, so a lid fault left HEAT_EN on (K1 in, the supply live) and both loops
+    running. HEAT_EN now goes off first, and each controller is told on its own."""
+    r = rig()
+
+    def lid_and_a_dead_controller(w):
+        w.lid_closed = False
+
+        def dead(*a, **k):
+            raise OSError("SOLO plate: no response")
+        r.m.plate.run = r.m.plate.set_sv = dead
+    when_state(r, S.HEAT, 60.0, lid_and_a_dead_controller)
+    r.run(1, finish=False)
+    assert r.summary["fault"]["code"] == "INTERLOCK_OPEN" and r.summary["final_state"] == "STOPPED"
+    assert not r.m.io.out["HEAT_EN"] and not r.sup.heating        # the supply is off
+    assert not r.m.block.running                                  # and the controller that does answer is stopped
+    assert any(e["kind"] == "error" and "no response" in str(e) for e in r.log.events)          # and it is logged
+
+
+def test_a_lid_opened_while_the_stages_home_on_a_bench_stops_them(rig):
+    """A cold homing sent straight to the axes, as homed() above does it, is not a move() and not a build state: an
+    open lid was only a warning ("no stage is commanded") and the stages ran on, the recoater 80 mm. An open lid now
+    stops any stage that is moving."""
+    r = rig()
+    r.sup.connect()
+    r.w.axes["piston"].pos, r.w.axes["recoater"].pos = 20.0, 100.0
+    for ax in (r.m.piston, r.m.recoater):
+        ax.home(wait=False)
+    seen = {}
+
+    def lid(w):
+        seen.update(piston=w.axes["piston"].pos, recoater=w.axes["recoater"].pos)
+        w.lid_closed = False
+    r.w.at(r.clock.now() + 0.2, lid)
+    with pytest.raises(Fault) as e:
+        r.sup.wait_until(lambda: not (r.m.piston.busy() or r.m.recoater.busy()), 60.0)
+    assert e.value.code == Code.INTERLOCK_OPEN and "lid open" in e.value.message and "IDLE" in e.value.message
+    assert not r.m.piston.busy() and not r.m.recoater.busy()
+    dp, dr = travel(r, seen)
+    assert dp < 2.0 and dr < 5.0                      # one or two 50 ms polls; unfixed, 11.8 mm and 80.6 mm
+
+
+def test_a_lid_open_with_nothing_moving_is_still_only_a_warning(rig):
+    """The other side: a bench with the lid open and both stages at rest polls without a fault."""
+    r = homed(rig())
+    r.w.lid_closed = False
+    r.sup.wait_until(lambda: False, 1.0)
+    assert "LID_OPEN" in r.sup.warned
+
+
+def test_the_chain_proof_test_switches_the_heaters_off_first(rig):
+    """The proof test opens the lid on purpose and is exempt from the lid check. Run after start-up it left the plate
+    heating at 200 C with the lid open."""
+    r = ready(rig)
+    assert r.m.io.out["HEAT_EN"] and r.sup.heating
+    attr = {"estop": "estop_ok", "key": "key_on", "lid": "lid_closed", "beam_tube": "tube_closed"}
+    seen = []
+
+    def operate(dev, opened):
+        setattr(r.w, attr[dev], not opened)
+        seen.append((dev, opened, bool(r.m.io.out["HEAT_EN"]), r.m.plate.running or r.m.block.running))
+    out = commission.chain_proof_test(r.sup, operate=operate)
+    assert all(o["opened_chain"] for o in out)
+    assert seen and not any(heat_en or running for _, _, heat_en, running in seen)
+    assert not r.sup.heating and not r.m.io.out["HEAT_EN"]        # and they stay off: heat again afterwards

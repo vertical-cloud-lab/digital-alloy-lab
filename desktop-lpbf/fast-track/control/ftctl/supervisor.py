@@ -367,10 +367,10 @@ class Supervisor:
         whoever catches it: run()'s safe stop, a commissioning routine, or a person's own call to move()."""
         state = self.sm.state
         if not s["LID_CLOSED"]:
-            if state in LID_STATES or self.armed or self.heating or self.moving:
+            if state in LID_STATES or self.armed or self.heating or self.moving or self._stage_busy():
                 raise self._halt(Fault(Code.INTERLOCK_OPEN, f"lid open (LID_CLOSED low) in {state.value}: the stages "
                                                             "and the heaters are stopped", t))
-            self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is commanded")
+            self._warn("LID_OPEN", f"lid open in {state.value}: the heaters are off and no stage is moving")
         if not s.get("ESTOP_OK", True):
             raise self._halt(Fault(Code.INTERLOCK_OPEN, f"E-stop pressed (ESTOP_OK low) in {state.value}: the stages "
                                                         "and the heaters are stopped", t))
@@ -385,6 +385,19 @@ class Supervisor:
                                                         f"{state.value}, the lid closed: the E-stop, the key, the "
                                                         "beam tube or a temperature switch. The stages and the "
                                                         "heaters are stopped", t))
+
+    def _stage_busy(self) -> bool:
+        """A stage on its way that move() did not start: a homing or a jog sent straight to the axis, as on a
+        commissioning bench (the Dec 31 check: with the lid opened while both stages homed cold, only a warning was
+        logged and they ran on). Asked only while the lid is open outside LID_STATES. A stage that does not answer
+        can't be stopped either, so it is a warning and not a fault here."""
+        for ax in (self.m.piston, self.m.recoater):
+            try:
+                if ax.busy():
+                    return True
+            except Exception as e:                               # noqa: BLE001
+                self._warn("STAGE_LINK", f"{getattr(ax, 'name', 'stage')}: no answer with the lid open: {e}")
+        return False
 
     def _halt(self, fault: Fault) -> Fault:
         """C-38 recheck: the stages, the vibrator and the heaters stopped now, for a lid or E-stop fault about to be
@@ -515,14 +528,35 @@ class Supervisor:
 
     def heaters(self, on: bool) -> None:
         sp = self.cfg.thermal.setpoint_C
+        if not on:
+            # Off: HEAT_EN first. It drops K1 and with it the heater supply, whatever the two controllers do. Then
+            # each controller on its own, so one that does not answer cannot keep the supply or the other one on
+            # (the Dec 31 check: with the plate's SOLO silent, a lid fault left HEAT_EN on and both loops running).
+            # The first error is raised again once everything has been tried, for the caller to log.
+            first = None
+            try:
+                self.set_out("HEAT_EN", False)
+                self.heating = False
+            except Exception as e:                               # noqa: BLE001
+                first = e
+            for z in (self.m.plate, self.m.block):
+                try:
+                    z.run(False)
+                    z.set_sv(sp)
+                except Exception as e:                           # noqa: BLE001
+                    first = first or e
+            self.log.event("heaters", "OFF" if not self.heating else "OFF_FAILED")
+            if first is not None:
+                raise first
+            return
         for z in (self.m.plate, self.m.block):
             z.set_sv(sp)
             z.run(on)
         self.set_out("HEAT_EN", on)
-        if on and not self.heating:
+        if not self.heating:
             self._t_heat = self.clock.now()
         self.heating = on
-        self.log.event("heaters", "ON" if on else "OFF")
+        self.log.event("heaters", "ON")
 
     # ------------------------------------------------------------------ start-up
     def connect(self) -> None:

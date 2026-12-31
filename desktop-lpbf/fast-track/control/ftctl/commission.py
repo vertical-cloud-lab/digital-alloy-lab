@@ -262,11 +262,16 @@ def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
     """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
     operate(device, open) is the operator (or the simulation).
 
+    The heaters are switched off first and stay off: heat again afterwards.
+
     The lid also has its own input, LID_CLOSED, which is what stops the stages and the heaters before the laser is armed
     (C-38). Its row carries lid_input: True if LID_CLOSED read low with the lid open (and a LID_INPUT warning if not: an
     input stuck closed, which the chain's own test can't show)."""
     sup.m.laser.emission(False)
     sup.armed = False                    # the chain is about to open on purpose
+    if sup.heating:                      # and so is the lid: nothing heats with it open, in this test either (run
+        sup.heaters(False)               # after start-up, it used to leave the plate heating at 200 C, lid open)
+        sup.log.event("info", "PROOF_HEAT_OFF", "heaters off for the chain proof test: the lid is opened in it")
     sup.chain_test = True                # and so are the lid and the E-stop: no lid or E-stop fault during the test
     out = []                             # (Supervisor._check_lid_estop). Nothing here moves a stage
     try:
