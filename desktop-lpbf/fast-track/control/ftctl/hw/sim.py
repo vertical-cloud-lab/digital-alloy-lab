@@ -884,7 +884,12 @@ class SimIo(IoNode):
 
 class SimCamera(Camera):
     """The layer camera. For 'powder' it hands over a synthetic frame of the fresh spread (ftctl/spread.py) when the
-    spread check is on: clean, or with a bump or a bare patch injected through world.spread_defect."""
+    spread check is on: clean, or with a bump or a bare patch injected through world.spread_defect.
+
+    A layer spread again after its list was cut shows what the cut lists melted as bare metal (PR 689): it lies
+    about 25 um under the blade, less than a grain, so the blade leaves it uncovered. Before this the simulated
+    frame of such a layer was a clean one, and the program's check of it was never tried on what the camera will
+    see."""
 
     def __init__(self, world):
         self.w = world
@@ -901,8 +906,25 @@ class SimCamera(Camera):
         if d is not None:
             kind, n = d
             self.w.spread_defect = (kind, n - 1) if n > 1 else None
-        img = synthetic_frame(self.w.cfg.scan_field.area, sc, defect=kind, seed=self.w.rng.randrange(1 << 30))
+        img = synthetic_frame(self.w.cfg.scan_field.area, sc, defect=kind, seed=self.w.rng.randrange(1 << 30),
+                              melted=self.melted(layer))
         return dict(path=None, image=img)
+
+    def melted(self, layer):
+        """The vectors (and the part of one) the lists of this layer have melted so far: (n, 4), machine mm."""
+        import numpy as np
+        out = []
+        for e in self.w.exposures:
+            obj = e.get("obj")
+            if obj is None or e.get("layer") != layer:
+                continue
+            m, f = (len(obj), 0.0) if e["ended"] else locate(obj, self.w.timing, e["lit_s"])
+            out.append(np.array(obj.segs[:m], float).reshape(-1, 4))
+            if m < len(obj) and f > 0.0:
+                s = np.array(obj.segs[m], float)
+                s[2:] = s[:2] + f * (s[2:] - s[:2])
+                out.append(s.reshape(1, 4))
+        return np.concatenate(out) if out else None
 
 
 class SimRecorder(Recorder):

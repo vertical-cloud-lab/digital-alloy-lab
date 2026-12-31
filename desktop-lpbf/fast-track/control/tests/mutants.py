@@ -86,6 +86,11 @@ MUTANTS = {
         '        keep = mid_build and getattr(self.m.piston, "home_reference", None) is not None\n'
         '        skip_piston = mid_build and self.cfg.motion.drive != "byu-screw" and self._piston_referenced()\n',
         "        keep = False\n        skip_piston = False\n", 600),
+    "spread-check-blind": (
+        "the spread check judges the part melted before a cut as a bare patch (the program before PR 689)",
+        "decision 20: a lid or an E-stop in a scan holds and then finishes (the camera's variants)", SUP,
+        'res = spread_mod.check(shot["image"], sc, area, skip=self._melted_mask(k, shot["image"]))',
+        'res = spread_mod.check(shot["image"], sc, area)', 600),
     "no-spread": (
         "a layer is scanned with no fresh spread (the stroke skipped on every third layer)",
         "SPREAD: a list started on a bed not spread since the plate stepped", SUP,

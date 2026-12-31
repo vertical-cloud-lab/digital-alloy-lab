@@ -499,6 +499,8 @@ class SpreadCheck:
     bare_max_mm2: float = 1.5
     respreads: int = 1                  # bare patches: re-spread this many times before holding (bumps never: the
     #                                     blade would hit them)
+    melted_mm: float = 0.5              # a layer picked up after a hold: the frame within this of what was melted
+    #                                     before the cut is left out of the check (it stays bare; PR 689; estimate)
 
 
 @dataclass

@@ -41,6 +41,8 @@ import datetime
 import os
 import pathlib
 
+import numpy as np
+
 from . import contacts as contacts_mod
 from . import spread as spread_mod
 from .clock import Clock
@@ -1959,7 +1961,7 @@ class Supervisor:
         n = 0
         while sc.enabled and area is not None and isinstance(shot, dict) and shot.get("image") is not None:
             try:
-                res = spread_mod.check(shot["image"], sc, area)
+                res = spread_mod.check(shot["image"], sc, area, skip=self._melted_mask(k, shot["image"]))
             except ValueError as e:                     # a frame that doesn't fit the bed: the camera isn't set up
                 self._warn("SPREAD_FRAME", f"layer {k}: {e}")
                 return
@@ -1990,6 +1992,24 @@ class Supervisor:
             else:
                 self.spread(f"re-spread {n}: bare patches")
             shot = self._photo("powder", k)
+
+    def _melted_mask(self, k: int, image):
+        """For a layer picked up after its list was cut (_pickup): the frame's pixels within SpreadCheck.melted_mm of
+        what was melted before the cut, which the spread check leaves out (spread.check's note: spread again at the
+        same height, that part stays bare, and it isn't a short dose). None for any other layer."""
+        p = self._pickup.get(k)
+        sc = self.cfg.spread
+        if p is None or p["m"] <= 0 and p["f"] <= 0.0:
+            return None
+        layer = self.prog.layer(k)
+        if len(layer) != p["n"]:
+            return None
+        m = min(int(p["m"]), len(layer))
+        segs = np.array(layer.segs[:m + 1], float) if m < len(layer) else np.array(layer.segs, float)
+        if m < len(layer):
+            segs[m, 2:] = segs[m, :2] + p["f"] * (segs[m, 2:] - segs[m, :2])
+        shape = np.asarray(image).shape[:2]
+        return spread_mod.segs_mask(shape, sc.px_mm, self.cfg.scan_field.area, segs, sc.melted_mm, sc.center_px)
 
     def _rec_arm(self, k: int) -> None:
         rec = self.m.recorder
