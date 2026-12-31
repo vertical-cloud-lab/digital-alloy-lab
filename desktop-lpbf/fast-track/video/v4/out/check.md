@@ -9,15 +9,15 @@ The full check below also lists the soft findings, which are open items rather t
 
 ## refit: 3
 
-- S2-011 Box mounting screws: 4 x M6 x 12 button heads on sealing wa…: take off Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts… first
+- S1-261 Box mounting screws: 4 x M6 x 12 button heads on sealing wa…: take off Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts… first
 - FT-1V-423 KF-25 bulkhead U-clamps P108102 with their #10 screws [28/6…: take off T-slot base and support rails [2/10] first
 - FT-1V-423 KF-25 bulkhead U-clamps P108102 with their #10 screws [32/6…: take off T-slot base and support rails [2/10] first
 
 ## floats: 18
 
-- S1-285 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm
-- S1-284 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm
-- S1-305 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm
+- S1-289 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm
+- S1-290 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm
+- S1-310 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm
 - FT-0-100 Pi node: Raspberry Pi 5, MCC 134, MCC 128: nothing in place within 1.0 mm
 - FT-0-208 Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS): nothing in place within 1.0 mm
 - FT-0-226 Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): nothing in place within 1.0 mm
@@ -36,8 +36,8 @@ The full check below also lists the soft findings, which are open items rather t
 
 ## access: 19
 
-- S2-071 Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25…: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) on its axis
-- S2-071 Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25…: Dump stand (MK-31) on its axis
+- S2-066 Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25…: Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) on its axis
+- S2-066 Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25…: Dump stand (MK-31) on its axis
 - FT-1V-214 Deck screws into the bottom plate, M6 (4) [1/4]: Ideal Vacuum 12 in. Cube frame P107540 on its axis
 - FT-1V-214 Deck screws into the bottom plate, M6 (4) [4/4]: Ideal Vacuum 12 in. Cube frame P107540 on its axis
 - FT-1V-287 KF-25 bulkhead U-clamps P108102 with their #10 screws [23/6…: Door interlock: Omron D4NS-2CF safety switch (S5), on the c… on its axis

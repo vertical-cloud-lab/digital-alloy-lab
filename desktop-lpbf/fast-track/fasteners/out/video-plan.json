@@ -65,15 +65,15 @@
   },
   "3": {
    "title": "S1: the laser, the cabinet and the optics",
-   "length_s": 643.3,
-   "shots": 78,
-   "events": 183
+   "length_s": 673.3,
+   "shots": 83,
+   "events": 188
   },
   "4": {
    "title": "S2: the box closed around the beam",
-   "length_s": 352.9,
-   "shots": 34,
-   "events": 108
+   "length_s": 331.6,
+   "shots": 33,
+   "events": 103
   },
   "5": {
    "title": "FT-0: the cassette, the gas and the first tracks",
@@ -100,5 +100,5 @@
    "events": 430
   }
  },
- "patched_min": 72.83
+ "patched_min": 72.97
 }

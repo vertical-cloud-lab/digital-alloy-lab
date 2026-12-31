@@ -153,8 +153,15 @@ are in the full BOM's `lines/stock-services.csv`, under the sub-assembly "Assemb
 ## What changed in v4's procedure
 
 [`apply_procedure.py`](apply_procedure.py) patches `procedure.yaml` from v4's copy as of PR 509 (`V4_REF`, commit
-`c19d190c`), which already has PR 509's steps for B2's feet. Every step keeps its ID, so the every-step video's
-timeline and the chapter READMEs still line up.
+`c19d190c`), which already has PR 509's steps for B2's feet.
+
+**Step IDs.** FT-0 to FT-1V keep v4's IDs. S1 and S2 are renumbered in their new order, because the box now goes on in
+S1, before the scan head (the first row of the order table below; Sterling, Dec 31: "Move that step and renumber").
+Each of the 194 renumbered steps keeps v4's ID as `v4_id` in `procedure.yaml`. The every-step video, its timeline and
+the chapter READMEs cite v4's IDs, so they still line up through it. The `renumbered` rows of
+[`out/procedure-changes.csv`](out/procedure-changes.csv) list every pair. Its other rows and the tables below give
+v4's IDs, while `schedule.csv` and PROCEDURE.md give the new ones. For example, the box is v4's S2-033 and now S1-258,
+and the scan head's plate goes on at S1-317 (v4's S1-312).
 
 A fresh `procedure4.py` run would renumber everything: the model has changed since v4 was cut. `procedure4.py` now calls
 the same label pass before it writes, so a regeneration keeps the torques and labels. The moves and new steps below are
@@ -180,11 +187,12 @@ keyed to v4's IDs and would have to be mapped by hand.
   steps carry a joint, and keeps the old note when they don't. Each step's fasteners now end with the torque tool
   (TD-4, say, or TD-2/TD-3 where a nylon nut's drag can take the setting into the next tool). That tool was only in
   `procedure.yaml` before.
-- **Order (14 moves), where v4 drove a screw before the part it goes into:**
+- **Order (15 moves), where v4 drove a screw before the part it goes into, or bolted the box down after the scan
+  head:**
 
-  | Steps | Now after | Why |
+  | Steps (v4's IDs) | Now after (v4's IDs) | Why |
   |---|---|---|
-  | S2-009 to S2-012 | S2-033 | The box screws go through the box's back. |
+  | S2-033, then S2-009 to S2-012 | S1-257, so in S1: now S1-258 to S1-262 | The box is bolted to the frame before the scan head goes on ([`shop/box-feet`](../shop/box-feet/README.md) on `claude/desktop-lpbf-fast-track`, decision 8 (a)). With the head on, its lid opens only about 30°, and only an extra-long ball-end key reaches the back screws. The box comes after the frame is squared and leveled (S1-036, S1-180) and opens S1's optics, as in the break plan's Jan 8. Its screws go through its back, so they follow it. |
   | S2-008, S2-013 | S2-031 | The holder and cover slide hang from MK-02c. |
   | FT-0-040, FT-0-041 | FT-0-048 | The lead bracket goes into the gland plate. |
   | FT-0-067, FT-0-073 | FT-0-069, FT-0-074 | Each LED goes onto its coupler. |
@@ -202,9 +210,10 @@ keyed to v4's IDs and would have to be mapped by hand.
 
   `anim4.py` shows a step with no units as a captioned hold of the machine, with the tool, count, type, torque and
   source in its side panel. Each one is its own shot, and a shot is held at least 6 s (`SHOT_MIN`). Planned with v4's
-  model (`gate_v4.py --plan`, every chapter), the video grows from 66.3 to 72.8 min (model). Most of the growth is in
-  chapter 3 (+2.9 min), chapters 5 and 6 (+1.2 and +1.3 min) and chapter 2 (+0.7 min). Grouping the new steps, or
-  letting a note share the shot before it, is the video run's call.
+  model (`gate_v4.py --plan`, every chapter), the video grows from 66.3 to 73.0 min (model). Most of the growth is in
+  chapter 3 (+3.4 min), chapters 5 and 6 (+1.2 and +1.3 min) and chapter 2 (+0.7 min); chapter 4 loses 0.2 min to
+  chapter 3 with the box's five steps. v4's S1 model has no box, so `anim4.py` shows those five as captioned holds too.
+  Grouping the new steps, or letting a note share the shot before it, is the video run's call.
 
 **v4's render gate passes on the patched procedure.** `render4.py` runs `check_procedure.gate()` before it draws a
 frame. [`gate_v4.py`](gate_v4.py) runs the branch's own check on v4's model units (procedure.yaml's model,
@@ -220,7 +229,13 @@ The soft findings drop from 24 floats to 18, because the holder, the lead bracke
 holds them. Refit (3) and access (19) are unchanged. v4's own check files (`out/check.json`, `out/check.md`,
 `out/gate.json`) now describe the patched procedure (`gate_v4.py --write-v4`), so PROCEDURE.md lists the 18.
 
-The photodiode branch's cage and optics (S1-284, S1-285, FT-1V-420, FT-1V-421) still float: nothing in v4's model is
+The box's steps now sit in S1, but v4's model draws the box from S2. So `procedure4.check()` adds the units of a step
+moved to an earlier stage to every stage from that step's on (`early_units`). The check sees the box from S1-258: on
+the rails, holding up what rests on it, and in a tool's way. It judges a moved step's take-offs by the stage that draws
+its units, as v4 did. The findings are the same as before the move, under their new IDs. v4's units for the check
+are built from commit `014ee172`, whose CAD has the signature `9b14865ba323` (`132be95b`'s hashes differently).
+
+The photodiode branch's cage and optics (S1-290, S1-289, FT-1V-420, FT-1V-421) still float: nothing in v4's model is
 within 1 mm of them when they go in. The video will flag them on screen until it is cut from a model that draws them on
 the cube. The other 14 floats are not fastener items: the Pi node, gas fittings and regulators, FT-1V's pump and
 HEPA housing, the head's hoses, and the hurrySCAN's input mirror.
@@ -245,10 +260,22 @@ HEPA housing, the head's hoses, and the hurrySCAN's input mirror.
   check); the schedule uses 4 (L12-REEL).
 - **The written-procedures run:** owns the substrate disc's fitting order and flatness check. Only its torque is set
   here.
-- **The every-step video run:** `ch3/build_storyboard.py` runs on the patched procedure; in a dry run, 736 fields change,
-  among them the hinge, latch, banjo and new steps' facts. Two things in it are written by hand and need updating from
+- **The every-step video run:** `ch3/build_storyboard.py` runs on the patched procedure; in a dry run, 765 fields change,
+  among them the hinge, latch, banjo and new steps' facts. 77 of them come from the box's move to S1: S1's and S2's
+  step counts, S2's fastener table, and a box section in S1. Two things in it are written by hand and need updating from
   [`ch3-banners.csv`](ch3-banners.csv): its gap banners, and the "estimate" tag it puts on every torque. `storyboard.json`
-  itself is not changed here.
+  itself is not changed here. Its beats, v4's `out/timeline.json` and `out/qa/` cite v4's step IDs, so the builder now
+  reads the procedure and its check through `v4_id` (it stopped at a renumbered ID otherwise). In chapter 4, v4's
+  animation still stages the box as new and never places it, since the box now goes on in S1.
+- **The deck plate in S1 (S1-321, v4's S1-316):** v4 sets it on the support rails, where the box now stands, and the
+  guide laser's target stand (S1-322 to S1-325a) sits on it. With the box on first, the plate can only go into the box
+  on its collar studs, as S2-079 (v4's S2-084, "Move: Deck plate") does later. The procedure's owner should merge the
+  two. Nothing else placed in S1 after the box touches it, and the check finds no new blocked tool.
+- **The box steps against `shop/box-feet`:** the procedure still mounts v4's Saginaw box with 4 × M6 × 12 inside on
+  bonded washers (4.5 N·m), not decision 8 (a)'s Wiegmann layout (2 × M6 × 16 inside on bonded seals, 2 × M6 × 12
+  outside through the front tabs). It has no shim check, and its T-nuts go in with the screws rather than into the
+  rails before the box. S1-260 and S1-262, which take off and refit a frame bracket screw, were in v4 before the move:
+  its model reads the T-nuts as screws along the slot.
 
 ## The full BOM (`../bom-full/`)
 
@@ -304,6 +331,8 @@ Done:
 - The size questions: B3, MK-15c, the pivots, the T-nuts, the hinge, the set screws, FT-1V's window flange.
 - #409's B2 (on PR 509's own steps), B3, B4, B8, B9, B10, C6 and C6b in v4's procedure.
 - v4's label and order errors.
+- The box and its mounting screws go on in S1, after the frame is leveled and before the scan head (S1-258 to S1-262;
+  v4's S2-033 and S2-009 to S2-012). S1 and S2 are renumbered, and each changed step keeps v4's ID in `v4_id`.
 - v4's render gate passes on the patched procedure (no hard failures; floats 24 → 18), and v4's check files say so.
 - An answer for every one of chapter 3's 51 banners.
 - In `parts.csv`: B3, E4's pivots, and a note on MON4.
@@ -319,5 +348,6 @@ Not done:
   MK-15c, MK-09d, B9's taps, MK-09f, and the fan bracket's wall holes.
 - `parts.csv` L12's end tap and reel screw count are flagged, not edited: the row isn't this run's.
 - The hurrySCAN's mounting pattern (banner 3.0066) is not a fastener item.
+- The deck plate's S1 step (S1-321) and the box steps' layout, shim check and T-nuts are flagged above, not redesigned.
 - The new BOM lines' tools, bits, sockets, 4-40 screws and rivet nuts are priced by estimate, not vendor reads, and the
   4-40 screws have no part number yet.

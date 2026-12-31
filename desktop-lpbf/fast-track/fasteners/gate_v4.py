@@ -10,10 +10,11 @@ procedures: V4_REF's (before the schedule) and the patched one.
                                  # check_procedure.py write them, for the patched procedure (then run procedure_md.py)
     python gate_v4.py --plan     # also anim4.py's plan of chapters 1-8 for both procedures -> out/video-plan.json
 
-v4's units must be in $FT_VIDEO/cache (default /tmp/ft-video4-v4). They are built from v4's own commit, which needs
-cadquery (about 2 min a stage):
+v4's units must be in $FT_VIDEO/cache (default /tmp/ft-video4-v4). They are built from 014ee172, the commit whose CAD
+has v4's signature (later commits' CAD, 132be95b's among them, hashes differently), which needs cadquery (about 2 min
+a stage). The check also needs python-fcl, and --plan needs pyvista:
 
-    git worktree add --detach /tmp/v4wt 132be95b
+    git worktree add --detach /tmp/v4wt 014ee172
     cd /tmp/v4wt/desktop-lpbf/fast-track/video/v4
     FT_VIDEO=/tmp/ft-video4-v4 python -c "import procedure4 as P, units4 as U; [U.load(s) for s in P.STAGES]"
 """
@@ -84,6 +85,9 @@ def main(argv=None):
                  % (sig, U.CACHE, ", ".join(missing)))
     units = {s: U.load(s) for s in P.STAGES}
     known = set(json.load(open(V4 / "out" / "access_known.json")))
+    # access_known.json cites the patched procedure's step ids; V4_REF's procedure has v4's (S1 and S2 renumbered since)
+    v4_id = {s["id"]: s["v4_id"] for s in patched["steps"] if s.get("v4_id")}
+    known_v4 = {"%s %s" % (v4_id.get(x.split(" ", 1)[0], x.split(" ", 1)[0]), x.split(" ", 1)[1]) for x in known}
     base = yaml.safe_load(subprocess.run(
         ["git", "-C", str(REPO), "show", A.V4_REF + ":desktop-lpbf/fast-track/video/v4/procedure.yaml"],
         capture_output=True, text=True, check=True).stdout)
@@ -94,7 +98,8 @@ def main(argv=None):
         f.pop("_refit", None)
         if name == "patched" and "--write-v4" in argv:
             write_v4(ok, f)
-        hard = {k: [x for x in f.get(k, []) if not (k == "access" and x in known)] for k in HARD}
+        acc = known_v4 if name == "before" else known
+        hard = {k: [x for x in f.get(k, []) if not (k == "access" and x in acc)] for k in HARD}
         F[name] = {k: set(map(str, v)) for k, v in f.items() if isinstance(v, list)}
         out[name] = dict(procedure=ref, steps=len(doc["steps"]), gate="FAIL" if any(hard.values()) else "PASS",
                          hard={k: len(v) for k, v in hard.items()}, soft={k: len(f.get(k, [])) for k in SOFT},

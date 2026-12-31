@@ -50,6 +50,12 @@ def main():
     else:
         st = chk.get("ok")
         md += [f"**Check: {'PASS' if st else 'FAIL'}.** " + ", ".join(f"{k}: {len(v)}" for k, v in F.items()) + ".", ""]
+    ren = [s for s in steps if s.get("v4_id")]
+    if ren:                                            # fasteners/apply_procedure.py's RENUMBER
+        md += [f"**Step IDs.** {' and '.join(sorted({s['stage'] for s in ren}))} are renumbered in their new order: the box "
+               "and its mounting screws go on in S1, before the scan head, rather than in S2 (Dec 31). Each of the "
+               f"{len(ren)} renumbered steps keeps its old ID as `v4_id` in `procedure.yaml`; the video's "
+               "`out/timeline.json` and the every-step chapters cite those.", ""]
     # summary
     md += ["## Summary", "", "| Stage | Steps | Parts placed | Fasteners | T-nuts | Table builds | Removed | Lines laid |",
            "|---|---|---|---|---|---|---|---|"]

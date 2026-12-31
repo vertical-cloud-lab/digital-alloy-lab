@@ -975,10 +975,41 @@ def arrivals():
 
 
 # ------------------------------------------------------------------------------------------------ check
+def early_units(all_steps, stage_units):
+    """stage_units, plus the units a step puts in at a stage before the one whose model first draws them. A fix can
+    move a step to an earlier stage: the box and its mounting screws go on in S1, before the scan head (shop/box-feet,
+    fasteners/apply_procedure.py), though the model draws them from S2. Each such unit joins every stage from its
+    step's on, so the check sees it where the procedure puts it: placed, holding up what rests on it, in a tool's way,
+    and kept (not new) in the stage that draws it."""
+    first = {}
+    for k, st in enumerate(STAGES):
+        for u in stage_units[st]:
+            first.setdefault(u["name"], (k, u))
+    out = {st: list(us) for st, us in stage_units.items()}
+    for s in all_steps:
+        k = STAGES.index(s["stage"])
+        for n in s.get("units", []):
+            if n in first and first[n][0] > k:
+                for st in STAGES[k:first[n][0]]:
+                    if all(v["name"] != n for v in out[st]):
+                        out[st].append(first[n][1])
+    return out
+
+
 def check(all_steps, stage_units):
     F0 = None
     """Fail on: a step before a prerequisite, a part with nothing in place under or beside it, a blocked screw, a line
     before either end, a unit placed twice or never. Returns (ok, findings)."""
+    drawn = stage_units                                 # as the model draws each stage
+    stage_units = early_units(all_steps, stage_units)
+    first = {}
+    for k, st in enumerate(STAGES):
+        for u in drawn[st]:
+            first.setdefault(u["name"], k)
+    # what the model keeps from the stage before: a blocker in it needs a take-off and refit, not a new order. A step
+    # moved to an earlier stage (the box's screws, into S1) is judged by the stage that draws its units
+    drawn_kept = {st: {a["name"] for a, b in U.diff(drawn[STAGES[k - 1]], drawn[st])[0]} if k else set()
+                  for k, st in enumerate(STAGES)}
     F = collections.defaultdict(list)
     F["refit"] = []
     F["_refit"] = []
@@ -1042,7 +1073,8 @@ def check(all_steps, stage_units):
                     blockers = [v for n_, v in um.items() if n_ in placed and n_ in pool_ and n_ not in joined
                                 and v["name"] != u["name"] and v["kind"] != "context" and n_ not in s.get("takeoff", [])
                                 and ray_hits(v, o, d, REACH)]
-                    if blockers and blockers[0]["name"] in kept:
+                    ms = STAGES[max([STAGES.index(stage)] + [first[n] for n in s["units"] if n in first])]
+                    if blockers and blockers[0]["name"] in drawn_kept[ms]:
                         F["_refit"].append((stage, s["device"], s["units"][0], blockers[0]["name"]))
                         F["refit"].append(f"{s['id']} {short(u['name'], 60)}: take off {short(blockers[0]['name'], 60)} first")
                         blockers = []

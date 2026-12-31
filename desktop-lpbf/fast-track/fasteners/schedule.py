@@ -490,7 +490,8 @@ def J(jid, area, joint, screw, washer, nut, n, cid, drive, bom="", holes=(), pro
 
 
 def N(after, n, title, why="", section=None):
-    """A step to add after `after`; it takes that step's section unless `section` says otherwise."""
+    """A step to add after `after` (v4's step id: apply_procedure.py adds the step, then renumbers S1 and S2); it takes
+    that step's section unless `section` says otherwise."""
     return dict(after=after, n=n, title=title, why=why, section=section)
 
 
@@ -735,7 +736,7 @@ J("MK22-OPTICS", "Photodiode branch (MON4)", "the SM1L15 (doublet, filters on SM
   "hand; SPW602 spanner for the rings", beats=["3.0060"],
   new=[N("S1-285", 1, "The SM1L15 into the cube's top port by hand, before the ST1XY-S closes the top")],
   note="order fix: the tube goes in before the cage's ST1XY-S (its Ø26.4 bore won't pass the Ø30.5 tube), so v4's "
-       "S1-285 moves ahead of S1-284")
+       "S1-285 moves ahead of S1-284 (now S1-289 and S1-290)")
 J("MK22-RODS", "Photodiode branch (MON4)", "4 x ER2 (cut to 41) into the cube's top-face cage taps",
   "the rods' own 4-40 studs", "-", "the CCM1-P01's 4-40 cage taps", 4, "OP-4-40-SET", "by hand",
   bom="B0501", beats=["3.0059"],
@@ -760,15 +761,18 @@ J("MK18-TARGET", "Guide-laser target stand (MK-18)", "the anodized target plate 
   "M3 x 8 button head, 18-8", "-", "MK-18a's M3 taps (B)", 4, "AL-M3-BH", "2 mm hex key", bom="B0083",
   new=[N("S1-319", 4, "Target plate onto the stand: 4 x M3 x 8 button heads")])
 
-# ---- S2: the box (E1), its window stack and holder (MK-02), the dump (L9), the deck's clamp cups
+# ---- S2: the box (E1), its window stack and holder (MK-02), the dump (L9), the deck's clamp cups. The box itself
+# is bolted down in S1, before the scan head (BOX-MOUNT; apply_procedure.py's MOVES)
 J("BOX-MOUNT", "Box on the support rails (E1)", "the box's back to the two support rails, 2 a rail",
   "M6 x 12 button head, 18-8", "M6 bonded sealing washer, Ø18 x 1.5 (stainless and EPDM)", "80/20 13117", 4,
-  "TS-M6-BH-SEAL", "4 mm hex key", bom="B0015 B0043 B0017", beats=["3.0088", "3.0089"], stage="S2",
+  "TS-M6-BH-SEAL", "4 mm hex key", bom="B0015 B0043 B0017", beats=["3.0088", "3.0089"], stage="S1",
   proc=[(r"^Box mounting screws", None, None)],
   fix=[(None, dict(type="M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer", count=2))],
-  note="order fix: v4 drives these (S2-009, S2-011, with the bracket screw's take-off and refit S2-010, S2-012) "
-       "before the box is placed (S2-033); they move to just after it. Count fix: v4 says 4 a step (8); the box has "
-       "4 in all, 2 a rail")
+  note="order fix: v4 drives these (its S2-009 and S2-011, with the bracket screw's take-off and refit S2-010 and "
+       "S2-012) before the box is placed (its S2-033). The box and these screws now go in at S1, after the frame is "
+       "leveled and before the scan head (S1-258 to S1-262): with the head on, the lid opens only about 30° and only "
+       "an extra-long ball-end key reaches the back screws (shop/box-feet, decision 8 (a)). Count fix: v4 says 4 a "
+       "step (8); the box has 4 in all, 2 a rail")
 J("WINDOW", "Window stack (MK-02)", "flange, ring, window, gaskets and the door into the inner clamp ring",
   "M3 x 20 flat head, 18-8 (ISO 10642)", "-", "MK-02c's M3 taps (3.8 mm of thread)", 8, "AL-M3-FH-SEAL",
   "2 mm hex key", bom="B0101", beats=["3.0097"], stage="S2", proc=[(r"^Window-stack screws", r"washer", None)],
@@ -800,8 +804,8 @@ J("HOLDER", "Cover-slide holder (MK-02d, MK-02e)", "the holder hung under the in
        "over 3 washers (2.4 mm) leaves 5.4 mm in the thread; PR 473's x 35 left 2.8, and an x 40 alone would reach "
        "the door. The shop-programs run (PR 504, issue 486) keeps MK-02e at 26.6 and gives the same screw: M4 x 40 "
        "over a 2.5 mm spacer or three M4 washers. Order fix: the holder hangs from MK-02c, so v4's S2-008 (and the "
-       "cover slide, S2-013) move after the window stack's screws, and MK-02c (S2-022) no longer waits on the "
-       "holder")
+       "cover slide, S2-013; now S2-026 and S2-027) move after the window stack's screws, and MK-02c (v4's S2-022, "
+       "now S2-016) no longer waits on the holder")
 J("BANJO", "Beam dump water (L9)", "Parker 34982-8-4 banjos on the dump's M8 ports",
   "M8 x 1.25 x 20 banjo bolt (Stafford)", "the banjo's sealing washers, a 3 mm spacer ring", "the dump's M8 port",
   2, "MS-M8-BANJO", "13 mm crowfoot on a torque wrench", bom="B0355", beats=["3.0111"], stage="S2",
@@ -1112,7 +1116,8 @@ ANSWERS = {
               "feet on M6 x 12 and fender washers; 4.5 N·m",
     "3.0054": "Chapter 5's, torques set: B5's 4 x M8 x 80 (3.5 above drag) and M8 x 25 flat head (14 N·m); the wall "
               "tie's 1/2-13 into P1010, 68 N·m (Unistrut)",
-    "3.0055": "Added after S1-265: 4 x M6 x 16 button heads on fender washers into 13117 in the mast's slot, 4.5 N·m",
+    "3.0055": "Added after S1-270 (v4's S1-265): 4 x M6 x 16 button heads on fender washers into 13117 in the mast's "
+              "slot, 4.5 N·m",
     "3.0057": "Added: MK-09's brackets (M5 x 10 at 3.0, M6 x 12 into T-nuts at 4.5) and the far-side plate to the head "
               "(4 x M5 x 12 at 2.0; the head's holes are unknown)",
     "3.0058": "Settled: 4 standoffs, 4 x M4 x 10 into them at 1.6 N·m (PR 473 adds the lower 2); the block's M4 "
@@ -1120,7 +1125,7 @@ ANSWERS = {
     "3.0059": "Proposed: 4 x 4-40 x 5/16 through MK-22a (holes A made #4 counterbores) into the cube, 0.5 N·m; rods' "
               "studs in the cube's top taps; ST1XY-S on 4-40 x 1/4, 0.35 N·m",
     "3.0060": "The SM1L15 threads into the cube's top port by hand (Thorlabs gives no number), before the ST1XY-S: "
-              "v4's S1-285 moves ahead of S1-284",
+              "v4's S1-285 moves ahead of S1-284 (now S1-289 and S1-290)",
     "3.0061": "Added: MK-22b on 4 x M4 x 12 (1.6 N·m); its slit clamp's M4 x 12 at 0.45 N·m, just so the collimator "
               "can't turn",
     "3.0062": "Added: the top flange on 4 x M6 x 20 into T-nuts (4.5 N·m) and 10 x M5 down into the plate and "
@@ -1131,9 +1136,10 @@ ANSWERS = {
     "3.0066": "Not a fastener item (Edison fix 5): the turret, mirror block and lens cell are still drawn from photos",
     "3.0087": "Joint set: 4 x M4 x 40 over 3 washers into MK-02c's taps at 1.6 N·m (5.4 mm of thread); the holder "
               "moves after the window stack",
-    "3.0088": "Fixed: the mounting screws move after the box (S2-033); 4 in all, 2 a rail, M6 x 12 on bonded washers, "
-              "4.5 N·m",
-    "3.0089": "Kept: the take-off and refit (S2-010, S2-012) move with the screws, after the box",
+    "3.0088": "Fixed: the box goes on in S1, before the scan head, with its mounting screws right after it (S1-258 to "
+              "S1-262; v4's S2-033, S2-009 to S2-012); 4 in all, 2 a rail, M6 x 12 on bonded washers, 4.5 N·m",
+    "3.0089": "Kept: the take-off and refit (v4's S2-010, S2-012; now S1-260, S1-262) move with the screws, after the "
+              "box",
     "3.0097": "Fixed: 8 x M3 x 20 flat heads (ISO 10642), 2 mm key, 0.6 N·m in a crisscross until the flange seats",
     "3.0102": "Settled: 4 x #10-32 x 3/8 in. stainless button head Torx into 10-32 nut plates (Saginaw's hinge kit), "
               "2.0 N·m",
@@ -1246,6 +1252,7 @@ def main():
     if stale:
         sys.exit("EST_CAP names classes not set by their cap: %s" % stale)
     st = steps()
+    cur = {s.get("v4_id", s["id"]): s["id"] for s in st}     # v4's step id -> the procedure's (S1, S2 renumbered)
     by, loose, twice = joint_steps(st)
     holes = bom_file("holes-resolved.csv")
     bom = {r["bom_id"]: r for r in bom_file("bom-full.csv")}
@@ -1277,7 +1284,8 @@ def main():
                          torque_tool=class_tool(j["cid"]), drive=j["drive"], bom_lines=" ".join(j["bom"]),
                          bom_parts="; ".join(part_of(bom.get(b)) for b in j["bom"]),
                          hole_rows=" ".join(map(str, j["holes"])), v4_steps=" ".join(by.get(j["jid"], [])),
-                         new_steps_after=" ".join(n["after"] for n in j["new"]), beats=" ".join(j["beats"]),
+                         new_steps_after=" ".join(cur.get(n["after"], n["after"]) for n in j["new"]),
+                         beats=" ".join(j["beats"]),
                          note=j["note"]))
     write_csv(HERE / "schedule.csv", rows, ["joint_id", "stage", "area", "joint", "screw", "washer", "nut_or_thread",
                                             "qty_FT1", "cls", "torque", "torque_Nm", "label", "torque_tool", "drive",

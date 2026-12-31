@@ -51,9 +51,16 @@
   "FT-0-073 Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3): nothing in place within 1.0 mm",
   "FT-1V-259 Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2): nothing in place within 1.0 mm",
   "FT-1V-266 Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3): nothing in place within 1.0 mm",
+  "S1-284 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm",
+  "S1-285 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm",
+  "S1-305 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm",
   "S2-008 Cover-slide holder, Ø92 opening (MK-02): nothing in place within 1.0 mm"
  ],
- "floats_new": [],
+ "floats_new": [
+  "S1-289 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm",
+  "S1-290 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm",
+  "S1-310 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm"
+ ],
  "floats_left": [
   "FT-0-100 Pi node: Raspberry Pi 5, MCC 134, MCC 128: nothing in place within 1.0 mm",
   "FT-0-208 Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS): nothing in place within 1.0 mm",
@@ -70,8 +77,8 @@
   "FT-1V-397 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm",
   "FT-1V-420 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm",
   "FT-1V-421 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm",
-  "S1-284 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm",
-  "S1-285 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm",
-  "S1-305 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm"
+  "S1-289 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm",
+  "S1-290 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm",
+  "S1-310 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm"
  ]
 }
