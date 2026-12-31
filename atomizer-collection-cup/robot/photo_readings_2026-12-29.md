@@ -8,7 +8,14 @@ readings she used to work out the numbers on the sheet. This file says:
 - what each photo shows;
 - how its numbers turn into the sheet's;
 - what the photos settle among `readings.md`'s questions;
-- what they add, and what's still unclear.
+- what they add, and what's still unclear;
+- Audrey's answers of 2026-12-30 to the questions they left open ([below](#questions-for-audrey)), which are
+  folded into the table and the sections above them.
+
+**Her answers in short:** stay out of the area right of the couplings, from the couplings down to the floor. The
+numbers to use are the 65.97 mm to the coupling's closest edge, and "blocked to the floor". The other hose numbers
+were steps toward the 65.97, or are for a place we won't go. Every height at Mark A, the 246 mm included, is to the
+concrete.
 
 ![labeled photos](out/img/photo_key_2026-12-29.jpg)
 
@@ -21,15 +28,15 @@ brackets.
 
 | Badge | In the photo | What it is | Item | Used for |
 |---|---|---|---|---|
-| A1 | 166 mm, on the top tape | From the axis to the far leg of the hose loop | 1 (3) | Not on the sheet. The hoses reach about 166 mm right of the axis, about 184 mm with the hose's 18 mm (question 4) |
+| A1 | 166 mm, on the top tape | From the axis to the near side of the hose loop's far leg (Dec 30) | 1 (3) | Not on the sheet. The far leg spans 166-184 mm right of the axis (the hose is 18 mm). Not needed: nothing goes there (Dec 30) |
 | A2 | 65.97 mm, its left tick at the axis | From the axis to the coupling's closest edge | 1 (3) | The sheet's 65.97 ("mark A to closest edge of coupling"); the design assumed 62-66 |
-| A3 | 70.145 mm, on the lowest tape | From the axis to an edge lower down? | 1 (3) | Not clear (question 1) |
+| A3 | 70.145 mm, on the lowest tape | From the axis to the hose's closest edge, at a point off its largest diameter (Dec 30) | 1 (3) | A step toward the sheet's 65.97, with the hose's axis and the diameters. Not needed (Dec 30) |
 | A4 | Mark A, with a flange-edge mark in front and one behind | Mark A is midway between the flange's front and back edges | all | Mark A is under the axis, as the sheet intends |
 | A5 | The black hoses | They hang down from the couplings to near the floor, then loop out to the right and back up | 1 (3) | "Assume the pipes block that area all the way to the floor" |
 | A6, D4 | Gray textured mat, bottom right | The anti-static mat's edge, in front of and to the right of Mark A | 2 (2) | The floor at Mark A is bare concrete (below) |
-| B1 | 63 mm, with an arrow drawn downward | A height, probably from the KF face down to the bottom of the coupling's metal | 1 (3) | If so, the couplings end 63 mm under the face; the design assumed 70 (question 2) |
-| B2 | 33.64 mm, on the coupling's body | Probably the body's diameter | 1 (3) | The coupling's size (question 3) |
-| B3 | 20 mm, on the fitting below the coupling | Its length or its diameter | 1 (3) | Not clear (question 3) |
+| B1 | 63 mm, with an arrow drawn downward | From the KF face down to the bottom of the coupling's metal (Dec 30) | 1 (3) | The couplings end 63 mm under the face; the design assumed 70. Not needed: the space under them is out of bounds (Dec 30) |
+| B2 | 33.64 mm, on the coupling's body | The body's diameter (Dec 30) | 1 (3) | The coupling's size. Not needed (Dec 30) |
+| B3 | 20 mm, on the fitting below the coupling | Its diameter (Dec 30) | 1 (3) | Not needed (Dec 30) |
 | B4 | Ø18 mm, on the hose's crimped end | The hose's diameter at its fitting | 1 (3) | The hose's size |
 | C1 | 144 mm, along the top of a base rail | From the blue cabinet's front face to the rail's front end | 13 (12) | The cabinet's face is 148 mm behind the axis, so the rail ends 148 − 144 = **4 mm behind the axis**: the sheet's "ends about 4 mm behind the axis" |
 | C2 | The blue panel behind the rail | The blue cabinet's front face, sitting on the rails | 12 (11) | Its underside, 134 mm up, is the rails' top, 134 mm up |
@@ -52,7 +59,8 @@ brackets.
   Mark A. So the 246 mm was presumably taken to the concrete, which leaves 23.0 mm under the cap and 18.1 mm under the
   lower clamp (`readings.md`, change 2). The support plate can stand on the concrete under the cone without a window
   in the mat, if the plate stops short of the mat's edge. The plate runs 225 mm to the left of the axis and 76 mm to
-  the front. Audrey should confirm both points (question 5).
+  the front. **Audrey confirmed the first point on Dec 30:** every height at Mark A, the 246 included, is to the
+  concrete. Where the mat starts is still open (question 5).
 - **F3's "6.603 m" is very likely 1.603 m, as `readings.md` guessed.**
   - In E, the wall is 8 in (203 mm) concrete block. Counting courses in the room's corner gives about 13 from the
     floor to the ceiling, about 2.6-2.7 m.
@@ -70,22 +78,33 @@ brackets.
   - Seen from the front, both run down and to the right (+x), and the loop's far leg is 166 mm from the axis. The
     hoses fill the band from about 66 to 184 mm right of the axis, from the couplings down to near the floor.
   - Nothing seen heads back toward the clamp bracket's spot at the back right (53 mm right, 53 mm back).
-  - A front view can't show how far the hoses spread front to back, though. The model assumed ±28 mm. One photo from
-    the right side, or from above, would settle it (question 6).
+  - A front view can't show how far the hoses spread front to back. **Audrey answered on Dec 30:** the closer hose
+    hangs in the plane through the axis (on the 0° line), and the other one is inside the stay-out zone below.
+- **The stay-out zone (Audrey, Dec 30).** Everything right of the coupling's closest edge, x 66 mm, from the couplings
+  down to the floor, is out of bounds. It's too tight and too messy to use. That replaces the hoses' path as the
+  limit, so the other hose numbers aren't needed.
 - **What that means for the catalog cup, layout L2** (`catalog/clamp_ur.py`: the toggle's hinge at the back, the pot
-  out to the left):
-  - **The support's post and the plate's right end are in the hoses' path** (`readings.md`, change 4). The hose's
-    first leg drops at 66 mm or more, and the post spans x 64-80 mm on the 0° line. The fix in `readings.md` stands:
-    the V stop goes on the bracket's upright and the plate is cut back to about x 55. That leaves at least 11 mm to
-    the coupling's closest edge, and more to the hose, which hangs under the coupling's middle.
-  - **The upper clamp's band** (112 mm across, so 56 mm from the axis) stays at least 10 mm clear of the couplings
-    and hoses.
-  - **Nothing of the cup or the support reaches past x 80.** So the loop's outer part, out to about 184 mm, matters
-    only for a base or a reach from the right: the right rail is at 205 mm, so the loop nearly fills the floor on that
-    side. The left side stays free, as `readings.md` concludes.
+  out to the left). Each part's reach to the right, from the CAD (`catalog/cad_k.py`), against the zone's edge at
+  65.97 mm:
+
+  | Part | Reaches to x | Against the zone |
+  |---|---:|---|
+  | adapter, spool, cap, gaskets | 45.5 | 20.5 mm clear |
+  | both 3 in clamps, with their hinges on the right as drawn | 60.0 | 6.0 mm clear |
+  | support: clamp bracket (at 45°) | 64.3 | 1.7 mm clear |
+  | support: post with the V stop | 80.0 | 14.0 mm in |
+  | support: slide plate | 80.0 | 14.0 mm in |
+
+  - **The cup is clear.** Point the lower clamp's wing nut to the front, so its hinge goes to the back instead of
+    6 mm from the zone.
+  - **The support isn't yet.** The fix in `readings.md` stands: put the V stop on the bracket's upright, and cut the
+    plate back to about x 55. Also turn the bracket from 45° to about 60°, which brings it to x 50, 16 mm clear.
+  - **The upper clamp's band** (112 mm across, so 56 mm from the axis) stays 10 mm clear of the coupling.
+  - **Nothing can come in from the right.** No arm base, reach or stand goes in the zone, so the arm reaches the cup
+    from the left or the front. The left side stays free, as `readings.md` concludes.
 - **The rails sit off-center.** The left rail is 460 mm from the axis and the right one 205 mm. That adds up to 665 mm,
   within 5 mm of the 670 mm between the feet (D1), so the 460 and 205 may be to the rails' inside faces rather than
-  their centers (question 7). Either way, the cone sits about 128 mm right of the midpoint between the rails, which
+  their centers (question 7, still open). Either way, the cone sits about 128 mm right of the midpoint between the rails, which
   leaves the room on the left, where the pot slides out.
 - **A rail's front end (C).** The rail is a closed blue section with a leveling foot on a gray block at its side.
   `readings.md` (item 6) asks for a photo of the left rail's front end, to see how the support could be tied to it
@@ -99,20 +118,31 @@ brackets.
 
 ## Questions for Audrey
 
-These matter for the design:
+Her answers came on 2026-12-30, in a comment on PR 647. They are quoted or summarized below. She also mentioned a photo of the hoses for later, but no attachment came through.
 
 1. **A3, 70.145 mm:** from the axis to what? The lowest point of the coupling's metal, the hose, or something else?
+   - *Answer:* the horizontal distance from the axis to the hose's closest edge, at a point that isn't on the tube's
+     largest diameter. It was a step toward the 65.97: with the hose's axis and the diameters, it gives how far the
+     closest edge is to the right of the axis. "This number is now irrelevant."
 2. **B1, 63 mm, with the arrow down:** from where to where? Is it the KF face (the flange's bottom face) down to the
    bottom of the coupling's metal?
+   - *Answer:* yes. But stay out of that space entirely: "Too tight a space to be useful."
 3. **B2 and B3, 33.64 and 20 mm:** across each part (a diameter) or along it (a length)?
+   - *Answer:* diameters, not needed.
 4. **A1, 166 mm:** to the near or the far side of the hose, and at about what height?
+   - *Answer:* the near side. Not needed: "we won't be trying to go over there because it's too messy an area."
 5. **The mat and the 246 mm:** was the 246 to the concrete at Mark A? And how far in front of Mark A does the mat
    start, straight ahead and 225 mm to the left (where the support plate's front corners would be)?
+   - *Answer:* yes. "All height measurements, including the 246mm, associated with mark A are to the concrete.
+     Please adjust for the mat accordingly." **Still open:** where the mat starts.
 6. **One photo of the hoses from the right side or from above,** showing how far they spread front to back, with a
    tape on the floor along the 0° line.
+   - *Answer:* "The closer hose is in plane with the axis. The other is in the stay out zone." The photo didn't come
+     through, and isn't needed now.
 7. **The rails' 460 and 205 mm:** to each rail's inside face, or its center?
+   - **Still open.**
 
-Smaller points:
+Smaller points, **still open**:
 
 8. Is E3's copper line a ground wire or a gas line?
 9. Is E6 the touchscreen the sheet means by "not yet installed"?

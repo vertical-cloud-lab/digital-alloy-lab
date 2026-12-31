@@ -8,6 +8,10 @@ at the machine, each with the picture guide that shows where the tape or caliper
 visit2_guides.py, kf_clamp_guide.py and kf_spares_guide.py). Item numbers are the current full sheet's. Its two
 sketches are 3-D renders of scene3d.py's model, drawn to read in black and white. It is laid out as HTML with the
 full sheet's styles and printed with headless Chrome.
+
+Updated with Audrey's answers of 2026-12-30: Q1 and Q7 are marked answered in place, so notes on a printed copy still
+match; item 1 (the hoses) is done, since everything right of the couplings is out of bounds (S2 shows the zone); and
+item 4 moves up beside item 8, since the cup is off now and both may be stored with it (Sterling, PR 647).
 """
 
 import shutil
@@ -135,8 +139,7 @@ def close_sketch():
           (pv.merge([S.ring_floor(-210, 0, -140, 125, z=face - 130, w=4)]), (0.30, 0.18, 0.40), 1.0)]
     for xq in (0.0, Sp["x0"]):                                                                             # Q2
         ex.append((S.arrow((xq, -Sp["half_w"] - 6, 12), (xq, wy + 6, 12), r=2.2), (0.30, 0.30, 0.30), 1.0))
-    ex.append((S.arrow((S.COUPLING["x"] + 30, -70, 90), (S.COUPLING["x"] + 30, 70, 90), r=2.6, both=True),
-               (0.12, 0.28, 0.55), 1.0))                                                                  # 1: spread?
+    ex.append((S.stay_out_zone(), (0.12, 0.12, 0.12), 0.50, dict(edges=True, ambient=0.6)))           # Dec 30
     cam = ((-1250, -1250, 1000), (-170, 40, 110), (0, 0, 1))
     rail_front = S.box(M["rail_left_x"] - 20, M["rail_left_x"] + 20, M["rail_front_y"], 110, M["rail_bot"],
                        M["rail_top"])
@@ -152,9 +155,8 @@ def close_sketch():
     ax = fig.add_axes([0, 0, 1, 1])
     S.show(ax, v, crop=(0, 0, 1600, 1000))
     _lab3(ax, v, (-560, wy - 5, 10), "walkway", (-10, 45), color="#7b1f17", fs=5.4)
-    _tag3(ax, v, (S.COUPLING["x"] + 30, 0, 90), "1", (120, -60), "#1b4f8a")
-    _lab3(ax, v, (S.COUPLING["x"] + 30, 70, 90), "hoses: spread\nfront to back?", (200, -150), color="#1b4f8a",
-          fs=5.2)
+    _lab3(ax, v, (S.STAY_OUT["x1"], S.STAY_OUT["y0"], 150), "stay-out zone (Dec 30):\nright of the couplings,\n"
+          "down to the floor", (150, -120), color="#222", fs=5.0)
     _tag3(ax, v, (-300, 0, 26), "2b", (-110, -20), "#1e5631")
     _tag3(ax, v, (Sp["x0"] + 40, -Sp["half_w"], 2), "3", (-140, 90), "#7d4e0f")
     _lab3(ax, v, (Sp["x0"] + 40, -Sp["half_w"], 2), "the plate's floor: 225 left\nto 55 right, 152 deep",
@@ -174,24 +176,22 @@ def close_sketch():
 
 # (#, title, how, tool, guide, blanks)
 QUICK = [
-    ("Q1", "Was the 246 mm (floor to the KF face) to the bare concrete?", "yes / no"),
+    ("Q1", "Was the 246 mm (floor to the KF face) to the bare concrete? <i>Answered Dec 30: yes, every height at "
+     "Mark A is to the concrete.</i>", None),
     ("Q2", "Where does the mat start: how far in front of Mark A, straight ahead and 225 mm to the left?",
      "ahead / 225 left"),
     ("Q3", "F3: is the atomizer 1.603 m tall (written as 6.603)?", "height"),
     ("Q4", "F2: \"use distance to wall of enclosure from above\": which distance is that?", "distance / to what"),
     ("Q5", "F7: the knob is 7 cm back: back from the chamber's front face?", "yes / from what"),
     ("Q6", "Does the cone ever swing out? If it does, which way? (If not, item 10 is done.)", "no / which way"),
-    ("Q7", "The photos' tapes (photo questions 1-4): A3, 70.145: from the axis to what (the coupling's metal, the "
-     "hose)? B1, 63, arrow down: from where to where (the KF face to the coupling's bottom?)? B2 and B3, 33.64 and "
-     "20: across or along? A1, 166: to the near or the far side of the hose, and how high?", "A3 / B1 / B2, B3 / A1"),
+    ("Q7", "The photos' tapes (photo questions 1-4). <i>Answered Dec 30: A3 was a step toward the 65.97; B1 is the "
+     "KF face to the coupling's bottom; B2 and B3 are diameters; A1 is to the hose's near side. None is needed: "
+     "everything right of the couplings, down to the floor, is out of bounds.</i>", None),
     ("Q8", "The rails' 460 and 205: to their inside faces or their centers? Is E3's copper line ground or gas? Is "
      "E6 the touchscreen? (photo questions 7-9)", "rails / E3 / E6"),
 ]
 
 MACHINE = [
-    ("1", "The hoses from the side", "One photo of the hoses from the right side or from above, with a tape on the "
-     "floor straight right from Mark A: how far they spread front to back.", "phone, tape", "photo_key_2026-12-29.jpg",
-     MS.blanks("photo no. / spread front-back")),
     ("2b", "The floor's flatness at Mark A", "Lay the level on the concrete across Mark A, left-right and "
      "front-back. The largest gap under it, and where: slide drill bits under it as feeler gauges, and write the "
      "biggest that fits. Any cracks within 300 mm of A.", "level, drill bits", "",
@@ -208,8 +208,11 @@ MACHINE = [
     ("7", "The side port (at 0°)", "From the axis to its end (CAD: 48, from a photo), and its underside above the KF "
      "face (CAD: 12.4 ± 3; the KF clamp must fit under it).", "calipers", "",
      MS.blanks("axis to end / underside above face")),
-    ("8", "The KF clamp", "Its stamp, and its width up and down at the hinge and at the wing nut.", "calipers",
-     "kf_clamp_guide.png", MS.blanks("stamp", "hinge / nut")),
+    ("8", "The KF clamp", "Its stamp, and its width up and down at the hinge and at the wing nut. The cup is off "
+     "now, so the clamp may be stored with it.", "calipers", "kf_clamp_guide.png", MS.blanks("stamp", "hinge / nut")),
+    ("4", "The centering ring (the cup is off now)", "It may be stored with the cup. Its bore, across the O-ring and "
+     "the O-ring's thickness, and any stamp.", "calipers", "centering_ring_guide.png",
+     MS.blanks("bore", "O-ring: across / thick")),
     ("14", "The ultrasonic tower and its cable", "The tower's outer end: left of Mark A, forward (-) or back (+), "
      "height; its lowest point; where the cable and air hose go (the cable's low point, 620, is done).", "tape",
      "ultrasonic_tower_guide.png", MS.blanks("outer end: left / fwd-back / up", "lowest", "cable goes to")),
@@ -226,8 +229,6 @@ MACHINE = [
      "the left, from the door out to 2 m, and on the right, from the hoses out to the wall (sketch): the free floor "
      "and what's there or above it (the door's swing, the tower's cable, a pump, outlets, the red switch).",
      "tape", "measured_plan.png", MS.blanks("left: free W × D / what's there", "right: free W × D / what's there")),
-    ("4", "The centering ring (only when the cup is off, with Gage)", "Its bore, across the O-ring and the O-ring's "
-     "thickness, and any stamp.", "calipers", "centering_ring_guide.png", MS.blanks("bore", "O-ring: across / thick")),
     ("5", "Spare KF parts in the cabinet", "What, how many, stamps; a blank's OD and a ring's bore.", "calipers",
      "kf_spares_guide.png", MS.blanks("what / how many", "OD / bore")),
     ("17", "Melt rate, from a run log (at a desk)", "A normal run's alloy and charge, and the time from opening the "
@@ -236,7 +237,8 @@ MACHINE = [
 
 
 def table_quick():
-    rows = "".join(f'<tr><td class="n">{n}</td><td>{q}</td><td class="blk">{MS.blanks(b)}</td></tr>'
+    rows = "".join(f'<tr><td class="n">{n}</td><td>{q}</td><td class="blk">'
+                   + (MS.blanks(b) if b else '<span style="color:#666">answered</span>') + '</td></tr>'
                    for n, q, b in QUICK)
     return ('<table class="t"><colgroup><col style="width:5%"><col style="width:67%"><col style="width:28%">'
             '</colgroup><tr><th>#</th><th>Question (from the Dec 29 notes and photos)</th><th>Answer</th></tr>'
@@ -254,14 +256,14 @@ def table_machine(items):
             '<th>Tool</th><th>Guide</th><th>Readings (mm)</th></tr>' + "".join(rows) + "</table>")
 
 
-def html(split=6):
+def html(split=7):
     s1, s2 = room_sketch(), close_sketch()
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{MS.CSS}
 td.tool code {{ font-size: 6.1pt; word-break: break-all; }}
 </style></head><body>
 <h1>Atomizer collection cup: what's left to measure after Dec 29</h1>
 <div class="sub">CB 154, the AMAZEMET rePowder, for <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647">PR 647</a>.
-Audrey's Dec 29 readings are in <code>robot/readings.md</code> and her photos in <code>robot/photo_readings_2026-12-29.md</code>.
+Audrey's Dec 29 readings and Dec 30 answers are in <code>robot/readings.md</code>, and her photos in <code>robot/photo_readings_2026-12-29.md</code>.
 This sheet has only what's still open. Item numbers are the full sheet's (<code>robot/measuring_sheet.pdf</code>). Each line's
 guide, in <code>{G}</code>, shows where the tape or calipers go: print it or open it on a phone. Distances in mm from
 Mark A (the floor under the cone's axis); left and right as you face the machine.</div>
@@ -272,13 +274,14 @@ Mark A (the floor under the cone's axis); left and right as you face the machine
 use compressed air near it (metal powder). Wear nitrile gloves.</li>
 <li><b>New since Dec 29:</b> nothing fixed may stand more than 400 mm in front of Mark A (the walkway), and we avoid
 drilling the floor. So the arm's base moves beside the atomizer (F1), and the support under the cup gets tied to the
-left rail (item 6).</li>
+left rail (item 6). <b>Since Dec 30:</b> every height is to the concrete, and the area right of the couplings is out of
+bounds, down to the floor, so item 1 (the hoses) is done.</li>
 <li><b>Photograph every reading</b> with the tape or calipers in the picture, and post the photos on PR 647.</li>
 <li><b>Tools:</b> 5 m tape, 150 mm calipers, multimeter, phone, flashlight; a few drill bits will do as feeler gauges.</li>
 </ul></div>
 <div class="row">
 <div class="fig" style="flex:1">{s1}<b>S1</b> The room in 3-D, seen from the operator's side: F1, where to look for the arm's base; 14, the ultrasonic tower (estimated); dotted, S2's area.</div>
-<div class="fig" style="flex:1">{s2}<b>S2</b> Close up at Mark A, in 3-D from the front left: 2b, the level both ways; 3, the support plate's floor; 16, where the toggle opens; 6, the left rail's front end; 1, the hoses.</div>
+<div class="fig" style="flex:1">{s2}<b>S2</b> Close up at Mark A, in 3-D from the front left: 2b, the level both ways; 3, the support plate's floor; 16, where the toggle opens; 6, the left rail's front end; gray box, the stay-out zone (Dec 30).</div>
 </div>
 <h2>Quick answers: no tools needed</h2>
 {table_quick()}
@@ -287,7 +290,7 @@ left rail (item 6).</li>
 <div class="pb"></div>
 {table_machine(MACHINE[split:])}
 <h2 class="gray">Not needed any more</h2>
-<div class="small">Dec 24 items 6 (the cone flange's OD, measured anyway: 74.0, 73.71, 73.7), 14 (the lid station), 16
+<div class="small">Item 1 (the hoses): done Dec 30, since everything right of the couplings is out of bounds. Dec 24 items 6 (the cone flange's OD, measured anyway: 74.0, 73.71, 73.7), 14 (the lid station), 16
 and 17 (the sensor mounts): the twist collar's only. Item 9's dial-indicator test: the face is "mostly level", which will
 do. Item 10, if the cone never swings (Q6). O1-O8: only for repairing the stock cup.</div>
 <div class="small" style="margin-top:4px">Generated by <code>atomizer-collection-cup/robot/measuring_sheet_visit2.py</code>.

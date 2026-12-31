@@ -6,7 +6,8 @@ measuring sheet.
 <folder> holds the five photos unzipped from atomizer_measurements.zip, posted on PR 647 on 2026-12-30
 (https://github.com/user-attachments/files/36991565/atomizer_measurements.zip): 8176, 8177, 8178, 8180 and 8182.jpg.
 The photos aren't committed; this figure, at a reduced size, is. photo_readings_2026-12-29.md says what each
-reading means, how it turns into the numbers on her annotated sheet, and what it changes.
+reading means, how it turns into the numbers on her annotated sheet, and what it changes, with her answers of
+2026-12-30 to what the photos left open. The labels below are printed, not drawn: the figure shows only the badges.
 
 Item numbers are the current sheet's (measuring_sheet.pdf, catalog cup), with the Dec 24 sheet's (the one she
 annotated, commit 4b624328) in brackets. Positions are pixels in each photo scaled to 1200 px across a portrait photo
@@ -32,17 +33,17 @@ TAPE, MACHINE, ROOM = "#c0392b", "#1f5fa8", "#7d3c98"     # a taped reading; a p
 # photo_readings_2026-12-29.md
 PHOTOS = {
     "A": ("8176", "A · 8176: the couplings and Mark A", [
-        (948, 452, None, TAPE, "166 mm: the axis to the far leg of the hose loop"),
+        (948, 452, None, TAPE, "166 mm: the axis to the near side of the hose loop's far leg"),
         (745, 598, None, TAPE, "65.97 mm: the axis to the coupling's closest edge"),
-        (418, 690, None, TAPE, "70.145 mm: the axis to ... (a question)"),
+        (418, 690, None, TAPE, "70.145 mm: the axis to the hose's edge, a step toward the 65.97"),
         (300, 1150, (378, 1152), MACHINE, "Mark A, midway between the flange-edge marks"),
         (1090, 1040, (1050, 1000), MACHINE, "the hoses, down to near the floor and out to the right"),
         (1010, 1430, (1080, 1500), MACHINE, "the anti-static mat"),
     ]),
     "B": ("8177", "B · 8177: the coupling, close up", [
-        (250, 560, (338, 652), TAPE, "63 mm, with an arrow pointing down"),
-        (900, 640, None, TAPE, "33.64 mm, on the coupling's body"),
-        (420, 990, None, TAPE, "20 mm, on the fitting below it"),
+        (250, 560, (338, 652), TAPE, "63 mm: the KF face down to the coupling's bottom"),
+        (900, 640, None, TAPE, "Ø33.64 mm: the coupling's body"),
+        (420, 990, None, TAPE, "Ø20 mm: the fitting below it"),
         (1060, 1000, (980, 1075), TAPE, "Ø18 mm: the hose at its fitting"),
     ]),
     "C": ("8180", "C · 8180: a base rail, from above", [

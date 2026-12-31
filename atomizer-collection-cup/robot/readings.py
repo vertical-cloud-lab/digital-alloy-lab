@@ -9,7 +9,9 @@ machine), from Mark A, the floor under the cone's axis; heights above the floor 
 
 Visit 1: Audrey Christiansen, Dec 29 (Provo time), on the Dec 24 printout (the twist collar's sheet, commit 4b624328),
 annotated in blue and posted on PR 647 on 2026-12-30 UTC. Her photos came separately (atomizer_measurements.zip);
-photo_readings_2026-12-29.md reads them, and what they settle is folded in below.
+photo_readings_2026-12-29.md reads them, and what they settle is folded in below. Her answers to the questions
+the photos left open came on 2026-12-30 (ANSWERS below): stay out of everything right of the couplings, from the
+couplings down to the floor, and every height at Mark A is to the concrete.
 """
 
 import json
@@ -93,6 +95,23 @@ VISIT1 = [
     ("F7", "F7", "The big red switch", "about 0.97 m back, 1.2 m left, 0.51 m up", "-"),
 ]
 
+# Her answers of Dec 30 to the photo questions (photo_readings_2026-12-29.md): (no., question, answer)
+ANSWERS = [
+    ("1", "A3, 70.145 mm: from the axis to what?", "the hose's closest edge, at a point off the tube's largest "
+     "diameter: a step toward the 65.97, which is the number to use. Not needed"),
+    ("2", "B1, 63 mm, arrow down: from the KF face to the coupling's bottom?", "yes; but stay out of that space "
+     "entirely (\"too tight a space to be useful\")"),
+    ("3", "B2 and B3, 33.64 and 20 mm: across or along?", "diameters; not needed"),
+    ("4", "A1, 166 mm: to the hose's near or far side?", "the near side, so the loop's far leg spans 166-184 mm. "
+     "Not needed: \"too messy an area\" to go to"),
+    ("5", "Was the 246 mm to the concrete? Where does the mat start?", "yes: every height at Mark A is to the "
+     "concrete; \"adjust for the mat accordingly\". Where the mat starts: still open"),
+    ("6", "A photo of the hoses from the side or above", "the closer hose hangs in the plane through the axis (the "
+     "0° line); the other is in the stay-out zone. The photo didn't come through, and isn't needed now"),
+    ("7", "The rails' 460 and 205: inside faces or centers?", "still open"),
+    ("8, 9", "E3's copper line: ground or gas? E6: the touchscreen?", "still open"),
+]
+
 # The readings as numbers (mm), for the checks and the plan
 M = dict(
     face_to_floor=246.0, mat_t=8.86, walkway_y=-400.0, lane_w=670.0,
@@ -106,10 +125,35 @@ M = dict(
     outlet=(-1100.0, 1150.0, 400.0), red_switch=(-1200.0, 970.0, 510.0),
     knob=dict(x=-180.0, y_back_of_front=70.0, above_underside=980.0),
     door_swing_r=300.0,
+    # Dec 30: the stay-out zone is right of the coupling's closest edge, from the couplings down to the floor
+    stay_out_x=65.97, coupling_bot_below_face=63.0, hose_near_x=166.0, hose_d=18.0,
 )
 
 
 # ------------------------------------------------------------------------------------------------- checks
+def _bracket_max_x(deg, r=None):
+    """The clamp bracket's upright (a flat bar on edge, its thickness radial) at deg: its farthest point in +x."""
+    S = K.SUPPORT
+    r = S["bracket_r"] if r is None else r
+    w, t = S["bracket"]
+    a = math.radians(deg)
+    return r * math.cos(a) + t / 2 * abs(math.cos(a)) + w / 2 * abs(math.sin(a))
+
+
+def stay_out_reach():
+    """How far right (+x) each part of the catalog cup and the robot's support reaches, against the stay-out zone's
+    edge (Audrey, Dec 30: right of the coupling's closest edge, from the couplings to the floor). The same numbers as
+    the CAD's bounding boxes (catalog/cad_k.py: 45.5, 60.0, 64.3, 80.0, 80.0)."""
+    S = K.SUPPORT
+    x = M["stay_out_x"]
+    rows = [("adapter, spool, cap, gaskets", K.TC.flange_od / 2),
+            ("both 3 in clamps, hinges on the right as drawn", K.CLAMP3["od"] / 2 + 4.0),   # the hinge's Ø8 pin block
+            (f"support: clamp bracket (at {S['bracket_deg']:.0f}°)", _bracket_max_x(S["bracket_deg"])),
+            ("support: post with the V stop", S["post_x"] + S["post"][0] / 2),
+            ("support: slide plate", S["x1"])]
+    return dict(rows=[(n, r, x - r) for n, r in rows], bracket60=_bracket_max_x(60.0), plate_cut=55.0)
+
+
 def checks():
     c = {}
     # the cup's height: the face over the bare concrete, or over the mat if the mat runs under the cup
@@ -127,6 +171,7 @@ def checks():
     a = math.radians(S["bracket_deg"])
     c["bracket_xy"] = (S["bracket_r"] * math.cos(a), S["bracket_r"] * math.sin(a))
     c["band_gap"] = M["coupling_r"] - K.CLAMP3["od"] / 2
+    c["reach"] = stay_out_reach()
     c["coupling_r_cad"] = R.MACHINE["couplings"]["r_in"]
     c["coupling_halfw_cad"] = R.MACHINE["couplings"]["y_half"]
     # the cabinet: how far back anything of the cup and support reaches (the bracket, the toggle's hinge at the back)
@@ -197,6 +242,7 @@ def plan(c):
               (S.box(f1r[0], f1r[1], f1r[2], f1r[3], S.MAT["t"] + 0.5, S.MAT["t"] + 1.5), (0.55, 0.70, 0.90), 0.45),
               (arc.tube(radius=6), S.PURPLE, 1.0)]
     room_x += [(m, (0.78, 0.16, 0.13), 0.9) for m in xs]
+    room_x.append((S.stay_out_zone(), (0.86, 0.13, 0.10), 0.32, dict(edges=True, ambient=0.6)))   # Dec 30
     cam = ((-1500, -3900, 2900), (-560, 60, 260), (0, 0, 1))
     solid = ("floor", "mat", "markA", "markA_line", "walkway", "walkway_line", "rails", "feet", "wall_base",
              "tape670")
@@ -210,16 +256,16 @@ def plan(c):
     dims = []
     cz = M["face_to_floor"] - 30
     d_cpl, m_cpl = S.dim((0, -60, 3), (M["coupling_r"], -60, 3), (0, 0, 0), r=1.6)
-    d_far, m_far = S.dim((0, -140, 3), (184.0, -140, 3), (0, 0, 0), r=1.6)
     d_rl, m_rl = S.dim((0, 20, 3), (M["rail_left_x"] + 20, 20, 3), (0, 0, 0), r=1.6)
     d_wk, m_wk = S.dim((-300, 0, 12), (-300, wy, 12), (0, 0, 0), r=1.6)
     d_cab, m_cab = S.dim((-330, 0, 3), (-330, M["cabinet_front_y"], 3), (0, 0, 0), r=1.6)
     d_face, m_face = S.dim((-62, 0, 0), (-62, 0, M["face_to_floor"]), (0, 0, 0), r=1.6)
     lines = [S.box(-62.5, -61.5, -0.5, 0.5, 0, 1)]
-    for m in (d_cpl, d_far, d_rl, d_wk, d_cab, d_face):
+    for m in (d_cpl, d_rl, d_wk, d_cab, d_face):
         dims.append((m, S.hexc((0.75, 0.10, 0.10)), 1.0))
     guide = [S.cyl((0, 0, 3), (0, 0, M["face_to_floor"] - 2), 0.8, res=8)]       # the axis, A up to the face
-    close_x = dims + [(plate, S.hexc((0.66, 0.42, 0.11)), 1.0), (pv.merge(guide), (0.2, 0.2, 0.2), 0.6)]
+    close_x = dims + [(plate, S.hexc((0.66, 0.42, 0.11)), 1.0), (pv.merge(guide), (0.2, 0.2, 0.2), 0.6),
+                      (S.stay_out_zone(), (0.86, 0.13, 0.10), 0.30, dict(edges=True, ambient=0.6))]
     cam2 = ((620, -1350, 820), (-90, 10, 120), (0, 0, 1))
     v2 = S.render(parts, cam2, highlight=("hoses", "couplings", "side_port"),
                   solid=solid + ("cone_flange",),
@@ -232,8 +278,8 @@ def plan(c):
     bx = fig.add_axes([0.56, 0.035, 0.44, 0.85])
     S.show(ax, v1, crop=(0, 30, 1500, 1000))
     S.show(bx, v2, crop=(40, 60, 1200, 1000))
-    fig.text(0.01, 0.975, "The atomizer and the floor around it, measured Dec 29", fontsize=19, fontweight="bold",
-             va="top")
+    fig.text(0.01, 0.975, "The atomizer and the floor around it, measured Dec 29 (with Audrey's answers of Dec 30)",
+             fontsize=19, fontweight="bold", va="top")
     fig.text(0.01, 0.935, "3-D from the CAD. Solid: what was measured; see-through: the rest of the machine. The cup "
              "was off. Distances in mm from Mark A, the floor under the cone's axis.", fontsize=11.5, va="top",
              color="#333")
@@ -248,7 +294,8 @@ def plan(c):
     S.note(ax, v1, ((f1r[0] + f1r[1]) / 2, (f1r[2] + f1r[3]) / 2, 12), "F1 on the right", (0, -120),
            color=B_, fs=11, weight="bold")
     S.note(ax, v1, (900, -1000, 9), "mat, 8.86 mm\n(edges estimated)", (10, 0), color=K_, fs=10.5)
-    S.note(ax, v1, (S.HOSE_FAR, 0, 60), "hoses, 66-184 right of A", (190, -40), color=K_, fs=10.5)
+    S.note(ax, v1, (S.STAY_OUT["x1"], S.STAY_OUT["y0"], S.STAY_OUT["z1"] / 2), "stay-out zone (Dec 30)", (190, -70),
+           color=R_, fs=10.5, weight="bold")
     S.note(ax, v1, (S.DOOR["x"] - 212, S.DOOR["y1"] - 212, 2), "the side door\nswings ~300", (-140, 40), color=P_,
            fs=10.5)
     S.callout(ax, v1, (-600, 0, 610), "ultrasonic tower\n(estimated)", (690, 225), color=P_, fs=10.5, ha="right")
@@ -260,7 +307,6 @@ def plan(c):
     S.note(ax, v1, (M["wall_right_x"], 600, 160), "right wall, 1.73 m", (-60, -60), color=K_, fs=10)
     # the close-up
     for (m, t, d, col) in ((m_wk, "400 to the walkway", (-150, 10), R_), (m_cpl, "66 to the coupling", (150, 40), R_),
-                           (m_far, "184 to the hose's far side", (130, 60), R_),
                            (m_rl, "460 to the left rail", (-60, 45), R_), (m_cab, "148 to the cabinet", (-150, -10), R_),
                            (m_face, "246: floor to KF face", (-170, -95), R_)):
         S.note(bx, v2, m, t, d, color=col, fs=11, weight="bold")
@@ -268,15 +314,17 @@ def plan(c):
            fs=10.5)
     S.note(bx, v2, (40, 0, M["face_to_floor"] + 20), "side port, at 0°", (110, -60), color=K_, fs=10.5)
     S.note(bx, v2, (S.COUPLING["x"], 0, 230), "coupling", (110, -10), color=K_, fs=10.5)
-    S.note(bx, v2, (S.HOSE_FAR, -4, 110), "hose (path from photo A)", (60, 60), color=K_, fs=10.5)
+    S.note(bx, v2, (S.STAY_OUT["x1"], S.STAY_OUT["y0"], 200), "stay-out zone (Dec 30): right of 66,\nfrom the "
+           "couplings down to the floor;\nboth hoses are in it", (90, 70), color=R_, fs=10.5, weight="bold")
     S.note(bx, v2, (sup["x0"], 0, 2), "the robot support's floor,\ncut back to 55", (-40, 120), color="#8a5a12",
            fs=10.5)
     S.note(bx, v2, (350, -330, 9), "mat (edge estimated)", (60, 40), color=K_, fs=10.5)
     S.note(bx, v2, (0, -95, 1), "Mark A", (-20, 175), color=R_, fs=12, weight="bold")
     fig.text(0.01, 0.012, "robot/readings.py with robot/scene3d.py. Measured Dec 29: the walkway, Mark A, the couplings, "
              "the hose loop, the side port's angle, the chamber's front, the cabinet, the rails, the walls, the door's "
-             "swing.\nEstimated: the machine above the chamber's underside, the hoses' path, the mat's edges, the "
-             "tower. The left wall (3.685 m) is beyond the picture.", fontsize=9, color="#555", va="bottom")
+             "swing. Dec 30: heights are to the concrete; the stay-out zone (red).\nEstimated: the machine above the "
+             "chamber's underside, the hoses' path, the mat's edges, the tower. The left wall (3.685 m) is beyond the "
+             "picture.", fontsize=9, color="#555", va="bottom")
     OUT_IMG.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_IMG, dpi=125, facecolor="white")
     plt.close(fig)
@@ -298,7 +346,8 @@ def write_md(c):
     w("## Visit 1: Audrey Christiansen, Dec 29, on the Dec 24 printout\n")
     w("The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current "
       "sheet's; both are given. Her photos, posted separately, are read in "
-      "[`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md); what they settle is folded in here.\n")
+      "[`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md); what they settle is folded in here, with "
+      "her answers of Dec 30 to the questions they left open ([below](#her-answers-dec-30)).\n")
     w("![measured plan](out/img/measured_plan.png)\n")
     w("### What changes\n")
     w(f"1. **The walkway: nothing fixed may stand more than 400 mm in front of Mark A.** The arm's pedestal planned "
@@ -307,34 +356,41 @@ def write_md(c):
       f"{-min(r[3] for r in c['bases'] if r[0] in ('left', 'right')):.0f} mm out with their pot stands. "
       + (f"Inside the line: {', '.join(r[0] for r in inside)}. " if inside else "") +
       "The base needs a new study. Beside the atomizer on the left looks likeliest: the pot already slides out to "
-      "the left, and the right side has the hoses. It needs the free floor there measured (F1 again), and a "
+      "the left, and the right side is out of bounds (change 4). It needs the free floor there measured (F1 again), and a "
       "pedestal held by ballast or a frame, since the floor shouldn't be drilled (F4). By hand nothing changes: the "
       "pot slides about 170 mm forward, inside the 400.\n")
-    w(f"2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. The photos show Mark A "
-      f"taped on bare concrete, with the mat's edge in front of it and to its right, so the 246 is most likely to "
-      f"the concrete. That leaves {cc['cap']:.1f} mm under the cap and {cc['lowest']:.1f} mm under the lower clamp. "
-      f"Even if the 8.86 mm mat did run under the cup, the floor would be {cm['face']:.1f} mm down, leaving "
-      f"{cm['cap']:.1f} and {cm['lowest']:.1f} mm. The cup needs 8 mm under the lower clamp (the 3 mm drop "
-      f"plus 5 for the floor), so it fits from a {c['min_face']:.0f} mm face height up. The longest adapter that "
-      f"would still fit is {cc['max_L']:.0f} mm on the concrete, {cm['max_L']:.0f} mm on the mat; the one we'd buy "
-      f"is 107.88.\n")
+    w(f"2. **The cup still fits: {cc['cap']:.1f} mm under the cap, {cc['lowest']:.1f} mm under the lower clamp.** "
+      f"The KF face is 246 mm above the concrete: every height Audrey took at Mark A is to the concrete (her answer "
+      f"of Dec 30), and the photos show Mark A on bare concrete. The cup needs 8 mm under the lower clamp (the 3 mm "
+      f"drop plus 5 for the floor), so it fits from a {c['min_face']:.0f} mm face height up. The longest adapter that "
+      f"would still fit is {cc['max_L']:.0f} mm; the one we'd buy is 107.88. **Adjusting for the mat:** where the "
+      f"8.86 mm mat lies, the floor is that much higher, which leaves {cm['cap']:.1f} mm under the cap and "
+      f"{cm['lowest']:.1f} mm under the lower clamp. By hand, the pot comes down until its lower clamp sits on the "
+      f"concrete, {cc['lowest']:.0f} mm down; as it comes forward, lift it over the mat's edge rather than push it "
+      f"into the edge.\n")
     w(f"3. **The robot's support plate stands on the concrete, clear of the mat.** Its top must be 3 mm under the "
-      f"lower clamp: a plate {cc['plate']:.1f} mm thick on the concrete at 246 ({cm['plate']:.1f} mm if it had to "
-      "sit on the mat, which would let it rock and sink). It reaches 225 mm left of the axis and 76 mm forward, so "
-      "it has to stop short of the mat's edge, or the mat gets trimmed. To hold it without drilling (F4), tie it to "
-      "the left rail. The 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin for 15.1 mm: it needs 5/8 in faced "
-      "down, or a shim.\n")
-    w(f"4. **The hoses hang where the support's post stands.** The couplings' closest edge is {M['coupling_r']:.0f} "
-      f"mm from the axis on the 0° line, and their pipes reach down to the floor there. The post with the V stop "
-      f"spans x {c['post_x'][0]:.0f}-{c['post_x'][1]:.0f} mm on that line ({c['post_in_hoses']:.0f} mm into the "
-      f"hoses), and the plate's right end reaches x {K.SUPPORT['x1']:.0f}. Both have to move: put the V stop on "
-      f"the clamp bracket's upright at the back right ({c['bracket_xy'][0]:.0f} mm right, {c['bracket_xy'][1]:.0f} "
-      f"mm back), and "
-      f"cut the plate back to about x 55. Whether the bracket itself clears depends on how wide the hoses spread "
-      f"(the model assumed ±{c['coupling_halfw_cad']:.0f} mm), so this waits for the hose photos. The clamps' "
-      f"bands clear the couplings by {c['band_gap']:.0f} mm, and nothing of the cup turns toward 0°: the toggle's "
-      "lever is at the front left and its free half swings left. Point the lower clamp's wing nut left or front as "
-      "well.\n")
+      f"lower clamp: a plate {cc['plate']:.1f} mm thick on the concrete. A plate partly on the mat would rock and "
+      f"sink (on the mat it would have to be {cm['plate']:.1f} mm), so it must stop short of the mat's edge, or the "
+      "mat be trimmed. It reaches 225 mm left of the axis and 76 mm forward; where the mat starts is still open "
+      "(question 1). To hold it without drilling (F4), tie it to the left rail. The 3/8 in (9.5 mm) UHMW sheet in "
+      "the BOM is too thin for 15.1 mm: it needs 5/8 in faced down, or a shim.\n")
+    rc = c["reach"]
+    w(f"4. **Stay out of everything right of the couplings, from the couplings down to the floor (Audrey, Dec 30).** "
+      f"The zone starts at the coupling's closest edge, {M['stay_out_x']:.0f} mm right of the axis on the 0° line. "
+      "Both hoses are in it: the closer one hangs in the plane through the axis, the other behind it. It is too "
+      "tight and too messy to use, so the couplings' bottom (63 mm under the face) and the hose loop (166-184 mm "
+      "out) don't matter any more. Each part's reach to the right (+x), against the zone's edge at 65.97 mm:")
+    for n, r, gap in rc["rows"]:
+        w(f"   - {n}: x {r:.1f}, " + (f"{gap:.1f} mm clear" if gap > 0 else f"**{-gap:.1f} mm in**"))
+    w("")
+    w(f"   The cup is clear. Point the lower clamp's wing nut to the front, so its hinge goes to the back instead "
+      f"of 6 mm from the zone. The support isn't clear yet: put the V stop on the clamp bracket's upright, cut the "
+      f"plate back to about x {rc['plate_cut']:.0f} ({M['stay_out_x'] - rc['plate_cut']:.0f} mm clear), and turn the "
+      f"bracket from {K.SUPPORT['bracket_deg']:.0f}° to about 60° (x {rc['bracket60']:.0f}, "
+      f"{M['stay_out_x'] - rc['bracket60']:.0f} mm clear). The clamps' bands clear the coupling by "
+      f"{c['band_gap']:.0f} mm, and nothing of the cup turns toward 0°: the toggle's lever is at the front left and "
+      "its free half swings left. No arm base, reach or stand can come in from the right, so the arm works from the "
+      "left or the front.\n")
     w("5. **The side port is at 0°, with the couplings.** The KF clamp's wing nut already points the other way "
       "(left, 180°) in the design, and the whole left side stays free for the arm.\n")
     w(f"6. **More room than assumed in front and on the left.** The base rails end about 4 mm behind the axis "
@@ -358,9 +414,18 @@ def write_md(c):
     w("Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the current sheet. The cone "
       "flange's OD (74.0, 73.71, 73.7) is round to 0.3 mm and a KF-50 either way; it is 2 mm under Gage's 75.89 "
       "of Dec 4, perhaps a chord rather than a full diameter. Nothing in the catalog cup depends on it.\n")
+    w("### Her answers, Dec 30\n")
+    w("To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-"
+      "for-audrey), where they're quoted). In short: the numbers to use for the hoses are the 65.97 mm and "
+      "\"blocked to the floor\"; the rest were steps toward them, or are for a place we won't go.\n")
+    w("| Photo question | Asked | Answer |")
+    w("|---|---|---|")
+    for n, q, a in ANSWERS:
+        w(f"| {n} | {q} | {a} |")
+    w("")
     w("### Questions back\n")
-    w("1. The photos show Mark A on bare concrete and the mat's edge in front of it. Was the 246 mm to the "
-      "concrete? And how far in front of Mark A does the mat start, straight ahead and 225 mm to the left?")
+    w("1. Where does the mat start: how far in front of Mark A, straight ahead and 225 mm to the left? (Its first "
+      "half, whether the 246 mm was to the concrete, is answered: yes.)")
     w(f"2. F3: the atomizer's height is written as 6.603 m. The maker's envelope is 1.6 m, so is it 1.603 m? Then "
       f"the ceiling is about {c['ceiling_if_1603'] / 1000:.2f} m up, which the block courses in the ceiling photo "
       f"agree with (about 2.6-2.7 m).")
@@ -368,24 +433,26 @@ def write_md(c):
     w("4. F7: the knob is \"7 cm back from underside of chamber\": back from the chamber's front face? (Taken that "
       "way here.)")
     w("5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.")
-    w("6. The questions about the photos (what the 70.145, 63, 33.64 and 20 mm tapes are, the rails' faces, the "
-      "copper line) are in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey).\n")
+    w("6. The photo questions in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-"
+      "audrey): 1-6 are answered (above); 7-9 are still open: the rails' 460 and 205 (inside faces or centers?), "
+      "E3's copper line (ground or gas?) and E6's screen (the touchscreen?).\n")
     w("### Still to measure, with picture guides\n")
     w("All of this, with the questions above, is on a two-page sheet for the next visit: "
-      "[`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`).\n")
+      "[`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`). Item 1, the hoses, "
+      "is done: her answers of Dec 30 replace the photo it asked for.\n")
     w("| Current item | Dec 24 item | What's left | Guide |")
     w("|---|---|---|---|")
     rows = [
-        ("1", "3", "one photo of the hoses from the right side or from above, with a tape along the 0° line", ""),
-        ("2", "2", "concrete or mat, and where the mat starts (question 1); flatness: drill bits under the level "
-         "will do as gauges", ""),
+        ("2", "2", "where the mat starts (question 1); flatness: drill bits under the level will do as gauges", ""),
         ("3", "1", "the floor to the left and right of the cone, out to the rails: anything on it besides the mat?",
          ""),
-        ("4", "7", "the centering ring, next time the cup is off", "centering_ring_guide.png"),
+        ("4", "7", "the centering ring: the cup is off now (Dec 30), and the ring may be stored with it",
+         "centering_ring_guide.png"),
         ("5", "18", "spare KF parts in the cabinet", "kf_spares_guide.png"),
         ("6", "-", "how to tie the support down without drilling: a photo of the left rail's front end", ""),
         ("7", "4", "how far the side port sticks out", "kf_clamp_guide.png (top)"),
-        ("8", "5", "the KF clamp: stamp, two widths", "kf_clamp_guide.png"),
+        ("8", "5", "the KF clamp: stamp, two widths (with the cup off, it may be stored with the cup)",
+         "kf_clamp_guide.png"),
         ("10", "9", "whether the cone swings out (question 5)", ""),
         ("14", "13", "the ultrasonic tower and its cable", "ultrasonic_tower_guide.png"),
         ("15", "15", "a free chamber port for a pressure switch (robot only)", "chamber_port_guide.png"),

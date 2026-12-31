@@ -4,19 +4,26 @@ Written by `robot/readings.py` from the readings on the measuring sheet, checked
 
 ## Visit 1: Audrey Christiansen, Dec 29, on the Dec 24 printout
 
-The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current sheet's; both are given. Her photos, posted separately, are read in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md); what they settle is folded in here.
+The printout was the twist collar's sheet (commit 4b624328), so its item numbers differ from the current sheet's; both are given. Her photos, posted separately, are read in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md); what they settle is folded in here, with her answers of Dec 30 to the questions they left open ([below](#her-answers-dec-30)).
 
 ![measured plan](out/img/measured_plan.png)
 
 ### What changes
 
-1. **The walkway: nothing fixed may stand more than 400 mm in front of Mark A.** The arm's pedestal planned 1050 mm out (`front_left_out`) is ruled out. None of the 11 bases in the study fits inside the line: the nearest, `left` and `right`, reach 1040-1090 mm out with their pot stands. The base needs a new study. Beside the atomizer on the left looks likeliest: the pot already slides out to the left, and the right side has the hoses. It needs the free floor there measured (F1 again), and a pedestal held by ballast or a frame, since the floor shouldn't be drilled (F4). By hand nothing changes: the pot slides about 170 mm forward, inside the 400.
+1. **The walkway: nothing fixed may stand more than 400 mm in front of Mark A.** The arm's pedestal planned 1050 mm out (`front_left_out`) is ruled out. None of the 11 bases in the study fits inside the line: the nearest, `left` and `right`, reach 1040-1090 mm out with their pot stands. The base needs a new study. Beside the atomizer on the left looks likeliest: the pot already slides out to the left, and the right side is out of bounds (change 4). It needs the free floor there measured (F1 again), and a pedestal held by ballast or a frame, since the floor shouldn't be drilled (F4). By hand nothing changes: the pot slides about 170 mm forward, inside the 400.
 
-2. **The cup still fits, mat or no mat.** The KF face is 246 mm above the floor. The photos show Mark A taped on bare concrete, with the mat's edge in front of it and to its right, so the 246 is most likely to the concrete. That leaves 23.0 mm under the cap and 18.1 mm under the lower clamp. Even if the 8.86 mm mat did run under the cup, the floor would be 237.1 mm down, leaving 14.1 and 9.3 mm. The cup needs 8 mm under the lower clamp (the 3 mm drop plus 5 for the floor), so it fits from a 236 mm face height up. The longest adapter that would still fit is 118 mm on the concrete, 109 mm on the mat; the one we'd buy is 107.88.
+2. **The cup still fits: 23.0 mm under the cap, 18.1 mm under the lower clamp.** The KF face is 246 mm above the concrete: every height Audrey took at Mark A is to the concrete (her answer of Dec 30), and the photos show Mark A on bare concrete. The cup needs 8 mm under the lower clamp (the 3 mm drop plus 5 for the floor), so it fits from a 236 mm face height up. The longest adapter that would still fit is 118 mm; the one we'd buy is 107.88. **Adjusting for the mat:** where the 8.86 mm mat lies, the floor is that much higher, which leaves 14.1 mm under the cap and 9.3 mm under the lower clamp. By hand, the pot comes down until its lower clamp sits on the concrete, 18 mm down; as it comes forward, lift it over the mat's edge rather than push it into the edge.
 
-3. **The robot's support plate stands on the concrete, clear of the mat.** Its top must be 3 mm under the lower clamp: a plate 15.1 mm thick on the concrete at 246 (6.3 mm if it had to sit on the mat, which would let it rock and sink). It reaches 225 mm left of the axis and 76 mm forward, so it has to stop short of the mat's edge, or the mat gets trimmed. To hold it without drilling (F4), tie it to the left rail. The 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin for 15.1 mm: it needs 5/8 in faced down, or a shim.
+3. **The robot's support plate stands on the concrete, clear of the mat.** Its top must be 3 mm under the lower clamp: a plate 15.1 mm thick on the concrete. A plate partly on the mat would rock and sink (on the mat it would have to be 6.3 mm), so it must stop short of the mat's edge, or the mat be trimmed. It reaches 225 mm left of the axis and 76 mm forward; where the mat starts is still open (question 1). To hold it without drilling (F4), tie it to the left rail. The 3/8 in (9.5 mm) UHMW sheet in the BOM is too thin for 15.1 mm: it needs 5/8 in faced down, or a shim.
 
-4. **The hoses hang where the support's post stands.** The couplings' closest edge is 66 mm from the axis on the 0° line, and their pipes reach down to the floor there. The post with the V stop spans x 64-80 mm on that line (14 mm into the hoses), and the plate's right end reaches x 80. Both have to move: put the V stop on the clamp bracket's upright at the back right (53 mm right, 53 mm back), and cut the plate back to about x 55. Whether the bracket itself clears depends on how wide the hoses spread (the model assumed ±28 mm), so this waits for the hose photos. The clamps' bands clear the couplings by 10 mm, and nothing of the cup turns toward 0°: the toggle's lever is at the front left and its free half swings left. Point the lower clamp's wing nut left or front as well.
+4. **Stay out of everything right of the couplings, from the couplings down to the floor (Audrey, Dec 30).** The zone starts at the coupling's closest edge, 66 mm right of the axis on the 0° line. Both hoses are in it: the closer one hangs in the plane through the axis, the other behind it. It is too tight and too messy to use, so the couplings' bottom (63 mm under the face) and the hose loop (166-184 mm out) don't matter any more. Each part's reach to the right (+x), against the zone's edge at 65.97 mm:
+   - adapter, spool, cap, gaskets: x 45.5, 20.5 mm clear
+   - both 3 in clamps, hinges on the right as drawn: x 60.0, 6.0 mm clear
+   - support: clamp bracket (at 45°): x 64.3, 1.7 mm clear
+   - support: post with the V stop: x 80.0, **14.0 mm in**
+   - support: slide plate: x 80.0, **14.0 mm in**
+
+   The cup is clear. Point the lower clamp's wing nut to the front, so its hinge goes to the back instead of 6 mm from the zone. The support isn't clear yet: put the V stop on the clamp bracket's upright, cut the plate back to about x 55 (11 mm clear), and turn the bracket from 45° to about 60° (x 50, 16 mm clear). The clamps' bands clear the coupling by 10 mm, and nothing of the cup turns toward 0°: the toggle's lever is at the front left and its free half swings left. No arm base, reach or stand can come in from the right, so the arm works from the left or the front.
 
 5. **The side port is at 0°, with the couplings.** The KF clamp's wing nut already points the other way (left, 180°) in the design, and the whole left side stays free for the arm.
 
@@ -64,29 +71,43 @@ The printout was the twist collar's sheet (commit 4b624328), so its item numbers
 
 Dec 24 items 6, 14, 16 and 17 were only for the twist collar and aren't on the current sheet. The cone flange's OD (74.0, 73.71, 73.7) is round to 0.3 mm and a KF-50 either way; it is 2 mm under Gage's 75.89 of Dec 4, perhaps a chord rather than a full diameter. Nothing in the catalog cup depends on it.
 
+### Her answers, Dec 30
+
+To the questions about her photos ([`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey), where they're quoted). In short: the numbers to use for the hoses are the 65.97 mm and "blocked to the floor"; the rest were steps toward them, or are for a place we won't go.
+
+| Photo question | Asked | Answer |
+|---|---|---|
+| 1 | A3, 70.145 mm: from the axis to what? | the hose's closest edge, at a point off the tube's largest diameter: a step toward the 65.97, which is the number to use. Not needed |
+| 2 | B1, 63 mm, arrow down: from the KF face to the coupling's bottom? | yes; but stay out of that space entirely ("too tight a space to be useful") |
+| 3 | B2 and B3, 33.64 and 20 mm: across or along? | diameters; not needed |
+| 4 | A1, 166 mm: to the hose's near or far side? | the near side, so the loop's far leg spans 166-184 mm. Not needed: "too messy an area" to go to |
+| 5 | Was the 246 mm to the concrete? Where does the mat start? | yes: every height at Mark A is to the concrete; "adjust for the mat accordingly". Where the mat starts: still open |
+| 6 | A photo of the hoses from the side or above | the closer hose hangs in the plane through the axis (the 0° line); the other is in the stay-out zone. The photo didn't come through, and isn't needed now |
+| 7 | The rails' 460 and 205: inside faces or centers? | still open |
+| 8, 9 | E3's copper line: ground or gas? E6: the touchscreen? | still open |
+
 ### Questions back
 
-1. The photos show Mark A on bare concrete and the mat's edge in front of it. Was the 246 mm to the concrete? And how far in front of Mark A does the mat start, straight ahead and 225 mm to the left?
+1. Where does the mat start: how far in front of Mark A, straight ahead and 225 mm to the left? (Its first half, whether the 246 mm was to the concrete, is answered: yes.)
 2. F3: the atomizer's height is written as 6.603 m. The maker's envelope is 1.6 m, so is it 1.603 m? Then the ceiling is about 2.74 m up, which the block courses in the ceiling photo agree with (about 2.6-2.7 m).
 3. F2: "use distance to wall of enclosure from above": which distance is that?
 4. F7: the knob is "7 cm back from underside of chamber": back from the chamber's front face? (Taken that way here.)
 5. Does the cone swing out at all? If it never moves, skip item 10 and the repeatability half of item 9.
-6. The questions about the photos (what the 70.145, 63, 33.64 and 20 mm tapes are, the rails' faces, the copper line) are in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey).
+6. The photo questions in [`photo_readings_2026-12-29.md`](photo_readings_2026-12-29.md#questions-for-audrey): 1-6 are answered (above); 7-9 are still open: the rails' 460 and 205 (inside faces or centers?), E3's copper line (ground or gas?) and E6's screen (the touchscreen?).
 
 ### Still to measure, with picture guides
 
-All of this, with the questions above, is on a two-page sheet for the next visit: [`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`).
+All of this, with the questions above, is on a two-page sheet for the next visit: [`measuring_sheet_visit2.pdf`](measuring_sheet_visit2.pdf) (`measuring_sheet_visit2.py`). Item 1, the hoses, is done: her answers of Dec 30 replace the photo it asked for.
 
 | Current item | Dec 24 item | What's left | Guide |
 |---|---|---|---|
-| 1 | 3 | one photo of the hoses from the right side or from above, with a tape along the 0° line |  |
-| 2 | 2 | concrete or mat, and where the mat starts (question 1); flatness: drill bits under the level will do as gauges |  |
+| 2 | 2 | where the mat starts (question 1); flatness: drill bits under the level will do as gauges |  |
 | 3 | 1 | the floor to the left and right of the cone, out to the rails: anything on it besides the mat? |  |
-| 4 | 7 | the centering ring, next time the cup is off | [`centering_ring_guide.png`](out/img/centering_ring_guide.png) |
+| 4 | 7 | the centering ring: the cup is off now (Dec 30), and the ring may be stored with it | [`centering_ring_guide.png`](out/img/centering_ring_guide.png) |
 | 5 | 18 | spare KF parts in the cabinet | [`kf_spares_guide.png`](out/img/kf_spares_guide.png) |
 | 6 | - | how to tie the support down without drilling: a photo of the left rail's front end |  |
 | 7 | 4 | how far the side port sticks out | [`kf_clamp_guide.png`](out/img/kf_clamp_guide.png) (top) |
-| 8 | 5 | the KF clamp: stamp, two widths | [`kf_clamp_guide.png`](out/img/kf_clamp_guide.png) |
+| 8 | 5 | the KF clamp: stamp, two widths (with the cup off, it may be stored with the cup) | [`kf_clamp_guide.png`](out/img/kf_clamp_guide.png) |
 | 10 | 9 | whether the cone swings out (question 5) |  |
 | 14 | 13 | the ultrasonic tower and its cable | [`ultrasonic_tower_guide.png`](out/img/ultrasonic_tower_guide.png) |
 | 15 | 15 | a free chamber port for a pressure switch (robot only) | [`chamber_port_guide.png`](out/img/chamber_port_guide.png) |

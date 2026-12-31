@@ -18,8 +18,11 @@ Where each part comes from:
 - measured on Dec 29 (readings.py M, photo_readings_2026-12-29.md): the KF face 246 above the concrete, the chamber's
   front (120 ahead of the axis) and underside (179 above the face), the blue cabinet's front (148 behind) and
   underside (134), the rails (460 left, 205 right, 92-134 up, from 4 mm behind the axis), the couplings' nearest edge
-  (66 right), the hose loop (to 166 + 18 right), Mark A, the 670 mm tape, the walls (3.685 m left, 1.73 m right),
-  the walkway (400 mm in front of A), the lid knob, the door's swing;
+  (66 right) and bottom (63 under the face), the hose loop's far leg (166-184 right), Mark A, the 670 mm tape, the
+  walls (3.685 m left, 1.73 m right), the walkway (400 mm in front of A), the lid knob, the door's swing;
+- Audrey's answers of Dec 30: every height at Mark A is to the concrete; the closer hose hangs in the plane through
+  the axis; the stay-out zone (stay_out_zone(): right of the couplings' nearest edge, from the couplings down to the
+  floor), which the other hose is inside;
 - estimated (labeled so in every image): the chamber's top and sides, the furnace and lid, the latch, the door and
   its knobs, the ultrasonic tower and its cable (params_r.ROOM, the training-video models, heights lowered about 60 mm
   to the measured knob; visit2's schematic), the hoses' path (photo A), the mat's edges (Q2), the touchscreen.
@@ -58,9 +61,13 @@ CAB = dict(x0=-403.0, x1=342.0, y0=M["cabinet_front_y"], y1=665.0, z0=M["cabinet
 HMI = dict(c=(420.0, 120.0, 1420.0), w=400.0, h=263.0)                           # the screen of photo E6
 RAIL_W = 40.0
 COUPLING = dict(x=65.97 + 33.64 / 2, d=33.64, z_top=304.0, z_bot=FACE - 63.0, fit_d=20.0, fit_len=20.0, hose_d=18.0)
-HOSE_FAR = 166.0 + 18.0 / 2 - 18.0                 # the loop's far leg: its center (A1 166 to the far side, 18 thick)
+HOSE_FAR = 166.0 + 18.0 / 2                         # the loop's far leg: its center (A1 166 to its near side, Dec 30)
 MAT = dict(x0=-110.0, x1=1400.0, y0=-1300.0, y1=-70.0, t=M["mat_t"])            # edges estimated (Q2)
 WALK_Y = M["walkway_y"]
+# Audrey's stay-out zone (Dec 30): right of the couplings' nearest edge, from the couplings down to the floor. Drawn
+# from the chamber's front to the cabinet's, out to the right rail's inside face, up to the couplings' elbow.
+STAY_OUT = dict(x0=M["stay_out_x"], x1=M["rail_right_x"] - RAIL_W / 2, y0=M["chamber_front_y"],
+                y1=M["cabinet_front_y"], z1=COUPLING["z_top"])
 
 # colors (RGB 0-1)
 STEEL = (0.78, 0.79, 0.81)
@@ -353,9 +360,9 @@ def machine(cup=True):
         cyl((cx, 0, cp["z_top"] - 45), (cx, 0, cp["z_bot"]), cp["d"] / 2, res=6),   # the coupling's hex body
         cyl((cx, 0, cp["z_bot"]), (cx, 0, cp["z_bot"] - cp["fit_len"]), cp["fit_d"] / 2)]), NICKEL)
     hz = cp["z_bot"] - cp["fit_len"]
-    add("hoses", "hose from the coupling (path estimated)",
-        tube_path([(cx, 0, hz), (cx, -4, hz - 60), (cx + 8, -8, 60), (cx + 35, -10, 24), (HOSE_FAR - 20, -8, 40),
-                   (HOSE_FAR, -4, 110), (HOSE_FAR + 4, 10, 230), (HOSE_FAR + 15, 60, 330), (HOSE_FAR + 25, 140, 360)],
+    add("hoses", "hose from the coupling (in the plane through the axis, Dec 30; its path estimated)",
+        tube_path([(cx, 0, hz), (cx, 0, hz - 60), (cx + 8, 0, 60), (cx + 35, 0, 24), (HOSE_FAR - 20, 0, 40),
+                   (HOSE_FAR, 0, 110), (HOSE_FAR + 4, 6, 230), (HOSE_FAR + 15, 60, 330), (HOSE_FAR + 25, 140, 360)],
                   cp["hose_d"] / 2), BLACK, est=True)
     add("hoses", "second hose, from the barbed fitting behind the elbow (path estimated)",
         tube_path([(cx + 18, 22, cp["z_top"] - 22), (cx + 45, 40, cp["z_top"] - 30), (cx + 70, 90, cp["z_top"] - 10),
@@ -366,6 +373,13 @@ def machine(cup=True):
         for n, m, c in stock_parts():
             add("stock_flange" if "KF flange" in n else "stock_cup", n, m, c)
     return parts
+
+
+def stay_out_zone():
+    """Audrey's stay-out zone of Dec 30 as a box, for render()'s extras: right of the couplings' nearest edge (x 66),
+    from the floor up to the couplings."""
+    z = STAY_OUT
+    return box(z["x0"], z["x1"], z["y0"], z["y1"], 0.4, z["z1"])
 
 
 # ---------------------------------------------------------------------------------- 3-D annotation parts
