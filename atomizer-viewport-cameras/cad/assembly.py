@@ -121,7 +121,7 @@ def main() -> None:
     win = U.lid_window_model()
     sc.step("0", "Three Raspberry Pi 5 camera units for the rePowder's three windows: the front view port, the door's "
             "sight glass and the furnace lid's window. Each has a small display beside its window as well as the "
-            "livestream. The machine is atomizer-training/viz3d's CadQuery model; the units are the Onshape design.",
+            "livestream. The machine is the refined rePowder model (byu-vcl's export); the units are the Onshape design.",
             3.0, None, hold=1.5,
             labels=[lab("front view port:\nAMAZEMET's LED cover", PORT_F + N_FRONT * 60, 0.97, 0.55),
                     lab("door sight glass", RING_L + np.array([-20, 0, 0]), 0.03, 0.56),
@@ -205,7 +205,7 @@ def main() -> None:
 
     # ------------------------------------------------------------------------------------------- end
     sc.step("", "All three on the machine: about 750 g of PETG and ASA, and $1,217.61 of parts at 7 October prices. "
-            "Nothing is printed yet; every machine dimension is a frame estimate until it is measured.", 3.0, None,
+            "Nothing is printed yet; the windows are still frame estimates until they are measured.", 3.0, None,
             cam_to=INTRO, hold=2.5)
     sc.save()
 
