@@ -1,110 +1,100 @@
 ---
 name: agent-session-video
-description: Makes a short video of how one @claude request played out, for a talk slide or a project page. Two kinds are on record. One cuts a phone's screen recording of the GitHub thread (the agent's checklist filling in, the follow-up typed after a problem, the plan and the report) together with the instrument's livestream at the same wall-clock moment. The other is the agent's own recording of its virtual display while it drives a GUI such as Onshape or Bambu Studio, with a drawn pointer, captions and chapters. Covers putting every source on one clock, an edit list of time windows and speeds, legible text, privacy cuts and uploading. Needs ffmpeg, Python with numpy and Pillow, and yt-dlp; CPU only.
+description: Edits real recordings of an agent session into one synchronized video for a talk or project page, such as a phone or desktop screen recording of the chat or thread cut together with camera footage or a livestream of the instrument it was driving, or the agent's own recording of a GUI it operated. Plans what to record so the sources can be lined up, puts every source on one reference clock with checked offsets, writes the edit as a list of clock-time windows and speeds, keeps text readable at slide size, and cuts private details. Use when combining or syncing screen recordings, camera footage, livestreams and logs from a session, or planning such a recording. Not for animating a thread without footage, rendering CAD or simulation animations, or reading footage for a post-mortem.
 ---
 
-# Videos of an agent session as it happened
+# Videos of an agent session from real recordings
 
-Two kinds of video, each made in a lab thread and used in the MRS Fall 2026 talk or a project page:
+A session video is convincing when the audience can see that the request, the agent's replies and the
+machine's motion really happened together. Two things break that: sources that are a few seconds out of step
+(a reply appears before the machine moves, or after), and time compressed without saying so. So put every
+source on one clock that you can defend, keep the cut as an edit list in that clock, and show the speed
+whenever it isn't real time.
 
-1. **The thread beside the hardware.** Someone asks `@claude` in a pull request for an 8 g powder dose and
-   follows the run on a phone. The phone's screen recording of the thread is cut together with the balance
-   livestream and a bench camera, so the audience sees the checklist tick over while the powder pours, the
-   stall, the plain-language follow-up typed after a clog, the plan and the report. [powder-doser PR 174](https://github.com/vertical-cloud-lab/powder-doser/pull/174)
-   made a 47 s, 16:9 slide version; the [talk](https://youtu.be/eUNQRj4TdqA?t=928) shows the dose at 15:28. The
-   project page's 29 s teaser is a re-cut of the same sources.
-2. **The agent's own screen.** The agent records the runner's virtual display while it builds a part in Onshape
-   or sends a print from Bambu Studio, draws the pointer and a caption for each step, adds chapters and uploads
-   the result to YouTube ([byu-vcl PR 234](https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-5842335279)).
+The method comes from a few videos made in one lab ([example.md](example.md)); the sync checks were also used
+in an instrument post-mortem. Treat the numbers in it as one example.
 
-The prompts, runs and corrections are in [`record.md`](record.md). Commands, sync methods and settings are in
-[`techniques.md`](techniques.md). [`scripts/make_slide_video.py`](scripts/make_slide_video.py) is the script that
-made PR 174's video.
+## Workflow
 
-**Needs:** ffmpeg (6.1.1 in the runs), Python 3 with numpy and Pillow, yt-dlp, and DejaVu fonts. To fetch from
-YouTube on a cloud runner, you also need an SSH SOCKS tunnel through a machine on a campus or home network, plus
-`pproxy` if a tool wants an HTTP proxy. The second kind also needs Xvfb, Chrome and Playwright. Everything ran
-CPU-only on a 4-core GitHub runner. Rendering PR 174's 47 s video took 2 min 47 s. The whole first cut took one
-67 min session, and the re-cut took 16 min.
+```
+- [ ] 1. (Before the session, if you can) record so the sources can be synced
+- [ ] 2. Inventory: each source, its clock, its frame rate, what's private in it
+- [ ] 3. One reference clock; an offset per source from two independent anchors
+- [ ] 4. The beats, then an edit list of clock-time windows and speeds
+- [ ] 5. Layout and readable text at the size it will be shown
+- [ ] 6. Privacy cuts
+- [ ] 7. Render a storyboard first, check it at the sync points, then render
+- [ ] 8. Re-read the request before delivering
+```
 
-This is a snapshot of the record as of 2026-12-03. Where it disagrees with the current scripts or a newer
-instruction, follow those and say which one you followed. **Not for:** a rendered CAD or simulation animation,
-which byu-vcl's `cad-renders` skill covers; a flowchart of someone's work across many sessions, which
-[`../agent-work-case-study/`](../agent-work-case-study/SKILL.md) covers; or reading an instrument run's own
-video for a post-mortem, which [`../instrument-run-postmortem/`](../instrument-run-postmortem/SKILL.md) covers.
+### 1. Record so the sources can be synced
 
-## Steps: the thread beside the hardware
+- Start every recording before the request is sent and stop it after the last reply; missing the request
+  can't be fixed in the edit.
+- Give every source a clock in the picture: the instrument PC's clock on screen, a clock overlay with seconds
+  in the screen recorder, an NTP-synced phone clock shown to cameras that have none. Show one sync event to all
+  cameras at the start and again at the end (a clap with a clock in view), so you can measure drift as well as
+  offset.
+- Log which device clocks are NTP-synced and which are set by hand. Record at a constant frame rate where the
+  recorder allows it.
+- Sign in before recording starts, turn notifications off, and use a browser profile without personal accounts.
+- Copy raw files off the devices the same day to storage that outlives them, with checksums; never edit the
+  originals. Make a short test recording first and check that it lines up.
 
-1. **Record the right things at the time.** You need the phone's screen recording, started *before* the
-   request is posted; a livestream with a clock burned into the picture; and, if you can, a fixed camera on the
-   bench. The teaser has no footage of the 14:47 request itself, because the bench camera stopped at 14:42 and
-   the screen recording started at 14:59.
-2. **Fetch only what the edit needs.** YouTube answered the runner with "Sign in to confirm you’re not a bot",
-   so the downloads went through an SSH SOCKS tunnel (`ssh -D 1080`), with `pproxy` in front as an HTTP
-   proxy. For an 8 h broadcast, yt-dlp's time-range download failed with HTTP 403. The script reads the DASH
-   `sidx` index instead and fetches only the fragments in the window, 1 MiB at a time, rate-capped. That came
-   to 201 MB for a 1 h 47 min window.
-3. **Put every source on one wall clock.** Give each source one offset, `wall = t0 + t`. Then derive it as
-   follows:
-   - **Livestream:** use the frame where the burned-in clock changes. That is good to one frame.
-   - **Screen recording:** use the frame where the phone's status-bar clock changes. This assumes the phone's
-     clock agrees with the camera's to about a second, since both are network-synced.
-   - **Bench camera:** cross-correlate its frame-to-frame motion against the livestream. Report the peak *and*
-     the best value more than 5 s away (r = 0.43 against 0.18).
+### 2. Inventory the sources
 
-   Write each method next to its offset in the script.
-4. **Write the edit as a list, not as a timeline in an editor.** Each entry is a wall-clock window, a playback
-   speed, a layout and a crop, and both panels play the same window. To re-cut, you edit the list and render
-   again. Keep the stall and the plain-language correction in, because they are the human-in-the-loop part.
-5. **Make the phone's text readable.** The first cut showed the recording at its own scale in a 1080 px square,
-   and the text was "too small to read". The fix was to show the whole phone, pillarboxed, for 1.4 s. Then
-   zoom over 1 s into a 16:9 crop of the recording (1080 × 607.5 px) that fills the 1920 × 1080 frame, which
-   is 1.78× larger. The livestream stays on as a 300 px inset, or as a full right-hand panel in the teaser, so
-   the hardware never leaves the screen.
-6. **Overlay as little as possible.** The request said "No text though", so the only overlay is a small `×N`
-   speed in a corner, plus 0.27 s crossfades where the edit jumps forward in time.
-7. **Check it before you post it.** Make a storyboard with one frame per edit entry and a contact sheet with a
-   frame every 2 s, and look at both. Then post the storyboard, the beat table (output time, wall clock, speed,
-   what each panel shows) and the sync method. Put the contact sheet under `<details>`.
-8. **Upload it unlisted and link both ways.** Put the thread in the video's description and the video in the
-   thread. Neither of PR 174's runs had a YouTube credential, so neither uploaded the video. In this repo, use
-   `youtube/yt_service.py`.
-9. **Re-read the request before you finish.** The 8 g request was edited 64 s after it was posted, to ask for the
-   machine's "singing" at 1× with sound. The run had started 61 s earlier and never saw the edit (its log has no
-   mention of it), so the video went out silent.
+For each file: what it shows, its own clock (burned-in, status bar, none), whether that clock is synced, frame
+rate (variable or constant), duration, and anything private on screen. Don't trust file metadata times
+(`creation_time` can be the start, the end or the export time) unless an anchor confirms them.
 
-## Steps: the agent's own screen
+### 3. One reference clock
 
-1. **Start headed Chrome on a virtual display.** Use Xvfb `:99` at 1920 × 1080. Sign in *before* recording
-   starts, so the login never appears in the video.
-2. **Record the display.** Use `ffmpeg -f x11grab -draw_mouse 0 -framerate N -video_size 1920x1080 -i :99`,
-   encoded `ultrafast`, CRF 16. Re-encode later with a title card.
-3. **Draw the pointer yourself.** Playwright sends input through DevTools, so the X cursor never moves. Inject
-   an overlay that draws a pointer, click ripples, key badges and a caption for each step. Make it
-   `pointer-events: none`, with passive listeners only. Check it survives a full page load: run as an init
-   script, it threw before the page had any elements, and take 3 went out with no pointer or captions.
-4. **Turn captions into chapters.** YouTube only makes chapters when the first is at 0:00, there are at least
-   three, and each is at least 10 s long.
-5. **Check the result before uploading.** For example, check that the part's volume matches the CAD to 1 mm³.
-   The upload-only token can't delete a bad take, so a wrong upload stays up until a person removes it.
-6. **Cut or blur what shouldn't be public.** Cut the login (the account's e-mail is on screen) and the Device
-   page's Update tab (serial numbers), and blur people who walk past a printer camera. Make sure the sped-up part
-   reaches the end: one recording stopped at layer 22 of 28.
+Pick the most trustworthy clock (an NTP-synced log, server timestamps) as the reference, and give every other
+source one offset: `reference time = t0 + t` in that file. Derive each offset from an event visible in the
+source and timed in the reference (a message appearing, a motor starting, a status-bar minute ticking over),
+then **confirm it with a second, independent anchor** before using it. For a camera with no clock,
+cross-correlate its motion against the expected motion from a log or another camera; accept the lag only if
+one peak clearly beats the next-best lag several seconds away, and report both values. Over long recordings,
+use a start and an end anchor and correct the drift. Write each offset, its method and its uncertainty next
+to it in the edit script. Convert every time zone explicitly. (In the example, only one source had a second
+check, and the log-based cross-correlation was never run there; it is the same arithmetic.)
 
-## Files
+### 4. Beats and the edit list
 
-| File | What it is |
+Choose the beats first: the request, the agent starting, the machine responding, any correction a person typed
+mid-run (keep these; they show the human in the loop), and the result. Then write the edit as a list, one
+entry per beat: reference-clock start and end, playback speed, layout and crop. Every panel plays the same
+window, so the sources stay in step. Re-cutting means editing the list, not dragging clips. Set speeds so the
+text a viewer must read stays on screen long enough, and show the speed (`×8`) whenever it isn't 1×.
+
+### 5. Readable text
+
+Size text for where it will be shown: for a full-screen 1080p slide, about 48 px is the smallest that reads
+from the back of a room. A portrait phone recording shrunk to fit a 16:9 frame is unreadable; show the whole
+phone briefly, then zoom into a 16:9 crop of the part that matters. Keep the instrument on screen (side panel
+or inset) so the audience never loses the machine.
+
+### 6. Privacy
+
+Cut or blur sign-in pages, e-mail addresses, notifications, serial numbers, private links, and people who did
+not agree to be filmed. Scrub the whole timeline for them, not just the beats you planned.
+
+### 7. Check, then render
+
+Render a storyboard (one frame per edit entry) and frames at each sync anchor, and look at them: does the
+reply appear when the machine moves? Then a contact sheet of the full render. Report the beat table (output
+time, reference time, speed, what each panel shows) and how each source was synced. Check the video before
+uploading it anywhere: an upload-only credential can't delete a bad take.
+
+### 8. Re-read the request
+
+Requests get edited after work starts (in the example, a request for sound was added a minute after the run
+began, and the video went out silent). Check the latest version before delivering.
+
+## Reference files (optional)
+
+| File | Use it for |
 |---|---|
-| [`record.md`](record.md) | Every prompt verbatim with its link, what each run did (time, turns, commits), the corrections, and a failure-mode table |
-| [`techniques.md`](techniques.md) | Sync methods, the edit list's fields, the zoom arithmetic, the windowed download, encoding settings, previews, the screen-recording command, privacy cuts |
-| [`scripts/make_slide_video.py`](scripts/make_slide_video.py) | PR 174's script at `ed26df4`. It has `download`, `render`, `storyboard`, `contact`, `upload` and `auth` subcommands. Run it to re-cut that video, or copy its `SOURCES`, `EDL` and `compose()` for a new one |
-
-## Provenance of this skill
-
-Written Dec 3, 2026, from powder-doser PRs 166, 174 and 215, and byu-vcl PR 234. Both of PR 174's Actions logs
-are still kept, and the run times, errors and versions above come from them. The script is copied from
-`ed26df4` with one change: the livestream camera's hostname is replaced in two places. The copy was not
-re-run here, because its sources are on YouTube and this runner can't fetch from YouTube without the tunnel.
-byu-vcl's `record_ui_build.py`, `overlay.js` and `rig.sh` are linked from [`techniques.md`](techniques.md), not
-copied. [`evals/`](evals/) holds three task evals and ten trigger queries, in the format of Anthropic's
-`skill-creator`; they have **not been run**.
+| [techniques.md](techniques.md) | Sync methods and their precision, edit-list fields, zoom arithmetic, ffmpeg settings, storyboards, recording a virtual display, windowed downloads of long streams |
+| [example.md](example.md) | One worked video: a phone recording of a thread cut with a balance livestream and a bench camera |
+| [scripts/make_slide_video.py](scripts/make_slide_video.py) | The script that made the example: sources with offsets, an edit list, and `download`, `render`, `storyboard`, `contact`, `upload` commands |
