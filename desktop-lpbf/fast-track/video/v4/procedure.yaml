@@ -6897,22 +6897,22 @@ steps:
   id: S1-288
 - kind: fasten
   section: optics
-  title: 'Collimator clamp: the M4 x 12 across MK-22b''s slit, just until the collimator can''t turn'
+  title: 'Collar, collimator in (never on an empty sleeve): both M6 to 1.00 N·m, 1.25 under a 25.8 mm barrel'
   units: []
   device: Collimator adapter (MK-22b)
-  tool: 3 mm hex key
+  tool: 5 mm hex bit, no wider than 8 mm
   fasteners:
-    type: M4 x 12 socket head (ISO 4762), 18-8
-    count: 1
-    tool: 3 mm hex key
-    torque: '0.45 N·m (estimate: fasteners/torques.csv AL-M4-SLIT)'
-    source: fasteners/torques.csv AL-M4-SLIT
+    type: M6 x 16 socket head (ISO 4762) (supplied with the collar)
+    count: 2
+    tool: 5 mm hex bit, no wider than 8 mm
+    torque: '1 N·m (model: fasteners/torques.csv CL-M6-COLLAR)'
+    source: fasteners/torques.csv CL-M6-COLLAR
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
-    into: MK-22b's own M4 tap across the slit (B)
+    into: the collar's own threaded half (Climax GM2C-35-B)
   prereq:
   - S1-288
   support: []
-  what: the slit sleeve's clamp on the collimator
+  what: the bought collar on the sawn sleeve, clamping the collimator
   why: 'issue 485: the fastener schedule''s joint MK22B-CLAMP'
   stage: S1
   id: S1-288a

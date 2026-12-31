@@ -650,7 +650,7 @@ S1-285a,new step,,"The SM1L15 into the cube's top port by hand, before the ST1XY
 S1-284a,new step,,"Cage rods: each ER2's 4-40 stud into the cube's top cage taps, by hand",MK22-RODS
 S1-284b,new step,,ST1XY-S onto the rods: 4 x 4-40 x 1/4 socket heads through its back plate's #4 holes,MK22-ST1XY
 S1-287a,new step,,MK-22b to the input plate: 4 x M4 x 12,MK22B-FLANGE
-S1-288a,new step,,"Collimator clamp: the M4 x 12 across MK-22b's slit, just until the collimator can't turn",MK22B-CLAMP
+S1-288a,new step,,"Collar, collimator in (never on an empty sleeve): both M6 to 1.00 N·m, 1.25 under a 25.8 mm barrel",MK22B-CLAMP
 S1-320a,new step,,Target stand (MK-18) to the deck: 4 x M5 x 20 on washers,MK18-STAND
 S1-319a,new step,,Target plate onto the stand: 4 x M3 x 8 button heads,MK18-TARGET
 S2-008a,new step,,The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5,HOLDER
