@@ -683,6 +683,27 @@ class Supervisor:
 
     def heaters(self, on: bool) -> None:
         sp = self.cfg.thermal.setpoint_C
+        if not on:
+            # Off: HEAT_EN first. It drops K1 and with it the heater supply, whatever the two controllers do. Then
+            # each controller on its own, so one that does not answer cannot keep the supply or the other one on
+            # (the Dec 31 check: with the plate's SOLO silent, a lid fault left HEAT_EN on and both loops running).
+            # The first error is raised again once everything has been tried, for the caller to log.
+            first = None
+            try:
+                self.set_out("HEAT_EN", False)
+                self.heating = False
+            except Exception as e:                               # noqa: BLE001
+                first = e
+            for z in (self.m.plate, self.m.block):
+                try:
+                    z.run(False)
+                    z.set_sv(sp)
+                except Exception as e:                           # noqa: BLE001
+                    first = first or e
+            self.log.event("heaters", "OFF" if not self.heating else "OFF_FAILED")
+            if first is not None:
+                raise first
+            return
         for z in (self.m.plate, self.m.block):
             z.set_sv(sp)
             z.run(on)

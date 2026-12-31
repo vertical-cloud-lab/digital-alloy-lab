@@ -174,9 +174,14 @@ def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_li
 def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
                      operate: Optional[Callable[[str, bool], None]] = None, timeout: float = 120.0) -> List[dict]:
     """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
-    operate(device, open) is the operator (or the simulation)."""
+    operate(device, open) is the operator (or the simulation).
+
+    The heaters are switched off first and stay off: heat again afterwards."""
     sup.m.laser.emission(False)
     sup.armed = False                    # the chain is about to open on purpose
+    if sup.heating:                      # and so is the lid: nothing heats with it open, in this test either (run
+        sup.heaters(False)               # after start-up, it used to leave the plate heating at 200 C, lid open)
+        sup.log.event("info", "PROOF_HEAT_OFF", "heaters off for the chain proof test: the lid is opened in it")
     out = []
     for dev in devices:
         sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
@@ -295,7 +300,8 @@ MONITOR_OF = {"estop": "ESTOP_OK", "key": "KEY_ON", "lid": "LID_CLOSED", "beam_t
 
 def interlock_monitor_check(sup, operate: Callable[[str, bool], None],
                             devices=("estop", "key", "lid", "beam_tube", "water"), timeout: float = 60.0) -> List[dict]:
-    """Monthly (L3), the laser disarmed, the guide laser only: each device alone opens the chain AND reads open on its
+    """Monthly (L3), the laser disarmed, the guide laser only, the heaters off (it switches them off first and they stay
+    off: run it cold, before the purge): each device alone opens the chain AND reads open on its
     own monitor input, and no other monitor input moves (issue 490: the inputs that name the open contact). 'water'
     is the cooling string: close the loop's supply valve; K6 drops, its NC (K6_RELEASED) must read closed. A device
     whose chain opens but whose input doesn't follow has a broken monitor wire: the fault would be named wrong. The
@@ -304,6 +310,9 @@ def interlock_monitor_check(sup, operate: Callable[[str, bool], None],
     from .hw.interfaces import MONITOR_INPUTS
     sup.m.laser.emission(False)
     sup.armed = False
+    if sup.heating:                      # the lid is opened in this check: nothing heats with it open (the Dec 31
+        sup.heaters(False)               # check of C-38, PR 294's branch). The heaters stay off: heat again afterwards
+        sup.log.event("info", "MONTHLY_HEAT_OFF", "heaters off for the monthly interlock check: the lid is opened in it")
     out = []
     for dev in devices:
         key = MONITOR_OF[dev]

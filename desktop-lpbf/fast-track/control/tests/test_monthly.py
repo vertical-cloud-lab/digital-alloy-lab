@@ -59,6 +59,26 @@ def test_interlocks_with_their_monitor_inputs(rig):
     assert not rows[0]["di_ok"] and not rows[0]["passed"]
 
 
+def test_the_monthly_interlock_check_switches_the_heaters_off_first(rig):
+    """It opens the lid on purpose. Run after start-up, the plate was heating at its setpoint with the lid open (the
+    Dec 31 check of the Dec 26 audit's C-38 found the same in the daily proof test). The heaters go off before the
+    first device is opened, and stay off."""
+    r = ready(rig)
+    w = r.w
+    assert r.sup.heating and r.m.io.out["HEAT_EN"]
+    seen = {}
+
+    def operate(dev, opened):
+        if dev == "lid" and opened:
+            seen.update(heat_en=r.m.io.out["HEAT_EN"], plate=r.m.plate.running, block=r.m.block.running)
+        setattr(w, ATTR[dev], not opened)
+    rows = commission.interlock_monitor_check(r.sup, operate, devices=("estop", "lid"))
+    assert all(x["passed"] for x in rows), rows
+    assert seen == dict(heat_en=False, plate=False, block=False)          # off before the lid was opened
+    assert not r.sup.heating and not r.m.io.out["HEAT_EN"]                # and still off afterwards
+    assert any(e["code"] == "MONTHLY_HEAT_OFF" for e in r.log.events)
+
+
 def test_leak_test_logs_the_decay(rig):
     r = ready(rig)
     state = {"p": 0.0, "t": r.clock.now()}
