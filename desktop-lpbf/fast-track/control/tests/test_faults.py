@@ -32,7 +32,9 @@ def test_o2_hold_between_layers_then_resume(rig):
         w.extra_leak_Lpm = 0.5
         w.at(w.clock.now() + 150.0, lambda w2: setattr(w2, "extra_leak_Lpm", 0.0))
     r.w.on_layer(2, leak)
-    s = r.run(6, finish=False)
+    # the O2 crosses 1000 ppm some time after the leak starts: by layer 5 of the five coupons of Nov 27 (about 28 s a
+    # layer with the dwell), by layer 9 of the three at the 30 mm keep-out (about 11 s), so run 10
+    s = r.run(10, finish=False)
     assert s["result"] == "complete", s["fault"]
     assert s["hold_s"]["total"] > 30.0
     assert S.HOLD.value in s["states"]

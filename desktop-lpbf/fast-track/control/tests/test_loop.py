@@ -47,13 +47,21 @@ def mark_boost_off(r):
     return marks
 
 
+# These tests count layers, but what they wait for is time: the O2 falling to the boost's thresholds, or drifting up
+# between scans. The committed program sets how long a layer takes: the five coupons of Nov 27 about 28 s with the
+# thermal dwell, the three at the 30 mm keep-out (process/README.md §Dec 31) about 11 s, so these run enough layers
+# for either (60, 160 and 60; 30, 80 and 30 were enough for the five).
+N_BLEED, N_CYCLES, N_HOLD = 60, 160, 60
+
+
 def test_loop_build_runs_on_the_bleed(rig):
-    once, _ = build_rate(rig(Config()), 30)
+    once, _ = build_rate(rig(Config()), N_BLEED)
     r = rig(loop_cfg())
     marks = mark_boost_off(r)
-    rate, s = build_rate(r, 30)
+    rate, s = build_rate(r, N_BLEED)
     g = r.cfg.gas
-    # the purge hands over at o2_start_ppm (1000 ppm); the boost carries on to boost_off_ppm, ~10 layers in
+    # the purge hands over at o2_start_ppm (1000 ppm); the boost carries on to boost_off_ppm, about 6 min into the
+    # build (layer ~13 of the five coupons, ~32 of the three)
     codes = [e["code"] for e in r.log.events]
     assert codes.count("BOOST_OFF") == 1 and codes.count("BOOST") == 0
     (a0, t0), = marks
@@ -61,7 +69,7 @@ def test_loop_build_runs_on_the_bleed(rig):
     assert abs(after - g.bleed_Lpm) < 0.05          # then the bleed alone: a tight box holds ~15 ppm on it
     assert after < 0.2 * once and rate < once        # once-through: the 27 L/min sheet, 5 L/min in the dwells
     assert r.end["out"]["BLOWER"] and r.end["running"] and not r.end["out"]["ARGON"]
-    assert s["layers_done"] == 30
+    assert s["layers_done"] == N_BLEED
     io = r.m.io.out                                  # left hot: nobody watches the loop, so it rests on the bleed
     assert not io["BLOWER"] and not io["ARGON"] and io["ARGON_LOW"] and not r.sup._makeup
     assert not [e for e in r.log.events if e["kind"] == "warning" and e["code"] in ("LOOP_FLOW", "BOOST_LONG",
@@ -73,7 +81,7 @@ def test_boost_cycles_in_a_leakier_box(rig):
     # an in-leak that holds ~150 ppm on the bleed alone: the boost opens at 100 ppm and shuts at 70 ppm
     r = rig(loop_cfg(floor_ppm=11.0))
     marks = mark_boost_off(r)
-    rate, s = build_rate(r, 80)
+    rate, s = build_rate(r, N_CYCLES)
     g = r.cfg.gas
     assert [e["code"] for e in r.log.events].count("BOOST") >= 1 and len(marks) >= 2
     t_off = marks[0][1]
@@ -482,6 +490,6 @@ def test_a_hold_on_low_flow_recovers_on_the_full_flow(rig):
     cfg.gas.floor_ppm = 450.0
     cfg.argon_low_between_scans = True
     r = rig(cfg)
-    s = r.run(30, finish=False)
+    s = r.run(N_HOLD, finish=False)
     assert s["result"] == "complete", s["fault"]
     assert sum(1 for x in r.log.layers if x["hold_s"] > 0) >= 1

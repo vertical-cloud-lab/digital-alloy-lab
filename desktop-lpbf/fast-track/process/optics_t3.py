@@ -24,9 +24,12 @@ scan_program.py, rtc4_list.py) and round 3's (optics_v2.return_chain). Nothing h
   7. a figure of the bed, the beam at the tightest opening, and every opening's margin.
 
 Run: python desktop-lpbf/fast-track/process/optics_t3.py   (about 2.5 min, < 1 GB; writes
-     out/ft1t3-optics.json, out/heat_input_t3.csv, img/ft1t3-field.png and the T3 build program,
-     out/build_t3_three_bars_11mm.npz). out/ft1t3-optics.md is written by hand from the JSON.
-     python desktop-lpbf/fast-track/process/optics_t3.py program   (5 s: the build program only)
+     out/ft1t3-optics.json, out/heat_input_t3.csv, img/ft1t3-field.png and the T3 build program). The JSON and CSV
+     in out/ are from Dec 11 (three bars, no keep-out) and were not rerun on Dec 31. out/ft1t3-optics.md is written by
+     hand from the JSON. out/build_t3_three_bars_11mm.npz is the Dec 11 program, which the scan controller refuses
+     (process/README.md, Dec 31); it stays because the video and layer-time scripts read it.
+     python desktop-lpbf/fast-track/process/optics_t3.py program   (the build program only, checked first:
+         out/build_t3_two_bars_11mm.npz at keepout.KEEPOUT_MM; add --keepout 15 for out/at-keepout-15/)
 
 The build program is scan_program.py's format (save_build; read with control/ftctl/scanprog.load_npz): the three blanks
 as three parts at the nominal set, hatch 0.10 mm at 255 W and 1.25 m/s turning 67 deg a layer (skipping angles within
@@ -56,6 +59,8 @@ import rtc4_list as R4  # noqa: E402
 import ft_model as M  # noqa: E402  (CadQuery import)
 import ft_vendor as VEN  # noqa: E402
 import optics_v2 as O2  # noqa: E402
+import scan_rules as SR  # noqa: E402
+from keepout import KEEPOUT_MM  # noqa: E402
 
 P, T3 = M.P, M.T3
 STATE = "FT-1"
@@ -533,29 +538,62 @@ P_ALLOWED = (14.0, 26.7, 50.0, 75.0, 100.0, 150.0)
 ABSORPTIVITY = (0.3, 0.45, 0.6)
 
 
-def t3_parts():
+def t3_parts(keepout_mm=None):
+    """The three blanks as parts at the nominal set. With keepout_mm, only the blanks whose contour clears the
+    back-reflection keep-out by scan_rules.KEEPOUT_MARGIN_MM: at 30 mm the front blank (16-29 mm from the lens axis
+    along its middle) is left out, at 15 mm all three stay (the front one's contour starts 16.08 mm off it)."""
     cx, cy = T3["c"]
-    return [SPG.Part(f"bar {i + 1}", cx + (b[0] + b[1]) / 2, cy + (b[2] + b[3]) / 2, b[1] - b[0], b[3] - b[2],
-                     T3["blank_h"], "nominal") for i, b in enumerate(T3["blanks"])]
+    parts = [SPG.Part(f"bar {i + 1}", cx + (b[0] + b[1]) / 2, cy + (b[2] + b[3]) / 2, b[1] - b[0], b[3] - b[2],
+                      T3["blank_h"], "nominal") for i, b in enumerate(T3["blanks"])]
+    if keepout_mm is not None:
+        parts = [p for p in parts if SPG.contour_clearance(p, keepout_mm) >= SR.KEEPOUT_MARGIN_MM - 1e-9]
+    return parts
 
 
-T3_NPZ = OUT / "build_t3_three_bars_11mm.npz"
+def t3_npz(keepout_mm=KEEPOUT_MM):
+    """Where the T3 program for a keep-out goes: out/ at keepout.KEEPOUT_MM, else out/at-keepout-<mm>/; named for its
+    number of bars."""
+    n = len(t3_parts(keepout_mm))
+    d = OUT if abs(keepout_mm - KEEPOUT_MM) < 1e-9 else OUT / f"at-keepout-{keepout_mm:g}"
+    return d / f"build_t3_{({1: 'one', 2: 'two', 3: 'three'}).get(n, str(n))}_bars_11mm.npz"
 
 
-def program(npz=T3_NPZ):
-    """The T3 build program: the three blanks' vectors, layer by layer (scan_program.build_vectors), saved with
-    save_build. Layers with no vectors at the top (the 367th) are dropped. Returns (parts, psets, tm, segs, kinds, pidx,
-    ptr)."""
-    parts = t3_parts()
+T3_NPZ = t3_npz()
+JP2_FITTED_S = 0.430           # a board measured at its nominal time with JP2 fitted (control/ftctl/hw/xy2.BOARD_DWELL_S)
+
+
+def program(npz=None, keepout_mm=KEEPOUT_MM, check=True):
+    """The T3 build program: the blanks' vectors, layer by layer (scan_program.build_vectors), saved with save_build.
+    Layers with no vectors at the top (the 367th) are dropped. Returns (parts, psets, tm, segs, kinds, pidx, ptr).
+
+    Dec 31 (audit 7 C-03): the blanks that clear the keep-out (t3_parts), each layer's hatch turned toward the lens
+    axis with no mark under the scan controller's floor, and each contour cut into six runs of 48.7 ms with their
+    seams moving along it layer by layer (scan_rules.contour_runs), so the controller takes every layer under its
+    built-in limits block (67.77 ms, the board taken as JP2 open) and under the block for a board measured with JP2
+    fitted. check_programs checks both before the file is written (check=False skips it)."""
+    npz = t3_npz(keepout_mm) if npz is None else pathlib.Path(npz)
+    npz.parent.mkdir(parents=True, exist_ok=True)
+    parts = t3_parts(keepout_mm)
     psets = {"nominal": SPG.PSETS["nominal"]}
     tm = SPG.Timing()
-    segs, kinds, pidx, ptr = SPG.build_vectors(parts, psets)
+    stats = {}
+    segs, kinds, pidx, ptr = SPG.build_vectors(parts, psets, stats=stats)
     while len(ptr) > 1 and ptr[-1] == ptr[-2]:
         ptr = ptr[:-1]
-    SPG.save_build(npz, parts, psets, tm, segs, kinds, pidx, ptr,
-                   meta=dict(note="FT-1T3: three 104 x 13 mm tensile-bar blanks, 11 mm tall, on the T3 plate "
-                                  "(process/optics_t3.py program)", state="FT-1T3", plate=list(T3["plate"]),
-                             plate_c=list(T3["c"])))
+    stats.pop("dropped_pieces", None)
+    names = ", ".join(p.name for p in parts)
+    meta = dict(note=f"FT-1T3: {len(parts)} of the three 104 x 13 mm tensile-bar blanks ({names}), 11 mm tall, on "
+                     f"the T3 plate (process/optics_t3.py program); at a {keepout_mm:g} mm keep-out",
+                state="FT-1T3", plate=list(T3["plate"]), plate_c=list(T3["c"]), keepout_mm=keepout_mm,
+                skywriting=SPG.SKYWRITING, turn=stats,
+                hatch="turned toward the lens axis, no mark under scan_rules.FLOOR_MM (scan_rules.turn_inward)",
+                contours="cut into runs of at most 0.8 x 67.77 ms, seams moving layer by layer (scan_rules.contour_runs)")
+    if check:
+        import check_programs as CP
+        prog = SPG._as_program(parts, psets, tm, segs, kinds, pidx, ptr, meta, npz)
+        for dwell in (None, JP2_FITTED_S):
+            CP.check_or_raise(prog, "t3", npz.name, board_dwell_s=dwell, keepout_mm=keepout_mm)
+    SPG.save_build(npz, parts, psets, tm, segs, kinds, pidx, ptr, meta=meta)
     return parts, psets, tm, segs, kinds, pidx, ptr
 
 
@@ -887,8 +925,10 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["program"]:
-        out = program()
-        print(f"{T3_NPZ.name}: {len(out[-1]) - 1} layers, {len(out[3])} vectors, {T3_NPZ.stat().st_size / 1e3:.0f} kB")
+    if sys.argv[1:2] == ["program"]:
+        ko = float(sys.argv[sys.argv.index("--keepout") + 1]) if "--keepout" in sys.argv else KEEPOUT_MM
+        out = program(keepout_mm=ko)
+        f = t3_npz(ko)
+        print(f"{f}: {len(out[-1]) - 1} layers, {len(out[3])} vectors, {f.stat().st_size / 1e3:.0f} kB")
     else:
         main()
