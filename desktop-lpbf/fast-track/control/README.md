@@ -1267,7 +1267,7 @@ in `tests/test_now_set_544.py` (20).
 
 The piston is issue 435's screw stage: an SFU1204 C7 ball screw (4 mm lead), a closed-loop NEMA 17 on a StepperOnline
 CL42T V4.1, inductive home (bottom) and over-travel (top) switches, and an AS5311 scale on the platen (`Config.screw`;
-io-list M-20 to M-27). A Teensy 4.1 makes the pulses ([`steppiston.ino`](firmware/steppiston/steppiston.ino); it
+io-list M-20 to M-27, M-30 and M-31). A Teensy 4.1 makes the pulses ([`steppiston.ino`](firmware/steppiston/steppiston.ino); it
 compiles with teensy:avr 1.62.0 but hasn't run on hardware). `ftctl` speaks a line protocol to it over USB serial
 (`StepDirAxis`, the same `Axis` as the Zaber stages; the protocol is in the module's docstring). `FakeController`
 models the firmware for the tests and the simulation.
@@ -1297,7 +1297,11 @@ models the firmware for the tests and the simulation.
     2.5 µs or more (StepperOnline's kit page, read through the Pi rig on 2026-12-17); the firmware's pulses are 10 µs;
   - ENA's and ALM's polarity, and the driver's position-error alarm limit (StepperOnline's tuning software);
   - `DIR_SIGN` and `SCALE_SIGN`;
-  - the switch levels at the Teensy (24 V through 22k / 3.3k);
+  - the switch levels at the Teensy (24 V through 24k / 3.0k: about 2.7 V) and STAGES_ON's (5.1k / 620R: about
+    2.6 V). Each has 10k in series with its pin. The values keep the pins at or under 3.3 V with the 24 V supply
+    anywhere in its 24-28 V adjustment, and read high at 24 V
+    ([`tests/test_input_dividers.py`](tests/test_input_dividers.py)). The first values (22k / 3.3k and
+    4.7k / 680R) gave 3.65 V and 3.54 V at 28 V;
   - the T3 bed's 85 mm stroke in `Config.screw.travel_mm` and `Motion.piston_travel_mm`.
 
 - **PR 554's board** ([issue 552](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/552), merged on
@@ -1378,7 +1382,7 @@ and with `already_in` naming any row of `bom-full` or `parts.csv` that has it al
 twice.
 
 - **Now: about $7** (a Mouser API read, a page price and an estimate): the screw piston's interface on a perfboard,
-  with a 74AHCT125 buffer for STEP, DIR and ENA, and the two switches' 22k / 3.3k dividers (R490-01 to R490-03). They
+  with a 74AHCT125 buffer for STEP, DIR and ENA, and the two switches' 24k / 3.0k dividers (R490-01 to R490-03). They
   aren't in
   [`../budget-35k/adds.csv`](../budget-35k/adds.csv) yet. They fit in its $49 of headroom, and belong with A11 (the
   Teensy) the next time `budget.py` runs. The beam-tube switch's NO needs nothing new: S5 buys two D4NS-2CF. The

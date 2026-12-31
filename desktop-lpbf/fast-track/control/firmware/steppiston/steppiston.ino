@@ -12,19 +12,23 @@
 //   - which way ALM works: its opto output closed on alarm pulls the input low (ALM_ACTIVE_LOW 1); set the driver's
 //     position-error alarm limit with StepperOnline's tuning software;
 //   - DIR_SIGN so that a positive move raises the platen, and SCALE_SIGN so the scale counts up with it;
-//   - each switch's level at the pin (24 V PNP through 22k / 3.3k: about 3.1 V) and HOME_ACTIVE_HIGH;
-//   - STAGES_ON (pin 8): 3.0 V with K8 in, 0 V with it out (the E-stop pressed, or STAGES ON not yet pressed), and
-//     that a move stops and homed clears when the E-stop goes in.
+//   - each switch's level at the pin (24 V PNP through 24k / 3.0k: about 2.7 V at 24.0 V) and HOME_ACTIVE_HIGH;
+//   - STAGES_ON (pin 8): about 2.6 V with K8 in, 0 V with it out (the E-stop pressed, or STAGES ON not yet
+//     pressed), and that a move stops and homed clears when the E-stop goes in;
+//   - the 24 V supply's setting. The dividers keep every pin at or under 3.3 V with the supply anywhere in its
+//     24-28 V adjustment and read high at 24 V (tests/test_input_dividers.py); the pins are 3.3 V only.
 //
-// Wiring (io-list.csv M-20 to M-27):
+// Wiring (io-list.csv M-20 to M-27, and M-30 for STAGES_ON; the driver's 24 V is M-31):
 //   pin 2 STEP, pin 3 DIR, pin 4 ENA  -> 74AHCT125 (5 V) -> CL42T PUL+, DIR+, ENA+ (PUL-, DIR-, ENA- to the buffer's 0 V)
 //   pin 5 ALM   <- CL42T ALM+ (ALM- to 0 V), input pull-up
-//   pin 6 HOME  <- the bottom inductive switch (DW-AS-623-M8-001, PNP NO, 24 V) through 22k / 3.3k
+//   pin 6 HOME  <- the bottom inductive switch (DW-AS-623-M8-001, PNP NO, 24 V) through 24k / 3.0k (1 %), with
+//                  10k in series with the pin (it limits the current into the pin while the Teensy has no power)
 //   pin 7 OT    <- the top (over-travel) switch, the same way
 //   pins 10 CSn, 13 CLK, 12 DO <- the AS5311 adapter board's SSI (3.3 V supply)
 //   pin 8 STAGES_ON <- the stages' contactor K8's aux NO 13-14 (PR 675's wire list, wiring/README.md §3.10: T9, the
-//                      piston cable's core 3, the E-stop's 24 V) through 4.7k / 680R: 3.0 V with K8 in. An open
-//                      contact or an unplugged cable reads 0 V, the same as K8 out.
+//                      piston cable's core 3, the E-stop's 24 V) through 5.1k / 620R (1 %) and 10k in series with
+//                      the pin: 2.6 V with K8 in. An open contact or an unplugged cable reads 0 V, the same as
+//                      K8 out.
 //
 // The safety chain doesn't pass through here: this only stops its own pulses (on ALM, on the over-travel switch,
 // on STAGES_ON falling, or when the PC goes quiet in a move). K8 takes the driver's 24 V away itself; STAGES_ON is
@@ -252,7 +256,7 @@ void setup() {
   pinMode(PIN_ALM, INPUT_PULLUP);
   pinMode(PIN_HOME, INPUT);
   pinMode(PIN_OT, INPUT);
-  pinMode(PIN_STAGES, INPUT);                          // the divider's 680R holds it low with K8's contact open
+  pinMode(PIN_STAGES, INPUT);                          // the divider's 620R holds it low with K8's contact open
   pinMode(PIN_CSN, OUTPUT);
   pinMode(PIN_CLK, OUTPUT);
   pinMode(PIN_DO, INPUT);

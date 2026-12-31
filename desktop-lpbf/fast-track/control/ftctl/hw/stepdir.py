@@ -37,7 +37,7 @@ firmware's last error code (0 none, 1 ALM, 2 over-travel, 3 watchdog, 4 home not
 7 the stages' power dropped).
 
 stg is STAGES_ON (PR 675's wire list, wiring/README.md §3.10): the stages' contactor K8's aux NO, which the E-stop and
-the loss of K8's coil supply drop, read through a 4.7k / 680R divider (1: K8 in). When it falls the firmware stops its
+the loss of K8's coil supply drop, read through a 5.1k / 620R divider (1: K8 in). When it falls the firmware stops its
 pulses, drops any move or home and clears homed (err 7), and refuses M and H until it is back ("ER stages off"): a
 move it held would otherwise run the moment STAGES ON is pressed. After it the piston has no reference (WR) and is
 homed again. A firmware without the input sends 11 fields; parse_status then gives stg None.
