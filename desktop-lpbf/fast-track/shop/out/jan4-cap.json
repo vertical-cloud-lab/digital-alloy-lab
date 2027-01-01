@@ -2,27 +2,27 @@
  "cap_usd": 35000,
  "paid_usd": 8498,
  "committed_usd": 850,
- "buy_usd": 20850,
- "hold_usd": 9483,
+ "buy_usd": 20961,
+ "hold_usd": 10194,
  "pick_usd": 361,
- "only_if_in_plan_usd": 905,
- "plan_before_charges_usd": 40947,
+ "only_if_in_plan_usd": 0,
+ "plan_before_charges_usd": 40864,
  "shipping_usd": [
-  801,
-  1605
+  810,
+  1620
  ],
  "tax_usd": [
   0,
   104
  ],
  "tariff_usd": [
-  258,
-  646
+  250,
+  625
  ],
- "tariff_flagged_goods_usd": 2582,
+ "tariff_flagged_goods_usd": 2501,
  "plan_all_in_usd": [
-  42006,
-  43302
+  41924,
+  43213
  ],
  "supplies_usd": 4147,
  "cuts": [
@@ -58,7 +58,7 @@
   },
   {
    "key": "sager",
-   "saves": 81,
+   "saves": 0,
    "recommend": true
   },
   {
@@ -88,16 +88,16 @@
   },
   {
    "key": "window",
-   "saves": 310,
+   "saves": 325,
    "recommend": false
   }
  ],
  "recommended_cuts_usd": [
-  2589,
-  2739
+  2508,
+  2658
  ],
  "after_recommended_usd": [
-  39267,
-  40713
+  39266,
+  40705
  ]
 }

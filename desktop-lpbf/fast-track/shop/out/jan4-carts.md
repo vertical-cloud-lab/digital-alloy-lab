@@ -2,18 +2,18 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 386 lines, about $21,000 of goods**, in 56 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
-- Not in the carts: 37 conditional lines ($9,810), 93 on hold ($9,630), 8 with no orderable part yet ($360, estimates), 39 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 357 of the lines to buy were re-read on Dec 29-31; 6 carry audit 8's read of Dec 28-29; 23 have no read (made pieces, estimates and lines with no seller).
+- **To buy: 387 lines, about $21,110 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- Not in the carts: 36 conditional lines ($8,890), 92 on hold ($10,340), 8 with no orderable part yet ($360, estimates), 40 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
+- Stock, price and lead: 358 of the lines to buy were re-read on Dec 29-31; 6 carry audit 8's read of Dec 28-29; 23 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
 | vendor | lines | goods | earliest order-by |
 |---|---:|---:|---|
-| [Digi-Key](#digi-key) | 84 | $3,771 | Jan 4 |
+| [Digi-Key](#digi-key) | 83 | $3,674 | Jan 4 |
 | [AutomationDirect](#automationdirect) | 49 | $3,129 | Jan 4 |
 | [McMaster-Carr](#mcmaster-carr) | 34 | $1,937 | Jan 4 |
-| [80/20 Inc.](#8020-inc) | 15 | $1,554 | Jan 4 |
+| [80/20 Inc.](#8020-inc) | 15 | $1,553 | Jan 4 |
 | [Brennan Industries](#brennan-industries) | 10 | $1,499 | Jan 4 |
 | [Boss Laser](#boss-laser) | 2 | $997 | Jan 4 |
 | [Swagelok](#swagelok) | 9 | $703 | Jan 4 |
@@ -27,6 +27,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Fastenal](#fastenal) | 9 | $254 | Jan 8 |
 | [GovETS](#govets) | 2 | $241 | Jan 11 |
 | [Electric Motor Warehouse](#electric-motor-warehouse) | 1 | $215 | Jan 11 |
+| [Sager](#sager) | 2 | $209 | Jan 4 |
 | [Gems Sensors](#gems-sensors) | 1 | $205 | Jan 7 |
 | [SIM Supply](#sim-supply) | 1 | $202 | Jan 11 |
 | [Local gas supplier](#local-gas-supplier) | 1 | $200 | Jan 11 |
@@ -77,24 +78,24 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 
 ## 80/20 Inc.
 
-15 lines, about $1,554.
+15 lines, about $1,553.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
-| [30-2565](https://8020.net/30-2565.html) | 10 | $27 | $272 | Jan 4 | S1 frame (S1a) | 80/20 30-2565 45 degree support, 30-3030, 160 mm long, with 2 x M8 x 16 SHCS, 2 x 8.51 mm… `L074` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [13129](https://8020.net/13129.html) | 22 | $1.20 | $26 | Jan 4 | S1 frame (S1a) | 80/20 13129 M6 standard drop-in T-nut, 45 series `L075` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
+| [30-2565](https://8020.net/30-2565.html) | 10 | $27 | $272 | Jan 4 | S1 frame (S1a) | 80/20 30-2565 45 degree support, 30-3030, 160 mm long, with 2 x M8 x 16 SHCS, 2 x 8.51 mm… `L074` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [13129](https://8020.net/13129.html) | 22 | $1.20 | $26 | Jan 4 | S1 frame (S1a) | 80/20 13129 M6 standard drop-in T-nut, 45 series `L075` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [30-4336](https://8020.net/30-4336.html) | 4 | $11.20 | $45 | Jan 4 | S1 frame (S1a) | 80/20 30-4336 tall gusseted inside corner bracket, 30 series, 4 hole (no fasteners) `L076` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [30-4302](https://8020.net/30-4302.html) | 58 | $5.20 | $304 | Jan 4 | cabinet wiring (S1w) | 80/20 30-4302 30 series 2-hole inside corner bracket (tie bars to the uprights) `L077` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [13117](https://8020.net/13117.html) | 138 | $1.30 | $179 | Jan 4 | cabinet wiring (S1w) | 80/20 13117 30 series M6 standard drop-in T-nut `L078` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [30-3030](https://8020.net/30-3030.html) | 12520 | $0.02 | $227 | Jan 4 | cabinet wiring (S1w) | 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: 30 pieces for the scan-head fram… `L079` | InStock; 8020.net shipping page: 2-5 processing days cut-to-length; 7… (the seller's page (structured data), Dec 29) |
-| [30-3030 cut charge](https://8020.net/30-3030.html) | 30 | $3 | $90 | Jan 4 | cabinet wiring (S1w) | 80/20 cut charge, 30-3030 cut to length (one cut a piece: stand uprights and tie bars) `L080` | InStock; 8020.net shipping page: 2-5 processing days cut-to-length; 7… (the seller's page (structured data), Dec 29) |
-| [14014](https://8020.net/14014.html) | 8 | $31 | $250 | Jan 4 | S1 frame (S1a) | 80/20 14014 pivot joint, 30 series, 2 hole (die-cast zinc), no fasteners `L081` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
+| [30-4302](https://8020.net/30-4302.html) | 58 | $5.20 | $304 | Jan 4 | cabinet wiring (S1w) | 80/20 30-4302 30 series 2-hole inside corner bracket (tie bars to the uprights) `L077` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [13117](https://8020.net/13117.html) | 138 | $1.30 | $179 | Jan 4 | cabinet wiring (S1w) | 80/20 13117 30 series M6 standard drop-in T-nut `L078` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [30-3030](https://8020.net/30-3030.html) | 12520 | $0.02 | $225 | Jan 4 | cabinet wiring (S1w) | 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: 30 pieces for the scan-head fram… `L079` | In stock; 8020.net shipping page: 2-5 processing days cut-to-length;… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [30-3030 cut charge](https://8020.net/30-3030.html) | 30 | $3 | $90 | Jan 4 | cabinet wiring (S1w) | 80/20 cut charge, 30-3030 cut to length (one cut a piece: stand uprights and tie bars) `L080` | In stock; 8020.net shipping page: 2-5 processing days cut-to-length;… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [14014](https://8020.net/14014.html) | 8 | $31 | $250 | Jan 4 | S1 frame (S1a) | 80/20 14014 pivot joint, 30 series, 2 hole (die-cast zinc), no fasteners `L081` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [45-4545](https://8020.net/45-4545.html) | 2729 | $0.04 | $110 | Jan 4 | S1 frame (S1a) | 80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20: gantry posts 2 x 778.2… `L082` | InStock; 8020.net shipping page: 2-5 processing days cut-to-length; 7… (the seller's page (structured data), Dec 29) |
 | [45-4545 cut charge](https://8020.net/45-4545.html) | 4 | $3 | $12 | Jan 4 | S1 frame (S1a) | 80/20 cut charge, 45-4545 cut to length (one cut a post) `L083` | InStock; 8020.net shipping page: 2-5 processing days cut-to-length; 7… (the seller's page (structured data), Dec 29) |
-| [11-6518](https://8020.net/11-6518.html) | 8 | $0.61 | $5 | Jan 4 | S1 frame (S1a) | M6 x 18 mm socket head cap screw (80/20 11-6518), the pivots on the 45 posts `L084` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [11-8525](https://8020.net/11-8525.html) | 10 | $0.61 | $6 | Jan 4 | S1 frame (S1a) | M8 x 25 socket head cap screw (80/20 11-8525), the pivots into the braces' end taps `L085` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [75-3595](https://8020.net/75-3595.html) | 4 | $1.90 | $8 | Jan 4 | S1 frame (S1a) | 80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-in T-nut (13117 clas… `L086` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
-| [13049](https://8020.net/13049.html) | 4 | $2.70 | $11 | Jan 4 | S1 frame (S1a) | 80/20 13049 M8 self-aligning slide-in T-nut, 45 series `L087` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
+| [11-6518](https://8020.net/11-6518.html) | 8 | $0.61 | $5 | Jan 4 | S1 frame (S1a) | M6 x 18 mm socket head cap screw (80/20 11-6518), the pivots on the 45 posts `L084` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [11-8525](https://8020.net/11-8525.html) | 10 | $0.61 | $6 | Jan 4 | S1 frame (S1a) | M8 x 25 socket head cap screw (80/20 11-8525), the pivots into the braces' end taps `L085` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [75-3595](https://8020.net/75-3595.html) | 4 | $1.90 | $8 | Jan 4 | S1 frame (S1a) | 80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-in T-nut (13117 clas… `L086` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [13049](https://8020.net/13049.html) | 4 | $2.70 | $11 | Jan 4 | S1 frame (S1a) | 80/20 13049 M8 self-aligning slide-in T-nut, 45 series `L087` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [13115](https://8020.net/13115.html) | 7 | $1.30 | $9 | Jan 4 | S1 frame (S1a) | 80/20 13115 M5 standard drop-in T-nut, 30 series (the loop clamps) `L088` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
 
 Not in this cart yet:
@@ -321,7 +322,7 @@ Not in this cart yet:
 
 ## Digi-Key
 
-84 lines, about $3,771.
+83 lines, about $3,674.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -387,7 +388,6 @@ Not in this cart yet:
 | [1N4007RLGOSCT-ND (onsemi 1N4007RLG)](https://www.digikey.com/en/products/detail/onsemi/1N4007RLG/918021) | 10 | $0.15 | $1 | Jan 13 | S1 scanner checks (S1c) | Diode 1N4007, 1 A 1,000 V, axial: one across each gas valve coil at its DIN plug `S2-SUPPRESS` | 629,318 in stock; maker lead 19 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [G9SE-201](https://www.digikey.com/en/products/detail/omron-automation-and-safety/G9SE-201/7495167) | 1 | $275 | $275 | Jan 14 | S2 box and interlocks (S2a) | Omron G9SE-201 safety relay unit, 2 safety outputs, 24 VDC, screw terminals `L247` | 185 in stock; maker lead 17 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [SW1270-ND](https://www.digikey.com/en/products/detail/omron-automation-and-safety/D4DS-K1/2750290) | 3 | $13.90 | $42 | Jan 14 | S2 box and interlocks (S2a) | Operation key for the D4NS, straight, Omron D4DS-K1 `L248` | 96 in stock; maker lead 15 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
-| [D4NS-4CF](https://www.digikey.com/en/products/detail/omron-automation-and-safety/D4NS-4CF/4077963) | 1 | $97 | $97 | Jan 14 | S2 box and interlocks (S2a) | Safety door switch, direct opening, 2NC/1NO, M20 entry, Omron D4NS-4CF: the lid's switch `L249` | 139 in stock; maker lead 9 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [723-1207-ND](https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974) | 4 | $8.10 | $32 | Jan 14 | S2 box and interlocks (S2a) | Bimetal thermostat, 75 C, normally closed, TO-220, Sensata-Airpax 67L075 `L250` | 2,343 in stock; maker lead 9 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [XB5AG21 + 2 x ZBE101](https://www.digikey.com/en/products/result?keywords=XB5AG21) (search) | 1 | $115 | $115 | Jan 14 | S2 box and interlocks (S2a) | Key selector switch, 2 positions, maintained, key out in both: Schneider XB5AG21 (1 NO) w… `L252` | see the change note (audit 8, Dec 28) |
 | [XW1E-BV404M-R](https://www.digikey.com/en/products/detail/idec/XW1E-BV404M-R/8344292) | 1 | $60 | $60 | Jan 14 | S2 box and interlocks (S2a) | IDEC XW1E-BV404M-R emergency stop switch, 40 mm mushroom, push-lock turn-reset, 4 NC (in… `L254` | 603 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
@@ -420,7 +420,6 @@ Not in this cart yet:
 - **HOLD** `A8-A52-PR-562` 1327, 1327G6, 1332; XE-1100-001 x 1 (about $22): Tall Ø40 module: its module plug (3 Powerpole pairs: 3 red 1327, 3 black 1327G6…. Decision 1 (Sterling, Dec 30): the recommended cuts. Bought once the tall Ø40 module is drawn (MK-41, the cup, the guard, relieved lands: audit 4 M-1).
 - **HOLD** `L221` 277-4138-ND (Phoenix Contact 1663116 (S… x 2 (about $35): Mates for the laser's INTERLOCK and RESET M12 receptacles. The laser's INTERLOCK and RESET receptacles read on the unit: size, pin count and coding (measuring sheet, row L4).
 - **HOLD** `L263` 215ME-ND + 979-15MPE-ND + 501-1552-ND (… x 1 (about $22): A30's J3 (gate, 0-10 V) to the laser's DA-15 and MODULATION BNC. The laser's BNC gate input measured and its DA-15 rung out (measuring sheet, rows L2 to L4), before J3 is ever connected.
-- **HOLD** `S5-SHELL-SW` D4NS-4CF x 2 (about $194): Safety door switch, direct opening, 2NC/1NO, M20 entry, Omron D4NS-4CF: the bea…. Decision: how the half-shell covers lock (needed by Mon Jan 4, before the latch holes are drilled). Tool screws or a slow-release knob keep these two switches; a guard-locking switch for each shell replaces them.
 - **HOLD** `L385` AS5311-ADAPTERBOARD x 1 (about $47): BYU-built piston: linear scale for step-to-step checks, magnetic: ams AS5311 ad…. Decision: the piston drive's layout. Then name a scale that is in stock (board and 1 mm pole-pitch strip, by part number).
 
 ## DirectMaterial
@@ -452,9 +451,9 @@ Not in this cart yet:
 
 Nothing to buy here yet:
 
-- **ONLY IF** `W-29608` 29-608 x 1 (about $920): Chamber window, Ø100 x 5 mm fused silica, λ/10, YAG-BBAR coat (R_abs < 0.25 % a…. Only if Edmund gives #29-606 (L227) no date by Jan 4, and in place of the last #29-605 (L020). First the optics check: the coat at 1070 nm under CW power (Edmund's damage figure is for 10 ns pulses).
-- **ONLY IF** `L227` 29-606 x 1 (about $905): Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10…. Edmund shows 'Contact Us' for #29-606 (no count, no date); Sterling asked Edmund by Dec 28 and has only an auto-reply. Pick one window by Jan 4: this one only with a date that lands it by Jan 22; otherwise #29-608 (W-29608: 5 in stock, coat specified at 1064…
-- **ONLY IF** `L020` 29-605 x 1 (about $905): Chamber window Ø100 x 5 mm fused silica, NIR I coat, λ/10. Second fallback: no ship date for #29-606 (L227) by Jan 4 and W-29608 not in stock. Audit 3 section 3: NIR I is about 0.6 % a face at 1070 nm in Edmund's typical file, good enough to order. 1 in stock Dec 28.
+- **ONLY IF** `L227` 29-606 x 1 (about $905): Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10…. Fallback to W-29608 (decision 21), like L020, and only with a ship date that lands it by Jan 22: 'Contact Us' on Jan 1, as since Dec 28 (no count, no date).
+- **ONLY IF** `L020` 29-605 x 1 (about $905): Chamber window Ø100 x 5 mm fused silica, NIR I coat, λ/10. Fallback to W-29608 (decision 21): only if Edmund can't confirm #29-608's coat for 400 W CW at 1,070 nm by Jan 12, or #29-608 sells out. The last one: 1 in stock on Jan 1, $905.00. Audit 3 section 3: NIR I is about 0.6 % a face at 1,070 nm in Edmund's typical…
+- **HOLD** `W-29608` 29-608 x 1 (about $920): Chamber window, Ø100 x 5 mm fused silica, λ/10, YAG-BBAR coat (R_abs < 0.25 % a…. Edmund's written word that the YAG-BBAR coat takes our beam: 1,070 nm, continuous, up to 400 W, about 3.3 mm across (1/e2) at the window, so 9.2 kW/cm2 peak, 4.6 kW/cm2 average and 1.2 kW/cm linear, for hours at a time (shop/window/README.md). Edmund states o…
 - **HOLD** `F5-LENS-9` 21-307 x 1 (about $49): Diverging lens for the Kentek dump in the window's seat: plano-concave, 9.0 mm…. Decision 16 (seat layout), the lid height (measuring sheet B4) and the collimator's beam (L1). If the seat reads 8 mm or more below the CAD's 167.7 mm, take #21-306 (Ø9 x -9 mm) instead. Replaces L267 and L019 for the seat.
 - **HOLD** `L019` 21-029 x 1 (about $150): Diverging lens Ø9.0 mm x -13.5 mm FL, same family as #21-027 (UV fused silica,…. As line 267. Audit 3 F5: from the window's seat this -13.5 mm lens is 1.2 x Kentek's limit at 400 W with a 5 mm beam (good to about 340 W); under the slide holder it is 7.6 x. Buy it only if the collimator reads 7.5 mm (L1), where by my paraxial estimate it i…
 - **HOLD** `L267` 21-027 x 1 (about $145): Diverging lens for the Kentek's power check: UV fused silica plano-concave, 6.0…. Superseded by F5-LENS-9 if the window-seat layout is taken (decision 16). Audit 3 F5: 6.2 x Kentek's limit at 400 W under the slide holder (h 120), 2.5 x at h 140; in the seat 0.94 x but too narrow, 1.9 W to 4.0 W on its rim. Until the layout is settled it ho…
@@ -693,7 +692,6 @@ Not in this cart yet:
 - **HOLD** `L028` 48925K314 x 1 (about $199): PVC pipe, 12 in. Schedule 40 (OD 12.75 in.), short length to cut the reel's 50…. Decision 1 (Sterling, Dec 30): ask a plumbing supplier for an offcut of 12 in. Schedule 40 PVC, 60 mm or longer, first; buy this 2 ft length only if none turns up by Jan 8.
 - **HOLD** `L097` AS568-031, FKM (number to pick) x 1 (about $9): O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal). As line L108: port plate S's face O-ring comes from its drawing. Line A8-A42-PR-562 already buys two FKM face-seal O-rings for the port plates.
 - **HOLD** `L126` 1786N258 x 1 (about $336): Loop R fittings (CW-6000, per the joint table): 2 x 3/8 NPT female x 1/2 BSPT m…. The CW-5200 is taken (decision 6, Dec 30): its ports are 8 or 10 mm barbs, so the two BSPT adapters and the 125HBL-6-8 (CW-6000 only) come out. Read the barb size on arrival (or ask Boss), then name barb-to-3/8 in. hose adapters; the rest of the loop stands.
-- **HOLD** `L105` 6082A12 x 2 (about $16): Draw latch (toggle clamp), small, stainless, latch body and catch each on 2 x M…. Decision: how the half-shell covers lock. Order the latches only if they survive it (a tool screw or a slow-release knob may replace them). The hole pitch of McMaster 6082A12 is also unconfirmed against the CAD (16 mm).
 - **HOLD** `L264` 2706N5 x 1 (about $68): The dump's tap-water kit: 3/4 GHT female swivel x 3/8 in. barb (McMaster 2706N5…. A look at the CB 154 faucet (its thread), then the local parts.
 - **HOLD** `L360` 6535A2 x 1 (about $166): Nonsparking dustpan, aluminum bronze, 9 in. wide x 7-1/2 in. deep (McMaster 653…. Decision 1 (Sterling, Dec 30): ask EHS and the atomizer lab first (the lab already handles aluminum powder at the atomizer); buy only what they can't supply or share.
 - **HOLD** `M04-RIVETNUTS` 93388A110 x 1 (about $10): Rivet nuts, M4 x 0.7, 18-8 stainless, open end, smooth body, 6 mm drill, 0.5 to…. The switch's new place on the Wiegmann (about 10 mm along the wall, clear of the clamp bracket, audit 2 M-04), the wall's thickness (0.5 to 2 mm for this nut), whether 117 EB has an M4 rivet-nut setter, and a choice: this open-end nut with sealed threads, or…
@@ -770,7 +768,7 @@ Nothing to buy here yet:
 - **ONLY IF** `L229`  x 6 (about $2): Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel…. Only if the RMC-104 arrives without its mounting clamps and clamp bolts. Dwyer's RM series bulletin (read Dec 30) has the RMC put in from the front with clamps and clamp bolts installed from the rear (surface mounting: 13/32 in. bolt holes), and audit 8's sni…
 - **ONLY IF** `A8-G8` Alpha Omega PMP-24 x 1 (about $791): Sample pump for the trace O2 analyzer, 24 VDC (or a small diaphragm pump from s…. Is a pump fitted (measuring sheet O1)? If not, buy unless O2 reads 0.5 L/min or more with 1 to 2 mbar at the inlet. A low-crack check valve for the T3 (G4-T3-EXHAUST) puts the box near 2 mbar, where the pump is needed (audit 4 G-4).
 - **ONLY IF** `O2-SPAN`  x 1 (about $530): Span gas for the trace oxygen analyzer at its locked top range, with its regula…. The range code read (measuring sheet O1) and Sterling's call: buy now, or write down that the first builds' oxygen readings are unchecked and take the span steps out of check 9.
-- **ONLY IF** `S5-GUARDLOCK`  x 2 (about $400): Guard-locking switch, one for each beam-tube half-shell (holds the cover shut u…. Only if this is the option chosen for the half-shell covers (decision sheet). It replaces line S5-SHELL-SW and two of the three keys.
+- **ONLY IF** `S5-GUARDLOCK`  x 2 (about $400): Guard-locking switch, one for each beam-tube half-shell (holds the cover shut u…. Only if the laser safety officer does not accept the slow-release knob (decision 4, Dec 31). It would replace S5-SHELL-SW and two of L248's three keys.
 - **ONLY IF** `P4-BALANCE` Ohaus STX223 x 1 (about $784): Balance, 220 g x 0.001 g: powder dose checks and density cubes. Only if the lab's balance does not read 0.01 g with 200 g on it and none can be borrowed.
 - **ONLY IF** `S-O2-METER`  x 1 (about $200): Handheld oxygen meter. Only if EHS cannot lend one (messages).
 - **HOLD** `E6-CORD-L615`  x 1 (about $32): Molded power cord, L6-15P to IEC C13, 14 AWG, about 10 ft: the laser's cord if…. Decision 14 (Sterling, Dec 30): buy both cords (L022 and E6-CORD-L615) once the laser's inlet is seen to be a C14 (measuring sheet, row L6). The laser goes on the bench Jan 8.
@@ -881,6 +879,15 @@ Not in this cart yet:
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
 | [J6100-DF](https://www.safetysign.com/search?keywords=J6100) | 1 | $20 | $20 | Jan 21 | FT-0 first tracks (F0c) | WARNING HOT SURFACE labels, pack of 5 (SafetySign.com J6100-DF) `L394` | InStock; 'Special freight arrangements are necessary.' follows the st… (the seller's page (structured data), Dec 29) |
+
+## Sager
+
+2 lines, about $209.
+
+| part number | qty | each | line | order by | holds up | item | stock and lead (read) |
+|---|---:|---:|---:|---|---|---|---|
+| [D4NS-4CF](https://www.sager.com/product/d4ns-4cf-omron-automation/3943795) | 1 | $70 | $70 | Jan 4 | S2 box and interlocks (S2a) | Safety door switch, direct opening, 2NC/1NO, M20 entry, Omron D4NS-4CF: the lid's switch `L249` | In Stock: 4, Ready to Ship; Tariff May Apply (Sager estimates it at c… (the seller's page (browser rig), Jan 1) |
+| [D4NS-4CF](https://www.sager.com/product/d4ns-4cf-omron-automation/3943795) | 2 | $70 | $140 | Jan 4 | S2 box and interlocks (S2a) | Safety door switch, direct opening, 2NC/1NO, M20 entry, Omron D4NS-4CF: the beam tube's t… `S5-SHELL-SW` | In Stock: 4, Ready to Ship; On Order 0; Factory Stock 0; Tariff May A… (the seller's page (browser rig), Jan 1) |
 
 ## SendCutSend
 

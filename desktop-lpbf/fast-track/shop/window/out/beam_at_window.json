@@ -1,0 +1,63 @@
+{
+ "laser_W": 400.0,
+ "wavelength_nm": 1070,
+ "efl_mm": 254.4,
+ "lid_top_z_mm": 168.02,
+ "window_t_mm": 5.0,
+ "rows": [
+  {
+   "beam_in_mm": 4.5,
+   "face": "lower face",
+   "height_mm": 170.0,
+   "beam_1e2_dia_mm": 2.99,
+   "peak_kW_cm2": 11.4,
+   "mean_kW_cm2": 5.7,
+   "linear_kW_cm": 1.34
+  },
+  {
+   "beam_in_mm": 4.5,
+   "face": "upper face",
+   "height_mm": 175.0,
+   "beam_1e2_dia_mm": 3.06,
+   "peak_kW_cm2": 10.86,
+   "mean_kW_cm2": 5.43,
+   "linear_kW_cm": 1.31
+  },
+  {
+   "beam_in_mm": 5.0,
+   "face": "lower face",
+   "height_mm": 170.0,
+   "beam_1e2_dia_mm": 3.32,
+   "peak_kW_cm2": 9.23,
+   "mean_kW_cm2": 4.62,
+   "linear_kW_cm": 1.2
+  },
+  {
+   "beam_in_mm": 5.0,
+   "face": "upper face",
+   "height_mm": 175.0,
+   "beam_1e2_dia_mm": 3.4,
+   "peak_kW_cm2": 8.79,
+   "mean_kW_cm2": 4.4,
+   "linear_kW_cm": 1.18
+  },
+  {
+   "beam_in_mm": 5.5,
+   "face": "lower face",
+   "height_mm": 170.0,
+   "beam_1e2_dia_mm": 3.65,
+   "peak_kW_cm2": 7.63,
+   "mean_kW_cm2": 3.82,
+   "linear_kW_cm": 1.09
+  },
+  {
+   "beam_in_mm": 5.5,
+   "face": "upper face",
+   "height_mm": 175.0,
+   "beam_1e2_dia_mm": 3.74,
+   "peak_kW_cm2": 7.27,
+   "mean_kW_cm2": 3.63,
+   "linear_kW_cm": 1.07
+  }
+ ]
+}
