@@ -132,7 +132,7 @@ goes through L1A, L1B and R first, and its seams are checked before the real bla
   bottom face. Measure the saw's diameter: if it isn't 63.5, put it in `mk10a.py` and rerun `cam10a.py`, because
   the plunge depth depends on it.
 - **Cuts,** flood coolant:
-  1. The holes, each tool at A-60 (+x half: X35 and X55), then at A-120 (-x half: X35 and X59), all at Y0:
+  1. The holes, each tool at A-60 (+x half: X35 and X55), then at A-120 (-x half: X35 and X51), all at Y0:
      T5 spots 90° to Ø4.2 (Z48.7, S3000 F300); T16 drills Ø3.3, pecking 1.5, the point to Z45.81 (4.0 of full
      diameter, S4000 F400); T18 taps M4 x 0.7 rigid to Z46.9 (S600 F420), 2.5 of full thread. Then A0, brake on.
   2. S500: the +y seam from WCS -Y: plunge at F40 until the rim is 0.85 past the bore, slit along X from X24.13 to
@@ -233,7 +233,7 @@ What MK-10a gets from it is two blind M4 holes per half, for the knob's bracket 
 | | +x half | -x half |
 |---|---|---|
 | Angle, from +x toward +y | 60° | 120° |
-| From the foot | 35 and 55 (20 apart) | 35 and 59 (24 apart: a bracket fits only its own half) |
+| From the foot | 35 and 55 (20 apart) | 35 and 51 (16 apart: a bracket fits only its own half) |
 | Hole | spot 90° to Ø4.2; Ø3.3 x 4.0 of full diameter; M4 x 0.7, 2.5 of full thread; ±0.1 | the same |
 | Wall left under the drill's point | 1.36 at an 88.9 bore, 0.71 at 90.2 | the same |
 

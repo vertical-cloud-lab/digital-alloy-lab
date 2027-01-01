@@ -113,7 +113,8 @@ UC = (18.0, 44.5)                              # the undercut, from the tip (30 
 NUT_L, NUT_AF = 0.75 * IN, 0.3125 * IN
 NB = dict(x=52.0, y=82.0, w=1.0 * IN, lip=2.0, float=1.0)   # MK-10h: 1 in. square bar, its axis at (52, 82)
 NB_H = NUT_L + NB["float"] + NB["lip"]         # 22.05: the nut in a pocket from below, under a 2 mm lip
-NB_SLOT = (NUT_AF + 0.11, 10.5, 3.0)           # the pocket: 8.05 across the nut's flats x 10.5, R3 corners
+NB_SLOT = (NUT_AF + 0.11, 10.5, 3.2)           # the pocket: 8.05 across the nut's flats x 10.5, R3.2 corners (1/4 in.
+#                                                end mill); the nut's corners clear them by 0.05
 NB_TOP = LID_TOP + NB_H                        # 186.924
 Z_TIP = NB_TOP - NB["lip"] - ENGAGE            # the knob's tip, screwed home (168.924)
 Z_CT = Z_TIP + KNOB_L                          # the collar's top: the head's seat (219.724)
@@ -126,13 +127,16 @@ PAD_R, PAD_V, PAD_U = 50.9, 12.0, 64.6         # the seat R50.9 on the tube's R5
 #                                                an M4 x 16 reaches 2.3 into MK-10a's wall, short of its 2.5 of full thread
 Z_PB = T0 + 20.0                               # the bracket's underside: 198.374 (2.0 over the switches' tops)
 Z_PT = Z_PB + 10.0                             # the plate's top (208.374)
-HOLE_Z = {"+x": (35.0, 55.0), "-x": (35.0, 59.0)}   # MK-10a's holes, from its foot: 20 apart on +x, 24 on -x
-PAD_TOP = {"+x": T0 + 63.0, "-x": T0 + 67.0}
+HOLE_Z = {"+x": (35.0, 55.0), "-x": (35.0, 51.0)}   # MK-10a's holes, from its foot: 20 apart on +x, 16 on -x
+PAD_TOP = {"+x": T0 + 63.0, "-x": T0 + 59.0}   # 8 over the top hole: 43 and 39 tall
 PIN_D, PIN_L = 2.5, 6.0
 PIN_OFF = UNDERCUT_D / 2 + 0.3 + PIN_D / 2     # 3.15: 0.3 off the undercut, 0.51 over the thread's crest
 PIN_TOP = 212.5                                # its blind hole from below ends here; the pin pressed to the end
 PIN_BOT = PIN_TOP - PIN_L                      # 206.5: the thread's top stops here
 BORE_D, COLLAR_D = 5.0, 16.0
+CORNER_R = 6.5                                 # the plate level's inside corners (a 1/2 in. end mill leaves R6.35)
+SLAB_CORNERS = ((38.5, 42.372), (38.5, 74.0), (73.0, 90.0))   # +x set, world x, y: the pad's back face / the neck,
+#                                                the neck / the plate, the plate / the rail's foot
 RAIL = dict(x0=73.0, x1=104.0, y0=96.0, y1=116.0)
 SCREWS_X, SLOT_Y = (78.5, 98.5), 106.0         # the shoulder screws on the rail; the slide's slot over them
 
@@ -210,13 +214,22 @@ def slide(side, out=0.0):
 def bracket(side):
     lab = "+x" if side > 0 else "-x"
     c, s = math.cos(math.radians(TH_C)), math.sin(math.radians(TH_C))
-    pad = box(40.0, PAD_U, -PAD_V, PAD_V, Z_PB, PAD_TOP[lab]).rotate(V(0, 0, 0), V(0, 0, 1), TH_C).translate(V(TX, TY, 0))
-    neck = box(14.5, 38.5, 35.0, 75.0, Z_PB, Z_PT)
-    plate = box(14.5, RAIL["x1"], 74.0, 90.0, Z_PB, Z_PT).fuse(box(RAIL["x0"], RAIL["x1"], 89.0, RAIL["y1"], Z_PB, Z_PT))
+    def pad(z0, z1):
+        return box(40.0, PAD_U, -PAD_V, PAD_V, z0, z1).rotate(V(0, 0, 0), V(0, 0, 1), TH_C).translate(V(TX, TY, 0))
+    seat = cyl(PAD_R, (TX, TY, Z_PB - 1), (0, 0, 1), 60)
+    # the plate level (10 thick): the pad's foot, the neck and the plate; its three inside corners rounded R6.5 for
+    # the 1/2 in. end mill that cuts them (MK-10e's drawing: inside corners R6.5)
+    slab = pad(Z_PB, Z_PT).fuse(box(14.0, 38.5, 35.0, 75.0, Z_PB, Z_PT)).fuse(
+        box(14.0, RAIL["x1"], 74.0, 90.0, Z_PB, Z_PT)).fuse(box(RAIL["x0"], RAIL["x1"], 89.0, RAIL["y1"], Z_PB, Z_PT))
+    slab = slab.cut(seat).clean()
+    corners = [(x, y) for x, y in SLAB_CORNERS]
+    edges = [e for e in slab.Edges() if e.geomType() == "LINE" and abs(e.startPoint().z - e.endPoint().z) > 5.0
+             and any(math.hypot(e.startPoint().x - x, e.startPoint().y - y) < 0.05 for x, y in corners)]
+    assert len(edges) == len(corners), "slab corners: found %d edges" % len(edges)
+    slab = slab.fillet(CORNER_R, edges)
     collar = cyl(COLLAR_D / 2, (NB["x"], NB["y"], Z_PT - 0.5), (0, 0, 1), Z_CT - Z_PT + 0.5)
     rail = box(RAIL["x0"], RAIL["x1"], RAIL["y0"], RAIL["y1"], Z_PT - 0.5, Z_ST - ANG_T)
-    b = pad.fuse(neck).fuse(plate).fuse(collar).fuse(rail)
-    b = b.cut(cyl(PAD_R, (TX, TY, Z_PB - 1), (0, 0, 1), 60))
+    b = slab.fuse(pad(Z_PT - 0.5, PAD_TOP[lab]).cut(seat)).fuse(collar).fuse(rail)
     b = b.cut(cyl(BORE_D / 2, (NB["x"], NB["y"], Z_PB - 1), (0, 0, 1), Z_CT - Z_PB + 2))
     b = b.cut(cyl(PIN_D / 2, (NB["x"] + PIN_OFF, NB["y"], Z_PB - 1), (0, 0, 1), PIN_TOP - Z_PB + 1))
     for x in SCREWS_X:                                    # M4 tapped, 12 deep (tap drill modeled)
@@ -476,7 +489,7 @@ def run():
     # 5. swaps and light
     res["no_swap"] = dict(
         holes_from_the_foot_mm=HOLE_Z, spacing_mm={k: v[1] - v[0] for k, v in HOLE_Z.items()},
-        brackets="mirror images, and their two holes 20 apart (+x) and 24 apart (-x): a bracket on the wrong half "
+        brackets="mirror images, and their two holes 20 apart (+x) and 16 apart (-x): a bracket on the wrong half "
                  "meets only one of the half's holes",
         keys="each key can reach only its own switch: the other switch faces the other way across the 12.7 fin",
         knobs_nuts_slides="the two knobs, nuts, nut blocks and slides are the same parts: swapping them changes nothing")

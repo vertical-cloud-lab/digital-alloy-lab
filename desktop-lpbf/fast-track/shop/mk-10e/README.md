@@ -76,8 +76,8 @@ overall stopping time (ISO 13855 gives the approach speeds).
   of its 2.5 of full thread (the pad is 13.7 thick on its axis). The nut
   pockets open only onto the lid's unbroken top. The six M4 screws up through the lid each fill their hole under their
   head and bonded seal, as MK-10c's README proposed for the switch plate.
-- **No swap:** the brackets are mirror images, and their holes are 20 mm apart on the +x half and 24 mm on the -x half
-  (from MK-10a's foot: 35 and 55; 35 and 59), so a bracket on the wrong half meets only one hole. Each key can reach
+- **No swap:** the brackets are mirror images, and their holes are 20 mm apart on the +x half and 16 mm on the -x half
+  (from MK-10a's foot: 35 and 55; 35 and 51), so a bracket on the wrong half meets only one hole. Each key can reach
   only its own switch (the other switch faces the other way across the fin). The knobs, nuts, nut blocks and slides
   are the same on both sides: swapping them changes nothing.
 - **Access:** with the slide out, a Ø16 finger can come down beside the knob's head from 5 of 8 directions (the

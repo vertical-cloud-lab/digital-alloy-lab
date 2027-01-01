@@ -1,7 +1,7 @@
 {
  "piece": "MK-10a beam tube: the knob holes and the seams (Jan 1)",
  "job": "sim/job.json",
- "generated_utc": "2027-01-01 07:46 UTC",
+ "generated_utc": "2027-01-01 07:57 UTC",
  "machine": "Haas VF-4 with an HRT210 rotary",
  "voxel_mm": 0.5,
  "grid": [
@@ -27,16 +27,16 @@
    "rotary": true,
    "time_s": {
     "feed": 110.2,
-    "rapid": 13.2,
+    "rapid": 13.1,
     "tool_changes": 12.0,
     "dwell": 0.0,
     "a_index": 5.3,
-    "total": 140.8
+    "total": 140.7
    },
    "tool_changes": 4,
    "feed_mm": 318.6,
-   "rapid_mm": 5593.7,
-   "pieces": 669,
+   "rapid_mm": 5551.9,
+   "pieces": 664,
    "removed_mm3": 794.8,
    "tools_used": [
     5,
@@ -100,7 +100,7 @@
      "from_deg": -120.0,
      "to_deg": -60.0,
      "tip_wcs": [
-      59.0,
+      51.0,
       0.0,
       489.6
      ],
@@ -140,7 +140,7 @@
      "from_deg": -120.0,
      "to_deg": -60.0,
      "tip_wcs": [
-      59.0,
+      51.0,
       0.0,
       484.6
      ],
@@ -180,7 +180,7 @@
      "from_deg": -120.0,
      "to_deg": 0.0,
      "tip_wcs": [
-      59.0,
+      51.0,
       0.0,
       484.6
      ],
@@ -225,7 +225,7 @@
     {
      "line": 76,
      "n": null,
-     "src": "X59.",
+     "src": "X51.",
      "op": "",
      "tool": 18,
      "voxels": 126,
@@ -261,7 +261,7 @@
     {
      "line": 53,
      "n": null,
-     "src": "X59.",
+     "src": "X51.",
      "op": "",
      "tool": 16,
      "voxels": 2,
@@ -734,7 +734,7 @@
     "line": 29,
     "obstacle": "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up"
    },
-   "compute_s": 4.3,
+   "compute_s": 3.6,
    "machine": "Haas VF-4 with an HRT210 rotary"
   }
  ],
@@ -744,24 +744,24 @@
   "loose_pieces": [],
   "n_loose_pieces": 0,
   "loose_mm3": 0,
-  "target_mm3": 208033.9,
+  "target_mm3": 208039.0,
   "removed_mm3": 794.8,
   "gouge": {
-   "voxels": 694,
-   "mm3": 86.75,
+   "voxels": 692,
+   "mm3": 86.5,
    "max_depth_mm": 0.328,
    "deepest_at_part": [
     22.45,
     41.95,
-    33.75
+    36.25
    ],
    "max_depth_edt_mm": 0.457,
    "voxels_deeper_than_1_voxel": 0,
    "mm3_deeper_than_1_voxel": 0.0
   },
   "left": {
-   "voxels": 622,
-   "mm3": 77.75,
+   "voxels": 579,
+   "mm3": 72.38,
    "max_thickness_mm": 0.005,
    "thickest_at_part": [
     29.95,
@@ -772,8 +772,8 @@
    "voxels_thicker_than_1_voxel": 0,
    "mm3_thicker_than_1_voxel": 0.0
   },
-  "expected_removal_mm3": 807.9,
-  "removed_pct_of_expected": 98.4
+  "expected_removal_mm3": 802.5,
+  "removed_pct_of_expected": 99.0
  },
  "video": null,
  "render_error": null,
@@ -793,9 +793,9 @@
   "Rapids are straight lines at 25400 mm/min (Haas dogleg rapids are not modeled); A indexes at 90.0 deg/s; tool changes 3.0 s; Setting 22 (G73/G83 delta) 1.27 mm.",
   "Downsampled only in the video: the stock there is re-meshed from a block average of the voxels. All checks run on the full grid."
  ],
- "compute_s": 7.5,
+ "compute_s": 6.8,
  "verdict": [
   "PASS: 0 collision events, 0 rapids into stock, 0 A moves with the tool in the way, 0 axes outside travel, 0 holder/nose bodies within 5 mm of the table, 0 cutting lines with the spindle off.",
-  "Gouges: 86.75 mm3 in all, deepest 0.33 mm (voxel 0.50 mm); material left: thickest 0.01 mm."
+  "Gouges: 86.50 mm3 in all, deepest 0.33 mm (voxel 0.50 mm); material left: thickest 0.01 mm."
  ]
 }

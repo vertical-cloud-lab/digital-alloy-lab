@@ -464,14 +464,14 @@
    ],
    "-x": [
     35.0,
-    59.0
+    51.0
    ]
   },
   "spacing_mm": {
    "+x": 20.0,
-   "-x": 24.0
+   "-x": 16.0
   },
-  "brackets": "mirror images, and their two holes 20 apart (+x) and 24 apart (-x): a bracket on the wrong half meets only one of the half's holes",
+  "brackets": "mirror images, and their two holes 20 apart (+x) and 16 apart (-x): a bracket on the wrong half meets only one of the half's holes",
   "keys": "each key can reach only its own switch: the other switch faces the other way across the 12.7 fin",
   "knobs_nuts_slides": "the two knobs, nuts, nut blocks and slides are the same parts: swapping them changes nothing"
  },
@@ -485,5 +485,5 @@
   "nut_pockets": "open only downward onto the lid's unbroken top",
   "lid_holes": "6 x M4 through the lid, each filled by its screw under its head and bonded seal (no straight line through), as MK-10c's README proposed for the switch plate"
  },
- "seconds": 307
+ "seconds": 317
 }

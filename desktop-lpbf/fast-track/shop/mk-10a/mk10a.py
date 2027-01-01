@@ -13,7 +13,7 @@ Redrawn Dec 31 (Sterling, PR 294; cut-order row 4, open-items item 3, audit 2 P-
 - the seams are cut with tabs at both ends, so the tube stays one piece through the second seam and the last facing
   cut; the four tabs are sawn through by hand afterwards (P-03);
 - decision 4 (Dec 31: option 2, the slow-release knob, shop/mk-10e): two blind M4 holes in each half's outside
-  carry its knob's bracket (MK-10e), which carries the knob and the key slide. 20 apart on the +x half, 24 on
+  carry its knob's bracket (MK-10e), which carries the knob and the key slide. 20 apart on the +x half, 16 on
   the -x half, so a bracket fits only its own half. Blind, so no light gets out through them;
 - a 0.5 mm strip over each seam, outside, bonded to the +x half: asm_check.py (MK-10c) found that with it no straight
   line of light gets out, and that the +y one must stand 3 mm past the top end. The strips are FLAT, not formed to the
@@ -62,8 +62,9 @@ STRIP_GAP, STRIP_Z0 = 0.1, 0.2                # flat: its underside on a sheet o
 BLANK_L = 112.9                                # L043 sawn: two of these from its 10 in. (the second proves the slitting)
 DENSITY = 2.70e-3
 # decision 4 (Dec 31, shop/mk-10e): each half's two M4 holes for its knob bracket, radial, in the outside:
-# (angle from +x toward +y, (z from the foot, ...)); 20 apart on +x, 24 on -x (a bracket fits only its own half)
-HOLES = {"+x": (60.0, (35.0, 55.0)), "-x": (120.0, (35.0, 59.0))}
+# (angle from +x toward +y, (z from the foot, ...)); 20 apart on +x, 16 on -x (a bracket fits only its own half;
+# both brackets then come out of 2 in. stock, 43 and 39 tall)
+HOLES = {"+x": (60.0, (35.0, 55.0)), "-x": (120.0, (35.0, 51.0))}
 HOLE_DRILL, HOLE_DEPTH, HOLE_TAP, HOLE_POS = 3.3, 4.0, 2.5, 0.1   # M4 x 0.7: Ø3.3 x 4.0 (full Ø), 2.5 of full
 #   thread (a bottoming tap to 3.9), position ±0.1. The drill's 118 deg point goes 0.99 deeper, to R45.81 (depths
 #   are from the A axis, so the OD doesn't move them): 1.36 of wall left under it at an 88.9 bore, 0.71 at 90.2,
@@ -370,7 +371,7 @@ def draw(L, path, today, asm, slide):
             HOLE_TAP, HOLE_POS),
         "    +x half at %.0f deg from +x toward +y, %.0f and %.0f from the foot; -x half at %.0f deg, %.0f and %.0f" % (
             HOLES["+x"][0], HOLES["+x"][1][0], HOLES["+x"][1][1], HOLES["-x"][0], HOLES["-x"][1][0], HOLES["-x"][1][1]),
-        "    (20 vs 24 apart: a bracket fits only its half). Setup R, before the seams. For MK-10e's bracket.",
+        "    (20 vs 16 apart: a bracket fits only its half). Setup R, before the seams. For MK-10e's bracket.",
     ]
     if asm:
         f, li = asm["fits"], asm["light"]

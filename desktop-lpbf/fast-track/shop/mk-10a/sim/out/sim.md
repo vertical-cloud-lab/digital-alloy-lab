@@ -1,17 +1,17 @@
 # MK-10a beam tube: the knob holes and the seams (Jan 1): G-code simulation
 
-Simulated by `shop/sim/gsim.py` on 2027-01-01 07:46 UTC: voxels 0.500 mm (grid 206x206x224, 9.5 M voxels), Haas VF-4 with an HRT210 rotary. This is a simulation of the programs, not a record of a cut.
+Simulated by `shop/sim/gsim.py` on 2027-01-01 07:57 UTC: voxels 0.500 mm (grid 206x206x224, 9.5 M voxels), Haas VF-4 with an HRT210 rotary. This is a simulation of the programs, not a record of a cut.
 
 ## Verdict
 
 - PASS: 0 collision events, 0 rapids into stock, 0 A moves with the tool in the way, 0 axes outside travel, 0 holder/nose bodies within 5 mm of the table, 0 cutting lines with the spindle off.
-- Gouges: 86.75 mm3 in all, deepest 0.33 mm (voxel 0.50 mm); material left: thickest 0.01 mm.
+- Gouges: 86.50 mm3 in all, deepest 0.33 mm (voxel 0.50 mm); material left: thickest 0.01 mm.
 
 ## Setups
 
 | Setup | Program | Moves | Feed / rapid (m) | Run time (min) | Removed (cm3) | Collisions | Rapids into stock | Sim (s) |
 |---|---|---|---|---|---|---|---|---|
-| R | `R.nc` | 148 | 0.32 / 5.59 | 2.3 | 0.79 | 0 | 0 | 4 |
+| R | `R.nc` | 148 | 0.32 / 5.55 | 2.3 | 0.79 | 0 | 0 | 4 |
 
 ### Setup R: decision 4's four holes, then the two seams, on the VF-4's rotary
 
@@ -43,10 +43,10 @@ Stills: `stills/L1A.png`, `stills/L1B.png`, `stills/L2.png`, `stills/R_end.png`,
 
 ## The finished piece against the target
 
-Blank 208.82 cm3, target 208.03 cm3, left after all setups 208.02 cm3; removed 0.79 of 0.81 cm3 expected (98.4%).
+Blank 208.82 cm3, target 208.04 cm3, left after all setups 208.02 cm3; removed 0.79 of 0.80 cm3 expected (99.0%).
 
-- Gouges (target voxels removed): 694 voxels, 86.75 mm3; deepest 0.33 mm at part [22.45, 41.95, 33.75]; deeper than one voxel: 0 voxels (0.00 mm3).
-- Material left (stock voxels outside the target): 622 voxels, 77.75 mm3; thickest 0.01 mm at part [29.95, 40.95, 60.75]; thicker than one voxel: 0 voxels (0.00 mm3).
+- Gouges (target voxels removed): 692 voxels, 86.50 mm3; deepest 0.33 mm at part [22.45, 41.95, 36.25]; deeper than one voxel: 0 voxels (0.00 mm3).
+- Material left (stock voxels outside the target): 579 voxels, 72.38 mm3; thickest 0.01 mm at part [29.95, 40.95, 60.75]; thicker than one voxel: 0 voxels (0.00 mm3).
 
 ## How exact this is
 
