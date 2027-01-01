@@ -156,6 +156,7 @@ class Supervisor:
         self._lid_open_s = 0.0          # how long the lid has been open in this hold, all its openings together
         self._stages_lost: Optional[str] = None     # why the stages' positions are unknown (K8: _lose_stages), or None
         self._stages_homed = False      # home_stages() homed both, and nothing has lost them since
+        self._piston_suspect: Optional[str] = None   # the piston's latches were cleared since its home (_clear_latches)
         self._awaiting_stages = False   # the start-up waits for STAGES ON (_await_stages_power)
         self._homing = set()            # the stages being homed on purpose: no reference (WR) is expected meanwhile
         self._lid_seen_t = None         # the last poll that saw it open
@@ -1293,6 +1294,11 @@ class Supervisor:
             bad = sorted(f for f in fl if f in latches)
             if bad:
                 ax.clear_flags()
+                if ax is self.m.piston:
+                    # an alarm, a watchdog stop or the over-travel switch, and its driver switched off and on to
+                    # clear it: the pulse count may no longer be the platen's place. The next home_stages homes it
+                    # (in a build, with the scale's zero kept) even though the controller still says "homed" (PR 689)
+                    self._piston_suspect = ", ".join(bad)
                 self.log.event("warning", "STAGE_LATCH_CLEARED", f"{ax.name}: {', '.join(bad)} cleared at {why} "
                                f"({ax.describe_flags(bad) if hasattr(ax, 'describe_flags') else bad})")
 
@@ -1323,8 +1329,9 @@ class Supervisor:
 
     def _piston_referenced(self) -> bool:
         """The piston still has the reference its last home gave it: this program homed it, its power hasn't dropped
-        since (_lose_stages), and the stage itself says so (no WR)."""
-        if self._stages_lost or not self._stages_homed:
+        since (_lose_stages), no latched fault of its was cleared since (_clear_latches), and the stage itself says so
+        (no WR)."""
+        if self._stages_lost or not self._stages_homed or self._piston_suspect:
             return False
         try:
             return "WR" not in self.m.piston.flags()
@@ -1409,6 +1416,7 @@ class Supervisor:
             self.log.event("info", "STAGES_HOMED", f"both stages homed again after: {self._stages_lost}")
         self._stages_lost = None
         self._stages_homed = True
+        self._piston_suspect = None
 
     def _piston_rehomed(self) -> None:
         """The piston was homed in the middle of a build with keep=True (home_stages): did the scale's zero stand?

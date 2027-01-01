@@ -449,3 +449,26 @@ def test_a_first_home_on_a_stuck_switch_is_a_fault_not_a_home(rig):
     assert s["result"] == "fault" and s["fault"]["code"] == "STAGE_FAULT", s["fault"]
     assert "home" in str(s["fault"]) and "FH" in str(s["fault"])
     assert not r.w.exposures                                 # nothing was scanned
+
+
+def test_a_piston_whose_latch_was_cleared_at_the_resume_is_homed_with_keep(rig):
+    """A lid hold in which the piston's controller latched a fault (here its watchdog: the PC quiet in a move).
+    The resume clears it, which switches the driver off and on, and the controller still says "homed". The piston is
+    not taken as referenced: it is homed, with the scale's zero kept, and the layer is spread at its height."""
+    r = rig(held_cfg())
+    hs, sent = list_heights(r), homes(r)
+    fc = r.w.axes["piston"]
+
+    def lid(w):
+        w.lid_closed = False
+        w.at(w.clock.now() + 20.0, lambda w2: setattr(fc, "err", 3))
+        w.at(w.clock.now() + 60.0, lambda w2: setattr(w2, "lid_closed", True))
+        w.at(w.clock.now() + 90.0, lambda w2: r.sup.request_resume())
+
+    at_layer(r, 2, lid)
+    s = r.run(5, finish=False)
+    assert s["result"] == "complete" and len(s["holds"]) == 1, s["fault"]
+    assert "STAGE_LATCH_CLEARED" in codes(r, "warning")
+    assert [len(x.split()) for x in sent] == [4, 5]              # homed again, with keep
+    assert "PISTON_KEPT" not in codes(r, "info") and "PISTON_REHOMED" in codes(r, "info")
+    assert max(abs(d) for _, d in off_layer_um(r, hs)) < TOL_UM
