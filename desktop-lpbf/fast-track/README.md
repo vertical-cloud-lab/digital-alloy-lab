@@ -20,7 +20,7 @@ BYU's own shop time (about $9,500) is labor and sits outside the cap; bought ser
 `parts.csv`'s for the whole FT-1.
 
 **Where it stands (Dec 31):** the Jan 4 list, with the cuts Sterling took on Dec 30 and the powder, gas and safety
-supplies counted outside the cap, puts the plan **$1,127 to $2,563 over** $35,000. He chose to go over (decision 1 on
+supplies counted outside the cap, puts the plan **$1,323 to $2,769 over** $35,000. He chose to go over (decision 1 on
 [`decisions.md`](audit-dec26/fixes/decisions.md); [`shop/out/jan4-cap.md`](shop/out/jan4-cap.md) has the sums). The
 scan controller board was submitted to JLCPCB on Dec 29 and is on hold until it's paid: don't order it again.
 

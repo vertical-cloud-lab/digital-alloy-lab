@@ -2,17 +2,17 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 378 lines, about $20,810 of goods**, in 56 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- **To buy: 386 lines, about $21,000 of goods**, in 56 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
 - Not in the carts: 37 conditional lines ($9,810), 93 on hold ($9,630), 8 with no orderable part yet ($360, estimates), 39 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 348 of the lines to buy were re-read on Dec 29-30; 6 carry audit 8's read of Dec 28-29; 24 have no read (made pieces, estimates and lines with no seller).
+- Stock, price and lead: 357 of the lines to buy were re-read on Dec 29-31; 6 carry audit 8's read of Dec 28-29; 23 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
 | vendor | lines | goods | earliest order-by |
 |---|---:|---:|---|
-| [Digi-Key](#digi-key) | 79 | $3,677 | Jan 4 |
-| [AutomationDirect](#automationdirect) | 47 | $3,080 | Jan 4 |
-| [McMaster-Carr](#mcmaster-carr) | 35 | $1,954 | Jan 4 |
+| [Digi-Key](#digi-key) | 84 | $3,771 | Jan 4 |
+| [AutomationDirect](#automationdirect) | 49 | $3,129 | Jan 4 |
+| [McMaster-Carr](#mcmaster-carr) | 34 | $1,937 | Jan 4 |
 | [80/20 Inc.](#8020-inc) | 15 | $1,554 | Jan 4 |
 | [Brennan Industries](#brennan-industries) | 10 | $1,499 | Jan 4 |
 | [Boss Laser](#boss-laser) | 2 | $997 | Jan 4 |
@@ -42,12 +42,12 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [PartsSource](#partssource) | 1 | $125 | Jan 19 |
 | [CanaKit](#canakit) | 1 | $110 | Jan 7 |
 | [DENIOS](#denios) | 1 | $107 | Jan 12 |
+| [TRC Electronics](#trc-electronics) | 3 | $106 | Jan 4 |
 | [OSH Cut](#osh-cut) | 4 | $77 | Jan 7 |
+| [IDEC](#idec) | 3 | $75 | Jan 5 |
 | [RS](#rs) | 3 | $73 | Jan 4 |
 | [PiShop.us](#pishopus) | 2 | $69 | Jan 7 |
 | [Simpson Strong-Tie](#simpson-strong-tie) | 1 | $66 | Jan 6 |
-| [TRC Electronics](#trc-electronics) | 2 | $62 | Jan 4 |
-| [IDEC](#idec) | 2 | $54 | Jan 14 |
 | [StepperOnline](#stepperonline) | 2 | $52 | Jan 8 |
 | [BeePlastic](#beeplastic) | 1 | $51 | Jan 15 |
 | [Alcobra Metals](#alcobra-metals) | 1 | $42 | Jan 15 |
@@ -126,7 +126,7 @@ Nothing to buy here yet:
 
 ## AutomationDirect
 
-47 lines, about $3,080.
+49 lines, about $3,129.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -136,7 +136,9 @@ Nothing to buy here yet:
 | [FAZ-B20-1-NA-L-SP](https://www.automationdirect.com/adc/search/search?searchquery=FAZ-B20-1-NA-L-SP) (search) | 1 | $29 | $29 | Jan 4 |  | F1 heater-bus breaker, Eaton FAZ-B20-1-NA-L-SP: 1-pole 20 A, B curve, UL 489, 240 VAC / 4… `A8-A494-3-PR-500` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [A3092012-1](https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/600v_control_cable/general_purpose/a3092012-1) | 40 | $3.80 | $154 | Jan 4 | S1 optics (S1b) | Control cable 12 x 20 AWG, overall shield, by the foot: the head's +-15 V (three cores a… `L025` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [SL4848-VR-D](https://www.automationdirect.com/adc/shopping/catalog/process_control_-a-_measurement/temperature_-z-_process_controllers/standard_temperature_controllers/sl4848-vr-d) | 2 | $143 | $286 | Jan 4 | FT-0 purge and heat (F0b) | AutomationDirect SOLO SL4848-VR-D temperature controller, 1/16 DIN, 24 VDC, voltage-pulse… `L316` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
-| [CWB9-11-30C03](https://www.automationdirect.com/adc/search/search?searchquery=CWB9-11-30C03) | 1 | $41 | $41 | Jan 11 | S1 frame (S1a) | Contactor K8 for the stages' 48 V (PR 506's wire list; the name K3 is its RTC stop relay)… `D15-48V-CONTACTOR` |  |
+| [CWB9-11-30C03](https://www.automationdirect.com/adc/search/search?searchquery=CWB9-11-30C03) | 1 | $41 | $41 | Jan 11 | S1 frame (S1a) | Contactor K8 for the stages' 48 V (PR 506's wire list; the name K3 is its RTC stop relay)… `D15-48V-CONTACTOR` | in stock; Usually ships same day (AutomationDirect's products API, Dec 31) |
+| [L602004-1](https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/600v_control_cable/general_purpose/l602004-1) | 20 | $1 | $21 | Jan 11 | S1 frame (S1a) | The k8 cable, cabinet (F7, X3:29) to the stages box (T7, T8): Lapp OLFLEX 190, 4 x 20 AWG… `D15-K8-CABLE` | in stock; Usually ships same day (AutomationDirect's products API, Dec 31) |
+| [L601804-1](https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/600v_control_cable/general_purpose/l601804-1) | 20 | $1.40 | $28 | Jan 11 | S1 frame (S1a) | The piston cable, stages box (T5, T6, T9) to the CL42T and the Teensy board: Lapp OLFLEX… `D15-K8-PISTON-CABLE` | in stock; Usually ships same day (AutomationDirect's products API, Dec 31) |
 | [DN-G10-10](https://www.automationdirect.com/adc/shopping/catalog/wire_-a-_cable_termination/terminal_blocks/grounding_terminal_blocks/dn-g10-10) | 1 | $46 | $46 | Jan 11 | cabinet rails (S1r) | Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk `L124` | out of stock; Backordered (AutomationDirect's products API, Dec 29) |
 | [DN-T12-A](https://www.automationdirect.com/adc/shopping/catalog/wire_-a-_cable_termination/terminal_blocks/single-level_feedthrough_terminal_blocks/dn-t12-a) | 1 | $75 | $75 | Jan 11 | cabinet rails (S1r) | Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk `L125` | in stock; Usually ships same day (AutomationDirect's products API, Dec 29) |
 | [T1-1022G-1 (Iboco)](https://www.automationdirect.com/adc/search/search?searchquery=T1-1022G-1) | 2 | $24 | $49 | Jan 11 | cabinet wiring (S1w) | Slotted wiring duct with cover, 1 in. wide x 2.25 in. high, gray, 2 m (6.5 ft), two (Iboc… `L176` | in stock, usually ships same day; in stock (AutomationDirect's products API, Dec 30) |
@@ -319,7 +321,7 @@ Not in this cart yet:
 
 ## Digi-Key
 
-79 lines, about $3,677.
+84 lines, about $3,771.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -327,6 +329,7 @@ Not in this cart yet:
 | [1327, 1327G6, 1332; XE-1100-001, XE-1102-001](https://www.digikey.com/en/products/result?keywords=1327) (search) | 1 | $66 | $66 | Jan 4 |  | Build-module interface: module plugs for the carriage side and the module sides of the sh… `A8-A41-PR-562` |  |
 | [3044636](https://www.digikey.com/en/products/detail/phoenix-contact/3044636/2051203) | 17 | $2.90 | $49 | Jan 4 |  | Double-level feed-through terminal block, 2.5 mm2 (Phoenix UTTB 2,5): X4, 32 positions on… `A8-A45-PR-506` | 12,218 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [3047455](https://www.digikey.com/en/products/detail/phoenix-contact/3047455/4473607) | 2 | $1.10 | $2 | Jan 4 |  | End plate for X4 (Phoenix D-UTTB 2,5, blue; the gray 3074376 is out of stock) (wiring W07… `A8-A46-PR-506` | 67 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
+| [2337-31671187-ND + 42-C2107A.48.01-DS-ND (S…](https://www.digikey.com/en/products/detail/sab-north-america/31671187/11686710) | 10 | $3.80 | $38 | Jan 4 |  | 10 AWG lead, HRP-600-24 to F1 (400-1, about 1.5 m): UL 1015 hook-up wire, 105 C, 600 V, s… `A8-A494-4-PR-500` | 5,155 in stock (2337-31671187-ND); 13,775 in stock (42-C2107A.48.01-D… (Digi-Key API (product details), live, Dec 31) |
 | [3022218](https://www.digikey.com/en/products/detail/phoenix-contact/3022218/349871) | 10 | $1.20 | $12 | Jan 4 |  | DIN rail end bracket Phoenix CLIPFIX 35 x 10 (wiring W24, issue 488) `A8-A59-PR-506` | 40,638 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [0801733](https://www.digikey.com/en/products/detail/phoenix-contact/0801733/348323) | 1 | $13.90 | $14 | Jan 4 |  | DIN rail 35 x 7.5, perforated, 2 m (Phoenix NS 35/7.5): rails B, C, D (1.171 m) (wiring W… `A8-A60-PR-506` | 5,213 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [U223-007 (Eaton Tripp Lite; Digi-Key TL1237…](https://www.digikey.com/en/products/detail/eaton-tripp-lite/U223-007/5359340) | 1 | $40 | $40 | Jan 4 | cabinet wiring (S1w) | USB 2.0 hub, 7 ports, with its own mains adapter: six USB serial devices on the Pi's four… `A8-C2-new` | 3,186 in stock; maker lead 10 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
@@ -346,7 +349,7 @@ Not in this cart yet:
 | [XE-1102-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-1102-001/24771023) | 3 | $5 | $15 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility IM-K-FS miniature in-line socket, type K, IEC green: three (bom-full B0445's… `MON6-SOCKET` | 239; in stock; maker lead 12 wk (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
 | [XE-3450-001 (Labfacility)](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-3450-001/22162132) | 3 | $53 | $158 | Jan 4 | FT-0 purge and heat (F0b) | Labfacility XE-3450-001 self-adhesive silicone patch thermocouple, type K, IEC, 1 m PFA l… `MON6-TC` | 24; in stock; maker lead 14 wk (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
 | [3046032 (Phoenix Contact UT 4-HESI (5X20);…](https://www.digikey.com/en/products/detail/phoenix-contact/3046032/2051197) | 1 | $5.80 | $6 | Jan 4 | cabinet wiring (S1w) | Fuse terminal for 5 x 20 mm fuses, DIN rail: in the + core of the board's 24 V lead to J1 `R6-FUSE` | 13,407 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
-| [3047028 (Phoenix Contact D-UT 2,5/10; Digi-…](https://www.digikey.com/en/products/detail/phoenix-contact/3047028/2051200) | 2 | $0.60 | $1 | Jan 4 | cabinet wiring (S1w) | End cover for the fuse terminal `R6-FUSE-END` | 105,706 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
+| [3047028 (Phoenix Contact D-UT 2,5/10; Digi-…](https://www.digikey.com/en/products/detail/phoenix-contact/3047028/2051200) | 4 | $0.60 | $2 | Jan 4 | cabinet wiring (S1w) | End cover for the fuse terminal `R6-FUSE-END` | 105,404 in stock; maker lead 6 weeks; tariff charge added at checkout (Digi-Key API (product details), live, Dec 31) |
 | [0216002.MXP (Littelfuse)](https://www.digikey.com/en/products/detail/littelfuse-inc/0216002-MXP/777494) | 5 | $1.70 | $9 | Jan 4 | cabinet wiring (S1w) | Fuse, 5 x 20 mm, 2 A fast, ceramic (1.5 kA breaking), five: one in the board's 24 V lead… `R6-FUSE-LINK` | 3815; in stock; maker lead 19 wk; tariff charge added at checkout (Digi-Key API (product details), live (lead, read_dk_mouser.dk_read), Dec 30) |
 | [1950 (Adafruit; Digi-Key 1528-1961-ND)](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1950/6827084) | 1 | $1.90 | $2 | Jan 4 | S1 optics (S1b) | Jumper leads, socket to socket, 150 mm, pack of 20: J9 to the reset button, and the Pico… `R6-JUMPER` | 9,339 in stock; maker lead 4 weeks (Digi-Key API, Dec 29) |
 | [PV5S64011 (E-Switch; Digi-Key EG4722-ND)](https://www.digikey.com/en/products/detail/e-switch/PV5S64011/2116201) | 1 | $6.30 | $6 | Jan 4 | S1 optics (S1b) | PERMIT RESET push button, momentary, normally open, 19 mm panel hole: wired to the board'… `R6-RESET` | 2,503 in stock; maker lead 13 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
@@ -357,6 +360,10 @@ Not in this cart yet:
 | [160-1370-5-ND (Lite-On LTV-847) and parts](https://www.digikey.com/en/products/detail/liteon/LTV-847/385840) | 1 | $32 | $32 | Jan 11 | cabinet wiring (S1w) | BYU-built Pi input board (PR 506 W28, wiring/README.md §2.2), all Digi-Key: 3 x Lite-On L… `A8-A63-PR-506` | all in stock: LTV-847 19,620; 1N4148 338,789; LEDs 65,465; S9175 54,2… (Digi-Key API, Dec 30) |
 | [U040-003-C-5A (Eaton Tripp Lite; Digi-Key T…](https://www.digikey.com/en/products/detail/eaton-tripp-lite/U040-003-C-5A/7696256) | 1 | $17.60 | $18 | Jan 11 | cabinet wiring (S1w) | Eaton Tripp Lite U040-003-C-5A USB-C to USB-C cable, 5 A, 3 ft, cut about 0.3 m from one… `C18-PI-PIGTAIL` | in stock; in stock (Digi-Key API (product details), live (picks-a, inside its C18-HOST-BITS read), Dec 30) |
 | [H8250RBDA (TE Connectivity; Digi-Key H8250R…](https://www.digikey.com/en/products/detail/te-connectivity-passive-product/H8250RBDA/2373486) | 5 | $2.80 | $14 | Jan 11 | the Pi's analog inputs (cabinet w… | 250 ohm 0.1 % 25 ppm 1/4 W axial resistors, five: the MCC 128's 4-20 mA inputs CH0 (AO300… `C18-SHUNTS` | 783; in stock; maker lead 18 wk (Digi-Key API (product details), live, Dec 30) |
+| [S5.1KCACT-ND + S620CACT-ND + RNF14FTD10K0CT…](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNMF14FTC5K10/2617363) | 1 | $1.60 | $2 | Jan 11 | S1 frame (S1a) | STAGES_ON input on the piston's Teensy board (C18-PISTON-BOARD): a 5.1 kohm and a 620 ohm… `C18-STAGES-ON` | 17,181 in stock (S5.1KCACT-ND); 5,551 in stock (S620CACT-ND); 204,183… (Digi-Key API (product details), live, Dec 31) |
+| [277-2034-ND + 277-2038-ND + F1742-ND (x2) (…](https://www.digikey.com/en/products/detail/phoenix-contact/3046032/2051197) | 1 | $9.60 | $10 | Jan 11 | S1 frame (S1a) | F7, K8's coil feed on rail C after K2: a Phoenix UT 4-HESI (5X20) fuse terminal, its D-UT… `D15-F7` | 13,389 in stock (277-2034-ND); 105,404 in stock (277-2038-ND); 6,259… (Digi-Key API (product details), live, Dec 31) |
+| [377-PTR-28486-C-ND + 377-PTX-18486-P-ND (Bu…](https://www.digikey.com/en/products/detail/bud-industries/PTR-28486-C/17765876) | 1 | $34 | $34 | Jan 11 | S1 frame (S1a) | The stages box (decision 15): Bud PTR-28486-C, 308.5 x 200 x 130 mm, gray ABS body, clear… `D15-K8-BOX` | 139 in stock (377-PTR-28486-C-ND); 95 in stock (377-PTX-18486-P-ND);… (Digi-Key API (product details), live, Dec 31) |
+| [277-2034-ND + 277-2038-ND + F1746-ND (x2) (…](https://www.digikey.com/en/products/detail/phoenix-contact/3046032/2051197) | 1 | $9.60 | $10 | Jan 11 | S1 frame (S1a) | F8, the piston's +24 V fuse in the stages box: a Phoenix UT 4-HESI (5X20) fuse terminal,… `D15-K8-F8` | 13,389 in stock (277-2034-ND); 105,404 in stock (277-2038-ND); 13,872… (Digi-Key API (product details), live, Dec 31) |
 | [4160700 (LAPP; Digi-Key 2181-4160700-DS-ND)](https://www.digikey.com/en/products/detail/lapp/4160700/12148446) | 1 | $95 | $95 | Jan 11 | S1 scanner checks (S1a) | 10 AWG green/yellow earth wire, 40 ft (LAPP 4160700, UL1015, 600 V, 105 C), ring lugs (12… `E1-PE` | 15402 ft (wire); 3960 and 3191 (lugs); in stock; maker lead 11 wk (wi… (Digi-Key API (product details), live; washers not read, Dec 30) |
 | [3046032 (Phoenix Contact UT 4-HESI (5X20);…](https://www.digikey.com/en/products/detail/phoenix-contact/3046032/2051197) | 3 | $8.50 | $25 | Jan 11 | S1 scanner checks (S1a) | Fuse terminals for 5 x 20 mm fuses, three, with an end cover and two each of three fuses:… `E5-FUSES` | 13390 (fuse terminal); fuses 6269 to 39641; in stock; maker lead 6 wk… (Digi-Key API (product details), live, Dec 30) |
 | [8937920000](https://www.digikey.com/en/products/detail/weidmüller/8937920000/2842928) | 8 | $36 | $286 | Jan 11 | cabinet wiring (S1w) | Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A output module, 6.1 mm DIN (Pi GPIO to 24 V) `L162` | 267 in stock; maker lead 7 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
@@ -394,7 +401,7 @@ Not in this cart yet:
 | [D1D20](https://www.digikey.com/en/products/detail/sensata-crydom/D1D20/7525) | 2 | $93 | $187 | Jan 20 | FT-0 purge and heat (F0b) | Sensata Crydom D1D20 DC solid-state relay, 1-100 VDC 20 A out, 3.5-32 VDC in `L319` | 1,251 in stock; maker lead 8 weeks; tariff charge added at checkout (Digi-Key API, Dec 29) |
 | [HM1789-ND + AIO-CSM12-ND (x2) + CBB104-ND (…](https://www.digikey.com/en/products/result?keywords=HM1789-ND) (search) | 1 | $38 | $38 | Jan 20 | FT-1's parts, in by first tracks… | JB1 junction box outside the process box: 48 V from the PS14S onto the cordset's pins 1-2… `L373` | 82 in stock (HM1789-ND); 14,369 in stock (AIO-CSM12-ND); 1,455 in sto… (Digi-Key API, Dec 29) |
 | [WAU16-400 (Triad Magnetics; Digi-Key 237-18…](https://www.digikey.com/en/products/detail/triad-magnetics/WAU16-400/4915300) | 1 | $21 | $21 | Jan 20 | F0 first fusion (F0b) | Class 2 plug-in transformer, 16 VAC 400 mA, UL 1310, for the room oxygen monitor (takes 1… `S-O2-SUPPLY` | 63; in stock; maker lead 3 wk (Digi-Key API (product details), live; maker's sheet read, Dec 30) |
-| [1528-1195-ND (Adafruit 1609 Perma-Proto hal…](https://www.digikey.com/en/products/result?keywords=1528-1195-ND) | 1 | $14.90 | $15 | Jan 21 | FT-1's parts, in by first tracks… | The screw piston's controller board: Adafruit 1609 Perma-Proto half ($4.50), 2 x Sullins… `C18-PISTON-BOARD` | all in stock (lowest: Adafruit 1609, 73); in stock (Digi-Key API (product details), live (picks-a, inside its C18-HOST-BITS read), Dec 30) |
+| [1528-1195-ND (Adafruit 1609 Perma-Proto hal…](https://www.digikey.com/en/products/result?keywords=1528-1195-ND) | 1 | $15.10 | $15 | Jan 21 | FT-1's parts, in by first tracks… | The screw piston's controller board: Adafruit 1609 Perma-Proto half ($4.50), 2 x Sullins… `C18-PISTON-BOARD` | all in stock (lowest: Adafruit 1609, 45); in stock (Digi-Key API (product details), live (every part of the bundle), Dec 31) |
 | [1030-LT2-S3-FB-BK1500-ND (Techflex LT2-S3-F…](https://www.digikey.com/en/products/detail/techflex/LT2-S3-FB-BK1500/5801337) | 1 | $74 | $74 | Jan 21 | FT-0 in the box (F0a) | Lacing tape, flat braided polyester, waxed, small roll (lacing the well-block leads) `L289` | 3 in stock; maker lead 4 weeks (Digi-Key API, Dec 29) |
 | [2328-18PTFESTRWHI25-ND (Remington Industrie…](https://www.digikey.com/en/products/detail/remington-industries/18PTFESTRWHI25/11613056) | 1 | $65 | $65 | Jan 21 | FT-0 in the box (F0a) | Hook-up wire M16878/4 type E, 18 AWG, PTFE, 200 C, 600 V, by the foot (the well-block ext… `L292` | 47 in stock; maker lead 1 weeks; marketplace item, ships from its sel… (Digi-Key API, Dec 29) |
 | [1568-16771-ND](https://www.digikey.com/en/products/detail/sparkfun-electronics/16771/12180099) | 1 | $32 | $32 | Jan 21 | FT-1's parts, in by first tracks… | BYU-built piston: step/direction controller (Teensy 4.1) `L384` | 4,951 in stock; maker lead 12 weeks (Digi-Key API, Dec 29) |
@@ -558,10 +565,11 @@ Not in this cart yet:
 
 ## IDEC
 
-2 lines, about $54.
+3 lines, about $75.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
+| [HW1B-M1F10-S](https://us.idec.com/idec-us/en/USD/Switches-and-Pushbuttons/Pushbuttons-and-Pilot-Lights/HW-22mm-Heavy-Duty/p/HW1B-M1F10-S) | 1 | $20 | $20 | Jan 5 | S1 frame (S1a) | STAGES ON push button in the stages box's cover: IDEC HW1B-M1F10-S, flush, momentary, 1 N… `D15-K8-BUTTON` | InStock (structured data; the page's count needs its script) (the seller's page (structured data), Dec 31) |
 | [HW1B-M1F10-S](https://us.idec.com/idec-us/en/USD/Switches-and-Pushbuttons/Pushbuttons-and-Pilot-Lights/HW-22mm-Heavy-Duty/p/HW1B-M1F10-S) | 1 | $20 | $20 | Jan 14 | S2 box and interlocks (S2a) | IDEC HW1B-M1F10-S RESET push button, flush, momentary, 1 NO, blue `L251` | InStock; not shown (the seller's page (structured data), Dec 29) |
 | [HW1P-1FQD-R-24V](https://us.idec.com/idec-us/en/USD/Switches-and-Pushbuttons/Pushbuttons-and-Pilot-Lights/HW-22mm-Heavy-Duty/p/HW1P-1FQD-R-24V) | 1 | $34 | $34 | Jan 14 | S2 box and interlocks (S2a) | IDEC HW1P-1FQD-R-24V pilot light, red LED, 24 V (EMISSION ON) `L253` | InStock; not shown (the seller's page (structured data), Dec 29) |
 
@@ -634,12 +642,11 @@ Not in this cart yet:
 
 ## McMaster-Carr
 
-35 lines, about $1,954.
+34 lines, about $1,937.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
 | (not chosen) | 1 | $40 | $40 | Jan 4 |  | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port pla… `A8-A42-PR-562` |  |
-| [9874T15](https://www.mcmaster.com/9874T15/) | 20 | $0.85 | $17 | Jan 4 |  | 10 AWG lead, HRP-600-24 to F1: MTW machine tool wire, 10 AWG, 105/30 stranded, PVC, 600 V… `A8-A494-4-PR-500` | no delivery line until color and length are chosen; not shown (the seller's page (browser rig), Dec 30) |
 | [5346K442](https://www.mcmaster.com/5346K442/) | 1 | $30 | $30 | Jan 4 |  | Box tap and gauge line: brass through-wall barbed connector for 3/16 in. hose ID both end… `A8-A53-PR-506` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [1651T43](https://www.mcmaster.com/1651T43/) | 1 | $256 | $256 | Jan 4 | 117 EB's stock (pieces for gas pa… | 6061-T651 aluminum, 1/4 in. (±0.012 in.) x 24 x 24 in., brushed, ASTM B209 (at least 16 x… `L045` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [42015K23](https://www.mcmaster.com/42015K23/) | 1 | $96 | $96 | Jan 4 | S1 checks (S1c) | Water-flow switch, fixed set point 1 gpm (3.8 L/min) rising, resets about 0.2 gpm lower,… `L210` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
@@ -1029,11 +1036,12 @@ Not in this cart yet:
 
 ## TRC Electronics
 
-2 lines, about $62.
+3 lines, about $106.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
 | [DDR-30G-12](https://www.trcelectronics.com/View/Mean-Well/DDR-30G-12.shtml) | 1 | $35 | $35 | Jan 4 | cabinet wiring (S1w) | Mean Well DDR-30G-12 DIN-rail DC-DC converter, 9-36 V in, 12 V 2.5 A out (hopper vibrator) `L103` | InStock; Same Day Shipping (page title) (the seller's page (structured data), Dec 29) |
+| [DDR-60L-24](https://www.trcelectronics.com/View/Mean-Well/DDR-60L-24.shtml) | 1 | $44 | $44 | Jan 5 | S1 frame (S1a) | G6, the piston driver's 24 V in the stages box: Mean Well DDR-60L-24 DIN-rail DC-DC conve… `D15-K8-DCDC` | 48 in stock, ready to ship (the page, 2026-12-31T17:23:50Z); InStock… (the seller's page (structured data), Dec 31) |
 | [HDR-60-5](https://www.trcelectronics.com/View/Mean-Well/HDR-60-5.shtml) | 1 | $27 | $27 | Jan 7 | cabinet wiring (S1w) | Mean Well HDR-60-5 DIN-rail supply, 5 V 6.5 A (the Pi node) `L150` | InStock; Same Day Shipping (page title) (the seller's page (structured data), Dec 29) |
 
 ## Uline
