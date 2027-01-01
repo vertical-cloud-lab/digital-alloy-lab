@@ -106,8 +106,8 @@ UTC); if 14 mm doesn't clear under the lid, 90443A110 (316 and EPDM, 9.7 mm acro
 
 **On the Jan 4 list** since Jan 1 ([PR 693](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/693), ops 486 to
 500, $268.58): `D4-KNOB-SCREW`, `-NUT`, `-SHOULDER`, `-PIN`, `-M4X10` and `-SEAL` as above from McMaster; the M4 x 35,
-M4 x 8 and M4 x 16 singly from Bolt Depot (`D4-KNOB-M4X35`, 6401; `-M4X8`, 6392; `-M4X16`, 6625), about $28 less than
-McMaster's packs; the stock below (`D4-KNOB-BAR-2X4`, `-ANGLE`, `-BAR-FIN`, `-BAR-SQ`); and `D4-KNOB-T21`, the long
+M4 x 8 and M4 x 16 singly from Bolt Depot (`D4-KNOB-M4X35`, 6401; `-M4X8`, 6392; `-M4X16`, 6625), the first two $18.59
+less than McMaster's packs; the stock below (`D4-KNOB-BAR-2X4`, `-ANGLE`, `-BAR-FIN`, `-BAR-SQ`); and `D4-KNOB-T21`, the long
 end mill, only if 117 EB has none.
 
 **Stock for the made parts** (6061; the last column is what the Jan 4 list buys):
