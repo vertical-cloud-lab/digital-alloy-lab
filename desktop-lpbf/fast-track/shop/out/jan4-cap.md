@@ -15,14 +15,14 @@ Written by `shop/jan4_cap.py` from `shop/out/jan4-final.csv` and `shop/jan4-fina
 | **the plan, before shipping, tax and tariffs** | | **$40,947 (over by $5,947)** |
 | shipping on 52 vendor orders | $801 to $1,605 | |
 | sales tax on local and card purchases (7.45 %) | $0 to $104 | |
-| tariffs: an allowance on $2,582 of flagged goods | $258 to $645 | |
-| **the plan, all in** | | **$42,006 to $43,301 (over by $7,006 to $8,301)** |
+| tariffs: an allowance on $2,582 of flagged goods | $258 to $646 | |
+| **the plan, all in** | | **$42,006 to $43,302 (over by $7,006 to $8,302)** |
 
 - Shipping: Audit 8's classes and assumed charges (its shipping_estimate.py). Free: AutomationDirect over $49, Amazon, SendCutSend, OSH Cut's will-call, things made or bought locally; the chiller's and the powder's freight are their own lines; JLCPCB's shipping is inside its estimate. One order per seller is counted: 14 of the sellers that charge shipping have both Jan 4 lines and held lines, so a second order at each would add about $210 to $435 (Dec 31 check).
 - Tax: Orders the department office places are tax-exempt; a card or local purchase pays 7.45 %. Low case: none of these carts is taxed; high case: all are.
 - Tariffs: Digi-Key marks these lines 'tariff charge added at checkout' and shows the amount only there; StepperOnline ships from China and adds duties at checkout. 10 % to 25 % of those lines' goods is an assumed allowance, not a quote. JLCPCB's line is left out (Dec 31 check): its $580 is the ledger's figure for the canceled order, which already holds about $190 of delivered-duty-paid shipping, duties and fees (bought.csv, row A30).
 - Held lines left out because each is the alternative to another line: `L019` (the alternative to line 267: one dump lens is bought, not both).
-- Of the plan, $4,147 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $37,858 to $39,154.
+- Of the plan, $4,147 is powder, gas and safety supplies (not machine hardware): the powder and its freight, the argon cylinder, glove bags, the Class D agent, coats, glasses and gloves, non-sparking tools, lockout parts, signs, greases and sealants. **Whether those count as hardware under the cap is the first thing to settle**: without them the plan is $37,859 to $39,154.
 
 ## A menu of cuts
 
@@ -49,7 +49,7 @@ Each saving is the goods' price; where a cut removes a whole vendor order its sh
 Two ways to close the rest. **Sterling took the first on Dec 30 (decision 1)**, accepting what is still over:
 
 1. **Count the powder, gas and safety supplies outside the hardware cap.** Then the plan with the recommended set is $36,323 to $37,769 (over by $1,323 to over by $2,769); the supplies in the recommended cuts are counted once.
-2. **Take the cuts marked no as well** (about $1,513 more): $37,754 to $39,199 (over by $2,754 to over by $4,199). I would not: each of them gives up something the audits asked for, as its row says.
+2. **Take the cuts marked no as well** (about $1,513 more): $37,754 to $39,200 (over by $2,754 to over by $4,200). I would not: each of them gives up something the audits asked for, as its row says.
 
 The decision sheet (`audit-dec26/fixes/decisions.md`) carries the cuts as one decision with a date.
 

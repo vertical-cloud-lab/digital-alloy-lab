@@ -9,7 +9,7 @@
   "STOCK": 12
  },
  "goods_usd": {
-  "BUY": 20999.5,
+  "BUY": 20999.8,
   "ONLY IF": 9806.59,
   "HOLD": 9633.08,
   "PICK": 361.0,
@@ -18,8 +18,8 @@
  },
  "carts": 56,
  "a8_new_lines": 39,
- "ops": 469,
- "live_reads": 447,
+ "ops": 471,
+ "live_reads": 449,
  "buy_reread_today": 357,
  "buy_read_by_audit8": 6,
  "buy_no_read": 23,
@@ -37,7 +37,7 @@
   "CanaKit": 110.0,
   "Clarion Safety Systems": 17.1,
   "DENIOS": 107.0,
-  "Digi-Key": 3770.59,
+  "Digi-Key": 3770.89,
   "DirectMaterial": 18.85,
   "DwyerOmega": 296.4,
   "Electric Motor Warehouse": 214.95,
