@@ -98,20 +98,27 @@ overall stopping time (ISO 13855 gives the approach speeds).
 | 18-8 socket head screw M4 x 35 (switches to the fin) | 91292A131 | 8 (pack of 50) | $10.66 a pack |
 | 18-8 socket head screw M4 x 10 (up through the lid) | 91292A116 | 6 (pack of 100) | $10.34 a pack |
 | 18-8 socket head screw M4 x 8 (keys to the slides) | 91292A108 | 4 (pack of 100) | $9.69 a pack |
-| 18-8 button head screw M4 x 16 (brackets to the halves) | not read | 4 | |
+| 18-8 button head screw M4 x 16 (brackets to the halves) | (Bolt Depot 6625, read 08:15 UTC) | 4 | $0.11 each |
 
-Also: the D4DS-K1 keys (`L248`, two of its three), the two D4NS-4CF (`S5-SHELL-SW`), and six bonded seals for the
-M4 screws up through the lid (not read; size them to the lid's Ø5.5 holes).
+Also: the D4DS-K1 keys (`L248`, two of its three), the two D4NS-4CF (`S5-SHELL-SW`), and six sealing washers for the
+M4 screws up through the lid: McMaster 91195A139, 18-8 bonded to silicone, 3.9 x 14 x 2 mm, $3.66 each (read 08:16
+UTC); if 14 mm doesn't clear under the lid, 90443A110 (316 and EPDM, 9.7 mm across, $12.18) still covers a Ø5.5 hole.
 
-**Stock for the made parts** (6061, none of it on the Jan 4 list yet):
+**On the Jan 4 list** since Jan 1 ([PR 693](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/693), ops 486 to
+500, $268.58): `D4-KNOB-SCREW`, `-NUT`, `-SHOULDER`, `-PIN`, `-M4X10` and `-SEAL` as above from McMaster; the M4 x 35,
+M4 x 8 and M4 x 16 singly from Bolt Depot (`D4-KNOB-M4X35`, 6401; `-M4X8`, 6392; `-M4X16`, 6625), about $28 less than
+McMaster's packs; the stock below (`D4-KNOB-BAR-2X4`, `-ANGLE`, `-BAR-FIN`, `-BAR-SQ`); and `D4-KNOB-T21`, the long
+end mill, only if 117 EB has none.
 
-| Part | Stock | Each | For both sets |
-|---|---|---|---|
-| MK-10e brackets (+x, -x) | 6061-T6511 bar 2 x 4 in. | 101.6 long, on its 4 in. face | 8.5 in. (two lengths and a saw cut) |
-| MK-10f key slides (2) | 6061-T6 angle 2-1/2 x 2-1/2 x 1/4 in. | sawn and filed to 67 | 6 in. |
-| MK-10g switch fin (1) | 6061-T6511 bar 1/2 x 1-1/4 in. | sawn and filed to 96 | 4 in. |
-| MK-10h nut blocks (2) | 6061-T6511 bar 1 in. square | sawn 24, faced to 22.05 | 2.5 in. |
-| MK-10k knobs (2) | the thumb screws above | turned | |
+**Stock for the made parts** (6061; the last column is what the Jan 4 list buys):
+
+| Part | Stock | Each | For both sets | On the list |
+|---|---|---|---|---|
+| MK-10e brackets (+x, -x) | 6061-T6511 bar 2 x 4 in. | 101.6 long, on its 4 in. face | 8.5 in. (two lengths and a saw cut) | Speedy Metals p-2366, 9 in., $78.39 |
+| MK-10f key slides (2) | 6061-T6 angle 2-1/2 x 2-1/2 x 1/4 in. | sawn and filed to 67 | 6 in. | McMaster 8982K37, 1 ft, $38.13 |
+| MK-10g switch fin (1) | 6061-T6511 bar 1/2 x 1-1/4 in. | sawn and filed to 96 | 4 in. | McMaster 8975K473, 1/2 ft, $7.06 |
+| MK-10h nut blocks (2) | 6061-T6511 bar 1 in. square | sawn 24, faced to 22.05 | 2.5 in. | McMaster 9008K14, 1/4 ft, $5.89 |
+| MK-10k knobs (2) | the thumb screws above | turned | | 91746A380 x 3 (one spare) |
 
 **Tools beyond MK-10a's and MK-10c's:** a 1/2 in. end mill with 2 in. flutes (T21), a 1/4 in. end mill with 1 in.
 flutes (T22), a 3/16 in. end mill (T23), 5.0, 2.5 and 4.2 mm drills (T24 to T26), an M4 spiral point tap (T17) and
