@@ -67,7 +67,7 @@ def main():
             closed.update(g)
     draw(sc, closed, OUT / "knob_sets.png", [(210, 420, 430), (0, 70, 200), (0, 0, 1)],
          "Decision 4: both knob sets closed (knob.py). Blue MK-10e bracket, green MK-10f key slide, yellow D4DS-K1, "
-         "red D4NS-2CF,\nbrown MK-10g fin, purple MK-10h nut block, light gray MK-10k knob. From behind and above.")
+         "red D4NS-4CF,\nbrown MK-10g fin, purple MK-10h nut block, light gray MK-10k knob. From behind and above.")
     opened = {}
     for g in K.assembly(1, K.TRAVEL, K.RISE_NEED + 1.0).values():
         opened.update(g)

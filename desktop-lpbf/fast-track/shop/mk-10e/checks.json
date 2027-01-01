@@ -132,7 +132,7 @@
     ]
    ]
   },
-  "D4NS-2CF +x": {
+  "D4NS-4CF +x": {
    "meets": [],
    "nearest": [
     [
@@ -178,7 +178,7 @@
   "MK-10e bracket +x to the nut block": 11.45,
   "MK-10e bracket +x to the slide": 0.0,
   "MK-10f slide +x over the knob's head": 0.5,
-  "D4NS-2CF +x to the fin": 0.0,
+  "D4NS-4CF +x to the fin": 0.0,
   "MK-10e bracket -x": {
    "meets": [],
    "nearest": [
@@ -257,7 +257,7 @@
     ]
    ]
   },
-  "D4NS-2CF -x": {
+  "D4NS-4CF -x": {
    "meets": [],
    "nearest": [
     [
@@ -303,7 +303,7 @@
   "MK-10e bracket -x to the nut block": 11.45,
   "MK-10e bracket -x to the slide": 0.0,
   "MK-10f slide -x over the knob's head": 0.5,
-  "D4NS-2CF -x to the fin": 0.0,
+  "D4NS-4CF -x to the fin": 0.0,
   "MK-10g switch fin": {
    "meets": []
   }
@@ -476,9 +476,14 @@
   "knobs_nuts_slides": "the two knobs, nuts, nut blocks and slides are the same parts: swapping them changes nothing"
  },
  "light": {
-  "mk10a_holes": "blind: \u00d83.3 x 4.5 deep, the point to 5.49 deep, 0.86 of the 6.35 wall left",
+  "mk10a_holes": "blind: \u00d83.3 x 4.0 deep, the point to R45.81: 1.36 of wall left at an 88.9 bore, 0.71 at 90.2 (the largest MK-10a's note 1 accepts)",
+  "screw_reach": {
+   "into_the_wall_mm": 2.3,
+   "full_thread_mm": 2.5,
+   "note": "M4 x 16 button head through the pad (13.7 thick on its axis), the seat pulled onto the OD"
+  },
   "nut_pockets": "open only downward onto the lid's unbroken top",
   "lid_holes": "6 x M4 through the lid, each filled by its screw under its head and bonded seal (no straight line through), as MK-10c's README proposed for the switch plate"
  },
- "seconds": 310
+ "seconds": 307
 }

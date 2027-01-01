@@ -12,7 +12,9 @@ Redrawn Dec 31 (Sterling, PR 294; cut-order row 4, open-items item 3, audit 2 P-
 - the length is a blank (row B4, the lid's height): the top end's last facing cut waits for B4 and a focus test (O-9);
 - the seams are cut with tabs at both ends, so the tube stays one piece through the second seam and the last facing
   cut; the four tabs are sawn through by hand afterwards (P-03);
-- the holes that lock the halves and carry the switch keys wait for decision 4 (not drawn);
+- decision 4 (Dec 31: option 2, the slow-release knob, shop/mk-10e): two blind M4 holes in each half's outside
+  carry its knob's bracket (MK-10e), which carries the knob and the key slide. 20 apart on the +x half, 24 on
+  the -x half, so a bracket fits only its own half. Blind, so no light gets out through them;
 - a 0.5 mm strip over each seam, outside, bonded to the +x half: asm_check.py (MK-10c) found that with it no straight
   line of light gets out, and that the +y one must stand 3 mm past the top end. The strips are FLAT, not formed to the
   tube: one formed to R51 would ride over the -x half's crown (0.36 mm) and lock the halves together (slide check).
@@ -59,6 +61,15 @@ STRIP_T, STRIP_W, STRIP_UP = 0.5, 12.0, 3.0    # the baffle strips (asm_check.py
 STRIP_GAP, STRIP_Z0 = 0.1, 0.2                # flat: its underside on a sheet of paper over the crown; its foot above the tube's
 BLANK_L = 112.9                                # L043 sawn: two of these from its 10 in. (the second proves the slitting)
 DENSITY = 2.70e-3
+# decision 4 (Dec 31, shop/mk-10e): each half's two M4 holes for its knob bracket, radial, in the outside:
+# (angle from +x toward +y, (z from the foot, ...)); 20 apart on +x, 24 on -x (a bracket fits only its own half)
+HOLES = {"+x": (60.0, (35.0, 55.0)), "-x": (120.0, (35.0, 59.0))}
+HOLE_DRILL, HOLE_DEPTH, HOLE_TAP, HOLE_POS = 3.3, 4.0, 2.5, 0.1   # M4 x 0.7: Ø3.3 x 4.0 (full Ø), 2.5 of full
+#   thread (a bottoming tap to 3.9), position ±0.1. The drill's 118 deg point goes 0.99 deeper, to R45.81 (depths
+#   are from the A axis, so the OD doesn't move them): 1.36 of wall left under it at an 88.9 bore, 0.71 at 90.2,
+#   the largest bore note 1 accepts. MK-10e's M4 x 16 reaches 2.3 in (its pad is 13.7 thick): short of the last
+#   full thread
+HOLE_SPOT = 4.2                                # spotted 90 deg to Ø4.2: a 0.45 x 45 deg edge break (note 6)
 SC = 0.5                                       # 1:2
 PAGE = C10.PAGE
 RED, YEL = C10.RED, C10.YEL
@@ -115,7 +126,24 @@ def halves(L):
         t = t.cut(kerf_solid(sd, 0, 0, full=True, L=L))
     plus = t.intersect(cq.Solid.makeBox(OD, OD + 2, L + 4, V(0, -OD / 2 - 1, -2)))
     minus = t.intersect(cq.Solid.makeBox(OD, OD + 2, L + 4, V(-OD, -OD / 2 - 1, -2)))
-    return plus, minus
+    return plus.cut(hole_cuts("+x")), minus.cut(hole_cuts("-x"))
+
+
+def hole_cuts(lab):
+    """decision 4's two blind M4 holes in one half (the spot's 90 deg edge break, the tap drill and its 118 deg
+    point; threads not modeled)"""
+    ang, zs = HOLES[lab]
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    pt = (HOLE_DRILL / 2) / math.tan(math.radians(59.0))
+    out = None
+    for z in zs:
+        r0 = OD / 2 - HOLE_DEPTH
+        d = cq.Solid.makeCylinder(HOLE_DRILL / 2, HOLE_DEPTH + 2.0, V(r0 * c, r0 * s, z), V(c, s, 0)).fuse(
+            cq.Solid.makeCone(0.0, HOLE_DRILL / 2, pt, V((r0 - pt) * c, (r0 - pt) * s, z), V(c, s, 0)))
+        rs = OD / 2 - HOLE_SPOT / 2                  # the spot's cone: its apex HOLE_SPOT / 2 under the crown
+        d = d.fuse(cq.Solid.makeCone(0.0, HOLE_SPOT / 2 + 1.0, HOLE_SPOT / 2 + 1.0, V(rs * c, rs * s, z), V(c, s, 0)))
+        out = d if out is None else out.fuse(d)
+    return out
 
 
 def as_slit(L_slit):
@@ -193,6 +221,14 @@ def draw(L, path, today, asm, slide):
         S.arrow((ox + sg * (r + 2), oy - 6), (ox + sg * (r + 10), oy - 6), both=False)
         S.text(ox + sg * (r + 6), oy - 9.0, "slides off", fontsize=5.0, bbox=None)
     S.leader((ox + 0.2, oy + r + 0.5), (ox + 9, oy + r + 4.0), "seam and strip: detail E")
+    for lab, (ang, zs) in HOLES.items():                                 # decision 4's holes (note 7)
+        c_, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        ri_, ro_ = (OD / 2 - HOLE_DEPTH) * SC, OD / 2 * SC
+        S.line(ox + ri_ * c_, oy + ri_ * s_, ox + ro_ * c_, oy + ro_ * s_, lw=1.6, color=RED)
+        S.cline(ox + (ro_ - 14) * c_, oy + (ro_ - 14) * s_, ox + (ro_ + 3) * c_, oy + (ro_ + 3) * s_)
+        sg_ = 1 if lab == "+x" else -1
+        S.leader((ox + ro_ * c_, oy + ro_ * s_), (ox + sg_ * (r + 4.0), oy + r - 1.0),
+                 "2 x M4\nnote 7", ha="left" if sg_ > 0 else "right")
     S.text(ox, oy - r - 4.0, "seam and strip (-y)", fontsize=5.0, bbox=None)
     for xs in (ox - r - 4.0, ox + r + 4.0):                              # cutting plane B-B on y = 0
         S.line(xs - 1.5, oy, xs + 1.5, oy, lw=0.9)
@@ -277,7 +313,7 @@ def draw(L, path, today, asm, slide):
     S.text(93.0, fz0 + 33.0, "DETAIL F (3:1): the foot, section B-B at +x", ha="left", fontsize=6.5,
            fontweight="bold")
     S.leader(Q(cbr, cbh * 0.5), (Q(OD / 2, 0)[0] + 4.0, fz0 + 6.0),
-             "counterbore Ø%.1f +%.1f/0\non the bore within 0.1" % (CB_D, CB_TOL[0]), ha="left")
+             "counterbore\nØ%.1f +%.1f/0 on the\nbore within 0.1" % (CB_D, CB_TOL[0]), ha="left")
     S.vdim(fz0, fz0 + cbh * F, Q(ID / 2, 0)[0] - 2.5, "%.1f +%.1f/0" % (CB_H, CB_HTOL[0]), Q(ID / 2, 0)[0], dx=-2.2)
     S.leader(Q(44.0, 1.5), (Q(43.0, 0)[0] - 7.0, fz0 + 14.0), "window flange's\nØ91 x 3 spigot\n(phantom)", ha="right")
     S.text(Q(OD / 2, 0)[0] + 2.0, fz0 + 24.0, "bore and OD as bought", fontsize=5.2, ha="left", bbox=None)
@@ -328,13 +364,20 @@ def draw(L, path, today, asm, slide):
             STRIP_UP, slide["formed"]["first_contact_overlap_depth_mm"]),
         "    and locks the halves together. No tape or foam (issue 451).",
         "6. ISO 2768-m. Break edges 0.2 to 0.5. Bare 6061 inside and out (issue 451).",
+        "7. Decision 4 (Dec 31): 2 x M4 x 0.7 per half, radial, BLIND: spot 90 deg to Ø%.1f, Ø%.1f x %.1f deep" % (
+            HOLE_SPOT, HOLE_DRILL, HOLE_DEPTH),
+        "    (full Ø), %.1f of full thread, ±%.1f; never through (light): the point 1.36 off the bore, 0.71 at Ø90.2." % (
+            HOLE_TAP, HOLE_POS),
+        "    +x half at %.0f deg from +x toward +y, %.0f and %.0f from the foot; -x half at %.0f deg, %.0f and %.0f" % (
+            HOLES["+x"][0], HOLES["+x"][1][0], HOLES["+x"][1][1], HOLES["-x"][0], HOLES["-x"][1][0], HOLES["-x"][1][1]),
+        "    (20 vs 24 apart: a bracket fits only its half). Setup R, before the seams. For MK-10e's bracket.",
     ]
     if asm:
         f, li = asm["fits"], asm["light"]
         nl = sum(v["lines"] for v in li.values() if isinstance(v, dict) and "lines" in v)
         nu = sum(v["unblocked"] for v in li.values() if isinstance(v, dict) and "unblocked" in v)
         notes += [
-            "7. Checked in the machine's model (MK-10c's asm_check.py, with these strips): the collar's",
+            "8. Checked in the machine's model (MK-10c's asm_check.py, with these strips): the collar's",
             "    spigot %.2f a side in the bore; each half slides off (+x %.0f free, -x %.0f, %.1f needed)," % (
                 f["tube"]["spigot_radial_gap_mm"], asm["slide_off"]["+x"]["free_mm"],
                 asm["slide_off"]["-x"]["free_mm"], asm["slide_off"]["+x"]["needed_to_clear_spigots_mm"]),
@@ -342,14 +385,15 @@ def draw(L, path, today, asm, slide):
                 slide["flat"]["least_clearance"]["mm"], asm["lid"]["with_the_lens_lowered"]["last_free_deg"]),
             "    %s of %.2f M straight lines of light get out." % ("none" if nu == 0 else str(nu), nl / 1e6)]
     S.text(160.0, 203.0, "\n".join(notes), ha="left", va="top", fontsize=5.15, linespacing=1.34, bbox=None)
-    S.text(160.0, 141.0, "ORDER OF WORK (setup sheets: README; programs: programs/)", ha="left", fontsize=6.0,
+    S.text(160.0, 135.0, "ORDER OF WORK (setup sheets: README; programs: programs/)", ha="left", fontsize=6.0,
            fontweight="bold", bbox=None)
-    S.text(160.0, 137.5, "\n".join([
+    S.text(160.0, 131.5, "\n".join([
         "S0   Saw L043 into two %.1f blanks. The second is the proof piece (P-19): L1 and R first." % BLANK_L,
         "L1A ST-25Y, soft jaws on the OD: face the foot, the counterbore, chamfers (O21043).",
         "L1B Flip, the foot on the jaws' step: face the top end to %.1f, chamfers (O21044)." % (L0 + FACE_LAST),
-        "R    VF-4, the rotary at A0, soft jaws on the foot end, a jaw straight up: the +y seam from",
-        "      one side, the -y seam from the other, no index (O31042). The tabs hold the halves.",
+        "R    VF-4, the rotary, soft jaws on the foot end, a jaw up at A0: the 4 knob holes at A-60 and",
+        "      A-120 (note 7), then at A0, brake on, the +y seam from one side, the -y seam from the",
+        "      other (O31042). The tabs hold the halves.",
         "B4  Row B4 and a focus test; BLANK B into mk10a.py, run it, and cam10a.py.",
         "L2  ST-25Y, the L1B jaws, jaws between the seams, light grip: face to BLANK B (O21045).",
         "H    Bench: saw the 4 tabs through, file, deburr, scribe +x/-x; the strips (note 5)."]),
@@ -360,11 +404,12 @@ def draw(L, path, today, asm, slide):
                             "Put B4 in mk10a.py (BLANK_B4) and run it. Until then the STEP and\n"
                             "this drawing show %.1f, and the top end is left %.1f long." % (B4_EXP, L0, L0 + FACE_LAST),
                ha="left", va="center", blank=True, fontsize=5.4, linespacing=1.35)
-    S.text(160.0, 35.5, "WAITING FOR DECISION 4: the holes that lock the halves and carry\n"
-                        "the switches' keys are not drawn. Recommended: option 2, a slow-\n"
-                        "release knob on each half whose shaft carries the D4DS-K1 key, so\n"
-                        "the first turn pulls the key (README). No toggle-clamp holes.",
-           ha="left", va="center", blank=True, fontsize=5.4, linespacing=1.35)
+    S.text(160.0, 35.5, "DECISION 4 (Sterling, Dec 31): option 2, the slow-release knob.\n"
+                        "Each half carries a bracket (MK-10e) on the 2 holes of note 7; its knob\n"
+                        "screws 16 mm (20 turns) into a nut on the lid and its slide holds the\n"
+                        "half's D4DS-K1 key. No toggle-clamp holes (L105 dropped). shop/mk-10e.",
+           ha="left", va="center", fontsize=5.4, linespacing=1.35,
+           bbox=dict(boxstyle="square,pad=0.4", fc="white", ec="k", lw=0.5))
 
     # ---- title strip ----
     mass = sum(h.Volume() for h in (plus, minus)) * DENSITY
@@ -372,9 +417,9 @@ def draw(L, path, today, asm, slide):
         (8, "MK-10a", dict(fontsize=13, fontweight="bold")),
         (36, "Material: 6061-T6 round tube 4 x 0.250 in. (L043)\nStock: sawn %.1f (two from the 10 in.)\n"
              "Mass %.0f g (both halves). Beam tube, center section" % (BLANK_L, mass), {}),
-        (103, "Saw; lathe L1A, L1B (faces, counterbore);\nVF-4 R (the seams); lathe L2 (last face);\n"
+        (103, "Saw; lathe L1A, L1B (faces, counterbore);\nVF-4 R (knob holes, seams); lathe L2 (last face);\n"
               "by hand (tabs, strips)\nScale 1:2, mm, third angle. ISO 2768-m", dict(fontsize=5.6)),
-        (160, "State: Blank B %s; decision 4 WAITING\nSTEP: MK-10a.step, the halves at %.1f; this drawing governs\n"
+        (160, "State: Blank B %s; decision 4 holes drawn\nSTEP: MK-10a.step, the halves at %.1f; this drawing governs\n"
               "Drawn %s by script; Michael Keyes (117 EB) looks it over before cutting"
               % ("OPEN" if open_b else "filled in", L, today), {}),
     ]
@@ -399,7 +444,7 @@ def main():
     asm = json.loads(asm_p.read_text()) if asm_p.exists() else None
     comp = cq.Compound.makeCompound([plus, minus] + st)
     C10.write_step(comp, HERE / "MK-10a.step", "MK-10a beam tube center section, 4 x 0.250 in., %.1f long (%s), two "
-                   "half-shells and two baffle strips" % (L, "Blank B OPEN" if BLANK_B4 is None else "B4 %.1f" % BLANK_B4))
+                   "half-shells with decision 4's holes, and two baffle strips" % (L, "Blank B OPEN" if BLANK_B4 is None else "B4 %.1f" % BLANK_B4))
     slide = dict(flat=slide_apart(L, False), formed=slide_apart(L, True, travel=10.0, step=0.25))
     fc = slide["formed"]["first_contact"]
     if fc:                                     # how far a formed strip stands into the -x half at full overlap
@@ -413,7 +458,16 @@ def main():
     checks = dict(
         made_by="shop/mk-10a/mk10a.py", date=today,
         redraw="Dec 31 (Sterling, PR 294): drawn for L043 as bought (P-02); the seams tabbed so the halves are held "
-               "through the second seam (P-03); the length a blank for row B4 (O-9); decision 4's holes waiting",
+               "through the second seam (P-03); the length a blank for row B4 (O-9); decision 4's holes drawn (Dec 31, "
+               "option 2: two blind M4 per half for the knob's bracket, shop/mk-10e)",
+        decision4_holes=dict(holes=HOLES, angle="from +x toward +y", z="from the foot", thread="M4 x 0.7",
+                             spot_90_deg_to=HOLE_SPOT, drill=HOLE_DRILL, drill_depth_full_dia=HOLE_DEPTH,
+                             full_thread=HOLE_TAP,
+                             wall_left_under_the_point=round((OD - ID) / 2 - HOLE_DEPTH -
+                                                             (HOLE_DRILL / 2) / math.tan(math.radians(59.0)), 2),
+                             wall_left_at_a_90_2_bore=round(OD / 2 - HOLE_DEPTH - (HOLE_DRILL / 2) /
+                                                            math.tan(math.radians(59.0)) - 90.2 / 2, 2),
+                             spacing={k: v[1][1] - v[1][0] for k, v in HOLES.items()}),
         blank_b4="open" if BLANK_B4 is None else BLANK_B4,
         numbers_used=dict(od=OD, id=ID, wall=(OD - ID) / 2, length=L, length_formula="%.1f - (B4 - %.1f)" % (L0, B4_EXP),
                           left_long_until_b4=FACE_LAST, counterbore=dict(d=CB_D, tol=list(CB_TOL), h=CB_H,

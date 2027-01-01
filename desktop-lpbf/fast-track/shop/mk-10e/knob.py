@@ -17,7 +17,7 @@ How it works, per half (the -x set is the mirror image of the +x set):
   its top leg rides on the bracket's rail between two shoulder screws, and in its closed place lies 0.5 mm over the
   knob's head. It must be pulled out 18 mm (the key then out of the switch) before the knob can turn more than 1.45
   turns, and it can only go back in once the knob is screwed fully home.
-- MK-10g, the switch fin: a 1/2 x 1-1/4 in. 6061 bar screwed to the lid, with both D4NS-2CF switches back to back on it
+- MK-10g, the switch fin: a 1/2 x 1-1/4 in. 6061 bar screwed to the lid, with both D4NS-4CF switches back to back on it
   where MK-10c's README proposed them (behind the tube, the key slots facing +-x).
 
 World frame as asm_check's: x to the right, y to the back, z up; the tube's axis at (0, -10).
@@ -85,7 +85,8 @@ T0 = 178.374                                   # the tube's foot (asm_check scen
 LID_TOP = 164.874                              # the Wiegmann lid's top over the window (scene lid_top)
 LASER_STOP_S = 0.515                           # the laser's stopping time, the LSO sheet (206 J at 400 W)
 
-# The switch, Omron D4NS-2CF, and its key, D4DS-K1 (Omron's D4NS datasheet, the copy at
+# The switch, Omron D4NS-4CF (the list's S5-SHELL-SW: 2NC/1NO slow-action, M20 entry; its body is the D4NS-2CF's in
+# MK-10c's model, only the conduit thread differs), and its key, D4DS-K1 (Omron's D4NS datasheet, the copy at
 # https://www.farnell.com/datasheets/35392.pdf, pp. 4-7: key models' travel and the K1's drawing)
 FIN_T = 0.5 * IN                               # MK-10g, 1/2 x 1-1/4 in. bar: the switches' back faces at x = +-6.35
 FIN_H = 1.25 * IN
@@ -121,7 +122,8 @@ RISE_NEED = NB_TOP + 0.5 - Z_TIP               # lift the knob this far and its 
 
 # The bracket (MK-10e)
 TH_C = 60.0                                    # its pad on the half at 60 deg from +x toward +y (+x set)
-PAD_R, PAD_V, PAD_U = 50.9, 12.0, 63.6         # the seat R50.9 on the tube's R50.8; +-12 wide; the back face at 63.6
+PAD_R, PAD_V, PAD_U = 50.9, 12.0, 64.6         # the seat R50.9 on the tube's R50.8; +-12 wide; the back face at 64.6:
+#                                                an M4 x 16 reaches 2.3 into MK-10a's wall, short of its 2.5 of full thread
 Z_PB = T0 + 20.0                               # the bracket's underside: 198.374 (2.0 over the switches' tops)
 Z_PT = Z_PB + 10.0                             # the plate's top (208.374)
 HOLE_Z = {"+x": (35.0, 55.0), "-x": (35.0, 59.0)}   # MK-10a's holes, from its foot: 20 apart on +x, 24 on -x
@@ -291,7 +293,7 @@ def assembly(side, slide_out=0.0, knob_raise=0.0):
         "half": {"MK-10e bracket %s" % lab: bracket(side), "MK-10k knob %s" % lab: knob(side, knob_raise),
                  "spring pin %s" % lab: spring_pin(side), "shoulder screws %s" % lab: shoulder_screws(side)},
         "slide": {"MK-10f key slide %s" % lab: slide(side, slide_out), "D4DS-K1 key %s" % lab: key(side, slide_out)},
-        "lid": {"D4NS-2CF %s" % lab: switch(side), "MK-10h nut block %s" % lab: nut_block(side),
+        "lid": {"D4NS-4CF %s" % lab: switch(side), "MK-10h nut block %s" % lab: nut_block(side),
                 "coupling nut %s" % lab: coupling_nut(side)},
     }
 
@@ -395,18 +397,18 @@ def run():
         h = sc["halves"][lab]
         stat["MK-10e bracket %s to its half" % lab] = round(gap(M[s]["half"]["MK-10e bracket %s" % lab], h), 2)
         stat["MK-10f slide %s to the switch" % lab] = round(gap(M[s]["slide"]["MK-10f key slide %s" % lab],
-                                                               M[s]["lid"]["D4NS-2CF %s" % lab]), 2)
+                                                               M[s]["lid"]["D4NS-4CF %s" % lab]), 2)
         stat["MK-10f slide %s to the nut block" % lab] = round(gap(M[s]["slide"]["MK-10f key slide %s" % lab],
                                                                   M[s]["lid"]["MK-10h nut block %s" % lab]), 2)
         stat["MK-10e bracket %s to the switch" % lab] = round(gap(M[s]["half"]["MK-10e bracket %s" % lab],
-                                                                 M[s]["lid"]["D4NS-2CF %s" % lab]), 2)
+                                                                 M[s]["lid"]["D4NS-4CF %s" % lab]), 2)
         stat["MK-10e bracket %s to the nut block" % lab] = round(gap(M[s]["half"]["MK-10e bracket %s" % lab],
                                                                     M[s]["lid"]["MK-10h nut block %s" % lab]), 2)
         stat["MK-10e bracket %s to the slide" % lab] = round(gap(M[s]["half"]["MK-10e bracket %s" % lab],
                                                                 M[s]["slide"]["MK-10f key slide %s" % lab]), 2)
         stat["MK-10f slide %s over the knob's head" % lab] = round(gap(M[s]["slide"]["MK-10f key slide %s" % lab],
                                                                       M[s]["half"]["MK-10k knob %s" % lab]), 2)
-        stat["D4NS-2CF %s to the fin" % lab] = round(gap(M[s]["lid"]["D4NS-2CF %s" % lab], fin_m), 2)
+        stat["D4NS-4CF %s to the fin" % lab] = round(gap(M[s]["lid"]["D4NS-4CF %s" % lab], fin_m), 2)
     stat["MK-10g switch fin"] = dict(meets=hits(fin_m, bstat))
     res["assembled"] = stat
     print("assembled", json.dumps(stat)[:1500], flush=True)
@@ -479,8 +481,13 @@ def run():
         keys="each key can reach only its own switch: the other switch faces the other way across the 12.7 fin",
         knobs_nuts_slides="the two knobs, nuts, nut blocks and slides are the same parts: swapping them changes nothing")
     drill_pt = (3.3 / 2) / math.tan(math.radians(59.0))
-    res["light"] = dict(mk10a_holes="blind: Ø3.3 x 4.5 deep, the point to %.2f deep, %.2f of the 6.35 wall left"
-                        % (4.5 + drill_pt, 6.35 - 4.5 - drill_pt),
+    tip_r = 50.8 - 4.0 - drill_pt
+    res["light"] = dict(mk10a_holes="blind: Ø3.3 x 4.0 deep, the point to R%.2f: %.2f of wall left at an 88.9 bore, "
+                                    "%.2f at 90.2 (the largest MK-10a's note 1 accepts)"
+                        % (tip_r, tip_r - 88.9 / 2, tip_r - 90.2 / 2),
+                        screw_reach=dict(into_the_wall_mm=round(50.8 - (PAD_U - (PAD_R - 50.8) - 16.0), 2),
+                                         full_thread_mm=2.5, note="M4 x 16 button head through the pad (%.1f thick on "
+                                         "its axis), the seat pulled onto the OD" % (PAD_U - 50.9)),
                         nut_pockets="open only downward onto the lid's unbroken top",
                         lid_holes="6 x M4 through the lid, each filled by its screw under its head and bonded seal "
                                   "(no straight line through), as MK-10c's README proposed for the switch plate")

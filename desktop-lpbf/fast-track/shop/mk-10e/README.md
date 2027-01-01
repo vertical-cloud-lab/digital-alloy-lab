@@ -14,7 +14,7 @@ has long stopped. The laser safety officer (LSO) still has to accept this; until
 | MK-10k knob (2) | a stock 10-32 x 2 in. 18-8 knurled-head thumb screw with a Ø3.2 undercut turned in it; hangs in the bracket's collar, kept there by a Ø2.5 x 6 spring pin | McMaster 91746A380 |
 | MK-10h nut block (2) | screwed to the lid from inside; holds a stock 10-32 coupling nut (McMaster 90264A430) in a pocket from below, under a 2 mm lip | 6061 bar, 1 in. square |
 | MK-10f key slide (2, one part) | 2-1/2 x 2-1/2 x 1/4 in. angle: its upright carries the half's D4DS-K1 key (list line L248), its top leg rides on the bracket's rail between two shoulder screws (McMaster 90265A210) | 6061 angle |
-| MK-10g switch fin (1) | screwed to the lid from inside; both D4NS-2CF switches (`S5-SHELL-SW`) back to back on it, where MK-10c's README proposed them | 6061 bar, 1/2 x 1-1/4 in. |
+| MK-10g switch fin (1) | screwed to the lid from inside; both D4NS-4CF switches (`S5-SHELL-SW`) back to back on it, where MK-10c's README proposed them | 6061 bar, 1/2 x 1-1/4 in. |
 
 To take a half off:
 
@@ -71,7 +71,9 @@ overall stopping time (ISO 13855 gives the approach speeds).
 - **Lid swing:** with the fin, the switches, the nut blocks and the nuts riding on the lid (the halves and their sets
   off, as before the lid opens), the lid is free to 24.5 deg (21 needed), the same as without them; first contact at
   25 deg is still the Wiegmann's hasp against MK-10c.
-- **Light:** MK-10a's holes are blind (Ø3.3 x 4.5, the drill's point 5.5 deep: 0.86 of the 6.35 wall left). The nut
+- **Light:** MK-10a's holes are blind: Ø3.3 x 4.0 of full diameter, the drill's point stopping 1.36 mm off an 88.9
+  bore and 0.71 off a 90.2 one (the largest MK-10a accepts). Each bracket's M4 x 16 reaches 2.3 into the wall, short
+  of its 2.5 of full thread (the pad is 13.7 thick on its axis). The nut
   pockets open only onto the lid's unbroken top. The six M4 screws up through the lid each fill their hole under their
   head and bonded seal, as MK-10c's README proposed for the switch plate.
 - **No swap:** the brackets are mirror images, and their holes are 20 mm apart on the +x half and 24 mm on the -x half
@@ -98,7 +100,7 @@ overall stopping time (ISO 13855 gives the approach speeds).
 | 18-8 socket head screw M4 x 8 (keys to the slides) | 91292A108 | 4 (pack of 100) | $9.69 a pack |
 | 18-8 button head screw M4 x 16 (brackets to the halves) | not read | 4 | |
 
-Also: the D4DS-K1 keys (L248; two of its three), the two D4NS-2CF (`S5-SHELL-SW`), six bonded seals for the M4 lid
+Also: the D4DS-K1 keys (L248; two of its three), the two D4NS-4CF (`S5-SHELL-SW`), six bonded seals for the M4 lid
 screws, and the stock for the made parts (above).
 
 ## Files
