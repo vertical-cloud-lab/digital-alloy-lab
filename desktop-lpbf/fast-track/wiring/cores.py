@@ -411,8 +411,9 @@ CORES = {
             ("K8 A1", "STAGES ON 4 and K8 6", "the DIB-C33 diode (+)", "coil +", ""),
             ("T8", "k8 core 2 (X3:29, 0 V)", "K8 A2", "coil 0 V", ""),
             ("K8 13-14", "T7", "T9", "aux NO: STAGES_ON", "closed while K8 is on"),
-            ("T9", "K8 14", "piston cable core 3 -> the Teensy board's STAGES_ON divider (4.7 kohm / 680 ohm, "
-             "4.5 mA through the contact) -> Teensy pin 8, a digital input: high = K8 in (PR 683's PIN_STAGES)",
+            ("T9", "K8 14", "piston cable core 3 -> the Teensy board's STAGES_ON divider (5.1 kohm / 620 ohm, "
+             "1 %, 4.2 mA through the contact) and 10 kohm in series -> Teensy pin 8, a digital input: high = K8 in "
+             "(PR 683's PIN_STAGES)",
              "STAGES_ON: 24 V while K8 is on", "control 0 V reference: the Teensy's ground (USB to the Pi, X3:39 to "
              "X2:7), as HOME and OT. The program stops the piston's pulses, drops any move and clears homed when it "
              "falls (PR 683)"),
@@ -427,8 +428,10 @@ CORES = {
         rows=[
             ("1", "T5 (K8 pole 2's load side)", "CL42T P4 +VDC", "+24 V piston, switched", "F8 (2 A slow) protects it"),
             ("2", "T6 (G6 -Vout)", "CL42T P4 GND", "0 V piston", ""),
-            ("3", "T9 (K8 14)", "the Teensy board: STAGES_ON terminal -> 4.7 kohm -> pin 8, 680 ohm to GND",
-             "STAGES_ON", "3.0 V at pin 8 from 24 V, high = K8 in (the Teensy's inputs take 3.3 V at most)"),
+            ("3", "T9 (K8 14)", "the Teensy board: STAGES_ON terminal -> 5.1 kohm -> the divider's tap, 620 ohm from the "
+             "tap to GND, 10 kohm from the tap to pin 8",
+             "STAGES_ON", "2.6 V at pin 8 from 24.0 V, 3.12 V at most with G1 at 28 V, high = K8 in (the Teensy's "
+             "inputs take 3.3 V at most; PR 689)"),
             ("G/Y", "cut back and insulated", "cut back and insulated", "not used", ""),
         ]),
     "permit_reset": dict(
