@@ -1,0 +1,113 @@
+{
+ "made_by": "shop/mk-25/mk25.py from fab/parts.py mk25()",
+ "step": {
+  "file": "MK-25.step",
+  "bytes": 350498,
+  "valid": true,
+  "bbox": [
+   -56.0,
+   56.0,
+   -17.0,
+   34.0,
+   -0.0,
+   24.0
+  ],
+  "volume_mm3": 124754.6,
+  "mass_g": 336.8
+ },
+ "drawing": {
+  "file": "MK-25.pdf (= fab/drawings/MK-25.pdf)",
+  "bytes": 61802
+ },
+ "holes": {
+  "A": {
+   "n": 4,
+   "callout": "6.10 plain x 21.0 - plate heaters, 4 x \u00d86 x 20 cartridges (24 V 50 W), leads out of the bottom into the grooves"
+  },
+  "B": {
+   "n": 2,
+   "callout": "2.00 plain x 21.0 - plate thermocouples, 1/16 in. sheath (ft_model 1.6), long-series drill: at x 0 the loop's (PID), at x 12 the over-temperature limit's (CN708), each in its own hole and groove"
+  },
+  "C": {
+   "n": 4,
+   "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - M3 x 25 SHCS up into the substrate's taps"
+  },
+  "D": {
+   "n": 2,
+   "callout": "3.90 press x 5.0 - \u00d84 x 8 dowel pins (m6): drill 3.9, ream 4.0 H7 by hand, pins pressed in, 3 mm proud"
+  },
+  "E": {
+   "n": 1,
+   "callout": "M3 x to the socket deep thread, tap drill 2.50 x 11.5 - M3 x 12 dog-point set screw into a 2.5 hole in the rod (as MK-04)"
+  }
+ },
+ "limit_tc_plate_local": [
+  12.0,
+  13.0
+ ],
+ "limit_tc_part_xy": [
+  12.0,
+  21.5
+ ],
+ "walls_mm": {
+  "to_loop_tc_hole": 10.0,
+  "to_nearest_heater_hole_at_6.20": 19.9,
+  "to_socket_wall": 17.12,
+  "to_m3_cbore": 34.22,
+  "to_dowel_hole": 37.16,
+  "to_nearest_other_groove": 7.5,
+  "own_groove_to_loop_tc_hole": 5.98,
+  "own_groove_to_nearest_heater_hole": 17.4,
+  "to_back_face": 11.5,
+  "to_rope_groove_inside_z17_20": 8.5,
+  "top_web_at_21_deep": 3.0,
+  "top_web_under_a_118deg_point": 2.4,
+  "groove_angle_plate_deg": 60.83,
+  "rod_window_deg": [
+   51.0,
+   309.0
+  ],
+  "new_groove_on_the_rod_deg": [
+   117.4,
+   184.3
+  ],
+  "inside_the_rod_window": true
+ },
+ "against_the_old_step": {
+  "old_volume_mm3": 125154.7,
+  "new_volume_mm3": 124754.6,
+  "only_in_one_mm3": 400.07,
+  "removed_now_bbox": [
+   3.5,
+   13.92,
+   6.17,
+   22.5,
+   0.0,
+   21.6
+  ]
+ },
+ "setups": [
+  {
+   "axis": null,
+   "label": "bottom up: face; spot and drill every hole first (heaters A, both thermocouples B, M3 C), then the socket, c'bores, six lead grooves, the +x end's relief"
+  },
+  {
+   "axis": null,
+   "label": "top up: face to 24.0, dowel holes, outline through, then the rope groove"
+  },
+  {
+   "axis": null,
+   "label": "front face up: the rod's set-screw tap"
+  }
+ ],
+ "manual": [
+  "rope groove 3 x 3 round the outline at z 17-20, after the outline and every hole: the shop's T-slot cutter, 0.078 in. (1.98) thick, 1.266 in. dia, at two heights (z 17.00-18.98, then 18.02-20.00, 0.96 overlap), each 3 deep; its neck under 1.03 in. (26.2) less clearance, to reach 3 deep; in the +Z setup",
+  "ream the two dowel holes 4.0 H7 by hand and press the pins"
+ ],
+ "tol": [
+  "outline 112.00 x 51.00 0/-0.03, R4.9: with the block's 112.20 x 51.20 bore, 0.085-0.115 mm a side",
+  "top face flatness 0.02; parallel to the bottom within 0.03; thickness 24.00 +-0.05",
+  "rod socket 12.95 +0.05/0 x 8.0; heater holes 6.10 +0.10/0 (a letter C drill, 0.242 in., is fine; letter B and a 0.241 in. reamer fits the cartridges closer); dowel holes 4.0 H7",
+  "drill every hole before milling a groove or the socket (the shop's rule)"
+ ]
+}

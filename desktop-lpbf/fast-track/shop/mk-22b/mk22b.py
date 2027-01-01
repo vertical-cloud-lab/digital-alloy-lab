@@ -62,7 +62,11 @@ V = cq.Vector
 FLANGE, FLANGE_T, CORNER_R = 84.0, 8.0, 4.0
 SLEEVE_D, SLEEVE_TOL, HEIGHT = 35.0, (-0.02, -0.06), 36.0   # sized to the collar's 35 mm bore
 LIP, BEAM_D = 3.0, 18.0                    # the collimator's front face rests on the lip; the beam passes the hole
-SAW_W, SAW_W_RANGE, SAW_Z0 = 1.5, (1.0, 1.6), 10.0   # one cut, both walls, from the open end down to 2 above the flange
+SAW_W, SAW_W_RANGE, SAW_Z0 = 1.5, (1.0, 2.5), 10.0   # one cut, both walls, from the open end down to 2 above the flange
+# (kerf 1.0 to 1.6 until Jan 1; recheck/kerf_sweep.py passes grip and stress up to 3.0 at every barrel, so any bandsaw
+#  blade does: a 0.035 in. blade cuts about 1.6 to 2.0)
+BAR_IN, BAR_MIN, FACE_A_IN = 1.5625, 38.5, 0.048       # the shop's bar (Dec 31): sawn 1-9/16 in., 38.5 at the shortest;
+                                                       # setup A faces 0.048 in. in one pass (Michael)
 HOLE_A_D, HOLE_A_TOL = 4.5, (0.4, 0.0)     # M4 clearance, ISO 273 medium (4.5) to past coarse (4.8): the +0.4 lets
 #   T1, the DM-1's standing 3/16 in. drill (4.76), cut them (Dec 30 recheck; the DM-1 has no 4.5 mm drill)
 BEAM_PAST_LIP = (0.5, 2.0)                 # the beam hole may go this far past the lip: it is inside the bore's diameter.
@@ -352,6 +356,35 @@ def _differs(solid, ref):
     return out
 
 
+
+
+def stock_check():
+    """Does the shop's bar (1-9/16 in., 38.5 at the shortest; setup A faces 0.048 in. in one pass) clean up both ends
+    to HEIGHT? Setup A's Z0 is the raw top's lowest reading, so the plate end always loses at least 0.048 in. The
+    sleeve end has to stand HEIGHT or more above datum A over the sleeve's Ø (the rest of it is cut down to the
+    flange anyway). Worst case: both sawn ends tilted the same way (one saw setting), so the bar is the same length
+    everywhere and A, cut square to the bar, sits below the top's low edge: over the sleeve's far edge the top stands
+    e (0.5 + r_sleeve / bar) above that edge, for an end e out of square across the bar. A wedge (ends tilted
+    opposite ways) or one square end does better."""
+    bar, face = 88.9, FACE_A_IN * 25.4
+    nominal = BAR_IN * 25.4
+    spare_min = BAR_MIN - face - HEIGHT
+    k = 0.5 + (SLEEVE_D / 2) / bar
+    return dict(bar_mm=bar, sawn_in=BAR_IN, sawn_mm=round(nominal, 2), shortest_mm=BAR_MIN,
+                over_the_flange_a_side_mm=round((bar - FLANGE) / 2, 2),
+                faced_in_setup_A_mm=round(face, 3),
+                faced_in_setup_B_mm=round(nominal - face - HEIGHT, 2),
+                faced_in_setup_B_shortest_mm=round(spare_min, 2),
+                cleans_up_both_ends_at_the_shortest=spare_min > 0,
+                end_out_of_square_allowed_mm=round(spare_min / k, 2),
+                end_out_of_square_allowed_note="the raw top's five readings may differ by up to this (%.3f in.) "
+                                               "across the bar at the shortest bar, parallel ends; the shop's sheet "
+                                               "squares the end first above 0.030 in., which leaves %.2f mm" % (
+                                                   spare_min / k / 25.4, spare_min - k * 0.030 * 25.4),
+                source="the shop's setup A sheet (shop-exchange from-shop/MK-22b/MK-22b-setup-A.md at 9e6ebb84, Dec 31): "
+                       "1-9/16 in. long, 38.5 at the shortest, one 0.048 in. facing pass with Z0 on the raw top",
+                on_the_jan4_list="line L042: 4 in. (audit 2, P-19): two %.1f mm blanks and about %.0f mm for the saw "
+                                 "and squaring" % (nominal, 4 * 25.4 - 2 * nominal))
 
 
 def fab_check(solid):
@@ -650,7 +683,7 @@ def draw(solid, n, tq, path, today):
         % ("see BLANK A" if n["a_open"] else bore_txt),
         "    parallel to A within 0.02: it sets the collimator's angle. Corner at the lip R%.1f max, so the face sits"
         % LIP_CORNER_R,
-        "    (not a bull nose's R1.5; the finishing tool is not in the DM-1's standing list: README, \"Tools\").",
+        "    (not a bull nose's R1.5: a square end mill with a corner of 0.008 in. or less; README, \"Tools\").",
         "    Stop before the finish pass (README, \"The stop\"). Measure the bore again after the saw cut (README).",
         "3. Sleeve %s, concentric with B within 0.05, from the flange to the end: it is the collar's seat."
         % sleeve_txt,
@@ -683,8 +716,8 @@ def draw(solid, n, tq, path, today):
                                                                                 ("Blank B", n["b_open"])))
     cells = [
         (8, "MK-22b", dict(fontsize=13, fontweight="bold")),
-        (36, "Material: 6061-T6511 (or 6061-T651)\nStock: 3-1/2 in. sq. bar, sawn 1-5/8 in. (41.3),\n"
-             "39.5 min.  Mass %.0f g, collar not included" % (solid.Volume() * DENSITY), {}),
+        (36, "Material: 6061-T6511 (or 6061-T651)\nStock: 3-1/2 in. sq. bar, sawn 1-9/16 in. (39.7),\n"
+             "38.5 min.  Mass %.0f g, collar not included" % (solid.Volume() * DENSITY), {}),
         (100, "Two mill setups and one saw cut\nGeneral tolerance: ISO 2768-m\nScale 1:1, mm, third angle", {}),
         (150, "State: %s\nSTEP: MK-22b.step, each toleranced size at mid-band; this drawing governs\nDrawn %s by script from the solid; "
               "Michael Keyes (117 EB) looks it over before cutting" % (state, today), {}),
@@ -752,30 +785,28 @@ def main():
         saw_cut=saw,
         collar_fit=collar_check(solid, n),
         grip=grip_check(n, tq),
-        stock=dict(bar_mm=88.9, sawn_mm=round(1.625 * 25.4, 1), shortest_mm=39.5,
-                   over_the_flange_a_side_mm=round((88.9 - FLANGE) / 2, 2),
-                   faced_in_setup_A_mm=round(0.108 * 25.4, 2),
-                   faced_in_setup_B_mm=round(1.625 * 25.4 - 0.108 * 25.4 - HEIGHT, 2),
-                   source="the shop's setup A sheet (shop-exchange from-shop/MK-22b/MK-22b-setup-A.md, Dec 29): "
-                          "1-5/8 in. long with Z0 on the raw top",
-                   on_the_jan4_list="line L042: 4 in. (audit 2, P-19): two 41.3 mm blanks and about 19 mm for the "
-                                    "saw and squaring"),
+        stock=stock_check(),
         work_zeros=dict(
             rule="every zero on a surface that exists and can be probed (T19) before the setup's first cut",
             setup_A="X0 Y0 the bar's center (four sides); Z0 the raw top, lowest of five readings; datum A is "
-                    "0.108 in. below it (the shop's sheet, rebuilt Dec 29 after Michael's look)",
+                    "0.048 in. below it, one facing pass (the shop's sheet, Dec 31: Michael's single full-depth pass)",
             setup_B="Z0 datum A, probed on a parallel's top beside the part; X0 Y0 first on the raw bar's sides, then "
                     "again on the 84 mm edges once the 2.45 mm overhang above them is roughed off to about z 9"),
         tools_dm1=dict(
             source="shop-exchange to-shop/shop-info/cnc-tool-numbers.md and from-shop/MK-22b/HAAS-DM-1-TOOLING.csv",
-            face="T15 2 in. face mill",
+            face="T15 2 in. face mill: setup A one pass of 0.048 in.; setup B two of 0.049 in. (no thin finish pass)",
+            order="side A (the plate) first, then side B (Michael, Dec 31)",
+            post="GENERIC HAAS 3X MILL (Michael, Dec 31)",
+            roughing="Dynamic Mill, arc filter on (the shop's setup B sheet)",
             outline_rough_sleeve_flange_top_bore_rough="T6 1/2 in. bull nose, flute 31.75, reach 38.1, corner R1.52",
             beam_hole_and_outline_finish="T7 3/8 in. square, flute 25.4, reach 31.75",
             edge_breaks="T13 1/4 in. 90 deg chamfer mill",
             holes_a="T5 spot drill, T1 3/16 in. drill (the drawing allows %.1f +%.1f/0)" % (HOLE_A_D, HOLE_A_TOL[0]),
-            bore_finish="none standing: depth %.1f below the sleeve's end, corner R%.1f max at the lip. T6 leaves R1.52; "
-                        "T7 reaches 31.75; no boring head. A boring head from the crib or a bought 1/2 in. square end "
-                        "mill with 1-1/2 in. of flute" % (HEIGHT - LIP, LIP_CORNER_R)),
+            bore_finish="Michael's 1/2 in. 3-flute carbide end mill with 1-1/2 in. (38.1) of flute (Dec 31): depth %.1f "
+                        "below the sleeve's end, corner R%.1f (0.008 in.) max at the lip, so its corner must be that "
+                        "sharp; at 1.5 in. (38.1) stick-out its holder stays %.1f above the sleeve's end" % (
+                            HEIGHT - LIP, LIP_CORNER_R, 1.5 * 25.4 - (HEIGHT - LIP)),
+            saw="sleeve slots on the bandsaw (Michael, Dec 31): kerf %.1f to %.1f, recheck/kerf_sweep.json" % SAW_W_RANGE),
         setup_c_holder_P04="moot: setup C (the cross-drilled M4) is gone with the redraw",
         bore_stop_O8=dict(rough_no_larger_than_mm=ROUGH_BORE_MAX, photo_band_mm=list(PHOTO_BAND_A),
                           finish_to="row L8's largest reading + %.2f, +%.2f/0" % (BORE_OVER, BORE_TOL[0])),

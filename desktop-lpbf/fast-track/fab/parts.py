@@ -2698,6 +2698,14 @@ def mk24():
 
 
 HP_RELIEF = (1.5, 5.0)       # #349: MK-25's relief along its +x end's underside (x in, z up), clear of MK-30
+# Jan 1 2027 (audit 4 H-1; shop-exchange issue 1): MK-25's second Ø2 hole, for the over-temperature limit's own
+# thermocouple (CN708). Plate-local, as T3's positions: on the loop probe's row (y 13), 12 mm toward +x. Its lead
+# groove leaves the socket at 60.8 deg, midway between the loop probe's groove (90) and the +x back heater's (30.9), and
+# reaches the rod inside the window MK-06c's five notches already open (-5.6 to 185.6 deg), so MK-06c is unchanged.
+# shop/mk-25/README.md has the walls, the thermal check and the wiring.
+HP_TC_LIMIT = (12.0, 13.0)
+HP_HEATER_TOL = 0.10         # Jan 1: MK-25's heater holes 6.10 +0.10/0 (were +0.05/0), so a letter C drill cuts them
+ROPE_CUTTER = (0.078 * IN, 1.266 * IN)    # the shop's T-slot cutter for the rope groove: thickness, diameter (Dec 31)
 
 
 def mk25():
@@ -2719,9 +2727,11 @@ def mk25():
     pc.hole("A", "plain", "%.1f" % hd, [(cx + a, cy + b, 0.0) for a, b in T3["hp_heaters"]], axis="+z", depth=hdep,
             note="plate heaters, 4 x Ø6 x 20 cartridges (24 V 50 W), leads out of the bottom into the grooves")
     tcx, tcy = cx + T3["hp_tc"][0], cy + T3["hp_tc"][1]
-    pc.hole("B", "plain", "2.0", [(tcx, tcy, 0.0)], axis="+z", depth=hdep,
-            note="plate thermocouple, 1/16 in. sheath (ft_model 1.6), long-series drill")
-    for k, (a, b) in enumerate(tuple(T3["hp_heaters"]) + (T3["hp_tc"],)):
+    lmx, lmy = cx + HP_TC_LIMIT[0], cy + HP_TC_LIMIT[1]
+    pc.hole("B", "plain", "2.0", [(tcx, tcy, 0.0), (lmx, lmy, 0.0)], axis="+z", depth=hdep,
+            note="plate thermocouples, 1/16 in. sheath (ft_model 1.6), long-series drill: at x %.0f the loop's (PID), "
+                 "at x %.0f the over-temperature limit's (CN708), each in its own hole and groove" % (tcx, lmx))
+    for k, (a, b) in enumerate(tuple(T3["hp_heaters"]) + (T3["hp_tc"], HP_TC_LIMIT)):
         px, py = cx + a, cy + b
         ang = math.atan2(py - sy0, px - sx0)
         L = math.hypot(px - sx0, py - sy0)
@@ -2731,7 +2741,8 @@ def mk25():
         p0 = (sx0 + (SOCKET_D / 2 - 1.0) * math.cos(ang), sy0 + (SOCKET_D / 2 - 1.0) * math.sin(ang))
         p1 = (px, py)
         pc.features.append(dict(kind="custom_gcode", name="lead groove %d, %.0f x %.1f deep, socket to the %s hole"
-                                % (k + 1, gw, gd, "heater" if k < 4 else "thermocouple"), axis="+z", tool=LG_TOOL,
+                                % (k + 1, gw, gd, "heater" if k < 4 else ("thermocouple" if k == 4 else
+                                                                          "limit thermocouple")), axis="+z", tool=LG_TOOL,
                                 late=True, gcode=groove_gcode((p0[0], -p0[1]), (p1[0], -p1[1]), gw, 0.0, -gd, LG_TOOL,
                                                               step=gd / 2, end_in=True)))
     pc.hole("C", "cbore", "M3", [(cx + a, cy + b, 0.0) for a, b in T3["sub_screws"]], axis="+z", through=True,
@@ -2749,20 +2760,29 @@ def mk25():
                             % HP_RELIEF, axis="+z", tool=3,
                             gcode=groove_gcode((xr, -(cy - pw / 2 - 8.0)), (xr, -(cy + pw / 2 + 8.0)), T.TOOLS[3]["d"],
                                                0.0, -rz, 3)))
-    pc.setup("-Z", face=(2, 0.7), label="bottom up: face, socket, heater and TC holes, c'bores, five lead grooves, "
-             "the +x end's relief", hold="vise on the bar's sides")
-    pc.setup("+Z", face=(2, H), outline=(2, -0.3), label="top up: face to 24.0, dowel holes, outline through",
-             hold="screwed down through holes C to a fixture plate")
+    pc.setup("-Z", face=(2, 0.7), label="bottom up: face; spot and drill every hole first (heaters A, both "
+             "thermocouples B, M3 C), then the socket, c'bores, six lead grooves, the +x end's relief",
+             hold="vise on the bar's sides")
+    pc.setup("+Z", face=(2, H), outline=(2, -0.3), label="top up: face to 24.0, dowel holes, outline through, then "
+             "the rope groove", hold="screwed down through holes C to a fixture plate")
     pc.setup("-Y", label="front face up: the rod's set-screw tap", hold="vise on the x ends")
     pc.cam_solid = pc.solid
     zr = H - 7.0
     pc.cut(_rrect_groove(zr, P["rope"]))
-    pc.manual.append(("rope groove 3 x 3 round the outline at z %.0f-%.0f: a 3/4 x 1/8 in. keyseat cutter, two radial "
-                      "passes, in the +Z setup (programmed at the machine; estimate)" % (zr, zr + P["rope"]), 15.0))
+    tk, td = ROPE_CUTTER
+    pc.manual.append(("rope groove %.0f x %.0f round the outline at z %.0f-%.0f, after the outline and every hole: the "
+                      "shop's T-slot cutter, %.3f in. (%.2f) thick, %.3f in. dia, at two heights (z %.2f-%.2f, then "
+                      "%.2f-%.2f, %.2f overlap), each %.0f deep; its neck under %.2f in. (%.1f) less clearance, to "
+                      "reach %.0f deep; in the +Z setup" % (
+                          P["rope"], P["rope"], zr, zr + P["rope"], tk / IN, tk, td / IN, zr, zr + tk,
+                          zr + P["rope"] - tk, zr + P["rope"], 2 * tk - P["rope"], P["rope"],
+                          (td - 2 * P["rope"]) / IN, td - 2 * P["rope"], P["rope"]), 15.0))
     pc.manual.append(("ream the two dowel holes 4.0 H7 by hand and press the pins", 6.0))
     pc.tol += ["outline 112.00 x 51.00 0/-0.03, R4.9: with the block's 112.20 x 51.20 bore, 0.085-0.115 mm a side",
                "top face flatness 0.02; parallel to the bottom within 0.03; thickness 24.00 +-0.05",
-               "rod socket %.2f +0.05/0 x 8.0; heater holes %.2f +0.05/0; dowel holes 4.0 H7" % (SOCKET_D, hd)]
+               "rod socket %.2f +0.05/0 x 8.0; heater holes %.2f +%.2f/0 (a letter C drill, 0.242 in., is fine; letter B "
+               "and a 0.241 in. reamer fits the cartridges closer); dowel holes 4.0 H7" % (SOCKET_D, hd, HP_HEATER_TOL),
+               "drill every hole before milling a groove or the socket (the shop's rule)"]
     pc.changes += ["new (FT-1T3, ft_model MK-25): 112 x 51 R4.9 x 24 from 2-1/4 in. bar (PR 339 §10.2), four Ø6.1 x 21 "
                    "heater holes and a TC hole from below, five lead grooves to the rod socket on the Ø40's center",
                    "socket 12.95 (ft_model 12.8) and an M3 dog-point set screw from the front face, as MK-04; TC hole "
@@ -2773,6 +2793,11 @@ def mk25():
                    "#349: a %.1f x %.0f relief along the +x end's underside, one 1/4 in. pass per 0.5 mm from the bottom: "
                    "at the end of a 15 mm build the plate's end ran 0.7 mm into MK-30's inner wall (125 mm3); now 0.8 "
                    "clear" % HP_RELIEF]
+    pc.changes.insert(0, "Jan 1 2027 (audit 4 H-1): a second Ø2 x %.0f thermocouple hole for the over-temperature "
+                         "limit at (%.0f, %.1f), 12 mm from the first on its row, with its own %.0f x %.1f lead groove "
+                         "(the sixth) inside MK-06c's notch window; every hole before the grooves; the rope groove with "
+                         "the shop's %.3f in. T-slot cutter at two heights; heater holes +%.2f/0 (letter C drill)" % (
+                             hdep, lmx, lmy, gw, gd, ROPE_CUTTER[0] / IN, HP_HEATER_TOL))
     pc.finish = "6061 as machined; top face Ra 1.6"
     return pc
 

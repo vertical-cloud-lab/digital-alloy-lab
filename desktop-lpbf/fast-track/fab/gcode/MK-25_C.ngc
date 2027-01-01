@@ -1,4 +1,8 @@
 (Exported by FreeCAD)
+(OUTDATED 2027-01-01: MK-25 was redrawn: a second thermocouple hole and a sixth lead groove.)
+(DO NOT RUN. This program ends here, before any motion. The shop programs MK-25 in Mastercam)
+(from shop/mk-25/MK-25.step and MK-25.pdf in digital-alloy-lab.)
+M30
 (Post Processor: Path.Post.scripts.linuxcnc_post)
 (Output Time:2026-12-11 15:12:14.385848)
 (begin preamble)

@@ -1,0 +1,30 @@
+{
+ "model": "MK-25's two thermocouples: what each reads, in the plate alone (Jan 1 2027; audit 4 H-1).",
+ "nodes": 41895,
+ "heater_volume_mm3": 2124.0,
+ "heat_capacity_J_K": 415.0,
+ "set_point_30W": {
+  "loop_tc_0_13": 200.22,
+  "limit_tc_12_13": 200.29,
+  "alt_18_13": 200.37,
+  "alt_36_0p5": 200.67,
+  "sub_top_center": 200.0,
+  "plate_max": 201.47,
+  "plate_min": 199.99,
+  "h_top_W_m2K": 28.3
+ },
+ "set_point_limit_minus_loop_K": 0.07,
+ "runaway_200W_pattern_K_about_the_mean": {
+  "loop_tc_0_13": -2.27,
+  "limit_tc_12_13": -1.79,
+  "alt_18_13": -1.2,
+  "alt_36_0p5": 0.89,
+  "hottest": 5.21,
+  "coolest": -2.34,
+  "sub_top_center": -2.31
+ },
+ "runaway_limit_minus_loop_K": 0.48,
+ "runaway_hottest_over_limit_K": 7.0,
+ "runaway_rate_K_s": 0.386,
+ "runaway_201_to_240_s": 101.0
+}
