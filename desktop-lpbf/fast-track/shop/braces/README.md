@@ -94,7 +94,7 @@ model still draws the Saginaw box; the Wiegmann check is separate. Results are i
 | Head cables | XY2-100 41.9 mm, ±15 V 49.8 mm (back right pivot) | the same | the same (from the knee) |
 | Fiber, collimator, cabinet | over 80 mm | over 80 mm | over 80 mm |
 | Other close parts | foot-plate brackets 4.6 mm from the front left pivot | foot-plate brackets 4.6 mm from the front right pivot; heater and thermocouple harness 21.5 mm | the same as g5m |
-| Hands over the front wall | the front diagonal's top stays under the rim: 46 mm at the right wall, 173 at the plate | 46 mm under at the left wall, 214 at the plate | the same as g5m |
+| Hands over the front wall | the front diagonal's top stays under the rim: 46 mm at the right wall, 173 at the plate | 46 mm under at the left wall, 214 at the plate; the nearest of the box's screw clamps is 61 mm from it | the same as g5m |
 
 - **The lid switch.** The model draws the switch at x 116.5 to 147.5 mm on the box's front wall. Its place on the
   Wiegmann is still open (audit 2 M-04, `M04-RIVETNUTS`). With the front diagonal as it now runs, the switch can go
