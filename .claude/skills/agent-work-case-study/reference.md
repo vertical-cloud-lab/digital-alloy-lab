@@ -94,8 +94,9 @@ python3 -c "import re,sys; s=open(sys.argv[1]).read(); open('flow.mmd','w').writ
 ## Page skeleton
 
 ```markdown
-# <Name if it's the asker's own page, otherwise a role>: <the arc in one line>
+# <Name>: <the arc in one line>
 <The story in two or three sentences: who set out to do what, the turn that mattered, how it ended.>
+<Only if they gave you a draft or their memory of events: where the record differs, one line each with its pointer.>
 ## The flow
 <mermaid block>, then one line on what the shapes mean
 ## Node by node
@@ -106,18 +107,20 @@ python3 -c "import re,sys; s=open(sys.argv[1]).read(); open('flow.mmd','w').writ
 **G1 · Agent did · <duration>** · <what it ran, changed or committed, with links; which claims you checked, how>
 ## The result, and what it is not
 ## How this page was made
-Sources and pointers · Agent and model · Selection and denominator · Volume · Time zone · Quote conventions · Consent
+Sources and pointers · Agent and model · Selection and denominator · Volume · Time zone · Quote conventions · What was left out
 ```
 
 ## Privacy checklist
 
-- [ ] Outside staff (vendors, partner companies, facilities) by role, in brackets in quotes: `[the vendor's trainer]`.
+- [ ] Everyone who contributed named as the record gives them. A role, in brackets in quotes (`[the vendor's trainer]`),
+      only for someone who asked not to be named, where a rule you work under requires it, or where the record has no name.
 - [ ] No personal paths or user names (`C:\Users\<name>`, `/home/<name>`), hostnames or IP addresses.
 - [ ] No prices, vendor quotes, order numbers or purchasing links; third-party PDFs linked by DOI, not copied.
 - [ ] No private chat or share links (Slack, WhatsApp, Box, Google Docs, shared chats); say it was relayed.
-- [ ] No e-mail addresses or phone numbers, including inside quotes and pasted signatures.
-- [ ] No `@handles` in quotes: on GitHub they notify the person, or start an agent run. Use `[role]`.
+- [ ] No e-mail addresses, phone numbers or credentials, including inside quotes and pasted signatures; tell the owner
+      to change any credential the record holds.
+- [ ] No `@handles` in quotes: on GitHub they notify the person, or start an agent run. Write the name without the `@`.
 - [ ] Raw exports, timeline output, transcripts and run logs kept out of what you publish (logs can hold secrets).
-- [ ] The OK of everyone named or quoted. The person asking can be named in their own talk or page; everyone else
-      appears by role unless they agreed. A public post is not consent to republish it under a name (AoIR,
-      *Internet Research: Ethical Guidelines 3.0*, 2019); for a paper, ask your IRB.
+- [ ] No personal matters (health, family, reviews), and no private criticism of or by a named person.
+- [ ] Shown to everyone named or quoted before it is used, so they can correct it or ask to be left unnamed. For a
+      paper, ask your IRB.

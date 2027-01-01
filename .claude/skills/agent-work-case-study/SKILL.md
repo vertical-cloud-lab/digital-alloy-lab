@@ -1,6 +1,6 @@
 ---
 name: agent-work-case-study
-description: Turns the record of one person's work with an AI agent or assistant (chat exports, IDE or coding-agent logs, git history, issue threads, lab notebooks) into a short case study, a Mermaid flowchart plus a node-by-node record of what the person asked, what the agent did, what the person checked, who else stepped in, where it went wrong and what came of it, with verbatim quotes that each point to their source. Use for a talk figure, a lab write-up or a methods section that has to come from the record rather than memory. Not for summarizing a single conversation with no arc, or for showing that the agent caused a result.
+description: Turns the record of one person's work with an AI agent or assistant (chat exports, IDE or coding-agent logs, git history, issue threads, lab notebooks) into a short case study that opens with the story, then a Mermaid flowchart and a node-by-node record of what the person asked, what the agent did, what they checked, who else stepped in, where it went wrong and what came of it, with verbatim quotes that each point to their source and contributors credited by name. Use for a talk figure, a lab write-up or a methods section that has to come from the record rather than memory. Not for summarizing a single conversation with no arc, or for showing that the agent caused a result.
 ---
 
 # Agent-work case study
@@ -10,8 +10,8 @@ remembered instead of read from the record, and a highlight reel that drops the 
 before reading, take every node from a source you can point to, keep the dead ends, and describe sequence,
 not cause. A flowchart shows what happened in what order; it doesn't show that the agent made the result happen.
 
-The method was worked out on two arcs from one lab's GitHub threads ([example.md](example.md) is one of them).
-It applies to any agent and any record: a chat export, an IDE agent's history, a git log, a notebook.
+The method was worked out on two arcs from one lab's GitHub threads ([example.md](example.md) is one); it
+applies to any agent and any record.
 
 ## Workflow
 
@@ -22,7 +22,7 @@ It applies to any agent and any record: a chat export, an IDE agent's history, a
 - [ ] 4. Nodes: one per turn that changed the course
 - [ ] 5. Quotes: verbatim, pointed, claims marked as claims
 - [ ] 6. The page: the story first, method notes last
-- [ ] 7. Privacy and consent
+- [ ] 7. Names, credit and privacy
 - [ ] 8. Check every quote and node against its source
 ```
 
@@ -59,7 +59,7 @@ Not one per message. Types:
 | Ask | A request by the person, or by someone else on their behalf (say who) |
 | Agent did | What the agent produced: the reply plus what it ran, changed or committed |
 | Check | What the person did or saw at the instrument or in the data, or a step of the agent's work they redid |
-| Loop-in | Another person: advisor, colleague, facility staff, vendor (by role) |
+| Loop-in | Another person: advisor, colleague, facility staff, vendor |
 | Dead end or correction | The agent was wrong, an approach failed, an input was wrong; and who caught it |
 | Result | A measured outcome, or what is still missing |
 
@@ -73,21 +73,25 @@ replaced text in [brackets] and mark cuts with an ellipsis. Never put quote mark
 
 ### 6. The page: the story first
 
-Open with the story in two or three plain sentences: who set out to do what, the turn that mattered, and how it
-ended or what is still missing. Then one Mermaid `flowchart`, one subgraph per phase, short quoted labels with
-no quote marks or `#` inside, node IDs that match the entries below. Then one entry per node: date, who, the
-quote and pointer, and what the agent produced. Then the result and what it is not. Method notes go last:
-sources, selection rule and denominator, time zone, quote conventions, consent. Template and page skeleton:
+The page opens with what the person will use. First the story in two or three plain sentences: who set out to do
+what, the turn that mattered, and how it ended or what is still missing. If they gave you a draft or their
+memory of events, say next where the record differs, one line each with its pointer. Then one Mermaid
+`flowchart` that fits on a slide (one subgraph per phase, short quoted labels with no quote marks or `#` inside,
+node IDs that match the entries below), then one short entry per node (date, who, the quote and pointer, what
+the agent produced), then the result and what it is not. Method notes go last and stay short: sources, selection
+rule and denominator, time zone, quote conventions, what was left out. Leave out what nobody would use, and
+don't cite these instructions or their scripts. Template and skeleton:
 [reference.md](reference.md#mermaid-template).
 
-### 7. Privacy and consent
+### 7. Names, credit and privacy
 
-The person asking can be named in their own talk or page; ask how they want to appear. Everyone else appears
-by role or placeholder ("the postdoc", "the facility's technician") unless they agreed to be named. Remove
-e-mail addresses, phone numbers, home directories and user names, hostnames, prices and private links,
-including inside quotes. Show the page to each person quoted before it is used and get their OK; public posts
-are not consent to republish them under a name. Keep their corrections next to your reading rather than in its
-place.
+Credit people by name: the person asking and everyone who contributed appear under the name the record gives.
+Use a role only if someone asked not to be named, a rule you work under requires it (some partners do), or the
+record gives no name. Remove contact details (e-mail addresses, phone numbers, handles that notify), home
+directories, user names, hostnames, credentials, prices and private links, including inside quotes; if the
+record holds a credential, tell its owner to change it. Leave out personal matters (health, family, reviews),
+and don't publish private criticism of or by a named person. Before use, show the page to the people named so
+they can correct it or ask to be left unnamed; keep their corrections beside your reading.
 
 ### 8. Check it
 
@@ -97,14 +101,6 @@ place.
 - Count the nodes against the messages. Close to one node per message means you charted the conversation, not
   the turns: merge until every node changed the course.
 - Re-read each node against its pointer for date, who and numbers. Mark anything you inferred as inferred.
-
-## What the record says about prompting (from the two arcs; weak evidence)
-
-- Wrong inputs propagate: several runs checked the wrong material because the prompt named it; a person caught it.
-- Narrow asks with a stated limit got short, usable replies; open asks with all the sources attached got deep work.
-- Redoing the agent's arithmetic by hand caught its mistakes.
-- Many failures had nothing to do with wording (usage limits, install failures, expired tokens). Read the log
-  before rewording.
 
 ## Reference files (optional)
 
