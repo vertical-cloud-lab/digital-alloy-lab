@@ -5,14 +5,13 @@ description: Edits real recordings of an agent session into one synchronized vid
 
 # Videos of an agent session from real recordings
 
-A session video is convincing when the audience can see that the request, the agent's replies and the
-machine's motion really happened together. Two things break that: sources that are a few seconds out of step
-(a reply appears before the machine moves, or after), and time compressed without saying so. So put every
-source on one clock that you can defend, keep the cut as an edit list in that clock, and show the speed
-whenever it isn't real time.
+A session video is convincing when the audience can see that the request, the agent's replies and the machine's
+motion really happened together. Two things break that: sources a few seconds out of step (a reply appearing
+before the machine moves), and time compressed without saying so. So put every source on one clock that you can
+defend, keep the cut as an edit list in that clock, and show the speed whenever it isn't real time. The reply
+opens with the edit the person will run; the working goes in files.
 
-The method comes from a few videos made in one lab ([example.md](example.md)); the sync checks were also used
-in an instrument post-mortem. Treat the numbers in it as one example.
+The method comes from a few videos made in one lab ([example.md](example.md)); treat its numbers as one example.
 
 ## Workflow
 
@@ -24,7 +23,7 @@ in an instrument post-mortem. Treat the numbers in it as one example.
 - [ ] 5. Layout and readable text at the size it will be shown
 - [ ] 6. Privacy cuts
 - [ ] 7. Render a storyboard first, check it at the sync points, then render
-- [ ] 8. Re-read the request before delivering
+- [ ] 8. Re-read the request; the reply opens with the edit
 ```
 
 ### 1. Record so the sources can be synced
@@ -45,7 +44,7 @@ in an instrument post-mortem. Treat the numbers in it as one example.
 
 For each file: what it shows, its own clock (burned-in, status bar, none), whether that clock is synced, frame
 rate (variable or constant), duration, and anything private on screen. Don't trust file metadata times
-(`creation_time` can be the start, the end or the export time) unless an anchor confirms them.
+(`creation_time` can be the start, the end or the export time) without an anchor.
 
 ### 3. One reference clock
 
@@ -55,17 +54,16 @@ source and timed in the reference (a message appearing, a motor starting, a stat
 then **confirm it with a second, independent anchor** before using it. For a camera with no clock,
 cross-correlate its motion against the expected motion from a log or another camera; accept the lag only if
 one peak clearly beats the next-best lag several seconds away, and report both values. Over long recordings,
-use a start and an end anchor and correct the drift. Write each offset, its method and its uncertainty next
-to it in the edit script. Convert every time zone explicitly. (In the example, only one source had a second
-check, and the log-based cross-correlation was never run there; it is the same arithmetic.)
+use a start and an end anchor and correct the drift. Record each offset's method and uncertainty in the edit
+script. Convert every time zone explicitly.
 
 ### 4. Beats and the edit list
 
 Choose the beats first: the request, the agent starting, the machine responding, any correction a person typed
 mid-run (keep these; they show the human in the loop), and the result. Then write the edit as a list, one
 entry per beat: reference-clock start and end, playback speed, layout and crop. Every panel plays the same
-window, so the sources stay in step. Re-cutting means editing the list, not dragging clips. Set speeds so the
-text a viewer must read stays on screen long enough, and show the speed (`×8`) whenever it isn't 1×.
+window, so the sources stay in step, and a re-cut is an edit to the list. Set speeds so the text a viewer must
+read stays on screen long enough, and show the speed (`×8`) whenever it isn't 1×.
 
 ### 5. Readable text
 
@@ -82,14 +80,16 @@ not agree to be filmed. Scrub the whole timeline for them, not just the beats yo
 ### 7. Check, then render
 
 Render a storyboard (one frame per edit entry) and frames at each sync anchor, and look at them: does the
-reply appear when the machine moves? Then a contact sheet of the full render. Report the beat table (output
-time, reference time, speed, what each panel shows) and how each source was synced. Check the video before
-uploading it anywhere: an upload-only credential can't delete a bad take.
+reply appear when the machine moves? Check the full render (a contact sheet) before uploading.
 
-### 8. Re-read the request
+### 8. The reply
 
-Requests get edited after work starts (in the example, a request for sound was added a minute after the run
-began, and the video went out silent). Check the latest version before delivering.
+Re-read the request first; requests get edited after work starts. Open with what the person will run or watch:
+the edit list (output time, reference-clock window, speed, what each panel shows) and the commands, or the
+finished video. Then, one line each, every source's offset with its two anchors and uncertainty, the privacy
+cuts, and what they must check before publishing (a crop chosen without seeing a frame). Put derivations, frame
+reads and long scripts in files beside the reply, each with a one-line pointer, and don't cite these
+instructions or their scripts.
 
 ## Reference files (optional)
 
