@@ -1,0 +1,66 @@
+[Script Info]
+; Tester-log strip and speed labels for hardness_map_clip.mp4, in output time.
+; Written by clip_plan.py from tester_log.txt (tester clock + 126.33 s = Mac clock).
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Log,Menlo,42,&H00F0F0F0,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,1,40,0,14,1
+Style: Speed,Menlo,46,&H00FFFFFF,&H000000FF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,0,2,3,0,30,14,1
+Style: Caption,Menlo,24,&H00808080,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,9,0,30,8,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:01:29.30,Caption,,0,0,0,,{\an9\pos(1890,908)}tester log
+Dialogue: 0,0:00:06.50,0:00:10.56,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H409AFF&}API     request without token rejected (401) from hvlab/0.4.2
+Dialogue: 0,0:00:10.56,0:00:12.05,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H306CB4&}API     request without token rejected (401) from hvlab/0.4.2\N{\c&HF0F0F0&}API     token accepted for client hvlab/0.4.2
+Dialogue: 0,0:00:12.05,0:00:13.00,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H306CB4&}API     request without token rejected (401) from hvlab/0.4.2\N{\c&H8C8C8C&}API     token accepted for client hvlab/0.4.2\N{\c&H78DC78&}RUN     R-1119-03 started: FSW-6061-07_rowA, 25 points, HV0.5, 10 s
+Dialogue: 0,0:00:13.00,0:00:13.98,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P04 d1=119.1 um d2=121.6 um HV0.5=64.0\N{\c&H8C8C8C&}MEASURE P05 d1=123.3 um d2=121.0 um HV0.5=62.1\N{\c&HF0F0F0&}MEASURE P06 d1=119.9 um d2=121.4 um HV0.5=63.7
+Dialogue: 0,0:00:13.98,0:00:15.07,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P05 d1=123.3 um d2=121.0 um HV0.5=62.1\N{\c&H8C8C8C&}MEASURE P06 d1=119.9 um d2=121.4 um HV0.5=63.7\N{\c&HF0F0F0&}MEASURE P07 d1=119.0 um d2=116.4 um HV0.5=66.9
+Dialogue: 0,0:00:15.07,0:00:16.53,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P06 d1=119.9 um d2=121.4 um HV0.5=63.7\N{\c&H8C8C8C&}MEASURE P07 d1=119.0 um d2=116.4 um HV0.5=66.9\N{\c&HF0F0F0&}MEASURE P08 d1=115.0 um d2=116.1 um HV0.5=69.4
+Dialogue: 0,0:00:16.53,0:00:20.03,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P07 d1=119.0 um d2=116.4 um HV0.5=66.9\N{\c&H8C8C8C&}MEASURE P08 d1=115.0 um d2=116.1 um HV0.5=69.4\N{\c&HF0F0F0&}TURRET  objective 40x in position
+Dialogue: 0,0:00:20.03,0:00:20.13,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P08 d1=115.0 um d2=116.1 um HV0.5=69.4\N{\c&H8C8C8C&}TURRET  objective 40x in position\N{\c&H5A5AFF&}MEASURE P09 FAILED: diagonal tips not found (2/4); image saved P09.png
+Dialogue: 0,0:00:20.13,0:00:25.33,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}TURRET  objective 40x in position\N{\c&H4646B4&}MEASURE P09 FAILED: diagonal tips not found (2/4); image saved P09.png\N{\c&HF0F0F0&}STAGE   P10 move to X=-1.200 Y=+0.000 mm
+Dialogue: 0,0:00:25.33,0:00:25.53,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H4646B4&}MEASURE P09 FAILED: diagonal tips not found (2/4); image saved P09.png\N{\c&H8C8C8C&}STAGE   P10 move to X=-1.200 Y=+0.000 mm\N{\c&HF0F0F0&}TURRET  indenter in position
+Dialogue: 0,0:00:25.53,0:00:26.58,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}STAGE   P10 move to X=-1.200 Y=+0.000 mm\N{\c&H8C8C8C&}TURRET  indenter in position\N{\c&HF0F0F0&}INDENT  P10 load 4.903 N (HV0.5), dwell 10 s
+Dialogue: 0,0:00:26.58,0:00:30.49,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}TURRET  indenter in position\N{\c&H8C8C8C&}INDENT  P10 load 4.903 N (HV0.5), dwell 10 s\N{\c&HF0F0F0&}API     GET /api/v1/runs/R-1119-03
+Dialogue: 0,0:00:30.49,0:00:33.27,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}INDENT  P10 load 4.903 N (HV0.5), dwell 10 s\N{\c&H8C8C8C&}API     GET /api/v1/runs/R-1119-03\N{\c&HF0F0F0&}API     GET /api/v1/runs/R-1119-03/points/P09/image
+Dialogue: 0,0:00:33.27,0:00:33.29,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}API     GET /api/v1/runs/R-1119-03\N{\c&H8C8C8C&}API     GET /api/v1/runs/R-1119-03/points/P09/image\N{\c&HF0F0F0&}MEASURE P10 d1=115.5 um d2=116.6 um HV0.5=68.9
+Dialogue: 0,0:00:33.29,0:00:34.37,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}API     GET /api/v1/runs/R-1119-03/points/P09/image\N{\c&H8C8C8C&}MEASURE P10 d1=115.5 um d2=116.6 um HV0.5=68.9\N{\c&HF0F0F0&}STAGE   P11 move to X=-0.800 Y=+0.000 mm
+Dialogue: 0,0:00:34.37,0:00:39.03,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P10 d1=115.5 um d2=116.6 um HV0.5=68.9\N{\c&H8C8C8C&}STAGE   P11 move to X=-0.800 Y=+0.000 mm\N{\c&HF0F0F0&}INDENT  P11 load 4.903 N (HV0.5), dwell 10 s
+Dialogue: 0,0:00:39.03,0:00:39.08,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}STAGE   P11 move to X=-0.800 Y=+0.000 mm\N{\c&H8C8C8C&}INDENT  P11 load 4.903 N (HV0.5), dwell 10 s\N{\c&HF0F0F0&}API     POST /api/v1/runs/R-1119-03/queue (P09b)
+Dialogue: 0,0:00:39.08,0:00:45.43,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}INDENT  P11 load 4.903 N (HV0.5), dwell 10 s\N{\c&H8C8C8C&}API     POST /api/v1/runs/R-1119-03/queue (P09b)\N{\c&H40C8FF&}QUEUE   P09b inserted after P11 (X=-1.600 Y=+0.400 mm) by API client
+Dialogue: 0,0:00:45.43,0:00:45.53,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}API     POST /api/v1/runs/R-1119-03/queue (P09b)\N{\c&H308CB4&}QUEUE   P09b inserted after P11 (X=-1.600 Y=+0.400 mm) by API client\N{\c&HF0F0F0&}MEASURE P11 d1=114.9 um d2=114.8 um HV0.5=70.3
+Dialogue: 0,0:00:45.53,0:00:52.93,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H308CB4&}QUEUE   P09b inserted after P11 (X=-1.600 Y=+0.400 mm) by API client\N{\c&H8C8C8C&}MEASURE P11 d1=114.9 um d2=114.8 um HV0.5=70.3\N{\c&HF0F0F0&}STAGE   P09b move to X=-1.600 Y=+0.400 mm
+Dialogue: 0,0:00:52.93,0:00:53.13,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P11 d1=114.9 um d2=114.8 um HV0.5=70.3\N{\c&H8C8C8C&}STAGE   P09b move to X=-1.600 Y=+0.400 mm\N{\c&HF0F0F0&}TURRET  indenter in position
+Dialogue: 0,0:00:53.13,0:01:08.13,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}STAGE   P09b move to X=-1.600 Y=+0.400 mm\N{\c&H8C8C8C&}TURRET  indenter in position\N{\c&HF0F0F0&}INDENT  P09b load 4.903 N (HV0.5), dwell 10 s
+Dialogue: 0,0:01:08.13,0:01:10.43,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}TURRET  indenter in position\N{\c&H8C8C8C&}INDENT  P09b load 4.903 N (HV0.5), dwell 10 s\N{\c&HF0F0F0&}INDENT  P09b unload complete
+Dialogue: 0,0:01:10.43,0:01:13.93,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}INDENT  P09b load 4.903 N (HV0.5), dwell 10 s\N{\c&H8C8C8C&}INDENT  P09b unload complete\N{\c&HF0F0F0&}TURRET  objective 40x in position
+Dialogue: 0,0:01:13.93,0:01:14.03,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}INDENT  P09b unload complete\N{\c&H8C8C8C&}TURRET  objective 40x in position\N{\c&HF0F0F0&}MEASURE P09b d1=114.6 um d2=113.0 um HV0.5=71.6
+Dialogue: 0,0:01:14.03,0:01:16.24,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}TURRET  objective 40x in position\N{\c&H8C8C8C&}MEASURE P09b d1=114.6 um d2=113.0 um HV0.5=71.6\N{\c&HF0F0F0&}STAGE   P12 move to X=-0.400 Y=+0.000 mm
+Dialogue: 0,0:01:16.24,0:01:18.97,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P09b d1=114.6 um d2=113.0 um HV0.5=71.6\N{\c&H8C8C8C&}STAGE   P12 move to X=-0.400 Y=+0.000 mm\N{\c&HF0F0F0&}API     GET /api/v1/runs/R-1119-03
+Dialogue: 0,0:01:18.97,0:01:19.06,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}STAGE   P12 move to X=-0.400 Y=+0.000 mm\N{\c&H8C8C8C&}API     GET /api/v1/runs/R-1119-03\N{\c&HF0F0F0&}TURRET  indenter in position
+Dialogue: 0,0:01:19.06,0:01:20.32,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}API     GET /api/v1/runs/R-1119-03\N{\c&H8C8C8C&}TURRET  indenter in position\N{\c&HF0F0F0&}INDENT  P12 load 4.903 N (HV0.5), dwell 10 s
+Dialogue: 0,0:01:20.32,0:01:21.63,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}TURRET  indenter in position\N{\c&H8C8C8C&}INDENT  P12 load 4.903 N (HV0.5), dwell 10 s\N{\c&HF0F0F0&}MEASURE P12 d1=112.0 um d2=113.7 um HV0.5=72.8
+Dialogue: 0,0:01:21.63,0:01:22.30,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}INDENT  P12 load 4.903 N (HV0.5), dwell 10 s\N{\c&H8C8C8C&}MEASURE P12 d1=112.0 um d2=113.7 um HV0.5=72.8\N{\c&HF0F0F0&}MEASURE P13 d1=111.5 um d2=112.5 um HV0.5=73.9
+Dialogue: 0,0:01:22.30,0:01:22.86,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P24 d1=110.7 um d2=112.2 um HV0.5=74.6\N{\c&H8C8C8C&}STAGE   P25 move to X=+4.800 Y=+0.000 mm\N{\c&HF0F0F0&}INDENT  P25 load 4.903 N (HV0.5), dwell 10 s
+Dialogue: 0,0:01:22.86,0:01:22.96,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}STAGE   P25 move to X=+4.800 Y=+0.000 mm\N{\c&H8C8C8C&}INDENT  P25 load 4.903 N (HV0.5), dwell 10 s\N{\c&HF0F0F0&}MEASURE P25 d1=107.0 um d2=107.8 um HV0.5=80.4
+Dialogue: 0,0:01:22.96,0:01:26.16,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}INDENT  P25 load 4.903 N (HV0.5), dwell 10 s\N{\c&H8C8C8C&}MEASURE P25 d1=107.0 um d2=107.8 um HV0.5=80.4\N{\c&H78DC78&}RUN     R-1119-03 complete: 25 planned + 1 inserted, 1 failed (P09)
+Dialogue: 0,0:01:26.16,0:01:29.30,Log,,0,0,0,,{\an1\pos(40,1066)}{\c&H8C8C8C&}MEASURE P25 d1=107.0 um d2=107.8 um HV0.5=80.4\N{\c&H58A058&}RUN     R-1119-03 complete: 25 planned + 1 inserted, 1 failed (P09)\N{\c&HF0F0F0&}API     GET /api/v1/runs/R-1119-03/results
+Dialogue: 2,0:00:00.00,0:00:06.50,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×2
+Dialogue: 2,0:00:06.50,0:00:10.00,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×6
+Dialogue: 2,0:00:10.00,0:00:13.00,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×12
+Dialogue: 2,0:00:13.00,0:00:16.00,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×24
+Dialogue: 2,0:00:16.00,0:00:30.00,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}real time
+Dialogue: 2,0:00:30.00,0:00:35.00,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×5
+Dialogue: 2,0:00:35.00,0:00:43.00,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}real time
+Dialogue: 2,0:00:43.00,0:00:45.40,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×4
+Dialogue: 2,0:00:45.40,0:01:14.80,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}real time
+Dialogue: 2,0:01:14.80,0:01:19.30,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×2
+Dialogue: 2,0:01:19.30,0:01:22.30,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×20
+Dialogue: 2,0:01:22.30,0:01:29.30,Speed,,0,0,0,,{\an3\pos(1890,1066)\fad(150,150)}×4
