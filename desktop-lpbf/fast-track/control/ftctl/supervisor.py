@@ -1733,6 +1733,8 @@ class Supervisor:
                         resume, first = False, True        # the hopper is at the left park again
                     self._layer(k, first)
                 except Fault as f:
+                    if self._last_scanned(k, i, len(layers)):
+                        self._part_whole(f)
                     if self._last_scanned(k, i, len(layers)) or not self._holdable(f, k):
                         raise
                     if self._scanned(k):                     # only the dwell after k's scan was cut: on with k + 1
@@ -1767,6 +1769,14 @@ class Supervisor:
         for (HELD only goes on to PURGE). A held build otherwise goes on with k's next layer once k is scanned (issue
         490 review: a fault in the dwell after a scan made the resume scan the whole layer again)."""
         return self._scanned(k) and i + 1 >= n
+
+    def _part_whole(self, f: Fault) -> None:
+        """A fault in the dwell after the build's last scan ends the run as a fault, with nothing left to hold for
+        (_last_scanned). The log should say that the part is whole, or the person reads a failed build (PR 689: the
+        fault campaign on T3, whose layers have a dwell, counted four of these as builds that should have held)."""
+        self.log.event("info", "PART_WHOLE", f"every layer was scanned before this fault ({f.code.value}, in the dwell "
+                       "after the last one): the part is whole, and no layer is left to redo. Clear the fault, then "
+                       "`python -m ftctl vent` for the cool-down and the vent")
 
     def _block_offset(self) -> None:
         th = self.cfg.thermal
@@ -2428,8 +2438,11 @@ class Supervisor:
         if not self.cfg.hold.state_file:
             return
         rem = [int(x) for x in remaining]
+        n_done = sum(1 for r in self.log.layers if r.get("complete"))
+        if self.row is not None and self.row.get("complete") and not any(r is self.row for r in self.log.layers):
+            n_done += 1                 # scanned, and its row not yet logged (a fault in the dwell after it)
         d = dict(status=status, program=self.prog.source, layer_mm=self.prog.layer_mm, layers=rem,
-                 next_layer=rem[0] if rem else None, layers_done=sum(1 for r in self.log.layers if r.get("complete")),
+                 next_layer=rem[0] if rem else None, layers_done=n_done,
                  holds=self.holds, t=round(self.clock.now(), 3),
                  utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                  log_dir=str(self.log.dir), name=self.log.name,

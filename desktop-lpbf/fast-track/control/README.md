@@ -1508,6 +1508,10 @@ fired when it shouldn't have. The campaign found nine other things, and all nine
 
 `tests/test_fault_campaign.py` runs 100 trials of the campaign, and has a case for each finding.
 
+The final check (§17, PR 689) added three rules to it, 14 deliberate bugs that it must catch
+([`tests/mutants.py`](tests/mutants.py)), and a rerun of 2,000 builds on the coupons and 500 on T3
+([`fault-campaign.md`](fault-campaign.md) §6).
+
 ### 16.6 What only the machine can test
 
 - the real devices' timing: K1's pickup, the Zaber's timeout with K8 out, and the Pi node's watchdog;
@@ -1535,6 +1539,7 @@ compile it with g++ and run it against a model of its pins (§17.5).
 | 5 | An E-stop pressed and cleared inside a lid hold, with STAGES ON pressed before the resume, went unseen on a machine with no E-stop input: the resume would have taken the piston as still referenced | The stage's own "no reference" flag makes the resume home it (§17.4) | `test_rehome.py` |
 | 6 | The simulation hid 1 and 2: its piston homed to ±1 µm, and its camera always saw a clean bed | The model homes within the switch's band; the simulated camera shows the melted part bare (§17.5) | the same two files |
 | 7 | The piston's firmware took the first sight of its home switch on the slow approach as the switch's edge. A platen that began over 1 mm below the edge (it can sink onto the bottom stop unpowered) was "homed" where it stood after one backoff: from 2.5 mm below, 1.5 mm low, and the whole build with it. A switch stuck on "homed" anywhere, and one 20 µs spike on the home input in the slow approach ended the home there, 0.93 mm above the edge in the test. Found by running the firmware's own source on a PC | The home backs off until the switch lets go (five times at most, then "home not found"), and the input must read on for five timer ticks in a row (50 µs). In a build, the driver refuses a home whose switch reads on with the scale well above zero, before anything moves (§17.1) | `test_steppiston_host.py`, `test_rehome.py` |
+| 8 | A take-up on a Teensy that had lost its scale zero, and a piston whose latched fault a resume had cleared, both came out of finding 1's fix: the first is now a named fault with a test, the second is homed with the zero kept | `home_stages`, `_clear_latches` | `test_review_490.py`, `test_rehome.py` |
 
 ### 17.1 A home in the middle of a build
 
@@ -1678,4 +1683,8 @@ the arithmetic. It can't check that 0.50 ms is this galvo's tracking error.
 - **The spread check's mask** (`melted_mm`) and thresholds, from real frames of a cut layer.
 - **The dividers** at the Teensy's pins, with the 24 V supply at both ends of its trim.
 - **Decide:** whether a held build's coupons count in the study (their first layer over the cut differs).
+- **Decide:** what a lid or an E-stop in the dwell after the last layer should do. Today the run ends there as a
+  fault, with the part whole and the log saying so (`PART_WHOLE`), and the cool-down and vent are a command. The
+  T3 rerun of the fault campaign met this six times in 500 builds ([`fault-campaign.md`](fault-campaign.md) §6).
+  Holding and then cooling down by itself needs a new path out of HELD.
 - **Not settled here:** the BYU screw drive's home direction (§16), decisions 5 and 16, and the keep-out distance.

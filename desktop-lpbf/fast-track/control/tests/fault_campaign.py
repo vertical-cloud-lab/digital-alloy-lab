@@ -705,9 +705,19 @@ def expected(r) -> str:
     if len(r["faults"]) != 1 or not VARIANTS[r["variant"]]["hold"]:
         return ""
     kind, _, _, state = r["faults"][0]
+    if last_dwell(r):
+        return ""
     if kind in ("lid", "estop") and state in LAYER_STATES:
         return "hold"
     return ""
+
+
+def last_dwell(r) -> bool:
+    """A lone fault in the dwell after the build's last scan: every layer is scanned, and the program ends the run
+    there by design, with nothing left to hold for (Supervisor._last_scanned; its log says PART_WHOLE). Not a
+    decision-20 miss, and counted on its own (PR 689: the T3 rerun's four "misses" were all this)."""
+    return (len(r["faults"]) == 1 and r["faults"][0][3] == "DWELL" and r["result"] == "fault"
+            and r["layers_done"] == LAYERS and not r["holds"])
 
 
 def outcome(r) -> str:
@@ -762,6 +772,7 @@ def summarize(rows) -> dict:
     return dict(program=PROGRAM, by_variant={k: dict(v) for k, v in by.items()},
                 violations=sum(len(r["violations"]) for r in rows), pickups=dict(pk),
                 decision_20_misses=misses, false_o2_faults=o2,
+                ended_in_the_last_dwell=sum(1 for r in rows if last_dwell(r)),
                 one_fault_outcomes={k: dict(v) for k, v in sorted(table.items())},
                 take_ups=dict(takeups),
                 worst_reaction_s={k: round(v, 2) for k, v in react.items()},

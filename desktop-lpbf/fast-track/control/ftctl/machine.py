@@ -189,7 +189,7 @@ def make_machine(ports: dict, cfg: Config, timing: dict, *, clock=None, dry_run:
         # PR 689's trace of the laser's off path. The driver's own 20 Hz STATUS thread keeps the controller's host
         # watchdog fed while this program's loop hangs, so the beat, which is fed only while the loop checks in, is
         # the one thing that cuts a running list then (within 3 s). With no beat Pico the board's IN4 must be held by
-        # something that knows nothing of this program (the bring-up kit's bench beat, a jumper), and a hung
+        # something that knows nothing of this program (the bring-up kit's bench beat), and a hung
         # program's list runs to its end
         raise PortsError('[beat] port is "none" (or there is no [beat]): the machine needs the host beat\'s Pico '
                          "(xy2-100/host-beat). It is what stops a running list within 3 s when this program hangs; "

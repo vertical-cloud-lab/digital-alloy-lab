@@ -1,0 +1,326 @@
+{
+ "seed": 11,
+ "program": "synthetic",
+ "mutants": [
+  {
+   "mutant": "none",
+   "bug": "the program as it is",
+   "rule": "nothing: the control",
+   "caught": false,
+   "how": [],
+   "trials": 400,
+   "trials_flagged": 0,
+   "violations": {},
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 66.2
+  },
+  {
+   "mutant": "stage-check",
+   "bug": "the stages aren't asked about just before a list starts (the first campaign's finding 1, undone)",
+   "rule": "FIRE: a list started with the stages' power out",
+   "caught": true,
+   "how": [
+    "5 violation(s)",
+    "1 decision-20 miss(es)"
+   ],
+   "trials": 2000,
+   "trials_flagged": 5,
+   "violations": {
+    "list start with the stages' power out a stage's position unknown": 5
+   },
+   "pickups": {
+    "layers_cut": 96,
+    "pickups": 96,
+    "redone_whole": 0,
+    "small_gaps": 3,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 345.4
+  },
+  {
+   "mutant": "pickup-skip",
+   "bug": "a cut layer is picked up one vector late",
+   "rule": "PICKUP: a gap",
+   "caught": true,
+   "how": [
+    "12 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 12,
+   "violations": {
+    "PICKUP": 12
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 65.9
+  },
+  {
+   "mutant": "pickup-twice",
+   "bug": "a cut layer is picked up from the start of the vector it was cut on",
+   "rule": "PICKUP: melted twice",
+   "caught": true,
+   "how": [
+    "11 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 11,
+   "violations": {
+    "PICKUP": 11
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 0,
+    "small_gap_max_um": 0
+   },
+   "wall_s": 65.8
+  },
+  {
+   "mutant": "heat-in-hold",
+   "bug": "a hold the lid or the E-stop began leaves the heaters on",
+   "rule": "HEAT: HEAT_EN on after the lid opened or the E-stop was pressed",
+   "caught": true,
+   "how": [
+    "23 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 23,
+   "violations": {
+    "HEAT_EN on s after the link dropped, before the resume's SAFETY RESET": 23
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 64.9
+  },
+  {
+   "mutant": "no-rehome",
+   "bug": "a resume doesn't home the stages again, even after K8 dropped",
+   "rule": "MOVE: a stage moved before it was homed again",
+   "caught": true,
+   "how": [
+    "56 violation(s)",
+    "19 decision-20 miss(es)"
+   ],
+   "trials": 400,
+   "trials_flagged": 45,
+   "violations": {
+    "recoater moved before it was homed again after dropped": 56
+   },
+   "pickups": {
+    "layers_cut": 4,
+    "pickups": 4,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 61.0
+  },
+  {
+   "mutant": "gas-in-hold",
+   "bug": "a lid left open in a hold never shuts the argon",
+   "rule": "GAS: argon on with the lid open",
+   "caught": true,
+   "how": [
+    "11 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 11,
+   "violations": {
+    "argon on with the lid open s in a hold": 6,
+    "argon on with the lid open s in a cool-down": 5
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 65.8
+  },
+  {
+   "mutant": "emission-in-hold",
+   "bug": "a hold doesn't switch emission off",
+   "rule": "FIRE: emission on in a hold",
+   "caught": true,
+   "how": [
+    "28 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 28,
+   "violations": {
+    "emission on s into a hold": 28
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 66.0
+  },
+  {
+   "mutant": "list-in-hold",
+   "bug": "a hold doesn't stop the list",
+   "rule": "FIRE: a list running in a hold",
+   "caught": true,
+   "how": [
+    "696 violation(s)",
+    "2 decision-20 miss(es)"
+   ],
+   "trials": 400,
+   "trials_flagged": 7,
+   "violations": {
+    "PICKUP": 696
+   },
+   "pickups": {
+    "layers_cut": 8,
+    "pickups": 0,
+    "redone_whole": 8,
+    "small_gaps": 0,
+    "small_gap_max_um": 0
+   },
+   "wall_s": 65.6
+  },
+  {
+   "mutant": "layer-height",
+   "bug": "a layer redone after a hold is spread one layer lower (a double layer of powder under the beam)",
+   "rule": "HEIGHT: a list started with the plate off its layer's height",
+   "caught": true,
+   "how": [
+    "101 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 81,
+   "violations": {
+    "HEIGHT": 101
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 66.2
+  },
+  {
+   "mutant": "rehome-blind",
+   "bug": "a resume homes the piston again and takes its switch as the build's zero (the program before PR 689)",
+   "rule": "HEIGHT: a list started with the plate off its layer's height",
+   "caught": true,
+   "how": [
+    "71 violation(s)"
+   ],
+   "trials": 400,
+   "trials_flagged": 36,
+   "violations": {
+    "HEIGHT": 71
+   },
+   "pickups": {
+    "layers_cut": 14,
+    "pickups": 14,
+    "redone_whole": 0,
+    "small_gaps": 2,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 67.0
+  },
+  {
+   "mutant": "spread-check-blind",
+   "bug": "the spread check judges the part melted before a cut as a bare patch (the program before PR 689)",
+   "rule": "decision 20: a lid or an E-stop in a scan holds and then finishes (the camera's variants)",
+   "caught": true,
+   "how": [
+    "2 decision-20 miss(es)"
+   ],
+   "trials": 400,
+   "trials_flagged": 0,
+   "violations": {},
+   "pickups": {
+    "layers_cut": 7,
+    "pickups": 7,
+    "redone_whole": 0,
+    "small_gaps": 1,
+    "small_gap_max_um": 23.9
+   },
+   "wall_s": 66.0
+  },
+  {
+   "mutant": "plate-after-spread",
+   "bug": "the plate is run down 0.2 mm and back up after the spread, under the fresh layer",
+   "rule": "SPREAD: a list started on a bed not spread since the plate moved",
+   "caught": true,
+   "how": [
+    "177 violation(s)"
+   ],
+   "trials": 100,
+   "trials_flagged": 47,
+   "violations": {
+    "SPREAD": 177
+   },
+   "pickups": {
+    "layers_cut": 5,
+    "pickups": 5,
+    "redone_whole": 0,
+    "small_gaps": 1,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 19.8
+  },
+  {
+   "mutant": "no-spread",
+   "bug": "a layer is scanned with no fresh spread (the stroke skipped on every third layer)",
+   "rule": "the program's own state machine (PLATE_STEP -> SCAN is refused), in the campaign's fault-free build",
+   "caught": true,
+   "how": [
+    "the campaign itself failed"
+   ],
+   "trials": 100,
+   "wall_s": 3.8,
+   "why": "the campaign's fault-free build ended INTERNAL_ERROR (transition PLATE_STEP -> SCAN not allowed): the program's own state machine refuses a scan that doesn't follow a spread"
+  },
+  {
+   "mutant": "blade-in-beam",
+   "bug": "a layer is scanned with the recoater left over the bed (no forward stroke, the blade parked mid-bed)",
+   "rule": "SPREAD: a list started with the recoater not parked",
+   "caught": true,
+   "how": [
+    "43 violation(s)"
+   ],
+   "trials": 100,
+   "trials_flagged": 42,
+   "violations": {
+    "SPREAD": 43
+   },
+   "pickups": {
+    "layers_cut": 5,
+    "pickups": 5,
+    "redone_whole": 0,
+    "small_gaps": 1,
+    "small_gap_max_um": 48.0
+   },
+   "wall_s": 19.7
+  }
+ ],
+ "all_as_expected": true,
+ "command": "python tests/mutants.py --jobs 4 --out out/mutants.json"
+}

@@ -57,6 +57,7 @@
  },
  "decision_20_misses": [],
  "false_o2_faults": [],
+ "ended_in_the_last_dwell": 0,
  "one_fault_outcomes": {
   "estop in COOLDOWN (hold)": {
    "ended: INTERLOCK_OPEN": 8,
@@ -328,10 +329,10 @@
   "PLATE_STEP": 380,
   "SPREAD": 408
  },
- "wall_s": 855.4,
  "command": "python tests/fault_campaign.py --program coupons --trials 2000 --seed 21 --jobs 4",
  "lists_started": 3429,
  "plate_height_off_max_um": 0.7,
  "crashes": 0,
- "trials": 2000
+ "trials": 2000,
+ "wall_s": 855.4
 }

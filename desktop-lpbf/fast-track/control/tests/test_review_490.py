@@ -120,6 +120,34 @@ def test_a_fault_in_the_dwell_goes_on_with_the_next_layer(rig):
     assert sorted(done) == [0, 1, 2, 3, 4] and len(done) == 5        # layer 2 scanned once
 
 
+def test_a_fault_in_the_dwell_after_the_last_layer_ends_the_run_and_says_the_part_is_whole(rig):
+    """No layer is left to hold for, so the run ends on the fault (as before). The log now says the part is whole,
+    and the state file counts the last layer as done with nothing left to redo (PR 689: the fault campaign on T3,
+    whose layers have a dwell, counted four such builds as misses of decision 20)."""
+    import json
+    cfg = held_cfg()
+    cfg.thermal.dwell_band_K = 0.2                    # every scan is followed by a dwell
+    cfg.hold.state_file = True
+    r = rig(cfg)
+    states = []
+
+    def open_in_dwell(w):
+        def check(w2):
+            states.append(r.sup.sm.state.value)
+            w2.lid_closed = False
+        w.at(w.clock.now() + w.list_dur + 2.0, check)
+    r.w.on_layer(4, open_in_dwell)
+    s = r.run(5, finish=False)
+    assert states == ["DWELL"]
+    assert s["result"] == "fault" and s["fault"]["code"] == "INTERLOCK_OPEN" and not s["holds"]
+    ev = events(r, "PART_WHOLE")
+    assert len(ev) == 1 and "the part is whole" in ev[0]["text"] and "vent" in ev[0]["text"]
+    done = [x["layer"] for x in r.log.layers if x.get("complete")]
+    assert sorted(done) == [0, 1, 2, 3, 4]
+    st = json.loads(r.sup.state_path.read_text())
+    assert st["status"] == "ended" and st["layers"] == [] and st["layers_done"] == 5
+
+
 # ------------------------------------------------------------------ 6: the PicoScope in a hold
 def test_a_hold_stops_the_picoscope(program, tmp_path):
     cfg = held_cfg()
@@ -263,9 +291,22 @@ def test_a_take_up_with_a_latched_alarm(rig):
     r = rig(cfg)
     fc = r.w.axes["piston"]
     fc.alm, fc.err = True, 1
+    fc.scale_ref = True         # the Teensy kept its power, and with it the scale's zero from the build's first home
     s = r.sup.run([2, 3, 4], finish=False, resume_layer=2)
     assert s["result"] == "complete", s["fault"]
     assert "STAGE_LATCHED" in s["warnings"] and events(r, "STAGE_LATCH_CLEARED")
+    assert events(r, "PISTON_REHOMED")                       # homed with that zero kept (PR 689)
+
+
+def test_a_take_up_on_a_teensy_that_lost_its_zero_ends_for_a_look(rig):
+    """The same take-up on a Teensy that was reset since the build began: the home would put the plate back only
+    as well as the switch repeats (0.10 mm against 30 um layers), so the build ends and says so (PR 689)."""
+    cfg = Config().now_set()
+    cfg.hold.enabled = True
+    r = rig(cfg)
+    s = r.sup.run([2, 3, 4], finish=False, resume_layer=2)
+    assert s["result"] == "fault" and s["fault"]["code"] == "STAGE_FAULT"
+    assert "home switch repeats" in s["fault"]["message"] and not r.w.exposures
 
 
 def test_home_clears_a_stale_error_code():
