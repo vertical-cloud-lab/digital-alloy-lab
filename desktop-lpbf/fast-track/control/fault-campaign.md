@@ -63,6 +63,9 @@ There are five variants, for the decisions still open:
 | End | The run ends STOPPED, with the heaters, the laser, the list and the stages off, and no exception escapes it |
 | Decision 20 | A lid or an E-stop in the layer loop, alone and with holds on, holds the build, and the build finishes with no O2 fault on the way |
 | O2 | No O2_HIGH or O2_TIMEOUT, held or ending, in a run or a take-up. The simulated gas is always good (§5), so each one is a false fault |
+| Height (PR 689) | Each list starts with the plate at its layer's height: one layer below the list before, counted from the build's first list, within 5 µm. The height is where the simulated platen is, not where its controller says it is, so a resume's or a take-up's home has to bring it back |
+| Spread (PR 689) | Each list starts with the recoater at its right park, after a stroke from the left park made since the plate last moved and since the list before |
+| Fire, in a hold (PR 689) | 2.5 s into a hold, emission is off and no list is running. The first Fire rule watches the commands; this one watches the laser and the card |
 
 Three things are not required:
 
@@ -165,3 +168,11 @@ of those take-ups ended in HOLD_TIMEOUT, 2 in the 2,000-trial run.
 - **Openings shorter than a poll.** A lid lifted for under a second, or an E-stop pressed and turned out again that
   fast, may not be seen by the program. The chain stays open until SAFETY RESET, so the laser can't fire, and the
   program asks for SAFETY RESET before it arms; but the heaters are not switched off for it.
+- **Where a cut list stopped** (PR 689). The campaign's simulated card and its Pickup check both work out the cut
+  point with `scanprog.locate`, so the check covers the program's bookkeeping from the cut to the pick-up, not the
+  XY2-100 controller's report. That report is checked from the controller's own frames in `tests/test_pickup.py` and
+  `tests/program_runs.py`.
+- **The scan board's host watchdog and the host beat** (PR 689). The simulated card has neither. A frozen program
+  and a dead PC are tested on the controller's C core (`tests/test_host_beat.py`, `tests/test_xy2_firmware.py`).
+- **The bed itself.** The simulation has no powder: the Height and Spread rules say the plate and the recoater were
+  where they should be, not that the layer is good.

@@ -64,6 +64,9 @@ class Bench:
     def jump(self, um):
         assert self._say(f"jump {um}") == "ok"
 
+    def stuck(self, on):
+        assert self._say(f"stuck {int(on)}") == "ok"
+
     def scale(self, ok):
         assert self._say(f"scale {int(ok)}") == "ok"
 
@@ -213,6 +216,74 @@ def test_a_keep_with_no_first_home_is_a_plain_home(bench):
     assert ax.status()["homed"] == 1
 
 
+@pytest.mark.parametrize("below_um", [300.0, 1800.0, 2500.0, 4200.0])
+def test_a_home_from_below_the_switchs_edge_still_ends_at_the_edge(bench, below_um):
+    """Unpowered, the platen can sink onto the screw's bottom stop, below the home switch's edge. The home used to back
+    off once, by 1 mm, and take the slow approach's first sight of the switch as its edge: from 2.5 mm below, it
+    reported "homed" 1.5 mm below the edge, and every position of the build was that much low. Now it backs off until
+    the switch lets go."""
+    ax = axis(bench)
+    bench.push(-5000.0 - below_um)
+    assert bench.true_um() == pytest.approx(-below_um, abs=0.01) and ax.status()["home"] == 1
+    ax.home()
+    assert ax.status()["homed"] == 1 and ax.flags() == set()
+    assert bench.true_um() == pytest.approx(0.0, abs=1.0)
+    ax.move_abs(3.0, wait=True)
+    assert bench.true_um() == pytest.approx(3000.0, abs=1.0)
+
+
+def test_a_platen_sunk_below_the_switch_in_a_build_is_put_back_by_the_home_with_keep(bench):
+    ax = axis(bench)
+    ax.home()
+    ax.move_abs(3.0, wait=True)
+    bench.k8(False)
+    bench.sleep(0.01)
+    bench.push(-5500.0)                         # onto the bottom stop, 2.5 mm under the switch's edge
+    bench.k8(True)
+    bench.trip(40.0)
+    ax.home(keep=True)
+    ref = ax.home_reference()
+    assert ref["kept"] is True and ref["shift_um"] == pytest.approx(40.0, abs=2.0)
+    ax.move_abs(3.0, wait=True)
+    assert bench.true_um() == pytest.approx(3000.0, abs=1.5)
+
+
+def test_a_home_switch_stuck_on_is_not_a_home(bench):
+    """It used to be one: the platen was zeroed 1 mm above wherever it stood. Now the home gives up after five
+    backoffs with "home not found", and the platen has risen 5 mm at most."""
+    ax = axis(bench)
+    bench.stuck(True)
+    start = bench.true_um()
+    ax.home()
+    s = ax.status()
+    assert (s["homed"], s["busy"], s["err"]) == (0, 0, 4)
+    assert {"WR", "FH"} <= ax.flags()
+    assert 0.0 < bench.true_um() - start <= 5000.0 + 1.0
+    with pytest.raises(RuntimeError, match="not homed"):
+        ax.move_abs(1.0)
+
+
+def test_a_stuck_switch_in_the_middle_of_a_build_is_refused_before_anything_moves(bench):
+    """With a part on the platen, even one backoff would lift it into the recoater's path. The driver reads the scale
+    first: the switch on with the platen well above the build's zero is the switch's fault, and no home is sent."""
+    ax = axis(bench)
+    ax.home()
+    ax.move_abs(3.0, wait=True)
+    bench.k8(False)
+    bench.sleep(0.01)
+    bench.k8(True)
+    bench.stuck(True)
+    with pytest.raises(RuntimeError, match="home switch reads on"):
+        ax.home(keep=True)
+    bench.sleep(1.0)
+    assert bench.true_um() == pytest.approx(3000.0, abs=1.0) and not ax.busy()
+    bench.stuck(False)                          # the wire put back: the home goes through
+    ax.home(keep=True)
+    assert ax.home_reference()["kept"] is True
+    ax.move_abs(3.0, wait=True)
+    assert bench.true_um() == pytest.approx(3000.0, abs=1.5)
+
+
 def test_a_home_cut_short_by_k8_answers_idle_with_no_reference(bench):
     """What Supervisor.home_stages now checks for: the firmware drops the home and says "not busy"."""
     ax = axis(bench)
@@ -314,3 +385,12 @@ def test_the_python_model_answers_as_the_firmware_does(bench):
     same("after the move back")
     assert bench.true_um() == pytest.approx(3000.0, abs=1.5)
     assert fc.true_um - fc.scale0_um == pytest.approx(3000.0, abs=1.5)
+
+    bench.stuck(True)                                           # the home switch fails on: no home, on either
+    fc.switch_stuck = True
+    for ax in (real, model):
+        with pytest.raises(RuntimeError, match="home switch reads on"):
+            ax.home(wait=False, keep=True)
+    home(real, False, bench.sleep), home(model, False, tick)
+    same("after a home on a stuck switch", pos=False)
+    assert "FH" in real.flags() and real.status()["homed"] == 0

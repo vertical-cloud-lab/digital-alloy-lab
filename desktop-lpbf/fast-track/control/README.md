@@ -1534,6 +1534,7 @@ compile it with g++ and run it against a model of its pins (§17.5).
 | 4 | A home cut short when the stages' power dropped left the stage idle, and idle was taken for homed | Each homed stage must say it has its reference (§17.4) | `test_rehome.py` |
 | 5 | An E-stop pressed and cleared inside a lid hold, with STAGES ON pressed before the resume, went unseen on a machine with no E-stop input: the resume would have taken the piston as still referenced | The stage's own "no reference" flag makes the resume home it (§17.4) | `test_rehome.py` |
 | 6 | The simulation hid 1 and 2: its piston homed to ±1 µm, and its camera always saw a clean bed | The model homes within the switch's band; the simulated camera shows the melted part bare (§17.5) | the same two files |
+| 7 | The piston's firmware took the first sight of its home switch on the slow approach as the switch's edge. A platen that began over 1 mm below the edge (it can sink onto the bottom stop unpowered) was "homed" where it stood after one backoff: from 2.5 mm below, 1.5 mm low, and the whole build with it. A switch stuck on "homed" anywhere. Found by running the firmware's own source on a PC | The home backs off until the switch lets go (five times at most, then "home not found"). In a build, the driver refuses a home whose switch reads on with the scale well above zero, before anything moves (§17.1) | `test_steppiston_host.py`, `test_rehome.py` |
 
 ### 17.1 A home in the middle of a build
 
@@ -1555,6 +1556,11 @@ The plate's height is the layer. A home puts the plate back only as well as its 
   warning only if the switch were measured to repeat within 10 µm (`home_repeat_um` at or under `rehome_blind_um`).
 - **The Zabers** are homed as before when they have lost their reference. A Zaber piston that kept it isn't homed
   either.
+- **The home must find the switch's edge.** The firmware's slow approach now starts only once the switch has let
+  go: it backs off 1 mm at a time, five times at most, and a switch still on after that is "home not found" (FH),
+  not a home. With a part on the platen even one backoff on a stuck switch would lift it into the recoater's path,
+  so before a home in a build the driver reads the scale: the switch on with the platen over 1 mm above the build's
+  zero is refused, and nothing moves.
 
 ### 17.2 A layer cut by a hold: three ways to go on
 
@@ -1631,7 +1637,7 @@ on, it is held and resumed as above.
 | Shared assumption | Could both be wrong together? | Now |
 |---|---|---|
 | A home repeats to ±1 µm (the firmware's model) | Yes: it hid finding 1 | The model homes anywhere in the switch's 0.10 mm band |
-| The piston's firmware is `FakeController`, a model of it written by hand | Yes: no test compiled or ran the sketch | `steppiston.ino` itself is compiled for the PC and driven by `StepDirAxis` ([`tests/test_steppiston_host.py`](tests/test_steppiston_host.py), 15 cases): the kept zero, K8 in a move and in a home, the watchdog, and the model beside it step by step |
+| The piston's firmware is `FakeController`, a model of it written by hand | Yes: no test compiled or ran the sketch, and the model's home always found the switch's edge (finding 7) | `steppiston.ino` itself is compiled for the PC and driven by `StepDirAxis` ([`tests/test_steppiston_host.py`](tests/test_steppiston_host.py), 22 cases): the kept zero, a home from below the edge and on a stuck switch, K8 in a move and in a home, the watchdog, and the model beside it step by step |
 | The camera sees a clean bed after every spread | Yes: it hid finding 2 | The simulated camera shows what the layer's lists melted |
 | Where a cut list stopped: the campaign's simulated card and its checker both use `scanprog.locate` | Yes. The campaign checks the program's bookkeeping, not the controller's report | The controller's own report is checked in `test_pickup.py` and `program_runs.py`, which work out what was melted from the frames the controller sent (`tests/drawn.py`) |
 | The galvo follows 0.50 ms behind its command, critically damped | Yes: the scan programs' timelag and the end checker (`sky_ends`) use the same model | Only the delay test pattern on the machine can tell. A wrong value moves every vector's ends by the speed times the error: 0.1 ms at 1250 mm/s is 125 µm |
@@ -1653,7 +1659,10 @@ the arithmetic. It can't check that 0.50 ms is this galvo's tracking error.
   10 µm, set `Config.screw.home_repeat_um`, and a home without the kept zero no longer ends a build.
 - **Compile and flash the Teensy's firmware** (Teensyduino hasn't built it since the change; g++ has, in the
   tests), then check on the bench: `SCALE_SIGN`; a home with keep after pulling K8 gives `kept 1` and a small shift;
-  the scale reads through a K8 drop.
+  the scale reads through a K8 drop; a home from the bottom stop ends at the switch's edge; a home with the switch's
+  input held high ends with "home not found".
+- **Where the bottom stop is** against the home switch's edge. Five backoffs cover 5 mm; more than that below the
+  edge needs `HOME_BACK_TRIES` raised.
 - **Fit the host beat's Pico** and name it in the ports file. The machine won't open without it.
 - **The delay test pattern** for the galvo's tracking error, and the laser's rise time.
 - **The spread check's mask** (`melted_mm`) and thresholds, from real frames of a cut layer.

@@ -42,6 +42,8 @@
 // (kept) and give the switch's shift against that zero in scale counts; the PC adds the shift to its moves. After a
 // reset of this board, or a gap in the scale's readings, the zero is gone: kept is 0 and the PC ends the build.
 // Check on the bench: home, pull K8 (the E-stop), press STAGES ON, home with keep: kept 1 and a shift under 0.1 mm.
+// And: with the platen wound down by hand onto its bottom stop, a home still ends at the switch's edge; with the
+// home input held high (the switch's wire pulled to 24 V through its divider), a home ends with "home not found".
 
 #include <Arduino.h>
 
@@ -90,6 +92,13 @@ bool scaleOk = false;
 // in that, and the 2 mm pole pairs unwrap up to 1 mm between reads). Then the home zeroes the scale and says so
 // (kept 0), and the PC decides.
 #define SCALE_GAP_MS 20
+// The slow approach of a home must start off the switch, or its "trip" is no edge at all. A platen that began more
+// than the backoff below the edge (it can sink to the bottom stop unpowered), or a switch stuck on, used to be zeroed
+// where it stood (PR 689, found by running this file on a PC: tests/test_steppiston_host.py). Now the backoff is
+// repeated until the switch lets go, HOME_BACK_TRIES times at most, and a switch still on after that is no home
+// (E_NO_HOME).
+#define HOME_BACK_TRIES 5
+int homeBacks = 0;
 bool scaleRef = false, scaleSlip = false, scaleKept = false, homeKeep = false;
 int32_t homeShift = 0;
 uint32_t scaleBadMs = 0;
@@ -200,6 +209,11 @@ static void homeStep() {      // the two-pass home: down fast to the switch, up 
     homePhase = H_BACK;
     startMove(p + homeBack, homeFast, homeFast * 10.0f);
   } else if (homePhase == H_BACK) {
+    if (homeActive()) {                 // still on the switch: back off again, or give up (HOME_BACK_TRIES)
+      if (++homeBacks >= HOME_BACK_TRIES) { err = E_NO_HOME; homePhase = H_IDLE; return; }
+      startMove(p + homeBack, homeFast, homeFast * 10.0f);
+      return;
+    }
     homePhase = H_SLOW;
     startMove(p - 2 * homeBack, homeSlow, homeSlow * 10.0f);
   } else if (homePhase == H_SLOW) {
@@ -274,6 +288,7 @@ static void handle(char *cmd) {
     homed = false;
     err = E_NONE;                 // a stale watchdog or home-not-found code (issue 490 review)
     homeHit = false;
+    homeBacks = 0;
     homePhase = H_FAST;
     noInterrupts();
     int32_t p = pos;

@@ -175,6 +175,16 @@ class StepDirAxis(Axis):
         """keep: a home in the middle of a build. The scale's zero stays where the build's first home put it, and
         positions stay in that frame (the module's note on kept and shift; home_reference() says whether it held)."""
         c = self.cfg
+        if keep and c.scale:
+            # the middle of a build: a part is on the platen, and a home with its switch stuck on would lift it by the
+            # backoff, into the recoater's path, before giving up. The scale says where the platen is against the
+            # build's zero, so a switch that reads on well above it is refused before anything moves (PR 689)
+            s = self.status()
+            up_um = s["scale"] * c.scale_count_um
+            if s["home"] and s["scale_ok"] and up_um > c.home_backoff_mm * 1000.0:
+                raise RuntimeError(f"{self.name}: its home switch reads on with the platen {up_um / 1000.0:.2f} mm "
+                                   "above the build's zero by the scale: the switch or its wire. Not homed, and "
+                                   "nothing moved")
         self._req(f"H {self._rate(c.home_speed)} {self._rate(c.home_slow)} {self._pulses(c.home_backoff_mm)}"
                   + (" 1" if keep and c.scale else ""))
         if wait:
@@ -270,6 +280,9 @@ def open_piston(cfg, port: Optional[str] = None, enable: bool = True) -> StepDir
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+HOME_BACK_TRIES = 5     # the firmware's: backoffs before a home switch that is still on counts as no home
+
+
 class FakeController:
     """The firmware's behavior, on a clock (now()): trapezoidal moves, the two-pass home, ALM, the over-travel switch,
     the watchdog and a scale that lags the pulses by load / stiffness. The simulation registers it as the world's
@@ -298,6 +311,8 @@ class FakeController:
         self.shift = 0                      # where its switch tripped against it, scale counts
         self.home_keep = False
         self.keeps = True                   # False: a firmware from before PR 689 (12 status fields, H's keep ignored)
+        self.switch_stuck = False           # the home switch reads on wherever the platen is (a failed switch, its wire)
+        self.home_backs = 0
         self.move = None                    # (t0, p0, p1, rate, accel, T)
         self.home_phase = None
         self.watchdog_ms = 2000
@@ -386,7 +401,7 @@ class FakeController:
             self.ot = True
             self._halt(t, 2)
             return
-        if self.home_phase in ("fast", "slow") and self.true_um <= 0.0:
+        if self.home_phase in ("fast", "slow") and self._home_on():
             self._halt(t, 0)
             self._home_next(hit=True)
             return
@@ -414,6 +429,14 @@ class FakeController:
         elif ph == "fast":                  # ran its whole length without the switch
             self.err = 4
             self.home_phase = None
+        elif ph == "back" and self._home_on():
+            # still on the switch: the slow approach would "trip" with no edge (the firmware's HOME_BACK_TRIES)
+            self.home_backs += 1
+            if self.home_backs >= HOME_BACK_TRIES:
+                self.err = 4
+                self.home_phase = None
+            else:
+                self._start(self.posf + back, fast, fast * 10)
         elif ph == "back":
             self.home_phase = "slow"
             self._start(self.posf - 2 * back, slow, slow * 10)
@@ -443,6 +466,9 @@ class FakeController:
             self.err = 4
             self.home_phase = None
 
+    def _home_on(self) -> bool:
+        return self.switch_stuck or self.true_um <= 0.0
+
     # the scale --------------------------------------------------------------------------------------------------------
     def scale_counts(self) -> int:
         """The platen behind the motor by the drive's wind-up under its load while moving (load / stiffness), with
@@ -465,7 +491,7 @@ class FakeController:
         op = p[0]
         if op == "?":
             return (f"S {self.pos} {self.target} {int(self.move is not None or self.home_phase is not None)} "
-                    f"{int(self.homed)} {int(self.alm)} {int(self.true_um <= 0.0)} {int(self.ot)} {int(self.ena)} "
+                    f"{int(self.homed)} {int(self.alm)} {int(self._home_on())} {int(self.ot)} {int(self.ena)} "
                     f"{self.scale_counts()} {int(not self.scale_fault)} {self.err} {int(self.stages_on)}"
                     + (f" {int(self.kept)} {self.shift}" if self.keeps else ""))
         if op == "E":
@@ -501,6 +527,7 @@ class FakeController:
         if op == "H":
             self._home_args = (float(p[1]), float(p[2]), int(p[3]))
             self.home_keep = len(p) > 4 and p[4] != "0"
+            self.home_backs = 0
             self.homed = False
             self.err = 0                    # a stale watchdog or home-not-found code (issue 490 review)
             self.home_phase = "fast"

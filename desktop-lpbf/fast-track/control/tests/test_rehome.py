@@ -415,3 +415,37 @@ def test_a_home_cut_short_is_not_taken_for_a_home(rig):
     msg = s["fault"]["message"]
     assert msg.startswith("piston: its home didn't finish") and "STAGES ON" in msg, msg
     assert r.sup._stages_lost and not r.sup._stages_homed
+
+
+# ------------------------------------------------------------------------------------------ the home switch itself
+def test_a_home_switch_stuck_on_at_a_resume_ends_the_build_without_lifting_the_part(rig):
+    """The E-stop in a build, and the piston's home switch fails on (or its wire is pulled) before the resume. A home
+    sent then would lift the platen by the backoff, the part with it, into the recoater's path. The driver reads the
+    scale first and refuses (hw/stepdir.py; on the firmware itself in test_steppiston_host.py), and the build ends
+    with a stage fault that names the switch."""
+    r = rig(held_cfg())
+    fc = r.w.axes["piston"]
+    sent = homes(r)
+    seen = {}
+
+    def press(w):
+        w.estop_ok = False
+        w.at(w.clock.now() + 30.0, lambda w2: (setattr(fc, "switch_stuck", True), seen.update(at=fc.true_um)))
+        w.at(w.clock.now() + 60.0, lambda w2: setattr(w2, "estop_ok", True))
+        w.at(w.clock.now() + 90.0, lambda w2: r.sup.request_resume())
+
+    at_layer(r, 2, press)
+    s = r.run(5, finish=False)
+    assert s["result"] == "fault" and s["fault"]["code"] == "STAGE_FAULT", s["fault"]
+    assert "home switch reads on" in str(s["fault"])
+    assert len(sent) == 1                                   # the start-up's home only: no second H went out
+    assert fc.true_um == pytest.approx(seen["at"], abs=0.5)  # and the platen is where the E-stop left it
+
+
+def test_a_first_home_on_a_stuck_switch_is_a_fault_not_a_home(rig):
+    r = rig(Config().now_set())
+    r.w.axes["piston"].switch_stuck = True
+    s = r.run(3, finish=False)
+    assert s["result"] == "fault" and s["fault"]["code"] == "STAGE_FAULT", s["fault"]
+    assert "home" in str(s["fault"]) and "FH" in str(s["fault"])
+    assert not r.w.exposures                                 # nothing was scanned
