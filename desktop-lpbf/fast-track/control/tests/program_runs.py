@@ -100,13 +100,16 @@ class Drawn:
             self.done += 1
 
 
-def run_case(name: str, n_layers=None, kind: str = "fake") -> dict:
+def run_case(name: str, n_layers=None, kind: str = "fake", layers=None) -> dict:
+    """One case from purge to vent: every layer, the first n_layers, or the layers named (0-based)."""
     t_wall = time.time()
     r, prog, keepout, role = rig_for(name, kind)
     sup = r.supervisor()
     d = Drawn(r, keepout)
     d.attach()
-    layers = list(range(prog.n_layers if n_layers is None else min(int(n_layers), prog.n_layers)))
+    if layers is None:
+        layers = list(range(prog.n_layers if n_layers is None else min(int(n_layers), prog.n_layers)))
+    layers = [int(k) for k in layers]
     s = r.summary = sup.run(layers)                 # finish: the cool-down and the vent
     d.flush()
     states = [st.value for _, _, st, _ in sup.sm.history]

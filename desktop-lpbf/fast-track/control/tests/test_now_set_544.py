@@ -49,11 +49,13 @@ def test_screw_piston_homes_then_moves_to_the_pulse():
     ax.home(wait=False)
     run_until_idle(ax, sleep)
     assert ax.flags() == set() and ax.position() == 0.0
-    assert abs(fc.true_um) <= 1.0                     # the slow second approach
+    # the switch trips somewhere in the band it repeats to (0.10 mm by its spec sheet; PR 689: the model drew +-1 um)
+    assert abs(fc.true_um) <= 0.5 * fc.cfg.home_repeat_um and fc.zero_um == fc.true_um
+    z0 = fc.zero_um
     ax.move_abs(15.5, 5.0)
     lags = run_until_idle(ax, sleep)
     assert ax.position() == pytest.approx(15.5)
-    assert abs(fc.true_um - 15500.0) < 2.0
+    assert abs(fc.true_um - z0 - 15500.0) < 2.0
     assert 0.8 < max(lags) < 2.0                      # 23 N on a 20 N/um drive: about 1.2 um behind while moving
     assert abs(ax.following_error_um()) < 1.5         # and back on the pulses at rest
 

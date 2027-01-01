@@ -23,21 +23,28 @@ XY2-100 driver and the controller's fake behind it. Each list the controller ran
 | coupons, 15 mm | 500 of 500 | 267,578 | passes | 6.4 / 5.1 | 98.1% / 98.2% | 18.2 mm |
 | rung 1, 30 and 15 mm | 1 of 1 | 14 | passes | 1.3 / 0.8 | 99.1% / 99.5% | 31.2 mm |
 | rung 2, 30 and 15 mm | 1 of 1 | 15 | passes | 1.6 / 1.2 | 99.5% / 99.6% | 33.4 mm |
-| T3, 30 mm | 366 of 366 | 531,086 | **84 run ends short** | 46.9 / 89.9 | 58.6% / 65.3% | 32.1 mm |
-| T3, 15 mm | 366 of 366 | 812,133 | **126 run ends short** | 46.9 / 89.9 | 58.6% / 65.3% | 16.1 mm |
+| T3, 30 mm | 366 of 366 | 531,086 | passes | 6.2 / 5.0 | 98.1% / 98.3% | 32.1 mm |
+| T3, 15 mm | 366 of 366 | 812,133 | passes | 6.2 / 5.1 | 98.1% / 98.3% | 16.1 mm |
 | rungs 1 and 2 over 300 W (4 files) | | 0 | refused, as they must be | | | |
 
 Every build ran from purge to vent. The four files with lines above 300 W are refused before anything purges,
 heats or arms ("the scan controller would refuse 1 of 1 layers (POWER 1) ... This run purged, heated and marked
 nothing").
 
-## What still disagrees: T3's contour seams
+## T3's contour seams (fixed later on Dec 31)
 
-The T3 runs that end short are all contour runs (150 W, 800 mm/s) whose seam lands within 0.7 mm of a corner, in
-21 of the 366 layers (4 runs a layer at 30 mm, 6 at 15 mm: two per bar). PR 682's `split_loop` leaves a short
-piece, 0.05 to 0.71 mm, on the far side of a 90 degree corner. A run that starts or ends on that piece starts or
-ends while the mirrors are still turning, so the gate goes on or off up to 90 um from the end, at 59 to 65% of the
-mark speed. The worst is the 0.05 mm seam overlap (`SEAM_OVERLAP_MM`) just past a corner in layer 0: the gate goes
-off 89.9 um short. This is in the scan files, not in the control program. Keeping seams at least about 1 mm from
-corners in `process/scan_rules.py` and regenerating T3 should clear it; `test_t3_every_run_ends_melted` is a strict
-xfail until then.
+The first run of this table had T3 ending 84 runs short at 30 mm and 126 at 15 mm. All were contour runs (150 W,
+800 mm/s) whose seam landed within 0.7 mm of a corner, in 21 of the 366 layers. `split_loop` left a short piece,
+0.05 to 0.71 mm, on the far side of a 90 degree corner. A run that started or ended on that piece did so while the
+mirrors were still turning, so the gate switched up to 90 um from the end, at 59 to 65% of the mark speed.
+
+`process/scan_rules.py` now keeps every seam 1 mm (`CORNER_CLEAR_MM`) from every corner: a seam that would fall
+closer is moved along the contour by the least that clears it (`clear_of_corners`). A run can be up to 2 mm longer
+or shorter than the other five (37.9 to 39.9 mm), and the count of runs allows for that (51.4 ms of gate at most,
+against the 54.2 ms the rule allows). Both T3 files were regenerated, pass the controller's checks
+(`process/check_programs.py`), and were run again here: every one of the 366 layers passes at both keep-outs, with
+the worst end 6.2 um from where it is commanded.
+
+`tests/test_program_runs.py` now holds T3 to the same checks as the coupons, runs the layers whose seams used to
+fall on a corner (0, 48, 137, 233 at 30 mm; 89, 144, 281 at 15 mm), and checks every layer of both stored files for
+a contour run that starts or ends within 1 mm of a corner.

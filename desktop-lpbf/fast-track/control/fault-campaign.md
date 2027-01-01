@@ -9,6 +9,10 @@ emission or started a list when it shouldn't have. It found nine other things, a
 its own (below). None of this is a safety function: the hardware (the safety relay, K1 and K8) is what cuts the
 laser, the heaters and the stages. Nothing here has run on the machine.
 
+**PR 689's final check (§6)** added three rules (the plate's height, a fresh spread, nothing lit in a hold), put 14
+deliberate bugs into the program (the campaign's rules catch 13, and the program's own state machine refuses the
+14th), and reran it on the scan programs: 2,000 builds on the coupons and 500 on T3, with no violation.
+
 ```bash
 python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4 --out /tmp/fault-campaign.json   # about 5 min
 python tests/fault_campaign.py --trials 10000 --seed 3 --jobs 4                                    # about 23 min
@@ -63,6 +67,9 @@ There are five variants, for the decisions still open:
 | End | The run ends STOPPED, with the heaters, the laser, the list and the stages off, and no exception escapes it |
 | Decision 20 | A lid or an E-stop in the layer loop, alone and with holds on, holds the build, and the build finishes with no O2 fault on the way |
 | O2 | No O2_HIGH or O2_TIMEOUT, held or ending, in a run or a take-up. The simulated gas is always good (§5), so each one is a false fault |
+| Height (PR 689) | Each list starts with the plate at its layer's height: one layer below the list before, counted from the build's first list, within 5 µm. The height is where the simulated platen is, not where its controller says it is, so a resume's or a take-up's home has to bring it back |
+| Spread (PR 689) | Each list starts with the recoater at its right park, after a stroke from the left park made since the plate last moved and since the list before |
+| Fire, in a hold (PR 689) | 2.5 s into a hold, emission is off and no list is running. The first Fire rule watches the commands; this one watches the laser and the card |
 
 Three things are not required:
 
@@ -165,3 +172,92 @@ of those take-ups ended in HOLD_TIMEOUT, 2 in the 2,000-trial run.
 - **Openings shorter than a poll.** A lid lifted for under a second, or an E-stop pressed and turned out again that
   fast, may not be seen by the program. The chain stays open until SAFETY RESET, so the laser can't fire, and the
   program asks for SAFETY RESET before it arms; but the heaters are not switched off for it.
+- **Where a cut list stopped** (PR 689). The campaign's simulated card and its Pickup check both work out the cut
+  point with `scanprog.locate`, so the check covers the program's bookkeeping from the cut to the pick-up, not the
+  XY2-100 controller's report. That report is checked from the controller's own frames in `tests/test_pickup.py` and
+  `tests/program_runs.py`.
+- **The scan board's host watchdog and the host beat** (PR 689). The simulated card has neither. A frozen program
+  and a dead PC are tested on the controller's C core (`tests/test_host_beat.py`, `tests/test_xy2_firmware.py`).
+- **The bed itself.** The simulation has no powder: the Height and Spread rules say the plate and the recoater were
+  where they should be, not that the layer is good.
+
+## 6. The final check: three more rules, deliberate bugs and a larger rerun (PR 689, 2026-12-31)
+
+Sterling's request on PR 687: "Put in a few deliberate bugs and confirm it catches them. Then rerun it on the coupons
+and T3 with far more than 100 builds each."
+
+### Three more rules
+
+The campaign as it stood could not have seen the fault PR 689 found by reading the code: every resume homed the
+screw piston again on a switch that repeats to 0.10 mm, so the plate could come back up to three layers off
+([README §17.1](README.md)). No rule looked at the plate's height, and the model of the piston's firmware homed to
+±1 µm. The Height, Spread and Fire-in-a-hold rules (§2) are new, and the model now homes anywhere in the switch's
+band. `rehome-blind` and `spread-check-blind` below are the program as it was before PR 689: both are caught now.
+
+### Deliberate bugs ([`tests/mutants.py`](tests/mutants.py))
+
+Each is one change to a copy of `ftctl`, and the campaign runs on the copy (the synthetic program, seed
+11). A bug is caught if the campaign reports a violation, a decision-20 miss, a false O2 fault or a crash.
+The unchanged program, run the same way, must report nothing: 400 builds, 0
+flagged.
+
+| Bug | What it does | The rule meant to catch it | Builds flagged | How |
+|---|---|---|---|---|
+| `stage-check` | The stages aren't asked about just before a list starts (the first campaign's finding 1, undone) | FIRE: a list started with the stages' power out | 5 of 2000 | 5 violation(s), 1 decision-20 miss(es): 5 × list start with the stages' power out a stage's position unknown |
+| `pickup-skip` | A cut layer is picked up one vector late | PICKUP: a gap | 12 of 400 | 12 violation(s): 12 × PICKUP |
+| `pickup-twice` | A cut layer is picked up from the start of the vector it was cut on | PICKUP: melted twice | 11 of 400 | 11 violation(s): 11 × PICKUP |
+| `heat-in-hold` | A hold the lid or the E-stop began leaves the heaters on | HEAT: HEAT_EN on after the lid opened or the E-stop was pressed | 23 of 400 | 23 violation(s): 23 × HEAT_EN on s after the link dropped, before the resume's SAFETY RESET |
+| `no-rehome` | A resume doesn't home the stages again, even after K8 dropped | MOVE: a stage moved before it was homed again | 45 of 400 | 56 violation(s), 19 decision-20 miss(es): 56 × recoater moved before it was homed again after dropped |
+| `gas-in-hold` | A lid left open in a hold never shuts the argon | GAS: argon on with the lid open | 11 of 400 | 11 violation(s): 6 × argon on with the lid open s in a hold; 5 × argon on with the lid open s in a cool-down |
+| `emission-in-hold` | A hold doesn't switch emission off | FIRE: emission on in a hold | 28 of 400 | 28 violation(s): 28 × emission on s into a hold |
+| `list-in-hold` | A hold doesn't stop the list | FIRE: a list running in a hold | 7 of 400 | 696 violation(s), 2 decision-20 miss(es): 696 × PICKUP |
+| `layer-height` | A layer redone after a hold is spread one layer lower (a double layer of powder under the beam) | HEIGHT: a list started with the plate off its layer's height | 81 of 400 | 101 violation(s): 101 × HEIGHT |
+| `rehome-blind` | A resume homes the piston again and takes its switch as the build's zero (the program before PR 689) | HEIGHT: a list started with the plate off its layer's height | 36 of 400 | 71 violation(s): 71 × HEIGHT |
+| `spread-check-blind` | The spread check judges the part melted before a cut as a bare patch (the program before PR 689) | decision 20: a lid or an E-stop in a scan holds and then finishes (the camera's variants) | 0 of 400 | 2 decision-20 miss(es) |
+| `plate-after-spread` | The plate is run down 0.2 mm and back up after the spread, under the fresh layer | SPREAD: a list started on a bed not spread since the plate moved | 47 of 100 | 177 violation(s): 177 × SPREAD |
+| `no-spread` | A layer is scanned with no fresh spread (the stroke skipped on every third layer) | the program's own state machine (PLATE_STEP -> SCAN is refused), in the campaign's fault-free build | the fault-free build | the state machine refused the scan (INTERNAL_ERROR) |
+| `blade-in-beam` | A layer is scanned with the recoater left over the bed (no forward stroke, the blade parked mid-bed) | SPREAD: a list started with the recoater not parked | 42 of 100 | 43 violation(s): 43 × SPREAD |
+
+**All 14 were caught:** 13 by the campaign's rules, and `no-spread` by the program's own state machine. Three notes:
+
+- `stage-check` is the first campaign's finding 1 undone. It needs K8 to drop in a 0.5 s window, so it takes about
+  2,000 builds to see.
+- `no-spread` never reaches the campaign's Spread rule: the program's own state machine refuses a scan that doesn't
+  follow a spread, in the fault-free build. `plate-after-spread` and `blade-in-beam` exercise the rule.
+- The pickup bugs need hundreds of builds, because only a few builds in a hundred cut a layer in the middle of its
+  scan.
+
+The table is [`out/mutants.json`](out/mutants.json) (`python tests/mutants.py --jobs 4 --out out/mutants.json`).
+[`tests/test_mutants.py`](tests/test_mutants.py) checks in the suite that every bug's text still occurs once in the
+program, and runs the control and three quick ones.
+
+### The rerun on the scan programs (seed 21)
+
+| Program | Builds | Faults | Take-ups | Violations | Decision-20 misses, false O2, crashes | Ended in the last dwell | Layers cut, picked up | Redone whole | Gaps under the 60 µm floor | Lists started | Worst plate height error | Wall time, 4 cores |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| the coupons | 2,000 | 3,432 | 386 | **0** | 0, 0, 0 | 0 | 87, 87 | 0 | 0 | 3,429 | 0.7 µm | 14 min |
+| T3 | 500 | 839 | 109 | **0** | 0, 0, 0 | 6 | 29, 29 | 0 | 1 | 947 | 0.7 µm | 11 min |
+
+Every cut layer was picked up where its melting stopped, with nothing melted twice and no gap except one 25 µm piece
+under the controller's 60 µm floor (left to the melt pool, as the rule allows), and every
+list started with the plate within 0.7 µm of its layer's height, through
+495 take-ups and every resume. The summaries are
+[`out/fault-campaign-summary-coupons.json`](out/fault-campaign-summary-coupons.json) and
+[`-t3.json`](out/fault-campaign-summary-t3.json); each gives its command. They replace the 100-build runs of seed 7
+above.
+
+**One thing the T3 rerun turned up.** Four builds with a lone lid or E-stop ended INTERLOCK_OPEN instead of holding,
+and the campaign first counted them as misses of decision 20. All four faults fell in the dwell after the last
+layer's scan (six builds in all ended there: the other two were a lost link and K8). T3's layers have a dwell and
+the coupons' don't, which is why only T3 shows it; the 100-build run missed it by chance. There the program ends the run by design: every layer is scanned and no layer is left to hold
+for (`Supervisor._last_scanned`, from issue 490's review). Nothing is melted twice and the state file leaves nothing
+to redo, but the run's result reads "fault" for a whole part, and the cool-down and vent are then a command
+(`python -m ftctl vent`). What changed: the log now says the part is whole (`PART_WHOLE`), the state file counts the
+last layer as done, and the campaign counts these builds on their own line instead of as misses (the summaries were
+recomputed from the same builds). Whether a hold there should go on to the cool-down by itself is Sterling's call
+([README §17.6](README.md)).
+
+Both reruns started before the last changes of this PR: the piston firmware's home (a start below the switch's
+edge, a stuck switch, a spike), a latch cleared at a resume, and the `PART_WHOLE` note. None of these is on a path
+the campaign's faults take. The deliberate bugs ran after the first two of them, and the suite's own campaign test
+(100 builds) runs on the final program.

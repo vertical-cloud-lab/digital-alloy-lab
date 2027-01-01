@@ -95,6 +95,8 @@ def real_ports(tmp_path, pi_port, **over):
                stages='"/dev/ftctl-test-missing-zaber"', piston='"/dev/ftctl-test-missing-teensy"')
     sec.update(over)
     text = f'[pi]\nhost = "127.0.0.1"\nport = {pi_port}\n' + "".join(f"[{k}]\nport = {v}\n" for k, v in sec.items())
+    if "beat" not in sec:               # no beat Pico in these: said on purpose, as the machine now asks (PR 689)
+        text += '[beat]\nport = "none"\ndriven_by = "a test"\n'
     p = tmp_path / "ports.toml"
     p.write_text(text)
     return p
@@ -146,6 +148,25 @@ def test_the_dry_run_reads_the_scan_controller_and_names_the_next_device(tmp_pat
     assert re.search(r"ok       the XY2-100 scan controller: firmware=[0-9.]+, .*limits_hash=[0-9a-f]{8}", out)
     assert "MISSING  the laser (/dev/ftctl-test-missing-laser)" in out
     assert mock_pi["sets"] == []
+
+
+def test_the_machine_is_refused_without_the_host_beat(tmp_path, capsys, mock_pi):
+    """PR 689, the laser's off path: with no beat Pico nothing cuts a running list when this program hangs (the
+    driver's STATUS thread keeps the controller's own host watchdog fed). The example file's "none" is for the
+    simulation; on the machine it is refused before any device is opened, in the dry run too, unless the file says
+    what drives the board's IN4 instead."""
+    p = real_ports(tmp_path, mock_pi["port"])
+    text = p.read_text()
+    assert 'driven_by = "a test"' in text
+    for cut in ('driven_by = "a test"\n', '[beat]\nport = "none"\ndriven_by = "a test"\n'):   # "none", and no [beat]
+        p.write_text(text.replace(cut, ""))
+        rc = main(["run", "--ports", str(p), "--dry-run", "--now", "--no-pct", "--out", str(tmp_path)])
+        out = capsys.readouterr().out
+        assert rc == 1 and "the machine needs the host beat's Pico" in out and "within 3 s" in out
+        assert "ok       the Pi I/O node" not in out and mock_pi["sets"] == []       # nothing opened
+    p.write_text(text.replace('driven_by = "a test"', 'driven_by = "  "'))           # blank says nothing
+    assert main(["run", "--ports", str(p), "--dry-run", "--now", "--no-pct", "--out", str(tmp_path)]) == 1
+    assert "the machine needs the host beat's Pico" in capsys.readouterr().out
 
 
 def test_ports_that_mix_sim_and_real_devices_are_refused(tmp_path, capsys):

@@ -499,6 +499,8 @@ class SpreadCheck:
     bare_max_mm2: float = 1.5
     respreads: int = 1                  # bare patches: re-spread this many times before holding (bumps never: the
     #                                     blade would hit them)
+    melted_mm: float = 0.5              # a layer picked up after a hold: the frame within this of what was melted
+    #                                     before the cut is left out of the check (it stays bare; PR 689; estimate)
 
 
 @dataclass
@@ -508,8 +510,9 @@ class Hold:
     (the idle flow), the heaters on while the box O2 is under heat_max_ppm. A person clears the fault, looks at the
     last camera frame and asks for the resume, then turns the key off and on and presses SAFETY RESET at the machine
     (within gate_timeout_s): nothing moves, heats or emits before that. The supervisor then purges back under
-    o2_start_ppm, heats, re-homes both stages hot, asks for LASER START by hand, and redoes the interrupted layer from
-    its spread (the plate at that layer's height; the part of a layer already scanned is scanned again). A fault in
+    o2_start_ppm, heats, homes the recoater hot (the piston only if it lost its reference, and then with the scale's
+    zero kept: Supervisor.home_stages, PR 689), asks for LASER START by hand, and redoes the interrupted layer from
+    its spread (the plate at that layer's height; only what the cut list hadn't melted is marked again). A fault in
     the dwell after a layer's scan goes on with the next layer. The layer and the pause go
     in the log and the summary: keep held builds out of fatigue tests unless the mark is machined away.
     Off by default until the first builds and the LSO's and EHS's review: then every fault ends the build, as before."""
@@ -597,6 +600,16 @@ class ScrewPiston:
     home_speed: float = 2.0             # mm/s, the first approach to the home switch (estimate)
     home_slow: float = 0.2              # mm/s, the second approach after backing off (estimate)
     home_backoff_mm: float = 1.0        # (estimate) the switch repeats to 0.10 mm (AutomationDirect DW spec sheet)
+    home_repeat_um: float = 100.0       # the band the home switch trips in: 0.10 mm by its spec sheet, three 30 um
+    #                                     layers. Measure it at commissioning (home 20 times, read the scale each
+    #                                     time: ftctl's home_reference) and set it. The simulation draws each home
+    #                                     from this band
+    rehome_blind_um: float = 10.0       # a home in the middle of a build whose scale zero was lost (the Teensy reset,
+    #                                     no scale) puts the plate back only as well as the switch repeats: accepted
+    #                                     only if home_repeat_um is at most this, a third of a 30 um layer (PR 689)
+    shift_max_um: float = 300.0         # a mid-build home that kept the scale's zero and tripped further than this
+    #                                     from it (three times the band): the switch has moved or the scale has
+    #                                     slipped, and the build ends for a look (estimate)
     travel_mm: float = 20.0             # the Ø40 bed's stroke; T3 needs about 85 mm (budget-35k/README.md)
     thrust_N: float = 294.0             # usable thrust on the 4 mm lead (budget-35k/README.md, a model)
     stiffness_N_um: float = 20.0        # the drive from motor to platen, axially (estimate: the jaw coupler's wind-up

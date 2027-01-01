@@ -18,12 +18,13 @@ Protocol: ASCII lines, 115200 baud, over the Teensy's USB serial; one reply line
 
     PC -> controller                          controller -> PC
     ?                                         S <pos> <target> <busy> <homed> <alm> <home> <ot> <ena> <scale> <scale_ok> <err>
-                                                <stg>
+                                                <stg> <kept> <shift>
     E <0|1>                                   OK                 driver enable (ENA) off / on
     M <target> <rate> <accel>                 OK | ER <why>      absolute move: target in pulses, rate in pulses/s,
                                                                  accel in pulses/s2
-    H <fast> <slow> <backoff>                 OK | ER <why>      home: down to the switch at fast pulses/s, up by
-                                                                 backoff pulses, down again at slow; zero pos and scale
+    H <fast> <slow> <backoff> [<keep>]        OK | ER <why>      home: down to the switch at fast pulses/s, up by
+                                                                 backoff pulses, down again at slow; zero pos, and the
+                                                                 scale too unless keep is 1 and its zero still stands
     X                                         OK                 stop the pulses now
     C                                         OK                 clear a latched ALM or over-travel (an ALM still
                                                                  active latches again; the CL42T may need its ENA
@@ -37,10 +38,20 @@ firmware's last error code (0 none, 1 ALM, 2 over-travel, 3 watchdog, 4 home not
 7 the stages' power dropped).
 
 stg is STAGES_ON (PR 675's wire list, wiring/README.md §3.10): the stages' contactor K8's aux NO, which the E-stop and
-the loss of K8's coil supply drop, read through a 4.7k / 680R divider (1: K8 in). When it falls the firmware stops its
+the loss of K8's coil supply drop, read through a 5.1k / 620R divider (1: K8 in). When it falls the firmware stops its
 pulses, drops any move or home and clears homed (err 7), and refuses M and H until it is back ("ER stages off"): a
 move it held would otherwise run the moment STAGES ON is pressed. After it the piston has no reference (WR) and is
 homed again. A firmware without the input sends 11 fields; parse_status then gives stg None.
+
+kept and shift (PR 689, Dec 31): the home switch repeats to 0.10 mm (its spec sheet; Config.screw.home_repeat_um),
+three 30 um layers, so a home in the middle of a build must not move the build's zero. The scale repeats to a count
+(0.49 um), and it runs off the Teensy's 3.3 V, so it counts on through an E-stop. A home asked for with keep 1 leaves
+the scale's zero where the build's first home put it and latches where the switch tripped this time, in scale counts
+from that zero (shift), with kept 1. StepDirAxis then works in the first home's frame: its positions and its moves
+carry shift, so a move to a layer's height brings the platen back to where it was. kept is 0 after a home that zeroed
+the scale: every home without keep, and a home with keep whose zero was lost (the Teensy was reset, or the scale was
+unreadable for 20 ms in one go, long enough to slip a pole pair). A firmware from before this sends 12 fields
+(kept None): it zeroes the scale at every home.
 """
 from __future__ import annotations
 
@@ -90,11 +101,14 @@ class SerialLink:
 
 def parse_status(reply: str) -> Dict[str, Optional[int]]:
     parts = reply.split()
-    keys = ("pos", "target", "busy", "homed", "alm", "home", "ot", "ena", "scale", "scale_ok", "err", "stg")
-    if not parts or parts[0] != "S" or len(parts) not in (len(keys), len(keys) + 1):
+    keys = ("pos", "target", "busy", "homed", "alm", "home", "ot", "ena", "scale", "scale_ok", "err", "stg", "kept",
+            "shift")
+    if not parts or parts[0] != "S" or len(parts) - 1 not in (11, 12, 14):
         raise ValueError(f"step/direction controller: bad status {reply!r}")
     out: Dict[str, Optional[int]] = dict(zip(keys, (int(p) for p in parts[1:])))
     out.setdefault("stg", None)         # a firmware from before STAGES_ON (PR 510's)
+    out.setdefault("kept", None)        # ... and from before the kept zero (PR 689): it zeroes the scale at every home
+    out.setdefault("shift", 0)
     return out
 
 
@@ -138,13 +152,41 @@ class StepDirAxis(Axis):
     def _pulses(self, mm: float) -> int:
         return int(round(mm * 1000.0 / self.um_per_pulse))
 
+    def _shift_um(self, s) -> float:
+        """Where pos 0 (the last home's switch edge) is in the build's frame, in um: the home's shift by the scale
+        when the home kept the scale's zero, else 0 (that home is the frame)."""
+        return s["shift"] * self.cfg.scale_count_um if (self.cfg.scale and s.get("kept")) else 0.0
+
+    def home_reference(self) -> dict:
+        """After a home asked for with keep=True: kept True if the scale's zero from the build's first home still
+        stands, with shift_um, where the switch tripped this time against it (moves and positions carry it); kept
+        False if that home zeroed the scale (the zero was lost: the platen's height is known only as well as the
+        switch repeats); None from a firmware that can't keep it, or without the scale."""
+        s = self.status()
+        if not self.cfg.scale or s.get("kept") is None:
+            return dict(kept=None, shift_um=0.0)
+        return dict(kept=bool(s["kept"]), shift_um=self._shift_um(s))
+
     def _rate(self, mm_s: float) -> int:
         return max(1, int(round(mm_s * 1000.0 / self.um_per_pulse)))
 
     # ------------------------------------------------------------------ Axis
-    def home(self, wait: bool = True) -> None:
+    def home(self, wait: bool = True, keep: bool = False) -> None:
+        """keep: a home in the middle of a build. The scale's zero stays where the build's first home put it, and
+        positions stay in that frame (the module's note on kept and shift; home_reference() says whether it held)."""
         c = self.cfg
-        self._req(f"H {self._rate(c.home_speed)} {self._rate(c.home_slow)} {self._pulses(c.home_backoff_mm)}")
+        if keep and c.scale:
+            # the middle of a build: a part is on the platen, and a home with its switch stuck on would lift it by the
+            # backoff, into the recoater's path, before giving up. The scale says where the platen is against the
+            # build's zero, so a switch that reads on well above it is refused before anything moves (PR 689)
+            s = self.status()
+            up_um = s["scale"] * c.scale_count_um
+            if s["home"] and s["scale_ok"] and up_um > c.home_backoff_mm * 1000.0:
+                raise RuntimeError(f"{self.name}: its home switch reads on with the platen {up_um / 1000.0:.2f} mm "
+                                   "above the build's zero by the scale: the switch or its wire. Not homed, and "
+                                   "nothing moved")
+        self._req(f"H {self._rate(c.home_speed)} {self._rate(c.home_slow)} {self._pulses(c.home_backoff_mm)}"
+                  + (" 1" if keep and c.scale else ""))
         if wait:
             t_end = time.monotonic() + 2.0 * c.travel_mm / c.home_speed + 30.0
             while self.busy():
@@ -158,13 +200,15 @@ class StepDirAxis(Axis):
         pos_mm = min(max(pos_mm, 0.0), self.cfg.travel_mm)            # the soft limits: home to the travel
         v = min(speed or self.vmax, self.vmax)
         a = accel or self.amax
-        self._req(f"M {self._pulses(pos_mm)} {self._rate(v)} {self._rate(a)}")
+        shift = self._shift_um(self.status())                       # the build's frame (a home that kept the zero)
+        self._req(f"M {self._pulses(pos_mm - shift / 1000.0)} {self._rate(v)} {self._rate(a)}")
         if wait:
             while self.busy():
                 self.sleep(0.05)
 
     def position(self) -> float:
-        return self.status()["pos"] * self.um_per_pulse / 1000.0
+        s = self.status()
+        return (s["pos"] * self.um_per_pulse + self._shift_um(s)) / 1000.0
 
     def busy(self) -> bool:
         return bool(self.status()["busy"])
@@ -213,7 +257,7 @@ class StepDirAxis(Axis):
         if not self.cfg.scale:
             return None
         s = self.status()
-        return s["pos"] * self.um_per_pulse - s["scale"] * self.cfg.scale_count_um
+        return s["pos"] * self.um_per_pulse + self._shift_um(s) - s["scale"] * self.cfg.scale_count_um
 
     def close(self) -> None:
         try:
@@ -236,6 +280,9 @@ def open_piston(cfg, port: Optional[str] = None, enable: bool = True) -> StepDir
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+HOME_BACK_TRIES = 5     # the firmware's: backoffs before a home switch that is still on counts as no home
+
+
 class FakeController:
     """The firmware's behavior, on a clock (now()): trapezoidal moves, the two-pass home, ALM, the over-travel switch,
     the watchdog and a scale that lags the pulses by load / stiffness. The simulation registers it as the world's
@@ -258,6 +305,14 @@ class FakeController:
         self.ena = False
         self.err = 0
         self.scale0_um = 0.0
+        self.scale_ref = False              # the scale has a zero from a home (the firmware's scaleRef)
+        self.scale_slip = False             # ... and was unreadable long enough to have slipped since (scaleSlip)
+        self.kept = False                   # the last home kept that zero
+        self.shift = 0                      # where its switch tripped against it, scale counts
+        self.home_keep = False
+        self.keeps = True                   # False: a firmware from before PR 689 (12 status fields, H's keep ignored)
+        self.switch_stuck = False           # the home switch reads on wherever the platen is (a failed switch, its wire)
+        self.home_backs = 0
         self.move = None                    # (t0, p0, p1, rate, accel, T)
         self.home_phase = None
         self.watchdog_ms = 2000
@@ -346,7 +401,7 @@ class FakeController:
             self.ot = True
             self._halt(t, 2)
             return
-        if self.home_phase in ("fast", "slow") and self.true_um <= 0.0:
+        if self.home_phase in ("fast", "slow") and self._home_on():
             self._halt(t, 0)
             self._home_next(hit=True)
             return
@@ -374,23 +429,45 @@ class FakeController:
         elif ph == "fast":                  # ran its whole length without the switch
             self.err = 4
             self.home_phase = None
+        elif ph == "back" and self._home_on():
+            # still on the switch: the slow approach would "trip" with no edge (the firmware's HOME_BACK_TRIES)
+            self.home_backs += 1
+            if self.home_backs >= HOME_BACK_TRIES:
+                self.err = 4
+                self.home_phase = None
+            else:
+                self._start(self.posf + back, fast, fast * 10)
         elif ph == "back":
             self.home_phase = "slow"
             self._start(self.posf - 2 * back, slow, slow * 10)
         elif ph == "slow" and hit:
-            # the switch repeats to about 0.1 mm (spec sheet), 2 um at this speed (estimate)
-            self.true_um = self.rng.uniform(-1.0, 1.0)
+            # the switch trips anywhere in the band it repeats to: Config.screw.home_repeat_um, 0.10 mm by its spec
+            # sheet. (Until PR 689 this drew from +-1 um, an estimate, and so did every simulated resume: the program
+            # and its simulation agreed that a home is exact.)
+            r = 0.5 * float(getattr(self.cfg, "home_repeat_um", 2.0))
+            self.true_um = self.rng.uniform(-r, r)
             self.posf = 0.0
             self.pos = 0
             self.target = 0
             self.zero_um = self.true_um
-            self.scale0_um = self.true_um
+            if self.keeps and self.home_keep and self.scale_ref and not self.scale_slip and not self.scale_fault:
+                self.shift = int(round((self.true_um - self.scale0_um) / self.cfg.scale_count_um))
+                self.kept = True
+            else:
+                self.scale0_um = self.true_um
+                self.shift = 0
+                self.kept = False
+                self.scale_ref = not self.scale_fault
+                self.scale_slip = False
             self.homed = True
             self.home_phase = None
             self.err = 0
         elif ph == "slow":
             self.err = 4
             self.home_phase = None
+
+    def _home_on(self) -> bool:
+        return self.switch_stuck or self.true_um <= 0.0
 
     # the scale --------------------------------------------------------------------------------------------------------
     def scale_counts(self) -> int:
@@ -414,8 +491,9 @@ class FakeController:
         op = p[0]
         if op == "?":
             return (f"S {self.pos} {self.target} {int(self.move is not None or self.home_phase is not None)} "
-                    f"{int(self.homed)} {int(self.alm)} {int(self.true_um <= 0.0)} {int(self.ot)} {int(self.ena)} "
-                    f"{self.scale_counts()} {int(not self.scale_fault)} {self.err} {int(self.stages_on)}")
+                    f"{int(self.homed)} {int(self.alm)} {int(self._home_on())} {int(self.ot)} {int(self.ena)} "
+                    f"{self.scale_counts()} {int(not self.scale_fault)} {self.err} {int(self.stages_on)}"
+                    + (f" {int(self.kept)} {self.shift}" if self.keeps else ""))
         if op == "E":
             self.ena = p[1] == "1"
             if not self.ena:
@@ -448,6 +526,8 @@ class FakeController:
             return "OK"
         if op == "H":
             self._home_args = (float(p[1]), float(p[2]), int(p[3]))
+            self.home_keep = len(p) > 4 and p[4] != "0"
+            self.home_backs = 0
             self.homed = False
             self.err = 0                    # a stale watchdog or home-not-found code (issue 490 review)
             self.home_phase = "fast"

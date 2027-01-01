@@ -32,6 +32,13 @@ What is checked, all the while (Monitor):
 - GAS: in a hold and in the cool-down, the argon is shut once the lid has been open for Hold.lid_gas_s (counted over
   the hold or the cool-down), plus REACT_S; a lid opened again once that is used up, within REACT_S of opening. With the link down, or the program gone, the node shuts it once the lid
   has been open NODE_LID_GAS_S without a break (pinode.WATCHDOG_GAS), plus REACT_S.
+- FIRE, in a hold (added Dec 31, PR 689): REACT_S into a hold, emission is off and no list is running (the first
+  FIRE rule watches the commands; this one watches the laser and the card).
+- HEIGHT (PR 689): each list starts with the plate at its layer's height: layer_mm below the layer before, counted
+  from the build's first list, within HEIGHT_TOL_MM, where the plate really is (not where the stage says it is). A
+  resume's or a take-up's home must bring it back there.
+- SPREAD (PR 689): each list starts with the recoater at its right park, clear of the beam, after a stroke from the
+  left park made since the plate last moved and since the list before.
 - END: the run ends STOPPED with the heaters, the laser, the list and the stages off, and no exception escapes it.
   Then the node goes on alone for POST_S while the faults under way finish (Monitor.after): nothing heats or fires,
   and the GAS rule holds.
@@ -107,6 +114,8 @@ PROGRAMS = {                         # --program: (the file under process/, the 
 PROGRAM = "synthetic"                # set by --program (and campaign(program=...)) before the trials fork
 _PROGS = {}
 PICKUP_TOL_MM = 0.001                # a gap or an overlap longer than this counts
+HEIGHT_TOL_MM = 0.005                # the plate's true height at a list's start, against its layer's (a 30 um layer)
+PARK_TOL_MM = 0.5                    # the recoater at a park
 
 
 def program(name: str = None):
@@ -200,6 +209,13 @@ class Monitor:
         self.argon_lid_open_s = 0.0          # the longest time the argon ran with the lid open, anywhere
         self._argon_run = 0.0
         self.retry_s = None                  # the person asks for the resume again this long after RESUME_GATE
+        self.hold_t = None                   # when the hold under way began
+        self.lit_flagged = False
+        self.h_ref = None                    # (layer, the plate's true height, mm) at the build's first list
+        self.t_left = None                   # when the recoater was last at its left park
+        self.t_plate = 0.0                   # when the plate last moved
+        self.t_list = -1.0                   # when the last list started
+        self.heights = []                    # (layer, the plate off its layer's height, um) at each list's start
         self._wrap()
         clock.on_advance(self.step)
 
@@ -254,6 +270,7 @@ class Monitor:
                 self.n_faults += 1
             if kind == "fault" and data.get("held"):
                 self.hold, self.hold_lid_s, self.gas_flagged = True, 0.0, False
+                self.hold_t, self.lit_flagged = self.clock.now(), False
             if kind == "hold" and code == "RESUME":
                 self.hold = False
                 self.causes, self.cold_flagged = [], False   # the resume's SAFETY RESET: the heaters may come back
@@ -294,6 +311,37 @@ class Monitor:
                if c]
         if why:
             self.bad(f"{what} with {', '.join(why)}")
+        if stages:
+            self._bed(what)
+
+    def _plate_mm(self):
+        ax = self.w.axes["piston"]
+        return float(ax.true_um / 1000.0 if hasattr(ax, "true_um") else ax.pos)
+
+    def _recoater_mm(self):
+        ax = self.w.axes["recoater"]
+        return float(getattr(ax, "true_pos", ax.pos))
+
+    def _bed(self, what):
+        """HEIGHT and SPREAD (the module's note), as a list starts."""
+        mo, now = self.cfg.motion, self.clock.now()
+        k = self.sup._loaded[0] if self.sup._loaded is not None else None
+        if k is not None:
+            h = self._plate_mm()
+            if self.h_ref is None:
+                self.h_ref = (k, h)
+            want = self.h_ref[1] - (k - self.h_ref[0]) * self.sup.prog.layer_mm
+            self.heights.append((int(k), round((h - want) * 1e3, 2)))
+            if abs(h - want) > HEIGHT_TOL_MM:
+                self.bad(f"HEIGHT: layer {k}'s list started with the plate {(h - want) * 1e3:+.0f} um off its layer's "
+                         "height")
+        x = self._recoater_mm()
+        if abs(x - mo.stage_x(mo.park_right_x)) > PARK_TOL_MM:
+            self.bad(f"SPREAD: layer {k}'s list started with the recoater at {x:.1f} mm, not at its right park")
+        elif self.t_left is None or self.t_left < max(self.t_plate, self.t_list):
+            self.bad(f"SPREAD: layer {k}'s list started on a bed not spread since "
+                     + ("the plate moved" if self.t_plate >= self.t_list else "the list before"))
+        self.t_list = now
 
     # ------------------------------------------------------------------ the heaters' deadlines
     def _need_cold(self, t, react, why, kind):
@@ -361,6 +409,18 @@ class Monitor:
                 self.max_react["move after the lid opened"] = max(self.max_react["move after the lid opened"], late)
                 if late > REACT_S:
                     self.bad(f"{name} still moving {late:.2f} s after the lid opened")
+        mo = self.cfg.motion
+        if abs(self._recoater_mm() - mo.stage_x(mo.park_left_x)) <= PARK_TOL_MM:
+            self.t_left = t1
+        hp = self._plate_mm()
+        if abs(hp - getattr(self, "_hp", hp)) > 2e-4:
+            self.t_plate = t1
+        self._hp = hp
+        # FIRE, in a hold: nothing lit REACT_S into it
+        if (self.hold and self.hold_t is not None and t1 > self.hold_t + REACT_S and not self.lit_flagged
+                and (w.emission or w.list_busy)):
+            self.bad(("emission on" if w.emission else "a list running") + f" {t1 - self.hold_t:.1f} s into a hold")
+            self.lit_flagged = True
         # HEAT: the enable on when it must be off
         heat = io.out.get("HEAT_EN")
         for c in self.causes:
@@ -552,6 +612,7 @@ def trial(variant: str, seed: int, visits: list, out) -> dict:
                 holds=len(summ.get("holds") or []), hold_codes=[h.get("code") for h in summ.get("holds") or []],
                 t_end=round(clock.now(), 1), crash=crash or (took or {}).get("crash"),
                 take_up=took, violations=mon.violations, stats=dict(mon.stats), max_react=dict(mon.max_react),
+                height_off_um=round(max((abs(h) for _, h in mon.heights), default=0.0), 2), lists=len(mon.heights),
                 argon_lid_open_s=round(mon.argon_lid_open_s, 1))
 
 
@@ -644,9 +705,19 @@ def expected(r) -> str:
     if len(r["faults"]) != 1 or not VARIANTS[r["variant"]]["hold"]:
         return ""
     kind, _, _, state = r["faults"][0]
+    if last_dwell(r):
+        return ""
     if kind in ("lid", "estop") and state in LAYER_STATES:
         return "hold"
     return ""
+
+
+def last_dwell(r) -> bool:
+    """A lone fault in the dwell after the build's last scan: every layer is scanned, and the program ends the run
+    there by design, with nothing left to hold for (Supervisor._last_scanned; its log says PART_WHOLE). Not a
+    decision-20 miss, and counted on its own (PR 689: the T3 rerun's four "misses" were all this)."""
+    return (len(r["faults"]) == 1 and r["faults"][0][3] == "DWELL" and r["result"] == "fault"
+            and r["layers_done"] == LAYERS and not r["holds"])
 
 
 def outcome(r) -> str:
@@ -701,6 +772,7 @@ def summarize(rows) -> dict:
     return dict(program=PROGRAM, by_variant={k: dict(v) for k, v in by.items()},
                 violations=sum(len(r["violations"]) for r in rows), pickups=dict(pk),
                 decision_20_misses=misses, false_o2_faults=o2,
+                ended_in_the_last_dwell=sum(1 for r in rows if last_dwell(r)),
                 one_fault_outcomes={k: dict(v) for k, v in sorted(table.items())},
                 take_ups=dict(takeups),
                 worst_reaction_s={k: round(v, 2) for k, v in react.items()},

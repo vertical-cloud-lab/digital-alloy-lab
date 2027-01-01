@@ -19,7 +19,9 @@ module is what the generators (scan_program.py, optics_t3.py) now do about each:
 - GATE_LONG: no gate-on stretch may be longer than the bed's limit, 67.77 ms with the built-in block (0.9 of the
   shortest a board could have with JP2 open). The T3 bars' contours held the gate 292.7 ms. A contour longer than
   RUN_MAX_FRAC of the limit is now cut into runs of equal length that overlap by SEAM_OVERLAP_MM at each seam, and the
-  seams move along the contour from layer to layer (split_loop).
+  seams move along the contour from layer to layer (split_loop). No seam is closer than CORNER_CLEAR_MM to a corner:
+  a run that starts or ends within about 0.7 mm of one has the mirrors still turning when the gate switches, and its
+  end lands up to 90 um short at two thirds of the mark speed (control/program-runs.md, Dec 31).
 
 Plus the keep-out (keepout.py): the layouts keep KEEPOUT_MARGIN_MM beyond it for the lens axis' position, which is
 known only to a few tenths of a mm until the burned grid sets it (control/ftctl/fieldcal.py).
@@ -46,7 +48,8 @@ KEEPOUT_MARGIN_MM = 0.5       # layouts keep this much beyond the keep-out: the 
 RUN_MAX_FRAC = 0.8            # a contour run holds the gate on for at most this share of the bed's limit
 GATE_ON_MAX_S = 0.06777       # the built-in block's limit for every bed (xy2.default_limits, board taken as JP2 open)
 SEAM_OVERLAP_MM = 0.05        # contour runs overlap this much at each seam
-SNAP_MM = 0.1                 # a contour cut within this of a corner moves onto the corner (no sliver of a segment)
+CORNER_CLEAR_MM = 1.0         # a contour seam stays this far from every corner: the mirrors have settled after the
+                              # corner before a run's gate turns off, and a run's gate is on before the next one
 GOLDEN = (math.sqrt(5.0) - 1.0) / 2.0
 
 # Sky-writing for the XY2-100 controller (Xy2Scan(skywriting=...); PR 556), carried in each program's metadata so the
@@ -168,23 +171,41 @@ def _loop_points(segs: np.ndarray) -> np.ndarray:
     return np.array(pts, float)
 
 
+def clear_of_corners(s: float, verts: Sequence[float], P: float, clear: float = CORNER_CLEAR_MM) -> float:
+    """The arc position nearest to s (mm along a closed polyline of length P with corners at `verts`) that is at
+    least `clear` from every corner. A side shorter than 2 x clear has no such place, so a seam near it goes to the
+    nearest one on a side that has; ValueError if no side is long enough."""
+    s = s % P
+    v = sorted(float(x) % P for x in verts)
+    best = None
+    for i, a in enumerate(v):
+        b = v[i + 1] if i + 1 < len(v) else v[0] + P                # the side from this corner to the next
+        lo, hi = a + clear, b - clear
+        if hi < lo - 1e-12:
+            continue
+        for shift in (-P, 0.0, P):                                   # the nearest copy of the side round the loop
+            c = min(max(s, lo + shift), hi + shift)
+            if best is None or abs(c - s) < abs(best - s) - 1e-12:
+                best = c
+    if best is None:
+        raise ValueError(f"no side of this contour is {2 * clear:g} mm long: it has no place for a seam "
+                         f"{clear:g} mm from its corners")
+    return best % P
+
+
 def split_loop(segs: np.ndarray, n: int, overlap: float = SEAM_OVERLAP_MM, phase: float = 0.0,
-               snap: float = SNAP_MM) -> List[np.ndarray]:
-    """A closed polyline (chained segments, last end on the first start) cut into n runs of equal arc length, the
-    first starting `phase` mm along it. Each run goes on `overlap` mm past its nominal end, over the next run's start,
-    so no seam is left open; a cut within `snap` of a corner moves onto the corner. Returns n arrays of segments."""
+               clear: float = CORNER_CLEAR_MM) -> List[np.ndarray]:
+    """A closed polyline (chained segments, last end on the first start) cut into n runs of about equal arc length,
+    the first starting `phase` mm along it. Each run goes on `overlap` mm past its nominal end, over the next run's
+    start, so no seam is left open. A seam closer than `clear` to a corner moves along the contour to `clear` from it
+    (clear_of_corners), so every run starts at least `clear` before a corner and ends at least `clear` + `overlap`
+    after one: the gate switches with the mirrors on a straight line at the mark speed. Returns n arrays of
+    segments."""
     pts = _loop_points(segs)
     seg_len = np.hypot(*(pts[1:] - pts[:-1]).T)
     cum = np.r_[0.0, np.cumsum(seg_len)]
     P = float(cum[-1])
     verts = cum[:-1]                                          # arc position of each corner (the first is 0)
-
-    def snap_s(s):
-        s = s % P
-        for v in list(verts) + [P]:
-            if abs(s - v) < snap:
-                return v % P
-        return s
 
     def at(s):
         s = s % P
@@ -193,13 +214,16 @@ def split_loop(segs: np.ndarray, n: int, overlap: float = SEAM_OVERLAP_MM, phase
         return pts[i] + f * (pts[i + 1] - pts[i])
 
     Lp = P / n
-    seams = [snap_s(phase + k * Lp) for k in range(n)]           # each run starts on its seam (snapped to a corner)
+    seams = [clear_of_corners(phase + k * Lp, verts, P, clear) for k in range(n)]   # each run starts on its seam
     runs = []
     for k in range(n):
         s0 = seams[k]
-        s1 = seams[(k + 1) % n] + overlap                         # ... and ends `overlap` past the next seam, never
-        while s1 <= s0 + 1e-9:                                    # snapped, so it can't chain onto the next run
+        s1 = seams[(k + 1) % n] + overlap                         # ... and ends `overlap` past the next seam
+        while s1 <= s0 + 1e-9:
             s1 += P
+        if n > 1 and not (Lp - 2 * clear - 1e-9 <= s1 - overlap - s0 <= Lp + 2 * clear + 1e-9):
+            raise ValueError(f"run {k} of {n} would be {s1 - overlap - s0:.3f} mm for a nominal {Lp:.3f} mm: the "
+                             f"seams can't be kept {clear:g} mm from this contour's corners")
         cuts = [s0] + [v + P * m for m in (0, 1) for v in verts if s0 + 1e-9 < v + P * m < s1 - 1e-9] + [s1]
         cuts = sorted(cuts)
         q = [at(c) for c in cuts]
@@ -209,11 +233,13 @@ def split_loop(segs: np.ndarray, n: int, overlap: float = SEAM_OVERLAP_MM, phase
 
 def contour_runs(segs: np.ndarray, v_mm_s: float, polygon_delay_s: float, off_minus_on_s: float, layer: int,
                  gate_on_max_s: float = GATE_ON_MAX_S, frac: float = RUN_MAX_FRAC,
-                 overlap: float = SEAM_OVERLAP_MM) -> List[np.ndarray]:
+                 overlap: float = SEAM_OVERLAP_MM, clear: float = CORNER_CLEAR_MM) -> List[np.ndarray]:
     """One part's contour as runs that each hold the gate on for at most frac x gate_on_max_s (a run's gate-on time:
     its marks at v, a polygon delay at each corner inside it, and the laser-off minus laser-on delay). A contour that
     fits is one run, as before. Otherwise it is cut into the fewest equal runs that fit, with the seams moved along
-    the contour by the golden ratio of a run's length each layer, so no two layers in a row share a seam."""
+    the contour by the golden ratio of a run's length each layer, so no two layers in a row share a seam. A seam
+    that would fall within CORNER_CLEAR_MM of a corner is moved clear of it (split_loop), which can make a run up to
+    2 x CORNER_CLEAR_MM longer than the rest; the count of runs allows for that."""
     pts = _loop_points(segs)
     P = float(np.hypot(*(pts[1:] - pts[:-1]).T).sum())
     budget = frac * gate_on_max_s - off_minus_on_s
@@ -221,10 +247,10 @@ def contour_runs(segs: np.ndarray, v_mm_s: float, polygon_delay_s: float, off_mi
     if P / v_mm_s + corners * polygon_delay_s <= budget:
         return [segs]
     n = 2
-    while (P / n + overlap) / v_mm_s + min(corners, 3) * polygon_delay_s > budget:   # at most 3 corners in a run
-        n += 1
+    while (P / n + overlap + 2 * clear) / v_mm_s + min(corners, 3) * polygon_delay_s > budget:   # at most 3 corners
+        n += 1                                                                                   # in a run
     phase = ((layer * GOLDEN) % 1.0) * (P / n)
-    return split_loop(segs, n, overlap, phase)
+    return split_loop(segs, n, overlap, phase, clear)
 
 
 def gate_on_s(run: np.ndarray, v_mm_s: float, polygon_delay_s: float, off_minus_on_s: float) -> float:

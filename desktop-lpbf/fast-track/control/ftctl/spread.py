@@ -65,6 +65,38 @@ def bed_mask(shape: Tuple[int, int], px_mm: float, area, center_px=None, edge_mm
     return (x >= x0 + edge_mm) & (x <= x1 - edge_mm) & (y >= y0 + edge_mm) & (y <= y1 - edge_mm)
 
 
+def segs_mask(shape: Tuple[int, int], px_mm: float, area, segs, margin_mm: float = 0.5, center_px=None) -> np.ndarray:
+    """True within margin_mm of any of the vectors segs ((n, 4): x0, y0, x1, y1 in machine mm), in the frame
+    bed_mask() lays out. For a layer picked up after a hold (PR 689): what was melted before its list was cut."""
+    h, w = shape
+    out = np.zeros((h, w), bool)
+    segs = np.asarray(segs, float).reshape(-1, 4)
+    if not len(segs):
+        return out
+    if area[0] == "circle":
+        ax, ay = 0.0, 0.0
+    else:
+        ax, ay = (area[1] + area[2]) / 2.0, (area[3] + area[4]) / 2.0
+    if center_px is None:
+        r0 = (h - 1) / 2.0 + ay / px_mm
+        c0 = (w - 1) / 2.0 - ax / px_mm
+    else:
+        r0, c0 = center_px
+    L = np.hypot(segs[:, 2] - segs[:, 0], segs[:, 3] - segs[:, 1])
+    n = np.maximum(np.ceil(L / (0.5 * px_mm)).astype(int), 1) + 1      # points a vector, half a pixel apart
+    i = np.repeat(np.arange(len(segs)), n)
+    first = np.cumsum(n) - n
+    f = (np.arange(n.sum()) - first[i]) / (n[i] - 1)
+    x = segs[i, 0] + f * (segs[i, 2] - segs[i, 0])
+    y = segs[i, 1] + f * (segs[i, 3] - segs[i, 1])
+    cols = np.rint(c0 + x / px_mm).astype(int)
+    rows = np.rint(r0 - y / px_mm).astype(int)
+    ok = (rows >= 0) & (rows < h) & (cols >= 0) & (cols < w)
+    out[rows[ok], cols[ok]] = True
+    r = int(math.ceil(margin_mm / px_mm))
+    return _box(out.astype(float), r) > 0 if r > 0 else out
+
+
 def frame_shape(area, px_mm: float, margin_mm: float = 3.0) -> Tuple[int, int]:
     if area[0] == "circle":
         w = h = area[1] + 2 * margin_mm
@@ -98,15 +130,26 @@ def _flatten(img: np.ndarray, mask: np.ndarray) -> np.ndarray:
     return img / fit - 1.0
 
 
-def check(img: np.ndarray, cfg, area, center_px=None) -> dict:
+def check(img: np.ndarray, cfg, area, center_px=None, skip: Optional[np.ndarray] = None) -> dict:
     """The frame of a fresh spread against the pass marks. cfg: Config.spread. Returns the areas (mm2), the pixel
-    counts, ok (both under their marks) and what failed."""
+    counts, ok (both under their marks) and what failed.
+
+    skip (segs_mask): pixels left out of the bed. A layer picked up after a hold is spread again at the same height
+    (PR 689), and the part of it melted before the cut then lies about 25 um under the blade, less than a grain of
+    the 20-63 um powder: the blade leaves it bare, and it is smooth metal in the frame. That is not a short dose."""
     img = np.asarray(img, dtype=np.float64)
     if img.ndim == 3:                                   # RGB: the luma
         img = img @ np.array([0.299, 0.587, 0.114])[: img.shape[2]]
     px = cfg.px_mm
     mask = bed_mask(img.shape, px, area, cfg.center_px if center_px is None else center_px, cfg.edge_mm)
+    skipped = 0
+    if skip is not None:
+        skipped = int((mask & skip).sum())
+        mask = mask & ~skip
     n_bed = int(mask.sum())
+    if n_bed < 100 and skipped:                         # all of it was melted before the cut: nothing to judge
+        return dict(bump_mm2=0.0, bare_mm2=0.0, bed_mm2=round(n_bed * px * px, 1), sigma=0.0, texture=0.0,
+                    skipped_mm2=round(skipped * px * px, 1), fails=[], ok=True)
     if n_bed < 100:
         raise ValueError(f"spread check: the bed covers {n_bed} pixels of the {img.shape} frame: set "
                          "Config.spread.px_mm and center_px from a frame of the bare plate")
@@ -124,6 +167,8 @@ def check(img: np.ndarray, cfg, area, center_px=None) -> dict:
     a_px = px * px
     out = dict(bump_mm2=round(float(bumps.sum()) * a_px, 4), bare_mm2=round(float(bare.sum()) * a_px, 4),
                bed_mm2=round(n_bed * a_px, 1), sigma=round(sig, 5), texture=round(tex_med, 5))
+    if skip is not None:
+        out["skipped_mm2"] = round(skipped * a_px, 1)
     fails = []
     if out["bump_mm2"] > cfg.bump_max_mm2:
         fails.append("bumps")
@@ -140,10 +185,13 @@ def check(img: np.ndarray, cfg, area, center_px=None) -> dict:
     return out
 
 
-def synthetic_frame(area, cfg, defect: Optional[str] = None, seed: int = 0, margin_mm: float = 3.0) -> np.ndarray:
+def synthetic_frame(area, cfg, defect: Optional[str] = None, seed: int = 0, margin_mm: float = 3.0,
+                    melted=None) -> np.ndarray:
     """A frame of a fresh spread at cfg.px_mm for the simulation: powder speckle (12 % a pixel, estimate) under a ring
     light that falls off 15 % to the edge, the well's top around it. defect 'bump': a curled edge 2 x 0.4 mm, its glint
-    and its shadow; 'bare': a smooth patch 3 mm across, brighter than the powder."""
+    and its shadow; 'bare': a smooth patch 3 mm across, brighter than the powder. melted ((n, 4) vectors in machine
+    mm): a layer spread again at the same height after its list was cut, where the blade leaves what was melted
+    bare (check()'s note): smooth and bright along those vectors."""
     rng = np.random.default_rng(seed)
     px = cfg.px_mm
     h, w = frame_shape(area, px, margin_mm)
@@ -152,6 +200,9 @@ def synthetic_frame(area, cfg, defect: Optional[str] = None, seed: int = 0, marg
     yn, xn = (rows - h / 2.0) / (h / 2.0), (cols - w / 2.0) / (w / 2.0)
     illum = 1.0 - 0.15 * (xn * xn + yn * yn) / 2.0 + 0.04 * xn
     img = np.where(mask, 0.5 * illum * (1.0 + 0.12 * rng.standard_normal((h, w))), 0.2 * illum)
+    if melted is not None and len(melted):
+        solid = segs_mask((h, w), px, area, melted, margin_mm=0.1) & mask
+        img = np.where(solid, 0.7 * illum * (1.0 + 0.01 * rng.standard_normal((h, w))), img)
     if defect is not None:
         inner = bed_mask((h, w), px, area, None, 4.0)
         rr, cc = np.nonzero(inner)

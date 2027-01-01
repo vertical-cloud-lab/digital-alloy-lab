@@ -1,7 +1,7 @@
 program,layers,marks,hatch_turned,longest_on_ms,longest_on_layer,slowest_mm_s,max_W,shortest_mark_mm,zero_length_marks,marks_under_50um,longest_mark_mm,max_cmds_layer,rtc4_list_max,max_energy_J_layer,lit_polylines_below_floor,longest_still_exposure_us,card_check_layers_failed
 build_first_coupons_15mm.npz,500,138456,0,35.2,0,800.0,255.0,0.0604,0,0,9.4,1286,4000,320.0,0,0,0
 build_t3_three_bars_11mm.npz,366,811753,403462,292.7,0,800.0,255.0,0.0,114,1485,103.84,12606,4000,8412.4,820,260,0
-build_t3_two_bars_11mm.npz,366,534014,0,50.26,45,800.0,255.0,0.05,0,2,62.51,7784,4000,5597.9,0,0,0
+build_t3_two_bars_11mm.npz,366,534014,0,50.69,0,800.0,255.0,0.0601,0,0,62.51,7784,4000,5597.9,0,0,0
 rung1_bare_plate.npz,1,14,0,40.25,0,250.0,300.0,10.0,0,0,10.0,68,4000,47.6,0,0,0
 rung1_bare_plate_over300W.npz,1,4,0,40.25,0,250.0,400.0,10.0,0,0,10.0,28,4000,30.4,0,0,0
 rung2_single_tracks.npz,1,15,0,14.77,0,620.0,255.0,9.0,0,0,9.0,72,4000,25.4,0,0,0

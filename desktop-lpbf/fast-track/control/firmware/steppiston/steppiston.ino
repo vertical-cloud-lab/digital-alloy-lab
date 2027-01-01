@@ -12,24 +12,38 @@
 //   - which way ALM works: its opto output closed on alarm pulls the input low (ALM_ACTIVE_LOW 1); set the driver's
 //     position-error alarm limit with StepperOnline's tuning software;
 //   - DIR_SIGN so that a positive move raises the platen, and SCALE_SIGN so the scale counts up with it;
-//   - each switch's level at the pin (24 V PNP through 22k / 3.3k: about 3.1 V) and HOME_ACTIVE_HIGH;
-//   - STAGES_ON (pin 8): 3.0 V with K8 in, 0 V with it out (the E-stop pressed, or STAGES ON not yet pressed), and
-//     that a move stops and homed clears when the E-stop goes in.
+//   - each switch's level at the pin (24 V PNP through 24k / 3.0k: about 2.7 V at 24.0 V) and HOME_ACTIVE_HIGH;
+//   - STAGES_ON (pin 8): about 2.6 V with K8 in, 0 V with it out (the E-stop pressed, or STAGES ON not yet
+//     pressed), and that a move stops and homed clears when the E-stop goes in;
+//   - the 24 V supply's setting. The dividers keep every pin at or under 3.3 V with the supply anywhere in its
+//     24-28 V adjustment and read high at 24 V (tests/test_input_dividers.py); the pins are 3.3 V only.
 //
-// Wiring (io-list.csv M-20 to M-27):
+// Wiring (io-list.csv M-20 to M-27, and M-30 for STAGES_ON; the driver's 24 V is M-31):
 //   pin 2 STEP, pin 3 DIR, pin 4 ENA  -> 74AHCT125 (5 V) -> CL42T PUL+, DIR+, ENA+ (PUL-, DIR-, ENA- to the buffer's 0 V)
 //   pin 5 ALM   <- CL42T ALM+ (ALM- to 0 V), input pull-up
-//   pin 6 HOME  <- the bottom inductive switch (DW-AS-623-M8-001, PNP NO, 24 V) through 22k / 3.3k
+//   pin 6 HOME  <- the bottom inductive switch (DW-AS-623-M8-001, PNP NO, 24 V) through 24k / 3.0k (1 %), with
+//                  10k in series with the pin (it limits the current into the pin while the Teensy has no power)
 //   pin 7 OT    <- the top (over-travel) switch, the same way
 //   pins 10 CSn, 13 CLK, 12 DO <- the AS5311 adapter board's SSI (3.3 V supply)
 //   pin 8 STAGES_ON <- the stages' contactor K8's aux NO 13-14 (PR 675's wire list, wiring/README.md §3.10: T9, the
-//                      piston cable's core 3, the E-stop's 24 V) through 4.7k / 680R: 3.0 V with K8 in. An open
-//                      contact or an unplugged cable reads 0 V, the same as K8 out.
+//                      piston cable's core 3, the E-stop's 24 V) through 5.1k / 620R (1 %) and 10k in series with
+//                      the pin: 2.6 V with K8 in. An open contact or an unplugged cable reads 0 V, the same as
+//                      K8 out.
 //
 // The safety chain doesn't pass through here: this only stops its own pulses (on ALM, on the over-travel switch,
 // on STAGES_ON falling, or when the PC goes quiet in a move). K8 takes the driver's 24 V away itself; STAGES_ON is
 // read so that a move this program held can't run on the moment STAGES ON is pressed, and so the PC knows the
 // position is gone (it clears homed; the PC homes both stages again).
+//
+// A home in the middle of a build (H with a fourth argument of 1; PR 689). The home switch repeats to 0.10 mm, over
+// three layers, so a second home must not move the build's zero. The scale is on this board's 3.3 V and reads
+// through a K8 drop: at the switch the pulses are zeroed as always, but the scale's zero from the first home stands
+// if the scale has been read without a gap over SCALE_GAP_MS since then. The status line's last two fields say so
+// (kept) and give the switch's shift against that zero in scale counts; the PC adds the shift to its moves. After a
+// reset of this board, or a gap in the scale's readings, the zero is gone: kept is 0 and the PC ends the build.
+// Check on the bench: home, pull K8 (the E-stop), press STAGES ON, home with keep: kept 1 and a shift under 0.1 mm.
+// And: with the platen wound down by hand onto its bottom stop, a home still ends at the switch's edge; with the
+// home input held high (the switch's wire pulled to 24 V through its divider), a home ends with "home not found".
 
 #include <Arduino.h>
 
@@ -69,6 +83,32 @@ uint32_t watchdogMs = 2000, lastCmdMs = 0;
 int32_t scaleAbs = 0, scaleZero = 0;
 int lastRaw = -1;
 bool scaleOk = false;
+// The scale's zero across homes (PR 689). The home switch repeats to 0.10 mm (its spec sheet), which is three 30 um
+// layers; the scale repeats to a count. So a home in the middle of a build (H with a fourth argument, 1) keeps the
+// scale's zero from the build's first home and latches where the switch tripped this time against it (homeShift,
+// counts). The PC adds that to its moves (hw/stepdir.py), and the platen comes back to the height it was at.
+// The scale runs off the Teensy's 3.3 V, not K8, so its count lives through an E-stop. It is lost if the Teensy
+// resets, or if the scale was unreadable for SCALE_GAP_MS in one go (scaleSlip: at 10 mm/s the platen moves 0.2 mm
+// in that, and the 2 mm pole pairs unwrap up to 1 mm between reads). Then the home zeroes the scale and says so
+// (kept 0), and the PC decides.
+#define SCALE_GAP_MS 20
+// The slow approach of a home must start off the switch, or its "trip" is no edge at all. A platen that began more
+// than the backoff below the edge (it can sink to the bottom stop unpowered), or a switch stuck on, used to be zeroed
+// where it stood (PR 689, found by running this file on a PC: tests/test_steppiston_host.py). Now the backoff is
+// repeated until the switch lets go, HOME_BACK_TRIES times at most, and a switch still on after that is no home
+// (E_NO_HOME).
+#define HOME_BACK_TRIES 5
+int homeBacks = 0;
+// The home input must read on for HOME_TICKS timer ticks in a row (50 us: under 0.1 um of travel at the fast
+// speed) before it counts. One reading was enough before, so a single spike on the wire during the slow approach
+// ended the home there, up to the backoff above the switch's edge, and the build's zero with it (PR 689; the wire
+// runs beside the motor's in the piston cable, into a divider of a few kilohms).
+#define HOME_TICKS 5
+volatile uint8_t homeSeen = 0;
+bool scaleRef = false, scaleSlip = false, scaleKept = false, homeKeep = false;
+int32_t homeShift = 0;
+uint32_t scaleBadMs = 0;
+bool scaleBad = false;
 char line[96];
 int lineLen = 0;
 
@@ -94,7 +134,10 @@ void tick() {
   if (!stagesOn()) { stopNow(E_POWER); return; }       // K8 out: the driver has no power; hold nothing for later
   if (almActive()) { almLatched = true; stopNow(E_ALM); return; }
   if (dir > 0 && otActive()) { otLatched = true; stopNow(E_OT); return; }
-  if (dir < 0 && (homePhase == H_FAST || homePhase == H_SLOW) && homeActive()) { homeHit = true; stopNow(E_NONE); return; }
+  if (dir < 0 && (homePhase == H_FAST || homePhase == H_SLOW)) {
+    if (!homeActive()) homeSeen = 0;
+    else if (++homeSeen >= HOME_TICKS) { homeSeen = 0; homeHit = true; stopNow(E_NONE); return; }
+  }
   int32_t remaining = (target - pos) * dir;
   if (remaining <= 0) { moving = false; vel = 0.0f; return; }
   const float dt = TICK_US * 1e-6f;
@@ -147,7 +190,12 @@ static void readScale() {
   bool ocf = d & (1 << 5), cof = d & (1 << 4), lin = d & (1 << 3), inc = d & (1 << 2), dec = d & (1 << 1);
   bool parityOk = (__builtin_popcount(d >> 1) & 1) == (d & 1);
   scaleOk = ocf && !cof && !lin && !(inc && dec) && parityOk;
-  if (!scaleOk) return;
+  if (!scaleOk) {
+    if (!scaleBad) { scaleBad = true; scaleBadMs = millis(); }
+    else if (millis() - scaleBadMs > SCALE_GAP_MS) scaleSlip = true;   // its count may have slipped a pole pair
+    return;
+  }
+  scaleBad = false;
   if (lastRaw >= 0) {
     int delta = raw - lastRaw;
     if (delta > 2048) delta -= 4096;
@@ -155,6 +203,14 @@ static void readScale() {
     scaleAbs += SCALE_SIGN * delta;
   }
   lastRaw = raw;
+}
+
+static bool homeOnAtRest() {  // from loop(), with the platen still: HOME_TICKS readings a tick apart, all on
+  for (int i = 0; i < HOME_TICKS; i++) {
+    if (!homeActive()) return false;
+    delayMicroseconds(TICK_US);
+  }
+  return true;
 }
 
 static void homeStep() {      // the two-pass home: down fast to the switch, up by the backoff, down slow, zero
@@ -170,6 +226,11 @@ static void homeStep() {      // the two-pass home: down fast to the switch, up 
     homePhase = H_BACK;
     startMove(p + homeBack, homeFast, homeFast * 10.0f);
   } else if (homePhase == H_BACK) {
+    if (homeOnAtRest()) {               // still on the switch: back off again, or give up (HOME_BACK_TRIES)
+      if (++homeBacks >= HOME_BACK_TRIES) { err = E_NO_HOME; homePhase = H_IDLE; return; }
+      startMove(p + homeBack, homeFast, homeFast * 10.0f);
+      return;
+    }
     homePhase = H_SLOW;
     startMove(p - 2 * homeBack, homeSlow, homeSlow * 10.0f);
   } else if (homePhase == H_SLOW) {
@@ -177,7 +238,17 @@ static void homeStep() {      // the two-pass home: down fast to the switch, up 
     noInterrupts();
     pos = 0; target = 0;
     interrupts();
-    scaleZero = scaleAbs;
+    readScale();
+    if (homeKeep && scaleRef && !scaleSlip && scaleOk) {
+      homeShift = scaleAbs - scaleZero;   // where the switch tripped this time, against the scale's zero
+      scaleKept = true;
+    } else {
+      scaleZero = scaleAbs;               // a new zero: the build's first home, or the old one was lost
+      homeShift = 0;
+      scaleKept = false;
+      scaleRef = scaleOk;
+      scaleSlip = false;
+    }
     homed = true;
     err = E_NONE;
     homePhase = H_IDLE;
@@ -188,17 +259,18 @@ static void reply(const char *s) { Serial.println(s); }
 
 static void handle(char *cmd) {
   char op = cmd[0];
-  long a = 0, b = 0, c = 0;
-  int n = sscanf(cmd + 1, "%ld %ld %ld", &a, &b, &c);
-  char out[120];
+  long a = 0, b = 0, c = 0, d = 0;
+  int n = sscanf(cmd + 1, "%ld %ld %ld %ld", &a, &b, &c, &d);
+  char out[140];
   if (op == '?') {
     readScale();                  // fresh, not up to 0.5 ms old: the lag is read against this pos (issue 490 review)
     noInterrupts();
     int32_t p = pos, t = target;
     bool busy = moving || homePhase != H_IDLE;
     interrupts();
-    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d %d", (long)p, (long)t, busy, homed,
-             almLatched, homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err, stagesOn());
+    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d %d %d %ld", (long)p, (long)t, busy, homed,
+             almLatched, homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err, stagesOn(),
+             scaleKept, (long)homeShift);
     reply(out);
   } else if (op == 'E' && n >= 1) {
     setEnable(a != 0);
@@ -227,17 +299,21 @@ static void handle(char *cmd) {
     if (homePhase != H_IDLE) { reply("ER homing"); return; }
     startMove((int32_t)a, (float)b, (float)c);
     reply("OK");
-  } else if (op == 'H' && n == 3) {
+  } else if (op == 'H' && (n == 3 || n == 4)) {
     homeFast = a; homeSlow = b; homeBack = c;
+    homeKeep = (n == 4 && d != 0);      // 1: a home in the middle of a build keeps the scale's zero (see scaleRef)
     homed = false;
     err = E_NONE;                 // a stale watchdog or home-not-found code (issue 490 review)
     homeHit = false;
+    homeBacks = 0;
+    homeSeen = 0;
     homePhase = H_FAST;
     noInterrupts();
     int32_t p = pos;
     interrupts();
-    startMove(p - 200000, homeFast, homeFast * 10.0f);     // 200 mm at 1 um a pulse: past any stroke
-    if (homeActive()) { noInterrupts(); homeHit = true; stopNow(E_NONE); interrupts(); }
+    // 200 mm at 1 um a pulse: past any stroke. A platen already on the switch is seen by tick() within HOME_TICKS,
+    // long before the first pulse (20 ms at V_MIN)
+    startMove(p - 200000, homeFast, homeFast * 10.0f);
     reply("OK");
   } else {
     err = E_BAD;
@@ -252,7 +328,7 @@ void setup() {
   pinMode(PIN_ALM, INPUT_PULLUP);
   pinMode(PIN_HOME, INPUT);
   pinMode(PIN_OT, INPUT);
-  pinMode(PIN_STAGES, INPUT);                          // the divider's 680R holds it low with K8's contact open
+  pinMode(PIN_STAGES, INPUT);                          // the divider's 620R holds it low with K8's contact open
   pinMode(PIN_CSN, OUTPUT);
   pinMode(PIN_CLK, OUTPUT);
   pinMode(PIN_DO, INPUT);
