@@ -1,0 +1,1466 @@
+{
+ "four_post_braced_front_g5": {
+  "gantry": "four_post_braced_front_g5",
+  "n_parts": 601,
+  "new_parts": [
+   "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+   "Brace pivots (portal diagonal, front, left end)",
+   "Brace pivot screws (portal diagonal, front, left end)",
+   "Brace pivot T-nuts (portal diagonal, front, left end)",
+   "Brace pivots (portal diagonal, front, right end)",
+   "Brace pivot screws (portal diagonal, front, right end)",
+   "Brace pivot T-nuts (portal diagonal, front, right end)",
+   "Brace pivots (portal diagonal, back, left end)",
+   "Brace pivot screws (portal diagonal, back, left end)",
+   "Brace pivot T-nuts (portal diagonal, back, left end)",
+   "Brace pivots (portal diagonal, back, right end)",
+   "Brace pivot screws (portal diagonal, back, right end)",
+   "Brace pivot T-nuts (portal diagonal, back, right end)"
+  ],
+  "diagonals": [
+   {
+    "side": "front",
+    "z_left_axis": -240.0,
+    "z_right_axis": 140.0,
+    "y": -150.85,
+    "face_points": [
+     [
+      -265.5,
+      -150.85,
+      -223.56
+     ],
+     [
+      209.5,
+      -150.85,
+      123.56
+     ]
+    ],
+    "centre_line_between_faces_mm": 588.31,
+    "angle_from_horizontal_deg": 36.16,
+    "pins": [
+     [
+      -243.0,
+      -150.85,
+      -207.12
+     ],
+     [
+      187.0,
+      -150.85,
+      107.12
+     ]
+    ],
+    "square_cut_length_mm": 487.6
+   },
+   {
+    "side": "back",
+    "z_left_axis": 185.0,
+    "z_right_axis": 255.0,
+    "y": 178.35,
+    "face_points": [
+     [
+      -265.5,
+      178.35,
+      188.03
+     ],
+     [
+      209.5,
+      178.35,
+      251.97
+     ]
+    ],
+    "centre_line_between_faces_mm": 479.28,
+    "angle_from_horizontal_deg": 7.67,
+    "pins": [
+     [
+      -243.0,
+      178.35,
+      191.06
+     ],
+     [
+      187.0,
+      178.35,
+      248.94
+     ]
+    ],
+    "square_cut_length_mm": 388.9
+   }
+  ],
+  "clashes": [
+   {
+    "a": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "volume_mm3": 1073.8
+   }
+  ],
+  "contacts": [
+   {
+    "a": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, left end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, right end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, back, left end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, back, right end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, left end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, left end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, right end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, right end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, back, left end)",
+    "b": "Brace pivot T-nuts (portal diagonal, back, left end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, back, right end)",
+    "b": "Brace pivot T-nuts (portal diagonal, back, right end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   }
+  ],
+  "nearest": [
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 4.6
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "gap_mm": 11.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "gap_mm": 12.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 13.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 13.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "gap_mm": 14.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Poured-in-place door gasket",
+    "gap_mm": 16.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Poured-in-place door gasket",
+    "gap_mm": 17.9
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Concealed hinges SCE-3918SS (2)",
+    "gap_mm": 19.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 21.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 25.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Concealed hinges' L-pins (2)",
+    "gap_mm": 25.3
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 28.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door ground stud, 1/4 in.",
+    "gap_mm": 28.7
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "gap_mm": 30.2
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Gantry uprights",
+    "gap_mm": 31.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "gap_mm": 32.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 32.1
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "T-slot base and support rails",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Concealed hinges' L-pins (2)",
+    "gap_mm": 33.2
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "gap_mm": 34.6
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Light port ring and window (MK-21, MON3)",
+    "gap_mm": 36.1
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "gap_mm": 38.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "T-slot base and support rails",
+    "gap_mm": 40.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door label, 2 x 3 in. (inside)",
+    "gap_mm": 40.1
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "gap_mm": 41.9
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Concealed hinges' screws (4)",
+    "gap_mm": 43.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 44.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "gap_mm": 46.3
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 47.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 49.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "Brace pivots: 80/20 14014 (12), both ends of the side diagonals and the back knee braces and the portal diagonals [the side diagonals' and back knees' only]",
+    "gap_mm": 49.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "gap_mm": 49.8
+   }
+  ],
+  "wiegmann": {
+   "body_nearest": {
+    "tub 5": 19.1,
+    "hinge 10": 21.0,
+    "hinge 12": 32.3,
+    "hinge 11": 34.0,
+    "clamps 36": 61.1,
+    "clamps 32": 70.4
+   },
+   "lid_gap_by_angle_deg": {
+    "0": 12.8,
+    "10": 7.9,
+    "20": 2.1,
+    "21": 1.5,
+    "24": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "45": 0.0,
+    "60": 0.0,
+    "76": 0.0,
+    "90": 0.0,
+    "100": 2.4
+   },
+   "lid_first_contact_deg": 23,
+   "note": "the lid swings about its continuous hinge; MK-10c's check stops it at 24.5 deg (the hasp against MK-10c), 21 needed"
+  },
+  "front_gap": [
+   {
+    "at": "box left wall",
+    "x": -229.3,
+    "top_z": -178.5,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 340.7
+   },
+   {
+    "at": "plate",
+    "x": 0.0,
+    "top_z": -11.0,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 173.1
+   },
+   {
+    "at": "box right wall",
+    "x": 173.3,
+    "top_z": 115.7,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 46.4
+   }
+  ],
+  "runtime_s": 120
+ },
+ "four_post_braced_front_g5b": {
+  "gantry": "four_post_braced_front_g5b",
+  "n_parts": 604,
+  "new_parts": [
+   "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+   "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+   "Back knee brace screws (g5b): M8 x 16 SHCS and 8.51 mm washers (4)",
+   "Back knee brace T-nuts (g5b): 13049 in the posts (2), 13025 in the beam (2)",
+   "Brace pivots (portal diagonal, front, left end)",
+   "Brace pivot screws (portal diagonal, front, left end)",
+   "Brace pivot T-nuts (portal diagonal, front, left end)",
+   "Brace pivots (portal diagonal, front, right end)",
+   "Brace pivot screws (portal diagonal, front, right end)",
+   "Brace pivot T-nuts (portal diagonal, front, right end)"
+  ],
+  "diagonals": [
+   {
+    "side": "front",
+    "z_left_axis": -240.0,
+    "z_right_axis": 140.0,
+    "y": -150.85,
+    "face_points": [
+     [
+      -265.5,
+      -150.85,
+      -223.56
+     ],
+     [
+      209.5,
+      -150.85,
+      123.56
+     ]
+    ],
+    "centre_line_between_faces_mm": 588.31,
+    "angle_from_horizontal_deg": 36.16,
+    "pins": [
+     [
+      -243.0,
+      -150.85,
+      -207.12
+     ],
+     [
+      187.0,
+      -150.85,
+      107.12
+     ]
+    ],
+    "square_cut_length_mm": 487.6
+   }
+  ],
+  "clashes": [
+   {
+    "a": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "b": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "volume_mm3": 1073.8
+   }
+  ],
+  "contacts": [
+   {
+    "a": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, left end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, right end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Back knee brace screws (g5b): M8 x 16 SHCS and 8.51 mm washers (4)",
+    "b": "Back knee brace T-nuts (g5b): 13049 in the posts (2), 13025 in the beam (2)",
+    "volume_mm3": 1321.1,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, left end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, left end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, right end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, right end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   }
+  ],
+  "nearest": [
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "Gantry cross-beam (clamped at the head height)",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "Scan-head flange plate (MK-09)",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "Flange-to-beam angle brackets (MK-09)",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 4.6
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "gap_mm": 11.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "gap_mm": 12.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "gap_mm": 14.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 28.4
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 28.5
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "Head-plate top flange on both cross-beams (MK-09)",
+    "gap_mm": 30.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "gap_mm": 30.2
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Gantry uprights",
+    "gap_mm": 31.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "gap_mm": 32.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 32.1
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "T-slot base and support rails",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "gap_mm": 34.6
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Light port ring and window (MK-21, MON3)",
+    "gap_mm": 36.1
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "Head far-side support plate, between both cross-beams (MK-09)",
+    "gap_mm": 38.3
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "gap_mm": 38.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "T-slot base and support rails",
+    "gap_mm": 40.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "gap_mm": 41.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 44.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "gap_mm": 46.3
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 47.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 49.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5b): 80/20 30-2570 45 degree supports, 320 mm (2)",
+    "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "gap_mm": 49.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "gap_mm": 49.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "gap_mm": 50.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "gap_mm": 50.7
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "gap_mm": 50.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "gap_mm": 50.8
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
+    "gap_mm": 51.2
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 53.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5b): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "gap_mm": 54.2
+   }
+  ],
+  "wiegmann": {
+   "body_nearest": {
+    "tub 5": 28.4,
+    "clamps 36": 61.1,
+    "clamps 32": 70.4,
+    "hinge 10": 77.9,
+    "clamps 33": 79.3,
+    "feet 0": 84.6
+   },
+   "lid_gap_by_angle_deg": {
+    "0": 63.9,
+    "10": 60.4,
+    "20": 55.0,
+    "21": 54.4,
+    "24": 52.3,
+    "25": 51.6,
+    "30": 47.8,
+    "45": 32.6,
+    "60": 11.1,
+    "76": 0.0,
+    "90": 0.0,
+    "100": 15.4
+   },
+   "lid_first_contact_deg": 67,
+   "note": "the lid swings about its continuous hinge; MK-10c's check stops it at 24.5 deg (the hasp against MK-10c), 21 needed"
+  },
+  "front_gap": [
+   {
+    "at": "box left wall",
+    "x": -229.3,
+    "top_z": -178.5,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 340.7
+   },
+   {
+    "at": "plate",
+    "x": 0.0,
+    "top_z": -11.0,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 173.1
+   },
+   {
+    "at": "box right wall",
+    "x": 173.3,
+    "top_z": 115.7,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 46.4
+   }
+  ],
+  "runtime_s": 113
+ },
+ "four_post_braced_front_g5c": {
+  "gantry": "four_post_braced_front_g5c",
+  "n_parts": 604,
+  "new_parts": [
+   "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+   "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+   "Back knee brace screws (g5c): M8 x 16 SHCS and 8.51 mm washers (2)",
+   "Back knee brace T-nuts (g5c): 13049 in the posts (1), 13025 in the beam (1)",
+   "Brace pivots (portal diagonal, front, left end)",
+   "Brace pivot screws (portal diagonal, front, left end)",
+   "Brace pivot T-nuts (portal diagonal, front, left end)",
+   "Brace pivots (portal diagonal, front, right end)",
+   "Brace pivot screws (portal diagonal, front, right end)",
+   "Brace pivot T-nuts (portal diagonal, front, right end)"
+  ],
+  "diagonals": [
+   {
+    "side": "front",
+    "z_left_axis": 140.0,
+    "z_right_axis": -240.0,
+    "y": -150.85,
+    "face_points": [
+     [
+      -265.5,
+      -150.85,
+      123.56
+     ],
+     [
+      209.5,
+      -150.85,
+      -223.56
+     ]
+    ],
+    "centre_line_between_faces_mm": 588.31,
+    "angle_from_horizontal_deg": -36.16,
+    "pins": [
+     [
+      -243.0,
+      -150.85,
+      107.12
+     ],
+     [
+      187.0,
+      -150.85,
+      -207.12
+     ]
+    ],
+    "square_cut_length_mm": 487.6
+   }
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, left end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, right end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Back knee brace screws (g5c): M8 x 16 SHCS and 8.51 mm washers (2)",
+    "b": "Back knee brace T-nuts (g5c): 13049 in the posts (1), 13025 in the beam (1)",
+    "volume_mm3": 660.6,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, left end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, left end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, right end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, right end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   }
+  ],
+  "nearest": [
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Gantry cross-beam (clamped at the head height)",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 4.6
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "gap_mm": 11.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "gap_mm": 14.4
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "gap_mm": 21.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 28.4
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 28.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "gap_mm": 29.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Gantry uprights",
+    "gap_mm": 31.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 32.1
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "T-slot base and support rails",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "gap_mm": 34.6
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Head far-side support plate, between both cross-beams (MK-09)",
+    "gap_mm": 38.3
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "gap_mm": 38.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "T-slot base and support rails",
+    "gap_mm": 40.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Scan-head flange plate (MK-09)",
+    "gap_mm": 40.4
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "gap_mm": 41.9
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
+    "gap_mm": 43.3
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 44.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "gap_mm": 46.3
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 47.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 49.0
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "gap_mm": 49.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "gap_mm": 49.9
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Head-plate top flange on both cross-beams (MK-09)",
+    "gap_mm": 50.3
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "gap_mm": 50.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "gap_mm": 50.7
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "gap_mm": 50.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "gap_mm": 50.8
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Flange-to-beam angle brackets (MK-09)",
+    "gap_mm": 52.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 53.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "gap_mm": 54.2
+   },
+   {
+    "new": "Gantry knee braces, back (g5c): 80/20 30-2570 45 degree supports, 320 mm (1)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 54.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5c): 1 in the front portal, 30-3030 cut square, on 14014 pivots",
+    "part": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "gap_mm": 55.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+    "gap_mm": 56.4
+   }
+  ],
+  "wiegmann": {
+   "body_nearest": {
+    "tub 5": 28.4,
+    "clamps 31": 61.1,
+    "clamps 27": 70.4,
+    "hinge 10": 77.9,
+    "clamps 28": 79.3,
+    "feet 4": 84.6
+   },
+   "lid_gap_by_angle_deg": {
+    "0": 63.9,
+    "10": 60.4,
+    "20": 55.0,
+    "21": 54.4,
+    "24": 52.3,
+    "25": 51.6,
+    "30": 47.8,
+    "45": 32.6,
+    "60": 11.1,
+    "76": 0.0,
+    "90": 0.0,
+    "100": 15.4
+   },
+   "lid_first_contact_deg": 67,
+   "note": "the lid swings about its continuous hinge; MK-10c's check stops it at 24.5 deg (the hasp against MK-10c), 21 needed"
+  },
+  "front_gap": [
+   {
+    "at": "box left wall",
+    "x": -229.3,
+    "top_z": 115.7,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 46.4
+   },
+   {
+    "at": "plate",
+    "x": 0.0,
+    "top_z": -51.9,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 214.0
+   },
+   {
+    "at": "box right wall",
+    "x": 173.3,
+    "top_z": -178.5,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 340.7
+   }
+  ],
+  "runtime_s": 273
+ },
+ "four_post_braced_front_g5m": {
+  "gantry": "four_post_braced_front_g5m",
+  "n_parts": 601,
+  "new_parts": [
+   "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+   "Brace pivots (portal diagonal, front, left end)",
+   "Brace pivot screws (portal diagonal, front, left end)",
+   "Brace pivot T-nuts (portal diagonal, front, left end)",
+   "Brace pivots (portal diagonal, front, right end)",
+   "Brace pivot screws (portal diagonal, front, right end)",
+   "Brace pivot T-nuts (portal diagonal, front, right end)",
+   "Brace pivots (portal diagonal, back, left end)",
+   "Brace pivot screws (portal diagonal, back, left end)",
+   "Brace pivot T-nuts (portal diagonal, back, left end)",
+   "Brace pivots (portal diagonal, back, right end)",
+   "Brace pivot screws (portal diagonal, back, right end)",
+   "Brace pivot T-nuts (portal diagonal, back, right end)"
+  ],
+  "diagonals": [
+   {
+    "side": "front",
+    "z_left_axis": 140.0,
+    "z_right_axis": -240.0,
+    "y": -150.85,
+    "face_points": [
+     [
+      -265.5,
+      -150.85,
+      123.56
+     ],
+     [
+      209.5,
+      -150.85,
+      -223.56
+     ]
+    ],
+    "centre_line_between_faces_mm": 588.31,
+    "angle_from_horizontal_deg": -36.16,
+    "pins": [
+     [
+      -243.0,
+      -150.85,
+      107.12
+     ],
+     [
+      187.0,
+      -150.85,
+      -207.12
+     ]
+    ],
+    "square_cut_length_mm": 487.6
+   },
+   {
+    "side": "back",
+    "z_left_axis": 185.0,
+    "z_right_axis": 255.0,
+    "y": 178.35,
+    "face_points": [
+     [
+      -265.5,
+      178.35,
+      188.03
+     ],
+     [
+      209.5,
+      178.35,
+      251.97
+     ]
+    ],
+    "centre_line_between_faces_mm": 479.28,
+    "angle_from_horizontal_deg": 7.67,
+    "pins": [
+     [
+      -243.0,
+      178.35,
+      191.06
+     ],
+     [
+      187.0,
+      178.35,
+      248.94
+     ]
+    ],
+    "square_cut_length_mm": 388.9
+   }
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, left end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, front, right end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, back, left end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "b": "Brace pivot screws (portal diagonal, back, right end)",
+    "volume_mm3": 138.0,
+    "why": "M8 into the portal diagonals' end taps (decision 18, 117 EB)"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, left end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, left end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, front, right end)",
+    "b": "Brace pivot T-nuts (portal diagonal, front, right end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, back, left end)",
+    "b": "Brace pivot T-nuts (portal diagonal, back, left end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Brace pivot screws (portal diagonal, back, right end)",
+    "b": "Brace pivot T-nuts (portal diagonal, back, right end)",
+    "volume_mm3": 141.4,
+    "why": "screws threaded into the T-nuts"
+   }
+  ],
+  "nearest": [
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "Gantry uprights",
+    "gap_mm": 0.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 4.6
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "gap_mm": 11.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 13.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 13.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "gap_mm": 14.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Poured-in-place door gasket",
+    "gap_mm": 16.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Poured-in-place door gasket",
+    "gap_mm": 17.9
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Concealed hinges SCE-3918SS (2)",
+    "gap_mm": 19.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "gap_mm": 21.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 21.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 25.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Concealed hinges' L-pins (2)",
+    "gap_mm": 25.3
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "gap_mm": 28.4
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door ground stud, 1/4 in.",
+    "gap_mm": 28.7
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "gap_mm": 29.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Gantry uprights",
+    "gap_mm": 31.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 32.1
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "T-slot base and support rails",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "gap_mm": 32.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, left end)",
+    "part": "Concealed hinges' L-pins (2)",
+    "gap_mm": 33.2
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "gap_mm": 34.6
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "gap_mm": 38.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "T-slot base and support rails",
+    "gap_mm": 40.0
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Box door label, 2 x 3 in. (inside)",
+    "gap_mm": 40.1
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "gap_mm": 41.9
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
+    "gap_mm": 43.3
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Concealed hinges' screws (4)",
+    "gap_mm": 43.5
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, left end)",
+    "part": "Box door (the lid): window bore, camera port",
+    "gap_mm": 44.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "gap_mm": 46.3
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "gap_mm": 47.5
+   },
+   {
+    "new": "Gantry portal diagonals (decision 18, g5m): 1 in the front portal, 1 in the back, 30-3030 cut square, on 14014 pivots",
+    "part": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+    "gap_mm": 49.0
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "Brace pivots: 80/20 14014 (12), both ends of the side diagonals and the back knee braces and the portal diagonals [the side diagonals' and back knees' only]",
+    "gap_mm": 49.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, back, right end)",
+    "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "gap_mm": 49.8
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "gap_mm": 49.9
+   },
+   {
+    "new": "Brace pivots (portal diagonal, front, right end)",
+    "part": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "gap_mm": 50.5
+   }
+  ],
+  "wiegmann": {
+   "body_nearest": {
+    "tub 5": 19.1,
+    "hinge 10": 21.0,
+    "hinge 12": 32.3,
+    "hinge 11": 34.0,
+    "clamps 31": 61.1,
+    "clamps 27": 70.4
+   },
+   "lid_gap_by_angle_deg": {
+    "0": 12.8,
+    "10": 7.9,
+    "20": 2.1,
+    "21": 1.5,
+    "24": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "45": 0.0,
+    "60": 0.0,
+    "76": 0.0,
+    "90": 0.0,
+    "100": 2.4
+   },
+   "lid_first_contact_deg": 23,
+   "note": "the lid swings about its continuous hinge; MK-10c's check stops it at 24.5 deg (the hasp against MK-10c), 21 needed"
+  },
+  "front_gap": [
+   {
+    "at": "box left wall",
+    "x": -229.3,
+    "top_z": 115.7,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 46.4
+   },
+   {
+    "at": "plate",
+    "x": 0.0,
+    "top_z": -51.9,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 214.0
+   },
+   {
+    "at": "box right wall",
+    "x": 173.3,
+    "top_z": -178.5,
+    "rim_z": 162.1,
+    "below_rim_by_mm": 340.7
+   }
+  ],
+  "runtime_s": 269
+ }
+}

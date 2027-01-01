@@ -173,7 +173,21 @@ P = dict(
                                   # axis (world mm, FT-1 frame), as the FEA's VARIANTS (analysis/fea/ft_joints.py, round 3)
         "four_post_braced_front_g4": (("front", 160.0, 285.0), ("front", -240.0, 140.0), ("back", 185.0, 275.0)),
         "four_post_braced_front_g4b": (("front", -240.0, 140.0), ("back", 185.0, 255.0)),   # the back one's right end
+        # decision 18 (Sterling, Dec 31; drawn Jan 1): g4b's two diagonals on 80/20 14014 pivots at both ends, cut square
+        # and tapped M8 in 117 EB like the side diagonals (shop/braces/README.md). As drawn, the front one meets the lid
+        # switch on the box's front wall and the back one stops the Wiegmann's lid at 22 to 23 degrees. g5m: g5 with the
+        # front one mirrored (high on the left post, clear of the lid switch): decision 18 on the Jan 4 list. g5b: the
+        # front one only, with both back knees 80/20 30-2570 (the left one then touches MK-09); g5c: the front one
+        # mirrored, the back right knee a 30-2570, the back left one as drawn (stiffer, and the lid swings free)
+        "four_post_braced_front_g5": (("front", -240.0, 140.0), ("back", 185.0, 255.0)),
+        "four_post_braced_front_g5m": (("front", 140.0, -240.0), ("back", 185.0, 255.0)),
+        "four_post_braced_front_g5b": (("front", -240.0, 140.0),),
+        "four_post_braced_front_g5c": (("front", 140.0, -240.0),),
     },                            # 20 mm lower than the FEA's (275): it grazed the back right knee brace (joints worker)
+    knee_back_support={           # the back knees that are 80/20 45 degree supports, (left, right): the long edge (mm);
+        "four_post_braced_front_g5b": (320.0, 320.0),       # None: the 120 mm pivoted knee as drawn. 320 = 30-2570
+        "four_post_braced_front_g5c": (None, 320.0),
+    },
     post=45.0, front_post_gap=25.0, knee=120.0,   # post size; front posts this far in front of the front rail; knee brace
     knee_front=80.0,              # front knee braces ("four_post_braced_front"): clear of the collimator
     head_flange=83.0, head_gussets_y=(-10.0, 40.0, 90.0),   # MK-09's top flange depth (-x) on both beams, gusset positions
@@ -976,10 +990,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                                                       # FT-1V's beam (10 before: their legs stood 20 proud)
     four = P["gantry"].startswith("four_post")
     g4s = ("four_post_braced_front_g4", "four_post_braced_front_g4b")   # g3 + portal diagonals (round 3 joint FEA)
+    g5s = tuple(f"four_post_braced_front_g5{v}" for v in ("", "m", "b", "c"))   # decision 18: portal diagonals
     front_braced = P["gantry"] in ("four_post_braced_front", "four_post_braced_front_g2", "four_post_braced_front_g3",
-                                   *g4s)
-    g2 = P["gantry"] in ("four_post_braced_front_g2", "four_post_braced_front_g3", *g4s)
-    g3 = P["gantry"] in ("four_post_braced_front_g3", *g4s)   # g2 + a support plate on the head's far face (FEA on g2)
+                                   *g4s, *g5s)
+    g2 = P["gantry"] in ("four_post_braced_front_g2", "four_post_braced_front_g3", *g4s, *g5s)
+    g3 = P["gantry"] in ("four_post_braced_front_g3", *g4s, *g5s)   # g2 + a support plate on the head's far face (FEA on g2)
+    ksup = P["knee_back_support"].get(P["gantry"], (None, None))   # decision 18: back knees as 45 degree supports
+    n_kp = sum(k is None for k in ksup)                             # the back knees still pivoted (120 mm)
     hp = P["post"] / 2 if four else h                 # post half-width
     y_f = ry[0] - h - P["front_post_gap"] - hp        # front posts: in front of the front rail, on foot brackets
     if four:
@@ -1010,16 +1027,37 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             br.append(pivoted((x, y_f + hp, z_up_top - 30.0 - dd_), (0, 1, 0), (0, 0, 1), 45,   # #364: the left one lower
                               (x, ry[1] - hp, z_rail_top + 30.0), (0, -1, 0), (0, 0, 1), 45, (1, 0, 0)))
         kb = P["knee"]                                # knee braces at the back, in the back frame's plane: 30-3030
-        for x, s_ in ((ux[0] + hp, 1), (ux[1] - hp, -1)):
-            br.append(pivoted((x, ry[1], z_beam - h - kb), (s_, 0, 0), (0, 0, 1), 45,
-                              (x + s_ * kb, ry[1], z_beam - h), (0, 0, -1), (1, 0, 0), 30, (0, 1, 0)))
-        add("Gantry braces: a diagonal per side, two knee braces at the back", comp(br), C["tslot"], "E4", "frame")
-        add("Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces", comp(pv[0]),
+        for (x, s_), k_ in zip(((ux[0] + hp, 1), (ux[1] - hp, -1)), ksup):
+            if k_ is None:                            # (g5b, g5c: 30-2570s instead, drawn with the front ones)
+                br.append(pivoted((x, ry[1], z_beam - h - kb), (s_, 0, 0), (0, 0, 1), 45,
+                                  (x + s_ * kb, ry[1], z_beam - h), (0, 0, -1), (1, 0, 0), 30, (0, 1, 0)))
+        add("Gantry braces: a diagonal per side" + {2: ", two knee braces at the back", 1: ", a knee brace at the back"
+                                                     + (" left" if ksup[0] is None else " right"), 0: ""}[n_kp],
+            comp(br), C["tslot"], "E4", "frame")
+        n_sd = len(pv[0])                             # pivots so far: the side diagonals' and the back knees'
+        pd5 = []                                      # decision 18: the portal diagonals on 14014 pivots
+        if P["gantry"] in g5s:
+            for side, zl, zr in P["portal_diag"][P["gantry"]]:     # z on the post axes; the pivots on the posts' inner
+                yd = y_f if side == "front" else ry[1]             # faces (13129 T-nuts), ends cut square, pin axis y
+                zx = lambda x: zl + (x - ux[0]) / (ux[1] - ux[0]) * (zr - zl)
+                pd5.append(pivoted((ux[0] + hp, yd, zx(ux[0] + hp)), (1, 0, 0), (0, 0, 1), 45,
+                                   (ux[1] - hp, yd, zx(ux[1] - hp)), (-1, 0, 0), (0, 0, 1), 45, (0, 1, 0)))
+        n_pv = len(pv[0])
+        n_beam = n_kp                                 # the back knees' beam ends: 13117 T-nuts in the 30 back beam
+        add(f"Brace pivots: 80/20 14014 ({n_pv}), both ends of the side diagonals"
+            + {2: " and the back knee braces", 1: " and the back knee brace", 0: ""}[n_kp]
+            + (" and the portal diagonals" if pd5 else ""), comp(pv[0]),
             C["alu_dark"], "E4", "frame")
-        add("Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+        add(f"Brace pivot screws: M8 x 25 SHCS into the braces' end taps ({n_pv}), M6 SHCS into the faces' T-nuts ({n_pv})",
             comp(pv[1]), C["ss_dark"], "E4", "frame")
-        add("Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)", comp(pv[2]), C["ss_dark"],
-            "E4", "frame")
+        add(f"Brace pivot T-nuts: 13129 in the 45 posts ({n_pv - n_beam}), 13117 in the back beam ({n_beam})",
+            comp(pv[2]), C["ss_dark"], "E4", "frame")
+        if pd5:
+            nf = sum(s == "front" for s, _, _ in P["portal_diag"][P["gantry"]])
+            add(f"Gantry portal diagonals (decision 18, {P['gantry'][-3:].lstrip('_')}): {nf} in the front portal"
+                + (", 1 in the back" if len(pd5) > nf else "") + ", 30-3030 cut square, on 14014 pivots", comp(pd5),
+                C["tslot"], "E4", "frame")
+        assert n_pv == n_sd + 2 * len(pd5)
         if front_braced:                              # FEA 4c addendum: the front portal racked in x (43 Hz)
             # #350: 80/20's 45 degree support 30-2565 (160 mm long edge, screwed square into both members' slots),
             # not an 80 mm mitred brace with no fastening (too short for two 14014s). Its centreline ends 91.9 mm from
@@ -1032,6 +1070,25 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 fk.append(b_)
                 fs.extend(s2_ + w2_)
                 fn.extend(n2_)
+            if n_kp < 2:                              # decision 18, the stiffer layouts: back knees as 80/20 30-2570s
+                bk, bs, bn = [], [], []               # (320 mm long edge), the same end detail as the front ones
+                for (x0_, s_), k_ in zip(((ux[0] + hp, 1), (ux[1] - hp, -1)), ksup):
+                    if k_ is None:
+                        continue
+                    kf2 = (k_ - 30.0) / math.sqrt(2)
+                    b_, s2_, w2_, n2_ = EFT.support_45((x0_, ry[1], z_beam - h - kf2), (s_, 0, 0), (0, 0, 1),
+                                                       (x0_ + s_ * kf2, ry[1], z_beam - h), (0, 0, -1), (1, 0, 0),
+                                                       (0, 1, 0))
+                    bk.append(b_)
+                    bs.extend(s2_ + w2_)
+                    bn.extend(n2_)
+                nk, g5_ = len(bk), P["gantry"][-3:]
+                add(f"Gantry knee braces, back ({g5_}): 80/20 30-2570 45 degree supports, 320 mm ({nk})", comp(bk),
+                    C["tslot"], "E4", "frame")
+                add(f"Back knee brace screws ({g5_}): M8 x 16 SHCS and 8.51 mm washers ({2 * nk})", comp(bs),
+                    C["ss_dark"], "E4", "frame")
+                add(f"Back knee brace T-nuts ({g5_}): 13049 in the posts ({nk}), 13025 in the beam ({nk})", comp(bn),
+                    C["ss_dark"], "E4", "frame")
             add("Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)", comp(fk), C["tslot"], "E4", "frame")
             add("Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)", comp(fs), C["ss_dark"], "E4", "frame")
             add("Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)", comp(fn), C["ss_dark"], "E4",

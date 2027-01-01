@@ -2,8 +2,8 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 387 lines, about $21,110 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
-- Not in the carts: 36 conditional lines ($8,890), 92 on hold ($10,340), 8 with no orderable part yet ($360, estimates), 40 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
+- **To buy: 387 lines, about $21,270 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- Not in the carts: 35 conditional lines ($8,830), 92 on hold ($10,340), 8 with no orderable part yet ($360, estimates), 41 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
 - Stock, price and lead: 358 of the lines to buy were re-read on Dec 29-31; 6 carry audit 8's read of Dec 28-29; 23 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
@@ -13,7 +13,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Digi-Key](#digi-key) | 83 | $3,674 | Jan 4 |
 | [AutomationDirect](#automationdirect) | 49 | $3,129 | Jan 4 |
 | [McMaster-Carr](#mcmaster-carr) | 34 | $1,937 | Jan 4 |
-| [80/20 Inc.](#8020-inc) | 15 | $1,553 | Jan 4 |
+| [80/20 Inc.](#8020-inc) | 15 | $1,709 | Jan 4 |
 | [Brennan Industries](#brennan-industries) | 10 | $1,499 | Jan 4 |
 | [Boss Laser](#boss-laser) | 2 | $997 | Jan 4 |
 | [Swagelok](#swagelok) | 9 | $703 | Jan 4 |
@@ -78,29 +78,28 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 
 ## 80/20 Inc.
 
-15 lines, about $1,553.
+15 lines, about $1,709.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
 | [30-2565](https://8020.net/30-2565.html) | 10 | $27 | $272 | Jan 4 | S1 frame (S1a) | 80/20 30-2565 45 degree support, 30-3030, 160 mm long, with 2 x M8 x 16 SHCS, 2 x 8.51 mm… `L074` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
-| [13129](https://8020.net/13129.html) | 22 | $1.20 | $26 | Jan 4 | S1 frame (S1a) | 80/20 13129 M6 standard drop-in T-nut, 45 series `L075` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [13129](https://8020.net/13129.html) | 26 | $1.20 | $31 | Jan 4 | S1 frame (S1a) | 80/20 13129 M6 standard drop-in T-nut, 45 series `L075` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [30-4336](https://8020.net/30-4336.html) | 4 | $11.20 | $45 | Jan 4 | S1 frame (S1a) | 80/20 30-4336 tall gusseted inside corner bracket, 30 series, 4 hole (no fasteners) `L076` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
 | [30-4302](https://8020.net/30-4302.html) | 58 | $5.20 | $304 | Jan 4 | cabinet wiring (S1w) | 80/20 30-4302 30 series 2-hole inside corner bracket (tie bars to the uprights) `L077` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [13117](https://8020.net/13117.html) | 138 | $1.30 | $179 | Jan 4 | cabinet wiring (S1w) | 80/20 13117 30 series M6 standard drop-in T-nut `L078` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
-| [30-3030](https://8020.net/30-3030.html) | 12520 | $0.02 | $225 | Jan 4 | cabinet wiring (S1w) | 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: 30 pieces for the scan-head fram… `L079` | In stock; 8020.net shipping page: 2-5 processing days cut-to-length;… (80/20's product page (plain GET, JSON-LD), Jan 1) |
-| [30-3030 cut charge](https://8020.net/30-3030.html) | 30 | $3 | $90 | Jan 4 | cabinet wiring (S1w) | 80/20 cut charge, 30-3030 cut to length (one cut a piece: stand uprights and tie bars) `L080` | In stock; 8020.net shipping page: 2-5 processing days cut-to-length;… (80/20's product page (plain GET, JSON-LD), Jan 1) |
-| [14014](https://8020.net/14014.html) | 8 | $31 | $250 | Jan 4 | S1 frame (S1a) | 80/20 14014 pivot joint, 30 series, 2 hole (die-cast zinc), no fasteners `L081` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [30-3030](https://8020.net/30-3030.html) | 13396 | $0.02 | $241 | Jan 4 | cabinet wiring (S1w) | 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: 32 pieces for the scan-head fram… `L079` | In stock; 8020.net shipping page: 2-5 processing days cut-to-length;… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [30-3030 cut charge](https://8020.net/30-3030.html) | 32 | $3 | $96 | Jan 4 | cabinet wiring (S1w) | 80/20 cut charge, 30-3030 cut to length (one cut a piece, 32 pieces) `L080` | In stock; 8020.net shipping page: 2-5 processing days cut-to-length;… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [14014](https://8020.net/14014.html) | 12 | $31 | $375 | Jan 4 | S1 frame (S1a) | 80/20 14014 pivot joint, 30 series, 2 hole (die-cast zinc), no fasteners: the side diagon… `L081` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [45-4545](https://8020.net/45-4545.html) | 2729 | $0.04 | $110 | Jan 4 | S1 frame (S1a) | 80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20: gantry posts 2 x 778.2… `L082` | InStock; 8020.net shipping page: 2-5 processing days cut-to-length; 7… (the seller's page (structured data), Dec 29) |
 | [45-4545 cut charge](https://8020.net/45-4545.html) | 4 | $3 | $12 | Jan 4 | S1 frame (S1a) | 80/20 cut charge, 45-4545 cut to length (one cut a post) `L083` | InStock; 8020.net shipping page: 2-5 processing days cut-to-length; 7… (the seller's page (structured data), Dec 29) |
-| [11-6518](https://8020.net/11-6518.html) | 8 | $0.61 | $5 | Jan 4 | S1 frame (S1a) | M6 x 18 mm socket head cap screw (80/20 11-6518), the pivots on the 45 posts `L084` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
-| [11-8525](https://8020.net/11-8525.html) | 10 | $0.61 | $6 | Jan 4 | S1 frame (S1a) | M8 x 25 socket head cap screw (80/20 11-8525), the pivots into the braces' end taps `L085` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [11-6518](https://8020.net/11-6518.html) | 12 | $0.61 | $7 | Jan 4 | S1 frame (S1a) | M6 x 18 mm socket head cap screw (80/20 11-6518), the pivots' bases (12) `L084` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
+| [11-8525](https://8020.net/11-8525.html) | 14 | $0.61 | $9 | Jan 4 | S1 frame (S1a) | M8 x 25 socket head cap screw (80/20 11-8525), the pivots into the braces' end taps `L085` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [75-3595](https://8020.net/75-3595.html) | 4 | $1.90 | $8 | Jan 4 | S1 frame (S1a) | 80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-in T-nut (13117 clas… `L086` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [13049](https://8020.net/13049.html) | 4 | $2.70 | $11 | Jan 4 | S1 frame (S1a) | 80/20 13049 M8 self-aligning slide-in T-nut, 45 series `L087` | In stock; 8020.net shipping page: 2-5 processing days for parts-only… (80/20's product page (plain GET, JSON-LD), Jan 1) |
 | [13115](https://8020.net/13115.html) | 7 | $1.30 | $9 | Jan 4 | S1 frame (S1a) | 80/20 13115 M5 standard drop-in T-nut, 30 series (the loop clamps) `L088` | InStock; 8020.net shipping page: 2-5 processing days for parts-only o… (the seller's page (structured data), Dec 29) |
 
 Not in this cart yet:
 
-- **ONLY IF** `M14-DIAGONALS` 30-3030 (2 pieces, about 1,200 mm in al… x 1 (about $60): The frame's two portal diagonals, on the same 80/20 order: about 1.2 m of 30-30…. Decision 18 (Jan 4; the sheet recommends adding them). Then the two lengths and end cuts from the frame model into shop/frame_cut_list.py (PORTAL_DIAGONALS_MM is empty). If the joints are angled, 80/20's pivot brackets may be needed in place of the 30-4302s.
 - **HOLD** `S1-DECK-CLAMPS` 30-3030 (300 mm) + 2 x 30-4302 + 4 x 75… x 1 (about $26): Deck hold-down for S1: a 30-3030 cross-bar cut to about 300 mm (one cut) across…. A choice of clamp or bar (the bar is named here). Check the bar's height over the deck clears the recoater and stage in S1.
 
 ## Additive Plus

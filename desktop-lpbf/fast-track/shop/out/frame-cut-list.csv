@@ -7,6 +7,8 @@ profile,group,piece,qty,cut_length_mm,modeled_mm,end_taps_in_117_EB,note
 30-3030,Scan-head frame,"side diagonal, left",1,389.5,389.5,"M8 x 1.25, both ends",the bill of materials rounds it to 389.6
 30-3030,Scan-head frame,"side diagonal, right",1,439.8,439.8,"M8 x 1.25, both ends",
 30-3030,Scan-head frame,back knee brace,2,61.1,61.1,"M8 x 1.25, both ends (tap through)",two 31.75 mm taps meet in a 61 mm piece
+30-3030,Scan-head frame,"portal diagonal, front",1,487.6,487.6,"M8 x 1.25, both ends","decision 18: cut square, on 80/20 14014 pivots at both ends (it runs up to the left post, clear of the lid switch)"
+30-3030,Scan-head frame,"portal diagonal, back",1,388.9,388.9,"M8 x 1.25, both ends","decision 18: cut square, on 80/20 14014 pivots at both ends"
 30-3030,Cabinet table,front leg,2,369.9,369.9,"M8 x 1.25, bottom end",
 30-3030,Cabinet table,cross-bar,1,688.0,688.0,,the cabinet's bottom bolts to it
 30-3030,Cabinet table,"side rail, long",1,197.1,197.1,,

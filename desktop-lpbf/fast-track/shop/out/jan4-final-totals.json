@@ -2,23 +2,23 @@
  "lines": 575,
  "count": {
   "BUY": 387,
-  "ONLY IF": 36,
+  "ONLY IF": 35,
   "HOLD": 92,
   "PICK": 8,
-  "DROP": 40,
+  "DROP": 41,
   "STOCK": 12
  },
  "goods_usd": {
-  "BUY": 21110.98,
-  "ONLY IF": 8886.59,
+  "BUY": 21267.35,
+  "ONLY IF": 8826.59,
   "HOLD": 10343.52,
   "PICK": 361.0,
-  "DROP": 5298.18,
+  "DROP": 5358.18,
   "STOCK": 0
  },
  "carts": 57,
  "a8_new_lines": 39,
- "ops": 478,
+ "ops": 485,
  "live_reads": 465,
  "buy_reread_today": 358,
  "buy_read_by_audit8": 6,
@@ -26,7 +26,7 @@
  "buy_no_seller": 0,
  "by_vendor": {
   "117 EB (made here)": 30.0,
-  "80/20 Inc.": 1552.57,
+  "80/20 Inc.": 1708.94,
   "Alcobra Metals": 41.9,
   "AutomationDirect": 3128.84,
   "Bambu Lab": 23.99,
