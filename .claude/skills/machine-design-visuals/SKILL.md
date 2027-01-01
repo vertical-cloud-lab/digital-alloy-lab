@@ -8,15 +8,11 @@ description: Plans and runs the design checks on a machine or apparatus before p
 A design on paper goes wrong in a few predictable ways: a number computed from an older version of the design,
 a pass mark chosen after the result was in, a single calculation nobody cross-checked, a modeling shortcut that
 hid the failure, and an estimate reported as if it were measured. Each step below guards against one of these.
-Most of it was learned on one machine ([example-lpbf.md](example-lpbf.md)), so treat it as a checklist to
-adapt, not settled practice.
-
-**Not for:** troubleshooting equipment that exists (work from its measurements and logs), planning a room or
-work cell, or rendering finished CAD with no question attached.
+The reply leads with the go/no-go and the changes, because the owner acts on those; the working backs them up
+in a file. Most of it was learned on one machine ([example-lpbf.md](example-lpbf.md)), so treat it as a
+checklist to adapt, not settled practice.
 
 ## Workflow
-
-Copy this into your notes and tick it off:
 
 ```
 - [ ] 1. Requirements and worst cases written down, each input with its source
@@ -25,7 +21,7 @@ Copy this into your notes and tick it off:
 - [ ] 4. Pass criteria written before computing
 - [ ] 5. Cheapest checks first; a second route for every number a decision rests on
 - [ ] 6. Every check re-run on the current parameters
-- [ ] 7. Report: verdict per check, estimates labeled, what wasn't checked, what to measure at first use
+- [ ] 7. Reply: the go/no-go and the changes first, then only what they rest on; full results in a file
 ```
 
 ### 1. Requirements and worst cases
@@ -42,8 +38,7 @@ Copy this into your notes and tick it off:
 ### 2. One parameter source
 
 - Keep every dimension, material and setting in one file or parametric model. Every analysis, table and
-  picture reads it; none keeps its own copy of a number. Typed-in copies go stale silently: in the example,
-  a flow model kept drawing an outlet at its old end after a redesign.
+  picture reads it; none keeps its own copy of a number. Typed-in copies go stale silently.
 - Stamp each result with the version or hash of the parameters it used. A result with no stamp, or an older
   one, is stale until re-run.
 - When the design changes, diff the parameter files, not only the changelog. Changelogs leave things out.
@@ -74,10 +69,9 @@ pictures last, from checks that already pass.
   result tends to move to meet it.
 - Keep the criteria in the parameter source and let the script compute each verdict from result and
   criterion. A typed-in PASS goes stale after a change, just like a typed-in number.
-- Turn vague requirements into checks with thresholds: "nothing collides" becomes "no two bodies closer than
-  1.5 mm at any frame of any motion"; "safe to touch" becomes "outer skin at or below 60 C at steady state".
-- A criterion borrowed from the literature must fit your material and regime. In the example, a published
-  keyhole threshold did not hold for the alloy in use.
+- Turn vague requirements into checks with thresholds: "safe to touch" becomes "outer skin at or below 60 C at
+  steady state".
+- A criterion borrowed from the literature must fit your material and regime (in the example, one didn't).
 
 ### 5. Cheapest first, and a second route for what matters
 
@@ -88,30 +82,34 @@ pictures last, from checks that already pass.
 - Modeling shortcuts err in a known direction. Rigid or bonded joints raise natural frequencies; fixed
   displacements hide parts lifting off their seals; soft contacts hide sliding. Near a limit, run the less
   flattering version too.
-- Loads need sources as much as geometry does. In the example, a guessed blade load turned out to be tens to
-  hundreds of times the measured one, so it became a jam load instead of a sizing load.
+- Loads need sources as much as geometry does (in the example, a guessed load was tens to hundreds of times
+  the measured one).
 - Report a result only after every case behind it has finished; label partial results as partial.
 
 ### 6. Re-run everything after a change
 
-Keep one script that runs every check in order from the parameter source, and run it after each change. A
-change in one place moves numbers elsewhere; in the example, a full re-run found a safety factor that had
-dropped from 18 to 5.8 and a deflection that had crossed its limit, both reported as passing. Write every
-result to a machine-readable file (JSON) so a re-run can be diffed number by number, and when you change an
-analysis script, re-run it on the previous design first and confirm the old numbers come back.
+Keep one script that runs every check in order from the parameter source, and run it after each change. A change
+in one place moves numbers elsewhere (in the example, a full re-run found two "passing" checks that had failed).
+Write every result to a machine-readable file (JSON) so a re-run can be diffed number by number, and when you
+change an analysis script, re-run it on the previous design first and confirm the old numbers come back. A fix
+or an alternative you recommend gets the same checks before you recommend it.
 
-### 7. Report
+### 7. The reply
 
-For each check give the criterion, the result and margin, how it was computed (and the second route), and
-pass, fail or marginal. Then:
+The owner acts on the go/no-go and the changes, so the reply opens with them: go, no-go or go with changes, and
+what to order or change, in priority order. Then only what they need to trust that:
 
-- the uncertain inputs and how far each could move the answer (a range or a quick sensitivity sweep);
-- which numbers are estimates; nothing is "built", "measured", "quoted" or "approved" unless it was;
-- a go/no-go and the changes in priority order;
+- each failing or marginal check in a line: the result against its criterion, and how it was computed, with
+  the second route where there is one;
+- safety points, requirements that conflict, and the uncertain inputs that could flip a verdict;
 - what was not checked, and what to measure at first use (first heat, first pressurization, first motion)
   before trusting the model.
 
-Write it for someone who hasn't seen these instructions: don't cite this skill or its reference files.
+Checks that pass with a wide margin share one line. The full results table (criterion, result, margin, method
+and verdict for every check), derivations, sensitivity sweeps and file lists go in a results file beside the
+reply, with one line pointing to it. Nothing is "built", "measured", "quoted" or "approved" unless it was;
+label estimates as estimates. Write for someone who hasn't seen these instructions: don't cite them or their
+reference files.
 
 ## Pictures that show a check
 
@@ -123,9 +121,8 @@ Write it for someone who hasn't seen these instructions: don't cite this skill o
 
 ## Environment
 
-Several heavy solvers at once can exhaust memory and kill the machine. Cap memory, run them one after another,
-and save results somewhere that outlives the machine. Limits and fixes for running on a CI runner are in
-[environment.md](environment.md).
+Heavy solvers run side by side can exhaust memory and kill the machine: cap memory, run them one at a time, and
+save results somewhere that outlives the machine ([environment.md](environment.md) has CI-runner limits).
 
 ## Reference files (optional)
 
