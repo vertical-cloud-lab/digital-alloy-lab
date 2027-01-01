@@ -2,9 +2,9 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 387 lines, about $21,270 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
-- Not in the carts: 35 conditional lines ($8,830), 92 on hold ($10,340), 8 with no orderable part yet ($360, estimates), 41 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
-- Stock, price and lead: 358 of the lines to buy were re-read on Dec 29-31; 6 carry audit 8's read of Dec 28-29; 23 have no read (made pieces, estimates and lines with no seller).
+- **To buy: 400 lines, about $21,540 of goods**, in 57 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- Not in the carts: 36 conditional lines ($8,900), 92 on hold ($10,340), 8 with no orderable part yet ($360, estimates), 41 dropped and 12 from PSC stock. Each vendor's section lists its own below the cart.
+- Stock, price and lead: 371 of the lines to buy were re-read on Dec 29-31; 6 carry audit 8's read of Dec 28-29; 23 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
 - Prices are the vendors' public prices, rounded. A link marked (search) opens the vendor's search for the part number, because no product page was read.
 
@@ -12,13 +12,13 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 |---|---:|---:|---|
 | [Digi-Key](#digi-key) | 83 | $3,674 | Jan 4 |
 | [AutomationDirect](#automationdirect) | 49 | $3,129 | Jan 4 |
-| [McMaster-Carr](#mcmaster-carr) | 34 | $1,937 | Jan 4 |
+| [McMaster-Carr](#mcmaster-carr) | 43 | $2,125 | Jan 4 |
 | [80/20 Inc.](#8020-inc) | 15 | $1,709 | Jan 4 |
 | [Brennan Industries](#brennan-industries) | 10 | $1,499 | Jan 4 |
 | [Boss Laser](#boss-laser) | 2 | $997 | Jan 4 |
+| [Speedy Metals](#speedy-metals) | 24 | $741 | Jan 4 |
 | [Swagelok](#swagelok) | 9 | $703 | Jan 4 |
 | [MSC Industrial Supply](#msc-industrial-supply) | 14 | $678 | Jan 6 |
-| [Speedy Metals](#speedy-metals) | 23 | $662 | Jan 4 |
 | [Uline](#uline) | 8 | $601 | Jan 15 |
 | [JMAC Supply](#jmac-supply) | 1 | $554 | Jan 19 |
 | [Sigma-Aldrich](#sigma-aldrich) | 1 | $355 | Jan 15 |
@@ -39,7 +39,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Harris Products](#harris-products) | 1 | $149 | Jan 8 |
 | [Jahnda](#jahnda) | 2 | $143 | Jan 6 |
 | [Thorlabs](#thorlabs) | 3 | $133 | Jan 6 |
-| [Bolt Depot](#bolt-depot) | 47 | $129 | Jan 4 |
+| [Bolt Depot](#bolt-depot) | 50 | $131 | Jan 4 |
 | [PartsSource](#partssource) | 1 | $125 | Jan 19 |
 | [CanaKit](#canakit) | 1 | $110 | Jan 7 |
 | [DENIOS](#denios) | 1 | $107 | Jan 12 |
@@ -204,7 +204,7 @@ Not in this cart yet:
 
 ## Bolt Depot
 
-47 lines, about $129.
+50 lines, about $131.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -236,6 +236,9 @@ Not in this cart yet:
 | [6417](https://boltdepot.com/Product-Details?product=6417) | 12 | $0.21 | $3 | Jan 7 | cabinet wiring (S1w) | Socket cap screw M6 x 1.0 x 12 mm, 18-8 stainless `L141` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [2966](https://boltdepot.com/Product-Details?product=2966) | 4 | $0.17 | $1 | Jan 7 | cabinet wiring (S1w) | M6 fender washer, 30 mm OD (or a 1/4 x 1-1/4 in. US fender washer), zinc plated steel `L142` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [6632](https://boltdepot.com/Product-Details?product=6632) | 7 | $0.12 | $1 | Jan 7 | S1 frame (S1a) | M5 x 0.8 x 10 mm socket button head cap screw, 18-8 stainless (ISO 7380): the loop clamps `L143` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
+| [6625](https://boltdepot.com/Product-Details?product=6625) | 4 | $0.11 | $0 | Jan 8 | S2 box and interlocks (S2a) | Socket button head cap screw M4 x 0.7 x 16 mm, 18-8 stainless (ISO 7380): each MK-10e bra… `D4-KNOB-M4X16` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Jan 1) |
+| [6401](https://boltdepot.com/Product-Details?product=6401) | 8 | $0.18 | $1 | Jan 8 | S2 box and interlocks (S2a) | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless: the two D4NS-4CF (S5-SHELL-SW) back to… `D4-KNOB-M4X35` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Jan 1) |
+| [6392](https://boltdepot.com/Product-Details?product=6392) | 4 | $0.08 | $0 | Jan 8 | S2 box and interlocks (S2a) | Socket cap screw M4 x 0.7 x 8 mm, 18-8 stainless: the two D4DS-K1 keys (L248) to the MK-1… `D4-KNOB-M4X8` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Jan 1) |
 | [4396](https://boltdepot.com/Product-Details?product=4396) | 6 | $0.11 | $1 | Jan 8 | S1 optics (S1b) | #10-24 x 5/8 in. socket button head cap screw, 18-8 stainless `L203` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [4412](https://boltdepot.com/Product-Details?product=4412) | 10 | $0.23 | $2 | Jan 8 | S1 optics (S1b) | 1/4-20 x 3/4 in. socket button head cap screw, 18-8 stainless `L204` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
 | [6644](https://boltdepot.com/Product-Details?product=6644) | 2 | $12.80 | $26 | Jan 12 | S2 box and interlocks (S2a) | M6 x 1.0 x 12 mm button head socket cap screw, 18-8 stainless (stand brackets; cabinet fe… `L215` | no stock text on the page (a price row with an Add button); not shown… (the seller's page (browser rig), Dec 29) |
@@ -640,7 +643,7 @@ Not in this cart yet:
 
 ## McMaster-Carr
 
-34 lines, about $1,937.
+43 lines, about $2,125.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -649,6 +652,10 @@ Not in this cart yet:
 | [1651T43](https://www.mcmaster.com/1651T43/) | 1 | $256 | $256 | Jan 4 | 117 EB's stock (pieces for gas pa… | 6061-T651 aluminum, 1/4 in. (±0.012 in.) x 24 x 24 in., brushed, ASTM B209 (at least 16 x… `L045` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [42015K23](https://www.mcmaster.com/42015K23/) | 1 | $96 | $96 | Jan 4 | S1 checks (S1c) | Water-flow switch, fixed set point 1 gpm (3.8 L/min) rising, resets about 0.2 gpm lower,… `L210` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [5233K44](https://www.mcmaster.com/5233K44/) | 1 | $26 | $26 | Jan 4 | Box arrival checks | Lid leak test's manometer: 10 ft of 7/16 in. ID (11.1 mm) x 5/8 in. OD clear PVC tube (Mc… `S-LEAK` | no delivery line until a length is chosen; not shown (the seller's page (browser rig), Dec 30) |
+| [8982K37 (1 ft)](https://www.mcmaster.com/products/6061-aluminum-angles/multipurpose-6061-aluminum-90-angles~~/) | 1 | $38 | $38 | Jan 6 | 117 EB's stock for the pieces mad… | 6061-T6 aluminum 90 degree angle, 2-1/2 x 2-1/2 x 1/4 in. wall, round inside corner, 1 ft… `D4-KNOB-ANGLE` |  (the seller's category table (browser rig), Jan 1) |
+| [8975K473 (1/2 ft)](https://www.mcmaster.com/products/6061-aluminum-rectangular-bars/multipurpose-6061-aluminum-bars~~/width~1-1-4/) | 1 | $7.10 | $7 | Jan 6 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum bar, 1/2 x 1-1/4 in., 1/2 ft (McMaster 8975K473): MK-10g, the switch… `D4-KNOB-BAR-FIN` |  (the seller's category table (browser rig), Jan 1) |
+| [9008K14 (1/4 ft)](https://www.mcmaster.com/products/6061-aluminum-rectangular-bars/multipurpose-6061-aluminum-bars~~/) | 1 | $5.90 | $6 | Jan 6 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum bar, 1 x 1 in., 1/4 ft (McMaster 9008K14): the two MK-10h nut blocks… `D4-KNOB-BAR-SQ` |  (the seller's category table (browser rig), Jan 1) |
+| [91746A380](https://www.mcmaster.com/products/knurled-head-thumb-screws/stainless-steel-knurled-head-thumb-screws~~/thread-size~10-32/) | 3 | $11.60 | $35 | Jan 6 | 117 EB's stock for the pieces mad… | 18-8 stainless knurled-head thumb screw, 10-32 x 2 in., head 5/8 in. across x 3/16 in. (M… `D4-KNOB-SCREW` |  (the seller's category table (browser rig), Jan 1) |
 | [50785K72](https://www.mcmaster.com/50785K72/) | 2 | $8.60 | $17 | Jan 7 | S2 full power (S2b) | Tee, brass, 1/4 NPT female on all ports, one in each dump line for a thermocouple `L225` | Delivers tomorrow (the seller's page (browser rig), read as an equal, Dec 29) |
 | [54075K443](https://www.mcmaster.com/54075K443/) | 19 | $1.20 | $23 | Jan 7 | S2 full power (S2b) | Hose, PVC, yarn-reinforced, 3/8 in. ID x 5/8 in. OD (16 mm, inside the M25 glands' 13 to… `L226` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [93285A216](https://www.mcmaster.com/93285A216) (search) | 1 | $17.70 | $18 | Jan 8 | 117 EB's stock for the pieces mad… | Set screws M4 x 0.7 x 10 mm, nylon tip, stainless, pack of 5 (lens collar onto the lens b… `L106` | Delivers tomorrow; the page shows $17.69 per pack of 5 against the li… (the seller's page (browser rig), Dec 29) |
@@ -659,6 +666,11 @@ Not in this cart yet:
 | [3190K809](https://www.mcmaster.com/3190K809) (search) | 1 | $8.70 | $9 | Jan 11 | S1 frame (S1a) | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the… `L173` | Delivers Monday (the seller's page (browser rig), Dec 29) |
 | [8077K237](https://www.mcmaster.com/8077K237/) | 1 | $173 | $173 | Jan 12 | FT-1's parts, in by first tracks… | Solenoid valve, brass, normally closed, 24 VDC, DIN connector, 1/4 NPT female, Cv 0.58 (a… `L334` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
 | [4350K47 (or equal)](https://www.mcmaster.com/4350K47/) | 1 | $149 | $149 | Jan 13 | the cooling loop, commissioned be… | Flowmeter, variable area, acrylic, 0.3-3 gpm (1.1-11.4 L/min), 3/8 in. FNPT `L202` | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) (the seller's page (browser rig), Dec 29) |
+| [91292A116](https://www.mcmaster.com/products/socket-head-screws/thread-size~m4-1/stainless-steel-socket-head-screws~~/) | 1 | $10.30 | $10 | Jan 14 | S2 box and interlocks (S2a) | 18-8 stainless socket head screw M4 x 0.7 x 10 mm, pack of 100 (McMaster 91292A116): the… `D4-KNOB-M4X10` |  (the seller's category table (browser rig), Jan 1) |
+| [90264A430](https://www.mcmaster.com/products/coupling-nuts/thread-size~10-32/coupling-nuts-3~/) | 2 | $0.58 | $1 | Jan 14 | S2 box and interlocks (S2a) | Zinc-plated steel coupling nut, 10-32 x 3/4 in. long, 5/16 in. hex (McMaster 90264A430):… `D4-KNOB-NUT` |  (the seller's category table (browser rig), Jan 1) |
+| [97161A115](https://www.mcmaster.com/products/spring-pins/diameter~2-5-mm/) | 1 | $15.70 | $16 | Jan 14 | S2 box and interlocks (S2a) | Slotted spring pin, 2.5 x 6 mm, spring steel (ISO 13337), pack of 100 (McMaster 97161A115… `D4-KNOB-PIN` |  (the seller's category table (browser rig), Jan 1) |
+| [91195A139](https://www.mcmaster.com/products/bonded-sealing-washers/) | 6 | $3.70 | $22 | Jan 14 | S2 box and interlocks (S2a) | Sealing washer for M4, 18-8 stainless bonded to silicone rubber, 3.9 mm ID x 14 mm OD x 2… `D4-KNOB-SEAL` |  (the seller's category table (browser rig), Jan 1) |
+| [90265A210](https://www.mcmaster.com/products/shoulder-screws/system-of-measurement~metric/shoulder-diameter~6-mm/stainless-steel-hex-drive-shoulder-screws~~/) | 4 | $13.20 | $53 | Jan 14 | S2 box and interlocks (S2a) | 18-8 stainless shoulder screw, 6 mm shoulder x 7 mm long, M4 x 0.7 thread (McMaster 90265… `D4-KNOB-SHOULDER` |  (the seller's category table (browser rig), Jan 1) |
 | [69925K32](https://www.mcmaster.com/69925K32/) | 1 | $12.40 | $12 | Jan 14 | S2 box and interlocks (S2a) | Bond for the Wiegmann box: a 9 in. flexible braided grounding strap, tin-plated copper, 4… `E8-BOND` | Delivers tomorrow; Delivers tomorrow (the seller's page (browser rig), Dec 30) |
 | [3592T31](https://www.mcmaster.com/3592T31/) | 10 | $2.70 | $27 | Jan 19 | FT-0 purge and heat (F0b) | 3/16 in. proof coil chain, grade 30, zinc-plated steel, 800 lb, one 10 ft length (6 ft us… `L306` | no delivery line captured on this page; not captured (the seller's page (browser rig), Dec 30) |
 | [92855A309](https://www.mcmaster.com/92855A309/) | 1 | $7.50 | $8 | Jan 20 | FT-1's parts, in by first tracks… | Low-head socket cap screw, DIN 7984, M3 x 0.5 x 8 mm, A2 (18-8) stainless, head 2.0 mm hi… `F13-LOWHEAD` | Delivers tomorrow; next day (the seller's page (browser rig; picks-b), Dec 30) |
@@ -760,6 +772,7 @@ Not in this cart yet:
 
 Nothing to buy here yet:
 
+- **ONLY IF** `D4-KNOB-T21`  x 1 (about $70): End mill, 1/2 in., square, 3 flutes, carbide for aluminum, 2 in. of flute: the…. Only if 117 EB's crib has no 1/2 in. end mill with 2 in. of flute. It would also do MK22B-BORE-EM's job, which needs 1-1/2 in.
 - **ONLY IF** `L009` luggage scale or push-pull gauge, 0.1 N… x 1 (about $18): Force gauge for the stall-force check at the capped run current. 
 - **ONLY IF** `MK22B-BORE-EM`  x 1 (about $45): End mill, 1/2 in., square, 3 flutes, carbide for aluminum, at least 1-1/2 in. o…. Only if 117 EB's crib has no fine-adjust boring head for a Ø27 bore 33 deep (MK-22b README, 'Tools on the DM-1'). Michael Keyes's call.
 - **ONLY IF** `MK22B-TORQUE`  x 1 (about $120): Torque screwdriver, adjustable, range taking 1.00 to 1.50 N·m (for example 0.8…. Only if 117 EB has none that covers 1.00 to 1.50 N·m.
@@ -947,10 +960,11 @@ Not in this cart yet:
 
 ## Speedy Metals
 
-23 lines, about $662.
+24 lines, about $741.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
+| [p-2366](https://www.speedymetals.com/p-2366-x.aspx) | 9 | $8.70 | $78 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length, 9 in.: the two MK-10e k… `D4-KNOB-BAR-2X4` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), L036's read of the same page, Dec 29) |
 | [p-2181 (12 in.)](https://www.speedymetals.com/p-2181-x.aspx) | 1 | $4.20 | $4 | Jan 4 | 117 EB's stock (pieces for S1 opt… | 6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm) `L029` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [p-2198 (24 in.)](https://www.speedymetals.com/p-2198-x.aspx) | 1 | $25 | $25 | Jan 4 | 117 EB's stock (pieces for S1 opt… | 6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30… `L030` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [p-3947 (12 in.)](https://www.speedymetals.com/p-3947-x.aspx) | 1 | $9.60 | $10 | Jan 4 | 117 EB's stock (pieces for S1 fra… | A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle,… `L031` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |

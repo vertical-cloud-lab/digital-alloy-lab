@@ -2,11 +2,11 @@
  "cap_usd": 35000,
  "paid_usd": 8498,
  "committed_usd": 850,
- "buy_usd": 21117,
+ "buy_usd": 21386,
  "hold_usd": 10194,
  "pick_usd": 361,
  "only_if_in_plan_usd": 0,
- "plan_before_charges_usd": 41020,
+ "plan_before_charges_usd": 41288,
  "shipping_usd": [
   810,
   1620
@@ -21,8 +21,8 @@
  ],
  "tariff_flagged_goods_usd": 2501,
  "plan_all_in_usd": [
-  42080,
-  43369
+  42349,
+  43638
  ],
  "supplies_usd": 4147,
  "cuts": [
@@ -97,7 +97,7 @@
   2658
  ],
  "after_recommended_usd": [
-  39422,
-  40862
+  39691,
+  41130
  ]
 }
