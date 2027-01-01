@@ -422,7 +422,11 @@ to K7 are the argon permit, the door sign, the cooling string and the loop pump.
     platen most likely stays where it is. If it does sink, it goes down, away from the recoater and from fingers in the
     well, to the screw's bottom stop: at most 20 mm on the Ø40 bed and about 85 mm on the T3, with nothing under the
     carriage but its own cables, which have slack for the full travel. **No brake or extra stop is needed.**
-  - A build stopped this way is lost: neither axis knows its position afterwards.
+  - Neither axis knows its position afterwards, so both are homed again before anything moves. The build itself is
+    not lost (PR 689): the piston's scale is on the Teensy's own 3.3 V (io-list M-26) and keeps counting through
+    the drop, so the home after it keeps the scale's zero and the plate comes back to the height its layers were
+    spread at (`control/README.md` §17.1 and §17.4). With holds on the build is held and resumed; without them it
+    ends and is taken up from its state file.
 - **No restart by itself (Dec 31: fixed in the wiring).**
   - As first drawn, K8 picked up as soon as the E-stop was turned out. The piston's Teensy runs on USB, so a move it was
     making when the E-stop went in could carry on the moment its driver had power again. A power cycle clears the
