@@ -1,0 +1,484 @@
+{
+ "made_by": "shop/mk-10e/knob.py",
+ "date": "2027-01-01",
+ "timing": {
+  "thread": "10-32 (0.794 mm a turn), 16 mm in the nut",
+  "turns_in_the_nut": 20.2,
+  "turns_the_gate_allows_before_the_slide_is_out": 1.45,
+  "turn_not_counted_the_last_thread": 1.0,
+  "turns_counted": 17.7,
+  "slide_travel_mm": {
+   "nc_contacts_open": [
+    3.0,
+    9.0
+   ],
+   "positively_open": 10.0,
+   "blade_fully_out": 15.9,
+   "knob_still_blocked_up_to": 18.3,
+   "knob_head_fully_clear": 20.4,
+   "full_travel": 30.0
+  },
+  "at_rates": [
+   {
+    "rev_per_s": 3.0,
+    "seconds": 5.9,
+    "x_the_515_ms_stop": 11.5,
+    "x_a_stop_twice_as_slow": 5.7
+   },
+   {
+    "rev_per_s": 5.0,
+    "seconds": 3.54,
+    "x_the_515_ms_stop": 6.9,
+    "x_a_stop_twice_as_slow": 3.4
+   },
+   {
+    "rev_per_s": 10.0,
+    "seconds": 1.77,
+    "x_the_515_ms_stop": 3.4,
+    "x_a_stop_twice_as_slow": 1.7
+   }
+  ],
+  "rate_that_would_use_up_the_515_ms": 34.4,
+  "not_counted": "pulling the slide the last 9 to 18 mm, lifting the knob 18.5 mm, sliding the half 5.6 mm before a seam opens past its strip; each only adds to the time",
+  "sources": {
+   "turning": "Marras, W. S. & Schoenmarklin, R. W. (1993), Dynamic capabilities of the wrist joint in industrial workers, Int. J. Industrial Ergonomics 11(3), 207-224, https://stacks.cdc.gov/view/cdc/204524: peak pronation/supination velocity 2,200 deg/s (mean). A turn of a knob needs at least two grips (the forearm turns 180 deg at most), so even at that peak a wrist gives about 3 rev/s; 5 rev/s is the design's fast person (a finger spin), 10 rev/s a check past it.",
+   "switch": "Omron D4NS datasheet (https://www.farnell.com/datasheets/35392.pdf): key models, pretravel 6 +- 3 mm, direct opening travel 10 mm min, D4DS-K1 inserted 44 to 46.5 from the back face",
+   "rule": "ISO 14119 (interlocking devices associated with guards): an interlock without guard locking is acceptable where the time to reach the hazard exceeds the machine's overall stopping time; ISO 13855 sets the approach speeds"
+  }
+ },
+ "thread": {
+  "strip_kN_new": 21.8,
+  "strip_kN_three_quarters_worn": 5.5,
+  "undercut_breaks_kN": 4.4,
+  "hand_pull_on_a_16_mm_knob_N": 200,
+  "note": "the half can't rise (the collar is 1.0 mm over its top end), so pulling the half puts no load along the knob; only a pull on the knob's head does, and it can't exceed a hand's grip on a 5/8 in. knurl"
+ },
+ "assembled": {
+  "MK-10e bracket +x": {
+   "meets": [],
+   "nearest": [
+    [
+     1.4,
+     "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+    ],
+    [
+     8.0,
+     "Surface thermocouples: beam tube, window ring (MON6)"
+    ]
+   ]
+  },
+  "MK-10k knob +x": {
+   "meets": [],
+   "nearest": [
+    [
+     4.1,
+     "Wiegmann solid 9"
+    ],
+    [
+     39.2,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ]
+   ]
+  },
+  "spring pin +x": {
+   "meets": [],
+   "nearest": [
+    [
+     41.6,
+     "Wiegmann solid 9"
+    ],
+    [
+     50.7,
+     "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+    ]
+   ]
+  },
+  "shoulder screws +x": {
+   "meets": [],
+   "nearest": [
+    [
+     50.1,
+     "Wiegmann solid 9"
+    ],
+    [
+     65.2,
+     "Wiegmann solid 7"
+    ]
+   ]
+  },
+  "MK-10f key slide +x": {
+   "meets": [],
+   "nearest": [
+    [
+     3.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     18.8,
+     "Window ring, \u00d8100 seat (MK-02)"
+    ]
+   ]
+  },
+  "D4DS-K1 key +x": {
+   "meets": [],
+   "nearest": [
+    [
+     1.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     10.1,
+     "Window retaining flange (MK-02)"
+    ]
+   ]
+  },
+  "D4NS-2CF +x": {
+   "meets": [],
+   "nearest": [
+    [
+     0.5,
+     "Wiegmann solid 9"
+    ],
+    [
+     2.9,
+     "Window ring, \u00d8100 seat (MK-02)"
+    ]
+   ]
+  },
+  "MK-10h nut block +x": {
+   "meets": [],
+   "nearest": [
+    [
+     0.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     23.7,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ]
+   ]
+  },
+  "coupling nut +x": {
+   "meets": [],
+   "nearest": [
+    [
+     1.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     36.2,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ]
+   ]
+  },
+  "MK-10e bracket +x to its half": 0.06,
+  "MK-10f slide +x to the switch": 3.05,
+  "MK-10f slide +x to the nut block": 1.55,
+  "MK-10e bracket +x to the switch": 2.0,
+  "MK-10e bracket +x to the nut block": 11.45,
+  "MK-10e bracket +x to the slide": 0.0,
+  "MK-10f slide +x over the knob's head": 0.5,
+  "D4NS-2CF +x to the fin": 0.0,
+  "MK-10e bracket -x": {
+   "meets": [],
+   "nearest": [
+    [
+     17.8,
+     "Window retaining flange (MK-02)"
+    ],
+    [
+     20.0,
+     "Window-stack screws, M3 x 12 flat head, flush (8)"
+    ]
+   ]
+  },
+  "MK-10k knob -x": {
+   "meets": [],
+   "nearest": [
+    [
+     4.1,
+     "Wiegmann solid 9"
+    ],
+    [
+     39.3,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ]
+   ]
+  },
+  "spring pin -x": {
+   "meets": [],
+   "nearest": [
+    [
+     41.6,
+     "Wiegmann solid 9"
+    ],
+    [
+     51.5,
+     "Window retaining flange (MK-02)"
+    ]
+   ]
+  },
+  "shoulder screws -x": {
+   "meets": [],
+   "nearest": [
+    [
+     50.1,
+     "Wiegmann solid 9"
+    ],
+    [
+     76.9,
+     "Wiegmann solid 8"
+    ]
+   ]
+  },
+  "MK-10f key slide -x": {
+   "meets": [],
+   "nearest": [
+    [
+     3.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     18.9,
+     "Window ring, \u00d8100 seat (MK-02)"
+    ]
+   ]
+  },
+  "D4DS-K1 key -x": {
+   "meets": [],
+   "nearest": [
+    [
+     1.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     10.1,
+     "Window retaining flange (MK-02)"
+    ]
+   ]
+  },
+  "D4NS-2CF -x": {
+   "meets": [],
+   "nearest": [
+    [
+     0.5,
+     "Wiegmann solid 9"
+    ],
+    [
+     2.9,
+     "Window ring, \u00d8100 seat (MK-02)"
+    ]
+   ]
+  },
+  "MK-10h nut block -x": {
+   "meets": [],
+   "nearest": [
+    [
+     0.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     23.7,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ]
+   ]
+  },
+  "coupling nut -x": {
+   "meets": [],
+   "nearest": [
+    [
+     1.0,
+     "Wiegmann solid 9"
+    ],
+    [
+     36.3,
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ]
+   ]
+  },
+  "MK-10e bracket -x to its half": 0.06,
+  "MK-10f slide -x to the switch": 3.05,
+  "MK-10f slide -x to the nut block": 1.55,
+  "MK-10e bracket -x to the switch": 2.0,
+  "MK-10e bracket -x to the nut block": 11.45,
+  "MK-10e bracket -x to the slide": 0.0,
+  "MK-10f slide -x over the knob's head": 0.5,
+  "D4NS-2CF -x to the fin": 0.0,
+  "MK-10g switch fin": {
+   "meets": []
+  }
+ },
+ "slide_off": {
+  "+x": {
+   "first_contact": null,
+   "free_mm": 70.0,
+   "needed_to_clear_spigots_mm": 47.4
+  },
+  "-x": {
+   "first_contact": {
+    "at_mm": 51.0,
+    "parts": [
+     "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)"
+    ]
+   },
+   "free_mm": 50.0,
+   "needed_to_clear_spigots_mm": 47.4
+  }
+ },
+ "lid": {
+  "hinge_y": 190.55,
+  "hinge_z": 143.7,
+  "first_contact": {
+   "angle_deg": 25.0,
+   "contacts": [
+    [
+     "Wiegmann solid 3",
+     "MK-10c lens collar (redraw)"
+    ]
+   ]
+  },
+  "last_free_deg": 24.5,
+  "needed_deg": 21.0,
+  "at_needed_deg_gaps": {
+   "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)": {
+    "min_mm": 27.8,
+    "nearest_on_lid": "Wiegmann solid 3"
+   },
+   "MK-10c lens collar (redraw)": {
+    "min_mm": 17.6,
+    "nearest_on_lid": "Wiegmann solid 3"
+   }
+  }
+ },
+ "access": {
+  "+x": {
+   "head_fingers": [
+    {
+     "from_deg": 0,
+     "clear": false,
+     "meets": [
+      "MK-10f key slide +x"
+     ]
+    },
+    {
+     "from_deg": 45,
+     "clear": false,
+     "meets": [
+      "MK-10f key slide +x"
+     ]
+    },
+    {
+     "from_deg": 90,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 135,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 180,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 225,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 270,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 315,
+     "clear": false,
+     "meets": [
+      "MK-10f key slide +x"
+     ]
+    }
+   ],
+   "n_free": 5,
+   "thumb_behind_the_slide_end": "clear"
+  },
+  "-x": {
+   "head_fingers": [
+    {
+     "from_deg": 0,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 45,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 90,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 135,
+     "clear": false,
+     "meets": [
+      "MK-10f key slide -x"
+     ]
+    },
+    {
+     "from_deg": 180,
+     "clear": false,
+     "meets": [
+      "MK-10f key slide -x"
+     ]
+    },
+    {
+     "from_deg": 225,
+     "clear": false,
+     "meets": [
+      "MK-10f key slide -x"
+     ]
+    },
+    {
+     "from_deg": 270,
+     "clear": true,
+     "meets": []
+    },
+    {
+     "from_deg": 315,
+     "clear": true,
+     "meets": []
+    }
+   ],
+   "n_free": 5,
+   "thumb_behind_the_slide_end": "clear"
+  }
+ },
+ "no_swap": {
+  "holes_from_the_foot_mm": {
+   "+x": [
+    35.0,
+    55.0
+   ],
+   "-x": [
+    35.0,
+    59.0
+   ]
+  },
+  "spacing_mm": {
+   "+x": 20.0,
+   "-x": 24.0
+  },
+  "brackets": "mirror images, and their two holes 20 apart (+x) and 24 apart (-x): a bracket on the wrong half meets only one of the half's holes",
+  "keys": "each key can reach only its own switch: the other switch faces the other way across the 12.7 fin",
+  "knobs_nuts_slides": "the two knobs, nuts, nut blocks and slides are the same parts: swapping them changes nothing"
+ },
+ "light": {
+  "mk10a_holes": "blind: \u00d83.3 x 4.5 deep, the point to 5.49 deep, 0.86 of the 6.35 wall left",
+  "nut_pockets": "open only downward onto the lid's unbroken top",
+  "lid_holes": "6 x M4 through the lid, each filled by its screw under its head and bonded seal (no straight line through), as MK-10c's README proposed for the switch plate"
+ },
+ "seconds": 310
+}
