@@ -1,7 +1,7 @@
 {
- "piece": "MK-10a beam tube: the seams (redraw, Dec 31)",
- "job": "job.json",
- "generated_utc": "2026-12-31 17:55 UTC",
+ "piece": "MK-10a beam tube: the knob holes and the seams (Jan 1)",
+ "job": "sim/job.json",
+ "generated_utc": "2027-01-01 07:57 UTC",
  "machine": "Haas VF-4 with an HRT210 rotary",
  "voxel_mm": 0.5,
  "grid": [
@@ -19,37 +19,256 @@
  "setups": [
   {
    "name": "R",
-   "title": "Setup R: the two seams on the VF-4, the rotary at A0 as a horizontal chuck",
+   "title": "Setup R: decision 4's four holes, then the two seams, on the VF-4's rotary",
    "gcode": "../programs/R.nc",
    "warnings": [],
-   "lines": 39,
-   "moves": 20,
+   "lines": 113,
+   "moves": 148,
    "rotary": true,
    "time_s": {
-    "feed": 87.4,
-    "rapid": 4.8,
-    "tool_changes": 3.0,
+    "feed": 110.2,
+    "rapid": 13.1,
+    "tool_changes": 12.0,
     "dwell": 0.0,
-    "a_index": 0.0,
-    "total": 95.2
+    "a_index": 5.3,
+    "total": 140.7
    },
-   "tool_changes": 1,
-   "feed_mm": 169.7,
-   "rapid_mm": 2029.1,
-   "pieces": 234,
-   "removed_mm3": 583.2,
+   "tool_changes": 4,
+   "feed_mm": 318.6,
+   "rapid_mm": 5551.9,
+   "pieces": 664,
+   "removed_mm3": 794.8,
    "tools_used": [
+    5,
+    16,
+    18,
     20
    ],
    "tools": {
+    "5": "T5 T5 1/4 in. 90 deg spot drill",
+    "16": "T16 T16 3.3 mm jobber drill (M4 tap drill), 36 flutes",
+    "18": "T18 T18 M4 x 0.7 spiral flute bottoming tap (1.5 to 2 thread chamfer), in a tapping collet",
     "20": "T20 T20 slitting saw 2-1/2 x 1/32 in. HSS, 7/8 in. arbor hole, on a 1 in. arbor"
    },
    "collisions": [],
    "rapids_into_stock": [],
-   "a_moves": [],
+   "a_moves": [
+    {
+     "line": 17,
+     "n": null,
+     "src": "G00 A-60.",
+     "from_deg": 0.0,
+     "to_deg": -60.0,
+     "tip_wcs": [
+      0.0,
+      0.0,
+      499.6
+     ],
+     "radial_clearance_mm": {
+      "stock": 448.38,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 448.78,
+      "6 in. 3-jaw chuck": 487.1,
+      "HRT210 faceplate": 539.6
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 26,
+     "n": null,
+     "src": "G00 A-120.",
+     "from_deg": -60.0,
+     "to_deg": -120.0,
+     "tip_wcs": [
+      55.0,
+      0.0,
+      80.0
+     ],
+     "radial_clearance_mm": {
+      "stock": 28.78,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 84.029,
+      "6 in. 3-jaw chuck": 142.5,
+      "HRT210 faceplate": null
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 40,
+     "n": null,
+     "src": "G00 A-60.",
+     "from_deg": -120.0,
+     "to_deg": -60.0,
+     "tip_wcs": [
+      51.0,
+      0.0,
+      489.6
+     ],
+     "radial_clearance_mm": {
+      "stock": 438.38,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 503.629,
+      "6 in. 3-jaw chuck": 562.1,
+      "HRT210 faceplate": null
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 49,
+     "n": null,
+     "src": "G00 A-120.",
+     "from_deg": -60.0,
+     "to_deg": -120.0,
+     "tip_wcs": [
+      55.0,
+      0.0,
+      80.0
+     ],
+     "radial_clearance_mm": {
+      "stock": 28.78,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 94.029,
+      "6 in. 3-jaw chuck": 152.5,
+      "HRT210 faceplate": null
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 63,
+     "n": null,
+     "src": "G00 A-60.",
+     "from_deg": -120.0,
+     "to_deg": -60.0,
+     "tip_wcs": [
+      51.0,
+      0.0,
+      484.6
+     ],
+     "radial_clearance_mm": {
+      "stock": 433.38,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 503.629,
+      "6 in. 3-jaw chuck": 562.1,
+      "HRT210 faceplate": null
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 72,
+     "n": null,
+     "src": "G00 A-120.",
+     "from_deg": -60.0,
+     "to_deg": -120.0,
+     "tip_wcs": [
+      55.0,
+      0.0,
+      80.0
+     ],
+     "radial_clearance_mm": {
+      "stock": 28.78,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 99.029,
+      "6 in. 3-jaw chuck": 157.5,
+      "HRT210 faceplate": null
+     },
+     "collisions": [],
+     "ok": true
+    },
+    {
+     "line": 83,
+     "n": null,
+     "src": "G00 A0.",
+     "from_deg": -120.0,
+     "to_deg": 0.0,
+     "tip_wcs": [
+      51.0,
+      0.0,
+      484.6
+     ],
+     "radial_clearance_mm": {
+      "stock": 433.38,
+      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": 503.629,
+      "6 in. 3-jaw chuck": 562.1,
+      "HRT210 faceplate": null
+     },
+     "collisions": [],
+     "ok": true
+    }
+   ],
    "gouging_lines": [
     {
-     "line": 20,
+     "line": 68,
+     "n": null,
+     "src": "G98 G84 X35. Y0. Z46.9 R55.8 F420.",
+     "op": "",
+     "tool": 18,
+     "voxels": 126,
+     "max_depth_mm": 0.457
+    },
+    {
+     "line": 69,
+     "n": null,
+     "src": "X55.",
+     "op": "",
+     "tool": 18,
+     "voxels": 126,
+     "max_depth_mm": 0.457
+    },
+    {
+     "line": 75,
+     "n": null,
+     "src": "G98 G84 X35. Y0. Z46.9 R55.8 F420.",
+     "op": "",
+     "tool": 18,
+     "voxels": 126,
+     "max_depth_mm": 0.457
+    },
+    {
+     "line": 76,
+     "n": null,
+     "src": "X51.",
+     "op": "",
+     "tool": 18,
+     "voxels": 126,
+     "max_depth_mm": 0.457
+    },
+    {
+     "line": 22,
+     "n": null,
+     "src": "G98 G81 X35. Y0. Z48.7 R53.8 F300.",
+     "op": "",
+     "tool": 5,
+     "voxels": 2,
+     "max_depth_mm": 0.25
+    },
+    {
+     "line": 23,
+     "n": null,
+     "src": "X55.",
+     "op": "",
+     "tool": 5,
+     "voxels": 2,
+     "max_depth_mm": 0.25
+    },
+    {
+     "line": 52,
+     "n": null,
+     "src": "G98 G83 X35. Y0. Z45.809 R53.8 Q1.5 F400.",
+     "op": "",
+     "tool": 16,
+     "voxels": 2,
+     "max_depth_mm": 0.25
+    },
+    {
+     "line": 53,
+     "n": null,
+     "src": "X51.",
+     "op": "",
+     "tool": 16,
+     "voxels": 2,
+     "max_depth_mm": 0.25
+    },
+    {
+     "line": 94,
      "n": null,
      "src": "G01 X84.566 F150.",
      "op": "",
@@ -58,7 +277,7 @@
      "max_depth_mm": 0.25
     },
     {
-     "line": 28,
+     "line": 102,
      "n": null,
      "src": "G01 Y75.35 F40.",
      "op": "",
@@ -67,7 +286,7 @@
      "max_depth_mm": 0.25
     },
     {
-     "line": 29,
+     "line": 103,
      "n": null,
      "src": "G01 X84.566 F150.",
      "op": "",
@@ -76,14 +295,14 @@
      "max_depth_mm": 0.25
     }
    ],
-   "n_gouging_lines": 3,
+   "n_gouging_lines": 11,
    "cuts_with_spindle_off": [],
    "brake": {},
    "clearance": {
     "cutter": {
      "6 in. 3-jaw chuck": {
       "mm": 15.134,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -101,7 +320,7 @@
      },
      "HRT210 faceplate": {
       "mm": 90.134,
-      "line": 18,
+      "line": 92,
       "n": null,
       "src": "G00 Y-87.55",
       "op": "",
@@ -119,7 +338,7 @@
      },
      "HRT210 rotary body": {
       "mm": 98.134,
-      "line": 18,
+      "line": 92,
       "n": null,
       "src": "G00 Y-87.55",
       "op": "",
@@ -137,7 +356,7 @@
      },
      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": {
       "mm": 13.317,
-      "line": 28,
+      "line": 102,
       "n": null,
       "src": "G01 Y75.35 F40.",
       "op": "",
@@ -156,28 +375,28 @@
     },
     "cutter (G00)": {
      "stock": {
-      "mm": 99.3,
-      "line": 25,
+      "mm": 1.27,
+      "line": 45,
       "n": null,
-      "src": "G00 X24.134 Y140.",
+      "src": "G98 G83 X35. Y0. Z45.809 R53.8 Q1.5 F400.",
       "op": "",
-      "tool": 20,
+      "tool": 16,
       "tip_wcs": [
-       61.644,
-       -33.793,
-       150.0
+       35.0,
+       0.0,
+       50.57
       ],
       "at_wcs_xy": [
-       47.75,
-       -5.45
+       33.5,
+       -0.44
       ],
-      "a": 0.0
+      "a": -60.0
      }
     },
     "holder": {
      "6 in. 3-jaw chuck": {
       "mm": 17.622,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -195,7 +414,7 @@
      },
      "HRT210 faceplate": {
       "mm": 90.134,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -213,7 +432,7 @@
      },
      "HRT210 rotary body": {
       "mm": 98.134,
-      "line": 18,
+      "line": 92,
       "n": null,
       "src": "G00 Y-87.55",
       "op": "",
@@ -230,26 +449,26 @@
       "a": 0.0
      },
      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": {
-      "mm": 26.123,
-      "line": 28,
+      "mm": 5.751,
+      "line": 29,
       "n": null,
-      "src": "G01 Y75.35 F40.",
+      "src": "G98 G81 X35. Y0. Z48.7 R53.8 F300.",
       "op": "",
-      "tool": 20,
+      "tool": 5,
       "tip_wcs": [
-       24.134,
-       75.35,
-       -0.395
+       35.0,
+       0.0,
+       48.7
       ],
       "at_wcs_xy": [
        15.25,
-       49.718
+       0.218
       ],
-      "a": 0.0
+      "a": -120.0
      },
      "stock": {
       "mm": 9.443,
-      "line": 29,
+      "line": 103,
       "n": null,
       "src": "G01 X84.566 F150.",
       "op": "",
@@ -269,7 +488,7 @@
     "shank": {
      "6 in. 3-jaw chuck": {
       "mm": 27.834,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -287,7 +506,7 @@
      },
      "HRT210 faceplate": {
       "mm": 102.834,
-      "line": 18,
+      "line": 92,
       "n": null,
       "src": "G00 Y-87.55",
       "op": "",
@@ -305,7 +524,7 @@
      },
      "HRT210 rotary body": {
       "mm": 110.834,
-      "line": 18,
+      "line": 92,
       "n": null,
       "src": "G00 Y-87.55",
       "op": "",
@@ -323,7 +542,7 @@
      },
      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": {
       "mm": 16.491,
-      "line": 28,
+      "line": 102,
       "n": null,
       "src": "G01 Y75.35 F40.",
       "op": "",
@@ -341,7 +560,7 @@
      },
      "stock": {
       "mm": 5.75,
-      "line": 29,
+      "line": 103,
       "n": null,
       "src": "G01 X84.566 F150.",
       "op": "",
@@ -361,7 +580,7 @@
     "spindle nose": {
      "6 in. 3-jaw chuck": {
       "mm": 29.157,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -379,7 +598,7 @@
      },
      "HRT210 faceplate": {
       "mm": 57.058,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -397,7 +616,7 @@
      },
      "HRT210 rotary body": {
       "mm": 53.442,
-      "line": 18,
+      "line": 92,
       "n": null,
       "src": "G00 Y-87.55",
       "op": "",
@@ -415,7 +634,7 @@
      },
      "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up": {
       "mm": 29.605,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -433,7 +652,7 @@
      },
      "stock": {
       "mm": 58.905,
-      "line": 19,
+      "line": 93,
       "n": null,
       "src": "G01 Y-75.35 F40.",
       "op": "",
@@ -456,22 +675,22 @@
     "min_clearance": {
      "shank": {
       "mm": 152.795,
-      "line": 26,
+      "line": 100,
       "n": null
      },
      "holder": {
       "mm": 162.005,
-      "line": 32,
+      "line": 106,
       "n": null
      },
      "spindle nose": {
       "mm": 262.005,
-      "line": 16,
+      "line": 90,
       "n": null
      },
      "cutter": {
       "mm": 152.005,
-      "line": 32,
+      "line": 106,
       "n": null
      }
     },
@@ -506,64 +725,62 @@
      "inside": true
     },
     "A": {
-     "min": 0.0,
+     "min": -120.0,
      "max": 0.0
     }
    },
    "best_holder": {
-    "mm": 9.443465357713892,
+    "mm": 5.751202749258436,
     "line": 29,
-    "obstacle": "stock"
+    "obstacle": "soft jaws, bored \u00d8101.6 x 15, the foot on a step; a jaw straight up"
    },
-   "compute_s": 64.9,
+   "compute_s": 3.6,
    "machine": "Haas VF-4 with an HRT210 rotary"
   }
  ],
  "final": {
   "blank_mm3": 208819.6,
-  "stock_mm3": 208236.4,
+  "stock_mm3": 208024.9,
   "loose_pieces": [],
   "n_loose_pieces": 0,
   "loose_mm3": 0,
-  "target_mm3": 208237.0,
-  "removed_mm3": 583.2,
+  "target_mm3": 208039.0,
+  "removed_mm3": 794.8,
   "gouge": {
-   "voxels": 5,
-   "mm3": 0.62,
-   "max_depth_mm": 0.011,
+   "voxels": 692,
+   "mm3": 86.5,
+   "max_depth_mm": 0.328,
    "deepest_at_part": [
-    -0.05,
-    46.95,
-    98.75
+    22.45,
+    41.95,
+    36.25
    ],
-   "max_depth_edt_mm": 0.25,
+   "max_depth_edt_mm": 0.457,
    "voxels_deeper_than_1_voxel": 0,
    "mm3_deeper_than_1_voxel": 0.0
   },
   "left": {
-   "voxels": 0,
-   "mm3": 0.0,
-   "max_thickness_mm": 0.0
+   "voxels": 579,
+   "mm3": 72.38,
+   "max_thickness_mm": 0.005,
+   "thickest_at_part": [
+    29.95,
+    40.95,
+    60.75
+   ],
+   "max_thickness_edt_mm": 0.25,
+   "voxels_thicker_than_1_voxel": 0,
+   "mm3_thicker_than_1_voxel": 0.0
   },
-  "expected_removal_mm3": 582.6,
-  "removed_pct_of_expected": 100.1
+  "expected_removal_mm3": 802.5,
+  "removed_pct_of_expected": 99.0
  },
- "video": {
-  "path": "MK-10a_beam_tube_the_seams_redraw_Dec_31.mp4",
-  "frames": 1800,
-  "seconds": 60.0,
-  "fps": 30,
-  "setup_seconds": [
-   58.0
-  ],
-  "speedup": [
-   1.6
-  ],
-  "stock_downsample": 2,
-  "mb": 0.35
- },
+ "video": null,
  "render_error": null,
  "stills": [
+  "stills/L1A.png",
+  "stills/L1B.png",
+  "stills/L2.png",
   "stills/R_end.png",
   "stills/R_min_holder_clearance.png"
  ],
@@ -576,9 +793,9 @@
   "Rapids are straight lines at 25400 mm/min (Haas dogleg rapids are not modeled); A indexes at 90.0 deg/s; tool changes 3.0 s; Setting 22 (G73/G83 delta) 1.27 mm.",
   "Downsampled only in the video: the stock there is re-meshed from a block average of the voxels. All checks run on the full grid."
  ],
- "compute_s": 66.2,
+ "compute_s": 6.8,
  "verdict": [
   "PASS: 0 collision events, 0 rapids into stock, 0 A moves with the tool in the way, 0 axes outside travel, 0 holder/nose bodies within 5 mm of the table, 0 cutting lines with the spindle off.",
-  "Gouges: 0.62 mm3 in all, deepest 0.01 mm (voxel 0.50 mm); material left: thickest 0.00 mm."
+  "Gouges: 86.50 mm3 in all, deepest 0.33 mm (voxel 0.50 mm); material left: thickest 0.01 mm."
  ]
 }

@@ -1,7 +1,38 @@
 {
  "made_by": "shop/mk-10a/mk10a.py",
- "date": "2026-12-31",
- "redraw": "Dec 31 (Sterling, PR 294): drawn for L043 as bought (P-02); the seams tabbed so the halves are held through the second seam (P-03); the length a blank for row B4 (O-9); decision 4's holes waiting",
+ "date": "2027-01-01",
+ "redraw": "Dec 31 (Sterling, PR 294): drawn for L043 as bought (P-02); the seams tabbed so the halves are held through the second seam (P-03); the length a blank for row B4 (O-9); decision 4's holes drawn (Dec 31, option 2: two blind M4 per half for the knob's bracket, shop/mk-10e)",
+ "decision4_holes": {
+  "holes": {
+   "+x": [
+    60.0,
+    [
+     35.0,
+     55.0
+    ]
+   ],
+   "-x": [
+    120.0,
+    [
+     35.0,
+     51.0
+    ]
+   ]
+  },
+  "angle": "from +x toward +y",
+  "z": "from the foot",
+  "thread": "M4 x 0.7",
+  "spot_90_deg_to": 4.2,
+  "drill": 3.3,
+  "drill_depth_full_dia": 4.0,
+  "full_thread": 2.5,
+  "wall_left_under_the_point": 1.36,
+  "wall_left_at_a_90_2_bore": 0.71,
+  "spacing": {
+   "+x": 20.0,
+   "-x": 16.0
+  }
+ },
  "blank_b4": "open",
  "numbers_used": {
   "od": 101.6,
@@ -49,17 +80,17 @@
  },
  "step": {
   "file": "MK-10a.step",
-  "bytes": 40804,
+  "bytes": 118644,
   "solids": 4,
   "bbox": [
    -50.8,
    50.8,
    -51.4,
    51.4,
-   0.0,
+   -0.0,
    111.7
   ],
-  "mass_g_halves": 550.4,
+  "mass_g_halves": 550.0,
   "mass_g_if_turned_to_95_25": 269.5
  },
  "halves_slide_apart": {
@@ -86,7 +117,7 @@
  "drawing": {
   "file": "MK-10a.pdf",
   "pages": 1,
-  "bytes": 67421
+  "bytes": 67679
  },
  "stock": {
   "line": "L043",

@@ -10,9 +10,11 @@ The order of work (mk10a.py's drawing, the README's setup sheets):
   S0   saw L043 into two 112.9 mm blanks; the second is the proof piece (P-19): it goes through L1 and R first.
   L1A  ST-25Y, soft jaws on the OD: face the foot, bore the counterbore, chamfer.
   L1B  ST-25Y, flipped, the foot on the jaws' step: face the top end to 110.7 (FACE_LAST long), chamfer.
-  R    VF-4, the rotary at A0 (brake on) as a horizontal chuck; soft jaws on the foot end, a jaw straight up. The
-       slitting saw cuts the +y seam from WCS -Y, then the -y seam from WCS +Y: no index, so a Z0 error moves both
-       seams the same way and they stay in one plane. Each seam stops short of both ends: the tabs hold the halves.
+  R    VF-4, the rotary as a horizontal chuck; soft jaws on the foot end, a jaw straight up at A0. First decision
+       4's four blind M4 holes (spot, drill, tap) at A-60 (the +x half's, at 60 deg) and A-120 (the -x half's), the
+       brake on for each; then at A0, brake on, the slitting saw cuts the +y seam from WCS -Y, then the -y seam from
+       WCS +Y: no index between them, so a Z0 error moves both seams the same way and they stay in one plane. Each
+       seam stops short of both ends: the tabs hold the halves.
   ---  row B4 and a focus test (cut-order row 4)
   L2   ST-25Y, the L1B jaws: face the top end to BLANK B (mk10a.py), the tabs still holding.
   H    bench: saw the four tabs through, file, deburr, scribe +x/-x; epoxy the strips (drawing note 5).
@@ -61,7 +63,22 @@ M_R = [[0, 0, 1, 0], [0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]]   # part -> WCS 
 DM_VF4 = {"name": "Haas VF-4 with an HRT210 rotary", "travel": {"X": [-1270, 0], "Y": [-508, 0], "Z": [-635, 0]},
           "table": {"size": [1321, 457], "top_z_machine": -737.0, "center_xy_machine": [-635, -254]},
           "spindle_nose": [[0, 60, 70], [60, 400, 110]], "rapid_mm_min": 25400, "rapid_a_deg_s": 90.0}
+# decision 4's holes (mk10a.py HOLES): the same tools as MK-10c's setup C, but a bottoming tap (the holes are blind)
+HOLE_IDX = ((-60.0, "+x"), (-120.0, "-x"))    # A brings the half's holes (part angle 60 / 120 deg) to the top
+HOLE_R_PLANE = RO + 3.0                       # 53.8: the cycles' R plane, 3 over the crown
+HOLE_Z_SPOT = RO - A.HOLE_SPOT / 2            # 48.7: 90 deg spot to Ø4.2
+HOLE_Z_DRILL = RO - A.HOLE_DEPTH - (A.HOLE_DRILL / 2) / math.tan(math.radians(59.0))   # 45.809: the point's tip
+HOLE_Z_TAP = RO - A.HOLE_DEPTH + 0.1          # 46.9: the bottoming tap's tip, 0.1 over the full-Ø depth
+HOLE_Z_CLEAR = 80.0                           # the initial plane (G98): indexing happens up here
 TOOLS_R = {
+    "5": dict(name="T5 1/4 in. 90 deg spot drill", type="spot", d=6.35, point_angle=90, flute_len=10.0, shank_d=6.35,
+              gauge_len=85.0, holder=[[30.0, 70.0, 14.0], [70.0, 85.0, 31.75]], S=3000, F=300),
+    "16": dict(name="T16 3.3 mm jobber drill (M4 tap drill), 36 flutes", type="drill", d=3.3, point_angle=118,
+               flute_len=36.0, shank_d=3.3, gauge_len=95.0, holder=[[42.0, 80.0, 14.0], [80.0, 95.0, 31.75]],
+               S=4000, F=400),
+    "18": dict(name="T18 M4 x 0.7 spiral flute bottoming tap (1.5 to 2 thread chamfer), in a tapping collet",
+               type="tap", d=4.0, flute_len=13.0, shank_d=4.0, gauge_len=100.0,
+               holder=[[45.0, 85.0, 16.0], [85.0, 100.0, 31.75]], S=600, F=420),
     "20": {"name": "T20 slitting saw 2-1/2 x 1/32 in. HSS, 7/8 in. arbor hole, on a 1 in. arbor",
            "type": "face", "d": A.SAW_D, "flute_len": SAW_T, "shank_d": 38.1, "gauge_len": 110.0,
            "holder": [[10.0, 60.0, 15.9], [60.0, 110.0, 31.75]], "S": S_SAW},
@@ -103,21 +120,53 @@ def head(o, title, lines):
     return ["%", "O%05d %s" % (o, cmt(title))] + [cmt(s) for s in lines]
 
 
+def prog_holes():
+    """decision 4's four blind M4 holes: spot, drill, tap; A-60 for the +x half's pair, A-120 for the -x half's"""
+    gl = []
+    for t, note, cyc in (
+            (5, "spot each hole 90 deg to DIA %s" % g(A.HOLE_SPOT, 1),
+             "G81 Z%s R%s F%s" % (f(HOLE_Z_SPOT), f(HOLE_R_PLANE), f(TOOLS_R["5"]["F"], 0))),
+            (16, "drill DIA 3.3 x %s full DIA, the point to Z%s, peck 1.5" % (g(A.HOLE_DEPTH, 1), g(HOLE_Z_DRILL, 2)),
+             "G83 Z%s R%s Q1.5 F%s" % (f(HOLE_Z_DRILL), f(HOLE_R_PLANE), f(TOOLS_R["16"]["F"], 0))),
+            (18, "tap M4 x 0.7 blind, rigid: F = S x 0.7, %s of full thread" % g(A.HOLE_TAP, 1),
+             "G84 Z%s R%s F%s" % (f(HOLE_Z_TAP), f(HOLE_R_PLANE + 2.0), f(TOOLS_R["18"]["F"], 0)))):
+        T = TOOLS_R[str(t)]
+        gl += ["(%s)" % cmt(note)[1:-1], "T%d M06 %s" % (t, cmt(T["name"])),
+               "G00 G90 G17 G21 G54 S%d M03" % T["S"]]
+        for k, (a, lab) in enumerate(HOLE_IDX):
+            xs = A.HOLES[lab][1]
+            gl += ["M11", "G00 A%s" % f(a), "M10", "(%s HALF: PART %d DEG AT THE TOP)" % (lab.upper(), round(-a))]
+            if k == 0:
+                gl += ["G00 X%s Y0." % f(xs[0]), "G43 H%02d Z%s M08" % (t, f(HOLE_Z_CLEAR))]
+            gl += ["G98 %s X%s Y0. %s" % (cyc.split()[0], f(xs[0]), " ".join(cyc.split()[1:])),
+                   "X%s" % f(xs[1]), "G80"]
+        gl += ["M09", "M05", "G28 G91 Z0.", "G90"]
+    gl += ["M11", "G00 A0.", "M10"]
+    return gl
+
+
 def prog_r():
-    """the two seams on the VF-4: the +y seam (part) from WCS -Y, the -y seam from WCS +Y; A stays at 0"""
-    gl = head(31042, "MK-10A SETUP R THE SEAMS VF-4 ROTARY AT A0", [
-        "Redraw of Dec 31 [PR 680]. Replaces PR 504's O31011: do not run that",
+    """decision 4's holes, then the two seams on the VF-4: the +y seam (part) from WCS -Y, the -y seam from WCS +Y,
+    at A0 with the brake on"""
+    gl = head(31042, "MK-10A SETUP R HOLES AND SEAMS VF-4 ROTARY", [
+        "Redraw of Dec 31 [PR 680], decision 4's holes added Jan 1. Replaces PR 504's O31011: do not run that",
         "Hold: the rotary's 3-jaw chuck, soft jaws bored DIA %s x %s deep, the foot on their step" % (
             g(A.OD, 1), g(JAW_GRIP, 0)),
-        "A jaw straight up at A0 (jaws at 90, 210, 330 deg). Brake on. A never moves",
+        "A jaw straight up at A0 (jaws at 90, 210, 330 deg). A indexes only for the holes: M11, move, M10",
         "Zero: X0 on the foot face (the jaws' step), Y0 Z0 on the A axis",
+        "Holes: 2 x M4 blind per half, +x half at A-60, X%s and X%s; -x half at A-120, X%s and X%s" % (
+            g(A.HOLES["+x"][1][0], 1), g(A.HOLES["+x"][1][1], 1), g(A.HOLES["-x"][1][0], 1),
+            g(A.HOLES["-x"][1][1], 1)),
+        "T5 spot, T16 DIA 3.3 drill, T18 M4 bottoming tap; their Z on the tool tip",
         "T20 slitting saw DIA %s x 0.79, its Z on the saw's bottom face" % g(A.SAW_D, 1),
         "Each seam: saw center X%s to X%s, the rim %s past an 88.9 bore" % (g(Z0C, 2), g(Z1C, 2), g(A.SAW_PAST, 2)),
         "Tabs left: %s at the foot, %s at the top end, outside" % (g(A.TAB_FOOT, 0), g(A.TAB_TOP, 0)),
         "Prove it on the second length of L043 first (P-19)",
     ])
+    gl += prog_holes()
     zc = -SAW_T / 2
-    gl += ["T20 M06", "G00 G90 G17 G21 G54 S%d M03" % S_SAW, "G00 A0.", "G00 X%s Y%s" % (f(Z0C, 3), f(-Y_AWAY)),
+    gl += ["(THE SEAMS, AT A0, BRAKE ON)", "T20 M06", "G00 G90 G17 G21 G54 S%d M03" % S_SAW,
+           "G00 X%s Y%s" % (f(Z0C, 3), f(-Y_AWAY)),
           "G43 H20 Z%s M08" % f(Z_UP), "G00 Z%s" % f(zc, 3)]
     for k, sg in enumerate((-1, 1)):
         gl += ["(SEAM %d: PART %sY, FROM WCS %sY)" % (k + 1, "+" if sg < 0 else "-", "-" if sg < 0 else "+")]
@@ -311,7 +360,7 @@ def write_all():
     for k, j in lj.items():
         (PROG / ("%s.nc" % k)).write_text(lathe_text(j["o"], j["title"], j["notes"], j["moves"]))
     export(blank_r(), SIM / "blank.stl")
-    export(A.as_slit(LS), SIM / "target.stl")
+    export(A.as_slit(LS).cut(A.hole_cuts("+x")).cut(A.hole_cuts("-x")), SIM / "target.stl")
     fl = []
     for i, (name, shape, frame, color) in enumerate(fixtures_r()):
         fn = "fix_R_%d.stl" % i
@@ -319,10 +368,10 @@ def write_all():
         fl.append(dict(name=name, stl=fn, frame=frame, color=color))
     wim = [-950.0, -254.0, DM_VF4["table"]["top_z_machine"] + HRT_CENTER]
     tools = {t: {kk: vv for kk, vv in v.items() if kk not in ("S", "F")} for t, v in TOOLS_R.items()}
-    setup = dict(name="R", title="Setup R: the two seams on the VF-4, the rotary at A0 as a horizontal chuck",
+    setup = dict(name="R", title="Setup R: decision 4's four holes, then the two seams, on the VF-4's rotary",
                  gcode="../programs/R.nc", part_to_wcs=M_R, wcs_in_machine=[round(v, 3) for v in wim],
                  rotary={"axis": "X"}, fixtures=fl, tools=tools, machine=DM_VF4)
-    job = dict(piece="MK-10a beam tube: the seams (redraw, Dec 31)", out="out", units="mm", blank_stl="blank.stl",
+    job = dict(piece="MK-10a beam tube: the knob holes and the seams (Jan 1)", out="out", units="mm", blank_stl="blank.stl",
                target_stl="target.stl", voxel_mm=0.5, machine=DM_VF4, setups=[setup])
     (SIM / "job.json").write_text(json.dumps(job, indent=1) + "\n")
     lathe = {k: dict(o=j["o"], title=j["title"], moves=[list(m) for m in j["moves"]], length_before=j["length_before"])

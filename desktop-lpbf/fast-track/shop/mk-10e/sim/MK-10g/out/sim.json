@@ -1,0 +1,938 @@
+{
+ "piece": "MK-10g switch fin (decision 4, Jan 1)",
+ "job": "sim/MK-10g/job.json",
+ "generated_utc": "2027-01-01 08:15 UTC",
+ "machine": "Haas DM-1",
+ "voxel_mm": 0.4,
+ "grid": [
+  34,
+  242,
+  82
+ ],
+ "grid_voxels_m": 0.67,
+ "grid_lo_part": [
+  -6.75,
+  -0.4,
+  -0.4
+ ],
+ "grid_note": null,
+ "setups": [
+  {
+   "name": "A",
+   "title": "Setup A: on its side (DM-1 vise): the switches' 4 x M4 through",
+   "gcode": "../../programs/MK-10g_A.nc",
+   "warnings": [],
+   "lines": 50,
+   "moves": 157,
+   "rotary": false,
+   "time_s": {
+    "feed": 41.1,
+    "rapid": 6.1,
+    "tool_changes": 9.0,
+    "dwell": 0.0,
+    "a_index": 0.0,
+    "total": 56.1
+   },
+   "tool_changes": 3,
+   "feed_mm": 275.4,
+   "rapid_mm": 2566.7,
+   "pieces": 373,
+   "removed_mm3": 630.8,
+   "tools_used": [
+    5,
+    16,
+    17
+   ],
+   "tools": {
+    "5": "T5 T5 1/4 in. 90 deg spot drill",
+    "16": "T16 T16 3.3 mm jobber drill (M4 tap drill)",
+    "17": "T17 T17 M4 x 0.7 spiral point tap (through holes), tapping collet"
+   },
+   "collisions": [],
+   "rapids_into_stock": [],
+   "a_moves": [],
+   "gouging_lines": [
+    {
+     "line": 39,
+     "n": null,
+     "src": "G98 G84 X-7. Y-10.375 Z-15.2 R4. F420.",
+     "op": "",
+     "tool": 17,
+     "voxels": 704,
+     "max_depth_mm": 0.2
+    },
+    {
+     "line": 40,
+     "n": null,
+     "src": "X-7. Y10.625",
+     "op": "",
+     "tool": 17,
+     "voxels": 704,
+     "max_depth_mm": 0.2
+    },
+    {
+     "line": 41,
+     "n": null,
+     "src": "X40. Y11.125",
+     "op": "",
+     "tool": 17,
+     "voxels": 704,
+     "max_depth_mm": 0.2
+    },
+    {
+     "line": 42,
+     "n": null,
+     "src": "X40. Y-10.875",
+     "op": "",
+     "tool": 17,
+     "voxels": 704,
+     "max_depth_mm": 0.2
+    }
+   ],
+   "n_gouging_lines": 4,
+   "cuts_with_spindle_off": [],
+   "brake": {},
+   "clearance": {
+    "cutter": {
+     "two 1/2 in. bars across the bed": {
+      "mm": 15.075,
+      "line": 40,
+      "n": null,
+      "src": "X-7. Y10.625",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       -7.0,
+       10.625,
+       -15.2
+      ],
+      "at_wcs_xy": [
+       -24.075,
+       10.6
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 2.55,
+      "line": 41,
+      "n": null,
+      "src": "X40. Y11.125",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       40.0,
+       11.125,
+       -5.6
+      ],
+      "at_wcs_xy": [
+       40.0,
+       15.675
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 2.9,
+      "line": 42,
+      "n": null,
+      "src": "X40. Y-10.875",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       40.0,
+       -10.875,
+       -5.6
+      ],
+      "at_wcs_xy": [
+       40.0,
+       -15.775
+      ],
+      "a": 0.0
+     }
+    },
+    "cutter (G00)": {
+     "stock": {
+      "mm": 1.27,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -0.73
+      ],
+      "at_wcs_xy": [
+       -8.6,
+       -10.475
+      ],
+      "a": 0.0
+     }
+    },
+    "holder": {
+     "stock": {
+      "mm": 27.809,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -20.6,
+       -13.675
+      ],
+      "a": 0.0
+     },
+     "two 1/2 in. bars across the bed": {
+      "mm": 40.725,
+      "line": 26,
+      "n": null,
+      "src": "X-7. Y10.625",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       10.625,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -24.075,
+       10.6
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 31.609,
+      "line": 26,
+      "n": null,
+      "src": "X-7. Y10.625",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       10.625,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -20.0,
+       15.675
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 31.609,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -19.6,
+       -16.175
+      ],
+      "a": 0.0
+     }
+    },
+    "shank": {
+     "stock": {
+      "mm": 0.002,
+      "line": 39,
+      "n": null,
+      "src": "G98 G84 X-7. Y-10.375 Z-15.2 R4. F420.",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -15.2
+      ],
+      "at_wcs_xy": [
+       -9.0,
+       -10.475
+      ],
+      "a": 0.0
+     },
+     "two 1/2 in. bars across the bed": {
+      "mm": 18.371,
+      "line": 40,
+      "n": null,
+      "src": "X-7. Y10.625",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       -7.0,
+       10.625,
+       -15.2
+      ],
+      "at_wcs_xy": [
+       -24.075,
+       10.6
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 2.958,
+      "line": 41,
+      "n": null,
+      "src": "X40. Y11.125",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       40.0,
+       11.125,
+       -15.2
+      ],
+      "at_wcs_xy": [
+       40.0,
+       15.675
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 3.265,
+      "line": 42,
+      "n": null,
+      "src": "X40. Y-10.875",
+      "op": "",
+      "tool": 17,
+      "tip_wcs": [
+       40.0,
+       -10.875,
+       -15.2
+      ],
+      "at_wcs_xy": [
+       40.0,
+       -15.775
+      ],
+      "a": 0.0
+     }
+    },
+    "spindle nose": {
+     "stock": {
+      "mm": 80.809,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -47.8,
+       -15.675
+      ],
+      "a": 0.0
+     },
+     "two 1/2 in. bars across the bed": {
+      "mm": 93.609,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -30.875,
+       -60.2
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 84.609,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -71.6,
+       15.675
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 84.609,
+      "line": 25,
+      "n": null,
+      "src": "G98 G83 X-7. Y-10.375 Z-14.091 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -7.0,
+       -10.375,
+       -14.091
+      ],
+      "at_wcs_xy": [
+       -76.4,
+       -19.375
+      ],
+      "a": 0.0
+     }
+    }
+   },
+   "table": {
+    "top_z_wcs": -143.4,
+    "min_clearance": {
+     "shank": {
+      "mm": 141.2,
+      "line": 39,
+      "n": null
+     },
+     "holder": {
+      "mm": 171.309,
+      "line": 28,
+      "n": null
+     },
+     "spindle nose": {
+      "mm": 224.309,
+      "line": 28,
+      "n": null
+     },
+     "cutter": {
+      "mm": 128.2,
+      "line": 39,
+      "n": null
+     }
+    },
+    "within_5_mm": []
+   },
+   "travel_machine": {
+    "X": {
+     "min": -261.0,
+     "max": -214.0,
+     "limits": [
+      -508,
+      0
+     ],
+     "inside": true
+    },
+    "Y": {
+     "min": -213.875,
+     "max": -191.875,
+     "limits": [
+      -406,
+      0
+     ],
+     "inside": true
+    },
+    "Z_gauge": {
+     "min": -271.691,
+     "max": 0.0,
+     "limits": [
+      -394,
+      0
+     ],
+     "inside": true
+    },
+    "A": {
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "best_holder": {
+    "mm": 27.808999904632568,
+    "line": 25,
+    "obstacle": "stock"
+   },
+   "compute_s": 1.0,
+   "machine": "Haas DM-1"
+  },
+  {
+   "name": "B",
+   "title": "Setup B: the bottom up: the lid's 2 x M4 x 10",
+   "gcode": "../../programs/MK-10g_B.nc",
+   "warnings": [],
+   "lines": 43,
+   "moves": 77,
+   "rotary": false,
+   "time_s": {
+    "feed": 17.6,
+    "rapid": 4.8,
+    "tool_changes": 9.0,
+    "dwell": 0.0,
+    "a_index": 0.0,
+    "total": 31.5
+   },
+   "tool_changes": 3,
+   "feed_mm": 117.8,
+   "rapid_mm": 2039.9,
+   "pieces": 260,
+   "removed_mm3": 301.6,
+   "tools_used": [
+    5,
+    16,
+    18
+   ],
+   "tools": {
+    "5": "T5 T5 1/4 in. 90 deg spot drill",
+    "16": "T16 T16 3.3 mm jobber drill (M4 tap drill)",
+    "18": "T18 T18 M4 x 0.7 spiral flute bottoming tap (blind holes), tapping collet"
+   },
+   "collisions": [],
+   "rapids_into_stock": [],
+   "a_moves": [],
+   "gouging_lines": [
+    {
+     "line": 34,
+     "n": null,
+     "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+     "op": "",
+     "tool": 18,
+     "voxels": 754,
+     "max_depth_mm": 0.366
+    },
+    {
+     "line": 35,
+     "n": null,
+     "src": "X18. Y0.",
+     "op": "",
+     "tool": 18,
+     "voxels": 754,
+     "max_depth_mm": 0.366
+    }
+   ],
+   "n_gouging_lines": 2,
+   "cuts_with_spindle_off": [],
+   "brake": {},
+   "clearance": {
+    "cutter": {
+     "parallels": {
+      "mm": 19.794,
+      "line": 22,
+      "n": null,
+      "src": "G98 G83 X-34. Y0. Z-12.991 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -12.991
+      ],
+      "at_wcs_xy": [
+       -34.2,
+       -2.95
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 4.165,
+      "line": 34,
+      "n": null,
+      "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+      "op": "",
+      "tool": 18,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -11.4
+      ],
+      "at_wcs_xy": [
+       -34.0,
+       6.15
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 4.264,
+      "line": 34,
+      "n": null,
+      "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+      "op": "",
+      "tool": 18,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -11.4
+      ],
+      "at_wcs_xy": [
+       -34.0,
+       -6.25
+      ],
+      "a": 0.0
+     }
+    },
+    "cutter (G00)": {
+     "stock": {
+      "mm": 1.27,
+      "line": 22,
+      "n": null,
+      "src": "G98 G83 X-34. Y0. Z-12.991 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -0.73
+      ],
+      "at_wcs_xy": [
+       -35.4,
+       -0.55
+      ],
+      "a": 0.0
+     }
+    },
+    "holder": {
+     "parallels": {
+      "mm": 60.55,
+      "line": 10,
+      "n": null,
+      "src": "G98 G81 X-34. Y0. Z-1.2 R3. F300.",
+      "op": "",
+      "tool": 5,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -1.2
+      ],
+      "at_wcs_xy": [
+       -47.4,
+       -3.75
+      ],
+      "a": 0.0
+     },
+     "stock": {
+      "mm": 28.8,
+      "line": 10,
+      "n": null,
+      "src": "G98 G81 X-34. Y0. Z-1.2 R3. F300.",
+      "op": "",
+      "tool": 5,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -1.2
+      ],
+      "at_wcs_xy": [
+       -47.8,
+       -2.15
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 40.55,
+      "line": 10,
+      "n": null,
+      "src": "G98 G81 X-34. Y0. Z-1.2 R3. F300.",
+      "op": "",
+      "tool": 5,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -1.2
+      ],
+      "at_wcs_xy": [
+       -46.4,
+       6.15
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 40.55,
+      "line": 10,
+      "n": null,
+      "src": "G98 G81 X-34. Y0. Z-1.2 R3. F300.",
+      "op": "",
+      "tool": 5,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -1.2
+      ],
+      "at_wcs_xy": [
+       -46.4,
+       -6.25
+      ],
+      "a": 0.0
+     }
+    },
+    "shank": {
+     "parallels": {
+      "mm": 33.364,
+      "line": 34,
+      "n": null,
+      "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+      "op": "",
+      "tool": 18,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -11.4
+      ],
+      "at_wcs_xy": [
+       -34.2,
+       -2.95
+      ],
+      "a": 0.0
+     },
+     "stock": {
+      "mm": 1.6,
+      "line": 34,
+      "n": null,
+      "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+      "op": "",
+      "tool": 18,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -11.4
+      ],
+      "at_wcs_xy": [
+       -35.0,
+       -1.75
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 13.98,
+      "line": 34,
+      "n": null,
+      "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+      "op": "",
+      "tool": 18,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -11.4
+      ],
+      "at_wcs_xy": [
+       -34.0,
+       6.15
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 14.01,
+      "line": 34,
+      "n": null,
+      "src": "G98 G84 X-34. Y0. Z-11.4 R4. F420.",
+      "op": "",
+      "tool": 18,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -11.4
+      ],
+      "at_wcs_xy": [
+       -34.0,
+       -6.25
+      ],
+      "a": 0.0
+     }
+    },
+    "spindle nose": {
+     "parallels": {
+      "mm": 113.759,
+      "line": 22,
+      "n": null,
+      "src": "G98 G83 X-34. Y0. Z-12.991 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -12.991
+      ],
+      "at_wcs_xy": [
+       -59.8,
+       -5.75
+      ],
+      "a": 0.0
+     },
+     "stock": {
+      "mm": 82.009,
+      "line": 22,
+      "n": null,
+      "src": "G98 G83 X-34. Y0. Z-12.991 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -12.991
+      ],
+      "at_wcs_xy": [
+       -47.8,
+       -6.15
+      ],
+      "a": 0.0
+     },
+     "vise fixed jaw": {
+      "mm": 93.759,
+      "line": 22,
+      "n": null,
+      "src": "G98 G83 X-34. Y0. Z-12.991 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -12.991
+      ],
+      "at_wcs_xy": [
+       -76.4,
+       6.15
+      ],
+      "a": 0.0
+     },
+     "vise moving jaw": {
+      "mm": 93.759,
+      "line": 22,
+      "n": null,
+      "src": "G98 G83 X-34. Y0. Z-12.991 R2. Q2. F400.",
+      "op": "",
+      "tool": 16,
+      "tip_wcs": [
+       -34.0,
+       0.0,
+       -12.991
+      ],
+      "at_wcs_xy": [
+       -76.4,
+       -44.65
+      ],
+      "a": 0.0
+     }
+    }
+   },
+   "table": {
+    "top_z_wcs": -151.45,
+    "min_clearance": {
+     "shank": {
+      "mm": 153.05,
+      "line": 35,
+      "n": null
+     },
+     "holder": {
+      "mm": 180.25,
+      "line": 10,
+      "n": null
+     },
+     "spindle nose": {
+      "mm": 233.459,
+      "line": 22,
+      "n": null
+     },
+     "cutter": {
+      "mm": 138.459,
+      "line": 22,
+      "n": null
+     }
+    },
+    "within_5_mm": []
+   },
+   "travel_machine": {
+    "X": {
+     "min": -288.0,
+     "max": -236.0,
+     "limits": [
+      -508,
+      0
+     ],
+     "inside": true
+    },
+    "Y": {
+     "min": -203.0,
+     "max": -203.0,
+     "limits": [
+      -406,
+      0
+     ],
+     "inside": true
+    },
+    "Z_gauge": {
+     "min": -262.541,
+     "max": 0.0,
+     "limits": [
+      -394,
+      0
+     ],
+     "inside": true
+    },
+    "A": {
+     "min": 0.0,
+     "max": 0.0
+    }
+   },
+   "best_holder": {
+    "mm": 28.8,
+    "line": 10,
+    "obstacle": "stock"
+   },
+   "compute_s": 0.8,
+   "machine": "Haas DM-1"
+  }
+ ],
+ "final": {
+  "blank_mm3": 38830.1,
+  "stock_mm3": 37897.7,
+  "loose_pieces": [],
+  "n_loose_pieces": 0,
+  "loose_mm3": 0,
+  "target_mm3": 38174.5,
+  "removed_mm3": 932.4,
+  "gouge": {
+   "voxels": 4324,
+   "mm3": 276.74,
+   "max_depth_mm": 0.295,
+   "deepest_at_part": [
+    -1.35,
+    12.6,
+    0.6
+   ],
+   "max_depth_edt_mm": 0.366,
+   "voxels_deeper_than_1_voxel": 0,
+   "mm3_deeper_than_1_voxel": 0.0
+  },
+  "left": {
+   "voxels": 0,
+   "mm3": 0.0,
+   "max_thickness_mm": 0.0
+  },
+  "expected_removal_mm3": 655.6,
+  "removed_pct_of_expected": 142.2
+ },
+ "video": null,
+ "render_error": null,
+ "stills": [
+  "stills/A_end.png",
+  "stills/A_min_holder_clearance.png",
+  "stills/B_end.png",
+  "stills/B_min_holder_clearance.png"
+ ],
+ "method_notes": [
+  "Voxels: a voxel is stock or target if its center is inside the mesh, so every surface is good to half a voxel. Gouge depth and leftover thickness: the exact distance from the target mesh to the center of the deepest removed target voxel (the thickest stock voxel left), among the 64 a distance transform ranks first. The true value lies between that and one voxel more; results under one voxel are at the noise level of the grid.",
+  "Removal is exact for the tool shapes given (flat, bull, ball, cone, a tap as a cylinder) on straight and vertical moves; arcs are split into chords (sagitta under 0.05 mm) and ramps into steps at most 0.1 mm deep.",
+  "The cutter on G00 moves (\"cutter (G00)\") is checked for material under its footprint only (the rapid's height above the stock; RAPID INTO STOCK if it goes in); pure G00 retracts are checked for overlap only.",
+  "Clearances and collisions use WCS height maps of the stock and each fixture (column spacing = voxel size, material taken as solid below its top) against each tool body as a vertical cylinder swept along each piece: continuous along the path, exact in Z for cut surfaces, half a voxel for surfaces voxelized at the start of a setup or A index. Undercuts in a fixture or the stock are filled in (conservative: clearances can only read low).",
+  "A moves: a full-turn bound on the radius of the stock and rotary fixtures over the tool's X range; when that bound is not met, the index is sampled every 0.5 mm of arc and tested against stock voxels and fixture vertices.",
+  "Rapids are straight lines at 25400 mm/min (Haas dogleg rapids are not modeled); A indexes at 100.0 deg/s; tool changes 3.0 s; Setting 22 (G73/G83 delta) 1.27 mm.",
+  "Downsampled only in the video: the stock there is re-meshed from a block average of the voxels. All checks run on the full grid."
+ ],
+ "compute_s": 3.3,
+ "verdict": [
+  "PASS: 0 collision events, 0 rapids into stock, 0 A moves with the tool in the way, 0 axes outside travel, 0 holder/nose bodies within 5 mm of the table, 0 cutting lines with the spindle off.",
+  "Gouges: 276.74 mm3 in all, deepest 0.29 mm (voxel 0.40 mm); material left: thickest 0.00 mm."
+ ]
+}
