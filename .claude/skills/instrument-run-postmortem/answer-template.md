@@ -25,6 +25,7 @@ leading candidate and its rivals>.** <The one or two numbers that carry it, with
 ### Next
 <!-- Settled: the fix and the check that confirms it. Open: the cheapest test that splits the hypotheses. Keep safety points and the limits of the data here. -->
 - [ ] <one action>
+- [ ] <What to do with the results already taken (report, hold, re-test), and what would stop it happening again>
 - [ ] Record from now on: <clock offsets, consumable lot and use count, the settings you had to infer>.
 
 ### Questions for <operator>
