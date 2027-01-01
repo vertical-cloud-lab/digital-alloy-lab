@@ -162,6 +162,15 @@ def cyl(r, p, d, h):
     return cq.Solid.makeCylinder(r, h, V(*p), V(*d))
 
 
+def blind(x, y, z_face, sense, depth, d=3.3):
+    """a blind tap-drill hole along z from the face at z_face into the part (sense +1: up, -1: down), `depth` of full
+    diameter and the drill's 118 deg point (the thread itself isn't modeled)"""
+    pt = (d / 2) / math.tan(math.radians(59.0))
+    z0 = z_face - sense * 1.0
+    h = cyl(d / 2, (x, y, z0), (0, 0, sense), depth + 1.0)
+    return h.fuse(cq.Solid.makeCone(d / 2, 0.0, pt, V(x, y, z_face + sense * depth), V(0, 0, sense)))
+
+
 def mir(s, side):
     return s if side > 0 else s.mirror("YZ")
 
@@ -233,7 +242,7 @@ def bracket(side):
     b = b.cut(cyl(BORE_D / 2, (NB["x"], NB["y"], Z_PB - 1), (0, 0, 1), Z_CT - Z_PB + 2))
     b = b.cut(cyl(PIN_D / 2, (NB["x"] + PIN_OFF, NB["y"], Z_PB - 1), (0, 0, 1), PIN_TOP - Z_PB + 1))
     for x in SCREWS_X:                                    # M4 tapped, 12 deep (tap drill modeled)
-        b = b.cut(cyl(1.65, (x, SLOT_Y, Z_ST - ANG_T - 12.0), (0, 0, 1), 13.0))
+        b = b.cut(blind(x, SLOT_Y, Z_ST - ANG_T, -1, 14.0))          # M4 x 12 of thread: tap drill 3.3 x 14
     for zp in HOLE_Z[lab]:                                # Ø4.2 close fit for the M4 button heads, along the pad's axis
         p = (TX + 40.0 * c, TY + 40.0 * s, T0 + zp)
         b = b.cut(cyl(2.1, p, (c, s, 0), 30.0))
@@ -262,9 +271,9 @@ def nut_block(side):
         NUT_L + NB["float"] + 1).edges("|Z").fillet(r).val()
     b = b.cut(pocket)
     b = b.cut(cyl(BORE_D / 2, (x, y, LID_TOP), (0, 0, 1), NB_H + 1))
-    b = b.cut(cq.Solid.makeCone(BORE_D / 2, BORE_D / 2 + 1.01, 1.01, V(x, y, NB_TOP - 1.0), V(0, 0, 1)))
+    b = b.cut(cq.Solid.makeCone(BORE_D / 2, BORE_D / 2 + 0.51, 0.51, V(x, y, NB_TOP - 0.5), V(0, 0, 1)))   # 0.5 x 45
     for dx, dy in ((8.5, 8.5), (-8.5, -8.5)):
-        b = b.cut(cyl(1.65, (x + dx, y + dy, LID_TOP - 1), (0, 0, 1), 11.0))
+        b = b.cut(blind(x + dx, y + dy, LID_TOP, 1, 12.0))           # M4 x 10 of thread: tap drill 3.3 x 12
     return mir(b.clean(), side)
 
 
@@ -281,7 +290,7 @@ def fin():
         for sz in (-1, 1):                                           # holes 47 below: M4 tapped through
             f = f.cut(cyl(1.65, (-FIN_T, y, ZK + sz * dz), (1, 0, 0), 2 * FIN_T))
     for y in (Y_HEAD + 14.0, Y_HEAD + 66.0):                         # M4 tapped from below, 10 deep (the lid's screws)
-        f = f.cut(cyl(1.65, (0, y, LID_TOP - 1), (0, 0, 1), 11.0))
+        f = f.cut(blind(0, y, LID_TOP, 1, 12.0))                    # M4 x 10 of thread: tap drill 3.3 x 12
     return f.clean()
 
 

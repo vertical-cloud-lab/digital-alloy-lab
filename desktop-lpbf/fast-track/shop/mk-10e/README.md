@@ -10,7 +10,7 @@ has long stopped. The laser safety officer (LSO) still has to accept this; until
 
 | Part | What | Made from |
 |---|---|---|
-| MK-10e bracket (+x and -x, mirror images) | screwed to the half by two M4 x 16 button heads into two blind M4 holes in MK-10a; carries the knob in its collar and the slide on its rail; comes off with the half | 6061 plate, 2 in. thick |
+| MK-10e bracket (+x and -x, mirror images) | screwed to the half by two M4 x 16 button heads into two blind M4 holes in MK-10a; carries the knob in its collar and the slide on its rail; comes off with the half | 6061 bar, 2 x 4 in. |
 | MK-10k knob (2) | a stock 10-32 x 2 in. 18-8 knurled-head thumb screw with a Ø3.2 undercut turned in it; hangs in the bracket's collar, kept there by a Ø2.5 x 6 spring pin | McMaster 91746A380 |
 | MK-10h nut block (2) | screwed to the lid from inside; holds a stock 10-32 coupling nut (McMaster 90264A430) in a pocket from below, under a 2 mm lip | 6061 bar, 1 in. square |
 | MK-10f key slide (2, one part) | 2-1/2 x 2-1/2 x 1/4 in. angle: its upright carries the half's D4DS-K1 key (list line L248), its top leg rides on the bracket's rail between two shoulder screws (McMaster 90265A210) | 6061 angle |
@@ -100,14 +100,39 @@ overall stopping time (ISO 13855 gives the approach speeds).
 | 18-8 socket head screw M4 x 8 (keys to the slides) | 91292A108 | 4 (pack of 100) | $9.69 a pack |
 | 18-8 button head screw M4 x 16 (brackets to the halves) | not read | 4 | |
 
-Also: the D4DS-K1 keys (L248; two of its three), the two D4NS-4CF (`S5-SHELL-SW`), six bonded seals for the M4 lid
-screws, and the stock for the made parts (above).
+Also: the D4DS-K1 keys (`L248`, two of its three), the two D4NS-4CF (`S5-SHELL-SW`), and six bonded seals for the
+M4 screws up through the lid (not read; size them to the lid's Ø5.5 holes).
 
-## Files
+**Stock for the made parts** (6061, none of it on the Jan 4 list yet):
 
-- `knob.py`: the parts, the STEPs (`step/`, each made part in its own frame, and `knob_sets_in_FT-1.step` in the
-  machine's frame) and the checks (`checks.json`).
-- `figure.py`: `img/knob_sets.png`, `img/knob_open.png`.
+| Part | Stock | Each | For both sets |
+|---|---|---|---|
+| MK-10e brackets (+x, -x) | 6061-T6511 bar 2 x 4 in. | 101.6 long, on its 4 in. face | 8.5 in. (two lengths and a saw cut) |
+| MK-10f key slides (2) | 6061-T6 angle 2-1/2 x 2-1/2 x 1/4 in. | sawn and filed to 67 | 6 in. |
+| MK-10g switch fin (1) | 6061-T6511 bar 1/2 x 1-1/4 in. | sawn and filed to 96 | 4 in. |
+| MK-10h nut blocks (2) | 6061-T6511 bar 1 in. square | sawn 24, faced to 22.05 | 2.5 in. |
+| MK-10k knobs (2) | the thumb screws above | turned | |
+
+**Tools beyond MK-10a's and MK-10c's:** a 1/2 in. end mill with 2 in. flutes (T21), a 1/4 in. end mill with 1 in.
+flutes (T22), a 3/16 in. end mill (T23), 5.0, 2.5 and 4.2 mm drills (T24 to T26), an M4 spiral point tap (T17) and
+an M4 bottoming tap (T18, also MK-10a's), and a 2 mm grooving insert for the lathe (MK-10k).
+
+## Drawings, programs and simulated machining
+
+| Part | Drawing | Setups and programs (`programs/`) | Simulated (`sim/<part>/out/sim.md`) |
+|---|---|---|---|
+| MK-10e bracket | [`drawings/MK-10e.pdf`](drawings/MK-10e.pdf) (+x; -x its mirror) | A top side in the vise, the bar's bottom 5 in the jaws: face, rough (levels 4 apart), finish, the bore and the rail's 2 x M4 (`MK-10e_A.nc`, O41050). B turned over in soft jaws on the plate's x faces: face the 7.5 skin off, the pin hole (`_B`, O41052). C the bottom face on an angle plate, the seat up: the 2 pad holes, drilled from the seat side (from the back face the collar is in the way) (`_C`, O41054). The -x programs (`*_minus_x.nc`, O41051/53/55) are the same with X mirrored | +x: **PASS**, 23.4 + 1.8 + 0.3 min; 469 cm3 removed (100.1%) |
+| MK-10f key slide | [`drawings/MK-10f.pdf`](drawings/MK-10f.pdf) | A the top leg up, jaws on the upright's outer face and the leg's edge: the slot (O41080). B the upright flat: the key's 4 x M4 through (O41081) | **PASS**, 2.1 + 0.7 min |
+| MK-10g switch fin | [`drawings/MK-10g.pdf`](drawings/MK-10g.pdf) | A on its side, on two bars across the bed clear of the holes: 4 x M4 through (O41070). B bottom up: the lid's 2 x M4 (O41071) | **PASS**, 0.9 + 0.5 min |
+| MK-10h nut block | [`drawings/MK-10h.pdf`](drawings/MK-10h.pdf) | A bottom up: face, 2 x M4, the bore through between the parallels, the nut pocket 1.0 a level (O41060). B top up: face to 22.05, the 0.5 chamfer (O41061) | **PASS**, 1.6 + 0.2 min |
+| MK-10k knob | [`drawings/MK-10k.pdf`](drawings/MK-10k.pdf) | the lathe: the head in a 5/8 in. collet, the tip on a live center; plunge-groove the undercut, then the chamfers and a finishing pass (`MK-10k.nc`, O21060) | not simulated |
+
+Each PASS means no collisions, no rapids into stock, travel inside, nothing within 5 mm of the table; material left
+0.23 mm at most and no gouge deeper than the 0.4 mm voxel. The "gouges" each sim lists (up to 0.35 mm) are the taps'
+threads: the sim's tap is a Ø4.0 cylinder and the STEPs' tapped holes are their Ø3.3 tap drills (threads aren't
+modeled), as in MK-10a's sim. The fin's and the slide's ends are sawn and filed (ISO 2768-m, ±0.3), not milled, so
+their sims start from a blank already at length. The -x bracket isn't simulated: its programs are the +x code with
+X negated (straight moves only, no arcs), its pad 4 lower and its top hole at 31 instead of 35.
 
 ## Open questions
 
@@ -118,7 +143,12 @@ For the LSO:
 3. Is "no power tools on the knobs" a rule to post?
 
 For the shop:
-1. MK-10k: turn the undercut (Ø3.2 from 18.0 to 44.5 mm from the tip) in a stock thumb screw held by its head.
+1. MK-10k: turn the undercut (Ø3.2 from 18.0 to 44.5 mm from the tip) in a stock thumb screw held by its head and
+   a live center in its tip. Would you rather grind it, or buy a 10-32 rod and make the knob outright?
+4. MK-10e: is a 5 mm grip on the 2 x 4 in. bar enough for setup A's roughing (the part's bottom is 7.5 up so the moat
+   can go 1 below it), or would you leave more skin and buy 2-1/2 in. bar? Setup C puts the bottom face on an angle
+   plate and drills the pad holes from the seat side: OK?
+5. The blind M4 holes in the nut blocks and the fin are tapped 10 deep with a bottoming tap (tap drill 3.3 x 12).
 2. Drill the lid for the fin and the nut blocks with both halves on and their keys in, so the keys find the switches
    (Omron allows +-1 mm off center); the lid's holes are Ø5.5 for the M4 screws to give that adjustment.
 3. Press each spring pin in from below with the knob in place and screwed home.

@@ -119,7 +119,7 @@ def draw_bracket():
         "    (MK-10a's holes: 20 apart on +x, 16 on -x). M4 x 16 button heads into MK-10a.",
         "4. Knob bore: Ø%.1f +0.1/0 through at (%.0f, %.0f), square to the bottom within 0.1." % (K.BORE_D, bx, by),
         "    Collar Ø%.0f, its top (the knob's seat) %.2f ±0.05 over the bottom." % (K.COLLAR_D, z_ct),
-        "5. Pin hole: Ø2.5 H8 (ream or a 2.5 drill, press fit for a Ø2.5 spring pin) from the",
+        "5. Pin hole: Ø2.5 drilled (H12, the ISO 13337 spring pin's hole; it is pressed in) from the",
         "    bottom, %.2f deep, at (%.2f, %.0f). The pin goes in from below after the knob." % (
             K.PIN_TOP - K.Z_PB, pin_x, by),
         "6. Rail: 2 x M4 x 0.7, 12 deep (tap drill 3.3 x 14), at (%.1f, %.0f) and (%.1f, %.0f)," % (
@@ -130,10 +130,10 @@ def draw_bracket():
         "8. ISO 2768-m. Break edges 0.2 to 0.5. Bare 6061.",
         "9. Setups (README, cam.py): A top side in the vise (the bar's bottom 6 in the jaws);",
         "    B flipped, soft jaws on the plate's x faces: face to 0, the pin hole; C the pad",
-        "    holes, the pad's flat sides in the vise, its back face up.",
+        "    holes, the bottom face on an angle plate, drilled from the seat side.",
     ]
     S = sheet("MK-10e", "Material: 6061-T6511 bar, 2 x 4 in. Stock:\n101.6 long each. +x shown; -x its mirror",
-              "Three setups: A top (vise), B bottom\n(soft jaws), C pad holes (vise)\nScale 1:1, mm, third angle. "
+              "Three setups: A top (vise), B bottom\n(soft jaws), C pad holes (angle plate)\nScale 1:1, mm, third angle. "
               "ISO 2768-m", mass(b), "for review (Jan 1)", notes, notes_xy=(150.0, 203.0), fs=5.15)
     # front (from -y): x right, z up; top: x right, y up; right (from +x): y right... use from -x? keep 3rd angle:
     fv = View(S, b, (0, -1, 0), (1, 0, 0), 10.0, 36.0, sc, "FRONT (from -y)")
@@ -183,7 +183,7 @@ def draw_slide():
     notes = [
         "NOTES",
         "1. Two the same, one for each half. Stock: 6061-T6 angle 2-1/2 x 2-1/2 x 1/4 in.,",
-        "    sawn 69, both ends milled to %.1f ±0.1, square within 0.1." % K.SL_L,
+        "    sawn and filed to %.1f ±0.3 (the ends aren't milled; the slot's ends are the stops)." % K.SL_L,
         "2. Slot: %.1f +0.1/0 wide, closed, %.2f to %.2f from the end x 0, its center %.1f from" % (K.SLOT_W, xa, xb, ys),
         "    the upright's outer face (y 0). It rides on two Ø6 shoulder screws (McMaster 90265A210);",
         "    its ends are the slide's stops: %.0f of travel." % K.TRAVEL,
@@ -194,11 +194,11 @@ def draw_slide():
         "    the same part serves both halves (it is turned end for end).",
         "4. The angle's inside radius and the legs as bought (6.35 thick).",
         "5. ISO 2768-m. Break edges 0.2 to 0.5. Bare 6061.",
-        "6. Setups (README, cam.py): A the top leg up, the upright in the vise: the ends, the slot;",
+        "6. Setups (README, cam.py): A the top leg up, jaws on the upright and the leg's edge: the slot;",
         "    B the upright's outer face up on parallels: the 4 holes.",
     ]
-    S = sheet("MK-10f", "Material: 6061-T6 angle 2-1/2 x 2-1/2\nx 1/4 in. Stock: 69 long (2 parts)",
-              "Two setups: A top leg (ends, slot),\nB the upright (4 x M4)\nScale 1:1, mm, third angle. ISO 2768-m",
+    S = sheet("MK-10f", "Material: 6061-T6 angle 2-1/2 x 2-1/2\nx 1/4 in. Stock: 67 long, sawn and filed (2)",
+              "Two setups: A top leg up (the slot),\nB the upright (4 x M4)\nScale 1:1, mm, third angle. ISO 2768-m",
               mass(sl), "for review (Jan 1)", notes, notes_xy=(150.0, 200.0))
     fv = View(S, sl, (0, -1, 0), (1, 0, 0), 20.0, 36.0 + 63.5, sc, "FRONT (the upright's outer face)", lab_dy=16.0)
     tv = View(S, sl, (0, 0, 1), (1, 0, 0), 20.0, 120.0, sc, "TOP", lab_dy=12.0)
@@ -226,7 +226,7 @@ def draw_fin():
     zk = K.ZK - K.LID_TOP
     notes = [
         "NOTES",
-        "1. One part. Stock: 6061-T6511 bar 1/2 x 1-1/4 in., sawn 98, ends milled to 96.0 ±0.1.",
+        "1. One part. Stock: 6061-T6511 bar 1/2 x 1-1/4 in., sawn and filed to 96.0 ±0.3.",
         "2. Switch holes: 4 x M4 x 0.7 through (along x, tap drill 3.3): at y 41.0, z %.2f and %.2f;" % (
             zk - 10.5, zk + 10.5),
         "    at y 88.0, z %.2f and %.2f (the D4NS's slot and hole, 47 apart)." % (zk - 11.0, zk + 11.0),
@@ -236,11 +236,11 @@ def draw_fin():
         "    on the center line. M4 x 10 up through the lid, under bonded seals (light).",
         "4. y 0 is the switches' head end (2.5 behind the window flange's back edge).",
         "5. ISO 2768-m. Break edges 0.2 to 0.5. Bare 6061.",
-        "6. Setups (README, cam.py): A on its side in the vise (x up): the ends, the 4 holes;",
+        "6. Setups (README, cam.py): A on its side in the vise (x up): the 4 holes;",
         "    B bottom up: the 2 holes.",
     ]
-    S = sheet("MK-10g", "Material: 6061-T6511 bar 1/2 x 1-1/4 in.\nStock: 98 long",
-              "Two setups: A on its side (ends, 4 x M4),\nB bottom up (2 x M4)\nScale 1:1, mm, third angle. "
+    S = sheet("MK-10g", "Material: 6061-T6511 bar 1/2 x 1-1/4 in.\nStock: 96 long, sawn and filed",
+              "Two setups: A on its side (4 x M4),\nB bottom up (2 x M4)\nScale 1:1, mm, third angle. "
               "ISO 2768-m", mass(fn), "for review (Jan 1)", notes, notes_xy=(150.0, 200.0))
     sv = View(S, fn, (1, 0, 0), (0, 1, 0), 20.0, 120.0, sc, "SIDE (from +x)", lab_dy=12.0)
     tv = View(S, fn, (0, 0, -1), (0, 1, 0), 20.0, 80.0, sc, "BOTTOM (from below)")
@@ -272,7 +272,7 @@ def draw_nut_block():
             sw, sl, r, K.NUT_L + K.NB["float"]),
         "    zinc-plated steel coupling nut (McMaster 90264A430, 5/16 hex) drops in and can't turn;",
         "    it floats 1.0 and the knob pulls it up against the %.1f lip." % K.NB["lip"],
-        "3. Bore Ø%.1f +0.1/0 through, 1 x 45 deg chamfer at the top (the knob's lead-in)." % K.BORE_D,
+        "3. Bore Ø%.1f +0.1/0 through, 0.5 x 45 deg chamfer at the top (the knob's lead-in)." % K.BORE_D,
         "4. 2 x M4 x 0.7, 10 deep (tap drill 3.3 x 12) in the bottom at (8.5, 8.5) and (-8.5, -8.5):",
         "    M4 x 10 up through the lid under bonded seals (light). Lid holes Ø5.5 (±1 to line up).",
         "5. ISO 2768-m. Break edges 0.2 to 0.5. Bare 6061.",
@@ -301,7 +301,7 @@ def draw_nut_block():
     for dx, dy in ((8.5, 8.5), (-8.5, -8.5)):
         S.cline(bv.x(dx - 3), bv.y(-dy), bv.x(dx + 3), bv.y(-dy))
     S.text(bv.x(0), bv.y(-12.7) - 5.0, "2 x M4 x 10 deep, note 4", fontsize=5.2, bbox=None)
-    S.text(tv.x(0), tv.y(-12.7) - 5.0, "Ø5.0 thru, 1 x 45°", fontsize=5.2, bbox=None)
+    S.text(tv.x(0), tv.y(-12.7) - 5.0, "Ø5.0 thru, 0.5 x 45°", fontsize=5.2, bbox=None)
     save(S, "MK-10h", "MK-10h nut block")
     return mass(nb)
 

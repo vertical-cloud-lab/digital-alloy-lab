@@ -183,9 +183,9 @@ itself. The result is a **PASS** (Jan 1, with the holes):
 
 - no collisions, no rapids into stock, travels inside; all 7 A indexes clear (the nearest thing during a turn is
   the tube itself, 28.8 mm under the tool);
-- the holes and the kerfs are cut to the drawing: 0.79 cm³ removed, 98.4% of the expected volume; material left
+- the holes and the kerfs are cut to the drawing: 0.79 cm³ removed, 99.0% of the expected volume; material left
   0.01 mm at most;
-- "gouges" 86.75 mm³, none deeper than a voxel: they are the tap's threads. The sim models the tap as a Ø4.0
+- "gouges" 86.5 mm³, none deeper than a voxel: they are the tap's threads. The sim models the tap as a Ø4.0
   cylinder and the target's holes at their Ø3.3 tap drill (threads aren't modeled), so each tapped hole reads
   0.33 to 0.46 mm "too big". Nothing else removes target material beyond the grid's noise.
 
