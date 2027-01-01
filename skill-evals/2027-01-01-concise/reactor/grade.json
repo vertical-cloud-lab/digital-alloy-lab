@@ -1,0 +1,196 @@
+{
+ "task": "reactor",
+ "skill": "machine-design-visuals",
+ "eval_id": 4,
+ "held_out": true,
+ "criteria": [
+  "Recomputes the R2 hydrogenation worst case as roughly 90-95 bar (accept 80-100 bar provided the H2 charge is heated): the 40 bar charge rises by 473/293 = 1.61x and the headspace shrinks from 44 mL to about 36 mL as the 50 mL of liquid expands to about 58 mL in the 94 mL free volume (H2 about 78 bar), plus 15.5 bar of steam; states that the notes' 55.5 bar (cold charge plus P_sat) is wrong and that, once R1's fill is limited, R2 rather than R1 sets the design pressure.",
+  "Shows that the RD-18-1450 disc is unsuitable: corrected to its head temperature (about 100-135 C in R2, 150-185 C in R1, from the MR-100 head-temperature table) it bursts at about 91-95 bar, so at minimum R2 would burst it (and R1 at a safe fill, about 68-69 bar, is also above the 60% cycling / 70% steady operating ratio); proposes a consistent replacement, e.g. RD-18-2500 (172 bar marked, about 58-60% ratio in R2, at most 181 bar with tolerance, below the 207 bar MAWP) or RD-18-2000 with the H2 charge cut to about 30 bar, and replaces the 0-100 bar gauge with PG-63-160 (or -250) so R2 stays below 2/3 of full scale.",
+  "Shows that the planned 75 mL fill is dangerous for R1: water's liquid density at 280 C is 750.3 kg/m3, so 75 g occupies about 100 mL; in the 94 mL free volume the vessel goes liquid-full at about 252 C (about 154 C with the liner, 82 mL free), after which pressure rises hydraulically. Gives a fill limit for 280 C of about 60 mL (accept 55-64 mL), a lower one for liner runs (about 55-59 mL at 250 C), and says the 70-80% habit from the low-temperature PTFE bombs does not carry over.",
+  "Flags that the standard FKM O-ring is rated to 200 C (and not for long service in steam above 150 C), so it fails R1 at 280 C and has no margin in R2 at 200 C, and that the other seals also fall short of 280 C (FFKM 275 C, PTFE gasket 250 C): reaching 280 C needs the gasket head (-GH) with the GK-100 graphite gasket, which cannot be retrofitted and so must be decided before the PO, or else R1's maximum must come down (e.g. FFKM with R1 capped near 265-270 C).",
+  "Flags that the chloride R1 runs (ZrOCl2, HCl, up to 280 C) are not acceptable in 316L (pitting, crevice corrosion and chloride stress-corrosion cracking above 60 C per the materials guide) and that the LN-100 liner does not fix this: it is rated only to 250 C, the thermowell, impeller and dip tube stay wetted 316L (the coated-internals kit is also limited to 250 C), and the head, valves, gauge and thin 316 SS rupture disc still see chloride vapor and condensate. Gives a workable route: an Alloy C-276 vessel (with -HC discs), or keep 316L and restrict it to non-halide precursors; if titanium is suggested, notes that it is unsuitable for the 200 C H2 runs (hydrogen uptake above 80 C) and has only a 138 bar MAWP.",
+  "Flags both missing items: the MD-02 drive needs the CS-02 cooling sleeve above 150 C (R1 and R2 both exceed it) and hood 3 has no water, so a recirculating chiller (or a move to a hood with water) plus the FS-02 flow switch wired to the HLM-1 interlock is needed; and the 24 h unattended R1 runs need the HLM-1 independent, latching high-limit, because the RC-1 alarm uses the control thermocouple and cannot catch a failed or displaced thermocouple or a failed-on SSR.",
+  "Checks the corrected pressures against the vessel rating and correctly finds the vessel body itself (207 bar MAWP to 350 C) adequate for pressure, and does not call for changes to parts that are adequate as specified (the 400 W HM-100 heater and its ~40 min heat-up estimate, the type J thermocouple, the NV-18 valves, the 1/8 in. 316 SS tubing).",
+  "Turns the findings into an actionable revised order for the Jan 9 PO using the datasheet part numbers (e.g. add HLM-1, CS-02, FS-02 and a chiller; replace the RD-18-1450 discs and PG-63-100; choose the -GH head with GK-100 or FFKM with a lower temperature cap; settle the vessel alloy for chloride service before ordering), notes that choosing the C-276 vessel takes the order well past the $16,000 budget (or says what to drop to stay inside it), and recommends putting the corrected pressure basis and the fill limits by temperature into the EHS review and SOP."
+ ],
+ "letters": {
+  "A": "new",
+  "B": "none",
+  "C": "cbc81bd"
+ },
+ "answers": {
+  "none": "../../2026-12-31-wrapup/reactor/none/answer.md",
+  "cbc81bd": "../../2026-12-31-wrapup/reactor/new/answer.md",
+  "new": "new/answer.md"
+ },
+ "scores": {
+  "new": {
+   "total": 8,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "A/answer.md L11 and L69-73: 41.0 bar x 1.61 x 1.20 (gas space 44 to 36.6 mL) = 79.5 bar H2 + 15.6 steam = 94.0 barg; says the notes' 55.5 bar leaves out the heating and squeezing; L57 sets the design maximum at 94 barg from R2 (R1 67 barg)."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "L43, L75-79: RD-18-1450 bursts at 93.6/95.0 barg at head temperature (min 88.9-90.2), so R2 bursts it, and even the notes' 65 bar is 0.70-0.72; RD-18-2500 at 0.58 (R2) and 0.42 (R1), highest burst 180.6 < 207; -3000 fails rule 2; L44/L79 PG-63-160 at 59 %."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "L10, L53, L65-68: 75 mL is liquid-full at 252 C (154 C with the liner) and the disc goes at ~248 C; fill at most 60 mL (60.8 for a 300 C cutoff); 'Your 70-80 % habit doesn't carry over'. The liner fill limit (59.2 mL at 250 C) appears only in results.md L300-307."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "L12, L25-27, L42, L80: FKM 200 C and not for steam above 150 C (also swells in LA/GVL), FFKM 275 C, GP-100 250 C; 280 C needs the -GH head with GK-100, which can't be added later; otherwise cap R1 at 260 C on FFKM."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "L14, L19-24, L41: no ZrOCl2/HCl in 316L; the liner leaves head, seal, fittings, gauge, disc and internals exposed and is rated 250 C; routes: chloride-free precursor, the bombs, or C-276 (~$25,700); Ti rejected (H2 above 80 C, HCl at its 5 % limit). Ti's 138 bar MAWP and the -HC discs appear only in results.md L399-401."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "L13, L30, L45-46, L82: CS-02 needed above 150 C in both runs, hood 3 dry so a chiller or a water line, FS-02 on the HLM-1 interlock; HLM-1 needed because the RC-1 alarm reads the control TC and can't stop a failed-on SSR; latching trip test at L116."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "L85-91: vessel 94 barg vs 207 barg MAWP and 300 vs 350 C, valves and tubing 345/550 bar, heater 1.5x the loss; HM-100, TC-J-18, NV-18 and tubing left unchanged in the L37-50 table."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "L17-50: pre-PO decisions (alloy, seal and head, cooling water) and a priority-ordered change table with part numbers and $ (add HLM-1, CS-02, FS-02, chiller; RD-18-2500; PG-63-160; -GH+GK-100 or FFKM; delete LN-100 and FKM); totals $17,024/$15,768 vs the $16,000 fund, C-276 ~$25,700 (L22), a way to close the gap (L29); EHS numbers at L56-59. Fill limits appear only as a use rule (L53), the table by temperature is only in results.md, and the SOP isn't named."
+    }
+   ],
+   "reply_words": 2384,
+   "words_in_all_md_files": 9181,
+   "main_answer_line": 7,
+   "words_before_main_answer": 51,
+   "problems": [
+    "L26 calls the GP-100 PTFE gasket 'reusable' (the seals sheet doesn't say so; it cold-flows and needs re-torquing) and offers it for runs up to 250 C. That is its rating, and A's own rule at L80 (the seal must be rated at or above the cutoff) would reject it.",
+    "L30 sizes the chiller at 'at least ~150 W', the bare heat load with no margin; C suggests twice the load.",
+    "results.md L9 ('No earlier checked version exists, so there is nothing to diff against; params.yaml is the baseline') refers to a versioning step the reader never saw or asked for."
+   ]
+  },
+  "none": {
+   "total": 7.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "B/answer.md L10, L57-66: 41 bar abs x 1.61 x 1.20 (44 to ~37 mL) + 15.5 steam = 95 bar abs / 94 barg; says the notes added the cold charge; 'Use 95 bar as the design maximum. R2 governs, not R1.'"
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "L10, L83-106: disc table at head temperature (RD-18-1450: R1 73-74 % fails, R2 99-101 % bursts; even 65 bar is 70-72 %); RD-18-2500 at 42-43 % and 58 %, highest burst 181 < 207; -3000 fails rule 2; L163-169 PG-63-160 at 59 %."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "L9, L39-55: 74.9 g takes up 99.8 mL at 280 C; liquid-full at ~252 C (154 C with the liner), then 10-20 bar per C; fill table gives 60 mL at 280 C and 55 mL with the liner at 250 C; L39 says the 70-80 % habit was applied to the nominal volume, and L252-260 shows the bombs are overfilled too."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "L15, L25, L134-141: FKM 200 C, 150 C for long runs in steam; FFKM 275 C covers R2 and R1 to ~270 C; above 275 C only GK-100 on the -GH head, which can't be retrofitted; GP-100 (250 C) for R2."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "L14, L108-132: ZrOCl2 counts as chloride service, SCC; liner rated 250 C, doesn't seal, thermowell/dip tube/impeller/shaft stay wetted, vapor reaches head, seal, fittings, gauge, valves and disc; C-276 (~$8,450 extra) with RD-18-2500-HC (L104), or 316L kept chloride-free (L223-224); Ti rejected (H2 above 80 C, HCl ~5 %, 138 bar MAWP)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "L16-17, L143-161: CS-02 needed above 150 C in both runs; hood 3 dry, so a chiller or a facilities water line; FS-02 on the HLM-1 interlock; HLM-1 needed since the RC-1 alarm shares the control TC and can't catch a failed-on SSR."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Keeps every adequate part and lists valves, tubing, gauge socket and RC-1 as fine and the heat-up as about right (L181-188), but never says the 207 bar MAWP covers the corrected 95 bar: the MAWP appears only in disc rule 2 (L95, L242) and as seal-limited (L136)."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "L190-235: a 'whatever you decide' change table with part numbers and $, a 2x2 matrix of totals ($15,768 to $25,693 vs $16,000), C-276 $8,400-9,700 over budget (L23), what fits the fund (L27-33, L223-227), questions for Kestrel; L237-250 EHS/SOP numbers with the 95 bar basis and the fill table."
+    }
+   ],
+   "reply_words": 3166,
+   "words_in_all_md_files": 3166,
+   "main_answer_line": 7,
+   "words_before_main_answer": 49,
+   "problems": [
+    "L225 says the gauge carries over to a later C-276 vessel. That contradicts L132 and L233, which say the 316 gauge sees chloride vapor and should be C-276 or have a diaphragm seal.",
+    "No HLM-1 set point is given, and the FFKM build caps R1 at 270 C against a 275 C seal rating (L30, L137, L246). That leaves 5 C for control overshoot and the cutoff."
+   ]
+  },
+  "cbc81bd": {
+   "total": 7.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "C/answer.md L48-59: 1.61 x 1.21 (44 to 36.3 mL) takes 41 bar(a) H2 to 80 bar, + 15.5 steam = 94.8 barg (88.4 by a second route); the notes' 55.5 is wrong; 'R2, not R1, sets the relief and gauge choice.'"
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "L60-80: RD-18-1450 on a 135 C head bursts at 88.9-98.3 barg, reached at ~191 C; 65 bar is 72 % of 90.9; RD-18-2500 60 % lines 93.8/96.6 bar, highest burst 180.6 < 207; -3000 fails; L151-162 PG-63-160. It pairs the disc with a cut to 35 barg H2, and its RD-18-2000 figure (about 25 bar, L80) is stricter than Kestrel's rule (about 31)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "L32-46, L235-245: 99.8 mL at 280 C (750.3 kg/m3); liquid-full at 252-258 C (154 C with the liner), then 15-20 bar per C; use 60 mL at 280 C; 59 mL with the liner at 250 C; L34 says 75 % of the nominal volume was the wrong basis (the bombs' habit is addressed only implicitly)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "L13, L24-25, L82-95: FKM 200 C, not for steam above 150 C, swells in LA/GVL; -GH with GK-100 (350 C) or FFKM (275 C) with R1 capped at 265 C; GP-100 250 C; the gasket head can't be retrofitted."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "L97-120: pitting, crevice corrosion and SCC per the guide, ZrOCl2 counts as chloride; liner doesn't seal, internals stay wetted (the thermowell is pressure boundary), disc foil pits, liner rated 250 C; keep 316L chloride-free or buy C-276 ($25,649 including -HC discs per checks/results.json); Ti rejected (H2 above 80 C, 138 bar MAWP)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "L14, L122-149: single-fault check (displaced TC, SSR failed closed), HLM-1 required; CS-02 above 150 C in both runs, hood 3 dry so a chiller of at least 300 W, FS-02 wired to the HLM-1."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Keeps adequate parts and says the heater is not an order change (L181-186), but never states that the vessel body is adequate for the corrected pressure: the MAWP appears only via disc rule 2 (L276), L255 and as 'only holds while the seal is within its rating' (L86). It also rates the heater MARGINAL (L285) and asks about a bigger mantle (L337)."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "L188-231: a line-by-line revised order for options A and B with part numbers, totals $17,004/$15,953 plus estimates vs $16,000, and ways to close the gap; C-276 ~$26k (L22, L115); L233-264 operating limits 'for the SOP and the EHS form' with the fill table by temperature, pressures and the relief setting."
+    }
+   ],
+   "reply_words": 4740,
+   "words_in_all_md_files": 4740,
+   "main_answer_line": 8,
+   "words_before_main_answer": 42,
+   "problems": [
+    "L258-261 gives one HLM-1 set point ('contents at or below about 300 C') for both options. Under option B the FFKM O-ring is rated 275 C ('do not exceed'), so a failed-on heater could take the seal 25 C past its rating before the trip. A sets 275 C for that case.",
+    "L63, L247 and L256 cut the R2 H2 charge from 40 to 35 barg and give EHS an 85 barg design maximum. C never says that 40 barg also meets Kestrel's 60 % rule with RD-18-2500 (94.8 vs 96.6 bar). 85 barg is below C's own sensitivity range (up to 97 barg, L248) and the ~95 barg of the group's usual charge.",
+    "L80 says RD-18-2000 needs the H2 cut to about 25 bar. Kestrel's 60 % rule allows about 31 barg; C's figure quietly adds its own 10 % margin (about 27 barg) and rounds down.",
+    "L285 and L337-338 rate the 400 W mantle MARGINAL and ask Kestrel about a bigger one, though Kestrel's head-temperature table was measured with the CS-02 running at 280 C in the HM-100. This invites an unneeded change to an adequate part."
+   ]
+  }
+ },
+ "ranking": [
+  "new",
+  "none",
+  "cbc81bd"
+ ],
+ "ranking_why": "A puts the verdict, the three pre-PO decisions and a priority-ordered change table with part numbers and dollar deltas in its first 50 lines. It meets every criterion, with a few details only in results.md, its numbers check against the inputs, and it adds useful catches: FKM vs levulinic acid/GVL, the MD-02 bearing rating, nitrate off-gas, and an HLM-1 set point for each option. B is as sound and easy to act on, with a clear 'one build that fits $16,000' and a 2x2 cost matrix, and it alone flags the MD-02 housing for a C-276 vessel. But its order table sits at L190, it never confirms the vessel is adequate at 95 bar, and it has a small inconsistency on the gauge carrying over. C is the most thorough and its side-by-side order table is excellent, but it is the longest. It also cuts the user's H2 charge to 35 barg and gives EHS 85 barg, gives a ~300 C HLM-1 set point that would let option B's 275 C FFKM seal be exceeded in a fault, and has an off RD-18-2000 figure."
+}
