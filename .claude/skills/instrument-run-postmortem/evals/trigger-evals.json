@@ -50,5 +50,17 @@
   {
     "query": "Plan a design of experiments to optimize our ALD growth rate from scratch.",
     "should_trigger": false
+  },
+  {
+    "query": "Our anneal left the samples oxidized this time but not last month. I have the furnace controller CSV (its PC clock was set by hand), the O2 analyzer log in UTC and my notebook. What happened?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here's one XRD pattern from today's sample. Index the peaks and tell me whether there's a second phase.",
+    "should_trigger": false
+  },
+  {
+    "query": "Recompute Young's modulus from this raw tensile export using the 0.05-0.25% strain window.",
+    "should_trigger": false
   }
 ]
