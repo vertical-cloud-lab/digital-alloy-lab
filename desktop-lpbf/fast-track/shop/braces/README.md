@@ -18,8 +18,8 @@ g4b's. Drawn as g4b had it, it meets the lid switch on the box's front wall (pan
 | Front portal diagonal | **487.6 mm** | square, tapped M8 x 1.25 in 117 EB | 14014 on the post's inner face (13129 T-nut, M6 x 18); M8 x 25 into the end tap |
 | Back portal diagonal | **388.9 mm** | square, tapped M8 x 1.25 in 117 EB | the same |
 
-The front one's centre line crosses the posts' axes at z = 140 mm on the left and -240 mm on the right (FT-1's frame,
-z above the powder plane); the back one's at 185 and 255. The pins sit 22.5 mm in from the posts' faces. The centre lines
+The front one's center line crosses the posts' axes at z = 140 mm on the left and -240 mm on the right (FT-1's frame,
+z above the powder plane); the back one's at 185 and 255. The pins sit 22.5 mm in from the posts' faces. The center lines
 run 588.3 and 479.3 mm between the faces, at 36.2° and 7.7°.
 
 **What I would order instead (`g5c`): the front diagonal only, and a 30-2570 knee at the back right.** It is stiffer,
@@ -36,12 +36,14 @@ next op numbers. In `shop/frame_cut_list.py`, also set `PORTAL_DIAGONALS_MM = (4
 |---|---|---:|---|---|---|
 | **14014 pivot, both ends** | yes, at any angle: the brace is cut square and the pin takes the angle | $31.24 | an M8 end tap in each end, in 117 EB like the side diagonals; nothing by 80/20 | in stock | **chosen** |
 | 14016 pivot | yes. Its slot tabs come off, so it can also sit on a T-slot face without an end tap | $41.66 | none if face-mounted, but then the brace sits off the posts' plane | in stock | only if 117 EB can't tap: +$42 for four |
-| 30-4302 brackets on an angled cut (audit 2's stand-in, `br2`) | no. It is a 90° bracket, so on a 36° or 8° end it needs a mitered cut and an angled plate | $5.25 | 80/20's angle cuts, or plates made here | in stock, but a machining step can hold up the whole order | no: no bought part does it |
+| 30-4302 brackets on an angled cut (audit 2's stand-in, `br2`) | no. It is a 90° bracket, so on a 36° or 8° end it needs a mitered cut and an angled plate | $5.25 | 80/20's angle cuts, or plates made here | in stock, but machining moves the whole order from 2 to 5 processing days to 7 to 10 | no: no bought part does it |
 | 45° supports 30-2565, 30-2570, 30-2575 | only at 45°, so as knees, not as these diagonals | $27.23, $30.14, $32.85 | none: pre-machined, screws, washers and T-nuts included | in stock | the 30-2570 knee in g5c |
 
 A diagonal carries load along its length, so a pin joint loses little. In the beam model the 14014 g4b comes to 37.3 Hz
-against 39.8 Hz for audit 2's stiffer stand-in. No machining is added to the 80/20 order: the end taps are cut in
-117 EB (80/20's end-tap lines were dropped), and the cuts are the same square cuts as every other piece.
+against 39.8 Hz for audit 2's stiffer stand-in. No machining is added to the 80/20 order, which keeps it at 80/20's
+2 to 5 processing days for cut-to-length (7 to 10 once an order has machining, by 80/20's shipping page as the list
+quotes it). The end taps are cut in 117 EB (80/20's end-tap lines were dropped), and the cuts are the same square cuts
+as every other piece.
 
 ## The gain (audit 2's beam model, M-14)
 

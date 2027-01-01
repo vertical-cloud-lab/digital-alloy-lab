@@ -293,7 +293,7 @@ def build(case="spring", JF=0.15, base="bolts", box=True, box_kg=22.0, box_dz=0.
         key = "FP" if portal == "front" else "BP"
         zx = lambda x, zl=zl, zr=zr: zl + (x - UX[0]) / (UX[1] - UX[0]) * (zr - zl)
         qa, qb = np.array([UX[0] + HP, y, zx(UX[0] + HP)]), np.array([UX[1] - HP, y, zx(UX[1] - HP)])
-        if joint == "pivot":                   # 14014: the pin 22.5 off the face, on the centre line
+        if joint == "pivot":                   # 14014: the pin 22.5 off the face, on the center line
             d = (qb - qa) / np.linalg.norm(qb - qa)
             pa, pb = qa + d * (22.5 / abs(d[0])), qb - d * (22.5 / abs(d[0]))
         else:
@@ -305,7 +305,7 @@ def build(case="spring", JF=0.15, base="bolts", box=True, box_kg=22.0, box_dz=0.
         if kind == "pivot120":
             return dict(kind="pivot", L=120.0, post_z=Z_BEAM - H - 120.0 + 22.5, beam_dx=120.0 - 22.5)
         L = float(kind[3:])
-        kf = (L - 30.0) / math.sqrt(2)         # 30-2565/2570/2575: the centre line's ends from the inside corner
+        kf = (L - 30.0) / math.sqrt(2)         # 30-2565/2570/2575: the center line's ends from the inside corner
         return dict(kind="sup", L=L, kf=kf, post_z=Z_BEAM - H - kf, beam_dx=kf)
     two = lambda k: k if isinstance(k, tuple) else (k, k)          # noqa: E731  a (left, right) pair may differ
     KB, KFR = [knee_geo(k) for k in two(back_knee)], [knee_geo(k) for k in two(front_knee)]

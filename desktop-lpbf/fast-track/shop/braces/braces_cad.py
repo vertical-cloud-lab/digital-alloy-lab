@@ -59,7 +59,7 @@ def geometry():
 
 
 def diagonals(gantry):
-    """Each portal diagonal: where its centre line meets the posts' faces, the 14014s (as ft_model draws them) and the
+    """Each portal diagonal: where its center line meets the posts' faces, the 14014s (as ft_model draws them) and the
     square-cut length between the pivots' end plates."""
     g = geometry()
     ux, hp = g["ux"], g["hp"]
@@ -79,7 +79,7 @@ def diagonals(gantry):
         L = (V(*ends[1]) - V(*ends[0])).Length
         out.append(dict(side=side, z_left_axis=zl, z_right_axis=zr, y=round(yd, 2),
                         face_points=[[round(v, 2) for v in qa], [round(v, 2) for v in qb]],
-                        centre_line_between_faces_mm=round((V(*qb) - V(*qa)).Length, 2),
+                        center_line_between_faces_mm=round((V(*qb) - V(*qa)).Length, 2),
                         angle_from_horizontal_deg=round(math.degrees(math.atan2(qb[2] - qa[2], qb[0] - qa[0])), 2),
                         pins=pins, square_cut_length_mm=round(L, 1), _hw=hw, _ends=ends))
     return out
