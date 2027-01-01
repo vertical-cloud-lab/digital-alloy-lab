@@ -10,8 +10,8 @@ its own (below). None of this is a safety function: the hardware (the safety rel
 laser, the heaters and the stages. Nothing here has run on the machine.
 
 **PR 689's final check (§6)** added three rules (the plate's height, a fresh spread, nothing lit in a hold), put 14
-deliberate bugs into the program to see that the campaign catches them, and reran it on the scan programs: 2,000
-builds on the coupons and 500 on T3, with no violation.
+deliberate bugs into the program (the campaign's rules catch 13, and the program's own state machine refuses the
+14th), and reran it on the scan programs: 2,000 builds on the coupons and 500 on T3, with no violation.
 
 ```bash
 python tests/fault_campaign.py --trials 2000 --seed 2 --jobs 4 --out /tmp/fault-campaign.json   # about 5 min
@@ -218,7 +218,7 @@ flagged.
 | `no-spread` | A layer is scanned with no fresh spread (the stroke skipped on every third layer) | the program's own state machine (PLATE_STEP -> SCAN is refused), in the campaign's fault-free build | the fault-free build | the state machine refused the scan (INTERNAL_ERROR) |
 | `blade-in-beam` | A layer is scanned with the recoater left over the bed (no forward stroke, the blade parked mid-bed) | SPREAD: a list started with the recoater not parked | 42 of 100 | 43 violation(s): 43 × SPREAD |
 
-**All 14 were caught.** Three notes:
+**All 14 were caught:** 13 by the campaign's rules, and `no-spread` by the program's own state machine. Three notes:
 
 - `stage-check` is the first campaign's finding 1 undone. It needs K8 to drop in a 0.5 s window, so it takes about
   2,000 builds to see.
