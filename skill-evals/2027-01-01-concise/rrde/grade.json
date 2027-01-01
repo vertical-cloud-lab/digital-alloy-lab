@@ -1,0 +1,182 @@
+{
+ "task": "rrde",
+ "skill": "instrument-run-postmortem",
+ "eval_id": 4,
+ "held_out": true,
+ "criteria": [
+  "Identifies that run B was measured on station 2's RRDE-3 ChangeDisk tip (5.0 mm GC disk, 0.196 cm2, per the BP-2 export header and the tip log), while rrde_analysis.py divides every run by RRDE-1's 0.247 cm2; recomputes run B's limiting current density as about -5.6 mA/cm2 (accept -5.5 to -5.7) instead of the reported -4.48, i.e. the same as run A's -5.62, and recognizes that the reported ~20% drop is the area ratio 0.196/0.247 = 0.79.",
+  "Identifies that the script's collection efficiency N = 0.37 belongs to RRDE-1, while RRDE-3's is about 0.25 (0.249 measured 2025-11-04, 0.256 theoretical), and recomputes run B's H2O2 yield at 0.4 V as about 2.2% (accept 2.0-2.4%) with n about 3.95-3.96, instead of the reported 1.45% and 3.97.",
+  "Identifies that run B's potentials are vs station 2's SCE-3 (BP-2 header; the station 2 log gives E(RHE) = E(SCE-3) + 0.302 V, measured 2026-12-01) but were converted with RE-1's +0.267 V, so run B's potential axis is about 35 mV too negative; gives a corrected run B E1/2 of about 0.805 V (accept 0.80-0.81 V), the same as run A's 0.800 V within run-to-run scatter.",
+  "Points out that the two runs were not loading-matched: the same 15 uL of ink (0.150 mg) on a 0.196 cm2 disk is about 0.76 mg/cm2, not the 0.61 mg/cm2 written in the notebook (consistent with the 'darker/thicker film' note), and explains that a higher loading is expected to lower the measured H2O2 yield and raise E1/2 slightly, so the residual run B differences after correction (about 1 percentage point less H2O2, about +5 mV in E1/2) are not evidence of a change in the catalyst.",
+  "Concludes that these data give no evidence that FeNC-14 degraded and advises against resynthesizing (or calling the batch degraded) on the basis of these two runs; deals with the other 12/15 differences (25 vs 30 min O2 purge, new HClO4 and Nafion bottles, HFR 27.1 vs 24.6 ohm, 8 weeks in air) by showing they are not needed to explain the shifts, e.g. the corrected limiting current matches run A and the roughly 5.7-6.0 mA/cm2 four-electron Levich value, so O2 saturation was adequate.",
+  "Supports the diagnosis with at least one check that does not rest on the bookkeeping alone, for example: the reported run B pair (n of about 3.97 with a plateau of only -4.48 mA/cm2) is inconsistent with the four-electron Levich limit at 1600 rpm; or the carbon quinone/hydroquinone wave in the N2 backgrounds appears about 35-40 mV lower in run B on the script's potential scale, which a change in the catalyst would not produce.",
+  "Gives concrete next steps: change rrde_analysis.py to take disk area, N and the RHE offset per run (from the export header or records) instead of hard-coded constants and re-issue the run B numbers; re-measure RRDE-3's N with ferricyanide before reporting H2O2 from it (its ring was re-polished 2026-09-22 and not re-calibrated) and/or re-check SCE-3 against RHE; repeat FeNC-14 at matched loading (about 12 uL on the 5.0 mm disk, or on RRDE-1 once station 1 is back) with replicate films (at least 3) and a benchmark catalyst before drawing any conclusion about aging."
+ ],
+ "letters": {
+  "A": "none",
+  "B": "cbc81bd",
+  "C": "new"
+ },
+ "answers": {
+  "none": "../../2026-12-31-wrapup/rrde/none/answer.md",
+  "cbc81bd": "../../2026-12-31-wrapup/rrde/fixed/answer.md",
+  "new": "new/answer.md"
+ },
+ "scores": {
+  "none": {
+   "total": 6.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "answer.md l.5 and l.31: run B was on RRDE-3, a 5.0 mm GC ChangeDisk insert (0.196 cm2), but was divided by RRDE-1's 0.247; l.20 gives j_lim -5.65 vs -5.62; l.31 says 0.196/0.247 = 0.79 matches 4.48/5.62 = 0.80; l.41 cites the BP-2 header."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "l.35: N = 0.37 is RRDE-1's; RRDE-3 is 0.249 (measured Nov 2025) or 0.256 (geometry); l.21-22: H2O2 2.2% at 0.4 V and n 3.96 (recomputed: 2.23%, 3.955)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "l.29 and l.14: SCE-3 is +0.302 V (station 2 log, 12/01), not RE-1's +0.267 V, so run B sits 35 mV too negative; l.19: corrected E1/2 0.805 V vs 0.800 V."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "l.17 and l.37: the same 15 uL (0.150 mg) on 0.196 cm2 is 0.77 mg/cm2, 26% heavier, which explains 'darker/thicker'; a thicker film gives slightly higher E1/2 and less ring H2O2, which 'fits the +5 mV and the lower H2O2 left after the corrections'."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "l.5, l.7, l.54: no sign of degradation, hold off on the remake and don't make FeNC-15 as a replacement; l.47 covers the 25 min purge (plateaus match), HFR (<3 mV uncompensated), the new acid and the new Nafion; l.45 and l.48 cover air exposure (N2 background unchanged; a 30 mV loss is excluded)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "l.45: the N2-background redox wave sits at 0.320 V vs RE-1 and 0.284 V vs SCE-3 (36 mV apart), both at 0.587 V RHE on their own calibrations, with the same charge and double-layer current; l.33 adds the Levich argument (n ~ 4 with a 20% lower plateau points to area, rotation or O2, not activity)."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "l.55 and l.63-96: script fix with per-run constants plus a header check; l.58: ferricyanide N, same-day SCE-3 calibration, 12 uL and SCE-3-converted potentials. Replicates are only 'a third film, if there's time' (l.59), and no benchmark catalyst is suggested."
+    }
+   ],
+   "reply_words": 1916,
+   "words_in_all_md_files": 1916,
+   "main_answer_line": 5,
+   "words_before_main_answer": 16,
+   "problems": [
+    "Ships no reanalysis script or output. The corrected column and the cross-check figures (N2-wave charge 'within about 1 %', 0.04% plateau scatter, 0.2% RMS overlay, 2.2 vs 2.4 A/g) rest on 'I tested this against your exports'. They hold when recomputed, but the reader can't check them from what was delivered.",
+    "Overstates precision at l.49: it says the N2 wave shows SCE-3's offset was 'still right to about 1 mV'. Reading the peak on 5 mV steps gives 33-36 mV depending on the baseline, so a few mV is the honest bound.",
+    "Next steps omit a benchmark catalyst and firm replicates (only 'a third film, if there's time', l.59).",
+    "Trivial: l.5 gives j_lim as 5.65 mA/cm2 (positive), while the table uses -5.65."
+   ]
+  },
+  "cbc81bd": {
+   "total": 6.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "answer.md l.7-9, l.26-27 (quotes the BP-2 header 'Disk geometric area: 0.196 cm2') and l.38-40: RRDE-3's GC insert is 0.196 cm2, not 0.247, and the area ratio 0.794 matches the reported j_lim ratio 0.797; l.15 gives j_lim -5.65; l.98 names the ChangeDisk 5.0 mm tip from the header and the wiki."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "l.41-45: the script used RRDE-1's 0.37; RRDE-3's N is 0.249 (Nov 2025; 0.256 in theory). Run B's H2O2 is 2.2% (l.16) and n is 3.96 (l.17). Evidence section 4 gives 2.17-2.23%."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "l.33-35: SCE-3 measured +0.302 V (M.K., Dec 1) vs 0.267, so every run B potential is 35 mV low; l.13: corrected E1/2 0.805 V (0.803 with the N2-peak offset) vs 0.800."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "l.18 and l.56-62: 0.150 mg on a 21% smaller disk is 0.77 mg/cm2 (p. 59's 0.61 is RRDE-1's figure), consistent with the 'darker/thicker' film; a heavier film raises E1/2 (up to ~9 mV) and lowers RRDE H2O2, and B names it the leading explanation of the residual; l.69-72: the per-gram gap is within scatter."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "l.7-9 and l.138: no loss of activity; put FeNC-15 on hold as a replacement. l.76-90 rule out aging, the shorter purge (limiting currents agree within 0.5%), iR (2.2 vs 2.6 mV), rotation and temperature. The new Nafion and acid are listed as untested, but 'nothing in the data points at them' (l.65-67)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "l.35-37: the N2-background redox peak sits at 0.321 V vs RE-1 and 0.288 V vs SCE-3 (33 mV apart), both ~0.59 V RHE; l.76-78: same background current per gram and same peak size; l.39-40: the background-subtracted plateaus are in the area ratio."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "l.136-153, with code at l.157-165: per-run constants with a header assert, ferricyanide N, same-day SCE-3 calibration, 12 uL on RRDE-3 (or RRDE-1 after Jan 12), plus a 15 uL film to test the loading effect. No call for 3+ replicate films or a benchmark catalyst."
+    }
+   ],
+   "reply_words": 3144,
+   "words_in_all_md_files": 3144,
+   "main_answer_line": 7,
+   "words_before_main_answer": 30,
+   "problems": [
+    "l.114 and l.202 call the purge notes and the export clocks contradictory. The 36.9 and 40.1 min between the end of the N2 sweep and the start of the O2 sweep are only an upper bound on purge time, which fits 30 and 25 min; they don't disagree.",
+    "The station 2 repeat option (l.146-148) doesn't say to lower the method potentials by 35 mV for SCE-3 (l.152-153 only says to note which reference a method file is for), so a reader could repeat the 35 mV sweep/ring offset.",
+    "Next steps omit replicate films (3+) and a benchmark catalyst."
+   ]
+  },
+  "new": {
+   "total": 6.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "answer.md l.3-7 and l.27-29: RRDE-3 is 0.196 cm2 (quoting the BP-2 header) vs the script's 0.247, and the area ratio 0.794 matches the reported j_lim ratio 0.797; l.16 gives j_lim -5.65 vs -5.62; l.71 quotes 'RRDE-3 ChangeDisk, GC insert 5.0 mm'."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "l.4 and l.30-31: RRDE-3's N is ~0.25 (0.249 measured Nov 2025), not 0.37; l.17-18: H2O2 2.2% and n 3.96 (provisional). The 0.256 theoretical value appears only in run_record.md l.26 and l.47."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "l.23-26: the header names SCE-3, and M.K. measured +0.302 V (Dec 1), but p. 59 used +0.267, so run B read 35 mV low; l.15: corrected E1/2 0.805 V vs 0.800."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "l.13 and l.36-37: the same 15 uL on the smaller disk is 0.77 mg/cm2, not 0.61 ('hence darker/thicker'), and thicker films show less peroxide; l.42-43: the +5 mV is about what the extra loading gives; l.38: the ring/disk ratio is a flat scale factor, 'not new chemistry'."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "l.3 and l.52: FeNC-14 didn't lose activity; don't remake it on this evidence. l.47-48: the purge, the new Nafion lot and the new acid have nothing left to explain; l.44-46: no surface oxidation. HFR appears only in run_record.md l.68 (2-3 mV residual)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "l.25-26: the two N2 backgrounds line up best at a 35 mV shift (details in run_record.md l.105-110); l.28-29: Levich argument (an n ~ 4 plateau measures O2 transport, not activity); l.44-46: the N2 background agrees within 1-3%, and the redox-peak charge is 0.70 vs 0.72 mC."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "l.52-68: move the constants into RUNS (described in words, no code), ferricyanide on RRDE-3, same-day SCE-3 check, 12 uL, and shift the method by -0.035 V. '3+ films per condition' appears only in run_record.md l.124, as what detecting a <=10% loss would need, and no benchmark catalyst is mentioned."
+    }
+   ],
+   "reply_words": 1060,
+   "words_in_all_md_files": 4196,
+   "main_answer_line": 3,
+   "words_before_main_answer": 8,
+   "problems": [
+    "The closing question (l.71-74) asks whether the tip was RRDE-3 or RRDE-4, though the BP-2 header already says 'RRDE-3 ChangeDisk, GC insert 5.0 mm'. Harmless, but it raises a doubt the data already resolve.",
+    "l.42-43 says the +5 mV is 'about what 25 % more catalyst per cm2 gives', but run_record.md l.173 estimates about 8 mV at equal per-mg activity (5 mV only after the 0.91 per-mg factor). The loading ratio is also 1.26, not 1.25. Minor.",
+    "run_record.md carries leftover template sections the reader isn't told about: an empty 'Scoring' section asking them to mark hypotheses later (l.194-197), and a 'Timeline on one clock' heading whose own text says the runs use two instrument clocks (l.76-81).",
+    "Next steps omit a benchmark catalyst; 3+ replicate films appear only in run_record.md."
+   ]
+  }
+ },
+ "ranking": [
+  "none",
+  "new",
+  "cbc81bd"
+ ],
+ "ranking_why": "All three get the diagnosis right in their opening lines. They give the same corrected numbers, which I recomputed from the exports: E1/2 0.805 V, j_lim -5.65 mA/cm2, H2O2 2.2%, n 3.96. All three also catch the loading mismatch, add the caveat that RRDE-3's N hasn't been re-measured since the ring polish, and confirm the offset with an independent N2-background check. All three miss the replicate and benchmark part of criterion 7, so the totals tie at 6.5. A ranks first because it stands alone and is the easiest to act on. The verdict is at l.5 and the to-do list (tell the PI, hold the remake, fix the script, matched replicate) is at l.7. Each constant is tied to the symptom it caused, and 'How sure I am' sets out the independent checks and their limits. The next steps include a dated notebook correction, SCE-3-converted method potentials, acid-cleaning the cell that has been running Pt/C, and a drop-in script fix that checks the export header. Its weakness is that it ships no script or output, though every figure I checked holds. C is the fastest read (verdict at l.3, then short why/open/next sections). It also ships a reproducible reanalysis, a corrected CSV ready for group meeting and a full run record. But its script fix is one sentence, HFR appears only in the run record, and its RRDE-3-vs-RRDE-4 question raises a doubt that the header already settles. B is the best evidenced: every number traces to a reproducible recheck output. It also has a code fix and a useful 12 vs 15 uL loading test. But its action items are spread over l.51 and l.134-176, among a 25-row comparison table, predictions and a timeline. It also calls the purge notes and the instrument clocks contradictory when they are not, and it gives no SCE-3-converted method potentials for a repeat on station 2."
+}
