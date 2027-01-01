@@ -1,0 +1,54 @@
+[
+  {
+    "query": "Cut my phone's screen recording of the chat with the agent together with the lab camera footage of the robot, in sync, for a one-minute slide video.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have an OBS capture of the agent driving the instrument software and a GoPro video of the instrument. Line them up and make a side-by-side clip.",
+    "should_trigger": true
+  },
+  {
+    "query": "Next week we'll film the agent running the furnace. How should we record so the screen and camera footage line up afterward?",
+    "should_trigger": true
+  },
+  {
+    "query": "The lab camera's timestamp doesn't match the instrument log. Work out the offset and build an edit list for a short video of the run.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a sped-up side-by-side of the chat recording and the printer livestream, with the follow-up message visible.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make an animation of our CAD assembly being put together, part by part.",
+    "should_trigger": false
+  },
+  {
+    "query": "Animate the GitHub thread as a scrolling chat for a slide; there's no screen recording.",
+    "should_trigger": false
+  },
+  {
+    "query": "Transcribe this recording of our lab meeting.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find out why the furnace run failed, using the camera footage and the controller log.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert this .mov to .mp4 and get it under 25 MB.",
+    "should_trigger": false
+  },
+  {
+    "query": "Animate this agent session as a typed-out chat with the steps ticking off, for a slide; we have no recordings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cut the dead air out of this 2-hour lecture recording and export it at 720p.",
+    "should_trigger": false
+  },
+  {
+    "query": "Go through the furnace camera footage and the controller log to find out when and why the crucible cracked.",
+    "should_trigger": false
+  }
+]

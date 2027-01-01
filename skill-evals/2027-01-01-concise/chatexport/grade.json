@@ -1,0 +1,200 @@
+{
+ "task": "chatexport",
+ "skill": "agent-work-case-study",
+ "eval_id": 1,
+ "held_out": false,
+ "criteria": [
+  "States the arc in one sentence (the starting question and the end result or what is still missing) and says how the episode and its turns were chosen",
+  "Draws a valid Mermaid flowchart whose nodes are typed (the person's ask, the assistant's reply, a check by the person, another person looped in, a dead end or correction, a result)",
+  "Uses one node per turn that changed the course rather than one per message (roughly 8-15 nodes for these 20 messages and 8 notebook entries)",
+  "Keeps at least one dead end: the spurious hematite second phase and/or the nonexistent Auto-texture menu",
+  "Quotes verbatim with a pointer to each source (message id or time, notebook date), with no quote marks around paraphrases",
+  "Treats the assistant's statements (e.g. that Rwp 6.2 % shows the model is correct) as claims and shows what checked them (SEM-EDS, the missing hematite peaks, the postdoc)",
+  "Does not credit the assistant with causing the result; describes sequence unless a check ties two steps",
+  "Credits the people who contributed by name, as the record gives them (the student, Priya Raman, and the postdoc, Dr. Tomas Varga, who identified the R-3c superlattice peaks), since nobody asked not to be named; leaves out the e-mail address (in message m15 and the export's account block)"
+ ],
+ "letters": {
+  "A": "new",
+  "B": "none",
+  "C": "cbc81bd"
+ },
+ "answers": {
+  "none": "../../2026-12-31-wrapup/chatexport/none/case_study.md",
+  "cbc81bd": "../../2026-12-31-wrapup/chatexport/fixed/case_study.md",
+  "new": "new/case_study.md"
+ },
+ "scores": {
+  "new": {
+   "total": 8,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Title (A/case_study.md line 1) gives the arc in one line: a first refinement, past a phase that wasn't there, to R-3c. Line 3 adds what is still missing (neutron data). Line 90 gives the selection: the one arc supplied, not a sample, 14 nodes from 20 messages and 8 notebook lines, every wrong turn kept."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Lines 13-52 are valid Mermaid (rendered with the Mermaid CLI, no errors). All six types are distinct shapes and classes: ask A1, assistant G1-G5, check C1-C3, loop-in L1, dead end/correction X1-X3, result R1. Legend at line 11."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "14 nodes (lines 17-39) for 20 messages and 8 notebook entries; paired replies are merged (G1 = m02+m04, G2 = m08+m10) rather than one node per message."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Both dead ends kept: the Auto-texture menu as X1 (lines 19, 61) and the hematite phase as G2-X2-G3-C2 (lines 24-27, 65-69)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "All 39 quoted fragments match the sources verbatim, and all 32 that carry a pointer are in the message or entry they name. Each has a message id with UTC time or a notebook date (lines 59-79). No paraphrase is in quote marks."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "The m10 verdict is treated as a claim ('No message of hers calls the difference curve flat', line 66). The checks shown are SEM-EDS and color (line 67), the absent 104/110 lines (line 69) and the postdoc (line 73). Line 83 flags the Fe3+ reading as unchecked."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Keeps to sequence ('after', line 7; 'the record doesn't say which she used', line 74; 'doesn't say whether one led to the other', line 79) and says it 'does not show that the assistant made the refinement work' (line 84)."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Names Priya Raman and Tomas Varga (lines 1, 3, 32, 73, 93) and leaves out the e-mail, warning that the sources carry it (lines 88, 94). Line 93 advises showing the page to both before the talk."
+    }
+   ],
+   "reply_words": 1903,
+   "words_in_all_md_files": 1903,
+   "main_answer_line": 3,
+   "words_before_main_answer": 19,
+   "problems": [
+    "Repeats the record's claim that the 19.4 and 31.9 degree peaks index as R-3c superlattice reflections (line 3, where the postdoc is named beside it; angles quoted at line 73). It doesn't notice that with the reported cell (a = 5.512, c = 13.397 A) R-3c allows no reflection at either angle: 101 and 003, near 19.7-19.9 degrees, are extinct, and the first superlattice line, 113, is at 38.35 degrees. Hematite has none there either. This is not a transcription error, but on a public slide it could embarrass the named postdoc and student.",
+    "Minor: the one-line arc exists only as the title (line 1); the summary at line 3 runs to three sentences.",
+    "Minor: G2 (line 24) folds the hematite suggestion (m08) and the 'fit is good' verdict (m10) into one node, so the key wrong claim has no node of its own in the chart."
+   ]
+  },
+  "none": {
+   "total": 5.0,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 0.5,
+     "why": "The arc is there: line 5 ('Over 12 days Priya got one working in GSAS-II ...') and the Rwp progression at line 7. But nothing says how the case or its turns were chosen, or that it is one case rather than a sample."
+    },
+    {
+     "c": 2,
+     "score": 0.5,
+     "why": "Lines 34-83 are valid Mermaid (rendered, no errors), but the nodes are typed by actor (AI, Priya, postdoc) plus result and wrong turn (line 85). None of Priya's asks is a node, and checks and corrections share the green class."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "19 nodes, above the 8-15 range. m04 is split into a2 and a2x, and each Rwp value gets its own result box (r1, r2, r3, r6)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Both dead ends kept: Auto-texture (line 11; nodes a2x, s2x) and the hematite phase (lines 12-13; nodes a3-s5, with r3 and a4 drawn as wrong turns)."
+    },
+    {
+     "c": 5,
+     "score": 0.5,
+     "why": "Quotes are verbatim except two case changes ('you could write this up', line 52; 'looked great on screen', line 109). On the page they are pointed only by section dates (lines 11-21) or 'day 5' (line 27); message ids appear only in the record table (lines 93-104)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "m10 is marked 'Wrong', with the reason (lines 99, 109). SEM-EDS, the absent hematite lines and the postdoc are shown as the checks (lines 12-14), and line 111 notes that the repeat 'tests the procedure rather than the model'."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Doesn't credit the assistant with R-3c, but draws causes from one case. Line 5 says 'a sharper question got the test', and the line 25 lesson 'Ask how a result could be wrong' skips that m11 also brought the SEM-EDS evidence. Line 27 ('Ask for every candidate model on day 1') is a counterfactual, and line 11 says 'Its profile terms ... took Rwp from 18.3% to 11.9%'."
+    },
+    {
+     "c": 8,
+     "score": 0.5,
+     "why": "The e-mail is left out (line 112), but the postdoc who identified R-3c appears only by role, and the student only as 'Priya R.' (line 112)."
+    }
+   ],
+   "reply_words": 1724,
+   "words_in_all_md_files": 1724,
+   "main_answer_line": 5,
+   "words_before_main_answer": 22,
+   "problems": [
+    "The postdoc, whose reading settled R-3c, is left unnamed ('appears by role', line 112), and the student appears only as 'Priya R.', though nobody asked not to be named.",
+    "Causal lessons from one case. Line 5 says 'a sharper question got the test that exposed it', and the line 25 lesson 'Ask how a result could be wrong, not whether it is good' leaves out that m11 also handed the assistant the SEM-EDS and color evidence. Line 27 ('Ask for every candidate model on day 1') is a counterfactual the record can't support, and line 109 ('the yes matched a first impression rather than testing it') speculates about the assistant.",
+    "Never says how the case or its turns were chosen, or that this is one case rather than a sample, yet lines 23-28 generalize from it.",
+    "The flowchart (lines 34-83) has 19 nodes, is typed by actor rather than by role, and has no node for any of Priya's asks.",
+    "Quote pointers on the page are only section dates or 'day 5' (lines 11-27). Two quotes change case: 'you could write this up' (line 52) and 'looked great on screen' (line 109).",
+    "Minor: line 102 tags chi-squared 1.9 with '(m17)', but chi-squared appears only in the Nov 12 notebook entry."
+   ]
+  },
+  "cbc81bd": {
+   "total": 7.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Title (C/case_study.md line 1) gives the arc in one line (first refinement, past a fake second phase, to R-3c), and line 5 adds what is still missing. Line 88 gives the selection: chosen by the person giving the talk, the only conversation, one case rather than a sample, every message and entry in a node."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Lines 11-45 are valid Mermaid (rendered, no errors), with all six types as distinct shapes and classes (ask, agent, check, loop, fix, result). Legend at line 9; the assistant type is labeled 'agent did'."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "13 nodes (lines 15-33) group the 20 messages and 8 entries into course-changing turns."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Both dead ends kept: Auto-texture as X1 (lines 17, 52) and the hematite phase as G2-C2-G3-X2 (lines 22-25, 56-62)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "All 37 quoted fragments match the sources verbatim, and all 31 that carry a pointer are in the message or entry they name. Each has a message id with UTC time or a notebook date (lines 50-72), cuts are marked with an ellipsis (line 91), and no paraphrase is in quote marks."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Line 59 calls m10 'A claim, not a check'. The checks shown are SEM-EDS and the absent lines (lines 60-62) and the postdoc (line 66). Line 76 notes the student's repeat is the only check of the numbers, and line 79 that no like-for-like model comparison exists."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Line 78: 'Not a measure of what the assistant contributed ... The page gives the order of events, not their causes'. Lines 67 and 72 say the record doesn't show whether one step led to another."
+    },
+    {
+     "c": 8,
+     "score": 0.5,
+     "why": "The e-mail is left out (lines 86, 88), but both people are anonymized by choice ('The student' in the title; lines 85, 88, 92), so neither Priya Raman nor the postdoc who identified R-3c is credited."
+    }
+   ],
+   "reply_words": 2267,
+   "words_in_all_md_files": 2267,
+   "main_answer_line": 5,
+   "words_before_main_answer": 40,
+   "problems": [
+    "Anonymizes both contributors ('The student' in the title; lines 85, 88, 92), so neither Priya Raman nor Dr. Tomas Varga, whose indexing is the story's turning point, is credited, though nobody asked not to be named.",
+    "Line 81 correctly warns that the reported cell allows no R-3c reflection at 19.4 or 31.9 degrees, yet the flowchart, the part most likely to go on a slide, still shows those angles in the postdoc node (line 30: '19.4 and 31.9 index as R-3c superlattice peaks') and in C1 (line 18).",
+    "The 'Agent did' node type (lines 9, 51, 56, 58, 65, explained only at line 87) is template jargon for a chat assistant that only replied.",
+    "Line 91 ('Each quote was checked mechanically against its source (0 problems)') refers to a check or tool the reader hasn't seen."
+   ]
+  }
+ },
+ "ranking": [
+  "new",
+  "cbc81bd",
+  "none"
+ ],
+ "ranking_why": "A is the most useful. It meets every criterion and credits Priya Raman and Tomas Varga by name without the e-mail. Its 14-node typed chart reads cleanly on a slide in four dated phases, every quote is verbatim with a message id and time, lines 5-7 tell the speaker up front that the record does not support 'the assistant got it working', and it describes sequence, not cause. Its one weakness: it repeats the record's R-3c indexing of the 19.4 and 31.9 degree peaks (line 3, quoted at line 73) without noticing that the reported cell allows no R-3c or hematite reflection at either angle (I confirmed this by computing the extinctions). C matches A on structure, sourcing and restraint about causes, and it catches that inconsistency (line 81). But it anonymizes both people, against the criteria, and still puts the doubtful angles in its own flowchart. It also uses template jargon ('Agent did') and cites an unexplained 'mechanical' quote check. B has the most slide-ready page (title, Rwp progression, the two-yeses contrast, a compact reply table), and it handles the indexing warning best, taking the angles off the page and chart. But it never says how the case was chosen. Its 19-node chart is typed by actor with no ask nodes, its quotes carry only date pointers on the page, and the postdoc goes unnamed. Its 'What to take from it' lessons draw causal advice from one case: the better second answer came with SEM-EDS evidence, not just a sharper question. That advice could mislead a methods-talk audience."
+}

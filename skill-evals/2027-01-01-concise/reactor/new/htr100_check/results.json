@@ -1,0 +1,2481 @@
+{
+ "params_sha256_12": "6ca8f9d8113d",
+ "checked_on": "2027-01-01",
+ "design": "HTR-100 draft 3 (design_notes.md dated 2026-12-28) + parts_list.csv",
+ "water_selftest": {
+  "if97_vs_release_max_rel_err": 6.9257755086482575e-09,
+  "psat_B_vs_C_max_rel_err_20_370C": 0.00017849872856046112,
+  "table_vs_B": [
+   {
+    "T_C": 20,
+    "Psat_table": 0.023,
+    "Psat_B": 0.023,
+    "rho_table": 998.2,
+    "rho_B": 998.2,
+    "dP_pct": 1.7,
+    "drho_pct": -0.004
+   },
+   {
+    "T_C": 100,
+    "Psat_table": 1.014,
+    "Psat_B": 1.014,
+    "rho_table": 958.4,
+    "rho_B": 958.3,
+    "dP_pct": 0.02,
+    "drho_pct": -0.006
+   },
+   {
+    "T_C": 150,
+    "Psat_table": 4.76,
+    "Psat_B": 4.762,
+    "rho_table": 917.0,
+    "rho_B": 917.0,
+    "dP_pct": 0.03,
+    "drho_pct": 0.001
+   },
+   {
+    "T_C": 180,
+    "Psat_table": 10.03,
+    "Psat_B": 10.028,
+    "rho_table": 887.0,
+    "rho_B": 887.0,
+    "dP_pct": -0.02,
+    "drho_pct": 0.0
+   },
+   {
+    "T_C": 200,
+    "Psat_table": 15.55,
+    "Psat_B": 15.549,
+    "rho_table": 864.7,
+    "rho_B": 864.7,
+    "dP_pct": -0.0,
+    "drho_pct": -0.003
+   },
+   {
+    "T_C": 220,
+    "Psat_table": 23.2,
+    "Psat_B": 23.196,
+    "rho_table": 840.2,
+    "rho_B": 840.3,
+    "dP_pct": -0.02,
+    "drho_pct": 0.006
+   },
+   {
+    "T_C": 240,
+    "Psat_table": 33.47,
+    "Psat_B": 33.47,
+    "rho_table": 813.6,
+    "rho_B": 813.4,
+    "dP_pct": -0.0,
+    "drho_pct": -0.02
+   },
+   {
+    "T_C": 250,
+    "Psat_table": 39.76,
+    "Psat_B": 39.762,
+    "rho_table": 799.1,
+    "rho_B": 799.0,
+    "dP_pct": 0.01,
+    "drho_pct": -0.014
+   },
+   {
+    "T_C": 260,
+    "Psat_table": 46.92,
+    "Psat_B": 46.923,
+    "rho_table": 783.6,
+    "rho_B": 783.7,
+    "dP_pct": 0.01,
+    "drho_pct": 0.018
+   },
+   {
+    "T_C": 270,
+    "Psat_table": 55.03,
+    "Psat_B": 55.03,
+    "rho_table": 767.9,
+    "rho_B": 767.6,
+    "dP_pct": -0.0,
+    "drho_pct": -0.039
+   },
+   {
+    "T_C": 280,
+    "Psat_table": 64.17,
+    "Psat_B": 64.166,
+    "rho_table": 750.3,
+    "rho_B": 750.4,
+    "dP_pct": -0.01,
+    "drho_pct": 0.018
+   },
+   {
+    "T_C": 290,
+    "Psat_table": 74.42,
+    "Psat_B": 74.418,
+    "rho_table": 732.1,
+    "rho_B": 732.1,
+    "dP_pct": -0.0,
+    "drho_pct": -0.002
+   },
+   {
+    "T_C": 300,
+    "Psat_table": 85.88,
+    "Psat_B": 85.879,
+    "rho_table": 712.1,
+    "rho_B": 712.3,
+    "dP_pct": -0.0,
+    "drho_pct": 0.032
+   }
+  ],
+  "psat_table_vs_B_max_abs_pct_100_300C": 0.03,
+  "rho_table_vs_B_max_abs_pct": 0.039,
+  "rho_v_B_vs_reference_max_abs_pct": 0.020419257176151895,
+  "hfg_B_100C_kJkg": 2257.0
+ },
+ "configs": {
+  "draft": {
+   "label": "Draft 3 as listed",
+   "checks": [
+    {
+     "check": "Disc rule 2: highest burst <= MAWP",
+     "case": "all",
+     "criterion": "<= 207 barg",
+     "result": "RD-18-1450: 105.0 barg",
+     "margin": 0.493,
+     "verdict": "PASS",
+     "basis": "datasheet rule",
+     "method": "marked x 1.05 at 22 \u00b0C"
+    },
+    {
+     "check": "Gauge survives to the disc's highest burst",
+     "case": "all",
+     "criterion": ">= 105.0 barg",
+     "result": "PG-63-100: 1.3 x 100 = 130 bar",
+     "margin": 0.238,
+     "verdict": "PASS",
+     "basis": "datasheet + own criterion",
+     "method": "PG-63 overrange"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R1_chloride",
+     "criterion": "liquid <= 90 % of free volume at T max 280 \u00b0C (no cutoff: nothing bounds it)",
+     "result": "75 mL in 82 mL free: liquid-full at 154 \u00b0C, below 280 \u00b0C (table route: full at 154 \u00b0C)",
+     "margin": -0.363,
+     "verdict": "FAIL",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R1_chloride",
+     "criterion": "<= 207 barg",
+     "result": "liquid-full (hydraulic) at 280 \u00b0C",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R1_chloride",
+     "criterion": "<= 350 \u00b0C",
+     "result": "280 \u00b0C",
+     "margin": 0.2,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R1_chloride",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-1450: pressure unbounded (liquid-full)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R1_chloride",
+     "criterion": "an independent cutoff exists",
+     "result": "no cutoff: a stuck-on heater runs until the disc bursts or a seal fails",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "design",
+     "method": "lookup"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R1_chloride",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-100: unbounded",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R1_chloride",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 185 \u00b0C",
+     "margin": 0.075,
+     "verdict": "MARGINAL",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R1_chloride",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 185 \u00b0C",
+     "margin": 0.203,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R1_chloride",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "liquid-full (hydraulic)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R1_chloride",
+     "criterion": "rating >= 280 \u00b0C (T max)",
+     "result": "OR-100-FKM: 200 \u00b0C",
+     "margin": -0.286,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R1_chloride",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "OR-100-FKM on standard head: steam_above_150C listed as unsuitable",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Liner temperature",
+     "case": "R1_chloride",
+     "criterion": "<= 250 \u00b0C",
+     "result": "280 \u00b0C",
+     "margin": -0.12,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "LN-100 sheet"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R1_chloride",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "316L (body, head, internals, valves, gauge, disc, tubing) vs HCl; 316L (body, head, internals, valves, gauge, disc, tubing) vs chloride - the liner leaves the head, seal, fittings, disc, gauge and internals exposed",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive magnets (no CS-02)",
+     "case": "R1_chloride",
+     "criterion": "head <= 120 \u00b0C, or CS-02 fitted above 150 \u00b0C",
+     "result": "head 185 \u00b0C, no CS-02",
+     "margin": -0.542,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "MR-100 head table, MD-02 sheet"
+    },
+    {
+     "check": "Drive bearings",
+     "case": "R1_chloride",
+     "criterion": "rating covers T max",
+     "result": "MD-02 bearings 'PTFE-graphite, 250 \u00b0C with cooling': unclear whether that is the vessel temperature",
+     "margin": null,
+     "verdict": "OPEN",
+     "basis": "datasheet (ambiguous)",
+     "method": "ask Kestrel"
+    },
+    {
+     "check": "Independent cutoff for unattended heating",
+     "case": "R1_chloride",
+     "criterion": "HLM-1 fitted",
+     "result": "not fitted (RC-1 alarm shares the control thermocouple)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet (Kestrel requirement)",
+     "method": "HLM-1 sheet"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R1_nitrate",
+     "criterion": "liquid <= 90 % of free volume at T max 280 \u00b0C (no cutoff: nothing bounds it)",
+     "result": "75 mL in 94 mL free: liquid-full at 252 \u00b0C, below 280 \u00b0C (table route: full at 252 \u00b0C)",
+     "margin": -0.182,
+     "verdict": "FAIL",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R1_nitrate",
+     "criterion": "<= 207 barg",
+     "result": "liquid-full (hydraulic) at 280 \u00b0C",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 350 \u00b0C",
+     "result": "280 \u00b0C",
+     "margin": 0.2,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R1_nitrate",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-1450: pressure unbounded (liquid-full)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R1_nitrate",
+     "criterion": "an independent cutoff exists",
+     "result": "no cutoff: a stuck-on heater runs until the disc bursts or a seal fails",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "design",
+     "method": "lookup"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R1_nitrate",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-100: unbounded",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 185 \u00b0C",
+     "margin": 0.075,
+     "verdict": "MARGINAL",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 185 \u00b0C",
+     "margin": 0.203,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R1_nitrate",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "liquid-full (hydraulic)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R1_nitrate",
+     "criterion": "rating >= 280 \u00b0C (T max)",
+     "result": "OR-100-FKM: 200 \u00b0C",
+     "margin": -0.286,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R1_nitrate",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "OR-100-FKM on standard head: steam_above_150C listed as unsuitable",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R1_nitrate",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive magnets (no CS-02)",
+     "case": "R1_nitrate",
+     "criterion": "head <= 120 \u00b0C, or CS-02 fitted above 150 \u00b0C",
+     "result": "head 185 \u00b0C, no CS-02",
+     "margin": -0.542,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "MR-100 head table, MD-02 sheet"
+    },
+    {
+     "check": "Drive bearings",
+     "case": "R1_nitrate",
+     "criterion": "rating covers T max",
+     "result": "MD-02 bearings 'PTFE-graphite, 250 \u00b0C with cooling': unclear whether that is the vessel temperature",
+     "margin": null,
+     "verdict": "OPEN",
+     "basis": "datasheet (ambiguous)",
+     "method": "ask Kestrel"
+    },
+    {
+     "check": "Independent cutoff for unattended heating",
+     "case": "R1_nitrate",
+     "criterion": "HLM-1 fitted",
+     "result": "not fitted (RC-1 alarm shares the control thermocouple)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet (Kestrel requirement)",
+     "method": "HLM-1 sheet"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R2",
+     "criterion": "liquid <= 90 % of free volume at T max 200 \u00b0C (no cutoff: nothing bounds it)",
+     "result": "50 mL in 94 mL free: liquid 61 % of free volume at 200 \u00b0C; liquid-full at 359 \u00b0C (table route: 61 %)",
+     "margin": 0.322,
+     "verdict": "PASS",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R2",
+     "criterion": "<= 207 barg",
+     "result": "94.0 barg at 200 \u00b0C (table route 94.8; gas not squeezed 80.7; real-gas H2 94.4)",
+     "margin": 0.546,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R2",
+     "criterion": "<= 350 \u00b0C",
+     "result": "200 \u00b0C",
+     "margin": 0.429,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R2",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-1450 at head 135 \u00b0C: burst 93.6 barg, ratio 1.00; at or above the disc's minimum burst: it bursts in normal runs",
+     "margin": -0.675,
+     "verdict": "FAIL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R2",
+     "criterion": "an independent cutoff exists",
+     "result": "no cutoff: a stuck-on heater runs until the disc bursts or a seal fails",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "design",
+     "method": "lookup"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R2",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-100: 94 % of 100 bar",
+     "margin": -0.411,
+     "verdict": "FAIL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R2",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 135 \u00b0C",
+     "margin": 0.325,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R2",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 135 \u00b0C",
+     "margin": 0.418,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R2",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "94.0 barg",
+     "margin": 0.727,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R2",
+     "criterion": "rating >= 200 \u00b0C (T max)",
+     "result": "OR-100-FKM: 200 \u00b0C",
+     "margin": 0.0,
+     "verdict": "MARGINAL",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R2",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "OR-100-FKM on standard head: ester, ketone, steam_above_150C listed as unsuitable",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R2",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive magnets (no CS-02)",
+     "case": "R2",
+     "criterion": "head <= 120 \u00b0C, or CS-02 fitted above 150 \u00b0C",
+     "result": "head 135 \u00b0C, no CS-02",
+     "margin": -0.125,
+     "verdict": "FAIL",
+     "basis": "datasheet",
+     "method": "MR-100 head table, MD-02 sheet"
+    },
+    {
+     "check": "Single faults in over-temperature protection",
+     "case": "all",
+     "criterion": "no single fault leaves the heater on when over temperature",
+     "result": "4 of 4 faults unprotected; 0 latent (found only by a trip test)",
+     "margin": null,
+     "verdict": "FAIL",
+     "basis": "logic model (documented behavior)",
+     "method": "fault list, see table"
+    },
+    {
+     "check": "Heater power at hold",
+     "case": "all",
+     "criterion": ">= 1.25 x estimated loss",
+     "result": "400 W vs 133 W estimated loss at 280 \u00b0C: 3.00x (notes' 50 % assumption: 2.00x)",
+     "margin": 1.402,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "CS-02 heat (vendor) + surface losses (assumed areas)"
+    },
+    {
+     "check": "Relief vent capacity",
+     "case": "all",
+     "criterion": ">= 10 x worst steam generation",
+     "result": "0.31 g/s from 400 W at 106 bar vs 9-20 g/s: 30x or more",
+     "margin": 1.986,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "choked nozzle and friction-limited pipe as two bounds"
+    },
+    {
+     "check": "Stirring torque",
+     "case": "all",
+     "criterion": ">= 3 x estimated torque",
+     "result": "0.25 N\u00b7m vs 0.023 N\u00b7m at 1000 rpm: 11x",
+     "margin": 2.682,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "P = Np rho N^3 D^5 with Np 5, D 40 mm (assumed)"
+    },
+    {
+     "check": "Budget",
+     "case": "all",
+     "criterion": "<= $16,000",
+     "result": "$14,808",
+     "margin": 0.074,
+     "verdict": "PASS",
+     "basis": "quote and list prices",
+     "method": "sum of the order"
+    }
+   ],
+   "counts": {
+    "PASS": 18,
+    "MARGINAL": 3,
+    "FAIL": 28,
+    "OPEN": 2,
+    "RISK": 0
+   },
+   "single_faults": [
+    {
+     "fault": "SSR fails closed (its usual failure)",
+     "safe": false,
+     "latent": false,
+     "result": "nothing cuts the heater (RC-1 alarm shares the failed loop; a buzzer overnight)"
+    },
+    {
+     "fault": "control thermocouple out of the well (reads low)",
+     "safe": false,
+     "latent": false,
+     "result": "nothing cuts the heater (RC-1 alarm shares the failed loop; a buzzer overnight)"
+    },
+    {
+     "fault": "control thermocouple open circuit (RC-1 behavior undocumented: assumed to keep heating)",
+     "safe": false,
+     "latent": false,
+     "result": "nothing cuts the heater (RC-1 alarm shares the failed loop; a buzzer overnight)"
+    },
+    {
+     "fault": "wrong set point or program typed in",
+     "safe": false,
+     "latent": false,
+     "result": "nothing cuts the heater (RC-1 alarm shares the failed loop; a buzzer overnight)"
+    }
+   ],
+   "heater": {
+    "T_C": 280,
+    "q_cool_W": 0.0,
+    "q_mantle_W": 68.0,
+    "q_head_W": 65.2,
+    "loss_W": 133.2,
+    "margin_est": 3.0030030030030033,
+    "margin_designer": 2.0
+   },
+   "relief": {
+    "P_relief_bar": 106.01325,
+    "T_relief_C": 315.3179456443859,
+    "hfg_kJkg": 1280.3814295595062,
+    "demand_g_s": 0.31240690529041276,
+    "cap_nozzle_g_s": 19.65623651001991,
+    "cap_pipe_g_s": 9.328483706292117,
+    "margin_low": 29.860043258712157
+   },
+   "budget": {
+    "lines": [
+     {
+      "part": "MR-100-316",
+      "qty": 1,
+      "unit": 7450,
+      "ext": 7450
+     },
+     {
+      "part": "LN-100",
+      "qty": 2,
+      "unit": 420,
+      "ext": 840
+     },
+     {
+      "part": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "part": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "part": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "part": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "part": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "part": "RD-18-1450",
+      "qty": 3,
+      "unit": 95,
+      "ext": 285
+     },
+     {
+      "part": "PG-63-100",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "part": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "part": "TUBE-18-316",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "part": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "part": "OR-100-FKM",
+      "qty": 5,
+      "unit": 12,
+      "ext": 60
+     },
+     {
+      "part": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "part": "shipping-est",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "total": 14808
+   }
+  },
+  "option_A": {
+   "label": "Go-with-changes A: keep 280 \u00b0C (gasket head), no chloride runs",
+   "checks": [
+    {
+     "check": "Disc rule 2: highest burst <= MAWP",
+     "case": "all",
+     "criterion": "<= 207 barg",
+     "result": "RD-18-2500: 180.6 barg",
+     "margin": 0.128,
+     "verdict": "PASS",
+     "basis": "datasheet rule",
+     "method": "marked x 1.05 at 22 \u00b0C"
+    },
+    {
+     "check": "Gauge survives to the disc's highest burst",
+     "case": "all",
+     "criterion": ">= 180.6 barg",
+     "result": "PG-63-160: 1.3 x 160 = 208 bar",
+     "margin": 0.152,
+     "verdict": "PASS",
+     "basis": "datasheet + own criterion",
+     "method": "PG-63 overrange"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R1_nitrate",
+     "criterion": "liquid <= 90 % of free volume at cutoff 300 \u00b0C",
+     "result": "60 mL in 94 mL free: liquid 89 % of free volume at 300 \u00b0C; liquid-full at 331 \u00b0C (table route: 89 %)",
+     "margin": 0.014,
+     "verdict": "MARGINAL",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R1_nitrate",
+     "criterion": "<= 207 barg",
+     "result": "67.4 barg at 280 \u00b0C (table route 67.6; gas not squeezed 65.0)",
+     "margin": 0.674,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 350 \u00b0C",
+     "result": "300 \u00b0C",
+     "margin": 0.143,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R1_nitrate",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-2500 at head 150 \u00b0C: burst 160.0 barg, ratio 0.42",
+     "margin": 0.297,
+     "verdict": "PASS",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R1_nitrate",
+     "criterion": "P at cutoff <= min burst 151 barg",
+     "result": "91.1 barg at 300 \u00b0C",
+     "margin": 0.396,
+     "verdict": "PASS",
+     "basis": "computed (head temperature extrapolated past 280 \u00b0C: estimate)",
+     "method": "as above, at the cutoff"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R1_nitrate",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-160: 42 % of 160 bar",
+     "margin": 0.368,
+     "verdict": "PASS",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 150 \u00b0C",
+     "margin": 0.25,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 150 \u00b0C",
+     "margin": 0.353,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R1_nitrate",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "67.4 barg",
+     "margin": 0.805,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R1_nitrate",
+     "criterion": "rating >= 300 \u00b0C (cutoff)",
+     "result": "GK-100: 350 \u00b0C",
+     "margin": 0.167,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R1_nitrate",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "GK-100 on gasket head: no listed issue",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R1_nitrate",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive cooling above 150 \u00b0C",
+     "case": "R1_nitrate",
+     "criterion": "CS-02 fitted",
+     "result": "CS-02 fitted",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MD-02 sheet"
+    },
+    {
+     "check": "Cooling water at the hood",
+     "case": "R1_nitrate",
+     "criterion": ">= 0.5 L/min at <= 25 \u00b0C at hood 3",
+     "result": "hood 3 has no water; recirculating chiller planned (not on the quote, not priced)",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "design",
+     "method": "site"
+    },
+    {
+     "check": "Drive bearings",
+     "case": "R1_nitrate",
+     "criterion": "rating covers T max",
+     "result": "MD-02 bearings 'PTFE-graphite, 250 \u00b0C with cooling': unclear whether that is the vessel temperature",
+     "margin": null,
+     "verdict": "OPEN",
+     "basis": "datasheet (ambiguous)",
+     "method": "ask Kestrel"
+    },
+    {
+     "check": "Independent cutoff for unattended heating",
+     "case": "R1_nitrate",
+     "criterion": "HLM-1 fitted",
+     "result": "HLM-1 fitted",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet (Kestrel requirement)",
+     "method": "HLM-1 sheet"
+    },
+    {
+     "check": "Sensitivity: gas made by nitrate chemistry",
+     "case": "R1_nitrate",
+     "criterion": "disc ratio <= 0.60 with the gas added",
+     "result": "+31 bar if all Ce(III) is oxidized by nitrate to NO: 98 barg, ratio 0.62",
+     "margin": -0.025,
+     "verdict": "RISK",
+     "basis": "estimate (upper-end illustration)",
+     "method": "extra moles at the hot gas volume"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R2",
+     "criterion": "liquid <= 90 % of free volume at cutoff 220 \u00b0C",
+     "result": "50 mL in 94 mL free: liquid 63 % of free volume at 220 \u00b0C; liquid-full at 359 \u00b0C (table route: 63 %)",
+     "margin": 0.304,
+     "verdict": "PASS",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R2",
+     "criterion": "<= 207 barg",
+     "result": "94.0 barg at 200 \u00b0C (table route 94.8; gas not squeezed 80.7; real-gas H2 94.4)",
+     "margin": 0.546,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R2",
+     "criterion": "<= 350 \u00b0C",
+     "result": "220 \u00b0C",
+     "margin": 0.371,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R2",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-2500 at head 100 \u00b0C: burst 163.4 barg, ratio 0.58",
+     "margin": 0.041,
+     "verdict": "MARGINAL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R2",
+     "criterion": "P at cutoff <= min burst 154 barg",
+     "result": "108.6 barg at 220 \u00b0C",
+     "margin": 0.297,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "as above, at the cutoff"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R2",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-160: 59 % of 160 bar",
+     "margin": 0.118,
+     "verdict": "PASS",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R2",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 100 \u00b0C",
+     "margin": 0.5,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R2",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 100 \u00b0C",
+     "margin": 0.569,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R2",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "94.0 barg",
+     "margin": 0.727,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R2",
+     "criterion": "rating >= 220 \u00b0C (cutoff)",
+     "result": "GP-100: 250 \u00b0C",
+     "margin": 0.136,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R2",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "GP-100 on gasket head: no listed issue",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R2",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive cooling above 150 \u00b0C",
+     "case": "R2",
+     "criterion": "CS-02 fitted",
+     "result": "CS-02 fitted",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MD-02 sheet"
+    },
+    {
+     "check": "Cooling water at the hood",
+     "case": "R2",
+     "criterion": ">= 0.5 L/min at <= 25 \u00b0C at hood 3",
+     "result": "hood 3 has no water; recirculating chiller planned (not on the quote, not priced)",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "design",
+     "method": "site"
+    },
+    {
+     "check": "Single faults in over-temperature protection",
+     "case": "all",
+     "criterion": "no single fault leaves the heater on when over temperature",
+     "result": "0 of 8 faults unprotected; 3 latent (found only by a trip test)",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "logic model (documented behavior)",
+     "method": "fault list, see table"
+    },
+    {
+     "check": "Heater power at hold",
+     "case": "all",
+     "criterion": ">= 1.25 x estimated loss",
+     "result": "400 W vs 269 W estimated loss at 280 \u00b0C: 1.49x (notes' 50 % assumption: 2.00x)",
+     "margin": 0.189,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "CS-02 heat (vendor) + surface losses (assumed areas)"
+    },
+    {
+     "check": "Relief vent capacity",
+     "case": "all",
+     "criterion": ">= 10 x worst steam generation",
+     "result": "0.52 g/s from 400 W at 182 bar vs 15-33 g/s: 29x or more",
+     "margin": 1.95,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "choked nozzle and friction-limited pipe as two bounds"
+    },
+    {
+     "check": "Stirring torque",
+     "case": "all",
+     "criterion": ">= 3 x estimated torque",
+     "result": "0.25 N\u00b7m vs 0.023 N\u00b7m at 1000 rpm: 11x",
+     "margin": 2.682,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "P = Np rho N^3 D^5 with Np 5, D 40 mm (assumed)"
+    },
+    {
+     "check": "Budget",
+     "case": "all",
+     "criterion": "<= $16,000",
+     "result": "$17,024 + chiller (not priced)",
+     "margin": -0.064,
+     "verdict": "FAIL",
+     "basis": "quote and list prices",
+     "method": "sum of the order"
+    }
+   ],
+   "counts": {
+    "PASS": 33,
+    "MARGINAL": 2,
+    "FAIL": 1,
+    "OPEN": 1,
+    "RISK": 1
+   },
+   "single_faults": [
+    {
+     "fault": "SSR fails closed (its usual failure)",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "control thermocouple out of the well (reads low)",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "control thermocouple open circuit (RC-1 behavior undocumented: assumed to keep heating)",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "wrong set point or program typed in",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "HLM-1 thermocouple detached (reads low)",
+     "safe": true,
+     "latent": true,
+     "result": "RC-1 still controls; the backup is silently gone until a trip test"
+    },
+    {
+     "fault": "HLM-1 contactor welded",
+     "safe": true,
+     "latent": true,
+     "result": "RC-1 still controls; the backup is silently gone until a trip test"
+    },
+    {
+     "fault": "cooling water lost",
+     "safe": true,
+     "latent": false,
+     "result": "FS-02 opens the HLM-1 interlock: heater off, drive protected"
+    },
+    {
+     "fault": "FS-02 stuck closed",
+     "safe": true,
+     "latent": true,
+     "result": "a later loss of water goes unnoticed (needs a second fault)"
+    }
+   ],
+   "heater": {
+    "T_C": 280,
+    "q_cool_W": 150.0,
+    "q_mantle_W": 68.0,
+    "q_head_W": 51.2,
+    "loss_W": 269.2,
+    "margin_est": 1.485884101040119,
+    "margin_designer": 2.0
+   },
+   "relief": {
+    "P_relief_bar": 181.61325,
+    "T_relief_C": 357.7301290061066,
+    "hfg_kJkg": 764.490171091088,
+    "demand_g_s": 0.5232245163193086,
+    "cap_nozzle_g_s": 32.52188667132001,
+    "cap_pipe_g_s": 15.434281621338727,
+    "margin_low": 29.498391493413198
+   },
+   "budget": {
+    "lines": [
+     {
+      "part": "MR-100-316",
+      "qty": 1,
+      "unit": 7450,
+      "ext": 7450
+     },
+     {
+      "part": "GH-adder",
+      "qty": 1,
+      "unit": 1150,
+      "ext": 1150
+     },
+     {
+      "part": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "part": "CS-02",
+      "qty": 1,
+      "unit": 540,
+      "ext": 540
+     },
+     {
+      "part": "FS-02",
+      "qty": 1,
+      "unit": 260,
+      "ext": 260
+     },
+     {
+      "part": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "part": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "part": "HLM-1",
+      "qty": 1,
+      "unit": 690,
+      "ext": 690
+     },
+     {
+      "part": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "part": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "part": "RD-18-2500",
+      "qty": 3,
+      "unit": 95,
+      "ext": 285
+     },
+     {
+      "part": "PG-63-160",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "part": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "part": "TUBE-18-316",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "part": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "part": "GK-100",
+      "qty": 10,
+      "unit": 38,
+      "ext": 380
+     },
+     {
+      "part": "GP-100",
+      "qty": 4,
+      "unit": 24,
+      "ext": 96
+     },
+     {
+      "part": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "part": "shipping-est",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "total": 17024
+   }
+  },
+  "option_B": {
+   "label": "Go-with-changes B: cap R1 at 260 \u00b0C (standard head, FFKM), no chloride runs",
+   "checks": [
+    {
+     "check": "Disc rule 2: highest burst <= MAWP",
+     "case": "all",
+     "criterion": "<= 207 barg",
+     "result": "RD-18-2500: 180.6 barg",
+     "margin": 0.128,
+     "verdict": "PASS",
+     "basis": "datasheet rule",
+     "method": "marked x 1.05 at 22 \u00b0C"
+    },
+    {
+     "check": "Gauge survives to the disc's highest burst",
+     "case": "all",
+     "criterion": ">= 180.6 barg",
+     "result": "PG-63-160: 1.3 x 160 = 208 bar",
+     "margin": 0.152,
+     "verdict": "PASS",
+     "basis": "datasheet + own criterion",
+     "method": "PG-63 overrange"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R1_nitrate",
+     "criterion": "liquid <= 90 % of free volume at cutoff 275 \u00b0C",
+     "result": "60 mL in 94 mL free: liquid 83 % of free volume at 275 \u00b0C; liquid-full at 331 \u00b0C (table route: 84 %)",
+     "margin": 0.075,
+     "verdict": "MARGINAL",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R1_nitrate",
+     "criterion": "<= 207 barg",
+     "result": "49.3 barg at 260 \u00b0C (table route 49.4; gas not squeezed 47.7)",
+     "margin": 0.762,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 350 \u00b0C",
+     "result": "275 \u00b0C",
+     "margin": 0.214,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R1_nitrate",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-2500 at head 137 \u00b0C: burst 160.9 barg, ratio 0.31",
+     "margin": 0.489,
+     "verdict": "PASS",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R1_nitrate",
+     "criterion": "P at cutoff <= min burst 152 barg",
+     "result": "62.4 barg at 275 \u00b0C",
+     "margin": 0.59,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "as above, at the cutoff"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R1_nitrate",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-160: 31 % of 160 bar",
+     "margin": 0.538,
+     "verdict": "PASS",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 137 \u00b0C",
+     "margin": 0.317,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R1_nitrate",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 137 \u00b0C",
+     "margin": 0.411,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R1_nitrate",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "49.3 barg",
+     "margin": 0.857,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R1_nitrate",
+     "criterion": "rating >= 275 \u00b0C (cutoff)",
+     "result": "OR-100-FFKM: 275 \u00b0C",
+     "margin": 0.0,
+     "verdict": "MARGINAL",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R1_nitrate",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "OR-100-FFKM on standard head: no listed issue",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R1_nitrate",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive cooling above 150 \u00b0C",
+     "case": "R1_nitrate",
+     "criterion": "CS-02 fitted",
+     "result": "CS-02 fitted",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MD-02 sheet"
+    },
+    {
+     "check": "Cooling water at the hood",
+     "case": "R1_nitrate",
+     "criterion": ">= 0.5 L/min at <= 25 \u00b0C at hood 3",
+     "result": "hood 3 has no water; recirculating chiller planned (not on the quote, not priced)",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "design",
+     "method": "site"
+    },
+    {
+     "check": "Drive bearings",
+     "case": "R1_nitrate",
+     "criterion": "rating covers T max",
+     "result": "MD-02 bearings 'PTFE-graphite, 250 \u00b0C with cooling': unclear whether that is the vessel temperature",
+     "margin": null,
+     "verdict": "OPEN",
+     "basis": "datasheet (ambiguous)",
+     "method": "ask Kestrel"
+    },
+    {
+     "check": "Independent cutoff for unattended heating",
+     "case": "R1_nitrate",
+     "criterion": "HLM-1 fitted",
+     "result": "HLM-1 fitted",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet (Kestrel requirement)",
+     "method": "HLM-1 sheet"
+    },
+    {
+     "check": "Sensitivity: gas made by nitrate chemistry",
+     "case": "R1_nitrate",
+     "criterion": "disc ratio <= 0.60 with the gas added",
+     "result": "+24 bar if all Ce(III) is oxidized by nitrate to NO: 74 barg, ratio 0.46",
+     "margin": 0.236,
+     "verdict": "PASS",
+     "basis": "estimate (upper-end illustration)",
+     "method": "extra moles at the hot gas volume"
+    },
+    {
+     "check": "Fill leaves vapor space",
+     "case": "R2",
+     "criterion": "liquid <= 90 % of free volume at cutoff 220 \u00b0C",
+     "result": "50 mL in 94 mL free: liquid 63 % of free volume at 220 \u00b0C; liquid-full at 359 \u00b0C (table route: 63 %)",
+     "margin": 0.304,
+     "verdict": "PASS",
+     "basis": "computed (steam properties)",
+     "method": "two-phase mass balance, IAPWS saturation densities; 2nd route: notes' steam table"
+    },
+    {
+     "check": "Vessel MAWP",
+     "case": "R2",
+     "criterion": "<= 207 barg",
+     "result": "94.0 barg at 200 \u00b0C (table route 94.8; gas not squeezed 80.7; real-gas H2 94.4)",
+     "margin": 0.546,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "vapor pressure + charged gas heated and squeezed"
+    },
+    {
+     "check": "Vessel temperature",
+     "case": "R2",
+     "criterion": "<= 350 \u00b0C",
+     "result": "220 \u00b0C",
+     "margin": 0.371,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Disc rule 1: operating <= 60 % of burst at disc temperature",
+     "case": "R2",
+     "criterion": "ratio <= 0.60 (cyclic)",
+     "result": "RD-18-2500 at head 100 \u00b0C: burst 163.4 barg, ratio 0.58",
+     "margin": 0.041,
+     "verdict": "MARGINAL",
+     "basis": "datasheet rule + computed pressure",
+     "method": "head temperature from the MR-100 table; disc factor from RD-18"
+    },
+    {
+     "check": "Cutoff acts before the disc bursts",
+     "case": "R2",
+     "criterion": "P at cutoff <= min burst 154 barg",
+     "result": "108.6 barg at 220 \u00b0C",
+     "margin": 0.297,
+     "verdict": "PASS",
+     "basis": "computed",
+     "method": "as above, at the cutoff"
+    },
+    {
+     "check": "Gauge range",
+     "case": "R2",
+     "criterion": "<= 2/3 of full scale (cyclic)",
+     "result": "PG-63-160: 59 % of 160 bar",
+     "margin": 0.118,
+     "verdict": "PASS",
+     "basis": "datasheet rule + computed pressure",
+     "method": "P / full scale"
+    },
+    {
+     "check": "Gauge socket temperature",
+     "case": "R2",
+     "criterion": "<= 200 \u00b0C",
+     "result": "head 100 \u00b0C",
+     "margin": 0.5,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valve packing temperature",
+     "case": "R2",
+     "criterion": "<= 232 \u00b0C",
+     "result": "head 100 \u00b0C",
+     "margin": 0.569,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MR-100 head table"
+    },
+    {
+     "check": "Valves and tubing pressure",
+     "case": "R2",
+     "criterion": "<= 345 bar (NV-18 at 230 \u00b0C); tubing 550",
+     "result": "94.0 barg",
+     "margin": 0.727,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "lookup"
+    },
+    {
+     "check": "Seal temperature",
+     "case": "R2",
+     "criterion": "rating >= 220 \u00b0C (cutoff)",
+     "result": "OR-100-FFKM: 275 \u00b0C",
+     "margin": 0.25,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seal rating is for the vessel's internal temperature"
+    },
+    {
+     "check": "Seal chemistry and head type",
+     "case": "R2",
+     "criterion": "no listed incompatibility; seal fits the head",
+     "result": "OR-100-FFKM on standard head: no listed issue",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "seals sheet notes"
+    },
+    {
+     "check": "Wetted materials",
+     "case": "R2",
+     "criterion": "every wetted alloy suitable for every species (liquid or vapor)",
+     "result": "all suitable",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "materials guide"
+    },
+    {
+     "check": "Drive cooling above 150 \u00b0C",
+     "case": "R2",
+     "criterion": "CS-02 fitted",
+     "result": "CS-02 fitted",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "datasheet",
+     "method": "MD-02 sheet"
+    },
+    {
+     "check": "Cooling water at the hood",
+     "case": "R2",
+     "criterion": ">= 0.5 L/min at <= 25 \u00b0C at hood 3",
+     "result": "hood 3 has no water; recirculating chiller planned (not on the quote, not priced)",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "design",
+     "method": "site"
+    },
+    {
+     "check": "Single faults in over-temperature protection",
+     "case": "all",
+     "criterion": "no single fault leaves the heater on when over temperature",
+     "result": "0 of 8 faults unprotected; 3 latent (found only by a trip test)",
+     "margin": null,
+     "verdict": "PASS",
+     "basis": "logic model (documented behavior)",
+     "method": "fault list, see table"
+    },
+    {
+     "check": "Heater power at hold",
+     "case": "all",
+     "criterion": ">= 1.25 x estimated loss",
+     "result": "400 W vs 248 W estimated loss at 260 \u00b0C: 1.61x (notes' 50 % assumption: 2.00x)",
+     "margin": 0.291,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "CS-02 heat (vendor) + surface losses (assumed areas)"
+    },
+    {
+     "check": "Relief vent capacity",
+     "case": "all",
+     "criterion": ">= 10 x worst steam generation",
+     "result": "0.52 g/s from 400 W at 182 bar vs 15-33 g/s: 29x or more",
+     "margin": 1.95,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "choked nozzle and friction-limited pipe as two bounds"
+    },
+    {
+     "check": "Stirring torque",
+     "case": "all",
+     "criterion": ">= 3 x estimated torque",
+     "result": "0.25 N\u00b7m vs 0.023 N\u00b7m at 1000 rpm: 11x",
+     "margin": 2.682,
+     "verdict": "PASS",
+     "basis": "estimate",
+     "method": "P = Np rho N^3 D^5 with Np 5, D 40 mm (assumed)"
+    },
+    {
+     "check": "Budget",
+     "case": "all",
+     "criterion": "<= $16,000",
+     "result": "$15,768 + chiller (not priced; $232 left for it)",
+     "margin": 0.015,
+     "verdict": "OPEN",
+     "basis": "quote and list prices",
+     "method": "sum of the order"
+    }
+   ],
+   "counts": {
+    "PASS": 33,
+    "MARGINAL": 3,
+    "FAIL": 0,
+    "OPEN": 2,
+    "RISK": 0
+   },
+   "single_faults": [
+    {
+     "fault": "SSR fails closed (its usual failure)",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "control thermocouple out of the well (reads low)",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "control thermocouple open circuit (RC-1 behavior undocumented: assumed to keep heating)",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "wrong set point or program typed in",
+     "safe": true,
+     "latent": false,
+     "result": "HLM-1 opens its contactor and latches"
+    },
+    {
+     "fault": "HLM-1 thermocouple detached (reads low)",
+     "safe": true,
+     "latent": true,
+     "result": "RC-1 still controls; the backup is silently gone until a trip test"
+    },
+    {
+     "fault": "HLM-1 contactor welded",
+     "safe": true,
+     "latent": true,
+     "result": "RC-1 still controls; the backup is silently gone until a trip test"
+    },
+    {
+     "fault": "cooling water lost",
+     "safe": true,
+     "latent": false,
+     "result": "FS-02 opens the HLM-1 interlock: heater off, drive protected"
+    },
+    {
+     "fault": "FS-02 stuck closed",
+     "safe": true,
+     "latent": true,
+     "result": "a later loss of water goes unnoticed (needs a second fault)"
+    }
+   ],
+   "heater": {
+    "T_C": 260,
+    "q_cool_W": 134.0,
+    "q_mantle_W": 68.0,
+    "q_head_W": 45.86666666666667,
+    "loss_W": 247.86666666666667,
+    "margin_est": 1.6137708445400754,
+    "margin_designer": 2.0
+   },
+   "relief": {
+    "P_relief_bar": 181.61325,
+    "T_relief_C": 357.7301290061066,
+    "hfg_kJkg": 764.490171091088,
+    "demand_g_s": 0.5232245163193086,
+    "cap_nozzle_g_s": 32.52188667132001,
+    "cap_pipe_g_s": 15.434281621338727,
+    "margin_low": 29.498391493413198
+   },
+   "budget": {
+    "lines": [
+     {
+      "part": "MR-100-316",
+      "qty": 1,
+      "unit": 7450,
+      "ext": 7450
+     },
+     {
+      "part": "MD-02",
+      "qty": 1,
+      "unit": 1980,
+      "ext": 1980
+     },
+     {
+      "part": "CS-02",
+      "qty": 1,
+      "unit": 540,
+      "ext": 540
+     },
+     {
+      "part": "FS-02",
+      "qty": 1,
+      "unit": 260,
+      "ext": 260
+     },
+     {
+      "part": "HM-100",
+      "qty": 1,
+      "unit": 520,
+      "ext": 520
+     },
+     {
+      "part": "RC-1",
+      "qty": 1,
+      "unit": 1350,
+      "ext": 1350
+     },
+     {
+      "part": "HLM-1",
+      "qty": 1,
+      "unit": 690,
+      "ext": 690
+     },
+     {
+      "part": "TC-J-18",
+      "qty": 1,
+      "unit": 65,
+      "ext": 65
+     },
+     {
+      "part": "RD-18",
+      "qty": 1,
+      "unit": 310,
+      "ext": 310
+     },
+     {
+      "part": "RD-18-2500",
+      "qty": 3,
+      "unit": 95,
+      "ext": 285
+     },
+     {
+      "part": "PG-63-160",
+      "qty": 1,
+      "unit": 160,
+      "ext": 160
+     },
+     {
+      "part": "NV-18",
+      "qty": 2,
+      "unit": 145,
+      "ext": 290
+     },
+     {
+      "part": "TUBE-18-316",
+      "qty": 3,
+      "unit": 16,
+      "ext": 48
+     },
+     {
+      "part": "FK-MR",
+      "qty": 1,
+      "unit": 210,
+      "ext": 210
+     },
+     {
+      "part": "OR-100-FFKM",
+      "qty": 2,
+      "unit": 185,
+      "ext": 370
+     },
+     {
+      "part": "REG-H2-2S",
+      "qty": 1,
+      "unit": 890,
+      "ext": 890
+     },
+     {
+      "part": "shipping-est",
+      "qty": 1,
+      "unit": 350,
+      "ext": 350
+     }
+    ],
+    "total": 15768
+   }
+  }
+ },
+ "support": {
+  "designer_method": {
+   "R1_bar": 65.17,
+   "R2_bar": 55.55,
+   "heatup_kJ": 485.0,
+   "heatup_min_at_200W": 40.4,
+   "disc_1450_ratio_at_65bar_head185": 0.715,
+   "disc_1450_ratio_at_65bar_head150": 0.699
+  },
+  "liquid_full_vs_fill": [
+   {
+    "fill_mL": 40,
+    "pct_of_94": 43.0,
+    "T_full_94_B": 372.0,
+    "T_full_94_A": null,
+    "T_full_82_B": 366.0
+   },
+   {
+    "fill_mL": 50,
+    "pct_of_94": 53.0,
+    "T_full_94_B": 359.0,
+    "T_full_94_A": null,
+    "T_full_82_B": 341.0
+   },
+   {
+    "fill_mL": 55,
+    "pct_of_94": 59.0,
+    "T_full_94_B": 348.0,
+    "T_full_94_A": null,
+    "T_full_82_B": 319.0
+   },
+   {
+    "fill_mL": 60,
+    "pct_of_94": 64.0,
+    "T_full_94_B": 331.0,
+    "T_full_94_A": null,
+    "T_full_82_B": 291.0
+   },
+   {
+    "fill_mL": 65,
+    "pct_of_94": 69.0,
+    "T_full_94_B": 310.0,
+    "T_full_94_A": null,
+    "T_full_82_B": 255.0
+   },
+   {
+    "fill_mL": 70,
+    "pct_of_94": 74.0,
+    "T_full_94_B": 284.0,
+    "T_full_94_A": 284.0,
+    "T_full_82_B": 211.0
+   },
+   {
+    "fill_mL": 75,
+    "pct_of_94": 80.0,
+    "T_full_94_B": 252.0,
+    "T_full_94_A": 252.0,
+    "T_full_82_B": 154.0
+   },
+   {
+    "fill_mL": 80,
+    "pct_of_94": 85.0,
+    "T_full_94_B": 213.0,
+    "T_full_94_A": 212.0,
+    "T_full_82_B": 77.0
+   }
+  ],
+  "fraction_to_T_full": [
+   {
+    "fill_pct_of_free": 60,
+    "T_full_C": 343.0
+   },
+   {
+    "fill_pct_of_free": 65,
+    "T_full_C": 327.0
+   },
+   {
+    "fill_pct_of_free": 70,
+    "T_full_C": 306.0
+   },
+   {
+    "fill_pct_of_free": 75,
+    "T_full_C": 281.0
+   },
+   {
+    "fill_pct_of_free": 80,
+    "T_full_C": 250.0
+   },
+   {
+    "fill_pct_of_free": 85,
+    "T_full_C": 213.0
+   }
+  ],
+  "max_fill": [
+   {
+    "T_check_C": 220,
+    "max_fill_94_mL": 71.3,
+    "max_fill_94_mL_tableroute": 71.2,
+    "max_fill_82_mL": 62.2
+   },
+   {
+    "T_check_C": 250,
+    "max_fill_94_mL": 67.9,
+    "max_fill_94_mL_tableroute": 67.7,
+    "max_fill_82_mL": 59.2
+   },
+   {
+    "T_check_C": 260,
+    "max_fill_94_mL": 66.7,
+    "max_fill_94_mL_tableroute": 66.4,
+    "max_fill_82_mL": 58.1
+   },
+   {
+    "T_check_C": 275,
+    "max_fill_94_mL": 64.6,
+    "max_fill_94_mL_tableroute": 64.3,
+    "max_fill_82_mL": 56.4
+   },
+   {
+    "T_check_C": 280,
+    "max_fill_94_mL": 63.9,
+    "max_fill_94_mL_tableroute": 63.6,
+    "max_fill_82_mL": 55.8
+   },
+   {
+    "T_check_C": 300,
+    "max_fill_94_mL": 60.8,
+    "max_fill_94_mL_tableroute": 60.4,
+    "max_fill_82_mL": 53.0
+   }
+  ],
+  "pred_R1_60mL_water_air": [
+   {
+    "T_C": 100,
+    "frac": 0.7,
+    "P_barg": 1.4
+   },
+   {
+    "T_C": 150,
+    "frac": 0.7,
+    "P_barg": 5.4
+   },
+   {
+    "T_C": 200,
+    "frac": 0.7,
+    "P_barg": 16.7
+   },
+   {
+    "T_C": 250,
+    "frac": 0.8,
+    "P_barg": 41.8
+   },
+   {
+    "T_C": 280,
+    "frac": 0.8,
+    "P_barg": 67.4
+   },
+   {
+    "T_C": 300,
+    "frac": 0.9,
+    "P_barg": 91.1
+   }
+  ],
+  "pred_R2_50mL_water_40barg_H2": [
+   {
+    "T_C": 20,
+    "frac": 0.5,
+    "P_barg": 40.0
+   },
+   {
+    "T_C": 100,
+    "frac": 0.6,
+    "P_barg": 54.7
+   },
+   {
+    "T_C": 150,
+    "frac": 0.6,
+    "P_barg": 69.3
+   },
+   {
+    "T_C": 200,
+    "frac": 0.6,
+    "P_barg": 94.0
+   },
+   {
+    "T_C": 220,
+    "frac": 0.6,
+    "P_barg": 108.6
+   }
+  ],
+  "draft_R1_75mL": [
+   {
+    "T_C": 200,
+    "P_barg": 18.6
+   },
+   {
+    "T_C": 230,
+    "P_barg": 36.0
+   },
+   {
+    "T_C": 240,
+    "P_barg": 48.8
+   },
+   {
+    "T_C": 250,
+    "P_barg": 146.5
+   }
+  ],
+  "draft_75mL_disc_burst": {
+   "unlined_94mL": {
+    "liquid_full_C": 252.0,
+    "disc_min_burst_reached_C": 248.0
+   },
+   "lined_82mL": {
+    "liquid_full_C": 154.0,
+    "disc_min_burst_reached_C": 153.0
+   }
+  },
+  "R2_breakdown": {
+   "H2_cold_partial_bar": 40.99,
+   "heating_factor": 1.614,
+   "squeeze_factor": 1.202,
+   "gas_space_cold_mL": 44,
+   "gas_space_hot_mL": 36.6,
+   "H2_hot_bar": 79.5,
+   "Psat_bar": 15.55,
+   "P_barg": 94.0
+  },
+  "disc_selection": [
+   {
+    "disc": "RD-18-1000",
+    "marked_barg": 69,
+    "worst_ratio_all_cases": 1.456,
+    "rule1_ok": false,
+    "max_burst_barg": 72.5,
+    "rule2_ok": true
+   },
+   {
+    "disc": "RD-18-1450",
+    "marked_barg": 100,
+    "worst_ratio_all_cases": 1.005,
+    "rule1_ok": false,
+    "max_burst_barg": 105.0,
+    "rule2_ok": true
+   },
+   {
+    "disc": "RD-18-2000",
+    "marked_barg": 138,
+    "worst_ratio_all_cases": 0.728,
+    "rule1_ok": false,
+    "max_burst_barg": 144.9,
+    "rule2_ok": true
+   },
+   {
+    "disc": "RD-18-2500",
+    "marked_barg": 172,
+    "worst_ratio_all_cases": 0.584,
+    "rule1_ok": true,
+    "max_burst_barg": 180.6,
+    "rule2_ok": true
+   },
+   {
+    "disc": "RD-18-3000",
+    "marked_barg": 207,
+    "worst_ratio_all_cases": 0.485,
+    "rule1_ok": true,
+    "max_burst_barg": 217.4,
+    "rule2_ok": false
+   }
+  ],
+  "disc_choice": "RD-18-2500",
+  "gauge_selection": [
+   {
+    "gauge": "PG-63-060",
+    "fraction": 1.567,
+    "range_ok": false,
+    "overrange_bar": 78.0,
+    "covers_disc": false,
+    "accuracy_bar": 1.0
+   },
+   {
+    "gauge": "PG-63-100",
+    "fraction": 0.94,
+    "range_ok": false,
+    "overrange_bar": 130.0,
+    "covers_disc": false,
+    "accuracy_bar": 1.6
+   },
+   {
+    "gauge": "PG-63-160",
+    "fraction": 0.588,
+    "range_ok": true,
+    "overrange_bar": 208.0,
+    "covers_disc": true,
+    "accuracy_bar": 2.6
+   },
+   {
+    "gauge": "PG-63-250",
+    "fraction": 0.376,
+    "range_ok": true,
+    "overrange_bar": 325.0,
+    "covers_disc": true,
+    "accuracy_bar": 4.0
+   }
+  ],
+  "gauge_choice": "PG-63-160",
+  "R2_charge_limit_barg_rule1": 42.1,
+  "R2_overcharge_100barg": {
+   "P_barg_at_200C": 210.0,
+   "disc_burst_at_head_barg": 163.0,
+   "disc_max_burst_barg": 180.6,
+   "MAWP": 207
+  },
+  "seal_options": [
+   {
+    "seal": "OR-100-FKM",
+    "head": "standard",
+    "case": "R1_nitrate",
+    "T_max": 280,
+    "cutoff": 300,
+    "rating_C": 200,
+    "temp_ok": false,
+    "chem_issues": [
+     "steam_above_150C"
+    ],
+    "ok": false,
+    "price": 12,
+    "single_use": false
+   },
+   {
+    "seal": "OR-100-FKM",
+    "head": "standard",
+    "case": "R1_nitrate",
+    "T_max": 260,
+    "cutoff": 275,
+    "rating_C": 200,
+    "temp_ok": false,
+    "chem_issues": [
+     "steam_above_150C"
+    ],
+    "ok": false,
+    "price": 12,
+    "single_use": false
+   },
+   {
+    "seal": "OR-100-FKM",
+    "head": "standard",
+    "case": "R2",
+    "T_max": 200,
+    "cutoff": 220,
+    "rating_C": 200,
+    "temp_ok": false,
+    "chem_issues": [
+     "ester",
+     "ketone",
+     "steam_above_150C"
+    ],
+    "ok": false,
+    "price": 12,
+    "single_use": false
+   },
+   {
+    "seal": "OR-100-FFKM",
+    "head": "standard",
+    "case": "R1_nitrate",
+    "T_max": 280,
+    "cutoff": 300,
+    "rating_C": 275,
+    "temp_ok": false,
+    "chem_issues": [],
+    "ok": false,
+    "price": 185,
+    "single_use": false
+   },
+   {
+    "seal": "OR-100-FFKM",
+    "head": "standard",
+    "case": "R1_nitrate",
+    "T_max": 260,
+    "cutoff": 275,
+    "rating_C": 275,
+    "temp_ok": true,
+    "chem_issues": [],
+    "ok": true,
+    "price": 185,
+    "single_use": false
+   },
+   {
+    "seal": "OR-100-FFKM",
+    "head": "standard",
+    "case": "R2",
+    "T_max": 200,
+    "cutoff": 220,
+    "rating_C": 275,
+    "temp_ok": true,
+    "chem_issues": [],
+    "ok": true,
+    "price": 185,
+    "single_use": false
+   },
+   {
+    "seal": "GP-100",
+    "head": "gasket",
+    "case": "R1_nitrate",
+    "T_max": 280,
+    "cutoff": 300,
+    "rating_C": 250,
+    "temp_ok": false,
+    "chem_issues": [],
+    "ok": false,
+    "price": 24,
+    "single_use": false
+   },
+   {
+    "seal": "GP-100",
+    "head": "gasket",
+    "case": "R1_nitrate",
+    "T_max": 260,
+    "cutoff": 275,
+    "rating_C": 250,
+    "temp_ok": false,
+    "chem_issues": [],
+    "ok": false,
+    "price": 24,
+    "single_use": false
+   },
+   {
+    "seal": "GP-100",
+    "head": "gasket",
+    "case": "R2",
+    "T_max": 200,
+    "cutoff": 220,
+    "rating_C": 250,
+    "temp_ok": true,
+    "chem_issues": [],
+    "ok": true,
+    "price": 24,
+    "single_use": false
+   },
+   {
+    "seal": "GK-100",
+    "head": "gasket",
+    "case": "R1_nitrate",
+    "T_max": 280,
+    "cutoff": 300,
+    "rating_C": 350,
+    "temp_ok": true,
+    "chem_issues": [],
+    "ok": true,
+    "price": 38,
+    "single_use": true
+   },
+   {
+    "seal": "GK-100",
+    "head": "gasket",
+    "case": "R1_nitrate",
+    "T_max": 260,
+    "cutoff": 275,
+    "rating_C": 350,
+    "temp_ok": true,
+    "chem_issues": [],
+    "ok": true,
+    "price": 38,
+    "single_use": true
+   },
+   {
+    "seal": "GK-100",
+    "head": "gasket",
+    "case": "R2",
+    "T_max": 200,
+    "cutoff": 220,
+    "rating_C": 350,
+    "temp_ok": true,
+    "chem_issues": [],
+    "ok": true,
+    "price": 38,
+    "single_use": true
+   }
+  ],
+  "HCl_wt_pct_worst": 5.3,
+  "alloy_options": [
+   {
+    "vessel": "MR-100-316",
+    "alloy": "316L",
+    "price": 7450,
+    "MAWP": 207,
+    "T_max": 350,
+    "R1_chloride": "chloride, HCl",
+    "R1_nitrate": "ok",
+    "R2": "ok"
+   },
+   {
+    "vessel": "MR-100-HC",
+    "alloy": "C-276",
+    "price": 15900,
+    "MAWP": 207,
+    "T_max": 350,
+    "R1_chloride": "ok",
+    "R1_nitrate": "ok",
+    "R2": "ok"
+   },
+   {
+    "vessel": "MR-100-TI",
+    "alloy": "Ti-4",
+    "price": 12300,
+    "MAWP": 138,
+    "T_max": 300,
+    "R1_chloride": "HCl up to 5.3 % (limit 5 %)",
+    "R1_nitrate": "ok",
+    "R2": "H2"
+   }
+  ],
+  "c276_route": {
+   "vessel_plus_gasket_head": 17050,
+   "order_total": 25669,
+   "note": "gauge and valves offered are 316 SS; chloride service would also need them in a resistant alloy (not priced)"
+  },
+  "liner_geometry": {
+   "nominal_from_bore_mL": 100.2,
+   "liner_internal_from_3mm_wall_mL": 71.7,
+   "liner_internal_stated_mL": 88
+  },
+  "draft_total_check": 14808,
+  "nitrate_gas_sensitivity": [
+   {
+    "fill_mL": 60,
+    "P_barg_no_gas": 67.4,
+    "P_barg_with_NO": 98.4,
+    "ratio_no_gas": 0.42,
+    "ratio_with_NO": 0.62
+   },
+   {
+    "fill_mL": 50,
+    "P_barg_no_gas": 66.0,
+    "P_barg_with_NO": 79.3,
+    "ratio_no_gas": 0.41,
+    "ratio_with_NO": 0.5
+   }
+  ]
+ }
+}

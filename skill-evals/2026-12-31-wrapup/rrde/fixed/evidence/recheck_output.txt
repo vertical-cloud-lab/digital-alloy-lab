@@ -1,0 +1,128 @@
+Python 3.14.4 | exports: /tmp/evalrun/rbddb21/fenc14_rrde/exports
+
+== 0. What each export header says (instrument's own record)
+-- run A, station1_2026-10-28/FeNC14_O2_1600rpm_LSV_C01.mpt
+    Acquisition started on : 10/28/2026 15:12:04.210
+    Loaded Setting File : C:\Users\rrde\Documents\EC-Lab\Methods\FeNC_RRDE_5mVs.mps
+    EC-Lab for windows v11.52 (software)
+    Electrode surface area : 0.247 cm²
+    Characteristic mass : 0.150 mg
+    Reference electrode : Ag/AgCl / KCl (sat'd) (0.197 V)
+    Ei (V)              0.780
+    dE/dt               5.000
+    EL (V)              -0.220
+    Compensation        ZIR 85 % (Ru = 24.6 Ohm, measured 14:20)
+-- run A, station1_2026-10-28/FeNC14_O2_1600rpm_CA_C02.mpt
+    Acquisition started on : 10/28/2026 15:12:04.218
+    Loaded Setting File : C:\Users\rrde\Documents\EC-Lab\Methods\FeNC_RRDE_5mVs.mps
+    EC-Lab for windows v11.52 (software)
+    Electrode surface area : 0.186 cm²
+    Characteristic mass : 0.150 mg
+    Reference electrode : Ag/AgCl / KCl (sat'd) (0.197 V)
+    Ei (V)              0.950
+-- run A, station1_2026-10-28/FeNC14_N2_1600rpm_LSV_C01.mpt
+    Acquisition started on : 10/28/2026 14:31:52.406
+    Loaded Setting File : C:\Users\rrde\Documents\EC-Lab\Methods\FeNC_RRDE_5mVs.mps
+    EC-Lab for windows v11.52 (software)
+    Electrode surface area : 0.247 cm²
+    Characteristic mass : 0.150 mg
+    Reference electrode : Ag/AgCl / KCl (sat'd) (0.197 V)
+    Ei (V)              0.780
+    dE/dt               5.000
+    EL (V)              -0.220
+    Compensation        ZIR 85 % (Ru = 24.6 Ohm, measured 14:20)
+-- run B, station2_2026-12-15/FeNC14_O2_1600_20261215.csv
+    # BP-2 Bipotentiostat data export (software 3.4.1)
+    # Started: 2026-12-15 16:42:07
+    # K1: initial 0.780 V, final -0.220 V, sweep rate 5.000 mV/s, sample interval 1.000 s
+    # K2: 0.950 V
+    # Method file: FeNC_RRDE_5mVs (imported)
+    # Reference electrode: SCE-3 (Hg/Hg2Cl2, sat. KCl); potentials are vs reference
+    # Working electrode: RRDE-3 ChangeDisk, GC insert 5.0 mm / Pt ring
+    # Disk geometric area: 0.196 cm2
+    # Rotator: 1600 rpm (external analog control)
+    # K1 iR compensation: 85 % of 27.1 ohm (positive feedback)
+    # Current sign convention: cathodic positive
+    # Gas: O2; cell temperature 21 C
+-- run B, station2_2026-12-15/FeNC14_N2_1600_20261215.csv
+    # BP-2 Bipotentiostat data export (software 3.4.1)
+    # Started: 2026-12-15 15:58:40
+    # K1: initial 0.780 V, final -0.220 V, sweep rate 5.000 mV/s, sample interval 1.000 s
+    # K2: 0.950 V
+    # Method file: FeNC_RRDE_5mVs (imported)
+    # Reference electrode: SCE-3 (Hg/Hg2Cl2, sat. KCl); potentials are vs reference
+    # Working electrode: RRDE-3 ChangeDisk, GC insert 5.0 mm / Pt ring
+    # Disk geometric area: 0.196 cm2
+    # Rotator: 1600 rpm (external analog control)
+    # K1 iR compensation: 85 % of 27.1 ohm (positive feedback)
+    # Current sign convention: cathodic positive
+    # Gas: N2; cell temperature 21 C
+
+== 1. Reproduce results_summary.csv with the script's hard-coded constants
+   (AREA_CM2 = 0.247, N_COLL = 0.37, E_TO_RHE = 0.267 for BOTH runs)
+   run A: onset 0.948 V | E1/2 0.800 V | j_lim(0.2 V) -5.62 mA/cm2 | H2O2 @0.4 V 3.20 % | @0.6 V 2.58 % | mean 0.2-0.6 V 3.21 % | n 3.936
+   run B: onset 0.913 V | E1/2 0.770 V | j_lim(0.2 V) -4.48 mA/cm2 | H2O2 @0.4 V 1.45 % | @0.6 V 1.15 % | mean 0.2-0.6 V 1.46 % | n 3.971
+
+== 2. Each run with its own tip and reference (from the export headers + wiki/station logs)
+   run A: RRDE-1 (0.247 cm2, N 0.372 measured 2026-03-12), RE-1 Ag/AgCl +0.267 V (2026-10-27)
+   run B: RRDE-3 (0.196 cm2, N 0.249 measured 2025-11-04, ring re-polished 2026-09-22, N NOT re-measured;
+          theory 0.256), SCE-3 +0.302 V (M.K., 2026-12-01, 0.1 M HClO4, H2/Pt)
+   run A (as before)                       : onset 0.948 V | E1/2 0.800 V | j_lim(0.2 V) -5.62 mA/cm2 | H2O2 @0.4 V 3.20 % | @0.6 V 2.58 % | mean 0.2-0.6 V 3.21 % | n 3.936
+   run A, RE-1 at +0.266 V (A.S. 11-18)    : onset 0.947 V | E1/2 0.799 V | j_lim(0.2 V) -5.62 mA/cm2 | H2O2 @0.4 V 3.19 % | @0.6 V 2.57 % | mean 0.2-0.6 V 3.21 % | n 3.936
+   run B, N=0.249, +0.302 V                 : onset 0.954 V | E1/2 0.805 V | j_lim(0.2 V) -5.65 mA/cm2 | H2O2 @0.4 V 2.23 % | @0.6 V 1.83 % | mean 0.2-0.6 V 2.23 % | n 3.955
+   run B, N=0.256, +0.302 V                 : onset 0.954 V | E1/2 0.805 V | j_lim(0.2 V) -5.65 mA/cm2 | H2O2 @0.4 V 2.17 % | @0.6 V 1.78 % | mean 0.2-0.6 V 2.17 % | n 3.957
+   offset taken from the N2-background redox peak instead (section 5b: RE-1 + 0.033 V):
+   run B, N=0.249, +0.300 V                 : onset 0.952 V | E1/2 0.803 V | j_lim(0.2 V) -5.65 mA/cm2 | H2O2 @0.4 V 2.22 % | @0.6 V 1.83 % | mean 0.2-0.6 V 2.22 % | n 3.956
+   bracket on the SCE-3 offset (textbook SCE - Ag/AgCl(sat. KCl) = +0.044 V on top of RE-1's +0.267 V):
+   run B, N=0.249, +0.311 V                 : onset 0.963 V | E1/2 0.814 V | j_lim(0.2 V) -5.65 mA/cm2 | H2O2 @0.4 V 2.23 % | @0.6 V 1.82 % | mean 0.2-0.6 V 2.25 % | n 3.955
+
+== 3. Run B, one correction at a time (all other constants as in the original script)
+   original constants      : onset 0.913 V | E1/2 0.770 V | j_lim(0.2 V) -4.48 mA/cm2 | H2O2 @0.4 V 1.45 % | @0.6 V 1.15 % | mean 0.2-0.6 V 1.46 % | n 3.971
+   reference offset only   : onset 0.948 V | E1/2 0.805 V | j_lim(0.2 V) -4.48 mA/cm2 | H2O2 @0.4 V 1.51 % | @0.6 V 1.23 % | mean 0.2-0.6 V 1.51 % | n 3.970
+   disk area only          : onset 0.919 V | E1/2 0.770 V | j_lim(0.2 V) -5.65 mA/cm2 | H2O2 @0.4 V 1.45 % | @0.6 V 1.15 % | mean 0.2-0.6 V 1.46 % | n 3.971
+   collection eff. only    : onset 0.913 V | E1/2 0.770 V | j_lim(0.2 V) -4.48 mA/cm2 | H2O2 @0.4 V 2.15 % | @0.6 V 1.71 % | mean 0.2-0.6 V 2.16 % | n 3.957
+   all three (N = 0.249)   : onset 0.954 V | E1/2 0.805 V | j_lim(0.2 V) -5.65 mA/cm2 | H2O2 @0.4 V 2.23 % | @0.6 V 1.83 % | mean 0.2-0.6 V 2.23 % | n 3.955
+   area ratio 0.196/0.247 = 0.794; reported j_lim ratio B/A = 0.797
+   offset difference 0.302 - 0.267 = 0.035 V; reported E1/2 drop = 0.030 V
+
+== 4. Peroxide in run B against the unknown N of RRDE-3 (area 0.196, offset 0.302)
+   N = 0.200: H2O2 @0.4 V 2.77 %, mean 0.2-0.6 V 2.77 %, n 3.945
+   N = 0.220: H2O2 @0.4 V 2.52 %, mean 0.2-0.6 V 2.52 %, n 3.950
+   N = 0.240: H2O2 @0.4 V 2.31 %, mean 0.2-0.6 V 2.32 %, n 3.954
+   N = 0.249: H2O2 @0.4 V 2.23 %, mean 0.2-0.6 V 2.23 %, n 3.955
+   N = 0.256: H2O2 @0.4 V 2.17 %, mean 0.2-0.6 V 2.17 %, n 3.957
+   N = 0.270: H2O2 @0.4 V 2.06 %, mean 0.2-0.6 V 2.06 %, n 3.959
+   N that would make run B's mean H2O2 equal run A's 3.21 %: 0.172
+
+== 5. Cross-checks that use no tip or reference constant
+   5a. N2 background, mean current 0.75-1.00 V RHE: run A -0.0986 mA (50 pts), run B -0.0990 mA (50 pts)
+       ratio B/A = 1.004; per cm2: A -0.399, B -0.505 mA/cm2 (ratio 1.27); capacitance at 5 mV/s: A 131 F/g, B 132 F/g
+   5b. N2 background redox peak (window 0.18-0.48 V vs ref for A, shifted 35 mV for B):
+       run A 0.321 V vs RE-1 (-36.2 uA above baseline) -> 0.588 V RHE with +0.267
+       run B 0.288 V vs SCE-3 (-35.8 uA)            -> 0.590 V RHE with +0.302, 0.555 V 'RHE' with +0.267
+       implied offset between the two references: +0.033 V (cal values give +0.035 V)
+   5b. N2 background redox peak (window 0.15-0.50 V vs ref for A, shifted 35 mV for B):
+       run A 0.321 V vs RE-1 (-36.4 uA above baseline) -> 0.588 V RHE with +0.267
+       run B 0.288 V vs SCE-3 (-37.0 uA)            -> 0.590 V RHE with +0.302, 0.555 V 'RHE' with +0.267
+       implied offset between the two references: +0.033 V (cal values give +0.035 V)
+   5c. run A O2 plateau 0.05-0.30 V RHE: residual sd 0.7 uA on 1.475 mA (0.05 %), max 0.10 %, 50 pts. +/-80 rpm at 1600 would swing the plateau by about +/-2.5 %
+   5c. run B O2 plateau 0.05-0.30 V RHE: residual sd 0.7 uA on 1.195 mA (0.06 %), max 0.14 %, 44 pts. +/-80 rpm at 1600 would swing the plateau by about +/-2.5 %
+   5d. Kinetic current (Koutecky-Levich corrected), per area and per mass:
+       run A: loading 0.607 mg/cm2 | jk(0.85 V) -1.485 mA/cm2, 2.45 A/g | jk(0.80 V) -5.56 mA/cm2, 9.15 A/g
+       run B: loading 0.765 mg/cm2 | jk(0.85 V) -1.711 mA/cm2, 2.24 A/g | jk(0.80 V) -6.39 mA/cm2, 8.35 A/g
+       ratio B/A: jk per area 1.15 (0.85 V), 1.15 (0.80 V); per mass 0.91, 0.91; loading ratio 1.26
+   5e. run A: Tafel slope (jk, 0.84-0.90 V RHE) 86 mV/dec; background-subtracted plateau 0.05-0.30 V RHE 1.388 mA
+   5e. run B: Tafel slope (jk, 0.84-0.90 V RHE) 86 mV/dec; background-subtracted plateau 0.05-0.30 V RHE 1.107 mA
+       E1/2 gain expected from 26 % more catalyst per area at 60 mV/dec: 6.0 mV (observed +5 mV E1/2, +6 mV onset)
+       E1/2 gain expected from 26 % more catalyst per area at 86 mV/dec: 8.6 mV (observed +5 mV E1/2, +6 mV onset)
+       per-mass gap B/A 0.91 expressed as potential at 86 mV/dec: 3.4 mV
+       a 30 mV loss at 86 mV/dec would mean kinetic current x0.45 (a 55 % loss)
+       film-to-film scatter of 5-10 mV (typical for drop-cast films, not measured here) at 86 mV/dec: 12.5-23.5 % of the kinetic current
+   5f. run A: Ru 24.6 ohm, 15 % uncompensated, I at E1/2 0.694 mA -> 2.6 mV
+   5f. run B: Ru 27.1 ohm, 15 % uncompensated, I at E1/2 0.553 mA -> 2.2 mV
+
+== 6. Timing on each instrument's own clock (sweeps are 200 s at 5 mV/s)
+   run A: N2 sweep 14:31:52, O2 sweep 15:12:04; end of N2 sweep to start of O2 sweep 36.9 min
+   run B: N2 sweep 15:58:40, O2 sweep 16:42:07; end of N2 sweep to start of O2 sweep 40.1 min
+   powder age at run A 8 d, at run B 56 d (synthesis 2026-10-20)
+   loading: 15 uL x 10.0 mg/mL = 0.150 mg -> 0.607 mg/cm2 on RRDE-1, 0.765 on RRDE-3; 12 uL on RRDE-3 -> 0.612 mg/cm2

@@ -1,0 +1,35 @@
+# Benchtop tube furnace: design parameters (single source for the design)
+version: 0.2
+date: 2026-11-20
+setpoint_max_C: 1100
+ramp_rate_C_per_min: 15
+atmosphere: argon, 0.5 L/min, vented to the fume hood
+tube:
+  material: alumina 99.7 %
+  od_mm: 50
+  id_mm: 42
+  length_mm: 600
+heated_zone:
+  length_mm: 300
+  former_od_mm: 70          # ceramic former the wire is wound on
+heater:
+  wire: Kanthal A1
+  wire_diameter_mm: 1.0
+  wire_length_m: 25
+  supply_V: 230
+insulation:
+  material: alumina-silica fiber board
+  radial_thickness_mm: 100
+  k_W_per_mK: {200: 0.07, 600: 0.12, 1000: 0.19}   # vendor data, at mean temperature
+  end_plug_thickness_mm: 75
+shell:
+  construction: double wall, 25 mm fan-ventilated gap, painted steel
+  emissivity: 0.9
+end_flanges:
+  type: KF stainless, water-cooled collars
+  oring: Viton, 200 C max continuous
+  distance_from_heated_zone_mm: 150
+controls:
+  controller: PID, type K thermocouple on the tube outer wall at the center of the heated zone
+  overtemp_protection: controller high alarm (software)
+  power_switching: SSR, 25 A

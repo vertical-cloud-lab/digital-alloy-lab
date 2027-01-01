@@ -1,0 +1,10 @@
+tag,component,rating_from_datasheet,material,notes
+V1,ball valve 1/4 in. NPT,600 psig,brass,
+F1,particulate filter 7 um,150 psig at 50 C,aluminum bowl,
+SV1,solenoid valve 24 VDC normally closed,max operating pressure differential 60 psi,brass/NBR,
+FM1,variable-area flowmeter 2-25 L/min N2,100 psig at 21 C,acrylic body,calibrated at 30 psig inlet
+MFC1,thermal mass flow controller 0-10 SLPM N2,max inlet 50 psig; proof 150 psig,stainless,calibrated at 30 psig inlet
+NV1,needle valve,1000 psig,brass,
+FM2,variable-area flowmeter 0.1-1 L/min,50 psig at 21 C,glass tube no shield,
+T1,1/4 in. OD polyurethane tubing,125 psi at 21 C; 85 psi at 50 C,polyurethane,push-to-connect fittings
+QC1,push-to-connect fittings,150 psi,nickel-plated brass,

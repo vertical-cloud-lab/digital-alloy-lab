@@ -1,0 +1,52 @@
+# Benchtop tube furnace: CANDIDATE parameters proposed by the v0.3 design check (2027-01-01). Not approved, not built.
+# Same schema as furnace/furnace_params_v0.3.yaml plus sections the checks need (tube_plugs, electrical, gas, thermocouple).
+# Every line that differs from v0.3 is marked "# changed" or "# new".
+version: 0.4-candidate
+date: 2027-01-01
+setpoint_max_C: 1100
+ramp_rate_C_per_min: 8          # changed: datasheet limit for an 80 mm OD tube (heating AND cooling)
+atmosphere: argon, 0.5 L/min, vented to the fume hood
+tube:
+  material: alumina 99.7 %
+  od_mm: 80
+  id_mm: 70
+  length_mm: 700           # changed: 50 mm longer at each end so uncooled flanges keep the O-rings cool (was 600)
+heated_zone:
+  length_mm: 300
+  former_od_mm: 100         # ceramic former the wire is wound on; its ID must be >= 84 mm (2 mm clearance)
+heater:
+  wire: Kanthal A1
+  wire_diameter_mm: 1.63    # changed: 14 AWG (was 1.0 mm)
+  wire_length_m: 16.5       # changed: about 11.5 ohm cold, 12.0 ohm at 1100 C (was 25 m, 48 ohm)
+  supply_V: 120
+insulation:
+  material: alumina-silica fiber board, 1400 C class at the hot face   # changed: grade specified
+  radial_thickness_mm: 50
+  k_W_per_mK: {200: 0.07, 600: 0.12, 1000: 0.19}   # vendor data, at mean temperature
+  end_plug_thickness_mm: 75   # changed: back to v0.2's 75 mm (v0.3: 50 mm, not in the changelog)
+tube_plugs:                 # new: ceramic-fiber radiation plugs inside the tube, one per end
+  per_end: 1
+  length_mm: 50
+  inner_face_from_heated_zone_mm: 25   # plug face 25 mm outside the heated zone, so the tube cools more gradually there
+shell:
+  construction: double wall, 25 mm fan-ventilated gap, unpainted low-emissivity gap faces   # changed (owner's choice, see answer.md)
+  gap_mm: 25                 # new
+  gap_face_emissivity: 0.2   # new: bare aluminized or stainless inner shell, unpainted inside of the outer wall
+  emissivity: 0.9            # painted outside
+end_flanges:
+  type: compression seal for 80 mm OD tube (not ISO-KF), stainless, uncooled; bimetal thermostat (opens at 130 C) on each flange   # changed
+  oring: Viton, 200 C max continuous
+  distance_from_heated_zone_mm: 200   # changed with the tube length (was 150)
+controls:
+  controller: PID, thermocouple on the tube outer wall at the center of the heated zone
+  thermocouple: {type: N, sheath_mm: 4.8, sheath: Inconel 600}    # changed (was type K, 1.5 mm)
+  overtemp_protection: independent limit controller, own type N thermocouple, mechanical contactor, latching with manual reset; flange thermostats (open at 130 C) and gap-fan airflow switch in the same chain   # changed
+  overtemp_setpoint_C: 1150
+  power_switching: SSR, 25 A, on a heat sink
+electrical:                 # new section (v0.3 had these only in bom_draft.csv)
+  circuit_A: 15             # dedicated 120 V, 15 A circuit at the bench
+  fuse_A: 15                # changed: time-delay fuse (was 10 A)
+  ssr_A: 25
+  cord: 14 AWG NEMA 5-15
+gas:                        # new section
+  relief_bar_gauge: 0.2     # relief valve on the inlet after the regulator, plus an oil bubbler on the outlet

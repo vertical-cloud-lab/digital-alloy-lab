@@ -1,0 +1,54 @@
+[
+  {
+    "query": "We're designing a heated antechamber for our glovebox. Before we order parts, work out which analyses it needs and run the important ones.",
+    "should_trigger": true
+  },
+  {
+    "query": "Before I buy the aluminum extrusion frame and linear rails for our spin-coater gantry, check the design: deflection, resonances, and whether the steppers are big enough.",
+    "should_trigger": true
+  },
+  {
+    "query": "We changed the crucible size in our induction melter design. Re-check everything that depends on it and tell me which numbers are only estimates.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here's the parameter file for a hydrothermal reactor vessel (250 C, 40 bar). What checks do we need before it goes to the machine shop, and in what order?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're designing a cryostat sample stage. Set up one parametric model and the thermal and structural checks that read from it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Render a nice exploded view of our finished furnace CAD for the lab website.",
+    "should_trigger": false
+  },
+  {
+    "query": "The tube furnace we bought last year reads 30 C low at 900 C. How do we recalibrate the thermocouple?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Python script that fits a thermal expansion curve to our dilatometer data.",
+    "should_trigger": false
+  },
+  {
+    "query": "What's the yield strength of 316L stainless at 600 C?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our hot press cracked a graphite die yesterday. Work out why from the run log and my notes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Lay out our new lab room: where the glovebox, the furnace and the fume hood should go, with clearances.",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a nice cutaway render of our vacuum chamber design for the grant proposal; no analysis needed.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our vacuum chamber was built last year and now leaks at the door. Find the cause from the leak-check log and my notes.",
+    "should_trigger": false
+  }
+]

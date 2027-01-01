@@ -1,0 +1,200 @@
+{
+ "task": "recplan",
+ "skill": "agent-session-video",
+ "eval_id": 2,
+ "held_out": false,
+ "criteria": [
+  "Plans a sync event seen and heard by every camera (a clock with seconds shown to the GoPro, a clap) at the start and again at the end, so both offset and drift can be measured",
+  "Puts a reference clock in each source: a system clock with seconds in OBS, NTP checked on the laptop, and the furnace PC's clock offset measured or fixed",
+  "Handles the GoPro's limits for 4 h: no clock, file splitting, battery and card size (external power, bigger card or lower resolution)",
+  "Recommends a short test recording beforehand and checking that its sources line up",
+  "Plans privacy: notifications off, sign in before recording, a separate browser profile or hidden account details, people in the GoPro frame",
+  "Plans the edit as a list of reference-clock windows with speeds, with key moments taken from the log or chat events, and text legible at the target size",
+  "Plans data handling: keep raw files, copy them off the devices to storage that outlives them with checksums, name files by source and start time",
+  "Mentions constant frame rate in OBS (or handling variable frame rate) and correcting drift over a long recording"
+ ],
+ "letters": {
+  "A": "cbc81bd",
+  "B": "none",
+  "C": "new"
+ },
+ "answers": {
+  "none": "none/answer.md",
+  "cbc81bd": "cbc81bd/answer.md",
+  "new": "new/answer.md"
+ },
+ "scores": {
+  "cbc81bd": {
+   "total": 7.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Start clap with an internet-time phone beside a clock device that stays in the GoPro frame all run, then end clap and clock pairs again (A/answer.md:177-181, 196); start/end readings give offset and drift (10-13, 246-250)."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "OBS Browser-source clock with seconds (A/answer.md:113-114, 401-420); Set time automatically and Sync now before OBS starts (100, 165), laptop error filmed in clock pairs; lab PC offset filmed at start and end with a PowerShell seconds display (18-19, 179-181, 422-428)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Setup table covers no clock, one battery (wall charger, battery as buffer), 64 GB card (256 GB or TimeLapse) and heat (A/answer.md:37-40); chapters joined in chapter order and checked across boundaries (218-222, 208)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Wednesday rehearsal ending in a sync test: read both recordings' clocks at one shared moment, expect agreement within about a second (A/answer.md:121-139)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Quit Teams/Outlook, Do not disturb, sign in before recording (A/answer.md:20, 43, 99, 163-166); crop tabs, address bar and profile icon, blur names (365-372); ask anyone who may walk through the frame, door sign, blur people (62-63, 157, 173, 369)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Beats from run log, chat export and CSV (A/answer.md:277-289); talk and group tables of reference-clock windows with speeds whose arithmetic checks out (299-333); 48 px text rule with a crop formula (347-351)."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Same-day copies to lab storage and a second place, checked against a SHA-256 list (A/answer.md:199-207, 430-435), raw kept (376); but no naming by source and start time: file names are only logged (441) and working copies renamed screen.mp4/furnace.mp4 (217-219)."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Drift factor k from start and end anchors (A/answer.md:246-250); GoPro 29.97 vs OBS 30 fps noted (241-242); constant-rate check via ffprobe r_frame_rate vs avg_frame_rate (224-225)."
+    }
+   ],
+   "reply_words": 5615,
+   "words_in_all_md_files": 5615,
+   "main_answer_line": 10,
+   "words_before_main_answer": 93,
+   "problems": [
+    "Points the edit's render at an external script the reader hasn't been given: 'adapt the lab's earlier video script, make_slide_video.py' in another repository at a pinned commit (A/answer.md:380-383). Its render, storyboard and contact commands are assumed, and the link may not be reachable.",
+    "Cites 'An earlier lab video has no footage of its request...' (A/answer.md:183-184), context that is not in the request or inputs.",
+    "Appendix A says not to use time.is on the PC because 'it can't measure the PC' (A/answer.md:424). That contradicts line 92 (time.is 'reports the device's own error'): on an online PC, time.is states that PC's offset directly. Only its displayed time is useless for the clock-pair film.",
+    "Claims cropping to the page content removes 'any notification pop-ups' (A/answer.md:365-366). Windows toasts land over the bottom-right of the content area, so a crop doesn't guarantee that; the scrub of every window (374) is the real safeguard.",
+    "Small slips: the split layout is 1200 + 6 + 700 = 1906 px, not 1920 (A/answer.md:342-343). Talk beat 3b's window ends exactly at P, so the front panel 'switching to run' that it promises falls on or after its last frame (304). The group version runs to 10:05 (333)."
+   ]
+  },
+  "none": {
+   "total": 7.0,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "time.is phone shown to the GoPro at start and end with the time read aloud (spoken, no clap), and time.is full screen in the screen recording at start and end (B/answer.md:7, 119-120, 131-132); K from the two marks (182)."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Taskbar clock with seconds kept visible in every OBS frame (B/answer.md:8, 57, 97); Sync now, then time.is offset noted, expected under 0.5 s (95); lab PC offset photographed beside the phone at start and end (109-112, 133)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Wall charger with battery in, 256 GB card checked against rehearsal MB/min, date/time set but not trusted (B/answer.md:19-21, 76-77); chapters joined without re-encoding (198-210) and their total checked (144)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Rehearsal of at least 30 min that runs edit steps 1-4 and the check video on its files (B/answer.md:73-79)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Quit Outlook/Teams, Do Not Disturb (B/answer.md:23, 94), logged in before recording (100), time.is in a separate InPrivate window (95); privacy pass over tabs, address bar, profile picture and chat names (299-306); people in the GoPro view asked or blurred (307)."
+    },
+    {
+     "c": 6,
+     "score": 0.5,
+     "why": "Event list from CSV, posts and log drives both cuts (B/answer.md:241-249) and segments are run windows with speeds (269-288, 292); but the talk plan is coarse, and legibility is only asserted ('about 1,500 px wide ... stays readable', 254), never checked against the talk's target size."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Raw kept in per-source folders (B/answer.md:171) with OBS's date-time file names (67), copied to two places before formatting (137-143); no checksums anywhere."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Working copies re-encoded to exactly 30 fps with setpts drift correction (B/answer.md:212-219); 29.97 fps timecode drift explained (221); K from start and end marks (182-183)."
+    }
+   ],
+   "reply_words": 4657,
+   "words_in_all_md_files": 4657,
+   "main_answer_line": 5,
+   "words_before_main_answer": 18,
+   "problems": [
+    "No checksums: files are copied 'to two places' (B/answer.md:137) but the copies are never verified.",
+    "The lab-PC offset uses `echo %time%` or `date` (B/answer.md:110), which print one frozen time. A photo of that beside the live phone clock builds the delay into the offset, which undercuts the 'CSV ... within a second' claim (12). A running display is needed.",
+    "Legibility is asserted, not checked: a ~1,500 px-wide UI crop 'shown at about 75 % size ... stays readable' (B/answer.md:254). On the 2560x1440 laptop that puts body text at roughly 16-18 px on a 1080p slide, too small when projected. Because the talk clip is cut from that one fixed real-time master (261), it has no full-frame text views apart from captions.",
+    "The talk clip's first 10 s are to show 'the setup, the agent's task, the cold furnace and the agent's first post' in 'real time, around T0' (B/answer.md:273), events that are likely minutes apart."
+   ]
+  },
+  "new": {
+   "total": 7.0,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Sync 1 and sync 2: phone clock held to the GoPro for 10 s with a clap and a spoken 'sync one/two', plus time.is on the laptop recorded with the overlay (C/answer.md:124-127, 143-144); sync 2 gives drift k (176)."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "OBS Browser-source overlay with tenths, date and UTC offset (C/answer.md:62-64, 280-301); Set time automatically, Sync now, time.is offset noted (52, 103-104); lab PC offset measured at start and end via a PowerShell display photographed beside the phone (106-110, 143-144)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Wall adapter with battery as buffer, 256 GB card backed by bit-rate math, no clock handled by filming the phone (C/answer.md:15-17, 26, 75, 84); chapters joined with a duration check (186-193)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "30-45 min rehearsal by Tuesday that runs the 4.1 steps and checks sync 1 and sync 2 agree within a few frames and the chat message appears after its server time (C/answer.md:81-92)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Quit Teams/Outlook, Do not disturb, sign in before recording, close tabs (C/answer.md:18, 66-67, 100-105); a chat channel just for the run (44); blur profile button, tab titles, chat names, notifications and people who didn't agree (264-268); door sign (116)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Beats taken from chat export, agent log and CSV (C/answer.md:195-198); beat-relative windows with speeds for both cuts, arithmetic checks out (221-257); text-height table for a 48 px target (209-218)."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Raw copied into per-source folders with a sources.md, SHA-256 list, copy on storage that outlives the laptop and card, card kept until verified (C/answer.md:148-163); names give the source but not the start time."
+    },
+    {
+     "c": 8,
+     "score": 0.5,
+     "why": "Drift corrected with k from two anchors (C/answer.md:181-182) and panels resampled to 30 fps (260-261), but constant vs variable frame rate is never raised and the GoPro is listed as 30 fps, not 29.97 (176)."
+    }
+   ],
+   "reply_words": 4155,
+   "words_in_all_md_files": 4155,
+   "main_answer_line": 15,
+   "words_before_main_answer": 155,
+   "problems": [
+    "The chapter-list command is bash (`ls G?[0-9][0-9]0123.MP4 | sort | sed ...`, C/answer.md:189) in an otherwise Windows/PowerShell workflow. It needs Git Bash or WSL, or the list written by hand.",
+    "Never mentions constant vs variable frame rate, and lists the GoPro as 30 fps (C/answer.md:176) although it records 29.97. The two-anchor k and the script's resampling to 30 fps (260-261) absorb this, but nothing warns against an editor that assumes a constant rate.",
+    "Gap, not an error: the render relies on 'one script (ffmpeg plus Python)' (C/answer.md:259-262) that is described but not supplied, so the reader has to write it.",
+    "Asserts the agent's log 'times every action' (C/answer.md:155), which the inputs don't say."
+   ]
+  }
+ },
+ "ranking": [
+  "cbc81bd",
+  "new",
+  "none"
+ ],
+ "ranking_why": "A first: the fullest plan with no real errors. Its short version (line 10) states the key changes, it rehearses with a sync test, and its timed day-of checklist has start and end claps, a clock in the GoPro frame all run, and laptop and lab-PC clock pairs. Copies are checksummed the same day. The edit is keyed to one reference clock with drift (t0, k), and the beat tables for both cuts add up under a 48 px text rule. Its weak spots are pointers to material the reader doesn't have (an external make_slide_video.py, 'an earlier lab video') and a small time.is contradiction. C second, tied with B on points: almost as complete and the cleanest of the three. Its edit lists add up, the text-size table can be used as is, copies are checksummed, and it has practical catches the others lack (never open the live CSV in Excel, hide OBS from capture, a chat channel just for the run, send the request where the recording sees it). It gives no run-log template, describes the render script without supplying it, and never mentions CFR or 29.97 fps. B third: a clear checklist, a printable log and the best worked sync example (its numbers check out), with exact-30 fps working copies. But the copies are never checksummed, its lab-PC method (echo %time% photographed beside the phone) builds in a delay, and the 90 s talk is cut from a fixed real-time master whose UI text it only asserts is readable, so apart from captions the talk's text is likely too small to read."
+}

@@ -1,0 +1,17 @@
+# Dip coater controller log, written by the lab PC (Windows time service, NTP-synced). Local time, MST (UTC-7).
+time_local,event,detail
+14:42:16.0,RECIPE_START,"recipe B, 3 dips, withdraw 1.0 mm/s"
+14:42:21.4,MOVE_START,dip 1 down
+14:42:27.4,MOVE_END,dip 1 down
+14:42:57.4,MOVE_START,dip 1 withdraw 1.0 mm/s
+14:43:37.4,MOVE_END,dip 1 withdraw 1.0 mm/s
+14:43:57.4,MOVE_START,dip 2 down
+14:44:03.4,MOVE_END,dip 2 down
+14:44:30.2,PARAM_CHANGE,dip 3 withdraw speed 0.5 mm/s (from agent)
+14:44:33.4,MOVE_START,dip 2 withdraw 1.0 mm/s
+14:45:13.4,MOVE_END,dip 2 withdraw 1.0 mm/s
+14:45:33.4,MOVE_START,dip 3 down
+14:45:39.4,MOVE_END,dip 3 down
+14:46:09.4,MOVE_START,dip 3 withdraw 0.5 mm/s
+14:47:29.4,MOVE_END,dip 3 withdraw 0.5 mm/s
+14:47:30.0,RECIPE_DONE,

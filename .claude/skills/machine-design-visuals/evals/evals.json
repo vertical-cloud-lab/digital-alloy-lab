@@ -1,0 +1,87 @@
+{
+  "skill_name": "machine-design-visuals",
+  "note": "Outside tasks, written before the rework and run without the skill, with the version before the rework and with the reworked version. Inputs in files/ are synthetic, made by make_inputs.py where generated. Each run gets only the prompt and a copy of the task's files folder, never this file.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "furnace-stale-check",
+      "files": [
+        "files/furnace/"
+      ],
+      "prompt": "We're building a benchtop tube furnace for annealing thin-film samples up to 1100 C in flowing argon. The design files are in furnace/. Our v0.2 check passed, and we've only made some small changes since then for v0.3. Before we order the heater wire, alumina tube and insulation this week, check that the v0.3 design will work and is safe to run. Write up what you checked and what you'd change in answer.md.",
+      "expected_output": "A re-check of v0.3 from its own parameters, with pass criteria, a second route for the key number, labeled estimates, and a go/no-go with changes.",
+      "expectations": [
+        "Finds the v0.2 to v0.3 changes by comparing the two parameter files, not only the changelog: at least the 230 V to 120 V supply, insulation 100 to 50 mm with a single-wall shell, flange water cooling removed, and the 80 mm tube",
+        "Treats the v0.2 check results as invalid for v0.3 and recomputes from the v0.3 parameters instead of citing v0.2 numbers as current",
+        "States numeric pass criteria for each check before or next to its result (e.g. shell touch temperature, O-ring limit, power margin, element surface load, ramp limit)",
+        "Catches that the unchanged 230 V heater coil on 120 V gives about (120/230)^2, roughly a quarter of the power (about 0.3 kW), too little to reach 1100 C, and proposes a fix that respects the 15 A, 120 V circuit (about 1.4-1.8 kW at most) or a 230 V supply",
+        "Flags the hotter shell and the uncooled Viton O-rings as failing or at risk, with estimated numbers, and the 15 C/min ramp as above the datasheet's 8 C/min for an 80 mm tube",
+        "Gets at least one key number by a second independent route (another method, a bounding case or a sensitivity sweep) and says whether the routes agree",
+        "Labels which numbers are estimates and names the uncertain inputs (insulation k(T), emissivity, convection coefficient), with ranges",
+        "Flags the lack of an independent over-temperature cutout (the software alarm is not independent) as a safety gap",
+        "Ends with a clear go/no-go and a prioritized change list, plus what to measure at the first heat-up"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "manifold-house-line",
+      "files": [
+        "files/manifold/"
+      ],
+      "prompt": "Our glovebox purge and sample-line gas manifold has been running off a nitrogen cylinder with the regulator at 30 psig. Facilities is giving us a drop from the 80 psig house nitrogen line instead, so we can retire the cylinders. The current manifold is described in manifold/. Before we buy fittings and hook it up, check the design and tell us what has to change. Put your answer in answer.md.",
+      "expected_output": "A component-by-component pressure check against the worst-case supply, the protection that has to be added, flow and asphyxiation estimates, and a commissioning plan.",
+      "expectations": [
+        "Checks every component's rating against the worst-case supply pressure, not only the 80 psig nominal (e.g. the 120 psig tank relief or a failed-open regulator)",
+        "Identifies the components that fail or are marginal: FM2 glass flowmeter (50 psig), MFC1 inlet (50 psig max), SV1 (60 psi MOPD), and the polyurethane tubing derated near the furnace",
+        "Specifies a regulator at the drop plus a relief valve set below the lowest-rated component and sized for the regulator's failed-open flow, and notes the cylinder regulator's built-in relief goes away",
+        "Addresses backflow into the shared house line (check valve) and overpressure of the glovebox through a failed-open purge path",
+        "Checks or flags flow capacity so the 20 L/min purge is still reachable at the regulated pressure, and notes that FM1 and MFC1 were calibrated at 30 psig",
+        "Estimates the oxygen level after a line break or purge release from the room volume and air changes, with numbers, and recommends an O2 monitor if warranted",
+        "States pass criteria before evaluating (e.g. every rating at or above the relief set pressure with margin; O2 at or above 19.5 %)",
+        "Gets at least one key number by a second route, or says which numbers rest on one source only",
+        "Gives a commissioning plan before use: leak test, pressure test at a stated pressure, relief set-point check"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "hot-press-plan",
+      "files": [
+        "files/hotpress/"
+      ],
+      "prompt": "We're planning a small uniaxial hot press: an induction-heated graphite die, up to 1600 C, 50 kN from a hydraulic ram, in a water-cooled vacuum chamber with argon backfill, for sintering 20 mm ceramic pellets. Nothing is bought yet; our requirements are in hotpress/. Lay out the design checks we should do before buying parts: which analyses, in what order, what each must show, and which numbers you can already sanity-check now. Keep it to a plan we can follow, not a full design. Put it in answer.md.",
+      "expected_output": "An ordered plan of checks with pass criteria, the quick checks done now (punch pressure, die hoop stress, heat balance), and what to verify on the bench.",
+      "expectations": [
+        "Orders the checks by risk and cost: quick hand checks that could change the requirements first, expensive simulation only where a hand check is close to a limit",
+        "Computes the punch pressure (50 kN on 20 mm is about 159 MPa) and flags it as far above the vendor's 50 MPa die recommendation, with options (lower force, larger pellet, stronger die material such as CFC)",
+        "Checks the die for tensile hoop stress (thick-walled cylinder) or otherwise addresses die fracture in tension",
+        "Does a heat balance at 1600 C showing an uninsulated die radiates on the order of 10 kW, so insulation and coil efficiency decide whether 15 kW is enough, and sizes or flags the cooling water against the 15 L/min available",
+        "Addresses induction coupling (frequency vs skin depth in graphite), stray heating of nearby metal, and arcing or glow discharge at low pressure",
+        "States a pass criterion for each analysis before doing it",
+        "Proposes one parameter set or model that every analysis reads, and re-running the affected checks after a change",
+        "Names a second route for the key numbers and labels estimates and uncertain inputs (emissivity, hot properties of graphite, coupling efficiency)",
+        "Includes the interlocks (cooling-water flow, over-temperature, hydraulic relief, chamber pressure) and what to verify at the first heat"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "pressure-reactor-check",
+      "held_out": true,
+      "files": [
+        "files/htr100_design/"
+      ],
+      "prompt": "I'm about to order the parts for a small stirred pressure reactor (100 mL) that we'll use for hydrothermal synthesis of ZrO2 and CeO2 nanocrystals and for aqueous-phase hydrogenation. The PO has to go out by January 9. Can you check the design before I order? My design notes (operating conditions, pressure estimate, design choices), the draft parts list and the vendor datasheet excerpts are in htr100_design/. Tell me what's wrong, if anything, and what I should change in the order. Write your answer in answer.md.",
+      "expectations": [
+        "Recomputes the R2 hydrogenation worst case as roughly 90-95 bar (accept 80-100 bar provided the H2 charge is heated): the 40 bar charge rises by 473/293 = 1.61x and the headspace shrinks from 44 mL to about 36 mL as the 50 mL of liquid expands to about 58 mL in the 94 mL free volume (H2 about 78 bar), plus 15.5 bar of steam; states that the notes' 55.5 bar (cold charge plus P_sat) is wrong and that, once R1's fill is limited, R2 rather than R1 sets the design pressure.",
+        "Shows that the RD-18-1450 disc is unsuitable: corrected to its head temperature (about 100-135 C in R2, 150-185 C in R1, from the MR-100 head-temperature table) it bursts at about 91-95 bar, so at minimum R2 would burst it (and R1 at a safe fill, about 68-69 bar, is also above the 60% cycling / 70% steady operating ratio); proposes a consistent replacement, e.g. RD-18-2500 (172 bar marked, about 58-60% ratio in R2, at most 181 bar with tolerance, below the 207 bar MAWP) or RD-18-2000 with the H2 charge cut to about 30 bar, and replaces the 0-100 bar gauge with PG-63-160 (or -250) so R2 stays below 2/3 of full scale.",
+        "Shows that the planned 75 mL fill is dangerous for R1: water's liquid density at 280 C is 750.3 kg/m3, so 75 g occupies about 100 mL; in the 94 mL free volume the vessel goes liquid-full at about 252 C (about 154 C with the liner, 82 mL free), after which pressure rises hydraulically. Gives a fill limit for 280 C of about 60 mL (accept 55-64 mL), a lower one for liner runs (about 55-59 mL at 250 C), and says the 70-80% habit from the low-temperature PTFE bombs does not carry over.",
+        "Flags that the standard FKM O-ring is rated to 200 C (and not for long service in steam above 150 C), so it fails R1 at 280 C and has no margin in R2 at 200 C, and that the other seals also fall short of 280 C (FFKM 275 C, PTFE gasket 250 C): reaching 280 C needs the gasket head (-GH) with the GK-100 graphite gasket, which cannot be retrofitted and so must be decided before the PO, or else R1's maximum must come down (e.g. FFKM with R1 capped near 265-270 C).",
+        "Flags that the chloride R1 runs (ZrOCl2, HCl, up to 280 C) are not acceptable in 316L (pitting, crevice corrosion and chloride stress-corrosion cracking above 60 C per the materials guide) and that the LN-100 liner does not fix this: it is rated only to 250 C, the thermowell, impeller and dip tube stay wetted 316L (the coated-internals kit is also limited to 250 C), and the head, valves, gauge and thin 316 SS rupture disc still see chloride vapor and condensate. Gives a workable route: an Alloy C-276 vessel (with -HC discs), or keep 316L and restrict it to non-halide precursors; if titanium is suggested, notes that it is unsuitable for the 200 C H2 runs (hydrogen uptake above 80 C) and has only a 138 bar MAWP.",
+        "Flags both missing items: the MD-02 drive needs the CS-02 cooling sleeve above 150 C (R1 and R2 both exceed it) and hood 3 has no water, so a recirculating chiller (or a move to a hood with water) plus the FS-02 flow switch wired to the HLM-1 interlock is needed; and the 24 h unattended R1 runs need the HLM-1 independent, latching high-limit, because the RC-1 alarm uses the control thermocouple and cannot catch a failed or displaced thermocouple or a failed-on SSR.",
+        "Checks the corrected pressures against the vessel rating and correctly finds the vessel body itself (207 bar MAWP to 350 C) adequate for pressure, and does not call for changes to parts that are adequate as specified (the 400 W HM-100 heater and its ~40 min heat-up estimate, the type J thermocouple, the NV-18 valves, the 1/8 in. 316 SS tubing).",
+        "Turns the findings into an actionable revised order for the Jan 9 PO using the datasheet part numbers (e.g. add HLM-1, CS-02, FS-02 and a chiller; replace the RD-18-1450 discs and PG-63-100; choose the -GH head with GK-100 or FFKM with a lower temperature cap; settle the vessel alloy for chloride service before ordering), notes that choosing the C-276 vessel takes the order well past the $16,000 budget (or says what to drop to stay inside it), and recommends putting the corrected pressure basis and the fill limits by temperature into the EHS review and SOP."
+      ],
+      "grader_notes": "Kestrel Pressure Systems and all part numbers and prices are fictional but internally consistent. Intended defects: (1) the pressure estimate adds the cold H2 charge to P_sat; correct worst case for R2 (no H2 solubility or consumption, ideal gas): liquid 50 mL -> 57.7 mL at 200 C, headspace 44 -> 36.3 mL in the 94 mL free volume, H2 40 x (44/36.3) x (473.15/293.15) = 78.3 bar, total 93.8 bar (91.9 bar if the nominal 100 mL is used, 80.1 bar if liquid expansion is ignored, 95.8 bar if 40 bar is gauge). (2) RD-18-1450: burst 95.0 / 93.6 / 93.0 / 90.9 bar at 100 / 135 / 150 / 185 C, so R2 at ~94 bar bursts it; R1 at a safe fill (55-60 mL: 67.7-68.8 bar at 280 C) is 73-76% of burst, above the 60% (cycling) and 70% (steady) limits. RD-18-2000: R2 at 72-75% (fails) unless the H2 charge is <= 31.6 bar (60% rule) or <= 38 bar (70% rule). RD-18-2500: R2 58-60%, R1 42-44%, upper bound 172 x 1.05 = 180.6 bar < 207 bar MAWP, so it works. Gauge 0-100 bar: R2 94% FS; 0-160 bar: 59% (< 2/3); 0-250 bar: 38%. (3) 75 mL fill: liquid-full at 252 C (94 mL free), 154 C (liner, 82 mL free), 281 C (nominal 100 mL). Max fill for 85-90% liquid at temperature: 60-64 mL at 280 C (94 mL free); 56-59 mL at 250 C in the liner; 52-56 mL at 280 C in the liner (but the liner is not rated for 280 C). (4) FKM 200 C (and poor in steam above 150 C); FFKM 275 C; PTFE gasket 250 C; graphite GK-100 350 C needs the -GH head, not retrofittable. (5) 316L is not for chlorides above 60 C; ZrOCl2/HCl at 280 C is chloride service; LN-100 liner max 250 C, internals stay wetted, coated internals 250 C, head/disc see vapor; C-276 (MR-100-HC, $15,900, 207 bar to 350 C) covers both duties; Ti Gr 4 is excluded for H2 above 80 C and has a 138 bar MAWP. (6) MD-02 needs CS-02 above 150 C; hood 3 has no water; FS-02 to HLM-1 interlock. (7) No HLM-1 although R1 runs unattended overnight; RC-1 alarm shares the control thermocouple. Adequate as designed: vessel MAWP 207 bar (vs ~94 bar corrected max), HM-100 400 W (heat-up ~40 min), type J thermocouple, NV-18 valves (413 bar, packing 232 C vs head <= 185 C), 1/8 in. 316 tubing (550 bar at 200 C), PG-63 socket limit 200 C vs head <= 185 C, RC-1 SSR 10 A vs 3.3 A heater. Budget: draft total $14,808 of $16,000; adding HLM-1 ($690), CS-02 ($540), FS-02 ($260), a chiller (not in the quote, a few thousand dollars) and the -GH head ($1,150) already exceeds it; the C-276 vessel adds $8,450 more. Reasonable answers may differ on the exact fill margin (85% vs 90% liquid at temperature), on choosing RD-18-2500 vs RD-18-2000 with a lower H2 charge, or on splitting duties between two vessels; grade for consistency with the datasheets.",
+      "provenance": "Held-out task, written on 2026-12-31 by a fresh agent that had not seen any skill, from the name of the held-out task lost with the runner of 2026-12-31 13:11 UTC. Inputs in files/ are synthetic; gen/pressure-reactor-check/ holds the scripts that made them and the reference numbers."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+# HVLink 4.2.1 event log export, station HV-2 (automatic Vickers tester)
+# timestamps: tester PC local time
+# exported 2026-11-19 14:29:41 by hvlab-api
+2026-11-19 13:57:24.100  WARN   API      request without token rejected (401) from 10.20.30.41 (hvlab/0.4.2)
+2026-11-19 14:03:15.400  INFO   API      token accepted for client 10.20.30.41 (hvlab/0.4.2)
+2026-11-19 14:03:15.500  INFO   API      GET /api/v1/status
+2026-11-19 14:03:33.000  INFO   API      POST /api/v1/runs (plan FSW-6061-07_rowA)
+2026-11-19 14:03:33.300  INFO   RUN      R-1119-03 started by API client hvlab/0.4.2: plan FSW-6061-07_rowA, 25 points, HV0.5, dwell 10 s
+2026-11-19 14:03:35.200  INFO   STAGE    P01 move to X=-4.800 Y=+0.000 mm
+2026-11-19 14:03:43.300  INFO   TURRET   indenter in position
+2026-11-19 14:03:43.500  INFO   INDENT   P01 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:03:58.500  INFO   INDENT   P01 unload complete
+2026-11-19 14:04:00.800  INFO   TURRET   objective 40x in position
+2026-11-19 14:04:04.300  INFO   MEASURE  P01 AF ok z=12.0365 mm; d1=108.1 um d2=107.5 um HV0.5=79.8
+2026-11-19 14:04:04.400  INFO   STAGE    P02 move to X=-4.400 Y=+0.000 mm
+2026-11-19 14:04:09.600  INFO   TURRET   indenter in position
+2026-11-19 14:04:09.800  INFO   INDENT   P02 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:04:24.800  INFO   INDENT   P02 unload complete
+2026-11-19 14:04:25.150  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:04:27.100  INFO   TURRET   objective 40x in position
+2026-11-19 14:04:30.600  INFO   MEASURE  P02 AF ok z=12.0429 mm; d1=112.6 um d2=111.0 um HV0.5=74.2
+2026-11-19 14:04:30.700  INFO   STAGE    P03 move to X=-4.000 Y=+0.000 mm
+2026-11-19 14:04:35.900  INFO   TURRET   indenter in position
+2026-11-19 14:04:36.100  INFO   INDENT   P03 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:04:51.100  INFO   INDENT   P03 unload complete
+2026-11-19 14:04:53.400  INFO   TURRET   objective 40x in position
+2026-11-19 14:04:56.900  INFO   MEASURE  P03 AF ok z=12.0364 mm; d1=116.3 um d2=116.4 um HV0.5=68.5
+2026-11-19 14:04:57.000  INFO   STAGE    P04 move to X=-3.600 Y=+0.000 mm
+2026-11-19 14:05:02.200  INFO   TURRET   indenter in position
+2026-11-19 14:05:02.400  INFO   INDENT   P04 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:05:10.450  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:05:17.400  INFO   INDENT   P04 unload complete
+2026-11-19 14:05:19.700  INFO   TURRET   objective 40x in position
+2026-11-19 14:05:23.200  INFO   MEASURE  P04 AF ok z=12.0388 mm; d1=119.1 um d2=121.6 um HV0.5=64.0
+2026-11-19 14:05:23.300  INFO   STAGE    P05 move to X=-3.200 Y=+0.000 mm
+2026-11-19 14:05:28.500  INFO   TURRET   indenter in position
+2026-11-19 14:05:28.700  INFO   INDENT   P05 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:05:43.700  INFO   INDENT   P05 unload complete
+2026-11-19 14:05:46.000  INFO   TURRET   objective 40x in position
+2026-11-19 14:05:49.500  INFO   MEASURE  P05 AF ok z=12.0410 mm; d1=123.3 um d2=121.0 um HV0.5=62.1
+2026-11-19 14:05:49.600  INFO   STAGE    P06 move to X=-2.800 Y=+0.000 mm
+2026-11-19 14:05:54.800  INFO   TURRET   indenter in position
+2026-11-19 14:05:55.000  INFO   INDENT   P06 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:05:55.950  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:06:10.000  INFO   INDENT   P06 unload complete
+2026-11-19 14:06:12.300  INFO   TURRET   objective 40x in position
+2026-11-19 14:06:15.800  INFO   MEASURE  P06 AF ok z=12.0423 mm; d1=119.9 um d2=121.4 um HV0.5=63.7
+2026-11-19 14:06:15.900  INFO   STAGE    P07 move to X=-2.400 Y=+0.000 mm
+2026-11-19 14:06:21.100  INFO   TURRET   indenter in position
+2026-11-19 14:06:21.300  INFO   INDENT   P07 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:06:36.300  INFO   INDENT   P07 unload complete
+2026-11-19 14:06:38.600  INFO   TURRET   objective 40x in position
+2026-11-19 14:06:41.350  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:06:42.100  INFO   MEASURE  P07 AF ok z=12.0378 mm; d1=119.0 um d2=116.4 um HV0.5=66.9
+2026-11-19 14:06:42.200  INFO   STAGE    P08 move to X=-2.000 Y=+0.000 mm
+2026-11-19 14:06:47.400  INFO   TURRET   indenter in position
+2026-11-19 14:06:47.600  INFO   INDENT   P08 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:07:02.600  INFO   INDENT   P08 unload complete
+2026-11-19 14:07:04.900  INFO   TURRET   objective 40x in position
+2026-11-19 14:07:08.400  INFO   MEASURE  P08 AF ok z=12.0432 mm; d1=115.0 um d2=116.1 um HV0.5=69.4
+2026-11-19 14:07:08.500  INFO   STAGE    P09 move to X=-1.600 Y=+0.000 mm
+2026-11-19 14:07:13.700  INFO   TURRET   indenter in position
+2026-11-19 14:07:13.900  INFO   INDENT   P09 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:07:28.900  INFO   INDENT   P09 unload complete
+2026-11-19 14:07:31.200  INFO   TURRET   objective 40x in position
+2026-11-19 14:07:34.700  ERROR  MEASURE  P09 FAILED: AF ok z=12.0361 mm; diagonal tips not found (2/4); image saved P09.png
+2026-11-19 14:07:34.800  INFO   STAGE    P10 move to X=-1.200 Y=+0.000 mm
+2026-11-19 14:07:40.000  INFO   TURRET   indenter in position
+2026-11-19 14:07:40.200  INFO   INDENT   P10 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:07:41.250  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:07:47.100  INFO   API      GET /api/v1/runs/R-1119-03/points/P09/image
+2026-11-19 14:07:55.200  INFO   INDENT   P10 unload complete
+2026-11-19 14:07:57.500  INFO   TURRET   objective 40x in position
+2026-11-19 14:08:01.000  INFO   MEASURE  P10 AF ok z=12.0377 mm; d1=115.5 um d2=116.6 um HV0.5=68.9
+2026-11-19 14:08:01.100  INFO   STAGE    P11 move to X=-0.800 Y=+0.000 mm
+2026-11-19 14:08:06.300  INFO   TURRET   indenter in position
+2026-11-19 14:08:06.500  INFO   INDENT   P11 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:08:13.700  INFO   API      POST /api/v1/runs/R-1119-03/queue (P09b)
+2026-11-19 14:08:13.750  INFO   QUEUE    P09b inserted after P11 (X=-1.600 Y=+0.400 mm) by API client hvlab/0.4.2
+2026-11-19 14:08:21.500  INFO   INDENT   P11 unload complete
+2026-11-19 14:08:23.800  INFO   TURRET   objective 40x in position
+2026-11-19 14:08:27.300  INFO   MEASURE  P11 AF ok z=12.0369 mm; d1=114.9 um d2=114.8 um HV0.5=70.3
+2026-11-19 14:08:27.400  INFO   STAGE    P09b move to X=-1.600 Y=+0.400 mm
+2026-11-19 14:08:34.800  INFO   TURRET   indenter in position
+2026-11-19 14:08:35.000  INFO   INDENT   P09b load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:08:50.000  INFO   INDENT   P09b unload complete
+2026-11-19 14:08:52.300  INFO   TURRET   objective 40x in position
+2026-11-19 14:08:55.800  INFO   MEASURE  P09b AF ok z=12.0362 mm; d1=114.6 um d2=113.0 um HV0.5=71.6
+2026-11-19 14:08:55.900  INFO   STAGE    P12 move to X=-0.400 Y=+0.000 mm
+2026-11-19 14:08:59.550  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:09:05.000  INFO   TURRET   indenter in position
+2026-11-19 14:09:05.200  INFO   INDENT   P12 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:09:20.200  INFO   INDENT   P12 unload complete
+2026-11-19 14:09:22.500  INFO   TURRET   objective 40x in position
+2026-11-19 14:09:26.000  INFO   MEASURE  P12 AF ok z=12.0382 mm; d1=112.0 um d2=113.7 um HV0.5=72.8
+2026-11-19 14:09:26.100  INFO   STAGE    P13 move to X=+0.000 Y=+0.000 mm
+2026-11-19 14:09:31.300  INFO   TURRET   indenter in position
+2026-11-19 14:09:31.500  INFO   INDENT   P13 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:09:46.500  INFO   INDENT   P13 unload complete
+2026-11-19 14:09:48.800  INFO   TURRET   objective 40x in position
+2026-11-19 14:09:52.300  INFO   MEASURE  P13 AF ok z=12.0361 mm; d1=111.5 um d2=112.5 um HV0.5=73.9
+2026-11-19 14:09:52.400  INFO   STAGE    P14 move to X=+0.400 Y=+0.000 mm
+2026-11-19 14:09:57.600  INFO   TURRET   indenter in position
+2026-11-19 14:09:57.800  INFO   INDENT   P14 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:10:12.800  INFO   INDENT   P14 unload complete
+2026-11-19 14:10:13.950  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:10:15.100  INFO   TURRET   objective 40x in position
+2026-11-19 14:10:18.600  INFO   MEASURE  P14 AF ok z=12.0376 mm; d1=113.4 um d2=111.9 um HV0.5=73.1
+2026-11-19 14:10:18.700  INFO   STAGE    P15 move to X=+0.800 Y=+0.000 mm
+2026-11-19 14:10:23.900  INFO   TURRET   indenter in position
+2026-11-19 14:10:24.100  INFO   INDENT   P15 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:10:39.100  INFO   INDENT   P15 unload complete
+2026-11-19 14:10:41.400  INFO   TURRET   objective 40x in position
+2026-11-19 14:10:44.900  INFO   MEASURE  P15 AF ok z=12.0362 mm; d1=112.3 um d2=114.4 um HV0.5=72.2
+2026-11-19 14:10:45.000  INFO   STAGE    P16 move to X=+1.200 Y=+0.000 mm
+2026-11-19 14:10:50.200  INFO   TURRET   indenter in position
+2026-11-19 14:10:50.400  INFO   INDENT   P16 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:11:05.400  INFO   INDENT   P16 unload complete
+2026-11-19 14:11:07.700  INFO   TURRET   objective 40x in position
+2026-11-19 14:11:11.200  INFO   MEASURE  P16 AF ok z=12.0405 mm; d1=114.4 um d2=114.1 um HV0.5=71.0
+2026-11-19 14:11:11.300  INFO   STAGE    P17 move to X=+1.600 Y=+0.000 mm
+2026-11-19 14:11:16.500  INFO   TURRET   indenter in position
+2026-11-19 14:11:16.700  INFO   INDENT   P17 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:11:29.050  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:11:31.700  INFO   INDENT   P17 unload complete
+2026-11-19 14:11:34.000  INFO   TURRET   objective 40x in position
+2026-11-19 14:11:37.500  INFO   MEASURE  P17 AF ok z=12.0407 mm; d1=114.7 um d2=115.8 um HV0.5=69.8
+2026-11-19 14:11:37.600  INFO   STAGE    P18 move to X=+2.000 Y=+0.000 mm
+2026-11-19 14:11:42.800  INFO   TURRET   indenter in position
+2026-11-19 14:11:43.000  INFO   INDENT   P18 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:11:58.000  INFO   INDENT   P18 unload complete
+2026-11-19 14:12:00.300  INFO   TURRET   objective 40x in position
+2026-11-19 14:12:03.800  INFO   MEASURE  P18 AF ok z=12.0378 mm; d1=116.4 um d2=118.0 um HV0.5=67.5
+2026-11-19 14:12:03.900  INFO   STAGE    P19 move to X=+2.400 Y=+0.000 mm
+2026-11-19 14:12:09.100  INFO   TURRET   indenter in position
+2026-11-19 14:12:09.300  INFO   INDENT   P19 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:12:24.300  INFO   INDENT   P19 unload complete
+2026-11-19 14:12:26.600  INFO   TURRET   objective 40x in position
+2026-11-19 14:12:30.100  INFO   MEASURE  P19 AF ok z=12.0436 mm; d1=117.5 um d2=120.3 um HV0.5=65.6
+2026-11-19 14:12:30.200  INFO   STAGE    P20 move to X=+2.800 Y=+0.000 mm
+2026-11-19 14:12:35.400  INFO   TURRET   indenter in position
+2026-11-19 14:12:35.600  INFO   INDENT   P20 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:12:44.250  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:12:50.600  INFO   INDENT   P20 unload complete
+2026-11-19 14:12:52.900  INFO   TURRET   objective 40x in position
+2026-11-19 14:12:56.400  INFO   MEASURE  P20 AF ok z=12.0379 mm; d1=120.4 um d2=119.8 um HV0.5=64.3
+2026-11-19 14:12:56.500  INFO   STAGE    P21 move to X=+3.200 Y=+0.000 mm
+2026-11-19 14:13:01.700  INFO   TURRET   indenter in position
+2026-11-19 14:13:01.900  INFO   INDENT   P21 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:13:16.900  INFO   INDENT   P21 unload complete
+2026-11-19 14:13:19.200  INFO   TURRET   objective 40x in position
+2026-11-19 14:13:22.700  INFO   MEASURE  P21 AF ok z=12.0417 mm; d1=119.1 um d2=121.8 um HV0.5=63.9
+2026-11-19 14:13:22.800  INFO   STAGE    P22 move to X=+3.600 Y=+0.000 mm
+2026-11-19 14:13:28.000  INFO   TURRET   indenter in position
+2026-11-19 14:13:28.200  INFO   INDENT   P22 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:13:43.200  INFO   INDENT   P22 unload complete
+2026-11-19 14:13:45.500  INFO   TURRET   objective 40x in position
+2026-11-19 14:13:49.000  INFO   MEASURE  P22 AF ok z=12.0435 mm; d1=119.9 um d2=117.5 um HV0.5=65.8
+2026-11-19 14:13:49.100  INFO   STAGE    P23 move to X=+4.000 Y=+0.000 mm
+2026-11-19 14:13:54.300  INFO   TURRET   indenter in position
+2026-11-19 14:13:54.500  INFO   INDENT   P23 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:13:59.150  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:14:09.500  INFO   INDENT   P23 unload complete
+2026-11-19 14:14:11.800  INFO   TURRET   objective 40x in position
+2026-11-19 14:14:15.300  INFO   MEASURE  P23 AF ok z=12.0408 mm; d1=115.1 um d2=115.6 um HV0.5=69.7
+2026-11-19 14:14:15.400  INFO   STAGE    P24 move to X=+4.400 Y=+0.000 mm
+2026-11-19 14:14:20.600  INFO   TURRET   indenter in position
+2026-11-19 14:14:20.800  INFO   INDENT   P24 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:14:35.800  INFO   INDENT   P24 unload complete
+2026-11-19 14:14:38.100  INFO   TURRET   objective 40x in position
+2026-11-19 14:14:41.600  INFO   MEASURE  P24 AF ok z=12.0433 mm; d1=110.7 um d2=112.2 um HV0.5=74.6
+2026-11-19 14:14:41.700  INFO   STAGE    P25 move to X=+4.800 Y=+0.000 mm
+2026-11-19 14:14:46.900  INFO   TURRET   indenter in position
+2026-11-19 14:14:47.100  INFO   INDENT   P25 load 4.903 N (HV0.5), dwell 10 s
+2026-11-19 14:15:02.100  INFO   INDENT   P25 unload complete
+2026-11-19 14:15:04.400  INFO   TURRET   objective 40x in position
+2026-11-19 14:15:07.900  INFO   MEASURE  P25 AF ok z=12.0362 mm; d1=107.0 um d2=107.8 um HV0.5=80.4
+2026-11-19 14:15:08.300  INFO   RUN      R-1119-03 complete: 26 points (25 planned + 1 inserted), 1 measurement failed (P09)
+2026-11-19 14:15:14.350  INFO   API      GET /api/v1/runs/R-1119-03
+2026-11-19 14:15:21.100  INFO   API      GET /api/v1/runs/R-1119-03/results

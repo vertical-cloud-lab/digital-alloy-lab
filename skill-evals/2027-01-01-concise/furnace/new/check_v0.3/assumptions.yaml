@@ -1,0 +1,85 @@
+# Inputs the design files don't give. Each has a source. "estimate" = chosen here, not measured, not from a datasheet.
+# The design itself (dimensions, materials, settings) comes only from furnace/furnace_params_v*.yaml and bom_draft.csv.
+
+ambient_C:
+  nominal: 25
+  worst: 35
+  source: "estimate; room 114 not measured. 35 C stands for warm air trapped under the shelf"
+
+line_voltage_V:
+  low: 114
+  nominal: 120
+  high: 126
+  low_sag: 108
+  source: "ANSI C84.1 Range A service voltage for a 120 V system (114-126 V); 108 V as an outlet-under-load sensitivity case"
+
+kanthal_a1:
+  resistivity_20C_ohm_m: 1.45e-6
+  ct_by_C: [[20, 1.00], [300, 1.00], [400, 1.01], [500, 1.01], [600, 1.02], [700, 1.02], [800, 1.03], [900, 1.03], [1000, 1.04], [1300, 1.04]]
+  source: "Kanthal A-1 datasheet: resistivity 1.45 uohm m; temperature factor Ct 1.00 to 300 C rising to 1.04 at 1000-1300 C (v0.2 used 1.04 at 1100 C)"
+
+alumina_tube:
+  k_W_per_mK: [[20, 30], [500, 12], [1000, 6]]
+  k_source: "alumina_tube_datasheet.md"
+  emissivity_bore: 0.5
+  emissivity_outer: 0.7
+  emissivity_source: "estimate; alumina's total emissivity falls from ~0.8 near room temperature to ~0.4 above 1000 C. Swept 0.3-0.8"
+  density_kg_m3: 3900
+  cp_J_per_kgK: [[20, 780], [230, 1020], [530, 1160], [830, 1225], [1130, 1270]]
+  cte_per_K: 8.0e-6
+  thermo_source: "typical handbook values for dense 99.7 % alumina (not in the tube datasheet)"
+
+former:
+  radial_clearance_to_tube_mm: 2.0
+  k_W_per_mK: 3.0
+  density_kg_m3: 2800
+  cp_J_per_kgK: 1100
+  emissivity: 0.6
+  source: "estimate: the former's ID is not specified (BOM gives 100 mm OD only); mullite/alumina former properties"
+
+board:
+  density_kg_m3: 280
+  cp_J_per_kgK: 1050
+  source: "estimate, typical alumina-silica fiber board; k(T) comes from furnace_params"
+
+tube_plug:
+  k_W_per_mK_scale: 1.0
+  source: "estimate: ceramic-fiber radiation plug ('thermal block') inside the tube, same k(T) as the board"
+
+shell:
+  steel_emissivity: 0.9   # params give 0.9 for the painted shell; used for the end plates too
+  source: "furnace_params shell.emissivity"
+
+flange:
+  od_over_tube_mm: 50
+  length_mm: 60
+  contact_length_mm: 30
+  oring_from_tube_end_mm: 15
+  h_contact_W_per_m2K: 150
+  emissivity_outside: 0.3
+  emissivity_endcap_inside: 0.3
+  source: "estimate: compression flange for the tube, about 50 mm larger than the tube OD and 60 mm long; tube-to-flange contact through O-ring and clamp ring. Swept: h_contact 50-500, emissivities 0.2-0.6"
+
+water_collar:
+  water_C: 25
+  h_contact_W_per_m2K: 300
+  source: "estimate: water-cooled collar clamped on the tube end (v0.2 had these)"
+
+double_wall:
+  gap_mm: 25
+  fan_flow_L_per_s: 10
+  h_gap_W_per_m2K: 10
+  inner_shell_outer_emissivity: 0.9
+  outer_wall_inner_emissivity: 0.9
+  source: "estimate for the v0.2-style fan-ventilated double wall (about a 80 mm fan's flow through the annulus); no fan was specified"
+
+gas:
+  argon_flow_L_per_min: 0.5
+  source: "furnace_params atmosphere"
+
+argon_cylinder:
+  gas_m3: 9.5
+  source: "estimate: one full 300-size argon cylinder (about 335 ft3 of gas)"
+
+wire_emissivity: 0.7
+wire_emissivity_source: "estimate for pre-oxidized Kanthal A-1; used only for the wire-above-former estimate"

@@ -1,0 +1,22 @@
+{
+  "skills_best_practices": {
+    "task_id": "8276b531-27ff-41ed-ad5e-28ac3912e574",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T16:04:42+00:00"
+  },
+  "lpbf_design_checks": {
+    "task_id": "57534649-9c83-4b2f-8484-ff711b81c790",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T16:04:43+00:00"
+  },
+  "postmortem_methods": {
+    "task_id": "74441e0b-68e8-4a2d-988e-0c97800230f3",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T16:04:44+00:00"
+  },
+  "case_study_methods": {
+    "task_id": "2b543a0a-8d32-4152-aa84-b927f393d175",
+    "job": "LITERATURE",
+    "submitted_utc": "2026-12-02T16:04:45+00:00"
+  }
+}

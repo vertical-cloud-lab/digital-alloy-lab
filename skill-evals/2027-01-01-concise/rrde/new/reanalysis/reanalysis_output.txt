@@ -1,0 +1,67 @@
+
+1. As reported: both runs with RRDE-1's area and N and RE-1's offset (must match results_summary.csv)
+                                                        onset     E1/2    j_lim  H2O2@.4  H2O2@.6  H2O2avg    n avg
+  A (0.247 cm2, N 0.37, +0.267 V)                       0.948    0.800    -5.62     3.20     2.58     3.21    3.936
+  B (0.247 cm2, N 0.37, +0.267 V)                       0.913    0.770    -4.48     1.45     1.15     1.46    3.971
+  identical to results_summary.csv: True
+
+2. Each run with its own constants
+                                                        onset     E1/2    j_lim  H2O2@.4  H2O2@.6  H2O2avg    n avg
+  A (0.247 cm2, N 0.37, +0.267 V)                       0.948    0.800    -5.62     3.20     2.58     3.21    3.936
+  B (0.196 cm2, N 0.249, +0.302 V)                      0.954    0.805    -5.65     2.23     1.83     2.23    3.955
+  B with N = 0.256 (theory for RRDE-3)                  0.954    0.805    -5.65     2.17     1.78     2.17    3.957
+
+3. Run B, one constant at a time
+                                                        onset     E1/2    j_lim  H2O2@.4  H2O2@.6  H2O2avg    n avg
+  area only (0.196)                                     0.919    0.770    -5.65     1.45     1.15     1.46    3.971
+  offset only (+0.302)                                  0.948    0.805    -4.48     1.51     1.23     1.51    3.970
+  N only (0.249)                                        0.913    0.770    -4.48     2.15     1.71     2.16    3.957
+  area ratio 0.196/0.247 = 0.794; reported j_lim ratio B/A = 0.797
+  offset difference 0.302 - 0.267 = 35 mV; reported E1/2 difference = 30 mV
+
+4. Run B sensitivity (area 0.196 throughout)
+                                                        onset     E1/2    j_lim  H2O2@.4  H2O2@.6  H2O2avg    n avg
+  offset +0.292 V, N 0.249                              0.944    0.795    -5.64     2.22     1.77     2.21    3.956
+  offset +0.302 V, N 0.249                              0.954    0.805    -5.65     2.23     1.83     2.23    3.955
+  offset +0.305 V, N 0.249                              0.957    0.808    -5.64     2.25     1.81     2.23    3.955
+  offset +0.311 V, N 0.249                              0.963    0.814    -5.65     2.23     1.82     2.25    3.955
+  N that would make B's mean H2O2 (0.2-0.6 V) equal A's (3.21 %):
+    N = 0.160: 3.45 %
+    N = 0.170: 3.25 %
+    N = 0.180: 3.07 %
+    N = 0.200: 2.77 %
+    N = 0.249: 2.23 %
+
+5. N2 backgrounds (total mA; both disks carry 0.150 mg, so capacitive currents compare directly)
+  whole-curve match over 0.45-0.75 V RHE: best shift of B against A = 35 mV (next best [36, 34, 37, 33]); H2/Pt calibrations differ by 35 mV
+  N2 redox peak: A 0.3204 V vs RE-1, B 0.2877 V vs SCE-3 -> 33 mV apart; on each run's own offset 0.587 and 0.590 V RHE
+  peak height 36.9 vs 35.9 uA; peak charge 0.717 vs 0.704 mC
+  B/A N2 current at the same true potential, 0.10-1.05 V RHE: 0.99 to 1.03
+
+6. Kinetic current per mg (K-L with each run's own plateau at 0.2 V RHE), 0.150 mg on each disk
+  run A Tafel slope 0.80-0.90 V: 86 mV/dec
+  B offset +0.302: plateau A -5.62, B -5.65 mA/cm2
+     0.90 V: A 0.64, B 0.58 A/g (B/A 0.91, -3.6 mV)
+     0.85 V: A 2.45, B 2.24 A/g (B/A 0.91, -3.4 mV)
+     0.80 V: A 9.15, B 8.35 A/g (B/A 0.91, -3.4 mV)
+  B offset +0.305: plateau A -5.62, B -5.64 mA/cm2
+     0.90 V: A 0.64, B 0.63 A/g (B/A 0.98, -0.6 mV)
+     0.85 V: A 2.45, B 2.42 A/g (B/A 0.99, -0.4 mV)
+     0.80 V: A 9.15, B 9.04 A/g (B/A 0.99, -0.5 mV)
+
+7. Plateau flatness, 0.06-0.35 V RHE (residual SD of a quadratic fit)
+  A: disk 1.09 uA (0.08 % of 1.389 mA); ring 27 nA
+  B: disk 1.12 uA (0.10 % of 1.107 mA); ring 32 nA
+  (+/-80 rpm at 1600 rpm would move a Levich plateau by about +/-2.5 %)
+
+8. Ring/disk current ratio and H2O2 on each run's own scale (B with N 0.249)
+   E_RHE  ring/disk B/A   H2O2 A %   H2O2 B %
+   0.70      0.46         2.27       1.57
+   0.60      0.48         2.58       1.83
+   0.50      0.47         2.89       2.02
+   0.40      0.47         3.20       2.23
+   0.30      0.47         3.52       2.45
+   0.20      0.47         3.84       2.69
+   0.10      0.46         4.16       2.89
+
+wrote /tmp/runs/rrde/s1/reanalysis/results_corrected.csv

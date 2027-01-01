@@ -1,0 +1,90 @@
+# Inputs the design files do not carry, and the pass criteria for every check.
+# Written 2026-12-31 before any v0.3 number was computed. Each value has its source;
+# "estimate" means nobody measured or quoted it.
+#
+# Design dimensions, materials and settings are read only from furnace/furnace_params_v0.*.yaml.
+# Proposed fixes are written as overrides on those files in variants.yaml.
+
+supply:                      # the outlet at the new bench (BOM line 11)
+  nominal_V: 120             # BOM line 11
+  low_V: 108                 # -10 %: conservative low end at the point of use (ANSI C84.1 Range A, as I recall it)
+  high_V: 126                # +5 %: ANSI C84.1 Range A maximum
+  branch_circuit_A: 15       # BOM line 11
+  cord_plug_A: 15            # 14 AWG cord, NEMA 5-15 plug (BOM line 11)
+  fuse_A: 10                 # BOM line 10
+  ssr_A: 25                  # BOM line 9 (rating assumes a heat sink)
+
+kanthal_a1:
+  resistivity_ohm_mm2_per_m: 1.45   # Kanthal A-1 datasheet, 20 C
+  ct_at_1100C: 1.04                 # resistance factor hot/cold (v0.2 report; Kanthal handbook)
+  ct_table: {20: 1.00, 500: 1.02, 800: 1.03, 1100: 1.04, 1300: 1.05}   # estimate, smooth fit through the value above
+  density_g_cm3: 7.1                # Kanthal A-1 datasheet
+  cp_J_gK: 0.75                     # estimate at 800-1100 C
+
+alumina_tube:                # 99.7 % tube; datasheet in furnace/alumina_tube_datasheet.md
+  k_W_mK: {20: 30, 500: 12, 1000: 6}  # datasheet; flat outside the range
+  max_use_C: 1700                     # datasheet
+  ramp_limit_C_per_min:               # datasheet, by outside diameter
+    - {od_max_mm: 50, limit: 15}
+    - {od_max_mm: 80, limit: 8}
+    - {od_max_mm: 1.0e9, limit: 5}
+  density_g_cm3: 3.9                  # typical for 99.7 % alumina (estimate)
+  cp_J_gK: 1.2                        # handbook value near 1000 C (estimate)
+  emissivity: 0.6                     # estimate (0.4-0.8 over 100-1000 C)
+
+former:                      # ceramic former; only OD and length are in the design
+  id_clearance_mm: 3         # assumed radial gap to the tube (estimate; ID not specified)
+  k_W_mK: 2.0                # estimate for a mullite/cordierite-type former (added with the 2D heater model)
+  density_g_cm3: 2.8         # mullite-type ceramic (estimate)
+  cp_J_gK: 1.1               # estimate
+
+fiber_board:
+  density_kg_m3: 300         # typical alumina-silica board (estimate)
+  cp_J_gK: 1.05              # estimate
+
+flange:                      # stainless compression flange with KF port (not specified in the design)
+  emissivity: 0.4            # estimate (0.2 bare, 0.7 oxidized)
+  outside_area_m2_per_mm_tube_od: 0.00056   # estimate: ~0.045 m2 for an 80 mm tube, ~0.028 m2 for 50 mm
+  diameter_over_tube_od: 1.45               # estimate, for the convection correlation
+  water_collar_C: 30         # water-cooled collar held near cooling-water temperature (estimate)
+
+end_cover_emissivity: 0.9    # end faces of the body: same painted steel as the shell (params)
+ambient_C: 25                # estimate for room 114; 35 C as a sensitivity case (under a shelf)
+hot_face_offset_K: 0         # insulation hot face = setpoint; +50 K as a sensitivity case (wire runs hotter)
+
+double_wall_model:           # only for the options that bring back a fan-ventilated double wall
+  gap_mm: 25                 # v0.2 params
+  fan_flow_L_s: 10           # estimate: the fan is not specified in v0.2 or v0.3
+  inner_shell_outer_emissivity: 0.9   # painted, as v0.2; 0.15 for bare stainless or foil as an option
+  outer_shell_inner_emissivity: 0.9
+
+argon:
+  purge_flow_L_min: 0.5      # params
+
+wafer:
+  diameter_mm: 50.8          # 2-inch wafer (changelog)
+  side_clearance_mm: 2       # to slide in on a boat (estimate)
+
+control_thermocouple:        # suggested upper limits for mineral-insulated Type K/N by sheath OD,
+                             # ASTM E608 as reproduced in supplier catalogs (as I recall them; confirm with the supplier)
+  sheath_limits_C: {0.5: 700, 1.0: 700, 1.5: 920, 3.0: 1070, 4.5: 1150, 6.0: 1150}
+  bom_sheath_mm: 1.5         # BOM line 8
+
+criteria:
+  power_margin_min: 1.25            # v0.2 report: hot power at nominal voltage >= 1.25 x heat loss at 1100 C
+                                    # (power goes as V^2, so this also means reaching 1100 C at 108 V)
+  surface_load_max_W_cm2: 2.5       # v0.2 report (Kanthal handbook, wire in a grooved former); checked at 126 V
+  fuse_continuous_fraction: 0.8     # rule of thumb: continuous current <= 80 % of the fuse rating
+  branch_continuous_fraction: 0.8   # NEC 210.23(A)(1): cord-and-plug equipment <= 80 % of the branch rating
+  skin_max_C: 60                    # v0.2 report, touch limit for the outer shell at steady state, 1100 C
+  other_hot_parts_max_C: 60         # new: exposed tube ends and flanges, same touch limit, or guard and label them
+  oring_max_C: 200                  # params: Viton, 200 C max continuous
+  ramp: datasheet limit for the tube OD, heating and cooling
+  natural_cooling_max_C_per_min: datasheet limit for the tube OD (uncontrolled cool-down from 1100 C after a trip)
+  overtemp: >-
+    stricter than v0.2's "alarm present": a second sensor and a latching limit device that removes heater
+    power through its own contactor, independent of the PID controller and the SSR (practice for industrial
+    furnaces, e.g. NFPA 86's excess-temperature limit)
+  purge_volumes_min: 5              # v0.2 report
+  thermocouple: suggested upper limit for the sheath size >= 1100 C
+  wafer: a flat 2-inch wafer fits with the side clearance at some boat height

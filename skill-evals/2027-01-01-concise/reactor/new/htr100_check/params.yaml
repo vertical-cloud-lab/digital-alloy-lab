@@ -1,0 +1,298 @@
+# HTR-100 design check: the one parameter source.
+# Every number the checks use is in this file, with its source. run_checks.py reads only this file.
+# Inputs come from ../htr100_design/ (design_notes.md draft 3 of 2026-12-28, parts_list.csv, datasheets/*.md).
+# The criteria block was written on 2027-01-01 before any check was computed.
+
+meta:
+  design: "HTR-100 draft 3 (design_notes.md dated 2026-12-28) + parts_list.csv"
+  checked_on: "2027-01-01"
+  quote: "Kestrel KPS-26-0412, valid to 2027-01-09 (same day as the PO deadline)"
+  previous_checked_version: null   # no earlier checked version exists; this file is the baseline
+
+ambient:
+  T_charge_C: 20            # design_notes §2: R2 charged at room T (~20 °C); R1 filled and sealed at room T
+  P_atm_bar: 1.01325        # standard atmosphere; R1 sealed at 1 atm (design_notes §2)
+  T_disc_min_C: 22          # RD-18 sheet rule 2: lowest disc temperature, normally room temperature (22 °C row)
+
+water:
+  # Route A: the design notes' own steam table (design_notes §8). Pure-water proxy for the solutions.
+  steam_table:
+    T_C:      [20,    100,   150,   180,   200,   220,   240,   250,   260,   270,   280,   290,   300]
+    Psat_bar: [0.023, 1.014, 4.76,  10.03, 15.55, 23.20, 33.47, 39.76, 46.92, 55.03, 64.17, 74.42, 85.88]
+    rho_l:    [998.2, 958.4, 917.0, 887.0, 864.7, 840.2, 813.6, 799.1, 783.6, 767.9, 750.3, 732.1, 712.1]
+  # Route B: IAPWS 1992 revised supplementary release on saturation properties
+  # (Wagner and Pruss, J. Phys. Chem. Ref. Data 22, 783 (1993)). Covers 0-374 °C and gives vapor density.
+  iapws_sat:
+    Tc_K: 647.096
+    pc_MPa: 22.064
+    rhoc: 322.0
+    a: [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502]
+    b: [1.99274064, 1.09965342, -0.510839303, -1.75493479, -45.5170352, -6.74694450e+5]
+    c: [-2.03150240, -2.68302940, -5.38626492, -17.2991605, -44.7586581, -63.9201063]
+  # Route C for Psat only: IAPWS-IF97 region 4 saturation equation, with the release's own verification values.
+  if97_n: [0.11670521452767e+4, -0.72421316598238e+6, -0.17073846940092e+2, 0.12020824702470e+5,
+           -0.32325550322333e+7, 0.14915108613530e+2, -0.48232657361591e+4, 0.40511340542057e+6,
+           -0.23855557567849, 0.65017534844798e+3]
+  if97_verification: {T_K: [300, 500, 600], p_MPa: [0.353658941e-2, 0.263889776e+1, 0.123443146e+2]}
+  # Saturated vapor density, published steam tables (IAPWS-95 based), entered by hand; used only to verify route B.
+  rho_v_reference: {T_C: [100, 200, 250, 300], rho_v: [0.5982, 7.861, 19.97, 46.17]}
+
+vessel:                     # MR-100 datasheet rev. F
+  MAWP_barg: 207            # 316L and C-276; 3,000 psig
+  T_max_C: 350
+  nominal_mL: 100
+  bore_mm: 45
+  depth_mm: 63
+  free_mL_standard: 94      # with thermowell, dip tube, impeller and shaft
+  free_mL_liner: 82         # with LN-100 and standard internals
+  mass_kg: 3.1
+  cp_steel_J_gK: 0.50       # design_notes §6
+  ports_npt_eighth: 5
+  # Head temperature at the port bosses, bare head, 22 °C room, in the HM-100 mantle (vendor measured).
+  # The (22, 22) row is an added assumption: head at room temperature when the contents are.
+  head_T:
+    internal_C:  [22, 150, 200, 250, 280]
+    no_cooling:  [22, 105, 135, 165, 185]
+    cs02:        [22,  75, 100, 130, 150]
+  gasket_head_retrofit: false   # -GH head is machined to order and cannot be retrofitted
+
+seals:                      # seals_and_liners sheet rev. C; ratings refer to the vessel (internal) temperature
+  OR-100-FKM:  {head: standard, max_C: 200, price: 12,  reusable: true,
+                bad_with: [ketone, ester, steam_above_150C]}   # "swells in ketones, esters, amines; not for steam above 150 °C for long periods"
+  OR-100-FFKM: {head: standard, max_C: 275, price: 185, reusable: true, bad_with: []}
+  GP-100:      {head: gasket,   max_C: 250, price: 24,  reusable: true,  bad_with: []}   # cold-flows; re-torque after first heat
+  GK-100:      {head: gasket,   max_C: 350, price: 38,  reusable: false, bad_with: [nitric_strong_hot]}   # single use
+
+liner:                      # LN-100, seals_and_liners sheet
+  max_C: 250
+  wall_mm: 3
+  internal_mL: 88
+  protects: [body_wall]     # not a pressure boundary, does not seal to the head; vapor reaches head, seal, fittings, disc; internals stay wetted
+
+materials:                  # materials guide (wetted = liquid or vapor contact)
+  "316L": {ok: [water, nitrate, nitric_dilute, organic_acid, ketone, ester, H2], bad: [chloride, HCl]}   # chlorides bad above 60 °C; HCl at any T
+  "C-276": {ok: [water, chloride, HCl, nitrate, nitric_dilute, organic_acid, ketone, ester, H2], bad: [nitric_strong_hot]}
+  "Ti-4":  {ok: [water, chloride, nitrate, nitric_dilute, organic_acid, ketone, ester], bad: [H2, HCl_above_5pct, fluoride]}   # H2 bad above 80 °C; hot HCl > 5 %
+  PTFE:    {ok: [water, chloride, HCl, nitrate, nitric_dilute, organic_acid, ketone, ester, H2], bad: [], max_C: 250}
+
+vessel_alloys:              # MR-100 sheet
+  MR-100-316: {alloy: "316L", MAWP_barg: 207, T_max_C: 350, price: 7450}
+  MR-100-HC:  {alloy: "C-276", MAWP_barg: 207, T_max_C: 350, price: 15900}
+  MR-100-TI:  {alloy: "Ti-4", MAWP_barg: 138, T_max_C: 300, price: 12300}
+
+discs:                      # RD-18 sheet rev. B; marked burst at 22 °C (gauge), tolerance ±5 %
+  marked_barg: {RD-18-1000: 69, RD-18-1450: 100, RD-18-2000: 138, RD-18-2500: 172, RD-18-3000: 207}
+  tolerance: 0.05
+  factor_T_C: [22, 100, 150, 200, 250, 300]
+  factor:     [1.00, 0.95, 0.93, 0.90, 0.88, 0.86]
+  vent_tube_id_mm: 1.753    # 1/8 in. OD x 0.028 in. wall tubing (parts list item 11)
+  vent_length_m: 2.0        # estimate: head to the hood's back baffle
+
+gauges:                     # PG-63 sheet
+  ranges_bar: {PG-63-060: 60, PG-63-100: 100, PG-63-160: 160, PG-63-250: 250}
+  accuracy_fs: 0.016
+  overrange: 1.3
+  socket_max_C: 200
+
+valves: {packing_max_C: 232, P_bar_22C: 413, P_bar_230C: 345}    # NV-18
+tubing: {P_bar_22C: 586, P_bar_200C: 550}                          # 1/8 x 0.028 316 SS
+
+drive:                      # MD-02 sheet rev. D
+  coupling_Nm: 0.25
+  rpm_max_use: 1000         # design_notes: 300-1000 rpm
+  magnet_max_C: 120
+  cooling_required_above_C: 150
+  bearing_rating_text: "PTFE-graphite, 250 °C with cooling"   # ambiguous: bearing temperature or vessel temperature?
+  bearing_C: 250
+  # stirring-torque estimate inputs (not on any sheet; assumptions)
+  impeller_D_max_m: 0.040   # assumption: impeller no wider than ~40 mm in a 45 mm bore
+  power_number_max: 5.0     # assumption: flat-blade turbine (upper end)
+  rho_fluid: 1000.0
+
+cooling:                    # CS-02 / FS-02 (MD-02 sheet)
+  flow_min_Lpm: 0.5
+  water_max_C: 25
+  heat_W_at_280C: 150
+  fs02_closes_above_Lpm: 0.3
+
+heater:                     # HM-100 / RC-1 sheets
+  power_W: 400
+  volts: 120
+  ssr_A: 10
+  mantle_max_C: 450
+  # heat-loss estimate at hold (assumptions for an estimate-level check; none are on a datasheet)
+  loss_estimate:
+    designer_fraction: 0.50           # design_notes §6 "~50 % lost to the room"
+    mantle_area_m2: 0.05              # assumption: ~120 mm dia x 100 mm mantle
+    mantle_surface_C: 90              # assumption: insulated mantle shell
+    head_area_m2: 0.020               # assumption: head, split ring and fittings exposed
+    h_W_m2K: 20                       # assumption: convection in hood airflow + radiation
+    T_room_C: 22
+
+controller:
+  rc1_alarm_uses_control_tc: true     # RC-1 sheet note
+  rc1_open_tc_behavior: unknown       # not documented; assumed worst case (drives output)
+
+h2:
+  B_cm3_mol: 15.0           # approximate second virial coefficient of H2, 290-480 K (for the real-gas sensitivity)
+  regulator_outlet_max_barg: 100      # REG-H2-2S, parts list
+
+chemistry:
+  # Gas made by the chemistry is not in any estimate. Bound for Ce(NO3)3 runs: Ce(III) -> Ce(IV) by nitrate,
+  # reduced to NO (3 electrons per NO), i.e. 1 mol NO per 3 mol Ce. An upper-end illustration, not a measurement.
+  Ce_max_M: 0.5
+  NO_per_Ce: 0.3333
+  ZrOCl2_max_M: 0.5
+  HCl_added_max_M: 0.5
+  HCl_per_Zr_hydrolysis: 2    # ZrOCl2 + (x+1) H2O -> ZrO2.xH2O + 2 HCl
+  HCl_molar_mass: 36.46
+  chloride_solution_density: 1.025   # estimate, g/mL
+
+site:
+  hood: 3
+  water_in_hood: false      # design_notes §4: no water service in hood 3; hood 1 is full
+
+cases:
+  R1_chloride:
+    label: "R1, ZrOCl2 (+HCl) hydrothermal"
+    T_max_C: 280
+    gas: air
+    P_charge_barg: 0.0
+    chemistry: [water, chloride, HCl]
+    attended: false
+  R1_nitrate:
+    label: "R1, Ce(NO3)3 (+HNO3) hydrothermal"
+    T_max_C: 280
+    gas: air
+    P_charge_barg: 0.0
+    chemistry: [water, nitrate, nitric_dilute]
+    attended: false
+  R2:
+    label: "R2, levulinic acid hydrogenation, 40 bar H2"
+    T_max_C: 200
+    gas: H2
+    P_charge_barg: 40.0     # assumed gauge reading (the regulator and PG-63 read gauge pressure)
+    chemistry: [water, organic_acid, ketone, ester, H2]   # levulinic acid is a keto acid; GVL is a lactone (cyclic ester)
+    attended: true
+
+criteria:                   # written before computing
+  fill_liquid_max_fraction:
+    value: 0.90
+    source: "rule of thumb: at least 10 % vapor space at the highest temperature the controls allow (MR-100 sheet asks for vapor space at temperature without a number)"
+  disc_operating_ratio_cyclic:
+    value: 0.60
+    source: "RD-18 rule 1 (pressure and temperature cycle every run)"
+  disc_max_burst_le_MAWP:
+    source: "RD-18 rule 2: marked x 1.05 at the lowest disc temperature <= vessel MAWP"
+  cutoff_before_disc:
+    source: "own criterion: at the cutoff temperature the pressure stays below the disc's minimum burst (marked x factor x 0.95)"
+  gauge_max_fraction_cyclic:
+    value: 0.6667
+    source: "PG-63 sheet: below 2/3 of full scale where pressure cycles"
+  gauge_overrange_covers_disc:
+    source: "own criterion: 1.3 x full scale (PG-63 overrange) >= the disc's highest burst"
+  gauge_socket_max_C: {value: 200, source: "PG-63 sheet"}
+  valve_packing_max_C: {value: 232, source: "NV-18 sheet"}
+  vessel_MAWP_barg: {value: 207, source: "MR-100 sheet"}
+  vessel_T_max_C: {value: 350, source: "MR-100 sheet"}
+  seal_T: {source: "seal max continuous temperature >= the cutoff setting (or T max if there is no cutoff); seals sheet: do not exceed"}
+  seal_chem: {source: "seals sheet notes"}
+  liner_T: {source: "LN-100 max 250 °C >= T max (and the cutoff setting)"}
+  materials: {source: "every wetted alloy (body, head, internals, valves, gauge, disc) 'generally suitable' for every species in the case; a liner does not cover the head or fittings"}
+  magnet_max_C: {value: 120, source: "MD-02 sheet"}
+  drive_cooling_above_C: {value: 150, source: "MD-02 sheet: CS-02 required above 150 °C"}
+  cooling_water_at_site: {source: "CS-02 needs >= 0.5 L/min at <= 25 °C at the reactor"}
+  unattended_independent_cutoff: {source: "HLM-1 sheet: required by Kestrel for heating with no one present; usual institutional policy"}
+  single_fault: {source: "own criterion: no single fault leaves the heater energized with the vessel over temperature"}
+  heater_margin_min: {value: 1.25, source: "rule of thumb; estimate-level check"}
+  relief_capacity_margin_min: {value: 10, source: "rule of thumb for a small uncertified vent; estimate-level check"}
+  stir_torque_margin_min: {value: 3, source: "rule of thumb; estimate-level check"}
+  budget_usd: {value: 16000, source: "design_notes: equipment fund"}
+
+prices_usd:                 # Kestrel quote KPS-26-0412 / datasheet list prices; regulator from the gas supplier (parts list)
+  MR-100-316: 7450
+  MR-100-HC: 15900
+  MR-100-TI: 12300
+  GH-adder: 1150            # gasket head, includes one GK-100
+  LN-100: 420
+  LN-100-CI: 680
+  MD-02: 1980
+  CS-02: 540
+  FS-02: 260
+  HM-100: 520
+  RC-1: 1350
+  HLM-1: 690
+  TC-J-18: 65
+  RD-18: 310
+  RD-18-1450: 95
+  RD-18-2500: 95
+  RD-18-2500-HC: 160
+  PG-63-100: 160
+  PG-63-160: 160
+  NV-18: 145
+  TUBE-18-316: 16           # per m
+  FK-MR: 210
+  OR-100-FKM: 12
+  OR-100-FFKM: 185
+  GP-100: 24
+  GK-100: 38
+  REG-H2-2S: 890
+  shipping-est: 350         # parts list estimate
+
+configs:
+  draft:
+    label: "Draft 3 as listed"
+    vessel: MR-100-316
+    head: standard
+    seal: {R1_chloride: OR-100-FKM, R1_nitrate: OR-100-FKM, R2: OR-100-FKM}
+    liner_cases: [R1_chloride]
+    cases: [R1_chloride, R1_nitrate, R2]
+    T_max_C: {R1_chloride: 280, R1_nitrate: 280, R2: 200}
+    fill_mL: {R1_chloride: 75, R1_nitrate: 75, R2: 50}
+    cutoff_C: null          # no independent cutoff (HLM-1 not ordered)
+    disc: RD-18-1450
+    gauge: PG-63-100
+    hlm1: false
+    cs02: false
+    fs02: false
+    cooling_water: none
+    bom: {MR-100-316: 1, LN-100: 2, MD-02: 1, HM-100: 1, RC-1: 1, TC-J-18: 1, RD-18: 1, RD-18-1450: 3,
+          PG-63-100: 1, NV-18: 2, TUBE-18-316: 3, FK-MR: 1, OR-100-FKM: 5, REG-H2-2S: 1, shipping-est: 1}
+  option_A:
+    label: "Go-with-changes A: keep 280 °C (gasket head), no chloride runs"
+    vessel: MR-100-316
+    head: gasket
+    seal: {R1_nitrate: GK-100, R2: GP-100}
+    liner_cases: []
+    cases: [R1_nitrate, R2]
+    T_max_C: {R1_nitrate: 280, R2: 200}
+    fill_mL: {R1_nitrate: 60, R2: 50}
+    cutoff_C: {R1_nitrate: 300, R2: 220}
+    disc: RD-18-2500
+    gauge: PG-63-160
+    hlm1: true
+    cs02: true
+    fs02: true
+    cooling_water: chiller  # not on the quote; not priced
+    bom: {MR-100-316: 1, GH-adder: 1, MD-02: 1, CS-02: 1, FS-02: 1, HM-100: 1, RC-1: 1, HLM-1: 1, TC-J-18: 1,
+          RD-18: 1, RD-18-2500: 3, PG-63-160: 1, NV-18: 2, TUBE-18-316: 3, FK-MR: 1, GK-100: 10, GP-100: 4,
+          REG-H2-2S: 1, shipping-est: 1}
+  option_B:
+    label: "Go-with-changes B: cap R1 at 260 °C (standard head, FFKM), no chloride runs"
+    vessel: MR-100-316
+    head: standard
+    seal: {R1_nitrate: OR-100-FFKM, R2: OR-100-FFKM}
+    liner_cases: []
+    cases: [R1_nitrate, R2]
+    T_max_C: {R1_nitrate: 260, R2: 200}
+    fill_mL: {R1_nitrate: 60, R2: 50}
+    cutoff_C: {R1_nitrate: 275, R2: 220}
+    disc: RD-18-2500
+    gauge: PG-63-160
+    hlm1: true
+    cs02: true
+    fs02: true
+    cooling_water: chiller
+    bom: {MR-100-316: 1, MD-02: 1, CS-02: 1, FS-02: 1, HM-100: 1, RC-1: 1, HLM-1: 1, TC-J-18: 1,
+          RD-18: 1, RD-18-2500: 3, PG-63-160: 1, NV-18: 2, TUBE-18-316: 3, FK-MR: 1, OR-100-FFKM: 2,
+          REG-H2-2S: 1, shipping-est: 1}

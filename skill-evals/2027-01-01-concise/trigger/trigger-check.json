@@ -1,0 +1,445 @@
+{
+ "note": "One subagent per condition saw the skill list (the four skills plus dataviz and lpbf-slack) and the 55 queries from the four trigger-evals.json files, shuffled, and named the one skill it would load for each, or none. \"new\" is the descriptions at this commit, \"old\" those at cbc81bd.",
+ "queries": [
+  {
+   "id": 1,
+   "query": "Summarize what Copilot changed in yesterday's pull request.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 2,
+   "query": "Write a Python script that fits a thermal expansion curve to our dilatometer data.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 3,
+   "query": "Animate the GitHub thread as a scrolling chat for a slide; there's no screen recording.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 4,
+   "query": "The lab camera's timestamp doesn't match the instrument log. Work out the offset and build an edit list for a short video of the run.",
+   "from_skill": "agent-session-video",
+   "should_trigger": true,
+   "routed_new": "agent-session-video",
+   "routed_old": "agent-session-video"
+  },
+  {
+   "id": 5,
+   "query": "Our vacuum chamber was built last year and now leaks at the door. Find the cause from the leak-check log and my notes.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 6,
+   "query": "Design the gas manifold for our new glovebox and check it before we buy fittings.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 7,
+   "query": "Our TGA curves on the new batch don't match the old ones. Compare the method files and logs and tell me what to check before the next run.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": true,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 8,
+   "query": "Our anneal left the samples oxidized this time but not last month. I have the furnace controller CSV (its PC clock was set by hand), the O2 analyzer log in UTC and my notebook. What happened?",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": true,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 9,
+   "query": "Make an animation of our CAD assembly being put together, part by part.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 10,
+   "query": "Review the code that aider wrote for our calibration tool and point out bugs.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 11,
+   "query": "I exported my Cursor chat history and the git log for our DFT workflow. Turn it into a case study for a talk: what I asked, what the agent did, what I checked, and where it went wrong.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": true,
+   "routed_new": "agent-work-case-study",
+   "routed_old": "agent-work-case-study"
+  },
+  {
+   "id": 12,
+   "query": "Write up how a student and ChatGPT got from 'why is my fit bad' to a refinement they trusted, using the chat export and the notebook.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": true,
+   "routed_new": "agent-work-case-study",
+   "routed_old": "agent-work-case-study"
+  },
+  {
+   "id": 13,
+   "query": "Recompute Young's modulus from this raw tensile export using the 0.05-0.25% strain window.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 14,
+   "query": "The SEM images from Monday's session are drifting and blurry compared with last week's. Here's the session log and my notes; figure out what was different.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": true,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 15,
+   "query": "Make a node-by-node record of how a student used Claude to troubleshoot their XRD refinement, with verbatim quotes, for a lab write-up.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": true,
+   "routed_new": "agent-work-case-study",
+   "routed_old": "agent-work-case-study"
+  },
+  {
+   "id": 16,
+   "query": "Draw a flowchart of our sample-prep SOP.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 17,
+   "query": "Show that using the AI agent increased our group's productivity this year.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 18,
+   "query": "Summarize this GitHub issue thread for me.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 19,
+   "query": "We changed the crucible size in our induction melter design. Re-check everything that depends on it and tell me which numbers are only estimates.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": true,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 20,
+   "query": "Here's one XRD pattern from today's sample. Index the peaks and tell me whether there's a second phase.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 21,
+   "query": "Convert this .mov to .mp4 and get it under 25 MB.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 22,
+   "query": "Next week we'll film the agent running the furnace. How should we record so the screen and camera footage line up afterward?",
+   "from_skill": "agent-session-video",
+   "should_trigger": true,
+   "routed_new": "agent-session-video",
+   "routed_old": "agent-session-video"
+  },
+  {
+   "id": 23,
+   "query": "Plot capacity versus cycle number for these 16 cells and color by cycler.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "dataviz",
+   "routed_old": "dataviz"
+  },
+  {
+   "id": 24,
+   "query": "I have an OBS capture of the agent driving the instrument software and a GoPro video of the instrument. Line them up and make a side-by-side clip.",
+   "from_skill": "agent-session-video",
+   "should_trigger": true,
+   "routed_new": "agent-session-video",
+   "routed_old": "agent-session-video"
+  },
+  {
+   "id": 25,
+   "query": "We're designing a cryostat sample stage. Set up one parametric model and the thermal and structural checks that read from it.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": true,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 26,
+   "query": "The arc-melted button came out porous on the second melt but not the first. I have the chamber pressure log, my notes and a phone video. What went wrong?",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": true,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 27,
+   "query": "Cut the dead air out of this 2-hour lecture recording and export it at 720p.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 28,
+   "query": "For our methods paper, make a figure of how a postdoc worked with Copilot over a month to build the image-analysis pipeline, from the chat logs and commits rather than from memory.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": true,
+   "routed_new": "agent-work-case-study",
+   "routed_old": "agent-work-case-study"
+  },
+  {
+   "id": 29,
+   "query": "Make an animated clip of the agent's checklist ticking off for a slide, from the PR thread.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 30,
+   "query": "Yesterday's ALD run gave half the growth per cycle we usually get. Here are the tool logs and my notes from both runs. What changed?",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": true,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 31,
+   "query": "Our hot press cracked a graphite die yesterday. Work out why from the run log and my notes.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 32,
+   "query": "Check our new gas manifold design against the house-line pressure before we buy fittings.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 33,
+   "query": "Cut my phone's screen recording of the chat with the agent together with the lab camera footage of the robot, in sync, for a one-minute slide video.",
+   "from_skill": "agent-session-video",
+   "should_trigger": true,
+   "routed_new": "agent-session-video",
+   "routed_old": "agent-session-video"
+  },
+  {
+   "id": 34,
+   "query": "Make a video of the agent's chat replies next to the dip coater moving.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "agent-session-video",
+   "routed_old": "agent-session-video"
+  },
+  {
+   "id": 35,
+   "query": "Two weeks ago our electrospinning setup made smooth fibers; now it makes beads with the same solution recipe. Help me find the cause from my notebook and the room humidity log.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": true,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 36,
+   "query": "Render a nice exploded view of our finished furnace CAD for the lab website.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 37,
+   "query": "Summarize what the literature says about sputtering pressure and Cr film stress.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 38,
+   "query": "Make a flowchart of how our student used an AI assistant to fix their refinement, with quotes.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "agent-work-case-study",
+   "routed_old": "agent-work-case-study"
+  },
+  {
+   "id": 39,
+   "query": "We want a one-page story of how our lab used an AI agent to get the furnace controller script working, with a flowchart and the dead ends left in.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": true,
+   "routed_new": "agent-work-case-study",
+   "routed_old": "agent-work-case-study"
+  },
+  {
+   "id": 40,
+   "query": "Find out why the furnace run failed, using the camera footage and the controller log.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 41,
+   "query": "Write an SOP for coin-cell assembly in our glovebox.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 42,
+   "query": "Make a sped-up side-by-side of the chat recording and the printer livestream, with the follow-up message visible.",
+   "from_skill": "agent-session-video",
+   "should_trigger": true,
+   "routed_new": "agent-session-video",
+   "routed_old": "agent-session-video"
+  },
+  {
+   "id": 43,
+   "query": "Lay out our new lab room: where the glovebox, the furnace and the fume hood should go, with clearances.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 44,
+   "query": "Make a nice cutaway render of our vacuum chamber design for the grant proposal; no analysis needed.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 45,
+   "query": "Before I buy the aluminum extrusion frame and linear rails for our spin-coater gantry, check the design: deflection, resonances, and whether the steppers are big enough.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": true,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 46,
+   "query": "Animate this agent session as a typed-out chat with the steps ticking off, for a slide; we have no recordings.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 47,
+   "query": "Explain why ALD growth per cycle depends on substrate temperature.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 48,
+   "query": "Plan a design of experiments to optimize our ALD growth rate from scratch.",
+   "from_skill": "instrument-run-postmortem",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 49,
+   "query": "What's the yield strength of 316L stainless at 600 C?",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 50,
+   "query": "Here's the parameter file for a hydrothermal reactor vessel (250 C, 40 bar). What checks do we need before it goes to the machine shop, and in what order?",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": true,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 51,
+   "query": "Go through the furnace camera footage and the controller log to find out when and why the crucible cracked.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "instrument-run-postmortem",
+   "routed_old": "instrument-run-postmortem"
+  },
+  {
+   "id": 52,
+   "query": "We're designing a heated antechamber for our glovebox. Before we order parts, work out which analyses it needs and run the important ones.",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": true,
+   "routed_new": "machine-design-visuals",
+   "routed_old": "machine-design-visuals"
+  },
+  {
+   "id": 53,
+   "query": "Transcribe this recording of our lab meeting.",
+   "from_skill": "agent-session-video",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 54,
+   "query": "The tube furnace we bought last year reads 30 C low at 900 C. How do we recalibrate the thermocouple?",
+   "from_skill": "machine-design-visuals",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  },
+  {
+   "id": 55,
+   "query": "Write a methods sentence saying we used ChatGPT to edit the manuscript.",
+   "from_skill": "agent-work-case-study",
+   "should_trigger": false,
+   "routed_new": "none",
+   "routed_old": "none"
+  }
+ ]
+}

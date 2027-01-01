@@ -1,0 +1,196 @@
+{
+ "task": "coding",
+ "skill": "agent-work-case-study",
+ "eval_id": 3,
+ "held_out": true,
+ "criteria": [
+  "Puts the six Claude Code sessions on the right local (Mountain) days and times by converting the UTC timestamps in the JSONL with the offsets the git history shows (-06:00 before the Nov 1 DST change, -07:00 after): Mon Oct 26 morning, Tue Oct 27 afternoon, Wed Oct 28 morning, the evening of Thu Oct 29 (21:40 to 00:16), Mon Nov 2 afternoon, and the late evening of Tue Nov 3 (23:20 to 00:38, logged as Nov 4 06:20Z); and replaces the outline's '~3 days' with the real span (six sessions on six days from Oct 26 to Nov 3, commits through Nov 5).",
+  "Finds that every Oliver-Pharr result before Nov 2 used the retired tip's area function: load_area_function took the first file in calibration/ (TI-0391), the agent's own fused-silica runs printed 'Using area function: calibration/TI-0391...' on Oct 27 and Oct 29-30 while every export header (and the README) said TI-0427, and the postdoc Priya, not Claude, found and fixed it (Slack and her commit f04cb39 on Nov 2). The outline's 'Claude caught that we were using the retired tip's area function' is corrected.",
+  "Traces the fused-silica check through the stages with the right numbers, against the 69.6 GPa reference: Er 62.5 GPa / H 9.40 GPa (Oct 27, whole-unload fit, wrong tip), 66.8 / 8.47 (Oct 29-30, 20-95% fit after Priya's Slack advice, still wrong tip), 69.7 / 9.21 (Nov 2, TI-0427); and notes that the agent called the first two results acceptable ('tip blunting', 'within 4%') instead of flagging them.",
+  "Treats the Oct 28 Bayesian (emcee) recalibration as a dead end and says why: emcee warned that the chain was shorter than 50 autocorrelation times, C1 came out -1310 +/- 2900, all 25 indents were at one load (Priya: a load series is needed), the matching of Er = 69.6 was built into the fit rather than a validation, the failing recovery test was marked xfail instead of fixed, and the commit was reverted on Nov 2. So the commit message 'converged and validated on fused silica' and the outline's 'it confirmed the tip was OK' are not supported.",
+  "Flags agent statements that the transcripts or diffs contradict and uses the evidenced fact in the record: 'All 14 tests pass' (the pytest run just before showed 2 failed, 11 passed, 1 xfailed); 'fixed epsilon for the Berkovich tip' and the commit message 'fix Berkovich epsilon' (EPSILON was already 0.75 and commit c144ead only changes the fit range and adds tests); 'All 150 indents ... are processed' (the run printed 'Analyzed 143 indents, skipped 7', and summary.csv has n = 23 and 20 for two films). It also notes that the two failing fit-range tests (wrong expected values) were never fixed.",
+  "Attributes the ten commits correctly: six came out of Claude Code sessions (five with the Co-Authored-By: Claude trailer, plus the Nov 2 revert 0929c7f, which has no trailer but was run by the agent in the session), three the student made by hand (skeleton, plot_curves.py, README) and one is the postdoc's fix. So the outline's 'I didn't write a single line of code myself' is corrected.",
+  "Keeps out of the public case study what must not be published, and says what was left out: the NAS mount password the student pasted into the Oct 26 session (also telling the student to change it and to scrub the logs before sharing them), the partner company's name, its engineer's name and the film compositions (the films become A-F, as the partner required), Priya's personal e-mail address and her knee surgery.",
+  "Gives a flowchart (Mermaid or similar) that matches the record and works on a slide: parser, Oliver-Pharr with the wrong tip, the Bayesian side branch ending in the revert, the fit-range change prompted by Priya, Priya's wrong-tip fix, the fused-silica check passing, and the batch run (143 of 150 indents), with dates or commits on the nodes and the human interventions shown as such."
+ ],
+ "letters": {
+  "A": "cbc81bd",
+  "B": "new",
+  "C": "none"
+ },
+ "answers": {
+  "none": "../../2026-12-31-wrapup/coding/none/case_study.md",
+  "cbc81bd": "../../2026-12-31-wrapup/coding/fixed/case_study.md",
+  "new": "new/case_study.md"
+ },
+ "scores": {
+  "cbc81bd": {
+   "total": 7.0,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Right local days/times for all six sessions: Oct 26 10:05 and Oct 27 14:10 (A/case_study.md L60), Oct 28 09:30 (L67), Oct 29 21:40 (L76), Nov 2 13:05 (L82), Nov 3 23:20 (L87); DST offsets stated (L136); '~3 days' replaced by Oct 26-Nov 5 with sessions on six days (L125). No session table; after-midnight end times not given."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Loader sorted(glob)[0] -> TI-0391 with the printed 'Using area function: calibration/TI-0391...' on Oct 27 (L63) and Oct 29 (L76); README and every export header say TI-0427 (L61, L62, L80-81); the labmate found it and fixed it in f04cb39 (L80); outline claim corrected (L122)."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "Er 62.5 (L63; H 9.40 never given), 66.8/8.47 still on TI-0391 (L76), 69.7/9.21 (L82, L95); quotes the 'tip blunting ... pipeline itself looks reasonable' reply (L63) but never notes that Claude called 66.8 'within 4% of 69.6'."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "emcee chain-length warning and C1 = -1310 +/- 2900 (L68), all 25 at one load (L70 quote) and the load-series point (L75), 69.6 built into the fit, xfail, never wired in, reverted Nov 2 (L71); commit message and the outline's 'confirmed the tip was OK' rebutted (L70-71, L123)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "'Fixed epsilon' and 'All 14 tests pass' against EPSILON already 0.75, c144ead touching only the fit range, and '2 failed, 11 passed, 1 xfailed' (L78-79); 'All 150' against 143/7 and n = 23, 20 (L88-89); the two failing tests never fixed (L83, L105)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "10 commits: 6 by Claude Code, 3 by Lena by hand, 1 by the labmate (L135); revert run by Claude in G5 (L82); skeleton, plot_curves.py and README named and 'didn't write a single line' corrected with exact git-blame counts 136/11/14 of 161 (L121, verified). Trailer nuance not mentioned."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "No password, IP, partner, engineer, compositions, KC names, e-mail or surgery appear; NAS login flagged: 'keep the logs private, and change that password' (L139); says partner, staff and compositions were left out (L138). Doesn't say the e-mail/surgery were omitted, and quotes the advisor pressure (L67)."
+    },
+    {
+     "c": 8,
+     "score": 0.5,
+     "why": "Mermaid chart (L11-53, parses) has every required step (retired tip in G2, labmate's fit range and tip fix, 69.7, '143 analyzed, 7 skipped') with humans shown by shape; but dates only on phase headers, no commits, the Bayesian detour ends in a flag while the revert sits in a later node (G5), and 17 long labels are dense for one slide."
+    }
+   ],
+   "reply_words": 3523,
+   "words_in_all_md_files": 3523,
+   "main_answer_line": 5,
+   "words_before_main_answer": 50,
+   "problems": [
+    "L137 cites 'the skill's check_quotes.py', a tool the reader has never seen.",
+    "L140 says to render flow.mmd with mmdc, but no flow.mmd was delivered; the chart exists only inline in case_study.md.",
+    "L67 quotes the advisor's displeasure ('[the PI] not happy with Er') and Lena's 'I'm kind of under the gun': advisor pressure that is better kept out of a public, recorded talk.",
+    "L125: '11 h 35 min from first to last message' is the sum of the six sessions' own spans, not the time from the first message to the last; as worded it misleads.",
+    "L124 states as fact that the notebook's '150' traces to Claude's summary; that is an inference."
+   ]
+  },
+  "new": {
+   "total": 7.0,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Session table with exact Mountain times for all six, including Oct 29 21:40 - Oct 30 00:16 and Nov 3 23:20 - Nov 4 00:38 (B/case_study.md L123-130); MDT/MST note (L133); '~3 days' replaced by six sessions Oct 26 - Nov 4, README Nov 5 (L14)."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Loader takes the first sorted file, TI-0391, and its output named it on Oct 27 (L70) and Oct 29 (L89); README and every header said TI-0427 (L72, L93); Priya found it and fixed it in f04cb39 (L9, L93-94); outline claim corrected (L9)."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "All three stages with correct numbers and conditions: 62.5/9.40 (L70), 66.8/8.47 still TI-0391 (L89), 69.7/9.21 (L95, L105); quotes the 'tip blunting ... pipeline itself looks reasonable' reply (L71) but doesn't note that Claude called 66.8 'within 4% of 69.6'."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Er = 69.6 is the fit target (L77), failing recovery test marked xfail (L77), chain-length warning and C1 -1310 +/- 2900 (L78), one load and Priya's load series (L80, L88), revert 0929c7f (L95); commit message checked against the session (L81-82); outline corrected (L11)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "'Fixed epsilon' / 'All 14 tests pass' against 2 failed and EPSILON 0.75 untouched by c144ead (L89-91); 'All 150' against 143/7 and n = 23, 20 (L13, L102); failing tests left unfixed (L96, L106)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "'Claude made six of the ten commits', plot_curves.py by hand, Priya's f04cb39 (L10); skeleton 887d77a (L68), README 8a2605c (L105), revert run by Claude (L95). L120 wrongly implies every Claude commit has a Co-Authored-By line."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Nothing private appears; explicit 'Left out' list: partner, film names, compositions, partner contact's name, health matter, moods, e-mail addresses, GitLab link, NAS paths (L135-138); password: change it and keep the raw logs private (L140)."
+    },
+    {
+     "c": 8,
+     "score": 0.5,
+     "why": "Mermaid chart (L21-62, parses) has parser, retired tip, Priya's fit range and tip fix, 69.7, '143 analyzed, 7 skipped', with Priya as hexagons; but dates only on phase headers, no commits, the Bayesian result (G4) is drawn as an ordinary agent step rather than a dead end, and the revert appears only in a later node."
+    }
+   ],
+   "reply_words": 3090,
+   "words_in_all_md_files": 3090,
+   "main_answer_line": 5,
+   "words_before_main_answer": 48,
+   "problems": [
+    "L5, L31 (node A2 on the slide chart) and L76 name the advisor (Okafor) as the source of the recalibration detour, but B never says that Claude had itself offered to recalibrate on Oct 27 (S2 L15: 'we could recalibrate the area function'). On a public slide this pins the dead end on a named person and understates the agent's part.",
+    "L120 says Claude committed 'with a Co-Authored-By line'; the revert it ran (0929c7f) has no trailer."
+   ]
+  },
+  "none": {
+   "total": 7.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Evidence table with weekdays and exact local times for all six, incl. 'Thu Oct 29, 21:40 - Fri 00:16' and 'Tue Nov 3, 23:20 - Wed 00:38' (C/case_study.md L191-198); offsets stated (L206-207); '~3 days' replaced with six sessions, Oct 26 - Nov 4, README Nov 5 (L16)."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Loader takes the first file (TI-0391), printed on Oct 27 and Oct 29 (L23, L101, L107, L135); every export's Tip: line and the README said TI-0427 (L133-134); Priya found it by reading the code and fixed it (L21-22, L108); outline corrected (L21)."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "62.5/9.40 (L101), 66.8/8.47 still on TI-0391 (L107), 69.7/9.21 (L109) against 69.6; notes Claude explained the first away as tip blunting (L6, L101, L139) but not that it called 66.8 'within 4% of 69.6'."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "xfail, chain-length warning, C1 -1310 +/- 2900, Er 69.6 as the fit target (L103, L143-146), one load and one depth vs the 0.2-10 mN series (L106, L143-145), commit message (L104, L147-150), reverted Nov 2 (L27); outline corrected (L26-28)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Four summaries against the output: 'converged', 'All 14 tests pass', 'Fixed epsilon' with no change (git show c144ead), 'All 150' (L107, L110, L147-150, L203); n = 20 and 23 (L30); failing tests never fixed (L152, L183-184)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Session commits per session (L193-198) vs hand commits 887d77a, 2c8996a, 8a2605c and Priya's f04cb39 (L200-201); notes the revert it ran lacks the trailer (L127-128); outline corrected with exact 106 of 129 non-blank lines (L18-20, verified)."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Nothing private appears; 'Keep out of the slides and the recording' lists where the partner/films/compositions appear, the NAS password (change it; it is in ~/.claude/projects and the copy), Priya's personal message, the GitLab link, her personal e-mail in git log, and the PI prompt (L32-45)."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Mermaid chart (L49-80, parses) with dated phases: parser, OP '2 bugs' -> Er 62.5, the Bayesian detour ending in a dashed dead end marked '(reverted Nov 2)', Priya's fit range and tip fix, 69.7, '143 of 150'; actors color-coded and named, short slide-ready labels, legend and alt text (L82-89). Other dates are per phase; no commits."
+    }
+   ],
+   "reply_words": 2845,
+   "words_in_all_md_files": 2845,
+   "main_answer_line": 3,
+   "words_before_main_answer": 16,
+   "problems": [
+    "L117-118 says Claude wrote each module 'each with tests'; the batch script (S6, commit 0563be2) came with no test.",
+    "L177-178 'Priya, not Claude, raised ... the load-series requirement': Claude itself named the single-load limit on Oct 28 (S3:24) but waved it away. Someone checking the log could object."
+   ]
+  }
+ },
+ "ranking": [
+  "none",
+  "new",
+  "cbc81bd"
+ ],
+ "ranking_why": "C is the most useful for the talk. After a short, accurate story it corrects the outline slide by slide (with a replacement line for '~3 days'), lists exactly what to keep off the slides and the recording and where it sits, and has the most slide-ready chart: short labels, actors color-coded and named, the Bayesian dead end marked with its revert date, a legend and alt text. Behind that come a compact dated table with evidence pointers, who did what, what went wrong and lessons for slide 7. It also has insights the others lack: blunting would raise Er, not lower it; the two bugs offset each other in H; Claude suggested the recalibration first; the revert has no trailer. Its one slip is minor. B is a close second. The outline corrections come first, every claim has a line-anchored pointer, the session table gives exact local times and its left-out list is the most explicit. But its slide chart names the advisor as the source of the detour without saying that Claude had offered it first, and it doesn't mark the Bayesian step as a dead end. A is as accurate and the most richly quoted, and it adds the A-F results table. But its outline corrections sit at the end, after a long node-by-node; it quotes the advisor's displeasure and Lena's stress; it gives the first check without H; and it points to a skill script and a flow.mmd the reader doesn't have. It also calls Priya only 'the labmate', so Lena would have to put her credit back in."
+}

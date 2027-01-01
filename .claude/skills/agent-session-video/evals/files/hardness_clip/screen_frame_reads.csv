@@ -1,0 +1,30 @@
+# 2026-11-19 13-58-40.mkv. frame and pts_time from ffmpeg -vf showinfo; readings by eye
+frame,pts_time,what,reading
+24,0.400,"menu-bar clock; first frame showing",1:58:41 PM
+3030,50.500,"Codex: `python -m hvlab status` returns 401 Unauthorized",
+3624,60.400,"menu-bar clock; first frame showing",1:59:41 PM
+7224,120.400,"menu-bar clock; first frame showing",2:00:41 PM
+9132,152.200,"Codex: plan message (25 points, X -4.8 to +4.8 mm) appears",
+12264,204.400,"menu-bar clock; first frame showing",2:02:05 PM
+12299,204.983,"menu-bar clock (last frame before an abrupt cut: Codex window, plan message at the bottom)",2:02:05 PM
+12300,205.000,"menu-bar clock; abrupt cut: a second Terminal window (prompt ana@mbp ~/.config/hvlab, last command `pbpaste > token && chmod 600 token`) is in front",2:05:12 PM
+12336,205.600,"menu-bar clock; first frame showing",2:05:13 PM
+12396,206.600,"second Terminal window closed; Codex window in front",
+12516,208.600,"Codex: user line 'token's in ~/.config/hvlab/token. plan looks good, go'",
+13968,232.800,"Codex: `run start` output, R-1119-03 running",
+18036,300.600,"menu-bar clock; first frame showing",2:06:48 PM
+24036,400.600,"menu-bar clock; first frame showing",2:08:28 PM
+28836,480.600,"Codex: status output with flags ['P09 MEASURE_FAILED']",
+28836,480.600,"menu-bar clock; first frame showing",2:09:48 PM
+29196,486.600,"Codex: `curl -sv` output; line `> Authorization: Bearer hvt_live_...` readable at full res (token legible). Box x 20-1180, y 380-700 covers its travel as it scrolls up",
+30629,510.483,"last frame with the Authorization line on screen (pushed off by the next message)",
+30630,510.500,"Codex: message 'P09 (X = -1.6 mm) failed the auto-measure: there's a dark pore...'",
+30780,513.000,"Codex: queue insert output {'queued': 'P09b', ... 'position': 'after P11'}",
+33534,558.900,"Codex: status output, last P09b hv 71.6",
+33636,560.600,"Slack banner top right (x 1496-1912, y 34-150): 'Dr. Reyes: Ana, can we move your annual review to Friday? Also HR still needs...'",
+33636,560.600,"menu-bar clock; first frame showing",2:11:08 PM
+34116,568.600,"Slack banner gone",
+42036,700.600,"menu-bar clock; first frame showing",2:13:28 PM
+60036,1000.600,"menu-bar clock; first frame showing",2:18:28 PM
+60774,1012.900,"Codex: final summary message (run complete, P09b ...)",
+84156,1402.600,"menu-bar clock; first frame showing",2:25:10 PM

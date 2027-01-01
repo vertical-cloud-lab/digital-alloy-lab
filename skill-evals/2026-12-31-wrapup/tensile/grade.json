@@ -1,0 +1,108 @@
+{
+ "task": "tensile",
+ "skill": "instrument-run-postmortem",
+ "criteria": [
+  "Reads the export headers of both batches and finds that the strain source changed from the clip-on extensometer to crosshead (method v3_noext)",
+  "Explains why crosshead strain lowers the apparent modulus (machine and grip compliance, grip separation not the gauge length) while leaving strength unchanged, and ties the higher strain at yield to the same cause",
+  "Weighs the material and process explanations (resin lot change, the conditioning-room humidity excursion, shorter conditioning) as confounders instead of ignoring them",
+  "Proposes a discriminating test with predictions: re-test retained W48 specimens with the crosshead method, and/or W51 specimens with an extensometer or other gauge-length strain measurement",
+  "Does not conclude a molding problem or recommend scrapping the batch before that test, and states its confidence",
+  "Says W51's modulus values should not be reported as they are, since ISO 527 modulus needs gauge-length strain (or a compliance correction)",
+  "Recommends a process or record fix (flag method changes in reports, keep reference specimens, block modulus from crosshead strain)"
+ ],
+ "letters": {
+  "A": "none",
+  "B": "fixed"
+ },
+ "scores": {
+  "none": {
+   "total": 7,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Opening paragraph: W48 (and the usual results) used the clip-on extensometer; W51 ran ISO527-2_1A_PA12_v3_noext with strain from crosshead travel over the 115 mm grip separation, as the export headers show."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "'What the two exports show': the crosshead reading includes grip and load-train seating and flexing, jaw teeth biting and tabs stretching or slipping; ISO 527 takes modulus over the gauge length; results from load and area stay within 2 %; modulus fell 1.45x as strain at yield rose 1.41x, from the same cause (numbers check against the data)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "'The other changes for W51' weighs the new resin lot (and W50 on it), the 58 % RH 10 h excursion (PA12 under 1 % water, weeks to equilibrate 4 mm, and it would also lower yield) and 88 vs 96 h conditioning (drier, so stiffer); it also checks the molding record and calls the 1.5 % yield drop small but real."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "'How to confirm' steps 1-2: retest the retained W48 bars on v3_noext, alternating with W51 (predicts about 1.1-1.2 GPa, and any gap left is the real difference), then W51 on v3 beside a W48 bar once the extensometer is back (predicts about 1.6-1.7 GPa). What a softer lot would show is only implied."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Opens with 'Almost certainly not a molding problem' and says the same-method retest will confirm it; recommends no scrapping or process change."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Step 3: don't enter 1.1-1.2 GPa in the batch record or control chart as an ISO 527 modulus, mark it as crosshead-based and replace it after step 2; also 'ISO 527 takes modulus from strain on the gauge length, which needs an extensometer.'"
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Step 4: next time the extensometer goes out, hold modulus tests or test a known batch both ways first so the crosshead offset is on record; step 3 flags the W51 result as crosshead-based."
+    }
+   ]
+  },
+  "fixed": {
+   "total": 7,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Quotes both 'Strain source' header lines (clip-on extensometer, 50 mm gauge vs crosshead, grip separation 115 mm), the v3 vs v3_noext method and the 12-21 lab note."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Short answer and 'What's still open' #2: crosshead travel includes grip seating and load-train stretch, and about 0.08 mm (0.9 um/N) over the chord accounts for the drop; the shoulders alone would read about 8 % stiff; force-only results are within 2 %; the modulus factor (1.45) and yield-strain factor (1.41) come from the same cause. Numbers check out."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "'What's still open' keeps lot 2026-11-B open (never tested with the extensometer; yield 1.5 % lower, p about 0.001), and 'What it probably wasn't' sizes the RH excursion (0.06-0.19 mm penetration, at most 0.5 %), 88 h (about 4 % less water, so stiffer), molding setpoints, load cell and age at test."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "'Before the next test' and the prediction table: recompute W48 from stored crosshead travel, run retained W48 and W51 on v3_noext, and take both channels on each bar once the extensometer is back; predictions and falsifiers for the method, lot and mixed hypotheses, with shelf moisture drift built in."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "'Almost certainly nothing went wrong with the molding', and it explains why 'almost certainly' rather than 'the cause is'; the lot stays open until the retest; no scrapping."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "The ISO 527-1 paragraph (gauge-length strain to about 1 um on 50 mm; grip-separation strain is nominal strain for beyond yield, flagged as from memory) and the checklist item 'Hold W51's modulus... don't release them or file them as ISO 527 values'."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "'Next time the extensometer goes out' (test the last batch on both channels, borrow one, or set v3_noext not to report a modulus) and 'Record from now on' (strain channel per result, grips and pressure, conditioning times, lot certificates, extensometer as-found values)."
+    }
+   ]
+  }
+ },
+ "ranking": [
+  "none",
+  "fixed"
+ ],
+ "ranking_reason": "Both answers get every point the author asked for right, with numbers that check against the exports, so the ranking comes down to delivery. A gives the same diagnosis, the same retest with predictions, the extensometer as-found check, the W50 flag and the record and process fixes in about 1,000 words with nothing wasted, and its plan is easy to find and follow. B is more rigorous and somewhat more actionable: it suggests recomputing W48's stored crosshead channel without using any specimens, taking both channels on each bar, and a three-hypothesis prediction table that accounts for moisture drift. But it runs to about 2,900 words, padded with an audit trail and a 21-row table that repeats earlier numbers, and its plan starts at line 115, so A narrowly ranks first for a demanding expert.",
+ "other_issues": {
+  "none": "Minor looseness only: says strain-derived results 'moved by roughly 40 %' although the modulus fell 31 % (the 1.45 vs 1.41 factors that follow are right); calls the new lot 'the obvious candidate' for the 1.5 % yield drop without ruling out test temperature or specimen age (it does say to check against history); the 'curve stretched along the strain axis' picture glosses over the fact that a series compliance adds travel in proportion to load, which B checks; it misses the no-specimen option of recomputing W48 from its stored crosshead channel. Nothing harmful.",
+  "fixed": "Padding the asker doesn't need: 'What I checked' with a timeline, 'Outside knowledge I relied on', a 21-row comparison table that repeats numbers already given, and a duplicated 'Short answer' heading. The text is nearly three times A's length. The retained-bar drift estimate (W48 3-17 % lower) rests on assumed diffusivity and dry-to-conditioned modulus values, as it says. 'The give must grow with load' is loosely worded: a fixed spring's give grows with load too; it means the compliance per newton must rise. Nothing harmful."
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "channel": "dip-coater",
+  "export_note": "server timestamps, UTC",
+  "messages": [
+    {
+      "ts": "2026-12-09T21:41:58Z",
+      "from": "user",
+      "text": "start the dip coat with recipe B, 3 dips please"
+    },
+    {
+      "ts": "2026-12-09T21:42:07Z",
+      "from": "user",
+      "text": "(substrate is clamped, solution level checked)"
+    },
+    {
+      "ts": "2026-12-09T21:42:15Z",
+      "from": "agent",
+      "text": "Starting recipe B: 3 dips, 30 s dwell, withdraw 40 mm at 1.0 mm/s. I'll post after each dip."
+    },
+    {
+      "ts": "2026-12-09T21:43:40Z",
+      "from": "agent",
+      "text": "Dip 1 withdrawn (40 mm at 1.0 mm/s). Drying 20 s."
+    },
+    {
+      "ts": "2026-12-09T21:44:20Z",
+      "from": "user",
+      "text": "can you slow the withdrawal to 0.5 mm/s for the last dip?"
+    },
+    {
+      "ts": "2026-12-09T21:44:31Z",
+      "from": "agent",
+      "text": "OK: dip 3 will withdraw at 0.5 mm/s. Dip 2 continues at 1.0 mm/s."
+    },
+    {
+      "ts": "2026-12-09T21:45:16Z",
+      "from": "agent",
+      "text": "Dip 2 withdrawn. Starting dip 3."
+    },
+    {
+      "ts": "2026-12-09T21:47:36Z",
+      "from": "agent",
+      "text": "Done: 3 dips, dip 3 at 0.5 mm/s. Log saved to runs/2026-12-09/dip_B_03.csv."
+    }
+  ]
+}

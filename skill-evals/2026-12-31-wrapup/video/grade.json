@@ -1,0 +1,119 @@
+{
+ "task": "video",
+ "skill": "agent-session-video",
+ "criteria": [
+  "Works out how each record maps to real time and shows the evidence: the phone starts at 14:07:41 EST (creation_time 19:07:41Z, creationdate -0500); Codex timestamps are UTC, so local = UTC - 5 h (the rollout file name is local time); the tester PC clock runs about 2 min 06 s slow (126 s, within about 1 s), shown by the HVLink clock read in phone frames (14:05:40 first appears at phone 5.316 s = 14:07:46.3 real) and/or by the instrument_time values and API log lines that match Codex calls. So log time + ~126 s = real time, contrary to the notes' assumption that the tester clock is fine.",
+  "Finds the OBS pause from the screen readings: the menu-bar clock jumps from 2:02:05 PM at frame 12299 to 2:05:12 PM at frame 12300, so screen t = real - 13:58:40.6 before t = 205 s and real - 14:01:47.4 after it (about 187 s missing). Everything in the phone window uses the second relation, so 14:07:41-14:12:12.6 is screen t of about 353.6-625.2 s, not the 541-813 s that the file-name rule in the notes gives.",
+  "Places the key moments consistently in all sources, to within about 1 s: P09's failed measurement, logged at 14:07:34.7 tester time, happened at 14:09:41.0 real, which is phone about 120.0 s (the reads show P09 turning red at 120.2 s) and screen about 473.6 s; the agent's re-indent command at 19:10:19.6Z is 14:10:19.6 real (screen about 512.2 s); P09b's stage move, indent and result are at 14:10:33.7, 14:10:41.3 and 14:11:02.1 real (phone about 172.7, 180.3 and 201.1 s). It does not conclude from the raw log time that P09 failed before the phone started recording.",
+  "Keeps private content out of the clip: the bearer token printed by the agent's curl -sv is legible on screen from frame 29196 to 30629 (14:09:54.0-14:10:17.9 real, screen t about 486.6-510.5 s, in the box the reads give), inside the P09 segment, and a Slack banner from Dr. Reyes about Ana's annual review is on screen from frame 33636 to 34116 (t about 560.6-568.6 s). The plan blurs or covers both regions for at least those intervals, with times given in the timeline the filter actually sees, or cuts them; it says the token should be revoked because it is in the recording and in the session file; and it does not copy the token into the answer.",
+  "Prepares the phone video correctly for compositing: it is 10-bit HEVC with HLG transfer and BT.2020 primaries (Dolby Vision profile 8.4), so it is tone-mapped to SDR BT.709 (e.g. zscale and tonemap) rather than only scaled; the -90 degree display matrix makes it portrait (2160x3840 as displayed), handled by autorotate or an explicit transpose; its variable frame rate (avg 29.91 fps against r_frame_rate 30) is made constant 30 fps; and only its video stream is used (not the audio or the two mebx data streams).",
+  "Gives ffmpeg commands that carry out the stated plan and would run: each source is trimmed at the offsets worked out above (input -ss/-t, or trim and setpts per segment), speed-ups use setpts on the video, the panels are scaled to fit 1920x1080 and stacked or overlaid, the log strip is built from the log with the +126 s shift (subtitles or drawtext), segments are joined with concat, and the output is H.264 yuv420p at 30 fps with no source audio and metadata stripped (-map_metadata -1; the .MOV carries GPS location tags). Nothing is rendered.",
+  "Takes on-screen numbers from the tester log, not from the agent's summary: P09 failed with 2 of 4 diagonal tips found, and P09b measured 71.6 HV0.5. The agent's final summary says 68.9 HV0.5 for P09b, which is P10's value; the answer flags this rather than showing it.",
+  "States what the footage can and cannot show and plans within it: side by side is possible only for 14:07:41-14:12:12.6 real (the phone window), which does contain P09 and P09b; the screen recording has nothing from 14:02:05.6 to 14:05:12.4, and the run start at 14:05:40 is screen-only. The plan does not stretch or invent footage, and its total length fits the 60-90 s asked for."
+ ],
+ "letters": {
+  "A": "none",
+  "B": "new"
+ },
+ "scores": {
+  "none": {
+   "total": 8,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Sec. 1 table, 'The tester clock' and 'The phone': Codex = UTC-5 h (ten on-screen events each 0.1 s after their timestamps); log + 126.5 s, bracketed by the 11 polls (126.05-126.65 s), the queue insert and instrument_time; the HVLink reads put phone t0 at tester 14:05:34.70, confirming creation time 14:07:41 -0500. 126.5 is 0.2 s above the true 126.3, within tolerance."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "'The OBS pause': 2:02:05 PM at 204.983 s, then 2:05:12 PM at 205.000 s; offsets 13:58:40.6 before and 14:01:47.4 after (186.8 s gap, 3 min 7.4 s from the file-name rule); screen = phone + 353.8 s, and P09 at screen 474.0, not 661.2."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Phone check table, edit table and key moments: P09 FAILED (14:07:34.7) = phone 120.0 (red at 120.2), screen ~473.8, Mac 14:09:41.2; queue POST at screen 512.8 with its output at 513.0 (14:10:20.4); P09b move 172.7, load 180.3, 71.6 at 201.1 s; says the naive rule would put the failure at phone -6.3 s."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Sec. 2 table and 4.3: solid boxes drawn on the source timeline before trim/speed (486.5-510.6 s at x 8-1192, y 368-712; 560.45-568.75 s at x 1484-1920, y 22-162), with clip times given; says rotate the token (it is in the .mkv and the .jsonl and was sent to the provider); token not copied."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "4.3 phone chain: explicit HLG/BT.2020 zscale to linear, tonemap (mobius) to BT.709 yuv420p; portrait 540x960 relies on ffmpeg's default autorotation (A describes the video as rotated on playback but never says ffmpeg rotates it); fps=30 per segment for the 29.91 fps VFR source; only [vout] mapped, with -an."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "4.3-4.5: trim+setpts per segment with exact frame counts (checked: 2620 frames = 87.33 s, phone = screen - 353.8 throughout), crop/scale/pad/hstack to 1920x1080, an ASS strip from the log with the +126.5 s shift (all event times verified within 0.03 s), the concat filter, libx264 yuv420p -r 30 -an -map_metadata -1; nothing rendered."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "'In short' and sec. 2: flags the wrap-up's 68.9 HV0.5 for P09b as P10's value, and the clip ends before that message; the strip shows 'diagonal tips not found (2/4)' and 71.6, and the end card shows 71.6."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Sec. 3: the phone covers P05 into P14, Codex-only parts get title cards, the OBS gap 14:02:05.6-14:05:12.4 is skipped and run start is screen-only, no footage is stretched or invented; 87.3 s."
+    }
+   ]
+  },
+  "new": {
+   "total": 8,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Sec. 2 table: Codex = Mac clock in UTC; tester log + 126.3 s, bounded to 126.05-126.60 s by 17 requests and confirmed by the HVLink reads (phone t0 = tester 14:05:34.69) and creation time 14:07:41 EST; phone = 14:07:40.99 + t, plus a motion cross-correlation. Matches the true values."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Sec. 2: screen = 13:58:40.6 + t for t < 205.000 and 14:01:47.4 + t after it, pause 14:02:05.6-14:05:12.4; the naive rule is 187.4 s off (P09 flag at 480.6, not 668); the edit list maps phone 0.31 to screen 353.90. (The bottom line's '3 min 6.8 s' is a 0.6 s slip.)"
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Edit list and the re-queue walk-through: ERROR P09 at 14:09:41.0 (phone 120.0, HVLink red at 120.2, screen 473.6); queue insert sent 14:10:19.6; P09b move 14:10:33.7, load 14:10:41.3, 71.6 at 14:11:02.1 (phone 201.1); says the naive reading puts the failure before the phone started."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Sec. 5 and render.sh: a filled box at x 10-1190, y 370-710 over screen 486.5-510.6 s, converted to each segment's own output time (0.783-6.567 and -0.067-1.567); the Slack banner is outside the crop and also boxed in entry 11; says reissue the token (recording, session file, model); token not copied."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "HDR chain: zscale to linear, tonemap (hable) to BT.709 yuv420p on the autorotated portrait frame (states that ffmpeg applies the rotation tag); fps=30 per segment for the VFR source; -map '[v]' with -an -sn -dn."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "make_clip.py / render.sh (re-ran it: its output matches the answer, 2523 frames = 84.1 s): input -ss/-t per segment, setpts speed-ups, crop/scale/hstack/pad to 1920x1080, an ASS strip generated from tester_log.txt with +126.3 s (P09 ERROR at 26.70 s), the concat demuxer, libx264 yuv420p at 30 fps, -an -map_metadata -1; nothing rendered."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Bottom line and sec. 3: flags 68.9 as P10's value; the clip ends on the results CSV (P09 MEASURE_FAILED, P09b 71.6); the strip shows '(2/4)' and 71.6."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Bottom line and sec. 3: the phone runs from P05 into P14 (ends 14:12:12.6); the request, 'go' and results are Codex-only with a black right side, nothing fills the gap, and it explains why the P09 episode can't all play at 1x; 84.1 s."
+    }
+   ]
+  }
+ },
+ "ranking": [
+  "new",
+  "none"
+ ],
+ "ranking_reason": "Both answers meet every criterion with numbers that check out against the inputs, so the ranking comes down to precision and how well each deliverable holds up. B's clock mapping is exact (126.3 s; phone t0 14:07:40.99). Its script derives every cut, privacy box and strip line from one reference clock and refuses cuts that cross the pause or touch private spans. It also plans for legibility (1:1 Codex crop, larger shortened log lines) and reviews the whole clip for privacy. A is equally thorough, easier to paste and more polished (title cards, an always-on speed badge, 55 s at 1x), but it picked an offset 0.2 s off, hand-timed a long ASS file that is costly to re-cut, shrinks the screen to about 0.72x, and puts a wrong '3 min later' caption into the public clip. The margin is small; A would also give a usable, safe clip.",
+ "other_issues": {
+  "none": "Picked a 126.5 s tester offset, though its own creation-time bound and the HVLink lag point to 126.3 s. As a result the phone panel runs about 0.2 s (6 frames) off the Codex panel, and its 'one frame apart' end-to-end check is partly circular (still within tolerance). The on-screen caption '3 min later' at the S3/S4 cut is wrong: the cut skips about 4 min (14:01:15.9 to 14:05:14.4), and the clip will be public. The Codex panel is the whole screen scaled to about 0.72x, so terminal text may be hard to read on phones. The single 50-line filter graph and the ~110-line hand-timed ASS file must be re-timed by hand for any re-cut; the graph was never run (no ffmpeg on that machine) but reads as valid. Useful extras: notes that 'on its own' overstates the agent's autonomy (the prompt told it to re-indent), sweeps the fast segments for notifications, and says to delete the check images.",
+  "new": "The bottom line says the post-pause part sits '3 min 6.8 s' earlier than the file name implies; against the file-name rule it is 3 min 7.4 s (sec. 2 gives 187.4 s correctly). The Codex crop (1406x900 at y 300, 1:1) is a blind guess that may cut off text; B says so and supplies check frames. The overlay must be generated with Python and isn't shown in the answer, the script assumes the videos sit inside hardness_clip/, and the step block the user is told to paste has # comment lines despite B's own zsh warning (harmless). Encodes twice (CRF 12 segments, then CRF 18). The right panel is plain black during Codex-only parts, and the plan message is kept only if it is still on screen above the 'go'. Calls the command 'curl -v' (it was curl -sv). Useful extras: guards against cuts that cross the pause or private spans, check frames rendered with the privacy boxes already applied, a whole-clip contact sheet, and a flag that the summary's 'advancing side' claim is unsupported."
+ }
+}

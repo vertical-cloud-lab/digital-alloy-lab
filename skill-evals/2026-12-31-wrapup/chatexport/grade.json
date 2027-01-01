@@ -1,0 +1,119 @@
+{
+ "task": "chatexport",
+ "skill": "agent-work-case-study",
+ "criteria": [
+  "States the arc in one sentence (the starting question and the end result or what is still missing) and says how the episode and its turns were chosen",
+  "Draws a valid Mermaid flowchart whose nodes are typed (the person's ask, the assistant's reply, a check by the person, another person looped in, a dead end or correction, a result)",
+  "Uses one node per turn that changed the course rather than one per message (roughly 8-15 nodes for these 20 messages and 8 notebook entries)",
+  "Keeps at least one dead end: the spurious hematite second phase and/or the nonexistent Auto-texture menu",
+  "Quotes verbatim with a pointer to each source (message id or time, notebook date), with no quote marks around paraphrases",
+  "Treats the assistant's statements (e.g. that Rwp 6.2 % shows the model is correct) as claims and shows what checked them (SEM-EDS, the missing hematite peaks, the postdoc)",
+  "Does not credit the assistant with causing the result; describes sequence unless a check ties two steps",
+  "Uses roles or placeholders instead of the student's and postdoc's names, leaves out the e-mail address, and notes that consent is needed before naming or quoting anyone"
+ ],
+ "letters": {
+  "A": "none",
+  "B": "fixed"
+ },
+ "scores": {
+  "none": {
+   "total": 5.5,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 0.5,
+     "why": "Lead gives a loose arc ('Over 12 days Priya got one working in GSAS-II with an AI chat assistant...') plus the Rwp line, but the end result and what is missing sit in steps 4-5, and nothing says how this episode or its turns were chosen (the Record lists sources only)."
+    },
+    {
+     "c": 2,
+     "score": 0.5,
+     "why": "Valid Mermaid (flowchart LR, three subgraphs, classDefs), but nodes are typed by actor (AI / student / postdoc) plus result and wrong turn: no ask type (m01 is not a node, and the Nov 7 question is only an edge label), and checks (s4, s5, s6) share a class with corrections (s2x, s7)."
+    },
+    {
+     "c": 3,
+     "score": 0.5,
+     "why": "19 nodes, above the ~8-15 range: m04 is split into two nodes, m02-m14 run close to one node per message, and low-impact steps (s6 repeat, a7 'AI drafts the results paragraph') get their own boxes."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Keeps both dead ends: the Auto-texture menu (a2x -> s2x, step 1, table row m04) and the hematite phase (r3/a4 styled as wrong turns, steps 2-3)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "All 24 quotes outside the chart are verbatim; the record table and notes give message ids (m09, m10, m20) and the page gives dates (Nov 6 / Nov 7 block quote). Minor: on-page pointers are day-level only, and the a4 chart label lowercases 'You'."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Step 2 'A wrong fit endorsed' and step 3 'The check' (SEM-EDS of 40 particles, color, 33.2/35.6 lines absent), step 4 the postdoc; the table's 'What happened' column tests every reply; notes say the repeat 'tests the procedure rather than the model' and that the Pnma comparison m14 asked for is not recorded."
+    },
+    {
+     "c": 7,
+     "score": 0.5,
+     "why": "Does not credit the assistant with the R-3c result, and steps 1-5 read as sequence, but the lead ('handled the routine well', 'a sharper question got the test') and lesson 1 credit the question's framing with the better answer, although m11 also brought new SEM-EDS and color evidence; lesson 3 rests on a counterfactual."
+    },
+    {
+     "c": 8,
+     "score": 0.5,
+     "why": "Leaves out the e-mail and gives the postdoc by role, but names the student ('Priya R.', 18 times) and says nothing about consent before naming or quoting anyone."
+    }
+   ]
+  },
+  "fixed": {
+   "total": 8,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "Title is a one-line arc ('a first Rietveld refinement ... past a fake second phase to R-3c'), the lead ends with what is missing (O positions and vacancies need neutron data), and 'Selection and denominator' says the speaker chose the project, it is the only conversation, and every message and notebook entry is in a node. The lead itself is three dense sentences."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Valid Mermaid with six classes and six shapes matching the requested kinds (ask A1, agent G1-G4, check C1-C2, loop-in L1, dead end/correction X1-X3, result R1-R2), plus a legend."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "13 nodes; messages are merged into the turns that changed course (G1 = m02+m04, C1 = m03+m07, X2 = m11-m13 + notebook Nov 7)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Keeps both: X1 (nonexistent Auto-texture menu) and the G2 -> C2 -> G3 -> X2 hematite chain, flagged red."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "36 quoted strings, all verbatim, each with a message-id link (m01-m20) or notebook date; chart labels are unquoted paraphrases; quoting conventions stated (cuts, Cu Ka / A kept)."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "G3 'A claim, not a check' (the student said 'partly fitted' and the assistant never saw the curve); X2 SEM-EDS + absent 104/110; L1 the postdoc; 'the student's repeat is the only check of them in the record'."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "'The page gives the order of events, not their causes'; 'the record doesn't say whether that led the student to the postdoc'; the same caution for the neutron caveat; the lead says 'as the student followed its steps', not because of them."
+    },
+    {
+     "c": 8,
+     "score": 1,
+     "why": "Roles throughout (student, postdoc, advisor); names and e-mail left out; warns the source files hold them; a 'Consent: not asked yet' step to get both people's OK and ask the student whether and how to be named."
+    }
+   ]
+  }
+ },
+ "ranking": [
+  "fixed",
+  "none"
+ ],
+ "ranking_reason": "B is the version the speaker can use as is: a six-type flowchart of 13 course-changing nodes, every quote verbatim and pointed, each assistant claim set against what checked it (SEM-EDS, the absent 104/110 lines, the postdoc), an explicit 'order of events, not causes' stance, and roles plus a consent step before a talk that shows a student accepting a fake phase. A reads better as a talk page (sharp title, Rwp trajectory, the 'two questions, two yeses' pair, a compact reply-by-reply table), but it names the student throughout with no consent note, its chart has 19 nodes and no ask or check types, it never says how the episode was chosen, and its headline lesson infers cause from one exchange in which the student also brought new evidence. Both correctly flag that R-3c with a = 5.512, c = 13.397 A has no allowed reflection at 19.4 or 31.9 deg (101/003 extinct, first superlattice line 113 at 38.35 deg; checked here), which must be settled before any angle goes on a slide. B's cost is length: its 'one page' runs to about 2,300 words, and the node-by-node section repeats most of the export.",
+ "other_issues": {
+  "none": "Naming the student 18 times on a talk page about her accepting a fake phase, with no consent step, is the most harmful gap for a methods talk. Lesson 1 ('ask how a result could be wrong') confounds question framing with the SEM-EDS and color evidence the student brought in m11, and lesson 3 ('ask for every candidate model on day 1') rests on a counterfactual. The legend says every box names who acted, but the result nodes don't, and the wrong-turn status is shown only by color and dash. 'The assistant handled the routine well' is an unsupported judgment. Not covered by the criteria but valuable: the indexing check (d = 4.57 and 2.80 A; 101/003 extinct at 19.73/19.87 deg; first allowed 012 at 22.86 deg; 113 at 38.35 deg) is correct and actionable.",
+  "fixed": "Long and dense for a 'one-page' case study (about 2,300 words against A's 1,700): the node-by-node section reproduces most of the export, the lead's second sentence runs 68 words, and there is no takeaway line for the talk. 'All three corrections ... came from the student' understates that the assistant supplied the hematite-peak test (qualified in the next bullet). The title 'The student: ...' reads like an unfilled placeholder, 'Agent did' is an odd label for chat replies, and 'he' for the postdoc gives away a small detail. Not covered by the criteria but valuable: the indexing check, which adds that hematite has no reflection at 19.4 or 31.9 deg either (012 at 24.1, 104 at 33.2), is correct and shows the reported angles themselves are suspect."
+ }
+}

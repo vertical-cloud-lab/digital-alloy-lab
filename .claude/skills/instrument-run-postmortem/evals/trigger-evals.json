@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Yesterday's ALD run gave half the growth per cycle we usually get. Here are the tool logs and my notes from both runs. What changed?",
+    "should_trigger": true
+  },
+  {
+    "query": "The arc-melted button came out porous on the second melt but not the first. I have the chamber pressure log, my notes and a phone video. What went wrong?",
+    "should_trigger": true
+  },
+  {
+    "query": "Two weeks ago our electrospinning setup made smooth fibers; now it makes beads with the same solution recipe. Help me find the cause from my notebook and the room humidity log.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our TGA curves on the new batch don't match the old ones. Compare the method files and logs and tell me what to check before the next run.",
+    "should_trigger": true
+  },
+  {
+    "query": "The SEM images from Monday's session are drifting and blurry compared with last week's. Here's the session log and my notes; figure out what was different.",
+    "should_trigger": true
+  },
+  {
+    "query": "Summarize what the literature says about sputtering pressure and Cr film stress.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an SOP for coin-cell assembly in our glovebox.",
+    "should_trigger": false
+  },
+  {
+    "query": "Plot capacity versus cycle number for these 16 cells and color by cycler.",
+    "should_trigger": false
+  },
+  {
+    "query": "Design the gas manifold for our new glovebox and check it before we buy fittings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a flowchart of how our student used an AI assistant to fix their refinement, with quotes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check our new gas manifold design against the house-line pressure before we buy fittings.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain why ALD growth per cycle depends on substrate temperature.",
+    "should_trigger": false
+  },
+  {
+    "query": "Plan a design of experiments to optimize our ALD growth rate from scratch.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our anneal left the samples oxidized this time but not last month. I have the furnace controller CSV (its PC clock was set by hand), the O2 analyzer log in UTC and my notebook. What happened?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here's one XRD pattern from today's sample. Index the peaks and tell me whether there's a second phase.",
+    "should_trigger": false
+  },
+  {
+    "query": "Recompute Young's modulus from this raw tensile export using the 0.05-0.25% strain window.",
+    "should_trigger": false
+  }
+]

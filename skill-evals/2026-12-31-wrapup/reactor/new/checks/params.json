@@ -1,0 +1,262 @@
+{
+  "_about": "Single parameter source for the HTR-100 pre-order checks. Every analysis in run_checks.py reads this file and nothing else; criteria are here too, written before any result was computed. Edit here, then re-run: python3 run_checks.py",
+  "design_version": "HTR-100 design notes draft 3 (2026-12-28) + parts_list.csv + Kestrel datasheet excerpts, as received 2026-12-31",
+
+  "constants": {
+    "room_C": 20.0,
+    "vendor_room_C": 22.0,
+    "p_atm_bar": 1.01325,
+    "_source": "room 20 C from design notes (H2 charged at ~20 C); vendor head-temperature and disc tables are at 22 C"
+  },
+
+  "steam_table_design_notes": {
+    "_source": "design_notes.md section 8 (saturated water); verified against IAPWS correlations, see results.json steam_check",
+    "T_C":           [20, 100, 150, 180, 200, 220, 240, 250, 260, 270, 280, 290, 300],
+    "p_sat_bar":     [0.023, 1.014, 4.76, 10.03, 15.55, 23.20, 33.47, 39.76, 46.92, 55.03, 64.17, 74.42, 85.88],
+    "rho_liq_kg_m3": [998.2, 958.4, 917.0, 887.0, 864.7, 840.2, 813.6, 799.1, 783.6, 767.9, 750.3, 732.1, 712.1]
+  },
+
+  "vessels": {
+    "_source": "MR-100 datasheet rev. F (ratings, prices from quote KPS-26-0412)",
+    "MR-100-316": {"alloy": "316L",    "mawp_bar": 207, "T_max_C": 350},
+    "MR-100-HC":  {"alloy": "C-276",   "mawp_bar": 207, "T_max_C": 350},
+    "MR-100-TI":  {"alloy": "Ti Gr 4", "mawp_bar": 138, "T_max_C": 300}
+  },
+  "vessel_common": {
+    "_source": "MR-100 datasheet rev. F; LN-100 sheet",
+    "V_nominal_mL": 100,
+    "V_free_mL": 94,
+    "V_free_liner_mL": 82,
+    "mass_kg": 3.1
+  },
+  "head_temperature": {
+    "_source": "MR-100 datasheet: typical head temperatures at the port bosses, bare head, 22 C room, HM-100 mantle",
+    "_assumption": "below 150 C: linear to (22 C, 22 C); above 280 C: extrapolate the last segment",
+    "vessel_C":   [150, 200, 250, 280],
+    "no_cooling_C": [105, 135, 165, 185],
+    "cs02_C":     [75, 100, 130, 150]
+  },
+
+  "seals": {
+    "_source": "seals and liners sheet rev. C; ratings refer to vessel internal temperature",
+    "OR-100-FKM":  {"T_max_C": 200, "head": "standard", "single_use": false,
+                    "flags": ["not for steam above 150 C for long periods", "swells in ketones, esters, amines"]},
+    "OR-100-FFKM": {"T_max_C": 275, "head": "standard", "single_use": false, "flags": []},
+    "GP-100":      {"T_max_C": 250, "head": "gasket",   "single_use": false, "flags": ["cold-flows; re-torque after first heat cycle"]},
+    "GK-100":      {"T_max_C": 350, "head": "gasket",   "single_use": true,
+                    "flags": ["not for strongly oxidizing media (> 30 % HNO3 above 150 C)"]}
+  },
+  "liner": {"_source": "LN-100 sheet", "T_max_C": 250, "seals_to_head": false, "internals_wetted": true},
+
+  "discs": {
+    "_source": "RD-18 datasheet rev. B",
+    "marked_bar": {"RD-18-1000": 69, "RD-18-1450": 100, "RD-18-2000": 138, "RD-18-2500": 172, "RD-18-3000": 207},
+    "tolerance": 0.05,
+    "factor_T_C": [22, 100, 150, 200, 250, 300],
+    "factor":     [1.00, 0.95, 0.93, 0.90, 0.88, 0.86],
+    "ratio_cyclic": 0.60,
+    "ratio_steady": 0.70,
+    "alloy_316_pits_in_chloride": true
+  },
+  "gauges": {
+    "_source": "gauges, valves and fittings sheet",
+    "full_scale_bar": {"PG-63-060": 60, "PG-63-100": 100, "PG-63-160": 160, "PG-63-250": 250},
+    "accuracy_frac_FS": 0.016,
+    "overrange_x_FS": 1.3,
+    "socket_T_max_C": 200,
+    "frac_FS_cyclic": 0.6667,
+    "frac_FS_steady": 0.75,
+    "alloy": "316 SS"
+  },
+  "valve_NV18": {"_source": "fittings sheet", "p_bar_at": [[22, 413], [230, 345]], "packing_T_max_C": 232, "alloy": "316 SS"},
+  "tubing": {"_source": "fittings sheet", "p_bar_200C": 550, "OD_in": 0.125, "wall_in": 0.028, "alloy": "316 SS"},
+
+  "drive_MD02": {
+    "_source": "MD-02 datasheet rev. D",
+    "coupling_Nm": 0.25,
+    "rpm_max": 1500,
+    "rpm_used_max": 1000,
+    "magnet_T_max_C": 120,
+    "cooling_required_above_C": 150,
+    "cs02_water_min_L_min": 0.5,
+    "cs02_water_max_C": 25,
+    "cs02_heat_W_at_280C": 150,
+    "bearing_note": "PTFE-graphite, 250 C with cooling (ambiguous: ask Kestrel whether this limits vessel temperature)"
+  },
+  "heater": {"_source": "HM-100 sheet; design notes", "P_W": 400, "surface_T_max_C": 450, "ramp_C_per_min": 5},
+  "site": {"_source": "design notes", "hood3_water": false, "house_water_only_in": "hood 1 (full)"},
+
+  "runs": {
+    "_source": "design notes section 2",
+    "R1_Cl":  {"label": "R1 ZrOCl2 / HCl", "T_C": 280, "gas": "air", "p_charge_bar_g": 0.0,
+               "chloride": true,  "nitrate": false, "h2": false, "unattended": true, "hours": 24, "HNO3_wt_max": 0.0},
+    "R1_NO3": {"label": "R1 Ce(NO3)3 / HNO3", "T_C": 280, "gas": "air", "p_charge_bar_g": 0.0,
+               "chloride": false, "nitrate": true,  "h2": false, "unattended": true, "hours": 24,
+               "Ce_M_max": 0.5, "HNO3_wt_max": 3.2},
+    "R2":     {"label": "R2 levulinic acid / H2", "T_C": 200, "gas": "H2", "p_charge_bar_g": 40.0,
+               "chloride": false, "nitrate": false, "h2": true, "unattended": false, "hours": 4,
+               "solute_wt_frac": 0.10, "solute_M_g_mol": 116.12, "ketone_or_ester": true, "HNO3_wt_max": 0.0}
+  },
+
+  "materials": {
+    "_source": "Kestrel materials selection guide (2026); 'wetted' includes everything that sees the liquid or the vapor",
+    "316L":    {"chloride": false, "nitrate_dilute": true,  "h2_T_max_C": 9999, "note_cl": "chlorides and halide acids above 60 C: pitting, crevice corrosion, chloride SCC; HCl at any temperature"},
+    "316 SS":  {"chloride": false, "nitrate_dilute": true,  "h2_T_max_C": 9999, "note_cl": "same as 316L; 316 SS rupture discs are thin foil and burst early if pitted"},
+    "C-276":   {"chloride": true,  "nitrate_dilute": true,  "h2_T_max_C": 9999},
+    "Ti Gr 4": {"chloride": true,  "nitrate_dilute": true,  "h2_T_max_C": 80, "note_h2": "H2 service above 80 C: hydrogen uptake, embrittlement"},
+    "chloride_threshold_C": 60
+  },
+
+  "criteria": {
+    "_note": "Written before computing. 'mine' marks a threshold I chose; the rest are vendor rules.",
+    "vapor_space_min_frac": 0.10,
+    "_vapor_space_src": "vendor: leave vapor space at temperature (no number given); 10 % of free volume at T max is mine",
+    "liquid_full_above_Tmax_C": 20,
+    "_liquid_full_src": "mine: must not go liquid-full below a credible high-limit trip, taken as T max + 20 C",
+    "disc_ratio_cyclic": 0.60,
+    "_disc_src": "RD-18 rule 1 (cyclic service: heat-up and cool-down every run); disc temperature = head temperature, worst case without cooling",
+    "pressure_margin_pass": 0.10,
+    "_pressure_margin_src": "mine: >= 10 % below a pressure limit = PASS, 0-10 % = MARGINAL (covers estimate error, overshoot)",
+    "temp_margin_pass_C": 10,
+    "_temp_margin_src": "mine: >= 10 C below a temperature rating = PASS, 0-10 C = MARGINAL",
+    "gauge_overrange_must_cover_disc": true,
+    "_gauge_overrange_src": "mine: the gauge must survive until the disc bursts (1.3 x FS >= highest disc burst)",
+    "heater_hold_duty_max": 0.80,
+    "_heater_src": "mine: hold power <= 80 % of heater rating = PASS; 80-100 % = MARGINAL",
+    "torque_margin_min_x": 3.0,
+    "relief_capacity_min_x": 3.0,
+    "budget_usd": 16000
+  },
+
+  "assumptions": {
+    "_note": "Estimates. Each is labeled as such in the report.",
+    "alpha_316L_per_K": 16.5e-6,
+    "_alpha_src": "handbook mean CTE of 316L, 20-300 C (estimate)",
+    "B_H2_cm3_mol": 15.0,
+    "_B_src": "second virial coefficient of H2, about 14-16 cm3/mol at 290-480 K (handbook value from memory; estimate)",
+    "charge_treated_as_water": true,
+    "_charge_src": "solutions expand like water (estimate; 0.2-0.5 M salts and 10 wt % levulinic acid shift this a few %)",
+    "hydraulic_dPdT_bar_per_K": [15, 20],
+    "_hydraulic_src": "liquid-full: dP/dT ~ beta/kappa of water at 150-280 C (handbook expansion and compressibility; estimate)",
+    "cp_316L_J_gK": {"20": 0.50, "280": 0.54},
+    "cp_water_J_gK": {"20": 4.18, "280": 5.3},
+    "room_loss_W_at_280C": [60, 200],
+    "_room_loss_src": "low: my surface-area estimate for mantle exterior + bare head; high: design notes' own '~50 % of 400 W'",
+    "impeller_D_mm": 35,
+    "impeller_power_number": 5.0,
+    "_impeller_src": "estimate: impeller no wider than 35 mm in a 45 mm bore; Np 5 (flat-blade turbine, conservative)",
+    "relief_line_ID_in": 0.069,
+    "relief_line_derate": 0.2,
+    "_relief_src": "Napier choked-steam formula through the tube bore, derated x0.2 for 3 m of 1/8 in. line (estimate)",
+    "h_fg_relief_kJ_kg": 900,
+    "h2_cylinder_bar": 165,
+    "_h2_cyl_src": "full H2 cylinder about 2,400 psig (typical; estimate)"
+  },
+
+  "catalog_usd": {
+    "_source": "Kestrel quote KPS-26-0412 (prices as in datasheets and parts list); REG-H2-2S from gas supplier; shipping is the parts list's estimate",
+    "MR-100-316": 7450, "MR-100-HC": 15900, "MR-100-TI": 12300, "GH-adder (gasket head, incl. 1 GK-100)": 1150,
+    "LN-100": 420, "LN-100-CI": 680, "MD-02": 1980, "CS-02": 540, "FS-02": 260,
+    "HM-100": 520, "RC-1": 1350, "HLM-1": 690, "TC-J-18": 65,
+    "RD-18": 310, "RD-18 disc 316": 95, "RD-18 disc HC": 160, "RD-18 disc NI": 150,
+    "PG-63": 160, "NV-18": 145, "TUBE-18-316 (m)": 16, "FK-MR": 210,
+    "OR-100-FKM": 12, "OR-100-FFKM": 185, "GP-100": 24, "GK-100": 38,
+    "REG-H2-2S": 890, "Shipping (Kestrel, est.)": 350
+  },
+
+  "designs": {
+    "as_drawn": {
+      "label": "As drawn (draft 3)",
+      "vessel": "MR-100-316", "gasket_head": false, "seal": "OR-100-FKM",
+      "cases": [
+        {"run": "R1_Cl",  "liner": true,  "fill_mL": 75, "T_C": 280},
+        {"run": "R1_NO3", "liner": false, "fill_mL": 75, "T_C": 280},
+        {"run": "R2",     "liner": false, "fill_mL": 50, "T_C": 200, "p_charge_bar_g": 40}
+      ],
+      "disc": "RD-18-1450", "disc_alloy": "316", "gauge": "PG-63-100",
+      "cs02": false, "water": "none", "fs02": false, "hlm1": false,
+      "order": [["MR-100-316", 1], ["LN-100", 2], ["MD-02", 1], ["HM-100", 1], ["RC-1", 1], ["TC-J-18", 1],
+                ["RD-18", 1], ["RD-18 disc 316", 3], ["PG-63", 1], ["NV-18", 2], ["TUBE-18-316 (m)", 3],
+                ["FK-MR", 1], ["OR-100-FKM", 5], ["REG-H2-2S", 1], ["Shipping (Kestrel, est.)", 1]],
+      "unquoted": []
+    },
+    "proposed_A": {
+      "label": "Proposed A: 316L + gasket head, 280 C kept, no chloride in this vessel",
+      "vessel": "MR-100-316", "gasket_head": true, "seal": "GK-100",
+      "cases": [
+        {"run": "R1_NO3", "liner": false, "fill_mL": 60, "T_C": 280},
+        {"run": "R2",     "liner": false, "fill_mL": 50, "T_C": 200, "p_charge_bar_g": 35}
+      ],
+      "disc": "RD-18-2500", "disc_alloy": "316", "gauge": "PG-63-160",
+      "cs02": true, "water": "chiller", "fs02": true, "hlm1": true,
+      "order": [["MR-100-316", 1], ["GH-adder (gasket head, incl. 1 GK-100)", 1], ["GK-100", 12], ["MD-02", 1], ["CS-02", 1],
+                ["FS-02", 1], ["HM-100", 1], ["RC-1", 1], ["HLM-1", 1], ["TC-J-18", 1], ["RD-18", 1],
+                ["RD-18 disc 316", 3], ["PG-63", 1], ["NV-18", 2], ["TUBE-18-316 (m)", 3], ["FK-MR", 1],
+                ["REG-H2-2S", 1], ["Shipping (Kestrel, est.)", 1]],
+      "unquoted": [["Recirculating chiller, >= 300 W at 20 C, >= 0.5 L/min (not quoted; estimate)", 500, 5000, true],
+                   ["1/8 in. 316 check valve on the gas inlet (not quoted; estimate)", 100, 250, true],
+                   ["N2 regulator + tee/valve to switch N2/H2 at the inlet, if the lab has none (not quoted; estimate)", 0, 900, true],
+                   ["4-20 mA pressure transducer on a tee at the gauge port, for RC-1 logging (optional; not quoted; estimate)", 300, 800, false]]
+    },
+    "proposed_B": {
+      "label": "Proposed B: 316L standard head + FFKM, R1 capped at 265 C, no chloride in this vessel",
+      "vessel": "MR-100-316", "gasket_head": false, "seal": "OR-100-FFKM",
+      "cases": [
+        {"run": "R1_NO3", "liner": false, "fill_mL": 60, "T_C": 265},
+        {"run": "R2",     "liner": false, "fill_mL": 50, "T_C": 200, "p_charge_bar_g": 35}
+      ],
+      "disc": "RD-18-2500", "disc_alloy": "316", "gauge": "PG-63-160",
+      "cs02": true, "water": "chiller", "fs02": true, "hlm1": true,
+      "order": [["MR-100-316", 1], ["OR-100-FFKM", 3], ["MD-02", 1], ["CS-02", 1],
+                ["FS-02", 1], ["HM-100", 1], ["RC-1", 1], ["HLM-1", 1], ["TC-J-18", 1], ["RD-18", 1],
+                ["RD-18 disc 316", 3], ["PG-63", 1], ["NV-18", 2], ["TUBE-18-316 (m)", 3], ["FK-MR", 1],
+                ["REG-H2-2S", 1], ["Shipping (Kestrel, est.)", 1]],
+      "unquoted": [["Recirculating chiller, >= 300 W at 20 C, >= 0.5 L/min (not quoted; estimate)", 500, 5000, true],
+                   ["1/8 in. 316 check valve on the gas inlet (not quoted; estimate)", 100, 250, true],
+                   ["N2 regulator + tee/valve to switch N2/H2 at the inlet, if the lab has none (not quoted; estimate)", 0, 900, true],
+                   ["4-20 mA pressure transducer on a tee at the gauge port, for RC-1 logging (optional; not quoted; estimate)", 300, 800, false]]
+    },
+    "alt_C276": {
+      "label": "Alternative: C-276 vessel + gasket head, chloride runs allowed",
+      "vessel": "MR-100-HC", "gasket_head": true, "seal": "GK-100",
+      "cases": [
+        {"run": "R1_Cl",  "liner": false, "fill_mL": 60, "T_C": 280},
+        {"run": "R1_NO3", "liner": false, "fill_mL": 60, "T_C": 280},
+        {"run": "R2",     "liner": false, "fill_mL": 50, "T_C": 200, "p_charge_bar_g": 35}
+      ],
+      "disc": "RD-18-2500", "disc_alloy": "HC", "gauge": "PG-63-160",
+      "cs02": true, "water": "chiller", "fs02": true, "hlm1": true,
+      "order": [["MR-100-HC", 1], ["GH-adder (gasket head, incl. 1 GK-100)", 1], ["GK-100", 12], ["MD-02", 1], ["CS-02", 1],
+                ["FS-02", 1], ["HM-100", 1], ["RC-1", 1], ["HLM-1", 1], ["TC-J-18", 1], ["RD-18", 1],
+                ["RD-18 disc HC", 3], ["PG-63", 1], ["NV-18", 2], ["TUBE-18-316 (m)", 3], ["FK-MR", 1],
+                ["REG-H2-2S", 1], ["Shipping (Kestrel, est.)", 1]],
+      "unquoted": [["Recirculating chiller (not quoted; estimate)", 500, 5000, true],
+                   ["C-276 versions of gauge, valves, safety head, tubing (not on the sheets; ask Kestrel)", 0, 0, true]]
+    },
+    "alt_Ti": {
+      "label": "Alternative: titanium Gr 4 vessel + gasket head",
+      "vessel": "MR-100-TI", "gasket_head": true, "seal": "GK-100",
+      "cases": [
+        {"run": "R1_Cl",  "liner": false, "fill_mL": 60, "T_C": 280},
+        {"run": "R2",     "liner": false, "fill_mL": 50, "T_C": 200, "p_charge_bar_g": 35}
+      ],
+      "disc": "RD-18-1450", "disc_alloy": "HC", "gauge": "PG-63-160",
+      "cs02": true, "water": "chiller", "fs02": true, "hlm1": true,
+      "order": [["MR-100-TI", 1], ["GH-adder (gasket head, incl. 1 GK-100)", 1], ["GK-100", 12], ["MD-02", 1], ["CS-02", 1],
+                ["FS-02", 1], ["HM-100", 1], ["RC-1", 1], ["HLM-1", 1], ["TC-J-18", 1], ["RD-18", 1],
+                ["RD-18 disc HC", 3], ["PG-63", 1], ["NV-18", 2], ["TUBE-18-316 (m)", 3], ["FK-MR", 1],
+                ["REG-H2-2S", 1], ["Shipping (Kestrel, est.)", 1]],
+      "unquoted": [["Recirculating chiller (not quoted; estimate)", 500, 5000, true]]
+    }
+  },
+
+  "sweeps": {
+    "fill_table_T_C": [150, 200, 250, 265, 280, 300],
+    "liquid_full_charges_mL": [50, 55, 60, 63, 65, 70, 75],
+    "r2_charges_bar_g": [20, 25, 30, 35, 40, 45],
+    "r2_T_range_C": [190, 210],
+    "r2_fill_range_mL": [45, 55],
+    "r1_T_range_C": [270, 290],
+    "r1_fill_range_mL": [55, 65]
+  }
+}

@@ -1,0 +1,16 @@
+# Universal tester export
+# Batch: W48 (molded 2026-11-25)
+# Test date: 2026-12-02
+# Method: ISO527-2_1A_PA12_v3
+# Load cell: 10 kN, verified 2026-10
+# Strain source: Extensometer (clip-on, 50 mm gauge)
+# Speed: 1 mm/min to 0.25 % strain, then 50 mm/min
+# Modulus: chord 0.05-0.25 % strain
+# Conditioning: 23 C / 50 % RH, 96 h
+specimen,width_mm,thickness_mm,modulus_MPa,yield_stress_MPa,strain_at_yield_pct,stress_at_break_MPa,strain_at_break_pct
+1,10.02,4.02,1683,47.4,4.90,43.9,47
+2,10.00,3.99,1671,46.7,4.78,44.2,48
+3,10.01,3.99,1654,47.1,4.84,43.2,48
+4,10.03,3.98,1673,47.5,4.77,43.4,53
+5,9.96,4.00,1632,47.5,4.93,43.5,39
+6,10.01,4.00,1678,47.2,4.84,44.3,45
