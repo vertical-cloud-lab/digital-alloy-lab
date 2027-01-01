@@ -1,0 +1,112 @@
+[
+ {
+  "case": "v0.2 as drawn (reference)",
+  "grad_max_K_per_mm": 7.57026595120557,
+  "z_at_grad_max_mm": 198.75,
+  "curv_max_K_per_mm2": 0.19435136455447843,
+  "stress_index_MPa": 27.80882912750923,
+  "T_oring_C": 73.26195460400476,
+  "P_W": 416.6576709931842,
+  "uniform5_mm": 45.0,
+  "index_vs_v02": 1.0
+ },
+ {
+  "case": "v0.3 as drawn",
+  "grad_max_K_per_mm": 7.5484632360988115,
+  "z_at_grad_max_mm": 196.25,
+  "curv_max_K_per_mm2": 0.20719443080399347,
+  "stress_index_MPa": 60.42082234984047,
+  "T_oring_C": 291.5392746534794,
+  "P_W": 1042.1861053567966,
+  "uniform5_mm": 45.0,
+  "index_vs_v02": 2.1727208316753828
+ },
+ {
+  "case": "proposed: 700 mm tube, uncooled flanges, 75 mm end insulation, plug 25 mm outside the hot zone",
+  "grad_max_K_per_mm": 11.622323518153621,
+  "z_at_grad_max_mm": 178.75,
+  "curv_max_K_per_mm2": 0.4006624379929975,
+  "stress_index_MPa": 116.83882570728963,
+  "T_oring_C": 130.47831823102874,
+  "P_W": 651.6300031575056,
+  "uniform5_mm": 75.0,
+  "index_vs_v02": 4.201501083399069
+ },
+ {
+  "case": "same with 50 mm end insulation (v0.3)",
+  "grad_max_K_per_mm": 13.165056878519636,
+  "z_at_grad_max_mm": 176.25,
+  "curv_max_K_per_mm2": 0.4057951431504365,
+  "stress_index_MPa": 118.33559502337762,
+  "T_oring_C": 117.5153422270742,
+  "P_W": 714.5666987165771,
+  "uniform5_mm": 65.0,
+  "index_vs_v02": 4.255324612222415
+ },
+ {
+  "case": "proposed with water collars",
+  "grad_max_K_per_mm": 11.956099447206611,
+  "z_at_grad_max_mm": 178.75,
+  "curv_max_K_per_mm2": 0.4043193451137428,
+  "stress_index_MPa": 117.90523147232412,
+  "T_oring_C": 51.624825387469485,
+  "P_W": 663.5370734302733,
+  "uniform5_mm": 70.0,
+  "index_vs_v02": 4.239848823972569
+ },
+ {
+  "case": "plug right at the hot-zone end",
+  "grad_max_K_per_mm": 11.591687469692175,
+  "z_at_grad_max_mm": 153.75,
+  "curv_max_K_per_mm2": 0.5843747660074201,
+  "stress_index_MPa": 170.41193523230254,
+  "T_oring_C": 125.69337252735521,
+  "P_W": 600.1737768561215,
+  "uniform5_mm": 80.0,
+  "index_vs_v02": 6.1279795151003515
+ },
+ {
+  "case": "plug 50 mm outside the hot zone",
+  "grad_max_K_per_mm": 12.019661700076412,
+  "z_at_grad_max_mm": 203.75000000000003,
+  "curv_max_K_per_mm2": 0.3715579220150971,
+  "stress_index_MPa": 108.35153778813518,
+  "T_oring_C": 138.39417310942395,
+  "P_W": 723.9707955849271,
+  "uniform5_mm": 65.0,
+  "index_vs_v02": 3.8962998870366303
+ },
+ {
+  "case": "two 25 mm plugs 25 mm apart from the hot-zone end",
+  "grad_max_K_per_mm": 11.46178802379032,
+  "z_at_grad_max_mm": 153.75,
+  "curv_max_K_per_mm2": 0.5795910169800096,
+  "stress_index_MPa": 169.01692645224114,
+  "T_oring_C": 122.0904567243985,
+  "P_W": 598.1042779131171,
+  "uniform5_mm": 80.0,
+  "index_vs_v02": 6.077815275043173
+ },
+ {
+  "case": "600 mm tube (v0.3 length), uncooled flanges",
+  "grad_max_K_per_mm": 11.549930315382994,
+  "z_at_grad_max_mm": 178.75,
+  "curv_max_K_per_mm2": 0.39977685957340436,
+  "stress_index_MPa": 116.58057853259743,
+  "T_oring_C": 195.56595369949858,
+  "P_W": 649.0842982277777,
+  "uniform5_mm": 75.0,
+  "index_vs_v02": 4.1922145660305
+ },
+ {
+  "case": "800 mm tube, uncooled flanges",
+  "grad_max_K_per_mm": 11.649124124097739,
+  "z_at_grad_max_mm": 178.75,
+  "curv_max_K_per_mm2": 0.40098220802368023,
+  "stress_index_MPa": 116.93207516453475,
+  "T_oring_C": 93.9098784690934,
+  "P_W": 652.5752403150241,
+  "uniform5_mm": 75.0,
+  "index_vs_v02": 4.204854315454168
+ }
+]

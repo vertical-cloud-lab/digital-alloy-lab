@@ -1,0 +1,87 @@
+{
+ "P_low_W": 1089.9071636836877,
+ "rows": [
+  {
+   "option": "v0.3 body: 50 mm board, single wall",
+   "od_mm": 202.4,
+   "touch_B": 140.26702852746394,
+   "touch_A": 134.7496111022861,
+   "touch_B_worst": 146.4191976351083,
+   "loss_B": 660.8029985507233,
+   "loss_A": 591.5121156058765,
+   "ratio_low": 1.6493677632729846
+  },
+  {
+   "option": "50 mm board + 25 mm fan-cooled gap, low-e gap faces (candidate)",
+   "od_mm": 254.8,
+   "touch_B": 42.30378826124033,
+   "touch_A": 43.37445370483728,
+   "touch_B_worst": 52.27259764093256,
+   "loss_B": 651.6300031575056,
+   "loss_A": 586.0055041711681,
+   "ratio_low": 1.672585912868481
+  },
+  {
+   "option": "same, fan stopped",
+   "od_mm": 254.8,
+   "touch_B": 77.93685681192497,
+   "touch_A": 78.28811823305539,
+   "touch_B_worst": 86.6236150485222,
+   "loss_B": 620.1603362999567,
+   "loss_A": 566.1544602878369,
+   "ratio_low": 1.7574602887156034
+  },
+  {
+   "option": "50 mm board + 25 mm fan-cooled gap, painted gap faces",
+   "od_mm": 254.8,
+   "touch_B": 60.634887636601135,
+   "touch_A": 60.12584760409344,
+   "touch_B_worst": 70.43586816108228,
+   "loss_B": 660.8674545370823,
+   "loss_A": 591.3738168774167,
+   "ratio_low": 1.6492068964829487
+  },
+  {
+   "option": "100 mm board, single wall",
+   "od_mm": 302.4,
+   "touch_B": 85.9781523233871,
+   "touch_A": 83.60238715407803,
+   "touch_B_worst": 93.62643159573412,
+   "loss_B": 542.635241852613,
+   "loss_A": 503.6188976334182,
+   "ratio_low": 2.0085447453848215
+  },
+  {
+   "option": "100 mm board + 25 mm fan-cooled gap, painted (v0.2 body)",
+   "od_mm": 354.8,
+   "touch_B": 41.27039540406151,
+   "touch_A": 42.01883059829369,
+   "touch_B_worst": 51.247205646219854,
+   "loss_B": 543.0729933371686,
+   "loss_A": 503.5771821141933,
+   "ratio_low": 2.006925730160578
+  },
+  {
+   "option": "165 mm board, single wall",
+   "od_mm": 432.4,
+   "touch_B": 59.22094443841834,
+   "touch_A": 60.470927503161555,
+   "touch_B_worst": 67.73807855720246,
+   "loss_B": 499.5652737407454,
+   "loss_A": 493.94842082747107,
+   "ratio_low": 2.181711221683728
+  },
+  {
+   "option": "25 mm board + 25 mm microporous panel, single wall (hand route only; typical microporous k)",
+   "od_mm": 202.4,
+   "touch_B": null,
+   "touch_A": 91.56757404812448,
+   "touch_B_worst": null,
+   "touch_A_worst": 99.0733759409645,
+   "loss_B": null,
+   "loss_A": null,
+   "ratio_low": null,
+   "note": "board/microporous interface 915 C (microporous limit ~1000 C)"
+  }
+ ]
+}

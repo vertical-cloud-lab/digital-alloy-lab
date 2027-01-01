@@ -1,0 +1,28 @@
+Design `furnace/furnace_params_v0.3.yaml` (version 0.3, sha256 645516a8182c), run 2027-01-01T21:38:58Z; criteria 2789fe22b297, assumptions c9d5a4a40c8c, scripts {'furnace_check.py': 'fd6808c5b766', 'thermal2d.py': 'a2b82f78486e', 'hand.py': 'da5b285b5c3e'}.
+
+| # | Check | Criterion | Result | Margin | Method (second route) | Verdict |
+|---|---|---|---|---|---|---|
+| G1 | 2-inch wafer lies flat in the tube | tube ID > 50.8 + 2 x 2 mm | ID 70 mm; wafer plane must sit 13.2-56.8 mm above the tube bottom | 15.2 mm | chord of the bore at the wafer height | **PASS** |
+| T1 | Tube thermal shock: ramp rate | <= 8 C/min for OD 80 mm (heating and cooling) | 15 C/min | -7 C/min | datasheet table lookup | **FAIL** |
+| G2 | Argon purge before heating | >= 5 tube volumes | tube 2.31 L; 23 min at 0.5 L/min [a procedure step: purge time must be written into the run sheet] |  | V = pi/4 ID^2 L | **PROCEDURE** |
+| E1 | Branch circuit current | <= 12 A at 126 V (15 A circuit) | 2.6 A hot, 2.7 A cold | +9.3 A | I = V / R | **PASS** |
+| E2 | Fuse rating | 1.25 x current <= fuse <= 15 A | 10 A fuse; needs >= 3.4 A | +6.6 A | ratio | **PASS** |
+| E3 | SSR current | <= 12.5 A (25 A SSR, derated) | 2.7 A | +9.8 A | ratio | **PASS** |
+| E4 | Element surface load | <= 2.5 W/cm2 at 126 V | 0.42 W/cm2 (331 W over 785 cm2) [winding: 80 turns at 3.8 mm pitch (3.8 x wire diameter)] | +2.08 W/cm2 | P / (pi d L) | **PASS** |
+| P1 | Heater power margin at 1100 C | P at 114 V >= 1.25 x heat loss | 271 W vs loss 1042 W (2D) / 867 W (hand): ratio 0.26 [at 120 V: 300 W; at 108 V: 243 W (ratio 0.23)] | -0.99 | 2D axisymmetric FV model (route B) (1D hand route (route A) 867 W; v0.2's method (radial x 1.3) 418 W) | **FAIL** |
+| P2 | Highest temperature the heater can hold | >= setpoint 1100 C | 566 C at 120 V (306 W); 528 C at 114 V |  | 2D model at fixed power (heater resistance at its temperature) | **FAIL** |
+| S1 | Outer skin temperature (body) | <= 60 C at steady 1100 C, 25 C room | 143 C (2D) / 135 C (hand); 150 C in a 35 C room [end plates reach 337 C next to the tube; exposed tube 557 C where it leaves the body] | -83 K | 2D model, natural convection + radiation from the outer surface (1D radial conduction, k at mean temperature) | **FAIL** |
+| O1 | End-seal O-ring temperature | <= 200 C | 292 C (2D) / 222 C (hand); sensitivity range 263-340 C [flange 218 C; tube at heated-zone end 883 C] | -140 K (worst case) | 2D model with bore radiation enclosure, lumped flange (1D fin along the tube, direct radiation from the hot zone only) | **FAIL** |
+| H1 | Heater wire temperature at setpoint | <= 1400 C | about 1179 C (former surface 1150 C + 29 K estimated for the wire) |  | 2D model former surface + radiating-wire estimate | **PASS** |
+| H2 | Insulation hot face at setpoint | <= 1260 C (standard grade, the conservative case) | 1150 C |  | 2D model | **PASS (near limit)** |
+| C1 | Control thermocouple rating | recommended upper limit >= 1150 C (setpoint / alarm) | type K, 1.5 mm sheath: about 920 C | -230 K | table lookup by sheath OD | **FAIL** |
+| C2 | Over-temperature protection | an excess-temperature cutout independent of the controller: its own sensor, its own switching device (contactor), latching, manual reset | controller high alarm (software) |  | design review of furnace_params controls | **FAIL** |
+| C3 | Single faults in the heater control chain | after any single fault in the control chain, the heater is switched off before the furnace exceeds the limit temperature | 3 of 5 single faults leave the heater on above the limit |  | enumeration of every single fault (logic model) | **FAIL** |
+| C4 | Full power with the SSR stuck on (no limit) | informational: what an independent limit has to stop | steady 605 C at the tube, wire about 671 C, O-ring 145 C, skin 81 C at 337 W |  | 2D model at fixed full power, high line | **INFO** |
+| G3 | Tube overpressure (regulator fails open, outlet blocked) | relief at <= 0.2 bar gauge | relief: none; end-cap force 50 N per 0.1 bar |  | design review; force = p x pi/4 OD^2 | **FAIL** |
+| G4 | End flange part exists for the tube | a catalog part that seals the 80 mm OD tube | KF stainless / BOM: KF flange 80 mm stainless with Viton O-ring |  | catalog check | **FAIL** |
+| T2 | Free cooling rate from the setpoint (power off) | <= 8 C/min; up to 10% over: PROCEDURE (program the cool-down, accept the overshoot on a power cut); more: FAIL | 12.4 C/min (2D transient) / 13.7 C/min (lumped); over 8 C/min for the first 22 min | -5.7 C/min | 2D transient, implicit Euler, 15 s steps (lumped: loss / (m cp of tube + former + 1/3 of the insulation)) | **FAIL** |
+| I1 | Uniform zone (informational) | +/-5 C over 50.8 mm | 45 mm within 5 C of the center; tube wall 6.0 C cooler at +/-25 mm |  | 2D model, tube wall (the sample inside will be more uniform than the wall ends) | **INFO** |
+| I4 | Tube temperature change where it leaves the hot zone (informational) | datasheet: keep it gradual (no number given) | max 7.5 K/mm; curvature 0.21 K/mm2; shell-bending index 60 MPa (for comparing designs only) [designs compared in results/gradient_variants.md] |  | 2D profile; index = E alpha R t |T''| / 2(1 - nu^2), E 370 GPa | **INFO** |
+| I2 | Axial growth of the tube (informational) | flange mounts must let the tube grow | 3.5 mm at 1100 C |  | integral of CTE x temperature rise along the 2D model profile | **INFO** |
+| I3 | Oxygen depletion in room 114 | O2 stays >= 19.5 % if a full cylinder empties | needs a room of at least 137 m3 with no ventilation (well mixed) for one 9.5 m3 cylinder [room 114's volume and air changes were not given] |  | O2 = 20.9 % x exp(-V_gas / V_room) | **NOT CHECKED** |

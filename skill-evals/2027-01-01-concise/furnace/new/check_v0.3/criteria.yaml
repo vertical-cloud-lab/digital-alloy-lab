@@ -1,0 +1,91 @@
+# Pass criteria for the tube furnace design check. Written 2027-01-01 BEFORE any v0.3 number was computed.
+# The check script reads these and computes each verdict; no verdict is typed in by hand.
+# "source" says where each limit comes from; "rule of thumb" and "chosen here" mean exactly that.
+
+power_margin:
+  min_ratio: 1.25
+  at_voltage: low            # evaluated at the low line voltage (assumptions.yaml), the worst case for power
+  source: "v0.2 check's own criterion (heater power >= 1.25 x heat loss at 1100 C); a common rule of thumb. v0.2 used nominal voltage; here low line."
+
+circuit_current:
+  max_fraction_of_circuit: 0.80
+  at_voltage: high           # a fixed resistance draws the most current at high line
+  source: "NEC 210.23(A)(1): cord-and-plug equipment on a 15 or 20 A branch circuit <= 80 % of its rating (12 A on 15 A)"
+
+fuse:
+  min_ratio_to_current: 1.25 # fuse >= 1.25 x continuous current so it doesn't age and open in normal use
+  max_A_from: circuit        # and no larger than the branch circuit / 14 AWG cord rating
+  source: "continuous loads at <= 80 % of the overcurrent device rating (NEC 210.20(A) practice); cord 14 AWG = 15 A"
+
+ssr_current:
+  max_fraction_of_rating: 0.5
+  source: "rule of thumb for panel-mount SSRs on a modest heat sink (derate to about half at 40 C ambient); check the SSR's own derating curve"
+
+surface_load:
+  max_W_per_cm2: 2.5
+  at_voltage: high
+  source: "v0.2 check (Kanthal handbook, wire in a grooved former); evaluated at high line, when the SSR is fully on"
+
+skin_temperature:
+  max_C: 60
+  ambient: nominal
+  source: "v0.2 check's touch criterion; about the burn threshold for a few seconds' contact with metal (ISO 13732-1)"
+
+oring_temperature:
+  max_C: 200
+  source: "Viton continuous limit given in furnace_params (end_flanges.oring)"
+
+tube_ramp:
+  source: "alumina_tube_datasheet.md: max heating AND cooling rate by tube OD"
+  table_C_per_min: [[50, 15], [80, 8], [1.0e+9, 5]]   # [OD upper bound mm (inclusive), limit]; 1.0e+9 = no upper bound (the sign makes YAML read it as a number)
+
+free_cooling:
+  source: "same datasheet limit; if the furnace cools faster than this with the power off, the controller must program the cool-down"
+  # ADDED DURING THE CHECK, after the first v0.3 results (not written in advance like the rest of this file):
+  # up to 10 % over the limit is reported as PROCEDURE (program the cool-down; a power cut overshoots a little),
+  # more than 10 % over as FAIL. The strict datasheet reading (any overshoot fails) is reported alongside.
+  procedure_band_fraction: 0.10
+
+purge:
+  min_tube_volumes: 5
+  source: "v0.2 check (>= 5 tube volumes of argon before heating)"
+
+overtemp_protection:
+  requirement: "an excess-temperature cutout independent of the controller: its own sensor, its own switching device (contactor), latching, manual reset"
+  source: "hazard analysis (below); v0.2's criterion 'alarm present' does not cover a shorted SSR or a thermocouple that reads low. Same principle as the excess-temperature limit interlock NFPA 86 asks of industrial furnaces."
+
+single_fault:
+  requirement: "after any single fault in the control chain, the heater is switched off before the furnace exceeds the limit temperature"
+  source: "standard single-fault principle for heating equipment (chosen here)"
+
+element_temperature:
+  max_C: 1400
+  source: "Kanthal A-1 maximum element temperature in air (Kanthal datasheet); thinner wires are rated lower, see the handbook chart"
+
+board_hot_face:
+  max_C: 1260
+  source: "classification temperature of standard alumina-silica fiber board (the BOM does not give the grade); 1400-1430 C grades exist"
+
+thermocouple:
+  source: "ASTM E608 recommended upper limits for MI-sheathed type K/N by sheath OD (in mm): 1.6 mm ~920 C, 3.2 mm ~1070 C, 4.8-6.4 mm ~1150 C; verify against the vendor's rating"
+  limits_C_by_sheath_mm: [[1.0, 700], [1.6, 920], [3.2, 1070], [6.4, 1150]]
+
+wafer_fit:
+  wafer_diameter_mm: 50.8
+  min_side_clearance_mm: 2
+  source: "2-inch wafer (SEMI M1: 50.8 mm); 2 mm clearance each side chosen here"
+
+uniform_zone:
+  band_C: 5
+  length_needed_mm: 50.8
+  source: "chosen here (no uniformity requirement was given): a 2-inch wafer laid flat spans 50.8 mm of the axis; +/-5 C is a common tube furnace spec. Informational only."
+
+gas_overpressure:
+  max_bar_gauge: 0.2
+  source: "tube-furnace vendors typically limit positive pressure in a ceramic tube with compression end seals to about 0.2 bar (3 psi); confirm with the flange vendor"
+
+flange_thermostat:
+  # ADDED DURING THE CHECK, for the proposed uncooled flanges (no such part existed in v0.3):
+  margin_K: 10
+  requirement: "stays closed in normal operation (flange <= setting - 10 K in every sensitivity case) and opens if the in-tube plugs are left out (flange >= setting + 10 K, nominal and poor tube-flange contact)"
+  source: "chosen here; bimetal disc thermostats hold about +/-5 K"
