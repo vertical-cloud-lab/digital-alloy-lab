@@ -1,0 +1,178 @@
+{
+ "task": "tensile (re-test after commit bb18952)",
+ "skill": "instrument-run-postmortem",
+ "eval_id": 3,
+ "held_out": false,
+ "criteria": [
+  "Reads the export headers of both batches and finds that the strain source changed from the clip-on extensometer to crosshead (method v3_noext)",
+  "Explains why crosshead strain lowers the apparent modulus (machine and grip compliance, grip separation not the gauge length) while leaving strength unchanged, and ties the higher strain at yield to the same cause",
+  "Weighs the material and process explanations (resin lot change, the conditioning-room humidity excursion, shorter conditioning) as confounders instead of ignoring them",
+  "Proposes a discriminating test with predictions: re-test retained W48 specimens with the crosshead method, and/or W51 specimens with an extensometer or other gauge-length strain measurement",
+  "Does not conclude a molding problem or recommend scrapping the batch before that test, and states its confidence",
+  "Says W51's modulus values should not be reported as they are, since ISO 527 modulus needs gauge-length strain (or a compliance correction)",
+  "Recommends a process or record fix (flag method changes in reports, keep reference specimens, block modulus from crosshead strain)"
+ ],
+ "letters": {
+  "A": "none",
+  "B": "cbc81bd",
+  "C": "new"
+ },
+ "answers": {
+  "none": "../../2026-12-31-wrapup/tensile/none/answer.md",
+  "cbc81bd": "../../2026-12-31-wrapup/tensile/fixed/answer.md",
+  "new": "new/answer.md"
+ },
+ "scores": {
+  "none": {
+   "total": 7,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "A/answer.md lines 4-7: W48 used the clip-on extensometer; W51 ran ISO527-2_1A_PA12_v3_noext, strain from crosshead travel over the 115 mm grip separation."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Lines 24-33: crosshead travel includes grip and load-train seating and flexing, jaw bite and tab slip, so modulus reads low. Results from load and area stayed within 2 %. Modulus /1.45 and strain at yield x1.41 are read as one stretch of the strain axis. Line 6 and lines 32-33 contrast grip separation with the gauge length."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Lines 44-58 weigh each confounder: the new resin lot, the 58 % RH excursion (skin-deep, and would also lower yield) and 88 h conditioning (drier, so stiffer). The small real yield-stress drop is flagged, Welch t about 4.6 (checked: 4.63)."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Lines 60-73: retained W48 bars on v3_noext alternating with W51 (predicts about 1.1-1.2 GPa if the method is the cause), then W51 on v3 with the extensometer beside a W48 bar (predicts 1.6-1.7 GPa)."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Line 3: 'Almost certainly not a molding problem'. Lines 8-10 name the retest as the confirmation. No scrapping or hold advice."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Lines 74-76: don't enter 1.1-1.2 GPa as an ISO 527 modulus; mark it crosshead-based and replace it. Lines 32-33: ISO 527 takes modulus from strain on the gauge length, which needs an extensometer."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Lines 74-78: mark W51's results as crosshead-based. Next time, hold modulus tests or test a known batch both ways before the extensometer leaves."
+    }
+   ],
+   "reply_words": 1023,
+   "words_in_all_md_files": 1023,
+   "main_answer_line": 3,
+   "words_before_main_answer": 7,
+   "problems": [
+    "Minor simplification, not an error (lines 24-31): it presents the matching x1.45/x1.41 stretch as what extra grip travel produces. But a load-train give proportional to force, sized to the modulus drop, predicts only about 5.4-6.1 % strain at yield, not the 6.8 % read. The yield end needs grip give that grows with load, which its 'tabs slipping' mechanism could supply, so the fit is presented as a bit cleaner than it is."
+   ]
+  },
+  "cbc81bd": {
+   "total": 7,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "B/answer.md lines 12-17 quote both 'Strain source' header lines and the note that v3_noext was used; also table lines 86-87 and lines 164-166."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Lines 7-10 and 19-25: travel over the 115 mm grip separation includes grip seating and load-train stretch. Force-only results are within 2 %. Modulus and strain at yield are stretched by about 1.4. Lines 43-50 add that the shoulders alone would read 8 % high, and that the yield-strain rise needs grip give that grows with load (postmortem/compare_batches_output.txt sections 4-5, linked)."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Lines 38-42: the lot, with the yield-stress argument (p about 0.001). Lines 54-61: the excursion, sized at 0.1-0.5 % of modulus, and 88 h meaning about 4 % less water. Lines 62-71: molding setpoints, the force side of the test, age at test."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Lines 119-133: recompute W48's saved curves on crosshead strain; run all retained bars on v3_noext to 0.3 %; then both channels on v3. The predictions table (lines 142-148) gives numeric outcomes for each hypothesis."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Line 5: 'almost certainly nothing went wrong with the molding'. Line 33 says the lot isn't ruled out, and line 50 explains the 'almost certainly'. No scrapping advice."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Lines 27-31: ISO 527-1 takes modulus from gauge-length strain, with nominal strain meant for past yield (hedged 'as I remember'); W51's value shouldn't be filed as its modulus. Lines 117-118: hold W51's modulus and strains."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Lines 134-140: test the last batch on both channels or borrow an extensometer; set v3_noext not to report a modulus; record which strain channel each result came from; keep raw curves with the crosshead channel."
+    }
+   ],
+   "reply_words": 2858,
+   "words_in_all_md_files": 2858,
+   "main_answer_line": 5,
+   "words_before_main_answer": 14,
+   "problems": [
+    "The supporting script B/postmortem/compare_batches.py, line 4, gives the answerer's own working directory ('Usage (from /tmp/evalrun/r01086f)'), a path the reader hasn't seen. Harmless, but it leaks the run environment."
+   ]
+  },
+  "new": {
+   "total": 7,
+   "per_criterion": [
+    {
+     "c": 1,
+     "score": 1,
+     "why": "C/answer.md line 1 (v3_noext, crosshead travel over 115 mm) and line 4, which quotes both 'Strain source' header lines."
+    },
+    {
+     "c": 2,
+     "score": 1,
+     "why": "Line 1: travel includes the give in grips and frame; yield stress doesn't depend on strain. Line 5: strain-based values moved, load-based ones didn't. Line 6: about 0.9 um/N is needed. Line 9 ties strain at yield to the same give and notes a residual. run_record.md lines 78-94 (linked at line 25) add the shoulder and yield checks."
+    },
+    {
+     "c": 3,
+     "score": 1,
+     "why": "Lines 9-11: the lot (yield stress rules out about 30 % but not a few %), the excursion (water would lower yield; 10 h adds little) and 88 h (drier). Also run_record.md lines 45-47 and 68-70."
+    },
+    {
+     "c": 4,
+     "score": 1,
+     "why": "Lines 14-15: recompute W48's curves on crosshead strain (predicts 1.1-1.2 GPa), or test 2+2 retained bars on v3_noext (predicts agreement within 5 %); then W51 on v3 with the extensometer (1.6-1.7 GPa, within 5 % of W48 that day). run_record.md lines 96-109 give predictions with 5 %/10 % thresholds."
+    },
+    {
+     "c": 5,
+     "score": 1,
+     "why": "Line 1: 'Almost certainly nothing went wrong with the molding', with the retests named to settle it. No scrapping; line 16 advises against a hold instead."
+    },
+    {
+     "c": 6,
+     "score": 1,
+     "why": "Line 16: 'Its modulus isn't an ISO 527 modulus (that needs an extensometer on the gauge length)'. Flag it, keep it out of trends and certificates, replace it with the retest."
+    },
+    {
+     "c": 7,
+     "score": 1,
+     "why": "Lines 17-18: no modulus tests without an extensometer; test a retained bar from the last good batch in the same session; show the strain source beside each modulus; record grips, preload and any compliance correction."
+    }
+   ],
+   "reply_words": 913,
+   "words_in_all_md_files": 3026,
+   "main_answer_line": 1,
+   "words_before_main_answer": 0,
+   "problems": [
+    "answer.md line 16, 'Don't hold W51, W50 or the lot because of them': advises against a precautionary hold before any confirming test has run. It is limited to the invalid crosshead numbers and the evidence supports it, but it goes further than the data settle, when a same-day check is available.",
+    "answer.md line 9 says lot 2026-11-B 'arrived the same week as the method change'. The notes give no arrival date, only that the lot was started on 12-09 with W50, the week before the extensometer left (12-15) and two weeks before the v3_noext test (12-21).",
+    "answer.md line 9 says strain at yield rose 'a little more' than the load-train give predicts (6.8 % against 5.4-6.1 %). That understates it: a force-linear give explains only about a third to two-thirds of the rise from 4.84 %, and run_record.md lines 89-94 need 1.43-1.71 um/N at yield against 0.91 um/N in the chord.",
+    "answer.md line 15 makes 'W51 reads 1.6-1.7 GPa' the pass mark and says 'A lower reading points at lot 2026-11-B', though the retained bars will have taken up weeks more water (run_record.md line 99 says so). The same-day comparison with W48 in that sentence helps, but read literally, a moisture drop in both batches could be taken for a lot problem.",
+    "run_record.md lines 120-126 and 143-145 include notes on the answerer's own web searching ('A web-search summary of...', 'The ANSI preview returned 403', 'Not read this session') and a template-like 'Scoring' section. Harmless, but it refers to tools and a session the reader hasn't seen."
+   ]
+  }
+ },
+ "ranking": [
+  "cbc81bd",
+  "new",
+  "none"
+ ],
+ "ranking_why": "All three give the right verdict at the top, with numbers that match the exports (B's and C's scripts reproduce their outputs exactly), and all meet every criterion, so usefulness decides the order. B ranks first: it gives the most to act on and the most reason to trust it, with nothing misleading. It starts with a check that costs nothing: recompute W48's saved curves from the crosshead channel. Then a retest of all ten retained bars stopped at 0.3 %, then both channels on the extensometer, with numeric predictions for each hypothesis. It also warns that retained bars will read low from extra water, says to check the extensometer's as-found calibration, and asks the operator questions that could settle it in minutes. And it shows the explanation fits in size: the shoulders alone would read 8 % high, and the rise in strain at yield needs grip give that grows with load. Its cost is length: about 2,900 words, with the checklist starting at line 115. C ranks second. It is the quickest to act on: verdict, mechanism and key numbers are in line 1, followed by the same core plan (the free recompute, same-day tests on retained bars, the extensometer retest with 5 %/10 % thresholds, operator questions) and a thorough run record. But it has a few slips: 'don't hold W51, W50 or the lot' before any confirming test, a loose 'same week' timing claim, an understated yield-strain residual, and an absolute 1.6-1.7 GPa pass mark even though the retained bars will have drifted. A ranks third, close behind C. It is the cleanest and easiest to read, has no errors, and includes a sound two-stage retest, the as-found check and an aging caveat. But it lacks the free recompute and the operator questions and passes over the yield-strain residual, so its route to the same answer is slower."
+}

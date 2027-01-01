@@ -1,0 +1,54 @@
+== Export headers (W48 | W51) ==
+DIFF  Batch: W48 (molded 2026-11-25)  |  W51 (molded 2026-12-16)
+DIFF  Conditioning: 23 C / 50 % RH, 96 h  |  23 C / 50 % RH, 88 h
+SAME  Load cell: 10 kN, verified 2026-10  |  10 kN, verified 2026-10
+DIFF  Method: ISO527-2_1A_PA12_v3  |  ISO527-2_1A_PA12_v3_noext
+SAME  Modulus: chord 0.05-0.25 % strain  |  chord 0.05-0.25 % strain
+SAME  Speed: 1 mm/min to 0.25 % strain, then 50 mm/min  |  1 mm/min to 0.25 % strain, then 50 mm/min
+DIFF  Strain source: Extensometer (clip-on, 50 mm gauge)  |  Crosshead (grip separation 115 mm)
+DIFF  Test date: 2026-12-02  |  2026-12-21
+
+== Per-batch statistics: mean, SD, min-max (n = 6 each) ==
+width_mm               W48   10.005 (SD  0.024, 9.96-10.03)   W51   10.008 (SD  0.019, 9.99-10.04)   W51-W48 +0.003 (+0.0 %), 95 % CI -0.025 to +0.032, Welch t +0.26, df 9.5, p 0.8
+thickness_mm           W48    3.997 (SD  0.014, 3.98-4.02)   W51    4.007 (SD  0.014, 3.99-4.02)   W51-W48 +0.010 (+0.3 %), 95 % CI -0.008 to +0.028, Welch t +1.27, df 10.0, p 0.23
+modulus_MPa            W48 1665.167 (SD 18.989, 1632.0-1683.0)   W51 1147.000 (SD 17.652, 1125.0-1168.0)   W51-W48 -518.167 (-31.1 %), 95 % CI -541.767 to -494.566, Welch t -48.96, df 9.9, p 3.5e-13
+yield_stress_MPa       W48   47.233 (SD  0.308, 46.7-47.5)   W51   46.533 (SD  0.207, 46.3-46.8)   W51-W48 -0.700 (-1.5 %), 95 % CI -1.044 to -0.356, Welch t -4.63, df 8.7, p 0.0013
+strain_at_yield_pct    W48    4.843 (SD  0.063, 4.77-4.93)   W51    6.815 (SD  0.036, 6.78-6.86)   W51-W48 +1.972 (+40.7 %), 95 % CI +1.903 to +2.041, Welch t +66.11, df 7.9, p 3.6e-12
+stress_at_break_MPa    W48   43.750 (SD  0.451, 43.2-44.3)   W51   42.933 (SD  0.985, 41.6-44.1)   W51-W48 -0.817 (-1.9 %), 95 % CI -1.862 to +0.229, Welch t -1.85, df 7.0, p 0.11
+strain_at_break_pct    W48   46.667 (SD  4.590, 39.0-53.0)   W51   57.000 (SD  7.099, 50.0-67.0)   W51-W48 +10.333 (+22.1 %), 95 % CI +2.464 to +18.202, Welch t +2.99, df 8.6, p 0.016
+cross-section mm2      W48 39.99   W51 40.10
+
+Modulus ratio W51/W48: mean 0.689 (-31.1 %); specimen extremes 0.668 to 0.716
+Secant modulus at yield (sigma_y / eps_y): W48 975 MPa, W51 683 MPa, ratio 0.700
+
+== Type 1A between 115 mm grips (nominal shape) ==
+transition length each side 14.66 mm -> distance between wide ends 109.3 mm (ISO 527-2 gives 109.3 mm); wide end inside the span 2.84 mm each side
+effective length (travel / narrow-section strain, elastic): 106.1 mm of the 115 mm span
+-> with a perfectly stiff machine, crosshead modulus = 1.084 x true modulus (reads HIGH, about 1805 MPa for W48)
+
+== Extra load-train compliance needed for a crosshead reading of W51's value ==
+true E (W48) | crosshead E (W51) | extra travel um/N | load-train stiffness kN/mm | extra / specimen compliance
+    1632 |     1125 |  0.930 |  1.07 |  0.57
+    1632 |     1147 |  0.881 |  1.13 |  0.54
+    1632 |     1168 |  0.836 |  1.20 |  0.51
+    1665 |     1125 |  0.963 |  1.04 |  0.60
+    1665 |     1147 |  0.914 |  1.09 |  0.57
+    1665 |     1168 |  0.869 |  1.15 |  0.55
+    1683 |     1125 |  0.980 |  1.02 |  0.62
+    1683 |     1147 |  0.931 |  1.07 |  0.59
+    1683 |     1168 |  0.886 |  1.13 |  0.56
+central value: 0.914 um/N (range 0.836-0.980), stiffness 1.09 kN/mm (range 1.02-1.20)
+
+== Strain at yield if W48's bars had been pulled on crosshead strain ==
+yield load 1889 N; specimen travel at yield 4.62-5.14 mm (narrow part 3.87 mm, rest between grips 0.74-1.27 mm)
+  central  compliance 0.914 um/N adds 1.73 mm -> crosshead strain at yield 5.51-5.97 %
+  softest  compliance 0.980 um/N adds 1.85 mm -> crosshead strain at yield 5.62-6.08 %
+  stiffest compliance 0.836 um/N adds 1.58 mm -> crosshead strain at yield 5.39-5.84 %
+  perfectly stiff machine -> 4.01-4.47 %
+W51 observed 6.82 % = 7.84 mm of crosshead travel; extra load-train travel needed 2.70-3.22 mm, i.e. 1.428-1.706 um/N at yield against 0.914 um/N in the modulus chord
+
+W51 chord 0.05-0.25 % crosshead strain corresponds to about 0.034-0.172 % in the narrow part (if the material is W48's)
+
+== Timeline (calendar dates from notes and headers; times of day not logged) ==
+W48: molded 2026-11-25, tested 2026-12-02 (7 days after molding); 96 h conditioning -> started between 2026-11-28 08:00 and 2026-11-28 18:00 if the test ran 08:00-18:00
+W51: molded 2026-12-16, tested 2026-12-21 (5 days after molding); 88 h conditioning -> started between 2026-12-17 16:00 and 2026-12-18 02:00 if the test ran 08:00-18:00
