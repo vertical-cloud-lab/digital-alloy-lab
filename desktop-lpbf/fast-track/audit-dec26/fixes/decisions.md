@@ -1,6 +1,6 @@
 # FT-1: decisions for Sterling
 
-One page ([`decisions.pdf`](decisions.pdf)). **Sterling decided 1, 2, 3 (the bench), 6, 8, 11 and 14 on Dec 30, and 15 on Dec 31; 7 is done** (8 if it
+One page ([`decisions.pdf`](decisions.pdf)). **Sterling decided 1, 2, 3 (the bench), 6, 8, 11 and 14 on Dec 30, and 4, 15, 18 and 21 on Dec 31; 7 is done** (8 if it
 worked: [`box-feet`](../../shop/box-feet/README.md) shows it does); their fourth cell starts with his choice. The rest are
 open, with the options, my pick and a date. Bold rows are the five asked for; 5 is still open. Ids such as `L105` are lines
 of [`jan4-carts.md`](../../shop/out/jan4-carts.md); rows such as H2 are on the [measuring sheet](measuring-sheet.md).

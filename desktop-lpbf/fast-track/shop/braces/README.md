@@ -64,8 +64,10 @@ soft to stiff in brackets:
 | the back diagonal alone | 28.3 | 26.2 | 103 | |
 | audit 2's g4b, brackets stand-in | 39.8 (34.7 to 44.5) | 31.6 (29.4 to 33.1) | 51 (64 to 42) | no real part |
 
-- Fore and aft, the bench-coupled mode stays at 21.3 Hz in every layout. The bench top's bending sets it, not the
-  portals. The bench's own rocking modes (16.7 Hz sideways, 18.5 Hz fore and aft) are there whatever the frame does.
+- Fore and aft, the bench-coupled mode stays at 21.3 to 21.4 Hz in every layout. The bench top's bending sets it, not
+  the portals. (With the front diagonal mirrored, that mode's spot-against-bed share falls to 0.35, under the 0.4 the
+  script's picker needs, so `braces_model.json`'s `y` for those layouts shows the next mode, 46.5 Hz. The 21.4 Hz mode
+  is still in their `modes` lists.) The bench's own rocking modes (16.7 Hz sideways, 18.5 Hz fore and aft) are there whatever the frame does.
 - The front diagonal does nearly all the work. Mirroring it costs 0.5 Hz, because the head's load path is not symmetric
   (MK-09's flange plate is at x = -81.5).
 - Soft to stiff joints move every layout by 9 to 13 Hz on a rigid top and 3 to 5 Hz on the bench, but the order of
