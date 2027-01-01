@@ -99,6 +99,12 @@ bool scaleOk = false;
 // (E_NO_HOME).
 #define HOME_BACK_TRIES 5
 int homeBacks = 0;
+// The home input must read on for HOME_TICKS timer ticks in a row (50 us: under 0.1 um of travel at the fast
+// speed) before it counts. One reading was enough before, so a single spike on the wire during the slow approach
+// ended the home there, up to the backoff above the switch's edge, and the build's zero with it (PR 689; the wire
+// runs beside the motor's in the piston cable, into a divider of a few kilohms).
+#define HOME_TICKS 5
+volatile uint8_t homeSeen = 0;
 bool scaleRef = false, scaleSlip = false, scaleKept = false, homeKeep = false;
 int32_t homeShift = 0;
 uint32_t scaleBadMs = 0;
@@ -128,7 +134,10 @@ void tick() {
   if (!stagesOn()) { stopNow(E_POWER); return; }       // K8 out: the driver has no power; hold nothing for later
   if (almActive()) { almLatched = true; stopNow(E_ALM); return; }
   if (dir > 0 && otActive()) { otLatched = true; stopNow(E_OT); return; }
-  if (dir < 0 && (homePhase == H_FAST || homePhase == H_SLOW) && homeActive()) { homeHit = true; stopNow(E_NONE); return; }
+  if (dir < 0 && (homePhase == H_FAST || homePhase == H_SLOW)) {
+    if (!homeActive()) homeSeen = 0;
+    else if (++homeSeen >= HOME_TICKS) { homeSeen = 0; homeHit = true; stopNow(E_NONE); return; }
+  }
   int32_t remaining = (target - pos) * dir;
   if (remaining <= 0) { moving = false; vel = 0.0f; return; }
   const float dt = TICK_US * 1e-6f;
@@ -196,6 +205,14 @@ static void readScale() {
   lastRaw = raw;
 }
 
+static bool homeOnAtRest() {  // from loop(), with the platen still: HOME_TICKS readings a tick apart, all on
+  for (int i = 0; i < HOME_TICKS; i++) {
+    if (!homeActive()) return false;
+    delayMicroseconds(TICK_US);
+  }
+  return true;
+}
+
 static void homeStep() {      // the two-pass home: down fast to the switch, up by the backoff, down slow, zero
   noInterrupts();
   bool idle = !moving;
@@ -209,7 +226,7 @@ static void homeStep() {      // the two-pass home: down fast to the switch, up 
     homePhase = H_BACK;
     startMove(p + homeBack, homeFast, homeFast * 10.0f);
   } else if (homePhase == H_BACK) {
-    if (homeActive()) {                 // still on the switch: back off again, or give up (HOME_BACK_TRIES)
+    if (homeOnAtRest()) {               // still on the switch: back off again, or give up (HOME_BACK_TRIES)
       if (++homeBacks >= HOME_BACK_TRIES) { err = E_NO_HOME; homePhase = H_IDLE; return; }
       startMove(p + homeBack, homeFast, homeFast * 10.0f);
       return;
@@ -289,12 +306,14 @@ static void handle(char *cmd) {
     err = E_NONE;                 // a stale watchdog or home-not-found code (issue 490 review)
     homeHit = false;
     homeBacks = 0;
+    homeSeen = 0;
     homePhase = H_FAST;
     noInterrupts();
     int32_t p = pos;
     interrupts();
-    startMove(p - 200000, homeFast, homeFast * 10.0f);     // 200 mm at 1 um a pulse: past any stroke
-    if (homeActive()) { noInterrupts(); homeHit = true; stopNow(E_NONE); interrupts(); }
+    // 200 mm at 1 um a pulse: past any stroke. A platen already on the switch is seen by tick() within HOME_TICKS,
+    // long before the first pulse (20 ms at V_MIN)
+    startMove(p - 200000, homeFast, homeFast * 10.0f);
     reply("OK");
   } else {
     err = E_BAD;

@@ -18,6 +18,7 @@
 //   jump <um>     move it at once, between two readings of the scale      -> ok
 //   scale <0|1>   the scale unreadable or readable                        -> ok
 //   stuck <0|1>   the home switch reads on wherever the platen is         -> ok
+//   spike <us>    the home input reads on for this long from now (noise)  -> ok
 //   true          where the platen really is                              -> true <um>
 #include <Arduino.h>
 
@@ -34,7 +35,7 @@ static struct {
   int pin[64] = {0};
   uint32_t word = 0;
   int bit = 0, do_bit = 0;
-  uint64_t us = 0;
+  uint64_t us = 0, spike_until = 0;
   std::deque<char> rx;
   std::deque<std::string> tx;
 } W;
@@ -68,7 +69,8 @@ void digitalWriteFast(int pin, int v) {
 
 int digitalReadFast(int pin) {
   if (pin == PIN_ALM) return ALM_ACTIVE_LOW ? HIGH : LOW;
-  if (pin == PIN_HOME) return (((W.true_um <= W.trip_um) || W.stuck) == (HOME_ACTIVE_HIGH == 1)) ? HIGH : LOW;
+  if (pin == PIN_HOME)
+    return (((W.true_um <= W.trip_um) || W.stuck || W.us < W.spike_until) == (HOME_ACTIVE_HIGH == 1)) ? HIGH : LOW;
   if (pin == PIN_OT) return LOW;
   if (pin == PIN_STAGES) return (W.k8 == (STAGES_ACTIVE_HIGH == 1)) ? HIGH : LOW;
   if (pin == PIN_DO) return W.do_bit;
@@ -117,6 +119,9 @@ int main() {
       std::cout << "ok" << std::endl;
     } else if (in.rfind("stuck ", 0) == 0) {
       W.stuck = atoi(in.c_str() + 6) != 0;
+      std::cout << "ok" << std::endl;
+    } else if (in.rfind("spike ", 0) == 0) {
+      W.spike_until = W.us + (uint64_t)atof(in.c_str() + 6);
       std::cout << "ok" << std::endl;
     } else if (in == "true") {
       std::cout << "true " << W.true_um << std::endl;

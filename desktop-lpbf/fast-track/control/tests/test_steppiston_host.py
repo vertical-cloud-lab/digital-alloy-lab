@@ -64,6 +64,9 @@ class Bench:
     def jump(self, um):
         assert self._say(f"jump {um}") == "ok"
 
+    def spike(self, us):
+        assert self._say(f"spike {us}") == "ok"
+
     def stuck(self, on):
         assert self._say(f"stuck {int(on)}") == "ok"
 
@@ -246,6 +249,28 @@ def test_a_platen_sunk_below_the_switch_in_a_build_is_put_back_by_the_home_with_
     assert ref["kept"] is True and ref["shift_um"] == pytest.approx(40.0, abs=2.0)
     ax.move_abs(3.0, wait=True)
     assert bench.true_um() == pytest.approx(3000.0, abs=1.5)
+
+
+@pytest.mark.parametrize("approach, after_s", [("fast", 0.5), ("slow", 3.3), ("slow", 4.5)])
+@pytest.mark.parametrize("spike_us", [20, 40])
+def test_a_spike_on_the_home_input_is_not_the_switch(bench, approach, after_s, spike_us):
+    """One reading of the home input used to be enough. A 20 us spike in the slow approach ended the home there:
+    "homed", with the platen 0.93 mm above the switch's edge and the build's zero with it, so the plate's start
+    height would have been that much into the blade's path. The input must now read on for five ticks in a row."""
+    ax = axis(bench)
+    ax.home(wait=False)
+    for _ in range(int(round(after_s / 0.1))):            # asking as the PC does: quiet for 2 s, the watchdog stops it
+        bench.sleep(0.1)
+        assert ax.busy()
+    assert bench.true_um() > 100.0                         # on its way down, well above the edge
+    bench.spike(spike_us)
+    for _ in range(400):
+        if not ax.busy():
+            break
+        bench.sleep(0.05)
+    s = ax.status()
+    assert (s["homed"], s["err"], s["home"]) == (1, 0, 1)
+    assert bench.true_um() == pytest.approx(0.0, abs=1.0)  # the edge, not where the spike was
 
 
 def test_a_home_switch_stuck_on_is_not_a_home(bench):

@@ -1534,7 +1534,7 @@ compile it with g++ and run it against a model of its pins (§17.5).
 | 4 | A home cut short when the stages' power dropped left the stage idle, and idle was taken for homed | Each homed stage must say it has its reference (§17.4) | `test_rehome.py` |
 | 5 | An E-stop pressed and cleared inside a lid hold, with STAGES ON pressed before the resume, went unseen on a machine with no E-stop input: the resume would have taken the piston as still referenced | The stage's own "no reference" flag makes the resume home it (§17.4) | `test_rehome.py` |
 | 6 | The simulation hid 1 and 2: its piston homed to ±1 µm, and its camera always saw a clean bed | The model homes within the switch's band; the simulated camera shows the melted part bare (§17.5) | the same two files |
-| 7 | The piston's firmware took the first sight of its home switch on the slow approach as the switch's edge. A platen that began over 1 mm below the edge (it can sink onto the bottom stop unpowered) was "homed" where it stood after one backoff: from 2.5 mm below, 1.5 mm low, and the whole build with it. A switch stuck on "homed" anywhere. Found by running the firmware's own source on a PC | The home backs off until the switch lets go (five times at most, then "home not found"). In a build, the driver refuses a home whose switch reads on with the scale well above zero, before anything moves (§17.1) | `test_steppiston_host.py`, `test_rehome.py` |
+| 7 | The piston's firmware took the first sight of its home switch on the slow approach as the switch's edge. A platen that began over 1 mm below the edge (it can sink onto the bottom stop unpowered) was "homed" where it stood after one backoff: from 2.5 mm below, 1.5 mm low, and the whole build with it. A switch stuck on "homed" anywhere, and one 20 µs spike on the home input in the slow approach ended the home there, 0.93 mm above the edge in the test. Found by running the firmware's own source on a PC | The home backs off until the switch lets go (five times at most, then "home not found"), and the input must read on for five timer ticks in a row (50 µs). In a build, the driver refuses a home whose switch reads on with the scale well above zero, before anything moves (§17.1) | `test_steppiston_host.py`, `test_rehome.py` |
 
 ### 17.1 A home in the middle of a build
 
@@ -1560,7 +1560,13 @@ The plate's height is the layer. A home puts the plate back only as well as its 
   go: it backs off 1 mm at a time, five times at most, and a switch still on after that is "home not found" (FH),
   not a home. With a part on the platen even one backoff on a stuck switch would lift it into the recoater's path,
   so before a home in a build the driver reads the scale: the switch on with the platen over 1 mm above the build's
-  zero is refused, and nothing moves.
+  zero is refused, and nothing moves. The home input is also debounced (five ticks, 50 µs), so a spike on its wire
+  isn't taken for the switch.
+- **Why the first home matters as much.** `layer_z` counts from `piston_build_start_mm`, a fixed distance above the
+  home. A first home that ends 1 mm high starts the build with the plate 1 mm into the blade's path; one that ends
+  low starts it under a thick first layer. The same goes, on a smaller scale, for the switch's own 0.10 mm band: the
+  first layer's thickness varies by that much from build to build, unless the start height is set by touch each
+  time (§17.6).
 
 ### 17.2 A layer cut by a hold: three ways to go on
 
@@ -1637,7 +1643,7 @@ on, it is held and resumed as above.
 | Shared assumption | Could both be wrong together? | Now |
 |---|---|---|
 | A home repeats to ±1 µm (the firmware's model) | Yes: it hid finding 1 | The model homes anywhere in the switch's 0.10 mm band |
-| The piston's firmware is `FakeController`, a model of it written by hand | Yes: no test compiled or ran the sketch, and the model's home always found the switch's edge (finding 7) | `steppiston.ino` itself is compiled for the PC and driven by `StepDirAxis` ([`tests/test_steppiston_host.py`](tests/test_steppiston_host.py), 22 cases): the kept zero, a home from below the edge and on a stuck switch, K8 in a move and in a home, the watchdog, and the model beside it step by step |
+| The piston's firmware is `FakeController`, a model of it written by hand | Yes: no test compiled or ran the sketch, and the model's home always found the switch's edge (finding 7) | `steppiston.ino` itself is compiled for the PC and driven by `StepDirAxis` ([`tests/test_steppiston_host.py`](tests/test_steppiston_host.py), 28 cases): the kept zero, a home from below the edge, on a stuck switch and through a spike, K8 in a move and in a home, the watchdog, and the model beside it step by step |
 | The camera sees a clean bed after every spread | Yes: it hid finding 2 | The simulated camera shows what the layer's lists melted |
 | Where a cut list stopped: the campaign's simulated card and its checker both use `scanprog.locate` | Yes. The campaign checks the program's bookkeeping, not the controller's report | The controller's own report is checked in `test_pickup.py` and `program_runs.py`, which work out what was melted from the frames the controller sent (`tests/drawn.py`) |
 | The galvo follows 0.50 ms behind its command, critically damped | Yes: the scan programs' timelag and the end checker (`sky_ends`) use the same model | Only the delay test pattern on the machine can tell. A wrong value moves every vector's ends by the speed times the error: 0.1 ms at 1250 mm/s is 125 µm |
@@ -1657,6 +1663,10 @@ the arithmetic. It can't check that 0.50 ms is this galvo's tracking error.
 
 - **Measure the home switch's repeatability** against the scale (home ten times, read the shift). If it is within
   10 µm, set `Config.screw.home_repeat_um`, and a home without the kept zero no longer ends a build.
+- **Decide how the first layer's height is set.** Today it is a fixed distance above the home
+  (`piston_build_start_mm`), so it moves with the switch's band: up to ±50 µm on a 30 µm layer. Setting it by touch
+  before each build (PR 505's step 07d jogs to `level` and then by 0.05 mm) needs the run to take that height as
+  the start, which it doesn't yet.
 - **Compile and flash the Teensy's firmware** (Teensyduino hasn't built it since the change; g++ has, in the
   tests), then check on the bench: `SCALE_SIGN`; a home with keep after pulling K8 gives `kept 1` and a small shift;
   the scale reads through a K8 drop; a home from the bottom stop ends at the switch's edge; a home with the switch's
