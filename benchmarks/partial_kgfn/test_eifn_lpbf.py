@@ -187,7 +187,9 @@ def test_rebuilt_node_is_the_saved_node():
     """``node_from_saved``, which the resume uses, rebuilds a node bit for bit from what a steps file
     saves of it (its draws and state dict, through JSON), so the rebuilt node predicts the same
     means. BoTorch's default ``load_state_dict`` would take the standardized targets back to the
-    original scale and standardize them again, which changes some of the 4000 targets here."""
+    original scale and standardize them again, which changes some of the 4000 targets here. A node
+    saved on another machine, whose targets' mean and standard deviation come out a bit apart here,
+    keeps its targets standardized with the saved ones."""
     prob = LPBFNetwork()
     X, Y, models, _ = initial_fit(prob, 0, E.C_LPBF)
 
@@ -204,6 +206,16 @@ def test_rebuilt_node_is_the_saved_node():
     default = node_from_draws(train_X, train_Y, draws_of(node))
     default.load_state_dict({n: torch.tensor(v) for n, v in s["state"].items()})
     assert not torch.equal(default.train_targets, node.train_targets)
+
+    # saved on another machine: the mean and standard deviation one bit above those computed here
+    means, stdvs = (torch.tensor(s["state"][f"outcome_transform.{n}"]) for n in ("means", "stdvs"))
+    means, stdvs = torch.nextafter(means, means + 1), torch.nextafter(stdvs, stdvs + 1)
+    other = {**s["state"], "outcome_transform.means": means.tolist(), "outcome_transform.stdvs": stdvs.tolist(),
+             "outcome_transform._stdvs_sq": stdvs.pow(2).tolist()}
+    rebuilt = node_from_saved(train_X, train_Y, s["draws"], other)
+    assert torch.equal(rebuilt.outcome_transform.means, means) and torch.equal(rebuilt.outcome_transform.stdvs, stdvs)
+    assert torch.equal(rebuilt.train_targets, ((train_Y - means) / stdvs).squeeze(-1))
+    assert not torch.equal(rebuilt.train_targets, node.train_targets)
 
     # the initial fit's nodes, rebuilt from their training rows, predict the same means
     tX, tY = node_data(prob, X, Y)

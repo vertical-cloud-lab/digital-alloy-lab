@@ -89,14 +89,17 @@ def draws_of(model):
 
 
 def node_from_saved(train_X, train_Y, draws, state):
-    """A node rebuilt bit for bit from its training data and what a steps file saves of it: its
-    NUTS draws (``draws_of``) and its ``state_dict()``, as lists. The draws give the model its
-    modules; the state dict then sets the exact raw parameters, which the draws give only up to
-    rounding. It is loaded with torch's own ``load_state_dict``: BoTorch's would take the
-    standardized training targets back to the original scale and standardize them again, which
-    changes about 1 in 400 of them in the last bit."""
+    """A node rebuilt bit for bit, on any machine, from its training data and what a steps file
+    saves of it: its NUTS draws (``draws_of``) and its ``state_dict()``, as lists. The draws give
+    the model its modules; the state dict then sets the exact raw parameters (the draws give them
+    only up to rounding) and the transforms' statistics. The training targets are then the data
+    standardized with the saved mean and standard deviation, as the saved node had them; those
+    computed here can differ in the last bit on another machine. The state dict is loaded with
+    torch's own ``load_state_dict``: BoTorch's would take the standardized targets back to the
+    original scale and standardize them again, which changes some of them in the last bit."""
     model = node_from_draws(train_X, train_Y, {n: torch.tensor(v, dtype=torch.double) for n, v in draws.items()})
     torch.nn.Module.load_state_dict(model, {n: torch.tensor(v) for n, v in state.items()})
+    model.set_train_data(targets=model.outcome_transform(train_Y)[0].squeeze(-1))
     return model
 
 
