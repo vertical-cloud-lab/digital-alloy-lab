@@ -23526,7 +23526,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M2",
-     "callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - slot nozzle MK-27a",
+     "callout": "M2 x 5 deep thread, tap drill 1.60 x 6.0 - slot nozzle MK-27a: its M2 x 16 reaches 4.4 mm, so 5 deep with a bottoming tap (materials audit)",
      "axis": "-z",
      "pts": [
       [

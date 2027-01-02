@@ -2632,8 +2632,8 @@ def mk24():
                  "bore")
     pc.hole("D", "tap", "M3", [(cx + a, cy + b, 0.0) for a, b in T3["so"]], axis="+z", depth=8.0, thread="6",
             note="Macor standoffs (MK-24s; screws from under the deck)")
-    pc.hole("E", "tap", "M2", [(sx * NOZ_SCREW[0], NOZ_SCREW[1], bh) for sx in (-1, 1)], depth=6.0, thread="4",
-            note="slot nozzle MK-27a")
+    pc.hole("E", "tap", "M2", [(sx * NOZ_SCREW[0], NOZ_SCREW[1], bh) for sx in (-1, 1)], depth=6.0, thread="5",
+            note="slot nozzle MK-27a: its M2 x 16 reaches 4.4 mm, so 5 deep with a bottoming tap (materials audit)")
     pc.hole("F", "tap", "M2", [(sx * COL_SCREW[0], COL_SCREW[1], bh) for sx in (-1, 1)], depth=6.0, thread="4",
             note="exhaust collector MK-27c (2.7 mm from the block's end face)")
     pc.setup("+Z", face=(1, bh), outline=(2, bh / 2 - 1.0), label="top up: face, outline to mid-height, the two wire "
