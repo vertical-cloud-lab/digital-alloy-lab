@@ -56,7 +56,7 @@ dates and the cut order.
 | 11 | `L401` (mPPE, 80 °C), `L400` (PUR, about 80 °C), `L402` (vibration motor) | The still-air box reaches 71 °C, within 9 K of the cables' rating, and small motors are often rated at 60 °C | Keep the box fan on (or the 45 °C box-air hold); read `L402`'s rating when it is picked | $0 | S2 |
 | 12 | `MK-27f`, a hardened 416 dowel in the T3 plenum | 416 is the stainless that rusts most readily, and it sits upstream of the slot | A 316 Ø4 x 12 m6 pin when convenient; hardness isn't needed | about $6 (est.) | before the T3 is built |
 | 13 | `L172`, Kapton 5413 | Not a problem where it is used. It becomes one if it goes on hot parts inside the box | Keep it off them | $0 | now |
-| 14 | `L13-BRUSH`, a nylon strip brush (HOLD) | Nylon charges against aluminum powder and holds fines | A stainless-bristle strip brush when it comes off hold | about the same | when un-held |
+| 14 | `L13-BRUSH`, a nylon strip brush (HOLD) | Nylon charges against aluminum powder and holds fines | A stainless-bristle strip brush when it comes off hold, such as MSC 09301060 (36 in., 1 in. bristles, backordered on Jan 2; check its backing fits the 3/16 in. holder) | about $100, against $13.55 | when un-held |
 
 Also found, and fixed on this branch (commits e1a818b6, a2169c21 and b293879d):
 
@@ -383,7 +383,8 @@ reviewer:
   500 K, 0.0305 at 600 K); air from Incropera, Table A.4.
 - Thread and washer sizes: ISO 724 (M2 d3 1.509, M3 d3 2.387); DIN 6796 (M2 conical spring washer Ø5).
 - ASTM A269 for the 1/2 in. tube's OD tolerance (±0.005 in.).
-- Fastenal 0610144 (`L378`), and MSC 88025515, 31939903 and 31951817 (the felt and PTFE braids), read Jan 2 through
+- Fastenal 0610144 (`L378`), and MSC 88025515, 31939903 and 31951817 (the felt and PTFE braids) and 09301060 (a
+  stainless strip brush), read Jan 2 through
   the lab's browser rig (AS6510, BYU). Permatex SDS for 81630, Ultra Red 3 oz tube, rev. Jan 7, 2020 (a copy hosted
   by Purdue Physics: https://www.physics.purdue.edu/primelab/safety/MSDS/SDS/Ultra%20Red%20Gasket%20Maker%2081630.pdf).
 - AlSi10Mg composition limits: EN 1706 (EN AC-43000, Fe 0.55 % max).

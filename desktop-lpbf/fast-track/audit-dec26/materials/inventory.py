@@ -236,7 +236,8 @@ b("L405", "silicone cord 70A, red", "the recoater's compliant blade", "powder, t
 b("L13-BRUSH", "strip brush, nylon bristles (McMaster 74405T5, HOLD)", "closes MK-12's slot over the recoater stage",
   "powder that drifts onto the stage shield", BOX, "right, note",
   "nylon charges against aluminum powder and holds fines; when it comes off hold, a stainless-bristle strip brush "
-  "does the same job and stays conductive")
+  "does the same job and stays conductive (MSC 09301060, 36 in., 1 in. bristles, $102.58, backordered on Jan 2; "
+  "check that its backing fits the 3/16 in. holder)")
 b("L401", "2-core cable, mPPE jacket, -40 to 80 °C", "the vibration motor's moving cable, inside the box", "box air",
   BOX, "watch", "71 °C still-air box is within 9 K of its rating: keep the box fan (or the 45 °C box-air hold) on")
 b("L400", "PUR cordset", "the recoater's cordset inside the box", "box air", BOX, "right, note",
