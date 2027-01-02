@@ -1,0 +1,10 @@
+{
+  "task_id": "8b9fccda-54dd-42a6-9169-68c2416ff709",
+  "job_name": "job-futurehouse-paperqa3-high",
+  "query": "For PWR fuel assembly debris-filtering bottom nozzles (including Westinghouse's additively manufactured AMBN in Inconel 718, Framatome's TRAPPER and GRIP bottom nozzles, and KEPCO Nuclear Fuel's designs), what do public sources (NRC documents, EPRI reports, IAEA reports, journal and conference papers) give for the following? Please answer in parts and give every number with its source. (1) Hydraulic flow loops where bottom nozzles were tested for pressure drop (loss coefficient), debris-capture efficiency, lift force, flow-induced vibration and flow endurance or fretting wear: facility names and operators (for example KAERI's PLUTO or FIVPET loops, Westinghouse or Framatome hydraulic loops such as HERMES, and university loops), flow rates, temperatures, test durations, the debris types and number of trials, and whether a single filter strip or a full-size assembly was tested. (2) Cobalt content limits applied to Inconel 718 and stainless steel used in-core in light-water reactor fuel assembly hardware (nozzles, grids, springs), in wt %, from EPRI cobalt reduction guidelines, utility or vendor specifications, and the cobalt content of commercial Inconel 718 powder sold for laser powder bed fusion. (3) How lead use or lead test assemblies with new fuel hardware are inserted under 10 CFR 50.59 and plant technical specifications: how many assemblies, for how many cycles, and what pool-side inspections follow. (4) Published costs or durations of such loop tests and lead assembly programs.",
+  "submitted_utc": "2026-12-23T03:04:08Z",
+  "issue": 638,
+  "field": "nuclear-2",
+  "status": "success",
+  "fetched_utc": "2026-12-23T03:17:29Z"
+}
