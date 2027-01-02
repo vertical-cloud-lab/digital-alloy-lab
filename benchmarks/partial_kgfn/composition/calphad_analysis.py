@@ -86,6 +86,7 @@ def figure(summary, path, show_level):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap, LogNorm
+    from matplotlib.ticker import FuncFormatter, NullLocator
 
     blues = LinearSegmentedColormap.from_list("blues", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
     ink, ink2 = "#191919", "#666666"
@@ -105,26 +106,29 @@ def figure(summary, path, show_level):
         ax.set_title(title, fontsize=10, color=ink, loc="left")
         ax.text(-0.03, -0.06, "1 eutectic\nformer", fontsize=7.5, color=ink2, ha="left", va="top")
         ax.text(1.03, -0.06, "2 solute", fontsize=7.5, color=ink2, ha="right", va="top")
-        ax.text(0.5, np.sqrt(3) / 2 + 0.03, "3 exotic addition", fontsize=7.5, color=ink2, ha="center", va="bottom")
+        ax.text(0.46, np.sqrt(3) / 2 - 0.01, "3 exotic\naddition", fontsize=7.5, color=ink2, ha="right", va="top")
 
-    panels = [(axes[0, 0], fr_c, "a  CALPHAD's freezing range", (0.3, 1.0)),
-              (axes[0, 1], fr_t, f"b  True freezing range ({show_level} error)", (0.3, 1.0)),
-              (axes[0, 2], ss_c, "c  CALPHAD's strengthening", (0.0, 1.0)),
-              (axes[0, 3], ss_t, f"d  True strengthening ({show_level} error)", (0.0, 1.0))]
-    for ax, v, title, (lo, hi) in panels:
+    fr_ticks, ss_ticks = [0.3, 0.5, 0.7, 0.9], [0.0, 0.25, 0.5, 0.75, 1.0]
+    panels = [(axes[0, 0], fr_c, "a  CALPHAD's freezing range", (0.3, 1.0), fr_ticks),
+              (axes[0, 1], fr_t, f"b  True freezing range ({show_level} error)", (0.3, 1.0), fr_ticks),
+              (axes[0, 2], ss_c, "c  CALPHAD's strengthening", (0.0, 1.0), ss_ticks),
+              (axes[0, 3], ss_t, f"d  True strengthening ({show_level} error)", (0.0, 1.0), ss_ticks)]
+    for ax, v, title, (lo, hi), ticks in panels:
         simplex_axes(ax, title)
-        cs = ax.tricontourf(x, y, v.numpy(), levels=np.linspace(lo, hi, 15), cmap=blues)
-        if "True" in title:
-            ce = ax.tricontour(x, y, err.numpy(), levels=[0.3, 0.6, 0.9], colors=[ink2], linewidths=0.6,
+        cs = ax.tricontourf(x, y, v.numpy(), levels=np.linspace(lo, hi, 15), cmap=blues, extend="both")
+        if title.startswith("b"):  # the error's scale depends on the exotic addition only
+            ce = ax.tricontour(x, y, err.numpy(), levels=[0.3, 0.6, 0.9], colors=[ink2], linewidths=0.7,
                                linestyles="--")
-            ax.clabel(ce, fmt=lambda s: f"error map {s:.1f}", fontsize=6.5)
-        cb = fig.colorbar(cs, ax=ax, shrink=0.7, pad=0.02)
+            ax.clabel(ce, fmt="%.1f", fontsize=6.5, inline=True)
+            ax.plot([], [], color=ink2, lw=0.7, ls="--", label="scale of CALPHAD's error")
+        cb = fig.colorbar(cs, ax=ax, shrink=0.7, pad=0.02, ticks=ticks)
         cb.ax.tick_params(labelsize=7, colors=ink2)
     # crack onset (freezing range where cracking is half on) as a line on a and b
     for ax, v in ((axes[0, 0], fr_c), (axes[0, 1], fr_t)):
         ax.tricontour(x, y, v.numpy(), levels=[L.CRACK_FR], colors=["#ec4647"], linewidths=1.2)
-    axes[0, 0].plot([], [], color="#ec4647", lw=1.2, label="half the cracking sets in")
-    axes[0, 0].legend(loc="upper left", fontsize=7, frameon=False, bbox_to_anchor=(-0.02, 1.0))
+    for ax in (axes[0, 0], axes[0, 1]):
+        ax.plot([], [], color="#ec4647", lw=1.2, label="half the cracking sets in")
+        ax.legend(loc="upper right", fontsize=7, frameon=False, bbox_to_anchor=(1.03, 1.0))
 
     norm = LogNorm(vmin=1e-3, vmax=0.3)
     C = L._simplex_grid(0.02)
@@ -133,26 +137,30 @@ def figure(summary, path, show_level):
         ax = axes[1, j]
         s = summary["levels"][lvl]
         reg = np.array(s["composition_regret_grid"])
-        simplex_axes(ax, f"{'efg'[j]}  Regret of each composition's best powder, {lvl} error")
+        simplex_axes(ax, f"{'efg'[j]}  Regret of each composition, {lvl} error")
         cs = ax.tricontourf(xc, yc, np.clip(reg, 1e-3, 0.3), levels=np.logspace(-3, np.log10(0.3), 16), cmap=blues.reversed(),
                             norm=norm)
         ox, oy = tern(s["optimum_composition"])
         cx, cy = tern(s["calphad_choice"]["composition"])
         ax.plot(ox, oy, marker="*", ms=13, color="#f47230", mec="white", mew=1.2, ls="none", label="true optimum")
-        ax.plot(cx, cy, marker="X", ms=9, color=ink, mec="white", mew=1.0, ls="none",
-                label=f"CALPHAD's choice ({s['calphad_choice']['regret'] * 1e3:.1f}e-3)")
+        ax.plot(cx, cy, marker="X", ms=9, color=ink, mec="white", mew=1.0, ls="none", label="CALPHAD's choice")
         oem = np.stack([CP.OEM[k] for k in CP.OEM])
         ex, ey = tern(oem)
         ax.plot(ex, ey, marker="s", ms=5, color="#00b894", mec="white", mew=0.8, ls="none", label="OEM alloys")
-        ax.legend(loc="upper left", fontsize=7, frameon=False, bbox_to_anchor=(-0.02, 1.02))
-        if j == len(LEVELS) - 1:
-            cb = fig.colorbar(cs, ax=ax, shrink=0.7, pad=0.02, ticks=[1e-3, 3e-3, 1e-2, 3e-2, 1e-1, 3e-1])
-            cb.ax.tick_params(labelsize=7, colors=ink2)
+        if j == 0:
+            ax.legend(loc="upper right", fontsize=7, frameon=False, bbox_to_anchor=(1.03, 1.0))
+        cb = fig.colorbar(cs, ax=ax, shrink=0.7, pad=0.02, ticks=[1e-3, 3e-3, 1e-2, 3e-2, 1e-1, 3e-1],
+                          format=FuncFormatter(lambda v, _: f"{v:g}"))
+        cb.ax.yaxis.set_minor_locator(NullLocator())
+        cb.ax.tick_params(labelsize=7, colors=ink2)
+        cb.set_label("regret (darker is better)", fontsize=7, color=ink2)
 
     ax = axes[1, 3]
     rows = [("CALPHAD's choice", "#191919", lambda s: (s["calphad_choice"]["regret"],) * 3),
-            ("best starting powder (baseline)", "#257de0", lambda s: tuple(s["start_floor"]["baseline"][k] for k in ("q10", "median", "q90"))),
-            ("random composition", "#f47230", lambda s: tuple(s["random_composition"][k] for k in ("q10", "median", "q90")))]
+            ("best of the 16 starting powders (baseline, 48 seeds)", "#257de0",
+             lambda s: tuple(s["start_floor"]["baseline"][k] for k in ("q10", "median", "q90"))),
+            ("a random composition (1,024)", "#f47230",
+             lambda s: tuple(s["random_composition"][k] for k in ("q10", "median", "q90")))]
     for i, (name, col, get) in enumerate(rows):
         for j, lvl in enumerate(LEVELS):
             lo, mid, hi = get(summary["levels"][lvl])
@@ -161,7 +169,7 @@ def figure(summary, path, show_level):
             ax.plot(xj, max(mid, 1e-4), "o", ms=8, color=col, mec="white", mew=1.5, label=name if j == 0 else None)
     ax.set_yscale("log")
     ax.set_xticks(range(len(LEVELS)), [f"{lvl} error" for lvl in LEVELS], fontsize=8, color=ink2)
-    ax.set_ylabel("regret (median, 10th-90th percentile over seeds)", fontsize=8, color=ink2)
+    ax.set_ylabel("regret with the best process (dot: median; bar: 10th-90th percentile)", fontsize=8, color=ink2)
     ax.tick_params(axis="y", labelsize=7, colors=ink2)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
@@ -180,7 +188,11 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=48)
     ap.add_argument("--show", default="medium")
     ap.add_argument("--no-sobol", action="store_true")
+    ap.add_argument("--figure-only", action="store_true", help="redraw the figure from out/calphad_summary.json")
     args = ap.parse_args(argv)
+    if args.figure_only:
+        figure(json.loads((OUT / "calphad_summary.json").read_text()), FIG / "calphad_vs_truth.png", args.show)
+        return
     torch.set_num_threads(4)
     summary = {"levels": {}, "settings": {"accuracy": L.ACCURACY, "crack": L.CRACK, "strength": L.STRENGTH,
                                           "packing": L.PACKING, "error_min": L.ERROR_MIN, "exotic_full": L.EXOTIC_FULL,
