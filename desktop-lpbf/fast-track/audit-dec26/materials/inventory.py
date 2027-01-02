@@ -300,7 +300,8 @@ b("L388", "304 cable ties, black (coated)", "vibration motor saddle", "", BOX, "
 b("L061", "316 flat head M2 x 8", "substrate discs to the plate", "6061 taps at 200 °C, powder", CASSETTE, "right, note",
   "316 in 6061 doesn't gall. Through the 6.00 disc it reaches only about 2.1 mm into MK-04's 3.0 mm tap, and hot and "
   "overaged that thread holds about what the clamp puts on it (calcs.md 4-5). Torque about 0.15 N·m, retorque after "
-  "the first heats; M2 helical inserts (Recoil 35028 kit, $57.99) from the start or at the first loose thread")
+  "the first heats; M2 helical inserts (Recoil 35028 kit, $57.99, or Fastenal 11544339, $112.69) from the start or "
+  "at the first loose thread. A 304 insert in 6061 is the usual pairing, and at 200 °C it loosens only about 3 µm")
 b("L062", "18-8 dog-point set screw M3", "plate onto the rod", "6061, 304", CASSETTE, "right")
 b("L362", "stainless dog-point set screw M3 (T3)", "T3 plate onto its rod", "6061, 304", CASSETTE, "right")
 b("L363", "18-8 SHCS M2 x 6", "MK-27b into MK-27a", "PEEK", "to 199 °C", "watch", "see MK-27b")
