@@ -52,7 +52,7 @@ m("MK-03", "cassette: the Ø40 well block", "powder in the bore, the wiper rope 
   "200 °C (hardness falls), which only matters for the bore's wear: see the rope")
 m("MK-03s", "between the well block and the deck", "304 M3 screws", "200 °C top to about 37 °C bottom",
   "right", "Macor: 800 °C, k 1.46 W/mK, machinable with carbide; its CTE (9.3e-6/K) sits between the screws' and the "
-  "aluminum's, so preload drops only about a third on heating (calcs.md)")
+  "aluminum's, so preload drops only about a fifth on heating (calcs.md)")
 m("MK-04", "cassette: the Ø40 heater plate on the rod", "rope in its groove, the bore (0.100-0.125 mm away), "
   "substrate disc, heater cartridges", CASSETTE, "right, note",
   "6061: high k spreads the 2 cartridges' heat and matches the bore's CTE. Its M2 taps see 200 °C and a screw "
@@ -182,7 +182,7 @@ b("L226", "PVC hose, yarn-reinforced (25-150 °F)", "the chiller and dump lines;
   "there (S2)", "water", "water 20-25 °C", "right, note",
   "keep PVC hose out of the box once powder is in (the dump's glands are blanked from FT-0 on, L275)")
 b("L234", "PTFE tube 1/4 x 0.047 in., 25 ft", "trace O2 sample line, CB75 tap to G-04", "sample argon", "room",
-  "right, note", "permeation adds about 4 to 27 ppm of O2 at 1 to 0.15 L/min (calcs.md): it reads high, the safe "
+  "right, note", "permeation adds about 4 to 38 ppm of O2 at 1 to 0.15 L/min (calcs.md): it reads high, the safe "
   "way. Shorten it, or use L299's 316 tube, if the analyzer is run below 100 ppm")
 b("L298", "EPDM welding-gas hose", "regulator to rotameter", "argon", "room", "right",
   "O2 permeation through 12.5 ft adds under 0.1 ppm at 86 L/min (calcs.md)")

@@ -1,0 +1,204 @@
+{
+ "gap": [
+  {
+   "bed": "\u00d840 (MK-04 in MK-03)",
+   "clearance_um": 100.00000000000142,
+   "closure_um": 54.0,
+   "left_um": 46.00000000000142
+  },
+  {
+   "bed": "T3 (MK-25 in MK-24), along x",
+   "clearance_um": 85.0,
+   "closure_um": 61.0,
+   "left_um": 24.000000000000007
+  }
+ ],
+ "rope_WK": {
+  "glass": 0.0054,
+  "PTFE": 0.0171
+ },
+ "rope_squeeze_um": [
+  {
+   "gap_mm": 0.1,
+   "cold": 75,
+   "hot_glass": 78,
+   "hot_ptfe": 144
+  },
+  {
+   "gap_mm": 0.125,
+   "cold": 50,
+   "hot_glass": 53,
+   "hot_ptfe": 119
+  }
+ ],
+ "leads": [
+  {
+   "x_mm": 20,
+   "lone_fan": 145,
+   "bundle_fan": 159,
+   "bundle_still": 167
+  },
+  {
+   "x_mm": 50,
+   "lone_fan": 95,
+   "bundle_fan": 116,
+   "bundle_still": 132
+  },
+  {
+   "x_mm": 100,
+   "lone_fan": 59,
+   "bundle_fan": 75,
+   "bundle_still": 100
+  },
+  {
+   "x_mm": 150,
+   "lone_fan": 46,
+   "bundle_fan": 56,
+   "bundle_still": 85
+  },
+  {
+   "x_mm": 200,
+   "lone_fan": 41,
+   "bundle_fan": 47,
+   "bundle_still": 78
+  }
+ ],
+ "joints": [
+  {
+   "joint": "M2 316 flat head: MK-05 disc on MK-04 (200 \u00b0C)",
+   "delta_um": 6.0,
+   "dF_N": 302,
+   "preload_N": 500,
+   "hot_N": 802,
+   "proof_hot_N": 745,
+   "note": "preload 500 N is about 0.2 N\u00b7m (K 0.2, est.)"
+  },
+  {
+   "joint": "M3 316 x 25: deck + Macor standoff into MK-03",
+   "delta_um": -9.3,
+   "dF_N": -334,
+   "preload_N": 1500,
+   "hot_N": 1166,
+   "proof_hot_N": 1811,
+   "note": "deck 37 \u00b0C, Macor mean 118 \u00b0C, screw mean 90 \u00b0C (est.)"
+  },
+  {
+   "joint": "M2 18-8 x 16: MK-27c on its PEEK plate into MK-24",
+   "delta_um": 3.9,
+   "dF_N": 92,
+   "preload_N": 400,
+   "hot_N": 492,
+   "proof_hot_N": 745,
+   "note": "collector body 60 \u00b0C, PEEK mean 141 \u00b0C (added below), screw mean 100 \u00b0C (est.)"
+  },
+  {
+   "joint": "M3 316 x 14: MK-11a on MK-03 (200 \u00b0C)",
+   "delta_um": 6.6,
+   "dF_N": 612,
+   "preload_N": 1500,
+   "hot_N": 2112,
+   "proof_hot_N": 1811,
+   "note": "nozzle foot 190 \u00b0C, screw 195 \u00b0C (est.)"
+  }
+ ],
+ "threads": [
+  {
+   "d": 2.0,
+   "Le": 3.5,
+   "strip20_kN": 3.07,
+   "strip204_kN": 1.29
+  },
+  {
+   "d": 3.0,
+   "Le": 5.7,
+   "strip20_kN": 7.49,
+   "strip204_kN": 3.14
+  },
+  {
+   "d": 3.0,
+   "Le": 6.0,
+   "strip20_kN": 7.89,
+   "strip204_kN": 3.31
+  }
+ ],
+ "o2": [
+  {
+   "path": "PTFE sample tube L234, 25 ft, 1/4 x 0.047 in. (P 4.5-5.9, PFA/FEP values)",
+   "flow_Lmin": 1.0,
+   "ppm_lo": 4.369136233200402,
+   "ppm_hi": 5.728423061307195
+  },
+  {
+   "path": "PTFE sample tube L234, 25 ft, 1/4 x 0.047 in. (P 4.5-5.9, PFA/FEP values)",
+   "flow_Lmin": 0.5,
+   "ppm_lo": 8.738272466400804,
+   "ppm_hi": 11.45684612261439
+  },
+  {
+   "path": "PTFE sample tube L234, 25 ft, 1/4 x 0.047 in. (P 4.5-5.9, PFA/FEP values)",
+   "flow_Lmin": 0.15,
+   "ppm_lo": 29.127574888002677,
+   "ppm_hi": 38.1894870753813
+  },
+  {
+   "path": "EPDM hose L298, 12.5 ft, 1/4 in. ID, about 13.5 mm OD (P about 20, est.)",
+   "flow_Lmin": 86,
+   "ppm_lo": 0.07068282804051136,
+   "ppm_hi": 0.07068282804051136
+  },
+  {
+   "path": "EPDM hose L298, 12.5 ft, 1/4 in. ID, about 13.5 mm OD (P about 20, est.)",
+   "flow_Lmin": 5,
+   "ppm_lo": 1.2157446422967952,
+   "ppm_hi": 1.2157446422967952
+  },
+  {
+   "path": "FKM window gaskets, two, \u00d8105 x 0.8 x 5 mm (P about 1.5)",
+   "flow_Lmin": 86,
+   "ppm_lo": 1.763765581395349e-05,
+   "ppm_hi": 1.763765581395349e-05
+  }
+ ],
+ "peek_water": {
+  "mass_g": 19.0,
+  "water_mg": 38,
+  "ppm_over_1h": 9.1
+ },
+ "galvanic": [
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "18 % Cr stainless (304, 316, passive)",
+   "dv": 0.4,
+   "where": "screws in the cassette; dry argon",
+   "verdict": "fine dry (the argon box is dry)"
+  },
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "brass and bronze",
+   "dv": 0.5,
+   "where": "any aluminum wetted in the chiller loop with its brass barbs and bronze reliefs",
+   "verdict": "too far apart for water without an inhibitor or isolation"
+  },
+  {
+   "a": "18 % Cr stainless (304, 316, passive)",
+   "b": "brass and bronze",
+   "dv": 0.09999999999999998,
+   "where": "the loop's 316 strainer and Procon pump with brass",
+   "verdict": "fine in water"
+  },
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "12 % Cr stainless (416)",
+   "dv": 0.30000000000000004,
+   "where": "MK-27f in MK-27a, dry argon",
+   "verdict": "fine dry (the argon box is dry)"
+  },
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "zinc plate, galvanized",
+   "dv": 0.29999999999999993,
+   "where": "the L285 clamp's band on the deck",
+   "verdict": "fine dry (the argon box is dry)"
+  }
+ ]
+}
