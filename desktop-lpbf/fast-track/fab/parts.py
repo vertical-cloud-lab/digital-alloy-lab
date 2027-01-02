@@ -454,9 +454,9 @@ def mk01():
     so = P["so_xy"]
     cx3, cy3 = T3["c"]
     pc.hole("A", "cbore", "M3", [(sx, sy, 0.0) for sx in (-so, so) for sy in (-so, so)], axis="+z", through=True,
-            note="Ø40 well block's standoffs (MK-03): M3 x 35 SHCS up through the Macor standoff")
+            note="Ø40 well block's standoffs (MK-03): M3 x 25 SHCS up through the Macor standoff")
     pc.hole("A2", "cbore", "M3", [(cx3 + a, cy3 + b, 0.0) for a, b in T3["so"]], axis="+z", through=True,
-            note="T3 well block's standoffs (MK-24): M3 x 35 SHCS up through the Macor standoff")
+            note="T3 well block's standoffs (MK-24): M3 x 25 SHCS up through the Macor standoff")
     g = P["gland_screw"]
     pc.hole("B", "tap", "M5", [(sx, sy, t) for sx in (-g, g) for sy in (-g, g)], through=True, thread="through",
             note="rod-gland screws from below, inside the gland's face seal; the S1 target stand screws into them from "
@@ -512,7 +512,7 @@ def mk01_cube():
                tool=3)
     so = P["so_xy"]
     pc.hole("A", "cbore", "M3", [(sx, sy, 0.0) for sx in (-so, so) for sy in (-so, so)], axis="+z", through=True,
-            note="well-block standoffs: M3 x 35 SHCS up through the Macor standoff")
+            note="well-block standoffs: M3 x 25 SHCS up through the Macor standoff")
     g = P["gland_screw"]
     pc.hole("B", "tap", "M5", [(sx, sy, t) for sx in (-g, g) for sy in (-g, g)], through=True, thread="through",
             note="rod-gland screws from below through MK-14, inside the gland's face seal")
@@ -1020,7 +1020,7 @@ def mk05():
     pc.pre = turned
     pc.solid = turned
     pc.hole("A", "csk", "M2", [(*polar(17.1, 90 + 120 * k), H) for k in range(3)], through=True,
-            note="M2 x 4 flat head ISO 10642; heads 0.1-0.2 below the top")
+            note="M2 x 8 flat head ISO 10642 into MK-04 (about 2.1 mm of thread); heads 0.1-0.2 below the top")
     pc.lathe_op("turn 39.80 x 70 once for ten discs (from 44.45)", turn_min(44.45, D, 70) / 10)
     pc.lathe_op("face + chamfer + part off at 6.4, each", face_min(D) + part_min(D))
     pc.lathe_op("second op: face to 6.00 in soft jaws, each", face_min(D) + 1.5)
@@ -2632,8 +2632,8 @@ def mk24():
                  "bore")
     pc.hole("D", "tap", "M3", [(cx + a, cy + b, 0.0) for a, b in T3["so"]], axis="+z", depth=8.0, thread="6",
             note="Macor standoffs (MK-24s; screws from under the deck)")
-    pc.hole("E", "tap", "M2", [(sx * NOZ_SCREW[0], NOZ_SCREW[1], bh) for sx in (-1, 1)], depth=6.0, thread="4",
-            note="slot nozzle MK-27a")
+    pc.hole("E", "tap", "M2", [(sx * NOZ_SCREW[0], NOZ_SCREW[1], bh) for sx in (-1, 1)], depth=6.0, thread="5",
+            note="slot nozzle MK-27a: its M2 x 16 reaches 4.4 mm, so 5 deep with a bottoming tap (materials audit)")
     pc.hole("F", "tap", "M2", [(sx * COL_SCREW[0], COL_SCREW[1], bh) for sx in (-1, 1)], depth=6.0, thread="4",
             note="exhaust collector MK-27c (2.7 mm from the block's end face)")
     pc.setup("+Z", face=(1, bh), outline=(2, bh / 2 - 1.0), label="top up: face, outline to mid-height, the two wire "

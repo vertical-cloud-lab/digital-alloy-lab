@@ -1,0 +1,287 @@
+{
+ "gap": [
+  {
+   "bed": "\u00d840 (MK-04 in MK-03)",
+   "clearance_um": 100.00000000000142,
+   "closure_um": 54.0,
+   "left_um": 46.00000000000142
+  },
+  {
+   "bed": "T3 (MK-25 in MK-24), along x",
+   "clearance_um": 100.00000000000142,
+   "closure_um": 61.0,
+   "left_um": 39.00000000000142
+  }
+ ],
+ "rope_WK": {
+  "glass": 0.0054,
+  "PTFE": 0.0171
+ },
+ "rope_squeeze_um": [
+  {
+   "gap_mm": 0.1,
+   "cold": 75,
+   "hot_glass": 78,
+   "hot_ptfe": 144
+  },
+  {
+   "gap_mm": 0.125,
+   "cold": 50,
+   "hot_glass": 53,
+   "hot_ptfe": 119
+  }
+ ],
+ "leads": [
+  {
+   "x_mm": 20,
+   "fan_h10": 159,
+   "fan_h23": 142,
+   "still_h10": 167,
+   "still_h23": 153
+  },
+  {
+   "x_mm": 50,
+   "fan_h10": 116,
+   "fan_h23": 91,
+   "still_h10": 132,
+   "still_h23": 113
+  },
+  {
+   "x_mm": 100,
+   "fan_h10": 75,
+   "fan_h23": 56,
+   "still_h10": 100,
+   "still_h23": 85
+  },
+  {
+   "x_mm": 150,
+   "fan_h10": 56,
+   "fan_h23": 44,
+   "still_h10": 85,
+   "still_h23": 75
+  },
+  {
+   "x_mm": 200,
+   "fan_h10": 47,
+   "fan_h23": 41,
+   "still_h10": 78,
+   "still_h23": 72
+  }
+ ],
+ "joints": [
+  {
+   "joint": "M2 316 flat head: MK-05 disc on MK-04 (200 \u00b0C)",
+   "delta_um": 7.2,
+   "dF_N": 303,
+   "preload_N": 500,
+   "hot_N": 803,
+   "proof_hot_N": 745,
+   "note": "preload 500 N is about 0.2 N\u00b7m (K 0.2, est.)"
+  },
+  {
+   "joint": "M3 316 x 25: deck + Macor standoff into MK-03",
+   "delta_um": -7.6,
+   "dF_N": -229,
+   "preload_N": 1500,
+   "hot_N": 1271,
+   "proof_hot_N": 1811,
+   "note": "deck 37 \u00b0C, Macor mean 118 \u00b0C, screw mean 90 \u00b0C (est.)"
+  },
+  {
+   "joint": "M2 18-8 x 16: MK-27c on its PEEK plate into MK-24",
+   "delta_um": 6.1,
+   "dF_N": 90,
+   "preload_N": 400,
+   "hot_N": 490,
+   "proof_hot_N": 745,
+   "note": "collector body 79 \u00b0C (thermal_t3.md), PEEK mean 141 \u00b0C (added below), screw mean 110 \u00b0C (est.)"
+  },
+  {
+   "joint": "M3 316 x 14: MK-11a on MK-03 (200 \u00b0C)",
+   "delta_um": 8.0,
+   "dF_N": 625,
+   "preload_N": 1500,
+   "hot_N": 2125,
+   "proof_hot_N": 1811,
+   "note": "nozzle foot 190 \u00b0C, screw 195 \u00b0C (est.)"
+  }
+ ],
+ "threads": [
+  {
+   "d": 2.0,
+   "Le": 2.1,
+   "strip20_kN": 1.84,
+   "strip204_kN": 0.77
+  },
+  {
+   "d": 2.0,
+   "Le": 3.0,
+   "strip20_kN": 2.63,
+   "strip204_kN": 1.1
+  },
+  {
+   "d": 3.0,
+   "Le": 5.7,
+   "strip20_kN": 7.49,
+   "strip204_kN": 3.14
+  },
+  {
+   "d": 3.0,
+   "Le": 6.0,
+   "strip20_kN": 7.89,
+   "strip204_kN": 3.31
+  }
+ ],
+ "o2": [
+  {
+   "path": "PTFE sample tube L234, 25 ft, 1/4 x 0.047 in. (P 4.5-5.9, PFA/FEP values)",
+   "flow_Lmin": 1.0,
+   "ppm_lo": 4.369136233200402,
+   "ppm_hi": 5.728423061307195
+  },
+  {
+   "path": "PTFE sample tube L234, 25 ft, 1/4 x 0.047 in. (P 4.5-5.9, PFA/FEP values)",
+   "flow_Lmin": 0.5,
+   "ppm_lo": 8.738272466400804,
+   "ppm_hi": 11.45684612261439
+  },
+  {
+   "path": "PTFE sample tube L234, 25 ft, 1/4 x 0.047 in. (P 4.5-5.9, PFA/FEP values)",
+   "flow_Lmin": 0.15,
+   "ppm_lo": 29.127574888002677,
+   "ppm_hi": 38.1894870753813
+  },
+  {
+   "path": "EPDM hose L298, 12.5 ft, 1/4 in. ID, about 13.5 mm OD (P about 20, est.)",
+   "flow_Lmin": 86,
+   "ppm_lo": 0.07068282804051136,
+   "ppm_hi": 0.07068282804051136
+  },
+  {
+   "path": "EPDM hose L298, 12.5 ft, 1/4 in. ID, about 13.5 mm OD (P about 20, est.)",
+   "flow_Lmin": 5,
+   "ppm_lo": 1.2157446422967952,
+   "ppm_hi": 1.2157446422967952
+  },
+  {
+   "path": "FKM window gaskets, two, \u00d8105 x 0.8 x 5 mm (P about 1.5)",
+   "flow_Lmin": 86,
+   "ppm_lo": 1.763765581395349e-05,
+   "ppm_hi": 1.763765581395349e-05
+  }
+ ],
+ "peek_water": {
+  "mass_g": 19.0,
+  "water_mg": 38,
+  "ppm_over_1h": 9.1
+ },
+ "galvanic": [
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "18 % Cr stainless (304, 316, passive)",
+   "dv": 0.4,
+   "where": "screws in the cassette; dry argon",
+   "verdict": "fine dry (the argon box is dry)"
+  },
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "brass and bronze",
+   "dv": 0.5,
+   "where": "any aluminum wetted in the chiller loop with its brass barbs and bronze reliefs",
+   "verdict": "too far apart for water; in a shared loop, copper from the brass plates out on aluminum and pits it even without contact, so isolating the joint doesn't help: no wetted aluminum, or an inhibited coolant"
+  },
+  {
+   "a": "18 % Cr stainless (304, 316, passive)",
+   "b": "brass and bronze",
+   "dv": 0.09999999999999998,
+   "where": "the loop's 316 strainer and Procon pump with brass",
+   "verdict": "fine in water"
+  },
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "12 % Cr stainless (416)",
+   "dv": 0.30000000000000004,
+   "where": "MK-27f in MK-27a, dry argon",
+   "verdict": "fine dry (the argon box is dry)"
+  },
+  {
+   "a": "6061 and other wrought aluminum (not 2000 series)",
+   "b": "zinc plate, galvanized",
+   "dv": 0.35,
+   "where": "the L285 clamp's band on the deck",
+   "verdict": "fine dry (the argon box is dry)"
+  }
+ ],
+ "misfit": [
+  {
+   "joint": "T3 nozzle MK-27a on its PEEK plate into MK-24 (M2 x 16 at x \u00b164)",
+   "misfit_um": 240,
+   "yield_um": 55,
+   "ratio": 4.3,
+   "F_yield_N": 21,
+   "F_plastic_N": 36,
+   "head_friction_N": 60,
+   "gives": "the screw bends past yield each heat (the head holds)",
+   "free_length_source": "9.6 of MK-27a under the counterbore + 2.0 of PEEK; body mean 46 \u00b0C, PEEK's block face 197-199 \u00b0C (thermal_t3.md)"
+  },
+  {
+   "joint": "T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x \u00b164.5)",
+   "misfit_um": 191,
+   "yield_um": 65,
+   "ratio": 2.9,
+   "F_yield_N": 19,
+   "F_plastic_N": 33,
+   "head_friction_N": 60,
+   "gives": "the screw bends past yield each heat (the head holds)",
+   "free_length_source": "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector body mean 79 \u00b0C (thermal_t3.md; 63 \u00b0C is the argon leaving it)"
+  },
+  {
+   "joint": "\u00d840 block MK-03 on its Macor standoffs (M3 x 25 at \u00b133, \u00b133)",
+   "misfit_um": 187,
+   "yield_um": 97,
+   "ratio": 1.9,
+   "F_yield_N": 50,
+   "F_plastic_N": 85,
+   "head_friction_N": 191,
+   "gives": "the screw bends past yield each heat (the head holds)",
+   "free_length_source": "6.6 of deck under the counterbore + 12.7 of Macor; deck 37 \u00b0C; hot clamp from section 4"
+  },
+  {
+   "joint": "T3 block MK-24 on its Macor standoffs (M3 x 25 at x \u00b148, 80 apart in y)",
+   "misfit_um": 250,
+   "yield_um": 97,
+   "ratio": 2.6,
+   "F_yield_N": 50,
+   "F_plastic_N": 85,
+   "head_friction_N": 191,
+   "gives": "the screw bends past yield each heat (the head holds)",
+   "free_length_source": "as the \u00d840 (MK-01 holes A2)"
+  }
+ ],
+ "cartridge": [
+  {
+   "power": "full power (end of a warm-up, or a step up)",
+   "case": "\u00d86.10 bore, centered",
+   "q_kW_m2": 156,
+   "dT_K": 256
+  },
+  {
+   "power": "full power (end of a warm-up, or a step up)",
+   "case": "\u00d86.15, the drawing's largest, centered",
+   "q_kW_m2": 156,
+   "dT_K": 384
+  },
+  {
+   "power": "the \u00d840's hold, about 12 W each (thermal.md)",
+   "case": "\u00d86.10 bore, centered",
+   "q_kW_m2": 39,
+   "dT_K": 73
+  },
+  {
+   "power": "the \u00d840's hold, about 12 W each (thermal.md)",
+   "case": "\u00d86.15, the drawing's largest, centered",
+   "q_kW_m2": 39,
+   "dT_K": 109
+  }
+ ]
+}

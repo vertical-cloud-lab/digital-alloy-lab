@@ -454,7 +454,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - \u00d840 well block's standoffs (MK-03): M3 x 35 SHCS up through the Macor standoff",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - \u00d840 well block's standoffs (MK-03): M3 x 25 SHCS up through the Macor standoff",
      "axis": "+z",
      "pts": [
       [
@@ -484,7 +484,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - T3 well block's standoffs (MK-24): M3 x 35 SHCS up through the Macor standoff",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - T3 well block's standoffs (MK-24): M3 x 25 SHCS up through the Macor standoff",
      "axis": "+z",
      "pts": [
       [
@@ -974,7 +974,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - well-block standoffs: M3 x 35 SHCS up through the Macor standoff",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - well-block standoffs: M3 x 25 SHCS up through the Macor standoff",
      "axis": "+z",
      "pts": [
       [
@@ -15355,7 +15355,7 @@
      "n": 3,
      "kind": "csk",
      "size": "M2",
-     "callout": "2.4 through, c'sink 90 deg to 4.4 (M2 flat head) - M2 x 4 flat head ISO 10642; heads 0.1-0.2 below the top",
+     "callout": "2.4 through, c'sink 90 deg to 4.4 (M2 flat head) - M2 x 8 flat head ISO 10642 into MK-04 (about 2.1 mm of thread); heads 0.1-0.2 below the top",
      "axis": "-z",
      "pts": [
       [
@@ -23526,7 +23526,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M2",
-     "callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - slot nozzle MK-27a",
+     "callout": "M2 x 5 deep thread, tap drill 1.60 x 6.0 - slot nozzle MK-27a: its M2 x 16 reaches 4.4 mm, so 5 deep with a bottoming tap (materials audit)",
      "axis": "-z",
      "pts": [
       [
