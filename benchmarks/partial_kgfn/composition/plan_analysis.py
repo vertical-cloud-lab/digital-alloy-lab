@@ -5,8 +5,8 @@
    8 process inputs re-optimized for each, on the true function), the kind of powder that gives
    it, and the best regret among the 16 starting evaluations themselves (where every method
    starts).
-2. For each OEM alloy, the regret of the vendor's powder and of the lab's powder of the same
-   alloy, at the design's atomization and at the best atomization.
+2. For each OEM alloy, the regret of the vendor's powder (the best the lab's atomizer could make
+   of the alloy) and of the lab's powder of the same alloy at the design's atomization.
 3. From the ledger: the price of a full pass on a new composition and on a powder on hand, and
    what each plan's starting set costs and how many atomizer runs it needs, at 25, 50 and 100 g
    of usable powder per run.
@@ -63,32 +63,14 @@ def score_plan(args):
     return {"plan": plan, "level": level, "f_star": fs, "seeds": seeds}
 
 
-def best_inhouse(prob, w):
-    """Best atomization for composition inputs ``w``, and its best-process value."""
-    from scipy.optimize import minimize
-
-    def val(a):
-        x5 = torch.tensor(np.concatenate([w, np.clip(a, 0, 1)])).unsqueeze(0)
-        _, d50, ad = prob.powder(x5)
-        return C.process_value(prob, float(d50[0]), float(ad[0]))[0]
-
-    grid = [np.array([a, b]) for a in np.linspace(0, 1, 11) for b in np.linspace(0, 1, 11)]
-    vals = [val(a) for a in grid]
-    r = minimize(lambda a: -val(a), grid[int(np.argmax(vals))], method="Nelder-Mead",
-                 options={"xatol": 1e-5, "fatol": 1e-10, "maxiter": 300})
-    return max(-r.fun, max(vals))
-
-
 def score_oem(level):
     torch.set_num_threads(1)
     prob = C.CompositionLPBFNetwork(level)
     fs = f_star(level)
     out = {}
     for name, c in P.OEM.items():
-        w = P.weights(c)
-        pf, d50, ad = P.bought_powder(prob, w)
-        out[name] = {"phase_fraction": pf, "bought": max(fs - C.process_value(prob, d50, ad)[0], 0.0),
-                     "inhouse_best": max(fs - best_inhouse(prob, w), 0.0)}
+        pf, d50, ad = P.bought_powder(prob, P.weights(c))
+        out[name] = {"phase_fraction": pf, "bought": max(fs - C.process_value(prob, d50, ad)[0], 0.0)}
     return level, out
 
 
@@ -150,16 +132,17 @@ def tables(summary):
             cells.append(f"{1e3 * np.median(v):.2f}")
         L.append(f"| {level} | " + " | ".join(cells) + " |")
     L += ["", "## OEM alloys: the vendor's powder against the lab's", "",
-          "Best-process regret of the vendor's powder, of the lab's powder at the best atomization, and of the",
-          "lab's powder at the design's atomization (median over the seeds of the balanced and baseline plans).", "",
-          "| level | alloy | phase fraction | bought | in-house, best atomization | in-house, design atomization |",
-          "|---|---|---|---|---|---|"]
+          "Best-process regret of the vendor's powder (the best the lab's atomizer could make of the alloy) and",
+          "of the lab's powder at the design's atomization: median [10th, 90th percentile] over the seeds of the",
+          "balanced and baseline plans.", "",
+          "| level | alloy | phase fraction | bought | in-house, design atomization |",
+          "|---|---|---|---|---|"]
     for level in LEVELS:
         for name, o in summary["oem"][level].items():
             v = [p["regret_best_process"] for plan in ("balanced", "baseline")
                  for s in summary["plans"][f"{plan}/{level}"]["seeds"] for p in s if p["key"] == name + "_inhouse"]
             L.append(f"| {level} | {name} | {o['phase_fraction']:.2f} | {1e3 * o['bought']:.2f} | "
-                     f"{1e3 * o['inhouse_best']:.2f} | {1e3 * np.median(v):.2f} |")
+                     f"{1e3 * np.median(v):.2f} [{1e3 * np.quantile(v, 0.1):.2f}, {1e3 * np.quantile(v, 0.9):.2f}] |")
     led = summary["ledger"]
     L += ["", "## Prices under the ledger (benchmark dollars)", "",
           "A full pass on a new composition: " + ", ".join(f"{v:,.0f} at {float(g):.0f} g a run" for g, v in led["full_pass_new"].items())

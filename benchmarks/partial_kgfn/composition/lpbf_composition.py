@@ -32,9 +32,10 @@ composition can matter only through the powder, and the problem makes it matter 
   packed bed of the right particle size takes up more of the laser's power, so it melts wider and
   deeper at the same settings (aluminum reflects most of a 1 um laser, so this matters more than
   for steels). Too coarse a powder packs and melts poorly, and too fine a powder spreads poorly.
-  The same shift on both logits acts like a change in absorbed power. Power is capped at 1, and
-  speed and spot size sit on their bounds at the optimum, so the process can't make up for a poor
-  powder.
+  The same shift on both logits acts like a change in absorbed power. More power can win back
+  part of it, but power deepens the melt pool faster than it widens it (2.5 against 2.0 on the
+  logits) and runs into the keyhole limit, and speed and spot size already sit on their bounds
+  at the optimum. So the process only partly makes up for a poor powder.
 
 The optimum stays at about the same value (0.7258 to 0.7271, against 0.7282 on ``LPBFNetwork``),
 now with the best composition (phase fraction 1) and a well-chosen atomization. Every other powder

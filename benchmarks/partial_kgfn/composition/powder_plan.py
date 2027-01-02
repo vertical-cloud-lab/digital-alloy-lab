@@ -10,8 +10,10 @@ So each kind is a rule for where its compositions sit:
 
 - **OEM alloys, bought** (``oem_bought``). Fixed compositions ``OEM``, the same on every seed, at
   distances 0.18 to 0.30 from the center (phase fraction 0.77 to 0.49): printable and good, not
-  the best. The vendor's powder has no atomization inputs. It is sieved to the best size
-  (``D50_BEST``) and packs as densely as any powder of that alloy can (``bought_powder``).
+  the best. The vendor's powder is as good as the best powder the lab's atomizer could make of
+  that alloy (``bought_powder``: its best atomization, found by search), so it stays inside what
+  the problem can make and the optimum stays the optimum. The methods see it without atomization
+  inputs: the lab knows its measured size and density, not the vendor's settings.
 - **OEM alloys, made in-house** (``oem_inhouse``). The same compositions, atomized here at the
   design's atomization settings, so each pair shows how close the lab's powder comes to the
   vendor's.
@@ -37,6 +39,7 @@ ledger and prices, so equal spend means equal work.
 
 from __future__ import annotations
 
+import functools
 import math
 from dataclasses import dataclass, field
 
@@ -126,13 +129,31 @@ def starting_set(plan: str, seed: int) -> list[StartPowder]:
             for i, (kind, c, name) in enumerate(comps)]
 
 
+@functools.lru_cache(maxsize=None)
+def vendor_atomization(packing: float, coupling: float, w: tuple) -> tuple:
+    """The atomization inputs of the best powder of composition inputs ``w`` (best process value):
+    an 11 x 11 grid, then Nelder-Mead."""
+    from scipy.optimize import minimize
+
+    prob = C.CompositionLPBFNetwork(packing=packing, coupling=coupling, noise_sd=[0.0] * 10)
+
+    def val(a):
+        return C.powder_value(prob, np.concatenate([w, np.clip(a, 0.0, 1.0)]))
+
+    grid = [np.array([u, v]) for u in np.linspace(0, 1, 11) for v in np.linspace(0, 1, 11)]
+    vals = [val(a) for a in grid]
+    a0 = grid[int(np.argmax(vals))]
+    r = minimize(lambda a: -val(a), a0, method="Nelder-Mead", options={"xatol": 1e-5, "fatol": 1e-10, "maxiter": 300})
+    return tuple(np.clip(r.x, 0.0, 1.0)) if -r.fun >= max(vals) else tuple(a0)
+
+
 def bought_powder(prob: C.CompositionLPBFNetwork, w: np.ndarray) -> tuple[float, float, float]:
     """Phase fraction, D50 and apparent density of the vendor's powder with composition inputs
-    ``w``: the best size, and the densest packing the demo's atomization terms allow for that
-    alloy (atom_1 = 1, atom_2 = pi/6)."""
-    x5 = torch.tensor(np.concatenate([w, [1.0, math.pi / 6]]), dtype=torch.double).unsqueeze(0)
-    pf, _, ad = prob.powder(x5)
-    return float(pf[0]), C.D50_BEST, float(ad[0])
+    ``w``: the best powder the lab's atomizer could make of that alloy."""
+    a = vendor_atomization(prob.packing, prob.coupling, tuple(float(v) for v in w))
+    x5 = torch.tensor(np.concatenate([w, a]), dtype=torch.double).unsqueeze(0)
+    pf, d50, ad = prob.powder(x5)
+    return float(pf[0]), float(d50[0]), float(ad[0])
 
 
 def powder_properties(prob: C.CompositionLPBFNetwork, p: StartPowder) -> tuple[float, float, float]:
