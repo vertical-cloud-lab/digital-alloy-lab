@@ -1,0 +1,197 @@
+slug: konno-3d-design-maltese-ti64-spinal-cover-fixation
+part: Custom Ti-6Al-4V spinal covers for T6-T7 stabilization in a 2.78 kg Maltese (two pairs of hooked, porous lamina
+  covers with rod blocks; rods and nuts not printed)
+catalog_id: konno-3d-design-maltese-ti64-spinal-cover-fixation
+generated_utc: '2026-12-17T22:01:17Z'
+fidelity:
+  grade: D
+  reason: 'stated in S1: the 1.5 mm plate, 1 mm pores, 3.0 mm rods, the T6 and T7 lengths that set each cover''s
+    length, and the 4.9 mm implant-to-canal-floor distance that sets the underside. The layout (a cover per side
+    over the lamina and rib heads, hooks on the edges, a post and rod block) is from S1''s text and Fig. 2, and
+    the rod spacing, rod height and block size are scaled from Fig. 2 by the rod diameter (+-20-25 %). The arch
+    shape, hook size, pore layout and the canal height are estimated, so most of the outline is plausible rather
+    than measured: grade D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal powder-bed AM (EBM likely, not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 'Case report: spinal stabilization surgery using a novel custom-made titanium fixation system for the
+      spinal instability caused by vertebral malformation in a dog (Front Vet Sci 8:755572)'
+    org: Kimura S, Nakata K, Nakano Y, Nozue Y, Konno N, Sugawara T
+    date: '2021-11-10'
+    url: https://doi.org/10.3389/fvets.2021.755572
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'text: covers ''designed to cover the surface of the lamina and the heads of the ribs'', hooks on
+      the cranial or caudal edge of the lamina and the rib heads, a pair per vertebra pinching the dorsal lamina,
+      1.5 mm Ti-6Al-4V (grade 23, Arcam powder) plate with 1 mm pores, 3.0 mm rods between the covers'' rod holes
+      locked by titanium nuts; T6 7.3 x 6.4 x 8.4 mm and T7 7.4 x 6.1 x 9.4 mm (h x w x l); implant 4.9 mm above
+      the canal floor after surgery. Fig. 2B-D (CAD renders of covers, rods and nuts): the layout scaled below'
+dimensions:
+  plate_t:
+    value: 1.5
+    unit: mm
+    source: 'S1 text (stated): ''a 1.5 mm-thick titanium plate'''
+    uncertainty: exact
+  pore_dia:
+    value: 1.0
+    unit: mm
+    source: 'S1 text (stated): ''1-mm pores for bone invasion'''
+    uncertainty: exact
+  rod_dia:
+    value: 3.0
+    unit: mm
+    source: 'S1 text (stated): rods ''with a diameter of 3.0 mm'''
+    uncertainty: exact
+  rod_hole_dia:
+    value: 3.2
+    unit: mm
+    source: 'est.: 3.0 mm rod (stated) plus 0.2 mm clearance; the rods are locked by nuts on each side, so the hole
+      is plain'
+    uncertainty: +-0.1 mm
+  T6_len:
+    value: 8.4
+    unit: mm
+    source: 'S1 text (stated): T6 length 8.4 mm'
+    uncertainty: exact
+  T7_len:
+    value: 9.4
+    unit: mm
+    source: 'S1 text (stated): T7 length 9.4 mm'
+    uncertainty: exact
+  disc_gap:
+    value: 1.0
+    unit: mm
+    source: 'est.: T6-T7 disc space in a 2.8 kg dog'
+    uncertainty: +-0.5 mm
+  lamina_frac:
+    value: 0.8
+    unit: '-'
+    source: 'est.: the cover (lamina) runs over 0.8 of the vertebra''s length, the rest being the interarcuate spaces'
+    uncertainty: +-0.1
+  canal_floor_to_cover:
+    value: 4.9
+    unit: mm
+    source: 'S1 text (stated): implant 4.9 mm above the canal floor at caudal T6 after surgery; sets the cover''s
+      underside at the midline'
+    uncertainty: +-0.3 mm
+  canal_half_h:
+    value: 2.0
+    unit: mm
+    source: 'est.: canal of a 2.8 kg dog about 4 mm tall; places the arch center'
+    uncertainty: +-0.7 mm
+  arch_half_w:
+    value: 9.0
+    unit: mm
+    source: S1 fig. 2D, the covers span about 7 rod diameters across (scaled from the stated 3 mm rod); mid-surface
+      half width at the rib heads
+    uncertainty: +-25 %
+  arch_a0:
+    value: 80.0
+    unit: deg
+    source: 'est.: medial edge of each cover left just lateral to the spinous-process base (S1: the pair encloses
+      the spinous process)'
+    uncertainty: +-5 deg
+  arch_a1:
+    value: -30.0
+    unit: deg
+    source: 'S1 text: the covers reach down to the rib heads; the angle is est.'
+    uncertainty: +-10 deg
+  hook_depth:
+    value: 1.5
+    unit: mm
+    source: 'est.: hook lip reaching 1.5 mm over the lamina edge and rib head (S1 states hooks, no size)'
+    uncertainty: +-0.5 mm
+  hook_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: hook lip thickness along the spine'
+    uncertainty: +-0.3 mm
+  rod_y:
+    value: 6.0
+    unit: mm
+    source: S1 fig. 2D, rods about 4 rod diameters apart, so 12 mm center to center (scaled from the 3.0 mm rod;
+      the rib pitch gives 11 mm)
+    uncertainty: +-20 %
+  rod_z:
+    value: 8.5
+    unit: mm
+    source: S1 fig. 2B, rod axis about 1.5 rod diameters above the cover's top surface, measured from the arch center
+    uncertainty: +-25 %
+  block_len:
+    value: 3.5
+    unit: mm
+    source: S1 fig. 2D, the rod block between the two nuts is about 1.2 rod diameters long
+    uncertainty: +-25 %
+  block_w:
+    value: 6.0
+    unit: mm
+    source: S1 fig. 2B/D, block about 2 rod diameters across (1.4 mm wall around the hole)
+    uncertainty: +-25 %
+  post_w:
+    value: 3.0
+    unit: mm
+    source: S1 fig. 2B, the post joining block and arm is about one rod diameter thick
+    uncertainty: +-30 %
+plausible_features:
+- the elliptical arch standing in for the patient's lamina and rib-head surface (the real covers were fitted to
+  the CT surface of the malformed vertebrae)
+- the pore layout (two rows of five 1 mm pores per cover; Fig. 2D shows a scatter of pores, count not stated)
+- hook lips 1.5 mm deep and 1 mm thick on the cranial and caudal edges
+- a square post and rod block
+pins_down:
+- four printed covers, a left and right one per vertebra, each 1.5 mm thick with 1 mm pores, carrying a block with
+  a hole for a 3.0 mm rod; the rods join the T6 and T7 covers on each side and nuts on both sides of each block
+  lock them (S1 text, Fig. 2)
+- cover lengths from the stated 8.4 and 9.4 mm vertebrae; about 20 mm across and 13 mm tall per pair
+still_guessed:
+- the true outline, the hook count and shape, and where the covers meet the rib heads
+- the printer and process (Arcam powder suggests EBM; S1 does not say)
+- whether the rod holes are threaded
+model:
+  bbox_mm:
+  - 17.02
+  - 19.487
+  - 13.7
+  volume_mm3: 960.1
+  valid_solid: true
+  mass_g_in_original_material: 4.3
+  mass_g_in_AlSi10Mg: 2.6
+  stl_triangles: 18336
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8029
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 17.02
+      - 19.49
+      height_mm: 13.7
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0949
+      up_axis: z
+      footprint_dia_mm: 25.87
+      height_mm: 13.7
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8813
+      up_axis: x
+      footprint_dia_mm: 22.35
+      height_mm: 17.02
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: konno-3d-design-maltese-ti64-spinal-cover-fixation.step
+  stl: konno-3d-design-maltese-ti64-spinal-cover-fixation.stl
+  render: render.png
+section_suggestion: 'the whole set at full size: four covers, each pair about 20 x 7.5 x 13 mm, on the D40 plate'

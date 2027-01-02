@@ -1,0 +1,178 @@
+slug: marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator
+part: Laser-melted aluminum patient-specific 3D range modulator for a lung target, about 523 pins on a 3 mm pitch
+  (THM Giessen / Marburg Ion-Beam Therapy Center; TRUMPF TruPrint 3000)
+catalog_id: marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator
+generated_utc: '2026-12-18T07:46:44Z'
+fidelity:
+  grade: D
+  reason: S1 states the 3 mm pin pitch, the 10-60 mm (water equivalent) pin database, one scan spot per pin, edge
+    pins, walls and positioning bars, and shows the part in a photo, but gives no overall size or pin-height map
+    (the target is a patient's lung tumor). The field size is counted from the photo on the 3 mm pitch, and the
+    pin and pedestal heights are a smooth stand-in, so the shape is plausible, not measured.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Development, Monte Carlo simulations and experimental evaluation of a 3D range-modulator for a complex
+      target in scanned proton therapy (Biomed Phys Eng Express 8 (2022) 035006)
+    org: Simeonov, Weber, Schuy, Engenhart-Cabillic, Penchev, Flatten, Zink (THM Giessen, Marburg, GSI)
+    date: '2022'
+    url: https://doi.org/10.1088/2057-1976/ac5937
+    license: CC BY 4.0
+    used_for: 'sec. 2.1: pins sampled from a database of single pins 10-60 mm tall (water equivalent) on a 3 mm
+      base, one scan spot per pin on a 3 mm raster, extra edge pins, positioning bars, side walls; aluminum 3D RM
+      on a TRUMPF TruPrint 3000 (fig. 5 photo); 150.68 MeV/u protons; right-lung target; gamma pass about 99 % (2D)'
+  S2:
+    title: Development, manufacturing and validation of 2D and 3D range-modulators for scanned particle therapy
+      (doctoral thesis, Philipps-Universitaet Marburg)
+    org: Y. Simeonov
+    date: '2024'
+    url: https://doi.org/10.17192/z2024.0170
+    license: open access thesis (cited; figures not reproduced)
+    used_for: 'fig. 13 (= S1 fig. 2): lung target, single 50 mm pin, optimized modulator; fig. 15 (= S1 fig. 5):
+      photo of the aluminum 3D RM; fig. 7: the improved pin profile shared with the 2D modulators'
+  S3:
+    title: Monte Carlo simulations and dose measurements of 2D range-modulators for scanned particle therapy (Z
+      Med Phys 31 (2021) 203-214)
+    org: Simeonov et al.
+    date: '2021'
+    url: https://doi.org/10.1016/j.zemedi.2020.06.008
+    license: copyrighted (read in S2)
+    used_for: 1 mm base plate and 3 mm side walls of the sister 2D modulators
+dimensions:
+  pitch:
+    value: 3.0
+    unit: mm
+    source: 'S1 sec. 2.1 (stated): 3 mm pin base, one scan spot per pin on a 3 mm raster'
+    uncertainty: exact
+  pin_wet_min:
+    value: 10.0
+    unit: mm
+    source: 'S1 sec. 2.1 (stated): pin database 10-60 mm (water equivalent)'
+    uncertainty: stated
+  pin_wet_max:
+    value: 60.0
+    unit: mm
+    source: S1 sec. 2.1 (stated)
+    uncertainty: stated
+  rsp_al:
+    value: 2.1
+    unit: '-'
+    source: 'est.: water-equivalent ratio of aluminum for 100-150 MeV protons (about 2.1); S1 says only that the
+      aluminum pins are much shorter than the polymer ones'
+    uncertainty: +-0.05
+  field_n:
+    value: 27
+    unit: pins
+    source: 'S2 fig. 15, counted: about 27 pins across the widest row'
+    uncertainty: +-2
+  field_rows:
+    value: 25
+    unit: pins
+    source: 'S2 fig. 15, counted (foreshortened): about 25 rows'
+    uncertainty: +-3
+  inner:
+    value: 90.0
+    unit: mm
+    source: 'S2 fig. 15, scaled from the 3 mm pitch: about 30 pitches inside the walls'
+    uncertainty: +-6 mm
+  wall:
+    value: 3.0
+    unit: mm
+    source: S3 (stated for the sister 2D modulators); est. the same here
+    uncertainty: +-1 mm
+  floor:
+    value: 1.0
+    unit: mm
+    source: 'S3 (stated for the 2D modulators: 1 mm base plate); est. the same here'
+    uncertainty: +-0.5 mm
+  pin_wet_used:
+    value: 40.0
+    unit: mm
+    source: 'est.: tallest stand-in pin, 40 mm water equivalent (19 mm of aluminum), so the pins stay below the
+      walls as in S2 fig. 15'
+    uncertainty: +-10 mm
+  pedestal_max:
+    value: 4.0
+    unit: mm
+    source: 'est.: base material under the pins shapes the distal edge (S1 sec. 2.1); up to about 8 mm water equivalent
+      here'
+    uncertainty: +-3 mm
+  wall_h:
+    value: 25.0
+    unit: mm
+    source: 'S2 fig. 15, est.: wall height about a quarter of the box width'
+    uncertainty: +-5 mm
+  bar_h:
+    value: 60.0
+    unit: mm
+    source: 'est.: center positioning bar, as on the 2D modulator (60 mm)'
+    uncertainty: +-15 mm
+  side_bar_h:
+    value: 45.0
+    unit: mm
+    source: 'est.: S2 fig. 15, side bars about 0.7 of the center bar'
+    uncertainty: +-10 mm
+plausible_features:
+- a lobed-ellipse target outline about 27 x 25 pins
+- pin heights from 10 mm (edge) to 40 mm (center) water equivalent, scaled by 2.1 for aluminum
+- stepped pedestals up to 4 mm under the pins
+- walls 25 mm tall (photo)
+- walls, floor and bars as on the sister 2D modulator
+pins_down:
+- 3 mm pin pitch and the improved pin profile (S1, S2)
+- aluminum on a TRUMPF TruPrint 3000 (S1)
+- positioning bars and side walls (S1 fig. 5)
+still_guessed:
+- the patient-specific pin and pedestal heights
+- overall size (+-6 mm)
+- wall and bar heights
+model:
+  bbox_mm:
+  - 102.0
+  - 99.0
+  - 60.0
+  volume_mm3: 61308.2
+  valid_solid: true
+  mass_g_in_original_material: 163.7
+  mass_g_in_AlSi10Mg: 163.7
+  stl_triangles: 72944
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 102.0
+      - 99.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.25
+      up_axis: z
+      footprint_dia_mm: 135.76
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1532
+      up_axis: z
+      footprint_dia_mm: 135.76
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.25
+  fine_features:
+  - 'smallest wall 0.122 mm at 0.25 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.54 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.135 mm at 0.25 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator.step
+  stl: marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator.stl
+  render: render.png
+section_suggestion: none fixed (patient-specific); print the sister 2D modulator's pin field

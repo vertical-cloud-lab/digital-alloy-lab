@@ -1,0 +1,159 @@
+slug: toolcraft-ifw-bone-drill-internal-cooling
+part: Internally cooled 6 mm surgical bone drill (Toolcraft / IFW, 1.4404 stainless, laser melted then ground)
+catalog_id: toolcraft-ifw-bone-drill-internal-cooling
+generated_utc: '2026-12-18T11:28:08Z'
+fidelity:
+  grade: C
+  reason: The 6 mm bit is stated (S1) and the 1.2 mm channels are stated in S2; the fluted length (89 mm) and shank
+    (47 mm) are scaled from S1's photo of the drill using the 6 mm bit, and the closed coolant loop (in along the
+    helix, back to the holder) follows S1's text and schematic. The flute shape, helix angle, point and port positions
+    are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF, then ground
+material: 316L
+sources:
+  S1:
+    title: Metal additively manufactured bone drill with integrated cooling channels improves surgical processes
+    org: Metal AM magazine, reporting toolcraft and IFW (Leibniz University Hannover)
+    date: '2017-07-10'
+    url: https://www.metal-am.com/metal-additively-manufactured-bone-drill-integrated-cooling-channels-improves-surgical-processes/
+    license: copyrighted, cited only (read through the lab's browser rig)
+    used_for: 'text: modeled on a conventional bone drill with a 6 mm bit; closed coolant circuit inside the tool,
+      along the helix and back to the tool holder; non-rotating pre-spindle attachment with inflow and outflow;
+      1.4404, machined to final size; about 70 % lower bone temperature; photo of the drill in its coolant holder;
+      schematic of the inflow and outflow channels joined near the tip'
+  S2:
+    title: 3D printed medical drills keep bone cool during surgery
+    org: Additive Manufacturing (Gardner)
+    date: '2017-09-22'
+    url: https://additivemanufacturing.media/articles/3d-printed-medical-drills-keep-bone-cool-during-surgery
+    license: copyrighted, cited only
+    used_for: 'full text read on 2026-12-18 (earlier runs saw only the introduction): internal circular cooling
+      channels of 1.2 mm diameter; 1.4404 (316L) stainless steel'
+dimensions:
+  drill_dia:
+    value: 6.0
+    unit: mm
+    source: 'S1 (stated): modeled on a conventional bone drill with a 6 mm diameter bit'
+    uncertainty: +-0.05 mm
+  channel_dia:
+    value: 1.2
+    unit: mm
+    source: 'S2 (stated): internal circular cooling channels with a diameter of 1.2 mm'
+    uncertainty: +-0.1 mm
+  channel_offset:
+    value: 1.2
+    unit: mm
+    source: 'est.: channel axes 1.2 mm off the drill axis so two 1.2 mm channels clear the flutes'
+    uncertainty: +-0.3 mm
+  flute_len:
+    value: 89.0
+    unit: mm
+    source: 'S1 photo, scaled from the 6 mm bit: fluted part 137 px from the point at 0.65 mm/px'
+    uncertainty: +-10 mm
+  shank_len:
+    value: 47.0
+    unit: mm
+    source: 'S1 photo, scaled: plain shank 73 px from the flutes to the holder''s collar'
+    uncertainty: +-6 mm
+  shank_dia:
+    value: 6.0
+    unit: mm
+    source: 'S1 photo: the shank looks as wide as the bit'
+    uncertainty: +-0.7 mm
+  flute_r:
+    value: 1.45
+    unit: mm
+    source: 'est.: radius of the two flute notches'
+    uncertainty: +-0.3 mm
+  twist_deg:
+    value: 983.0
+    unit: deg
+    source: 'est.: a 30 deg helix on a 6 mm drill has a 32.6 mm lead; 89 mm / 32.6 mm = 2.7 turns'
+    uncertainty: +-180 deg
+  point_len:
+    value: 1.8
+    unit: mm
+    source: 'est.: 118 deg point on a 6 mm drill: 3 / tan(59 deg)'
+    uncertainty: +-0.3 mm
+  port_in:
+    value: 8.0
+    unit: mm
+    source: 'S1 schematic: inflow ring near the shank end (est. 8 mm from it)'
+    uncertainty: +-4 mm
+  port_out:
+    value: 16.0
+    unit: mm
+    source: 'S1 schematic: outflow ring next to it (est. 16 mm from the shank end)'
+    uncertainty: +-4 mm
+  cross_dia:
+    value: 1.08
+    unit: mm
+    source: 'est.: the cross-bore a shade under the 1.2 mm channels (two equal bores meeting at a T are tangent,
+      which the CAD kernel handles badly)'
+    uncertainty: +-0.2 mm
+  turn_back:
+    value: 4.5
+    unit: mm
+    source: 'S1 schematic: the two channels join just behind the point (est. 4.5 mm from the tip)'
+    uncertainty: +-2 mm
+plausible_features:
+- flute shape (two circular notches) and a 30 deg helix (2.7 turns)
+- inflow and outflow ports 8 and 16 mm from the shank end, in 1.5 mm ring grooves
+- the cross-bore joining the two channels 4.5 mm behind the point
+- 118 deg point
+pins_down:
+- 6 mm bit (S1) and 1.2 mm channels (S2)
+- 1.4404 (316L), additively made then machined (S1)
+- 'a closed loop: coolant goes in along the helix and back to the holder, none reaches the wound (S1)'
+- 'about 136 mm of drill outside the holder: 89 mm fluted, 47 mm shank (S1 photo, scaled)'
+still_guessed:
+- channel paths and port positions
+- flute and point geometry
+- the shank inside the holder
+model:
+  bbox_mm:
+  - 136.0
+  - 6.0
+  - 6.0
+  volume_mm3: 3020.8
+  valid_solid: true
+  mass_g_in_original_material: 24.0
+  mass_g_in_AlSi10Mg: 8.1
+  stl_triangles: 115100
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8434
+      up_axis: y
+      turn_deg: 21.0
+      footprint_mm:
+      - 128.06
+      - 53.78
+      height_mm: 6.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2631
+      up_axis: z
+      footprint_dia_mm: 136.07
+      height_mm: 6.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1529
+      up_axis: z
+      footprint_dia_mm: 136.07
+      height_mm: 6.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8434
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.843x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: toolcraft-ifw-bone-drill-internal-cooling.step
+  stl: toolcraft-ifw-bone-drill-internal-cooling.stl
+  render: render.png
+section_suggestion: the distal 100 mm (fluted part with the loop's turn-back) lying flat on the T3 plate

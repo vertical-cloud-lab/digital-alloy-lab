@@ -1,0 +1,147 @@
+slug: realizer-slm50-cocrw-implant-bar
+part: SLM CoCrW dental implant bar with hollow round-tack attachments (Realizer SLM 50; precision framework study)
+catalog_id: realizer-slm50-cocrw-implant-bar
+generated_utc: '2026-12-17T22:42:49Z'
+fidelity:
+  grade: D
+  reason: S1 states no dimension. The plan outline is traced from Fig. 8 and the height from its side view, but
+    the scale rests on an assumed 5 mm tack flange, so every length is an estimate; the bar section, tube bore and
+    flange are estimated. The overall layout (arched bar, two hollow tacks on flanges, flared end wings) is from
+    the figures. D rather than C because no stated length scales the photos.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCrW
+sources:
+  S1:
+    title: Realization of a Dental Framework by 3D Printing in Material Cobalt-Chromium with Superior Precision
+      and Fitting Accuracy (Materials 13(23):5390)
+    org: Edelmann A, Riedel L, Hellmann R
+    date: '2020-11-27'
+    url: https://doi.org/10.3390/ma13235390
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Fig. 1 (photo) and Fig. 8 (top and side deviation maps): a short arched bar with two raised hollow
+      round-tack cylinders on flanges and flared end wings; Realizer SLM 50, 55 W, 50 um layers, CoCrW; text: ''thin
+      walled hollow cylinder attachment'', deviations <= 0.25 mm overall and <= 15 um at the implant fixture areas.
+      No dimension is stated'
+dimensions:
+  flange_od:
+    value: 5.0
+    unit: mm
+    source: 'est.: tack flange diameter, assumed (a 4 mm implant platform plus a rim); sets the scale of the Fig.
+      8 trace'
+    uncertainty: +-1.0 mm
+  tack_spacing:
+    value: 23.5
+    unit: mm
+    source: S1 Fig. 8 top view, scaled from the assumed 5 mm flange (1080 px between the tack centers at 46 px/mm)
+    uncertainty: +-4 mm
+  wing_end_x:
+    value: 16.3
+    unit: mm
+    source: 'S1 Fig. 8 top view, scaled the same way: bar end 16.3 mm from the midline'
+    uncertainty: +-3 mm
+  wing_end_y:
+    value: 5.4
+    unit: mm
+    source: 'S1 Fig. 8, scaled: ends sit 5.4 mm behind the tack line'
+    uncertainty: +-1.5 mm
+  mid_x:
+    value: 3.6
+    unit: mm
+    source: 'S1 Fig. 8, scaled: the straight central bar segment runs +-3.6 mm'
+    uncertainty: +-1 mm
+  mid_y:
+    value: -4.3
+    unit: mm
+    source: 'S1 Fig. 8, scaled: central segment 4.3 mm in front of the tack line'
+    uncertainty: +-1 mm
+  bar_w:
+    value: 2.0
+    unit: mm
+    source: 'S1 Fig. 8, scaled: bar thickness in plan'
+    uncertainty: +-0.5 mm
+  bar_h:
+    value: 5.0
+    unit: mm
+    source: 'S1 Fig. 8 side view, scaled: bar height'
+    uncertainty: +-1.0 mm
+  tube_od:
+    value: 2.6
+    unit: mm
+    source: 'S1 Fig. 8, scaled: tack tube outer diameter (about half the flange)'
+    uncertainty: +-0.5 mm
+  tube_bore:
+    value: 1.6
+    unit: mm
+    source: 'est.: round-tack bore; S1 says thin walled, so a 0.5 mm wall'
+    uncertainty: +-0.3 mm
+  tube_top:
+    value: 8.0
+    unit: mm
+    source: 'S1 Fig. 1, scaled: tube top about 3 mm above the bar top'
+    uncertainty: +-1.5 mm
+  flange_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: flange thickness'
+    uncertainty: +-0.3 mm
+plausible_features:
+- the whole scale, from an assumed 5 mm flange
+- 2 x 5 mm bar section with square edges; the flared end wings drawn as plain bar ends
+- tube bore 1.6 mm and flange thickness 0.8 mm
+pins_down:
+- 'layout: a polyline bar with a straight central segment, two upright hollow tacks on flanges, and flared ends
+  (S1 Figs. 1, 8)'
+- CoCrW (Co 62.4, Cr 27.5, W 8.1 wt%), Realizer SLM 50 at 55 W, 50 um layers (S1)
+still_guessed:
+- every length
+- the tack's inner profile and thread
+- build orientation and supports
+model:
+  bbox_mm:
+  - 34.6
+  - 11.7
+  - 8.0
+  volume_mm3: 438.5
+  valid_solid: true
+  mass_g_in_original_material: 3.8
+  mass_g_in_AlSi10Mg: 1.2
+  stl_triangles: 3860
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 34.6
+      - 11.7
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0347
+      up_axis: z
+      footprint_dia_mm: 34.6
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6012
+      up_axis: z
+      footprint_dia_mm: 34.6
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: realizer-slm50-cocrw-implant-bar.step
+  stl: realizer-slm50-cocrw-implant-bar.stl
+  render: render.png
+section_suggestion: the whole bar at full size (about 35 x 12 x 8 mm), on any FT-1 bed

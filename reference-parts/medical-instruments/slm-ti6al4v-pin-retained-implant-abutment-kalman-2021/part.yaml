@@ -1,0 +1,148 @@
+slug: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021
+part: SLM Ti-6Al-4V pin-retained implant abutment (novel AM abutment, in-vitro test on Straumann analogs)
+catalog_id: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021
+generated_utc: '2026-12-18T09:22:17Z'
+fidelity:
+  grade: D
+  reason: S1 states the three pins, the welded comparator's 6 mm x 1.5 mm cap and 0.60 mm pins, and shows the printed
+    abutment in one photo (Fig. 1B) and a diagram. The printed part's own sizes are not stated; they are read from
+    the photo taking its top as the comparator's 6 mm, which is an assumption, so the pin, flare and stem sizes
+    stay estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: In vitro assessment of a novel additive manufactured titanium implant abutment (J Clin Exp Dent 13(2):e99-e103)
+    org: Kalman L
+    date: '2021-02-01'
+    url: https://doi.org/10.4317/jced.57389
+    license: CC BY
+    used_for: 'Methods: the conventional abutment is a 6 mm diameter x 1.5 mm high Straumann regular neck closure
+      cap with 0.60 mm titanium dentine pins welded on; the novel abutment has three pin projections that retain
+      the temporary crown; the AM abutment is dental-grade Ti-6Al-4V by SLM, thread-tapped, heat treated and bead
+      blasted; the torque wrench sits in a receptacle on the abutment. Results: AM pins failed at 364 N on average
+      (welded pins 62.5 N); torque 49.9 Ncm. Fig. 1B photo of the printed abutment; Fig. 2 test diagrams (read 2026-12-18
+      from PMC''s open-access copy)'
+  S2:
+    title: Straumann Bone Level / Standard Plus regular neck implant (public product literature)
+    org: Institut Straumann AG
+    date: n.d.
+    url: https://www.straumann.com
+    license: copyrighted, cited only
+    used_for: regular neck platform class; used for the size of the threaded stem (est.)
+dimensions:
+  n_pins:
+    value: 3
+    unit: '-'
+    source: 'S1 Methods (stated): three pin projections retain the temporary crown'
+    uncertainty: exact
+  top_dia:
+    value: 6.0
+    unit: mm
+    source: S1 Methods (stated for the welded comparator's closure cap); taken as the printed abutment's top and
+      used as the scale for Fig. 1B
+    uncertainty: +-0.5 mm
+  funnel_h:
+    value: 2.0
+    unit: mm
+    source: est. from S1 Fig. 1B (scaled against the 6 mm top) and the funnel of Fig. 2; the comparator's cap is
+      1.5 mm high
+    uncertainty: +-0.5 mm
+  funnel_bottom:
+    value: 3.0
+    unit: mm
+    source: 'est. from S1 Fig. 1B: the flare narrows to about half the top'
+    uncertainty: +-0.5 mm
+  pin_dia:
+    value: 1.0
+    unit: mm
+    source: est. from S1 Fig. 1B (about 45 px against a 262 px top); the welded comparator's pins are 0.60 mm (stated)
+    uncertainty: +-0.3 mm
+  pin_len:
+    value: 5.5
+    unit: mm
+    source: 'est. from S1 Fig. 1B: the side pins stand about 5.5-6 mm above the rim'
+    uncertainty: +-1 mm
+  pin_circle:
+    value: 4.8
+    unit: mm
+    source: 'est. from S1 Fig. 1B: pins at the rim, 120 deg apart'
+    uncertainty: +-0.6 mm
+  stem_dia:
+    value: 2.0
+    unit: mm
+    source: 'est.: the printed and tapped thread that screws into the implant (S1 Fig. 1B shows a thread about a
+      third of the top''s width; M2-class, S2)'
+    uncertainty: +-0.3 mm
+  stem_len:
+    value: 4.5
+    unit: mm
+    source: est. from S1 Fig. 1B
+    uncertainty: +-1 mm
+  socket:
+    value: 1.25
+    unit: mm
+    source: 'est.: hex receptacle for the torque wrench (S1 mentions the receptacle; its form is not given)'
+    uncertainty: +-0.3 mm
+plausible_features:
+- the 6 mm top (the comparator's size)
+- the funnel height and the 2 mm stem
+- 1.0 mm pins 5.5 mm tall at the rim
+- the hex receptacle
+pins_down:
+- three pins (S1)
+- Ti-6Al-4V by SLM, then thread tapping, heat treatment and bead blasting (S1)
+- 'the layout: a flared top on a threaded stem, pins standing at the rim (S1 Fig. 1B, Fig. 2)'
+still_guessed:
+- all sizes of the printed part
+- the thread and the receptacle form
+model:
+  bbox_mm:
+  - 6.0
+  - 5.999
+  - 12.4
+  volume_mm3: 68.8
+  valid_solid: true
+  mass_g_in_original_material: 0.3
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 31136
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8337
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 6.0
+      - 12.4
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.5005
+      up_axis: y
+      footprint_dia_mm: 12.84
+      height_mm: 6.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.6196
+      up_axis: y
+      footprint_dia_mm: 12.84
+      height_mm: 6.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021.step
+  stl: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021.stl
+  render: render.png
+section_suggestion: the whole abutment at full size, about 6 x 6 x 12.5 mm, pins up

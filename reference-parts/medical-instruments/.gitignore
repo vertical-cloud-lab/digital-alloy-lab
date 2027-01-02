@@ -1,0 +1,8 @@
+# STEP and STL files are not committed (folder kept under ~100 MB); they go into the zip on the
+# draft release reference-parts-medical-instruments (see README.md).
+*.step
+*.stl
+*.STEP
+*.STL
+__pycache__/
+*.pyc

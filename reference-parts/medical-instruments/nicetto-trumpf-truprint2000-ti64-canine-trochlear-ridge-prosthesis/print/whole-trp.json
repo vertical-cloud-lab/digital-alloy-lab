@@ -1,0 +1,26 @@
+{
+ "slug": "nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis",
+ "piece": "whole-trp",
+ "scale": 1.0,
+ "tests": "the whole canine trochlear ridge prosthesis at full size, 18.5 x 11.3 x 2.0 mm lying on its side: a curved cap over a 0.75 mm press-fit plate with 17 holes of 0.7 mm on a 1.6 mm pitch (S1: plates 0.5-1 mm by dog size); the thin perforated plate and the hole sizes are the test",
+ "extent_mm": [
+  18.5,
+  11.3,
+  2.0
+ ],
+ "volume_mm3": 211.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.7 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

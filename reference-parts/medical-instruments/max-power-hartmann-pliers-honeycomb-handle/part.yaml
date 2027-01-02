@@ -1,0 +1,143 @@
+slug: max-power-hartmann-pliers-honeycomb-handle
+part: Hollow honeycomb handle for Hartmann pliers (ENT grasping forceps), binder-jet 17-4PH
+catalog_id: max-power-hartmann-pliers-honeycomb-handle
+generated_utc: '2026-12-18T11:28:22Z'
+fidelity:
+  grade: D
+  reason: 'Only S1''s text and one unscaled photo are known: a 17-4PH binder-jet handle with a honeycomb interior,
+    about 40 % lighter than a solid one, shaped as a finger ring on a straight arm. Every dimension (the finger-ring
+    and arm outline, the thickness, the skin, the cell size and web) is estimated from a conventional Hartmann forceps,
+    since the photo has no scale. The cell size is chosen to come near the stated 40 % saving (this model reaches
+    about 33 %), not measured.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: binder jet
+material: 17-4PH
+sources:
+  S1:
+    title: Max Power Life Sciences uses Binder Jetting for Hartmann pliers
+    org: Metal AM magazine
+    date: '2026-05-08'
+    url: https://www.metal-am.com/max-power-life-sciences-uses-binder-jetting-for-hartmann-pliers/
+    license: copyrighted, cited only
+    used_for: 'text and photo read on 2026-12-18 in the Wayback copy of 2026-05-18 (the live page blocks the runner):
+      handles in 17-4PH (tensile strength over 1,200 N/mm2) made by metal binder jetting, hollow with a honeycomb
+      interior, about 40 % lighter; the photo shows one handle, a closed finger ring on a straight arm that ends
+      in a thin tang with a small hole, with no scale'
+dimensions:
+  ring_od_x:
+    value: 34.0
+    unit: mm
+    source: 'est.: finger-ring outer width of a Hartmann forceps handle (conventional instrument)'
+    uncertainty: +-4 mm
+  ring_od_y:
+    value: 28.0
+    unit: mm
+    source: 'est.: finger-ring outer height'
+    uncertainty: +-4 mm
+  ring_id_x:
+    value: 24.0
+    unit: mm
+    source: 'est.: finger opening width'
+    uncertainty: +-3 mm
+  ring_id_y:
+    value: 18.0
+    unit: mm
+    source: 'est.: finger opening height'
+    uncertainty: +-3 mm
+  arm_len:
+    value: 60.0
+    unit: mm
+    source: 'est.: arm length from the ring to the box joint; forceps about 130 mm overall'
+    uncertainty: +-10 mm
+  arm_w_ring:
+    value: 10.0
+    unit: mm
+    source: 'est.: arm width at the ring'
+    uncertainty: +-2 mm
+  arm_w_joint:
+    value: 8.0
+    unit: mm
+    source: 'est.: arm width at the joint end'
+    uncertainty: +-2 mm
+  thick:
+    value: 7.0
+    unit: mm
+    source: 'est.: handle thickness'
+    uncertainty: +-1.5 mm
+  skin:
+    value: 1.2
+    unit: mm
+    source: 'est.: outer skin over the honeycomb (a hollow binder-jet handle needs 1 mm or more of skin for powder
+      removal and sintering)'
+    uncertainty: +-0.3 mm
+  cell:
+    value: 4.0
+    unit: mm
+    source: 'est.: honeycomb cell across flats, sized to give about 40 % less mass than solid (S1)'
+    uncertainty: +-1 mm
+  web:
+    value: 0.8
+    unit: mm
+    source: 'est.: honeycomb web thickness (binder-jet resolution, 0.8 mm)'
+    uncertainty: +-0.2 mm
+plausible_features:
+- the whole outline and its proportions
+- the 7 mm handle thickness
+- closed 1.2 mm skin and a flat-sided hexagonal honeycomb through the thickness
+- 'the arm ends square: the thin tang with a small hole that S1''s photo shows at the jaw end is left out'
+pins_down:
+- a hollow handle with a honeycomb interior in 17-4PH, made by binder jetting (S1)
+- 'the mass is about 40 % under a solid handle''s (S1): this model is about a third under a solid handle of the
+  same outline (about 4.6 cm3 against 6.8 cm3, est.), so its cells are a little heavy'
+still_guessed:
+- all dimensions
+- how the handle joins the jaw half
+- the cell pattern and any powder-escape holes
+- the build orientation
+model:
+  bbox_mm:
+  - 90.999
+  - 27.996
+  - 7.0
+  volume_mm3: 4571.2
+  valid_solid: true
+  mass_g_in_original_material: 35.7
+  mass_g_in_AlSi10Mg: 12.2
+  stl_triangles: 2156
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2133
+      up_axis: z
+      turn_deg: 16.0
+      footprint_mm:
+      - 89.01
+      - 38.48
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3927
+      up_axis: z
+      footprint_dia_mm: 91.17
+      height_mm: 7.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2281
+      up_axis: z
+      footprint_dia_mm: 91.17
+      height_mm: 7.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: max-power-hartmann-pliers-honeycomb-handle.step
+  stl: max-power-hartmann-pliers-honeycomb-handle.stl
+  render: render.png
+section_suggestion: 'the whole handle at full size: about 91 x 28 x 7 mm on the T3 plate'

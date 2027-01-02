@@ -1,0 +1,33 @@
+{
+ "slug": "ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism",
+ "piece": "segment-24bb-x3",
+ "scale": 3.0,
+ "tests": "the first 24 building blocks at 3x scale (7.7 mm across the flats, 10.2 mm corner to corner, 16.8 mm long) lying on their side in the paper's diamond orientation: 0.24 mm ring beams and 0.54 mm square wire holes, near FT-1's wall and hole lines, to test the design rather than the 80 um original",
+ "extent_mm": [
+  16.8,
+  7.7,
+  7.7
+ ],
+ "volume_mm3": 145.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.24 mm full size: near FT-1's resolution (< 0.4 mm, est.)",
+  "smallest channel/hole 0.54 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -0.01,
+  "x1": 5.6064,
+  "y0": -2.0,
+  "y1": 2.0,
+  "z0": -2.0,
+  "z1": 2.0
+ }
+}

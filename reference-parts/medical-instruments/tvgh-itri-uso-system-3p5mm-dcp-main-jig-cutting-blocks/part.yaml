@@ -1,0 +1,169 @@
+slug: tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks
+part: '3.5 mm DCP ulnar shortening osteotomy instrument set: main jig with K-wire towers and one cutting block (316
+  stainless steel, PBF)'
+catalog_id: tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks
+generated_utc: '2026-12-17T22:29:02Z'
+fidelity:
+  grade: C
+  reason: The jig plate, pin holes, slot width, septum, block footprint, 60 deg slope, drill hole size, DCP hole
+    pitch and K-wire size are stated in S1 (Fig. 2A concept drawing and text), but the part in the paper is the
+    5th version, whose own dimensions are not printed. The K-wire towers, the block seat, the block height and where
+    the drill guides sit are scaled or estimated from the Fig. 4 render. Not patient specific. The material is stated
+    as 316 stainless steel; 316L is used for the density.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: PBF (LPBF)
+material: 316L
+sources:
+  S1:
+    title: Development of a 3D-printed instrument for ulnar shortening osteotomy with a 3.5 mm dynamic compression
+      plate (3D Printing in Medicine 10:18)
+    org: Chen et al. (Taipei Veterans General Hospital, ITRI)
+    date: '2024'
+    url: https://doi.org/10.1186/s41205-024-00224-7
+    license: copyrighted, cited only (check the journal page; no figure reproduced)
+    used_for: Fig. 1 planning parameters, Fig. 2A dimensioned concept (jig 76 x 15.2 x 3.5 mm; slot block 15.2 x
+      17.6 mm, two 1.2 mm slots, 0.6 mm septum), Fig. 4 CAD of the 5th version, Fig. 6 printed set
+dimensions:
+  jig_len:
+    value: 76.0
+    unit: mm
+    source: 'S1 Fig. 2A (stated): 76 mm, equal to a 6-hole 3.5 mm DCP'
+    uncertainty: +-0.5 mm
+  jig_w:
+    value: 15.2
+    unit: mm
+    source: 'S1 Fig. 2A (stated): 15.2 mm'
+    uncertainty: +-0.2 mm
+  jig_t:
+    value: 3.5
+    unit: mm
+    source: 'S1 Fig. 2A (stated): 3.5 mm'
+    uncertainty: +-0.1 mm
+  pin_dia:
+    value: 2.0
+    unit: mm
+    source: 'S1 Fig. 2A (stated): 2 mm pin holes, 15 mm from each end'
+    uncertainty: +-0.1 mm
+  pin_off:
+    value: 15.0
+    unit: mm
+    source: 'S1 Fig. 2A (stated): pin holes 15 mm from each end'
+    uncertainty: +-0.5 mm
+  drill_dia:
+    value: 2.5
+    unit: mm
+    source: 'S1 Fig. 1 (stated): 2.5 mm drill hole through the plate-hole guides'
+    uncertainty: +-0.05 mm
+  hole_pitch:
+    value: 12.0
+    unit: mm
+    source: 'S1 text (stated): small DCP hole center distance 12 mm'
+    uncertainty: +-0.1 mm
+  block_w:
+    value: 15.2
+    unit: mm
+    source: S1 Fig. 2A (stated)
+    uncertainty: +-0.2 mm
+  block_l:
+    value: 17.6
+    unit: mm
+    source: S1 Fig. 2A (stated)
+    uncertainty: +-0.2 mm
+  slot_w:
+    value: 1.2
+    unit: mm
+    source: 'S1 Fig. 2A (stated): slots for the 1.2 mm saw blade (drawn 1.2 mm)'
+    uncertainty: +-0.05 mm
+  septum:
+    value: 0.6
+    unit: mm
+    source: 'S1 Fig. 2A (stated): 0.6 mm septum between the slots'
+    uncertainty: +-0.05 mm
+  slope_deg:
+    value: 60.0
+    unit: deg
+    source: 'S1 Fig. 1 (stated): osteotomy slope 60 deg'
+    uncertainty: +-1 deg
+  block_h:
+    value: 10.5
+    unit: mm
+    source: 'est.: height of the block seen against the jig in the Fig. 4 render'
+    uncertainty: +-3 mm
+  wire_dia:
+    value: 1.6
+    unit: mm
+    source: 'S1 text (stated): 1.6 mm K-wires'
+    uncertainty: +-0.05 mm
+  tower_h:
+    value: 7.0
+    unit: mm
+    source: 'est.: K-wire tower height from the Fig. 4 render (jig thickness 3.5 mm for scale)'
+    uncertainty: +-3 mm
+  tower_od:
+    value: 4.5
+    unit: mm
+    source: 'est.: wall around the 1.6 mm wire bore, from the render'
+    uncertainty: +-1 mm
+plausible_features:
+- the central block seat pocket (2.5 mm deep) and the four K-wire towers
+- the positions of the four 2.5 mm drill-guide holes (set by the 12 mm plate pitch)
+- block height 10.5 mm
+- the block drawn beside the jig, not seated (as printed, Fig. 6)
+- the saw slots drawn as straight slots, no entry chamfer
+pins_down:
+- main jig is 76 x 15.2 x 3.5 mm (a 6-hole DCP length); the block is 15.2 wide x 17.6 long (S1 Fig. 2A)
+- two 1.2 mm saw slots 0.6 mm apart on a 60 deg slope (S1)
+- 1.6 mm K-wires, 2.5 mm drill (S1)
+still_guessed:
+- tower and seat geometry of the 5th version
+- the second block's slot offsets
+- locking screw, K-wire guide and fixator (not modeled)
+- build orientation and supports (Fig. 5 shows parts on the plate)
+model:
+  bbox_mm:
+  - 76.0
+  - 36.4
+  - 10.5
+  volume_mm3: 6181.6
+  valid_solid: true
+  mass_g_in_original_material: 49.1
+  mass_g_in_AlSi10Mg: 16.5
+  stl_triangles: 7160
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0476
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 76.0
+      - 36.4
+      height_mm: 10.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4619
+      up_axis: z
+      footprint_dia_mm: 77.51
+      height_mm: 10.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2734
+      up_axis: y
+      footprint_dia_mm: 76.08
+      height_mm: 36.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks.step
+  stl: tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks.stl
+  render: render.png
+section_suggestion: the cutting block at full size (17.6 x 15.2 x 10.5 mm), or the whole jig plate lengthwise on
+  the T3 plate

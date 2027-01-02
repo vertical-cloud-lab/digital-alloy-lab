@@ -1,0 +1,27 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, 17-4PH, Ti-6Al-4V, CoCr and nickel
+alloys. To pick realistic test pieces, it is cataloging REAL metal parts made by additive manufacturing for medical
+instruments, dental prosthetics, orthodontics, prosthetic and other medical devices, and veterinary use (human
+implants are cataloged separately), LPBF first but also EBM, DED, binder jetting, micro-LPBF and others, and will
+make CAD reconstructions of each from public geometry (papers, patents, regulator filings, maker case studies, photos).
+
+For EVERY specific, named part or product you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the maker / brand / product name, and the device or clinical system it belongs to;
+2. its role in the larger system: what it does in the procedure or device and what it connects to;
+3. process, machine model, material (alloy grade and standard, e.g. ISO 22674 type, ASTM F75, F1537, F136, F3001,
+   F3184, F2924, 17-4PH, 316L, tungsten), and heat treatment / HIP / finishing (milling, polishing, porcelain firing);
+4. size, mass, build orientation, wall thicknesses and other dimensions, with numbers where published;
+5. what it replaced (casting, milling, machining, assembly) and the savings in cost, time, material or mass;
+6. requirements: loads (bite, grip, impaction), fatigue, corrosion, sterilization (autoclave cycles), biocompatibility
+   (ISO 10993), wear, fit accuracy (marginal or internal gap), X-ray attenuation, as applicable;
+7. regulation and qualification: FDA device class, product code and regulation number, 510(k) numbers where they
+   exist, CE / MDR class, ISO 13485, ISO 22674, ISO 9693, ISO 10993, ASTM F3001/F3184/F3213; measured data on the
+   part or its witness coupons (tensile, fatigue, fit, bond strength, CT/NDE) and clinical survival or outcomes;
+8. status (research prototype, clinical case, cleared or approved, in serial production) with dates and volumes;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (journal papers, patents, FDA 510(k) summaries, standards, maker statements). Say clearly
+when a number is not published. Use only published, de-identified clinical material. Be exhaustive: list as many
+distinct real parts as you can find, as a table first and then a short paragraph per part.
+
+Scope: dental prosthetics made by metal AM: single crowns and copings, fixed partial dentures (bridges), removable partial denture (RPD) frameworks and clasps, implant-supported bars and superstructures, custom implant abutments and titanium bases, post-and-cores, and maxillofacial obturator frameworks; CoCr (e.g. EOS CobaltChrome SP2, BEGO Wirobond C+, Renishaw, Dentsply Sirona), titanium (Ti-6Al-4V, CP-Ti) and precious alloys. Name the commercial products, machine makers and dental labs (e.g. EOS, Concept Laser / GE Mlab, Sisma MySint, BEGO Medifacturing, Dentsply Sirona, Straumann, Renishaw, 3D Systems, Dental Direkt, Prodways) and the clinical or in-vitro studies with measured dimensions (connector cross-sections, coping and framework thicknesses, clasp dimensions, bar sections). Leave out the endosseous dental implant fixture itself (covered elsewhere).

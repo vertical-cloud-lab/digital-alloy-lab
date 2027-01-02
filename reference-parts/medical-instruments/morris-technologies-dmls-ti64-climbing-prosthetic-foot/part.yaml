@@ -1,0 +1,123 @@
+slug: morris-technologies-dmls-ti64-climbing-prosthetic-foot
+part: DMLS Ti-6Al-4V climbing prosthetic foot (Morris Technologies / EOS; 'banana' shoe-shaped foot, 152.4 x 76.2
+  x 50.8 mm envelope)
+catalog_id: morris-technologies-dmls-ti64-climbing-prosthetic-foot
+generated_utc: '2026-12-17T22:51:53Z'
+fidelity:
+  grade: D
+  reason: S1 states the envelope (6 x 3 x 2 in), the alloy and the build time, and describes the shape in words
+    (climbing-shoe sole with a downturned toe). The outline, thickness, toe drop and any socket or pylon interface
+    are estimated; the printed photo was not scaled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 3D printing helps amputee climber ascend to new heights
+    org: Digital Engineering 24/7 (J. Newman, from EOS)
+    date: '2012-08-29'
+    url: https://www.digitalengineering247.com/article/3d-printing-helps-amputee-climber-ascend-to-new-heights
+    license: copyrighted, cited only
+    used_for: 'text: designed in CAD as ''the shape of an aggressive climbing shoe with a downturned toe, like a
+      banana''; no seams or nuts and bolts sticking out; commercial-grade Ti64 on an EOS DMLS machine at Morris
+      Technologies; 6 x 3 x 2 in. (152.4 x 76.2 x 50.8 mm); build about 40 h. Photo (not copied) shows the printed
+      foot'
+  S2:
+    title: 21 CFR 890.3420 External limb prosthetic component
+    org: eCFR / US FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-890.3420
+    license: US-gov public domain
+    used_for: classification (Class I)
+dimensions:
+  length:
+    value: 152.4
+    unit: mm
+    source: 'S1 text (stated): 6 in'
+    uncertainty: stated
+  width:
+    value: 76.2
+    unit: mm
+    source: 'S1 text (stated): 3 in'
+    uncertainty: stated
+  height:
+    value: 50.8
+    unit: mm
+    source: 'S1 text (stated): 2 in'
+    uncertainty: stated
+  toe_drop:
+    value: 14.0
+    unit: mm
+    source: 'est.: how far the toe tip sits below the heel''s underside (''downturned toe'', S1)'
+    uncertainty: +-8 mm
+  tip_thick:
+    value: 12.0
+    unit: mm
+    source: 'est.: thickness of the toe tip, enough to edge on a hold'
+    uncertainty: +-6 mm
+  heel_w:
+    value: 50.0
+    unit: mm
+    source: 'est.: heel width of a shoe-shaped sole'
+    uncertainty: +-10 mm
+  toe_w:
+    value: 38.0
+    unit: mm
+    source: 'est.: toe width'
+    uncertainty: +-10 mm
+plausible_features:
+- a solid, smooth body (the 40 h build suggests a solid or lightly hollowed part)
+- the side and plan outlines
+- no socket or pylon interface (S1 does not show how it attaches)
+pins_down:
+- a 152.4 x 76.2 x 50.8 mm Ti-6Al-4V foot with a downturned toe and no seams or protruding fasteners (S1)
+still_guessed:
+- how it attaches to the leg
+- the exact shape and wall or infill
+- the sole texture or rubber
+model:
+  bbox_mm:
+  - 152.4
+  - 76.2
+  - 50.8
+  volume_mm3: 184181.7
+  valid_solid: true
+  mass_g_in_original_material: 815.9
+  mass_g_in_AlSi10Mg: 491.8
+  stl_triangles: 202
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2165
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 152.4
+      - 76.2
+      height_mm: 50.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2294
+      up_axis: z
+      footprint_dia_mm: 156.06
+      height_mm: 50.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1333
+      up_axis: z
+      footprint_dia_mm: 156.06
+      height_mm: 50.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2294
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.229x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: morris-technologies-dmls-ti64-climbing-prosthetic-foot.step
+  stl: morris-technologies-dmls-ti64-climbing-prosthetic-foot.stl
+  render: render.png
+section_suggestion: the forefoot, a 47 x 47 mm cut across the ball, on the T3 plate at 11 mm height

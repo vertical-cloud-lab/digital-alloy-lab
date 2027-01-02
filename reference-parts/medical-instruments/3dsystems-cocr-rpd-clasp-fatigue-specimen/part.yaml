@@ -1,0 +1,128 @@
+slug: 3dsystems-cocr-rpd-clasp-fatigue-specimen
+part: Laser-sintered CoCr half-round dumbbell clasp-arm fatigue specimen (3D Systems ProX, Sint-Tech ST2724G)
+catalog_id: 3dsystems-cocr-rpd-clasp-fatigue-specimen
+generated_utc: '2026-12-18T03:52:51Z'
+fidelity:
+  grade: B
+  reason: 'S1''s Fig. 1 is a dimensioned drawing: 5 mm round grips, 15 mm from the grip''s end to the gauge, a 10
+    mm gauge and a half-round gauge section 2 mm wide and 1.25 mm tall. Only the second grip''s length (scaled from
+    the same drawing) and the transitions'' shape are estimated: B.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMP)
+material: CoCr
+sources:
+  S1:
+    title: Fatigue behavior of removable partial denture cast and laser-sintered cobalt-chromium (CoCr) and polyetheretherketone
+      (PEEK) clasp materials
+    org: Clin Exp Dent Res 8(6):1496-1504, DOI 10.1002/cre2.645 (PMC9760146)
+    date: '2022-08-08'
+    url: https://doi.org/10.1002/cre2.645
+    license: CC BY 4.0 (read from the PMC open-access copy; no figure reproduced)
+    used_for: 'Fig. 1 (''Shape and dimensions of dumbbell test specimens''): 5 mm grip diameter, 15 mm from the
+      grip''s end, 10 mm gauge length, half-round gauge section 2 mm wide and 1.25 mm tall. Methods: dumbbell ''according
+      to the dimension outlined in ISO 1143:2021'', center part half-round, 1.25 mm cross-sectional dimension; 3D
+      Systems ProX direct metal printer, Sint-Tech ST2724G CoCr powder; one end clamped in a cantilever jig, the
+      other deflected 0.25, 0.50 or 0.75 mm for up to 30,000 cycles'
+dimensions:
+  center_w:
+    value: 2.0
+    unit: mm
+    source: 'S1 fig. 1 (dimensioned): half-round gauge section 2 mm wide (flat side)'
+    uncertainty: +-0.05 mm
+  center_h:
+    value: 1.25
+    unit: mm
+    source: 'S1 fig. 1 (dimensioned) and Methods: half-round section 1.25 mm tall'
+    uncertainty: +-0.05 mm
+  center_len:
+    value: 10.0
+    unit: mm
+    source: 'S1 fig. 1 (dimensioned): 10 mm gauge length'
+    uncertainty: +-0.5 mm
+  grip_dia:
+    value: 5.0
+    unit: mm
+    source: 'S1 fig. 1 (dimensioned): 5 mm round grip'
+    uncertainty: +-0.1 mm
+  grip_a_to_gauge:
+    value: 15.0
+    unit: mm
+    source: 'S1 fig. 1 (dimensioned): 15 mm from the first grip''s end to the gauge (read as grip plus transition;
+      the drawing''s arrow is schematic)'
+    uncertainty: +-1.5 mm
+  transition:
+    value: 3.0
+    unit: mm
+    source: 'est.: length of each transition from the round grip to the half-round gauge (S1 fig. 1 shows short
+      smooth tapers, about a fifth of the 15 mm span)'
+    uncertainty: +-1.5 mm
+  grip_b_len:
+    value: 8.0
+    unit: mm
+    source: 'S1 fig. 1 (scaled from the 10 mm gauge arrow): the second grip is about 8 mm long'
+    uncertainty: +-3 mm
+  deflection:
+    value: 0.75
+    unit: mm
+    source: 'S1 (stated): largest test deflection, 0.75 mm (the most typical undercut depth); load case only, not
+      drawn'
+    uncertainty: exact
+plausible_features:
+- straight (ruled) 3 mm transitions from the round grip to the half-round gauge
+- the half-round drawn as a half-ellipse with its bounding box centered on the grip axis
+pins_down:
+- 5 mm round grips, 15 mm to the gauge, a 10 mm gauge (S1 fig. 1)
+- a uniform half-round gauge section 2 mm wide and 1.25 mm tall (S1 fig. 1 and Methods)
+- CoCr by DMP on a 3D Systems ProX (S1)
+still_guessed:
+- the second grip's length (scaled, about 8 mm)
+- the transitions' profile and length
+- where the half-round sits relative to the grip axis
+- build orientation (not stated)
+model:
+  bbox_mm:
+  - 36.0
+  - 5.0
+  - 4.96
+  volume_mm3: 463.6
+  valid_solid: true
+  mass_g_in_original_material: 3.8
+  mass_g_in_AlSi10Mg: 1.2
+  stl_triangles: 3784
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.2177
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 36.0
+      - 5.0
+      height_mm: 4.96
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9851
+      up_axis: y
+      footprint_dia_mm: 36.34
+      height_mm: 5.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5724
+      up_axis: y
+      footprint_dia_mm: 36.34
+      height_mm: 5.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: 3dsystems-cocr-rpd-clasp-fatigue-specimen.step
+  stl: 3dsystems-cocr-rpd-clasp-fatigue-specimen.stl
+  render: render.png
+section_suggestion: the whole specimen at full size, lying down on the T3 plate or across the D40 plate

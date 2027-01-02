@@ -1,0 +1,194 @@
+slug: bego-begopal-plus-slm-pfm-crown-bridge-alloy-k123929
+part: SLM CoCr crown and bridge framework (BegoPal+ powder, 510(k) K123929), typical upper posterior three-unit
+  bridge
+catalog_id: bego-begopal-plus-slm-pfm-crown-bridge-alloy-k123929
+generated_utc: '2026-12-17T22:42:15Z'
+fidelity:
+  grade: D
+  reason: 'K123929 (S1) names crown and bridge frameworks and SLM but contains no geometry at all. Every dimension
+    here is a mean tooth size (S3) or a typical design value (0.5 mm copings, about 7 mm2 connectors, 80 % preparation):
+    none is stated for this product. The model is a typical three-unit framework of this class, not the maker''s
+    design.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: K123929 BEGOPAL+ (palladium-containing CoCr powder for SLM; crown and bridge frameworks)
+    org: US FDA, via fda.innolitics.com
+    date: '2013-03-14'
+    url: https://fda.innolitics.com/device/K123929
+    license: US-gov public domain
+    used_for: indication (crown and bridge frameworks, 21 CFR 872.3710), SLM processing and compatible systems (EOSINT
+      M 270/M 280, SLM 125HL/250HL); no geometry
+  S2:
+    title: 'BEGO USA case study (German): DMLS dental restorations on EOSINT M 270'
+    org: EOS GmbH
+    date: 2017-11
+    url: https://www.eos.info/01_parts-and-applications/case_studies_applications_parts/_case_studies_pdf/de_cases/cs_m_medical_begousa_de.pdf
+    license: copyrighted, cited only
+    used_for: a CoCr three-unit bridge framework made by LPBF as the product's typical form
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (mean crown sizes)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2
+    license: copyrighted, cited only
+    used_for: mean crown widths and heights of the abutment and pontic teeth (also in _lib/dental.py)
+dimensions:
+  abut_a_md:
+    value: 7.0
+    unit: mm
+    source: 'S3 table (mean): first premolar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  abut_a_bl:
+    value: 9.0
+    unit: mm
+    source: 'S3 table (mean): first premolar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  abut_a_h:
+    value: 8.5
+    unit: mm
+    source: 'S3 table (mean): first premolar crown height'
+    uncertainty: +-0.5 mm
+  pontic_md:
+    value: 6.5
+    unit: mm
+    source: 'S3 table (mean): second premolar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  pontic_bl:
+    value: 9.0
+    unit: mm
+    source: 'S3 table (mean): second premolar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  pontic_h:
+    value: 8.5
+    unit: mm
+    source: 'S3 table (mean): second premolar crown height'
+    uncertainty: +-0.5 mm
+  abut_b_md:
+    value: 10.0
+    unit: mm
+    source: 'S3 table (mean): first molar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  abut_b_bl:
+    value: 11.0
+    unit: mm
+    source: 'S3 table (mean): first molar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  abut_b_h:
+    value: 7.5
+    unit: mm
+    source: 'S3 table (mean): first molar crown height'
+    uncertainty: +-0.5 mm
+  prep_frac:
+    value: 0.8
+    unit: ratio
+    source: 'est.: prepared abutment is about 80 % of the crown width at the cervical margin after axial reduction
+      (not stated)'
+    uncertainty: +-0.07
+  prep_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: usual 4-5 mm axial height of a crown preparation'
+    uncertainty: +-1 mm
+  taper:
+    value: 6.0
+    unit: deg
+    source: 'est.: usual 6 deg per-wall taper of a crown preparation'
+    uncertainty: +-2 deg
+  wall:
+    value: 0.5
+    unit: mm
+    source: 'est.: usual minimum metal thickness of an LPBF CoCr coping, 0.5 mm (the first-attempt catalog note
+      cites 0.5 mm copings for three-unit FDPs)'
+    uncertainty: +-0.1 mm
+  conn_area:
+    value: 7.0
+    unit: mm2
+    source: 'est.: usual minimum posterior connector cross-section, about 7 mm2 (catalog note)'
+    uncertainty: +-1.5 mm2
+  conn_h:
+    value: 3.4
+    unit: mm
+    source: 'est.: connector height (occluso-gingival), taller than wide as is usual'
+    uncertainty: +-0.5 mm
+  pontic_reduce:
+    value: 1.0
+    unit: mm
+    source: 'est.: the pontic substructure is the pontic crown reduced by this on each side to leave room for ceramic'
+    uncertainty: +-0.4 mm
+  ridge_lap:
+    value: 1.0
+    unit: mm
+    source: 'est.: lowest point of the pontic substructure above the cervical plane'
+    uncertainty: +-0.5 mm
+  embrasure:
+    value: 0.4
+    unit: mm
+    source: 'est.: gap between neighboring crowns'' outer surfaces at the contact'
+    uncertainty: +-0.3 mm
+  conn_w:
+    value: 2.62
+    unit: mm
+    source: 'derived: area / (pi/4 x height)'
+    uncertainty: +-0.4 mm
+plausible_features:
+- 'the whole framework shape: two copings (elliptical, lofted) joined by two elliptical connectors to a reduced
+  pontic substructure, in a straight row (a real bridge follows the arch curve)'
+- preparation size and taper, coping wall, connector size, pontic reduction
+pins_down:
+- a three-unit CoCr framework of mean-size upper first premolar, second premolar (pontic) and first molar teeth,
+  about 25 mm long and 11 mm wide (typical, S3); SLM processing of a CoCr powder (S1)
+still_guessed:
+- every dimension of the real product
+- the arch curvature, occlusal anatomy, margin design
+- the build orientation and supports
+model:
+  bbox_mm:
+  - 23.6
+  - 9.799
+  - 8.0
+  volume_mm3: 316.1
+  valid_solid: true
+  mass_g_in_original_material: 2.6
+  mass_g_in_AlSi10Mg: 0.8
+  stl_triangles: 79508
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 23.6
+      - 9.8
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.517
+      up_axis: z
+      footprint_dia_mm: 23.6
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8814
+      up_axis: z
+      footprint_dia_mm: 23.6
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: bego-begopal-plus-slm-pfm-crown-bridge-alloy-k123929.step
+  stl: bego-begopal-plus-slm-pfm-crown-bridge-alloy-k123929.stl
+  render: render.png
+section_suggestion: the whole bridge framework at full size (about 25 mm long) on the T3 plate

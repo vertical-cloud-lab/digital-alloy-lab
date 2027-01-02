@@ -1,0 +1,152 @@
+slug: ghent-univ-mr-compatible-multipinhole-tungsten-collimator
+part: Ghent University MR-compatible 20-pinhole SPECT collimator, SLM pure tungsten (70 x 52 x 16 mm)
+catalog_id: ghent-univ-mr-compatible-multipinhole-tungsten-collimator
+generated_utc: '2026-12-17T22:33:57Z'
+fidelity:
+  grade: D
+  reason: S1's abstract and a search snippet state the block (about 70 x 52 x 16 mm), the 20 pinholes and the 500
+    um aperture; the full text with the layout and channel profile is paywalled and was not read. The pinhole layout
+    (5 x 4), pitch, channel shape (a double cone opening to 4 mm on each face), channel tilt and the common focus
+    are estimates, so most of the geometry is estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: W
+sources:
+  S1:
+    title: Rapid additive manufacturing of MR compatible multipinhole collimators with selective laser melting of
+      tungsten powder (Deprez, Vandenberghe, Van Audenhaege, Van Vaerenbergh, Van Holen), Med Phys 40(1)
+    org: Ghent University
+    date: '2013-01-15'
+    url: https://doi.org/10.1118/1.4769122
+    license: copyrighted, cited only
+    used_for: 'abstract (via https://www.osti.gov/biblio/22099187): 20 pinholes (loftholes) of 500 um opening, about
+      16 mm thick, density 17.31 g/cm3, tested in a 7 T MRI; 70 x 52 mm from a search snippet of the paper'
+  S2:
+    title: Accuracy and density of pure tungsten collimators (JNM 2013 supplement abstract)
+    org: J Nucl Med 54 suppl 2:2165
+    date: '2013'
+    url: https://jnm.snmjournals.org/content/54/supplement_2/2165
+    license: copyrighted, cited only
+    used_for: 'refined version: mean aperture 509 um (range 457-542 um), 96.4 % density'
+  S3:
+    title: 21 CFR 892.1100 Scintillation (gamma) camera
+    org: eCFR / US FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-892.1100
+    license: US-gov public domain
+    used_for: classification
+dimensions:
+  length:
+    value: 70.0
+    unit: mm
+    source: 'S1 (search snippet of the paper): 70 x 52 mm'
+    uncertainty: +-5 %
+  width:
+    value: 52.0
+    unit: mm
+    source: 'S1 (search snippet of the paper): 70 x 52 mm'
+    uncertainty: +-5 %
+  thick:
+    value: 16.0
+    unit: mm
+    source: 'S1 abstract (stated, approximate): about 16 mm thick'
+    uncertainty: +-5 %
+  n_holes:
+    value: 20
+    unit: pinholes
+    source: S1 abstract (stated)
+    uncertainty: exact
+  aperture:
+    value: 0.5
+    unit: mm
+    source: 'S1 abstract (stated): 500 um opening (measured 0.464 +- 0.019 mm in S1; 0.509 mm in S2)'
+    uncertainty: +-0.03 mm
+  face_dia:
+    value: 4.0
+    unit: mm
+    source: 'est.: double-cone channel opening to 4 mm on each face (about 25 degrees full angle); the ''lofthole''
+      profile is not given in the abstract'
+    uncertainty: +-50 %
+  cols:
+    value: 5
+    unit: holes
+    source: 'est.: 5 columns x 4 rows for the 20 pinholes'
+    uncertainty: est.
+  rows:
+    value: 4
+    unit: holes
+    source: 'est.: 5 columns x 4 rows for the 20 pinholes'
+    uncertainty: est.
+  pitch_x:
+    value: 12.0
+    unit: mm
+    source: 'est.: spreads 5 columns over the 70 mm length'
+    uncertainty: +-30 %
+  pitch_y:
+    value: 11.0
+    unit: mm
+    source: 'est.: spreads 4 rows over the 52 mm width'
+    uncertainty: +-30 %
+  focus:
+    value: 60.0
+    unit: mm
+    source: 'est.: every channel aimed at one point 60 mm beyond the object-side face (a common field of view for
+      small-animal imaging)'
+    uncertainty: +-50 %
+plausible_features:
+- the 5 x 4 pinhole layout and its pitch
+- the double-cone channel with a 4 mm face opening
+- axes all converging on one point 60 mm from the face
+- a plain rectangular block with no mounting features, chamfers or labels
+pins_down:
+- pure tungsten SLM block, about 70 x 52 x 16 mm, 20 pinholes of 0.5 mm aperture, 17.31 g/cm3 (S1)
+still_guessed:
+- the layout, the channel profile (the 'lofthole'), the tilt angles, the mounting features
+model:
+  bbox_mm:
+  - 70.0
+  - 52.0
+  - 16.0
+  volume_mm3: 56503.1
+  valid_solid: true
+  mass_g_in_original_material: 1090.5
+  mass_g_in_AlSi10Mg: 150.9
+  stl_triangles: 15462
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 52.0
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4105
+      up_axis: z
+      footprint_dia_mm: 87.2
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2885
+      up_axis: y
+      footprint_dia_mm: 71.81
+      height_mm: 52.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6875
+  fine_features:
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.344 mm at 0.688 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.688x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ghent-univ-mr-compatible-multipinhole-tungsten-collimator.step
+  stl: ghent-univ-mr-compatible-multipinhole-tungsten-collimator.stl
+  render: render.png
+section_suggestion: 'the whole collimator at full size (70 x 52 mm needs the T3 plate''s 108 x 47 mm: it does not
+  fit the 47 mm depth; print a 70 x 40 mm strip, 11 mm tall)'

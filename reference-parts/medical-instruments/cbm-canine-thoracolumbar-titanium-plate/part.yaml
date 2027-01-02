@@ -1,0 +1,136 @@
+slug: cbm-canine-thoracolumbar-titanium-plate
+part: Patient-specific 3D-printed titanium thoracolumbar plate for dogs (Guirguis et al. 2024; representative mean-size
+  plate)
+catalog_id: cbm-canine-thoracolumbar-titanium-plate
+generated_utc: '2026-12-17T22:45:43Z'
+fidelity:
+  grade: D
+  reason: S1 states the screws (2.0 or 2.7 mm monocortical, 1.5 or 2.0 mm bits), the dorsal spinous-process holes,
+    lateral pedicle-screw holes, hemostat posts and a 2-4 vertebra span, but gives no plate dimensions and the plates
+    are different for each of the 11 dogs. The rail layout, span, thickness and hole positions are estimated on
+    a mean ~10 kg dog, so grade D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Retrospective analysis of custom 3D-printed drill guides and titanium plate use in spinal stabilization
+      of eleven dogs (Front Vet Sci 11:1491620)
+    org: Guirguis P, Asanovic I, Beggs DS, Long SN
+    date: '2024'
+    url: https://doi.org/10.3389/fvets.2024.1491620
+    license: CC BY (open access, PMC11695407); cited only, no figure reproduced
+    used_for: 'Methods: plates designed in CAD from the patient''s CT, printed in titanium; the dorsal part has
+      holes for 2.0 or 2.7 mm monocortical screws (with washers, 1.5 or 2.0 mm bit) in the spinous processes; the
+      lateral part carries pedicle screws with stackable drill guides; posts on the plate let curved hemostats hold
+      the guide; spans 2-4 vertebrae between T5 and L1'
+dimensions:
+  span:
+    value: 50.0
+    unit: mm
+    source: 'est.: three thoracic vertebrae of a ~10 kg dog (S1 states 2-4 vertebrae, T5-L1)'
+    uncertainty: +-40 %
+  rail_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: width for a 2.7 mm screw with a washer'
+    uncertainty: +-30 %
+  plate_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: thickness (not stated; thin enough to contour to the bone)'
+    uncertainty: +-50 %
+  side_off:
+    value: 13.0
+    unit: mm
+    source: 'est.: lateral rail offset from the midline, at the pedicles of a ~10 kg dog'
+    uncertainty: +-30 %
+  side_drop:
+    value: 9.0
+    unit: mm
+    source: 'est.: lateral rails sit below the dorsal rail (pedicle below spinous process)'
+    uncertainty: +-40 %
+  screw_small:
+    value: 2.0
+    unit: mm
+    source: 'S1 Methods (stated): 2.0 mm monocortical screws, 1.5 mm bit'
+    uncertainty: exact
+  screw_large:
+    value: 2.7
+    unit: mm
+    source: 'S1 Methods (stated): 2.7 mm monocortical screws, 2.0 mm bit'
+    uncertainty: exact
+  hole_dia:
+    value: 3.0
+    unit: mm
+    source: 'est.: 2.7 mm screw clearance (the larger of the two stated screws)'
+    uncertainty: +-0.3 mm
+  post_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: hemostat post (S1 states posts, no size)'
+    uncertainty: +-1.5 mm
+  post_h:
+    value: 6.0
+    unit: mm
+    source: 'est.: hemostat post height'
+    uncertainty: +-2 mm
+plausible_features:
+- three-vertebra span of 50 mm, 6 mm rails, 2 mm thickness
+- flat rails joined by straight sloping bridges; the real plate follows the CT surface of each spine
+- hole and post positions (one hole per vertebra per rail, two posts)
+- Ti-6Al-4V (S1 says titanium only)
+pins_down:
+- a dorsal rail with 2.0/2.7 mm screw holes, lateral pedicle-screw holes, hemostat posts (S1)
+still_guessed:
+- all dimensions
+- the contour
+- the alloy
+- which holes take which screw
+model:
+  bbox_mm:
+  - 50.0
+  - 32.0
+  - 12.01
+  volume_mm3: 2706.7
+  valid_solid: true
+  mass_g_in_original_material: 12.0
+  mass_g_in_AlSi10Mg: 7.2
+  stl_triangles: 7472
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9159
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 32.0
+      height_mm: 12.01
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6188
+      up_axis: z
+      footprint_dia_mm: 57.85
+      height_mm: 12.01
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4063
+      up_axis: y
+      footprint_dia_mm: 51.2
+      height_mm: 32.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9159
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.916x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: cbm-canine-thoracolumbar-titanium-plate.step
+  stl: cbm-canine-thoracolumbar-titanium-plate.stl
+  render: render.png
+section_suggestion: the whole plate at 0.9x on the T3 plate (it is 12 mm tall, T3 allows 11), or at full size with
+  the two posts and the bridges' ends trimmed to 11 mm

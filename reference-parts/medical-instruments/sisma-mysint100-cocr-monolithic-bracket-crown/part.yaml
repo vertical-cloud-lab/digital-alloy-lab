@@ -1,0 +1,193 @@
+slug: sisma-mysint100-cocr-monolithic-bracket-crown
+part: Monolithic SLM CoCr coping with integrated bracket (premolar) and buccal tube (molar), Sisma Mysint100 (Misir
+  et al. 2026; two standardized dies)
+catalog_id: sisma-mysint100-cocr-monolithic-bracket-crown
+generated_utc: '2026-12-17T22:41:35Z'
+fidelity:
+  grade: B
+  reason: 'the two dies (molar 6.33 x 8.015 x 10.15 mm, premolar 5 x 7.2 x 9.2 mm, 6 deg convergence, 1 mm chamfer)
+    and the 0.022 in slot are stated in S1; the copings follow the dies. Estimated: the coping thickness (0.5 mm),
+    cement space (0.05 mm), the bracket and tube outlines and sizes, their height on the crown, and the shape of
+    the dies'' sections (taken as ellipses).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'Mechanical Performance of a Monolithic 3D-Printed Orthodontic Bracket-Crown System: An In-Vitro Study
+      (Materials 19(8):1584)'
+    org: Misir SE, Gorgulu S, Ayyildiz S, Duran GS, Topsakal KG
+    date: '2026'
+    url: https://doi.org/10.3390/ma19081584
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods: standardized dies with 6 deg convergence and a 1 mm chamfer finish line, molar 6.33 x 8.015
+      x 10.15 mm and premolar 5 x 7.2 x 9.2 mm; Co-Cr copings with integrated brackets or tubes by SLM on a Sisma
+      Mysint100, Mediloy S-Co, 30 um layers, 125 W, built at 45 deg; comparison stainless brackets and tubes 0.022
+      in slot, Roth. Coping thickness, cement space and the integrated attachment''s size are not stated'
+dimensions:
+  pm_md:
+    value: 5.0
+    unit: mm
+    source: 'S1 Methods (stated): premolar die 5 mm (taken as mesiodistal, at the finish line)'
+    uncertainty: +-0.05 mm
+  pm_bl:
+    value: 7.2
+    unit: mm
+    source: 'S1 Methods (stated): premolar die 7.2 mm (buccolingual)'
+    uncertainty: +-0.05 mm
+  pm_h:
+    value: 9.2
+    unit: mm
+    source: 'S1 Methods (stated): premolar die height 9.2 mm'
+    uncertainty: +-0.05 mm
+  m_md:
+    value: 6.33
+    unit: mm
+    source: 'S1 Methods (stated): molar die 6.33 mm (mesiodistal)'
+    uncertainty: +-0.05 mm
+  m_bl:
+    value: 8.015
+    unit: mm
+    source: 'S1 Methods (stated): molar die 8.015 mm (buccolingual)'
+    uncertainty: +-0.05 mm
+  m_h:
+    value: 10.15
+    unit: mm
+    source: 'S1 Methods (stated): molar die height 10.15 mm'
+    uncertainty: +-0.05 mm
+  conv_half:
+    value: 3.0
+    unit: deg
+    source: 'S1 Methods (stated): 6 deg total convergence, 3 deg per wall'
+    uncertainty: +-0.5 deg
+  chamfer:
+    value: 1.0
+    unit: mm
+    source: 'S1 Methods (stated): 1 mm chamfer finish line (not drawn: the coping ends at the margin plane)'
+    uncertainty: +-0.1 mm
+  wall:
+    value: 0.5
+    unit: mm
+    source: 'est.: usual minimum metal-ceramic coping thickness (not stated in S1)'
+    uncertainty: +-0.2 mm
+  gap:
+    value: 0.05
+    unit: mm
+    source: 'est.: usual cement space (not stated in S1)'
+    uncertainty: +-0.03 mm
+  slot_h:
+    value: 0.559
+    unit: mm
+    source: 'S1 Methods (stated): 0.022 in slot of the comparison attachments (0.559 mm), assumed for the integrated
+      ones'
+    uncertainty: +-0.03 mm
+  slot_depth:
+    value: 1.4
+    unit: mm
+    source: 'est.: slot depth of a 0.022 in bracket'
+    uncertainty: +-0.3 mm
+  bkt_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: bracket mesiodistal width (typical premolar bracket)'
+    uncertainty: +-0.4 mm
+  bkt_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: bracket occlusogingival height'
+    uncertainty: +-0.4 mm
+  bkt_out:
+    value: 2.4
+    unit: mm
+    source: 'est.: bracket height off the crown surface (base to slot face)'
+    uncertainty: +-0.4 mm
+  tube_l:
+    value: 4.0
+    unit: mm
+    source: 'est.: buccal tube length (mesiodistal)'
+    uncertainty: +-0.5 mm
+  tube_hole_h:
+    value: 0.559
+    unit: mm
+    source: 'S1 (stated): 0.022 in slot tube, rectangular hole 0.559 mm tall'
+    uncertainty: +-0.03 mm
+  tube_hole_w:
+    value: 0.711
+    unit: mm
+    source: 'est.: 0.028 in, the usual width of a rectangular tube hole'
+    uncertainty: +-0.03 mm
+  tube_w:
+    value: 2.8
+    unit: mm
+    source: 'est.: tube outer size (width, height)'
+    uncertainty: +-0.4 mm
+  top_round:
+    value: 1.5
+    unit: mm
+    source: 'est.: rounded occlusal line angle of the die (not stated); 1.5 mm keeps the coping''s dome one piece'
+    uncertainty: +-0.7 mm
+  att_z:
+    value: 4.6
+    unit: mm
+    source: 'est.: attachment centered at about half the die height'
+    uncertainty: +-1.5 mm
+plausible_features:
+- dies as elliptical frustums (S1 gives only three dimensions per die)
+- a plain rectangular bracket body with a 0.559 mm slot, and a rectangular tube with a 0.559 x 0.711 mm hole, in
+  place of the real attachment outlines (tie wings, hook, base curvature)
+- the 1 mm chamfer not drawn (the coping ends at the margin plane)
+pins_down:
+- the two die sizes and 6 deg convergence that the copings sit on, and a 0.022 in slot (S1)
+- 'the build: Mysint100, Mediloy S-Co, 30 um layers, 45 deg orientation (S1)'
+still_guessed:
+- coping thickness and cement space
+- bracket/tube dimensions and position
+- the die cross-section shape
+model:
+  bbox_mm:
+  - 22.765
+  - 11.674
+  - 10.938
+  volume_mm3: 296.2
+  valid_solid: true
+  mass_g_in_original_material: 2.5
+  mass_g_in_AlSi10Mg: 0.8
+  stl_triangles: 48084
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0057
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 22.76
+      - 11.67
+      height_mm: 10.94
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3714
+      up_axis: z
+      footprint_dia_mm: 22.92
+      height_mm: 10.94
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.9074
+      up_axis: z
+      footprint_dia_mm: 22.92
+      height_mm: 10.94
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.559 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: sisma-mysint100-cocr-monolithic-bracket-crown.step
+  stl: sisma-mysint100-cocr-monolithic-bracket-crown.stl
+  render: render.png
+section_suggestion: the premolar coping with its bracket, about 6 x 10 x 9 mm, at full size on the D25 sleeve

@@ -1,0 +1,171 @@
+slug: dw-lingual-systems-win-slm-custom-lingual-bracket
+part: WIN-vSL lingual bracket with an SLM-built body, upper canine (DW Lingual Systems)
+catalog_id: dw-lingual-systems-win-slm-custom-lingual-bracket
+generated_utc: '2026-12-18T06:58:19Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the 0.018 in vertical slot and the features (curved occlusal wings, gingival hooks, a NiTi
+    clip, a flat build), S2 the laser-melted body, the re-milled slot and the welded base; no body or base size
+    is published. The bracket is drawn as a typical flat lingual bracket on a mean upper canine (S3), so D with
+    a stated slot. The material is drawn as 316L: S2 says only ''metal powder'', and the catalog row records a steel
+    alloy.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF) body
+material: 316L
+sources:
+  S1:
+    title: 'Angulationskontrolle pur: das neue selbstligierende WIN-Bracket (KN Kieferorthopaedie Nachrichten 09/22)'
+    org: ZWP online; figures by DW Lingual Systems and an orthodontic practice
+    date: '2022-09-12'
+    url: https://www.zwp-online.info/fachgebiete/kieferorthopaedie/multibandtechnik/angulationskontrolle-pur-das-neue-selbstligierende-win-bracket
+    license: copyrighted, cited only
+    used_for: 'the WIN-vSL bracket: a vertical slot of exactly 0.018 in held closed by a c-shaped superelastic NiTi
+      clip; bracket bodies made by selective laser melting; about 20 pre-individualized versions differing mainly
+      in width and in the inclination of the wings and hooks; the individual bracket information is programmed in
+      by a subtractive process, so the bracket stays as flat as the original WIN; curved occlusal wings behind which
+      a thin round wire can be laid, and gingival hooks; archwires from 0.012 in round to 0.016 x 0.024 in steel'
+  S2:
+    title: WIN lingual brackets (orthodontic practice information page)
+    org: madsen.de (German orthodontic practice)
+    date: ''
+    url: https://www.madsen.de/en/wp-json/wp/v2/pages/12743
+    license: copyrighted, cited only
+    used_for: the bracket body is laser-melted from metal powder, not cast; the slot is re-milled; the bodies are
+      welded to prefabricated bracket bases
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: 'mean maxillary canine crown: 7.5 mm mesiodistal, 8.0 mm labiolingual, 10.0 mm tall'
+dimensions:
+  slot_w:
+    value: 0.457
+    unit: mm
+    source: 'S1 (stated): the slot is exactly 0.018 in'
+    uncertainty: exact (design)
+  slot_d:
+    value: 0.635
+    unit: mm
+    source: 'est.: 0.025 in slot depth, the usual partner of a 0.018 in slot; S1''s largest wire is 0.016 x 0.024
+      in'
+    uncertainty: +-0.05 mm
+  pad_w:
+    value: 5.5
+    unit: mm
+    source: 'est.: base covers most of the canine''s lingual surface mesiodistally (7.5 mm crown, S3)'
+    uncertainty: +-1 mm
+  pad_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: base height from the cingulum toward the incisal third'
+    uncertainty: +-1 mm
+  pad_t:
+    value: 0.4
+    unit: mm
+    source: 'est.: prefabricated custom base thickness'
+    uncertainty: +-0.15 mm
+  pad_r:
+    value: 6.0
+    unit: mm
+    source: 'est.: radius of the lingual surface''s mesiodistal curvature the base follows'
+    uncertainty: +-2 mm
+  body_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: body width mesiodistally (S1: widths are pre-individualized)'
+    uncertainty: +-1 mm
+  body_h:
+    value: 2.8
+    unit: mm
+    source: 'est.: body height, gingival to occlusal'
+    uncertainty: +-0.5 mm
+  body_y:
+    value: 1.5
+    unit: mm
+    source: 'est.: body projection lingually from the base (''flat'', S1)'
+    uncertainty: +-0.5 mm
+  slot_y:
+    value: 0.45
+    unit: mm
+    source: 'est.: slot''s inner wall 0.45 mm from the base'
+    uncertainty: +-0.2 mm
+  wing_h:
+    value: 0.7
+    unit: mm
+    source: 'est.: curved occlusal wings stand 0.7 mm above the body and curl toward the tooth'
+    uncertainty: +-0.3 mm
+  hook_d:
+    value: 0.7
+    unit: mm
+    source: 'est.: gingival hook wire diameter'
+    uncertainty: +-0.2 mm
+  hook_l:
+    value: 1.4
+    unit: mm
+    source: 'est.: gingival hook length'
+    uncertainty: +-0.5 mm
+plausible_features:
+- 'which tooth: an upper canine, where S1''s cases show the vertical slot''s angulation control'
+- the base as a 5.5 x 5 x 0.4 mm shell curved to a 6 mm radius
+- the body (3.0 x 1.5 x 2.8 mm), the wing lip and the hook
+- the 0.025 in slot depth (S1 states only the 0.018 in width)
+pins_down:
+- a vertical slot of 0.018 in, opening occlusally, closed by a c-shaped superelastic NiTi clip (S1)
+- the body is laser-melted, the slot re-milled and the body welded to a prefabricated base (S1, S2)
+- curved occlusal wings and gingival hooks, and a flat overall build (S1)
+still_guessed:
+- the real body, wing and hook shapes (S1's fig. 1 shows the design without a scale)
+- the base outline, which follows each tooth
+- the clip (a separate NiTi part, not drawn)
+- the steel grade
+model:
+  bbox_mm:
+  - 5.5
+  - 3.037
+  - 5.3
+  volume_mm3: 24.1
+  valid_solid: true
+  mass_g_in_original_material: 0.2
+  mass_g_in_AlSi10Mg: 0.1
+  stl_triangles: 6351
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.6218
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 5.5
+      - 5.3
+      height_mm: 3.04
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 4.9388
+      up_axis: y
+      footprint_dia_mm: 6.77
+      height_mm: 3.04
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 3.0706
+      up_axis: y
+      footprint_dia_mm: 6.77
+      height_mm: 3.04
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.457 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: dw-lingual-systems-win-slm-custom-lingual-bracket.step
+  stl: dw-lingual-systems-win-slm-custom-lingual-bracket.stl
+  render: render.png
+section_suggestion: the whole bracket at full size (about 5.5 x 2.5 x 6 mm)

@@ -1,0 +1,164 @@
+slug: point-designs-point-digit-titanium-prosthetic-finger
+part: Point Digit passive ratcheting prosthetic finger (Point Designs; extended, 90 mm, honeycomb-filled phalanges)
+catalog_id: point-designs-point-digit-titanium-prosthetic-finger
+generated_utc: '2026-12-17T22:53:51Z'
+fidelity:
+  grade: D
+  reason: S1 states the 80-100 mm length range, the 45 g mass, the ten ratchet levels and the internal honeycomb,
+    but gives no drawing or cross-section. Width, thickness, phalanx lengths, wall, honeycomb cell and the base
+    are estimated. The ratchet, linkage, button and spring are not drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 'The Point Digit: a passive, ratcheting prosthetic finger manufactured using metal laser sintering technology
+      (MEC17)'
+    org: Segil J, Huddle S, Sliker L, Weir R
+    date: '2017'
+    url: https://www.unb.ca/ibme/_assets/documents/past-docs/MEC17-papers/segil-the-point-digit.pdf
+    license: copyrighted, cited only
+    used_for: 'abstract: purely mechanical finger, ten ratchet levels, 250 lb (1.1 kN) static load; most parts printed
+      on an EOS M270 in MS1 maraging steel (first version); internal honeycomb keeps strength and cuts weight; average
+      mass 45 g assembled; length scalable 80-100 mm; kinematic linkage couples the three joints; mounting bracket'
+  S2:
+    title: Partial hand prosthetics company scales manufacturing with help of 3D Systems
+    org: 3D Systems
+    date: n.d.
+    url: https://www.3dsystems.com/customer-stories/partial-hand-prosthetics-company-scales-manufacturing-help-3d-systems
+    license: copyrighted, cited only
+    used_for: later version printed in LaserForm Ti Gr23 (A) (Ti-6Al-4V ELI), 30 % lighter; photos (not copied)
+  S3:
+    title: 21 CFR 890.3420 External limb prosthetic component
+    org: eCFR / US FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-890.3420
+    license: US-gov public domain
+    used_for: classification (Class I)
+dimensions:
+  length:
+    value: 90.0
+    unit: mm
+    source: 'S1 (stated): scalable 80-100 mm; mid-range model'
+    uncertainty: range 80-100 mm
+  width:
+    value: 16.0
+    unit: mm
+    source: 'est.: adult finger width (the paper''s range covers 25-75th percentile male and 50-100th female finger
+      lengths)'
+    uncertainty: +-3 mm
+  thick:
+    value: 14.0
+    unit: mm
+    source: 'est.: finger thickness, dorsal to palmar'
+    uncertainty: +-3 mm
+  base_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: mounting-bracket end block (S1 mentions the bracket only)'
+    uncertainty: +-5 mm
+  prox_len:
+    value: 34.0
+    unit: mm
+    source: 'est.: anatomic proportions (proximal about 38 %, middle 25 %, distal 22 % of finger length)'
+    uncertainty: +-5 mm
+  mid_len:
+    value: 22.0
+    unit: mm
+    source: 'est.: anatomic proportions'
+    uncertainty: +-4 mm
+  dist_len:
+    value: 20.0
+    unit: mm
+    source: 'est.: anatomic proportions'
+    uncertainty: +-4 mm
+  joint_gap:
+    value: 2.0
+    unit: mm
+    source: 'est.: clearance at each joint'
+    uncertainty: +-1 mm
+  skin:
+    value: 1.2
+    unit: mm
+    source: 'est.: phalanx wall, a print-robust shell around the honeycomb'
+    uncertainty: +-0.5 mm
+  cell_ff:
+    value: 3.0
+    unit: mm
+    source: 'est.: honeycomb cell across flats (S1 says only ''internal honeycomb'')'
+    uncertainty: +-1.5 mm
+  cell_wall:
+    value: 0.7
+    unit: mm
+    source: 'est.: honeycomb septum'
+    uncertainty: +-0.3 mm
+  pin_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: joint pin bore (the pins and linkage are not drawn)'
+    uncertainty: +-0.5 mm
+  mass_stated:
+    value: 45.0
+    unit: g
+    source: 'S1 (stated): 45 g average fully assembled'
+    uncertainty: stated
+plausible_features:
+- a straight extended pose with plain rectangular phalanges
+- a hexagonal honeycomb at 3.0 mm cells
+- the base block and joint gaps
+- the phalanx length split
+- the part is drawn as one fused solid (the real finger is a pinned assembly)
+pins_down:
+- a finger 80-100 mm long with three phalanges, internal honeycomb and a mounting bracket (S1)
+- a mass target of 45 g assembled (S1)
+still_guessed:
+- every cross-section (the model weighs about 50 g in Ti-6Al-4V vs the stated 45 g assembled)
+- the ratchet and linkage geometry
+- the honeycomb cell
+- the bracket
+model:
+  bbox_mm:
+  - 90.0
+  - 16.0
+  - 14.0
+  volume_mm3: 11308.6
+  valid_solid: true
+  mass_g_in_original_material: 50.1
+  mass_g_in_AlSi10Mg: 30.2
+  stl_triangles: 2274
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 90.0
+      - 16.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3952
+      up_axis: y
+      footprint_dia_mm: 90.59
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2296
+      up_axis: y
+      footprint_dia_mm: 90.59
+      height_mm: 16.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7857
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.786x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: point-designs-point-digit-titanium-prosthetic-finger.step
+  stl: point-designs-point-digit-titanium-prosthetic-finger.stl
+  render: render.png
+section_suggestion: the 34 mm proximal phalanx at full size on the D40 plate, or the whole finger at 0.75x on T3

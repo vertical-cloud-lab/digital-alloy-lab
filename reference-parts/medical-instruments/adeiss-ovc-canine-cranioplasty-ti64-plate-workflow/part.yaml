@@ -1,0 +1,117 @@
+slug: adeiss-ovc-canine-cranioplasty-ti64-plate-workflow
+part: Patient-specific Ti-6Al-4V cranioplasty plate (Guelph OVC / ADEISS, Renishaw AM400; dog 1 sized)
+catalog_id: adeiss-ovc-canine-cranioplasty-ti64-plate-workflow
+generated_utc: '2026-12-18T03:01:12Z'
+fidelity:
+  grade: D
+  reason: 'stated (S1): Ti-6Al-4V, Renishaw AM400, 40 um layers, tumor 51 x 33 mm plus a 5 mm margin. Plate thickness,
+    skull curvature, screw holes and outline are estimated; the real plate follows each dog''s CT.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Schedule feasibility and workflow for additive manufacturing of titanium plates for cranioplasty in canine
+      skull tumors
+    org: James J, Oblak ML, zur Linden AR, James FMK, Phillips J et al.; University of Guelph OVC with ADEISS, BMC
+      Vet Res 16:180
+    date: '2020-06-06'
+    url: https://doi.org/10.1186/s12917-020-02343-1
+    license: CC BY 4.0
+    used_for: 'Ti-6Al-4V on a Renishaw AM400 at 40 um layers; 5 mm surgical margin; tumor sizes 28 x 33 x 51 mm
+      (dog 1), 35 x 25 x 32 mm (dog 2), 40 x 28 x 29 mm (dog 3); plate designed in ADEPT over each dog''s skull
+      (figures not scaled: the article text could not be fetched in this session, so the catalog notes were used)'
+dimensions:
+  defect_len:
+    value: 61.0
+    unit: mm
+    source: 'S1 (stated): tumor 51 mm + 2 x 5 mm margin (dog 1)'
+    uncertainty: +-15 %
+  defect_wid:
+    value: 43.0
+    unit: mm
+    source: 'S1 (stated): tumor 33 mm + 2 x 5 mm margin (dog 1)'
+    uncertainty: +-15 %
+  overlap:
+    value: 6.0
+    unit: mm
+    source: 'est.: rim of plate beyond the defect for screws'
+    uncertainty: +-3 mm
+  t:
+    value: 1.0
+    unit: mm
+    source: 'est.: plate thickness (not stated); thin CMF-plate class'
+    uncertainty: +-0.5 mm
+  R:
+    value: 42.0
+    unit: mm
+    source: 'est.: radius of the calvarium of a small-breed dog (spherical stand-in)'
+    uncertainty: +-25 %
+  n_holes:
+    value: 14
+    unit: count
+    source: 'est.: screw count around the rim'
+    uncertainty: +-4
+  hole_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: clearance for self-cutting 1.5-2.0 mm CMF screws, as for titanium mesh (S1 states the same screws
+      as mesh)'
+    uncertainty: +-0.4 mm
+plausible_features:
+- a spherical cap instead of the dog's real skull surface
+- an elliptic outline (real outlines follow the resection)
+- 14 rim holes at even spacing; 1.0 mm thickness
+pins_down:
+- defect size (tumor + 5 mm margin), Ti-6Al-4V, AM400, 40 um layers (S1)
+still_guessed:
+- plate thickness
+- skull radius
+- hole count and size
+- outline shape
+model:
+  bbox_mm:
+  - 73.0
+  - 54.998
+  - 23.325
+  volume_mm3: 3844.3
+  valid_solid: true
+  mass_g_in_original_material: 17.0
+  mass_g_in_AlSi10Mg: 10.3
+  stl_triangles: 14316
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4716
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 73.0
+      - 55.0
+      height_mm: 23.33
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4904
+      up_axis: z
+      footprint_dia_mm: 73.0
+      height_mm: 23.33
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2849
+      up_axis: z
+      footprint_dia_mm: 73.0
+      height_mm: 23.33
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4904
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.49x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: adeiss-ovc-canine-cranioplasty-ti64-plate-workflow.step
+  stl: adeiss-ovc-canine-cranioplasty-ti64-plate-workflow.stl
+  render: render.png
+section_suggestion: the whole plate, about 73 x 55 mm in plan, if printed at a reduced scale; or its caudal half

@@ -1,0 +1,171 @@
+slug: smile-graf-remanium-star-cocr-transpalatal-arch
+part: Laser-melted Remanium Star CoCr transpalatal arch with palatal bonding pads (Graf 2017)
+catalog_id: smile-graf-remanium-star-cocr-transpalatal-arch
+generated_utc: '2026-12-18T02:58:09Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the layout (palatal-only bonding sites on the first molars, one connector between them, de-bonding
+    buttons) and the alloy and process, and shows the appliance in figs. 12-16, but gives no size and no scale.
+    The connector and pad sizes are the same group''s 2018 values (S2), the arch is a mean maxillary arch (S3 sizes)
+    and the connector''s course is estimated: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting)
+material: CoCr
+sources:
+  S1:
+    title: Direct printed metal devices - the next level of computer-aided design and computer-aided manufacturing
+      applications in the orthodontic care (APOS Trends Orthod 7(6):253-259)
+    org: Graf S
+    date: '2017'
+    url: https://doi.org/10.4103/apos.apos_115_17
+    license: CC BY-NC-SA 3.0 (cited only; no figure reproduced)
+    used_for: 'Clinical application, trans palatal arch, figs. 12-16: the bonding site on the molars is designed
+      ''not completely circular, but only palatal'', allowing an immediate start of fixed treatment; part or all
+      of the connector may be replaced by a springy (NiTi) wire, or the TPA laser sintered in Rematitan with a longer
+      connector. Materials and methods: Trios 2 scan, 3Shape appliance designer, Concept Laser, Remanium Star CL
+      (Co 60.5, Cr 28, W 9, Si 1.5 wt%; yield 635 MPa, UTS 1030 MPa, E 230 GPa, 8.6 g/cm3), cleaned of powder and
+      polished, bonding sites sandblasted; ''no undercut below the equator of the tooth''; a thinner section on
+      the molar band as an ''emergency exit'' and small de-bonding spikes or buttons'
+  S2:
+    title: CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances (Am J Orthod
+      Dentofacial Orthop 154(6):877-882)
+    org: Graf S, Vasudavan S, Wilmes B
+    date: '2018'
+    url: https://doi.org/10.1016/j.ajodo.2018.07.013
+    license: copyrighted, cited only
+    used_for: 'same group and process: 1.2 mm connecting wires, 0.7 mm molar ring, 0.05 mm bonding space; used as
+      the analog for the sizes S1 does not state'
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: 'mean maxillary crown sizes (MAX_TEETH in _lib/dental.py): first molar 10.0 mm mesiodistal, 11.0 mm
+      buccolingual, 7.5 mm tall'
+dimensions:
+  wire_dia:
+    value: 1.2
+    unit: mm
+    source: 'S2 Methods (stated for the same group''s printed appliance): connecting wires 1.2 mm; S1 gives no connector
+      size'
+    uncertainty: +-0.3 mm
+  pad_t:
+    value: 0.7
+    unit: mm
+    source: 'S2 Methods (stated for the same group''s printed appliance): ring 0.7 mm thick; used for the palatal
+      pad'
+    uncertainty: +-0.2 mm
+  bond_gap:
+    value: 0.05
+    unit: mm
+    source: 'S2 (stated for the same group''s appliance): 0.05 mm bonding space'
+    uncertainty: +-0.02 mm
+  pad_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: pad height, occlusal to gingival, on the palatal surface above the height of contour (S1: no
+      undercut below the equator)'
+    uncertainty: +-1.0 mm
+  pad_z0:
+    value: 1.5
+    unit: mm
+    source: 'est.: pad''s occlusal edge 1.5 mm from the occlusal plane, clear of the palatal cusps'' tips'
+    uncertainty: +-0.7 mm
+  pad_keep:
+    value: 0.5
+    unit: ratio
+    source: 'S1 (stated): palatal only; drawn as the palatal half of a ring (mesiopalatal to distopalatal line angle)'
+    uncertainty: +-0.1
+  button_dia:
+    value: 1.2
+    unit: mm
+    source: 'est.: S1 names de-bonding buttons, no size; a 1.2 mm dome on each pad'
+    uncertainty: +-0.5 mm
+  arch_w:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean maxillary arch across the tooth centers (S3 sizes on the same arch as the hyrax reconstruction,
+      unscaled for this permanent-dentition case)'
+    uncertainty: +-4 mm
+  arch_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean maxillary arch depth, incisors to the end of the arch'
+    uncertainty: +-3 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent (rounder front than a parabola)'
+    uncertainty: +-0.3
+  vault_z:
+    value: 15.0
+    unit: mm
+    source: 'est.: palatal vault about 15 mm above the occlusal plane at the first molars'
+    uncertainty: +-2 mm
+  clearance:
+    value: 2.0
+    unit: mm
+    source: 'est.: connector stands about 2 mm off the palatal mucosa, as a usual TPA'
+    uncertainty: +-1 mm
+plausible_features:
+- the connector as a plain 1.2 mm bar about 2 mm off the vault (a usual TPA; no loop is drawn since S1 describes
+  none)
+- the pads as the palatal half of a 0.7 mm ring, 4 mm tall
+- one 1.2 mm de-bonding button per pad
+- the mean maxillary arch and a 15 mm vault height
+pins_down:
+- 'a one-piece printed TPA: palatal-only bonded pads on both upper first molars joined by one connector across the
+  palate (S1)'
+- Remanium Star CL CoCr, laser melted on a Concept Laser machine, polished, bonding faces sandblasted (S1)
+still_guessed:
+- the patient's arch, molar size and palatal vault
+- the connector's diameter and course
+- pad height and outline
+- the button's size and place
+model:
+  bbox_mm:
+  - 55.194
+  - 11.23
+  - 11.594
+  volume_mm3: 151.2
+  valid_solid: true
+  mass_g_in_original_material: 1.3
+  mass_g_in_AlSi10Mg: 0.4
+  stl_triangles: 15663
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9795
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 55.19
+      - 11.59
+      height_mm: 11.23
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6486
+      up_axis: z
+      footprint_dia_mm: 55.19
+      height_mm: 11.59
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3769
+      up_axis: z
+      footprint_dia_mm: 55.19
+      height_mm: 11.59
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9795
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.98x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: smile-graf-remanium-star-cocr-transpalatal-arch.step
+  stl: smile-graf-remanium-star-cocr-transpalatal-arch.stl
+  render: render.png
+section_suggestion: one pad with the first 15 mm of connector at full size (about 12 x 15 x 8 mm), on the D40 plate

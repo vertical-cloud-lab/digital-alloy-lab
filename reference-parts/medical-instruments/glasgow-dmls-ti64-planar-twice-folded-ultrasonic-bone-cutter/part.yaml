@@ -1,0 +1,173 @@
+slug: glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter
+part: DMLS Ti-6Al-4V planar twice-folded front mass of a miniature ultrasonic bone cutter (Cleary et al. 2021)
+catalog_id: glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter
+generated_utc: '2026-12-18T03:28:31Z'
+fidelity:
+  grade: C
+  reason: 'S1 states the device''s envelope (10 mm diameter, 55 mm long), the front mass''s length (26.5 mm), the
+    0.5 mm gaps between the pillars and the ring sizes, and its Fig. 4 photo shows the layout: a round flange, a
+    flat plate cut by nested slots into folded pillars, and a chisel blade out of the central pillar. The flange,
+    plate and blade lengths are scaled from that photo using the four 2 mm rings; the plate''s thickness and the
+    pillar widths are estimates: C.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF), EOS M280
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Incorporating direct metal laser sintered complex shaped Ti-6Al-4V components in ultrasonic surgical
+      devices
+    org: J Acoust Soc Am 150(3):2163-2173 (Cleary R, Li X, Lucas M), DOI 10.1121/10.0006379
+    date: 2021-09
+    url: https://eprints.gla.ac.uk/245439/2/245439.pdf
+    license: CC BY 4.0
+    used_for: 'Fig. 4 photos of MA and DMLS folded devices; Fig. 8 surface; Fig. 11 cracks; Tables II-III. Text:
+      a cutting device 10 mm in diameter and 55 mm long; four 10 mm x 2 mm PIC-181 rings; back and front masses
+      19.5 and 26.5 mm long; 0.5 mm gaps between the pillars of the planar, twice-folded front mass; the central
+      pillar tapers to a chisel-shaped tip; DMLS on an EOS M280 (Protolabs, UK), axial build direction, 30 um layers;
+      L1 mode close to 20 kHz; the DMLS front mass cracked at the curved gap surfaces'
+dimensions:
+  env_dia:
+    value: 10.0
+    unit: mm
+    source: 'S1 (stated): a cutting device of 10 mm in diameter'
+    uncertainty: exact
+  front_len:
+    value: 26.5
+    unit: mm
+    source: 'S1 (stated): front mass 26.5 mm long'
+    uncertainty: +-0.2 mm
+  gap:
+    value: 0.5
+    unit: mm
+    source: 'S1 (stated): 0.5 mm gaps between the pillars'
+    uncertainty: +-0.05 mm
+  flange_len:
+    value: 4.0
+    unit: mm
+    source: 'S1 fig. 4 (scaled from the four 2 mm rings): round flange between the stack and the plate'
+    uncertainty: +-1 mm
+  plate_len:
+    value: 13.0
+    unit: mm
+    source: 'S1 fig. 4 (scaled): slotted plate length'
+    uncertainty: +-2 mm
+  plate_w:
+    value: 9.0
+    unit: mm
+    source: 'est.: plate width, kept inside the 10 mm envelope with its thickness (S1 fig. 4 shows it about as wide
+      as the flange)'
+    uncertainty: +-0.5 mm
+  plate_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness (S1 fig. 4: a thick flat plate); 9 x 4 mm fits the 10 mm circle'
+    uncertainty: +-1 mm
+  outer_w:
+    value: 1.0
+    unit: mm
+    source: 'est.: outer and middle pillar width (five pillars and four 0.5 mm gaps across 9 mm)'
+    uncertainty: +-0.3 mm
+  central_w:
+    value: 3.0
+    unit: mm
+    source: 'S1 fig. 4 (scaled): the central pillar is about as wide as the blade it becomes'
+    uncertainty: +-0.7 mm
+  cross_len:
+    value: 1.5
+    unit: mm
+    source: 'est.: length of the cross-members joining the pillars at each fold'
+    uncertainty: +-0.5 mm
+  blade_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: blade thickness (S1 fig. 4: much thinner than the plate)'
+    uncertainty: +-0.5 mm
+  taper_len:
+    value: 2.0
+    unit: mm
+    source: 'est.: the central pillar tapers from the plate''s thickness to the blade''s over 2 mm'
+    uncertainty: +-1 mm
+  bevel_len:
+    value: 2.5
+    unit: mm
+    source: 'est.: chisel bevel length at the tip'
+    uncertainty: +-1 mm
+  edge_t:
+    value: 0.2
+    unit: mm
+    source: 'est.: thickness left at the chisel''s edge'
+    uncertainty: +-0.1 mm
+  bolt_hole:
+    value: 2.5
+    unit: mm
+    source: 'est.: tapped hole for an M3 pre-stress bolt (M3 tap drill); bolt size not stated for this device (the
+      needle used M5 with 20 mm rings)'
+    uncertainty: +-0.5 mm
+  bolt_depth:
+    value: 3.5
+    unit: mm
+    source: 'est.: depth of the tapped hole, kept inside the flange'
+    uncertainty: +-1 mm
+plausible_features:
+- five pillars (outer, middle, central) with the 0.5 mm gaps between them, joined at the two folds by 1.5 mm cross-members
+- a 9 x 4 mm plate inside the 10 mm envelope
+- a single-bevel chisel with a 0.2 mm edge
+- an M3 tapped hole for the pre-stress bolt
+pins_down:
+- the 10 mm x 55 mm device and the 26.5 mm front mass (S1)
+- 0.5 mm gaps between the pillars, the feature that cracked in the DMLS part (S1)
+- 'the layout: flange, slotted plate, chisel blade from the central pillar (S1 fig. 4)'
+still_guessed:
+- the plate's thickness and the pillars' widths
+- the exact slot path at the folds and its corner radii (the cracks started at the curved gap surfaces)
+- the blade's thickness and bevel
+- the bolt size
+model:
+  bbox_mm:
+  - 26.5
+  - 10.0
+  - 10.0
+  volume_mm3: 710.3
+  valid_solid: true
+  mass_g_in_original_material: 3.1
+  mass_g_in_AlSi10Mg: 1.9
+  stl_triangles: 780
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 26.5
+      - 10.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3036
+      up_axis: y
+      footprint_dia_mm: 27.46
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7574
+      up_axis: y
+      footprint_dia_mm: 27.46
+      height_mm: 10.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter.step
+  stl: glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter.stl
+  render: render.png
+section_suggestion: the whole front mass (26.5 x 10 x 10 mm) at full size on the T3 plate, lying on its side; or
+  the slotted plate alone on the D25 sleeve, standing as built (axial)

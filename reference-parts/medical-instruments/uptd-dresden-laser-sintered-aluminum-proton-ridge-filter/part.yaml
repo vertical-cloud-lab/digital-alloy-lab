@@ -1,0 +1,142 @@
+slug: uptd-dresden-laser-sintered-aluminum-proton-ridge-filter
+part: Laser-sintered aluminum ridge filter, 24 ridges x 50 steps, for the double-scattering proton nozzle at University
+  Proton Therapy Dresden (OncoRay / HZDR)
+catalog_id: uptd-dresden-laser-sintered-aluminum-proton-ridge-filter
+generated_utc: '2026-12-18T07:35:12Z'
+fidelity:
+  grade: B
+  reason: S1 states the ridged area (120 x 120 mm), the 3.0 mm base, the maximum ridge thickness (13.4 mm measured),
+    the ridge count and width (24 x 5 mm) and the 50 steps; the step profile is digitized from S1's plot of a single
+    ridge (fig. 2(b)). The end margins are scaled from the CT image (fig. 2(a)) and the mounting holes are estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Design and implementation of a robust and cost-effective double-scattering system at a horizontal proton
+      beamline (JINST 11 (2016) T11001)
+    org: Helmbrecht, Baumann, Enghardt, Fiedler, Krause, Luehr (OncoRay / HZDR / University Proton Therapy Dresden)
+    date: '2016'
+    url: https://doi.org/10.1088/1748-0221/11/11/T11001
+    license: copyrighted; read in HZDR's open manuscript copy (https://www.hzdr.de/publications/Publ-23691)
+    used_for: 'sec. 2.3: 24 ridges each 5 mm wide, maximal height 13.73 mm, 50 steps per ridge with widths proportional
+      to the Bragg-peak weights; aluminum (2.7 g/cm3) by selective laser sintering at techno-plastic (Sulzfeld);
+      table A.3: area 120 x 120 mm2, base 3.0 mm, maximum ridge thickness 13.4 mm (measured); fig. 2(a) CT image
+      with a 5 cm scale bar; fig. 2(b) water-equivalent thickness of a single ridge'
+dimensions:
+  n_ridges:
+    value: 24
+    unit: '-'
+    source: S1 sec. 2.3 and table A.3 (stated)
+    uncertainty: exact
+  ridge_w:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 2.3 (stated): each ridge 5 mm wide'
+    uncertainty: design
+  area:
+    value: 120.0
+    unit: mm
+    source: 'S1 table A.3 (measured): 120 x 120 mm2 (= 24 x 5 mm across the ridges)'
+    uncertainty: measured
+  base:
+    value: 3.0
+    unit: mm
+    source: 'S1 table A.3 (measured): thickness of base 3.0 mm'
+    uncertainty: measured
+  ridge_h:
+    value: 13.4
+    unit: mm
+    source: 'S1 table A.3 (measured): maximum ridge thickness 13.4 mm (design 13.73 mm, sec. 2.3)'
+    uncertainty: -0.33 mm vs design
+  n_steps:
+    value: 50
+    unit: '-'
+    source: 'S1 sec. 2.3 (stated): a ridge is divided in 50 steps'
+    uncertainty: exact
+  foot_half:
+    value: 2.104
+    unit: mm
+    source: 'S1 fig. 2(b), digitized: ridge foot at +-2.10 mm, leaving 0.8 mm flat between ridges'
+    uncertainty: +-0.02 mm
+  tip_half:
+    value: 0.05
+    unit: mm
+    source: S1 fig. 2(b) narrows to about 0.04 mm at the crest; floored at 0.1 mm wide here (model choice; a laser-sintered
+      crest is rounded at about that size)
+    uncertainty: model choice
+  margin:
+    value: 10.0
+    unit: mm
+    source: 'S1 fig. 2(a), scaled from the 5 cm bar: plain margins about 10 mm wide at both ends (overall about
+      140 mm)'
+    uncertainty: +-1 mm
+  hole:
+    value: 3.4
+    unit: mm
+    source: 'est.: four countersunk M3 clearance holes in the margins, as seen in S1 fig. 2(a)'
+    uncertainty: +-0.5 mm
+  hole_inset:
+    value: 6.0
+    unit: mm
+    source: 'est.: S1 fig. 2(a), holes near the corners of the margins'
+    uncertainty: +-2 mm
+plausible_features:
+- four countersunk M3 holes in the end margins
+- end margins about 10 mm wide (fig. 2(a))
+- aluminum alloy drawn as AlSi10Mg (S1 says aluminum at 2.7 g/cm3)
+- crest floored at 0.1 mm wide
+pins_down:
+- 24 ridges on a 5 mm pitch over 120 x 120 mm, 3.0 mm base, 13.4 mm maximum ridge (S1 table A.3)
+- 50 steps per ridge, widths from the Bragg-peak weights, digitized from S1 fig. 2(b)
+- aluminum by selective laser sintering at techno-plastic, Sulzfeld (S1 sec. 2.3)
+still_guessed:
+- mounting holes and margin details
+- alloy (only 'aluminum' and 2.7 g/cm3 are given)
+model:
+  bbox_mm:
+  - 140.0
+  - 120.0
+  - 16.4
+  volume_mm3: 105650.0
+  valid_solid: true
+  mass_g_in_original_material: 282.1
+  mass_g_in_AlSi10Mg: 282.1
+  stl_triangles: 20868
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3917
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 140.0
+      - 120.0
+      height_mm: 16.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1942
+      up_axis: z
+      footprint_dia_mm: 184.39
+      height_mm: 16.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.125
+      up_axis: y
+      footprint_dia_mm: 140.03
+      height_mm: 120.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3917
+  fine_features:
+  - 'smallest wall 0.1 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest wall 0.0392 mm at 0.392 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.392x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: uptd-dresden-laser-sintered-aluminum-proton-ridge-filter.step
+  stl: uptd-dresden-laser-sintered-aluminum-proton-ridge-filter.stl
+  render: render.png
+section_suggestion: a 10 x 60 mm strip of two ridges, printed lying on its side on the T3 plate (10 mm tall)

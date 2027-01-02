@@ -1,0 +1,30 @@
+{
+ "slug": "rita-leibinger-tta-rapid-cpti-porous-cage",
+ "piece": "proximal-14mm",
+ "scale": 1.0,
+ "tests": "the proximal 14 mm of the 9/16 TTA cage at full size, standing on its cut face: the full-width cap, two rows of slotted ears, the upper window and the lattice; strut size and pore clearing are the tests (the lattice is representative); the whole cage is 24 mm tall, too tall for FT-1 at full size",
+ "extent_mm": [
+  20.0,
+  16.0,
+  14.0
+ ],
+ "volume_mm3": 690.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -11.0,
+  "x1": 11.0,
+  "y0": -1.0,
+  "y1": 17.0,
+  "z0": 9.86,
+  "z1": 24.86
+ }
+}

@@ -1,0 +1,184 @@
+slug: tudelft-bite-printed-2dof-laparoscopic-gripper
+part: Jaw (gripper 1) of an SLM 2-DOF laparoscopic gripper with a sinusoidal helical gear and an open cable guide,
+  5 mm (TU Delft thesis on designing for mass finishing)
+catalog_id: tudelft-bite-printed-2dof-laparoscopic-gripper
+generated_utc: '2026-12-18T09:19:23Z'
+fidelity:
+  grade: B
+  reason: The thesis' Appendix E has a dimensioned drawing of this jaw (gripper 1) and of the gear and cable guide
+    it uses, and the model follows those dimensions. The egg-shaped cable guide, the channel wall under it and the
+    center of the R4.50 arc are dimensioned by radii without located centers, so they were traced from the drawing
+    (+-0.05 mm). The 0.2 mm inside radius of the cable path and edge breaks are left out. It is one of the instrument's
+    printed parts; the center bodies, shaft and handle are not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF), then centrifugal disc mass finishing
+material: 316L stainless steel
+sources:
+  S1:
+    title: 'Designing for Post-Processing: A Case Study of a 3D Printed Surgical Instrument'
+    org: Bruins M, TU Delft MSc thesis
+    date: '2021-02-11'
+    url: https://resolver.tudelft.nl/uuid:7c2e5cc4-abf4-425e-98fa-f4ca5490529c
+    license: TU Delft repository, no license stated; cited only, drawings not reproduced
+    used_for: 'read in full: requirements (5 mm trocar, cable actuation, fully SLM printable), the sinusoidal helical
+      gear, the 0.4 mm cable paths with a 0.2 mm inside radius, mass finishing, SS 316L on an EOS M280 (test pieces),
+      and the Appendix E drawings of gripper 1, gear type 2 and cable guide C (PDF pp. 70-82)'
+dimensions:
+  width:
+    value: 5.0
+    unit: mm
+    source: 'S1 drawing ''gripper 1'', front view (dimensioned): head width; R1 limits the tip to a 5 mm trocar'
+    uncertainty: exact
+  thick:
+    value: 5.0
+    unit: mm
+    source: 'S1 drawing ''gripper 1'', side view (dimensioned): jaw thickness'
+    uncertainty: exact
+  tip_from_gear:
+    value: 20.33
+    unit: mm
+    source: 'S1 drawing ''gripper 1'' (dimensioned): gear center to jaw tip'
+    uncertainty: exact
+  teeth_start:
+    value: 4.18
+    unit: mm
+    source: 'S1 drawing ''gripper 1'' (dimensioned): gear center to the top of the toothed face'
+    uncertainty: exact
+  first_root:
+    value: 4.75
+    unit: mm
+    source: 'S1 drawing ''gripper 1'' (dimensioned): gear center to the first tooth'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.0
+    unit: mm
+    source: S1 drawing 'gripper 1' (dimensioned)
+    uncertainty: exact
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: S1 drawing 'gripper 1' (dimensioned); placed across the jaw center line (traced)
+    uncertainty: exact
+  tip_ellipse:
+    value: 8.00 x 5.00
+    unit: mm
+    source: S1 drawing 'gripper 1' (dimensioned 8.00; the 5.00 width is the head width)
+    uncertainty: exact
+  head_arc_r:
+    value: 4.5
+    unit: mm
+    source: S1 drawing 'gripper 1' (dimensioned R4.50); its center, about (1.26, 0.13) mm from the gear center,
+      is read from the leader and the arc's ends
+    uncertainty: R exact, center +-0.05 mm
+  plate:
+    value: 1.7
+    unit: mm
+    source: 'S1 drawing ''gripper 1'', side view (dimensioned): head plate = 0.40 cable layer + 1.30 gear layer'
+    uncertainty: exact
+  plate_inset:
+    value: 0.8
+    unit: mm
+    source: 'S1 drawing ''gripper 1'', side view (dimensioned): plate face to jaw face'
+    uncertainty: exact
+  cable_layer:
+    value: 0.4
+    unit: mm
+    source: 'S1 drawing ''gripper 1'' side view and drawing ''cable guide C'' (dimensioned 0.40); text: each cable
+      path is 0.4 mm wide with a 0.2 mm inside radius'
+    uncertainty: exact
+  step_1:
+    value: 13.65
+    unit: mm
+    source: 'S1 drawing ''gripper 1'', side view (dimensioned): 45 deg step on the cable-layer side, from the tip'
+    uncertainty: exact
+  step_2:
+    value: 17.14
+    unit: mm
+    source: 'S1 drawing ''gripper 1'', side view (dimensioned): 45 deg step on the far side, from the tip'
+    uncertainty: exact
+  gear:
+    value: r = 3.675 - 0.3 cos(12t)
+    unit: mm
+    source: 'S1 drawing ''gear types'' (equation given): type 2, 12 waves on a 7.35 mm circle, 0.3 mm amplitude,
+      turned 30 deg over the 1.3 mm width'
+    uncertainty: exact
+  egg:
+    value: 3.02 / 1.20 / R1.85 / R3.39
+    unit: mm
+    source: S1 drawing 'cable guide C' (dimensioned); outline traced from the drawing (top 2.99, sides +-2.08, bottom
+      -3.00 from the gear center)
+    uncertainty: +-0.03 mm
+  channel_wall:
+    value: 0.4
+    unit: mm
+    source: 'S1 drawing ''cable guide C'' (dimensioned 0.40): channel under the egg; the wall traced from the drawing,
+      meeting the head sides 1.68 below the gear center'
+    uncertainty: +-0.05 mm
+  finish_loss:
+    value: 0.05
+    unit: mm
+    source: 'S1 abstract and ch. 6: mass finishing left surfaces 0.05-0.1 mm under size; not applied (model is the
+      drawing)'
+    uncertainty: 0.05-0.1 mm
+plausible_features:
+- the hand of the 30 deg gear helix (the drawing gives the angle; the twist direction here was not checked)
+- the traced egg and channel outlines between the dimensioned radii
+pins_down:
+- 5.00 x 5.00 section and 20.33 mm from the gear center to the tip (S1 drawing)
+- 'the 1.70 mm head plate: a 0.40 mm cable layer and a 1.30 mm helical gear layer, 0.80 mm in from one face'
+- teeth 1.00 pitch, 0.50 deep from 4.18 mm below the gear center; an 8.00 x 5.00 elliptical tip
+- 45 deg steps 13.65 and 17.14 mm from the tip
+- 'gear type 2: r = 3.675 - 0.3 cos(12t), 30 deg helix over 1.3 mm'
+- 316L stainless steel, printed by SLM and mass finished (S1)
+still_guessed:
+- the 0.2 mm inside radius of the cable path (left out)
+- the helix hand
+- 'the as-finished size: mass finishing took surfaces 0.05-0.1 mm under the drawing'
+model:
+  bbox_mm:
+  - 24.305
+  - 5.0
+  - 5.0
+  volume_mm3: 244.5
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 0.7
+  stl_triangles: 14574
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.2
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.3
+      - 5.0
+      height_mm: 5.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4729
+      up_axis: z
+      footprint_dia_mm: 24.3
+      height_mm: 5.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8558
+      up_axis: z
+      footprint_dia_mm: 24.3
+      height_mm: 5.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: tudelft-bite-printed-2dof-laparoscopic-gripper.step
+  stl: tudelft-bite-printed-2dof-laparoscopic-gripper.stl
+  render: render.png
+section_suggestion: the whole jaw at full size (about 24.3 x 5.0 x 5.0 mm) lying on its side on T3 or D40

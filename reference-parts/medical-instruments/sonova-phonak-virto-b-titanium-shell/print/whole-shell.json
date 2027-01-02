@@ -1,0 +1,26 @@
+{
+ "slug": "sonova-phonak-virto-b-titanium-shell",
+ "piece": "whole-shell",
+ "scale": 1.0,
+ "tests": "the whole hearing-aid shell at full size on its side: a 0.2 mm wall, at FT-1's resolution limit",
+ "extent_mm": [
+  9.7,
+  7.0,
+  18.0
+ ],
+ "volume_mm3": 77.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.2 mm full size: near FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

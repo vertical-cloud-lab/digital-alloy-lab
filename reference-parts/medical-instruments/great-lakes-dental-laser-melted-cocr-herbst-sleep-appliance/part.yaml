@@ -1,0 +1,158 @@
+slug: great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance
+part: 'Laser-melted CoCr removable Herbst sleep appliance (Great Lakes Dental Technologies): upper and lower thin
+  metal overlays with buccal pivot bosses'
+catalog_id: great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance
+generated_utc: '2026-12-17T22:38:25Z'
+fidelity:
+  grade: D
+  reason: 'the source is a trade article with photos and no stated metal dimension (only that the nylon version
+    is under 1 mm). The model is a typical thin CoCr overlay: a 1 mm occlusal plate and lingual wall on mean arches
+    with a pivot boss on each side. Every dimension is estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting)
+material: CoCr
+sources:
+  S1:
+    title: Laser Sintering New Life into Your Sleep Appliances (Dental Sleep Practice)
+    org: Great Lakes Dental Technologies (trade article)
+    date: '2020-12-14'
+    url: https://dentalsleeppractice.com/laser-sintering-new-life-into-your-sleep-appliances/
+    license: copyrighted, cited only
+    used_for: 'text only (photos not scaled): a Herbst sleep appliance laser-melted from chrome-cobalt as a removable
+      metal framework with the Herbst pivot hardware attached; the nylon version can be under 1 mm thick; the article
+      says the metal design is digital and needs support removal and polishing. No metal dimension'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean crown sizes (MAX_TEETH, MAND_TEETH in _lib/dental.py) used to size the arches
+dimensions:
+  plate_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: RPD-style CoCr framework thickness; S1 gives under 1 mm for the nylon version'
+    uncertainty: +-0.5 mm
+  wall_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: lingual wall thickness, same as the plate'
+    uncertainty: +-0.5 mm
+  wall_h:
+    value: 6.0
+    unit: mm
+    source: 'est.: lingual wall height above the occlusal plane (covers the lingual crown)'
+    uncertainty: +-2 mm
+  up_w:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean adult maxillary arch width (S2)'
+    uncertainty: +-4 mm
+  up_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean adult maxillary arch depth (S2)'
+    uncertainty: +-4 mm
+  lo_w:
+    value: 56.0
+    unit: mm
+    source: 'est.: mean adult mandibular arch width (S2)'
+    uncertainty: +-4 mm
+  lo_d:
+    value: 38.0
+    unit: mm
+    source: 'est.: mean adult mandibular arch depth (S2)'
+    uncertainty: +-4 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent'
+    uncertainty: +-0.3
+  up_in:
+    value: 4.8
+    unit: mm
+    source: 'est.: lingual wall 4.8 mm lingual of the tooth centers in the upper arch (molar buccolingual width
+      11 mm / 2 = 5.5, premolar 9 / 2 = 4.5)'
+    uncertainty: +-0.6 mm
+  lo_in:
+    value: 4.2
+    unit: mm
+    source: 'est.: same for the lower arch (premolar 7.5-8, molar 10.5 mm wide)'
+    uncertainty: +-0.6 mm
+  buc_out:
+    value: 4.5
+    unit: mm
+    source: 'est.: occlusal plate reaches 4.5 mm buccal of the tooth centers'
+    uncertainty: +-0.7 mm
+  boss_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: Herbst pivot boss diameter (bought pivot hardware attaches here; not stated)'
+    uncertainty: +-0.8 mm
+  boss_l:
+    value: 3.0
+    unit: mm
+    source: 'est.: boss length, buccal'
+    uncertainty: +-1 mm
+  jaw_gap:
+    value: 10.0
+    unit: mm
+    source: 'est.: lower piece drawn 10 mm below the upper piece (two separate printed parts)'
+    uncertainty: n/a
+plausible_features:
+- occlusal plate and lingual wall as a single 1 mm overlay from first molar to first molar
+- 'pivot bosses (3 mm round, buccal) in place of the bought Herbst hardware: upper at the first molar, lower at
+  the first premolar'
+- the two pieces drawn 10 mm apart (the lower one mirrored so its wall hangs down)
+pins_down:
+- a removable Herbst sleep appliance made as laser-melted CoCr metal pieces with pivot hardware on (S1)
+still_guessed:
+- every dimension, the retention (clasps, undercuts), coverage extent, wall height, the connection and position
+  of the pivots
+model:
+  bbox_mm:
+  - 66.52
+  - 35.216
+  - 22.0
+  volume_mm3: 2434.5
+  valid_solid: true
+  mass_g_in_original_material: 20.2
+  mass_g_in_AlSi10Mg: 6.5
+  stl_triangles: 2379
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 66.52
+      - 35.22
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5382
+      up_axis: z
+      footprint_dia_mm: 66.52
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3127
+      up_axis: z
+      footprint_dia_mm: 66.52
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5382
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.538x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance.step
+  stl: great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance.stl
+  render: render.png
+section_suggestion: a 25 mm arc of one side with its boss at full size on the D40 plate

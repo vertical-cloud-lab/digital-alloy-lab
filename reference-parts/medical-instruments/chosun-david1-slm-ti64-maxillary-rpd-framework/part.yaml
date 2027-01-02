@@ -1,0 +1,192 @@
+slug: chosun-david1-slm-ti64-maxillary-rpd-framework
+part: SLM Ti-6Al-4V maxillary removable partial denture framework (palatal plate, canine rests and clasps, posterior
+  mesh saddles; David 1.0 printer; case report)
+catalog_id: chosun-david1-slm-ti64-maxillary-rpd-framework
+generated_utc: '2026-12-17T22:53:55Z'
+fidelity:
+  grade: D
+  reason: S1 states the printed mass (5.6 g) and the layout (palatal plate, cingulum rests and RPA clasps on both
+    canines) but no dimensions. Outline, vault, saddle meshes, rests and clasps are estimated on a mean maxilla
+    (S2 tooth sizes) and the plate thickness is tuned to the stated mass; D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: A case report of maxillary removable partial denture restoration using a 3D-printed titanium alloy framework
+      (J Korean Dent Assoc 63(1):11-17)
+    org: Song DJ, Song JH
+    date: '2025'
+    url: https://doi.org/10.22974/jkda.2025.63.1.002
+    license: CC BY-NC-ND 4.0 (cited only; no figure reproduced)
+    used_for: 'Text and Figs. 5-6: Ti-6Al-4V framework designed in 3Shape Dental System from a scanned master cast,
+      printed on a David 1.0 (Merain Co.); palatal plate major connector with cingulum rests and RPA clasps on both
+      canines; the Ti framework weighs 5.6 g and its CoCr twin from the same file 9.5 g. No dimensions'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (mean tooth sizes, via _lib/dental.py)
+    org: Nelson SJ
+    date: '2015'
+    url: https://www.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-1-4557-2848-1
+    license: copyrighted, cited only
+    used_for: mean maxillary tooth sizes used to place the canines and the saddle ridges
+dimensions:
+  mass_g:
+    value: 5.6
+    unit: g
+    source: 'S1 text (stated): the Ti-6Al-4V framework weighs 5.6 g'
+    uncertainty: +-0.1 g
+  thickness:
+    value: 0.65
+    unit: mm
+    source: 'est.: plate thickness tuned so that the whole framework weighs the stated 5.6 g (4.43 g/cm3); a usual
+      Ti plate is 0.7-1.0 mm'
+    uncertainty: +-0.2 mm
+  arch_width:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean maxillary arch width (S2)'
+    uncertainty: +-4 mm
+  arch_depth:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean maxillary arch depth'
+    uncertainty: +-4 mm
+  arch_exp:
+    value: 2.6
+    unit: ''
+    source: 'est.: arch curve exponent'
+    uncertainty: +-0.4
+  border_inset:
+    value: 5.5
+    unit: mm
+    source: 'est.: plate border 5.5 mm lingual to the tooth centers'
+    uncertainty: +-1.5 mm
+  border_z:
+    value: 6.0
+    unit: mm
+    source: 'est.: plate border height above the occlusal plane'
+    uncertainty: +-1.5 mm
+  vault_a:
+    value: 27.0
+    unit: mm
+    source: 'est.: palatal vault half-width'
+    uncertainty: +-3 mm
+  vault_b:
+    value: 36.0
+    unit: mm
+    source: 'est.: palatal vault half-length'
+    uncertainty: +-4 mm
+  vault_c:
+    value: 14.0
+    unit: mm
+    source: 'est.: vault semi-height'
+    uncertainty: +-3 mm
+  vault_zc:
+    value: 3.0
+    unit: mm
+    source: 'est.: vault center height'
+    uncertainty: +-2 mm
+  saddle_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: retention mesh width over each posterior ridge'
+    uncertainty: +-1.5 mm
+  saddle_bar:
+    value: 1.0
+    unit: mm
+    source: 'est.: mesh bar width'
+    uncertainty: +-0.3 mm
+  saddle_t:
+    value: 1.3
+    unit: mm
+    source: 'est.: mesh bar thickness'
+    uncertainty: +-0.3 mm
+  saddle_pitch:
+    value: 5.0
+    unit: mm
+    source: 'est.: mesh rung pitch'
+    uncertainty: +-1.5 mm
+  rest_w:
+    value: 2.6
+    unit: mm
+    source: 'est.: cingulum rest width'
+    uncertainty: +-0.5 mm
+  rest_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: cingulum rest thickness'
+    uncertainty: +-0.2 mm
+  minor_w:
+    value: 1.6
+    unit: mm
+    source: 'est.: minor connector diameter'
+    uncertainty: +-0.3 mm
+  clasp_w0:
+    value: 1.4
+    unit: mm
+    source: 'est.: clasp arm diameter at the shoulder'
+    uncertainty: +-0.2 mm
+  clasp_w1:
+    value: 0.8
+    unit: mm
+    source: 'est.: clasp arm diameter at the tip'
+    uncertainty: +-0.2 mm
+plausible_features:
+- the elliptical vault and the plate outline
+- saddle meshwork over the posterior ridges (S1 shows saddles; pattern est.)
+- round clasp arms in place of RPA half-round ones
+- rests, connectors and arms as simple bars
+pins_down:
+- a Ti-6Al-4V framework of 5.6 g (S1), 41 % lighter than the CoCr twin (9.5 g)
+- palatal plate with cingulum rests and clasps on both canines (S1)
+still_guessed:
+- every dimension
+- the saddle meshwork pattern
+- the plate's thickness and outline
+model:
+  bbox_mm:
+  - 64.819
+  - 40.864
+  - 13.7
+  volume_mm3: 1234.0
+  valid_solid: true
+  mass_g_in_original_material: 5.5
+  mass_g_in_AlSi10Mg: 3.3
+  stl_triangles: 25256
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8029
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 64.82
+      - 40.86
+      height_mm: 13.7
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5316
+      up_axis: z
+      footprint_dia_mm: 67.35
+      height_mm: 13.7
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3208
+      up_axis: y
+      footprint_dia_mm: 64.83
+      height_mm: 40.86
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8029
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.803x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: chosun-david1-slm-ti64-maxillary-rpd-framework.step
+  stl: chosun-david1-slm-ti64-maxillary-rpd-framework.stl
+  render: render.png
+section_suggestion: 'the plate is about 50 x 38 x 17 mm: print it at about 0.68x on D40, or its anterior half at
+  full size'

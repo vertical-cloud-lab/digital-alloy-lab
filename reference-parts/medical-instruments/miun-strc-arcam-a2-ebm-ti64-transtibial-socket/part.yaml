@@ -1,0 +1,185 @@
+slug: miun-strc-arcam-a2-ebm-ti64-transtibial-socket
+part: EBM Ti-6Al-4V transtibial prosthetic socket with an integrated male pyramid (Mid Sweden University STRC, Arcam
+  A2, 2015)
+catalog_id: miun-strc-arcam-a2-ebm-ti64-transtibial-socket
+generated_utc: '2026-12-18T07:02:55Z'
+fidelity:
+  grade: D
+  reason: S1 states the 2 mm wall, the integrated pyramid and cone, the logo cut through the front, the build orientation,
+    the masses and the strength, but no overall dimensions; the shape came from one patient's plaster cast. The
+    cup is a typical transtibial socket of lofted ellipses, sized so the titanium plus a 3 mm PP inner socket comes
+    close to the stated 527 g; the other sizes are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Arcam A2)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Additive manufacturing of a transtibial prosthetic socket in titanium (master's thesis, MT020A)
+    org: Mid Sweden University, Sports Tech Research Centre (STRC)
+    date: '2015'
+    url: https://www.diva-portal.org/smash/get/diva2:901421/FULLTEXT01.pdf
+    license: open access on DiVA; copyright the author (cited only; no figure reproduced)
+    used_for: 'sections 3.4-3.8 and 4.6: socket shaped from a 3D scan of the plaster cast; first design 3 mm thick
+      with the STRC logo in the front, final design 2 mm after FEA, the logo moved to an area the stump did not
+      need for support; male pyramid aligned from the conventional socket''s scan and joined by a cone; built standing
+      up on the pyramid on an Arcam A2, sliced at 0.05 mm; inner socket of PP about 3 mm thick; Table 4: 527 g with
+      the inner socket (conventional socket 462 g), ultimate compressive strength over 4025 N (conventional 3170
+      N) in a simplified ISO 10328 P5 test; manufacturing cost 3.5 times the conventional socket''s (4 times at
+      an external bureau). No overall dimensions'
+  S2:
+    title: 'ISO 10328:2016 Prosthetics: structural testing of lower-limb prostheses'
+    org: ISO
+    date: '2016'
+    url: https://www.iso.org/standard/70205.html
+    license: copyrighted, cited only
+    used_for: the static test S1 simplified (loading level P5)
+dimensions:
+  wall:
+    value: 2.0
+    unit: mm
+    source: 'S1 (stated): final design''s wall, 2 mm (first design 3 mm)'
+    uncertainty: +-0.3 mm
+  length:
+    value: 165.0
+    unit: mm
+    source: 'est.: brim to the distal end of the cup (a typical transtibial socket); with the other sizes it gives
+      a mass close to S1''s stated 527 g with a 3 mm PP inner socket'
+    uncertainty: +-40 mm
+  brim_ml:
+    value: 102.0
+    unit: mm
+    source: 'est.: brim width, mediolateral'
+    uncertainty: +-15 mm
+  brim_ap:
+    value: 92.0
+    unit: mm
+    source: 'est.: brim depth, anteroposterior'
+    uncertainty: +-15 mm
+  distal_ml:
+    value: 56.0
+    unit: mm
+    source: 'est.: distal end of the cup, mediolateral'
+    uncertainty: +-12 mm
+  distal_ap:
+    value: 50.0
+    unit: mm
+    source: 'est.: distal end of the cup, anteroposterior'
+    uncertainty: +-12 mm
+  post_trim:
+    value: 30.0
+    unit: mm
+    source: 'est.: posterior brim trimmed 30 mm lower than the anterior for knee flexion'
+    uncertainty: +-10 mm
+  cone_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: cone joining the cup to the pyramid (S1 adds a conic part to bridge the gap)'
+    uncertainty: +-8 mm
+  cone_d:
+    value: 30.0
+    unit: mm
+    source: 'est.: cone diameter at the pyramid'
+    uncertainty: +-6 mm
+  floor_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: solid floor above the pyramid root'
+    uncertainty: +-2 mm
+  pyr_small:
+    value: 14.0
+    unit: mm
+    source: 'est.: male pyramid''s square at its root'
+    uncertainty: +-3 mm
+  pyr_large:
+    value: 20.0
+    unit: mm
+    source: 'est.: male pyramid''s square at its free end'
+    uncertainty: +-3 mm
+  pyr_h:
+    value: 9.0
+    unit: mm
+    source: 'est.: male pyramid height'
+    uncertainty: +-2 mm
+  logo_h:
+    value: 16.0
+    unit: mm
+    source: 'est.: height of the STRC letters cut through the front wall'
+    uncertainty: +-6 mm
+  liner_t:
+    value: 3.0
+    unit: mm
+    source: 'S1 (stated, as an estimate in the thesis): PP inner socket about 3 mm thick all over'
+    uncertainty: +-1 mm
+  pp_density:
+    value: 0.905
+    unit: g/cm3
+    source: handbook value for polypropylene, for the mass check only
+    uncertainty: +-0.01
+  mass_stated:
+    value: 527.0
+    unit: g
+    source: 'S1 Table 4 (stated): titanium socket with its inner socket'
+    uncertainty: +-1 g
+plausible_features:
+- the cup as lofted ellipses in place of the patient's cast shape
+- the 30 mm posterior trim
+- the cone and pyramid sizes
+- the letters STRC (S1's logo is a graphic of unknown size)
+- the hollow cone open into the cup
+pins_down:
+- a 2 mm Ti-6Al-4V wall (S1)
+- a male pyramid joined to the socket by a cone, so the socket and adapter are one part, built standing on the pyramid
+  on an Arcam A2 at 0.05 mm layers (S1)
+- 'the mass: this model''s titanium (415 g) plus a 3 mm PP inner socket (115 g) is 530 g, against S1''s 527 g'
+- over 4025 N in a simplified ISO 10328 P5 static test, against 3170 N for the conventional socket (S1)
+still_guessed:
+- the socket's shape and size (patient-specific)
+- the logo's real outline and size
+- the vacuum valve, which S1 mentions at the distal end (not drawn)
+model:
+  bbox_mm:
+  - 101.97
+  - 90.954
+  - 196.0
+  volume_mm3: 93668.7
+  valid_solid: true
+  mass_g_in_original_material: 415.0
+  mass_g_in_AlSi10Mg: 250.1
+  stl_triangles: 2264
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1209
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 101.97
+      - 196.0
+      height_mm: 90.95
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1649
+      up_axis: y
+      footprint_dia_mm: 209.71
+      height_mm: 90.95
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.102
+      up_axis: x
+      footprint_dia_mm: 203.84
+      height_mm: 101.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1649
+  fine_features:
+  - 'smallest wall 0.33 mm at 0.165 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.165x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: miun-strc-arcam-a2-ebm-ti64-transtibial-socket.step
+  stl: miun-strc-arcam-a2-ebm-ti64-transtibial-socket.stl
+  render: render.png
+section_suggestion: the pyramid, cone and distal cup (about 56 x 50 x 40 mm), or a 47 x 30 mm patch of the 2 mm
+  wall with part of the logo, flat on T3

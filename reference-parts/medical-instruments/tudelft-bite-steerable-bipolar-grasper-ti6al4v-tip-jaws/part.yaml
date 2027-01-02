@@ -1,0 +1,140 @@
+slug: tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws
+part: Ti6Al4V tip jaws (active and return electrodes) of a 3D-printed 2-DOF steerable bipolar grasper (TU Delft)
+catalog_id: tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws
+generated_utc: '2026-12-17T22:26:10Z'
+fidelity:
+  grade: C
+  reason: 'Stated in S1: the 5 mm tip width, the 90 deg / 1 mm triangular grasping profile, the r 2.5 mm cable slot
+    and the 180 deg opening. Scaled from the Fig. 3 renders against the 5 mm width: the jaw length (about 12 mm)
+    and the blade taper. Estimated: layer thicknesses, axle bore, cable groove depth and the closed-jaw gap, because
+    the renders carry no dimensions and the jaw is partly hidden by the polymer parts. The jaws are drawn closed
+    (0 deg).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Design of a novel three-dimensional-printed two degrees-of-freedom steerable electrosurgical grasper
+      for minimally invasive surgery (J Med Devices 12(1):011007)
+    org: Sakes A, Hovland K, Smit G, Geraedts J, Breedveld P (TU Delft)
+    date: '2018'
+    url: https://doi.org/10.1115/1.4038561
+    license: copyrighted, cited only
+    used_for: 'sec. 3.1 and Fig. 3: 5 mm square tip, two movable metal jaws on a polymer axle, 90 deg x 1 mm triangular
+      grasping profile, 180 deg opening (90 deg each), jaws printed on a ReaLizer SLM 125 in Ti6Al4V, cable slot
+      radius 2.5 mm, 0.45 mm electrode cables looped around each jaw'
+dimensions:
+  tip_width:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 3 (stated): tip and shaft are 5 mm square'
+    uncertainty: +-0.1 mm
+  hub_r:
+    value: 2.5
+    unit: mm
+    source: 'S1 sec. 3.1 (stated): curved cable slots r = 2.5 mm, so the jaw hub is taken as r 2.5 mm (fills the
+      5 mm tip height)'
+    uncertainty: +-0.3 mm
+  jaw_len:
+    value: 12.0
+    unit: mm
+    source: S1 Fig. 3, scaled against the 5 mm tip width (axle to jaw tip, about 12 mm)
+    uncertainty: +-1.5 mm
+  tooth_h:
+    value: 1.0
+    unit: mm
+    source: 'S1 sec. 3.1 (stated): triangular grasping profile 1 mm high'
+    uncertainty: +-0.05 mm
+  tooth_angle:
+    value: 90.0
+    unit: deg
+    source: 'S1 sec. 3.1 (stated): 90 deg top angle'
+    uncertainty: +-2 deg
+  hub_t:
+    value: 1.4
+    unit: mm
+    source: 'est.: 5 mm tip = two 1.4 mm jaw hubs + 0.6 mm polymer insulating plate + two 0.8 mm outer plates'
+    uncertainty: +-0.3 mm
+  blade_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: blade thickness across the tip, within the 2.5 mm half-width of the tip'
+    uncertainty: +-0.4 mm
+  axle_dia:
+    value: 1.5
+    unit: mm
+    source: 'est.: polymer axle through the hub (not dimensioned in S1)'
+    uncertainty: +-0.3 mm
+  closed_gap:
+    value: 0.3
+    unit: mm
+    source: 'est.: clearance between the closed jaw faces'
+    uncertainty: +-0.15 mm
+  slot_w:
+    value: 0.7
+    unit: mm
+    source: 'S1 (stated): 0.45 mm cable in a slot; slot drawn 0.7 mm wide, est.'
+    uncertainty: +-0.2 mm
+plausible_features:
+- the split of the 5 mm tip into two 1.4 mm hub layers, a polymer plate and outer plates
+- the blade thickness and its offset layer (each jaw in its own z layer)
+- the 1.5 mm axle bore and a shallow cable groove (the real jaw has curved cable slots)
+- the blade taper in plan
+pins_down:
+- the tip is 5 mm square, so the jaw pair is 5 mm across and about 12 mm long (S1)
+- grasping faces carry 90 deg triangular teeth 1 mm high (S1)
+- the jaws are metal Ti6Al4V, the rest of the tip is polymer (S1)
+still_guessed:
+- thicknesses along the axle
+- the real cable-slot paths and cable anchor features
+- the build orientation and supports (not stated)
+- tooth pitch along the jaw
+model:
+  bbox_mm:
+  - 11.999
+  - 5.0
+  - 4.6
+  volume_mm3: 90.9
+  valid_solid: true
+  mass_g_in_original_material: 0.4
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 3944
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.3913
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 12.0
+      - 5.0
+      height_mm: 4.6
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.9247
+      up_axis: z
+      footprint_dia_mm: 12.24
+      height_mm: 4.6
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.6993
+      up_axis: z
+      footprint_dia_mm: 12.24
+      height_mm: 4.6
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws.step
+  stl: tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws.stl
+  render: render.png
+section_suggestion: the whole jaw pair at full size (about 12 x 5 x 4.6 mm), or four pairs on the D25 sleeve

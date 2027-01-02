@@ -1,0 +1,153 @@
+slug: csiro-titanium-racehorse-shoe
+part: CSIRO 3D-printed titanium racehorse shoe (typical thoroughbred racing plate, representative size)
+catalog_id: csiro-titanium-racehorse-shoe
+generated_utc: '2026-12-17T22:43:10Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published (S1-S3 give only that four custom titanium shoes were printed, from hoof scans,
+    to weigh up to half an aluminum shoe). The outline is a typical thoroughbred front racing plate; every number
+    is estimated. The shoes were custom-fit to one horse, so the size here is a mean, not that horse's.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 3D printed horseshoe to improve racing performance
+    org: CSIRO
+    date: 2013-10
+    url: https://csiro.au/en/news/All/News/2013/October/3D-printed-horseshoe-to-improve-racing-performance
+    license: copyrighted, cited only
+    used_for: four custom titanium shoes printed for a racehorse (read through press copies)
+  S2:
+    title: 'Racing powder: 3D printed titanium horse shoes'
+    org: 3D Printing Industry
+    date: '2013'
+    url: https://3dprintingindustry.com/news/racing-powder-3d-printed-titanium-horse-shoes-19147/
+    license: copyrighted, cited only
+    used_for: aluminum shoes 'can weigh up to one kilogram'; titanium shoes could take up to half the weight off
+      an aluminum shoe; titanium, 3D printed. No dimensions
+  S3:
+    title: Australian researchers create custom titanium horseshoes
+    org: TheHorse.com
+    date: '2013'
+    url: https://thehorse.com/116991/australian-researchers-create-custom-titanium-horseshoes/
+    license: copyrighted, cited only
+    used_for: custom-fit shoes from a scan of the horse's hooves; four shoes
+dimensions:
+  length:
+    value: 125.0
+    unit: mm
+    source: 'est.: typical adult thoroughbred front racing plate (about 5 in), no stated size'
+    uncertainty: +-15 %
+  width:
+    value: 118.0
+    unit: mm
+    source: 'est.: typical front racing plate width, a little under its length'
+    uncertainty: +-15 %
+  web_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: racing plate web is narrow (about 12 mm) to save weight'
+    uncertainty: +-30 %
+  toe_web:
+    value: 14.0
+    unit: mm
+    source: 'est.: the toe is a little wider than the quarters'
+    uncertainty: +-30 %
+  thick:
+    value: 5.0
+    unit: mm
+    source: 'est.: racing plate thickness, thinner than a training shoe'
+    uncertainty: +-40 %
+  heel_cut:
+    value: 50.0
+    unit: mm
+    source: 'est.: branches end 50 mm behind the center (heels about 2/3 of the way back)'
+    uncertainty: +-15 %
+  fuller_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: fuller groove width'
+    uncertainty: +-1 mm
+  fuller_d:
+    value: 1.5
+    unit: mm
+    source: 'est.: fuller depth'
+    uncertainty: +-0.5 mm
+  nail_hole:
+    value: 4.0
+    unit: mm
+    source: 'est.: racing nail hole opening'
+    uncertainty: +-1 mm
+  clip_h:
+    value: 9.0
+    unit: mm
+    source: 'est.: toe clip height'
+    uncertainty: +-3 mm
+  clip_w:
+    value: 16.0
+    unit: mm
+    source: 'est.: toe clip width'
+    uncertainty: +-4 mm
+  clip_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: toe clip thickness'
+    uncertainty: +-0.8 mm
+plausible_features:
+- the 125 x 118 mm outline, 12 mm web, 5 mm thickness
+- an eight-hole fullered ground surface and a toe clip (racing plate conventions)
+- an elliptical outline; the real shoes follow scans of the horse's hooves
+- Ti-6Al-4V (the alloy is not stated)
+pins_down:
+- a printed titanium horseshoe, one of four custom shoes (S1-S3); weight aim up to half of an aluminum shoe (S2)
+still_guessed:
+- all dimensions
+- the alloy
+- whether holes, clips and fullers were printed in
+model:
+  bbox_mm:
+  - 117.991
+  - 112.5
+  - 14.0
+  volume_mm3: 15848.6
+  valid_solid: true
+  mass_g_in_original_material: 70.2
+  mass_g_in_AlSi10Mg: 42.3
+  stl_triangles: 5992
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4178
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 117.99
+      - 112.5
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2896
+      up_axis: z
+      footprint_dia_mm: 123.64
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1682
+      up_axis: z
+      footprint_dia_mm: 123.64
+      height_mm: 14.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4178
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.418x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: csiro-titanium-racehorse-shoe.step
+  stl: csiro-titanium-racehorse-shoe.stl
+  render: render.png
+section_suggestion: a quarter of the shoe (toe to one quarter) at full size; the whole shoe is 118 x 112 mm

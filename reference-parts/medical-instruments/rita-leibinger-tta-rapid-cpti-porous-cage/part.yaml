@@ -1,0 +1,243 @@
+slug: rita-leibinger-tta-rapid-cpti-porous-cage
+part: TTA RAPID cage, size 9/16 (Rita Leibinger Medical; laser-melted porous CP titanium tibial tuberosity advancement
+  cage)
+catalog_id: rita-leibinger-tta-rapid-cpti-porous-cage
+generated_utc: '2026-12-18T11:57:16Z'
+fidelity:
+  grade: C
+  reason: 'stated (S1): the 9 mm width and 16 mm depth of size 9/16, the 2.4 mm screws, and a lattice bound on four
+    sides by a rigid, anatomically shaped shell with screw ears on one side. Scaled from S1''s width-and-depth diagram
+    (a CAD drawing whose width and depth arrows are in the 9/16''s ratio within 1 %, so it is scaled by the stated
+    depth): the 23.8 mm height, the proximal cap, the distal taper, the lateral face''s curve, the three pairs of
+    slotted ears, the two medial windows and the shell thickness. The diagram''s size is not labeled, and the lattice
+    is representative (the cell size is not published), so grade C.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'LPBF (retailer: ''SLS'')'
+material: CP-Ti
+sources:
+  S1:
+    title: TTA RAPID implants (size tables, cage description and the 'Cage width and depth (Standard)' diagram)
+    org: Rita Leibinger Medical
+    date: read 2026-12-18
+    url: https://leibinger.vet/tta-rapid/tta-rapid-implants
+    license: 'copyrighted, cited only (diagram measured, not reproduced: https://leibinger.b-cdn.net/wp-content/uploads/Cage-width-and-depth-Standard.jpg)'
+    used_for: 'size table ''width/depth in mm'' (standard cage 132-0009-16: 9/16, for 2.4 mm screws); ''a very porous
+      honeycomb titanium lattice'' ''bound on 4 sides by an anatomically shaped, rigid shell of the same material
+      with one side carrying lugs with screw holes in them''; dodecahedron cage structure; the width-and-depth diagram:
+      front view (width arrow over the proximal cap; three pairs of ears with slotted holes; two windows in the
+      medial plate; the body narrowing distally) and side view (depth arrow over the proximal face; the medial face
+      straight, the lateral face curving in to a narrower distal part)'
+  S2:
+    title: TTA RAPID surgery instructions
+    org: Rita Leibinger Medical
+    date: read 2026-12-17
+    url: https://leibinger.vet/tta-rapid/surgery-instructions/
+    license: copyrighted, cited only
+    used_for: ears on the caudal (tibia) and cranial (crista tibiae) sides, bent to the bone with a bending iron;
+      2.4 mm screws, inserted from the most cranial, most proximal one, then the caudo-proximal one; cage top about
+      3 mm below the proximal tibia
+  S3:
+    title: TTA Rapid Cage 4.5/9, Titanium (Covetrus listing, print view)
+    org: Covetrus North America (supplied by Veterinary Instrumentation)
+    date: ''
+    url: https://northamerica.covetrus.com/Product/printdetails?sku=078859
+    license: copyrighted, cited only
+    used_for: 'read on 2026-12-18: made by selective laser sintering (retailer wording for the laser powder-bed
+      process), lattice, cage and screw lugs in one piece, all components titanium. The 9/16 listing (SKU 078863)
+      returned ''Product Not Found''; ''commercially pure titanium powder'' comes only from search snippets of the
+      listings'
+  S4:
+    title: 3D printed titanium implants for man's best friend (reprint of a 3D Systems release)
+    org: Digital Engineering 24/7
+    date: '2015-03-11'
+    url: https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources
+    license: copyrighted, cited only
+    used_for: 'volume: ''improved mobility to over 10,000 dogs'''
+  S5:
+    title: TTA Rapid Cage 9/19 Titanium [TTAR919] (distributor listing)
+    org: KRUUSE (Sweden)
+    date: read 2026-12-18
+    url: https://kruuse.com/sv-se/products/tta-rapid-cage-9-19-titanium-ttar919
+    license: copyrighted, cited only
+    used_for: 'the maker''s product description, read in full: ''selective laser sintering (SLS)'' wording, ''the
+      purest medical grade titanium'', a macro-porous anatomically shaped matrix inside a structural outer casing
+      with integrated screw holes'
+dimensions:
+  width:
+    value: 9.0
+    unit: mm
+    source: 'S1 size table (stated): width 9 mm (the advancement, cranio-caudal) for size 9/16; the diagram''s width
+      arrow (48.5 px = 9.1 mm at the depth''s scale) spans the proximal cap'
+    uncertainty: exact
+    note: size 9/16, product 132-0009-16, a mid-range size; Covetrus sells it among others
+  depth:
+    value: 16.0
+    unit: mm
+    source: 'S1 size table (stated): depth 16 mm (medio-lateral) across the proximal face'
+    uncertainty: exact
+  height:
+    value: 23.9
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (128 px x 0.187 mm/px): proximal to distal'
+    uncertainty: +-1.5 mm
+  cap_h:
+    value: 2.8
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (15 px x 0.187 mm/px): the full-width proximal cap'
+    uncertainty: +-0.5 mm
+  body_w_top:
+    value: 6.9
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (37 px x 0.187 mm/px): body width just below the cap'
+    uncertainty: +-0.5 mm
+  body_w_bottom:
+    value: 3.7
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (20 px x 0.187 mm/px): body width at the rounded distal
+      end'
+    uncertainty: +-0.5 mm
+  depth_bottom:
+    value: 11.0
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (59 px x 0.187 mm/px): distal part of the side profile'
+    uncertainty: +-0.5 mm
+  curve_start:
+    value: 3.4
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (18 px x 0.187 mm/px): lateral face leaves the full
+      depth this far below the top'
+    uncertainty: +-0.5 mm
+  curve_end:
+    value: 15.7
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (84 px x 0.187 mm/px): and reaches the distal depth
+      this far below the top'
+    uncertainty: +-0.7 mm
+  shell_t:
+    value: 1.2
+    unit: mm
+    source: 'S1 diagram: the side view''s frame bars are 6-8 px (1.1-1.5 mm); 1.2 mm used'
+    uncertainty: +-0.3 mm
+  ear_t:
+    value: 1.1
+    unit: mm
+    source: 'S1 diagram: the medial plate and ears seen edge-on are about 6 px (1.1 mm); thin enough to bend with
+      a bending iron (S2)'
+    uncertainty: +-0.3 mm
+  ear_h:
+    value: 4.3
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (23 px x 0.187 mm/px): height of each ear'
+    uncertainty: +-0.4 mm
+  ear_z:
+    value: 0.0
+    unit: '-'
+    source: 'S1 diagram: ear rows centered 16, 60 and 105 px below the top (3.0, 11.2 and 19.6 mm)'
+    uncertainty: +-0.5 mm
+  ear_span:
+    value: 0.0
+    unit: '-'
+    source: 'S1 diagram: overall span across each ear pair 107, 100 and 92 px (20.0, 18.7 and 17.2 mm), following
+      the body''s taper'
+    uncertainty: +-0.5 mm
+  slot_l:
+    value: 3.3
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (18 px x 0.187 mm/px): slotted screw hole, long axis
+      (cranio-caudal)'
+    uncertainty: +-0.4 mm
+  slot_w:
+    value: 2.5
+    unit: mm
+    source: 'S1 diagram (about 13 px, 2.4 mm) and the stated 2.4 mm screws (S1, S2): 2.5 mm'
+    uncertainty: +-0.2 mm
+  slot_in:
+    value: 2.5
+    unit: mm
+    source: 'S1 diagram, scaled from the stated 16 mm depth (14 px x 0.187 mm/px): slot center in from the ear''s
+      tip'
+    uncertainty: +-0.4 mm
+  win1:
+    value: 0.0
+    unit: '-'
+    source: 'S1 diagram: upper window in the medial plate, a hexagon 28 x 32 px (5.2 x 6.0 mm) centered 38 px (7.1
+      mm) below the top'
+    uncertainty: +-0.5 mm
+  win2:
+    value: 0.0
+    unit: '-'
+    source: 'S1 diagram: lower window, an elongated hexagon 20 x 30 px (3.7 x 5.6 mm) centered 84 px (15.7 mm) below
+      the top'
+    uncertainty: +-0.5 mm
+  cell:
+    value: 1.5
+    unit: mm
+    source: 'est.: lattice pitch; representative cubic strut cells stand in for S1''s dodecahedron cells'
+    uncertainty: +-0.5 mm
+  strut:
+    value: 0.5
+    unit: mm
+    source: 'est.: strut width, leaving 1.0 mm pores, typical of laser-melted ingrowth lattices'
+    uncertainty: +-0.2 mm
+plausible_features:
+- 'the lattice: a representative simple-cubic strut lattice (1.5 mm cells, 0.5 mm struts, 1.0 mm pores) standing
+  in for the maker''s dodecahedron cells, whose size is not published'
+- the distal end rounded to a half circle in the front view
+pins_down:
+- 'size 9/16: 9 mm wide (the advancement) and 16 mm deep, for 2.4 mm screws (S1)'
+- 'the shape, scaled from S1''s diagram: 23.8 mm tall; a 2.8 mm full-width proximal cap; the body narrowing from
+  6.9 to 3.7 mm distally (a wedge); the lateral face curving in from 16 to 11 mm deep; three pairs of ears spanning
+  20.0, 18.7 and 17.2 mm with slotted screw holes; two windows in the medial plate'
+- a porous lattice open on the two bone-contact faces and framed by a solid shell on the other four, with bendable
+  screw ears on the cranial and caudal sides of the medial face (S1, S2)
+still_guessed:
+- that the unlabeled diagram is drawn at the 9/16's proportions (its width-to-depth ratio is)
+- the dodecahedron cell size and strut diameter
+- the shell thickness to +-0.3 mm
+model:
+  bbox_mm:
+  - 20.022
+  - 16.0
+  - 23.899
+  volume_mm3: 926.5
+  valid_solid: true
+  mass_g_in_original_material: 4.2
+  mass_g_in_AlSi10Mg: 2.5
+  stl_triangles: 17108
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 20.02
+      - 23.9
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9375
+      up_axis: y
+      footprint_dia_mm: 26.35
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7894
+      up_axis: y
+      footprint_dia_mm: 26.35
+      height_mm: 16.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9375
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.938x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: rita-leibinger-tta-rapid-cpti-porous-cage.step
+  stl: rita-leibinger-tta-rapid-cpti-porous-cage.stl
+  render: render.png
+section_suggestion: the proximal 14 mm (cap, two rows of ears, the upper window and the lattice), 20 x 16 x 14 mm,
+  standing on the D40 plate at full size; or the whole cage at 0.9 scale

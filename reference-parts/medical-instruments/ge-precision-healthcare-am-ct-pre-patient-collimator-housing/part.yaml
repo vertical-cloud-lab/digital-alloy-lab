@@ -1,0 +1,142 @@
+slug: ge-precision-healthcare-am-ct-pre-patient-collimator-housing
+part: AM CT pre-patient collimator housing (GE Precision Healthcare, US 11998372; 3.5 mm walls, ribs, beam opening)
+catalog_id: ge-precision-healthcare-am-ct-pre-patient-collimator-housing
+generated_utc: '2026-12-17T22:42:16Z'
+fidelity:
+  grade: D
+  reason: 'the patent states the wall (about 3.5 mm) and the housing mass (about 3.3 kg) and describes the features
+    in words, but its drawing figures were only seen as thumbnails. Outline, rib sizes, opening and boss positions
+    are estimated. The material is not named (S1: lead-free, DMLS); tungsten is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF)
+material: W
+sources:
+  S1:
+    title: US 11998372 B2, Pre-patient collimator having a self-shielding design and additively manufactured components
+    org: GE Precision Healthcare LLC
+    date: '2024-06-04'
+    url: https://patents.google.com/patent/US11998372
+    license: US patent (cited only; no figure reproduced)
+    used_for: 'text: housing of four walls (first wall faces the x-ray source and has a beam opening, second and
+      third flank it, fourth between them), a structural rib along each wall edge (mounting surface for covers),
+      ribs around the beam opening and fastener structures on the first wall''s inside, receptacles, solid and lattice
+      wall portions; wall about 3.5 mm; housing about 3.3 kg, 23.5 % of a typical housing; lead-free metal made
+      by direct metal laser sintering'
+  S2:
+    title: 21 CFR 892.1750 Computed tomography x-ray system
+    org: eCFR / US FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-892.1750
+    license: US-gov public domain
+    used_for: classification (Class II)
+dimensions:
+  wall:
+    value: 3.5
+    unit: mm
+    source: 'S1 text (stated): wall approximately 3.5 mm'
+    uncertainty: +-10 %
+  L:
+    value: 180.0
+    unit: mm
+    source: 'est.: a CT pre-patient collimator spans the fan width along the detector arc plus margin'
+    uncertainty: +-30 %
+  W:
+    value: 100.0
+    unit: mm
+    source: 'est.: along the patient axis, with the tube-side flange'
+    uncertainty: +-30 %
+  H:
+    value: 70.0
+    unit: mm
+    source: 'est.: depth from the tube-side first wall to the open cover face'
+    uncertainty: +-30 %
+  opening_l:
+    value: 60.0
+    unit: mm
+    source: 'est.: beam opening in the first wall, a slot around the focal spot''s fan'
+    uncertainty: +-40 %
+  opening_w:
+    value: 16.0
+    unit: mm
+    source: 'est.: beam opening width'
+    uncertainty: +-40 %
+  rib_w:
+    value: 7.0
+    unit: mm
+    source: 'est.: structural rib width along the wall edges (S1 states the ribs, not a size)'
+    uncertainty: +-40 %
+  rib_h:
+    value: 3.5
+    unit: mm
+    source: 'est.: rib projection beyond the wall'
+    uncertainty: +-40 %
+  boss_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: fastener structures on the first wall''s inside, for coupling to the x-ray source'
+    uncertainty: +-40 %
+  mass_stated:
+    value: 3.3
+    unit: kg
+    source: 'S1 text (stated): approximately 3.3 kg'
+    uncertainty: approx.
+plausible_features:
+- a plain rectangular box outline
+- the opening, rib and boss sizes and positions
+- solid walls throughout (S1 makes some portions lattice to save weight; not drawn)
+- tungsten as the alloy (the stated 3.3 kg mass cannot be checked against it)
+pins_down:
+- a four-walled, single-piece housing with 3.5 mm walls, edge ribs, a rib frame around the beam opening and fastener
+  structures on the source-side wall (S1)
+- a housing mass of about 3.3 kg (S1)
+still_guessed:
+- the overall size
+- which wall portions are lattice and the lattice cell
+- the alloy and the receptacle shapes
+- the housing's real outline
+model:
+  bbox_mm:
+  - 187.0
+  - 107.0
+  - 70.0
+  volume_mm3: 218207.9
+  valid_solid: true
+  mass_g_in_original_material: 4211.4
+  mass_g_in_AlSi10Mg: 582.6
+  stl_triangles: 1472
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 187.0
+      - 107.0
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1662
+      up_axis: z
+      footprint_dia_mm: 215.45
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1058
+      up_axis: y
+      footprint_dia_mm: 196.64
+      height_mm: 107.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1662
+  fine_features:
+  - 'smallest channel/hole 0.665 mm at 0.166 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.166x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge-precision-healthcare-am-ct-pre-patient-collimator-housing.step
+  stl: ge-precision-healthcare-am-ct-pre-patient-collimator-housing.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm corner of the housing (walls, ribs and boss) on the T3 plate, at 11 mm height

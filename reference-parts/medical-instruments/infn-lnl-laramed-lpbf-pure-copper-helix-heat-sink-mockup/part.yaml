@@ -1,0 +1,138 @@
+slug: infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup
+part: LPBF pure copper helix heat-sink mockup for a high-current cyclotron solid target (INFN-LNL LARAMED, medical
+  radionuclides)
+catalog_id: infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup
+generated_utc: '2026-12-18T09:38:47Z'
+fidelity:
+  grade: B
+  reason: S1 dimensions the block (19.35 x 18 x 6 mm) and states the channel count, rows, diameter and spacing and
+    the divider's twist (half pitch 18 mm, half a turn), so the model follows stated values. The divider thickness
+    is derived from the stated 0.9 mm hydraulic diameter and the row stagger is read from Fig. 4. The slight curvature
+    of the top face in Fig. 4 and the machined support disc are not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SISMA MySint100 PM), grown on a machined OFHC copper support
+material: pure copper (99.8 wt% Cu)
+sources:
+  S1:
+    title: Experimental and numerical characterization of pure copper heat sinks produced by laser powder bed fusion
+      (Materials & Design 214 (2022) 110415)
+    org: Sciacca G, Sinico M, Cogo G, Bigolaro D, Pepato A, Esposito J (INFN-LNL, Univ. Padova, INFN Padova, KU
+      Leuven)
+    date: 2022-01
+    url: https://doi.org/10.1016/j.matdes.2022.110415
+    license: CC BY 4.0
+    used_for: 'read in full (KU Leuven repository copy): sec. 2.1 and Figs. 2 and 4 give the helix mockup''s 19.35
+      x 18 x 6 mm block, 11 channels on two rows at 3.1 mm center to center, 2.8 mm diameter, and the twisted cross
+      divider (half pitch 18 mm, twist ratio 6.4, 0.5 revolutions); sec. 4 gives the 0.9 mm channel hydraulic diameter;
+      sec. 2.2 the process (SISMA MySint100 PM, 99.8 % Cu 10-35 um powder, 20 um layers, grown on a machined OFHC
+      copper support)'
+dimensions:
+  len_x:
+    value: 19.35
+    unit: mm
+    source: 'S1 Fig. 2 and Fig. 4 (dimensioned): block width across the channels'
+    uncertainty: exact
+  len_y:
+    value: 18.0
+    unit: mm
+    source: 'S1 Fig. 2 and Fig. 4 (dimensioned): block length along the channels (= the 18 mm half pitch)'
+    uncertainty: exact
+  len_z:
+    value: 6.0
+    unit: mm
+    source: 'S1 Fig. 2 and Fig. 4 (dimensioned): block height'
+    uncertainty: exact
+  n_ch:
+    value: 11
+    unit: '-'
+    source: 'S1 sec. 2.1 (stated): 11 channels arranged on two rows'
+    uncertainty: exact
+  ch_d:
+    value: 2.8
+    unit: mm
+    source: 'S1 sec. 2.1 and Fig. 4 (stated): channel diameter'
+    uncertainty: exact
+  ch_pitch:
+    value: 3.1
+    unit: mm
+    source: 'S1 sec. 2.1 (stated): channels 3.1 mm apart center to center; taken as the spacing within a row and
+      between the staggered rows'
+    uncertainty: exact (layout read from Fig. 4)
+  half_pitch:
+    value: 18.0
+    unit: mm
+    source: 'S1 Fig. 4 table (stated): twisted cross half pitch 18 mm, twist ratio 6.4, 0.5 revolutions'
+    uncertainty: exact
+  cross_t:
+    value: 0.5
+    unit: mm
+    source: 'derived: a 0.5 mm cross in a 2.8 mm channel gives the 0.9 mm hydraulic diameter S1 states for the helix
+      channels (each quarter: area 0.90 mm2, wetted perimeter 4.0 mm)'
+    uncertainty: +-0.1 mm
+  rows:
+    value: 6 + 5, staggered
+    unit: mm
+    source: 'S1 Fig. 4 (read): six channels in one row and five in the other, offset by half a pitch; the rows are
+      2.68 mm apart so every neighbor is 3.1 mm away'
+    uncertainty: layout as drawn
+plausible_features:
+- 0.5 mm cross divider (derived from the hydraulic diameter)
+- staggered rows 2.68 mm apart
+- flat top face
+pins_down:
+- 19.35 x 18 x 6 mm block (S1 Figs. 2, 4)
+- 11 channels of 2.8 mm on two rows at 3.1 mm (S1)
+- a cross divider in each channel turning half a turn over the 18 mm length (S1 Fig. 4)
+- pure copper by LPBF on a SISMA MySint100 PM, 20 um layers, grown onto a machined OFHC support (S1)
+still_guessed:
+- the divider thickness
+- the exact row positions
+- the top face's slight curvature
+model:
+  bbox_mm:
+  - 19.35
+  - 18.0
+  - 6.0
+  volume_mm3: 1372.5
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 3.7
+  stl_triangles: 37056
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 19.35
+      - 18.0
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3546
+      up_axis: z
+      footprint_dia_mm: 26.43
+      height_mm: 6.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8333
+      up_axis: y
+      footprint_dia_mm: 20.26
+      height_mm: 18.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.25 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup.step
+  stl: infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup.stl
+  render: render.png
+section_suggestion: the whole mockup, 19.35 x 18 x 6 mm, lying flat on D40 or T3

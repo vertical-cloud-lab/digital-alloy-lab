@@ -1,0 +1,179 @@
+slug: cozzani-hirme-haas-inspired-cocr-printed-expander
+part: Haas-inspired rapid maxillary expander (HIRME), all laser-melted CoCr with a metal palatal shield (Cozzani
+  et al. 2020)
+catalog_id: cozzani-hirme-haas-inspired-cocr-printed-expander
+generated_utc: '2026-12-18T03:03:35Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the layout (a shield, support splints on the primary canines and first and second primary molars,
+    arms between them, a Forestadent type S split screw welded to support surfaces on the shield), the 1.2 mm buccal
+    tubes, the alloy and the process, and shows the CAD steps in fig. 2 without a scale. No other size is given:
+    the shield, splints, arms and screw body are estimated on a mean primary arch (S2 crown sizes), so D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS/SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'A new proposal: a digital flow for the construction of a Haas-inspired rapid maxillary expander (HIRME)
+      (Materials 13(13):2898)'
+    org: Cozzani M, Nucci L, Lupini D, Dolatshahizand H, Fazeli D, Barzkar E, Naeini E, Jamilian A
+    date: '2020'
+    url: https://doi.org/10.3390/ma13132898
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'a sintered metal device (DMLS/SLM) made completely of cobalt-chrome; fig. 2: (a) shield design, (b)
+      support structures built on the deciduous teeth (second and first deciduous molars and deciduous canines),
+      (c) arms connecting the shield to the support structures, (d) shield with support surfaces for the screw,
+      (e) final device; Forestadent palatal split screw type ''S'' 169-1323 laser-welded at its designed site; optional
+      hooks on the deciduous canines and 1.2 mm-diameter buccal tubes on the deciduous second molars; splints cemented
+      with glass ionomer; finished with cutters and rubber points and polished; the authors suggest a future shield
+      be less extensive and bulky'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (primary-teeth measurement table)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: 'mean maxillary primary crowns (mesiodistal x labiolingual x crown height, mm): central incisor 6.5
+      x 5.0 x 6.0, lateral 5.1 x 4.0 x 5.6, canine 7.0 x 7.0 x 6.5, first molar 7.3 x 8.5 x 5.1, second molar 8.2
+      x 10.0 x 5.7'
+dimensions:
+  shield_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: shield thickness (S1 gives none; it calls the first design bulky)'
+    uncertainty: +-50 %
+  shield_gap:
+    value: 0.3
+    unit: mm
+    source: 'est.: shield stands 0.3 mm off the palatal mucosa (Haas-type: it bears on the palate)'
+    uncertainty: +-0.3 mm
+  mid_gap:
+    value: 3.0
+    unit: mm
+    source: 'est.: gap between the half-shields at the midline, opened by the screw'
+    uncertainty: +-1 mm
+  shield_margin:
+    value: 3.0
+    unit: mm
+    source: 'est.: shield edge 3 mm short of the teeth''s palatal gingival margin, bridged by arms'
+    uncertainty: +-1 mm
+  arm_dia:
+    value: 1.5
+    unit: mm
+    source: 'est.: arm diameter (S1 gives none)'
+    uncertainty: +-40 %
+  splint_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: support splint wall thickness, palatal and occlusal'
+    uncertainty: +-0.3 mm
+  splint_gap:
+    value: 0.1
+    unit: mm
+    source: 'est.: cement space under the splints (glass ionomer, S1)'
+    uncertainty: +-0.05 mm
+  splint_h:
+    value: 3.5
+    unit: mm
+    source: 'est.: palatal splint height from the occlusal plane'
+    uncertainty: +-1 mm
+  screw_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: screw body width across the midline (Forestadent type S 169-1323; size not stated)'
+    uncertainty: +-25 %
+  screw_l:
+    value: 7.0
+    unit: mm
+    source: 'est.: screw body front to back'
+    uncertainty: +-25 %
+  screw_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: screw body thickness'
+    uncertainty: +-25 %
+  arch_w:
+    value: 44.0
+    unit: mm
+    source: 'est.: primary maxillary arch across the tooth centers (S2 crown sizes; intermolar about 40-44 mm)'
+    uncertainty: +-4 mm
+  arch_d:
+    value: 26.0
+    unit: mm
+    source: 'est.: primary arch depth'
+    uncertainty: +-3 mm
+  arch_p:
+    value: 2.4
+    unit: '-'
+    source: 'est.: arch-form exponent'
+    uncertainty: +-0.3
+  gm_z:
+    value: 6.5
+    unit: mm
+    source: 'est.: palatal gingival margin 6.5 mm above the occlusal plane'
+    uncertainty: +-1 mm
+  vault_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: palatal vault 8 mm above the gingival margins at the midline (a child''s palate)'
+    uncertainty: +-2 mm
+plausible_features:
+- the palate (a 6.5 mm gingival margin and an 8 mm vault) and the shield following it 0.3 mm off
+- 'the shield''s outline: two halves 3 mm apart at the midline, from the primary canine to behind the second primary
+  molar, ending 3 mm short of the teeth'
+- one 1.5 mm arm per supported tooth
+- the splints as palatal pads with occlusal covers, 0.8 mm thick
+- the screw body as a 10 x 7 x 3.5 mm block under the shields
+- the optional buccal tubes and canine hooks are not drawn
+pins_down:
+- 'a one-piece printed CoCr Haas-type expander: shield, supports on c, d and e, arms, screw site (S1)'
+- 'screw: Forestadent palatal split screw type S 169-1323, laser-welded (S1)'
+still_guessed:
+- every size of the shield, splints and arms
+- the child's arch and palate
+model:
+  bbox_mm:
+  - 51.076
+  - 22.917
+  - 14.921
+  volume_mm3: 1132.8
+  valid_solid: true
+  mass_g_in_original_material: 9.4
+  mass_g_in_AlSi10Mg: 3.0
+  stl_triangles: 27400
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7372
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 51.08
+      - 22.92
+      height_mm: 14.92
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7009
+      up_axis: z
+      footprint_dia_mm: 51.08
+      height_mm: 14.92
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4072
+      up_axis: z
+      footprint_dia_mm: 51.08
+      height_mm: 14.92
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7372
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.737x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: cozzani-hirme-haas-inspired-cocr-printed-expander.step
+  stl: cozzani-hirme-haas-inspired-cocr-printed-expander.stl
+  render: render.png
+section_suggestion: one half (shield, three splints and arms) at full size, about 22 x 25 x 15 mm, on the D40 plate

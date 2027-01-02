@@ -1,0 +1,258 @@
+slug: tudelft-bite-non-assembly-titanium-steerable-grasper
+part: Non-assembly steerable grasper with lattice-flexure rolling joints (TU Delft BITE, Ti6Al4V, printed in one
+  piece)
+catalog_id: tudelft-bite-non-assembly-titanium-steerable-grasper
+generated_utc: '2026-12-17T22:03:51Z'
+fidelity:
+  grade: C
+  reason: 'the mechanism''s cross-section is stated in S1''s text: 15.5 mm total width, 5 mm height, 5 mm and 7.5
+    mm joints, 1 mm rods, 5 mm flexures, 0.26 mm lattice walls with 0.20 mm struts on a 1 mm grid, 0.15 mm clearance
+    and jaws printed 30 deg open. The plan-view outline is scaled from the S1 Fig. 12b drawing using the stated
+    width (0.244 mm/px): the 142 mm overall length, the jaws (17.6 mm reach, 3.8 to 2.6 mm wide), the handle-joint
+    position, the four lattice strips, the meander of the middle rod and the 72 mm finger rings (+-3-5 %). Estimated:
+    serration pitch and depth, the ring band width, and how the flexures wrap each joint. Since the length and outline
+    come from a figure, the part as a whole is C, with B-level numbers across it.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 3D printer-driven design of a non-assembly titanium surgical instrument using compliant lattice flexures
+      (Materials & Design 240, 112845)
+    org: Lussenburg K, van Starkenburg R, Sakes A, Breedveld P (TU Delft)
+    date: '2024'
+    url: https://doi.org/10.1016/j.matdes.2024.112845
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'sec. 4.1: joints 5 mm across, rods 1 mm thick, total width 15.5 mm, instrument 5 mm tall, jaws printed
+      open at 30 deg, flexure 5 mm long; sec. 4.2: handle joints enlarged to 7.5 mm, meandering middle rod with
+      lattice flexures to the outer rods, L-1 lattices, about 6 h print; sec. 3.1 and Table 2: printed lattice wall
+      0.26 mm, struts 0.20 mm; sec. 3.2: clearance c 0.15 mm; Table 1: DMG Mori Lasertec 30 SLM, 50 um layers. Fig.
+      11 working principle, Fig. 12 printed prototype and adjusted design (outline scaled)'
+  S2:
+    title: Supplementary video 1 of S1 (the printed instrument working)
+    org: Lussenburg K et al., 4TU.ResearchData
+    date: '2024'
+    url: https://doi.org/10.4121/cd5d1e9d-7c34-45ec-b081-94db60b43477
+    license: see repository record (cited only)
+    used_for: motion of the grasper; not used for dimensions
+dimensions:
+  width:
+    value: 15.5
+    unit: mm
+    source: 'S1 sec. 4.1 (stated): ''total width of 15.5 mm'' (outer faces of the outer rods)'
+    uncertainty: +-0.1 mm
+  height:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 4.1 (stated): ''The height of the entire instrument is 5 mm'''
+    uncertainty: +-0.1 mm
+  joint_d:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 4.1 (stated): grasper-side rolling joints 5 mm across'
+    uncertainty: +-0.1 mm
+  handle_joint_d:
+    value: 7.5
+    unit: mm
+    source: 'S1 sec. 4.2 (stated): handle-side joints enlarged from 5 to 7.5 mm'
+    uncertainty: +-0.1 mm
+  rod_t:
+    value: 1.0
+    unit: mm
+    source: 'S1 sec. 4.1 (stated): rods of 1 mm thickness'
+    uncertainty: +-0.05 mm
+  flex_len:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 4.1 (stated): flexure length 3.4 mm computed, increased to 5 mm'
+    uncertainty: +-0.1 mm
+  lattice_t:
+    value: 0.26
+    unit: mm
+    source: 'S1 sec. 3.1, Table 2 (measured): printed lattice wall 0.26 mm for L-1 to L-0.25'
+    uncertainty: +-0.03 mm
+  strut:
+    value: 0.2
+    unit: mm
+    source: 'S1 Table 2 (measured): L-1 strut size 0.20 mm'
+    uncertainty: +-0.03 mm
+  cell:
+    value: 1.0
+    unit: mm
+    source: 'S1 sec. 4.2 (stated): the adjusted design was printed ''again with lattices of L-1'' (1 x 1 mm cells
+      of crossed 45 deg struts, sec. 2.5.1)'
+    uncertainty: exact (design)
+  clearance:
+    value: 0.15
+    unit: mm
+    source: 'S1 sec. 3.2 (stated): clearance c 0.15 mm between lattice and joint body'
+    uncertainty: +-0.02 mm
+  jaw_open_deg:
+    value: 30.0
+    unit: deg
+    source: 'S1 sec. 4.1 (stated): ''printed in its open position with jaws in a 30 deg angle'', taken as each jaw
+      30 deg off the axis (30 deg to close plus 45 deg steering gives the stated 75 deg largest jaw rotation; Fig.
+      12b reads 29-33 deg)'
+    uncertainty: +-3 deg
+  jaw_reach:
+    value: 17.6
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: jaw tips 72 px beyond the grasper joint centers'
+    uncertainty: +-1 mm
+  jaw_w_base:
+    value: 3.8
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: jaw 4.4 mm across horizontally 7 mm above the joints (x cos 30)'
+    uncertainty: +-0.5 mm
+  jaw_w_tip:
+    value: 2.6
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: jaw 3.0-3.6 mm across horizontally near the tip'
+    uncertainty: +-0.5 mm
+  jaw_axis_x0:
+    value: 1.95
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: the jaw centerline meets the joint line 1.95 mm off the axis (inside the disk,
+      so the closed jaws meet on the axis)'
+    uncertainty: +-0.4 mm
+  serration_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: Fig. 12b shows a toothed inner jaw face; pitch not legible at the figure''s resolution'
+    uncertainty: +-0.4 mm
+  serration_depth:
+    value: 0.45
+    unit: mm
+    source: 'est.: shallow teeth, about a third of the pitch'
+    uncertainty: +-0.2 mm
+  handle_joint_y:
+    value: 88.6
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: handle joint centers 363 px below the grasper joints'
+    uncertainty: +-3 mm
+  handle_w:
+    value: 20.5
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: 84 px across the outer rods at the handle joints'
+    uncertainty: +-1 mm
+  meander:
+    value: 5.0
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: the middle rod''s straight runs sit about 5 mm off the axis, 1.2 mm from the outer
+      rod on that side'
+    uncertainty: +-1 mm
+  strip_y1:
+    value: 17.8
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: first lattice strip of the linear compliant mechanism 73 px below the grasper
+      joints'
+    uncertainty: +-1 mm
+  strip_y2:
+    value: 34.9
+    unit: mm
+    source: S1 Fig. 12b, scaled (143 px)
+    uncertainty: +-1 mm
+  strip_y3:
+    value: 50.8
+    unit: mm
+    source: S1 Fig. 12b, scaled (208 px)
+    uncertainty: +-1 mm
+  strip_y4:
+    value: 69.5
+    unit: mm
+    source: S1 Fig. 12b, scaled (285 px)
+    uncertainty: +-1 mm
+  ring_span:
+    value: 72.0
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: finger rings 297 px across overall'
+    uncertainty: +-3 mm
+  ring_w:
+    value: 31.7
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: each ring 130 px across, its inner side 4.5 mm off the axis'
+    uncertainty: +-2 mm
+  ring_h:
+    value: 29.3
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: rings 120 px tall'
+    uncertainty: +-2 mm
+  ring_top_y:
+    value: 94.7
+    unit: mm
+    source: 'S1 Fig. 12b, scaled: ring tops 388 px below the grasper joints'
+    uncertainty: +-2 mm
+  ring_band:
+    value: 4.0
+    unit: mm
+    source: 'est.: ring band width read from Fig. 12b (about 16 px); not stated'
+    uncertainty: +-1 mm
+plausible_features:
+- the L-1 lattice drawn as 0.26 mm walls pierced by 45 deg diamond openings (0.72 mm diagonal) inside a 0.45 mm
+  solid border; the printed lattice is a voxel grid of 0.20 mm struts (S1 sec. 2.5.1), so the pattern is representative,
+  not the print file
+- each joint drawn as a disk with one straight flexure to the outer rod and one to the middle rod, tangent to the
+  disk (the working principle of S1 Fig. 11; the exact flexure attachments are not dimensioned)
+- serrations as triangular teeth on the inner face of each jaw
+- each finger ring joined to the joint on its own side by a straight neck; in Fig. 12 one ring's arm crosses over
+  to the opposite joint
+pins_down:
+- a planar one-piece instrument 15.5 mm wide across the shaft and 5 mm tall, with 5 mm grasper joints, 7.5 mm handle
+  joints, 1 mm rods and 5 mm lattice flexures (S1 sec. 4.1-4.2)
+- jaws printed open, 30 deg each side (S1 sec. 4.1)
+- 'the lattice: 0.26 mm walls with 0.20 mm struts on L-1 1 mm cells, 0.15 mm clearance (S1 sec. 3)'
+- the overall size, about 142 mm long and 72 mm across the rings (S1 Fig. 12b, scaled)
+still_guessed:
+- the exact outline of the jaws, rings and handle linkage (only a figure, no CAD or drawing)
+- the true lattice voxel pattern and the attachment pads of each flexure
+- the distortion after wire EDM (S1 Fig. 13b shows the grasper and handles warped) is not modeled
+model:
+  bbox_mm:
+  - 72.0
+  - 141.6
+  - 5.0
+  volume_mm3: 6071.9
+  valid_solid: true
+  mass_g_in_original_material: 26.9
+  mass_g_in_AlSi10Mg: 16.2
+  stl_triangles: 13000
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6592
+      up_axis: z
+      turn_deg: 80.0
+      footprint_mm:
+      - 145.2
+      - 71.3
+      height_mm: 5.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2448
+      up_axis: z
+      footprint_dia_mm: 146.25
+      height_mm: 5.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1468
+      up_axis: x
+      footprint_dia_mm: 141.69
+      height_mm: 72.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6592
+  fine_features:
+  - 'smallest wall 0.2 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.132 mm at 0.659 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.15 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.0989 mm at 0.659 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.659x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: tudelft-bite-non-assembly-titanium-steerable-grasper.step
+  stl: tudelft-bite-non-assembly-titanium-steerable-grasper.stl
+  render: render.png
+section_suggestion: 'the grasper head at full size: both 5 mm joints with their lattice flexures, the open jaws
+  and the first 25 mm of the three rods, about 24 x 43 x 5 mm, flat on the T3 plate'

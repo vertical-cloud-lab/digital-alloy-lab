@@ -1,0 +1,168 @@
+slug: bego-mediloy-truprint-palatal-plate-rpd
+part: SLM CoCr maxillary palatal-plate removable partial denture framework (BEGO Mediloy S-Co, TruPrint 1000; build-orientation
+  fit study)
+catalog_id: bego-mediloy-truprint-palatal-plate-rpd
+generated_utc: '2026-12-17T22:33:33Z'
+fidelity:
+  grade: D
+  reason: S1 states the plate thickness (1.2 mm), the 0.5 mm peripheral bevel and that there are three occlusal
+    rests. The outline, vault, rest sites and sizes are not stated and are estimated on a mean-size maxilla; S1's
+    Figs. 2-3 are deviation maps and were not scaled. Most of the geometry is therefore estimated, so D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: Effect of Framework Orientation at a Selective Laser Melting Building Platform on Removable Partial Denture
+      Fit (Prosthesis 7(6):155)
+    org: Vergos VK, Theocharopoulos AL, Dimitriadis K, Yannikakis SA
+    date: '2025'
+    url: https://doi.org/10.3390/prosthesis7060155
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods: palatal plate framework 1.2 mm thick (above the usual 1 mm for rigidity on removal from
+      the plate), peripheral finishing bevel 0.5 mm wide, three occlusal rests, optional three stabilizing bars;
+      BEGO Mediloy S-Co (10-45 um), TruPrint 1000, 10 um layers, 90 W, 500 mm/s; built flat and at 45 and 60 deg.
+      Figs. 2-3 are deviation maps (not scaled)'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (mean tooth sizes, via _lib/dental.py)
+    org: Nelson SJ
+    date: '2015'
+    url: https://www.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-1-4557-2848-1
+    license: copyrighted, cited only
+    used_for: mean maxillary tooth widths used to place the abutment teeth on the arch
+dimensions:
+  thickness:
+    value: 1.2
+    unit: mm
+    source: 'S1 Methods (stated): framework thickness 1.2 mm'
+    uncertainty: +-0.05 mm
+  bevel:
+    value: 0.5
+    unit: mm
+    source: 'S1 Methods (stated): peripheral finishing bevel 0.5 mm wide'
+    uncertainty: +-0.1 mm
+  arch_width:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean maxillary arch width across the second molars, 55-62 mm (S2 tooth sizes)'
+    uncertainty: +-4 mm
+  arch_depth:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean maxillary arch depth'
+    uncertainty: +-4 mm
+  arch_exp:
+    value: 2.6
+    unit: ''
+    source: 'est.: arch curve exponent, rounder than a parabola'
+    uncertainty: +-0.4
+  border_inset:
+    value: 5.5
+    unit: mm
+    source: 'est.: plate border 5.5 mm lingual to the tooth centers (at the gingival margin)'
+    uncertainty: +-1.5 mm
+  border_z:
+    value: 6.0
+    unit: mm
+    source: 'est.: plate border at the gingival margin, 6 mm above the occlusal plane (mean crown height 7-8 mm)'
+    uncertainty: +-1.5 mm
+  vault_a:
+    value: 27.0
+    unit: mm
+    source: 'est.: palatal vault half-width (ellipsoid semi-axis)'
+    uncertainty: +-3 mm
+  vault_b:
+    value: 36.0
+    unit: mm
+    source: 'est.: palatal vault half-length (ellipsoid semi-axis)'
+    uncertainty: +-4 mm
+  vault_c:
+    value: 14.0
+    unit: mm
+    source: 'est.: vault semi-height; apex about 17 mm above the occlusal plane, a mean palatal height'
+    uncertainty: +-3 mm
+  vault_zc:
+    value: 3.0
+    unit: mm
+    source: 'est.: ellipsoid center height above the occlusal plane'
+    uncertainty: +-2 mm
+  rest_w:
+    value: 2.6
+    unit: mm
+    source: 'est.: occlusal rest, mesiodistal'
+    uncertainty: +-0.5 mm
+  rest_l:
+    value: 3.4
+    unit: mm
+    source: 'est.: occlusal rest, buccolingual'
+    uncertainty: +-0.5 mm
+  rest_t:
+    value: 1.1
+    unit: mm
+    source: 'est.: occlusal rest thickness'
+    uncertainty: +-0.2 mm
+  minor_w:
+    value: 1.8
+    unit: mm
+    source: 'est.: minor connector diameter'
+    uncertainty: +-0.3 mm
+plausible_features:
+- the ellipsoidal palatal vault and the plate outline 5.5 mm lingual to the tooth centers
+- the three rest sites (both first premolars and the left first molar)
+- rests and minor connectors, drawn as simple boxes and round posts
+- the 0.5 mm peripheral bevel is not cut into the border (it is below the model's scale and S1 gives no angle)
+- no stabilizing bars
+pins_down:
+- a 1.2 mm CoCr palatal plate with three occlusal rests on a maxillary partial denture (S1)
+- TruPrint 1000, 90 W, 500 mm/s, 10 um layers; built flat, or at 45 and 60 deg (S1)
+still_guessed:
+- plate outline, vault height, rest and minor connector sizes and sites
+- the bevel's angle
+- the stabilizing bars' positions
+model:
+  bbox_mm:
+  - 50.056
+  - 38.013
+  - 17.0
+  volume_mm3: 1792.5
+  valid_solid: true
+  mass_g_in_original_material: 14.9
+  mass_g_in_AlSi10Mg: 4.8
+  stl_triangles: 2894
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6471
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.06
+      - 38.01
+      height_mm: 17.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6862
+      up_axis: z
+      footprint_dia_mm: 52.17
+      height_mm: 17.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3987
+      up_axis: z
+      footprint_dia_mm: 52.17
+      height_mm: 17.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6862
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.686x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: bego-mediloy-truprint-palatal-plate-rpd.step
+  stl: bego-mediloy-truprint-palatal-plate-rpd.stl
+  render: render.png
+section_suggestion: 'the plate is about 50 x 38 x 17 mm: print it whole on the T3 plate if the build height allows,
+  or the anterior half'

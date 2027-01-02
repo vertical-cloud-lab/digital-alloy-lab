@@ -1,0 +1,135 @@
+slug: tuke-mlab-cusing-r-remanium-rematitan-slm-crowns
+part: SLM single crowns in CoCr (remanium star CL) and Ti-6Al-4V (rematitan CL) on a Concept Laser Mlab cusing R
+  (Kosice, 2018; one of each drawn)
+catalog_id: tuke-mlab-cusing-r-remanium-rematitan-slm-crowns
+generated_utc: '2026-12-18T06:58:26Z'
+fidelity:
+  grade: D
+  reason: S1 states the machine, the two Dentaurum powders, the count (30 + 30), the design and scanning method
+    and the accuracy result, but no crown dimensions, tooth or wall; its fig. 1 shows crowns on the plate without
+    a scale. Both crowns are drawn as full-contour crowns on a mean lower first molar (S2) with a typical preparation,
+    so D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: A comparison of the quality of dental crowns from CoCr alloy and Ti-6Al-4V alloy manufactured by SLM
+      technology
+    org: Technical University of Kosice (see the paper)
+    date: '2018'
+    url: https://ojs.cvut.cz/ojs/index.php/CTJ/article/view/4704
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 30 crowns of CoCr (remanium star CL, Dentaurum, 10-30 um powder) and 30 of Ti-6Al-4V (rematitan CL,
+      Dentaurum, 15-45 um powder) built on a Concept Laser Mlab cusing R with the maker's recommended settings;
+      crowns positioned and supported in 3Shape CAMbridge; annealed after the build; scanned with a Medit Identica
+      scanner; 95 % of the surface within +-50 um; fig. 1 shows the crowns on the plate. No crown dimensions or
+      tooth position
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (mean crown sizes)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2
+    license: copyrighted, cited only
+    used_for: mean lower first molar crown 11.0 x 10.5 mm, 7.5 mm tall (also in _lib/dental.py)
+dimensions:
+  md:
+    value: 11.0
+    unit: mm
+    source: 'S2 table (mean): mandibular first molar crown, mesiodistal (the tooth is not stated in S1)'
+    uncertainty: +-1.5 mm
+  bl:
+    value: 10.5
+    unit: mm
+    source: 'S2 table (mean): mandibular first molar crown, buccolingual'
+    uncertainty: +-1.5 mm
+  h:
+    value: 7.5
+    unit: mm
+    source: 'S2 table (mean): mandibular first molar crown height'
+    uncertainty: +-1.5 mm
+  prep_frac:
+    value: 0.8
+    unit: ratio
+    source: 'est.: prepared tooth is about 80 % of the crown width at its base'
+    uncertainty: +-0.07
+  prep_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: usual 4-5 mm axial height of a crown preparation'
+    uncertainty: +-1 mm
+  taper:
+    value: 6.0
+    unit: deg
+    source: 'est.: usual 6 deg per-wall taper'
+    uncertainty: +-2 deg
+  gap:
+    value: 0.03
+    unit: mm
+    source: 'est.: cement space (S1 does not state one)'
+    uncertainty: +-0.02 mm
+  spacing:
+    value: 14.0
+    unit: mm
+    source: 'est.: the CoCr and Ti crowns are drawn side by side 14 mm apart; S1 built 30 of each'
+    uncertainty: n/a
+plausible_features:
+- 'which tooth: a lower first molar, drawn as the example'
+- full-contour crowns (S1 says 'dental crowns'; copings are as likely)
+- the 80 % preparation, 6 deg taper and 30 um cement space
+- two crowns side by side (S1 built 30 of each alloy)
+pins_down:
+- Concept Laser Mlab cusing R, maker's recommended settings, annealed after the build (S1)
+- remanium star CL (CoCr, 10-30 um) and rematitan CL (Ti-6Al-4V grade 5, 15-45 um) from Dentaurum (S1)
+- 95 % of each crown's surface within +-50 um of the design (S1)
+still_guessed:
+- the crowns' tooth, size and wall
+- their orientation and supports on the plate
+model:
+  bbox_mm:
+  - 25.879
+  - 11.34
+  - 7.5
+  volume_mm3: 811.5
+  valid_solid: true
+  mass_g_in_original_material: 6.7
+  mass_g_in_AlSi10Mg: 2.2
+  stl_triangles: 58928
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.4667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.88
+      - 11.34
+      height_mm: 7.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3833
+      up_axis: z
+      footprint_dia_mm: 25.88
+      height_mm: 7.5
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8037
+      up_axis: z
+      footprint_dia_mm: 25.88
+      height_mm: 7.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: tuke-mlab-cusing-r-remanium-rematitan-slm-crowns.step
+  stl: tuke-mlab-cusing-r-remanium-rematitan-slm-crowns.stl
+  render: render.png
+section_suggestion: both crowns at full size (about 25 x 11 x 7.5 mm)

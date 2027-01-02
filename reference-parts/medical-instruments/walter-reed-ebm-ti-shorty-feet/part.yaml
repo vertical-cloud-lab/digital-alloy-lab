@@ -1,0 +1,165 @@
+slug: walter-reed-ebm-ti-shorty-feet
+part: 'Shorty Feet: one-piece EBM titanium short prosthetic foot (Walter Reed; typical shape, sizes estimated)'
+catalog_id: walter-reed-ebm-ti-shorty-feet
+generated_utc: '2026-12-18T06:59:50Z'
+fidelity:
+  grade: D
+  reason: S1 states the concept (designed in CAD, one piece, EBM titanium alloy, bonded soles, attached to the sockets
+    by pyramids) and shows photos without a scale; no dimension is given. The rocker sole plate, the vented column
+    and the pyramid are a plausible short-foot layout with estimated sizes.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Using computed tomography and 3D printing to construct custom prosthetics attachments and devices (3D
+      Print Med 3:15)
+    org: Liacouras P, et al., Walter Reed National Military Medical Center
+    date: '2017'
+    url: https://doi.org/10.1186/s41205-017-0016-1
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'fig. 1 and its caption: Shorty Feet, designed in CAD and printed as one piece on an electron beam
+      melting machine from titanium alloy; soles bonded to the bottom surface afterwards; attached to the sockets
+      via pyramids; they let bilateral amputees walk without full prostheses. The paper reports safety factors above
+      2.5 for its titanium attachments. No dimensions'
+dimensions:
+  foot_l:
+    value: 170.0
+    unit: mm
+    source: 'est.: a short rocker foot, shorter than an adult foot (fig. 1 shows a compact foot)'
+    uncertainty: +-40 mm
+  foot_w:
+    value: 75.0
+    unit: mm
+    source: 'est.: foot width'
+    uncertainty: +-20 mm
+  sole_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: titanium sole plate thickness under the bonded rubber sole'
+    uncertainty: +-1.5 mm
+  rocker_r:
+    value: 350.0
+    unit: mm
+    source: 'est.: radius of the rocker bottom, so the toe and heel rise about 10 mm'
+    uncertainty: +-150 mm
+  col_base_a:
+    value: 100.0
+    unit: mm
+    source: 'est.: column footprint on the sole plate, along the foot'
+    uncertainty: +-25 mm
+  col_base_b:
+    value: 58.0
+    unit: mm
+    source: 'est.: column footprint across the foot'
+    uncertainty: +-15 mm
+  col_top_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: column top, matched to the pyramid adapter''s base'
+    uncertainty: +-8 mm
+  col_h:
+    value: 42.0
+    unit: mm
+    source: 'est.: column height from the sole plate to the pyramid base'
+    uncertainty: +-15 mm
+  col_x:
+    value: -12.0
+    unit: mm
+    source: 'est.: column set back toward the heel, under the residual limb'
+    uncertainty: +-15 mm
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: column wall'
+    uncertainty: +-1 mm
+  vent_d:
+    value: 22.0
+    unit: mm
+    source: 'est.: side openings in the column, which also let the EBM powder out'
+    uncertainty: +-8 mm
+  pyr_base_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: pyramid adapter base disc (common modular adapters are about 40 mm across)'
+    uncertainty: +-5 mm
+  pyr_base_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: base disc height'
+    uncertainty: +-2 mm
+  pyr_small:
+    value: 14.0
+    unit: mm
+    source: 'est.: male pyramid''s square at its root'
+    uncertainty: +-3 mm
+  pyr_large:
+    value: 20.0
+    unit: mm
+    source: 'est.: male pyramid''s square at its free end (it widens away from the root so the receiver''s four
+      set screws clamp it)'
+    uncertainty: +-3 mm
+  pyr_h:
+    value: 9.0
+    unit: mm
+    source: 'est.: male pyramid height'
+    uncertainty: +-2 mm
+plausible_features:
+- a rocker sole plate of constant thickness
+- a hollow lofted column with side vents
+- a standard male pyramid on a 40 mm disc
+- all sizes
+pins_down:
+- one-piece EBM titanium alloy foot, with a sole bonded to its bottom and a pyramid to attach it to the socket (S1)
+- titanium attachments analyzed with safety factors above 2.5 (S1)
+still_guessed:
+- every dimension
+- the real internal structure (solid, ribbed or hollow)
+- 'the titanium grade (S1: titanium alloy)'
+model:
+  bbox_mm:
+  - 170.0
+  - 75.0
+  - 58.788
+  volume_mm3: 80671.7
+  valid_solid: true
+  mass_g_in_original_material: 357.4
+  mass_g_in_AlSi10Mg: 215.4
+  stl_triangles: 2242
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1871
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 170.0
+      - 75.0
+      height_mm: 58.79
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2103
+      up_axis: z
+      footprint_dia_mm: 170.24
+      height_mm: 58.79
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1223
+      up_axis: y
+      footprint_dia_mm: 170.05
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2103
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.21x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: walter-reed-ebm-ti-shorty-feet.step
+  stl: walter-reed-ebm-ti-shorty-feet.stl
+  render: render.png
+section_suggestion: the pyramid and the top of the column (about 42 x 42 x 15 mm, on D40 at 0.85 scale), or a 47
+  mm wide cut of the sole plate on T3

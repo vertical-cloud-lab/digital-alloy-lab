@@ -1,0 +1,131 @@
+slug: bego-wirobond-cplus-slm-coping
+part: SLM CoCr cylindrical crown coping (BEGO Wirobond C+; in-vitro fit study on a 6 deg brass die)
+catalog_id: bego-wirobond-cplus-slm-coping
+generated_utc: '2026-12-17T21:50:43Z'
+fidelity:
+  grade: B
+  reason: 'the die (10 and 8 mm diameters, 10 mm axial wall, 0.5 mm shoulder) and the coping (0.5 mm walls, 30 um
+    cement space from 1 mm above the margin) are stated in S1''s Methods. Estimated: only the 0.5 mm rounding of
+    the die''s occlusal edge.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'Fit of cobalt-chromium copings fabricated by the selective laser melting technology and casting method:
+      a comparative evaluation using a profilometer (Dent Res J 17(3):200-207)'
+    org: Gholamrezaei K, Vafaee F, Fathi Afkari B, Firouz F, Seif M
+    date: 2020-05
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7386369/
+    license: CC BY-NC-SA 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods: brass die 8 mm across at the tip and 10 mm at the base, 10 mm axial wall, 6 deg taper, 0.5
+      mm round shoulder; coping walls and occlusal surface 0.5 mm; 30 um cement space starting 1 mm above the margin;
+      Wirobond C+ (Co 63.9, Cr 24.7, W 5.4, Mo 5 wt%), 20 um layers. Fig. 1 die, Fig. 4 CAD coping'
+  S2:
+    title: 510(k) K123929, BEGOPAL+ (palladium-containing CoCr powder for selective laser melting); its predicate
+      list names Wirobond C+ as 510(k)-exempt
+    org: US FDA
+    date: '2013-03-14'
+    url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K123929
+    license: US-gov public domain
+    used_for: regulatory route for SLM CoCr dental alloys (21 CFR 872.3710, product code EJH)
+dimensions:
+  die_base_dia:
+    value: 10.0
+    unit: mm
+    source: 'S1 Methods (stated): 10 mm at the base'
+    uncertainty: +-0.05 mm
+  die_tip_dia:
+    value: 8.0
+    unit: mm
+    source: 'S1 Methods (stated): 8 mm at the tip'
+    uncertainty: +-0.05 mm
+  axial_wall:
+    value: 10.0
+    unit: mm
+    source: 'S1 Methods (stated): 10 mm axial wall length (6 deg taper)'
+    uncertainty: +-0.1 mm
+  shoulder_w:
+    value: 0.5
+    unit: mm
+    source: 'S1 Methods (stated): 0.5 mm round shoulder margin'
+    uncertainty: +-0.1 mm
+  tip_edge_r:
+    value: 0.5
+    unit: mm
+    source: 'est.: a turned die''s rounded occlusal edge (not stated)'
+    uncertainty: +-0.3 mm
+  wall:
+    value: 0.5
+    unit: mm
+    source: 'S1 Methods (stated): coping walls and occlusal surface 0.5 mm'
+    uncertainty: +-0.02 mm
+  cement_gap:
+    value: 0.03
+    unit: mm
+    source: 'S1 Methods (stated): 30 um cement space'
+    uncertainty: +-0.01 mm
+  gap_starts_above:
+    value: 1.0
+    unit: mm
+    source: 'S1 Methods (stated): the cement space starts 1 mm above the margin'
+    uncertainty: +-0.1 mm
+plausible_features:
+- the rounded occlusal edge of the die (0.5 mm)
+- the coping's margin ending flush with the shoulder's outer edge
+pins_down:
+- an 11 mm across, 10.5 mm tall CoCr thimble with 0.5 mm walls and a shoulder margin (S1)
+- the zero-gap band 1 mm tall at the margin, then a 30 um cement space (S1)
+still_guessed:
+- the build orientation and supports (not stated)
+- S1 says the files went to BEGO but names an EOSINT M270 as the machine; which machine built the copings is not
+  settled
+model:
+  bbox_mm:
+  - 11.0
+  - 10.997
+  - 10.53
+  volume_mm3: 178.9
+  valid_solid: true
+  mass_g_in_original_material: 1.5
+  mass_g_in_AlSi10Mg: 0.5
+  stl_triangles: 10454
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0446
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 11.0
+      - 11.0
+      height_mm: 10.53
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4245
+      up_axis: z
+      footprint_dia_mm: 11.0
+      height_mm: 10.53
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.4245
+      up_axis: z
+      footprint_dia_mm: 11.0
+      height_mm: 10.53
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: bego-wirobond-cplus-slm-coping.step
+  stl: bego-wirobond-cplus-slm-coping.stl
+  render: render.png
+section_suggestion: 'the whole coping at full size: 11 mm across and 10.5 mm tall, on the D25 sleeve or D40 plate'

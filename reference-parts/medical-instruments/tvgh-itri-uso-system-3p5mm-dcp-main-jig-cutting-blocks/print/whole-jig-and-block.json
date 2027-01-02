@@ -1,0 +1,24 @@
+{
+ "slug": "tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks",
+ "piece": "whole-jig-and-block",
+ "scale": 1.0,
+ "tests": "the main jig and one cutting block at full size in 316L, FT-1's second powder: 1.2 mm saw slots with a 0.6 mm septum and a 60 deg slope; slot width and flatness after removal from the plate",
+ "extent_mm": [
+  76.0,
+  36.4,
+  10.5
+ ],
+ "volume_mm3": 6181.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

@@ -1,0 +1,130 @@
+slug: btech-innovation-akut3-loggerhead-titanium-jaw
+part: 3D-printed titanium beak prosthesis, loggerhead sea turtle Akut-3 (BTech Innovation; typical 45 kg turtle)
+catalog_id: btech-innovation-akut3-loggerhead-titanium-jaw
+generated_utc: '2026-12-18T11:54:26Z'
+fidelity:
+  grade: D
+  reason: 'stated: medical-grade titanium, 18 bolts (S3), CT-based design, 45 kg turtle (S1). No dimension was published;
+    beak size, wall and flange are estimated, and the real implant replaces both jaws.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal 3D printing (process not named)
+material: titanium (grade not stated; drawn as Ti-6Al-4V)
+sources:
+  S1:
+    title: Robo-turtle receives species' first 3D printed jaw implant
+    org: 3D Printing Industry
+    date: '2015-05-14'
+    url: https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/
+    license: copyrighted
+    used_for: 'text; quotes: the 45-kg turtle / medical-grade titanium'
+  S2:
+    title: Injured sea turtle gets his bite back
+    org: NBC News
+    date: 2015-05
+    url: https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251
+    license: copyrighted
+    used_for: 'read in full on 2026-12-18: CT scans of the skull, a custom-fitted titanium jaw and beak (quote:
+      printed a custom-fitted jaw and beak out of titanium). The 18-bolt count is not in it: it came from a search
+      snippet across other 2015 coverage'
+  S3:
+    title: 3-D Printer Used To Create Titanium Turtle Jaw
+    org: Scuba Diving
+    date: '2015-09-16'
+    url: https://www.scubadiving.com/3-d-printer-used-to-create-titanium-turtle-jaw
+    license: copyrighted
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2025-08-21: a series of 18 titanium bolts fixes the prosthesis
+      to the remaining jaw bone; two-and-a-half hour surgery'
+dimensions:
+  len:
+    value: 55.0
+    unit: mm
+    source: 'est.: beak length of a 45 kg loggerhead (head about 100 mm wide)'
+    uncertainty: +-25 %
+  wid:
+    value: 80.0
+    unit: mm
+    source: 'est.: beak width at the base'
+    uncertainty: +-25 %
+  height:
+    value: 32.0
+    unit: mm
+    source: 'est.: beak height'
+    uncertainty: +-25 %
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: shell wall'
+    uncertainty: +-1 mm
+  n_bolts:
+    value: 18
+    unit: count
+    source: 'S3 (stated): a series of 18 titanium bolts connects the prosthesis to the remaining bone'
+    uncertainty: exact
+  bolt_hole:
+    value: 3.0
+    unit: mm
+    source: 'est.: bolt hole diameter'
+    uncertainty: +-0.8 mm
+  flange_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: rear flange thickness'
+    uncertainty: +-1.5 mm
+plausible_features:
+- a half-spheroid shell with a hooked tip standing in for the upper beak (the real implant also has a lower jaw)
+- a rear half-ring flange carrying the 18 bolt holes
+- 3 mm shell, 55 x 80 x 32 mm size
+pins_down:
+- titanium; fixed to the remaining jaw bone with 18 bolts (S3)
+still_guessed:
+- size
+- wall
+- bolt position and diameter
+- tip shape
+- lower jaw
+model:
+  bbox_mm:
+  - 64.864
+  - 92.0
+  - 47.156
+  volume_mm3: 21193.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 56.6
+  stl_triangles: 13126
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 64.86
+      - 92.0
+      height_mm: 47.16
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3181
+      up_axis: z
+      footprint_dia_mm: 97.49
+      height_mm: 47.16
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2261
+      up_axis: x
+      footprint_dia_mm: 92.0
+      height_mm: 64.86
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3181
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.318x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: btech-innovation-akut3-loggerhead-titanium-jaw.step
+  stl: btech-innovation-akut3-loggerhead-titanium-jaw.stl
+  render: render.png
+section_suggestion: the whole beak at full size

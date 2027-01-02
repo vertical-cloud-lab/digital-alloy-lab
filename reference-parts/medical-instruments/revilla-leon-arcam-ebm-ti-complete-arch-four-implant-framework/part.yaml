@@ -1,0 +1,162 @@
+slug: revilla-leon-arcam-ebm-ti-complete-arch-four-implant-framework
+part: EBM titanium complete-arch framework on four implants (Revilla-Leon et al. 2018; typical mandibular bar framework)
+catalog_id: revilla-leon-arcam-ebm-ti-complete-arch-four-implant-framework
+generated_utc: '2026-12-18T06:59:45Z'
+fidelity:
+  grade: D
+  reason: S1's abstract states the case (an edentulous mandible with four implant analogs and a screw-retained interim
+    restoration), the two processes and the measured discrepancy, but no framework dimensions; the full text was
+    not opened. The arch, implant layout, bar section, cylinders and screw channels are a typical four-implant mandibular
+    framework (estimated), so D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Arcam); SLM twin (3D Systems)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Discrepancy of complete-arch titanium frameworks manufactured using selective laser melting and electron
+      beam melting additive manufacturing technologies (J Prosthet Dent 120(6):942-947)
+    org: Revilla-Leon M, Ceballos L, Martinez-Klemm I, Ozcan M
+    date: '2018'
+    url: https://doi.org/10.1016/j.prosdent.2018.02.010
+    license: copyrighted, cited only (abstract read on PubMed, https://pubmed.ncbi.nlm.nih.gov/30006219/)
+    used_for: 'abstract: a completely edentulous mandibular definitive cast with 4 implant analogs and a replica
+      of a screw-retained interim restoration; six titanium frameworks made by SLM (3D Systems) or EBM (Arcam);
+      3D discrepancies between 60 +- 18 um and 69 +- 30 um, not significantly different. No dimensions'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://www.elsevier.com/books/T/A/9780323263238
+    license: copyrighted, cited only
+    used_for: mean mandibular crown widths (via dental.MAND_TEETH), used to check the arch length to the first molars
+dimensions:
+  arch_width:
+    value: 46.0
+    unit: mm
+    source: 'est.: mandibular ridge-crest width at the distal of the first molars (a typical adult edentulous arch)'
+    uncertainty: +-5 mm
+  arch_depth:
+    value: 30.0
+    unit: mm
+    source: 'est.: midline to the line through the framework''s distal ends; with the 46 mm width and p = 2.6 the
+      half arch is about 41 mm long, close to the 42.5 mm of mean crown widths from the central incisor to the first
+      molar (S2)'
+    uncertainty: +-4 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent (rounded anterior arch)'
+    uncertainty: +-0.4
+  s_anterior:
+    value: 10.0
+    unit: mm
+    source: 'est.: anterior implants about 10 mm from the midline along the arch (lateral incisor to canine region),
+      as in common four-implant layouts between the mental foramina'
+    uncertainty: +-3 mm
+  cantilever:
+    value: 10.0
+    unit: mm
+    source: 'est.: distal extension past the posterior implants (a usual limit is 10-15 mm)'
+    uncertainty: +-3 mm
+  bar_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: framework bar height (substructure of a screw-retained complete-arch prosthesis)'
+    uncertainty: +-1.5 mm
+  bar_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: framework bar width'
+    uncertainty: +-1.5 mm
+  bar_edge_r:
+    value: 1.0
+    unit: mm
+    source: 'est.: rounded top edges of the bar section'
+    uncertainty: +-0.5 mm
+  cyl_od:
+    value: 5.5
+    unit: mm
+    source: 'est.: framework cylinder over a 4.8 mm multi-unit abutment platform'
+    uncertainty: +-0.5 mm
+  cyl_h:
+    value: 6.5
+    unit: mm
+    source: 'est.: cylinder height above the platform, carrying the screw channel up through the veneer'
+    uncertainty: +-1.5 mm
+  access_dia:
+    value: 2.5
+    unit: mm
+    source: 'est.: screw access for a multi-unit prosthetic screw head'
+    uncertainty: +-0.3 mm
+  shank_dia:
+    value: 1.6
+    unit: mm
+    source: 'est.: clearance for an M1.4 prosthetic screw'
+    uncertainty: +-0.2 mm
+  seat_z:
+    value: 1.5
+    unit: mm
+    source: 'est.: screw-head seat above the abutment platform'
+    uncertainty: +-0.5 mm
+plausible_features:
+- the mandibular arch (46 mm wide, 30 mm deep, p = 2.6) and the four-implant layout
+- parallel abutments with their platforms in one plane
+- a 5 x 4 mm bar of constant section (a framework cut back from the interim restoration's shape would vary along
+  the arch)
+- the cylinders and screw channels on multi-unit abutments
+pins_down:
+- a complete-arch titanium framework on four implants in an edentulous mandible, screw-retained (S1)
+- built by EBM on an Arcam machine and by SLM on a 3D Systems machine; 3D discrepancy 60-69 um, the two processes
+  not significantly different (S1)
+still_guessed:
+- every dimension
+- the framework's real shape (likely cut back from the interim restoration)
+- 'the titanium grade (S1: titanium; Arcam''s usual powder is Ti-6Al-4V)'
+model:
+  bbox_mm:
+  - 49.836
+  - 32.576
+  - 6.5
+  volume_mm3: 1711.1
+  valid_solid: true
+  mass_g_in_original_material: 7.6
+  mass_g_in_AlSi10Mg: 4.6
+  stl_triangles: 5244
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.4428
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 49.84
+      - 32.58
+      height_mm: 6.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6992
+      up_axis: z
+      footprint_dia_mm: 51.2
+      height_mm: 6.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.416
+      up_axis: y
+      footprint_dia_mm: 50.0
+      height_mm: 32.58
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: revilla-leon-arcam-ebm-ti-complete-arch-four-implant-framework.step
+  stl: revilla-leon-arcam-ebm-ti-complete-arch-four-implant-framework.stl
+  render: render.png
+section_suggestion: one anterior cylinder with 10 mm of bar either side (about 22 x 6 x 6.5 mm), or the whole framework
+  at full size on the T3 plate

@@ -1,0 +1,24 @@
+{
+ "slug": "bak-kohler-equine-molar-extraction-forceps-bj-tool-heads",
+ "piece": "whole-head",
+ "scale": 1.0,
+ "tests": "the whole grasping head at full size on D40, standing on its outer face with the teeth up: 13 rows of 1.1 mm pyramid teeth, the rounded tip and the obround connection stub (which BAK Kohler mills after sintering, so leave stock on it if the print is to fit a handle)",
+ "extent_mm": [
+  31.0,
+  17.0,
+  12.1
+ ],
+ "volume_mm3": 2799.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

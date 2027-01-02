@@ -1,0 +1,31 @@
+{
+ "slug": "philips-tungsten-2d-antiscatter-grid-cbct",
+ "piece": "lateral-end-25mm",
+ "scale": 1.0,
+ "tests": "the lower 10 mm of a 25 x 25 mm piece of the focused tungsten grid at full size: 0.1 mm septa on a 2 mm pitch, tilted toward the 150 cm focus",
+ "extent_mm": [
+  24.0,
+  25.0,
+  10.0
+ ],
+ "volume_mm3": 567.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.1 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 118.13,
+  "x1": 143.13,
+  "y0": -12.5,
+  "y1": 12.5,
+  "z0": 0.0,
+  "z1": 10.0
+ }
+}
