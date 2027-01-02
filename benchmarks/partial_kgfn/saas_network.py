@@ -88,6 +88,18 @@ def draws_of(model):
     }
 
 
+def node_from_saved(train_X, train_Y, draws, state):
+    """A node rebuilt bit for bit from its training data and what a steps file saves of it: its
+    NUTS draws (``draws_of``) and its ``state_dict()``, as lists. The draws give the model its
+    modules; the state dict then sets the exact raw parameters, which the draws give only up to
+    rounding. It is loaded with torch's own ``load_state_dict``: BoTorch's would take the
+    standardized training targets back to the original scale and standardize them again, which
+    changes about 1 in 400 of them in the last bit."""
+    model = node_from_draws(train_X, train_Y, {n: torch.tensor(v, dtype=torch.double) for n, v in draws.items()})
+    torch.nn.Module.load_state_dict(model, {n: torch.tensor(v) for n, v in state.items()})
+    return model
+
+
 def node_data(prob, X, Y):
     """Each node's training inputs (its own inputs, then its parents' observations) and
     outputs, from full evaluations ``X`` (``n x d``) and ``Y`` (``n x K``)."""
