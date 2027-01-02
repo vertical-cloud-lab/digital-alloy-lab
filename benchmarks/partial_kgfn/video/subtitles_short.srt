@@ -1,0 +1,113 @@
+1
+00:00:00,500 --> 00:00:03,480
+The question:
+which experiment should the lab run next,
+
+2
+00:00:03,480 --> 00:00:06,577
+when the steps cost
+anywhere from $1 to $300?
+
+3
+00:00:06,827 --> 00:00:11,267
+One thing first. Every result here
+comes from synthetic test functions,
+
+4
+00:00:11,267 --> 00:00:14,300
+most of them shaped like our network,
+not from lab data.
+
+5
+00:00:15,423 --> 00:00:20,523
+EIFN buys whole passes,
+each with a new powder. pKGFN,
+
+6
+00:00:20,523 --> 00:00:23,683
+the partial knowledge gradient,
+prices each box and buys
+
+7
+00:00:23,683 --> 00:00:27,309
+the one step expected to improve
+its best guess most per dollar.
+
+8
+00:00:27,559 --> 00:00:29,899
+Both start from the same
+16 complete passes
+
+9
+00:00:29,899 --> 00:00:33,236
+and get the same budget:
+24 more passes' worth.
+
+10
+00:00:33,486 --> 00:00:38,100
+Watch the 48 seeds as the money is spent,
+each scored by its current best guess.
+
+11
+00:00:38,950 --> 00:00:41,195
+Random search, dotted, barely improves.
+
+12
+00:00:43,045 --> 00:00:47,825
+Against this EIFN, pKGFN's lead
+is clear from about 12 passes on,
+
+13
+00:00:47,825 --> 00:00:52,478
+and near its peak 16 passes in:
+1.9 times lower regret.
+
+14
+00:00:52,728 --> 00:00:57,689
+At the full budget it is 1.5 times,
+better on 31 of 48 seeds.
+
+15
+00:00:58,239 --> 00:01:04,275
+Against issue 343's own EIFN runs,
+it is 1.3 times, and not significant.
+
+16
+00:01:05,096 --> 00:01:10,416
+But EIFN paid for a new powder every pass.
+Let it reuse its 16 starting powders,
+
+17
+00:01:10,416 --> 00:01:15,262
+at $750 a pass,
+and the two are level at 16 passes.
+
+18
+00:01:15,512 --> 00:01:21,159
+Then it stops improving, and by 24,
+pKGFN is about 1.5 times lower.
+
+19
+00:01:21,409 --> 00:01:29,829
+Over 12 to 24 passes, the test fixed
+in advance gives 1.35 times, p = 0.04.
+
+20
+00:01:29,829 --> 00:01:33,549
+With a simpler way of picking
+the best guess, it is not significant,
+
+21
+00:01:33,549 --> 00:01:37,573
+and against an EIFN that may also
+make new powder, it is borderline.
+
+22
+00:01:37,823 --> 00:01:42,863
+So on this network, where powder barely
+matters, much of pKGFN's lead came from
+
+23
+00:01:42,863 --> 00:01:47,877
+not remaking it. Partial evaluations
+add a smaller gain, late in the budget.

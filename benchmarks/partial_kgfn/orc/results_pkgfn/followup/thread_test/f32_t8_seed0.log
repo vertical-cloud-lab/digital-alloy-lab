@@ -1,0 +1,30 @@
+  lpbf pkgfn seed 0 step 1: energy (kg/cost 4.74e-05), cost 16916, regret rec 0.0259 refined 0.0118, acq 41.7 s, fit 18.5 s
+  lpbf pkgfn seed 0 step 2: energy (kg/cost 2.76e-05), cost 17016, regret rec 0.0433 refined 0.0132, acq 42.3 s, fit 16.4 s
+  lpbf pkgfn seed 0 step 3: energy (kg/cost 1.36e-05), cost 17116, regret rec 0.0259 refined 0.0106, acq 42.6 s, fit 15.5 s
+  lpbf pkgfn seed 0 step 4: energy (kg/cost 8.94e-06), cost 17216, regret rec 0.0433 refined 0.0064, acq 43.0 s, fit 16.9 s
+  lpbf pkgfn seed 0 step 5: energy (kg/cost 1.04e-05), cost 17316, regret rec 0.0259 refined 0.0076, acq 44.4 s, fit 18.3 s
+  lpbf pkgfn seed 0 step 6: energy (kg/cost 1.76e-06), cost 17416, regret rec 0.0106 refined 0.0034, acq 44.6 s, fit 17.5 s
+wrote pkgfn/q1/pending_f32_t8_seed0.json in 435 s (peak RSS 4468 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/thread_test --family pkgfn --method pending --q 1 --nodes saas --seed 0 --tag _f32_t8 --problem lpbf --n-init 16 --no-wilson --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 8 --max-seconds 10800 --fantasies 32 --grid 128 --inner-local 128 --max-batches 6"
+	User time (seconds): 777.46
+	System time (seconds): 906.02
+	Percent of CPU this job got: 370%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:34.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4575300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 352137387
+	Voluntary context switches: 10795572
+	Involuntary context switches: 102449
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -10,7 +10,7 @@ Run on the ORC login node (1024 network evaluations, a second) as
 import json, sys, torch
 sys.path.insert(0, sys.argv[1])
 torch.set_num_threads(1)
-import benchmarks.partial_kgfn.mcmc_batch as mb
+import benchmarks.partial_kgfn.batch.mcmc_batch as mb
 from botorch.utils.sampling import draw_sobol_samples
 prob = mb.problem()
 opt = json.load(open(sys.argv[2]))

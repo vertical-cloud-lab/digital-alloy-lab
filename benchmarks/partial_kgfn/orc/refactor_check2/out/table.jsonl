@@ -1,0 +1,7 @@
+{"check": "a_seed21_4steps", "values": 2072, "different": 0, "largest": 0.0, "first": null}
+{"check": "a_seed0_6steps", "values": 2218, "different": 0, "largest": 0.0, "first": null}
+{"check": "d_seed21_4steps", "values": 2082, "different": 0, "largest": 0.0, "first": null}
+{"check": "d_seed0_6steps", "values": 2234, "different": 0, "largest": 0.0, "first": null}
+{"check": "a_seed0_state267", "values": 30193, "different": 0, "largest": 0.0, "first": null}
+{"check": "d_seed21_state267", "values": 7173, "different": 0, "largest": 0.0, "first": null}
+{"check": "a_seed21_replay", "values": 2112, "different": 0, "largest": 0.0, "first": null}

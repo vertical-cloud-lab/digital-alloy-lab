@@ -430,7 +430,7 @@ def main():
         torch.set_default_dtype(torch.double)
 
         from benchmarks.bofn_pkgfn_demo import run_bo_loop
-        from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork
+        from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork
 
         node_costs = [5, 10, 10, 45]
         n_init = 9

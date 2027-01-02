@@ -1,0 +1,136 @@
+{
+  "voice": "af_heart",
+  "speed": 1.12,
+  "gap_line": 0.25,
+  "gap_scene": 0.60,
+  "notes": "Each line has the words the subtitles show (sub) and, where they differ, the spelling the TTS voice reads (say). Numbers are checked in number_check.md. Second cut (December 28-29): corrected from the audit at 645d0ad and PR 468's powder-reuse runs, then from a fresh check of every claim against both.",
+  "scenes": [
+    {
+      "id": "s0", "chapter": "Title",
+      "lines": [
+        {"id": "s0_question", "sub": "The question: which experiment should the lab run next, when the steps cost anywhere from $1 to $300?",
+         "say": "The question: which experiment should the lab run next, when the steps cost anywhere from one dollar to three hundred?"},
+        {"id": "s0_synthetic", "pause_after": 1.2, "sub": "One thing first. Every result here comes from synthetic test functions, most of them shaped like our network, not from lab data."}
+      ]
+    },
+    {
+      "id": "s1", "chapter": "1. The problem",
+      "lines": [
+        {"id": "s1_network", "sub": "This is the lab's laser powder bed fusion network, LPBF for short.",
+         "say": "This is the lab's laser powder bed fusion network, L-P-B-F for short."},
+        {"id": "s1_calphad", "sub": "A new alloy composition is first screened with CALPHAD, a $1 phase calculation.",
+         "say": "A new alloy composition is first screened with Cal-fad, a one-dollar phase calculation."},
+        {"id": "s1_chain", "sub": "Then it is atomized into powder for $300, printed as single tracks and pads, monitored for heat, and made into density cubes and tensile bars.",
+         "say": "Then it is atomized into powder for three hundred dollars, printed as single tracks and pads, monitored for heat, and made into density cubes and tensile bars."},
+        {"id": "s1_full", "sub": "One full pass through every step costs $1,051.",
+         "say": "One full pass through every step costs one thousand and fifty-one dollars."},
+        {"id": "s1_bofn", "sub": "Bayesian optimization of a function network puts a model on every box, so cheap results upstream can inform the expensive steps downstream."},
+        {"id": "s1_goal", "sub": "The goal is high yield strength inside the printable process window."},
+        {"id": "s1_regret", "pause_after": 0.6, "sub": "We score each method by its regret: how far the true value of its best guess falls short of the best possible. Lower is better."}
+      ]
+    },
+    {
+      "id": "s2", "chapter": "2. Carrying the uncertainty",
+      "lines": [
+        {"id": "s2_saas", "sub": "Each box is a SAAS Gaussian process: a prior that assumes only a few inputs matter, fit by MCMC sampling.",
+         "say": "Each box is a sass Gaussian process: a prior that assumes only a few inputs matter, fit by M-C-M-C sampling."},
+        {"id": "s2_versions", "sub": "That gives eight plausible versions of every model."},
+        {"id": "s2_question", "sub": "Issue 343 compared five ways to carry those versions down the chain. Here are two of them.",
+         "say": "Issue three-forty-three compared five ways to carry those versions down the chain. Here are two of them."},
+        {"id": "s2_aligned", "sub": "Option (a), aligned draws, pairs version one of each box with version one of the next, so the eight versions flow through without multiplying.",
+         "say": "Option A, aligned draws, pairs version one of each box with version one of the next, so the eight versions flow through without multiplying."},
+        {"id": "s2_median", "pause_after": 0.8, "sub": "Option (d) keeps only the median model.",
+         "say": "Option D keeps only the median model."},
+        {"id": "s2_eifn", "sub": "Here the method is EIFN, expected improvement for function networks, which pays for a whole pass each time.",
+         "say": "Here the method is E-I-F-N, expected improvement for function networks, which pays for a whole pass each time."},
+        {"id": "s2_seeds", "sub": "Each thin line is one seed, scored by the true value of its best point, which only a benchmark knows. The thick line is their geometric mean."},
+        {"id": "s2_result", "sub": "Aligned draws ended 1.6 times lower than the median model, and 2.5 times lower than a single best-fit model with BoTorch's current default priors.",
+         "say": "Aligned draws ended one point six times lower than the median model, and two and a half times lower than a single best-fit model with Bo-Torch's current default priors."},
+        {"id": "s2_rec", "sub": "On the model's own best guess, the gap to the median model is 1.4 times over the last third, and not significant.",
+         "say": "On the model's own best guess, the gap to the median model is one point four times over the last third, and not significant."},
+        {"id": "s2_manu", "sub": "On a smaller, four-node test problem, the two options showed no clear difference."}
+      ]
+    },
+    {
+      "id": "s3", "chapter": "3. Batches",
+      "lines": [
+        {"id": "s3_parallel", "sub": "In the lab, several experiments run at once, so the method must pick the next one while others are still running."},
+        {"id": "s3_methods", "sub": "It can treat the pending results as random draws, called MC pending points, or condition the model on imagined results, called fantasy models.",
+         "say": "It can treat the pending results as random draws, called M-C pending points, or condition the model on imagined results, called fantasy models."},
+        {"id": "s3_dots", "pause_after": 0.4, "sub": "Each dot is one seed's difference in log regret. The bar is a 95 percent interval for the mean."},
+        {"id": "s3_q8", "sub": "On the four-node test problem, fantasy models first looked about twice as good in batches of eight."},
+        {"id": "s3_q8new", "sub": "That lead was not confirmed. On 48 new seeds, with the test fixed in advance, the interval spans zero."},
+        {"id": "s3_large", "sub": "In batches of 12 and 24, with the test also fixed in advance, the lead is clear: 2 and 2.5 times lower regret.",
+         "say": "In batches of twelve and twenty-four, with the test also fixed in advance, the lead is clear: two and two and a half times lower regret."},
+        {"id": "s3_lpbf", "sub": "On the LPBF network, MC pending points matched fantasy models in batches of 2, 4 and 8, at no more than half the compute.",
+         "say": "On the L-P-B-F network, M-C pending points matched fantasy models in batches of two, four and eight, at no more than half the compute."}
+      ]
+    },
+    {
+      "id": "s4", "chapter": "4. pKGFN against EIFN",
+      "lines": [
+        {"id": "s4_methods", "sub": "EIFN buys whole passes, each with a new powder. pKGFN, the partial knowledge gradient, prices each box and buys the one step expected to improve its best guess most per dollar.",
+         "say": "E-I-F-N buys whole passes, each with a new powder. P-K-G-F-N, the partial knowledge gradient, prices each box and buys the one step expected to improve its best guess most per dollar."},
+        {"id": "s4_budget", "sub": "Both start from the same 16 complete passes and get the same budget: 24 more passes' worth."},
+        {"id": "s4_watch", "pause_after": 0.6, "sub": "Watch the 48 seeds as the money is spent, each scored by its current best guess."},
+        {"id": "s4_random", "pause_after": 1.6, "sub": "Random search, dotted, barely improves."},
+        {"id": "s4_lead16", "sub": "Against this EIFN, pKGFN's lead is clear from about 12 passes on, and near its peak 16 passes in: 1.9 times lower regret.",
+         "say": "Against this E-I-F-N, P-K-G-F-N's lead is clear from about twelve passes on, and near its peak sixteen passes in: one point nine times lower regret."},
+        {"id": "s4_lead24", "pause_after": 0.3, "sub": "At the full budget it is 1.5 times, better on 31 of 48 seeds.",
+         "say": "At the full budget it is one point five times, better on thirty-one of forty-eight seeds."},
+        {"id": "s4_343", "sub": "Against issue 343's own EIFN runs, it is 1.3 times, and not significant.",
+         "say": "Against issue three-forty-three's own E-I-F-N runs, it is one point three times, and not significant."},
+        {"id": "s4_count", "sub": "pKGFN measures the melt pool far more often: for the price of one full pass, it prints about ten single tracks on powders it already has.",
+         "say": "P-K-G-F-N measures the melt pool far more often: for the price of one full pass, it prints about ten single tracks on powders it already has."},
+        {"id": "s4_reuse", "sub": "But EIFN paid for a new powder every pass. Let it reuse its 16 starting powders, at $750 a pass, and the two are level at 16 passes.",
+         "say": "But E-I-F-N paid for a new powder every pass. Let it reuse its sixteen starting powders, at seven hundred and fifty dollars a pass, and the two are level at sixteen passes."},
+        {"id": "s4_reuse24", "sub": "Then it stops improving, and by 24, pKGFN is about 1.5 times lower.",
+         "say": "Then it stops improving, and by twenty-four, P-K-G-F-N is about one point five times lower."},
+        {"id": "s4_sure", "sub": "Over 12 to 24 passes, the test fixed in advance gives 1.35 times, p = 0.04. With a simpler way of picking the best guess, it is not significant, and against an EIFN that may also make new powder, it is borderline.",
+         "say": "Over twelve to twenty-four passes, the test fixed in advance gives one point three five times, p equals zero point zero four. With a simpler way of picking the best guess, it is not significant, and against an E-I-F-N that may also make new powder, it is borderline."},
+        {"id": "s4_takeaway", "pause_after": 0.3, "sub": "So on this network, where powder barely matters, much of pKGFN's lead came from not remaking it. Partial evaluations add a smaller gain, late in the budget.",
+         "say": "So on this network, where powder barely matters, much of P-K-G-F-N's lead came from not remaking it. Partial evaluations add a smaller gain, late in the budget."},
+        {"id": "s4_d", "sub": "The cheaper median-model version only matches reuse-only EIFN.",
+         "say": "The cheaper median-model version only matches reuse-only E-I-F-N."}
+      ]
+    },
+    {
+      "id": "s5", "chapter": "5. Where the money goes",
+      "lines": [
+        {"id": "s5_seed", "sub": "Here is one saved campaign, step by step: seed 21, picked because its spending is closest to the average.",
+         "say": "Here is one saved campaign, step by step: seed twenty-one, picked because its spending is closest to the average."},
+        {"id": "s5_flash", "pause_after": 2.0, "sub": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders."},
+        {"id": "s5_screen", "pause_after": 1.0, "sub": "About every third step, pKGFN screens a new composition for $1, then moves on.",
+         "say": "About every third step, P-K-G-F-N screens a new composition for one dollar, then moves on."},
+        {"id": "s5_count", "pause_after": 0.8, "sub": "This run screened 134 compositions and atomized one, which got as far as single tracks.",
+         "say": "This run screened a hundred and thirty-four compositions and atomized one, which got as far as single tracks."},
+        {"id": "s5_all", "sub": "Across all 48 runs, 6,044 of 6,100 screened compositions stopped at CALPHAD: 99 percent.",
+         "say": "Across all forty-eight runs, six thousand and forty-four of six thousand one hundred screened compositions stopped at Cal-fad: ninety-nine percent."},
+        {"id": "s5_why", "sub": "That is the right call here: on these functions, composition and powder barely matter. That also makes reusing powder look free, which may not hold for real alloys."},
+        {"id": "s5_seedresult", "sub": "On this seed, EIFN ends lower. pKGFN was better on 31 of the 48.",
+         "say": "On this seed, E-I-F-N ends lower. P-K-G-F-N was better on thirty-one of the forty-eight."}
+      ]
+    },
+    {
+      "id": "s6", "chapter": "6. What to use now",
+      "lines": [
+        {"id": "s6_now", "sub": "So, what to use now."},
+        {"id": "s6_draws", "sub": "Carry the SAAS draws aligned, and keep the full SAAS fit, at least on this network.",
+         "say": "Carry the sass draws aligned, and keep the full sass fit, at least on this network."},
+        {"id": "s6_batches", "sub": "For batches, MC pending points started near the best points are the simple default; on the four-node problem, fantasy models paid off at 12 or more.",
+         "say": "For batches, M-C pending points started near the best points are the simple default; on the four-node problem, fantasy models paid off at twelve or more."},
+        {"id": "s6_partial", "pause_after": 0.3, "sub": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the running time, on twice the cores.",
+         "say": "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about ten times the running time, on twice the cores."},
+        {"id": "s6_open", "sub": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes pKGFN's lead.",
+         "say": "Still open: whether screening and new powders pay off where composition matters, as with real alloys, and whether a fuller search changes P-K-G-F-N's lead."}
+      ]
+    },
+    {
+      "id": "s7", "chapter": "Data and code",
+      "lines": [
+        {"id": "s7_end", "pause_after": 2.0, "sub": "The data are on Zenodo, and the code and write-ups are in pull requests 381 and 468.",
+         "say": "The data are on Zenodo, and the code and write-ups are in pull requests three eighty-one and four sixty-eight."}
+      ]
+    }
+  ]
+}

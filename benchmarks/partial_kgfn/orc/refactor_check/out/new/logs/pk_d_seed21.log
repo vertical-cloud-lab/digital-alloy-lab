@@ -1,0 +1,39 @@
+== 2027-01-02T04:00:00Z job 17023271 node-cpu  AMD EPYC 7763 64-Core Processor code 78eb65d21052bb5a5b026334ab01ef98bfc312b4
+== python -m benchmarks.partial_kgfn.orc.step3 run --out out/new/pk --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --nodes point --family pkgfn --method pending --q 1 --seed 21 --max-batches 12 --tag _first12
+  lpbf pkgfn seed 21 step 1: energy (kg/cost 3.5e-05), cost 16916, regret rec 0.0241 refined 0.0347, acq 2.1 s, fit 17.7 s
+  lpbf pkgfn seed 21 step 2: energy (kg/cost 7.52e-06), cost 17016, regret rec 0.0241 refined 0.0806, acq 2.1 s, fit 18.9 s
+  lpbf pkgfn seed 21 step 3: energy (kg/cost 6.1e-06), cost 17116, regret rec 0.0241 refined 0.0405, acq 1.8 s, fit 14.9 s
+  lpbf pkgfn seed 21 step 4: energy (kg/cost 7.34e-06), cost 17216, regret rec 0.0241 refined 0.0382, acq 2.1 s, fit 15.3 s
+  lpbf pkgfn seed 21 step 5: energy (kg/cost 4.26e-06), cost 17316, regret rec 0.0241 refined 0.0374, acq 1.8 s, fit 15.3 s
+  lpbf pkgfn seed 21 step 6: energy (kg/cost 5.22e-06), cost 17416, regret rec 0.0241 refined 0.0372, acq 2.0 s, fit 16.5 s
+  lpbf pkgfn seed 21 step 7: calphad (kg/cost 2.23e-05), cost 17417, regret rec 0.0241 refined 0.0371, acq 2.0 s, fit 13.4 s
+  lpbf pkgfn seed 21 step 8: energy (kg/cost 6.41e-06), cost 17517, regret rec 0.0241 refined 0.0341, acq 2.1 s, fit 15.9 s
+  lpbf pkgfn seed 21 step 9: energy (kg/cost 4.3e-06), cost 17617, regret rec 0.0241 refined 0.0243, acq 2.1 s, fit 14.4 s
+  lpbf pkgfn seed 21 step 10: energy (kg/cost 3.9e-06), cost 17717, regret rec 0.0241 refined 0.0256, acq 2.1 s, fit 16.0 s
+  lpbf pkgfn seed 21 step 11: energy (kg/cost 2.9e-06), cost 17817, regret rec 0.0241 refined 0.0217, acq 2.9 s, fit 16.0 s
+  lpbf pkgfn seed 21 step 12: energy (kg/cost 1.61e-05), cost 17917, regret rec 0.0106 refined 0.0096, acq 2.3 s, fit 15.7 s
+wrote pkgfn/q1/pending_point_first12_seed21.json in 290 s (peak RSS 621 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/new/pk --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --nodes point --family pkgfn --method pending --q 1 --seed 21 --max-batches 12 --tag _first12"
+	User time (seconds): 273.94
+	System time (seconds): 10.28
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:22.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 635412
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 266
+	Minor (reclaiming a frame) page faults: 5165016
+	Voluntary context switches: 7745
+	Involuntary context switches: 1042
+	Swaps: 0
+	File system inputs: 64448
+	File system outputs: 168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2027-01-02T04:05:22Z exit 0

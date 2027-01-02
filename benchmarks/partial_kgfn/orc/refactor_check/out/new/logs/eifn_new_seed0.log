@@ -1,0 +1,51 @@
+== 2027-01-02T03:46:36Z job 17023054 node-cpu  AMD EPYC 7763 64-Core Processor code 12a38f01e96062d5a0676a2595086dfd8638c8fc
+== python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm new --seed 0 --out out/new/reuse
+  lpbf eifn-new seed 0 eval 1: new powder 16, cost 17867, regret 0.0433 (rec 0.0202, refined 0.0042), acq 9.7 s, fit 86.9 s
+  lpbf eifn-new seed 0 eval 2: new powder 17, cost 18918, regret 0.0077 (rec 0.0077, refined 0.0051), acq 14.4 s, fit 87.1 s
+  lpbf eifn-new seed 0 eval 3: new powder 18, cost 19969, regret 0.0027 (rec 0.0027, refined 0.0018), acq 11.8 s, fit 85.5 s
+  lpbf eifn-new seed 0 eval 4: new powder 19, cost 21020, regret 0.0027 (rec 0.0027, refined 0.0028), acq 17.6 s, fit 79.1 s
+  lpbf eifn-new seed 0 eval 5: new powder 20, cost 22071, regret 0.0027 (rec 0.0030, refined 0.0029), acq 15.1 s, fit 83.2 s
+  lpbf eifn-new seed 0 eval 6: new powder 21, cost 23122, regret 0.0027 (rec 0.0039, refined 0.0032), acq 23.5 s, fit 86.6 s
+  lpbf eifn-new seed 0 eval 7: new powder 22, cost 24173, regret 0.0027 (rec 0.0047, refined 0.0133), acq 21.6 s, fit 82.3 s
+  lpbf eifn-new seed 0 eval 8: new powder 23, cost 25224, regret 0.0027 (rec 0.0047, refined 0.0049), acq 22.7 s, fit 84.6 s
+  lpbf eifn-new seed 0 eval 9: new powder 24, cost 26275, regret 0.0027 (rec 0.0041, refined 0.0096), acq 23.3 s, fit 90.8 s
+  lpbf eifn-new seed 0 eval 10: new powder 25, cost 27326, regret 0.0027 (rec 0.0041, refined 0.0131), acq 23.7 s, fit 89.7 s
+  lpbf eifn-new seed 0 eval 11: new powder 26, cost 28377, regret 0.0027 (rec 0.0423, refined 0.0517), acq 27.7 s, fit 89.2 s
+  lpbf eifn-new seed 0 eval 12: new powder 27, cost 29428, regret 0.0027 (rec 0.0621, refined 0.0709), acq 36.4 s, fit 88.8 s
+  lpbf eifn-new seed 0 eval 13: new powder 28, cost 30479, regret 0.0027 (rec 0.0423, refined 0.0473), acq 59.5 s, fit 86.4 s
+  lpbf eifn-new seed 0 eval 14: new powder 29, cost 31530, regret 0.0027 (rec 0.0272, refined 0.0282), acq 34.8 s, fit 84.9 s
+  lpbf eifn-new seed 0 eval 15: new powder 30, cost 32581, regret 0.0027 (rec 0.0041, refined 0.0193), acq 44.6 s, fit 95.1 s
+  lpbf eifn-new seed 0 eval 16: new powder 31, cost 33632, regret 0.0027 (rec 0.0041, refined 0.0184), acq 38.3 s, fit 94.3 s
+  lpbf eifn-new seed 0 eval 17: new powder 32, cost 34683, regret 0.0027 (rec 0.0113, refined 0.0155), acq 28.6 s, fit 98.8 s
+  lpbf eifn-new seed 0 eval 18: new powder 33, cost 35734, regret 0.0027 (rec 0.0153, refined 0.0152), acq 39.0 s, fit 95.2 s
+  lpbf eifn-new seed 0 eval 19: new powder 34, cost 36785, regret 0.0027 (rec 0.0153, refined 0.0156), acq 44.1 s, fit 88.5 s
+  lpbf eifn-new seed 0 eval 20: new powder 35, cost 37836, regret 0.0027 (rec 0.0039, refined 0.0103), acq 48.3 s, fit 86.6 s
+  lpbf eifn-new seed 0 eval 21: new powder 36, cost 38887, regret 0.0027 (rec 0.0039, refined 0.0082), acq 64.9 s, fit 91.9 s
+  lpbf eifn-new seed 0 eval 22: new powder 37, cost 39938, regret 0.0027 (rec 0.0076, refined 0.0088), acq 54.3 s, fit 96.3 s
+  lpbf eifn-new seed 0 eval 23: new powder 38, cost 40989, regret 0.0027 (rec 0.0076, refined 0.0071), acq 93.8 s, fit 95.7 s
+  lpbf eifn-new seed 0 eval 24: new powder 39, cost 42040, regret 0.0027 (rec 0.0076, refined 0.0077), acq 66.4 s, fit 90.5 s
+wrote new_seed0.json in 3486 s (peak RSS 2438 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm new --seed 0 --out out/new/reuse"
+	User time (seconds): 2973.66
+	System time (seconds): 480.97
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 58:20.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2496288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 128
+	Minor (reclaiming a frame) page faults: 207780102
+	Voluntary context switches: 8317
+	Involuntary context switches: 12358
+	Swaps: 0
+	File system inputs: 35824
+	File system outputs: 2040
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2027-01-02T04:44:56Z exit 0

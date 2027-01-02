@@ -34,8 +34,8 @@ from pathlib import Path
 
 import torch
 
-from benchmarks.partial_kgfn import mcmc_batch as mb  # sets float64 and the thread count
-from benchmarks.partial_kgfn.mcmc_network import (
+from benchmarks.partial_kgfn.batch import mcmc_batch as mb  # sets float64 and the thread count
+from benchmarks.partial_kgfn.batch.mcmc_network import (
     FullyBayesianNetwork,
     NetworkQLogEI,
     draw_base_samples,

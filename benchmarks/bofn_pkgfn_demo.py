@@ -45,13 +45,13 @@ from gpytorch.mlls import ExactMarginalLogLikelihood
 sys.path.insert(0, ".")
 
 from benchmarks.partial_kgfn.dag import DAG
-from benchmarks.partial_kgfn.gp_network import (
+from benchmarks.partial_kgfn.port.gp_network import (
     GaussianProcessNetwork,
     fit_gp_network,
 )
-from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork
-from benchmarks.partial_kgfn.partial_kgfn import PartialKnowledgeGradientFN
-from benchmarks.partial_kgfn.thompson_sampling import ThompsonSamplingFN
+from benchmarks.partial_kgfn.batch.manufacturing_problem import ManufacturingGPNetwork
+from benchmarks.partial_kgfn.port.partial_kgfn import PartialKnowledgeGradientFN
+from benchmarks.partial_kgfn.port.thompson_sampling import ThompsonSamplingFN
 from benchmarks.partial_kgfn.utils import (
     compute_posterior_mean_network,
     construct_obs_set,

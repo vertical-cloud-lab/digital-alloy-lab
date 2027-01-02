@@ -1,0 +1,65 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761819",
+  "SLURM_ARRAY_JOB_ID": "16761818",
+  "SLURM_ARRAY_TASK_ID": "0",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "8192",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:55:50Z",
+ "utc_end": "2026-12-27T04:06:48Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/repro_stored --family eifn --method pending --q 1 --nodes saas --seed 0 --tag _sab_s025 --problem lpbf --n-init 16 --no-wilson --sample-around-best --sab-sigma 0.025 --refine-rec --evals 6"
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/repro_stored/init/seed0.json",
+   "bytes": 11306,
+   "sha256": "18187d35ab16e916d88af1c85357d0db849f16708d4630c9a21f1f0527d46971"
+  },
+  {
+   "path": "out/repro_stored/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/repro_stored/eifn/q1/pending_sab_s025_seed0.json",
+   "bytes": 6770,
+   "sha256": "60eca418d74f8ee0d63678dbb9375f7e5d886a7b8763ff1e1fa19045fa4d1496"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/repro_stored/logs/eifn/pending_q1_saas_sab_s025_seed0.log",
+   "bytes": 1570,
+   "sha256": "4abe799d6ad8dcb1020e6702a14f4b27f8dabadf00c208153daeb46423803676"
+  }
+ ]
+}

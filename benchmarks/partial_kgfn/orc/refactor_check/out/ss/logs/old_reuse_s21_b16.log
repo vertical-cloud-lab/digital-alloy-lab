@@ -1,0 +1,27 @@
+== 2027-01-02T04:09:37Z job 17023396 node-cpu  AMD EPYC 7763 64-Core Processor code f1db2f287043b5953df11525d395ce2e52e5917d
+== python ~/dal_hpc/runs/468-53239380944/ss/saved_state.py --code old --method reuse --seed 21 --b 16 --steps 1 --stored ~/dal_hpc/runs/468-53239380944/ss/stored/reuse_seed21.steps.jsonl.gz --out out/ss/old_reuse_s21_b16.json
+old reuse 21 16 done 136 s
+	Command being timed: "python ~/dal_hpc/runs/468-53239380944/ss/saved_state.py --code old --method reuse --seed 21 --b 16 --steps 1 --stored ~/dal_hpc/runs/468-53239380944/ss/stored/reuse_seed21.steps.jsonl.gz --out out/ss/old_reuse_s21_b16.json"
+	User time (seconds): 81.53
+	System time (seconds): 54.09
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:35.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1943456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 134
+	Minor (reclaiming a frame) page faults: 22400345
+	Voluntary context switches: 7353
+	Involuntary context switches: 592
+	Swaps: 0
+	File system inputs: 48328
+	File system outputs: 3032
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2027-01-02T04:12:13Z exit 0

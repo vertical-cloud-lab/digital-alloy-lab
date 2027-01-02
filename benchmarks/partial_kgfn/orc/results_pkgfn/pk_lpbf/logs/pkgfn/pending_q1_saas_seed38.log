@@ -1,0 +1,147 @@
+  lpbf pkgfn seed 38 step 1: energy (kg/cost 3.71e-05), cost 16916, regret rec 0.0241 refined 0.0566, acq 21.7 s, fit 15.5 s
+  lpbf pkgfn seed 38 step 2: energy (kg/cost 1.6e-05), cost 17016, regret rec 0.0320 refined 0.0529, acq 18.9 s, fit 13.9 s
+  lpbf pkgfn seed 38 step 3: calphad (kg/cost 4.58e-05), cost 17017, regret rec 0.0320 refined 0.0548, acq 18.7 s, fit 17.1 s
+  lpbf pkgfn seed 38 step 4: calphad (kg/cost 4.36e-05), cost 17018, regret rec 0.0320 refined 0.0544, acq 19.1 s, fit 21.0 s
+  lpbf pkgfn seed 38 step 5: calphad (kg/cost 2.75e-05), cost 17019, regret rec 0.0320 refined 0.0555, acq 17.7 s, fit 19.9 s
+  lpbf pkgfn seed 38 step 6: energy (kg/cost 3.64e-05), cost 17119, regret rec 0.0320 refined 0.0538, acq 21.2 s, fit 18.8 s
+  lpbf pkgfn seed 38 step 7: calphad (kg/cost 5.4e-06), cost 17120, regret rec 0.0320 refined 0.0532, acq 22.4 s, fit 20.3 s
+  lpbf pkgfn seed 38 step 8: calphad (kg/cost 2.38e-05), cost 17121, regret rec 0.0320 refined 0.0552, acq 24.8 s, fit 19.8 s
+  lpbf pkgfn seed 38 step 9: calphad (kg/cost 2.79e-06), cost 17122, regret rec 0.0320 refined 0.0551, acq 21.7 s, fit 20.3 s
+  lpbf pkgfn seed 38 step 10: energy (kg/cost 2.35e-06), cost 17222, regret rec 0.0320 refined 0.0472, acq 24.6 s, fit 16.7 s
+  lpbf pkgfn seed 38 step 11: energy (kg/cost 9.13e-06), cost 17322, regret rec 0.0268 refined 0.0345, acq 22.8 s, fit 17.0 s
+  lpbf pkgfn seed 38 step 12: energy (kg/cost 2.55e-05), cost 17422, regret rec 0.0268 refined 0.0383, acq 22.4 s, fit 17.9 s
+  lpbf pkgfn seed 38 step 13: energy (kg/cost 4.56e-06), cost 17522, regret rec 0.0268 refined 0.0306, acq 21.1 s, fit 20.4 s
+  lpbf pkgfn seed 38 step 14: energy (kg/cost 1.14e-05), cost 17622, regret rec 0.0268 refined 0.0523, acq 23.2 s, fit 17.6 s
+  lpbf pkgfn seed 38 step 15: energy (kg/cost 7.73e-06), cost 17722, regret rec 0.0106 refined 0.0462, acq 25.0 s, fit 17.3 s
+  lpbf pkgfn seed 38 step 16: calphad (kg/cost 3.61e-06), cost 17723, regret rec 0.0106 refined 0.0462, acq 27.5 s, fit 19.2 s
+  lpbf pkgfn seed 38 step 17: energy (kg/cost 5e-06), cost 17823, regret rec 0.0320 refined 0.0350, acq 25.1 s, fit 17.6 s
+  lpbf pkgfn seed 38 step 18: energy (kg/cost 3.8e-06), cost 17923, regret rec 0.0268 refined 0.0374, acq 27.6 s, fit 16.6 s
+  lpbf pkgfn seed 38 step 19: calphad (kg/cost 1.29e-06), cost 17924, regret rec 0.0268 refined 0.0373, acq 29.7 s, fit 19.2 s
+  lpbf pkgfn seed 38 step 20: energy (kg/cost 2.76e-06), cost 18024, regret rec 0.0220 refined 0.0337, acq 26.1 s, fit 17.5 s
+  lpbf pkgfn seed 38 step 21: scan (kg/cost 5.54e-07), cost 18124, regret rec 0.0220 refined 0.0336, acq 25.3 s, fit 9.8 s
+  lpbf pkgfn seed 38 step 22: calphad (kg/cost 1.32e-05), cost 18125, regret rec 0.0220 refined 0.0318, acq 23.5 s, fit 18.5 s
+  lpbf pkgfn seed 38 step 23: calphad (kg/cost 1.19e-05), cost 18126, regret rec 0.0220 refined 0.0340, acq 28.4 s, fit 20.9 s
+  lpbf pkgfn seed 38 step 24: energy (kg/cost 2.28e-06), cost 18226, regret rec 0.0241 refined 0.0329, acq 31.0 s, fit 16.9 s
+  lpbf pkgfn seed 38 step 25: calphad (kg/cost 4.1e-06), cost 18227, regret rec 0.0241 refined 0.0321, acq 33.4 s, fit 19.3 s
+  lpbf pkgfn seed 38 step 26: energy (kg/cost 2.1e-06), cost 18327, regret rec 0.0220 refined 0.0219, acq 32.0 s, fit 19.8 s
+  lpbf pkgfn seed 38 step 27: energy (kg/cost 1.42e-06), cost 18427, regret rec 0.0220 refined 0.0057, acq 30.2 s, fit 19.4 s
+  lpbf pkgfn seed 38 step 28: calphad (kg/cost 7.94e-06), cost 18428, regret rec 0.0220 refined 0.0058, acq 33.8 s, fit 20.3 s
+  lpbf pkgfn seed 38 step 29: energy (kg/cost 1.44e-05), cost 18528, regret rec 0.0241 refined 0.0122, acq 32.2 s, fit 18.7 s
+  lpbf pkgfn seed 38 step 30: calphad (kg/cost 5.67e-06), cost 18529, regret rec 0.0241 refined 0.0114, acq 32.5 s, fit 21.7 s
+  lpbf pkgfn seed 38 step 31: scan (kg/cost 6.86e-07), cost 18629, regret rec 0.0241 refined 0.0114, acq 31.9 s, fit 10.4 s
+  lpbf pkgfn seed 38 step 32: calphad (kg/cost 4.67e-06), cost 18630, regret rec 0.0241 refined 0.0120, acq 33.2 s, fit 19.9 s
+  lpbf pkgfn seed 38 step 33: calphad (kg/cost 1.07e-05), cost 18631, regret rec 0.0241 refined 0.0113, acq 39.8 s, fit 19.4 s
+  lpbf pkgfn seed 38 step 34: calphad (kg/cost 8.26e-06), cost 18632, regret rec 0.0241 refined 0.0117, acq 38.5 s, fit 17.9 s
+  lpbf pkgfn seed 38 step 35: calphad (kg/cost 4.42e-05), cost 18633, regret rec 0.0241 refined 0.0116, acq 36.4 s, fit 20.4 s
+  lpbf pkgfn seed 38 step 36: calphad (kg/cost 4.92e-06), cost 18634, regret rec 0.0241 refined 0.0117, acq 39.5 s, fit 18.8 s
+  lpbf pkgfn seed 38 step 37: calphad (kg/cost 1.52e-05), cost 18635, regret rec 0.0241 refined 0.0118, acq 38.2 s, fit 20.2 s
+  lpbf pkgfn seed 38 step 38: calphad (kg/cost 1.46e-06), cost 18636, regret rec 0.0241 refined 0.0122, acq 40.0 s, fit 21.1 s
+  lpbf pkgfn seed 38 step 39: calphad (kg/cost 3.43e-06), cost 18637, regret rec 0.0241 refined 0.0123, acq 37.9 s, fit 19.0 s
+  lpbf pkgfn seed 38 step 40: scan (kg/cost 4.18e-07), cost 18737, regret rec 0.0241 refined 0.0123, acq 41.3 s, fit 8.9 s
+  lpbf pkgfn seed 38 step 41: calphad (kg/cost 2.17e-06), cost 18738, regret rec 0.0241 refined 0.0121, acq 37.1 s, fit 18.8 s
+  lpbf pkgfn seed 38 step 42: calphad (kg/cost 2.68e-05), cost 18739, regret rec 0.0241 refined 0.0123, acq 36.4 s, fit 17.8 s
+  lpbf pkgfn seed 38 step 43: calphad (kg/cost 2.2e-05), cost 18740, regret rec 0.0241 refined 0.0122, acq 38.4 s, fit 18.6 s
+  lpbf pkgfn seed 38 step 44: energy (kg/cost 3.28e-06), cost 18840, regret rec 0.0106 refined 0.0135, acq 38.3 s, fit 17.0 s
+  lpbf pkgfn seed 38 step 45: calphad (kg/cost 2.42e-06), cost 18841, regret rec 0.0106 refined 0.0138, acq 47.5 s, fit 18.7 s
+  lpbf pkgfn seed 38 step 46: calphad (kg/cost 3.01e-06), cost 18842, regret rec 0.0106 refined 0.0163, acq 44.2 s, fit 21.4 s
+  lpbf pkgfn seed 38 step 47: calphad (kg/cost 6.43e-06), cost 18843, regret rec 0.0106 refined 0.0167, acq 38.6 s, fit 19.8 s
+  lpbf pkgfn seed 38 step 48: energy (kg/cost 2e-06), cost 18943, regret rec 0.0320 refined 0.0087, acq 33.8 s, fit 21.3 s
+  lpbf pkgfn seed 38 step 49: energy (kg/cost 2.57e-06), cost 19043, regret rec 0.0241 refined 0.0234, acq 35.4 s, fit 20.6 s
+  lpbf pkgfn seed 38 step 50: energy (kg/cost 5.31e-06), cost 19143, regret rec 0.0220 refined 0.0164, acq 35.4 s, fit 19.2 s
+  lpbf pkgfn seed 38 step 51: calphad (kg/cost 8.62e-06), cost 19144, regret rec 0.0220 refined 0.0163, acq 40.2 s, fit 21.1 s
+  lpbf pkgfn seed 38 step 52: energy (kg/cost 2.81e-06), cost 19244, regret rec 0.0220 refined 0.0173, acq 38.2 s, fit 19.7 s
+  lpbf pkgfn seed 38 step 53: energy (kg/cost 2.32e-06), cost 19344, regret rec 0.0241 refined 0.0161, acq 37.3 s, fit 19.7 s
+  lpbf pkgfn seed 38 step 54: energy (kg/cost 9.08e-07), cost 19444, regret rec 0.0220 refined 0.0169, acq 42.1 s, fit 19.0 s
+  lpbf pkgfn seed 38 step 55: calphad (kg/cost 3.4e-06), cost 19445, regret rec 0.0220 refined 0.0169, acq 42.8 s, fit 22.3 s
+  lpbf pkgfn seed 38 step 56: energy (kg/cost 1.11e-06), cost 19545, regret rec 0.0220 refined 0.0167, acq 38.4 s, fit 18.1 s
+  lpbf pkgfn seed 38 step 57: calphad (kg/cost 6.73e-07), cost 19546, regret rec 0.0220 refined 0.0167, acq 39.2 s, fit 22.0 s
+  lpbf pkgfn seed 38 step 58: energy (kg/cost 2.64e-06), cost 19646, regret rec 0.0241 refined 0.0216, acq 39.7 s, fit 18.9 s
+  lpbf pkgfn seed 38 step 59: calphad (kg/cost 2.54e-06), cost 19647, regret rec 0.0241 refined 0.0219, acq 35.2 s, fit 22.1 s
+  lpbf pkgfn seed 38 step 60: calphad (kg/cost 3.98e-06), cost 19648, regret rec 0.0241 refined 0.0216, acq 41.2 s, fit 21.3 s
+  lpbf pkgfn seed 38 step 61: calphad (kg/cost 1.88e-06), cost 19649, regret rec 0.0241 refined 0.0212, acq 38.9 s, fit 21.5 s
+  lpbf pkgfn seed 38 step 62: calphad (kg/cost 1e-06), cost 19650, regret rec 0.0241 refined 0.0214, acq 38.4 s, fit 21.7 s
+  lpbf pkgfn seed 38 step 63: energy (kg/cost 6.96e-07), cost 19750, regret rec 0.0241 refined 0.0145, acq 47.4 s, fit 21.1 s
+  lpbf pkgfn seed 38 step 64: energy (kg/cost 7.43e-07), cost 19850, regret rec 0.0241 refined 0.0153, acq 54.5 s, fit 19.7 s
+  lpbf pkgfn seed 38 step 65: calphad (kg/cost 1.01e-05), cost 19851, regret rec 0.0241 refined 0.0153, acq 54.7 s, fit 21.3 s
+  lpbf pkgfn seed 38 step 66: energy (kg/cost 3.44e-06), cost 19951, regret rec 0.0241 refined 0.0113, acq 53.8 s, fit 19.4 s
+  lpbf pkgfn seed 38 step 67: energy (kg/cost 8.04e-07), cost 20051, regret rec 0.0106 refined 0.0091, acq 49.1 s, fit 22.4 s
+  lpbf pkgfn seed 38 step 68: calphad (kg/cost 2.22e-06), cost 20052, regret rec 0.0106 refined 0.0083, acq 52.0 s, fit 20.3 s
+  lpbf pkgfn seed 38 step 69: energy (kg/cost 3.52e-07), cost 20152, regret rec 0.0106 refined 0.0019, acq 50.6 s, fit 19.5 s
+  lpbf pkgfn seed 38 step 70: energy (kg/cost 1.09e-06), cost 20252, regret rec 0.0220 refined 0.0022, acq 49.5 s, fit 21.5 s
+  lpbf pkgfn seed 38 step 71: energy (kg/cost 1.99e-07), cost 20352, regret rec 0.0220 refined 0.0058, acq 50.7 s, fit 20.6 s
+  lpbf pkgfn seed 38 step 72: energy (kg/cost 1.53e-06), cost 20452, regret rec 0.0320 refined 0.0068, acq 52.9 s, fit 19.9 s
+  lpbf pkgfn seed 38 step 73: scan (kg/cost 4.42e-07), cost 20552, regret rec 0.0106 refined 0.0068, acq 53.9 s, fit 8.7 s
+  lpbf pkgfn seed 38 step 74: energy (kg/cost 2.11e-07), cost 20652, regret rec 0.0241 refined 0.0034, acq 55.8 s, fit 18.9 s
+  lpbf pkgfn seed 38 step 75: energy (kg/cost 6.27e-07), cost 20752, regret rec 0.0106 refined 0.0019, acq 60.5 s, fit 20.3 s
+  lpbf pkgfn seed 38 step 76: energy (kg/cost 4.73e-07), cost 20852, regret rec 0.0106 refined 0.0046, acq 59.0 s, fit 22.1 s
+  lpbf pkgfn seed 38 step 77: energy (kg/cost 1.43e-06), cost 20952, regret rec 0.0106 refined 0.0029, acq 61.5 s, fit 23.1 s
+  lpbf pkgfn seed 38 step 78: energy (kg/cost 4.51e-07), cost 21052, regret rec 0.0106 refined 0.0035, acq 57.0 s, fit 22.7 s
+  lpbf pkgfn seed 38 step 79: energy (kg/cost 6.38e-07), cost 21152, regret rec 0.0106 refined 0.0041, acq 60.0 s, fit 24.6 s
+  lpbf pkgfn seed 38 step 80: energy (kg/cost 4.48e-07), cost 21252, regret rec 0.0106 refined 0.0161, acq 64.3 s, fit 22.4 s
+  lpbf pkgfn seed 38 step 81: calphad (kg/cost 4.96e-07), cost 21253, regret rec 0.0106 refined 0.0161, acq 68.5 s, fit 22.2 s
+  lpbf pkgfn seed 38 step 82: calphad (kg/cost 3.38e-06), cost 21254, regret rec 0.0106 refined 0.0161, acq 72.0 s, fit 20.9 s
+  lpbf pkgfn seed 38 step 83: calphad (kg/cost 8.62e-07), cost 21255, regret rec 0.0106 refined 0.0161, acq 71.0 s, fit 20.1 s
+  lpbf pkgfn seed 38 step 84: calphad (kg/cost 1.6e-05), cost 21256, regret rec 0.0106 refined 0.0161, acq 74.8 s, fit 19.2 s
+  lpbf pkgfn seed 38 step 85: calphad (kg/cost 4.9e-06), cost 21257, regret rec 0.0106 refined 0.0161, acq 74.6 s, fit 18.8 s
+  lpbf pkgfn seed 38 step 86: energy (kg/cost 2.04e-06), cost 21357, regret rec 0.0106 refined 0.0124, acq 74.4 s, fit 19.9 s
+  lpbf pkgfn seed 38 step 87: calphad (kg/cost 9.66e-06), cost 21358, regret rec 0.0106 refined 0.0124, acq 77.3 s, fit 20.8 s
+  lpbf pkgfn seed 38 step 88: calphad (kg/cost 6.22e-07), cost 21359, regret rec 0.0106 refined 0.0124, acq 81.1 s, fit 22.2 s
+  lpbf pkgfn seed 38 step 89: calphad (kg/cost 1.57e-06), cost 21360, regret rec 0.0106 refined 0.0124, acq 77.9 s, fit 22.3 s
+  lpbf pkgfn seed 38 step 90: calphad (kg/cost 1.86e-06), cost 21361, regret rec 0.0106 refined 0.0124, acq 78.1 s, fit 20.8 s
+  lpbf pkgfn seed 38 step 91: calphad (kg/cost 7.45e-07), cost 21362, regret rec 0.0106 refined 0.0124, acq 78.3 s, fit 22.6 s
+  lpbf pkgfn seed 38 step 92: energy (kg/cost 2.91e-06), cost 21462, regret rec 0.0106 refined 0.0128, acq 77.1 s, fit 22.2 s
+  lpbf pkgfn seed 38 step 93: energy (kg/cost 7.81e-07), cost 21562, regret rec 0.0106 refined 0.0135, acq 81.9 s, fit 22.3 s
+  lpbf pkgfn seed 38 step 94: energy (kg/cost 1.04e-06), cost 21662, regret rec 0.0241 refined 0.0146, acq 77.8 s, fit 22.9 s
+  lpbf pkgfn seed 38 step 95: calphad (kg/cost 1.49e-06), cost 21663, regret rec 0.0241 refined 0.0139, acq 79.0 s, fit 23.3 s
+  lpbf pkgfn seed 38 step 96: energy (kg/cost 9.84e-07), cost 21763, regret rec 0.0241 refined 0.0109, acq 75.1 s, fit 23.5 s
+  lpbf pkgfn seed 38 step 97: energy (kg/cost 3.12e-06), cost 21863, regret rec 0.0241 refined 0.0140, acq 75.4 s, fit 24.3 s
+  lpbf pkgfn seed 38 step 98: energy (kg/cost 3.73e-07), cost 21963, regret rec 0.0241 refined 0.0179, acq 66.2 s, fit 23.4 s
+  lpbf pkgfn seed 38 step 99: thermal (kg/cost 1.13e-07), cost 22013, regret rec 0.0241 refined 0.0179, acq 70.6 s, fit 6.6 s
+  lpbf pkgfn seed 38 step 100: calphad (kg/cost 3.8e-06), cost 22014, regret rec 0.0241 refined 0.0179, acq 73.9 s, fit 21.7 s
+  lpbf pkgfn seed 38 step 101: calphad (kg/cost 3.78e-06), cost 22015, regret rec 0.0241 refined 0.0179, acq 76.3 s, fit 24.4 s
+  lpbf pkgfn seed 38 step 102: calphad (kg/cost 5.74e-07), cost 22016, regret rec 0.0241 refined 0.0179, acq 73.4 s, fit 21.9 s
+  lpbf pkgfn seed 38 step 103: scan (kg/cost 2.18e-07), cost 22116, regret rec 0.0241 refined 0.0179, acq 65.3 s, fit 10.0 s
+  lpbf pkgfn seed 38 step 104: energy (kg/cost 3.31e-07), cost 22216, regret rec 0.0241 refined 0.0214, acq 68.4 s, fit 24.0 s
+  lpbf pkgfn seed 38 step 105: energy (kg/cost 9.98e-07), cost 22316, regret rec 0.0241 refined 0.0218, acq 63.8 s, fit 23.5 s
+  lpbf pkgfn seed 38 step 106: energy (kg/cost 7.92e-07), cost 22416, regret rec 0.0220 refined 0.0210, acq 69.9 s, fit 24.0 s
+  lpbf pkgfn seed 38 step 107: energy (kg/cost 5.56e-07), cost 22516, regret rec 0.0220 refined 0.0211, acq 68.3 s, fit 23.7 s
+  lpbf pkgfn seed 38 step 108: calphad (kg/cost 1.81e-06), cost 22517, regret rec 0.0220 refined 0.0215, acq 73.6 s, fit 22.0 s
+  lpbf pkgfn seed 38 step 109: calphad (kg/cost 1.5e-06), cost 22518, regret rec 0.0220 refined 0.0214, acq 70.6 s, fit 24.3 s
+  lpbf pkgfn seed 38 step 110: calphad (kg/cost 7.68e-07), cost 22519, regret rec 0.0220 refined 0.0213, acq 71.9 s, fit 24.4 s
+  lpbf pkgfn seed 38 step 111: calphad (kg/cost 1.07e-06), cost 22520, regret rec 0.0220 refined 0.0213, acq 73.4 s, fit 23.3 s
+  lpbf pkgfn seed 38 step 112: thermal (kg/cost 3.47e-07), cost 22570, regret rec 0.0220 refined 0.0213, acq 77.9 s, fit 6.6 s
+  lpbf pkgfn seed 38 step 113: calphad (kg/cost 1.24e-06), cost 22571, regret rec 0.0220 refined 0.0213, acq 68.9 s, fit 23.3 s
+  lpbf pkgfn seed 38 step 114: calphad (kg/cost 9.3e-07), cost 22572, regret rec 0.0220 refined 0.0213, acq 68.6 s, fit 22.0 s
+  lpbf pkgfn seed 38 step 115: density (kg/cost 1.83e-06), cost 22772, regret rec 0.0106 refined 0.0213, acq 65.5 s, fit 5.6 s
+  lpbf pkgfn seed 38 step 116: energy (kg/cost 3.31e-07), cost 22872, regret rec 0.0241 refined 0.0326, acq 63.9 s, fit 22.9 s
+  lpbf pkgfn seed 38 step 117: energy (kg/cost 9.62e-07), cost 22972, regret rec 0.0220 refined 0.0233, acq 61.6 s, fit 29.8 s
+  lpbf pkgfn seed 38 step 118: energy (kg/cost 6.8e-07), cost 23072, regret rec 0.0241 refined 0.0217, acq 61.4 s, fit 23.9 s
+  lpbf pkgfn seed 38 step 119: energy (kg/cost 1.24e-06), cost 23172, regret rec 0.0241 refined 0.0184, acq 61.1 s, fit 28.6 s
+  lpbf pkgfn seed 38 step 120: calphad (kg/cost 4.61e-07), cost 23173, regret rec 0.0241 refined 0.0184, acq 62.7 s, fit 27.6 s
+  lpbf pkgfn seed 38 step 121: energy (kg/cost 6.39e-07), cost 23273, regret rec 0.0241 refined 0.0210, acq 65.4 s, fit 28.9 s
+  lpbf pkgfn seed 38 step 122: calphad (kg/cost 1.9e-06), cost 23274, regret rec 0.0241 refined 0.0209, acq 67.6 s, fit 23.0 s
+  lpbf pkgfn seed 38 step 123: calphad (kg/cost 3.39e-06), cost 23275, regret rec 0.0241 refined 0.0209, acq 66.9 s, fit 24.7 s
+Command terminated by signal 9
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 38 --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds 11400"
+	User time (seconds): 13527.92
+	System time (seconds): 6659.40
+	Percent of CPU this job got: 187%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:59:01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10457408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1934
+	Minor (reclaiming a frame) page faults: 2511974688
+	Voluntary context switches: 162067
+	Involuntary context switches: 81528
+	Swaps: 0
+	File system inputs: 378576
+	File system outputs: 1000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

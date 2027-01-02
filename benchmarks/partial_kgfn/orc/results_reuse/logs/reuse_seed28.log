@@ -1,0 +1,60 @@
+== 2026-12-27T03:40:19Z task 16761247_28: python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 28 --out out/reuse  
+~/dal_hpc/runs/464-49681651292/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  lpbf eifn-reuse seed 28 eval 1: reuse powder 14, cost 17566, regret 0.0263 (rec 0.0263, refined 0.0742), acq 42.1 s, fit 42.6 s
+  lpbf eifn-reuse seed 28 eval 2: reuse powder 9, cost 18316, regret 0.0263 (rec 0.0106, refined 0.0114), acq 44.1 s, fit 41.7 s
+  lpbf eifn-reuse seed 28 eval 3: reuse powder 14, cost 19066, regret 0.0106 (rec 0.0263, refined 0.0479), acq 45.4 s, fit 41.2 s
+  lpbf eifn-reuse seed 28 eval 4: reuse powder 8, cost 19816, regret 0.0106 (rec 0.0263, refined 0.0564), acq 50.3 s, fit 40.6 s
+  lpbf eifn-reuse seed 28 eval 5: reuse powder 9, cost 20566, regret 0.0106 (rec 0.0106, refined 0.0320), acq 49.5 s, fit 40.1 s
+  lpbf eifn-reuse seed 28 eval 6: reuse powder 4, cost 21316, regret 0.0106 (rec 0.0106, refined 0.0166), acq 47.8 s, fit 39.7 s
+  lpbf eifn-reuse seed 28 eval 7: reuse powder 9, cost 22066, regret 0.0106 (rec 0.0106, refined 0.0079), acq 49.3 s, fit 41.8 s
+  lpbf eifn-reuse seed 28 eval 8: reuse powder 14, cost 22816, regret 0.0031 (rec 0.0031, refined 0.0077), acq 52.5 s, fit 46.8 s
+  lpbf eifn-reuse seed 28 eval 9: reuse powder 14, cost 23566, regret 0.0031 (rec 0.0031, refined 0.0115), acq 59.3 s, fit 44.8 s
+  lpbf eifn-reuse seed 28 eval 10: reuse powder 9, cost 24316, regret 0.0031 (rec 0.0031, refined 0.0034), acq 56.3 s, fit 46.2 s
+  lpbf eifn-reuse seed 28 eval 11: reuse powder 14, cost 25066, regret 0.0031 (rec 0.0031, refined 0.0055), acq 77.6 s, fit 42.2 s
+  lpbf eifn-reuse seed 28 eval 12: reuse powder 14, cost 25816, regret 0.0031 (rec 0.0061, refined 0.0058), acq 82.8 s, fit 47.7 s
+  lpbf eifn-reuse seed 28 eval 13: reuse powder 9, cost 26566, regret 0.0031 (rec 0.0061, refined 0.0043), acq 94.7 s, fit 50.3 s
+  lpbf eifn-reuse seed 28 eval 14: reuse powder 8, cost 27316, regret 0.0031 (rec 0.0061, refined 0.0049), acq 89.8 s, fit 45.9 s
+  lpbf eifn-reuse seed 28 eval 15: reuse powder 4, cost 28066, regret 0.0031 (rec 0.0061, refined 0.0050), acq 95.8 s, fit 50.6 s
+  lpbf eifn-reuse seed 28 eval 16: reuse powder 4, cost 28816, regret 0.0031 (rec 0.0061, refined 0.0044), acq 102.5 s, fit 51.2 s
+  lpbf eifn-reuse seed 28 eval 17: reuse powder 14, cost 29566, regret 0.0031 (rec 0.0045, refined 0.0042), acq 107.6 s, fit 50.3 s
+  lpbf eifn-reuse seed 28 eval 18: reuse powder 14, cost 30316, regret 0.0031 (rec 0.0045, refined 0.0043), acq 118.1 s, fit 55.2 s
+  lpbf eifn-reuse seed 28 eval 19: reuse powder 14, cost 31066, regret 0.0031 (rec 0.0045, refined 0.0039), acq 120.3 s, fit 55.6 s
+  lpbf eifn-reuse seed 28 eval 20: reuse powder 9, cost 31816, regret 0.0031 (rec 0.0034, refined 0.0033), acq 136.2 s, fit 54.0 s
+  lpbf eifn-reuse seed 28 eval 21: reuse powder 9, cost 32566, regret 0.0031 (rec 0.0034, refined 0.0062), acq 133.2 s, fit 55.2 s
+  lpbf eifn-reuse seed 28 eval 22: reuse powder 9, cost 33316, regret 0.0030 (rec 0.0045, refined 0.0039), acq 135.1 s, fit 59.4 s
+  lpbf eifn-reuse seed 28 eval 23: reuse powder 14, cost 34066, regret 0.0030 (rec 0.0045, refined 0.0038), acq 147.2 s, fit 60.7 s
+  lpbf eifn-reuse seed 28 eval 24: reuse powder 9, cost 34816, regret 0.0030 (rec 0.0045, refined 0.0041), acq 155.4 s, fit 55.7 s
+  lpbf eifn-reuse seed 28 eval 25: reuse powder 9, cost 35566, regret 0.0030 (rec 0.0038, refined 0.0037), acq 160.3 s, fit 54.5 s
+  lpbf eifn-reuse seed 28 eval 26: reuse powder 9, cost 36316, regret 0.0030 (rec 0.0038, refined 0.0039), acq 182.8 s, fit 53.3 s
+  lpbf eifn-reuse seed 28 eval 27: reuse powder 9, cost 37066, regret 0.0030 (rec 0.0058, refined 0.0057), acq 172.3 s, fit 50.5 s
+  lpbf eifn-reuse seed 28 eval 28: reuse powder 9, cost 37816, regret 0.0030 (rec 0.0058, refined 0.0057), acq 180.0 s, fit 55.6 s
+  lpbf eifn-reuse seed 28 eval 29: reuse powder 9, cost 38566, regret 0.0030 (rec 0.0030, refined 0.0031), acq 185.0 s, fit 55.5 s
+  lpbf eifn-reuse seed 28 eval 30: reuse powder 9, cost 39316, regret 0.0030 (rec 0.0033, refined 0.0031), acq 193.2 s, fit 53.2 s
+  lpbf eifn-reuse seed 28 eval 31: reuse powder 9, cost 40066, regret 0.0030 (rec 0.0034, refined 0.0034), acq 208.1 s, fit 57.0 s
+  lpbf eifn-reuse seed 28 eval 32: reuse powder 6, cost 40816, regret 0.0030 (rec 0.0034, refined 0.0034), acq 211.3 s, fit 55.4 s
+  lpbf eifn-reuse seed 28 eval 33: reuse powder 9, cost 41566, regret 0.0030 (rec 0.0038, refined 0.0038), acq 217.8 s, fit 51.0 s
+wrote reuse_seed28.json in 6125 s (peak RSS 3129 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 28 --out out/reuse"
+	User time (seconds): 4342.24
+	System time (seconds): 1734.82
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:42:28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3203788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 698180810
+	Voluntary context switches: 6972
+	Involuntary context switches: 51368
+	Swaps: 0
+	File system inputs: 1440
+	File system outputs: 2120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

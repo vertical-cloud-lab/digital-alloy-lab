@@ -1,0 +1,27 @@
+== 2027-01-02T04:09:38Z job 17023408 node-cpu  AMD EPYC 7763 64-Core Processor code f1db2f287043b5953df11525d395ce2e52e5917d
+== python ~/dal_hpc/runs/468-53239380944/ss/saved_state.py --code old --method pk_a --seed 0 --b 171 --steps 2 --stored ~/dal_hpc/runs/468-53239380944/ss/stored/pending_long_seed0.json.gz --out out/ss/old_pk_a_s0_b171.json
+old pk_a 0 171 done 570 s
+	Command being timed: "python ~/dal_hpc/runs/468-53239380944/ss/saved_state.py --code old --method pk_a --seed 0 --b 171 --steps 2 --stored ~/dal_hpc/runs/468-53239380944/ss/stored/pending_long_seed0.json.gz --out out/ss/old_pk_a_s0_b171.json"
+	User time (seconds): 301.15
+	System time (seconds): 265.52
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:46.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3809212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 37
+	Minor (reclaiming a frame) page faults: 94063962
+	Voluntary context switches: 6715
+	Involuntary context switches: 4203
+	Swaps: 0
+	File system inputs: 10968
+	File system outputs: 1176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2027-01-02T04:19:24Z exit 0

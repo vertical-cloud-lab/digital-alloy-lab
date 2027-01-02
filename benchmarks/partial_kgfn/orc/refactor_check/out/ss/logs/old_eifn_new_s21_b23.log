@@ -1,0 +1,27 @@
+== 2027-01-02T04:09:35Z job 17023392 node-cpu  AMD EPYC 7763 64-Core Processor code f1db2f287043b5953df11525d395ce2e52e5917d
+== python ~/dal_hpc/runs/468-53239380944/ss/saved_state.py --code old --method eifn_new --seed 21 --b 23 --steps 1 --stored ~/dal_hpc/runs/468-53239380944/ss/stored/pending_sab_s025_seed21.json --out out/ss/old_eifn_new_s21_b23.json
+old eifn_new 21 23 done 164 s
+	Command being timed: "python ~/dal_hpc/runs/468-53239380944/ss/saved_state.py --code old --method eifn_new --seed 21 --b 23 --steps 1 --stored ~/dal_hpc/runs/468-53239380944/ss/stored/pending_sab_s025_seed21.json --out out/ss/old_eifn_new_s21_b23.json"
+	User time (seconds): 127.11
+	System time (seconds): 35.24
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:58.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2427200
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17848715
+	Voluntary context switches: 6205
+	Involuntary context switches: 710
+	Swaps: 0
+	File system inputs: 192
+	File system outputs: 1856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== 2027-01-02T04:12:34Z exit 0
