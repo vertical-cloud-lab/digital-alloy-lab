@@ -1,0 +1,2091 @@
+{
+ "version": "v0",
+ "kind": "PRIOR (not calibrated). Superseded by posterior_v1.json when that file exists.",
+ "issue": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/501",
+ "created_utc": "2026-12-17T08:57:24Z",
+ "made_by": "desktop-lpbf/analysis/dem-calibration/sim/make_prior.py",
+ "contact_model": {
+  "name": "Hertz-Mindlin + JKR adhesion (work of adhesion w) + constant-directional-torque rolling resistance",
+  "engine": "Chrono DEM-Engine 3.2 custom force model, sim/dem_run.py FORCE_MODEL",
+  "normal": "JKR on Hertz elasticity: F = 4 E* a^3/(3 R*) - sqrt(8 pi w E* a^3); pull-off 1.5 pi w R*; contact forms at zero overlap and breaks at delta_c = -3 a_c^2/R*",
+  "damping": "viscous, from restitution e (Tsuji form on the contact radius)",
+  "tangential": "Mindlin spring 8 G* a with history, capped by mu (F_JKR + 2 F_pulloff)",
+  "rolling": "torque mu_r R* (F_JKR + 2 F_pulloff) opposing relative rolling (type A, constant directional torque)",
+  "mapping_to_other_codes": {
+   "work_of_adhesion": "w = 2*gamma (gamma = surface energy, LAMMPS granular jkr and EDEM JKR use gamma)",
+   "LIGGGHTS_sjkr": "cohesionEnergyDensity k [J/m^3] gives F = k*A_contact; there is no exact match: set k so the pull-off at the typical contact equals 1.5 pi w R*",
+   "LIGGGHTS_rolling_epsd2": "coefficientRollingFriction = mu_r"
+  },
+  "w_reduces_to": "w = 0 gives Hertz-Mindlin with rolling resistance"
+ },
+ "stiffness": {
+  "E_real_Pa": 70000000000.0,
+  "E_sim_Pa_v0": 50000000.0,
+  "w_scaling_v0": "none (w kept at its real value, so the static JKR pull-off force is right)",
+  "alternative": "Haervig et al. 2017 (Powder Technol. 319) keep the sticking velocity instead: w_sim = w_real*(E_sim/E_real)^(2/5); at 50 MPa that is 0.055*w_real",
+  "dt_rule": "dt = 0.2 * Rayleigh time of the smallest particle (6.1e-8 s at 50 MPa and d_min 15 um; 1.6e-9 s at 70 GPa)",
+  "status": "the stiffness and time-step study (50 MPa to 70 GPa) runs on ORC; posterior_v1.json gives the verdict",
+  "label": "model"
+ },
+ "units": "SI: Pa, J/m^2, kg/m^3; mu, mu_r, e dimensionless",
+ "how_to_use": "Use params.<name>.point for a single run; sample (lo, hi, dist) for uncertainty. alsi10mg_ref is the commercial reference powder; the lots are named by their atomizer lot id, _m63 = the -63 um sieve fraction.",
+ "powders": {
+  "09pol5": {
+   "psd_file": "psd/09pol5.json",
+   "alloy": "not recorded",
+   "lot": "09pol5",
+   "vol_D50_um": 141.0,
+   "count_frac_below_20um": 0.285,
+   "d_min_um": 10.5,
+   "d_max_um": 299.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.924,
+     "p10": 0.508,
+     "n": 721
+    },
+    "aspect_ratio": {
+     "median": 0.822,
+     "p10": 0.336,
+     "n": 721
+    },
+    "solidity": {
+     "median": 0.952,
+     "p10": 0.518,
+     "n": 721
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 141.0,
+    "Bo_pulloff_over_weight": 4.32,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "09pol5_m63": {
+   "psd_file": "psd/09pol5_m63.json",
+   "alloy": "not recorded",
+   "lot": "09pol5",
+   "vol_D50_um": 57.8,
+   "count_frac_below_20um": 0.519,
+   "d_min_um": 10.3,
+   "d_max_um": 61.6,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.924,
+     "p10": 0.508,
+     "n": 721
+    },
+    "aspect_ratio": {
+     "median": 0.822,
+     "p10": 0.336,
+     "n": 721
+    },
+    "solidity": {
+     "median": 0.952,
+     "p10": 0.518,
+     "n": 721
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 57.8,
+    "Bo_pulloff_over_weight": 25.7,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "4yghtr": {
+   "psd_file": "psd/4yghtr.json",
+   "alloy": "6063",
+   "lot": "4yghtr",
+   "vol_D50_um": 97.4,
+   "count_frac_below_20um": 0.0434,
+   "d_min_um": 10.4,
+   "d_max_um": 197.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.989,
+     "p10": 0.909,
+     "n": 1055
+    },
+    "aspect_ratio": {
+     "median": 0.933,
+     "p10": 0.756,
+     "n": 1055
+    },
+    "solidity": {
+     "median": 0.977,
+     "p10": 0.942,
+     "n": 1055
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 97.4,
+    "Bo_pulloff_over_weight": 9.06,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "4yghtr_m63": {
+   "psd_file": "psd/4yghtr_m63.json",
+   "alloy": "6063",
+   "lot": "4yghtr",
+   "vol_D50_um": 53.5,
+   "count_frac_below_20um": 0.0804,
+   "d_min_um": 10.2,
+   "d_max_um": 61.6,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.989,
+     "p10": 0.909,
+     "n": 1055
+    },
+    "aspect_ratio": {
+     "median": 0.933,
+     "p10": 0.756,
+     "n": 1055
+    },
+    "solidity": {
+     "median": 0.977,
+     "p10": 0.942,
+     "n": 1055
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 53.5,
+    "Bo_pulloff_over_weight": 30.0,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "9fxeqt": {
+   "psd_file": "psd/9fxeqt.json",
+   "alloy": "not recorded",
+   "lot": "9fxeqt",
+   "vol_D50_um": 161.0,
+   "count_frac_below_20um": 0.0638,
+   "d_min_um": 10.3,
+   "d_max_um": 297.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.977,
+     "p10": 0.865,
+     "n": 397
+    },
+    "aspect_ratio": {
+     "median": 0.899,
+     "p10": 0.682,
+     "n": 397
+    },
+    "solidity": {
+     "median": 0.973,
+     "p10": 0.931,
+     "n": 397
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 161.0,
+    "Bo_pulloff_over_weight": 3.3,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "9fxeqt_m63": {
+   "psd_file": "psd/9fxeqt_m63.json",
+   "alloy": "not recorded",
+   "lot": "9fxeqt",
+   "vol_D50_um": 52.1,
+   "count_frac_below_20um": 0.154,
+   "d_min_um": 10.3,
+   "d_max_um": 61.7,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.977,
+     "p10": 0.865,
+     "n": 397
+    },
+    "aspect_ratio": {
+     "median": 0.899,
+     "p10": 0.682,
+     "n": 397
+    },
+    "solidity": {
+     "median": 0.973,
+     "p10": 0.931,
+     "n": 397
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 52.1,
+    "Bo_pulloff_over_weight": 31.7,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "abc57t": {
+   "psd_file": "psd/abc57t.json",
+   "alloy": "not recorded",
+   "lot": "abc57t",
+   "vol_D50_um": 84.1,
+   "count_frac_below_20um": 0.00775,
+   "d_min_um": 11.1,
+   "d_max_um": 167.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.988,
+     "p10": 0.925,
+     "n": 968
+    },
+    "aspect_ratio": {
+     "median": 0.936,
+     "p10": 0.733,
+     "n": 968
+    },
+    "solidity": {
+     "median": 0.98,
+     "p10": 0.949,
+     "n": 968
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 84.1,
+    "Bo_pulloff_over_weight": 12.2,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "abc57t_m63": {
+   "psd_file": "psd/abc57t_m63.json",
+   "alloy": "not recorded",
+   "lot": "abc57t",
+   "vol_D50_um": 57.7,
+   "count_frac_below_20um": 0.023,
+   "d_min_um": 10.8,
+   "d_max_um": 61.7,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.988,
+     "p10": 0.925,
+     "n": 968
+    },
+    "aspect_ratio": {
+     "median": 0.936,
+     "p10": 0.733,
+     "n": 968
+    },
+    "solidity": {
+     "median": 0.98,
+     "p10": 0.949,
+     "n": 968
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 57.7,
+    "Bo_pulloff_over_weight": 25.8,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "alsi10mg_ref": {
+   "psd_file": "psd/alsi10mg_ref.json",
+   "alloy": "AlSi10Mg",
+   "lot": null,
+   "vol_D50_um": 41.6,
+   "count_frac_below_20um": 0.0526,
+   "d_min_um": 15.3,
+   "d_max_um": 73.5,
+   "psd_label": "model (vendor spec -> log-normal)",
+   "shape_sem": null,
+   "shape_label": null,
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "commercial gas-atomized, spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.0002,
+     "lo": 2e-05,
+     "hi": 0.002,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "rough-surface van der Waals with 10-200 nm asperities gives w_equiv 0.08-0.6 mJ/m^2 at d = 42 um (cohesion_estimates); DEM calibrations of 20-63 um Ti-6Al-4V and steel AM powders use surface energies of order 0.1 mJ/m^2 (w = 2*gamma = 0.2 mJ/m^2); range widened one decade each way"
+    },
+    "w_pw_J_m2": {
+     "point": 0.0002,
+     "lo": 2e-05,
+     "hi": 0.002,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "oxidized Al-Al sliding, DEM AM-powder literature 0.3-0.5"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "spherical with satellites; rolling resistance stands in for shape"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 41.6,
+    "Bo_pulloff_over_weight": 9.93,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "by02uy": {
+   "psd_file": "psd/by02uy.json",
+   "alloy": "not recorded",
+   "lot": "by02uy",
+   "vol_D50_um": 127.0,
+   "count_frac_below_20um": 0.0992,
+   "d_min_um": 10.4,
+   "d_max_um": 227.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.951,
+     "p10": 0.735,
+     "n": 454
+    },
+    "aspect_ratio": {
+     "median": 0.858,
+     "p10": 0.578,
+     "n": 454
+    },
+    "solidity": {
+     "median": 0.966,
+     "p10": 0.832,
+     "n": 454
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 127.0,
+    "Bo_pulloff_over_weight": 5.34,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "by02uy_m63": {
+   "psd_file": "psd/by02uy_m63.json",
+   "alloy": "not recorded",
+   "lot": "by02uy",
+   "vol_D50_um": 55.7,
+   "count_frac_below_20um": 0.353,
+   "d_min_um": 10.3,
+   "d_max_um": 61.5,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.951,
+     "p10": 0.735,
+     "n": 454
+    },
+    "aspect_ratio": {
+     "median": 0.858,
+     "p10": 0.578,
+     "n": 454
+    },
+    "solidity": {
+     "median": 0.966,
+     "p10": 0.832,
+     "n": 454
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 55.7,
+    "Bo_pulloff_over_weight": 27.6,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "c3k0n5": {
+   "psd_file": "psd/c3k0n5.json",
+   "alloy": "4047",
+   "lot": "c3k0n5",
+   "vol_D50_um": 106.0,
+   "count_frac_below_20um": 0.0116,
+   "d_min_um": 10.1,
+   "d_max_um": 281.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.992,
+     "p10": 0.927,
+     "n": 716
+    },
+    "aspect_ratio": {
+     "median": 0.944,
+     "p10": 0.743,
+     "n": 716
+    },
+    "solidity": {
+     "median": 0.983,
+     "p10": 0.95,
+     "n": 716
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 106.0,
+    "Bo_pulloff_over_weight": 7.68,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "c3k0n5_m63": {
+   "psd_file": "psd/c3k0n5_m63.json",
+   "alloy": "4047",
+   "lot": "c3k0n5",
+   "vol_D50_um": 58.3,
+   "count_frac_below_20um": 0.0556,
+   "d_min_um": 10.1,
+   "d_max_um": 61.8,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.992,
+     "p10": 0.927,
+     "n": 716
+    },
+    "aspect_ratio": {
+     "median": 0.944,
+     "p10": 0.743,
+     "n": 716
+    },
+    "solidity": {
+     "median": 0.983,
+     "p10": 0.95,
+     "n": 716
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 58.3,
+    "Bo_pulloff_over_weight": 25.3,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "lo7ty1": {
+   "psd_file": "psd/lo7ty1.json",
+   "alloy": "not recorded",
+   "lot": "lo7ty1",
+   "vol_D50_um": 159.0,
+   "count_frac_below_20um": 0.404,
+   "d_min_um": 10.5,
+   "d_max_um": 251.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.885,
+     "p10": 0.486,
+     "n": 305
+    },
+    "aspect_ratio": {
+     "median": 0.752,
+     "p10": 0.311,
+     "n": 305
+    },
+    "solidity": {
+     "median": 0.936,
+     "p10": 0.504,
+     "n": 305
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 159.0,
+    "Bo_pulloff_over_weight": 3.39,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  },
+  "lo7ty1_m63": {
+   "psd_file": "psd/lo7ty1_m63.json",
+   "alloy": "not recorded",
+   "lot": "lo7ty1",
+   "vol_D50_um": 44.3,
+   "count_frac_below_20um": 0.624,
+   "d_min_um": 10.3,
+   "d_max_um": 61.2,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.885,
+     "p10": 0.486,
+     "n": 305
+    },
+    "aspect_ratio": {
+     "median": 0.752,
+     "p10": 0.311,
+     "n": 305
+    },
+    "solidity": {
+     "median": 0.936,
+     "p10": 0.504,
+     "n": 305
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 44.3,
+    "Bo_pulloff_over_weight": 43.7,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   }
+  }
+ },
+ "calibration_targets": {
+  "alsi10mg_ref": {
+   "apparent_density_g_cm3": {
+    "value": 1.35,
+    "range": [
+     1.3,
+     1.45
+    ],
+    "label": "literature (vendor ASTM B212)",
+    "phi": 0.506
+   },
+   "tapped_density_g_cm3": {
+    "value": 1.6,
+    "range": [
+     1.53,
+     1.65
+    ],
+    "label": "literature",
+    "phi": 0.599
+   },
+   "hausner": {
+    "range": [
+     1.09,
+     1.24
+    ],
+    "label": "literature"
+   },
+   "angle_of_repose_deg": {
+    "value": 30,
+    "range": [
+     25,
+     39
+    ],
+    "label": "literature (AlSi7Mg analog)"
+   },
+   "doser_mg_per_rev_30rpm": {
+    "tilt_0": 48.9,
+    "tilt_22p5": 231.0,
+    "tilt_45": 339.0,
+    "label": "measured (powder-doser battery 116)"
+   },
+   "doser_bulk_flow_g_s_40deg_100rpm": {
+    "value": 0.236,
+    "label": "measured (powder-doser issue 163)"
+   },
+   "moisture_wt_pct": {
+    "value": 0.03,
+    "label": "literature"
+   }
+  },
+  "9fxeqt (as atomized)": {
+   "doser_bulk_flow_g_s_40deg_100rpm": {
+    "value": 0.011,
+    "label": "measured (powder-doser, 2026-09-30)",
+    "note": "fell about 10x within the first minute; chunks clogged the tube; nothing fed at 10 and 15 deg tilt"
+   }
+  },
+  "all_other_lots": "no flow, density, repose or moisture measurement (feedstock-mechanisms/data/evidence_map.csv)"
+ },
+ "cohesion_estimates": {
+  "label": "estimate (first-principles, per particle pair of equal diameter d, R* = d/4)",
+  "inputs": {
+   "A_hamaker_J": 1.5e-19,
+   "H0_m": 4e-10,
+   "gamma_water_N_m": 0.072,
+   "theta_water_deg": 40,
+   "rho": 2670,
+   "air_breakdown_V_m": 3000000.0
+  },
+  "by_diameter": {
+   "d15um": {
+    "d_um": 15.0,
+    "weight_N": 4.63e-11,
+    "vdw_smooth_N": 5.86e-07,
+    "vdw_rough_r10nm_N": 2.43e-09,
+    "w_equiv_r10nm_mJ_m2": 0.137,
+    "vdw_rough_r50nm_N": 7.75e-09,
+    "w_equiv_r50nm_mJ_m2": 0.438,
+    "vdw_rough_r200nm_N": 2.97e-08,
+    "w_equiv_r200nm_mJ_m2": 1.68,
+    "cap_smooth_N": 2.6e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 8.89e-18,
+    "image_qm1e-06_N": 8.89e-16,
+    "image_qm1e-05_N": 8.89e-14,
+    "image_qm1e-04_N": 8.89e-12,
+    "qm_gauss_limit_C_kg": 0.00398,
+    "qm_image_equals_weight_C_kg": 0.000228,
+    "Bo_per_mJ_m2": 382.0
+   },
+   "d20um": {
+    "d_um": 20.0,
+    "weight_N": 1.1e-10,
+    "vdw_smooth_N": 7.81e-07,
+    "vdw_rough_r10nm_N": 2.72e-09,
+    "w_equiv_r10nm_mJ_m2": 0.115,
+    "vdw_rough_r50nm_N": 7.78e-09,
+    "w_equiv_r50nm_mJ_m2": 0.33,
+    "vdw_rough_r200nm_N": 3.01e-08,
+    "w_equiv_r200nm_mJ_m2": 1.28,
+    "cap_smooth_N": 3.47e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 2.81e-17,
+    "image_qm1e-06_N": 2.81e-15,
+    "image_qm1e-05_N": 2.81e-13,
+    "image_qm1e-04_N": 2.81e-11,
+    "qm_gauss_limit_C_kg": 0.00298,
+    "qm_image_equals_weight_C_kg": 0.000198,
+    "Bo_per_mJ_m2": 215.0
+   },
+   "d30um": {
+    "d_um": 30.0,
+    "weight_N": 3.7e-10,
+    "vdw_smooth_N": 1.17e-06,
+    "vdw_rough_r10nm_N": 3.29e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0932,
+    "vdw_rough_r50nm_N": 7.83e-09,
+    "w_equiv_r50nm_mJ_m2": 0.222,
+    "vdw_rough_r200nm_N": 3.04e-08,
+    "w_equiv_r200nm_mJ_m2": 0.861,
+    "cap_smooth_N": 5.2e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 1.42e-16,
+    "image_qm1e-06_N": 1.42e-14,
+    "image_qm1e-05_N": 1.42e-12,
+    "image_qm1e-04_N": 1.42e-10,
+    "qm_gauss_limit_C_kg": 0.00199,
+    "qm_image_equals_weight_C_kg": 0.000161,
+    "Bo_per_mJ_m2": 95.4
+   },
+   "d42um": {
+    "d_um": 42.0,
+    "weight_N": 1.02e-09,
+    "vdw_smooth_N": 1.64e-06,
+    "vdw_rough_r10nm_N": 3.99e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0806,
+    "vdw_rough_r50nm_N": 7.88e-09,
+    "w_equiv_r50nm_mJ_m2": 0.159,
+    "vdw_rough_r200nm_N": 3.07e-08,
+    "w_equiv_r200nm_mJ_m2": 0.62,
+    "cap_smooth_N": 7.28e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 5.47e-16,
+    "image_qm1e-06_N": 5.47e-14,
+    "image_qm1e-05_N": 5.47e-12,
+    "image_qm1e-04_N": 5.47e-10,
+    "qm_gauss_limit_C_kg": 0.00142,
+    "qm_image_equals_weight_C_kg": 0.000136,
+    "Bo_per_mJ_m2": 48.7
+   },
+   "d63um": {
+    "d_um": 63.0,
+    "weight_N": 3.43e-09,
+    "vdw_smooth_N": 2.46e-06,
+    "vdw_rough_r10nm_N": 5.2e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0701,
+    "vdw_rough_r50nm_N": 7.94e-09,
+    "w_equiv_r50nm_mJ_m2": 0.107,
+    "vdw_rough_r200nm_N": 3.09e-08,
+    "w_equiv_r200nm_mJ_m2": 0.416,
+    "cap_smooth_N": 1.09e-05,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 2.77e-15,
+    "image_qm1e-06_N": 2.77e-13,
+    "image_qm1e-05_N": 2.77e-11,
+    "image_qm1e-04_N": 2.77e-09,
+    "qm_gauss_limit_C_kg": 0.000947,
+    "qm_image_equals_weight_C_kg": 0.000111,
+    "Bo_per_mJ_m2": 21.6
+   },
+   "d100um": {
+    "d_um": 100.0,
+    "weight_N": 1.37e-08,
+    "vdw_smooth_N": 3.91e-06,
+    "vdw_rough_r10nm_N": 7.34e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0623,
+    "vdw_rough_r50nm_N": 8.04e-09,
+    "w_equiv_r50nm_mJ_m2": 0.0683,
+    "vdw_rough_r200nm_N": 3.1e-08,
+    "w_equiv_r200nm_mJ_m2": 0.263,
+    "cap_smooth_N": 1.73e-05,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 1.76e-14,
+    "image_qm1e-06_N": 1.76e-12,
+    "image_qm1e-05_N": 1.76e-10,
+    "image_qm1e-04_N": 1.76e-08,
+    "qm_gauss_limit_C_kg": 0.000597,
+    "qm_image_equals_weight_C_kg": 8.84e-05,
+    "Bo_per_mJ_m2": 8.59
+   },
+   "d160um": {
+    "d_um": 160.0,
+    "weight_N": 5.62e-08,
+    "vdw_smooth_N": 6.25e-06,
+    "vdw_rough_r10nm_N": 1.08e-08,
+    "w_equiv_r10nm_mJ_m2": 0.0573,
+    "vdw_rough_r50nm_N": 8.2e-09,
+    "w_equiv_r50nm_mJ_m2": 0.0435,
+    "vdw_rough_r200nm_N": 3.11e-08,
+    "w_equiv_r200nm_mJ_m2": 0.165,
+    "cap_smooth_N": 2.77e-05,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 1.15e-13,
+    "image_qm1e-06_N": 1.15e-11,
+    "image_qm1e-05_N": 1.15e-09,
+    "image_qm1e-04_N": 1.15e-07,
+    "qm_gauss_limit_C_kg": 0.000373,
+    "qm_image_equals_weight_C_kg": 6.99e-05,
+    "Bo_per_mJ_m2": 3.36
+   }
+  },
+  "reading": "Smooth-sphere van der Waals is 3 orders above weight, but 10-200 nm asperities cut it to an equivalent w of 0.08-0.6 mJ/m^2 (d = 42 um), the range DEM calibrations of AM powders find. A capillary bridge at a single 50 nm asperity (3.5e-8 N) is a few times the rough van der Waals force, so humidity can raise the effective w several-fold; both are folded into the one effective w. Electrostatic image forces stay below weight unless the charge-to-mass ratio exceeds about 1e-4 C/kg (for 42 um), 10-100x what grounded metal powders typically carry; they are left out of the model and get their own cheap test."
+ }
+}

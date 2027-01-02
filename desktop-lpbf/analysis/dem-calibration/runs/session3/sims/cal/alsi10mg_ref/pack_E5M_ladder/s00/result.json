@@ -1,0 +1,267 @@
+{
+ "cfg": {
+  "mode": "bulk",
+  "test": "tap",
+  "geom": {
+   "R_d50": 12,
+   "H_d50": 20
+  },
+  "taps": 20,
+  "tap_chunk": 5,
+  "tap_freq": 100.0,
+  "tap_gamma": 3.0,
+  "t_scale": 1.0,
+  "psd": "psd/alsi10mg_ref.json",
+  "E": 5000000.0,
+  "nu": 0.33,
+  "rho": 2670.0,
+  "seed": 1,
+  "verbosity": "WARNING",
+  "sets": [
+   {
+    "w_pp": 0.0002,
+    "w_pw": 0.0002,
+    "mu_pp": 0.4,
+    "mu_pw": 0.4,
+    "mur_pp": 0.05,
+    "mur_pw": 0.05,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   {
+    "w_pp": 0.001,
+    "w_pw": 0.001,
+    "mu_pp": 0.5,
+    "mu_pw": 0.5,
+    "mur_pp": 0.2,
+    "mur_pw": 0.2,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   {
+    "w_pp": 1e-05,
+    "w_pw": 1e-05,
+    "mu_pp": 0.3,
+    "mu_pw": 0.3,
+    "mur_pp": 0.02,
+    "mur_pw": 0.02,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   {
+    "w_pp": 0.003,
+    "w_pw": 0.003,
+    "mu_pp": 0.4,
+    "mu_pw": 0.4,
+    "mur_pp": 0.05,
+    "mur_pw": 0.05,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   }
+  ],
+  "design_ids": [
+   "v0_alsi10mg_point",
+   "v0_lab_lot_point",
+   "near_cohesionless",
+   "high_cohesion"
+  ],
+  "campaign": "cal",
+  "powder": "alsi10mg_ref",
+  "test_name": "pack",
+  "cfg_sha256": "0affd908cc971c9e1d9d1cc2c7eff3fd36f65d77dd54292ed5e8f3b09c5bb2b7"
+ },
+ "meta": {
+  "start_utc": "2026-12-18T00:30:40Z",
+  "host": "m9g-node",
+  "slurm_job": "16497346",
+  "slurm_array": "16497342",
+  "task": "2",
+  "deme_version": "3.2.0",
+  "driver_sha256": "b5b7df11dcf91b27b2e7297d844f0c147e25775949f5270ed718228c6eaa306c",
+  "dt": 1.438828081750142e-07,
+  "rmin": 7.6524e-06,
+  "gpu": "Tesla P100-PCIE-16GB",
+  "n_sets": 4,
+  "phases": [
+   {
+    "tag": "poured",
+    "t_sim": 0.075,
+    "utc": "2026-12-18T00:38:56Z",
+    "steps": 521265,
+    "wall_dyn_s": 442.68222999572754,
+    "file": "state_00_poured.npz"
+   },
+   {
+    "tag": "tapped",
+    "t_sim": 0.34,
+    "utc": "2026-12-18T01:07:16Z",
+    "steps": 2363045,
+    "wall_dyn_s": 2135.4339611530304,
+    "file": "state_01_tapped.npz"
+   }
+  ],
+  "dt_rule": {
+   "rayleigh": 1.947639350949956e-07,
+   "jkr": 1.438828081750142e-07,
+   "dt_scale": 1.0,
+   "used": 1.438828081750142e-07
+  },
+  "extra_margin": 1.7617636198908475e-07,
+  "jkr_sep_max": 7.04705447956339e-08,
+  "init_s": 52.00605511665344,
+  "geom_used": {
+   "test": "tap",
+   "R": 0.0004990891451806663,
+   "H": 0.0008318152419677772,
+   "d50v": 4.159076209838886e-05,
+   "n_per_set": 14370,
+   "tap_amp_m": 7.454706086485001e-05,
+   "tap_freq": 100.0,
+   "taps": 20
+  },
+  "end_utc": "2026-12-18T01:07:18Z",
+  "steps": 2363045,
+  "dyn_wall_s": 2135.4339611530304,
+  "steps_per_s": 1106.5877208040986,
+  "n_particles": 57480,
+  "particle_steps_per_s": 63606662.191819586
+ },
+ "results": [
+  {
+   "set": 0,
+   "params": {
+    "w_pp": 0.0002,
+    "w_pw": 0.0002,
+    "mu_pp": 0.4,
+    "mu_pw": 0.4,
+    "mur_pp": 0.05,
+    "mur_pw": 0.05,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   "phi_poured": 0.58041,
+   "Z_poured": 4.306607019958706,
+   "bed_height_poured": 0.0008376585737274169,
+   "phi_tapped": 0.602335,
+   "Z_tapped": 4.213683527885863,
+   "bed_height_tapped": 0.0008621170700775756,
+   "hausner": 1.03777502110577,
+   "tap_convergence": [
+    {
+     "taps": 5,
+     "phi": 0.601955
+    },
+    {
+     "taps": 10,
+     "phi": 0.600475
+    },
+    {
+     "taps": 15,
+     "phi": 0.601145
+    }
+   ]
+  },
+  {
+   "set": 1,
+   "params": {
+    "w_pp": 0.001,
+    "w_pw": 0.001,
+    "mu_pp": 0.5,
+    "mu_pw": 0.5,
+    "mur_pp": 0.2,
+    "mur_pw": 0.2,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   "phi_poured": 0.47336,
+   "Z_poured": 3.7378868396373868,
+   "bed_height_poured": 0.0010416958706917724,
+   "phi_tapped": 0.537885,
+   "Z_tapped": 3.9723451327433628,
+   "bed_height_tapped": 0.0009328080399218749,
+   "hausner": 1.1363127429440594,
+   "tap_convergence": [
+    {
+     "taps": 5,
+     "phi": 0.50295
+    },
+    {
+     "taps": 10,
+     "phi": 0.5185
+    },
+    {
+     "taps": 15,
+     "phi": 0.530055
+    }
+   ]
+  },
+  {
+   "set": 2,
+   "params": {
+    "w_pp": 1e-05,
+    "w_pw": 1e-05,
+    "mu_pp": 0.3,
+    "mu_pw": 0.3,
+    "mur_pp": 0.02,
+    "mur_pw": 0.02,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   "phi_poured": 0.620625,
+   "Z_poured": 5.19358927924665,
+   "bed_height_poured": 0.000773420158418701,
+   "phi_tapped": 0.630195,
+   "Z_tapped": 5.034273844555998,
+   "bed_height_tapped": 0.0007790947120828856,
+   "hausner": 1.0154199395770391,
+   "tap_convergence": [
+    {
+     "taps": 5,
+     "phi": 0.6357
+    },
+    {
+     "taps": 10,
+     "phi": 0.629795
+    },
+    {
+     "taps": 15,
+     "phi": 0.63476
+    }
+   ]
+  },
+  {
+   "set": 3,
+   "params": {
+    "w_pp": 0.003,
+    "w_pw": 0.003,
+    "mu_pp": 0.4,
+    "mu_pw": 0.4,
+    "mur_pp": 0.05,
+    "mur_pw": 0.05,
+    "e_pp": 0.5,
+    "e_pw": 0.5
+   },
+   "phi_poured": 0.45743,
+   "Z_poured": 3.77707301980198,
+   "bed_height_poured": 0.0010737296729985961,
+   "phi_tapped": 0.48493,
+   "Z_tapped": 3.9840550257933405,
+   "bed_height_tapped": 0.0010168517259361574,
+   "hausner": 1.0601184880746781,
+   "tap_convergence": [
+    {
+     "taps": 5,
+     "phi": 0.47037
+    },
+    {
+     "taps": 10,
+     "phi": 0.475875
+    },
+    {
+     "taps": 15,
+     "phi": 0.481925
+    }
+   ]
+  }
+ ]
+}

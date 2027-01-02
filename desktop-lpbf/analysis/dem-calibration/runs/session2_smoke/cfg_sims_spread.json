@@ -1,0 +1,60 @@
+{
+ "psd": "psd/alsi10mg_ref.json",
+ "E": 50000000.0,
+ "nu": 0.33,
+ "rho": 2670,
+ "seed": 1,
+ "verbosity": "WARNING",
+ "mode": "spread",
+ "sets": [
+  {
+   "w_pp": 0.0002,
+   "w_pw": 0.0002,
+   "mu_pp": 0.4,
+   "mu_pw": 0.4,
+   "mur_pp": 0.05,
+   "mur_pw": 0.05,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  },
+  {
+   "w_pp": 0.001,
+   "w_pw": 0.001,
+   "mu_pp": 0.5,
+   "mu_pw": 0.5,
+   "mur_pp": 0.2,
+   "mur_pw": 0.2,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  },
+  {
+   "w_pp": 0.0,
+   "w_pw": 0.0,
+   "mu_pp": 0.3,
+   "mu_pw": 0.3,
+   "mur_pp": 0.02,
+   "mur_pw": 0.02,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  },
+  {
+   "w_pp": 0.003,
+   "w_pw": 0.003,
+   "mu_pp": 0.4,
+   "mu_pw": 0.4,
+   "mur_pp": 0.05,
+   "mur_pw": 0.05,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  }
+ ],
+ "geom": {
+  "gap": 8e-05,
+  "lane_W": 0.0006,
+  "plate_L": 0.0015,
+  "pile_L": 0.0004,
+  "dose_factor": 2.0
+ },
+ "t_scale": 0.4,
+ "t_pile_max": 0.02
+}

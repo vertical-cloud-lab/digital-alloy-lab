@@ -1,0 +1,1 @@
+{"mode": "heap", "psd": "psd/alsi10mg_ref.json", "seed": 1, "verbosity": "WARNING", "material": {"rho": 2670, "E": 50000000.0, "nu": 0.3, "e_pp": 0.5, "e_pw": 0.5, "mu_pp": 0.4, "mu_pw": 0.4, "mur_pp": 0.1, "mur_pw": 0.1, "w_pp": 0.0, "w_pw": 0.0}, "geom": {"col_R_d50": 8, "col_H_d50": 16}, "t_fill_max": 0.01, "t_max": 0.01, "t_min_release": 0.005, "chunk": 0.0025}

@@ -1,0 +1,7 @@
+[2026-12-18T00:30:36Z] start {"start_utc": "2026-12-18T00:30:36Z", "host": "m9g-node", "slurm_job": "16497350", "slurm_array": "16497342", "task": "6", "deme_version": "3.2.0", "driver_sha256": "b5b7df11dcf91b27b2e7297d844f0c147e25775949f5270ed718228c6eaa306c", "dt": 2.295673404589637e-07, "rmin": 7.6524e-06, "gpu": "Tesla P100-PCIE-16GB", "n_sets": 4, "phases": [], "dt_rule": {"rayleigh": 4.3550539843776727e-07, "jkr": 2.295673404589637e-07, "dt_scale": 1.0, "used": 2.295673404589637e-07}}
+[2026-12-18T00:31:31Z] initialized in 53.2 s; n=164680, sets=4, dt=2.296e-07 s
+[2026-12-18T00:44:21Z] phase poured: t_sim 0.0800 s, 348480 steps, 453 steps/s
+[2026-12-18T00:44:24Z] poured: t 0.080 s, vmax 3.64e-02 m/s; phi_poured [0.563, 0.487, 0.546, 0.608]
+[2026-12-18T01:08:36Z] phase collapsed: t_sim 0.2300 s, 1001880 steps, 451 steps/s
+[2026-12-18T01:08:37Z] collapsed: t 0.150 s, vmax 1.08e-02; angle_hr [17.0, 67.6, 47.0, 8.9]
+[2026-12-18T01:08:37Z] done: 451 steps/s, 7.43e+07 particle-steps/s

@@ -1,0 +1,66 @@
+{
+ "mode": "bulk",
+ "test": "heap",
+ "geom": {
+  "R_d50": 16,
+  "H_d50": 32
+ },
+ "t_scale": 1.0,
+ "psd": "psd/alsi10mg_ref.json",
+ "E": 5000000.0,
+ "nu": 0.33,
+ "rho": 2670.0,
+ "seed": 1,
+ "verbosity": "WARNING",
+ "sets": [
+  {
+   "w_pp": 0.0002,
+   "w_pw": 0.0002,
+   "mu_pp": 0.4,
+   "mu_pw": 0.4,
+   "mur_pp": 0.05,
+   "mur_pw": 0.05,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  },
+  {
+   "w_pp": 0.001,
+   "w_pw": 0.001,
+   "mu_pp": 0.5,
+   "mu_pw": 0.5,
+   "mur_pp": 0.2,
+   "mur_pw": 0.2,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  },
+  {
+   "w_pp": 1e-05,
+   "w_pw": 1e-05,
+   "mu_pp": 0.3,
+   "mu_pw": 0.3,
+   "mur_pp": 0.02,
+   "mur_pw": 0.02,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  },
+  {
+   "w_pp": 0.003,
+   "w_pw": 0.003,
+   "mu_pp": 0.4,
+   "mu_pw": 0.4,
+   "mur_pp": 0.05,
+   "mur_pw": 0.05,
+   "e_pp": 0.5,
+   "e_pw": 0.5
+  }
+ ],
+ "design_ids": [
+  "v0_alsi10mg_point",
+  "v0_lab_lot_point",
+  "near_cohesionless",
+  "high_cohesion"
+ ],
+ "campaign": "cal",
+ "powder": "alsi10mg_ref",
+ "test_name": "heap"
+}

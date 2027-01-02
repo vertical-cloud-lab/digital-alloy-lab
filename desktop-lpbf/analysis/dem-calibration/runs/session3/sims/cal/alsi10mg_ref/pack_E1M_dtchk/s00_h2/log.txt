@@ -1,0 +1,7 @@
+[2026-12-18T00:30:35Z] start {"start_utc": "2026-12-18T00:30:35Z", "host": "m9g-node", "slurm_job": "16497345", "slurm_array": "16497342", "task": "1", "deme_version": "3.2.0", "driver_sha256": "b5b7df11dcf91b27b2e7297d844f0c147e25775949f5270ed718228c6eaa306c", "dt": 1.235881968846675e-07, "rmin": 7.6524e-06, "gpu": "Tesla P100-PCIE-16GB", "n_sets": 4, "phases": [], "dt_rule": {"rayleigh": 4.3550539843776727e-07, "jkr": 2.47176393769335e-07, "dt_scale": 0.5, "used": 1.235881968846675e-07}}
+[2026-12-18T00:31:26Z] initialized in 50.0 s; n=57480, sets=4, dt=1.236e-07 s
+[2026-12-18T00:40:48Z] phase poured: t_sim 0.0800 s, 647312 steps, 1151 steps/s
+[2026-12-18T00:40:50Z] poured: t 0.080 s, vmax 7.76e-03 m/s; phi_poured [0.579, 0.529, 0.441, 0.631]
+[2026-12-18T00:48:02Z]   after 5 taps: phi [0.585, 0.54, 0.445, 0.629]
+[2026-12-18T00:55:19Z]   after 10 taps: phi [0.597, 0.553, 0.448, 0.552]
+[2026-12-18T01:02:38Z]   after 15 taps: phi [0.598, 0.561, 0.449, 0.581]

@@ -1,0 +1,7 @@
+[2026-12-18T00:35:24Z] start {"start_utc": "2026-12-18T00:35:24Z", "host": "m9g-node", "slurm_job": "16497485", "slurm_array": "16496614", "task": "12", "deme_version": "3.2.0", "driver_sha256": "b5b7df11dcf91b27b2e7297d844f0c147e25775949f5270ed718228c6eaa306c", "dt": 2.2701996999899682e-07, "rmin": 7.6524e-06, "gpu": "Tesla P100-PCIE-16GB", "n_sets": 4, "phases": [], "dt_rule": {"rayleigh": 4.3550539843776727e-07, "jkr": 2.2701996999899682e-07, "dt_scale": 1.0, "used": 2.2701996999899682e-07}}
+[2026-12-18T00:36:16Z] initialized in 51.1 s; n=78848, sets=4, dt=2.270e-07 s
+[2026-12-18T00:40:03Z] phase pile: t_sim 0.0500 s, 220250 steps, 969 steps/s
+[2026-12-18T00:40:03Z] pile settled t=0.0500 s (vmax 5.21e-02); moving tool at 0.04 m/s
+[2026-12-18T00:58:53Z] phase spread: t_sim 0.2575 s, 1134269 steps, 836 steps/s
+[2026-12-18T00:58:55Z] spread: phi_layer [0.362, 0.0, 0.265, 0.185] coverage [0.875, 0.0, 0.727, 0.543]
+[2026-12-18T00:58:55Z] done: 836 steps/s, 6.59e+07 particle-steps/s

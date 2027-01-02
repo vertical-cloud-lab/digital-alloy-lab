@@ -1,0 +1,10 @@
+[2026-12-18T00:04:07Z] start {"start_utc": "2026-12-18T00:04:07Z", "host": "m9g-node", "slurm_job": "16496637", "slurm_array": "16496614", "task": "1", "deme_version": "3.2.0", "driver_sha256": "5e751c1ac982e7bb1639c8067228078b04bdc5d8f73c5cbf2ff888f379c927b6", "dt": 4.3550539843776727e-07, "rmin": 7.6524e-06, "gpu": "Tesla P100-PCIE-16GB", "n_sets": 4, "phases": []}
+[2026-12-18T00:05:51Z] initialized in 103.1 s; n=57480, sets=4, dt=4.355e-07 s
+[2026-12-18T00:08:00Z] phase poured: t_sim 0.0550 s, 126291 steps, 980 steps/s
+[2026-12-18T00:08:02Z] poured: t 0.055 s, vmax 3.13e-03 m/s; phi_poured [0.588, 0.549, 0.531, 0.628]
+[2026-12-18T00:10:31Z]   after 5 taps: phi [0.6, 0.593, 0.544, 0.627]
+[2026-12-18T00:13:03Z]   after 10 taps: phi [0.603, 0.606, 0.552, 0.643]
+[2026-12-18T00:15:35Z]   after 15 taps: phi [0.603, 0.615, 0.556, 0.631]
+[2026-12-18T00:18:45Z] phase tapped: t_sim 0.3100 s, 711818 steps, 929 steps/s
+[2026-12-18T00:18:47Z] tapped: 20 cycles 100.0 Hz Gamma 3.0 (A 74.5 um); phi_tapped [0.598, 0.62, 0.558, 0.639]
+[2026-12-18T00:18:47Z] done: 929 steps/s, 5.34e+07 particle-steps/s

@@ -1,0 +1,2 @@
+[2026-12-18T00:49:53Z] start {"start_utc": "2026-12-18T00:49:53Z", "host": "m9g-node", "slurm_job": "16496768", "slurm_array": "16496614", "task": "5", "deme_version": "3.2.0", "driver_sha256": "b5b7df11dcf91b27b2e7297d844f0c147e25775949f5270ed718228c6eaa306c", "dt": 3.244939768776184e-07, "rmin": 7.6524e-06, "gpu": "Tesla P100-PCIE-16GB", "n_sets": 1, "phases": [], "dt_rule": {"rayleigh": 4.3550539843776727e-07, "jkr": 3.244939768776184e-07, "dt_scale": 1.0, "used": 3.244939768776184e-07}}
+[2026-12-18T00:50:39Z] initialized in 21.0 s; n=334074, sets=1, dt=3.245e-07 s
