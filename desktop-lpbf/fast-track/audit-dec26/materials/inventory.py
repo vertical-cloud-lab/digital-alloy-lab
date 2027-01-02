@@ -46,7 +46,9 @@ m("MK-01", "box floor, under the cassette and stage", "powder spills, argon", "3
 for p in ("MK-02a", "MK-02b", "MK-02c", "MK-02d", "MK-02e"):
     m(p, "box lid: window and cover-slide stack", "argon inside, room outside; FKM gaskets; fused silica",
       "lid about 30 °C (fan), about 42 °C (still air)", "right",
-      "6061 grows away from the Ø100 silica in its Ø100.5 seat when warm; the 0.8 mm FKM gaskets take the rest")
+      "6061 grows away from the Ø100 silica in its Ø100.5 seat when warm; the 0.8 mm FKM gaskets take the rest"
+      + ("; its base face may seal on the door with 'a flat FKM gasket or RTV': use the FKM (L094), which keeps "
+         "silicone off the window's ring" if p == "MK-02a" else ""))
 m("MK-03", "cassette: the Ø40 well block", "powder in the bore, the wiper rope sliding, argon", CASSETTE,
   "right, note", "same alloy as the plate, so the 0.1 mm gap holds (worst −54 µm, thermal.md); T6 overages slowly at "
   "200 °C (hardness falls), which only matters for the bore's wear: see the rope")
@@ -71,10 +73,13 @@ m("MK-07", "box floor: the rod gland", "2 x AS568-112 FKM, grease, the 304 rod",
   "O-rings 42-51 °C (fan), up to 77/65 °C (still air, end of build)", "right",
   "6061 plate; FKM is rated far above 77 °C")
 for p in ("MK-08a", "MK-08b", "MK-28a", "MK-28b"):
-    m(p, "the hopper on the recoater", "powder", BOX, "right",
-      "304 sheet: conductive, doesn't rust, bonds to ground through the arm")
+    m(p, "the hopper on the recoater", "powder; RTV (L378) in the end seams", BOX, "right",
+      "304 sheet: conductive, doesn't rust, bonds to ground through the arm and its rivets. Let the seams' RTV cure "
+      "a full day in air before powder goes in (an acetoxy type gives off acetic acid while it cures)")
 for p in ("MK-08c", "MK-08d", "MK-08e", "MK-28c", "MK-28d", "MK-28e"):
-    m(p, "hopper clamp, arm and carriage bracket", "powder dust, 316 screws", BOX, "right")
+    m(p, "hopper clamp, arm and carriage bracket",
+      "powder dust, 316 screws" + ("; the silicone cord (L405) bonded in its slot with RTV (L378)"
+                                   if p in ("MK-08c", "MK-28c") else ""), BOX, "right")
 for p in ("MK-09a", "MK-09c", "MK-09d", "MK-09e", "MK-09f", "MK-09g"):
     m(p, "outside: the scan-head plates on the gantry", "room air", "room, 20-25 °C", "right")
 m("MK-10a", "outside: the beam tube between the lid and the lens", "the beam's edge (bare bore, issue 451), 353ND-bonded "
@@ -129,7 +134,9 @@ m("MK-27e", "T3 nozzle plenum", "argon", "plenum, under 100 °C", "right", "304 
 m("MK-27f", "T3 nozzle plenum, on the feed's axis", "argon", "under 100 °C", "watch",
   "416 hardened is the least corrosion-resistant stainless; a deflector needs no hardness: 316 or 18-8 when convenient")
 for p in ("MK-29a", "MK-29b", "MK-29c", "MK-29d", "MK-30"):
-    m(p, "T3 and tall-module parts near the bed", "powder", "up to block temperature", "right")
+    m(p, "T3 and tall-module parts near the bed",
+      "powder" + ("; RTV (L378) bonding it into the hopper's ends, 'removable'" if p == "MK-29d" else ""),
+      BOX if p == "MK-29d" else "up to block temperature", "right")
 for p in ("MK-01c", "MK-02f", "MK-02g", "MK-02h", "MK-02i", "MK-02j", "MK-06b", "MK-08f", "MK-10b", "MK-10d",
           "MK-12b", "MK-13", "MK-14", "MK-21c"):
     m(p, "FT-1V cube (not this audit's first pass)", "vacuum and argon", "cube air 36 °C (fan) / 61 °C (still air)",
@@ -210,12 +217,16 @@ b("L338", "PEEK, unfilled, 2 mm sheet", "MK-27b and MK-27d", "argon, the 200 °C
   "see MK-27b")
 b("L361", "416 stainless dowel, hardened", "MK-27f", "argon", "", "watch", "see MK-27f")
 b("L377", "316 dowel pins", "T3 plate locating", "6061", "200 °C", "right")
-b("L378", "high-temperature red RTV silicone (cure chemistry not stated)", "MK-27b and MK-27d on their bodies",
-  "argon flowing to the bed", "to about 199 °C", "watch",
-  "it lines the T3 nozzle's and collector's gas channels, so it is the largest silicone source in the gas that "
-  "crosses the bed, and the PEEK shears it about 0.27 mm at the ends every heat (150-300 % strain), so it is also "
-  "the joint's likely first failure (calcs.md 9). Leave it out and let the 0.03 flat faces seal by clamp (a leak "
-  "there is argon into argon); if it stays, bake it at 200 °C before the first build and change the cover slide")
+b("L378", "high-temperature red RTV silicone (cure chemistry not stated)",
+  "MK-27b and MK-27d on their bodies (the list); the drawings add the hopper seams (MK-08a, b, MK-28a, b), the "
+  "cord clamps (MK-08c, MK-28c), the hopper outlet inserts (MK-29d) and MK-02a's door face as an option",
+  "argon flowing to the bed", "to about 199 °C on MK-27; box temperature elsewhere", "watch",
+  "on MK-27b and d it lines the T3 nozzle's and collector's gas channels, so it is the largest silicone source in "
+  "the gas that crosses the bed, and the PEEK shears it about 0.27 mm at the ends every heat (150-300 % strain), "
+  "so it is also the joint's likely first failure (calcs.md 9). Leave it off that joint and let the 0.03 flat "
+  "faces seal by clamp (a leak there is argon into argon); if it goes on, bake it at 200 °C before the first build "
+  "and change the cover slide. Keep the tube for the hoppers, cord clamps and MK-29d, which run at box "
+  "temperature; use the FKM gasket, not RTV, on MK-02a")
 b("L405", "silicone cord 70A, red", "the recoater's compliant blade", "powder, the hot bed", BOX, "right, note",
   "silicone blades are common; look for wear debris on the first sieve. Park it outside the scan field")
 b("L13-BRUSH", "strip brush, nylon bristles (McMaster 74405T5, HOLD)", "closes MK-12's slot over the recoater stage",
