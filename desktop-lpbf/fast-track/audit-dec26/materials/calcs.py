@@ -290,6 +290,98 @@ for a, b_, where in pairs:
     say(f"| {a} / {b_} | {dv:.2f} V | {where} | {verdict} |")
     RES["galvanic"].append(dict(a=a, b=b_, dv=dv, where=where, verdict=verdict))
 
+
+# ------------------------------------------------------------------------------------------------------------------
+say()
+say("## 9. Screws that tie a hot block to a cooler part: the sideways misfit")
+say()
+say("Section 4 is the clamp along each screw. This is the other direction. When a block at 200 °C is screwed to "
+    "something cooler, the block grows more across the screw pattern, so each screw's thread (in the block) moves "
+    "sideways against its head (on the cooler part). The head stays put as long as friction under it holds, so the "
+    "screw bends as a beam fixed at both ends: it yields at δ_y = σ_y·L²/(3·E·d) and pushes with F = 12·E·I·δ/L³. "
+    "Both are taken on the thread's minor diameter. σ_y is 360 MPa, A2/A4-70 at about 80 % of 450 MPa when warm "
+    "(est.). μ under the head is 0.15 (est.). The block grows about the pattern's center. Temperatures are the FE's.")
+say()
+M2d3, M3d3 = 1.567, 2.387            # ISO 724 minor diameters of the external thread
+SIGY = 0.8 * 450.0
+cases = [
+    # name, r from the pattern's center (mm), T block, T cool part, free length (mm), d3, clamp (N), where L comes from
+    ("T3 nozzle MK-27a on its PEEK plate into MK-24 (M2 x 16 at x ±64)", 64.0, 198.0, 46.0, 11.6, M2d3, 400.0,
+     "9.6 of MK-27a under the counterbore + 2.0 of PEEK; body mean 46 °C, PEEK's block face 197-199 °C "
+     "(thermal_t3.md)"),
+    ("T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x ±64.5)", 64.5, 198.0, 63.0, 12.6, M2d3, 400.0,
+     "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector 63 °C"),
+    ("Ø40 block MK-03 on its Macor standoffs (M3 x 25 at ±33, ±33)", math.hypot(33, 33), 200.0, 37.0, 19.3, M3d3,
+     1166.0, "6.6 of deck under the counterbore + 12.7 of Macor; deck 37 °C; hot clamp from section 4"),
+    ("T3 block MK-24 on its Macor standoffs (M3 x 25 at x ±48, 80 apart in y)", math.hypot(48, 40), 200.0, 37.0,
+     19.3, M3d3, 1166.0, "as the Ø40 (MK-01 holes A2)"),
+]
+say("| Joint | Misfit at each screw | Screw yields at | Misfit / yield | Sideways force at yield (plastic) | "
+    "Friction under the head | What gives |")
+say("|---|---:|---:|---:|---:|---:|---|")
+RES["misfit"] = []
+for name, r, Tb, Tc, L, d, clamp, src in cases:
+    delta = r * (AL["a_hot"] * (Tb - 20.0) - AL["a"] * (Tc - 20.0))
+    dy = SIGY * L ** 2 / (3.0 * SS["E"] * d)
+    I = math.pi * d ** 4 / 64.0
+    Fy = 12.0 * SS["E"] * I * dy / L ** 3
+    Fp = 1.7 * Fy                     # round section's shape factor, 16/(3π)
+    fr = 0.15 * clamp
+    gives = ("the screw bends past yield each heat (the head holds)" if delta > dy and Fp < fr else
+             "the head slides before the screw yields" if delta > dy else "nothing: elastic")
+    say(f"| {name} | {delta * 1000:.0f} µm | {dy * 1000:.0f} µm | {delta / dy:.1f} | {Fy:.0f} N ({Fp:.0f} N) | "
+        f"{fr:.0f} N | {gives} |")
+    RES["misfit"].append(dict(joint=name, misfit_um=round(delta * 1000), yield_um=round(dy * 1000),
+                              ratio=round(delta / dy, 1), F_yield_N=round(Fy), F_plastic_N=round(Fp),
+                              head_friction_N=round(fr), gives=gives, free_length_source=src))
+say()
+say("Free lengths: " + "; ".join(f"{c[0].split(' (')[0]}: {c[7]}" for c in cases) + ".")
+say()
+say("- **The T3 nozzle and collector are the ones that matter.** Their two M2 screws sit 128-129 mm apart, and "
+    "the block under them runs about 150 K hotter than the bodies above the PEEK, which was put there to keep them "
+    "cool. So each screw is pushed 0.22-0.24 mm sideways: 3-4.5 times what it takes elastically. On the first heat "
+    "they bend past yield. On the way down they bend back. The clamp on the PEEK, which sets the slot's 4.00 ± 0.05 "
+    "height, goes in a few cycles, and then the heads slide in their counterbores. The Ø2.4 holes (0.2 mm a side) "
+    "don't help, because the head is held by friction, not by the hole. Fixes, in order of effort: (1) retighten "
+    "after each of the first few heats and replace the M2s when they come out bent; (2) slot the screw holes along "
+    "x in MK-27a to d (Ø2.4 to 2.4 x 3.2) and put a conical spring washer under each head, so the block slides under "
+    "a known clamp; (3) add one locating pin at x = 0 so the slot stays centered while both ends slide.")
+say("- **The Macor standoffs' screws bend too, less (about 2-2.6 times).** Nothing pushes the blocks sideways, so "
+    "losing some clamp there costs nothing but a re-torque. Check them after the first three heats. If they keep "
+    "loosening, put M3 conical spring washers (316) under the heads.")
+say("- Parts that run at the block's own temperature (MK-05 on MK-04, MK-11a and b on MK-03) see only the "
+    "build's 40-106 K at the substrate over a short span: a few µm, nothing.")
+
+# ------------------------------------------------------------------------------------------------------------------
+say()
+say("## 10. The cartridge heaters in their Ø6.10 bores, in argon")
+say()
+say("MK-04, MK-25 and the blocks take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. "
+    "Centered, a 6.00 cartridge has 0.05 mm of gas round it, and argon conducts only about 65 % as well as air "
+    "(0.0266 against 0.0407 W/mK at 500 K). Radiation across the gap is small next to conduction (about 4 W/m²K). "
+    "Heated length is 17 of 20 mm (est.).")
+say()
+area = math.pi * 6.0e-3 * 17e-3
+kAr, kAir = 0.0266, 0.0407
+rows = []
+for label, P in (("full power (warm-up, or a step)", 50.0), ("the Ø40's hold, about 12 W each (thermal.md)", 12.4)):
+    q = P / area
+    for gas, k in (("argon", kAr), ("air", kAir)):
+        for gap, glabel in ((0.05e-3, "centered, 0.05 mm"), (0.025e-3, "touching one side (about half, est.)")):
+            rows.append((label, gas, glabel, q / 1000, q * gap / k))
+say("| Power | Gas | Gap | Heat flux (kW/m²) | Sheath over the bore wall |")
+say("|---|---|---|---:|---:|")
+for label, gas, glabel, qk, dT in rows:
+    say(f"| {label} | {gas} | {glabel} | {qk:.0f} | {dT:.0f} K |")
+RES["cartridge"] = [dict(power=a, gas=b, gap=c, q_kW_m2=round(d), dT_K=round(e)) for a, b, c, d, e in rows]
+say()
+say("- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon, with a "
+    "block at 200 °C, the sheath runs about 350-500 °C during warm-up and about 240-280 °C on hold. That is within "
+    "an Incoloy or stainless sheath's rating, and argon keeps the coil from oxidizing, but it shortens heater life. "
+    "The leads leave from the hot end: the sleeve over their first 41 mm has to be glass (it is).")
+say("- Nothing to change for FT-0. If a heater fails early, ream the bores to 6.05 (a close slip fit) or use a "
+    "boron nitride paste. Nickel anti-seize (L169) would help the heat but bakes its grease out into the argon.")
+
 (HERE / "calcs.md").write_text("\n".join(OUT) + "\n", encoding="utf-8")
 (HERE / "calcs.json").write_text(json.dumps(RES, indent=1) + "\n", encoding="utf-8")
 print("\n".join(OUT))

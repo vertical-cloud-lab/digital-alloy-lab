@@ -97,3 +97,38 @@ Limits in MIL-STD-889's guidance: 0.15 V in harsh (wet, salty) service, 0.25 V i
 | 18 % Cr stainless (304, 316, passive) / brass and bronze | 0.10 V | the loop's 316 strainer and Procon pump with brass | fine in water |
 | 6061 and other wrought aluminum (not 2000 series) / 12 % Cr stainless (416) | 0.30 V | MK-27f in MK-27a, dry argon | fine dry (the argon box is dry) |
 | 6061 and other wrought aluminum (not 2000 series) / zinc plate, galvanized | 0.30 V | the L285 clamp's band on the deck | fine dry (the argon box is dry) |
+
+## 9. Screws that tie a hot block to a cooler part: the sideways misfit
+
+Section 4 is the clamp along each screw. This is the other direction. When a block at 200 °C is screwed to something cooler, the block grows more across the screw pattern, so each screw's thread (in the block) moves sideways against its head (on the cooler part). The head stays put as long as friction under it holds, so the screw bends as a beam fixed at both ends: it yields at δ_y = σ_y·L²/(3·E·d) and pushes with F = 12·E·I·δ/L³. Both are taken on the thread's minor diameter. σ_y is 360 MPa, A2/A4-70 at about 80 % of 450 MPa when warm (est.). μ under the head is 0.15 (est.). The block grows about the pattern's center. Temperatures are the FE's.
+
+| Joint | Misfit at each screw | Screw yields at | Misfit / yield | Sideways force at yield (plastic) | Friction under the head | What gives |
+|---|---:|---:|---:|---:|---:|---|
+| T3 nozzle MK-27a on its PEEK plate into MK-24 (M2 x 16 at x ±64) | 240 µm | 53 µm | 4.5 | 23 N (40 N) | 60 N | the screw bends past yield each heat (the head holds) |
+| T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x ±64.5) | 216 µm | 63 µm | 3.4 | 22 N (37 N) | 60 N | the screw bends past yield each heat (the head holds) |
+| Ø40 block MK-03 on its Macor standoffs (M3 x 25 at ±33, ±33) | 187 µm | 97 µm | 1.9 | 50 N (85 N) | 175 N | the screw bends past yield each heat (the head holds) |
+| T3 block MK-24 on its Macor standoffs (M3 x 25 at x ±48, 80 apart in y) | 250 µm | 97 µm | 2.6 | 50 N (85 N) | 175 N | the screw bends past yield each heat (the head holds) |
+
+Free lengths: T3 nozzle MK-27a on its PEEK plate into MK-24: 9.6 of MK-27a under the counterbore + 2.0 of PEEK; body mean 46 °C, PEEK's block face 197-199 °C (thermal_t3.md); T3 collector MK-27c on its PEEK plate into MK-24: 10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector 63 °C; Ø40 block MK-03 on its Macor standoffs: 6.6 of deck under the counterbore + 12.7 of Macor; deck 37 °C; hot clamp from section 4; T3 block MK-24 on its Macor standoffs: as the Ø40 (MK-01 holes A2).
+
+- **The T3 nozzle and collector are the ones that matter.** Their two M2 screws sit 128-129 mm apart, and the block under them runs about 150 K hotter than the bodies above the PEEK, which was put there to keep them cool. So each screw is pushed 0.22-0.24 mm sideways: 3-4.5 times what it takes elastically. On the first heat they bend past yield. On the way down they bend back. The clamp on the PEEK, which sets the slot's 4.00 ± 0.05 height, goes in a few cycles, and then the heads slide in their counterbores. The Ø2.4 holes (0.2 mm a side) don't help, because the head is held by friction, not by the hole. Fixes, in order of effort: (1) retighten after each of the first few heats and replace the M2s when they come out bent; (2) slot the screw holes along x in MK-27a to d (Ø2.4 to 2.4 x 3.2) and put a conical spring washer under each head, so the block slides under a known clamp; (3) add one locating pin at x = 0 so the slot stays centered while both ends slide.
+- **The Macor standoffs' screws bend too, less (about 2-2.6 times).** Nothing pushes the blocks sideways, so losing some clamp there costs nothing but a re-torque. Check them after the first three heats. If they keep loosening, put M3 conical spring washers (316) under the heads.
+- Parts that run at the block's own temperature (MK-05 on MK-04, MK-11a and b on MK-03) see only the build's 40-106 K at the substrate over a short span: a few µm, nothing.
+
+## 10. The cartridge heaters in their Ø6.10 bores, in argon
+
+MK-04, MK-25 and the blocks take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. Centered, a 6.00 cartridge has 0.05 mm of gas round it, and argon conducts only about 65 % as well as air (0.0266 against 0.0407 W/mK at 500 K). Radiation across the gap is small next to conduction (about 4 W/m²K). Heated length is 17 of 20 mm (est.).
+
+| Power | Gas | Gap | Heat flux (kW/m²) | Sheath over the bore wall |
+|---|---|---|---:|---:|
+| full power (warm-up, or a step) | argon | centered, 0.05 mm | 156 | 293 K |
+| full power (warm-up, or a step) | argon | touching one side (about half, est.) | 156 | 147 K |
+| full power (warm-up, or a step) | air | centered, 0.05 mm | 156 | 192 K |
+| full power (warm-up, or a step) | air | touching one side (about half, est.) | 156 | 96 K |
+| the Ø40's hold, about 12 W each (thermal.md) | argon | centered, 0.05 mm | 39 | 73 K |
+| the Ø40's hold, about 12 W each (thermal.md) | argon | touching one side (about half, est.) | 39 | 36 K |
+| the Ø40's hold, about 12 W each (thermal.md) | air | centered, 0.05 mm | 39 | 48 K |
+| the Ø40's hold, about 12 W each (thermal.md) | air | touching one side (about half, est.) | 39 | 24 K |
+
+- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon, with a block at 200 °C, the sheath runs about 350-500 °C during warm-up and about 240-280 °C on hold. That is within an Incoloy or stainless sheath's rating, and argon keeps the coil from oxidizing, but it shortens heater life. The leads leave from the hot end: the sleeve over their first 41 mm has to be glass (it is).
+- Nothing to change for FT-0. If a heater fails early, ream the bores to 6.05 (a close slip fit) or use a boron nitride paste. Nickel anti-seize (L169) would help the heat but bakes its grease out into the argon.
