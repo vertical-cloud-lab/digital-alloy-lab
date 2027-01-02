@@ -31,6 +31,11 @@ Global decision vector x = [composition(3), atomization_params(2), power, speed,
                             spot_size, hatch, rotation, contour, preheat, dwell]
 Total d=14, of which composition=3, atomization=2, LPBF Tier-A=8, plus 1 passthrough.
 
+Note (2027-01-02): this demo makes CALPHAD a step with its own cost, noise and GP. The lab means to
+use CALPHAD's outputs as contextual features for the later nodes instead (known for any
+composition, no cost or noise), so don't copy node 0 into new benchmarks. Decision:
+https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464#issuecomment-8305768121
+
 References:
   - Astudillo & Frazier (2021), "Bayesian Optimization of Function Networks", NeurIPS
   - Buathong & Frazier (2025), "Fast Bayesian Optimization of Function Networks"

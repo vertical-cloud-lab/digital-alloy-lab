@@ -1,5 +1,14 @@
 # Background to the LPBF benchmark code
 
+> **Note (2027-01-02, CALPHAD's role).** The LPBF benchmark treats CALPHAD as the network's first step,
+> a $1 noisy experiment with its own GPs, as `bofn_expanded_demo.py` does. That isn't how the lab
+> means to use it. CALPHAD is a calculation, so its outputs are meant to be contextual features:
+> known for any composition, and given to the later nodes along with the composition. "Screened with
+> CALPHAD" and "stopped at CALPHAD" describe this benchmark's setup, not the planned workflow. The
+> results stay as they are, and whether the setup affected their conclusions hasn't been tested yet.
+> The next benchmark uses CALPHAD as features
+> ([decision](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464#issuecomment-8305768121)).
+
 This is the longer explanation that used to sit in the docstrings of the code that
 [`READING_GUIDE.md`](READING_GUIDE.md) asks you to review (PR 468 moved it here). The code says what
 it does; this file says why it does it that way, and what it was checked against.

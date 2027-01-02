@@ -1,5 +1,14 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Note (2027-01-02, CALPHAD's role).** The LPBF benchmark treats CALPHAD as the network's first step,
+> a $1 noisy experiment with its own GPs, as `bofn_expanded_demo.py` does. That isn't how the lab
+> means to use it. CALPHAD is a calculation, so its outputs are meant to be contextual features:
+> known for any composition, and given to the later nodes along with the composition. "Screened with
+> CALPHAD" and "stopped at CALPHAD" describe this benchmark's setup, not the planned workflow. The
+> results stay as they are, and whether the setup affected their conclusions hasn't been tested yet.
+> The next benchmark uses CALPHAD as features
+> ([decision](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464#issuecomment-8305768121)).
+
 > **Update (2027-01-02, PR 468's fixes).** The runs here used the code before three small fixes:
 > EIFN's refined recommendation now also starts from the last one, as pKGFN's does; the `reuse`
 > and `choice` arms' incumbent uses each observed point's measured D50 and apparent density, as
