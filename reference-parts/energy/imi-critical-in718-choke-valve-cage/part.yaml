@@ -1,0 +1,227 @@
+slug: imi-critical-in718-choke-valve-cage
+part: IMI Critical Engineering LPBF Inconel 718 choke-valve trim (cage) with a DRAG multi-stage flow path (API 20S
+  AMSL 3)
+catalog_id: imi-critical-in718-choke-valve-cage
+generated_utc: '2026-12-18T10:45:11Z'
+fidelity:
+  grade: C
+  reason: 'Velo3D''s case study (S3) states the trim as 106 mm diameter x 150 mm tall, and Velo3D''s side-on photo
+    of the two finished trims (S4) gives the profile, scaled radially from the 106 mm and axially from the 150 mm:
+    the perforated barrel and its eleven rows of outlet holes, the castellated collar with U-slots, and the spigot
+    with three seal grooves. The bore and the DRAG path inside the wall are not visible and are plausible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Velo3D Sapphire)
+material: IN718
+sources:
+  S1:
+    title: Laying the groundwork for industrial 3D-printed parts
+    org: Laser Focus World
+    date: '2021-12-21'
+    url: https://www.laserfocusworld.com/industrial-laser-solutions/article/14213498/laying-the-groundwork-for-industrial-3d-printed-parts
+    license: copyrighted, cited only
+    used_for: IMI Critical choke-valve cage with a DRAG flow path, Inconel 718, Velo3D Sapphire at Knust-Godwin,
+      API 20S AMSL 3, two first articles in an operator field trial (December 2021)
+  S2:
+    title: API Specification 20S, Additively Manufactured Metallic Components for Use in the Petroleum and Natural
+      Gas Industries
+    org: American Petroleum Institute
+    date: '2021'
+    url: https://www.api.org/products-and-services/standards/important-standards-announcements/api-20s
+    license: copyrighted, cited only
+    used_for: AMSL 3 is the highest specification level
+  S3:
+    title: 'Print and repeat: validating metal AM part repeatability and scalability (case study)'
+    org: Velo3D
+    date: '2023'
+    url: https://web.archive.org/web/20240919181958/https://velo3d.com/wp-content/uploads/2023/09/Print-and-Repeat-Validating-Metal-AM-Part-Repeatability-Scalability-Final.pdf
+    license: copyrighted, cited only (read from the Internet Archive copy; the original URL now refuses)
+    used_for: 'part table: choke valve trim, Inconel 718, laser powder bed fusion, 106 mm diameter x 150 mm height;
+      first printed November 2020 on a Sapphire at Knust-Godwin; the same print file then built six times, two trims
+      per build, in six locations, each build tested twice in XY and twice in Z for UTS and yield per API 20S AMSL
+      3'
+  S4:
+    title: Industrial 3D-printed parts for oil and gas field service applications (case study)
+    org: Velo3D (copy hosted by GoEngineer)
+    date: '2021'
+    url: https://cdn.goengineer.com/velo3d-imi-critical-engineering-case-study-goengineer.pdf
+    license: copyrighted; photos measured, not copied
+    used_for: 'Image 4a: two trims on the Sapphire build plate; Image 4b: the two trims after finishing, side on
+      (left trim measured from the PDF''s image mask: barrel 220 px, collar 280 px, spigot 203-213 px across, 379
+      px tall), marked API20S-3'
+dimensions:
+  od_max:
+    value: 106.0
+    unit: mm
+    source: 'S3: 106 mm diameter (stated); the widest feature in S4 Image 4b is the collar, 280 px'
+    uncertainty: +-0.5
+  height:
+    value: 150.0
+    unit: mm
+    source: 'S3: 150 mm height (stated); 379 px in S4 Image 4b between the top and bottom face centers'
+    uncertainty: +-0.5
+  barrel_od:
+    value: 83.4
+    unit: mm
+    source: 'S4 Image 4b: 220 px of the collar''s 280 px'
+    uncertainty: +-3
+  collar_z0:
+    value: 56.1
+    unit: mm
+    source: 'S4 Image 4b: collar underside 237 px below the top face (0.396 mm/px)'
+    uncertainty: +-3
+  collar_z1:
+    value: 95.4
+    unit: mm
+    source: 'S4 Image 4b: lug tops 138 px below the top face'
+    uncertainty: +-3
+  collar_chamfer:
+    value: 6.0
+    unit: mm
+    source: 'S4 Image 4b: the lug tops read 95 mm across (250 px) against the collar''s 106'
+    uncertainty: +-2
+  lugs:
+    value: 6
+    unit: count
+    source: 'S4 Image 4b: three lugs and two notches show on the near half'
+    uncertainty: +-1
+  notch_w:
+    value: 14.0
+    unit: mm
+    source: S4 Image 4b (scaled)
+    uncertainty: +-3
+  notch_depth:
+    value: 15.0
+    unit: mm
+    source: S4 Image 4b (scaled)
+    uncertainty: +-3
+  uslot_w:
+    value: 9.0
+    unit: mm
+    source: 'S4 Image 4b: U-slot in a lug (scaled); two of the six lugs carry one (est.)'
+    uncertainty: +-2
+  spigot_od:
+    value: 80.7
+    unit: mm
+    source: 'S4 Image 4b: 213 px'
+    uncertainty: +-3
+  tail_od:
+    value: 77.0
+    unit: mm
+    source: 'S4 Image 4b: 203 px'
+    uncertainty: +-3
+  grooves:
+    value: 3
+    unit: count
+    source: 'S4 Image 4b: three seal grooves on the spigot'
+    uncertainty: exact
+  groove_z:
+    value: 36.7
+    unit: mm
+    source: 'S4 Image 4b: grooves at about 31, 37 and 43 mm from the bottom (middle one given)'
+    uncertainty: +-3
+  hole_rows:
+    value: 11
+    unit: count
+    source: 'S4 Image 4b: eleven rows of outlet holes'
+    uncertainty: +-1
+  hole_cols:
+    value: 36
+    unit: count
+    source: 'S4 Image 4b: about 15 columns across the near half, 6.9 mm apart at the front, staggered'
+    uncertainty: +-6
+  hole_pitch_z:
+    value: 3.6
+    unit: mm
+    source: 'S4 Image 4b: 9.2 px between rows'
+    uncertainty: +-0.5
+  hole_band_z0:
+    value: 99.7
+    unit: mm
+    source: 'S4 Image 4b: the lowest row just above the collar'
+    uncertainty: +-3
+  hole_dia:
+    value: 1.0
+    unit: mm
+    source: 'S4 Image 4b: holes about 2.5 px across (est.)'
+    uncertainty: +-0.3
+  bore:
+    value: 60.0
+    unit: mm
+    source: 'plausible: plug diameter, not visible in S4'
+    uncertainty: +-8
+  channel:
+    value: 2.0
+    unit: mm
+    source: 'plausible: one 2 mm square mid-wall channel behind each hole column (the DRAG turns)'
+    uncertainty: +-1
+  inner_port:
+    value: 1.6
+    unit: mm
+    source: 'plausible: three inner ports per channel, between the outlet rows'
+    uncertainty: +-0.5
+plausible_features:
+- 60 mm bore
+- 'the DRAG path inside the wall: a 2 mm channel behind each of the 36 hole columns, with three 1.6 mm inner ports
+  per channel between the outlet rows'
+- U-slots in two of the six lugs
+- 1 mm outlet holes
+pins_down:
+- 106 mm diameter x 150 mm height, Inconel 718, laser powder bed fusion; first printed November 2020 on a Velo3D
+  Sapphire at Knust-Godwin; then built six times, two per build, in six locations (S3)
+- built and tested to API 20S at AMSL 3 (marked API20S-3), flow-tested at IMI Critical; two first articles in a
+  December 2021 field trial (S1, S3, S4)
+- 'profile from S4''s photo: 83 mm barrel with eleven rows of small outlet holes, a 106 mm castellated collar with
+  six lugs, an 81 mm spigot with three grooves and a 77 mm tail'
+still_guessed:
+- the bore
+- the internal DRAG labyrinth
+- the hole size and column count (to about 6)
+- U-slot count
+- feature heights to about 3 mm (the photo is taken from slightly above)
+model:
+  bbox_mm:
+  - 106.0
+  - 105.967
+  - 150.0
+  volume_mm3: 466305.2
+  valid_solid: true
+  mass_g_in_original_material: 3819.0
+  mass_g_in_AlSi10Mg: 1245.0
+  stl_triangles: 147516
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1038
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 106.0
+      - 150.0
+      height_mm: 105.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1416
+      up_axis: y
+      footprint_dia_mm: 168.72
+      height_mm: 105.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1233
+      up_axis: y
+      footprint_dia_mm: 168.72
+      height_mm: 105.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1416
+  fine_features:
+  - 'smallest channel/hole 0.142 mm at 0.142 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.142x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: imi-critical-in718-choke-valve-cage.step
+  stl: imi-critical-in718-choke-valve-cage.stl
+  render: render.png
+section_suggestion: 'an 11 mm axial slab through the wall, 23.5 x 106.5 mm on T3 (print/wall-slab-11mm): one hole
+  column with its channel and inner ports, a lug with its U-slot and the top seal groove'

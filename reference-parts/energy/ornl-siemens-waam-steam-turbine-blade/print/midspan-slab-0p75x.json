@@ -1,0 +1,30 @@
+{
+ "slug": "ornl-siemens-waam-steam-turbine-blade",
+ "piece": "midspan-slab-0p75x",
+ "scale": 0.75,
+ "tests": "an airfoil slab at mid-span at 0.75x, 11 mm thick, lying flat: the 138 mm chord section with its thin leading and trailing edges, in 17-4PH as the original",
+ "extent_mm": [
+  23.7,
+  104.0,
+  11.0
+ ],
+ "volume_mm3": 13781.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -300,
+  "x1": 300,
+  "y0": -300,
+  "y1": 300,
+  "z0": 287.7,
+  "z1": 302.3
+ }
+}

@@ -1,0 +1,75 @@
+1. (navrotsky2018industrializationandcurrent pages 2-4): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+2. (navrotsky2018industrializationandcurrentb pages 7-9): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+3. (runyon2021additivemanufactureanda pages 8-9): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+4. (runyon2021additivemanufactureanda pages 6-8): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+5. (navrotsky2018industrializationandcurrent pages 4-5): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+6. (navrotsky2018industrializationandcurrent pages 7-9): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+7. (navrotsky2018industrializationandcurrentb pages 5-7): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+8. (navrotsky2018industrializationandcurrentb pages 2-4): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+9. (bridges2023optionsforimproving pages 1-2): Alex Bridges, John Shingledecker, John Clark, David Crudden, Michael Kirka, and Patxi Fernandez-Zelaia. Options for improving performance of additively manufactured nickel-base superalloys for gas turbine applications. Volume 8: Industrial and Cogeneration; Manufacturing Materials and Metallurgy, Jun 2023. URL: https://doi.org/10.1115/gt2023-102648, doi:10.1115/gt2023-102648. This article has 8 citations.
+
+10. (bridges2023optionsforimproving pages 9-9): Alex Bridges, John Shingledecker, John Clark, David Crudden, Michael Kirka, and Patxi Fernandez-Zelaia. Options for improving performance of additively manufactured nickel-base superalloys for gas turbine applications. Volume 8: Industrial and Cogeneration; Manufacturing Materials and Metallurgy, Jun 2023. URL: https://doi.org/10.1115/gt2023-102648, doi:10.1115/gt2023-102648. This article has 8 citations.
+
+11. (hernandez2022fabricationofa pages 1-2): Felix Hernández and Alex Fragoso. Fabrication of a stainless-steel pump impeller by integrated 3d sand printing and casting: mechanical characterization and performance study in a chemical plant. Applied Sciences, 12:3539, Mar 2022. URL: https://doi.org/10.3390/app12073539, doi:10.3390/app12073539. This article has 29 citations.
+
+12. (hernandez2022fabricationofa pages 4-6): Felix Hernández and Alex Fragoso. Fabrication of a stainless-steel pump impeller by integrated 3d sand printing and casting: mechanical characterization and performance study in a chemical plant. Applied Sciences, 12:3539, Mar 2022. URL: https://doi.org/10.3390/app12073539, doi:10.3390/app12073539. This article has 29 citations.
+
+13. (hernandez2022fabricationofa pages 2-4): Felix Hernández and Alex Fragoso. Fabrication of a stainless-steel pump impeller by integrated 3d sand printing and casting: mechanical characterization and performance study in a chemical plant. Applied Sciences, 12:3539, Mar 2022. URL: https://doi.org/10.3390/app12073539, doi:10.3390/app12073539. This article has 29 citations.
+
+14. (hernandez2022fabricationofa pages 6-10): Felix Hernández and Alex Fragoso. Fabrication of a stainless-steel pump impeller by integrated 3d sand printing and casting: mechanical characterization and performance study in a chemical plant. Applied Sciences, 12:3539, Mar 2022. URL: https://doi.org/10.3390/app12073539, doi:10.3390/app12073539. This article has 29 citations.
+
+15. (hernandez2023technicalandeconomic pages 82-88): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+16. (polsky2021geothermaladditivemanufacturing pages 1-14): Yarom Polsky, Phillip Chesser, Brian Post, and Jiann-Cherng Su. Geothermal additive manufacturing case study. Proposed for presentation at the Geothermal Rising Conference 2021 held October 3-6, 2021 in San Diego, CA., Sep 2021. URL: https://doi.org/10.2172/1888139, doi:10.2172/1888139. This article has 0 citations.
+
+17. (polsky2021additivemanufacturingcase pages 1-3): Y Polsky, P Chesser, B Post, and JC Su. Additive manufacturing case study. Unknown journal, 2021.
+
+18. (kurup2018analysisofsupply pages 39-42): Parthiv Kurup, Timothy W. Remo, Scott Dale Jenne, Patrick O'Connor, and Jason Cotrell. Analysis of supply chains and advanced manufacturing of small hydropower systems. ArXiv, Jul 2018. URL: https://doi.org/10.2172/1459341, doi:10.2172/1459341. This article has 10 citations.
+
+19. (musa2023advancedmanufacturingand pages 46-50): Mirko Musa, Lillie Ghobrial, Colin Sasthav, Jesse Heineman, Mitchell Rencheck, Kevin Stewart, Scott DeNeale, Chien-Yung Tseng, Dawn White, Lora Davis, Morgan Nachman, and Rugani Kelsey. Advanced manufacturing and materials for hydropower: challenges and opportunities. ArXiv, Mar 2023. URL: https://doi.org/10.2172/1960692, doi:10.2172/1960692. This article has 23 citations.
+
+20. (dutta2020engineeringandeconomic pages 31-34): Sandip Dutta, Sagar Dasgupta, and Geetha Pravallika Chimata. Engineering and economic aspects of additive manufacturing in energy related industries. EngRxiv, Sep 2020. URL: https://doi.org/10.31224/osf.io/ezu9w, doi:10.31224/osf.io/ezu9w. This article has 7 citations.
+
+21. (mann2017thecurrentstate pages 8-10): Margaret Mann, Sierra Palmer, Dominic Lee, Parthiv Kurup, Timothy Remo, Dale Jenne, Bradley Richardson, Lonnie Love, and Brian Post. The current state of additive manufacturing in wind energy systems. ArXiv, Dec 2017. URL: https://doi.org/10.2172/1415918, doi:10.2172/1415918. This article has 10 citations.
+
+22. (tuzemen2026shapingthefuture pages 11-11): Gülbahar Bilgiç Tüzemen, Emre Yurtkuran, Nazim Babacan, Muhammad Muzamal Ashfaq, Fatih Arlı, Ali Emre Gök, and Mehmet Çağrı Tüzemen. Shaping the future of energy: breakthrough additive manufacturing (3d) technologies for renewables. International Journal of Energy Research, Jan 2026. URL: https://doi.org/10.1155/er/5032104, doi:10.1155/er/5032104. This article has 3 citations and is from a peer-reviewed journal.
+
+23. (naeini2024evaluationofadditive pages 3-6): Elham Haghighat Naeini and Robert Sekula. Evaluation of additive manufacturing feasibility in the energy sector: a case study of a gas-insulated high-voltage switchgear. Applied Sciences, 14:6237, Jul 2024. URL: https://doi.org/10.3390/app14146237, doi:10.3390/app14146237. This article has 2 citations.
+
+24. (naeini2024evaluationofadditive pages 9-10): Elham Haghighat Naeini and Robert Sekula. Evaluation of additive manufacturing feasibility in the energy sector: a case study of a gas-insulated high-voltage switchgear. Applied Sciences, 14:6237, Jul 2024. URL: https://doi.org/10.3390/app14146237, doi:10.3390/app14146237. This article has 2 citations.
+
+25. (naeini2024evaluationofadditive pages 10-12): Elham Haghighat Naeini and Robert Sekula. Evaluation of additive manufacturing feasibility in the energy sector: a case study of a gas-insulated high-voltage switchgear. Applied Sciences, 14:6237, Jul 2024. URL: https://doi.org/10.3390/app14146237, doi:10.3390/app14146237. This article has 2 citations.
+
+26. (naeini2024evaluationofadditive pages 2-3): Elham Haghighat Naeini and Robert Sekula. Evaluation of additive manufacturing feasibility in the energy sector: a case study of a gas-insulated high-voltage switchgear. Applied Sciences, 14:6237, Jul 2024. URL: https://doi.org/10.3390/app14146237, doi:10.3390/app14146237. This article has 2 citations.
+
+27. (navrotsky2018industrializationandcurrenta pages 1-2): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+28. (navrotsky2018industrializationandcurrent pages 1-2): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+29. (navrotsky2018industrializationandcurrenta pages 4-5): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+30. (navrotsky2018industrializationandcurrentb pages 1-2): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+31. (tepylo2019laser‐basedadditivemanufacturing pages 27-31): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+32. (hernandez2022fabricationofa pages 10-15): Felix Hernández and Alex Fragoso. Fabrication of a stainless-steel pump impeller by integrated 3d sand printing and casting: mechanical characterization and performance study in a chemical plant. Applied Sciences, 12:3539, Mar 2022. URL: https://doi.org/10.3390/app12073539, doi:10.3390/app12073539. This article has 29 citations.
+
+33. (polsky2021studyofadditive pages 10-12): Yarom Polsky, Kristina Armstrong, Phillip Chesser, Brian Post, Chris Price, Jian-Cherng Su, and Annie Wang. Study of additive manufacturing applications to geothermal technologies final project report. ArXiv, Oct 2021. URL: https://doi.org/10.2172/1778076, doi:10.2172/1778076. This article has 5 citations.
+
+34. (polsky2020studyofadditive pages 2-4): Y Polsky, K Armstrong, C Price, JC Su, and A Wang. Study of additive manufacturing application to geothermal technologies. Unknown journal, 2020.
+
+35. (price2021atechnoeconomicframework pages 5-7): Christopher Price, Kristina Armstrong, Yarom Polsky, Annie Wang, Sachin Nimbalkar, Phillip Chesser, Brian Post, and Jiann-Cherng Su. A techno-economic framework for comparing conventionally and additively manufactured parts for geothermal applications. Journal of Manufacturing Processes, 72:458-468, Dec 2021. URL: https://doi.org/10.1016/j.jmapro.2021.10.028, doi:10.1016/j.jmapro.2021.10.028. This article has 8 citations and is from a peer-reviewed journal.
+
+36. (price2021atechnoeconomicframework pages 3-5): Christopher Price, Kristina Armstrong, Yarom Polsky, Annie Wang, Sachin Nimbalkar, Phillip Chesser, Brian Post, and Jiann-Cherng Su. A techno-economic framework for comparing conventionally and additively manufactured parts for geothermal applications. Journal of Manufacturing Processes, 72:458-468, Dec 2021. URL: https://doi.org/10.1016/j.jmapro.2021.10.028, doi:10.1016/j.jmapro.2021.10.028. This article has 8 citations and is from a peer-reviewed journal.
+
+37. (musa2023advancedmanufacturingand pages 44-46): Mirko Musa, Lillie Ghobrial, Colin Sasthav, Jesse Heineman, Mitchell Rencheck, Kevin Stewart, Scott DeNeale, Chien-Yung Tseng, Dawn White, Lora Davis, Morgan Nachman, and Rugani Kelsey. Advanced manufacturing and materials for hydropower: challenges and opportunities. ArXiv, Mar 2023. URL: https://doi.org/10.2172/1960692, doi:10.2172/1960692. This article has 23 citations.
+
+38. (naeini2024evaluationofadditive pages 1-2): Elham Haghighat Naeini and Robert Sekula. Evaluation of additive manufacturing feasibility in the energy sector: a case study of a gas-insulated high-voltage switchgear. Applied Sciences, 14:6237, Jul 2024. URL: https://doi.org/10.3390/app14146237, doi:10.3390/app14146237. This article has 2 citations.

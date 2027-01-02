@@ -1,0 +1,151 @@
+slug: liburdi-laser-ded-igt-blade-tip-repair
+part: Liburdi laser-DED blade-tip rebuild on a generic row-1 industrial gas turbine blade (tip region)
+catalog_id: liburdi-laser-ded-igt-blade-tip-repair
+generated_utc: '2026-12-18T03:11:56Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 describe the repair alloys, deposits and properties; neither shows a blade drawing or dimensions.
+    The blade tip region and the squealer are a typical row-1 shape.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser DED (repair)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: The development of weldable nickel-based superalloys and technologies for repair and additive manufacturing
+      of turbine engine components
+    org: Liburdi, ASM/EPRI Advances in Materials Technology for Fossil Power Plants 2024
+    date: '2024'
+    url: https://doi.org/10.31399/asm.cp.am-epri-2024p0650
+    license: copyrighted, cited only
+    used_for: LW-series repair alloys; tip repairs on IGT row-1 and single-crystal HP blades (catalog row; not read
+      for this reconstruction)
+  S2:
+    title: Turbine blade tip repair by laser directed energy deposition additive manufacturing using a Rene 142-MERL
+      72 powder blend
+    org: J. Manuf. Mater. Process. 5(1):21
+    date: '2021'
+    url: https://doi.org/10.3390/jmmp5010021
+    license: CC BY 4.0
+    used_for: 4275M72 (75 wt% Rene 142 + 25 wt% MERL 72) laser DED deposits on Haynes 230 plates, creep at 1,255
+      K; no blade drawing (catalog row; figures not scaled for this model)
+  S3:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  chord:
+    value: 62.0
+    unit: mm
+    source: 'est.: row-1 blade of a ~100 MW class machine'
+    uncertainty: +-30 %
+  tmax:
+    value: 0.24
+    unit: '-'
+    source: 'est.: max thickness / chord at the tip'
+    uncertainty: +-0.06
+  turning:
+    value: 55.0
+    unit: deg
+    source: 'est.: typical rotor camber'
+    uncertainty: +-15
+  te_thk:
+    value: 1.2
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+  span_kept:
+    value: 40.0
+    unit: mm
+    source: 'est.: blade height kept below the cut-down plane (the model starts there)'
+    uncertainty: +-30 %
+  cap:
+    value: 2.5
+    unit: mm
+    source: 'plausible: original tip cap thickness'
+    uncertainty: +-1
+  wall:
+    value: 1.6
+    unit: mm
+    source: 'plausible: airfoil wall at the tip'
+    uncertainty: +-0.6
+  rim_h:
+    value: 4.0
+    unit: mm
+    source: 'plausible: rebuilt squealer rim height'
+    uncertainty: +-1.5
+  rim_t:
+    value: 1.2
+    unit: mm
+    source: 'plausible: rebuilt squealer rim wall (laser DED bead width ~1 mm)'
+    uncertainty: +-0.5
+  cool_hole:
+    value: 0.9
+    unit: mm
+    source: 'plausible: tip-cap cooling holes'
+    uncertainty: unknown
+plausible_features:
+- 62 mm chord, 24 % thick, 55 deg turning airfoil, 40 mm of span kept
+- two internal passages with 1.6 mm walls and a 2.5 mm tip cap with 0.9 mm holes
+- squealer rim 4 mm tall, 1.2 mm thick
+- 'alloy: the real repair uses LW-series or 4275M72 powder (S1, S2) on Rene 80 / GTD111 / IN738 substrates; the
+  model uses generic Ni-based density'
+pins_down:
+- tip rebuilt by laser DED on a cut-down blade (S1, S2)
+- powders LW-series and 4275M72 (75 wt% Rene 142 + 25 wt% MERL 72) (S1, S2)
+- deposits tested to 1,366 K, creep at 1,255 K (S2)
+- IGT row-1 and HP single-crystal blade tips (S1)
+still_guessed:
+- the blade
+- deposit height and wall
+- internal cooling
+- the cut-down plane
+model:
+  bbox_mm:
+  - 55.614
+  - 35.06
+  - 44.0
+  volume_mm3: 13867.8
+  valid_solid: true
+  mass_g_in_original_material: 113.7
+  mass_g_in_AlSi10Mg: 37.0
+  stl_triangles: 2328
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3137
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 55.61
+      - 44.0
+      height_mm: 35.06
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4278
+      up_axis: y
+      footprint_dia_mm: 70.92
+      height_mm: 35.06
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.331
+      up_axis: z
+      footprint_dia_mm: 62.83
+      height_mm: 44.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4278
+  fine_features:
+  - 'smallest channel/hole 0.385 mm at 0.428 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.428x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: liburdi-laser-ded-igt-blade-tip-repair.step
+  stl: liburdi-laser-ded-igt-blade-tip-repair.stl
+  render: render.png
+section_suggestion: 'the whole tip region 11 mm tall (z 35-46): 62 x 20 mm outline with the cap, rim and holes,
+  full size on the T3 plate'

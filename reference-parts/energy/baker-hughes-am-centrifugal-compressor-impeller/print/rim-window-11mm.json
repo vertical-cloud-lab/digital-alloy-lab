@@ -1,0 +1,30 @@
+{
+ "slug": "baker-hughes-am-centrifugal-compressor-impeller",
+ "piece": "rim-window-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm radial slab just inside the rim at full size, lying flat: the outer half of the hub disc, the vanes crossing the 31 mm exit passage and the 5 mm shroud over it, in IN718 as the original",
+ "extent_mm": [
+  11.0,
+  108.0,
+  47.0
+ ],
+ "volume_mm3": 24041.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 176,
+  "x1": 187,
+  "y0": -54,
+  "y1": 54,
+  "z0": 11,
+  "z1": 58
+ }
+}

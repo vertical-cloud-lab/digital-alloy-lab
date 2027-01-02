@@ -1,0 +1,147 @@
+slug: ge-vernova-ha-dln26e-am-premixer
+part: GE Vernova HA-class DLN 2.6e fuel-air premixer (micromixer), made by DMLM
+catalog_id: ge-vernova-ha-dln26e-am-premixer
+generated_utc: '2026-12-18T03:07:09Z'
+fidelity:
+  grade: D
+  reason: The sources only say the premixer is a printed micromixer that removed thousands of brazed joints (S1);
+    no dimension, tube count or drawing is public. Size and layout are a typical micromixer.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLM)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: 'Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon
+      fuel flexibility'
+    org: Cardiff University review (as cited by the Edison answer; not read for this reconstruction)
+    date: '2021'
+    url: ''
+    license: copyrighted, cited only
+    used_for: HA fuel-air mixing nozzle and DLN 2.6e premixers printed by DMLM; thousands of brazed joints removed;
+      30+ printed concepts rig tested; about 50 vol% H2 tested
+  S2:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary of S1 and press items
+dimensions:
+  od:
+    value: 96.0
+    unit: mm
+    source: 'est.: HA-class premixer module, a few inches across (typical of a can with 5-7 premixers)'
+    uncertainty: +-30 %
+  length:
+    value: 130.0
+    unit: mm
+    source: 'est.: typical micromixer module (tubes 60-100 mm)'
+    uncertainty: +-30 %
+  tube_pitch:
+    value: 12.0
+    unit: mm
+    source: 'plausible: hex array of micro-tubes'
+    uncertainty: +-4
+  tube_id:
+    value: 7.0
+    unit: mm
+    source: 'plausible: micromixer tube of a few mm'
+    uncertainty: +-3
+  tube_wall:
+    value: 1.2
+    unit: mm
+    source: plausible
+    uncertainty: +-0.4
+  tubes:
+    value: 37
+    unit: count
+    source: 'plausible: 4 hex rings (1+6+12+18)'
+    uncertainty: +-20
+  fuel_hole:
+    value: 1.0
+    unit: mm
+    source: 'plausible: radial fuel holes in the tube wall'
+    uncertainty: unknown
+  plenum_len:
+    value: 30.0
+    unit: mm
+    source: plausible
+    uncertainty: +-10
+  plate:
+    value: 5.0
+    unit: mm
+    source: plausible
+    uncertainty: +-2
+  shell_wall:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  feed_bore:
+    value: 10.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 96 mm OD, 130 mm long module
+- 37 mixing tubes of 7 mm bore on a 12 mm hex pitch
+- one fuel plenum with 1 mm radial fuel holes in each tube wall, one radial feed
+- all internal passages
+- alloy (S1 does not name it; a Ni alloy such as Hastelloy X or IN625 is typical)
+pins_down:
+- printed by DMLM, in the commercial DLN 2.6e (S1)
+- replaced brazed assemblies, thousands of joints (S1)
+- more than 30 printed concepts rig tested; about 50 vol% H2 tested (S1)
+still_guessed:
+- every dimension
+- tube count and layout
+- fuel passages
+- alloy
+model:
+  bbox_mm:
+  - 101.909
+  - 95.954
+  - 130.0
+  volume_mm3: 316798.9
+  valid_solid: true
+  mass_g_in_original_material: 2597.8
+  mass_g_in_AlSi10Mg: 845.9
+  stl_triangles: 48592
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1146
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 101.91
+      - 130.0
+      height_mm: 95.95
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1563
+      up_axis: y
+      footprint_dia_mm: 161.55
+      height_mm: 95.95
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1288
+      up_axis: y
+      footprint_dia_mm: 161.55
+      height_mm: 95.95
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1563
+  fine_features:
+  - 'smallest wall 0.188 mm at 0.156 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.156 mm at 0.156 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.156x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge-vernova-ha-dln26e-am-premixer.step
+  stl: ge-vernova-ha-dln26e-am-premixer.stl
+  render: render.png
+section_suggestion: the plenum zone, a slab 11 mm tall (z 20-31) across the full 96 mm bundle, shows all 37 tubes
+  and their 1 mm fuel holes; the T3 plate holds 108 x 47 mm of it

@@ -1,0 +1,151 @@
+slug: schlumberger-sensor-array-housing
+part: Schlumberger (SLB) printed sensor-array housing (about 30% of the forged mass)
+catalog_id: schlumberger-sensor-array-housing
+generated_utc: '2026-12-18T07:11:27Z'
+fidelity:
+  grade: D
+  reason: S1 gives the function and the mass ratio (30% of forged), with no dimension or picture. The envelope,
+    shell, ribs, windows and caps are plausible, sized so the model is about 30% of its solid envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (type not stated; LPBF, est.)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: 3D Printing in the Oil Field Kicks Into Production Mode
+    org: Journal of Petroleum Technology (SPE)
+    date: '2016-07-31'
+    url: https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode
+    license: copyrighted, cited only
+    used_for: 'Schlumberger housing for internal sensor arrays: 30% of the mass it would have had if forged, and
+      forging ''is not possible'''
+dimensions:
+  od:
+    value: 70.0
+    unit: mm
+    source: 'est.: housing inside a downhole tool'
+    uncertainty: +-25
+  length:
+    value: 140.0
+    unit: mm
+    source: est.
+    uncertainty: +-50
+  shell_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: chosen with the ribs and caps so the mass is about 30% of the solid envelope (S1''s ratio)'
+    uncertainty: +-1.5
+  cap_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  tube_od:
+    value: 26.0
+    unit: mm
+    source: 'est.: central wiring tube'
+    uncertainty: +-6
+  tube_id:
+    value: 20.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  n_ribs:
+    value: 4
+    unit: count
+    source: est.
+    uncertainty: +-2
+  rib_t:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  n_windows:
+    value: 6
+    unit: count
+    source: 'est.: sensor windows per row (two rows)'
+    uncertainty: +-3
+  win_w:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  win_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  cap_holes:
+    value: 6
+    unit: count
+    source: 'est.: lightening holes per end cap'
+    uncertainty: +-3
+  cap_hole_d:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  mass_ratio_model:
+    value: 0.33
+    unit: ratio
+    source: 'computed: model volume / solid envelope volume (S1: about 0.30 of forged)'
+    uncertainty: ''
+plausible_features:
+- 70 mm x 140 mm cylindrical housing, 3.5 mm shell
+- four 2.5 mm internal ribs around a 26 mm wiring tube
+- two rows of six 12 x 8 mm sensor windows
+- 5 mm end caps with six 8 mm lightening holes each
+pins_down:
+- a printed housing for internal sensor arrays at about 30% of the forged mass, in a design that cannot be forged
+  (S1)
+still_guessed:
+- every dimension
+- the internal layout
+- the alloy
+- what tool it is in
+model:
+  bbox_mm:
+  - 140.0
+  - 70.0
+  - 70.0
+  volume_mm3: 175574.9
+  valid_solid: true
+  mass_g_in_original_material: 1378.3
+  mass_g_in_AlSi10Mg: 468.8
+  stl_triangles: 6064
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 140.0
+      - 70.0
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: y
+      footprint_dia_mm: 156.52
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1329
+      up_axis: y
+      footprint_dia_mm: 156.52
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2143
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.214x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: schlumberger-sensor-array-housing.step
+  stl: schlumberger-sensor-array-housing.stl
+  render: render.png
+section_suggestion: a full-size 11 mm ring cut across the housing at a window row (70 mm across) on T3; or a 0.2x
+  scale model on D40

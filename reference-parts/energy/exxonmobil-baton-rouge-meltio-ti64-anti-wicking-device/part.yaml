@@ -1,0 +1,154 @@
+slug: exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device
+part: 'ExxonMobil Baton Rouge anti-wicking device for thermocouple wiring, Ti-6Al-4V by wire-laser DED (Meltio M600):
+  body and lid'
+catalog_id: exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device
+generated_utc: '2026-12-18T07:23:48Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 describe the device's parts (a body with a 75 degree overhang limit, lateral clamping wings,
+    a lid with hollow perimeters for sealant), its function and the print, with a photo and no dimensions. The 75
+    degree wall angle is the only sourced geometric value; every size is plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire-laser DED (Meltio M600), non-planar
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Meltio case study highlights DED success at ExxonMobil refinery
+    org: Metal AM magazine
+    date: '2026'
+    url: https://www.metal-am.com/meltio-case-study-highlights-ded-success-at-exxonmobil-refinery/
+    license: copyrighted, cited only
+    used_for: Ti-6Al-4V anti-wicking device on a Meltio M600, four per build, unit cost down 42%, lead time from
+      six weeks to under 60 h (catalog row; the page refused the runner this time)
+  S2:
+    title: ExxonMobil refinery reduces part costs by 42% with titanium 3D printing
+    org: Digital Engineering 24/7
+    date: '2026'
+    url: https://www.digitalengineering247.com/article/exxonmobil-refinery-reduces-part-costs-by-42-with-titanium-3d-printing/additive-manufacturing
+    license: copyrighted, cited only
+    used_for: stops oil wicking up thermocouple wires into the instrument cabinet; main body redesigned to a 75
+      degree overhang limit; lateral clamping wings; lid with hollow perimeters that hold a silicone sealant; leak-proof
+      under vibration; titanium wire on a Meltio M600, about 90 min of inerting, 7 min minimum layer time, four
+      per batch on a 316LSi fixture, non-planar; 4-6 weeks to 58.8 h, cost down 42%
+dimensions:
+  body_l:
+    value: 70.0
+    unit: mm
+    source: 'est.: body length across the wings'' axis'
+    uncertainty: +-20
+  body_w:
+    value: 44.0
+    unit: mm
+    source: est.
+    uncertainty: +-12
+  body_h:
+    value: 42.0
+    unit: mm
+    source: est.
+    uncertainty: +-12
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: wire-laser DED wall (one or two beads)'
+    uncertainty: +-1
+  taper:
+    value: 75.0
+    unit: deg
+    source: S2 (redesigned to a 75 degree overhang limit); applied to the body's side walls
+    uncertainty: +-0
+  wing_l:
+    value: 22.0
+    unit: mm
+    source: 'est.: each clamping wing beyond the body'
+    uncertainty: +-8
+  wing_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  slot_w:
+    value: 7.0
+    unit: mm
+    source: 'est.: clamp bolt slot (M6)'
+    uncertainty: +-2
+  gland_od:
+    value: 18.0
+    unit: mm
+    source: 'est.: thermocouple-side and cabinet-side gland bosses'
+    uncertainty: +-5
+  gland_id:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  lid_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  seal_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: sealant channel in the lid''s perimeter (S2: hollow perimeters for silicone)'
+    uncertainty: +-1
+plausible_features:
+- 70 x 44 x 42 mm body, 3 mm walls
+- 22 mm clamping wings with M6 slots
+- 18 mm gland bosses below (thermocouple) and at one end (cabinet)
+- 5 mm lid with a 3 mm sealant channel around its edge, drawn 12 mm above the body
+pins_down:
+- keeps oil from wicking up thermocouple wires into the instrument cabinet; leak-proof under vibration (S2)
+- main body with a 75 degree overhang limit, lateral clamping wings, a lid with hollow perimeters for silicone sealant
+  (S2)
+- Ti-6Al-4V wire on a Meltio M600, four per batch, non-planar; 58.8 h instead of 4-6 weeks; cost down 42% (S1, S2)
+still_guessed:
+- every dimension
+- the internal layout of the wire chamber
+- where the wires enter and leave
+model:
+  bbox_mm:
+  - 114.0
+  - 44.0
+  - 71.0
+  volume_mm3: 42387.6
+  valid_solid: true
+  mass_g_in_original_material: 187.8
+  mass_g_in_AlSi10Mg: 113.2
+  stl_triangles: 2560
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.25
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 114.0
+      - 71.0
+      height_mm: 44.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3113
+      up_axis: y
+      footprint_dia_mm: 115.0
+      height_mm: 44.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1809
+      up_axis: y
+      footprint_dia_mm: 115.0
+      height_mm: 44.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3113
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.311x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device.step
+  stl: exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device.stl
+  render: render.png
+section_suggestion: the whole body (114 x 44 x 42 mm) is too tall for FT-1; a full-size 11 mm slab across the body
+  and both wings on T3

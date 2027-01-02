@@ -1,0 +1,181 @@
+slug: vallourec-totalenergies-waam-waterbushing
+part: Vallourec/TotalEnergies WAAM waterbushing (1.2 m, 220 kg, HP/HT well, Elgin-Franklin)
+catalog_id: vallourec-totalenergies-waam-waterbushing
+generated_utc: '2026-12-18T11:58:07Z'
+fidelity:
+  grade: C
+  reason: 'The outer profile (box end, body, taper and neck) is measured from the two photos of the part in Vallourec''s
+    success story (S4) and scaled to the stated 1.2 m height, taken below the lifting cap; the two photos agree
+    within about 5% on the body (height over diameter 3.9 and 3.8). The bores are not visible: they are set so that
+    the model''s mass in steel matches the stated 220 kg.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (robotic wire-arc DED)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Research and applications of additive manufacturing in oil and gas extraction and gathering engineering
+      (Jin et al.)
+    org: Materials 18(14):3353 (review; reproduces the TotalEnergies/Vallourec case)
+    date: '2025'
+    url: https://doi.org/10.3390/ma18143353
+    license: CC BY 4.0
+    used_for: WAAM waterbushing, 1.2 m tall, 220 kg (about half the forged part), more than 150 tests, deployed
+      February 2021 on an HP/HT well; tool paths developed with RAMLAB
+  S2:
+    title: 'Edison literature search: qualification and code routes (API 20S, DNV-ST-B203, ASME, NACE, OEM)'
+    org: this repository, edison/qualification-routes/answer.md
+    date: '2026-12-17'
+    url: edison/qualification-routes/answer.md
+    license: search summary (ours)
+    used_for: 45% lower manufacturing emissions than forging and machining; no confirmed API 20S or DNV certification
+  S3:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary; waterbushings sit in the BOP stack area and counter kicks while drilling
+  S4:
+    title: World's first 3D-printed waterbushing deployed by TotalEnergies and Vallourec (success story)
+    org: Vallourec
+    date: 2021-05
+    url: https://www.vallourec.com/app/uploads/sites/2/2023/09/TotalEnergies_AdditiveManufacturing_success_story.pdf
+    license: copyrighted, cited only
+    used_for: '1.2 m high, 220 kg, deployed on TotalEnergies'' EIG well (Elgin-Franklin, North Sea); two photos
+      of the part, read for its proportions: p. 1, standing on the rig floor (about 310 px tall, little perspective),
+      and p. 2, a close-up from near its base (about 785 px tall); waterbushings are normally machined from forged
+      bar to suit the drill pipe and casing sizes'
+dimensions:
+  height:
+    value: 1200.0
+    unit: mm
+    source: 'S4 (stated: 1.2 m high); taken from the bottom of the box end to the top of the neck, below the red
+      lifting cap'
+    uncertainty: +-5 %
+  mass_kg:
+    value: 220.0
+    unit: kg
+    source: S1, S4 (stated)
+    uncertainty: +-2
+  box_od:
+    value: 330.0
+    unit: mm
+    source: 'S4 photos, scaled to the height: 83 of 310 px on p. 1 (322 mm); the p. 2 close-up gives more (perspective,
+      camera near the base)'
+    uncertainty: +-8 %
+  box_len:
+    value: 245.0
+    unit: mm
+    source: 'S4 photos: 57 of 310 px on p. 1 (221 mm) and 180 of 785 px on p. 2 (275 mm)'
+    uncertainty: +-12 %
+  body_od:
+    value: 310.0
+    unit: mm
+    source: 'S4 photos: 79 of 310 px on p. 1 (307 mm) and 205 of 785 px on p. 2 (313 mm)'
+    uncertainty: +-6 %
+  body_len:
+    value: 350.0
+    unit: mm
+    source: 'S4 photos: 90 of 310 px on p. 1 (348 mm) and 235 of 785 px on p. 2 (359 mm)'
+    uncertainty: +-8 %
+  taper_len:
+    value: 210.0
+    unit: mm
+    source: 'S4 photos: 60 of 310 px on p. 1 (232 mm) and 120 of 785 px on p. 2 (183 mm)'
+    uncertainty: +-15 %
+  neck_od:
+    value: 160.0
+    unit: mm
+    source: 'S4 p. 1 photo: 42 of 310 px (161 mm); the p. 2 close-up gives 139 mm (the neck is farthest from the
+      camera)'
+    uncertainty: +-10 %
+  neck_len:
+    value: 395.0
+    unit: mm
+    source: 'S4 photos: the rest of the 1.2 m (103 of 310 px on p. 1 is 399 mm)'
+    uncertainty: +-8 %
+  box_bore:
+    value: 266.0
+    unit: mm
+    source: 'est.: not visible; with the other bores, set so the model''s mass in steel is 220 kg'
+    uncertainty: +-25
+  body_bore:
+    value: 236.0
+    unit: mm
+    source: 'est.: as box_bore'
+    uncertainty: +-25
+  neck_bore:
+    value: 90.0
+    unit: mm
+    source: 'est.: a drill-pipe-size bore at the top connection'
+    uncertainty: +-20
+  thread_len:
+    value: 110.0
+    unit: mm
+    source: 'est.: internal thread zone at each end (relief only; threads not modeled)'
+    uncertainty: +-30
+plausible_features:
+- the bores (266 mm in the box end, 236 mm in the body, 90 mm in the neck) and the wall profile inside, set to the
+  stated mass
+- internal thread reliefs at both ends; no threads modeled
+- the box end (330 mm) and neck (160 mm) are close to an 11-3/4 in casing coupling and a 5 in drill-pipe tool joint,
+  which fits a waterbushing's job of joining casing to drill pipe (our reading, not stated)
+- steel grade (not stated), no machining stock or WAAM bead texture
+pins_down:
+- height 1.2 m and mass 220 kg, about half the conventionally manufactured part (S1, S4)
+- 'the outer profile: a wider box end, a 310 mm body, a taper and a 160 mm neck, from two photos (S4)'
+- WAAM with tool paths developed with RAMLAB; first field-deployed WAAM pressure-containing part, Feb 2021 (S1)
+- more than 150 tests, ultrasonic and visual inspection, heat-treatment verification and pressure test (S1)
+- 45% lower manufacturing emissions than forging and machining (S2)
+still_guessed:
+- every bore and wall thickness
+- thread types and lengths
+- the alloy
+- chamfers and any ports not visible in the photos
+model:
+  bbox_mm:
+  - 1200.0
+  - 329.077
+  - 330.0
+  volume_mm3: 27632168.3
+  valid_solid: true
+  mass_g_in_original_material: 216912.5
+  mass_g_in_AlSi10Mg: 73777.9
+  stl_triangles: 1806
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0334
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1200.0
+      - 330.0
+      height_mm: 329.08
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0292
+      up_axis: z
+      footprint_dia_mm: 1225.33
+      height_mm: 330.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.017
+      up_axis: z
+      footprint_dia_mm: 1225.33
+      height_mm: 330.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0334
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0334x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: vallourec-totalenergies-waam-waterbushing.step
+  stl: vallourec-totalenergies-waam-waterbushing.stl
+  render: render.png
+section_suggestion: print/wall-disc-d40, a 35.8 mm circle, 15 mm tall, cut from the wall (a ring segment with the
+  bore surface), full size on D40; or an 11 mm axial slice of a 47 mm wall strip on T3

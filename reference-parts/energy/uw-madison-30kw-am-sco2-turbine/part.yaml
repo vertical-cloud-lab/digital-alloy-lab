@@ -1,0 +1,203 @@
+slug: uw-madison-30kw-am-sco2-turbine
+part: UW-Madison 30 kW internally cooled sCO2 turbine wheel (Haynes 282, metal AM), 53.6 mm, plausible radial-inflow
+  shape
+catalog_id: uw-madison-30kw-am-sco2-turbine
+generated_utc: '2026-12-18T09:09:06Z'
+fidelity:
+  grade: D
+  reason: 'S3 states the wheel diameter (53.594 mm) and S1 and S4 the speed, power and design point, but the geometry
+    was designed by an industry partner and is proprietary (S4); no drawing or photo of the wheel is public. A patent
+    under the same DOE award (S5) shows the type: a radial-inflow rotor with hollow, internally cooled blades. The
+    blades, hub and cooling passages here are plausible, drawn at a 72 mm reference and scaled to the stated diameter.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process proprietary)
+material: Haynes 282
+sources:
+  S1:
+    title: Experimental validation of a high-temperature test facility for future additive manufactured supercritical
+      CO2 turbine testing
+    org: ASME J. Eng. Gas Turbines Power 147(11) (accepted manuscript OSTI 3107265)
+    date: '2025'
+    url: https://doi.org/10.1115/1.4069021
+    license: copyrighted, cited only
+    used_for: 30 kW internally cooled sCO2 turbine of Haynes 282 made by metal AM for the middle of three expansion
+      stages; design point 800 C and 11 MPa, 80,000 rpm; the test facility was validated to 700 C, 9 MPa and 0.40
+      kg/s with an orifice standing in for the turbine
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+  S3:
+    title: Scaling considerations for supercritical carbon dioxide cycles including turbomachinery loss models
+    org: Applied Thermal Engineering 295, 130646 (accepted manuscript OSTI 3030710)
+    date: '2026'
+    url: https://doi.org/10.1016/j.applthermaleng.2026.130646
+    license: copyrighted, cited only
+    used_for: 'Table 1, the baseline turbine (the one installed in S1''s facility): wheel diameter 53.594 mm with
+      0.508 mm radial and 0.762 mm axial clearance; labyrinth seal 13.462 mm (8 teeth, 1.69 mm pitch, 0.25 mm thick);
+      generator rotor 42.600 mm with a 1.2 mm gap'
+  S4:
+    title: Design of a high-temperature test facility for an additive manufactured supercritical carbon dioxide
+      turbine (paper 104)
+    org: 8th International sCO2 Power Cycles Symposium
+    date: '2024'
+    url: https://sco2symposium.com/proceedings2024/104-paper.pdf
+    license: copyrighted, cited only
+    used_for: the turbine-generator was designed and built by an industry partner (RTX's research center) and is
+      proprietary; 800 C, 11 MPa in, 8 MPa out, 0.43 kg/s; blade cooling flow 0.05 kg/s of CO2 at 500 C
+  S5:
+    title: Additively manufactured radial turbine rotor with cooling manifolds (US 11,680,487 B2)
+    org: Hamilton Sundstrand Corporation (RTX); government interest under DOE award DE-EE0009138, this project's
+      award
+    date: '2023-06-20'
+    url: https://patents.google.com/patent/US11680487B2
+    license: US patent, cited only
+    used_for: radial-inflow rotor (hub, swept blades, conical nose) with impingement holes in the back face feeding
+      internal manifolds and a manifold inside each blade that exits through trailing-edge jets; eight blades as
+      drawn; schematic, no dimensions
+dimensions:
+  power_kw:
+    value: 30.0
+    unit: kW
+    source: S1 (stated class)
+    uncertainty: '0'
+  tip_dia:
+    value: 53.594
+    unit: mm
+    source: 'S3 Table 1 (stated: turbomachine wheel diameter, 2.110 in)'
+    uncertainty: +-0.05
+  speed:
+    value: 80000
+    unit: rpm
+    source: S1, S4 (stated design speed; tip speed about 225 m/s, derived)
+    uncertainty: '0'
+  seal_od:
+    value: 13.462
+    unit: mm
+    source: S3 Table 1 (labyrinth seal behind the wheel; not modeled)
+    uncertainty: '0'
+  gen_rotor:
+    value: 42.6
+    unit: mm
+    source: S3 Table 1 (generator rotor; not modeled)
+    uncertainty: '0'
+  clear_rad:
+    value: 0.508
+    unit: mm
+    source: S3 Table 1 (radial clearance; the final report's 2 mil tip clearance conflicts)
+    uncertainty: '-'
+  height:
+    value: 31.3
+    unit: mm
+    source: 'est.: a typical radial-inflow wheel''s height for its diameter'
+    uncertainty: +-30 %
+  blades:
+    value: 8
+    unit: count
+    source: S5 (eight blades as drawn in the patent; the count is not stated)
+    uncertainty: +-3
+  blade_t:
+    value: 1.19
+    unit: mm
+    source: est. (S5's blades are hollow; drawn solid here)
+    uncertainty: +-0.4
+  inlet_b:
+    value: 3.7
+    unit: mm
+    source: 'est.: inlet blade height'
+    uncertainty: +-1.5
+  bore:
+    value: 8.2
+    unit: mm
+    source: 'est.: shaft bore'
+    uncertainty: +-2
+  cool_radial:
+    value: 12
+    unit: count
+    source: 'plausible: radial cooling holes from the bore (S5 feeds its manifolds from the back face)'
+    uncertainty: +-4
+  cool_dia:
+    value: 0.74
+    unit: mm
+    source: plausible
+    uncertainty: +-0.3
+  design_c:
+    value: 800.0
+    unit: C
+    source: S1, S4 (stated design point)
+    uncertainty: '0'
+  design_mpa:
+    value: 11.0
+    unit: MPa
+    source: S1, S4 (stated design point)
+    uncertainty: '0'
+plausible_features:
+- 31 mm tall, 8 constant-thickness blades (the real blades are 3D-twisted and hollow, S5)
+- an unshrouded blade ring trimmed to a meridional envelope
+- a 2.7 x 2.2 mm annular cavity in the disc at 36 mm diameter, fed by twelve 0.74 mm radial holes from the bore,
+  with twelve blind holes up toward the blade roots (S5 feeds its manifolds from impingement holes in the back face
+  instead)
+- 8.2 mm bore
+pins_down:
+- wheel diameter 53.594 mm, 0.508 mm radial and 0.762 mm axial clearance (S3)
+- internally cooled 30 kW sCO2 turbine wheel in Haynes 282 for the middle of three expansion stages, 80,000 rpm
+  (S1)
+- design point 800 C, 11 MPa in and 8 MPa out, 0.43 kg/s, with 0.05 kg/s of 500 C CO2 for blade cooling (S4)
+- radial-inflow rotor with hollow blades, cooling manifolds and trailing-edge jets in a patent under the same DOE
+  award (S5)
+still_guessed:
+- every dimension except the diameter
+- blade count and shape
+- the cooling-passage layout
+- manufacturing process
+model:
+  bbox_mm:
+  - 53.593
+  - 53.591
+  - 31.263
+  volume_mm3: 32962.5
+  valid_solid: true
+  mass_g_in_original_material: 273.3
+  mass_g_in_AlSi10Mg: 88.0
+  stl_triangles: 11742
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3519
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.59
+      - 53.59
+      height_mm: 31.26
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4798
+      up_axis: z
+      footprint_dia_mm: 53.59
+      height_mm: 31.26
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3881
+      up_axis: z
+      footprint_dia_mm: 53.59
+      height_mm: 31.26
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4798
+  fine_features:
+  - 'smallest channel/hole 0.74 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.355 mm at 0.48 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.48x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: uw-madison-30kw-am-sco2-turbine.step
+  stl: uw-madison-30kw-am-sco2-turbine.stl
+  render: render.png
+section_suggestion: the whole wheel at about 0.48x on D40, or a full-size 15 mm slab of the disc with the cooling
+  cavity on D40

@@ -1,0 +1,30 @@
+{
+ "slug": "baker-hughes-formation-testing-buffer-tube",
+ "piece": "coil-length-14mm",
+ "scale": 1.0,
+ "tests": "a 14.5 mm length of the 22 mm body standing on its axis on D40: about two and a half turns of the enclosed 2 mm helical channel, open at both cut faces so it can be blown or flushed clean",
+ "extent_mm": [
+  14.5,
+  22.0,
+  17.0
+ ],
+ "volume_mm3": 4509.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 67.75,
+  "x1": 82.25,
+  "y0": -12,
+  "y1": 12,
+  "z0": -12,
+  "z1": 12
+ }
+}

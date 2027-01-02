@@ -1,0 +1,30 @@
+{
+ "slug": "chevron-lincoln-electric-hydrogen-furnace-pressure-components",
+ "piece": "cone-wall-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab at full size through the branch's 44 mm cone wall, lying on its side: the outer and inner tapers of the redesigned tee; FT-1 can match the thick section and a nickel alloy, not the WAAM bead structure",
+ "extent_mm": [
+  63.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 24115.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 178,
+  "x1": 258,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 376.5,
+  "z1": 423.5
+ }
+}

@@ -1,0 +1,196 @@
+slug: vallourec-dnv-gl-jip-waam-circulating-head
+part: Vallourec WAAM circulating head, DNV GL AM JIP demonstrator (about 1.2 m, tested to 9,000 psi)
+catalog_id: vallourec-dnv-gl-jip-waam-circulating-head
+generated_utc: '2026-12-18T11:54:17Z'
+fidelity:
+  grade: C
+  reason: The outer profile (collar, shoulder, slender body, cone and large body) is measured from the paper's one
+    photo of the whole part, side on (S1, Fig. 11), and scaled to the stated length of about 1.2 m, taken over the
+    photographed length with both thread protectors on. The threaded ends under the protectors and the bores are
+    not visible and are plausible; the alloy is the paper's high-strength low-alloy steel only by inference.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), machined
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Evaluation of high strength low alloy carbon steel produced with wire arc additive manufacturing technology
+      and its possible application in the oil and gas sector
+    org: Vallourec Research Centers (France and Brazil) and Vallourec Tubes France, I Brazilian Conference on Additive
+      Manufacturing (I CBMAdi)
+    date: '2020'
+    url: https://www.vallourec.com/app/uploads/sites/2/2023/11/CBMADi_Vallourec_article.pdf
+    license: copyrighted, cited only
+    used_for: 'Sec. 5 and Fig. 11: a circulating head produced by WAAM during the development of the DNV GL guideline
+      (ref. [2], DNVGL-ST-B203, May 2020), manufacturing and tests led by Vallourec, ''length about 1.2 meters'',
+      successfully tested up to 9,000 psi internal pressure, made to raise WAAM''s technology readiness level; the
+      photo (1386 x 363 px) shows the whole part side on, painted, with thread protectors on both ends, and is read
+      here for its proportions. Sec. 2.4: the study''s WAAM components were tubular, 4 to 14 in OD, walls 15 to
+      80 mm; Table 4: typical O&G accessory requirements (yield 125 to 140 ksi); the paper studies high-strength
+      low-alloy carbon steel (forged SAE 4140-like parts are the conventional route)'
+dimensions:
+  length_seen:
+    value: 1200.0
+    unit: mm
+    source: 'S1 (stated: about 1.2 m); taken over the whole photographed length, both protectors included (1,255
+      px), since the thread ends under them are hidden'
+    uncertainty: +-5 %
+  top_cap_len:
+    value: 88.9
+    unit: mm
+    source: 'S1 Fig. 11: small-end protector, 93 px (its rounded, notched end and rim are visible)'
+    uncertainty: +-3
+  collar_od:
+    value: 107.1
+    unit: mm
+    source: 'S1 Fig. 11: 112 px'
+    uncertainty: +-5 %
+  collar_len:
+    value: 95.6
+    unit: mm
+    source: 'S1 Fig. 11: 100 px from the protector rim to the start of the shoulder'
+    uncertainty: +-5 %
+  shoulder_len:
+    value: 38.2
+    unit: mm
+    source: 'S1 Fig. 11: 40 px, a lit conical shoulder from the collar down to the slender body'
+    uncertainty: +-10 %
+  neck_od:
+    value: 83.2
+    unit: mm
+    source: 'S1 Fig. 11: 86 to 88 px along the slender body'
+    uncertainty: +-5 %
+  neck_len:
+    value: 541.2
+    unit: mm
+    source: 'S1 Fig. 11: 566 px'
+    uncertainty: +-5 %
+  cone_len:
+    value: 63.1
+    unit: mm
+    source: 'S1 Fig. 11: 66 px (a steep cone, about 40 deg half angle)'
+    uncertainty: +-10 %
+  body_od:
+    value: 190.3
+    unit: mm
+    source: 'S1 Fig. 11: 199 px; close to 7 5/8 in casing (193.7 mm), a check, not used for the scale'
+    uncertainty: +-5 %
+  body_len:
+    value: 149.2
+    unit: mm
+    source: 'S1 Fig. 11: 156 px, from the cone to the large-end protector'
+    uncertainty: +-5 %
+  bottom_cap_od:
+    value: 212.3
+    unit: mm
+    source: 'S1 Fig. 11: 222 px (protector, not modeled)'
+    uncertainty: +-5 %
+  bottom_cap_len:
+    value: 223.7
+    unit: mm
+    source: 'S1 Fig. 11: 234 px (protector, not modeled)'
+    uncertainty: +-5 %
+  pin_len:
+    value: 150.0
+    unit: mm
+    source: 'plausible: threaded pin under the large-end protector (casing-size thread, not visible)'
+    uncertainty: +-40
+  pin_od_nose:
+    value: 180.0
+    unit: mm
+    source: 'plausible: pin taper from the body OD at the thread run-out'
+    uncertainty: +-8
+  top_pin_len:
+    value: 60.0
+    unit: mm
+    source: 'plausible: threaded end under the small-end protector (not visible)'
+    uncertainty: +-20
+  top_pin_od:
+    value: 98.0
+    unit: mm
+    source: 'plausible: under the 115 mm protector'
+    uncertainty: +-8
+  bore_small:
+    value: 50.0
+    unit: mm
+    source: 'plausible: through bore of the small end and the slender body (not visible)'
+    uncertainty: +-15
+  bore_large:
+    value: 150.0
+    unit: mm
+    source: 'plausible: bore of the large body and pin, about a 20 mm wall (not visible)'
+    uncertainty: +-20
+  thread_pitch:
+    value: 5.08
+    unit: mm
+    source: 'plausible: 5 threads per inch, drawn as annular saw-teeth'
+    uncertainty: +-1
+  thread_depth:
+    value: 1.6
+    unit: mm
+    source: plausible
+    uncertainty: +-0.5
+plausible_features:
+- 'the threaded ends under both protectors: a 98 mm, 60 mm small end and a 150 mm casing-size pin tapering to 180
+  mm, drawn as annular saw-teeth'
+- 'the through bore: 50 mm in the small end and slender body, 150 mm in the large body and pin, with a 45 deg step
+  inside the cone'
+- 'the scale: the stated ''about 1.2 m'' applied to the photographed length with the protectors on'
+- no WAAM surface texture or machining stock (the photo shows a painted, machined part)
+pins_down:
+- a full-scale circulating head made by WAAM during the DNV GL guideline JIP, manufacturing and tests led by Vallourec
+  (S1)
+- about 1.2 m long, tested to 9,000 psi internal pressure (S1)
+- 'the outer profile from the photo: a 107 mm collar, a conical shoulder, an 83 mm slender body 541 mm long, a steep
+  cone and a 190 mm large body (S1, Fig. 11)'
+still_guessed:
+- the connections under the protectors (type, size and length)
+- every bore and wall
+- the alloy and heat treatment of this part
+- the overall length to within about 5%
+model:
+  bbox_mm:
+  - 1097.3
+  - 189.768
+  - 190.3
+  volume_mm3: 6394848.7
+  valid_solid: true
+  mass_g_in_original_material: 50199.6
+  mass_g_in_AlSi10Mg: 17074.2
+  stl_triangles: 11004
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.058
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1097.3
+      - 190.3
+      height_mm: 189.77
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0324
+      up_axis: z
+      footprint_dia_mm: 1105.74
+      height_mm: 190.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0188
+      up_axis: z
+      footprint_dia_mm: 1105.74
+      height_mm: 190.3
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.058
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.058x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: vallourec-dnv-gl-jip-waam-circulating-head.step
+  stl: vallourec-dnv-gl-jip-waam-circulating-head.stl
+  render: render.png
+section_suggestion: print/cone-wall-slab-11mm, an axial slab 11 mm thick across the cone and large-body wall (the
+  step from the 83 mm neck to the 190 mm body), 105 x 11 x 46 mm, full size on T3

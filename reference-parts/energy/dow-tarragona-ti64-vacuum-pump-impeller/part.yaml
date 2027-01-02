@@ -1,0 +1,156 @@
+slug: dow-tarragona-ti64-vacuum-pump-impeller
+part: Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
+catalog_id: dow-tarragona-ti64-vacuum-pump-impeller
+generated_utc: '2026-12-18T03:07:11Z'
+fidelity:
+  grade: C
+  reason: 'S1 (via the Edison answer) states the diameter (230 mm), height (60 mm), vane count (16) and printed
+    mass (2.990 kg), so the envelope and mass are pinned. No drawing or photo was scaled: the vane curve, thicknesses,
+    hub and bore are estimates tuned to the stated mass, which is why this is closer to a D than a B.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Renishaw RenAM 500)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Technical and economic feasibility study of metal 3D printing in the chemical industry: application
+      to pump impellers (doctoral thesis, Hernandez)'
+    org: as cited by the Edison answer
+    date: '2023'
+    url: ''
+    license: copyrighted, cited only
+    used_for: 'Ti-6Al-4V impeller for pump O: 230 x 60 mm, 16 vanes, 2.990 kg (original 5.247 kg, 43% lighter),
+      RenAM 500, 2,056 layers of 60 um, 40 h 38 min; heat treatment, machining, penetrant NDT, ISO 1940 balancing;
+      installed June 2022; read through the Edison literature answer, not the full text'
+  S2:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary
+  S3:
+    title: 'Edison literature search: geothermal, hydropower, wind, grid and plant spares'
+    org: this repository, edison/geothermal-hydro-plant-spares/answer.md
+    date: '2026-12-17'
+    url: edison/geothermal-hydro-plant-spares/answer.md
+    license: search summary (ours)
+    used_for: summary; table row 'Ti-6Al-4V impeller for centrifugal pump O'
+dimensions:
+  od:
+    value: 230.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1
+  height:
+    value: 60.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1
+  vane_count:
+    value: 16
+    unit: count
+    source: S1 (stated)
+    uncertainty: '0'
+  mass_kg:
+    value: 2.99
+    unit: kg
+    source: S1 (stated)
+    uncertainty: +-0.005
+  back_disc_t:
+    value: 6.5
+    unit: mm
+    source: 'est.: tuned so the model mass matches S1''s 2.990 kg'
+    uncertainty: +-4
+  vane_t:
+    value: 4.5
+    unit: mm
+    source: 'est.: typical for a cast/printed open impeller of this size'
+    uncertainty: +-2
+  vane_r_in:
+    value: 42.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  vane_wrap:
+    value: 70.0
+    unit: deg
+    source: 'est.: backward-swept vane wrap angle'
+    uncertainty: +-20
+  vane_h_out:
+    value: 36.0
+    unit: mm
+    source: 'est.: vane height at the rim (tapered open vanes)'
+    uncertainty: +-8
+  boss_od:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  bore:
+    value: 35.0
+    unit: mm
+    source: 'est.: shaft bore for ~11-12 kW (S1 shaft power)'
+    uncertainty: +-8
+plausible_features:
+- backward-swept vane curve (a power-law arc wrapping 70 deg)
+- 4.5 mm constant vane thickness, 36 mm rim height tapering to the inlet
+- back-disc thickness tuned to the stated mass
+- shaft bore with one keyway
+- no balancing pockets or fillets
+pins_down:
+- 230 mm diameter, 60 mm height, 16 vanes (S1)
+- printed mass 2.990 kg in Ti-6Al-4V, 43% lighter than the 5.247 kg stainless original (S1)
+- LPBF on a RenAM 500, 60 um layers, 2,056 layers (S1)
+- installed 16 June 2022 and ran about four months (S1)
+still_guessed:
+- vane profile, thickness, wrap and tip height
+- back-disc and hub thickness
+- bore and keyway
+- whether the vanes are shrouded at the rim
+model:
+  bbox_mm:
+  - 229.948
+  - 229.929
+  - 60.0
+  volume_mm3: 694971.1
+  valid_solid: true
+  mass_g_in_original_material: 3078.7
+  mass_g_in_AlSi10Mg: 1855.6
+  stl_triangles: 20318
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 229.95
+      - 229.93
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1557
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0904
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1833
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.183x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: dow-tarragona-ti64-vacuum-pump-impeller.step
+  stl: dow-tarragona-ti64-vacuum-pump-impeller.stl
+  render: render.png
+section_suggestion: a 35.8 mm circle, 15 mm tall, cut from the hub rim with two vanes (full size on the D40 plate);
+  or one vane and rim sector 11 mm tall on T3

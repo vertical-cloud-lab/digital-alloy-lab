@@ -1,0 +1,213 @@
+slug: siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner
+part: Siemens Energy HYFLEXPOWER printed 100% hydrogen DLE burner for the SGT-400 (single piece, cooling microchannels)
+catalog_id: siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner
+generated_utc: '2026-12-18T07:02:11Z'
+fidelity:
+  grade: D
+  reason: The sources give the burner type, the single-piece print without supports, the existence of miniature
+    cooling and purge channels and the third fuel port, but no dimensions or drawing. Every size, the swirler, the
+    prechamber and the channel layout are a plausible radial-swirler DLE burner of the SGT-100/400 family.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM, built without supports (process not named; LPBF, est.)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: 'Siemens Energy: digital thread case study (HYFLEXPOWER burner)'
+    org: Siemens Digital Industries Software
+    date: n.d.
+    url: https://resources.sw.siemens.com/hu-HU/case-study-siemens-energy-digital-thread/
+    license: copyrighted, cited only
+    used_for: the burner is printed without support structures; cooling media pass through microscopic channels
+      in the burner before combustion; hole diameters and angles changed; about 1,000 design iterations and 26 variants
+  S2:
+    title: 'Gas turbine runs with 100% green hydrogen: a world first'
+    org: CORDIS (European Commission)
+    date: '2023-11-10'
+    url: https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first
+    license: (c) European Union, reuse with attribution
+    used_for: SGT-400 at Saillat-sur-Vienne; 30% hydrogen in 2022, 100% in 2023
+  S3:
+    title: HYFLEXPOWER project demonstrates 100% hydrogen (Gas Turbine World, March 2024, reprinted by Siemens Energy)
+    org: Gas Turbine World / Siemens Energy
+    date: 2024-03
+    url: https://assets.siemens-energy.com/dam/6852a745-ba3a-4d52-933d-b19400657d20/HYFLEXPOWER-Article-from-GTW-pdf_Original%20file.pdf
+    license: copyrighted, cited only
+    used_for: SGT-400 made 10 MW on 100% H2; burners printed as a single piece of metal with miniature cooling and
+      purge flow channels; design raises the upstream speed of the fuel-air mixture against flashback; a third fuel
+      injection port (two for natural gas); single-burner high-pressure rig at Ludwigsfelde, engine test at Lincoln;
+      NOx below 25 ppm
+dimensions:
+  flange_od:
+    value: 230.0
+    unit: mm
+    source: 'est.: burner mounting flange of a 10-15 MW can combustor'
+    uncertainty: +-30
+  flange_t:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  bolt_n:
+    value: 8
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_pcd:
+    value: 205.0
+    unit: mm
+    source: est.
+    uncertainty: +-25
+  port_n:
+    value: 3
+    unit: count
+    source: S3 (a third fuel injection port; two for natural gas)
+    uncertainty: '0'
+  port_od:
+    value: 22.0
+    unit: mm
+    source: 'est.: fuel port boss'
+    uncertainty: +-6
+  port_bore:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  base_od:
+    value: 170.0
+    unit: mm
+    source: 'est.: swirler base plate'
+    uncertainty: +-25
+  base_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: base plate; its center is the pilot face'
+    uncertainty: +-3
+  sw_ro:
+    value: 84.0
+    unit: mm
+    source: 'est.: swirler outer radius'
+    uncertainty: +-12
+  sw_ri:
+    value: 48.0
+    unit: mm
+    source: 'est.: swirler inner radius = prechamber radius'
+    uncertainty: +-8
+  sw_h:
+    value: 24.0
+    unit: mm
+    source: 'est.: swirler passage height'
+    uncertainty: +-6
+  vane_n:
+    value: 12
+    unit: count
+    source: 'est.: typical radial swirler of the SGT-100/400 family'
+    uncertainty: +-4
+  vane_t:
+    value: 7.0
+    unit: mm
+    source: 'est.: vane thickness (fuel gallery inside, drawn solid)'
+    uncertainty: +-3
+  vane_angle:
+    value: 40.0
+    unit: deg
+    source: 'est.: vane angle to the radial direction'
+    uncertainty: +-10
+  front_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: front plate'
+    uncertainty: +-3
+  pc_len:
+    value: 85.0
+    unit: mm
+    source: 'est.: prechamber length'
+    uncertainty: +-25
+  pc_wall:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  pc_exit_r:
+    value: 42.0
+    unit: mm
+    source: 'est.: converging prechamber exit radius'
+    uncertainty: +-8
+  mc_n:
+    value: 16
+    unit: count
+    source: 'est.: cooling microchannels under the pilot face (S1, S3 say they exist)'
+    uncertainty: +-8
+  mc_d:
+    value: 0.8
+    unit: mm
+    source: 'est.: ''microscopic'' / ''miniature'' channels (S1, S3)'
+    uncertainty: +-0.4
+  eff_d:
+    value: 0.8
+    unit: mm
+    source: 'est.: outlet holes through the pilot face'
+    uncertainty: +-0.4
+plausible_features:
+- 230 mm flange with 8 bolt holes
+- 12-vane radial swirler, 84 mm outer and 48 mm inner radius, 24 mm passages
+- 85 mm prechamber converging to 84 mm at the exit
+- 16 radial 0.8 mm cooling channels under the pilot face, fed from a 4 mm central feed and exiting through 0.8 mm
+  holes
+pins_down:
+- a printed single-piece DLE burner of the SGT-400 that ran 10 MW on 100% hydrogen at Saillat-sur-Vienne in 2023
+  (S2, S3)
+- built without supports, with miniature cooling and purge channels (S1, S3)
+- three fuel injection ports (S3)
+still_guessed:
+- all dimensions
+- the swirler vane count, angle and the fuel injection holes in the vanes
+- the routing of the cooling and purge channels
+- the alloy
+model:
+  bbox_mm:
+  - 229.857
+  - 229.929
+  - 163.0
+  volume_mm3: 1265328.7
+  valid_solid: true
+  mass_g_in_original_material: 10375.7
+  mass_g_in_AlSi10Mg: 3378.4
+  stl_triangles: 14992
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0675
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 229.86
+      - 229.93
+      height_mm: 163.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.092
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 163.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0904
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 163.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.092
+  fine_features:
+  - 'smallest wall 0.331 mm at 0.092 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.0736 mm at 0.092 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.092x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner.step
+  stl: siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner.stl
+  render: render.png
+section_suggestion: a 104 x 47 mm slab through the pilot face, its microchannels and two swirler vanes (11 mm thick)
+  on T3 at full size

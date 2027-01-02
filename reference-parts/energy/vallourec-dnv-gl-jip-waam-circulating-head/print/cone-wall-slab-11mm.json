@@ -1,0 +1,30 @@
+{
+ "slug": "vallourec-dnv-gl-jip-waam-circulating-head",
+ "piece": "cone-wall-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm axial slab at full size, lying on its side: the outer cone from the 83 mm neck up to the 190 mm body, the bore's step inside it and 51 mm of the 20 mm body wall (bore plausible)",
+ "extent_mm": [
+  105.4,
+  11.0,
+  46.1
+ ],
+ "volume_mm3": 18524.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 770,
+  "x1": 878,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 49,
+  "z1": 96
+ }
+}

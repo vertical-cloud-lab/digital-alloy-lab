@@ -1,0 +1,161 @@
+slug: baker-hughes-novalt-am-h2-premix-burner
+part: Baker Hughes NovaLT12/16 four-channel premix burner printed in one piece (hydrogen and ammonia blends)
+catalog_id: baker-hughes-novalt-am-h2-premix-burner
+generated_utc: '2026-12-18T03:08:43Z'
+fidelity:
+  grade: D
+  reason: S3 (read in full) and the S1 abstract give the burner's function and channels but no dimension; the flange,
+    premix tube, lance and swirler are drawn at a plausible size for a single-cup rig burner.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not named)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: 'Hydrogen combustion for an industrial gas turbine burner: OH* chemiluminescence preliminary measurements'
+    org: Baker Hughes and Univ. of Florence, 9th World Congress on Momentum, Heat and Mass Transfer
+    date: '2024'
+    url: https://doi.org/10.11159/icmfht24.159
+    license: copyrighted, cited only
+    used_for: 'four-channel burner: a premixer channel for main fuel (line 1) and a secondary injection near the
+      tip (line 2); combustion air 390 C, 3.6-4 % pressure drop (catalog row; not read for this reconstruction)'
+  S2:
+    title: 'Ammonia blends for gas-turbines: preliminary test and CFD-CRN modelling'
+    org: Proceedings of the Combustion Institute 40:105494
+    date: '2024'
+    url: https://doi.org/10.1016/j.proci.2024.105494
+    license: copyrighted, cited only
+    used_for: same burner with ammonia blends (catalog row)
+  S3:
+    title: Experimental validation and dynamic analysis of additive manufacturing burner for gas turbine applications
+    org: Machines 13(12):1111
+    date: '2025'
+    url: https://doi.org/10.3390/machines13121111
+    license: CC BY 4.0
+    used_for: 'read in full: no physical dimension, hole size or mass is stated; the burner is an assembly of 13
+      components with seals and connectors, of which the FE model keeps four; flange face bolted to the combustor
+      vessel; three structural steels and one nickel superalloy; metal-powder AM (process not named)'
+dimensions:
+  flange_od:
+    value: 170.0
+    unit: mm
+    source: 'est.: flange of a single-cup rig burner (S3 Figs. 1-2 show a flange; no scale)'
+    uncertainty: +-30 %
+  flange_t:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  body_od:
+    value: 84.0
+    unit: mm
+    source: est.
+    uncertainty: +-25 %
+  length:
+    value: 210.0
+    unit: mm
+    source: 'est.: premix length plus lance'
+    uncertainty: +-25 %
+  wall:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  lance_od:
+    value: 26.0
+    unit: mm
+    source: plausible
+    uncertainty: +-8
+  lance_bore:
+    value: 10.0
+    unit: mm
+    source: 'plausible: secondary (line 2) fuel channel'
+    uncertainty: unknown
+  main_gallery_w:
+    value: 6.0
+    unit: mm
+    source: 'plausible: annular gallery for main fuel (line 1)'
+    uncertainty: unknown
+  vanes:
+    value: 12
+    unit: count
+    source: 'plausible: axial swirler'
+    uncertainty: +-4
+  vane_angle:
+    value: 40.0
+    unit: deg
+    source: plausible
+    uncertainty: +-10
+  inj_hole:
+    value: 1.2
+    unit: mm
+    source: 'plausible: main-fuel holes in the swirler vanes'
+    uncertainty: unknown
+  tip_hole:
+    value: 1.0
+    unit: mm
+    source: 'plausible: line-2 holes near the tip'
+    uncertainty: unknown
+plausible_features:
+- 170 mm flange, 84 mm tube, 210 mm length
+- central 10 mm line-2 bore with 8 tip holes of 1 mm
+- annular main-fuel (line 1) gallery with 1.2 mm holes in 12 swirler vanes
+- the other two channels of the four (S1 names two) are not drawn
+- 'Ni-based alloy: S3 says one nickel superalloy and three steels in the assembly'
+pins_down:
+- four-channel burner, main fuel premix channel (line 1) and secondary injection near the tip (line 2) (S1)
+- printed as one piece in place of a multi-part assembly; 13 components including seals and connectors (S3)
+- flange face bolted to the combustor vessel (S3)
+- H2 to 100 % and NH3 blends; 390 C air, 3.6-4 % pressure drop (S1, S2)
+still_guessed:
+- all dimensions
+- the other two channels
+- swirler vane count and angle
+- alloy and process
+model:
+  bbox_mm:
+  - 169.839
+  - 169.919
+  - 210.0
+  volume_mm3: 704068.6
+  valid_solid: true
+  mass_g_in_original_material: 5773.4
+  mass_g_in_AlSi10Mg: 1879.9
+  stl_triangles: 12896
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0648
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 169.92
+      - 210.0
+      height_mm: 169.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0883
+      up_axis: x
+      footprint_dia_mm: 250.47
+      height_mm: 169.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0831
+      up_axis: y
+      footprint_dia_mm: 250.45
+      height_mm: 169.92
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0883
+  fine_features:
+  - 'smallest wall 0.132 mm at 0.0883 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0883 mm at 0.0883 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0883x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: baker-hughes-novalt-am-h2-premix-burner.step
+  stl: baker-hughes-novalt-am-h2-premix-burner.stl
+  render: render.png
+section_suggestion: 'an 11 mm slice through the swirler vane roots (z 69-80) at full size on the T3 plate would
+  be 108 mm of the 84 mm tube: the whole ring fits'

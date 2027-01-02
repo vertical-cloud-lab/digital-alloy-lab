@@ -1,0 +1,30 @@
+{
+ "slug": "sandia-fractal-csp-receiver-prototypes",
+ "piece": "tube-slice-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slice of the five light-trapping tubes at full size",
+ "extent_mm": [
+  44.2,
+  19.9,
+  11.0
+ ],
+ "volume_mm3": 1835.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23,
+  "x1": 23,
+  "y0": -7,
+  "y1": 15,
+  "z0": 20,
+  "z1": 31
+ }
+}

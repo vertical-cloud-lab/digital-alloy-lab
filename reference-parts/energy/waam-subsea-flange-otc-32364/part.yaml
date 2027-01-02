@@ -1,0 +1,210 @@
+slug: waam-subsea-flange-otc-32364
+part: 'Saipem / Vallourec WAAM subsea flange (OTC 32364): 11 in. API 6A 10,000 psi welding-neck flange in F65-equivalent
+  steel'
+catalog_id: waam-subsea-flange-otc-32364
+generated_utc: '2026-12-18T11:26:49Z'
+fidelity:
+  grade: B
+  reason: 'The paper''s abstract (S1) states the part: an 11 in. API 6A 10,000 psi welding-neck flange in an A694
+    F65 equivalent grade. Its flange, hub, bolting and ring groove follow API 6A''s 6BX table for that size and
+    class (S3) and the BX-158 groove (S4). The weld neck beyond the standard hub, the raised-face height and the
+    hub fillet''s shape are plausible, and the paper''s own drawing was not read.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire arc additive manufacturing), machined
+material: Steel A694 F65
+sources:
+  S1:
+    title: 'Wire arc additive manufacturing for subsea components: the first of a kind 3D printed subsea flange'
+    org: Offshore Technology Conference, OTC-32364-MS
+    date: '2023'
+    url: https://doi.org/10.4043/32364-MS
+    license: copyrighted, cited only
+    used_for: 'abstract, read from Crossref''s public metadata for the DOI: Saipem launched an R&D initiative in
+      2021 to use WAAM for subsea pipeline components and assigned the first trial, a subsea flange, to Vallourec;
+      ASTM A694 F65 equivalent grade; a welding neck 11 in. API 6A (10,000 psi) flange, the largest part Vallourec
+      had printed by WAAM; manufactured, inspected and tested to DNVGL-ST-B203 for AMC 3; a pre-build piece first,
+      then the full-scale flange, with destructive tests in critical areas after NDT'
+  S2:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary
+  S3:
+    title: Dimensions of API 6A Type 6BX integral flanges, 2,000-20,000 psi working pressure
+    org: Wermac
+    date: n.d.
+    url: https://wermac.org/flanges/dimensions_api-6a_6bx-integral-flanges_2000-20000-psi.html
+    license: web page, cited only
+    used_for: 'API Spec 6A''s 6BX table, 10,000 psi, 11 in. row: bore 11.03 in., OD 25.75 in., raised face 16.88
+      in. diameter, total thickness 5.56 in., hub 17.75 in. at the flange and 15.75 in. at its end, 4.06 in. long
+      with a 0.62 in. radius; bolt circle 22.25 in., 16 bolts of 1-3/4 in. in 1.88 in. holes; ring BX-158'
+  S4:
+    title: 'Technical data sheet: style BX ring type joint gasket'
+    org: TME (gasket maker)
+    date: '2012'
+    url: https://cdn.shopify.com/s/files/1/0881/7528/files/TME_BX.pdf
+    license: data sheet, cited only
+    used_for: 'BX-158 (11 in., 10,000-20,000 psi): groove outside diameter 14.064 in., width 1.149 in., depth 0.56
+      in.; ring outside diameter 13.860 in.'
+dimensions:
+  bore:
+    value: 280.2
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 11.03 in. bore'
+    uncertainty: +-1
+  flange_od:
+    value: 654.0
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 25.75 in. +-0.12 in.'
+    uncertainty: +-3
+  total_thickness:
+    value: 141.2
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 5.56 in. including the raised face'
+    uncertainty: +-2
+  raised_face_dia:
+    value: 428.8
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 16.88 in.'
+    uncertainty: +-2
+  raised_face_height:
+    value: 6.4
+    unit: mm
+    source: 'est.: 0.25 in.; the height is not in S3''s table'
+    uncertainty: +-3
+  hub_dia_at_flange:
+    value: 450.8
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 17.75 in.'
+    uncertainty: +-2
+  hub_dia_at_end:
+    value: 400.0
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 15.75 in.'
+    uncertainty: +-2
+  hub_length:
+    value: 103.1
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 4.06 in. from the back of the flange'
+    uncertainty: +-2
+  hub_radius:
+    value: 15.7
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 0.62 in.'
+    uncertainty: +-1
+  bolt_circle:
+    value: 565.1
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 22.25 in.'
+    uncertainty: +-0.5
+  bolt_holes:
+    value: 16
+    unit: count
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 16 bolts of 1-3/4 in.'
+    uncertainty: '0'
+  bolt_hole_dia:
+    value: 47.8
+    unit: mm
+    source: 'S3 (API 6A 6BX, 10,000 psi, 11 in.): 1.88 in. +0.09 in.'
+    uncertainty: +2.3/-0
+  groove_od:
+    value: 357.2
+    unit: mm
+    source: 'S4: BX-158 groove outside diameter 14.064 in.'
+    uncertainty: +-0.2
+  groove_width:
+    value: 29.2
+    unit: mm
+    source: 'S4: BX-158 groove width 1.149 in. (drawn square-sided; BX grooves have tapered walls)'
+    uncertainty: +-0.2
+  groove_depth:
+    value: 14.2
+    unit: mm
+    source: 'S4: BX-158 groove depth 0.56 in.'
+    uncertainty: +-0.5
+  weld_end_od:
+    value: 323.8
+    unit: mm
+    source: 'est.: NPS 12 line pipe (12.75 in. OD), which with an 11 in. bore needs a 0.875 in. wall; S1 does not
+      name the pipe'
+    uncertainty: +-25
+  neck_length:
+    value: 101.6
+    unit: mm
+    source: 'est.: from the end of the standard hub to the weld end'
+    uncertainty: +-40
+  weld_bevel:
+    value: 37.5
+    unit: deg
+    source: 'est.: standard butt-weld bevel (ASME B16.25)'
+    uncertainty: +-2.5
+  model_mass:
+    value: 353
+    unit: kg
+    source: computed from the model at 7.85 g/cm3
+    uncertainty: ''
+plausible_features:
+- the weld neck from the end of the standard hub to an NPS 12 weld end (4 in.)
+- the raised-face height (0.25 in.)
+- square-sided ring groove (BX grooves have tapered walls)
+- the hub fillet drawn as a chamfer
+- as-printed WAAM stock and machining allowance not drawn
+pins_down:
+- 'the part: a welding-neck 11 in. API 6A 10,000 psi subsea flange, the largest part Vallourec had printed by WAAM,
+  for a Saipem R&D initiative on WAAM subsea pipeline components (S1)'
+- ASTM A694 F65 equivalent grade; DNVGL-ST-B203 AMC 3; a pre-build piece, then the full-scale flange with destructive
+  tests after NDT (S1)
+- flange OD, thickness, raised face, hub, bolt circle, 16 bolt holes and ring BX-158 from API 6A's table (S3) and
+  the groove (S4)
+still_guessed:
+- the neck length and weld-end size
+- the paper's own drawing and machining allowances
+model:
+  bbox_mm:
+  - 654.0
+  - 652.171
+  - 345.9
+  volume_mm3: 44978722.4
+  valid_solid: true
+  mass_g_in_original_material: 353083.0
+  mass_g_in_AlSi10Mg: 120093.2
+  stl_triangles: 4180
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0318
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 654.0
+      - 652.17
+      height_mm: 345.9
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0434
+      up_axis: z
+      footprint_dia_mm: 654.0
+      height_mm: 345.9
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0318
+      up_axis: z
+      footprint_dia_mm: 654.0
+      height_mm: 345.9
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0434
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0434x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: waam-subsea-flange-otc-32364.step
+  stl: waam-subsea-flange-otc-32364.stl
+  render: render.png
+section_suggestion: 'not an FT-1 part (654 mm): print/groove-slab-11mm, a full-size 106 x 11 x 47 mm slab through
+  the ring groove and raised face, fits T3'

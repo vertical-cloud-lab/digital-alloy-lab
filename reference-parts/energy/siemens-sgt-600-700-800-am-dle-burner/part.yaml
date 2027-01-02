@@ -1,0 +1,171 @@
+slug: siemens-sgt-600-700-800-am-dle-burner
+part: Siemens SGT-600/700/800 third-generation DLE burner, one-piece AM (premix section)
+catalog_id: siemens-sgt-600-700-800-am-dle-burner
+generated_utc: '2026-12-18T11:21:48Z'
+fidelity:
+  grade: D
+  reason: the sources give the consolidation (13 machined parts and 18 welds into one), the savings and field hours,
+    and the 720 mm height of the whole burner, but no geometry or dimension of the AM burner; the swirler, premix
+    tube and fuel passages are a plausible shape of the class.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (SLM)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: 'Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon
+      fuel flexibility (Runyon et al.)'
+    org: conference paper, 2021 (as cited in the Edison answer; pp. 6-9)
+    date: '2021'
+    url: ''
+    license: copyrighted, cited only
+    used_for: 'third-generation burner: 13 machined parts, 18 welds and an external pilot-gas feed line replaced
+      by one AM part; 75% shorter lead time, 20% lower weight; first AM SGT-700 burner at E.ON Philippsthal in 2017,
+      more than 8,000 h; SGT-800 AM burners at Goeteborg Energi''s Rya CHP from December 2019'
+  S2:
+    title: Industrialization and current field experience of additively manufactured gas turbine components (Navrotsky,
+      Piegert, Andersson)
+    org: Siemens, ASME Turbo Expo paper (as cited in the Edison answer; pp. 2-4)
+    date: '2018'
+    url: ''
+    license: copyrighted, cited only
+    used_for: 'burner-tip repair: DLE burners about 720 mm tall, the reason the SLM machine was customized'
+  S3:
+    title: Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)
+    org: Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025)
+    date: '2025'
+    url: https://doi.org/10.1051/e3sconf/202566301011
+    license: CC BY 4.0
+    used_for: AM burners run on fuel with up to 75 vol% hydrogen (pp. 1-2, as cited in the Edison answer)
+dimensions:
+  total_height:
+    value: 720.0
+    unit: mm
+    source: 'S2 pp. 2-4: DLE burner about 720 mm tall (whole burner, not the AM part)'
+    uncertainty: +-10 %
+  am_length:
+    value: 272.0
+    unit: mm
+    source: 'est.: front premix section only, about 0.38 of the 720 mm burner; the rest is the gas and air feed
+      stem'
+    uncertainty: +-40 %
+  head_od:
+    value: 170.0
+    unit: mm
+    source: 'est.: SGT-700/800 class burner head'
+    uncertainty: +-30 %
+  premix_od:
+    value: 104.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  premix_wall:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 %
+  vanes:
+    value: 12
+    unit: count
+    source: 'est.: swirler vane count not published'
+    uncertainty: +-4
+  vane_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 %
+  vane_angle:
+    value: 40.0
+    unit: deg
+    source: 'plausible: tangential entry, from radial'
+    uncertainty: +-10
+  vane_h:
+    value: 50.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  fuel_bore:
+    value: 3.2
+    unit: mm
+    source: 'plausible: bore inside each vane'
+    uncertainty: unknown
+  fuel_hole:
+    value: 1.0
+    unit: mm
+    source: 'plausible: gas injection hole'
+    uncertainty: unknown
+  lance_od:
+    value: 28.0
+    unit: mm
+    source: 'est.: pilot-gas lance now inside the part (S1: external pilot line removed)'
+    uncertainty: +-40 %
+  lance_bore:
+    value: 16.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 'which section is the AM part: the front 270 mm (swirler head and premix tube) of the 720 mm burner'
+- 170 mm head, 104 mm premix tube, 12 tangential hollow vanes with 3.2 mm fuel bores and 1.0 mm holes, an annular
+  fuel gallery in the back plate, an internal pilot lance (in place of the external pilot line)
+- alloy (not published; Hastelloy X or IN625 class)
+pins_down:
+- one AM part replaces 13 machined parts, 18 welds and an external pilot-gas line (S1)
+- 75% shorter lead time, 20% lower weight (S1)
+- first installed 2017 in an SGT-700 at E.ON Philippsthal, more than 8,000 h; SGT-800 AM burners at Rya CHP from
+  2019 (S1)
+- the full DLE burner is about 720 mm tall (S2)
+- up to 75 vol% hydrogen (S3)
+still_guessed:
+- every dimension of the AM part
+- the swirler type and vane count
+- the fuel and pilot passages
+- the alloy
+- where the AM part ends and the stem starts
+model:
+  bbox_mm:
+  - 169.839
+  - 169.919
+  - 272.0
+  volume_mm3: 925140.3
+  valid_solid: true
+  mass_g_in_original_material: 7586.2
+  mass_g_in_AlSi10Mg: 2470.1
+  stl_triangles: 15636
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0648
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 169.92
+      - 272.0
+      height_mm: 169.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0883
+      up_axis: x
+      footprint_dia_mm: 306.76
+      height_mm: 169.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0678
+      up_axis: y
+      footprint_dia_mm: 306.73
+      height_mm: 169.92
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0883
+  fine_features:
+  - 'smallest wall 0.141 mm at 0.0883 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0883 mm at 0.0883 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0883x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-600-700-800-am-dle-burner.step
+  stl: siemens-sgt-600-700-800-am-dle-burner.stl
+  render: render.png
+section_suggestion: a 30 deg sector of the swirler head sliced 11 mm thick through two vanes with their bores and
+  cross holes, on the T3 plate

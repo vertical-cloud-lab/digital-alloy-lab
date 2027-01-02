@@ -1,0 +1,41 @@
+1. (lindback2023developmentandvalidation pages 1-2): Martin Lindbäck, Karin Frankolin, Erika Tuneskog, Björn Karlsson, and Lieke Wang. Development and validation under engine operation environment of addtively manufactured hot turbine parts. Volume 13C: Turbomachinery — Deposition, Erosion, Fouling, and Icing; Design Methods and CFD Modeling for Turbomachinery; Ducts, Noise, and Component Interactions, Jun 2023. URL: https://doi.org/10.1115/gt2023-103771, doi:10.1115/gt2023-103771. This article has 10 citations.
+
+2. (lindback2023developmentandvalidation pages 10-10): Martin Lindbäck, Karin Frankolin, Erika Tuneskog, Björn Karlsson, and Lieke Wang. Development and validation under engine operation environment of addtively manufactured hot turbine parts. Volume 13C: Turbomachinery — Deposition, Erosion, Fouling, and Icing; Design Methods and CFD Modeling for Turbomachinery; Ducts, Noise, and Component Interactions, Jun 2023. URL: https://doi.org/10.1115/gt2023-103771, doi:10.1115/gt2023-103771. This article has 10 citations.
+
+3. (lindback2023developmentandvalidation pages 4-4): Martin Lindbäck, Karin Frankolin, Erika Tuneskog, Björn Karlsson, and Lieke Wang. Development and validation under engine operation environment of addtively manufactured hot turbine parts. Volume 13C: Turbomachinery — Deposition, Erosion, Fouling, and Icing; Design Methods and CFD Modeling for Turbomachinery; Ducts, Noise, and Component Interactions, Jun 2023. URL: https://doi.org/10.1115/gt2023-103771, doi:10.1115/gt2023-103771. This article has 10 citations.
+
+4. (navrotsky2025gasturbinesperformance pages 1-2): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+5. (runyon2021additivemanufactureand pages 6-8): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+6. (sheykhpoor2023improvingefficiencyof pages 8-11): Hossein Sheykhpoor, Hamidreza Gohari Darabkhani, and Abdul Waheed Awan. Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing techniques. The International Journal of Advanced Manufacturing Technology, pages 1-22, May 2023. URL: https://doi.org/10.1007/s00170-023-11396-z, doi:10.1007/s00170-023-11396-z. This article has 19 citations.
+
+7. (tripoli2023additivemanufacturinggasa pages 1-2): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+8. (tripoli2023additivemanufacturinggas pages 4-5): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+9. (tripoli2023additivemanufacturinggasa pages 2-4): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+10. (tripoli2023additivemanufacturinggasa pages 4-5): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+11. (romano2024hydrogencombustionfor pages 1-3): Christian Romano, Lorenzo Miris, Emanuela Gallo, and Giulia Babazzi. Hydrogen combustion for an industrial gas turbine burner: oh* chemiluminescence preliminary measurements. Proceedings of the 9th World Congress on Momentum, Heat and Mass Transfer, Apr 2024. URL: https://doi.org/10.11159/icmfht24.159, doi:10.11159/icmfht24.159. This article has 0 citations.
+
+12. (romano2024hydrogencombustionfor pages 3-6): Christian Romano, Lorenzo Miris, Emanuela Gallo, and Giulia Babazzi. Hydrogen combustion for an industrial gas turbine burner: oh* chemiluminescence preliminary measurements. Proceedings of the 9th World Congress on Momentum, Heat and Mass Transfer, Apr 2024. URL: https://doi.org/10.11159/icmfht24.159, doi:10.11159/icmfht24.159. This article has 0 citations.
+
+13. (gontcharov2024thedevelopmentof pages 8-10): Alexandre B. Gontcharov and Paul Lowden. The development of weldable nickel-based superalloys and technologies for repair and additive manufacturing of turbine engine components. Advances in Materials Technology for Power Plants, 84871:650-661, Oct 2024. URL: https://doi.org/10.31399/asm.cp.am-epri-2024p0650, doi:10.31399/asm.cp.am-epri-2024p0650. This article has 3 citations.
+
+14. (gontcharov2024thedevelopmentof pages 5-8): Alexandre B. Gontcharov and Paul Lowden. The development of weldable nickel-based superalloys and technologies for repair and additive manufacturing of turbine engine components. Advances in Materials Technology for Power Plants, 84871:650-661, Oct 2024. URL: https://doi.org/10.31399/asm.cp.am-epri-2024p0650, doi:10.31399/asm.cp.am-epri-2024p0650. This article has 3 citations.
+
+15. (gontcharov2024thedevelopmentof pages 2-5): Alexandre B. Gontcharov and Paul Lowden. The development of weldable nickel-based superalloys and technologies for repair and additive manufacturing of turbine engine components. Advances in Materials Technology for Power Plants, 84871:650-661, Oct 2024. URL: https://doi.org/10.31399/asm.cp.am-epri-2024p0650, doi:10.31399/asm.cp.am-epri-2024p0650. This article has 3 citations.
+
+16. (keshavarz2021turbinebladetip pages 1-2): Mohsen K. Keshavarz, Alexandre Gontcharov, Paul Lowden, Anthony Chan, Devesh Kulkarni, and Mathieu Brochu. Turbine blade tip repair by laser directed energy deposition additive manufacturing using a rene 142–merl 72 powder blend. Journal of Manufacturing and Materials Processing, 5:21, Mar 2021. URL: https://doi.org/10.3390/jmmp5010021, doi:10.3390/jmmp5010021. This article has 57 citations.
+
+17. (navrotsky2025gasturbinesperformance pages 7-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+18. (navrotsky2025gasturbinesperformance pages 9-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+19. (sheykhpoor2023improvingefficiencyof pages 20-21): Hossein Sheykhpoor, Hamidreza Gohari Darabkhani, and Abdul Waheed Awan. Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing techniques. The International Journal of Advanced Manufacturing Technology, pages 1-22, May 2023. URL: https://doi.org/10.1007/s00170-023-11396-z, doi:10.1007/s00170-023-11396-z. This article has 19 citations.
+
+20. (tripoli2023additivemanufacturinggas pages 1-2): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+21. (romano2024ammoniablendsfor pages 1-2): Christian Romano, Matteo Cerutti, Giulia Babazzi, Lorenzo Miris, Rachele Lamioni, Chiara Galletti, Luca Mazzotta, and Domenico Borello. Ammonia blends for gas-turbines: preliminary test and cfd-crn modelling. Proceedings of the Combustion Institute, 40:105494, Jan 2024. URL: https://doi.org/10.1016/j.proci.2024.105494, doi:10.1016/j.proci.2024.105494. This article has 32 citations and is from a domain leading peer-reviewed journal.

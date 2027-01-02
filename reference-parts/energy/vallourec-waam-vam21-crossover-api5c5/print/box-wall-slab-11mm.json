@@ -1,0 +1,30 @@
+{
+ "slug": "vallourec-waam-vam21-crossover-api5c5",
+ "piece": "box-wall-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm axial-plane slab of the 9 5/8 in box wall at full size, lying on its side: the seal-groove stand-in and the first 57 mm of thread teeth (5 mm pitch, 1.7 mm deep); checks the thread form, not FT-1's limit",
+ "extent_mm": [
+  108.0,
+  11.0,
+  25.6
+ ],
+ "volume_mm3": 21988.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 1100,
+  "x1": 1208,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 80,
+  "z1": 140
+ }
+}

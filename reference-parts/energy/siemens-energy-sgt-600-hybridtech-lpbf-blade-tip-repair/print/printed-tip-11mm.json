@@ -1,0 +1,30 @@
+{
+ "slug": "siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair",
+ "piece": "printed-tip-11mm",
+ "scale": 1.0,
+ "tests": "the top 11 mm of the blade at full size: the cut-down plane, the printed tip cap with its 0.8 mm cooling channel and the squealer rim",
+ "extent_mm": [
+  42.1,
+  28.9,
+  11.0
+ ],
+ "volume_mm3": 2890.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.6 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25,
+  "x1": 19,
+  "y0": -19,
+  "y1": 12,
+  "z0": 27,
+  "z1": 38.5
+ }
+}

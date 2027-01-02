@@ -1,0 +1,30 @@
+{
+ "slug": "siemens-sgt-800-am-vane-1",
+ "piece": "airfoil-slice-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm mid-span slice of the airfoil: the in-wall cooling channels near the hot surface, the central cavity and the trailing edge",
+ "extent_mm": [
+  66.4,
+  57.8,
+  11.0
+ ],
+ "volume_mm3": 6773.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -48,
+  "x1": 30,
+  "y0": -42,
+  "y1": 28,
+  "z0": 31,
+  "z1": 42
+ }
+}

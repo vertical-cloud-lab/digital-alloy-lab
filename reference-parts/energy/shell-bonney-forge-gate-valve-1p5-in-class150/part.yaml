@@ -1,0 +1,246 @@
+slug: shell-bonney-forge-gate-valve-1p5-in-class150
+part: Shell / Bonney Forge 1.5 in Class 150 gate valve, printed body and bonnet (316L, ASTM F3184 S31603)
+catalog_id: shell-bonney-forge-gate-valve-1p5-in-class150
+generated_utc: '2026-12-18T09:43:30Z'
+fidelity:
+  grade: C
+  reason: The end flanges and face-to-face are pinned by ASME B16.5 and B16.10 (S3, S4); the body, hubs, square
+    body and bonnet flanges and the bonnet are measured from a published photo of two of the valves (S5), scaled
+    from the 127 mm flange (about +-10 %, since the view is oblique). The gate chamber, seats and packing bore are
+    plausible; the yoke, gland, stem and handwheel are not drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (type not stated)
+material: 316L
+sources:
+  S1:
+    title: DNV supports B.F.E. Bonney Forge on the CE marking for a pressure vessel printed with AM technology by
+      Shell
+    org: DNV
+    date: '2023-10-05'
+    url: https://www.dnv.com/news/2023/dnv-supports-b-f-e-bonney-forge-on-the-ce-marking-for-a-pressure-vessel-printed-with-am-technology-by-shell-247845/
+    license: copyrighted, cited only
+    used_for: 1.5 in, Class 150 gate valve, ASTM F3184 S31603 (316L), CE marking under PED 2014/68/EU via a DNV
+      Particular Material Appraisal
+  S2:
+    title: Certification for Shell's gate valve expected to boost use of AM for pressure components in the energy
+      sector
+    org: Metal AM magazine
+    date: '2023'
+    url: https://www.metal-am.com/certification-for-shells-gate-valve-expected-to-boost-use-of-additive-manufacturing-for-pressure-components-in-energy-sector/
+    license: copyrighted, cited only
+    used_for: printed at Shell's Energy Transition Campus Amsterdam for the Rotterdam park
+  S3:
+    title: ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac, NSW Valve and
+      Xintai)
+    org: ASME
+    date: '2022'
+    url: https://www.wermac.org/valves/dim_valves_ff.html
+    license: copyrighted, cited only
+    used_for: 'flanged Class 150 gate valve NPS 1-1/2 face-to-face 165 mm (NPS 2: 178 mm)'
+  S4:
+    title: ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24)
+    org: ASME
+    date: '2020'
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: 'Class 150 NPS 1-1/2 flange: OD 127 mm, bolt circle 98.6 mm, 4 holes of 15.9 mm (for 5/8 in studs),
+      raised face 1.6 mm (0.06 in) high, 73.2 mm diameter'
+  S5:
+    title: 'AM Demand Signals: What A Ball Valve from Shell & Bonney Forge Says About 3DP in the Oil & Gas Industry'
+    org: 3DPrint.com
+    date: '2025-12-02'
+    url: https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-from-shell-bonney-forge-says-about-3dp-in-the-oil-gas-industry/
+    license: copyrighted, cited only (the photo is credited to DNV via LinkedIn; measured, not copied)
+    used_for: 'photo of two printed gate valves (body marked F3184 S31603 OT22-22-0355 and BONNEY FORGE 1 1/2-150,
+      bonnet flange marked OT22-22-0355): measured by us with the 127 mm flange as the scale; the gate valve had
+      been in service for about a year'
+dimensions:
+  ff:
+    value: 165.0
+    unit: mm
+    source: S3 (ASME B16.10, NPS 1-1/2 Class 150 flanged gate valve)
+    uncertainty: +-1.5
+  fl_od:
+    value: 127.0
+    unit: mm
+    source: S4 (ASME B16.5 Class 150 NPS 1-1/2); also the scale for S5's photo
+    uncertainty: +-0.5
+  fl_t:
+    value: 17.0
+    unit: mm
+    source: S5 photo, measured from the flange rim (B16.5 minimum 15.9 mm)
+    uncertainty: +-2
+  bolt_pcd:
+    value: 98.6
+    unit: mm
+    source: 'S4 (stated: 3.88 in)'
+    uncertainty: +-0.3
+  bolt_n:
+    value: 4
+    unit: count
+    source: S4; four holes show in S5
+    uncertainty: '0'
+  bolt_dia:
+    value: 15.9
+    unit: mm
+    source: S4 (5/8 in studs)
+    uncertainty: +-0.3
+  rf_dia:
+    value: 73.2
+    unit: mm
+    source: S4 (raised face, 2.88 in)
+    uncertainty: +-0.3
+  rf_h:
+    value: 1.6
+    unit: mm
+    source: S4 (Class 150 raised face 0.06 in)
+    uncertainty: +-0.1
+  bore:
+    value: 38.1
+    unit: mm
+    source: S1 size 1.5 in; full-port bore (est.)
+    uncertainty: +-2
+  hub_d:
+    value: 51.0
+    unit: mm
+    source: 'S5 photo, measured: run hubs about 101 px at 0.50 mm/px'
+    uncertainty: +-4
+  body_d:
+    value: 60.0
+    unit: mm
+    source: 'S5 photo, measured: vertical body 119 px'
+    uncertainty: +-4
+  body_bottom:
+    value: 38.0
+    unit: mm
+    source: 'S5 photo, measured: rounded body bottom below the bore axis'
+    uncertainty: +-4
+  bflange_w:
+    value: 64.0
+    unit: mm
+    source: 'S5 photo, measured: the square body and bonnet flanges show 87 mm across seen at about 40 deg'
+    uncertainty: +-6
+  bflange_z:
+    value: 55.0
+    unit: mm
+    source: 'S5 photo, measured: underside of the body flange above the bore axis'
+    uncertainty: +-5
+  joint_z:
+    value: 72.0
+    unit: mm
+    source: 'S5 photo, measured: body-bonnet joint, the middle of the 35 mm flange pair'
+    uncertainty: +-5
+  bonnet_top:
+    value: 112.0
+    unit: mm
+    source: 'S5 photo, measured: top of the bonnet below the gland'
+    uncertainty: +-6
+  bonnet_neck_d:
+    value: 46.0
+    unit: mm
+    source: 'S5 photo, rough: bonnet barrel between the flange and the gland'
+    uncertainty: +-6
+  stud_n:
+    value: 4
+    unit: count
+    source: 'S5 photo: four corner studs with nuts'
+    uncertainty: '0'
+  stud_sq:
+    value: 46.0
+    unit: mm
+    source: 'est.: stud square for 4 x M12 corner studs'
+    uncertainty: +-6
+  handwheel:
+    value: 146.0
+    unit: mm
+    source: S5 photo, measured (not modeled)
+    uncertainty: +-8
+  stem_top:
+    value: 217.0
+    unit: mm
+    source: 'S5 photo, measured: top of the stem nut above the bore axis (not modeled)'
+    uncertainty: +-10
+  cavity_w:
+    value: 26.0
+    unit: mm
+    source: 'plausible: gate chamber width along the run'
+    uncertainty: +-6
+  cavity_l:
+    value: 44.0
+    unit: mm
+    source: 'plausible: gate chamber length across the run'
+    uncertainty: +-6
+  stem_bore:
+    value: 16.0
+    unit: mm
+    source: plausible
+    uncertainty: +-3
+  packing_d:
+    value: 26.0
+    unit: mm
+    source: 'plausible: packing chamber at the bonnet top'
+    uncertainty: +-4
+plausible_features:
+- gate chamber 26 x 44 mm, without seat pockets or wedge guides
+- 16 mm stem bore and a 26 mm packing chamber at the bonnet top
+- corner studs on a 46 mm square
+- full 38.1 mm bore
+- body and bonnet as two solids meeting at the gasket face (no gasket groove)
+pins_down:
+- 1.5 in, Class 150, 316L (ASTM F3184 S31603) gate valve printed at Shell's Energy Transition Campus Amsterdam,
+  CE-marked with DNV in October 2023 (S1, S2); in service for about a year by late 2025 (S5)
+- face-to-face 165 mm; flange OD 127 mm, 98.6 mm bolt circle, four 15.9 mm holes, 73.2 x 1.6 mm raised face (S3,
+  S4)
+- body and bonnet flange both carry the serial OT22-22-0355; 51 mm hubs, 60 mm vertical body, 64 mm square flanges,
+  bonnet top about 112 mm above the bore axis (S5, measured)
+still_guessed:
+- 'internal shape: gate chamber, seats, wedge guides'
+- wall thicknesses
+- the exact square-flange size and stud pattern
+model:
+  bbox_mm:
+  - 165.0
+  - 126.921
+  - 175.48
+  volume_mm3: 697998.5
+  valid_solid: true
+  mass_g_in_original_material: 5549.1
+  mass_g_in_AlSi10Mg: 1863.7
+  stl_triangles: 10890
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0867
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 165.0
+      - 175.48
+      height_mm: 126.92
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1182
+      up_axis: y
+      footprint_dia_mm: 214.75
+      height_mm: 126.92
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0969
+      up_axis: y
+      footprint_dia_mm: 214.75
+      height_mm: 126.92
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1182
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.118x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: shell-bonney-forge-gate-valve-1p5-in-class150.step
+  stl: shell-bonney-forge-gate-valve-1p5-in-class150.stl
+  render: render.png
+section_suggestion: 'a 108 x 47 x 11 mm slab through the bore along the run, full size on the T3 plate: one flange
+  with its raised face, the hub, the bore and the chamber wall'

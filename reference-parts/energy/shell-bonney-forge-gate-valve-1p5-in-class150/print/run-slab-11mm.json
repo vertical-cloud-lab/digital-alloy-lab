@@ -1,0 +1,30 @@
+{
+ "slug": "shell-bonney-forge-gate-valve-1p5-in-class150",
+ "piece": "run-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the bore along the run at full size: the flange with its raised face, the hub, the 38 mm bore and the chamber wall of the printed 316L body",
+ "extent_mm": [
+  107.5,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 8459.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -83,
+  "x1": 25,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -23.5,
+  "z1": 23.5
+ }
+}

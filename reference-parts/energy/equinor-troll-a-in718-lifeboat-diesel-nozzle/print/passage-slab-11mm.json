@@ -1,0 +1,30 @@
+{
+ "slug": "equinor-troll-a-in718-lifeboat-diesel-nozzle",
+ "piece": "passage-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the holder's axis at full size, lying on its side: the side inlet, the 2.5 mm offset fuel passage and the 8 mm spring chamber, in Inconel 718 as the original",
+ "extent_mm": [
+  11.0,
+  31.5,
+  85.0
+ ],
+ "volume_mm3": 14879.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -5.5,
+  "x1": 5.5,
+  "y0": -12,
+  "y1": 21,
+  "z0": -0.5,
+  "z1": 85.5
+ }
+}

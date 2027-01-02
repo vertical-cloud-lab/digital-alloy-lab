@@ -1,0 +1,148 @@
+slug: sulzer-lng-plant-slm-condensate-pump-impeller
+part: Sulzer SLM stainless-steel condensate pump impeller for an LNG plant (reverse-engineered, replaces cast iron)
+catalog_id: sulzer-lng-plant-slm-condensate-pump-impeller
+generated_utc: '2026-12-18T07:14:23Z'
+fidelity:
+  grade: D
+  reason: S1 gives the service, the materials, the process chain and the lead times, but no dimensions, vane count
+    or photo of the part. The model is a plausible closed condensate-pump impeller.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting), heat treatment, finish machining
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Reducing critical spare replacement lead time (case study)
+    org: Sulzer
+    date: n.d.
+    url: https://www.sulzer.com/en/shared/case-studies/reducing-critical-spare-replacement-lead-time
+    license: copyrighted, cited only
+    used_for: condensate pump of Dutch OEM origin in a closed-loop condensate system at a large LNG plant in Southeast
+      Asia; one impeller reverse-engineered (no drawings) and printed by SLM in stainless steel (up to 99.9% relative
+      density) to replace a low-grade cast-iron impeller worn by corrosion and erosion; heat treatment and finish
+      machining; shipped within 8 weeks, 12 weeks faster than casting, turnaround 40% shorter
+dimensions:
+  od:
+    value: 200.0
+    unit: mm
+    source: 'est.: impeller of a condensate pump of its class (S1 gives no size)'
+    uncertainty: +-50
+  eye:
+    value: 90.0
+    unit: mm
+    source: est.
+    uncertainty: +-18
+  hub:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  bore:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  hub_len:
+    value: 50.0
+    unit: mm
+    source: est.
+    uncertainty: +-12
+  b2:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  b1:
+    value: 34.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  shroud_t:
+    value: 4.5
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  n_vanes:
+    value: 6
+    unit: count
+    source: est.
+    uncertainty: +-2
+  vane_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  wrap:
+    value: 95.0
+    unit: deg
+    source: est.
+    uncertainty: +-25
+  r_in:
+    value: 48.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  ring_od:
+    value: 104.0
+    unit: mm
+    source: 'est.: front wear-ring land'
+    uncertainty: +-12
+plausible_features:
+- 200 mm closed impeller with a 90 mm eye
+- six backward-swept 4 mm vanes, 95 degrees of wrap, 14 mm outlet width
+- 4.5 mm shrouds, wear-ring land, keyed 40 mm bore
+pins_down:
+- condensate pump impeller (closed-loop condensate system) at a large LNG plant in Southeast Asia (S1)
+- reverse-engineered with no drawings and printed by SLM in stainless steel in place of cast iron; heat-treated
+  and finish-machined; 8 weeks, 40% faster turnaround (S1)
+still_guessed:
+- every dimension
+- the vane count and shape
+- the stainless grade
+- the number of stages in the pump
+model:
+  bbox_mm:
+  - 199.876
+  - 199.938
+  - 71.0
+  volume_mm3: 460351.8
+  valid_solid: true
+  mass_g_in_original_material: 3613.8
+  mass_g_in_AlSi10Mg: 1229.1
+  stl_triangles: 9856
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1549
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 199.88
+      - 199.94
+      height_mm: 71.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.179
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 71.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.104
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 71.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.179
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.179x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: sulzer-lng-plant-slm-condensate-pump-impeller.step
+  stl: sulzer-lng-plant-slm-condensate-pump-impeller.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.18x scale model on
+  D40

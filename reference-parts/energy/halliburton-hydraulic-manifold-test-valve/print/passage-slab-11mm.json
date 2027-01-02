@@ -1,0 +1,30 @@
+{
+ "slug": "halliburton-hydraulic-manifold-test-valve",
+ "piece": "passage-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the manifold's mid-plane at full size: three of the curved 2.5 mm passages cross it and are cut open where they leave it, which is also how the powder gets out",
+ "extent_mm": [
+  84.0,
+  46.0,
+  11.0
+ ],
+ "volume_mm3": 40109.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -0.5,
+  "x1": 84.5,
+  "y0": -23,
+  "y1": 23,
+  "z0": -5.5,
+  "z1": 5.5
+ }
+}

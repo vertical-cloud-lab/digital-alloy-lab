@@ -1,0 +1,30 @@
+{
+ "slug": "siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner",
+ "piece": "pilot-face-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab of the base plate under the pilot face at full size: the 4 mm central feed, the sixteen 0.8 mm radial cooling channels and their outlet holes, with the roots of the swirler vanes",
+ "extent_mm": [
+  104.0,
+  46.0,
+  11.0
+ ],
+ "volume_mm3": 40685.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -52,
+  "x1": 52,
+  "y0": -23,
+  "y1": 23,
+  "z0": 17.5,
+  "z1": 28.5
+ }
+}

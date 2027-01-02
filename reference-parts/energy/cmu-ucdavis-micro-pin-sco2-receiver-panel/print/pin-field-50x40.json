@@ -1,0 +1,30 @@
+{
+ "slug": "cmu-ucdavis-micro-pin-sco2-receiver-panel",
+ "piece": "pin-field-50x40",
+ "scale": 1.0,
+ "tests": "a 50 x 40 mm piece of the pin field at full size: 0.5 mm plates, 1.2 mm pins in the 2.1 mm channel, back ribs",
+ "extent_mm": [
+  50.0,
+  40.0,
+  4.1
+ ],
+ "volume_mm3": 3359.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25,
+  "x1": 25,
+  "y0": -20,
+  "y1": 20,
+  "z0": -0.5,
+  "z1": 4.6
+ }
+}

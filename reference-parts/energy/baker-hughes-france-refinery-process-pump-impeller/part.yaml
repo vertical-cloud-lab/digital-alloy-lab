@@ -1,0 +1,158 @@
+slug: baker-hughes-france-refinery-process-pump-impeller
+part: Baker Hughes reverse-engineered refinery process-pump impeller (230 mm, closed, 3D printed metal, France)
+catalog_id: baker-hughes-france-refinery-process-pump-impeller
+generated_utc: '2026-12-18T03:32:42Z'
+fidelity:
+  grade: D
+  reason: S1 states only the original external diameter (230 mm), the route (scan, reverse engineering, print, machine,
+    balance) and the schedule; the scan and hydraulic analysis are not published. Eye, hub, shroud thickness, vane
+    count and curve are a typical closed single-suction process-pump impeller of this size; the alloy is not stated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printed metal (type not stated), then machined and balanced
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Process pump impeller case (Baker Hughes additive manufacturing)
+    org: Baker Hughes
+    date: c. 2025
+    url: https://bakerhughes.com/pt-br/node/114461
+    license: copyrighted, cited only
+    used_for: reverse-engineered refinery process-pump impeller, original external diameter 230 mm, 3D printed metal
+      then machined and balanced, six weeks scan to installation vs about 120 days; design validated at Bari; scan
+      and hydraulic analysis not published
+  S2:
+    title: API Standard 610, Centrifugal Pumps for Petroleum, Petrochemical and Natural Gas Industries (12th ed.)
+    org: American Petroleum Institute
+    date: '2021'
+    url: https://www.api.org/products-and-services/standards/important-standards-announcements/api-610-12th-edition
+    license: copyrighted, cited only
+    used_for: 'class of pump: closed impellers, wear rings, balancing to ISO 1940 G2.5 are typical'
+dimensions:
+  od:
+    value: 230.0
+    unit: mm
+    source: 'S1 (stated: original external diameter 230 mm)'
+    uncertainty: +-1
+  eye_dia:
+    value: 96.0
+    unit: mm
+    source: 'est.: about 0.42 x OD for a single-suction process pump'
+    uncertainty: +-12
+  hub_dia:
+    value: 64.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  bore:
+    value: 40.0
+    unit: mm
+    source: 'est.: shaft diameter for a pump of this size'
+    uncertainty: +-10
+  hub_len:
+    value: 56.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  b2:
+    value: 20.0
+    unit: mm
+    source: 'est.: outlet width between shrouds'
+    uncertainty: +-5
+  b1:
+    value: 40.0
+    unit: mm
+    source: 'est.: inlet width at the eye'
+    uncertainty: +-8
+  shroud_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: typical cast/printed shroud'
+    uncertainty: +-1.5
+  vane_n:
+    value: 6
+    unit: count
+    source: 'est.: typical for a 230 mm process impeller'
+    uncertainty: +-1
+  vane_t:
+    value: 4.5
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  vane_wrap:
+    value: 85.0
+    unit: deg
+    source: 'est.: backward-swept wrap angle'
+    uncertainty: +-20
+  vane_r_in:
+    value: 52.0
+    unit: mm
+    source: 'est.: vane leading-edge radius'
+    uncertainty: +-8
+  ring_od:
+    value: 116.0
+    unit: mm
+    source: 'est.: front wear-ring land'
+    uncertainty: +-12
+plausible_features:
+- closed impeller with 6 backward-swept vanes of 4.5 mm, wrap 85 deg
+- 96 mm eye, 64 mm hub, 40 mm bore with one keyway
+- 5 mm shrouds, 20 mm outlet width, conical front shroud
+- front wear-ring land, back-face balancing recess
+- steel alloy (not stated)
+pins_down:
+- original external diameter 230 mm (S1)
+- reverse-engineered from a scan, 3D printed, machined and balanced; scan to installation in six weeks against about
+  120 days (S1)
+- refinery process pump in France; design validated at Baker Hughes Bari (S1)
+still_guessed:
+- every dimension except the OD
+- vane count, curve and widths
+- alloy
+- whether it is open, semi-open or closed
+model:
+  bbox_mm:
+  - 229.857
+  - 229.929
+  - 62.0
+  volume_mm3: 623212.5
+  valid_solid: true
+  mass_g_in_original_material: 4892.2
+  mass_g_in_AlSi10Mg: 1664.0
+  stl_triangles: 9136
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1774
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 229.86
+      - 229.93
+      height_mm: 62.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1557
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 62.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0904
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1774
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.177x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: baker-hughes-france-refinery-process-pump-impeller.step
+  stl: baker-hughes-france-refinery-process-pump-impeller.stl
+  render: render.png
+section_suggestion: a 35.8 mm circle, 15 mm tall, cut from the outer rim (both shrouds and one vane) on D40, or
+  an 11 mm slab through a vane on T3, full size

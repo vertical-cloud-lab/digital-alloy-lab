@@ -1,0 +1,288 @@
+slug: shell-bonney-forge-in718-ball-valve
+part: 'Shell / B.F.E. Bonney Forge floating ball valve: printed Inconel 718 body, closure, ball and stem (PEKK seats
+  not modeled)'
+catalog_id: shell-bonney-forge-in718-ball-valve
+generated_utc: '2026-12-18T08:01:58Z'
+fidelity:
+  grade: C
+  reason: 'S1''s photos fix the size: four-bolt raised-face flanges and a face-to-face of 1.14 flange diameters
+    make it an NPS 2 Class 150 valve (1.17 by B16.10 and B16.5; NPS 1-1/2 would be 1.30 and NPS 3 1.07). The flanges
+    and face-to-face are standard values (S2, S3), and the outside profile of the body and closure (hubs, barrel,
+    shoulder, bolted joint collar, stem position and height) is measured from S1''s side photo and scaled to the
+    152.4 mm flange. The ball cavity, seats, studs and the hollows S1 mentions are not visible and are estimates;
+    the model''s body and closure come out lighter than S1''s printed masses (see the dimension table).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (powder bed fusion) for the metal parts; FDM PEKK seats
+material: IN718
+sources:
+  S1:
+    title: 'AM Demand Signals: What a Ball Valve From Shell, Bonney Forge Says About 3DP in Oil and Gas'
+    org: 3DPrint.com
+    date: '2025-12-02'
+    url: https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-from-shell-bonney-forge-says-about-3dp-in-the-oil-gas-industry/
+    license: copyrighted, cited only
+    used_for: 'floating ball valve; body, closure, stem and ball PBF in Inconel 718, seats FDM in PEKK; body 11.2
+      kg forged vs 6.3 kg printed (hollow), closure 7.5 kg forged vs 4.7 kg printed (about 40% lighter); not yet
+      NACE certified; IOGP Joint Industry Sprint 2 writing an AM valve specification; no size or class stated. Three
+      photos: the valve from the side, flanges up and down (817 x 1080 px; read for the profile), the valve in an
+      isometric view (four bolt holes per flange, raised faces, the bore) and the 2023 gate valves'
+  S2:
+    title: ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac)
+    org: ASME
+    date: '2022'
+    url: https://www.wermac.org/valves/dim_valves_ff.html
+    license: copyrighted, cited only
+    used_for: 'Class 150 raised-face ball valves, long and short pattern: NPS 1-1/2 165 mm, NPS 2 178 mm, NPS 3
+      203 mm'
+  S3:
+    title: ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24)
+    org: ASME
+    date: '2020'
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: 'Class 150 NPS 2 flange: OD 152.4 mm (6.00 in), minimum thickness 17.5 mm (0.69 in, raised face included),
+      bolt circle 120.7 mm (4.75 in), 4 holes of 19.1 mm (3/4 in) for 5/8 in bolts, raised face 92.1 mm (3.62 in),
+      1.6 mm high; Class 150 NPS 1-1/2 is 127 mm across and NPS 3 190.5 mm, all with four bolts (Class 300 NPS 2
+      has eight)'
+dimensions:
+  ff:
+    value: 177.8
+    unit: mm
+    source: S2 (B16.10 Class 150 ball valve, NPS 2); NPS 2 Class 150 from S1's photos (four-bolt flanges; face to
+      face 1.14 x the flange OD measured, against 1.17 for NPS 2, 1.30 for NPS 1-1/2 and 1.07 for NPS 3)
+    uncertainty: '0'
+  fl_od:
+    value: 152.4
+    unit: mm
+    source: S3 (B16.5 Class 150 NPS 2)
+    uncertainty: +-0.5
+  fl_t:
+    value: 17.5
+    unit: mm
+    source: S3 (minimum, raised face included); the side photo reads 15-16 mm
+    uncertainty: +-1.5
+  bolt_pcd:
+    value: 120.7
+    unit: mm
+    source: S3
+    uncertainty: +-0.3
+  bolt_n:
+    value: 4
+    unit: count
+    source: S3; four holes on each flange in S1's isometric photo
+    uncertainty: '0'
+  bolt_dia:
+    value: 19.1
+    unit: mm
+    source: S3
+    uncertainty: +-0.3
+  rf_dia:
+    value: 92.1
+    unit: mm
+    source: S3; S1's isometric photo shows raised faces about 0.6 of the flange OD
+    uncertainty: +-0.3
+  rf_h:
+    value: 1.6
+    unit: mm
+    source: S3
+    uncertainty: +-0.1
+  bore:
+    value: 50.8
+    unit: mm
+    source: 'S1 isometric photo: the bore is about 0.33 of the flange OD (50 mm); full-port NPS 2'
+    uncertainty: +-2
+  body_hub_r:
+    value: 40.8
+    unit: mm
+    source: 'S1 side photo: 117 px from the axis behind the body flange'
+    uncertainty: +-1.5
+  body_hub_x:
+    value: -58.3
+    unit: mm
+    source: 'S1 side photo: hub ends 150 px from the body flange face'
+    uncertainty: +-2
+  barrel_r:
+    value: 52.3
+    unit: mm
+    source: 'S1 side photo: 150 px from the axis, 142 to 182 px from the body flange face'
+    uncertainty: +-1.5
+  barrel_x0:
+    value: -38.4
+    unit: mm
+    source: S1 side photo
+    uncertainty: +-2
+  barrel_x1:
+    value: -24.2
+    unit: mm
+    source: S1 side photo
+    uncertainty: +-2
+  shoulder_r:
+    value: 63.5
+    unit: mm
+    source: 'S1 side photo: 182 px, 242 px from the body flange face'
+    uncertainty: +-1.5
+  collar_r:
+    value: 67.6
+    unit: mm
+    source: 'S1 side photo: the bolted joint collar, 194 px from the axis'
+    uncertainty: +-1.5
+  collar_x0:
+    value: 4.3
+    unit: mm
+    source: 'S1 side photo: collar from 262 to 342 px below the body flange face (28.4 mm wide)'
+    uncertainty: +-2
+  collar_x1:
+    value: 32.7
+    unit: mm
+    source: S1 side photo
+    uncertainty: +-2
+  joint_x:
+    value: 18.5
+    unit: mm
+    source: 'S1 side photo: the joint taken at the collar''s middle'
+    uncertainty: +-4
+  clos_hub_r:
+    value: 40.0
+    unit: mm
+    source: 'S1 side photo: 115 px from the axis in front of the closure flange'
+    uncertainty: +-1.5
+  clos_hub_x:
+    value: 46.9
+    unit: mm
+    source: 'S1 side photo: the closure hub starts 382 px from the body flange face'
+    uncertainty: +-2
+  ball_x:
+    value: -10.4
+    unit: mm
+    source: 'S1 side photo: the stem axis 222 px from the body flange face (the ball center sits on it)'
+    uncertainty: +-3
+  neck_r:
+    value: 19.0
+    unit: mm
+    source: 'S1 side photo: the stem boss is about 37 mm wide along the bore'
+    uncertainty: +-3
+  neck_h:
+    value: 72.0
+    unit: mm
+    source: 'est.: boss top; S1''s side photo puts the stem top with the lever hub 84 mm from the bore axis'
+    uncertainty: +-6
+  stem_top:
+    value: 84.0
+    unit: mm
+    source: 'S1 side photo: 242 px from the axis'
+    uncertainty: +-3
+  ball_d:
+    value: 86.0
+    unit: mm
+    source: 'est.: about 1.7 x bore for a floating ball'
+    uncertainty: +-6
+  cavity_r:
+    value: 46.0
+    unit: mm
+    source: 'est.: ball plus 3 mm clearance (spherical toward the body flange, cylindrical to the joint)'
+    uncertainty: +-3
+  seat_r:
+    value: 40.0
+    unit: mm
+    source: 'est.: seat pocket in the closure'
+    uncertainty: +-3
+  stem_r:
+    value: 8.5
+    unit: mm
+    source: 'est.: 17 mm stem'
+    uncertainty: +-2
+  void_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: radial thickness of the hub hollows (3-4 mm skins). S1 says only that the printed body is hollow;
+      the photo-scaled profile is already lighter than S1''s printed masses when solid (about 5.5 and 4.4 kg against
+      6.3 and 4.7 kg), so the hollows are kept thin'
+    uncertainty: +-2
+  stud_n:
+    value: 6
+    unit: count
+    source: 'est.: joint studs'
+    uncertainty: +-2
+  stud_d:
+    value: 11.0
+    unit: mm
+    source: 'est.: M10 studs'
+    uncertainty: +-2
+  drain_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: powder-removal hole into each hollow, plugged after build'
+    uncertainty: +-1
+  model_body_mass:
+    value: 5.29
+    unit: kg
+    source: computed from the model in IN718 (8.19 g/cm3); S1 states 6.3 kg printed
+    uncertainty: ''
+  model_closure_mass:
+    value: 4.24
+    unit: kg
+    source: computed from the model in IN718; S1 states 4.7 kg printed
+    uncertainty: ''
+plausible_features:
+- spherical ball cavity, 86 mm ball with 3 mm clearance, and a cylindrical cavity to the joint
+- thin annular hollows in both hubs with 2 mm powder drains (S1 says only 'hollow')
+- six M10 studs through the joint collar
+- a 17 mm stem with a tang in the ball slot; no lever or seat modeled
+pins_down:
+- floating ball valve; IN718 body, closure, ball and stem by powder bed fusion; PEKK seats by FDM (S1)
+- printed body 6.3 kg (forged 11.2 kg) and printed closure 4.7 kg (forged 7.5 kg) (S1)
+- NPS 2 Class 150 from S1's photos, so 178 mm face to face and 152.4 mm four-bolt raised-face flanges (S2, S3)
+- the body and closure outside profile, the joint position and the stem height, from S1's side photo
+still_guessed:
+- the ball cavity and seat pockets
+- the shape and placement of the hollows (S1 says only 'hollow')
+- the joint studs and the stem seal
+- what makes the real parts heavier than the photo-scaled profile
+model:
+  bbox_mm:
+  - 177.8
+  - 152.305
+  - 160.176
+  volume_mm3: 1347455.1
+  valid_solid: true
+  mass_g_in_original_material: 11035.7
+  mass_g_in_AlSi10Mg: 3597.7
+  stl_triangles: 14604
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0722
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 177.8
+      - 160.18
+      height_mm: 152.31
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0985
+      up_axis: y
+      footprint_dia_mm: 231.73
+      height_mm: 152.31
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0898
+      up_axis: z
+      footprint_dia_mm: 231.69
+      height_mm: 160.18
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0985
+  fine_features:
+  - 'smallest wall 0.295 mm at 0.0985 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.197 mm at 0.0985 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0985x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: shell-bonney-forge-in718-ball-valve.step
+  stl: shell-bonney-forge-in718-ball-valve.stl
+  render: render.png
+section_suggestion: a 104 x 40 mm slab through one flange, the hub hollow and the bore (10 mm thick) on T3 at full
+  size; or the closure's hub hollow and drain on D40

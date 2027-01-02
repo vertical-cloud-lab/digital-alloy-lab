@@ -1,0 +1,30 @@
+{
+ "slug": "vallourec-waam-pipeline-anchor-flange",
+ "piece": "collar-slab-0p35x",
+ "scale": 0.35,
+ "tests": "an axial slab through the collar and hub at 0.35x, 11 mm thick, lying on its side: the 470 mm collar with its chamfers stepping down through the conical hub to the 9.3 mm pipe wall",
+ "extent_mm": [
+  107.8,
+  11.0,
+  38.0
+ ],
+ "volume_mm3": 31303.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 405,
+  "x1": 713,
+  "y0": -15.71,
+  "y1": 15.71,
+  "z0": 125,
+  "z1": 237
+ }
+}

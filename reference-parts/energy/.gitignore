@@ -1,0 +1,6 @@
+# STEP and STL files go in the zip on the draft release reference-parts-energy, not in git (size budget)
+*.step
+*.stl
+*.STEP
+*.STL
+__pycache__/

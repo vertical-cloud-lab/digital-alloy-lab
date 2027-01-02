@@ -1,0 +1,134 @@
+slug: siemens-energy-v64-3-vane-1-in-wall-cooling
+part: Siemens Energy V64.3 stage-1 vane with printed in-wall cooling
+catalog_id: siemens-energy-v64-3-vane-1-in-wall-cooling
+generated_utc: '2026-12-18T03:14:41Z'
+fidelity:
+  grade: D
+  reason: S1 states the in-wall cooling design, 25 % less cooling air and service since 2021 but no dimension or
+    figure; the airfoil, platforms and channel layout are typical for a ~65 MW class first vane.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM (technology not stated; LPBF est.)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Additively Manufactured Turbine Vane 1 with In-Wall Cooling Design
+    org: Siemens Energy, RAPID + TCT 2025 session page (SME)
+    date: '2025'
+    url: https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3
+    license: copyrighted, cited only
+    used_for: V64.3 vane 1 printed with in-wall cooling; 25 % less cooling air; in service since 2021 (catalog row;
+      abstract only)
+  S2:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  span:
+    value: 95.0
+    unit: mm
+    source: 'est.: stage-1 vane of a ~65 MW class machine (V64.3A)'
+    uncertainty: +-30 %
+  chord:
+    value: 78.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  turning:
+    value: 70.0
+    unit: deg
+    source: 'est.: typical first-stage nozzle'
+    uncertainty: +-10
+  tmax:
+    value: 0.28
+    unit: '-'
+    source: est.
+    uncertainty: +-0.06
+  te_thk:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  wall:
+    value: 3.4
+    unit: mm
+    source: 'plausible: wall thick enough to hold in-wall channels'
+    uncertainty: +-1
+  channel:
+    value: 1.0
+    unit: mm
+    source: 'plausible: in-wall cooling channel diameter'
+    uncertainty: unknown
+  platform:
+    value: 5.0
+    unit: mm
+    source: plausible
+    uncertainty: +-2
+  channels_per_side:
+    value: 10
+    unit: count
+    source: plausible
+    uncertainty: +-4
+plausible_features:
+- 95 mm span, 78 mm chord, 70 deg turning, 3.4 mm wall
+- twenty 1 mm channels in the wall mid-thickness with cross-hole exits into the core
+- plain rectangular platforms; open core (a cover or insert would close it)
+- alloy
+pins_down:
+- first-stage vane of the V64.3 gas turbine with additively manufactured in-wall cooling (S1)
+- uses 25 % less cooling air; in service since 2021 (S1)
+still_guessed:
+- all dimensions
+- the channel layout
+- process
+- alloy
+model:
+  bbox_mm:
+  - 94.0
+  - 62.027
+  - 105.0
+  volume_mm3: 108861.9
+  valid_solid: true
+  mass_g_in_original_material: 892.7
+  mass_g_in_AlSi10Mg: 290.7
+  stl_triangles: 12382
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1773
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 94.0
+      - 105.0
+      height_mm: 62.03
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2418
+      up_axis: y
+      footprint_dia_mm: 140.93
+      height_mm: 62.03
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1596
+      up_axis: x
+      footprint_dia_mm: 120.2
+      height_mm: 94.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2418
+  fine_features:
+  - 'smallest wall 0.29 mm at 0.242 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.242 mm at 0.242 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.242x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-energy-v64-3-vane-1-in-wall-cooling.step
+  stl: siemens-energy-v64-3-vane-1-in-wall-cooling.stl
+  render: render.png
+section_suggestion: 'an 11 mm span slice of the airfoil at mid-span, full size (78 x 35 mm): the 3.4 mm wall with
+  its twenty 1 mm channels, on the T3 plate'

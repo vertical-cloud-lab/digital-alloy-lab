@@ -1,0 +1,30 @@
+{
+ "slug": "ornl-sandia-auto-indexer-vane-motor-rotor",
+ "piece": "cell-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab across the body through the middle row of cells at full size: three closed cells cut open at both faces, two 4.0 x 16.7 mm vane slots with 2 mm walls beside them, the 3 mm skin and half the 26.4 mm bore",
+ "extent_mm": [
+  11.0,
+  66.0,
+  34.1
+ ],
+ "volume_mm3": 6096.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 107.2,
+  "x1": 118.2,
+  "y0": -33,
+  "y1": 33,
+  "z0": 4,
+  "z1": 39
+ }
+}

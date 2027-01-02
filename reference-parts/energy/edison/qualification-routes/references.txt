@@ -1,0 +1,53 @@
+1. (runyon2021additivemanufactureand pages 8-9): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+2. (runyon2021additivemanufactureand pages 6-8): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+3. (navrotsky2025gasturbinesperformance pages 4-5): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+4. (navrotsky2025gasturbinesperformance pages 9-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+5. (navrotsky2025gasturbinesperformance pages 7-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+6. (navrotsky2025gasturbinesperformance pages 1-2): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+7. (shilling2023emissionsandperformance pages 32-34): NZ Shilling. Emissions and performance implications of hydrogen fuel in heavy duty gas turbines. Unknown journal, 2023.
+
+8. (tepylo2019laser‐basedadditivemanufacturing pages 27-31): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+9. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+10. (subeshan2024metaladditivemanufacturing pages 11-13): Balakrishnan Subeshan, Zaara Ali, and Eylem Asmatulu. Metal additive manufacturing in space and aerospace exploration: current processes, material selection and challenges. Journal of Engineering and Applied Sciences, 11:35, Jan 2024. URL: https://doi.org/10.5455/jeas.2024021104, doi:10.5455/jeas.2024021104. This article has 31 citations.
+
+11. (jin2025researchandapplications pages 1-2): Xiang Jin, Jubao Liu, Wei Fan, Mingyuan Sun, Zhongmin Xiao, Zongheng Fan, Ming Yang, and Liming Yao. Research and applications of additive manufacturing in oil and gas extraction and gathering engineering. Materials, Jul 2025. URL: https://doi.org/10.3390/ma18143353, doi:10.3390/ma18143353. This article has 17 citations.
+
+12. (jin2025researchandapplications pages 2-2): Xiang Jin, Jubao Liu, Wei Fan, Mingyuan Sun, Zhongmin Xiao, Zongheng Fan, Ming Yang, and Liming Yao. Research and applications of additive manufacturing in oil and gas extraction and gathering engineering. Materials, Jul 2025. URL: https://doi.org/10.3390/ma18143353, doi:10.3390/ma18143353. This article has 17 citations.
+
+13. (albert2022advancedmanufacturingdemonstrations pages 10-20): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
+
+14. (albert2022advancedmanufacturingdemonstrationsa pages 1-10): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
+
+15. (albert2022advancedmanufacturingdemonstrations pages 1-10): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
+
+16. (franca2022additivemanufacturingoverview pages 4-7): Arthur Gomes Lima França and Valter Estevão Beal. Additive manufacturing: overview about standards applied to oil and gas industry. Blucher Engineering Proceedings, pages 84-91, Dec 2022. URL: https://doi.org/10.5151/siintec2022-243471, doi:10.5151/siintec2022-243471. This article has 1 citations.
+
+17. (farshchiUnknownyeartheinfluenceof pages 45-49): F FARSHCHI. The influence of digital inventory and on-demand manufacturing business models on sustainable spare parts management. Unknown journal, Unknown year.
+
+18. (messner2023asmecodequalification pages 30-32): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+19. (messner2023asmecodequalification pages 28-30): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+20. (messner2023asmecodequalification pages 35-37): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+21. (rooyen2023qualificationframeworkevaluations pages 69-73): Isabella Johanna van Rooyen, Carl Enderlin, Efren Ponce, Ayoub Soulami, Thomas Hartmann, Subhashish Meher, Vineet Joshi, and Mohan Sai Kiran Kumar Yadav Nartu. Qualification framework evaluations, status quo, and recommendations. ArXiv, Sep 2023. URL: https://doi.org/10.2172/2478111, doi:10.2172/2478111. This article has 4 citations.
+
+22. (messner2023asmecodequalification pages 7-10): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+23. (messner2023asmecodequalification pages 1-7): Mark Messner, Bipul Barua, Alex Huning, Stephen Arndt, Caleb Massey, Stephen Taller, Ryan Dehoff, Michael Russell, Luke Scime, Zackary Snow, Amir Ziabari, William Halsey, Stephanie Cooper, Vladimir Orlyanchik, Michael Sprayberry, Gerry Knapp, Benjamin Stump, Vincent Paquit, Thomas Butcher, Michael McMurtrey, Tate Patterson, Subhashish Meher, and Isabella van Rooyen. Asme code qualification plan for lpbf 316 ss. ArXiv, Sep 2023. URL: https://doi.org/10.2172/1997134, doi:10.2172/1997134. This article has 15 citations.
+
+24. (albert2022advancedmanufacturingdemonstrationsa pages 10-20): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
+
+25. (cao2022performanceofadditively pages 1-3): Liu Cao and Christopher Taylor. Performance of additively manufactured alloy 718 in sour service. CONFERENCE 2022, pages 1-17, Mar 2022. URL: https://doi.org/10.5006/c2022-18029, doi:10.5006/c2022-18029. This article has 5 citations.
+
+26. (cao2022performanceofadditively pages 3-5): Liu Cao and Christopher Taylor. Performance of additively manufactured alloy 718 in sour service. CONFERENCE 2022, pages 1-17, Mar 2022. URL: https://doi.org/10.5006/c2022-18029, doi:10.5006/c2022-18029. This article has 5 citations.
+
+27. (albert2022advancedmanufacturingdemonstrations pages 20-28): M Albert. Advanced manufacturing demonstrations and codes & standards development. Unknown journal, 2022.
