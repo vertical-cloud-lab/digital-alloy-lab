@@ -44,11 +44,12 @@ from benchmarks.partial_kgfn.saas_network import (
     draws_of,
     fit_node,
     incumbent,
+    initial_fit,
+    node_data,
     node_from_draws,
     recommend,
     refine_recommendation,
 )
-from benchmarks.partial_kgfn.utils import construct_obs_set
 
 C_LPBF = Path(__file__).resolve().parent / "orc" / "results_followup" / "c_lpbf"  # initial fits, optimum
 N_INIT, EVALS = 16, 24
@@ -86,24 +87,6 @@ def powder_network(models):
                    lambda s, X: window_objective(s[..., 5], s[..., 0], s[..., 1], X[..., SUB_HATCH].unsqueeze(-2)))
 
 
-def node_data(prob, X, Y):
-    """Each node's training inputs (its own inputs, then its parents' observations) and outputs."""
-    return construct_obs_set(X, Y, prob.parent_nodes, prob.active_input_indices)
-
-
-def initial_fit(prob, seed, init_dir=C_LPBF):
-    """C's 16 Sobol points for ``seed``, their noisy observations, and the node models rebuilt
-    from C's initial NUTS draws."""
-    X = draw_sobol_samples(bounds=prob.bounds, n=N_INIT, q=1, seed=seed).squeeze(-2)
-    Y = prob.evaluate(X)
-    tX, tY = node_data(prob, X, Y)
-    rec = json.loads((Path(init_dir) / "init" / f"seed{seed}.json").read_text())
-    models = [node_from_draws(tX[k], tY[k], {name: torch.tensor(v, dtype=torch.double)
-                                             for name, v in rec["draws"][k].items()})
-              for k in range(prob.n_nodes)]
-    return X, Y, models, rec["fit_seconds"]
-
-
 def affordable(arm, cost, budget):
     """Whether (a new powder, a powder already made) can still be paid for at ``cost``."""
     can_new = arm in ("new", "choice") and cost + FULL <= budget + 1e-9
@@ -122,22 +105,22 @@ def n_evaluations(arm, budget_full=EVALS):
 # ---------------------------------------------------------------------------
 
 
-def search_new(models, prob, best_f, X, seed, settings):
+def search_new(models, prob, best_f, X, seed, args):
     """The next evaluation on a new powder: BoTorch's ``optimize_acqf`` over all 13 inputs,
     with ``sample_around_best`` raw samples near the best observed points. Returns the point
     and its log EI."""
-    acq = NetworkLogEI(full_network(models, prob), best_f, n_mc=settings["n_mc"], seed=seed, X_baseline=X)
+    acq = NetworkLogEI(full_network(models, prob), best_f, n_mc=args.n_mc, seed=seed, X_baseline=X)
     torch.manual_seed(seed)
-    x, _ = optimize_acqf(acq, bounds=prob.bounds, q=1, num_restarts=settings["restarts"],
-                         raw_samples=settings["raw"],
-                         options={"maxiter": settings["maxiter"], "sample_around_best": True,
-                                  "sample_around_best_sigma": settings["sab_sigma"]})
+    x, _ = optimize_acqf(acq, bounds=prob.bounds, q=1, num_restarts=args.restarts,
+                         raw_samples=args.raw,
+                         options={"maxiter": args.maxiter, "sample_around_best": True,
+                                  "sample_around_best_sigma": args.sab_sigma})
     x = x.detach()
     with torch.no_grad():
         return x[0], float(acq(x.unsqueeze(0)))
 
 
-def search_reuse(models, prob, best_f, powders, measured, X, seed, settings):
+def search_reuse(models, prob, best_f, powders, measured, X, seed, args):
     """The best evaluation on a powder already made: ``powders`` (``n x 5``, composition and
     atomization) with measured D50 and apparent density ``measured`` (``n x 2``).
 
@@ -146,25 +129,25 @@ def search_reuse(models, prob, best_f, powders, measured, X, seed, settings):
     and the ``reuse_top`` best overall besides, start one L-BFGS-B run over the process inputs,
     each with its own powder held fixed."""
     n_p, process_bounds = powders.shape[0], prob.bounds[:, N_POWDER_INPUTS:]
-    acq = NetworkLogEI(powder_network(models), best_f, n_mc=settings["n_mc"], seed=seed)
-    U = draw_sobol_samples(bounds=process_bounds, n=n_p * settings["reuse_sobol"], q=1, seed=seed).squeeze(-2)
-    parts = [U.reshape(n_p, settings["reuse_sobol"], -1)]
-    if settings["reuse_sab"] > 0:
-        acq_full = NetworkLogEI(full_network(models, prob), best_f, n_mc=settings["n_mc"], seed=seed, X_baseline=X)
+    acq = NetworkLogEI(powder_network(models), best_f, n_mc=args.n_mc, seed=seed)
+    U = draw_sobol_samples(bounds=process_bounds, n=n_p * args.reuse_sobol, q=1, seed=seed).squeeze(-2)
+    parts = [U.reshape(n_p, args.reuse_sobol, -1)]
+    if args.reuse_sab > 0:
+        acq_full = NetworkLogEI(full_network(models, prob), best_f, n_mc=args.n_mc, seed=seed, X_baseline=X)
         torch.manual_seed(seed)
-        V = sample_points_around_best(acq_full, n_discrete_points=n_p * settings["reuse_sab"],
-                                      sigma=settings["sab_sigma"], bounds=prob.bounds)
-        parts.append(V[:, N_POWDER_INPUTS:].reshape(n_p, settings["reuse_sab"], -1))
+        V = sample_points_around_best(acq_full, n_discrete_points=n_p * args.reuse_sab,
+                                      sigma=args.sab_sigma, bounds=prob.bounds)
+        parts.append(V[:, N_POWDER_INPUTS:].reshape(n_p, args.reuse_sab, -1))
     proc = torch.cat(parts, dim=1)  # n_p x r x 8
     r = proc.shape[1]
     cand = torch.cat([measured.unsqueeze(1).expand(-1, r, -1), proc], dim=-1).reshape(n_p * r, 1, -1)
     with torch.no_grad():
-        chunk = settings["chunk"]
+        chunk = args.chunk
         v = torch.cat([acq(cand[i:i + chunk]) for i in range(0, cand.shape[0], chunk)]).reshape(n_p, r)
 
     starts = [(j, int(v[j].argmax())) for j in range(n_p)]  # (powder, raw point)
     for idx in v.reshape(-1).argsort(descending=True).tolist():
-        if len(starts) >= n_p + settings["reuse_top"]:
+        if len(starts) >= n_p + args.reuse_top:
             break
         if divmod(idx, r) not in starts:
             starts.append(divmod(idx, r))
@@ -174,7 +157,7 @@ def search_reuse(models, prob, best_f, powders, measured, X, seed, settings):
                                             values=measured[pw].unsqueeze(1))
     xp, vals = optimize_acqf(fixed, bounds=process_bounds, q=1, num_restarts=len(starts), raw_samples=None,
                              batch_initial_conditions=x0, return_best_only=False,
-                             options={"maxiter": settings["maxiter"], "batch_limit": len(starts)})
+                             options={"maxiter": args.maxiter, "batch_limit": len(starts)})
     xp, vals = xp.detach().reshape(len(starts), -1), vals.detach().reshape(-1)
     raw_best = [float(v[j, i]) for j, i in starts]
     i_best = int(vals.argmax())
@@ -236,22 +219,23 @@ def append_line(path, line):
             os.fsync(f.fileno())
 
 
-def run(arm, seed, settings=SETTINGS, steps_path=None, init_dir=C_LPBF, max_evals=None):
-    """One seed of one arm, until the budget is spent (or after ``max_evals`` evaluations)."""
+def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
+    """One seed of one arm, until the budget is spent (or after ``max_evals`` evaluations).
+    ``args`` has the fields of ``SETTINGS``."""
     prob = LPBFNetwork()
     f_star = lpbf_optimum(Path(init_dir) / "optimum.json")["f"]
-    X, Y, models, fit0 = initial_fit(prob, seed, init_dir)
+    X, Y, models, fit0 = initial_fit(prob, seed, init_dir, N_INIT)
     tX, tY = node_data(prob, X, Y)
     powders, readings = X[:, :N_POWDER_INPUTS].clone(), Y[:, list(UPSTREAM)].clone()  # every powder made
     row_powder = list(range(N_INIT))  # the powder of every evaluated point
     grid = draw_sobol_samples(bounds=prob.bounds, n=1024, q=1, seed=4242).squeeze(-2)  # recommendation set
-    cost, wall, budget = N_INIT * FULL, fit0, (N_INIT + settings["evals"]) * FULL
+    cost, wall, budget = N_INIT * FULL, fit0, (N_INIT + args.evals) * FULL
     logged = read_steps(steps_path)
     if logged:
         history = [logged[0]["record"]]
     else:
         history = [{"batch": 0, "cost": cost, "wall": wall, "fit_seconds": fit0, "acq_seconds": 0.0,
-                    **regrets(models, prob, X, Y, grid, f_star, settings["rec_starts"])}]
+                    **regrets(models, prob, X, Y, grid, f_star, args.rec_starts)}]
         append_line(steps_path, {"b": 0, "record": history[0]})
     steps, b = [], 0
     while any(affordable(arm, cost, budget)) and b != max_evals:
@@ -267,10 +251,10 @@ def run(arm, seed, settings=SETTINGS, steps_path=None, init_dir=C_LPBF, max_eval
             best_f = incumbent(models, prob, X)
             info = {"best_f": best_f}
             if can_new:
-                x_new, info["log_ei_new"] = search_new(models, prob, best_f, X, s, settings)
+                x_new, info["log_ei_new"] = search_new(models, prob, best_f, X, s, args)
             if can_reuse:
                 n_e = N_INIT if arm == "reuse" else powders.shape[0]
-                r = search_reuse(models, prob, best_f, powders[:n_e], readings[:n_e, 2:4], X, 500_000 + s, settings)
+                r = search_reuse(models, prob, best_f, powders[:n_e], readings[:n_e, 2:4], X, 500_000 + s, args)
                 info.update({"log_ei_reuse": r["log_ei"], "log_ei_reuse_check": r["log_ei_check"],
                              "per_powder": r["per_powder"], "raw_best_per_powder": r["raw_best_per_powder"],
                              "n_powders": n_e, "n_starts": r["n_starts"]})
@@ -317,12 +301,12 @@ def run(arm, seed, settings=SETTINGS, steps_path=None, init_dir=C_LPBF, max_eval
             continue
         t0 = time.perf_counter()
         for k in nodes:
-            models[k] = fit_node(tX[k], tY[k], seed=100000 * seed + 100 * b + k, warmup=settings["warmup"],
-                                 samples=settings["samples"], thinning=settings["thinning"])
+            models[k] = fit_node(tX[k], tY[k], seed=100000 * seed + 100 * b + k, warmup=args.warmup,
+                                 samples=args.samples, thinning=args.thinning)
         fit_s = time.perf_counter() - t0
         wall += acq_s + fit_s
         e = {"batch": b, "cost": cost, "wall": wall, "fit_seconds": fit_s, "acq_seconds": acq_s,
-             **regrets(models, prob, X, Y, grid, f_star, settings["rec_starts"]), **info,
+             **regrets(models, prob, X, Y, grid, f_star, args.rec_starts), **info,
              "X": [x.tolist()], "y_final": [float(y[9])],
              "y_final_true": [float(prob.objective_true(x.unsqueeze(0))[0])],
              "kind": kind, "powder": j, "log_ei": info["log_ei_new"] if kind == "new" else r["log_ei"]}

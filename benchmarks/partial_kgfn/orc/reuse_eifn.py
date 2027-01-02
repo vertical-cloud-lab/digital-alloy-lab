@@ -19,6 +19,7 @@ import sys
 import time
 import warnings
 from pathlib import Path
+from types import SimpleNamespace
 
 import torch
 
@@ -51,7 +52,7 @@ def main() -> None:
         print(f"skip {path.name} (exists)")
         return
     t0 = time.perf_counter()
-    res = run(a.arm, a.seed, settings, steps_path=folder / f"{name}.steps.jsonl", max_evals=a.max_evals)
+    res = run(a.arm, a.seed, SimpleNamespace(**settings), steps_path=folder / f"{name}.steps.jsonl", max_evals=a.max_evals)
     res.update({"seed": a.seed, "family": "eifn_reuse",
                 "settings": {**settings, "arm": a.arm, "tag": a.tag, "max_evals": a.max_evals},
                 "total_seconds": time.perf_counter() - t0, "threads": torch.get_num_threads(),

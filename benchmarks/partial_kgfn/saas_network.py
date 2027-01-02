@@ -20,6 +20,8 @@ configurations, ``q`` points per candidate set (1 in EIFN), ``K`` nodes, ``d`` i
 from __future__ import annotations
 
 import copy
+import json
+from pathlib import Path
 
 import torch
 from botorch.acquisition import AcquisitionFunction
@@ -31,10 +33,12 @@ from botorch.models.transforms.input import Normalize
 from botorch.models.transforms.outcome import Standardize
 from botorch.posteriors.ensemble import EnsemblePosterior
 from botorch.utils.safe_math import fatmax, log_fatplus, logmeanexp
-from botorch.utils.sampling import draw_sobol_normal_samples
+from botorch.utils.sampling import draw_sobol_normal_samples, draw_sobol_samples
 from botorch.utils.transforms import t_batch_mode_transform
 from linear_operator.utils.cholesky import psd_safe_cholesky
 from scipy.optimize import minimize
+
+from benchmarks.partial_kgfn.utils import construct_obs_set
 
 # ---------------------------------------------------------------------------
 # Node models
@@ -82,6 +86,26 @@ def draws_of(model):
         "noise": model.likelihood.noise.detach().clone().reshape(len(covar.outputscale), -1)[:, 0],
         "outputscale": covar.outputscale.detach().clone().reshape(-1),
     }
+
+
+def node_data(prob, X, Y):
+    """Each node's training inputs (its own inputs, then its parents' observations) and
+    outputs, from full evaluations ``X`` (``n x d``) and ``Y`` (``n x K``)."""
+    return construct_obs_set(X, Y, prob.parent_nodes, prob.active_input_indices)
+
+
+def initial_fit(prob, seed, init_dir, n_init=16):
+    """C's initial design for ``seed`` (``n_init`` Sobol points), its noisy observations, and
+    the node models rebuilt from C's initial NUTS draws (``init_dir/init/seed{seed}.json``).
+    Every method starts from these."""
+    X = draw_sobol_samples(bounds=prob.bounds, n=n_init, q=1, seed=seed).squeeze(-2)
+    Y = prob.evaluate(X)
+    tX, tY = node_data(prob, X, Y)
+    rec = json.loads((Path(init_dir) / "init" / f"seed{seed}.json").read_text())
+    models = [node_from_draws(tX[k], tY[k], {name: torch.tensor(v, dtype=torch.double)
+                                             for name, v in rec["draws"][k].items()})
+              for k in range(prob.n_nodes)]
+    return X, Y, models, rec["fit_seconds"]
 
 
 def median_node(model):

@@ -50,7 +50,8 @@ from botorch.utils.transforms import t_batch_mode_transform
 from benchmarks.partial_kgfn import mcmc_batch as mb
 from benchmarks.partial_kgfn import mcmc_network as mn
 from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork, lpbf_optimum, window_objective
-from benchmarks.partial_kgfn.mcmc_network import propagate, propagate_mean
+from benchmarks.partial_kgfn.mcmc_network import propagate
+from benchmarks.partial_kgfn.saas_network import incumbent, plugin_objective, recommend, refine_recommendation
 
 WINDOW = {"on": True}  # set by install_lpbf
 
@@ -88,50 +89,10 @@ class WindowFantasyLogEI(mn.FantasyNetworkLogEI):
         return logmeanexp(log_imp, dim=-1)
 
 
-def _plugin_objective(models, prob, X: torch.Tensor) -> torch.Tensor:
-    """Objective of the plug-in posterior means at ``X`` (``G x d``), averaged over
-    configurations: ``G``."""
-    with torch.no_grad():
-        m = propagate_mean(models, prob.dag, prob.active_input_indices, X, batch_ndim=1)  # C x G x K
-        v = prob.objective(m, X.expand(m.shape[:-1] + X.shape[-1:]))
-        return v.mean(dim=-2)
-
-
-def recommend(models, prob, X_rec: torch.Tensor) -> torch.Tensor:
-    return X_rec[_plugin_objective(models, prob, X_rec).argmax()]
-
-
-def refine_recommendation_obj(models, prob, X_rec: torch.Tensor, n_starts: int = 3,
-                              maxiter: int = 50) -> torch.Tensor:
-    """Maximize the configuration-averaged plug-in objective with L-BFGS-B from the
-    ``n_starts`` best points of ``X_rec`` (``mcmc_batch.refine_recommendation`` for the
-    objective instead of the last node; issue 464). Returns the best point found, which is
-    never worse under the model than the best point of ``X_rec``."""
-    from scipy.optimize import minimize
-
-    with torch.no_grad():
-        m = _plugin_objective(models, prob, X_rec)
-    best_x, best_v = X_rec[m.argmax()].clone(), float(m.max())
-    lo, hi = prob.bounds[0].tolist(), prob.bounds[1].tolist()
-
-    def f(x):
-        xt = torch.tensor(x, dtype=torch.double).reshape(1, -1).requires_grad_(True)
-        mm = propagate_mean(models, prob.dag, prob.active_input_indices, xt, batch_ndim=1)
-        v = prob.objective(mm, xt.expand(mm.shape[:-1] + xt.shape[-1:])).mean()
-        (g,) = torch.autograd.grad(v, xt)
-        return -float(v), -g[0].numpy()
-
-    for i in m.topk(min(n_starts, m.shape[0])).indices:
-        r = minimize(f, X_rec[i].numpy(), jac=True, bounds=list(zip(lo, hi)), method="L-BFGS-B",
-                     options={"maxiter": maxiter})
-        if -r.fun > best_v:
-            best_x, best_v = torch.tensor(r.x, dtype=torch.double), -float(r.fun)
-    return best_x
-
-
-def incumbent(models, prob, X: torch.Tensor) -> float:
-    """Largest plug-in objective at the observed points."""
-    return float(_plugin_objective(models, prob, X).max())
+# the plug-in objective, recommendation and incumbent are saas_network's (the reviewed EIFN and
+# pKGFN use the same functions); the old names are kept for the batch runs and the analysis scripts
+_plugin_objective = plugin_objective
+refine_recommendation_obj = refine_recommendation
 
 
 def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
@@ -208,4 +169,4 @@ def install_lpbf(window: bool = True) -> None:
 
     from benchmarks.partial_kgfn.pkgfn_lpbf import run_pkgfn_lpbf  # issue 464
 
-    mb.run_pkgfn = run_pkgfn_lpbf
+    mb.run_pkgfn = lambda seed, method, args, opt: run_pkgfn_lpbf(seed, args, opt["f"], mb.OUT)

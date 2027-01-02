@@ -352,7 +352,7 @@ class GroupKG:
         prob = st.prob
         self.nodes = GROUP_NODES[g]
         self.ins = GROUP_INPUTS[g]
-        changed = descendants(prob.dag, self.nodes)
+        changed = descendants(prob.parent_nodes, self.nodes)
         self.known = {k: (st.m0[..., k], st.v0.get(k)) for k in range(prob.n_nodes) if k not in changed}
         self.cost = st.costs[g]
         self.pos = {k: [self.ins.index(i) for i in prob.active_input_indices[k]] for k in self.nodes}
@@ -821,7 +821,7 @@ def run_full_search(seed: int, args, opts: dict, max_seconds: float, out_path: P
         cost += costs[g]
         spend[g] += costs[g]
         n_eval[g] += 1
-        fit_s = fit_group(models, data, GROUP_NODES[g], args, seed, b)
+        fit_s = fit_group(models, data.tX, data.tY, GROUP_NODES[g], args, seed, b)
         wall += acq_s + fit_s
         hist.append(record(b, fit_s, acq_s, step))
         h = hist[-1]

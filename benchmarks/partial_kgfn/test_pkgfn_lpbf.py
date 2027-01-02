@@ -262,23 +262,20 @@ def test_a_group_fantasizes_all_its_nodes():
 
 
 def test_short_run_charges_group_costs(monkeypatch, tmp_path):
-    prob = LPBFNetwork()
-    monkeypatch.setattr(mb, "problem", lambda: prob)
-
-    def initial_fit(prob_, seed, args):
-        X = draw_sobol_samples(bounds=prob_.bounds, n=args.n_init, q=1, seed=seed).squeeze(-2)
+    def initial_fit(prob_, seed, init_dir, n_init):
+        X = draw_sobol_samples(bounds=prob_.bounds, n=n_init, q=1, seed=seed).squeeze(-2)
         Y = prob_.evaluate(X)
         return X, Y, _models(prob_, X, Y), 0.0
 
-    def fit(train_X, train_Y, warmup_steps=0, num_samples=0, thinning=1, seed=0):
+    def fit(train_X, train_Y, seed, warmup=0, samples=0, thinning=1):
         return synthetic_saas_model(train_X, train_Y, num_draws=4, seed=seed % 1000)
 
-    monkeypatch.setattr(mb, "initial_fit", initial_fit)
-    monkeypatch.setattr(mb, "fit_saas_node", fit)
+    monkeypatch.setattr(pl, "initial_fit", initial_fit)
+    monkeypatch.setattr(pl, "fit_node", fit)
     args = argparse.Namespace(q=1, n_init=6, evals=24, fantasies=4, chunk=4, grid=16, inner_local=8,
                               sab_sigma=0.025, n_cand=4, warmup=0, samples=0, thinning=1,
                               max_batches=3, max_seconds=600.0, rec_starts=1, atomization_cost=200.0)
-    res = pl.run_pkgfn_lpbf(0, "pending", args, {"f": 0.7282})
+    res = pl.run_pkgfn_lpbf(0, args, 0.7282, None)
     h = res["history"]
     costs = pl.group_costs()
     assert len(h) == 4 and res["truncated"]  # stopped by max_batches
@@ -299,24 +296,21 @@ def test_short_run_charges_group_costs(monkeypatch, tmp_path):
 
 
 def _short_run(monkeypatch, max_batches, **kw):
-    prob = LPBFNetwork()
-    monkeypatch.setattr(mb, "problem", lambda: prob)
-
-    def initial_fit(prob_, seed, args):
-        X = draw_sobol_samples(bounds=prob_.bounds, n=args.n_init, q=1, seed=seed).squeeze(-2)
+    def initial_fit(prob_, seed, init_dir, n_init):
+        X = draw_sobol_samples(bounds=prob_.bounds, n=n_init, q=1, seed=seed).squeeze(-2)
         Y = prob_.evaluate(X)
         return X, Y, _models(prob_, X, Y), 0.0
 
-    def fit(train_X, train_Y, warmup_steps=0, num_samples=0, thinning=1, seed=0):
+    def fit(train_X, train_Y, seed, warmup=0, samples=0, thinning=1):
         return synthetic_saas_model(train_X, train_Y, num_draws=4, seed=seed % 1000)
 
-    monkeypatch.setattr(mb, "initial_fit", initial_fit)
-    monkeypatch.setattr(mb, "fit_saas_node", fit)
+    monkeypatch.setattr(pl, "initial_fit", initial_fit)
+    monkeypatch.setattr(pl, "fit_node", fit)
     args = argparse.Namespace(q=1, n_init=6, evals=24, fantasies=4, chunk=4, grid=16, inner_local=8,
                               sab_sigma=0.025, n_cand=4, warmup=0, samples=0, thinning=1,
                               max_batches=max_batches, max_seconds=600.0, rec_starts=1,
                               atomization_cost=200.0, **kw)
-    return pl.run_pkgfn_lpbf(0, "pending", args, {"f": 0.7282})
+    return pl.run_pkgfn_lpbf(0, args, 0.7282, None)
 
 
 def test_replay_repeats_a_logged_run_and_carries_on(monkeypatch, tmp_path, capsys):
@@ -488,6 +482,6 @@ def test_lpbf_kg_with_the_plug_in_window_is_group_kg():
 
 def test_descendants():
     prob = LPBFNetwork()
-    assert pl.descendants(prob.dag, [0, 1]) == set(range(10))
-    assert pl.descendants(prob.dag, [4, 5]) == {4, 5, 6, 7, 8, 9}
-    assert pl.descendants(prob.dag, [9]) == {9}
+    assert pl.descendants(prob.parent_nodes, [0, 1]) == set(range(10))
+    assert pl.descendants(prob.parent_nodes, [4, 5]) == {4, 5, 6, 7, 8, 9}
+    assert pl.descendants(prob.parent_nodes, [9]) == {9}
