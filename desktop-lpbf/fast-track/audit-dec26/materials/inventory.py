@@ -75,7 +75,7 @@ m("MK-07", "box floor: the rod gland", "2 x AS568-112 FKM, grease, the 304 rod",
 for p in ("MK-08a", "MK-08b", "MK-28a", "MK-28b"):
     m(p, "the hopper on the recoater", "powder; RTV (L378) in the end seams", BOX, "right",
       "304 sheet: conductive, doesn't rust, bonds to ground through the arm and its rivets. Let the seams' RTV cure "
-      "a full day in air before powder goes in (an acetoxy type gives off acetic acid while it cures)")
+      "its full 24 h before powder goes in")
 for p in ("MK-08c", "MK-08d", "MK-08e", "MK-28c", "MK-28d", "MK-28e"):
     m(p, "hopper clamp, arm and carriage bracket",
       "powder dust, 316 screws" + ("; the silicone cord (L405) bonded in its slot with RTV (L378)"
@@ -158,7 +158,8 @@ b("L287", "E-glass fiber rope (binder not stated)", "plate grooves: the wiper ar
   "slides on the bare 6061 bore; powder above it", "plate to bore, 200-216 °C, higher in no-dwell builds", "change",
   "glass fibers shed into the powder (Freemelt US 11214004, Boeing US 11897032); the squeeze is light, so scoring "
   "is a lesser risk. PTFE is no sure fix (grows about 2 mm round the ring hot, charges against Al, leaves AlF3 if "
-  "shed). Keep L287 and try a high-temperature felt and a PTFE braid beside it at FT-0")
+  "shed). Keep L287 and try a high-temperature felt and a PTFE braid beside it at FT-0 (MSC 88025515, aramid, "
+  "425 °F, $19.52; MSC 31939903 or 31951817, PTFE, $131.22 or $89.13; read Jan 2)")
 b("L289", "polyester lacing tape, wax finish (A-A-52081 finish B: 15-32 % microcrystalline wax)",
   "the well block's heater and TC leads, under and beside the 200 °C block", "leads", "about 55-160 °C within 100 mm "
   "of the block (fin estimate, calcs.md 3)", "change",
@@ -217,7 +218,8 @@ b("L338", "PEEK, unfilled, 2 mm sheet", "MK-27b and MK-27d", "argon, the 200 °C
   "see MK-27b")
 b("L361", "416 stainless dowel, hardened", "MK-27f", "argon", "", "watch", "see MK-27f")
 b("L377", "316 dowel pins", "T3 plate locating", "6061", "200 °C", "right")
-b("L378", "high-temperature red RTV silicone (cure chemistry not stated)",
+b("L378", "Permatex 81630 Ultra Red RTV silicone, −54 to 343 °C intermittent (Fastenal); SDS: calcium carbonate "
+  "and iron oxide fillers, 10-30 % each, mild odor (cure chemistry not stated)",
   "MK-27b and MK-27d on their bodies (the list); the drawings add the hopper seams (MK-08a, b, MK-28a, b), the "
   "cord clamps (MK-08c, MK-28c), the hopper outlet inserts (MK-29d) and MK-02a's door face as an option",
   "argon flowing to the bed", "to about 199 °C on MK-27; box temperature elsewhere", "watch",
@@ -226,9 +228,11 @@ b("L378", "high-temperature red RTV silicone (cure chemistry not stated)",
   "so it is also the joint's likely first failure (calcs.md 9). Leave it off that joint and let the 0.03 flat "
   "faces seal by clamp (a leak there is argon into argon); if it goes on, bake it at 200 °C before the first build "
   "and change the cover slide. Keep the tube for the hoppers, cord clamps and MK-29d, which run at box "
-  "temperature; use the FKM gasket, not RTV, on MK-02a")
+  "temperature; use the FKM gasket, not RTV, on MK-02a. Fastenal's text cites MIL-A-46106B (an acetic-acid "
+  "cure), but that is the older Hi-Temp Red's; 81630's SDS lists no acetic acid")
 b("L405", "silicone cord 70A, red", "the recoater's compliant blade", "powder, the hot bed", BOX, "right, note",
-  "silicone blades are common; look for wear debris on the first sieve. Park it outside the scan field")
+  "silicone blades are common; look for wear debris on the first sieve. Park it outside the scan field. Its red "
+  "is probably iron oxide, as in L378's (10-30 % by Permatex's SDS): bound in rubber, and AlSi10Mg allows 0.55 % Fe")
 b("L13-BRUSH", "strip brush, nylon bristles (McMaster 74405T5, HOLD)", "closes MK-12's slot over the recoater stage",
   "powder that drifts onto the stage shield", BOX, "right, note",
   "nylon charges against aluminum powder and holds fines; when it comes off hold, a stainless-bristle strip brush "

@@ -23,12 +23,13 @@ the drawing was plainly wrong and the list was already right. Everything that is
 ## For Mon Jan 4 and the week after
 
 Nothing here needs to hold up the Jan 4 order. `L287` and `L289` aren't due to be ordered until Jan 19-21, and
-`L015` until Jan 8.
+`L015` until Jan 8. Row 2's felt and PTFE braid are at MSC, in the same cart as `L094` and `L095` (order by Jan 6);
+the felt ships in about 2 weeks, so order it with them or by about Jan 12.
 
 | | Line or part | Problem | Change | Cost |
 |---|---|---|---|---|
 | 1 | **`MK-06a` piston rod (cut in 117 EB from Jan 6) and the new rod clamp (decision 3, wanted by Jan 8)** | Nothing centers the heater plate in its bore. `MK-04`'s socket is 12.95 +0.05/0 and is already at Xometry. The rod is 1/2 in. tube, 12.70 ± 0.13 (ASTM A269), and the plate's set screw pushes it sideways. That can put the plate 0.06-0.21 mm off center, as much as the whole 0.100-0.125 mm gap. If it touches, it is 6061 on 6061 at 200 °C, a pair that galls ([calcs 1](calcs.md#1-the-plate-in-its-bore-clearance-left-at-the-worst-fe-case)) | Cut `MK-06a` from the fattest length of tube. Give the new rod clamp about ±0.3 mm of sideways adjustment. At assembly, center the plate with shim strips (`M10-SHIMS` is on the list), then check that it travels its full 20 mm freely, cold and at 200 °C, and the gap all round. Center the T3's plate hot: it grows about its rod, 8.5 mm off its center, and moves 37 µm in its bore at 200 °C | $0 |
-| 2 | `L287`, the fiberglass rope wiper round the plates | Glass fibers shed into the powder (Freemelt US 11214004 and Boeing US 11897032, both in `feed-piston/precedents/`). PTFE isn't a sure fix. It grows about 2 mm round the Ø40 ring when hot, charges strongly against aluminum powder, and leaves AlF₃ in the melt if it sheds | Keep `L287`. Add two candidates and try all three on a plate at FT-0's first heat: a high-temperature felt strip (the usual powder-bed platform seal) and a PTFE braid | about $40-70 (est.) |
+| 2 | `L287`, the fiberglass rope wiper round the plates | Glass fibers shed into the powder (Freemelt US 11214004 and Boeing US 11897032, both in `feed-piston/precedents/`). PTFE isn't a sure fix. It grows about 2 mm round the Ø40 ring when hot, charges strongly against aluminum powder, and leaves AlF₃ in the melt if it sheds | Keep `L287`. Add two candidates and try all three on a plate at FT-0's first heat: a high-temperature felt strip (the usual powder-bed platform seal), such as MSC 88025515 (aramid, 1 in. x 1/8 in. x 10 ft, rated 425 °F, $19.52), and a 1/8 in. PTFE braid, such as MSC 31939903 (sanitary, 35 ft, $131.22) or 31951817 (soft filament, 35 ft, $89.13). Both read Jan 2 | $108.65-150.74 |
 | 3 | `L289`, polyester lacing tape with a wax finish (A-A-52081 finish B, 15-32 % wax) | Within about 100 mm of the block the leads run 55-160 °C, so the wax melts and can drip into the gap under the block ([calcs 3](calcs.md#3-how-hot-the-well-blocks-leads-run-and-where-the-lacing-and-splices-sit)). It doesn't fog the optics: its vapor pressure is too low. **Don't substitute the Kapton tape (`L172`).** 3M 5413's silicone adhesive outgasses TML 1.50 %, CVCM 0.50 % | Lace only 150 mm or more from the block ($0), or swap it for a waxless tape: Techflex LT4-S2-FD-NT750, fiberglass with a PTFE finish ($121.87 at Digi-Key) | $0, or +$47.72 |
 | 4 | Optional: an M2 helical insert kit for `MK-04`'s substrate taps | An M2 x 8 through the 6.00 disc engages only about 2.1 mm of `MK-04`'s 3.0 mm tap. Hot and overaged, that thread holds about what the clamp puts on it, 0.77 kN ([calcs 4-5](calcs.md#4-screw-clamp-force-when-the-cassette-heats)). It will be the first thing to wear | Recoil 35028, M2 x 0.4, 15 inserts ($57.99 at Zoro, read from a search listing). Fit them from the start or at the first loose thread. To use them from the start, add the kit to the Jan 4 order | $57.99 |
 | 5 | For reference: `MK-05` at Xometry, on hold over a DFM question (countersinks in the drawing, plain holes in the STEP) | The drawing called for M2 x 4 flat heads, which can't reach the plate through a 6.00 disc | **Fixed on this branch:** M2 x 8 (as `L061` buys). The countersinks stand: 90° to Ø4.4 | - |
@@ -46,7 +47,7 @@ dates and the cut order.
 | 2 | `MK-27a` to `d`, the T3 nozzle and collector | The block under the PEEK grows 0.38-0.48 mm more than the cooler bodies across their two M2 x 16 screws (x ±64). Each screw is bent about 3-4.3 times past its elastic limit every heat, and one fitted centered touches its hole wall and kinks at the block face. The PEEK also shears its RTV seal about 0.27 mm at the ends ([calcs 9](calcs.md#9-screws-that-tie-a-hot-block-to-a-cooler-part-the-sideways-misfit)) | Fit the screws at the inner edge of their holes (0.4 mm of travel) and torque them lightly (100-150 N of clamp) so the heads slide, or fix one end and slot the other. Don't retighten after heats: that forces another bend. A DIN 6796 M2 spring washer won't fit the Ø4.4 counterbores. If there is headroom, an M2 x 30 over a 13 mm sleeve flexes the misfit elastically | $0, or a redraw | before `MK-27a` to `d` are cut ("later") |
 | 3 | `L378`, the RTV on `MK-27b` and `d` | It lines the T3 gas channels, so it is the largest silicone source in the gas that crosses the bed, and the PEEK tears it every heat (row 2) | Leave it off this joint: the faces are flat to 0.03 and clamped, and a leak there is argon into argon. Keep the line: the drawings use the same tube on the hopper seams (`MK-08a`, `b`, `MK-28a`, `b`), the recoater cord's clamps (`MK-08c`, `MK-28c`) and the hopper outlet inserts (`MK-29d`), all at box temperature. If it does go on the T3 joint, bake the bonded plates at 200 °C before the first T3 build and change the cover slide | $0 | when `MK-27a` to `d` are assembled |
 | 4 | `MK-04`'s M2 taps (`L061` screws) | 2.1 mm of thread; hot and overaged it holds about what the clamp puts on it; it creeps and wears | 0.15 N·m, retorque after the first heats; helical inserts | $57.99 | Jan 4 order, if from the start |
-| 5 | `L287`, the wiper rope | Sheds glass fibers into the powder | Test a felt and a PTFE braid beside it at FT-0 | about $40-70 (est.) | Jan 19 |
+| 5 | `L287`, the wiper rope | Sheds glass fibers into the powder | Test a felt and a PTFE braid beside it at FT-0 (MSC 88025515 and 31939903 or 31951817) | $108.65-150.74 | Jan 12 (the felt ships in about 2 weeks) |
 | 6 | Cooling loop (`L015`) | Aluminum wetted parts with brass in the same water get pitted | Read the manuals' wetted materials; inhibitor if aluminum | $120 | Jan 8 |
 | 7 | `L289`, the waxed lacing | Wax melts and drips near the block | Lace 150 mm or more away, or Techflex LT4-S2-FD-NT750 | $0 or +$47.72 | Jan 21 |
 | 8 | `MK-27b`, `d`, unfilled PEEK above its Tg | Creeps a little under the M2s (2-5 MPa): the slot moves 15 µm or less of its ± 50 µm | Nothing more once row 2's light-torque fit is used, since that joint doesn't rely on clamp. GF30 PEEK isn't needed | $0 | first T3 heat |
@@ -85,7 +86,7 @@ Temperatures are the FE's. Limits are makers' numbers where cited, otherwise the
 | Cassette, 6061 (`MK-03`, `MK-04`, `MK-05`, `MK-24`, `MK-25`) | 195-202 °C held; block TC to 216 °C; substrate top +40 to +106 K in no-dwell builds (to about 306 °C) | 6061-T6 overages at 200 °C: after 10,000 h at 204 °C, yield 103 MPa and UTS 130 MPa at temperature (Matmatch) | right. Stiffness and flatness are fine; what it costs is thread strength and wear (calcs 5) |
 | Macor standoffs (`MK-03s`, `MK-24s`) | 200 °C top, about 37 °C bottom | 800 °C continuous (Corning) | right |
 | PEEK plates (`MK-27b`, `d`) | 197-199 °C on the block face, 38-69 °C on the other | Tg 143 °C (Victrex 450G); continuous use about 250 °C | watch (row 8) |
-| RTV (`L378`) | to about 199 °C | "high temperature", cure not stated | watch (row 3) |
+| RTV (`L378`, Permatex 81630) | to about 199 °C | −54 to 343 °C intermittent (Fastenal) | watch (row 3) |
 | Rod seals, FKM (`L096`) | 42-51 °C with the fan; 77/65 °C in still air at the end of a build | FKM about 200 °C (Parker) | right |
 | Heater leads' fiberglass braid, splices' heat-shrink (`L294`), PTFE extensions (`L292`) | 55-160 °C within 100 mm of the block; splices at 150 mm or more stay under 100 °C | glass braid well over 200 °C; polyolefin 125 °C; PTFE 200 °C (M16878/4) | right, with the splices kept 150 mm out |
 | Lacing (`L289`) | 55-160 °C near the block | wax melts at 60-90 °C | change (row 7) |
@@ -133,11 +134,15 @@ Temperatures are the FE's. Limits are makers' numbers where cited, otherwise the
   - aluminum galled off the bore if the plate touches (row 1);
   - aluminum from the M2 taps as they wear. That is the same alloy family as the powder, so it matters little.
 
-  No iron gets near the bed except the 416 pin.
+  No metallic iron gets near the bed except the 416 pin. Iron oxide does, bound in rubber: the maker's SDS for
+  `L378` (Permatex 81630, Ultra Red) lists 10-30 % iron oxide, and the red cord (`L405`) is probably pigmented
+  the same way. It could only come off as rubber crumbs, which the sieve catches, and AlSi10Mg allows up to
+  0.55 % iron (EN 1706), so milligrams in a kilogram of powder don't matter.
 - **Cleaning.**
   - Bare 6061, 304 sheet (2B) and PEEK clean with the horsehair brush and IPA wipes (`L170`, `L173`).
   - Decision 9's bead-blasted deck holds fines: brush it, wipe it, and never use compressed air.
-  - The rope, a felt or a braid can't be cleaned: replace it (it costs cents a plate).
+  - The rope, a felt or a braid can't be cleaned: replace it (cents a plate for the rope, about $1-4 for felt or
+    PTFE).
   - Powder that passes the rope falls down the bore onto the gland. Look there at each substrate change.
   - Degrease every piece that goes into the box after machining (`L093`, Tap Magic, is a cutting oil that bakes
     onto the window).
@@ -260,7 +265,7 @@ Temperatures are the FE's. Limits are makers' numbers where cited, otherwise the
 
 | Now | Option 1 | Option 2 | What changes | Verdict |
 |---|---|---|---|---|
-| `L287` E-glass rope ($0.84) | High-temperature felt strip: McMaster's 1/8 in. Nomex felt (McMaster rates it to 600 °F; DuPont rates Nomex about 200 °C continuous) or a P84 (polyimide, about 240 °C) or PTFE needle felt offcut. Price not read | Pure PTFE braided packing, 1/8 in. square, unlubricated (about $20-25 for 10 ft, from a search listing; not read) | Felt is what powder-bed machines use (the platform seal of EOS's P 110, a polymer machine; NIST's AMMT). Nomex is at its limit, and PTFE grows and cold-flows. Cut either to length hot, not cold | buy both; test all three at FT-0 |
+| `L287` E-glass rope ($0.84) | High-temperature felt strip: MSC 88025515, aramid, 1 in. x 1/8 in. x 10 ft, rated 425 °F (218 °C), $19.52, ships in about 2 weeks. That rating is at the plate's 200-216 °C, as Nomex's is (DuPont: about 200 °C continuous); a P84 (polyimide, about 240 °C) or PTFE needle felt offcut has more margin. McMaster's Nomex felt asks for a login | Pure PTFE braided packing, 1/8 in. square: MSC 31939903 (sanitary, 35 ft, 500 °F, $131.22) or 31951817 (soft filament, 35 ft, $89.13). Neither page says whether it carries a lubricant; the sanitary (food-grade) kind is the likelier to be plain PTFE | Felt is what powder-bed machines use (the platform seal of EOS's P 110, a polymer machine; NIST's AMMT). Nomex is at its limit, and PTFE grows and cold-flows. Cut either to length hot, not cold | buy both; test all three at FT-0 |
 | `L289` waxed polyester ($74.15) | Lace only 150 mm or more from the block ($0) | Techflex LT4-S2-FD-NT750, fiberglass, PTFE finish ($121.87, Digi-Key, 4 in stock on Dec 29's read), or 304 ties (HellermannTyton MBT14S-S, $121.66 a bag of 100, 2,700 in stock) | No wax near the block. Not 3M 5413 | change |
 | `MK-27b`, `d` unfilled PEEK (`L338`, $50.87) | PEEK GF30 sheet (stiffer above Tg, creeps less; about 2-3 times the price, est.) | Glass-mica or Macor plates (no Tg; brittle, harder to machine thin) | Only the joint's clamp changes, and with the light-torque fit (row 2) the joint doesn't rely on clamp | keep unfilled |
 | `L378` RTV on `MK-27b`, `d` | Leave it off that joint: flat faces clamped (the tube stays for the hoppers, the cord clamps and `MK-29d`) | Bake it out (free) | No silicone in the T3 gas channels, and no seal for the PEEK to tear | leave it off the T3 joint (Sterling's call) |
@@ -318,6 +323,12 @@ From [`inventory.md`](inventory.md):
   covers them all, so only the line's wording is short. It is copied into about 20 generated files (the storyboard
   among them), so it was left. On `MK-02a`, use the FKM gasket (`L094`, already bought in surplus): it keeps silicone
   off the window's ring.
+- Fastenal's page for `L378` (0610144, read Jan 2 through the lab's rig) gives the maker's part as Permatex 81630,
+  −54 to 343 °C intermittent, 24 h full cure, but its description (MIL-A-46106B, "first generation gasket maker")
+  is the older Hi-Temp Red's. MIL-A-46106 covers acetic-acid-cure RTVs. Permatex's SDS for 81630 (rev. Jan 7,
+  2020) names it Ultra Red, with a mild odor, and lists only calcium carbonate and iron oxide (10-30 % each). So
+  the tube is probably not an acetic-acid cure, but neither source says which cure it is. It changes nothing
+  here: the advice is the same either way (a full 24 h cure before powder, and none on the T3 joint).
 
 ## What the second reviewer changed
 
@@ -372,15 +383,21 @@ reviewer:
   500 K, 0.0305 at 600 K); air from Incropera, Table A.4.
 - Thread and washer sizes: ISO 724 (M2 d3 1.509, M3 d3 2.387); DIN 6796 (M2 conical spring washer Ø5).
 - ASTM A269 for the 1/2 in. tube's OD tolerance (±0.005 in.).
+- Fastenal 0610144 (`L378`), and MSC 88025515, 31939903 and 31951817 (the felt and PTFE braids), read Jan 2 through
+  the lab's browser rig (AS6510, BYU). Permatex SDS for 81630, Ultra Red 3 oz tube, rev. Jan 7, 2020 (a copy hosted
+  by Purdue Physics: https://www.physics.purdue.edu/primelab/safety/MSDS/SDS/Ultra%20Red%20Gasket%20Maker%2081630.pdf).
+- AlSi10Mg composition limits: EN 1706 (EN AC-43000, Fe 0.55 % max).
 - Prices and stock: each line's seller page as read in `shop/out/jan4-final.csv`; Digi-Key pages for
   LT4-S2-FD-NT750, MBT14S-S and MLT1S-CP read Jan 2; Zoro's Recoil 35028 from a search listing (Zoro and McMaster
-  refuse the runner).
+  refuse the runner; through the rig, McMaster asks for a login and Zoro shows a blank page).
 
 ## What's not done
 
 - The laser's and the hurrySCAN's wetted materials aren't known until their manuals are read (row 6).
-- The felt, the PTFE braid and Nomex aren't priced from the seller's page. McMaster and Zoro refuse the runner.
-- `L378`'s cure type isn't read. Fastenal's page refuses the runner, so the audit treats it as unknown.
+- McMaster (the Nomex felt, `L405`, `L13-BRUSH`) now asks for a login to show product detail, even through the
+  lab's rig, and Zoro (the Recoil kit) shows a blank page there, so those stay unread. The felt and the PTFE braid
+  were priced at MSC instead, through the rig, on Jan 2.
+- `L378`'s exact cure chemistry isn't stated by either source (see below); its SDS lists no acetic acid.
 - `L378`'s line text still names only `MK-27b` and `MK-27d` (see [Where the sources disagree](#where-the-sources-disagree)).
 - The sideways misfit and heater-bore results are hand calculations, not FE runs. The light-torque fit for the T3
   nozzle and collector should be tried on the first T3 heat, with the slot height measured before and after.
