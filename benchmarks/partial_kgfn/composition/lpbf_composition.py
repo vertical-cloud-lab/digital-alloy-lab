@@ -36,8 +36,9 @@ composition can matter only through the powder, and the problem makes it matter 
   speed and spot size sit on their bounds at the optimum, so the process can't make up for a poor
   powder.
 
-The best powder of the best composition prints as in ``LPBFNetwork``. Every other powder prints
-worse, by an amount set by the level:
+The optimum stays at about the same value (0.7258 to 0.7271, against 0.7282 on ``LPBFNetwork``),
+now with the best composition (phase fraction 1) and a well-chosen atomization. Every other powder
+prints worse, by an amount set by the level:
 
 =========  =======  ========  =======================================================
 level      packing  coupling  what it means
@@ -233,15 +234,24 @@ def process_value(prob: CompositionLPBFNetwork, d50: float, ad: float) -> tuple[
         with torch.no_grad():
             return -_downstream(prob, d50t, adt, torch.tensor(z, dtype=torch.double))[1].numpy()
 
+    def value(z):
+        with torch.no_grad():
+            return float(_downstream(prob, d50t, adt, torch.tensor(np.clip(z, 0.0, 1.0), dtype=torch.double))[0])
+
     best_v, best_z = -math.inf, start
     for z0 in (start, np.array([0.7, 1.0, 1.0])):
         r = minimize(f, z0, jac=True, bounds=[(0.0, 1.0)] * 3, method="SLSQP",
                      constraints=[{"type": "ineq", "fun": cons}], options={"maxiter": 300, "ftol": 1e-13})
         for z in (np.clip(r.x, 0.0, 1.0), z0):
-            with torch.no_grad():
-                v = float(_downstream(prob, d50t, adt, torch.tensor(z, dtype=torch.double))[0])
-            if v > best_v:
-                best_v, best_z = v, z
+            if value(z) > best_v:
+                best_v, best_z = value(z), z
+    if cons(best_z).min() < -1e-9:
+        # No melt pool of this powder fits the window, so the constraints have no feasible point
+        # and SLSQP stops anywhere. Search the penalized objective itself instead.
+        r = minimize(lambda z: -value(z), best_z, method="Powell", bounds=[(0.0, 1.0)] * 3,
+                     options={"xtol": 1e-10, "ftol": 1e-15, "maxiter": 20000})
+        if -r.fun > best_v:
+            best_v, best_z = -r.fun, np.clip(r.x, 0.0, 1.0)
     return best_v, np.concatenate([best_z, [0.0, 1.0, 1.0, 1.0, 1.0]])
 
 
@@ -259,6 +269,20 @@ def powder_value(prob: CompositionLPBFNetwork, x5: np.ndarray) -> float:
     atomization)."""
     _, d50, ad = prob.powder(torch.as_tensor(np.asarray(x5, dtype=float)).unsqueeze(0))
     return process_value(prob, float(d50[0]), float(ad[0]))[0]
+
+
+def objective_on_powder(prob: CompositionLPBFNetwork, d50: float, ad: float, proc) -> Tensor:
+    """Noiseless objective of prints at the process inputs ``proc`` (``... x 8``) on a powder with
+    this D50 and apparent density. Only nodes 4-9 are evaluated, so no composition or atomization
+    inputs are needed (a bought powder)."""
+    proc = torch.as_tensor(np.asarray(proc, dtype=float), dtype=torch.double)
+    X = torch.cat([torch.zeros(proc.shape[:-1] + (5,), dtype=torch.double), proc], dim=-1)
+    Y = torch.zeros(X.shape[:-1] + (prob.n_nodes,), dtype=torch.double)
+    Y[..., 2], Y[..., 3] = float(d50), float(ad)
+    with torch.no_grad():
+        for k in range(4, prob.n_nodes):
+            Y[..., k] = prob.node_fns[k](prob.node_input(k, X, Y))[..., 0]
+    return prob.objective(Y, X)
 
 
 def optimum(prob: CompositionLPBFNetwork, path: Path | None = None) -> dict:
