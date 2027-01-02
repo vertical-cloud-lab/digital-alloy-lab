@@ -1,0 +1,2 @@
+cn4_roller_sheet_lift20_dt10 --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool roller --feed sheet --lift 20e-6 --dt-fac 0.1
+cn4_roller_sheet_lift20 --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool roller --feed sheet --lift 20e-6

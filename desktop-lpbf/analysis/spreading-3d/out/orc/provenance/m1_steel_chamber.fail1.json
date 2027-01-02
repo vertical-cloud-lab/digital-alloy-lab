@@ -1,0 +1,80 @@
+{
+ "case": "m1_steel_chamber.fail1",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-m1_16478496_8.out",
+  "job": "16478511",
+  "array_task": 8,
+  "node": "m9g-2-9",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:15:23Z",
+  "end_utc": "2026-12-17T09:16:49Z",
+  "exit": 134,
+  "wall_s": 85.96
+ },
+ "command_lines": [
+  {
+   "file": "jobs/cases_m1.txt",
+   "line": "m1_steel_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool steel --feed chamber"
+  },
+  {
+   "file": "jobs/cases_m1_rerun1.txt",
+   "line": "m1_steel_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool steel --feed chamber"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "failed",
+ "written_utc": "2026-12-18T00:14:24Z",
+ "files": [
+  {
+   "path": "s3d/m1_steel_chamber.fail1/floor.obj",
+   "size": 1145,
+   "sha256": "a694c7d40f146f56508d9c7abe43b44f4ba4fa17b280ddb2a4a1a86cc19d9bc2"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/land.obj",
+   "size": 100765,
+   "sha256": "2f7d151afc09646db92fc5fdc2fffd2fe0b209a6f7cc9bfc4abd5d725897ca8f"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/meta.json",
+   "size": 2843,
+   "sha256": "be5cbc2c935bf66f02fe27655c8ad05da6508de7fa376395402173b33729e6f7"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/plate.obj",
+   "size": 67705,
+   "sha256": "c1bfb42538cd24724b6226767f304a24b9291ef8ca098de8b17556c703ff72c7"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/progress.tsv",
+   "size": 75,
+   "sha256": "2123f290372fe3f1810547150c9657f7b7156362ec4da96f92e99aa580af8876"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/run.log",
+   "size": 24512,
+   "sha256": "8e90c125ab7c26e07ef45be5b71027ddd1930346377f1042fb588521feb5bbd1"
+  },
+  {
+   "path": "s3d/m1_steel_chamber.fail1/tool.obj",
+   "size": 1133,
+   "sha256": "d6c4c3903883d609bc4189c38a1740271d2a5bb34c1cd51caa666304874a38b4"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "case": "cn_cord_two-sided",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-cn_16478495_2.out",
+  "job": "16478500",
+  "array_task": 2,
+  "node": "m9g-1-16",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:15:23Z",
+  "end_utc": "2026-12-17T10:13:59Z",
+  "exit": 0,
+  "wall_s": 3516.0
+ },
+ "command_lines": [
+  {
+   "file": "jobs/cases_cn.txt",
+   "line": "cn_cord_two-sided --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool cord --feed two-sided"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "finished",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/cn_cord_two-sided/force.tsv",
+   "size": 4470,
+   "sha256": "351d2d48ed4ca7bccbb28e6267f7ec464ec57ad310d66e0a03aa8958c8ebeda3"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/land.obj",
+   "size": 121024,
+   "sha256": "2725a712e106de3dad4a0e80ecd89526c794fb3b529d39d2982f3306fdd0690d"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/layer_00.npz",
+   "size": 42961,
+   "sha256": "5b6ebc24fb2a1ce9b3a353ae30218a2512aa1459f11e77851900512d7715bda5"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/layer_01.npz",
+   "size": 71594,
+   "sha256": "838cd27370a4043f5d3b26a37316c56529aae1ef6c572c0e74c1f1227e22205b"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/layer_02.npz",
+   "size": 98326,
+   "sha256": "81aaf1763e44232f72c324ba6ea59d2e91de7af6f12fb137ef8f5193aa5fc7ad"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/layers.tsv",
+   "size": 188,
+   "sha256": "e4cebb6347abd8f789b615ae973b43d07da2a421232976184f20c6dec0500099"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/meta.json",
+   "size": 2969,
+   "sha256": "7f2b9d87ee04589539392f9cb86c689f5de50b21d146a00df607fa3d35ae9d87"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/plate.obj",
+   "size": 11563,
+   "sha256": "cdcbb328e7c24c125dbbf7a10674afdc4a862c877d13b55a97e0e901cd35b137"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/progress.tsv",
+   "size": 336,
+   "sha256": "3da0cffda409150f608ae8058296637f93196a5d09f9f7fe0ab2caed2a5de6c4"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/run.log",
+   "size": 29308,
+   "sha256": "1c2de6bc9d9bc24a13342c2e9a37d03287e23c20be89fa809af6c9cd8e2b0ae6"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/wall.json",
+   "size": 135,
+   "sha256": "2c28d8815f83e5e57c88dbdefc7daf1963eee7649878687b46370d8871f4d17b"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0000.npz",
+   "size": 52229,
+   "sha256": "8156d430a16e3c623d042533793d26760331c04a9a1f0b273915e84c98f1b72a"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0001.npz",
+   "size": 52275,
+   "sha256": "2a9445563f88853f9e52830b5cc22fc5192e9da827e85e0c232c4c90bbbf84f6"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0002.npz",
+   "size": 52286,
+   "sha256": "e552bdff2b1fa252bb20f3f50781a55edb1352d00e44e5ca745b0542477f82cc"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0003.npz",
+   "size": 52303,
+   "sha256": "6cdf82f41296a25e190ac81c306a61c54939be980ba7a2b482f73f5ef6ed5b82"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0004.npz",
+   "size": 52283,
+   "sha256": "18150407cd369cc3e059b43a729a05d5e5208b2b2b334bdba6e246a03541aa62"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0005.npz",
+   "size": 52280,
+   "sha256": "5285efa48f43553d4ddcac4374d6df263683fc664bdb18d0eee2668fb460da3a"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0006.npz",
+   "size": 52268,
+   "sha256": "186bba752c3dab6f345243a704b3acbb87c12eee3fc894466a35c94da43f5524"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0007.npz",
+   "size": 52423,
+   "sha256": "9adc254fb509b54e44944767307865b33aad8327f80e2fdeb00fcff088497389"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0008.npz",
+   "size": 52373,
+   "sha256": "dd964da37fdaa4c30a221181899645ae466f3620b22ae9aa7499316691229ac5"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0009.npz",
+   "size": 52173,
+   "sha256": "f4b76f4055e779fef4a7fdb943ecc75472cde0b7b2389371c98a06dfa94392fd"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0010.npz",
+   "size": 52323,
+   "sha256": "c6a032462300f445ebfdce947b2d3cd2ffe3ef34cb2a50e940d8936b5c41ed10"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0011.npz",
+   "size": 52306,
+   "sha256": "5845e194c7dbd47d2c2378453b3754df4f4a59b65cca91b3d892ee8541e0ffa3"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0012.npz",
+   "size": 52300,
+   "sha256": "2b28e5c61d0cad5ef6722e1511f180e2314b5f735280323b54d1df2e9b2d5da6"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0013.npz",
+   "size": 52314,
+   "sha256": "5c7b8f6373352e0eb883778e759b64e84918f57ba88081e946e04a933b432d01"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0014.npz",
+   "size": 52288,
+   "sha256": "2da0f6de8d5ad4013cd67443a43ee864a1b1af72bd6608bdf8bce2eb7649f5df"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0015.npz",
+   "size": 52285,
+   "sha256": "ad1bf93edbcbc00cc1b36bb3ebfc593a08f22c2225d8426cb66003e4b33b81c4"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0016.npz",
+   "size": 52084,
+   "sha256": "246ba64c4a7825e2991d53d96703a4b6b66da6d53c9f96bf3890be835cf93b96"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0017.npz",
+   "size": 52139,
+   "sha256": "5e9c65d7cea04e9ca734c5a3556027273a82a9882adfe18eccdc86aa31363436"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0018.npz",
+   "size": 52142,
+   "sha256": "2c3fe6b219384a7f510f64cdc94d569051785dbcb1a0f946cb8e2527ccd018b4"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0019.npz",
+   "size": 52128,
+   "sha256": "6ec6972c531850f9b4a76c11fe9e4af7f102355bc093a699f37ad341c4ae64ea"
+  },
+  {
+   "path": "s3d/cn_cord_two-sided/frames/f_02_0020.npz",
+   "size": 52228,
+   "sha256": "479a2ef352377a95bdab1c9dae04a27714fdb98321ce18192be2985d4273587d"
+  }
+ ]
+}

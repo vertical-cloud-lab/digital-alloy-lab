@@ -1,0 +1,5 @@
+fl_d40_cord_sheet --bed d40 --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02 --tool cord --feed sheet
+fl_d40_cord_chamber --bed d40 --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02 --tool cord --feed chamber
+fl_d40_steel_sheet --bed d40 --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02 --tool steel --feed sheet
+fl_d40_cord_sheet_dz20 --bed d40 --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02 --tool cord --feed sheet --dz 20e-6
+fl_t3_cord_sheet --bed t3 --W 5e-4 --refine 5e-4 --layers 4 --frame-layers 0,3 --frame-dt 0.02 --tool cord --feed sheet

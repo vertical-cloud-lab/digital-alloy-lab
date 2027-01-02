@@ -1,0 +1,61 @@
+{
+ "case": "ft_cord_pile",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-ft_16478321_0.out",
+  "job": "16478322",
+  "array_task": 0,
+  "node": "m9g-1-14",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:06:44Z",
+  "end_utc": null,
+  "exit": 134,
+  "wall_s": 190.12
+ },
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/ft_cord_pile/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_cord_pile/land.obj",
+   "size": 80331,
+   "sha256": "7669707a2294bc681b7b9f737744ed91afb1f6a05e3ce19dda6d31b92a44fd2f"
+  },
+  {
+   "path": "s3d/ft_cord_pile/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_cord_pile/meta.json",
+   "size": 2792,
+   "sha256": "df3775c41e2e6ddf0d38f275cbc75060fe3dadbad6f335369fcf4511e92878d9"
+  },
+  {
+   "path": "s3d/ft_cord_pile/plate.obj",
+   "size": 20505,
+   "sha256": "a5657bd610e509f635f54b5e44197c4c32881d71a1ceac8f823bbc7272bceb4f"
+  },
+  {
+   "path": "s3d/ft_cord_pile/progress.tsv",
+   "size": 73,
+   "sha256": "8083d9034ce3a41d23a4839b1c40d8e27e293f697cfbc549ec182b958de94b57"
+  },
+  {
+   "path": "s3d/ft_cord_pile/run.log",
+   "size": 27790,
+   "sha256": "fb98daf865ef015187357662812ebb690ca6de2d6009f0b6260f2a56ad0a4202"
+  }
+ ]
+}

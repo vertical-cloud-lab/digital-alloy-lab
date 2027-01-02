@@ -90,6 +90,44 @@ def case_dir(name, smoke=False):
     return os.path.join(dc.WORK, "hopper", name + ("_smoke" if smoke else ""))
 
 
+def motion_table(c, mm):
+    """MuJoCo's table for the case (motor_mujoco.dem_motion). With f_hz and/or a_scale set (issue 502's frequency x
+    amplitude sweep), the motor's waveform at the case's voltage is time-warped to f_hz and scaled by a_scale about
+    its rest values: the slit's x and z vibration and the cord's x vibration are multiplied by a_scale, the cord's gap
+    about its rest gap (run() still keeps the cord g_min above the bed). The stage's speed is left alone."""
+    f_hz, a_sc = c.get("f_hz"), c.get("a_scale")
+    t_end = c["t_end"] + 0.01
+    if c["volts"] is None or not (f_hz or a_sc):
+        return mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None, t_end=t_end,
+                             t_stage=c.get("t_stage", 0.05), hopper=c["hopper"], pos=c.get("pos", "mid"),
+                             t_off=c.get("t_off"))
+    a_sc = float(a_sc or 1.0)
+    probe, _ = mm.dem_motion(fill=c["fill"], volts=c["volts"], motor=True, t_end=0.31, t_stage=c.get("t_stage", 0.05),
+                             hopper=c["hopper"], pos=c.get("pos", "mid"))
+    t = probe[:, 0]
+    sel = t > 0.15                                                       # the motor is up to speed by then
+    tt = np.linspace(t[sel][0], t[sel][-1], 2 ** 14)
+    sp = sum(np.abs(np.fft.rfft(np.interp(tt, t, probe[:, j]) - np.mean(probe[sel, j]))) for j in (2, 3))
+    fq = np.fft.rfftfreq(tt.size, tt[1] - tt[0])
+    band = (fq > 40.0) & (fq < 220.0)                                    # the motor's own speed (80-170 Hz, 6-12 V);
+    f0 = float(fq[band][np.argmax(sp[band])])                            # the Ø40's x has a strong 2nd harmonic
+    ratio = float(f_hz) / f0 if f_hz else 1.0
+    base, info = mm.dem_motion(fill=c["fill"], volts=c["volts"], motor=True, t_end=t_end * max(1.0, ratio) + 0.01,
+                               t_stage=c.get("t_stage", 0.05), hopper=c["hopper"], pos=c.get("pos", "mid"),
+                               t_off=c.get("t_off"))
+    tb = base[:, 0]
+    tn = tb[tb <= t_end + 1e-12]
+    out = np.empty((tn.size, base.shape[1]))
+    out[:, 0] = tn
+    out[:, 1] = np.interp(tn, tb, base[:, 1])
+    for j in (2, 3, 4):
+        out[:, j] = a_sc * np.interp(tn * ratio, tb, base[:, j])
+    g0 = base[0, 5]
+    out[:, 5] = g0 + a_sc * (np.interp(tn * ratio, tb, base[:, 5]) - g0)
+    info = dict(info, f_base_hz=f0, f_hz=f0 * ratio, a_scale=a_sc, warp="issue 502: MuJoCo waveform time-warped and scaled")
+    return out, info
+
+
 def prep(name, smoke=False):
     c = config(name, smoke)
     cdir = case_dir(name, smoke)
@@ -98,20 +136,18 @@ def prep(name, smoke=False):
     for z in (hd.Z_LIP, 0.5 * (hd.Z_LIP + z_top), z_top):           # one source of truth for the V
         assert abs(float(halfwidth(hop, slit, z)) - hd.inner_halfwidth(hop, slit, z)) < 1e-12
     import motor_mujoco as mm
-    tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None,
-                              t_end=c["t_end"] + 0.01, t_stage=c.get("t_stage", 0.05), hopper=hop,
-                              pos=c.get("pos", "mid"), t_off=c.get("t_off"))
+    tab, info = motion_table(c, mm)
     np.savetxt(os.path.join(cdir, "motion.csv"), tab, delimiter=",", fmt="%.7e")
     zs = np.linspace(hd.Z_LIP, z_top, 200)
     area = np.trapezoid(2 * halfwidth(hop, slit, zs), zs)
     n = int(area * W * 0.42 / dem.mean_volume(l))
-    d = dem.sample_diameters(n, l, seed=21)
+    d = dc.snap(dem.sample_diameters(n, l, seed=21), l)               # packed at the templates' sizes
     xr = float(halfwidth(hop, slit, z_top))
 
     def inside(P, r):
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         return ((z - r > hd.Z_LIP + 0.05e-3) & (np.abs(x) + r * 1.15 < halfwidth(hop, slit, z - r)) & (z + r < z_top)
-                & (y > r) & (y < W - r))
+                & (y > 1.001 * r) & (y < W - 1.001 * r))                     # clear of the mirror planes at the start
 
     t0 = time.time()
     pos, dia = dc.rsa_pack(inside, (-xr, xr, 0.0, W, hd.Z_LIP, z_top), d, seed=4, tries=40)
@@ -131,7 +167,7 @@ def prep(name, smoke=False):
     return cdir, meta
 
 
-def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=False):
+def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=False, refill_on=True):
     cdir = case_dir(name, smoke)
     if not os.path.exists(os.path.join(cdir, "init.npz")):
         prep(name, smoke)
@@ -199,6 +235,12 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     for fam in (F_STATIC, F_PLUG, F_OFF):
         solver.SetFamilyFixed(fam)
     solver.DisableContactBetweenFamilies(F_OFF, F_POWDER)
+    # The force model is written for contacts with powder. Wall-wall pairs (the wall meshes cross the mirror planes and
+    # touch the plug) give R* = 0 in it and NaN, which DEME 3.2 aborts on ("Non-finite rollingResistanceLength").
+    walls_f = (F_HOPPER, F_CORD, F_CLAMP, F_BED, F_STATIC, F_PLUG, F_OFF)
+    for i, fa in enumerate(walls_f):
+        for fb in walls_f[i:]:
+            solver.DisableContactBetweenFamilies(fa, fb)
     for gone, vx in ((F_GONE_B, -V), (F_GONE_F, V_GONE_F)):
         solver.SetFamilyPrescribedLinVel(gone, f"{vx:.6e}", "0", "0")
         solver.SetFamilyPrescribedAngVel(gone, "0", "0", "0")
@@ -219,7 +261,8 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     solver.SetTimeStepSize(dt)
     solver.SetGravitationalAcceleration([0, 0, -dem.G])
     solver.SetMaxVelocity(2.0)
-    solver.SetErrorOutVelocity(50.0)
+    debug = bool(os.environ.get("DEME_DEBUG_FAST"))    # report the fastest owners instead of aborting at 50 m/s
+    solver.SetErrorOutVelocity(1.0e4 if debug else 50.0)
     solver.SetExpandSafetyType("auto")
     solver.SetExpandSafetyAdder(0.2)                 # m/s: walls and vibration on top of the particles' own speed
     solver.SetErrorOutAvgContacts(200)
@@ -251,15 +294,16 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
         near = st["z"] > z_top - 2.5e-3
         hw = 0.8 * float(halfwidth(hop, slit, z_top - 1.2e-3))
         dsep = dem.D_HI * l * 1.02
-        ins = lambda P, r: (P[:, 1] >= 0) & (P[:, 1] <= W)           # noqa: E731
+        # centers at least dsep/2 from the mirror planes, so no sphere starts inside one (as first written, y was
+        # clipped after the packing, which pushed new spheres into their neighbors: a 113 m/s divergence at real size)
+        ins = lambda P, r: (P[:, 1] >= 0.51 * dsep) & (P[:, 1] <= W - 0.51 * dsep)           # noqa: E731
         P, _ = dc.rsa_pack(ins, (-hw, hw, 0.0, W, z_top - 1.6e-3, z_top + 0.4e-3), np.full(meta["n_add"], dsep),
                            seed=1000 + k, tries=40, fixed=(np.c_[st["x"], st["y"], st["z"]][near],
                                                          np.full(int(near.sum()), dsep)))
         if len(P) == 0:
             return 0
-        dnew = dc.refill_diameters(len(P), l, rng)
-        P[:, 1] = np.clip(P[:, 1], 0.5 * dnew, W - 0.5 * dnew)
-        nb = solver.AddClumps([templates[i] for i in dc.classify(dnew, edges)], P.tolist())
+        cnew = dc.classify(dc.refill_diameters(len(P), l, rng), edges)
+        nb = solver.AddClumps([templates[i] for i in cnew], P.tolist())
         nb.SetFamily(F_POWDER)
         solver.Update()
         return len(P)
@@ -298,6 +342,26 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     pg = open(os.path.join(cdir, "progress.tsv"), "w")
     pg.write("chunk\tsim_t\twall_s\tn_owners\tn_contacts\n")
     print(f"initialized in {t_init:.0f} s; settle {t_settle} s took {t_settle_wall:.0f} s", flush=True)
+    n_reports, n_first = 0, solver.GetNumOwners()
+
+    def report_fast(t, detail=True):
+        st = dc.owner_state(solver, {F_POWDER})
+        sp = np.sqrt(st["vx"] ** 2 + st["vy"] ** 2 + st["vz"] ** 2)
+        if sp.max() < 1.0:
+            return 0
+        fast = sp > 1.0
+        if not detail:
+            print(f"t {t:.5f}: {int(fast.sum())} above 1 m/s ({int((fast & (st['id'] - 1 >= n_first)).sum())} refilled), "
+                  f"max {sp.max():.3g} m/s", flush=True)
+            return 1
+        print(f"t {t:.5f}: {int((sp > 1.0).sum())} owners above 1 m/s; walls " + ", ".join(
+            f"{k} {np.round(np.asarray(tr.Pos()) * 1e3, 3).tolist()} mm v {np.round(np.asarray(tr.Vel()), 3).tolist()}"
+            for k, tr in trk.items()), flush=True)
+        for i in np.argsort(-sp)[:6]:
+            print(f"  owner {st['id'][i] - 1} fam {st['family'][i]} {'new' if st['id'][i] - 1 >= n_first else 'old'} "
+                  f"r {st['radius'][i] * 1e6:.1f} um at {np.round([st['x'][i] * 1e3, st['y'][i] * 1e3, st['z'][i] * 1e3], 3).tolist()} mm, "
+                  f"|v| {sp[i]:.3g}", flush=True)
+        return 1
     t2 = time.time()
     for k in range(n_chunks):
         for j in range(n_sub):
@@ -306,6 +370,8 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
                 drv.step(t, h)
             trk["bed"].SetVel([-col(1, t - t_settle + 0.5 * h), 0.0, 0.0])
             solver.DoDynamicsThenSync(h)
+            if debug and n_reports < 400:
+                n_reports += report_fast(t + h, detail=n_reports < 3)
         tt = t_settle + (k + 1) * CHUNK
         mb, mf = q["back"].GetValue(), q["front_exit"].GetValue()
         fam = np.asarray(solver.GetOwnerFamily(0, solver.GetNumOwners()), int)
@@ -319,7 +385,7 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
         prev_b, prev_f, n_gone_prev = mb, mf, n_gone
         if (k + 1) % n_dump == 0:
             dump(int(round(tt / dt)))
-        if q["top"].GetValue() / m_mean < 0.6 * meta["ntop_full"]:
+        if refill_on and q["top"].GetValue() / m_mean < 0.6 * meta["ntop_full"]:
             added += refill(k)
         pg.write(f"{k}\t{tt:.4f}\t{time.time() - t2:.1f}\t{solver.GetNumOwners()}\t{solver.GetNumContacts()}\n")
         pg.flush()
@@ -371,10 +437,11 @@ if __name__ == "__main__":
     ap.add_argument("--sub", type=float, default=1.0e-4, help="s between wall-velocity updates (default 0.1 ms)")
     ap.add_argument("--dump-every", type=float, default=0.005)
     ap.add_argument("--text-dumps", action="store_true", help="LAMMPS text dumps instead of npz (large)")
+    ap.add_argument("--no-refill", action="store_true", help="never top the hopper up")
     a = ap.parse_args()
     if a.cmd == "prep":
         prep(a.case, a.smoke)
     elif a.cmd == "run":
-        run(a.case, a.smoke, a.device, a.sub, a.dump_every, a.text_dumps)
+        run(a.case, a.smoke, a.device, a.sub, a.dump_every, a.text_dumps, not a.no_refill)
     else:
         post(a.case, a.smoke)

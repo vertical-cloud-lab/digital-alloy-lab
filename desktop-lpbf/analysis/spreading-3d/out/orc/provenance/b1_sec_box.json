@@ -1,0 +1,106 @@
+{
+ "case": "b1_sec_box",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-bench_16478128_0.out",
+  "job": "16478129",
+  "array_task": 0,
+  "node": "m9g-1-4",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:02:03Z",
+  "end_utc": "2026-12-17T09:04:58Z",
+  "exit": 0,
+  "wall_s": 174.86
+ },
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "finished",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/b1_sec_box/force.tsv",
+   "size": 599,
+   "sha256": "4fd90cc9741d0f1c077a3de66be5a558f04b2c2e2d381a388d3b77773c526a2f"
+  },
+  {
+   "path": "s3d/b1_sec_box/holder.obj",
+   "size": 1133,
+   "sha256": "f738bdaa17ad49ca92b848461037c0159e1caf46d17695a13d145b6b4ce4e369"
+  },
+  {
+   "path": "s3d/b1_sec_box/land.obj",
+   "size": 4613,
+   "sha256": "51d096345ae4f1d714f5a83c04bed5e9c1bc0f87772ce59227ce1a4d5d295263"
+  },
+  {
+   "path": "s3d/b1_sec_box/layers.tsv",
+   "size": 81,
+   "sha256": "1a1437c1123e3bc1d7783045534db24ecc77c983ddfc8dd1b8b47ead02c31ea4"
+  },
+  {
+   "path": "s3d/b1_sec_box/meta.json",
+   "size": 2739,
+   "sha256": "fb6f5e8b8cf8a996b8ed3a0016f1a7252d8d65c8a4ff106fbabedec1b48af82b"
+  },
+  {
+   "path": "s3d/b1_sec_box/plate.obj",
+   "size": 1137,
+   "sha256": "31409cbf528c55fa4c15f71142b13dca20d92a11d772a885ddb0f5e0796eec83"
+  },
+  {
+   "path": "s3d/b1_sec_box/progress.tsv",
+   "size": 74,
+   "sha256": "746fe16b4b78fad96db537b6d2badfac2d594329facad0fe3bcead9b516eb4ff"
+  },
+  {
+   "path": "s3d/b1_sec_box/run.log",
+   "size": 20893,
+   "sha256": "f5732c99034fd533c12023299c34e276fe79da6c8b56bcf32a74b49ce4ffb079"
+  },
+  {
+   "path": "s3d/b1_sec_box/wall.json",
+   "size": 228,
+   "sha256": "a24227c0411a784e84b7ed27ee46726022aea66b98e14ec121becdd4362f0fbe"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0000.npz",
+   "size": 134054,
+   "sha256": "473ee49493bdedae41b05b8ef121bbeb4ff524952e0bf5a65acb7899ec5169ba"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0001.npz",
+   "size": 134209,
+   "sha256": "502839b6ae1d6e7529afaff0a969ac8edb0cb0fd8ebf085055cf0c5b33a7934e"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0002.npz",
+   "size": 134220,
+   "sha256": "0ae5f0286cd8dd4541e8bf5c7da32d5cac02d305c803f8b0779c01a47d600f48"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0003.npz",
+   "size": 134188,
+   "sha256": "6c94da4b8f9c6a4e71ce44de4ebbbbd6bad4c2c530fc95be8b06cf8e77f96f2a"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0004.npz",
+   "size": 134133,
+   "sha256": "1f19263ddf7e8b11195eb25e8b9d1007403c1fb1f70d4afe3d16d456609f7e00"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0005.npz",
+   "size": 134250,
+   "sha256": "1d31b2a4a254706e5af502c362ea740dfe7a5b9094bfa0c1b7008f9b1259eab1"
+  },
+  {
+   "path": "s3d/b1_sec_box/frames/f_00_0006.npz",
+   "size": 134184,
+   "sha256": "50c11f02101c92a97c15b4b03cb31fb77bdcdba3f9b38e0702fe2f75206d915a"
+  }
+ ]
+}

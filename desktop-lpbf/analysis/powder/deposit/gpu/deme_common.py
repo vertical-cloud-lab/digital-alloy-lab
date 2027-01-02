@@ -35,9 +35,10 @@ WORK = os.environ.get("DEME_WORK", os.path.join(os.environ.get("DEPOSIT_WORK", "
 
 # ------------------------------------------------------------------ contact law ----------------------------------
 PAIR_PROPS = ("p_E", "p_Kt", "p_eta", "p_xt", "p_mu", "p_g", "p_kr", "p_gr", "p_mur")
-MAT_PROPS = ("p_Rw",)
+MAT_PROPS = ("p_Rw", "p_dcap")
 WILDCARDS = ("ht_x", "ht_y", "ht_z", "hr_x", "hr_y", "hr_z", "h_tw", "jtouch")
 
+ROLL_CAP = None        # off: LAMMPS's kr and gr. A number caps them at that fraction of the explicit limit (JKR_MODEL)
 JKR_MODEL = r"""
 // LAMMPS 2025 granular: jkr + damping viscoelastic + tangential mindlin + rolling sds + twisting marshall
 // (see deme_common.py). Pairwise: p_E (E_mix), p_Kt (8 G_mix), p_eta (eta_n0), p_xt, p_mu, p_g (LAMMPS gamma =
@@ -57,7 +58,18 @@ JKR_MODEL = r"""
     } else {
         Reff = fmaxf(rA, rB);
     }
-    const float delta = (float)overlapDepth;
+    float delta = (float)overlapDepth;
+    {
+        // p_dcap (per material, 0 = off): the overlap the force sees is capped at p_dcap x the sphere's radius. Set on
+        // a compliant or round tool (issue 502: FT-1's silicone cord, the roller) riding on a rigid land: a sphere
+        // wedged under it then passes under at a bounded force, as it would under silicone, instead of being crushed
+        // (a kinematic, rigid cord crushes it and DEME aborts, #346 item 6).
+        const float cap = fmaxf(p_dcap[bodyAMatType], p_dcap[bodyBMatType]);
+        if (cap > 0.f) {
+            const float rp = wallA ? BRadius : ARadius;
+            delta = fminf(delta, cap * rp);
+        }
+    }
     // LAMMPS GranSubModNormalJKR::touch(): once touching, held until the pull-off distance
     const float dpull = (gco > 0.f) ? 1.2277228507842888f * cbrtf(Reff * gco * gco / (Emx * Emx)) : 0.f;
     const bool touching = (delta > 0.f) || (jtouch > 0.5f && delta > -dpull);
@@ -134,8 +146,16 @@ JKR_MODEL = r"""
         // SDS rolling
         const float3 relrot = wA - wB;
         const float3 vrl = Reff * cross(relrot, n);
-        const float kr = p_kr[bodyAMatType][bodyBMatType];
-        const float gr = p_gr[bodyAMatType][bodyBMatType];
+        // Optional cap (off unless DEME_ROLL_CAP is set): the explicit step follows the rolling spring and damper only
+        // while kr R*^2 dt^2 / I and gr R*^2 dt / I stay well under 1 (I: the pair's reduced moment of inertia).
+        // LAMMPS's single kr and gr, set for a D50 pair, give 1.3 and 1.8 for a 20 um sphere on a wall at dt = 0.2 t_R.
+        // Capped, D50 and larger spheres keep LAMMPS's values and the Coulomb cap mu_r F_ncrit is untouched. It did not
+        // stop the aborts it was written for (a squeezed pile; ORC, 2026-12-12), so the runs leave it off.
+        const float invI = (wallA ? 0.f : 2.5f / (AOwnerMass * ARadius * ARadius)) +
+                           (wallB ? 0.f : 2.5f / (BOwnerMass * BRadius * BRadius));
+        const float rr = fmaxf(Reff * Reff * invI, 1e-30f);
+        const float kr = fminf(p_kr[bodyAMatType][bodyBMatType], ROLL_CAP / (rr * ts * ts));
+        const float gr = fminf(p_gr[bodyAMatType][bodyBMatType], ROLL_CAP / (rr * ts));
         const float Frcrit = p_mur[bodyAMatType][bodyBMatType] * Fncrit;
         float3 hr = make_float3(hr_x, hr_y, hr_z);
         {
@@ -175,6 +195,7 @@ JKR_MODEL = r"""
             Mt = -Mtcrit * sg;
         }
         tq = tq + Mt * n;
+        //NANCHECK
         A_only_torque = A_only_torque + tq;
         B_only_torque = B_only_torque - tq;
 
@@ -240,23 +261,42 @@ def jkr_check(Emix, gam, R, delta):
 
 
 # ------------------------------------------------------------------ materials ------------------------------------
-def material_table(models, radii=None):
+def material_table(models, radii=None, caps=None):
     """models: {name: dem.model() string}; the first is the powder (powder-powder), each other one the powder's
-    contact with that wall. radii: {name: wall radius of curvature} (0 = flat). Returns {name: {prop: value}}."""
+    contact with that wall. radii: {name: wall radius of curvature} (0 = flat). caps: {name: overlap cap as a fraction
+    of the sphere's radius} (0 = none; JKR_MODEL's p_dcap). Returns {name: {prop: value}}."""
     radii = radii or {}
+    caps = caps or {}
     out = {}
     for k, s in models.items():
         d = lammps_terms(s)
         d["p_Rw"] = float(radii.get(k, 0.0))
+        d["p_dcap"] = float(caps.get(k, 0.0))
         out[k] = d
     return out
+
+
+NANCHECK = r"""
+        if (!(isfinite(force.x) && isfinite(force.y) && isfinite(force.z) && isfinite(tq.x) && isfinite(tq.y) && isfinite(tq.z))) {
+            printf("NANCHECK d=%g R=%g g=%g E=%g a=%g Fne=%g Fnc=%g vnn=%g kt=%g dampn=%g fs=%g %g %g fr=%g %g %g Mt=%g ktw=%g htw=%g mA=%g mB=%g rA=%g rB=%g wA=%d wB=%d n=%g %g %g wA=%g %g %g\n",
+                   delta, Reff, gco, Emx, a, Fne, Fncrit, vnn, kt, dampn, fs.x, fs.y, fs.z, fr.x, fr.y, fr.z, Mt, ktw, h_tw,
+                   AOwnerMass, BOwnerMass, ARadius, BRadius, (int)wallA, (int)wallB, n.x, n.y, n.z, wA.x, wA.y, wA.z);
+        }
+"""
 
 
 def make_solver(device_ids=(0,), verbosity="INFO"):
     import deme
     solver = deme.DEMSolver(list(device_ids))
     solver.SetVerbosity(verbosity)
-    model = solver.DefineContactForceModel(JKR_MODEL)
+    # DEME 3.2 with its mass properties and clump templates compiled into the kernels gives non-finite velocities for
+    # these 1e-11 kg spheres as soon as real contacts form (checked on ORC, 2026-12-12); read from memory, they run
+    solver.DisableJitifyMassProperties()
+    solver.DisableJitifyClumpTemplates()
+    src = JKR_MODEL.replace("        //NANCHECK\n", NANCHECK if os.environ.get("DEME_NANCHECK") else "")
+    cap = os.environ.get("DEME_ROLL_CAP", ROLL_CAP)                    # e.g. DEME_ROLL_CAP=0.15
+    src = src.replace("ROLL_CAP", "1e30f" if cap in (None, "", "none") else f"{float(cap):.6g}f")
+    model = solver.DefineContactForceModel(src)
     model.SetMustHaveMatProp(set(PAIR_PROPS + MAT_PROPS))
     model.SetMustPairwiseMatProp(set(PAIR_PROPS))
     model.SetPerContactWildcards(set(WILDCARDS))
@@ -284,6 +324,13 @@ def size_classes(l=1.0, nbins=48):
 
 def classify(d, edges):
     return np.clip(np.searchsorted(edges, d, side="right") - 1, 0, len(edges) - 2)
+
+
+def snap(d, l=1.0):
+    """Diameters -> their size class's diameter (the DEME template's). Pack with these, so that no two spheres overlap
+    once they take their template's size (DEME 3.2 aborts on spheres that overlap at the start)."""
+    centers, edges = size_classes(l)
+    return centers[classify(np.asarray(d, float), edges)]
 
 
 def sphere_templates(solver, material, centers):
@@ -354,7 +401,9 @@ def rsa_pack(inside, bounds, d, seed=3, tries=40, batch=20000, kmax=24, fixed=No
 
     def hits(q, r, idx, Pt, Rt):
         qf = (q - lo).astype(np.float32)
-        lim = (r.astype(np.float32)[:, None] + Rt[idx]) * np.float32(0.9999)
+        # a gap of 1e-3 of the radii: DEME 3.2 aborts on spheres that overlap when it starts ("Non-finite
+        # rollingResistanceLength"), so the packer must leave none, even after the float32 rounding here
+        lim = (r.astype(np.float32)[:, None] + Rt[idx]) * np.float32(1.001)
         dx = qf[:, 0:1] - Pt[idx, 0]
         s = dx * dx
         dx = qf[:, 1:2] - Pt[idx, 1]

@@ -1,0 +1,101 @@
+{
+ "case": "b3_sec_cadcord",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-bench_16478128_2.out",
+  "job": "16478131",
+  "array_task": 2,
+  "node": "m9g-1-10",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:01:58Z",
+  "end_utc": "2026-12-17T09:03:51Z",
+  "exit": 0,
+  "wall_s": 113.01
+ },
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "finished",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/b3_sec_cadcord/force.tsv",
+   "size": 589,
+   "sha256": "1cc180321d019118308bc44cf532ea1f6439e7d4248d4f6b0cec09fc3435e86e"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/land.obj",
+   "size": 87201,
+   "sha256": "24e7af6a8e3a74ef43320d43746173eaf4249b983208d66bb20572532ea93286"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/layers.tsv",
+   "size": 81,
+   "sha256": "1a1437c1123e3bc1d7783045534db24ecc77c983ddfc8dd1b8b47ead02c31ea4"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/meta.json",
+   "size": 2745,
+   "sha256": "927b1ee411247b30d5058655e4de110adfe515e528759a0ce93d9b58bd3db0b8"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/plate.obj",
+   "size": 57065,
+   "sha256": "48fb3193285293739f8b470d71dbdcdbb32a49d13e056d332bfa2ed0662d90b2"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/progress.tsv",
+   "size": 73,
+   "sha256": "18d4dce2aef300721a18404ea78009371295c87cc84f62ccb70528d999ca92d4"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/run.log",
+   "size": 17581,
+   "sha256": "a6bab92e1fe4972a961933507af7ad5ac09cf5b881057ccab4621b6b5bb1f7f8"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/wall.json",
+   "size": 227,
+   "sha256": "cc8f1cb6622ed6b7fb83d7d5f0ae621d021734fc0f77ee80a4f914851c6a512e"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0000.npz",
+   "size": 134070,
+   "sha256": "956c110fe79c7793529ae290bddb58fae9586331b590e402a1e5d350ef5b1cfb"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0001.npz",
+   "size": 134229,
+   "sha256": "afe6bc82a0270dbcf37fcb35f8d1cb25ff83db0accab298d3d5b87098aaef62c"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0002.npz",
+   "size": 134267,
+   "sha256": "cbfe18a8714372e130cf563f08be50a9f80e203d837afe67c95b8e10ceb7602e"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0003.npz",
+   "size": 134235,
+   "sha256": "28e370257ced99bae587a2ab461ded464ac35d0b9a5b68b6a9c6bde3df5d76cb"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0004.npz",
+   "size": 134223,
+   "sha256": "651d5a89988005219ec3484d7496fe750302e33ce34684f3f57092d6cab48672"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0005.npz",
+   "size": 134290,
+   "sha256": "1a2d31e37924493d96e34b017c0af803ab6fdf1dc78179faf4417759073f19ef"
+  },
+  {
+   "path": "s3d/b3_sec_cadcord/frames/f_00_0006.npz",
+   "size": 134181,
+   "sha256": "0a6bb07c2afa644ec8d7a32c8f95d0fd84339d5e7d4ee5bbe5d0ff43c86436ba"
+  }
+ ]
+}

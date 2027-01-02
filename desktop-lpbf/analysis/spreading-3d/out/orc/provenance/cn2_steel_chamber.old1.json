@@ -1,0 +1,76 @@
+{
+ "case": "cn2_steel_chamber.old1",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-cn2-step2.out",
+  "job": "16478292",
+  "array_task": 0,
+  "node": "m9g-2-5",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:43:59Z",
+  "end_utc": "2026-12-17T12:31:08Z",
+  "exit": 0,
+  "wall_s": 10028.34
+ },
+ "command_lines": [
+  {
+   "file": "jobs/cases_cn2.txt",
+   "line": "cn2_steel_chamber --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool steel --feed chamber"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "superseded",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/cn2_steel_chamber.old1/floor.obj",
+   "size": 1145,
+   "sha256": "a265a01aea4940c5528102fa056b287e30cdeb45740c93931ce5bf809b1bf32c"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/land.obj",
+   "size": 80436,
+   "sha256": "aa6a70a67c22463c939b9c8d9f55c9f068715196b55840e009d63a3c0a40ef86"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/meta.json",
+   "size": 2955,
+   "sha256": "914f586e5e5f261b002b9d21add44326dfd27f8b2c03cc02a66110e2b7317013"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/plate.obj",
+   "size": 11563,
+   "sha256": "cdcbb328e7c24c125dbbf7a10674afdc4a862c877d13b55a97e0e901cd35b137"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/progress.tsv",
+   "size": 163,
+   "sha256": "32e21ae69d978402d378839ed44263aef66739a27263cf6f3c79abf66608e681"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/run.log",
+   "size": 23430,
+   "sha256": "c653cf49d863b16bc46a01e912b823164f5e1c6b75171a5a53c04140b05c7842"
+  },
+  {
+   "path": "s3d/cn2_steel_chamber.old1/tool.obj",
+   "size": 1133,
+   "sha256": "ffe50845b28dd2547fc5093060c411267e471ca72ebb823668c5bcb9035a09cd"
+  }
+ ]
+}

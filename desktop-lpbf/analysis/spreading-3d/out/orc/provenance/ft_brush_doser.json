@@ -1,0 +1,61 @@
+{
+ "case": "ft_brush_doser",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": null,
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/ft_brush_doser/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_brush_doser/holder.obj",
+   "size": 1133,
+   "sha256": "bd28b5514067c986676d06744fb69c004fe24affb6d98540aa0236d9b7dabc50"
+  },
+  {
+   "path": "s3d/ft_brush_doser/land.obj",
+   "size": 71155,
+   "sha256": "2397ca33b2a903b6f8f6c57362c885625cf9d6f3393b89793055b18a1dc4ffb1"
+  },
+  {
+   "path": "s3d/ft_brush_doser/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_brush_doser/meta.json",
+   "size": 2790,
+   "sha256": "01ec8fec2415f88bef92e4dc1258940f46b80b8491af09623d4a5a67fcff60d4"
+  },
+  {
+   "path": "s3d/ft_brush_doser/plate.obj",
+   "size": 20505,
+   "sha256": "a5657bd610e509f635f54b5e44197c4c32881d71a1ceac8f823bbc7272bceb4f"
+  },
+  {
+   "path": "s3d/ft_brush_doser/progress.tsv",
+   "size": 73,
+   "sha256": "95deb87e92ea705d3055ff8ac112fbe768be85b114c189a3061d080d85c2102e"
+  },
+  {
+   "path": "s3d/ft_brush_doser/run.log",
+   "size": 23366,
+   "sha256": "b711b4cbef1de249954d464a056e05dce81099004bcd6c77faeba0010c76b34a"
+  },
+  {
+   "path": "s3d/ft_brush_doser/tool.obj",
+   "size": 101385,
+   "sha256": "f3b88e9541ed0b01ee19008f5594776ed15882c7460c6f8d710566f49d76df4a"
+  }
+ ]
+}

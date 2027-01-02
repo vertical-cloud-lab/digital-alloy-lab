@@ -1,0 +1,61 @@
+{
+ "case": "ft_rubber_chamber",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": null,
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/ft_rubber_chamber/floor.obj",
+   "size": 1145,
+   "sha256": "948c1902046908a4f47548d289c091ce50265c228be7f3e142fafe8bd56de44e"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/land.obj",
+   "size": 83493,
+   "sha256": "a682e06a2998d01abf88b9eba7189f51775ee190207bfc369ffd32213b302ffe"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/meta.json",
+   "size": 2828,
+   "sha256": "51d01b9a938e5a3ed7238b35ad97874750e69271c816da9da83802e2baf553e7"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/plate.obj",
+   "size": 20505,
+   "sha256": "a5657bd610e509f635f54b5e44197c4c32881d71a1ceac8f823bbc7272bceb4f"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/progress.tsv",
+   "size": 74,
+   "sha256": "4c0071176b08ed7a3f0c3897375eab1c8e067a08a2e3f63f368af90944d14424"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/run.log",
+   "size": 27406,
+   "sha256": "9fb8278126a19cfccc7f0272c3c6af4cb20be4ddc272833977c24e9b1ef960bc"
+  },
+  {
+   "path": "s3d/ft_rubber_chamber/tool.obj",
+   "size": 1133,
+   "sha256": "3fcb64d3e63fc44be69620ce53d6af044d58d26f6ce6390acfede69a06b1d109"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+layer	phase	sim_t	wall_s	n_owners	n_contacts
+0	chamber_settle_start	0.00000	23.5	11415	0
+0	chamber_frozen	0.03000	261.6	11415	82283
+0	chamber_primed	0.03636	307.6	11415	45206
+0	dosed	0.03636	307.6	11415	45206
+0	stroke	0.20346	1551.4	11415	68609
+0	done	0.21346	1620.6	11415	40995

@@ -1,0 +1,76 @@
+{
+ "case": "cn2_cord_chamber",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-cn2-step2.out",
+  "job": "16478292",
+  "array_task": 0,
+  "node": "m9g-2-5",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:43:59Z",
+  "end_utc": "2026-12-17T12:31:08Z",
+  "exit": 134,
+  "wall_s": 1644.21
+ },
+ "command_lines": [
+  {
+   "file": "jobs/cases_cn2.txt",
+   "line": "cn2_cord_chamber --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool cord --feed chamber"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/cn2_cord_chamber/floor.obj",
+   "size": 1145,
+   "sha256": "bff1e39f40de3ea8fd46cb2aacbf5c4190194623fd5e6bc756163952cd25ad0b"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/force.tsv",
+   "size": 1229,
+   "sha256": "a3c8b1b19cf1dc99a582152957c693c749cc68f8b028c4fdaca6db971687e720"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/land.obj",
+   "size": 96537,
+   "sha256": "54df81fa293d6135498ac02d4c8a183983110cdf9edf16d544558f3862b9d44a"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/layer_00.npz",
+   "size": 200002,
+   "sha256": "a867b907a94f31e2e11cbb2231488f8e1226d4d82868eacd3d830e759481c9bf"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/layers.tsv",
+   "size": 117,
+   "sha256": "0ba8ccb8bdaa7857d57ac346fa84a7ecdfca36989db6abf8f62171ce8179d360"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/meta.json",
+   "size": 2979,
+   "sha256": "1fa156ad76757d3ebf6da1b1817aa9d46bb5c638b947fb29294f873110213e63"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/plate.obj",
+   "size": 11563,
+   "sha256": "cdcbb328e7c24c125dbbf7a10674afdc4a862c877d13b55a97e0e901cd35b137"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/progress.tsv",
+   "size": 279,
+   "sha256": "6a16051985ac2e25c02b2010594ffc229de57b5e521f78804246ab7b4428300f"
+  },
+  {
+   "path": "s3d/cn2_cord_chamber/run.log",
+   "size": 24896,
+   "sha256": "9402c1d9af93d9ee12186fc1d3ed67120db7b72e11a9a7f02483614d9ffc3a48"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+m1_cord_sheet_dz20 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --dz 20e-6 --dt-fac 0.1
+m1_roller_sheet --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed sheet --dt-fac 0.1
+m1_roller_pile --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed pile --dt-fac 0.1
+m1_roller_doser --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed doser --dt-fac 0.1
+m1_roller_sheet_dz20 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed sheet --dz 20e-6 --dt-fac 0.1
+m1_cord_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed chamber --dt-fac 0.1
+m1_roller_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed chamber --dt-fac 0.1
+m1_cord_chamber_g2 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed chamber --gamma-w 2 --dt-fac 0.1
+fl_d40_cord_chamber --bed d40 --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02 --tool cord --feed chamber --dt-fac 0.1
+x_cord_sheet_E25 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --E 2.5e7 --layers 3 --frame-layers 2 --dt-fac 0.1

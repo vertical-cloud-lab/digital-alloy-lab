@@ -1,0 +1,4 @@
+layer	n_added	n_purged_ovf	n_purged_gap	n_frozen_total	n_thrown_max	t_sim	wall_s
+0	1583	137	221	552	0	0.22060	694.8
+1	1583	212	216	552	0	0.44120	2166.9
+2	1583	200	243	552	4	0.66180	3513.7

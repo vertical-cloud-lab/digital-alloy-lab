@@ -1,0 +1,731 @@
+{
+ "case": "m1_cord_pile",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-m1_16478496_1.out",
+  "job": "16478504",
+  "array_task": 1,
+  "node": "m9g-2-2",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:15:23Z",
+  "end_utc": "2026-12-17T16:02:14Z",
+  "exit": 0,
+  "wall_s": 24410.82
+ },
+ "command_lines": [
+  {
+   "file": "jobs/cases_m1.txt",
+   "line": "m1_cord_pile --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed pile"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "finished",
+ "written_utc": "2026-12-18T00:14:23Z",
+ "files": [
+  {
+   "path": "s3d/m1_cord_pile/force.tsv",
+   "size": 43424,
+   "sha256": "6412b10370ff07157bb2bab53fdca1cab8107f9991224ee2e75a5e9dbbf8a167"
+  },
+  {
+   "path": "s3d/m1_cord_pile/land.obj",
+   "size": 112486,
+   "sha256": "ab4b91b5c35e73805be0051e6dbd781d779fb65275766b0f41579e8ac213f67b"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_00.npz",
+   "size": 481408,
+   "sha256": "15db2915b5b0596a639e03c6a3f34bf76d08833d2758301d0908903e9233017d"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_01.npz",
+   "size": 691235,
+   "sha256": "8c1f19fc01e4c32d5b7c915aba01e2529f0456b8ddc8257630bcc4e2e031bfa0"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_02.npz",
+   "size": 813736,
+   "sha256": "1fe86c590bc937e1fb6de32f2e406e63286ee976109af191b4fcadca9e77d70c"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_03.npz",
+   "size": 922925,
+   "sha256": "9b498e181c3e00c19748c8abdd55f8193c993505b8a138cf51f23d7acb626151"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_04.npz",
+   "size": 1074481,
+   "sha256": "5b877a94bcbe84e1a0b56ee9929aaf3465dccecd3b4570addc2d9d491050b781"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_05.npz",
+   "size": 1242725,
+   "sha256": "346d785f70e892f11d7c8ba56394c964082389efd36319573a2e1007054252be"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_06.npz",
+   "size": 1446004,
+   "sha256": "1f2817b8da7e069f993d1a4bae0a9d43cc664b429e6314bfbf284ae6d13b16de"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_07.npz",
+   "size": 1636520,
+   "sha256": "1969bfc5de62bf30f91b8eee785a6fd435606aade58e5f6e2da0c6593c0cdb36"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_08.npz",
+   "size": 1780728,
+   "sha256": "0a16763496bf0853741578097f55522fa7013190d795ea061aef59d1d7c1065a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layer_09.npz",
+   "size": 1898456,
+   "sha256": "602750f8245341fc0879dece2dd48e359a27598754d151d0bcf48ae9aee40424"
+  },
+  {
+   "path": "s3d/m1_cord_pile/layers.tsv",
+   "size": 485,
+   "sha256": "3dbc094f744f1357449627c4cf954153151def9b6bd3cf816faa934d0497da90"
+  },
+  {
+   "path": "s3d/m1_cord_pile/meta.json",
+   "size": 2802,
+   "sha256": "ec13fd49cdfa0ec30de3b51ac5a8dc59dab64b8b9824609277c712f794f61fff"
+  },
+  {
+   "path": "s3d/m1_cord_pile/plate.obj",
+   "size": 67705,
+   "sha256": "c1bfb42538cd24724b6226767f304a24b9291ef8ca098de8b17556c703ff72c7"
+  },
+  {
+   "path": "s3d/m1_cord_pile/progress.tsv",
+   "size": 1129,
+   "sha256": "8b0f0c76f5da07f0283e6e98e35089cfdf55cd034d9dc359bdbdb5646ec1037b"
+  },
+  {
+   "path": "s3d/m1_cord_pile/run.log",
+   "size": 34073,
+   "sha256": "71b5ab5c482adebc642c21d312da25f449c01b7d743a0ebf0b3f890220b798f3"
+  },
+  {
+   "path": "s3d/m1_cord_pile/wall.json",
+   "size": 134,
+   "sha256": "9c19e1fe629e07a44a4254d0c9d7d0be8f7234a8e0a3219263808bc821975ad2"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0000.npz",
+   "size": 265074,
+   "sha256": "71fb71f04851e007e95b7eebc912cb64f4d414350a8054f86eab5b348d44a64a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0001.npz",
+   "size": 265094,
+   "sha256": "efa0272e5739e52fd8089445abfd97b3a0577f2bca0397ada9d6fa76458e7ec8"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0002.npz",
+   "size": 265029,
+   "sha256": "25bc7aada2c2b5ad8ec9841b381888d7154a47918cbf9061010c8d81cac14396"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0003.npz",
+   "size": 265042,
+   "sha256": "c1cc7894c04ab2fbef273b964aff2c8f23316e4b3fb95aa1663d172fd43d65ee"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0004.npz",
+   "size": 265004,
+   "sha256": "a86dfda26e5809faf3461f1c686dc10874b2115178b9327a69d21682d57db4fb"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0005.npz",
+   "size": 265758,
+   "sha256": "1a557f81885f44551b05a7fbf74470121dbbf3037eb832a4343e9b7d07189f09"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0006.npz",
+   "size": 266218,
+   "sha256": "ef3c61ead2ebeb411efefb1a822e388948a6467462d961af535a0dab97329a17"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0007.npz",
+   "size": 266864,
+   "sha256": "0c14eaf5e98d12fde79cb5a083d0b24591f33e235a894701b9298acf04c23392"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0008.npz",
+   "size": 268113,
+   "sha256": "ef5ee8aae430914bdf7e4ac9dd452cf93c5ea5f7b7a40715a6c045da477d4d28"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0009.npz",
+   "size": 269957,
+   "sha256": "687be9a3b42531d7f522e22abd89144d3765e645bbf942eec67d26f8e2329671"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0010.npz",
+   "size": 270611,
+   "sha256": "e5910dd016a222fa7662769ce225e2c683b4329bcbe13208710fda5ef80e74ab"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0011.npz",
+   "size": 269480,
+   "sha256": "529748aed90e6c9508bd1bdc7a506dd5e9bfc97d88d700c16f216e4e80a600b3"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0012.npz",
+   "size": 267953,
+   "sha256": "392711310bfda938f5091f7c138a476e5e2d659b7163f311408254a820c839cd"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0013.npz",
+   "size": 267059,
+   "sha256": "aeb5e918d11dde73a592969fb0e3910762332ace278a8c8c64fc03e8d3c81459"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0014.npz",
+   "size": 267472,
+   "sha256": "4982fd87fae05c2bce2366a2ff38c8ee1a79a34c437969477cd572c435139177"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0015.npz",
+   "size": 267396,
+   "sha256": "a7bd7ba8175a0589729b70f8dcc057247243be29c6709c61270e01014aa3806b"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0016.npz",
+   "size": 266664,
+   "sha256": "57d637841577fbb51e82af27764a9161dc445a56823dcdcc6d996574937c6b00"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0017.npz",
+   "size": 266059,
+   "sha256": "380f9b5a28f956994c16b1b93f6c4935de51859e65a2da11c6ac976da8899cc9"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0018.npz",
+   "size": 266002,
+   "sha256": "76df2960e3838b0f4bf51b206af0f8d6eaf60e0321d2404fb2f22a86afea4945"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0019.npz",
+   "size": 266052,
+   "sha256": "ba251baf5a7cc54afccf1156ba21fda8a9e1b39321247223296ef4d80a8ee28f"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0020.npz",
+   "size": 265726,
+   "sha256": "0a840832208e9fe740f2fa30f62fef7d6e68c843ab16d8916e10db2887d309b4"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0021.npz",
+   "size": 265434,
+   "sha256": "4a3ca6dd528a658314b59edf48471a7a110b47af43c336d7764709ceab8d12cf"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0022.npz",
+   "size": 265417,
+   "sha256": "fbfd761dd128d317239b9a654803ae4c9bb41b528f25be27ab7cdd620ff7e67d"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0023.npz",
+   "size": 265514,
+   "sha256": "ad5727de43f317a9d54c11eb498f2a383a5add24a040eca3ebf892b139215151"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0024.npz",
+   "size": 265530,
+   "sha256": "cddeb5d447b5b4a3a4330cee1042b701a96abb6f109931bdc5fa7fe759054cce"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0025.npz",
+   "size": 265567,
+   "sha256": "56aa885252a958e5e54e44c2e47a09813c9724295e4c778ef203542235177282"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0026.npz",
+   "size": 265675,
+   "sha256": "e2bcac1944557e3258d6c8148d2ddbee7a7e563d18c90021b057e2a2e76b8baf"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0027.npz",
+   "size": 265764,
+   "sha256": "46422ad53da8745cbaf5891790557ba57af8843863a279975c99f107c14a8f6d"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0028.npz",
+   "size": 265883,
+   "sha256": "3fcddb66b5d9147e25f4b0312422165043350583bf3a5c7a49e5e12b17e07caa"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0029.npz",
+   "size": 266545,
+   "sha256": "b9f06b1333551e0da5f05273767a7828ab2b8756e5de42e6f171158a23b4eee8"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0030.npz",
+   "size": 266602,
+   "sha256": "f68df1530b2d69c56e003710121cdae642769a68029f74f8d33f0061c35dab1b"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0031.npz",
+   "size": 266327,
+   "sha256": "bf5fd80d1d18891be7e5b040e7ac9ce8198c5aacfb06d8be34b6681c4aebfc90"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0032.npz",
+   "size": 266178,
+   "sha256": "f15e8c77a86772b58923a6d0a50acc8214c422949e494385ebaa9b18a562eefd"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0033.npz",
+   "size": 266298,
+   "sha256": "9d6a25e36b4065763a23f4789591feaaf6f893cc588021432f1e93e38334fa37"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0034.npz",
+   "size": 266341,
+   "sha256": "77497560ef6cf4d30f773833b1ce0b70e7412369fb67580bd00fe273c9a49d08"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0035.npz",
+   "size": 266538,
+   "sha256": "4822db98309fa88b854024ac0a7c108d68611d3d3d9fa1e9698a6e7be267654f"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0036.npz",
+   "size": 266648,
+   "sha256": "d30871d1ec8bdaf10d385687613f59738a6272368b8406dafc7b5985c990da4d"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0037.npz",
+   "size": 266539,
+   "sha256": "921b58efc19bad610f064775911140d3142adb49fe36efa3f5a278fb8f2fbd6a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0038.npz",
+   "size": 266328,
+   "sha256": "264e67fbf62e577ed770f79b0c6e39b4ff9f49af9de0da478865dd45d159adbf"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0039.npz",
+   "size": 266188,
+   "sha256": "26e5fc95d19767c48d1824e1c9253b2fd8ec2dea2e338e1e00f20eb27c36ace2"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0040.npz",
+   "size": 266369,
+   "sha256": "36ce4f8256255c1cfa6ca1d5e6d3194e3ea177564e0bd8299283ff185a3bfef5"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0041.npz",
+   "size": 266788,
+   "sha256": "8dc89de13165713fa320f0211e243ceccdf4c4ab8277d5adfa899f63db3e27a1"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0042.npz",
+   "size": 267167,
+   "sha256": "ffb9b47bee752ad5644054fef4da122e7caa43156e8da15e45d07d799f31ef23"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0043.npz",
+   "size": 267327,
+   "sha256": "aab4274b1ae748f1d45e28cc281ddf1dabe1242bbd67c6568375b80300fc63b1"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0044.npz",
+   "size": 267354,
+   "sha256": "c8d854b92472ebc9396d7c4311df890e34a72924707bf917db92b564178249d2"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0045.npz",
+   "size": 267755,
+   "sha256": "7e38e9dd185a3d55cc36720871145592051a1becc3b93375815828f517032f65"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0046.npz",
+   "size": 267868,
+   "sha256": "ddb27200d72cee55a3715ce95f70ac30e9a967f0c95acbb5f0a2662f95c6e00f"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0047.npz",
+   "size": 267441,
+   "sha256": "b1d09844cd95f28a30e44895d1fadccab285cc950109a9a1b7e458279b174bf6"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0048.npz",
+   "size": 267667,
+   "sha256": "abd2b6e9e7454a6cce6872dba935ae674f0a2c90f2685dea37650f6e2e8cfb66"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0049.npz",
+   "size": 267116,
+   "sha256": "1d223e392d022a7fc5eb7c5b9ce90eeefbfb2c182bc01e667082d399bf2e7ad2"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0050.npz",
+   "size": 267074,
+   "sha256": "c453b85a111dfb83d8923891de75b9e1186fb13ab50d3a88e08134428c05c0e3"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0051.npz",
+   "size": 267133,
+   "sha256": "aa05c135fc5cc3e1a67f8644ac354ed9b5ddce959223b170845f7567b4e5ff49"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0052.npz",
+   "size": 267189,
+   "sha256": "afda9bf7e9a1e139ea91766397f540150a3f11b139deb35b9c4ab91622141b10"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0053.npz",
+   "size": 267131,
+   "sha256": "ae2f3627a8102e93c8c1f13f637b945f5eddca6c0db1efc7bfe980d3cf85cc78"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0054.npz",
+   "size": 267160,
+   "sha256": "cb5537d82bab478b8af76de640dae6bd7aa944a823f7887fa744e1d19826c036"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0055.npz",
+   "size": 267176,
+   "sha256": "3da4fa03666acadd0564531d82e038d7a6805e7ce4db63aa4900333572564c60"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0056.npz",
+   "size": 267200,
+   "sha256": "80195c85a624bc2c8c91aa6a6270f856f0fa324fde97285913ab9c000a59b65d"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0057.npz",
+   "size": 267173,
+   "sha256": "3f42a17103848767226f1fa3ae674a349aaf2bebe7aa0b2b1dffe766a5494325"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0058.npz",
+   "size": 267239,
+   "sha256": "1c6539bc411c4fca6c7bd1925d9ab74b809deeda116f43c96a27c2c19b879872"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0059.npz",
+   "size": 267213,
+   "sha256": "3024b82858cd0e3f50a215a250db25fa39d0687b5d316f6edfe96aa0d8ba5c01"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_00_0060.npz",
+   "size": 267229,
+   "sha256": "f5d9488a629c6eb22c6c726fffef801282a3dd687b372eb7552887e283668bf6"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0000.npz",
+   "size": 1194378,
+   "sha256": "4414becf717a872c1d31cc108011babd74325898ad9d7d51233be1d07738bc24"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0001.npz",
+   "size": 1194231,
+   "sha256": "e7c80436cfaf55daf60bf46829bf2db1de37c5fec2a468f379e67cac5e22e071"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0002.npz",
+   "size": 1194222,
+   "sha256": "210174abc56baf55fa8425de5c0cc31067f318873c206824458a5c62720ffea0"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0003.npz",
+   "size": 1194385,
+   "sha256": "3c87e3751919d99c1553c046ea52b750c773652694fbbf5de3b162c9a5291cb4"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0004.npz",
+   "size": 1194415,
+   "sha256": "0a06beb4554e4e9afffa0a59ba92d5a6537a505234f6a72779f0e2d783de6110"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0005.npz",
+   "size": 1194878,
+   "sha256": "1a9b911a6f9fc6b91ff4d2b51484c6f251ae9ea8ceba7baf8f905c3a732b5f48"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0006.npz",
+   "size": 1195288,
+   "sha256": "bb0135631ee754454b619dd75bf279737d9f88eded869f949af6c65fa7f7fa98"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0007.npz",
+   "size": 1195942,
+   "sha256": "17aee8fbd0962b273ef05ff2ed7542db48b92399e55081bb04c336ed1350cb76"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0008.npz",
+   "size": 1197617,
+   "sha256": "21f8759af68c73c937a2a13b564d24771f429ba5d1a4840e528165d5cec0d57c"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0009.npz",
+   "size": 1199160,
+   "sha256": "a80671a300f67c9c98da671272303cfe3c7ca2514a27b9e9163181e9dd6d7e64"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0010.npz",
+   "size": 1199913,
+   "sha256": "bb0f4017bceccfd9cf59296c675f22f22d0ab7bf2b6c54f4ae230e1d0f7840c9"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0011.npz",
+   "size": 1199114,
+   "sha256": "4429639f0f150c8f2a0e0436165f42056fe97d7456d0ab388e1db88cfdc99e02"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0012.npz",
+   "size": 1197519,
+   "sha256": "934a5584ca80ef54ad8080d586994090b2fd1c36a4c85b49951fa493cfa94e20"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0013.npz",
+   "size": 1196069,
+   "sha256": "5f227729a12d8ab66485c8b6288e26343b56954fbb52078c2148c7a46b34e571"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0014.npz",
+   "size": 1196778,
+   "sha256": "c2c7e429b262c7a1b5a9c3d7071d9c13fba27b2765f720818750b51640ea4a3e"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0015.npz",
+   "size": 1197135,
+   "sha256": "af12b689233ae4c9f2be2236d9fd9a8032849986f63ca087ebf13e89504f08aa"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0016.npz",
+   "size": 1196324,
+   "sha256": "d1fc9af9d029837c5751a1bfa86cbf08d4687bf98453716707e8f1e1bc9f6461"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0017.npz",
+   "size": 1195856,
+   "sha256": "e6cdd302ddb47db06e0df716867ff41481b3cb5adb0fe3f05cc914647189358f"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0018.npz",
+   "size": 1195851,
+   "sha256": "92e3d68cbb7869622891ca8d05822c7e05a382ae3fe233260e668ef827ef2ef1"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0019.npz",
+   "size": 1195965,
+   "sha256": "c93469b3d2644296e0a81a11db068e532b33ba2c6beea912bc6ed87f07c71742"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0020.npz",
+   "size": 1195708,
+   "sha256": "50f26cd40da0d086a8dc43bcdefa32b477130363beb8ff110bef66037ea2838c"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0021.npz",
+   "size": 1195636,
+   "sha256": "b146bf14c366fad6d4e01bacad1c048796e31934073f358694df95341d9ad30a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0022.npz",
+   "size": 1195606,
+   "sha256": "595c78e90845ef78edaf7956d4dc132e14e227afc0b492644da1c304b598c6e1"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0023.npz",
+   "size": 1195640,
+   "sha256": "ae6408545943821939d22d5f9ad9b4ee61d2351091f5e1fd9056368ca20db3f4"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0024.npz",
+   "size": 1195639,
+   "sha256": "35ca022baa04eb1e4317c085e43bfe4c1d0ebab3c1aa68f9c470cf0c28310cab"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0025.npz",
+   "size": 1195639,
+   "sha256": "9d411dd55d8cccf9ae467d86520000591cdaa6936231346003f0025a1bdf4598"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0026.npz",
+   "size": 1195898,
+   "sha256": "3727f354cb28bdfea13cd87bc80ebe9e01a96c3c2972bc7c9a83e468ebe2c4f1"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0027.npz",
+   "size": 1195891,
+   "sha256": "8ca5a2ca866b109f1faee382f0eb755ca3fa9a4e1cd4df38fedfdea7a248e784"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0028.npz",
+   "size": 1196019,
+   "sha256": "be84bcb0392329ad0d974e890722cb9fca387cd6d02f17b259ad65bb6fd13f32"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0029.npz",
+   "size": 1196532,
+   "sha256": "adaceb9589a1dbf7e50e9e227f3a9059556a58b1d3cd0f1d28a6bc606d8fb6ac"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0030.npz",
+   "size": 1196821,
+   "sha256": "fae471967c564faf1d62277e057fb554a3c21f0499671ddccc75c053cbc1ac5e"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0031.npz",
+   "size": 1196732,
+   "sha256": "15468d109cc7088fc6f325cbcd585ce6cbbcb762d39c0812c04d6c0eaa7d2d48"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0032.npz",
+   "size": 1196779,
+   "sha256": "3d8e22e8ed3784d622110c40c01eedb697af9e508693c8d05d07043769486c43"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0033.npz",
+   "size": 1196965,
+   "sha256": "f481cec968a3a8dc73d34b30dc29230324fd3dcc9d9ba3f423ec7e7dc6b24c0e"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0034.npz",
+   "size": 1196830,
+   "sha256": "efb601fbea5dd6e1ca7e080ac63fd21e466aeaf92a6794a35fc195a18526153a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0035.npz",
+   "size": 1196937,
+   "sha256": "87471f6b7b7c5ecb1afb67691253fcb24c956e1734c50187e521794c996c3ba6"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0036.npz",
+   "size": 1196966,
+   "sha256": "1e5e7ba6737e530910dfe7dffc85a99c5ff9fcefb3046ba5bcbaef1423dc4371"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0037.npz",
+   "size": 1196966,
+   "sha256": "a57977e74a4a4672272c804dcb39f0ceca1947e9ecc2de49660ba75ff2549005"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0038.npz",
+   "size": 1196756,
+   "sha256": "3e53ac8a5deceb5a314852ffaa735c231c5145a82379cc177574a930968cae88"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0039.npz",
+   "size": 1196462,
+   "sha256": "0e8ee68343decf669df1774150bcbe91e2f669940ccdb1215891282d7763a8bc"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0040.npz",
+   "size": 1196641,
+   "sha256": "065487dcab46c28579ffc241bd5dec256c89a95489cf4aad935889692bf728ed"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0041.npz",
+   "size": 1196953,
+   "sha256": "38d5abd03607e06f2b9998f6a94cb8d90993009300d57b3c85b099b30a8d8eba"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0042.npz",
+   "size": 1197053,
+   "sha256": "1d1ebed79df48d893c678df3f618acfb3e53b6e15058a8bc56e012d0f7b4d07a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0043.npz",
+   "size": 1196832,
+   "sha256": "48579d456b470f6bdd71bc08600f7b173deb001ffe88ebe08c335b36ce91fab0"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0044.npz",
+   "size": 1197157,
+   "sha256": "066ed6c33506fc5aed0c795d9c065de6d47f8f8a22b88f29ee7ff0923dfcaa8e"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0045.npz",
+   "size": 1197308,
+   "sha256": "dbbfc91f08d91a7f763a446c362f52949dd6b97419ac356831594a79090be6c5"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0046.npz",
+   "size": 1197495,
+   "sha256": "9b92494e036b9fea835512500faba746cb668389c9a4f1d90bbe5973e8026d11"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0047.npz",
+   "size": 1197552,
+   "sha256": "bbe1ef255d0756de7fdfcc28a5043e91be17a335d46a90d41b7f4cce1e9829ec"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0048.npz",
+   "size": 1197034,
+   "sha256": "b6ab185dbba8b2b1e4f6165bfb93fdb484354963979b39e047a97c965ceec176"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0049.npz",
+   "size": 1196706,
+   "sha256": "18b27b229ce289dc81a1d9ed6ec43c4454377ab2a254f825d9ef121e893e13bb"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0050.npz",
+   "size": 1196691,
+   "sha256": "da96a22f6319a1e8c10ce38998874abb346009372452c61d779e46aa4d6fddc5"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0051.npz",
+   "size": 1196843,
+   "sha256": "2f20d93bce6887f56a11a218ad9ce1b81e3903cb22b411fc80c31976e1453c54"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0052.npz",
+   "size": 1196743,
+   "sha256": "3cc38a5e9ac4803fffad0f280208bb6ba6c95beb7a936eaa89fa5d0c66eab5b7"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0053.npz",
+   "size": 1196716,
+   "sha256": "5e4ea776bf3f10492d01aafb075fa1475a0b90361057daf3d701948e2de23085"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0054.npz",
+   "size": 1196803,
+   "sha256": "f6a63175d5b20d5fa665d7555eb004dafee24f57dcebe3456654e91833e55dcd"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0055.npz",
+   "size": 1196766,
+   "sha256": "f11e76cf2964bc1d3c7e3c1300e79dfc440b61104bfa79caa37d43adf71adb54"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0056.npz",
+   "size": 1196810,
+   "sha256": "155c79fe2337a2b21f390418a4baee631096add25630e6a30e400285a1e66a6a"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0057.npz",
+   "size": 1196709,
+   "sha256": "92f76d8dc8802679a8adaf5e649ee74191cc55b5ef35c00988e5f4e9a2242def"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0058.npz",
+   "size": 1196784,
+   "sha256": "63061a762ce2f68c68b0e4913abf8eb9f994ef651d04f711f04b8b9d535a84c9"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0059.npz",
+   "size": 1196819,
+   "sha256": "6c837835bc8898ff8c28cc058e4badf8268213c8ff4d301e9c21db04f7ac91dd"
+  },
+  {
+   "path": "s3d/m1_cord_pile/frames/f_09_0060.npz",
+   "size": 1196590,
+   "sha256": "4b9bcdd4491fb5157b91e06562fd697073d63fe2a6d463750fa26114694f0907"
+  }
+ ]
+}

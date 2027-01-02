@@ -1,0 +1,106 @@
+{
+ "case": "b2_sec_box_ref",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-bench_16478128_1.out",
+  "job": "16478130",
+  "array_task": 1,
+  "node": "m9g-1-9",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:02:08Z",
+  "end_utc": "2026-12-17T09:04:12Z",
+  "exit": 0,
+  "wall_s": 122.88
+ },
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "finished",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/b2_sec_box_ref/force.tsv",
+   "size": 590,
+   "sha256": "d90ff5dd0d850cd17ad765b69bfabd63131b7037fbc1e56d992fbdfb8accdd3e"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/holder.obj",
+   "size": 1133,
+   "sha256": "f738bdaa17ad49ca92b848461037c0159e1caf46d17695a13d145b6b4ce4e369"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/land.obj",
+   "size": 87201,
+   "sha256": "24e7af6a8e3a74ef43320d43746173eaf4249b983208d66bb20572532ea93286"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/layers.tsv",
+   "size": 81,
+   "sha256": "1a1437c1123e3bc1d7783045534db24ecc77c983ddfc8dd1b8b47ead02c31ea4"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/meta.json",
+   "size": 2746,
+   "sha256": "76c1cd88144f6584581a4fff0a5cdcdf3c5b478c71f2db2639efb235ffe213c6"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/plate.obj",
+   "size": 57065,
+   "sha256": "48fb3193285293739f8b470d71dbdcdbb32a49d13e056d332bfa2ed0662d90b2"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/progress.tsv",
+   "size": 74,
+   "sha256": "340bbcad35b2d3bb60ad123e529aaa100d5c2d787b1608676f334a721c72ecca"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/run.log",
+   "size": 18417,
+   "sha256": "11af92733977fab0818037139ec3ffa9839eecc075dab930233fb804cc1ec436"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/wall.json",
+   "size": 227,
+   "sha256": "aa820295735ee5de06f5e335148ad7711591aea4914582f3c6f71dd0cebeb23f"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0000.npz",
+   "size": 134091,
+   "sha256": "5c69e28e4beec5b267c52d81d954b7b9b9902e84059265a96d1ee64fc5aad076"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0001.npz",
+   "size": 134146,
+   "sha256": "098df768cf33d8be10b1ffd663b84989c21fc38685398d928cb6b33953f3fd76"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0002.npz",
+   "size": 134215,
+   "sha256": "12d12db7d15b624a9bf796630b46917bd03845dc9143e6f55a485ac44de0f4a3"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0003.npz",
+   "size": 134219,
+   "sha256": "15ee8429a6344227e0a2ef275cd0137b8be883a95c95fa6997a102dc82ea020e"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0004.npz",
+   "size": 134208,
+   "sha256": "36a044d307ad57d56123a37d18b5b664ecf0064c00a0ee3fc598696bcb4578dd"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0005.npz",
+   "size": 134231,
+   "sha256": "dbea13e9d55f371a4e12856d211881411a84d18548a37e6789e6a96609b4799c"
+  },
+  {
+   "path": "s3d/b2_sec_box_ref/frames/f_00_0006.npz",
+   "size": 134161,
+   "sha256": "c8543bb8a414fff9fb026a2b09f14d9f69d5d60589be6dd8ada2162a11656c9b"
+  }
+ ]
+}

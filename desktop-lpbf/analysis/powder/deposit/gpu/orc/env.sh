@@ -2,9 +2,9 @@
 # Set-up for the DEME runs on BYU's ORC (issue #346), after byu-vcl's hpc/byu_rc/orc.sh.
 #   bash env.sh setup     # once, on a login node (compute nodes have no internet): conda env, repo clone, folders
 #   source env.sh         # in a job: paths and caches; then `activate`
-# Paths, all overridable: VCL_HPC_DIR (default ~/vcl_hpc, the lab's ORC work folder), DAL_REPO (default
+# Paths, all overridable: VCL_HPC_DIR (default ~/dal_hpc, this repo's ORC work folder; byu-vcl uses ~/vcl_hpc), DAL_REPO (default
 # ~/digital-alloy-lab), DEME_ENV (dal-deme), DEME_WORK (results, default $VCL_HPC_DIR/deme).
-export WORK="${VCL_HPC_DIR:-$HOME/vcl_hpc}"
+export WORK="${VCL_HPC_DIR:-$HOME/dal_hpc}"
 export REPO="${DAL_REPO:-$HOME/digital-alloy-lab}"
 export DEME_ENV="${DEME_ENV:-dal-deme}"
 export DEME_WORK="${DEME_WORK:-$WORK/deme}"

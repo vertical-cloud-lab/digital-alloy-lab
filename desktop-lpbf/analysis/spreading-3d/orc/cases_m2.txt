@@ -1,0 +1,7 @@
+m2_cord_sheet_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --v 0.026
+m2_steel_sheet_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool steel --feed sheet --v 0.026
+m2_rubber_sheet_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool rubber --feed sheet --v 0.026
+m2_brush_sheet_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool brush --feed sheet --v 0.026
+m2_roller_sheet_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed sheet --v 0.026 --dt-fac 0.1
+m2_cord_chamber_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed chamber --v 0.026 --dt-fac 0.1
+m2_steel_chamber_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool steel --feed chamber --v 0.026
