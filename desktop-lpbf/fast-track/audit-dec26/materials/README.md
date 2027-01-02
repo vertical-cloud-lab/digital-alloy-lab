@@ -268,11 +268,12 @@ Temperatures are the FE's. Limits are makers' numbers where cited, otherwise the
 | `MK-27f` 416, hardened (`L361`, $8.99) | 316 Ø4 x 12 m6 dowel | - | No rust upstream of the slot | when convenient |
 | `L405` red silicone | The same cord, uncolored, if McMaster lists it (red high-temperature silicone is usually iron-oxide pigmented, not stated here) | - | A nit | optional |
 
-**Printed parts (issue 445).** Every printed part is outside the box, at 41-50 °C at most, and the H2D's PC
+**Printed parts (issue 445).** Every printed part is outside the box, at 41-50 °C at most with the box fan on
+(`MK-17b`, beside the gland, up to about 77 °C in still air), and the H2D's PC
 (`L049`) is right for all of them. Issue 445's calls stand. PPS-CF inside the box adds cost and solves nothing
 that 6061 doesn't. Flame-retardant PC is not needed where nothing burns. As for resin: the Form 4 in 117 EB
 stocks Tough, Clear and Gray, whose heat deflection temperatures (roughly 50-75 °C at 0.45 MPa, est. from
-Formlabs' standard resins) sit at or below these parts' worst case. Formlabs' High Temp resin would take the heat,
+Formlabs' standard resins) sit close to these parts' 50 °C and below `MK-17b`'s 77 °C still-air bound. Formlabs' High Temp resin would take the heat,
 but it is brittle and would be one more resin to buy. PC stays.
 `MK-17b` (the lead terminal bracket under the gland) sees about 50 °C, 77 °C at worst in still air, far below
 PC's heat deflection temperature. `MK-18a`, printed, must be used with the guide laser only; label it.
@@ -380,6 +381,7 @@ reviewer:
 - The laser's and the hurrySCAN's wetted materials aren't known until their manuals are read (row 6).
 - The felt, the PTFE braid and Nomex aren't priced from the seller's page. McMaster and Zoro refuse the runner.
 - `L378`'s cure type isn't read. Fastenal's page refuses the runner, so the audit treats it as unknown.
+- `L378`'s line text still names only `MK-27b` and `MK-27d` (see [Where the sources disagree](#where-the-sources-disagree)).
 - The sideways misfit and heater-bore results are hand calculations, not FE runs. The light-torque fit for the T3
   nozzle and collector should be tried on the first T3 heat, with the slot height measured before and after.
 - bom-full isn't rebuilt (see above).
