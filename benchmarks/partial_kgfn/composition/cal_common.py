@@ -214,7 +214,7 @@ def refine_recommendation(models, prob, X_rec, n_starts=3, maxiter=50):
         xt = torch.tensor(x, dtype=torch.double).reshape(1, -1).requires_grad_(True)
         v = plugin_objective(models, prob, xt).sum()
         (g,) = torch.autograd.grad(v, xt)
-        return -float(v), -g[0].numpy()
+        return -float(v.detach()), -g[0].numpy()
 
     bounds = list(zip(prob.bounds[0].tolist(), prob.bounds[1].tolist()))
     for i in m.topk(min(n_starts, m.shape[0])).indices:

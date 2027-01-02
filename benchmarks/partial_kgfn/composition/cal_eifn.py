@@ -278,6 +278,8 @@ class CalendarEIFN:
                     reuse_keys.append(key)
         if not can_new and not reuse_keys:
             return False
+        if self.arm != "random":
+            self.data.refit()  # timed separately, in NodeData.fit_seconds
         t0 = time.perf_counter()
         b = len(self.log) + 1
         seed = 1000 * self.seed + b
@@ -286,7 +288,6 @@ class CalendarEIFN:
             x = torch.rand(13, generator=self.gen, dtype=torch.double)
             kind, key = "new", None
         else:
-            self.data.refit()
             acq, info["best_f"] = self._acq(seed)
             options = []
             if can_new:

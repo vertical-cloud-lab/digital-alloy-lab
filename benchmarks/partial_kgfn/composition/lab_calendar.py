@@ -50,6 +50,7 @@ DURATIONS = {  # experiment: (machine, machine days, days until the result is ba
 }
 MACHINES = ("atomizer", "printer")
 EPS = 1e-9
+MAX_BURST = 20  # actions booked at one moment without filling an idle machine before simulate moves on
 
 
 @dataclass(order=True)
@@ -160,10 +161,15 @@ def simulate(method, cal: Calendar, horizon: float, checkpoints: list[float], ma
             method.receive(back)
         while pending_checks and pending_checks[0] <= cal.t + EPS:
             method.checkpoint(pending_checks.pop(0))
+        stuck = 0
         while cal.idle_machines() and n_actions < max_actions:
+            idle = cal.idle_machines()
             if not method.choose(cal):
                 break
             n_actions += 1
+            stuck = stuck + 1 if cal.idle_machines() == idle else 0
+            if stuck >= MAX_BURST:
+                break  # the method keeps booking work that starts later; let time move on
         t_next = cal.next_event(pending_checks)
         if t_next is None or t_next > horizon + EPS:
             break
