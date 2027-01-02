@@ -1,0 +1,11 @@
+{
+  "submitted_utc": "2026-12-20T00:53:00Z",
+  "jobs": {
+    "literature_high_mixing_rubber_duck": "job-futurehouse-paperqa3-high",
+    "precedent_powder_in_cup_charges": "job-futurehouse-paperqa3-precedent"
+  },
+  "tasks": {
+    "literature_high_mixing_rubber_duck": "0e1a1ae8-aa1b-41aa-8bbf-8ebe2fea72b2",
+    "precedent_powder_in_cup_charges": "c4baacf7-a591-41c7-aa71-b3e021e5e421"
+  }
+}

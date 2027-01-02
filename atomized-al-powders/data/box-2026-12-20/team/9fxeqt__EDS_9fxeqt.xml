@@ -1,0 +1,15 @@
+<ExtendedSpectrumData>
+  <SpectrumLabel Label="" />
+  <Geometry WorkingDistance="30.00" />
+  <BackgroundRegions Color="LightSkyBlue">
+    <Region>
+      <Start>1.86</Start>
+      <End>2.14</End>
+    </Region>
+    <Region>
+      <Start>2.865</Start>
+      <End>3.145</End>
+    </Region>
+  </BackgroundRegions>
+  <Processing ICCShelfFactor="0.20" ICCTailFactor="0.20" ICCShiftFactor="0.24" />
+</ExtendedSpectrumData>

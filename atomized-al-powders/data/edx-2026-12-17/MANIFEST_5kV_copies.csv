@@ -1,0 +1,11 @@
+copy_of,original_name_5kV,sha256,bytes,differs_from_original_in
+9fxeqt_cluster.msa,"9fxeqt 5kV 3_2nA_1.msa",0778bffc25e785e578f061b9ba38255e986fd534fc1bc8cfe03d274dca713393,90661,"line 18 only: #BEAMKV 15.0 -> 5.0"
+9fxeqt_broad.msa,"9fxeqt EDX scan 5kV 3_2nA broader area_1.msa",f6aa6e7eb9e7276d431a23d9079189c06f36b3270b45261f98e80ff5ae47d06a,90599,"line 18 only: #BEAMKV 15.0 -> 5.0"
+c3k0n5_cluster.msa,"c3k0n5 EDX 5kV 3_2.msa",b550f658369b3ed947d7fbed79cc2baff5d8edd2817f54a1df0d13bad1bbccfa,90628,"line 18 only: #BEAMKV 15.0 -> 5.0"
+c3k0n5_broad.msa,"c3k0n5 EDX scan 5kV 3_2nA broader area_1.msa",8c7567ce0cbd7be9516e5ad440dd54a7dc86bf0e8e7615fc48fc205b50f4e9af,90615,"line 18 only: #BEAMKV 15.0 -> 5.0"
+u23y78_cluster.msa,"u23y78 EDX scan 5kV 3_2nA_1.msa",c9f876112441d884480bbfd35895894a4c66384bae4acf3b644b04c1def84768,90630,"line 18 only: #BEAMKV 15.0 -> 5.0"
+u23y78_broad.msa,"u23y78 EDX scan 5kV 3_2nA broader area_1.msa",44c30f98b372d28aa7f3ae1735b2368b414efc032d81a4f5da23f6cdaefff9b0,90610,"line 18 only: #BEAMKV 15.0 -> 5.0"
+4yghtr_cluster.msa,"4yghtr EDX scan 5kV 3_2nA_1.msa",37026769abdf37083198afea541fd28e16c468efbd1682659f394c3665f0c56f,90609,"line 18 only: #BEAMKV 15.0 -> 5.0"
+4yghtr_broad.msa,"4yghtr EDX scan 5kV 3_2nA broader area_1.msa",1c43832e349249ab836da71e1e10706fe5f54767329f3beff2df8fc85c25d57d,90597,"line 18 only: #BEAMKV 15.0 -> 5.0"
+(zip),"5kV edited copies of EDX atomized Al Dec 17 2026.zip",920c851545e8443907e87835778e0a781cea694049fe6594c06d9024a13b5838,107735,"github.com/user-attachments/files/36577018"
+(report),"5kV edited Al Atomized samples Dec 17 2026.pdf",5d9e41d9f4f8ad040624e00142560937dedeb44369241f5cda92d2fee6a9fbb5,2879199,"github.com/user-attachments/files/36576965"

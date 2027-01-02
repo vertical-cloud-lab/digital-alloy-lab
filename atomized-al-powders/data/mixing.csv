@@ -1,0 +1,19 @@
+method,end_member_4047,element,x_4047,x_6063,x_mix,f_4047,f_se
+"peak ratios vs DTSA-II simulations, 5 keV",c3k0n5,Si,1.811,0.881,0.745,-0.146,0.082
+"peak ratios vs DTSA-II simulations, 5 keV",c3k0n5,Mg,3.383,1.698,1.802,0.062,0.103
+"peak ratios vs DTSA-II simulations, 5 keV",9fxeqt,Si,1.568,0.881,0.745,-0.198,0.138
+"peak ratios vs DTSA-II simulations, 5 keV",9fxeqt,Mg,2.503,1.698,1.802,0.129,0.213
+"peak ratios vs DTSA-II simulations, 5 keV",both,Si,1.689,0.881,0.745,-0.168,0.111
+"peak ratios vs DTSA-II simulations, 5 keV",both,Mg,2.943,1.698,1.802,0.084,0.144
+"DTSA-II, simulated standards, 5 keV",c3k0n5,Si,2.68,1.72,1.55,-0.177,0.081
+"DTSA-II, simulated standards, 5 keV",c3k0n5,Mg,3.32,1.565,1.68,0.066,0.108
+"DTSA-II, simulated standards, 5 keV",9fxeqt,Si,2.445,1.72,1.55,-0.234,0.141
+"DTSA-II, simulated standards, 5 keV",9fxeqt,Mg,2.39,1.565,1.68,0.139,0.23
+"DTSA-II, simulated standards, 5 keV",both,Si,2.562,1.72,1.55,-0.202,0.114
+"DTSA-II, simulated standards, 5 keV",both,Mg,2.855,1.565,1.68,0.089,0.154
+"DTSA-II, Ronnie's measured standards, 15 keV",c3k0n5,Si,3.505,2.15,1.89,-0.192,0.058
+"DTSA-II, Ronnie's measured standards, 15 keV",c3k0n5,Mg,3.285,1.475,1.585,0.061,0.106
+"DTSA-II, Ronnie's measured standards, 15 keV",9fxeqt,Si,3.225,2.15,1.89,-0.242,0.111
+"DTSA-II, Ronnie's measured standards, 15 keV",9fxeqt,Mg,2.335,1.475,1.585,0.128,0.224
+"DTSA-II, Ronnie's measured standards, 15 keV",both,Si,3.365,2.15,1.89,-0.214,0.091
+"DTSA-II, Ronnie's measured standards, 15 keV",both,Mg,2.81,1.475,1.585,0.082,0.149

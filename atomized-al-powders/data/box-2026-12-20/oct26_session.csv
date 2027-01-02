@@ -1,0 +1,24 @@
+time,kind,lot,box_file,sem_hv_kV,sem_current_nA,sem_spot,sem_wd_mm,sem_hfw_um,team_kV_msa,team_kV_spc,team_wd_mm_xml,team_takeoff_deg,live_s,counts,counts_above_5p5keV,duane_hunt_keV,duane_hunt_se_keV
+2026-10-26 14:22:27,image,abc57t,2026-10-27/abc57t/annotated 137x.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:23:23,image,abc57t,2026-10-27/abc57t/not_annotated_137x.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:26:02,image,abc57t,2026-10-27/abc57t/annotated 137x_002.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:26:58,image,abc57t,2026-10-27/abc57t/not annotated 137x_002.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:29:16,image,abc57t,2026-10-27/abc57t/2500x spheroidicity.tif,5.0,0.1,8.0,10.057,165.8,,,,,,,,,
+2026-10-26 14:30:40,image,abc57t,2026-10-27/abc57t/6_241 and 11_14 um.tif,5.0,0.1,8.0,10.057,118.4,,,,,,,,,
+2026-10-26 14:34:07,image,c3k0n5,2026-10-27/c3k0n5/annotated 137x.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:37:09,image,c3k0n5,2026-10-27/c3k0n5/not annotated 137x.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:40:22,image,c3k0n5,2026-10-27/c3k0n5/annotated 137x_002.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:40:56,image,c3k0n5,2026-10-27/c3k0n5/not annotated 137x_002.tif,5.0,0.1,8.0,10.057,3026.4,,,,,,,,,
+2026-10-26 14:43:30,image,c3k0n5,2026-10-27/c3k0n5/sun and tower.tif,5.0,0.1,8.0,10.028,414.4,,,,,,,,,
+2026-10-26 14:45:47,image,4yghtr,2026-10-27/4yghtr/annotated 137x.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:46:42,image,4yghtr,2026-10-27/4yghtr/not annotated 137x_001.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:48:17,image,4yghtr,2026-10-27/4yghtr/small particles annotated 137x_002.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:48:47,image,4yghtr,2026-10-27/4yghtr/small particles not annotated 137x_002.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:52:07,image,4yghtr,2026-10-27/4yghtr/interesting sphere.tif,5.0,0.1,8.0,10.028,566.9,,,,,,,,,
+2026-10-26 14:55:13,image,9fxeqt,2026-10-27/9fxeqt/annotated 137x.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:55:55,image,9fxeqt,2026-10-27/9fxeqt/not annotated 137x_001.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:57:34,image,9fxeqt,2026-10-27/9fxeqt/annotated 137x_002.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 14:58:01,image,9fxeqt,2026-10-27/9fxeqt/not annotated 137x_002.tif,5.0,0.1,8.0,10.028,3023.6,,,,,,,,,
+2026-10-26 15:12:00,spectrum,9fxeqt,2026-10-27/9fxeqt/EDS 9fxeqt,,,,,,20.0,20.0,30.0,52.7,119.3,1009548.0,18.0,5.104,0.02
+2026-10-26 15:19:00,spectrum,4yghtr,2026-10-27/4yghtr/EDS sun spot,,,,,,20.0,20.0,30.0,52.7,78.5,1012674.0,22.0,5.079,0.019
+2026-10-26 15:22:00,spectrum,4yghtr,2026-10-27/4yghtr/EDS broader sarea,,,,,,20.0,20.0,30.0,52.7,149.3,1009104.0,26.0,5.046,0.018
