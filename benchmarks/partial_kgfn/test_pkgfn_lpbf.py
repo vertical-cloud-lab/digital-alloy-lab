@@ -294,6 +294,18 @@ def test_short_run_charges_group_costs(monkeypatch):
     assert sum(res["spend"]) == h[-1]["cost"] - h[0]["cost"]
 
 
+def test_a_step_that_costs_more_than_is_left_ends_the_run(monkeypatch):
+    """With single tracks (100) always chosen and 250 left after the design, the run takes two
+    and stops with 50 unspent, rather than pass the budget or take a cheaper group."""
+    def kg(models, prob, nodes, inputs, X_inner, z, cf, chunk, xi):
+        return torch.full((inputs[nodes[0]].shape[0],), 100.0 if nodes == [4, 5] else 0.0)
+
+    monkeypatch.setattr(pl, "lpbf_group_kg", kg)
+    res = short_run(monkeypatch, evals=250 / 1051, max_batches=10)
+    assert [e["group"] for e in res["history"][1:]] == ["energy", "energy"] and not res["truncated"]
+    assert res["history"][-1]["cost"] == 6 * 1051 + 200 <= res["budget"]
+
+
 # ---------------------------------------------------------------------------
 # The LPBF inner value: marginal means, the expected window, the fantasies
 # ---------------------------------------------------------------------------

@@ -462,8 +462,9 @@ def fit_group(models, tX, tY, nodes, args, seed, batch):
 
 def run_pkgfn_lpbf(seed, args, f_star, init_dir, choose_step=None):
     """pKGFN from the shared initial design and NUTS fit. ``args`` has the fields of
-    ``SETTINGS``. Steps run while the cost is below that of the EIFN runs (``n_init + evals``
-    full passes), so the last step can pass it by up to one group's cost; or until
+    ``SETTINGS``. The budget is that of the EIFN runs (``n_init + evals`` full passes), and it
+    is strict: each step is chosen as if it were not there, and the run stops when the chosen
+    step costs more than what is left, rather than switch to a cheaper group. It also stops after
     ``max_batches`` steps or ``max_seconds``.
 
     ``choose_step`` can stand in for ``pkgfn_step``: ``orc/pkgfn_replay.py`` uses it to repeat
@@ -515,6 +516,10 @@ def run_pkgfn_lpbf(seed, args, f_star, init_dir, choose_step=None):
         t0 = time.perf_counter()
         step = choose_step(models, lin, x_rec, costs, args, seed=1000 * seed + b)
         g, r, u = step["group"], step["parent"], step["own"]
+        if cost + costs[g] > budget:
+            print(f"  lpbf pkgfn seed {seed}: stopping, as the {GROUPS[g]} step it chose costs {costs[g]:.0f} "
+                  f"and {budget - cost:.0f} is left", flush=True)
+            break
         obs, true = lin.evaluate(g, r, u)
         acq_s = time.perf_counter() - t0
         lin.add(g, r, lin.new_prefix(g, r, u), obs, true, batch=b)
