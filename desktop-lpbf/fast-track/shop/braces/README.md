@@ -7,9 +7,9 @@ Everything here was run on Jan 1, 2027.
 
 ![The braces in three views](out/braces.png)
 
-## What is on the list, and what I would change
+## What is on the list
 
-**On the list (`g5m`): decision 18 as decided, with one change in placement.** Both diagonals are plain 30-3030, cut
+**First drawn (`g5m`, replaced Jan 2 by `g5c` below): decision 18 as decided, with one change in placement.** Both diagonals are plain 30-3030, cut
 square at both ends, on an 80/20 14014 pivot at each end. The front one runs up to the left post, the mirror image of
 g4b's. Drawn as g4b had it, it meets the lid switch on the box's front wall (panel A).
 
@@ -22,13 +22,12 @@ The front one's center line crosses the posts' axes at z = 140 mm on the left an
 z above the powder plane); the back one's at 185 and 255. The pins sit 22.5 mm in from the posts' faces. The center lines
 run 588.3 and 479.3 mm between the faces, at 36.2° and 7.7°.
 
-**What I would order instead (`g5c`): the front diagonal only, and a 30-2570 knee at the back right.** It is stiffer,
+**On the list since Jan 2 (Sterling's choice), `g5c`: the front diagonal only, and a 30-2570 knee at the back right.** It is stiffer,
 it costs $116 less, and it leaves the lid free. The back diagonal is the problem: at 7.7° it adds only 0.5 Hz, and it
 sits 13 mm over the lid's back edge, so the lid meets it at 23° (panel C). The lid needs 21°, and today MK-10c's hasp
 stops it at 24.5°. So the back diagonal takes most of the lid's spare swing and gives almost nothing back.
-[`ops-g5c.csv`](ops-g5c.csv) holds the rows that swap the list to g5c, ready to append to `jan4-final/ops.csv` with the
-next op numbers. In `shop/frame_cut_list.py`, also set `PORTAL_DIAGONALS_MM = (487.6,)` and
-`BACK_KNEES_PIVOTED = 1`.
+[`ops-g5c.csv`](ops-g5c.csv) holds the rows that swapped the list to g5c (`jan4-final/ops.csv`, ops 501 on), and
+`shop/frame_cut_list.py` has `PORTAL_DIAGONALS_MM = (487.6,)` and `BACK_KNEES_PIVOTED = 1`.
 
 ## The joint
 
@@ -107,7 +106,7 @@ model still draws the Saginaw box; the Wiegmann check is separate. Results are i
 
 ## On the 80/20 order (live prices, Jan 1 06:13Z, all in stock)
 
-`g5m` adds these to the Jan 4 list (`jan4-final/ops.csv` ops 479 to 485). `M14-DIAGONALS` is dropped into them.
+`g5m` added these to the Jan 4 list on Jan 1 (`jan4-final/ops.csv` ops 479 to 485); `g5c` replaced them on Jan 2 (below the table). `M14-DIAGONALS` is dropped into them.
 
 | Line | Part | Was | Now | Each | Adds |
 |---|---|---:|---:|---:|---:|

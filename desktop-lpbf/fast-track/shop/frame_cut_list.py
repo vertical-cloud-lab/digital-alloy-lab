@@ -20,7 +20,7 @@ Three settings, each waiting on a decision in audit-dec26/fixes/decisions.md:
                         room for the focus, a head tilt and a lens spacer. Set 0 for the posts as drawn.
   PORTAL_DIAGONALS_MM   decision 18 (Sterling, Dec 31): the portal diagonals' square-cut lengths, front then back, on
                         80/20 14014 pivots at both ends and tapped M8 in 117 EB like the side diagonals. Drawn as
-                        cad/ft_model.py's gantry "four_post_braced_front_g5m"; lengths from shop/braces/braces_cad.py.
+                        cad/ft_model.py's gantry "four_post_braced_front_g5c" (Sterling, Jan 2); lengths from shop/braces/braces_cad.py.
                         () for none.
   BACK_KNEES_PIVOTED    the back knee braces still cut from 30-3030 (61.1 mm pieces on 14014s): 2 as drawn, 1 with
                         shop/braces' layout g5c (its back right knee is an 80/20 30-2570, bought whole).
@@ -30,8 +30,8 @@ import pathlib
 
 FEET = "a"
 GANTRY_POST_EXTRA_MM = 25.0
-PORTAL_DIAGONALS_MM = (487.6, 388.9)
-BACK_KNEES_PIVOTED = 2
+PORTAL_DIAGONALS_MM = (487.6,)
+BACK_KNEES_PIVOTED = 1
 
 FT = pathlib.Path(__file__).resolve().parents[1]
 OUT = FT / "shop" / "out"
