@@ -1,0 +1,10 @@
+field,whole part at full size,full-size piece cut,scaled whole part only,not reconstructed,total
+aerospace,4,10,160,0,174
+maritime,0,31,103,0,134
+defense-land,1,30,27,38,96
+nuclear-fission,4,9,51,0,64
+fusion,6,41,4,0,51
+energy,3,30,35,0,68
+medical-implants,146,129,0,0,275
+medical-instruments,50,10,50,0,110
+all fields (each part once),214,289,427,38,968

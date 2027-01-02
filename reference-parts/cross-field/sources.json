@@ -1,0 +1,21 @@
+{
+  "_note": "Where each field's catalog was read from. Fields: this repo, read at the head commit of each field's final PR. Aerospace: vertical-cloud-lab/aerospace-am-reference-parts, read only.",
+  "fields": [
+    {"field": "aerospace", "prefix": "AER", "repo": "vertical-cloud-lab/aerospace-am-reference-parts", "issue": 430, "pr": null,
+     "branch": "main", "commit": "561a5fa56a93718f6a9e7147e54f46e1080f60ee", "path": ""},
+    {"field": "maritime", "prefix": "MAR", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 574, "pr": 628,
+     "branch": "claude/retry-issue-574-20261218-1534", "commit": "217e25ebf93475f4a38fb80c8b7bca7c68f18660", "path": "reference-parts/maritime/"},
+    {"field": "defense-land", "prefix": "DEF", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 575, "pr": 627,
+     "branch": "claude/retry-issue-575-20261218-1534", "commit": "17d62d0ef0a04a166783d4a4455d7fc6c7d3e251", "path": "reference-parts/defense-land/"},
+    {"field": "nuclear-fission", "prefix": "NUC", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 576, "pr": 589,
+     "branch": "claude/issue-576-20261217-2132", "commit": "d9014e48389786574d156a84aec4c579cd5c0dcd", "path": "reference-parts/nuclear-fission/"},
+    {"field": "fusion", "prefix": "FUS", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 577, "pr": 616,
+     "branch": "claude/issue-577-20261218-0647", "commit": "37e449047ebd40d21524ffb236b3745c2776a6fc", "path": "reference-parts/fusion/"},
+    {"field": "energy", "prefix": "ENE", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 578, "pr": 618,
+     "branch": "claude/issue-578-20261218-0648", "commit": "74b8cb1f3d0e4de1631658f0802a3a323307c8c7", "path": "reference-parts/energy/"},
+    {"field": "medical-implants", "prefix": "IMP", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 579, "pr": 600,
+     "branch": "claude/retry-issue-579-20261218-0041", "commit": "d9554d51e434476717db1ccb7ba882fe309c0552", "path": "reference-parts/medical-implants/"},
+    {"field": "medical-instruments", "prefix": "INS", "repo": "vertical-cloud-lab/digital-alloy-lab", "issue": 580, "pr": 619,
+     "branch": "claude/issue-580-20261218-0650", "commit": "801048395539d02e10562ad190c16172283da169", "path": "reference-parts/medical-instruments/"}
+  ]
+}

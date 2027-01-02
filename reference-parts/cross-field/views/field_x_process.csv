@@ -1,0 +1,10 @@
+field,LPBF,EB-PBF,DED,WAAM,binder jet,cold spray,cladding repair,other / not stated,total
+aerospace,134,7,12,2,0,3,1,15,174
+maritime,40,1,12,30,1,8,22,20,134
+defense-land,29,1,3,9,2,22,3,27,96
+nuclear-fission,45,0,6,7,0,1,1,4,64
+fusion,35,5,3,2,0,1,1,4,51
+energy,36,0,2,14,1,0,1,14,68
+medical-implants,135,39,1,0,0,0,0,100,275
+medical-instruments,84,8,0,0,6,0,0,12,110
+all fields (each part once),537,61,39,62,10,35,29,195,968
