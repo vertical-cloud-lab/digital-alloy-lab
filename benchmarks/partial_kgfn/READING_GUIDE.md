@@ -106,6 +106,6 @@ without the time cap, for calling `run_pkgfn_lpbf` directly.
 - `batch/`: the batch (q > 1) benchmark, and options (b) to (d) and moment matching for the MCMC draws. `orc/lpbf.py` adapts it to the LPBF network. Batch runs of EIFN (`step3.py --family eifn`) still go through it.
 - `port/`: the port of frazier-lab/partial_kgfn to current BoTorch.
 - `extras/`: probes, plots and one-off analyses.
-- `orc/`: the supercomputer runs and their command lines, analyses and results. `RESULTS.md` is the log, and `refactor_check/` and `refactor_check2/` check this code against the code before it.
+- `orc/`: the supercomputer runs and their command lines, analyses and results. `RESULTS.md` is the log. `refactor_check/` and `refactor_check2/` check this code against the code before it, and `fix_check/` shows what the three fixes change.
 - `video/`, `figures/`, `results/`.
 - `utils.py` and `dag.py`: small helpers from the port. `saas_network.node_data` calls `utils.construct_obs_set`.
