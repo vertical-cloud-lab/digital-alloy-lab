@@ -7,11 +7,15 @@ on saved states of stored runs. It all ran on a GitHub runner with ORC's package
 
 The EIFN states come from the steps files of the refactor check's full-budget runs
 (`../refactor_check/out/new/reuse/reuse/q1/`, seed 0 of each arm, run on ORC at `814eb801`).
-[`eifn_states.py`](eifn_states.py) rebuilds every state of such a run exactly as a resumed run
-does: the refitted nodes come from their saved NUTS draws and parameters, so the models are the
-run's own to the last bit. What runs on those models (L-BFGS-B, `optimize_acqf`) can still take a
-slightly different path on the runner than on ORC, so each fix is compared with the code before it
-on the runner, with the stored value alongside.
+[`eifn_states.py`](eifn_states.py) rebuilds every state of such a run as a resumed run did before
+`saas_network.node_from_saved`: the refitted nodes come from their saved NUTS draws and parameters.
+That goes through BoTorch's `load_state_dict`, which standardizes the training targets a second
+time and leaves a few of them one bit off: one target in each of 26 of the 642 nodes rebuilt here,
+by at most 4.4e-16, so the models are the run's own to that. `node_from_saved`, which a resumed run
+now uses, rebuilds them exactly; the numbers below come from the rebuild as it was. What runs on
+those models (L-BFGS-B, `optimize_acqf`) can still take a slightly different path on the runner
+than on ORC, so each fix is compared with the code before it on the runner, with the stored value
+alongside.
 
 ## Fix 1: EIFN's refined recommendation also starts from the last one (`5d54608f`)
 

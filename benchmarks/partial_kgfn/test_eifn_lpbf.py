@@ -3,10 +3,11 @@
 Costs and budget accounting; that the downstream network of a powder is wired as the full
 network is; that an evaluation on a powder already made keeps the powder's own CALPHAD and
 powder readings and refits only downstream; that appended training rows equal the rows rebuilt
-from the full table; the choice by expected improvement per dollar; that a run cut off
-resumes to the same history as one that was not; that the refined recommendation also
-starts from the last one; and that the reuse arms' incumbent takes the measured powder values. Small NUTS and search settings keep each run
-to seconds.
+from the full table; the choice by expected improvement per dollar; that a node rebuilt from
+its saved draws and state dict is the node that was saved; that a run cut off resumes from the
+state of one that was not, to the same history; that the refined recommendation also starts
+from the last one; and that the reuse arms' incumbent takes the measured powder values. Small
+NUTS and search settings keep each run to seconds.
 
 Run from the repo root::
 
@@ -26,10 +27,13 @@ from botorch.utils.sampling import draw_sobol_samples
 from benchmarks.partial_kgfn import eifn_lpbf as E
 from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork, lpbf_optimum, window_objective
 from benchmarks.partial_kgfn.saas_network import (
+    draws_of,
     incumbent,
     initial_fit,
     median_node,
     node_data,
+    node_from_draws,
+    node_from_saved,
     plugin_means,
     plugin_objective,
     refine_recommendation,
@@ -44,6 +48,24 @@ SMALL = {**E.SETTINGS, "warmup": 8, "samples": 16, "thinning": 2, "n_mc": 8, "re
 
 def small(**over):
     return SimpleNamespace(**{**SMALL, **over})
+
+
+def node_tensors(model):
+    """Copies of what a node's posterior is computed from: its training inputs (as given and
+    normalized), its standardized training targets, and its parameters and buffers (the
+    transforms' statistics among them)."""
+    tensors = {"train_X": model._original_train_inputs, "train_X_normalized": model.train_inputs[0],
+               "train_Y_standardized": model.train_targets, **model.state_dict()}
+    return {name: t.detach().clone() for name, t in tensors.items()}
+
+
+def assert_same_nodes(nodes_a, nodes_b):
+    """Two lists of ``node_tensors`` are equal bit for bit."""
+    assert len(nodes_a) == len(nodes_b)
+    for k, (a, b) in enumerate(zip(nodes_a, nodes_b)):
+        assert a.keys() == b.keys()
+        for name in a:
+            assert torch.equal(a[name], b[name]), f"node {k}: {name}"
 
 
 def test_costs():
@@ -161,15 +183,80 @@ def test_choice_picks_by_ei_per_dollar():
     assert res["history"][-1]["kind"] == "reuse" and "log_ei_new" not in res["history"][-1]
 
 
-def test_resume_repeats_the_run(tmp_path):
-    """A run cut off after 2 evaluations and resumed ends with the history of one that ran through."""
+def test_rebuilt_node_is_the_saved_node():
+    """``node_from_saved``, which the resume uses, rebuilds a node bit for bit from what a steps file
+    saves of it (its draws and state dict, through JSON), so the rebuilt node predicts the same
+    means. BoTorch's default ``load_state_dict`` would take the standardized targets back to the
+    original scale and standardize them again, which changes some of the 4000 targets here. A node
+    saved on another machine, whose targets' mean and standard deviation come out a bit apart here,
+    keeps its targets standardized with the saved ones."""
+    prob = LPBFNetwork()
+    X, Y, models, _ = initial_fit(prob, 0, E.C_LPBF)
+
+    def saved(node):  # as eifn_lpbf.run writes a refitted node to the steps file and reads it back
+        return json.loads(json.dumps({"draws": {n: v.tolist() for n, v in draws_of(node).items()},
+                                      "state": {n: v.tolist() for n, v in node.state_dict().items()}}))
+
+    g = torch.Generator().manual_seed(0)
+    train_X, train_Y = torch.rand(4000, 5, generator=g), torch.rand(4000, 1, generator=g)
+    node = node_from_draws(train_X, train_Y, draws_of(models[4]))  # node 4's draws, on other data
+    s = saved(node)
+    rebuilt = node_from_saved(train_X, train_Y, s["draws"], s["state"])
+    assert_same_nodes([node_tensors(rebuilt)], [node_tensors(node)])
+    default = node_from_draws(train_X, train_Y, draws_of(node))
+    default.load_state_dict({n: torch.tensor(v) for n, v in s["state"].items()})
+    assert not torch.equal(default.train_targets, node.train_targets)
+
+    # saved on another machine: the mean and standard deviation one bit above those computed here
+    means, stdvs = (torch.tensor(s["state"][f"outcome_transform.{n}"]) for n in ("means", "stdvs"))
+    means, stdvs = torch.nextafter(means, means + 1), torch.nextafter(stdvs, stdvs + 1)
+    other = {**s["state"], "outcome_transform.means": means.tolist(), "outcome_transform.stdvs": stdvs.tolist(),
+             "outcome_transform._stdvs_sq": stdvs.pow(2).tolist()}
+    rebuilt = node_from_saved(train_X, train_Y, s["draws"], other)
+    assert torch.equal(rebuilt.outcome_transform.means, means) and torch.equal(rebuilt.outcome_transform.stdvs, stdvs)
+    assert torch.equal(rebuilt.train_targets, ((train_Y - means) / stdvs).squeeze(-1))
+    assert not torch.equal(rebuilt.train_targets, node.train_targets)
+
+    # the initial fit's nodes, rebuilt from their training rows, predict the same means
+    tX, tY = node_data(prob, X, Y)
+    x = draw_sobol_samples(bounds=prob.bounds, n=8, q=1, seed=3).squeeze(-2)
+    for k, m in enumerate(models):
+        s = saved(m)
+        rebuilt = node_from_saved(tX[k], tY[k], s["draws"], s["state"])
+        assert_same_nodes([node_tensors(rebuilt)], [node_tensors(m)])
+        xk = prob.node_input(k, x, prob.evaluate_true(x)).unsqueeze(0)
+        with torch.no_grad():
+            means = [BatchedMultiOutputGPyTorchModel.posterior(n, xk).mean for n in (rebuilt, m)]
+        assert torch.equal(*means)
+
+
+def test_resume_repeats_the_run(tmp_path, monkeypatch):
+    """A run cut off after 2 evaluations and resumed ends with the history of one that ran through.
+    Its first search after the resume starts from that run's state at evaluation 3: the same data
+    and incumbent (``best_f``), and bit for bit the same training tensors, parameters and buffers
+    in every node."""
+    states = {}
+    search = E.next_evaluation
+
+    def next_evaluation(arm, models, prob, X, Y, *rest):  # keep the state each search starts from
+        states.setdefault(run, []).append((X.clone(), Y.clone(), [node_tensors(m) for m in models]))
+        return search(arm, models, prob, X, Y, *rest)
+
+    monkeypatch.setattr(E, "next_evaluation", next_evaluation)
+    run = "whole"
     res_w = E.run("choice", 4, small(evals=3), steps_path=tmp_path / "whole.jsonl")
+    run = "cut"
     E.run("choice", 4, small(evals=3), steps_path=tmp_path / "cut.jsonl", max_evals=2)
     lines = (tmp_path / "cut.jsonl").read_text().splitlines()
     assert len(lines) == 3  # the start and 2 evaluations
     (tmp_path / "cut.jsonl").write_text("\n".join(lines) + "\n" + lines[-1][:40])  # a line cut off mid-write
+    run = "resumed"
     res_a = E.run("choice", 4, small(evals=3), steps_path=tmp_path / "cut.jsonl")
     assert res_a["resumed"] and not res_w["resumed"]
+    (X_w, Y_w, nodes_w), (X_a, Y_a, nodes_a) = states["whole"][2], states["resumed"][0]
+    assert torch.equal(X_a, X_w) and torch.equal(Y_a, Y_w)
+    assert_same_nodes(nodes_a, nodes_w)
+    assert res_a["history"][3]["best_f"] == res_w["history"][3]["best_f"]
     skip = ("wall", "fit_seconds", "acq_seconds")
     assert len(res_a["history"]) == len(res_w["history"])
     for ea, ew in zip(res_a["history"], res_w["history"]):

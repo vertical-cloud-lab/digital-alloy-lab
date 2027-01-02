@@ -49,7 +49,7 @@ from benchmarks.partial_kgfn.saas_network import (
     incumbent,
     initial_fit,
     node_data,
-    node_from_draws,
+    node_from_saved,
     plugin_means,
     recommend,
     refine_recommendation,
@@ -318,10 +318,7 @@ def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
 
         if b < len(logged):  # rebuild the refitted nodes from their saved parameters
             for k in nodes:
-                models[k] = node_from_draws(tX[k], tY[k], {n: torch.tensor(v, dtype=torch.double)
-                                                           for n, v in ln["draws"][str(k)].items()})
-                models[k].load_state_dict({n: torch.tensor(v) for n, v in ln["state"][str(k)].items()})
-                models[k].eval()
+                models[k] = node_from_saved(tX[k], tY[k], ln["draws"][str(k)], ln["state"][str(k)])
             history.append(ln["record"])
             wall = ln["record"]["wall"]
             continue
