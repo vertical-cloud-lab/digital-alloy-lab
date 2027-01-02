@@ -58,7 +58,7 @@
 | MK-20c | Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube) | FT-0 | 3 | lathe + sine vise | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 1.81 | 0.35 | 3.5 | **3.4** | 5.3 |
 | MK-21c | Light-port bores in the cube's left plate and door (2 Ideal Vacuum E2 plates) | FT-1V | 2 | tilted setup on the mill | 0 / 0 | 0 (0) | 0.0 | 0.00 | 0.00 | 2.33 | 1.05 | 3.4 | **3.4** | 4.5 |
 | MK-22a | Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face | S1 | 1 | CNC mill | 2 / 0 | 8 (0) | 6.6 | 1.82 | 1.50 | 0.12 | 0.25 | 1.7 | **3.7** | 5.2 |
-| MK-22b | Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve | S1 | 1 | CNC mill + saw slit | 3 / 0 | 6 (1) | 9.8 | 2.39 | 2.25 | 0.34 | 0.25 | 2.3 | **5.2** | 7.6 |
+| MK-22b | Collimator adapter on the hurrySCAN's input plate: 84 mm flange, sawn Ø35 sleeve, bought collar | S1 | 1 | CNC mill + bandsaw cut | 2 / 0 | 4 (0) | 10.7 | 1.76 | 1.50 | 0.52 | 0.25 | 2.1 | **4.0** | 5.7 |
 | MK-24 | T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | 1 | CNC mill + wire EDM (outside service, estimate) | 4 / 0 | 15 (8) | 6.1 | 3.12 | 3.00 | 0.89 | 0.25 | 3.2 | **7.3** | 10.7 |
 | MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | 4 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.53 | 0.40 | 2.3 | **2.2** | 3.5 |
 | MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | 1 | CNC mill | 3 / 0 | 12 (1) | 7.3 | 2.48 | 2.25 | 0.49 | 0.25 | 2.4 | **5.5** | 13.3 |
@@ -82,13 +82,13 @@
 
 | State | Pieces | Low / expected / high h | Cumulative low / expected / high h | Study | Cumulative at $65/h, low / expected / high | Outsourced split, BYU h (cumulative) |
 |---|---:|---|---|---|---|---:|
-| S1 | 11 | 20.9 / 49.3 / 67.8 | 20.9 / **49.3** / 67.8 | - | $1,360 / 3,210 / 4,410 | 33.7 (33.7) |
-| S2 | 7 | 14.9 / 27.7 / 43.2 | 35.8 / **77.1** / 111.0 | - | $2,330 / 5,010 / 7,210 | 24.5 (58.2) |
-| FT-0 | 15 | 36.0 / 61.2 / 98.7 | 71.7 / **138.2** / 209.6 | 10-15 h | $4,660 / 8,980 / 13,630 | 61.2 (119.4) |
-| FT-1 | 10 | 16.1 / 33.7 / 47.2 | 87.8 / **171.9** / 256.9 | 25-40 h | $5,710 / 11,170 / 16,700 | 28.4 (147.8) |
-| FT-1T3 (after FT-1) | 22 | 44.5 / 90.3 / 139.6 | 132.4 / **262.2** / 396.4 | 40-60 h | $8,600 / 17,050 / 25,770 | 90.3 (238.1) |
-| FT-1V (after FT-1) | 14 | 32.5 / 62.9 / 91.5 | 120.4 / **234.8** / 348.3 | 30-48 h | $7,820 / 15,260 / 22,640 | 57.6 (205.4) |
-| every piece | 79 | | 164.9 / **325.2** / 487.9 | | $10,720 / 21,140 / 31,710 | 295.7 |
+| S1 | 11 | 20.7 / 48.1 / 65.9 | 20.7 / **48.1** / 65.9 | - | $1,350 / 3,130 / 4,280 | 32.5 (32.5) |
+| S2 | 7 | 14.9 / 27.7 / 43.2 | 35.6 / **75.8** / 109.1 | - | $2,310 / 4,930 / 7,090 | 24.5 (57.0) |
+| FT-0 | 15 | 36.0 / 61.2 / 98.7 | 71.6 / **137.0** / 207.7 | 10-15 h | $4,650 / 8,910 / 13,500 | 61.2 (118.2) |
+| FT-1 | 10 | 16.1 / 33.7 / 47.2 | 87.7 / **170.7** / 255.0 | 25-40 h | $5,700 / 11,100 / 16,570 | 28.4 (146.6) |
+| FT-1T3 (after FT-1) | 22 | 44.5 / 90.3 / 139.6 | 132.2 / **261.0** / 394.6 | 40-60 h | $8,590 / 16,970 / 25,650 | 90.3 (236.9) |
+| FT-1V (after FT-1) | 14 | 32.5 / 62.9 / 91.5 | 120.2 / **233.6** / 346.5 | 30-48 h | $7,810 / 15,190 / 22,520 | 57.6 (204.2) |
+| every piece | 79 | | 164.8 / **324.0** / 486.0 | | $10,710 / 21,060 / 31,590 | 294.5 |
 
 FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
@@ -96,10 +96,10 @@ Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and
 
 | State | Mill / lathe setups (cumulative) | Machinist, cumulative h | Machinist and student, cumulative h | The set's low / expected / high, cumulative h |
 |---|---|---|---|---|
-| S1 | 24 / 0 | 29.4-37.5 | 34.9-47.3 | 20.9 / 49.3 / 67.8 |
-| S2 | 36 / 2 | 47.9-61.0 | 57.5-78.0 | 35.8 / 77.1 / 111.0 |
-| FT-0 | 57 / 15 | 94.7-127.5 | 116.4-169.7 | 71.7 / 138.2 / 209.6 |
-| FT-1 | 74 / 15 | 116.1-154.9 | 141.2-203.4 | 87.8 / 171.9 / 256.9 |
-| FT-1T3 | 114 / 27 | 175.1-234.1 | 213.2-307.7 | 132.4 / 262.2 / 396.4 |
-| FT-1V | 98 / 21 | 159.7-213.5 | 195.4-282.5 | 120.4 / 234.8 / 348.3 |
+| S1 | 23 / 0 | 28.9-36.9 | 34.5-46.8 | 20.7 / 48.1 / 65.9 |
+| S2 | 35 / 2 | 47.5-60.4 | 57.1-77.4 | 35.6 / 75.8 / 109.1 |
+| FT-0 | 56 / 15 | 94.3-126.9 | 116.0-169.1 | 71.6 / 137.0 / 207.7 |
+| FT-1 | 73 / 15 | 115.7-154.3 | 140.7-202.8 | 87.7 / 170.7 / 255.0 |
+| FT-1T3 | 113 / 27 | 174.7-233.5 | 212.8-307.1 | 132.2 / 261.0 / 394.6 |
+| FT-1V | 97 / 21 | 159.2-212.9 | 195.0-281.9 | 120.2 / 233.6 / 346.5 |
 | FT-1T3 alone | 40 / 12 | 59.0-79.2 | 72.1-104.3 | 44.5 / 90.3 / 139.6 |

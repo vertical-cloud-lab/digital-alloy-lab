@@ -481,7 +481,7 @@ MADE = {
              "redrawn Dec 29 on PR 294: an 84 x 84 x 8 flange on the input plate's 4 tapped M4 round its port (a Ø70 "
              "circle on the stack's axes), a plain Ø35 sleeve bored to the collimator's measured diameter + 0.03, one "
              "saw cut across both walls, closed by a bought two-piece collar (Climax GM2C-35-B); shop/mk-22b/ is the "
-             "source, from 3-1/2 in. square bar; fab/parts.py mk22_adapter() is the superseded boss-and-M4 piece)",
+             "source, from 3-1/2 in. square bar; fab/parts.py mk22_adapter() draws the same piece since Dec 31)",
     "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
     "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
              "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "

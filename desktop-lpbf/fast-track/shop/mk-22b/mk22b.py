@@ -355,13 +355,15 @@ def _differs(solid, ref):
 
 
 def fab_check(solid):
-    """the repo's other MK-22b files are the old piece now: say how far they are from this one"""
+    """how far the repo's other MK-22b files are from this one: fab/parts.py's draws this piece since Dec 31, the
+    two STEP files below are older pieces"""
     out = {}
     try:
         sys.path.insert(0, str(HERE.parents[1] / "fab"))
         import parts  # noqa: E402  (../../fab/parts.py)
         ref = parts.mk22_adapter().solid
-        out["fab_parts_py"] = dict(_differs(solid, ref), note="the boss-and-M4 piece (PR 364): superseded by this one")
+        out["fab_parts_py"] = dict(_differs(solid, ref), note="this piece, redrawn there Dec 31 (holes A drawn at the "
+                                   "4.5 drill, so they differ)")
     except BaseException as e:  # parts.py calls sys.exit() on a model it does not know
         out["fab_parts_py"] = "not compared: %s" % (str(e)[:120] or type(e).__name__)
     for key, rel, note in (

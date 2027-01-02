@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15 20:17 UTC",
+ "made": "2026-12-31 17:14 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -18712,7 +18712,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M5",
-     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - into the head's far face: PATTERN EST. (no holes known there: tap the housing or use its cover screws; check with SCANLAB)",
+     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - into the head's far face: PATTERN EST. (no holes known there: use the head's own threaded holes or its cover screws once row H2 reads them, and never drill or tap the head's housing; check with SCANLAB)",
      "axis": "-z",
      "pts": [
       [
@@ -22923,13 +22923,13 @@
   {
    "pid": "MK-22b",
    "mk": "MK-22",
-   "name": "Collimator adapter on the hurrySCAN's input plate: 84 mm flange and slit sleeve",
+   "name": "Collimator adapter on the hurrySCAN's input plate: 84 mm flange, sawn \u00d835 sleeve, bought collar",
    "material": "6061-T6511",
    "qty": 1,
-   "route": "CNC mill + saw slit",
+   "route": "CNC mill + bandsaw cut",
    "state": "S1",
-   "stock": "6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a 2-1/2 or 3 in. bar no longer covers it)",
-   "stock_pn": "6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
+   "stock": "6061-T6511 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 1-5/8 in. (41.3) long, 39.5 at its shortest: 2.45 mm a side over the 84 mm flange; setup A faces 0.108 in. (2.74) off the plate end and setup B about 2.5 off the sleeve end (the shop's setup A sheet, Dec 29). The Jan 4 list buys 4 in. (L042): two blanks",
+   "stock_pn": "Speedy Metals p-2507 (6061-T6511 3-1/2 in. square bar, cut to length; Jan 4 list line L042)",
    "blank": {
     "type": "box",
     "box": [
@@ -22937,8 +22937,8 @@
      44.45,
      -44.45,
      44.45,
-     -2.0,
-     38.0
+     -2.7432,
+     38.5318
     ]
    },
    "seal": false,
@@ -22951,11 +22951,11 @@
     0.0,
     36.0
    ],
-   "volume_cm3": 76.87,
+   "volume_cm3": 62.68,
    "features": [
     {
      "kind": "bore",
-     "name": "beam hole \u00d818 through the 3 mm lip",
+     "name": "beam hole \u00d818 through the 3 mm lip, 0.5 past it (inside the bore, which breaks into it)",
      "axis": "+z",
      "tool": 2,
      "r": 9.0,
@@ -22964,101 +22964,65 @@
       0.0
      ],
      "z_top": 0.0,
-     "z_bot": 3.0,
+     "z_bot": 3.5,
      "finish": null
     },
     {
      "kind": "boss",
-     "name": "sleeve \u00d842 and clamp boss 10 x 12, the sleeve's full length (round them: down to the flange)",
+     "name": "sleeve \u00d835.00 -0.02/-0.06, the collar's seat: round it down to the flange's top (z 8.0)",
      "axis": "-z",
      "tool": 2,
      "probe": [
       0.0,
-      20.0,
+      15.5,
       36.0
      ],
      "z_base": 8.0
     },
     {
      "kind": "bore",
-     "name": "collimator bore 27.10, 33 deep to the lip",
+     "name": "collimator bore 27.03 +0.02/0 (the barrel + 0.03: a placeholder on the photo's \u00d827.0 until row L8, Blank A, is read), 33 deep to the lip",
      "axis": "-z",
      "tool": 6,
-     "r": 13.55,
+     "r": 13.520000000000001,
      "xy": [
       0.0,
       0.0
      ],
      "z_top": 36.0,
      "z_bot": 3.0,
-     "finish": null
+     "finish": "rough by helix no larger than \u00d825.0, then stop until Blank A is filled in (audit 2 O-8); finish to Blank A + 0.03, +0.02/0 (cut 0.2 under, measure, last pass) with a fine-adjust boring head or a long square end mill, which the DM-1 doesn't have standing (shop/mk-22b/README.md, Tools); corner R0.2 max at the lip; measure it at three heights before unclamping"
     },
     {
      "kind": "drill",
      "hid": "A",
-     "axis": "-z",
+     "axis": "+z",
      "d": 4.5,
      "tool": 29,
      "pts": [
       [
        35.0,
        0.0,
-       8.0
+       0.0
       ],
       [
        -35.0,
        0.0,
-       8.0
+       0.0
       ],
       [
        0.0,
        35.0,
-       8.0
+       0.0
       ],
       [
        0.0,
        -35.0,
-       8.0
+       0.0
       ]
      ],
      "depth": 0.0,
      "through": true,
-     "size": "M4",
-     "hole_kind": "clear"
-    },
-    {
-     "kind": "drill",
-     "hid": "B",
-     "axis": "-y",
-     "d": 3.3,
-     "tool": 26,
-     "pts": [
-      [
-       24.0,
-       6.0,
-       22.0
-      ]
-     ],
-     "depth": 0.0,
-     "through": true,
-     "size": "M4",
-     "hole_kind": "tap"
-    },
-    {
-     "kind": "drill",
-     "hid": "C",
-     "axis": "-y",
-     "d": 4.5,
-     "tool": 29,
-     "pts": [
-      [
-       24.0,
-       6.0,
-       22.0
-      ]
-     ],
-     "depth": 5.4,
-     "through": false,
      "size": "M4",
      "hole_kind": "clear"
     }
@@ -23069,58 +23033,28 @@
      "n": 4,
      "kind": "clear",
      "size": "M4",
-     "callout": "4.5 M4 clearance through - M4 x 12 SHCS into the input plate's 4 tapped holes round the port, on a \u00d870 circle on the flange's axes (measured +-0.5: ../cad/vendor/laser-optics/recon/hs25/bp.py; recon/mk22_holes.py checks the flange on them)",
-     "axis": "-z",
+     "callout": "4.5 M4 clearance through - M4 x 12 SHCS into the input plate's 4 tapped holes round the port, on the flange's x and y axes, 70.00 apart each way until Blank B (row H1: both spacings and the thread's depth, which sets the screws' length) is filled in; the photos give 70 +-0.5 (../cad/vendor/laser-optics/recon/hs25/bp.py, recon/mk22_holes.py). Drilled from the plate face in setup A (or from the flange's top in setup B); the drawing allows \u00d84.5 +0.4/0, so a 3/16 in. drill (4.76) cuts them",
+     "axis": "+z",
      "pts": [
       [
        35.0,
        0.0,
-       8.0
+       0.0
       ],
       [
        -35.0,
        0.0,
-       8.0
+       0.0
       ],
       [
        0.0,
        35.0,
-       8.0
+       0.0
       ],
       [
        0.0,
        -35.0,
-       8.0
-      ]
-     ]
-    },
-    {
-     "id": "B",
-     "n": 1,
-     "kind": "tap",
-     "size": "M4",
-     "callout": "M4 x 5 deep thread, tap drill 3.30 x through - clamp screw across the slit: drill 3.3 through both halves, tap through, then open the +y half to 4.5",
-     "axis": "-y",
-     "pts": [
-      [
-       24.0,
-       6.0,
-       22.0
-      ]
-     ]
-    },
-    {
-     "id": "C",
-     "n": 1,
-     "kind": "clear",
-     "size": "M4",
-     "callout": "4.5 M4 clearance x 5.4 - the +y half opened to 4.5 so the screw pulls the halves together",
-     "axis": "-y",
-     "pts": [
-      [
-       24.0,
-       6.0,
-       22.0
+       0.0
       ]
      ]
     }
@@ -23135,10 +23069,10 @@
      ],
      "outline": [
       2,
-      -8.3
+      -10.6
      ],
-     "label": "plate face up: face, the beam hole, the flange's outline",
-     "hold": "vise on the bar's sides",
+     "label": "plate face up (datum A): face, the \u00d818 beam hole, the flange's 84 x 84 R4 outline (roughed 10.6 deep, as the shop's sheet), holes A once Blank B is in",
+     "hold": "vise on the bar's sides, on parallels, about 19 mm standing; X0 Y0 the bar's center, Z0 the raw top (datum A is faced 2.74 below it)",
      "stock_note": "",
      "repeat": 1
     },
@@ -23150,18 +23084,8 @@
       36.0
      ],
      "outline": null,
-     "label": "sleeve end up: face to 36.0, round the sleeve and boss to the flange, the collimator bore, holes A",
-     "hold": "vise on the flange's edges (8 mm)",
-     "stock_note": "",
-     "repeat": 1
-    },
-    {
-     "name": "MK-22b_C",
-     "up": "+Y",
-     "face": null,
-     "outline": null,
-     "label": "boss side up: the clamp-screw hole",
-     "hold": "vise on the flange's x edges, the sleeve level",
+     "label": "sleeve end up: face to 36.0, round the sleeve down to the flange's top (z 8.0), rough the bore to \u00d825.0, stop for Blank A, finish the bore to the lip (holes A here if setup A didn't)",
+     "hold": "datum A down on parallels, jaws on the flange's 8 mm edges (soft jaws with a 7 mm step, or parallels leaving 6 to 7 mm in the jaws), light radial cuts; Z0 on datum A; X0 Y0 on the raw bar's sides, then again on the 84 mm edges once the 2.45 mm overhang above them is roughed off",
      "stock_note": "",
      "repeat": 1
     }
@@ -23169,28 +23093,38 @@
    "lathe": [],
    "manual": [
     [
-     "slit 1.5 wide from the bore out through the boss, 26 long, stopping 2 mm short of the flange (slitting saw or bandsaw)",
-     10.0
+     "saw cut, last, after the bore's finish: one straight cut in the plane y = 0 through both walls of the sleeve, from the open end down to 10.0 +0.5/0 above datum A (2 above the flange); vertical bandsaw, the part standing on an x edge of the flange, clamped to an angle plate or in a vise on the saw table, a stop block at 10.0, kerf 1.0 to 1.6. Deburr the cut's faces and the bore, blow out the chips, measure the bore again across and along the cut (at the top and 12 above A), and check the collar still slides on by hand (estimate)",
+     20.0
     ]
    ],
    "tol": [
-    "bore 27.10 +0.05/0 (the collimator's \u00d827 is from photos: measure the collimator's diameter before boring and re-cut to it + 0.10), square to the plate face within 0.05",
-    "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)",
-    "holes A on \u00d870.0 +-0.1, on the flange's axes (the taps were measured +-0.5: check them on the plate before drilling)"
+    "bore: Blank A (row L8: the collimator barrel's largest diameter where MK-22b clamps it, to 0.01 mm) + 0.03, +0.02/0, a hand-sliding fit, never pressed (27.03 on the photo's 27.0; drawn 27.04, mid-band); square to datum A within 0.03, Ra 1.6; corner at the lip R0.2 max",
+    "lip face, cut with the bore, parallel to datum A within 0.02: it sets the collimator's angle",
+    "plate face (datum A) flat within 0.02 (it seats on the input plate)",
+    "sleeve \u00d835.00 -0.02/-0.06 (drawn 34.96), concentric with the bore within 0.05, from the flange to the end; fillet at its base R1.6 max",
+    "holes A: 4 x \u00d84.5 +0.4/0 through, on the x and y axes, centered on the bore within 0.1; their spacing both ways is Blank B (row H1)",
+    "saw cut in the plane y = 0 through both walls, to 10.0 +0.5/0 above datum A; kerf 1.0 to 1.6",
+    "outline 84.0 +-0.1 both ways (setup B grips and probes on it); overall 36.0 +-0.1; beam hole \u00d818 cut 0.5 to 2.0 past the lip; ISO 2768-m otherwise"
    ],
    "notes": [
+    "shop/mk-22b/ governs (README, drawing MK-22b.pdf, MK-22b.step, checks.json): this piece is drawn to its numbers, the sleeve and the bore mid-band as the STEP is; holes A at the 4.5 mm drill, inside the drawing's \u00d84.5 +0.4/0 (the STEP draws 4.70). The shop programs it in Mastercam with the DM-1's own tools (listed there); the setups and tools here are the fab model's, for its programs and hours",
+    "two blanks wait on a measurement: Blank A (row L8) sets the bore and Blank B (row H1) holes A. Until they are filled in, the bore (27.03) and the holes' 70.00 spacing are placeholders: rough the bore no larger than \u00d825.0 and stop",
+    "bought, with the piece: the collar, Climax Metal Products GM2C-35-B (two-piece, steel, black oxide, 35 bore, 57 OD, 15 wide, two M6 x 16 socket heads supplied; Motion 06174378, on the Jan 4 list as MK22B-COLLAR). Its split on the saw cut, its top face flush with the sleeve's end (z 21 to 36): 3.0 mm radially and 9 mm axially clear of the M4 heads, which stay reachable with it on",
+    "the collar's two M6: set 1.00 N\u00b7m, never over 1.25, for a barrel of 25.8 mm or more; set 1.25, never over 1.50, under 25.8 (shop/mk-22b/recheck-dec30-torque.md). Never tighten it on an empty sleeve: the collimator goes in first, its face held down on the lip while both screws come up together in 0.25 N\u00b7m steps. A 5 mm bit no wider than 8 mm: one screw is 4 to 5 mm from MK-09's flange",
+    "after the saw cut, if any of the bore's four readings is under the barrel or more than 0.05 over it, stop and ask before the collimator goes in (the torque is worked out for at most 0.05 over)",
     "the flange overhangs the input plate's edge on part +y (world -y) by 3.3 mm (the plate spans 38.7 / 42.3 mm either side of the port there); nothing of the stack is under the overhang"
    ],
    "changes": [
     "#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input plate's port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
-    "#363: the 84 x 84 flange of lo_parts.collimator_adapter(), with its 4 x M4 on the \u00d870 circle on the flange's axes that #363 measured on the plate (was 56 x 56 on an estimated 44 mm square); the stock goes from a 2-1/2 in. square bar to 3-1/2 in.; the port moved with #363's three-photo fit of the input stack and the head's 4.6 mm rise (pos above). The collimator's diameter is still from photos: measure it before boring"
+    "#363: the 84 x 84 flange of lo_parts.collimator_adapter(), with its 4 x M4 on the \u00d870 circle on the flange's axes that #363 measured on the plate (was 56 x 56 on an estimated 44 mm square); the stock goes from a 2-1/2 in. square bar to 3-1/2 in.; the port moved with #363's three-photo fit of the input stack and the head's 4.6 mm rise (pos above). The collimator's diameter is still from photos: measure it before boring",
+    "Dec 31, 2026: redrawn to match shop/mk-22b (PR 294's Dec 29 redraw): a plain \u00d835.00 -0.02/-0.06 sleeve, the collar's seat, replaces the \u00d842 slit sleeve and its 10 x 12 clamp boss; one saw cut across both walls in the plane y = 0, down to z 10.0, replaces the 1.5 slit through the boss; a bought two-piece collar (Climax GM2C-35-B) closes it. Holes B and C (the M4 x 12 across the slit, the fifth M4) and setup C are gone: the collar's two M6 come with it. The bore is the barrel + 0.03, +0.02/0 (was + 0.10, +0.05/0: the collar closes a much stiffer sleeve than the M4 did). Holes A are drilled from the plate face in setup A, as the shop's sheet has them. The blank is sawn 41.3 long (1-5/8 in., the shop's setup A sheet; was 40). The sleeve and the bore are drawn mid-band, as the STEP is"
    ],
-   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "finish": "6061: break edges 0.2-0.5, the bore's top edge 0.3-0.5; as machined, Ra 3.2 um unless stated (the bore Ra 1.6); no coating. Nothing may stand proud inside the bore or on the saw cut's faces",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 6,
-   "start_volume_cm3": 316.13
+   "n_holes": 4,
+   "start_volume_cm3": 326.2
   },
   {
    "pid": "MK-24",

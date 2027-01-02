@@ -1,6 +1,6 @@
 item,qty,size_or_length_mm,where,source
 "T-slot 45 mm (80/20 45-4545), back posts",2,561.0,on the support rails,ft_model
-"T-slot 45 mm (80/20 45-4545), front posts",2,759.5,"on our 3/8 in. L feet, 25 in front of the front rail",ft_model
+"T-slot 45 mm (80/20 45-4545), front posts",2,753.2,"on the 5/8 in. foot plates (B2, #409), 25 in front of the front rail",ft_model
 "T-slot 30 mm (80/20 30-3030), base and support rails (along x)",4,580.0,under the box's mounting holes,ft_model
 "T-slot 30 mm, base cross members (along y)",2,236.7,bench ends,ft_model
 "T-slot 30 mm, support posts",4,148.0,base to support rails,ft_model
@@ -14,7 +14,8 @@ item,qty,size_or_length_mm,where,source
 M8 x 25 SHCS (80/20 11-8525),8,,the pivots into the braces' end taps,ft_model
 M6 SHCS and drop-in T-nut for the pivots,8,,x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 (x 16 with a 13117) on the back beam (2),ft_model
 "inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an M6 x 16 and a 13129 on a 45 post)",26,,"support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",ft_model (ef_parts.frame_brackets)
-"front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood screws each",2,,"under the front posts, up the front base rail",ft_model (ef_parts.front_feet)
+"front-post foot plates (B2, #409): 5/8 in. 6061-T651, 150 x 130, an M12 x 35 flat head (DIN 7991) into the post, 4 x M8 x 80 through the bench top with fender washers and nylon-insert nuts, 2 x 30-4302 on the post's side faces (13129 T-nuts, M6 x 16)",2,,"under the front posts, in place of round 3's L feet",ft_model (ef_fixture.front_foot_plates)
+"45 degree supports, 30 series (80/20 30-2565), base frame (B10, #409), each with 2 M8 x 16 SHCS, 2 washers and 2 x 13025 T-nuts",8,160.0,"two at each support post: one to the base rail, one to the cross member",ft_model (ef_fixture.base_knee_supports)
 "box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut",4,,through the box's back (Ø11.1 holes) into the support rails,ft_model (ef_parts.box_mounting)
 "drop-in T-nuts M6, 30 series (80/20 13117), frame",50,,"brackets (42), feet (4), box mounting (4); as also counted in the rows above",ft_model
 "drop-in T-nuts M6, 45 series (80/20 13129), frame",10,,"the brackets' legs on the 45 posts: cross-beams (8), back posts (2); with M6 x 16 BHCS",ft_model
@@ -23,3 +24,4 @@ M6 SHCS and drop-in T-nut for the pivots,8,,x 18 with a 13129 on the 45 posts (6
 "toggle clamps (draw latches), small, stainless",4,,"two per beam-tube centre section (MK-10a, MK-10b)","catalogue part, PN not read"
 12 mm post (M6 / M4) and right-angle post clamp,1,,camera post and arm (MK-20),"Thorlabs class, PN not read"
 M5 SHCS with bonded seals,4,M5 x 25,gland to the deck through the box floor (MK-07),estimate
+"two-piece clamp collar, 35 mm bore, 57 OD, 15 wide, steel, black oxide, 2 x M6 x 16 SHCS supplied (Climax Metal Products GM2C-35-B; Motion 06174378)",1,,"closes MK-22b's sawn sleeve on the collimator: its split on the saw cut, its top flush with the sleeve's end","shop/mk-22b (Jan 4 list, MK22B-COLLAR)"

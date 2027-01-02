@@ -6,7 +6,7 @@ States in build order; 'needed by' is `../fab/out/plan.md`'s date for the state'
 
 | Machine or source | Pieces | Hours |
 |---|---|---:|
-| DM-1 | MK-09c (1.5), MK-09g (2.3), MK-22b (2.6) | 6.4 |
+| DM-1 | MK-09c (1.5), MK-09g (2.3), MK-22b (1.7) | 5.5 |
 | H2D | MK-18a (5.2) | 5.2 |
 | OSH Cut (flat), then the bench | MK-01 (1.3), MK-09a (0.8), MK-09d (0.8), MK-09f (0.8) | 3.6 |
 | SendCutSend (flat), then the bench | MK-09e (0.9), MK-18b (0.8), MK-22a (0.8) | 2.5 |

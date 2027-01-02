@@ -2,8 +2,9 @@
 
 The first FT-1 part 117 EB cuts. Michael Keyes (`keyesmic000`) programs it in Mastercam 2026 from the STEP and the
 drawing here. **He looks the drawing over before anything is cut** (Sterling's ask, Dec 29). The G-code elsewhere in
-the repo is for the old piece and is not to be used (see [Older files](#older-files-not-this-piece)). What comes after
-this part is in [`../cut-order.md`](../cut-order.md).
+the repo is not to be used: PR 504's Haas posts are the old piece, and `fab/gcode/`'s is only the fab model's time
+estimate (see [Older files](#older-files-not-this-piece)). What comes after this part is in
+[`../cut-order.md`](../cut-order.md).
 
 **Redrawn Dec 29.** As Sterling asked on PR 294: a plain round sleeve, one straight saw cut across both walls, and a
 bought two-piece clamp collar. The side boss, the cross-drilled M4 clamp screw and setup C are gone. That leaves two
@@ -269,20 +270,23 @@ rock; the barrel a rigid cylinder; both contacts solved in the model, frictionle
 
 ## Older files (not this piece)
 
-All of these show the boss-and-M4 design or the clamp block before it. They are marked or listed as superseded;
-don't cut from them.
+Most of these show the boss-and-M4 design or the clamp block before it (each item says). Those are marked or listed
+as superseded; don't cut from them.
 
-- `../../fab/out/xometry/step/MK-22b-pr364.step`, `../../fab/gcode/MK-22b_A.ngc`, `_B.ngc`, `_C.ngc`, and MK-22b's
-  section of `../../fab/out/setup-sheets.md`: the boss-and-M4 piece (PR 364).
+- `../../fab/out/xometry/step/MK-22b-pr364.step`: the boss-and-M4 piece (PR 364).
 - `../../fab/drawings/MK-22b.pdf` is not the old piece: it is a copy of this folder's drawing, the same file as
   `MK-22b.pdf` here on Dec 31. Use the one here; copy it again whenever `mk22b.py` is re-run.
 - The Haas posts O12221 to O12223 on PR 504: the same old piece. On PR 504's sub-branch (PR 679, Dec 31) each now
   ends (M30) before any motion, and `haas_post.py` writes them that way.
 - PR 498's fastener schedule had the old piece's M4 across the slit at 0.45 N·m (step S1-288a). Its sub-branch
   (PR 678, Dec 31) gives the collar's two M6 and the torque above.
-- `../../fab/parts.py`'s MK-22b (and what it feeds: `fab/out/` hours and holes, `bom-full`'s holes B and C and the fifth
-  M4 x 12, `shop/out/cnc-compare.csv`) still draws the boss-and-M4 piece. Only the routing (`../route.py`) is
-  updated. Redrawing it there re-runs the fab and bom-full pipelines, so it is listed, not done.
+- `../../fab/parts.py`'s MK-22b is this piece since Dec 31: the same solid as `MK-22b.step` except holes A, drawn at
+  the 4.5 drill, and a bore 0.01 deeper (49 mm³ apart). What it feeds was re-run: `fab/out/` (pieces, hours, CAM,
+  simulation, setup sheets), `fab/gcode/MK-22b_A.ngc` and `_B.ngc` (`_C` is gone), `bom-full/out/fab-*.csv`, and
+  `shop/out/`'s routes, load and cnc-compare. Don't cut from that G-code: it is FreeCAD's program for the hours, and
+  its bore goes straight to a placeholder Ø27.04 with no stop for Blank A. Still on the old piece: `bom-full`'s hole
+  groups for holes B and C and its fifth M4 x 12 (they follow the Dec 17 assembly model, so they wait for a full
+  bom-full pass), and `checks.json`'s `older_files.fab_parts_py`, until `mk22b.py` is next run.
 - `../../flat/out/step-machined/MK-22b-OUTDATED.step` (renamed Dec 29 from `MK-22b.step`): the 80 x 67.5 x 25.4 mm clamp block from before PR 364. That folder's [README](../../flat/out/step-machined/README.md) lists which of its other files are out of date.
 - `../../cad/vendor/laser-optics/lo_parts.py` `collimator_adapter()` (and `out/lo-collimator_adapter.step`):
   the assembly model's copy, redrawn to the sleeve and collar here (see that file).
