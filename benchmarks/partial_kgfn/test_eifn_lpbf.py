@@ -4,8 +4,8 @@ Costs and budget accounting; that the downstream network of a powder is wired as
 network is; that an evaluation on a powder already made keeps the powder's own CALPHAD and
 powder readings and refits only downstream; that appended training rows equal the rows rebuilt
 from the full table; the choice by expected improvement per dollar; that a run cut off
-resumes to the same history as one that was not; and that the refined recommendation also
-starts from the last one. Small NUTS and search settings keep each run
+resumes to the same history as one that was not; that the refined recommendation also
+starts from the last one; and that the reuse arms' incumbent takes the measured powder values. Small NUTS and search settings keep each run
 to seconds.
 
 Run from the repo root::
@@ -26,8 +26,11 @@ from botorch.utils.sampling import draw_sobol_samples
 from benchmarks.partial_kgfn import eifn_lpbf as E
 from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork, lpbf_optimum, window_objective
 from benchmarks.partial_kgfn.saas_network import (
+    incumbent,
     initial_fit,
+    median_node,
     node_data,
+    plugin_means,
     plugin_objective,
     refine_recommendation,
     sample_nodes,
@@ -190,3 +193,33 @@ def test_refined_recommendation_also_starts_from_the_last_one():
     without = E.regrets(models, prob, X, Y, grid, f_star, 1)["x_refined"]
     with_last = E.regrets(models, prob, X, Y, grid, f_star, 1, x_last)["x_refined"]
     assert value(with_last) >= value(x_last) > value(without)
+
+
+def test_reuse_incumbent_takes_the_measured_powder_values(monkeypatch):
+    """With the upstream means as the readings, the measured incumbent is the full network's; the
+    reuse and choice arms use it, the new arm the full network's."""
+    prob = LPBFNetwork()
+    X, Y, models, _ = initial_fit(prob, 0, E.C_LPBF)
+    models = [median_node(m) for m in models]  # one configuration, so the means are single values
+    Y_means = Y.clone()
+    Y_means[:, 2:4] = plugin_means(models, prob, X)[0, :, 2:4]
+    assert math.isclose(E.measured_incumbent(models, X, Y_means), incumbent(models, prob, X), rel_tol=1e-12)
+    seen = set()
+
+    def search_new(models, prob, best_f, X, seed, args):
+        seen.add(best_f)
+        return X[0], 0.0
+
+    def search_reuse(models, prob, best_f, powders, measured, X, seed, args):
+        seen.add(best_f)
+        return {k: 0.0 for k in ("log_ei", "log_ei_check", "per_powder", "raw_best_per_powder", "n_starts")}
+
+    monkeypatch.setattr(E, "search_new", search_new)
+    monkeypatch.setattr(E, "search_reuse", search_reuse)
+    measured, predicted = E.measured_incumbent(models, X, Y), incumbent(models, prob, X)
+    assert measured != predicted
+    for arm in E.ARMS:
+        seen.clear()
+        _, info, _, _ = E.next_evaluation(arm, models, prob, X, Y, X[:, :5], Y[:, :4], E.N_INIT * E.FULL,
+                                          (E.N_INIT + E.EVALS) * E.FULL, 0, small())
+        assert seen == {info["best_f"]} == {predicted if arm == "new" else measured}
