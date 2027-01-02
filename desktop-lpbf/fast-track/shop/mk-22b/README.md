@@ -9,10 +9,16 @@ this part is in [`../cut-order.md`](../cut-order.md).
 bought two-piece clamp collar. The side boss, the cross-drilled M4 clamp screw and setup C are gone. That leaves two
 mill setups and one saw cut. The 84 mm flange, the Ø18 beam hole, and the bore and M4 holes as blanks are unchanged.
 
-**State, Dec 30: two dimensions are still blanks, and one tool is missing.** Setup A can be cut now, from the shop's
-own sheet (below). The bore's finish pass and holes A wait for the two numbers, and the bore's finish needs a tool the
-DM-1 doesn't have standing ([Tools](#tools-on-the-dm-1)). The Dec 30 recheck is
+**State, Jan 1: two dimensions are still blanks.** Setup A can be cut now, from the shop's own sheet (below). The
+bore's finish pass and holes A wait for the two numbers. The bore's finish tool is Michael's 1/2 in. 3-flute carbide
+end mill, if its corner is 0.008 in. or sharper ([Tools](#tools-on-the-dm-1)). The Dec 30 recheck is
 [`recheck-dec30.md`](recheck-dec30.md).
+
+**Jan 1, from the shop's Dec 31 reply** (shop-exchange issue 1): the bar is now 1-9/16 in. long, 38.5 mm at the
+shortest; side A (the plate) is cut first, in one 0.048 in. facing pass; the post is `GENERIC HAAS 3X MILL`; the
+sleeve is slotted on the bandsaw; and the bore is finished with Michael's 1/2 in. 3-flute end mill. The drawing's saw
+kerf is now **1.0 to 2.5 mm** (was 1.0 to 1.6), so any bandsaw blade will do ([Saw cut](#setups)). This page is what
+shop-exchange keeps as `to-shop/MK-22b/shop-notes.md`.
 
 | File | What it is |
 |---|---|
@@ -49,13 +55,20 @@ faces, and checks that the cut leaves two fingers above z 10 and one ring below.
 
 ## Stock
 
-- 6061-T6511 square bar, 3-1/2 in. (88.9 mm), sawn **1-5/8 in. (41.3 mm)** long, at least 39.5 mm at its shortest
-  point, as the shop's setup A sheet has it (Dec 29). That leaves 2.45 mm a side over the flange. Setup A takes
-  0.108 in. (2.74 mm) off the plate end and setup B about 2.5 mm off the sleeve end. A 6061 block that cleans up to
-  86 x 86 x 39.5 mm also works. (This page said 40 mm until Dec 30; the shop lengthened it when its Z0 moved to the
-  raw top.)
-- The Jan 4 list buys **4 in.** of this bar (line L042, raised from 2 in. by audit 2, P-19). That is two 41.3 mm
-  blanks and about 19 mm for the saw and squaring, so there is a second try at a bore cut to a measured fit.
+- 6061-T6511 square bar, 3-1/2 in. (88.9 mm), sawn **1-9/16 in. (39.7 mm)** long, at least **38.5 mm** at its
+  shortest point, as the shop's setup A sheet has it (Dec 31). That leaves 2.45 mm a side over the flange. Setup A
+  takes 0.048 in. (1.22 mm) off the plate end in one pass, and setup B 2.47 mm off the sleeve end (1.28 mm with the
+  shortest bar, in the shop's two 0.049 in. passes). A 6061 block that cleans up to 86 x 86 x 38.5 mm also works.
+  (1-5/8 in. and 39.5 mm until Jan 1, when setup A still faced 0.108 in.; 40 mm until Dec 30.)
+- **38.5 mm cleans up both ends to 36.00.** The plate end always does: Z0 is the raw top's lowest reading, so the
+  facing pass takes at least 0.048 in. everywhere. The sleeve end has to stand 36.00 or more above datum A over the
+  sleeve's Ø35 (the rest of that end is cut down to the flange). With the shortest bar there is 1.28 mm to spare if
+  the ends are square. The worst case is both sawn ends tilted the same way (one saw setting): then the raw top may be
+  up to **1.8 mm (0.07 in.) out of square** across the bar and the sleeve end still cleans up. The shop's sheet
+  squares the end first if its five readings differ by more than 0.030 in., which keeps 0.75 mm in hand. Ends tilted
+  opposite ways, or one square end, do better (`stock_check()` in `mk22b.py`; `checks.json`, "stock").
+- The Jan 4 list buys **4 in.** of this bar (line L042, raised from 2 in. by audit 2, P-19). That is two 39.7 mm
+  blanks and about 22 mm for the saw and squaring, so there is a second try at a bore cut to a measured fit.
 - The collar is on the Jan 4 list too (Motion). It isn't needed to cut the part, only to fit it.
 
 ## Setups
@@ -64,16 +77,22 @@ Every work zero below is on a surface that exists, and can be probed with T19 (t
 first cut of its setup. Until Dec 30 setup A here put Z0 on the faced top (datum A), which isn't there until the face
 is cut; Michael caught that on the shop's Mastercam setup on Dec 29, and the shop rebuilt it on the raw top.
 
+Michael's order (Dec 31): **side A (the plate) first, then side B**, each programmed in Mastercam and posted with
+**`GENERIC HAAS 3X MILL`**; roughing is Dynamic Mill with the arc filter on. Both setups are on the left vise (Kurt
+3610V, 6 in., 2.75 in. from the right one), with parallels from 1/2 to 1-1/2 in.
+
 **A. Plate face up.** The shop's own sheet is the program for this setup:
 [`from-shop/MK-22b/MK-22b-setup-A.md`](https://github.com/vertical-cloud-lab/shop-exchange/blob/main/from-shop/MK-22b/MK-22b-setup-A.md)
-in shop-exchange (rebuilt Dec 29, Z0 on the raw top). It was checked against this drawing on Dec 30; it agrees, with
-three notes (below the list).
-- Hold: left vise, the bar on 7/8 in. parallels, jaws on the bar's sides, about 19 mm standing above them. Mark the
+in shop-exchange (rebuilt Dec 29 with Z0 on the raw top; one facing pass and the 1-9/16 in. bar Dec 31). It was
+checked against this drawing on Dec 30; it agrees, with three notes (below the list).
+- Hold: left vise, the bar on 7/8 in. parallels, jaws on the bar's sides: 21.8 mm in the jaws and 17.8 mm standing
+  above them (the shop's sheet: 6.0 mm from the deepest cut to the jaw tops, 4.8 mm with the shortest bar). Mark the
   side against the fixed jaw.
 - Zero: X0 Y0 on the bar's center, probed on its four sides. **Z0 on the raw top**, probed in the middle and near the
-  four corners; use the lowest reading. Datum A is cut 0.108 in. (2.74 mm) below it.
-- Cut, with the DM-1's standing tools: T15 (2 in. face mill) faces 0.108 in. (two 0.050 roughs, 0.008 finish), flat
-  within 0.02. T6 (1/2 in. bull nose) roughs the outline about 10.6 below A. T7 (3/8 in. square end mill) helixes the
+  four corners; use the lowest reading. Datum A is cut 0.048 in. (1.22 mm) below it. If the readings differ by more
+  than 0.030 in., square the end up first (the shop's rule).
+- Cut, with the DM-1's standing tools: T15 (2 in. face mill) faces 0.048 in. in **one full-depth pass, no thin
+  finishing pass** (Michael, for a better finish), flat within 0.02. T6 (1/2 in. bull nose) roughs the outline about 10.6 below A. T7 (3/8 in. square end mill) helixes the
   Ø18 beam hole to 5.0 below A (2.0 past the lip, inside the bore's diameter, which note 6 allows) and finishes the
   84.0 x 84.0 outline with its R4 corners. T13 (chamfer mill) breaks the edges 0.2 to 0.5.
 - Holes A, once Blank B is in (the shop's sheet suggests adding them here, on the same zero): T5 spot drill, then
@@ -81,7 +100,7 @@ three notes (below the list).
   through when setup B clears the stock.
 - Before unclamping: 84.0 **±0.1** both ways (setup B grips and probes on these edges) and the face cleaned up all over.
 - Notes on the shop's sheet: it checks the outline to ±0.2 and the Ø18 to ±0.1, and calls the bore 27.1 mm; this
-  drawing has 84.0 ±0.1, Ø18 to ISO 2768-m (±0.2), and the bore at Blank A + 0.03. Its 1-5/8 in. bar is this page's
+  drawing has 84.0 ±0.1, Ø18 to ISO 2768-m (±0.2), and the bore at Blank A + 0.03. Its 1-9/16 in. bar is this page's
   stock now.
 
 **B. Sleeve end up.**
@@ -100,13 +119,13 @@ three notes (below the list).
   3. Probe the 84 mm edges in the band that opens between z 9 and the jaw tops, and reset X0 Y0 to their center
      before any finishing pass. Holes A and the outline were cut on setup A's center, so this keeps them on the bore
      within 0.1. (If that band is too narrow to probe, indicate the edge with a test indicator instead.)
-- Cut: T15 faces to 36.0. T6 roughs around the sleeve, finishes the flange's top (z 8.0) and the Ø35.00
+- Cut: T15 faces to 36.0 (two 0.049 in. passes on the shop's sheet). T6 roughs around the sleeve, finishes the flange's top (z 8.0) and the Ø35.00
   −0.02/−0.06 sleeve, the collar's seat (T6's 1.25 in. of flute covers the 28 mm wall in one pass; its R1.5 corner
   leaves a fillet at the sleeve's base, which note 3 allows up to R1.6). T6 roughs the bore by helix to Ø25.0 or
   less, down to about 3.2 above A, leaving the lip's face for the finish pass. **Stop**
   ([below](#the-stop-before-the-bore-audit-2-o-8)). Finish the bore to the lip, with its corner R0.2 max, and keep
-  the lip's face clean, since it sets the collimator's angle: **this needs a tool the DM-1 doesn't have standing**
-  ([Tools](#tools-on-the-dm-1)). T13 breaks the bore's top edge 0.3 to 0.5 and the sleeve's 0.2 to 0.5. Drill holes A
+  the lip's face clean, since it sets the collimator's angle: with Michael's 1/2 in. 3-flute carbide end mill
+  ([Tools](#tools-on-the-dm-1)), if its corner is 0.008 in. or sharper. T13 breaks the bore's top edge 0.3 to 0.5 and the sleeve's 0.2 to 0.5. Drill holes A
   to Blank B if setup A didn't (T5, then T1).
 - Before unclamping, measure the bore's diameter at the top, the middle and near the lip, with a bore gauge or a
   three-point internal micrometer (a telescoping gauge is marginal for a 0.02 band). Check the depth (33.0, for
@@ -115,9 +134,22 @@ three notes (below the list).
 **Saw cut, last.**
 - One straight cut in the plane y = 0, through both walls, from the open end down to **10.0 above datum A (+0.5/0)**,
   which is 2 mm above the flange.
-- Scribe the line first. On the vertical bandsaw, stand the part on an x edge of the flange (a face at x = ±42), so
-  the plane y = 0 is vertical, with the sleeve's axis horizontal along the feed and the cut line on the blade. Clamp it to an angle plate or in a vise on the saw table, and set a stop block so the blade
-  stops at 10.0. Kerf: whatever the blade cuts, 1.0 to 1.6 mm. Check that the blade stays clear of the flange.
+- Scribe the line first. On the bandsaw (Michael, Dec 31), stand the part on an x edge of the flange (a face at
+  x = ±42), so the plane y = 0 is vertical, with the sleeve's axis horizontal along the feed and the cut line on the
+  blade. Clamp it to an angle plate or in a vise on the saw table, and set a stop block so the blade stops at 10.0.
+  Check that the blade stays clear of the flange.
+- **Kerf: 1.0 to 2.5 mm, whatever the blade cuts** (1.0 to 1.6 until Jan 1). A blade's kerf is its set width across
+  the teeth, not its thickness, so measure that with calipers. A thin blade (0.025 in., the usual 1/4 to 1/2 in. blade
+  on a vertical saw) usually cuts about 1.2 to 1.5 mm and met the old limit. A heavier 0.032 to 0.035 in. blade
+  (3/4 in. and wider, the usual on horizontal saws) often cuts 1.6 to 2.0 mm, at or past it, and wander adds a
+  little. So the limit moved, not the saw: [`recheck/kerf_sweep.py`](recheck/kerf_sweep.py) runs the Dec 30 contact
+  model at kerfs of 1.0 to 3.0 mm for barrels of 25.6, 27.0 and 29.5. At the set torque (dry screw, tool 6 % low,
+  loosest bore) each finger presses 388 to 572 N on the barrel, against the 333 N needed, and a wider cut grips a
+  little *more* (the finger is a little softer, so less of the squeeze goes into closing it): 388 N at 1.0 mm and
+  429 N at 3.0 mm on a 27.0 barrel. At the never-over torque (oiled, tool 6 % high, tightest bore) the finger's body
+  stays at 48 to 60 MPa at every kerf, and the cut's end falls from 54-70 to 49-52 MPa as the cut widens. Every case passes
+  up to 3.0 mm; the drawing allows 2.5 to keep a margin ([`recheck/kerf_sweep.json`](recheck/kerf_sweep.json)).
+  The collar doesn't care: its halves close on the sleeve's outside, and a finger closes only about 0.03 mm.
 - Deburr the cut's faces and the bore by hand, and blow out the chips. Nothing may stand proud inside the bore.
 - **Measure the bore again** across the cut (along y) and along it (along x), at the top and about 12 mm above A.
   Sawing a bored sleeve into two fingers can let them spring. Write the four numbers down. If any is under the
@@ -141,29 +173,29 @@ length; the real stick-outs aren't measured yet.
 | Ø18 beam hole (helix), outline finish | T7 3/8 in. square, 3 flutes | 9.53 | 25.4 / 31.8 | sharp | Yes |
 | Edge breaks | T13 1/4 in. 90° chamfer mill | 6.35 | 19.1 | | Yes |
 | Holes A | T5 spot drill, T1 3/16 in. drill (or T9 1/8 in. end mill, helix) | 4.76 | | | Yes, with the drawing's Ø4.5 +0.4/0 (there is no 4.5 mm drill) |
-| **Bore finish, 33.0 deep, corner R0.2 max at the lip, Ø +0.02/0** | none | | | | **No standing tool does it** |
+| **Bore finish, 33.0 deep, corner R0.2 max at the lip, Ø +0.02/0** | **Michael's 1/2 in. 3-flute carbide end mill** (Dec 31) | 12.7 | 38.1 flute | 0.008 in. (R0.2) or sharper: to check | Yes, at about 1.5 in. of stick-out |
 
-Why none: T6 reaches 38.1 but leaves R1.52 in the corner, so the collimator's front edge would land on the fillet,
-not the lip. T7 reaches 31.8 (by its shoulder), 1.25 short of 33.0, and at the library's 1.3 in. stick-out (33.0) its
-holder would meet the sleeve's end. T8, T9 and T14 are shorter still (T14, the 1 in. indexable, reaches 14.7).
-There is no boring head and no reamer (a reamer would be a special anyway, since the size is Blank A + 0.03).
-Michael picks one before the finish pass:
+None of the standing tools does the bore's finish: T6 reaches 38.1 but leaves R1.52 in the corner, so the
+collimator's front edge would land on the fillet, not the lip; T7 reaches 31.8 (by its shoulder), 1.25 short of 33.0;
+T8, T9 and T14 are shorter still. **Michael's own 1/2 in. 3-flute carbide end mill, with 1-1/2 in. (38.1 mm) of
+flute, does it** (the shop's Dec 31 reply), on two conditions, both on the shop's list for him:
 
-1. A fine-adjust boring head from the shop's crib, if there is one, with a bar for a Ø27 bore 33 deep and an insert
-   with a nose radius of 0.2 or less. The usual way to hold +0.02/0.
-2. Buy a 1/2 in. square end mill with at least 1-1/2 in. of flute (a 3-flute carbide for aluminum), or a 3/8 in. one
-   necked to reach 1-1/2 in. DM-1 slots T16 to T18 are open. Interpolate the bore with spring passes and measure it
-   at three heights before the last pass: holding a 0.02 band over 33 mm this way is his call.
-3. Only if row L8 shows the collimator's front edge is chamfered at least 1.6 mm, or that it seats on a smaller cap:
-   the lab could relax the corner to R1.6 so T6 finishes it. That is a drawing change; don't assume it.
+- **Its corner is 0.008 in. (R0.2) or sharper.** The lip's corner must be R0.2 at most, so the collimator's face
+  sits on the lip and not on a fillet.
+- **It can stick out about 1.5 in. (38.1).** The bore is 33.0 deep from the sleeve's end, so at 1.5 in. the holder
+  stays about 5 mm above the sleeve's end, and the flutes cover the whole wall. Interpolate the bore with spring
+  passes and measure it at three heights before the last pass ([The stop](#the-stop-before-the-bore-audit-2-o-8)).
+
+If its corner is rounder than 0.008 in., a boring head with a nose radius of 0.2 or less is the fallback. Relaxing the
+corner to R1.6 so T6 finishes it is only for the case that row L8 shows the collimator's front edge chamfered at least
+1.6 mm; that is a drawing change, not to be assumed.
 
 ## The stop before the bore (audit 2, O-8)
 
 1. Rough the bore no larger than **Ø25.0**. By the photo, the barrel is at least 25.6 mm.
 2. **Program stop here.** Go on only with a drawing that shows a number at Blank A.
-3. Finish to **row L8's largest reading + 0.03 mm, tolerance +0.02/0**, with the finishing tool Michael picks
-   ([Tools](#tools-on-the-dm-1): a boring head, or a long square end mill): cut 0.2 mm under, measure, then take the
-   last pass.
+3. Finish to **row L8's largest reading + 0.03 mm, tolerance +0.02/0**, with Michael's 1/2 in. 3-flute end mill
+   ([Tools](#tools-on-the-dm-1)): cut 0.2 mm under, measure, then take the last pass.
 4. Measure it before unclamping.
 
 **Why the fit changed.** The collimator must slide in by hand and rest on the lip. It can't come to the shop
@@ -173,8 +205,8 @@ stiffer. [`sleeve_fea.py`](sleeve_fea.py) gives about 51 kN of squeeze per milli
 27.0 barrel. With the old fit, the collar would need 1.9 to 2.8 kN per finger just to reach the barrel, with 108 to
 161 MPa in the finger's body (the limit set here is 140), before it gripped at all. At +0.03 (+0.02/0), a sliding fit
 like H7/f7 and the low end of what audit 2's optics helper suggested, that falls to 0.56 to 0.94 kN. It needs a 0.01 mm
-micrometer on the barrel (row L8 now says so) and a finishing tool for the bore that the DM-1 doesn't have standing
-([Tools](#tools-on-the-dm-1)).
+micrometer on the barrel (row L8 now says so) and a square-cornered finishing tool for the bore (Michael's 1/2 in.
+end mill: [Tools](#tools-on-the-dm-1)).
 
 If the collimator won't go in by hand, don't force it. Open the bore 0.01 mm at a time: indicate the bore true
 again, or lap it by hand.
@@ -252,12 +284,11 @@ rock; the barrel a rigid cylinder; both contacts solved in the model, frictionle
 
 ## For the look-over (Michael Keyes)
 
-- The saw cut: is the bandsaw with a stop block the right way to make a 26 mm deep cut through both walls in 117 EB,
-  or would you rather do it another way? It has to be one straight cut, stopping 2 mm above the flange.
+- The saw cut on the bandsaw (your call, Dec 31): one straight cut, stopping 2 mm above the flange, 1.0 to 2.5 mm
+  wide. Measure the blade's set width first.
 - The bore at +0.03 (+0.02/0), and the sleeve at Ø35.00 −0.02/−0.06: are those comfortable on your machine?
-- **The bore's finishing tool.** None of the DM-1's standing tools reaches 33.0 and leaves the R0.2 corner the lip
-  needs ([Tools](#tools-on-the-dm-1)). Is there a boring head in the crib, or should the lab buy a 1/2 in. square end
-  mill with 1-1/2 in. of flute?
+- **The bore's finishing tool** (your 1/2 in. 3-flute carbide end mill): is its corner 0.008 in. or sharper, and can
+  it stick out 1.5 in.? ([Tools](#tools-on-the-dm-1))
 - Setup B's X and Y: first on the raw bar's sides, then again on the 84 mm edges once the overhang is roughed off
   ([Setups](#setups)). Would you rather pick it up another way?
 - Holes A with T1, the 3/16 in. drill: the drawing now allows Ø4.5 to 4.9 so it can.

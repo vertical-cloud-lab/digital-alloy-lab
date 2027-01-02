@@ -38,7 +38,7 @@ matches its drawing is not always ready to cut:** see [where each part stands](#
 | MK-22b | **differs, renamed** | Older part: an 80 x 67.5 x 25.4 clamp block with a Ø40.1 bore and M6 and M5 cross holes. Renamed `MK-22b-OUTDATED.step` on Dec 29. MK-22b was redrawn the same day as a plain Ø35 sleeve, sawn across both walls and closed by a bought collar, so the PR 364 piece (`fab/out/xometry/step/MK-22b-pr364.step`) is out of date too | `shop/mk-22b/MK-22b.step` (with `shop/mk-22b/MK-22b.pdf`; two blanks still open) |
 | MK-24 | matches | The two EDM start holes are inside the bore and slot, so the finished solid has no trace of them | `flat/out/step-machined/MK-24.step` |
 | MK-24s | matches | Ø7.94 x 12.70 with a Ø3.40 hole, as drawn | `flat/out/step-machined/MK-24s.step` |
-| MK-25 | **differs** | Older: the five underside lead grooves are 3.0 wide x 2.5 deep, where the fab pack has 7.0 x 3.5 and the drawing's views show the wider grooves (its text gives no size). No 1.5 x 5 relief under the +x end (#349) | `fab/out/xometry/step/current/MK-25.step` |
+| MK-25 | **differs, renamed** | Older: the five underside lead grooves are 3.0 wide x 2.5 deep, where the fab pack has 7.0 x 3.5 and the drawing's views show the wider grooves (its text gives no size). No 1.5 x 5 relief under the +x end (#349). Renamed `MK-25-OUTDATED.step` on Jan 1 2027, when MK-25 was redrawn with the limit thermocouple's second hole and a sixth lead groove, so `fab/out/xometry/step/current/MK-25.step` is out of date too | `shop/mk-25/MK-25.step` (with `shop/mk-25/MK-25.pdf`) |
 | MK-26 | **differs** | Flat-study blank: 111.4 x 50.4, with R4.6 corners made of flat facets; drawn 112.00 x 51.00 0/-0.03, R4.9. Holes in place, but flat-bottomed (the drawing has drill points) | none: drawing only (`fab/drawings/MK-26.pdf`) |
 | MK-27a | matches | | `flat/out/step-machined/MK-27a.step` |
 | MK-27b | matches | | `flat/out/step-machined/MK-27b.step` |
@@ -68,7 +68,7 @@ From [`shop/cut-order.md`](../../../shop/cut-order.md) and the recheck. MK-22b i
 | MK-10a | row 4, held | the drawing's 3-3/4 in. tube isn't the tube bought (P-02); slitting fixture (P-03); decision 4; length from row B4 |
 | MK-06a | row 5, held | length (decision 3) and the end callouts M-10 and P-17, not drawn yet |
 | MK-06c, MK-06d | later | MK-06c is redrawn first (M-11); both follow MK-06a's length and ends |
-| MK-25 | later | H-1's second Ø2 thermocouple hole and M-10's socket-floor callout are not drawn. The shop may plan it in simulation |
+| MK-25 | later | H-1's second Ø2 thermocouple hole is drawn (Jan 1 2027: `shop/mk-25/`); M-10's socket-floor callout is not. The shop plans it in simulation |
 | MK-24 | bought as MK-24-S | that block comes without its four Ø6.10 x 21 heater holes and its Ø2.0 x 8 thermocouple hole: BYU drills holes A, B and C from this folder's file |
 | MK-26, MK-29b | later (T3 and Ø25 beds) | no file matches (above); top faces glass-bead blasted |
 | MK-27a to d, MK-29a, MK-29c | later (T3 and Ø25 beds) | nothing for MK-27 and MK-29a. MK-29c has one thermocouple hole: H-1 asks for a second only in MK-04 and MK-25, so ask before it is cut |

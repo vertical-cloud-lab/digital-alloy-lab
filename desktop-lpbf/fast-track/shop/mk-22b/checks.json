@@ -1,6 +1,6 @@
 {
  "made_by": "shop/mk-22b/mk22b.py",
- "date": "2026-12-30",
+ "date": "2027-01-01",
  "design": "plain round sleeve, one saw cut across both walls, bought two-piece clamp collar (Sterling, Dec 29)",
  "blanks": {
   "A": "open",
@@ -23,7 +23,7 @@
    "ends_at_z_mm": 10.0,
    "kerf_mm": [
     1.0,
-    1.6
+    2.5
    ]
   },
   "holes_a_spacing_mm": [
@@ -130,7 +130,7 @@
  "drawing": {
   "file": "MK-22b.pdf",
   "pages": 1,
-  "bytes": 64190
+  "bytes": 64164
  },
  "saw_cut": {
   "pieces_at_z_20": 2,
@@ -272,27 +272,36 @@
  },
  "stock": {
   "bar_mm": 88.9,
-  "sawn_mm": 41.3,
-  "shortest_mm": 39.5,
+  "sawn_in": 1.5625,
+  "sawn_mm": 39.69,
+  "shortest_mm": 38.5,
   "over_the_flange_a_side_mm": 2.45,
-  "faced_in_setup_A_mm": 2.74,
-  "faced_in_setup_B_mm": 2.53,
-  "source": "the shop's setup A sheet (shop-exchange from-shop/MK-22b/MK-22b-setup-A.md, Dec 29): 1-5/8 in. long with Z0 on the raw top",
-  "on_the_jan4_list": "line L042: 4 in. (audit 2, P-19): two 41.3 mm blanks and about 19 mm for the saw and squaring"
+  "faced_in_setup_A_mm": 1.219,
+  "faced_in_setup_B_mm": 2.47,
+  "faced_in_setup_B_shortest_mm": 1.28,
+  "cleans_up_both_ends_at_the_shortest": true,
+  "end_out_of_square_allowed_mm": 1.84,
+  "end_out_of_square_allowed_note": "the raw top's five readings may differ by up to this (0.072 in.) across the bar at the shortest bar, parallel ends; the shop's sheet squares the end first above 0.030 in., which leaves 0.75 mm",
+  "source": "the shop's setup A sheet (shop-exchange from-shop/MK-22b/MK-22b-setup-A.md at 9e6ebb84, Dec 31): 1-9/16 in. long, 38.5 at the shortest, one 0.048 in. facing pass with Z0 on the raw top",
+  "on_the_jan4_list": "line L042: 4 in. (audit 2, P-19): two 39.7 mm blanks and about 22 mm for the saw and squaring"
  },
  "work_zeros": {
   "rule": "every zero on a surface that exists and can be probed (T19) before the setup's first cut",
-  "setup_A": "X0 Y0 the bar's center (four sides); Z0 the raw top, lowest of five readings; datum A is 0.108 in. below it (the shop's sheet, rebuilt Dec 29 after Michael's look)",
+  "setup_A": "X0 Y0 the bar's center (four sides); Z0 the raw top, lowest of five readings; datum A is 0.048 in. below it, one facing pass (the shop's sheet, Dec 31: Michael's single full-depth pass)",
   "setup_B": "Z0 datum A, probed on a parallel's top beside the part; X0 Y0 first on the raw bar's sides, then again on the 84 mm edges once the 2.45 mm overhang above them is roughed off to about z 9"
  },
  "tools_dm1": {
   "source": "shop-exchange to-shop/shop-info/cnc-tool-numbers.md and from-shop/MK-22b/HAAS-DM-1-TOOLING.csv",
-  "face": "T15 2 in. face mill",
+  "face": "T15 2 in. face mill: setup A one pass of 0.048 in.; setup B two of 0.049 in. (no thin finish pass)",
+  "order": "side A (the plate) first, then side B (Michael, Dec 31)",
+  "post": "GENERIC HAAS 3X MILL (Michael, Dec 31)",
+  "roughing": "Dynamic Mill, arc filter on (the shop's setup B sheet)",
   "outline_rough_sleeve_flange_top_bore_rough": "T6 1/2 in. bull nose, flute 31.75, reach 38.1, corner R1.52",
   "beam_hole_and_outline_finish": "T7 3/8 in. square, flute 25.4, reach 31.75",
   "edge_breaks": "T13 1/4 in. 90 deg chamfer mill",
   "holes_a": "T5 spot drill, T1 3/16 in. drill (the drawing allows 4.5 +0.4/0)",
-  "bore_finish": "none standing: depth 33.0 below the sleeve's end, corner R0.2 max at the lip. T6 leaves R1.52; T7 reaches 31.75; no boring head. A boring head from the crib or a bought 1/2 in. square end mill with 1-1/2 in. of flute"
+  "bore_finish": "Michael's 1/2 in. 3-flute carbide end mill with 1-1/2 in. (38.1) of flute (Dec 31): depth 33.0 below the sleeve's end, corner R0.2 (0.008 in.) max at the lip, so its corner must be that sharp; at 1.5 in. (38.1) stick-out its holder stays 5.1 above the sleeve's end",
+  "saw": "sleeve slots on the bandsaw (Michael, Dec 31): kerf 1.0 to 2.5, recheck/kerf_sweep.json"
  },
  "setup_c_holder_P04": "moot: setup C (the cross-drilled M4) is gone with the redraw",
  "bore_stop_O8": {
