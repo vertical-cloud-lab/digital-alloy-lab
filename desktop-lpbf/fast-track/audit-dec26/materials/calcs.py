@@ -26,7 +26,8 @@ def say(s: str = "") -> None:
 # materials (sources in README.md, "Sources")
 # ------------------------------------------------------------------------------------------------------------------
 AL = dict(E=68.9e3, a=23.6e-6, a_hot=24.5e-6)       # 6061-T6: E MPa; CTE 20-100 °C and mean 20-200 °C (ASM)
-SS = dict(E=193e3, a=17.3e-6, a_hot=17.5e-6)        # 304/316: CTE 0-100 °C and mean 20-200 °C (ASM, AK Steel)
+SS = dict(E=193e3, a=17.3e-6, a_hot=17.8e-6)        # 304 (18-8): mean CTE 0-100 and 0-315 °C (AK Steel 304/304L)
+SS316 = dict(E=193e3, a=15.9e-6, a_hot=16.2e-6)     # 316: mean CTE 0-100 and 0-315 °C (AK Steel 316/316L)
 MACOR = dict(E=66.9e3, a=9.3e-6)                    # Corning Macor data sheet, 25-300 °C
 PEEK = dict(E23=4.0e3, E_hot=0.5e3, a_lo=45e-6, a_hi=120e-6, Tg=143.0)   # Victrex 450G; E_hot est. above Tg
 PTFE_A = 120e-6                                     # PTFE mean CTE 20-200 °C, est. (100-200e-6/K over the range)
@@ -49,15 +50,28 @@ say()
 say("| Bed | Smallest clearance a side (drawings) | Worst FE closure | Left | FE case |")
 say("|---|---:|---:|---:|---|")
 rows = [("Ø40 (MK-04 in MK-03)", (40.000 - 39.800) / 2, 0.054, "90 W of laser heat, heaters off (thermal.md)"),
-        ("T3 (MK-25 in MK-24), along x", 0.085, 0.061, "125 W of laser heat, no dwell (thermal_t3.md)")]
+        ("T3 (MK-25 in MK-24), along x", (112.20 - 112.00) / 2, 0.061, "125 W of laser heat, no dwell (thermal_t3.md)")]
 RES["gap"] = []
 for name, c, d, case in rows:
     say(f"| {name} | {c * 1000:.0f} µm | {d * 1000:.0f} µm | **{(c - d) * 1000:.0f} µm** | {case} |")
     RES["gap"].append(dict(bed=name, clearance_um=c * 1000, closure_um=d * 1000, left_um=(c - d) * 1000))
 say()
-say("Both stay open. The T3's 24 µm at worst tolerance is about one fine powder particle: a particle that has "
-    "worked into the gap above the rope can be pinched there in a hot no-dwell build, which is one more reason to "
-    "keep a soft wiper (PTFE) rather than a hard one.")
+say("Drawings: MK-03 bore 40.000 +0.025/0, MK-04 OD 39.80 0/-0.025; MK-24 bore 112.20 x 51.20 +0.03/0, MK-25 "
+    "112.00 x 51.00 0/-0.03. So 100-125 µm a side on the Ø40 and 100-130 µm on the T3.")
+say()
+say("**Both stay open only if the plate starts centered, and nothing in the drawings centers it.** The rod is "
+    "1/2 in. tube, 12.70 ± 0.13 mm (ASTM A269), in a 12.95 +0.05/0 socket in the plate, and the plate's M3 "
+    "dog-point set screw pushes from one side. So the plate sits off the rod's axis by half the socket clearance: "
+    "0.06-0.21 mm, as much as the whole gap. Add the bore's form and the stage's line-up with the bore, and the "
+    "plate can touch cold. The rod is 100-300 N/mm stiff sideways, so the rope can't center it. If the plate "
+    "touches, it is 6061 on 6061 at 200 °C, a pair that galls. Two fixes, both cheap:")
+say()
+say("1. Bore each plate's socket to its own rod, measured, plus 0.02-0.04 mm. That brings the offset under 0.02 mm.")
+say("2. Line up the stage with the plate in the bore, cold, and the set screw tight, then check by hand that the "
+    "plate moves the full 20 mm without touching. Check again at 200 °C.")
+say()
+say("With the plate centered, the worst FE case leaves 46 µm (Ø40) and 39 µm (T3). That is less than one or two "
+    "fine powder particles, so a particle that works past the rope can still be pinched in a hot no-dwell build.")
 
 # ------------------------------------------------------------------------------------------------------------------
 say()
@@ -76,11 +90,15 @@ say("|---:|---:|---:|---:|")
 for gap, c, hg, hp in res:
     say(f"| {gap:.3f} mm | {c * 1000:.0f} µm | {hg * 1000:.0f} µm | {hp * 1000:.0f} µm |")
 say()
-say("The squeeze is light either way (2-5 % of the rope). A PTFE braid squeezes about twice as hard when hot, then "
-    "cold-flows and takes a set, so it should be re-seated (or replaced: it costs cents a plate) if powder starts to "
-    "pass. Glass doesn't grow, but its binder burns off and the rope loses loft. The thermal effect of the swap is "
-    "nil: the rope carries about 0.006 W/K as glass and 0.017 W/K as PTFE, against the 0.83 W/K of the gap and rope "
-    "together (thermal.md), because the 0.1 mm argon gap carries almost all of it.")
+say("The squeeze is light either way (2-5 % of the rope), so the contact pressure on the bore is small whichever "
+    "rope is used. Across its section a PTFE braid squeezes about twice as hard when hot, then cold-flows and takes "
+    "a set. Along its length it matters more: solid PTFE grows about 2.2 % from 20 to 200 °C (6061 grows 0.44 %), "
+    "so a ring cut to fit cold in the Ø40's groove (about 116 mm round) comes out about 2 mm too long hot. It then "
+    "buckles, or pushes up to about 0.3 mm into the bore. A braid of drawn or expanded PTFE yarn may shrink "
+    "instead. Only a heat test on a plate shows which, and how to cut it. Glass doesn't grow, but its binder burns "
+    "off and the rope loses loft. The thermal effect of any swap is nil: the rope carries about 0.006 W/K as glass "
+    "and 0.017 W/K as PTFE, against the 0.83 W/K of the gap and rope together (thermal.md), because the 0.1 mm "
+    "argon gap carries almost all of it.")
 # rope conduction, the numbers quoted above
 A_rope = math.pi * 39.8e-3 * 3.0e-3
 for k, nm in ((0.05, "glass"), (0.25, "PTFE")):
@@ -95,47 +113,51 @@ say("## 3. How hot the well block's leads run, and where the lacing and splices 
 say()
 say("A lead leaving a 200 °C block is a fin: its excess temperature falls as exp(−x/λ), λ = √(kA / hP). Inputs: "
     "copper k 400 W/mK; a 22 AWG conductor (0.33 mm², est.: LulzBot doesn't state the gauge; 50 W at 24 V is 2.1 A); "
-    "the fiberglass braid's 1.86 mm OD (mp_leads.py); h = 10 W/m²K (natural convection plus radiation in argon, "
-    "est., 7-15). In a laced bundle each wire sheds less heat, so λ is longer: a bundle factor of 2 is shown too.")
+    "the fiberglass braid's 1.86 mm OD (mp_leads.py). h is shown two ways: 10 W/m²K (est.) and 23 W/m²K (the "
+    "reviewer's: Churchill-Chu for a Ø1.86 mm wire in argon, about 15, plus about 8 of radiation). In a laced bundle "
+    "each wire sheds less heat, so λ is longer: a bundle factor of 2 is used.")
 say()
 kA = 400 * 0.33e-6
 P = math.pi * 1.86e-3
-lam1 = math.sqrt(kA / (10 * P))
-lam2 = lam1 * math.sqrt(2)
-say(f"λ = {lam1 * 1000:.0f} mm for a lone lead, {lam2 * 1000:.0f} mm in a bundle.")
+lams = {h: math.sqrt(kA / (h * P)) * math.sqrt(2) for h in (10.0, 23.0)}
+say("Bundle λ: " + ", ".join(f"{lams[h] * 1000:.0f} mm at h {h:.0f}" for h in lams) + ".")
 say()
-say("| Distance from the block | Lone lead, fan (39 °C box) | Bundle, fan | Bundle, still air (71 °C box) |")
-say("|---:|---:|---:|---:|")
+say("| Distance from the block | Bundle, fan (39 °C box), h 10 | h 23 | Bundle, still air (71 °C box), h 10 | h 23 |")
+say("|---:|---:|---:|---:|---:|")
 RES["leads"] = []
 for x in (20, 50, 100, 150, 200):
-    t1 = 39 + 161 * math.exp(-x / 1000 / lam1)
-    t2 = 39 + 161 * math.exp(-x / 1000 / lam2)
-    t3 = 71 + 129 * math.exp(-x / 1000 / lam2)
-    say(f"| {x} mm | {t1:.0f} °C | {t2:.0f} °C | {t3:.0f} °C |")
-    RES["leads"].append(dict(x_mm=x, lone_fan=round(t1), bundle_fan=round(t2), bundle_still=round(t3)))
+    f10, f23 = (39 + 161 * math.exp(-x / 1000 / lams[h]) for h in (10.0, 23.0))
+    s10, s23 = (71 + 129 * math.exp(-x / 1000 / lams[h]) for h in (10.0, 23.0))
+    say(f"| {x} mm | {f10:.0f} °C | {f23:.0f} °C | {s10:.0f} °C | {s23:.0f} °C |")
+    RES["leads"].append(dict(x_mm=x, fan_h10=round(f10), fan_h23=round(f23), still_h10=round(s10),
+                             still_h23=round(s23)))
 say()
-say("So lacing within 100 mm of the block sits at roughly 60-160 °C: past the point where a microcrystalline wax "
-    "(melting near 60-90 °C) stays put. The splices' polyolefin heat-shrink (125 °C class) is fine at 150 mm or more "
-    "(under 100 °C even in still air); the PTFE extensions (200 °C) are fine anywhere on this path.")
+say("So lacing within about 100 mm of the block sits at roughly 55-160 °C, where a microcrystalline wax (melting "
+    "near 60-90 °C) softens, wicks along the braid and can drip into the gap under the block. It does not "
+    "evaporate onto the optics in any amount that matters: its vapor pressure is about 10^-3 Pa or less at "
+    "150 °C. The splices' polyolefin heat-shrink (125 °C class) is fine at 150 mm or more (under 100 °C even in "
+    "still air). The PTFE extensions (200 °C) are fine anywhere on this path.")
 
 # ------------------------------------------------------------------------------------------------------------------
 say()
 say("## 4. Screw clamp force when the cassette heats")
 say()
 say("Change in a joint's clamp force from 20 °C to its running temperature, from the stack's and the screw's "
-    "different growth (ΔF ≈ δ · k_b·k_j/(k_b+k_j), k_j taken as 4 k_b for aluminum stacks, est.). A positive δ "
-    "tightens the joint. Proof loads are A2/A4-70's 450 MPa on the stress area, 80 % of that at 200 °C (est.).")
+    "different growth (ΔF ≈ δ · k_b·k_j/(k_b+k_j), k_j about 2.1 k_b from a pressure-cone model, est.). A positive "
+    "δ tightens the joint. Screw CTEs: 316 16.2 and 18-8 17.8 µm/m·K (AK Steel's means to 315 °C). Proof loads "
+    "are A2/A4-70's 450 MPa on the stress area, 80 % of that at 200 °C (est.).")
 say()
 
 
-def joint(name, parts, screw_T, screw_len, As, d, preload, note):
+def joint(name, parts, screw_T, screw_len, As, d, preload, note, screw=None):
     """parts: (length mm, CTE 1/K, mean temperature °C) for each layer clamped; screw_T: its mean temperature"""
+    screw = screw or SS316
     grow = sum(L * a * (T - 20) for L, a, T in parts)
-    sgrow = screw_len * SS["a_hot"] * (screw_T - 20)
+    sgrow = screw_len * screw["a_hot"] * (screw_T - 20)
     delta = grow - sgrow
     Le = screw_len + 0.8 * d
-    kb = SS["E"] * As / Le
-    kj = 4 * kb
+    kb = screw["E"] * As / Le
+    kj = 2.1 * kb                                   # frustum model for a short aluminum grip (the reviewer's)
     dF = delta * kb * kj / (kb + kj)
     proof_hot = 0.8 * 450 * As
     return dict(joint=name, delta_um=round(delta * 1000, 1), dF_N=round(dF), preload_N=preload,
@@ -152,10 +174,10 @@ J.append(joint("M3 316 x 25: deck + Macor standoff into MK-03", [(6.6, AL["a_hot
 # M2 18-8 x 16 through MK-27a (about 10 mm of 6061 under the head) and 2 mm of PEEK into the T3 block
 peek_grow_mean = 2.0 * (PEEK["a_lo"] * (min(141, PEEK["Tg"]) - 20) + PEEK["a_hi"] * max(0, 141 - PEEK["Tg"]))
 J.append(joint("M2 18-8 x 16: MK-27c on its PEEK plate into MK-24", [(10.0, AL["a_hot"], 60)], 100, 12.0, 2.07, 2.0,
-               400, "collector body 60 °C, PEEK mean 141 °C (added below), screw mean 100 °C (est.)"))
+               400, "collector body 60 °C, PEEK mean 141 °C (added below), screw mean 100 °C (est.)", screw=SS))
 J[-1]["delta_um"] = round(J[-1]["delta_um"] + peek_grow_mean * 1000, 1)
 kb = SS["E"] * 2.07 / (12.0 + 1.6)
-J[-1]["dF_N"] = round(J[-1]["delta_um"] / 1000 * kb * 0.8)
+J[-1]["dF_N"] = round(J[-1]["delta_um"] / 1000 * kb * 0.5)     # hot PEEK in the stack: k_j about k_b
 J[-1]["hot_N"] = J[-1]["preload_N"] + J[-1]["dF_N"]
 # M3 into MK-03 for the nozzle (6061 on 6061, 200 °C): grip 6 mm
 J.append(joint("M3 316 x 14: MK-11a on MK-03 (200 °C)", [(6.0, AL["a_hot"], 190)], 195, 6.0, 5.03, 3.0, 1500,
@@ -167,20 +189,28 @@ for j in J:
         f"{j['proof_hot_N']} N | {j['note']} |")
 RES["joints"] = J
 say()
-say("- **The M2 substrate screws tighten by about 300 N when hot.** From 0.2 N·m (about 500 N) that reaches the "
-    "screw's estimated proof load at 200 °C, and from a full 0.35 N·m it passes it, so the screw stretches and comes "
-    "out loose and longer. Torque them to about 0.15 N·m (about 375 N cold, 680 N hot) and replace them every few "
-    "builds. The 6061 thread (3.5 mm engaged) is stronger than the screw even when overaged (section 5).")
-say("- **The Macor standoffs' screws lose about a fifth of their clamp** as the stack heats, because Macor grows "
-    "less than the screw. The block sits on four of them with nothing pulling it sideways: fine.")
+say("- **The M2 substrate screws tighten by about 300 N when hot, and the aluminum is the weak link, not the "
+    "screw.** The screw can't stretch far: its share of δ is under 0.1 % strain, so at worst it takes a few µm of "
+    "set (up to about 200 N of cold preload) and stops. The thread is the problem. An M2 x 8 flat head through "
+    "the 6.00 disc reaches only about 2.1 mm into MK-04's 3.0 mm tap, and hot and overaged that thread holds about "
+    "0.77 kN (section 5): no more than the hot clamp. The thread and the 90° countersink (about 100 MPa bearing) "
+    "both creep at 200 °C, so the clamp relaxes hot and comes back low when cold. Dry stainless into aluminum has "
+    "K 0.25-0.35, not 0.2, so a torque gives about 30 % less preload than the table assumes. Torque them to about "
+    "0.15 N·m, retorque after the first heats, and fit M2 stainless helical inserts from the start. The tap can't "
+    "go deeper: the rope groove is 0.5 mm under its drill point.")
+say("- **The Macor standoffs' screws lose about 15 % of their clamp** as the stack heats, because Macor grows "
+    "less than the screw. The block sits on four of them with nothing pulling it sideways: fine. (Section 9 is "
+    "their sideways misfit.)")
 say("- **The M3 screws of the Ø40 nozzle and collector (MK-11a, MK-11b) tighten by about 600 N** at 200 °C, "
-    "because the 6061 under their heads grows more than the stainless. From a full torque they pass proof and "
-    "come back loose: set them at about 0.6 N·m and check them once after the first heat.")
-say("- **The PEEK joints barely change on the way up (+90 N), but they relax once hot.** The PEEK's face on the "
-    "block runs at 197-199 °C, above its 143 °C Tg, where its stiffness falls about tenfold (est.) and it creeps "
-    "under the clamp. Its creep over the first hours is of the same order as the M2's stretch at 400 N "
-    "(about 14 µm), so most of the clamp can go. Retighten after the first heat, and watch the slot height "
-    "(its 4.00 ± 0.05 sits on the PEEK).")
+    "because the 6061 under their heads grows more than the stainless. As with the M2s, the screw can only take a "
+    "small set, so they won't come back loose. Set them at about 0.6 N·m and check them once after the first heat.")
+say("- **The PEEK joints barely change on the way up, then relax a little once hot.** The PEEK's face on the block "
+    "runs at 197-199 °C, above its 143 °C Tg. 400 N spread through 10 mm of aluminum is only 2-5 MPa on the PEEK. "
+    "The hot millimeter compresses 5-15 µm plus creep, and the RTV film in the same stack (L378) is softer still. "
+    "That is large next to the M2's 14 µm stretch at 400 N, so much of the clamp goes, but the slot's 4.00 moves "
+    "15 µm or less against its ± 50 µm. Retighten once after the first heat. A conical spring washer under each "
+    "head holds the clamp. GF30 PEEK helps only if the RTV film is kept thin. The bigger issue with these joints "
+    "is sideways (section 9).")
 
 # ------------------------------------------------------------------------------------------------------------------
 say()
@@ -194,16 +224,20 @@ say()
 say("| Thread | Engaged | Stripping load at 20 °C | at 204 °C (overaged) | Screw proof (A2/A4-70) at 200 °C |")
 say("|---|---:|---:|---:|---:|")
 RES["threads"] = []
-for d, Le, As in ((2.0, 3.5, 2.07), (3.0, 5.7, 5.03), (3.0, 6.0, 5.03)):
+for d, Le, As in ((2.0, 2.1, 2.07), (2.0, 3.0, 2.07), (3.0, 5.7, 5.03), (3.0, 6.0, 5.03)):
     Ats = 0.75 * math.pi * d * Le
     s20 = Ats * 0.6 * UTS[20]
     s204 = Ats * 0.6 * UTS[204]
     say(f"| M{d:.0f} | {Le} mm | {s20 / 1000:.1f} kN | {s204 / 1000:.1f} kN | {0.8 * 450 * As / 1000:.2f} kN |")
     RES["threads"].append(dict(d=d, Le=Le, strip20_kN=round(s20 / 1000, 2), strip204_kN=round(s204 / 1000, 2)))
 say()
-say("The threads hold: the screw gives before the overaged aluminum does. What overaging does cost is wear: each "
-    "substrate change runs an M2 steel screw through a thread that has lost about half its hardness, so the M2 taps "
-    "in MK-04 and MK-25 will be the first things to wear out. An M2 stainless helical insert restores one.")
+say("Engagements: M2 2.1 mm is an M2 x 8 flat head through the 6.00 disc (MK-05, MK-29b) into the plate; 3.0 mm "
+    "is the tap's full depth; M3 5.7 mm is the standoffs' M3 x 25, and 6.0 mm the nozzle's. The M3 threads hold: "
+    "the screw gives before the overaged aluminum does. **The M2 substrate threads don't have that margin.** At "
+    "2.1 mm, hot and overaged, they hold about the same as the hot clamp (section 4), and every substrate change "
+    "runs a steel screw through a thread that has lost about half its hardness. They will be the first things to "
+    "wear out. M2 stainless helical inserts, fitted from the start, put a steel thread in the plate and spread the "
+    "load over a larger diameter in the aluminum.")
 
 # ------------------------------------------------------------------------------------------------------------------
 say()
@@ -241,6 +275,8 @@ say()
 say("- The PTFE sample line adds 4-38 ppm at the analyzer's 0.15-1 L/min, and it adds it to the reading, not to the "
     "box: the analyzer reads high, which is the safe direction. It matters only if the analyzer is run below about "
     "100 ppm, where 25 ft of L299's 316 tube, or a shorter PTFE run, takes it away.")
+say("- Only the length of sample tube outside the box counts, and the compression fittings on a PTFE tube usually "
+    "let in more than its wall does: check the analyzer's zero with its inlet capped before trusting a low reading.")
 say("- The EPDM supply hose and the FKM seals add nothing that matters against 86 L/min. In flow-through mode the "
     "box's oxygen is set by the purge and by leaks through gaps, not by permeation through any elastomer here.")
 
@@ -259,11 +295,11 @@ RES["peek_water"] = dict(mass_g=round(mass, 1), water_mg=round(water * 1000), pp
 
 # ------------------------------------------------------------------------------------------------------------------
 say()
-say("## 8. Dissimilar metals (MIL-STD-889 anodic index, in volts)")
+say("## 8. Dissimilar metals (anodic index, in volts, from MIL-F-14072's table as reprinted in Machinery's Handbook)")
 say()
 IDX = {"6061 and other wrought aluminum (not 2000 series)": 0.90, "2024 (the Ruland collar)": 0.75,
        "brass and bronze": 0.40, "copper": 0.35, "18 % Cr stainless (304, 316, passive)": 0.50,
-       "12 % Cr stainless (416)": 0.60, "zinc plate, galvanized": 1.20, "nickel": 0.30}
+       "12 % Cr stainless (416)": 0.60, "zinc plate, galvanized": 1.25, "nickel": 0.30}
 pairs = [("6061 and other wrought aluminum (not 2000 series)", "18 % Cr stainless (304, 316, passive)",
           "screws in the cassette; dry argon"),
          ("6061 and other wrought aluminum (not 2000 series)", "brass and bronze", "any aluminum wetted in the "
@@ -273,8 +309,8 @@ pairs = [("6061 and other wrought aluminum (not 2000 series)", "18 % Cr stainles
          ("6061 and other wrought aluminum (not 2000 series)", "12 % Cr stainless (416)", "MK-27f in MK-27a, dry argon"),
          ("6061 and other wrought aluminum (not 2000 series)", "zinc plate, galvanized", "the L285 clamp's band on "
           "the deck")]
-say("Limits in MIL-STD-889's guidance: 0.15 V in harsh (wet, salty) service, 0.25 V in normal indoor service, "
-    "0.50 V where temperature and humidity are controlled.")
+say("Limits in the same guidance: 0.15 V in harsh (wet, salty) service, 0.25 V in normal indoor service, "
+    "0.50 V where temperature and humidity are controlled. Zinc is electroplated zinc's 1.25 V (hot-dip galvanized is 1.20).")
 say()
 say("| Pair | Difference | Where | Verdict |")
 say("|---|---:|---|---|")
@@ -284,7 +320,7 @@ for a, b_, where in pairs:
     wet = "loop" in where
     if wet:
         verdict = ("fine in water" if dv <= 0.15 else "acceptable in clean water" if dv <= 0.25 else
-                   "too far apart for water without an inhibitor or isolation")
+                   "too far apart for water; in a shared loop, copper from the brass plates out on aluminum and pits it even without contact, so isolating the joint doesn't help: no wetted aluminum, or an inhibited coolant")
     else:
         verdict = "fine dry (the argon box is dry)" if dv <= 0.50 else "isolate" 
     say(f"| {a} / {b_} | {dv:.2f} V | {where} | {verdict} |")
@@ -312,9 +348,9 @@ cases = [
     ("T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x ±64.5)", 64.5, 198.0, 63.0, 12.6, M2d3, 400.0,
      "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector 63 °C"),
     ("Ø40 block MK-03 on its Macor standoffs (M3 x 25 at ±33, ±33)", math.hypot(33, 33), 200.0, 37.0, 19.3, M3d3,
-     1166.0, "6.6 of deck under the counterbore + 12.7 of Macor; deck 37 °C; hot clamp from section 4"),
+     J[1]["hot_N"], "6.6 of deck under the counterbore + 12.7 of Macor; deck 37 °C; hot clamp from section 4"),
     ("T3 block MK-24 on its Macor standoffs (M3 x 25 at x ±48, 80 apart in y)", math.hypot(48, 40), 200.0, 37.0,
-     19.3, M3d3, 1166.0, "as the Ø40 (MK-01 holes A2)"),
+     19.3, M3d3, J[1]["hot_N"], "as the Ø40 (MK-01 holes A2)"),
 ]
 say("| Joint | Misfit at each screw | Screw yields at | Misfit / yield | Sideways force at yield (plastic) | "
     "Friction under the head | What gives |")
@@ -356,7 +392,7 @@ say("- Parts that run at the block's own temperature (MK-05 on MK-04, MK-11a and
 say()
 say("## 10. The cartridge heaters in their Ø6.10 bores, in argon")
 say()
-say("MK-04, MK-25 and the blocks take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. "
+say("MK-03, MK-04, MK-24 and MK-25 take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. "
     "Centered, a 6.00 cartridge has 0.05 mm of gas round it, and argon conducts only about 65 % as well as air "
     "(0.0266 against 0.0407 W/mK at 500 K). Radiation across the gap is small next to conduction (about 4 W/m²K). "
     "Heated length is 17 of 20 mm (est.).")
@@ -375,8 +411,10 @@ for label, gas, glabel, qk, dT in rows:
     say(f"| {label} | {gas} | {glabel} | {qk:.0f} | {dT:.0f} K |")
 RES["cartridge"] = [dict(power=a, gas=b, gap=c, q_kW_m2=round(d), dT_K=round(e)) for a, b, c, d, e in rows]
 say()
-say("- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon, with a "
-    "block at 200 °C, the sheath runs about 350-500 °C during warm-up and about 240-280 °C on hold. That is within "
+say("- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon the "
+    "sheath runs about 350-500 °C at full power once the block nears 200 °C (the end of a warm-up, or a step up), "
+    "and about 240-280 °C on hold. A drilled 6.1 hole (MK-03 says 'drill 6.1 x 21') can come out a few hundredths "
+    "bigger, which adds to both. That is within "
     "an Incoloy or stainless sheath's rating, and argon keeps the coil from oxidizing, but it shortens heater life. "
     "The leads leave from the hot end: the sleeve over their first 41 mm has to be glass (it is).")
 say("- Nothing to change for FT-0. If a heater fails early, ream the bores to 6.05 (a close slip fit) or use a "

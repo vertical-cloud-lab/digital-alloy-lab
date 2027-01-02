@@ -9,9 +9,16 @@ Same alloy (6061) for plate and block, so only their temperature difference clos
 | Bed | Smallest clearance a side (drawings) | Worst FE closure | Left | FE case |
 |---|---:|---:|---:|---|
 | Ø40 (MK-04 in MK-03) | 100 µm | 54 µm | **46 µm** | 90 W of laser heat, heaters off (thermal.md) |
-| T3 (MK-25 in MK-24), along x | 85 µm | 61 µm | **24 µm** | 125 W of laser heat, no dwell (thermal_t3.md) |
+| T3 (MK-25 in MK-24), along x | 100 µm | 61 µm | **39 µm** | 125 W of laser heat, no dwell (thermal_t3.md) |
 
-Both stay open. The T3's 24 µm at worst tolerance is about one fine powder particle: a particle that has worked into the gap above the rope can be pinched there in a hot no-dwell build, which is one more reason to keep a soft wiper (PTFE) rather than a hard one.
+Drawings: MK-03 bore 40.000 +0.025/0, MK-04 OD 39.80 0/-0.025; MK-24 bore 112.20 x 51.20 +0.03/0, MK-25 112.00 x 51.00 0/-0.03. So 100-125 µm a side on the Ø40 and 100-130 µm on the T3.
+
+**Both stay open only if the plate starts centered, and nothing in the drawings centers it.** The rod is 1/2 in. tube, 12.70 ± 0.13 mm (ASTM A269), in a 12.95 +0.05/0 socket in the plate, and the plate's M3 dog-point set screw pushes from one side. So the plate sits off the rod's axis by half the socket clearance: 0.06-0.21 mm, as much as the whole gap. Add the bore's form and the stage's line-up with the bore, and the plate can touch cold. The rod is 100-300 N/mm stiff sideways, so the rope can't center it. If the plate touches, it is 6061 on 6061 at 200 °C, a pair that galls. Two fixes, both cheap:
+
+1. Bore each plate's socket to its own rod, measured, plus 0.02-0.04 mm. That brings the offset under 0.02 mm.
+2. Line up the stage with the plate in the bore, cold, and the set screw tight, then check by hand that the plate moves the full 20 mm without touching. Check again at 200 °C.
+
+With the plate centered, the worst FE case leaves 46 µm (Ø40) and 39 µm (T3). That is less than one or two fine powder particles, so a particle that works past the rope can still be pinched in a hot no-dwell build.
 
 ## 2. The wiper rope's squeeze, cold and hot
 
@@ -20,39 +27,39 @@ Both stay open. The T3's 24 µm at worst tolerance is about one fine powder part
 | 0.100 mm | 75 µm | 78 µm | 144 µm |
 | 0.125 mm | 50 µm | 53 µm | 119 µm |
 
-The squeeze is light either way (2-5 % of the rope). A PTFE braid squeezes about twice as hard when hot, then cold-flows and takes a set, so it should be re-seated (or replaced: it costs cents a plate) if powder starts to pass. Glass doesn't grow, but its binder burns off and the rope loses loft. The thermal effect of the swap is nil: the rope carries about 0.006 W/K as glass and 0.017 W/K as PTFE, against the 0.83 W/K of the gap and rope together (thermal.md), because the 0.1 mm argon gap carries almost all of it.
+The squeeze is light either way (2-5 % of the rope), so the contact pressure on the bore is small whichever rope is used. Across its section a PTFE braid squeezes about twice as hard when hot, then cold-flows and takes a set. Along its length it matters more: solid PTFE grows about 2.2 % from 20 to 200 °C (6061 grows 0.44 %), so a ring cut to fit cold in the Ø40's groove (about 116 mm round) comes out about 2 mm too long hot. It then buckles, or pushes up to about 0.3 mm into the bore. A braid of drawn or expanded PTFE yarn may shrink instead. Only a heat test on a plate shows which, and how to cut it. Glass doesn't grow, but its binder burns off and the rope loses loft. The thermal effect of any swap is nil: the rope carries about 0.006 W/K as glass and 0.017 W/K as PTFE, against the 0.83 W/K of the gap and rope together (thermal.md), because the 0.1 mm argon gap carries almost all of it.
 
 ## 3. How hot the well block's leads run, and where the lacing and splices sit
 
-A lead leaving a 200 °C block is a fin: its excess temperature falls as exp(−x/λ), λ = √(kA / hP). Inputs: copper k 400 W/mK; a 22 AWG conductor (0.33 mm², est.: LulzBot doesn't state the gauge; 50 W at 24 V is 2.1 A); the fiberglass braid's 1.86 mm OD (mp_leads.py); h = 10 W/m²K (natural convection plus radiation in argon, est., 7-15). In a laced bundle each wire sheds less heat, so λ is longer: a bundle factor of 2 is shown too.
+A lead leaving a 200 °C block is a fin: its excess temperature falls as exp(−x/λ), λ = √(kA / hP). Inputs: copper k 400 W/mK; a 22 AWG conductor (0.33 mm², est.: LulzBot doesn't state the gauge; 50 W at 24 V is 2.1 A); the fiberglass braid's 1.86 mm OD (mp_leads.py). h is shown two ways: 10 W/m²K (est.) and 23 W/m²K (the reviewer's: Churchill-Chu for a Ø1.86 mm wire in argon, about 15, plus about 8 of radiation). In a laced bundle each wire sheds less heat, so λ is longer: a bundle factor of 2 is used.
 
-λ = 48 mm for a lone lead, 67 mm in a bundle.
+Bundle λ: 67 mm at h 10, 44 mm at h 23.
 
-| Distance from the block | Lone lead, fan (39 °C box) | Bundle, fan | Bundle, still air (71 °C box) |
-|---:|---:|---:|---:|
-| 20 mm | 145 °C | 159 °C | 167 °C |
-| 50 mm | 95 °C | 116 °C | 132 °C |
-| 100 mm | 59 °C | 75 °C | 100 °C |
-| 150 mm | 46 °C | 56 °C | 85 °C |
-| 200 mm | 41 °C | 47 °C | 78 °C |
+| Distance from the block | Bundle, fan (39 °C box), h 10 | h 23 | Bundle, still air (71 °C box), h 10 | h 23 |
+|---:|---:|---:|---:|---:|
+| 20 mm | 159 °C | 142 °C | 167 °C | 153 °C |
+| 50 mm | 116 °C | 91 °C | 132 °C | 113 °C |
+| 100 mm | 75 °C | 56 °C | 100 °C | 85 °C |
+| 150 mm | 56 °C | 44 °C | 85 °C | 75 °C |
+| 200 mm | 47 °C | 41 °C | 78 °C | 72 °C |
 
-So lacing within 100 mm of the block sits at roughly 60-160 °C: past the point where a microcrystalline wax (melting near 60-90 °C) stays put. The splices' polyolefin heat-shrink (125 °C class) is fine at 150 mm or more (under 100 °C even in still air); the PTFE extensions (200 °C) are fine anywhere on this path.
+So lacing within about 100 mm of the block sits at roughly 55-160 °C, where a microcrystalline wax (melting near 60-90 °C) softens, wicks along the braid and can drip into the gap under the block. It does not evaporate onto the optics in any amount that matters: its vapor pressure is about 10^-3 Pa or less at 150 °C. The splices' polyolefin heat-shrink (125 °C class) is fine at 150 mm or more (under 100 °C even in still air). The PTFE extensions (200 °C) are fine anywhere on this path.
 
 ## 4. Screw clamp force when the cassette heats
 
-Change in a joint's clamp force from 20 °C to its running temperature, from the stack's and the screw's different growth (ΔF ≈ δ · k_b·k_j/(k_b+k_j), k_j taken as 4 k_b for aluminum stacks, est.). A positive δ tightens the joint. Proof loads are A2/A4-70's 450 MPa on the stress area, 80 % of that at 200 °C (est.).
+Change in a joint's clamp force from 20 °C to its running temperature, from the stack's and the screw's different growth (ΔF ≈ δ · k_b·k_j/(k_b+k_j), k_j about 2.1 k_b from a pressure-cone model, est.). A positive δ tightens the joint. Screw CTEs: 316 16.2 and 18-8 17.8 µm/m·K (AK Steel's means to 315 °C). Proof loads are A2/A4-70's 450 MPa on the stress area, 80 % of that at 200 °C (est.).
 
 | Joint | δ (µm) | Change in clamp | Preload (est.) | Hot clamp | Screw proof at 200 °C | Note |
 |---|---:|---:|---:|---:|---:|---|
-| M2 316 flat head: MK-05 disc on MK-04 (200 °C) | +6.0 | +302 N | 500 N | 802 N | 745 N | preload 500 N is about 0.2 N·m (K 0.2, est.) |
-| M3 316 x 25: deck + Macor standoff into MK-03 | -9.3 | -334 N | 1500 N | 1166 N | 1811 N | deck 37 °C, Macor mean 118 °C, screw mean 90 °C (est.) |
-| M2 18-8 x 16: MK-27c on its PEEK plate into MK-24 | +3.9 | +92 N | 400 N | 492 N | 745 N | collector body 60 °C, PEEK mean 141 °C (added below), screw mean 100 °C (est.) |
-| M3 316 x 14: MK-11a on MK-03 (200 °C) | +6.6 | +612 N | 1500 N | 2112 N | 1811 N | nozzle foot 190 °C, screw 195 °C (est.) |
+| M2 316 flat head: MK-05 disc on MK-04 (200 °C) | +7.2 | +303 N | 500 N | 803 N | 745 N | preload 500 N is about 0.2 N·m (K 0.2, est.) |
+| M3 316 x 25: deck + Macor standoff into MK-03 | -7.6 | -229 N | 1500 N | 1271 N | 1811 N | deck 37 °C, Macor mean 118 °C, screw mean 90 °C (est.) |
+| M2 18-8 x 16: MK-27c on its PEEK plate into MK-24 | +3.6 | +53 N | 400 N | 453 N | 745 N | collector body 60 °C, PEEK mean 141 °C (added below), screw mean 100 °C (est.) |
+| M3 316 x 14: MK-11a on MK-03 (200 °C) | +8.0 | +625 N | 1500 N | 2125 N | 1811 N | nozzle foot 190 °C, screw 195 °C (est.) |
 
-- **The M2 substrate screws tighten by about 300 N when hot.** From 0.2 N·m (about 500 N) that reaches the screw's estimated proof load at 200 °C, and from a full 0.35 N·m it passes it, so the screw stretches and comes out loose and longer. Torque them to about 0.15 N·m (about 375 N cold, 680 N hot) and replace them every few builds. The 6061 thread (3.5 mm engaged) is stronger than the screw even when overaged (section 5).
-- **The Macor standoffs' screws lose about a fifth of their clamp** as the stack heats, because Macor grows less than the screw. The block sits on four of them with nothing pulling it sideways: fine.
-- **The M3 screws of the Ø40 nozzle and collector (MK-11a, MK-11b) tighten by about 600 N** at 200 °C, because the 6061 under their heads grows more than the stainless. From a full torque they pass proof and come back loose: set them at about 0.6 N·m and check them once after the first heat.
-- **The PEEK joints barely change on the way up (+90 N), but they relax once hot.** The PEEK's face on the block runs at 197-199 °C, above its 143 °C Tg, where its stiffness falls about tenfold (est.) and it creeps under the clamp. Its creep over the first hours is of the same order as the M2's stretch at 400 N (about 14 µm), so most of the clamp can go. Retighten after the first heat, and watch the slot height (its 4.00 ± 0.05 sits on the PEEK).
+- **The M2 substrate screws tighten by about 300 N when hot, and the aluminum is the weak link, not the screw.** The screw can't stretch far: its share of δ is under 0.1 % strain, so at worst it takes a few µm of set (up to about 200 N of cold preload) and stops. The thread is the problem. An M2 x 8 flat head through the 6.00 disc reaches only about 2.1 mm into MK-04's 3.0 mm tap, and hot and overaged that thread holds about 0.77 kN (section 5): no more than the hot clamp. The thread and the 90° countersink (about 100 MPa bearing) both creep at 200 °C, so the clamp relaxes hot and comes back low when cold. Dry stainless into aluminum has K 0.25-0.35, not 0.2, so a torque gives about 30 % less preload than the table assumes. Torque them to about 0.15 N·m, retorque after the first heats, and fit M2 stainless helical inserts from the start. The tap can't go deeper: the rope groove is 0.5 mm under its drill point.
+- **The Macor standoffs' screws lose about 15 % of their clamp** as the stack heats, because Macor grows less than the screw. The block sits on four of them with nothing pulling it sideways: fine. (Section 9 is their sideways misfit.)
+- **The M3 screws of the Ø40 nozzle and collector (MK-11a, MK-11b) tighten by about 600 N** at 200 °C, because the 6061 under their heads grows more than the stainless. As with the M2s, the screw can only take a small set, so they won't come back loose. Set them at about 0.6 N·m and check them once after the first heat.
+- **The PEEK joints barely change on the way up, then relax a little once hot.** The PEEK's face on the block runs at 197-199 °C, above its 143 °C Tg. 400 N spread through 10 mm of aluminum is only 2-5 MPa on the PEEK. The hot millimeter compresses 5-15 µm plus creep, and the RTV film in the same stack (L378) is softer still. That is large next to the M2's 14 µm stretch at 400 N, so much of the clamp goes, but the slot's 4.00 moves 15 µm or less against its ± 50 µm. Retighten once after the first heat. A conical spring washer under each head holds the clamp. GF30 PEEK helps only if the RTV film is kept thin. The bigger issue with these joints is sideways (section 9).
 
 ## 5. 6061-T6 hot: how much strength is left in the cassette's threads
 
@@ -60,11 +67,12 @@ Change in a joint's clamp force from 20 °C to its running temperature, from the
 
 | Thread | Engaged | Stripping load at 20 °C | at 204 °C (overaged) | Screw proof (A2/A4-70) at 200 °C |
 |---|---:|---:|---:|---:|
-| M2 | 3.5 mm | 3.1 kN | 1.3 kN | 0.75 kN |
+| M2 | 2.1 mm | 1.8 kN | 0.8 kN | 0.75 kN |
+| M2 | 3.0 mm | 2.6 kN | 1.1 kN | 0.75 kN |
 | M3 | 5.7 mm | 7.5 kN | 3.1 kN | 1.81 kN |
 | M3 | 6.0 mm | 7.9 kN | 3.3 kN | 1.81 kN |
 
-The threads hold: the screw gives before the overaged aluminum does. What overaging does cost is wear: each substrate change runs an M2 steel screw through a thread that has lost about half its hardness, so the M2 taps in MK-04 and MK-25 will be the first things to wear out. An M2 stainless helical insert restores one.
+Engagements: M2 2.1 mm is an M2 x 8 flat head through the 6.00 disc (MK-05, MK-29b) into the plate; 3.0 mm is the tap's full depth; M3 5.7 mm is the standoffs' M3 x 25, and 6.0 mm the nozzle's. The M3 threads hold: the screw gives before the overaged aluminum does. **The M2 substrate threads don't have that margin.** At 2.1 mm, hot and overaged, they hold about the same as the hot clamp (section 4), and every substrate change runs a steel screw through a thread that has lost about half its hardness. They will be the first things to wear out. M2 stainless helical inserts, fitted from the start, put a steel thread in the plate and spread the load over a larger diameter in the aluminum.
 
 ## 6. Oxygen through hoses, tubes and seals
 
@@ -80,23 +88,24 @@ Permeation J = P · (2πL) · Δp / ln(r_o/r_i) for a tube and P · (L·t/w) · 
 | FKM window gaskets, two, Ø105 x 0.8 x 5 mm (P about 1.5) | 86 | 1.8e-05 |
 
 - The PTFE sample line adds 4-38 ppm at the analyzer's 0.15-1 L/min, and it adds it to the reading, not to the box: the analyzer reads high, which is the safe direction. It matters only if the analyzer is run below about 100 ppm, where 25 ft of L299's 316 tube, or a shorter PTFE run, takes it away.
+- Only the length of sample tube outside the box counts, and the compression fittings on a PTFE tube usually let in more than its wall does: check the analyzer's zero with its inlet capped before trusting a low reading.
 - The EPDM supply hose and the FKM seals add nothing that matters against 86 L/min. In flow-through mode the box's oxygen is set by the purge and by leaks through gaps, not by permeation through any elastomer here.
 
 ## 7. Water that the T3's PEEK plates give off on their first heat
 
 About 19 g of PEEK holding about 0.2 % water (est.; Victrex gives 0.5 % saturated) is 38 mg. Given up over the first hour at 200 °C into 86 L/min of argon, that is about 9 ppm of water: a one-time bake-out, done before the first build.
 
-## 8. Dissimilar metals (MIL-STD-889 anodic index, in volts)
+## 8. Dissimilar metals (anodic index, in volts, from MIL-F-14072's table as reprinted in Machinery's Handbook)
 
-Limits in MIL-STD-889's guidance: 0.15 V in harsh (wet, salty) service, 0.25 V in normal indoor service, 0.50 V where temperature and humidity are controlled.
+Limits in the same guidance: 0.15 V in harsh (wet, salty) service, 0.25 V in normal indoor service, 0.50 V where temperature and humidity are controlled. Zinc is electroplated zinc's 1.25 V (hot-dip galvanized is 1.20).
 
 | Pair | Difference | Where | Verdict |
 |---|---:|---|---|
 | 6061 and other wrought aluminum (not 2000 series) / 18 % Cr stainless (304, 316, passive) | 0.40 V | screws in the cassette; dry argon | fine dry (the argon box is dry) |
-| 6061 and other wrought aluminum (not 2000 series) / brass and bronze | 0.50 V | any aluminum wetted in the chiller loop with its brass barbs and bronze reliefs | too far apart for water without an inhibitor or isolation |
+| 6061 and other wrought aluminum (not 2000 series) / brass and bronze | 0.50 V | any aluminum wetted in the chiller loop with its brass barbs and bronze reliefs | too far apart for water; in a shared loop, copper from the brass plates out on aluminum and pits it even without contact, so isolating the joint doesn't help: no wetted aluminum, or an inhibited coolant |
 | 18 % Cr stainless (304, 316, passive) / brass and bronze | 0.10 V | the loop's 316 strainer and Procon pump with brass | fine in water |
 | 6061 and other wrought aluminum (not 2000 series) / 12 % Cr stainless (416) | 0.30 V | MK-27f in MK-27a, dry argon | fine dry (the argon box is dry) |
-| 6061 and other wrought aluminum (not 2000 series) / zinc plate, galvanized | 0.30 V | the L285 clamp's band on the deck | fine dry (the argon box is dry) |
+| 6061 and other wrought aluminum (not 2000 series) / zinc plate, galvanized | 0.35 V | the L285 clamp's band on the deck | fine dry (the argon box is dry) |
 
 ## 9. Screws that tie a hot block to a cooler part: the sideways misfit
 
@@ -106,8 +115,8 @@ Section 4 is the clamp along each screw. This is the other direction. When a blo
 |---|---:|---:|---:|---:|---:|---|
 | T3 nozzle MK-27a on its PEEK plate into MK-24 (M2 x 16 at x ±64) | 240 µm | 53 µm | 4.5 | 23 N (40 N) | 60 N | the screw bends past yield each heat (the head holds) |
 | T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x ±64.5) | 216 µm | 63 µm | 3.4 | 22 N (37 N) | 60 N | the screw bends past yield each heat (the head holds) |
-| Ø40 block MK-03 on its Macor standoffs (M3 x 25 at ±33, ±33) | 187 µm | 97 µm | 1.9 | 50 N (85 N) | 175 N | the screw bends past yield each heat (the head holds) |
-| T3 block MK-24 on its Macor standoffs (M3 x 25 at x ±48, 80 apart in y) | 250 µm | 97 µm | 2.6 | 50 N (85 N) | 175 N | the screw bends past yield each heat (the head holds) |
+| Ø40 block MK-03 on its Macor standoffs (M3 x 25 at ±33, ±33) | 187 µm | 97 µm | 1.9 | 50 N (85 N) | 191 N | the screw bends past yield each heat (the head holds) |
+| T3 block MK-24 on its Macor standoffs (M3 x 25 at x ±48, 80 apart in y) | 250 µm | 97 µm | 2.6 | 50 N (85 N) | 191 N | the screw bends past yield each heat (the head holds) |
 
 Free lengths: T3 nozzle MK-27a on its PEEK plate into MK-24: 9.6 of MK-27a under the counterbore + 2.0 of PEEK; body mean 46 °C, PEEK's block face 197-199 °C (thermal_t3.md); T3 collector MK-27c on its PEEK plate into MK-24: 10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector 63 °C; Ø40 block MK-03 on its Macor standoffs: 6.6 of deck under the counterbore + 12.7 of Macor; deck 37 °C; hot clamp from section 4; T3 block MK-24 on its Macor standoffs: as the Ø40 (MK-01 holes A2).
 
@@ -117,7 +126,7 @@ Free lengths: T3 nozzle MK-27a on its PEEK plate into MK-24: 9.6 of MK-27a under
 
 ## 10. The cartridge heaters in their Ø6.10 bores, in argon
 
-MK-04, MK-25 and the blocks take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. Centered, a 6.00 cartridge has 0.05 mm of gas round it, and argon conducts only about 65 % as well as air (0.0266 against 0.0407 W/mK at 500 K). Radiation across the gap is small next to conduction (about 4 W/m²K). Heated length is 17 of 20 mm (est.).
+MK-03, MK-04, MK-24 and MK-25 take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. Centered, a 6.00 cartridge has 0.05 mm of gas round it, and argon conducts only about 65 % as well as air (0.0266 against 0.0407 W/mK at 500 K). Radiation across the gap is small next to conduction (about 4 W/m²K). Heated length is 17 of 20 mm (est.).
 
 | Power | Gas | Gap | Heat flux (kW/m²) | Sheath over the bore wall |
 |---|---|---|---:|---:|
@@ -130,5 +139,5 @@ MK-04, MK-25 and the blocks take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 pla
 | the Ø40's hold, about 12 W each (thermal.md) | air | centered, 0.05 mm | 39 | 48 K |
 | the Ø40's hold, about 12 W each (thermal.md) | air | touching one side (about half, est.) | 39 | 24 K |
 
-- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon, with a block at 200 °C, the sheath runs about 350-500 °C during warm-up and about 240-280 °C on hold. That is within an Incoloy or stainless sheath's rating, and argon keeps the coil from oxidizing, but it shortens heater life. The leads leave from the hot end: the sleeve over their first 41 mm has to be glass (it is).
+- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon the sheath runs about 350-500 °C at full power once the block nears 200 °C (the end of a warm-up, or a step up), and about 240-280 °C on hold. A drilled 6.1 hole (MK-03 says 'drill 6.1 x 21') can come out a few hundredths bigger, which adds to both. That is within an Incoloy or stainless sheath's rating, and argon keeps the coil from oxidizing, but it shortens heater life. The leads leave from the hot end: the sleeve over their first 41 mm has to be glass (it is).
 - Nothing to change for FT-0. If a heater fails early, ream the bores to 6.05 (a close slip fit) or use a boron nitride paste. Nickel anti-seize (L169) would help the heat but bakes its grease out into the argon.
