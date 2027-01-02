@@ -1,0 +1,671 @@
+{
+ "generated_by": "desktop-lpbf/analysis/route/route_calcs.py",
+ "note": "manufacturing-route.md (round 7); estimates labelled there",
+ "hours": {
+  "total_4th": 331.0,
+  "cam": 158.8,
+  "setups": 114.8,
+  "cutting": 31.9,
+  "deburr_inspect": 25.2,
+  "parts": 68,
+  "chamber": {
+   "frame_floor_h": 25.2,
+   "frame_floor_pct": 7.6,
+   "shell_h": 36.6,
+   "shell_pct": 11.1,
+   "module_body_h": 7.2,
+   "shell_plus_module_body_h": 43.8,
+   "shell_plus_module_body_pct": 13.2,
+   "cutting_h_frame_floor": 7.62
+  },
+  "split": {
+   "one_off_cam": 158.8,
+   "per_batch_setups": 114.8,
+   "per_machine_run_deburr": 57.1,
+   "one_off_cam_pct": 48.0,
+   "per_batch_setups_pct": 34.7,
+   "per_machine_run_deburr_pct": 17.3
+  },
+  "fixed_overhead_h": 298.9,
+  "small_parts": {
+   "n": 30,
+   "h": 106.7,
+   "cutting_h": 2.73
+  },
+  "second_machine_later_h": 171.9,
+  "two_machines_together_h": 388.1,
+  "low_allowances": {
+   "cam": 49.6,
+   "setup": 27.3,
+   "run": 31.9,
+   "deburr": 25.2,
+   "setups": 82,
+   "total": 134.0
+  },
+  "top10": [
+   {
+    "part": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor ",
+    "group": "Chamber shell",
+    "total": 16.2,
+    "cam": 5.7,
+    "setup": 4.5,
+    "run": 5.05,
+    "deburr": 1.0
+   },
+   {
+    "part": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module po",
+    "group": "Chamber shell",
+    "total": 9.0,
+    "cam": 2.9,
+    "setup": 2.5,
+    "run": 2.57,
+    "deburr": 1.0
+   },
+   {
+    "part": "Base plate, process module (MIC-6, 15 mm)",
+    "group": "Base, guard, aids",
+    "total": 8.8,
+    "cam": 2.1,
+    "setup": 2.5,
+    "run": 3.97,
+    "deburr": 0.25
+   },
+   {
+    "part": "Piston head M50 (6061-T6, cool side of the break; Tier B: 316L with a water channel)",
+    "group": "Build module",
+    "total": 8.6,
+    "cam": 5.2,
+    "setup": 3.0,
+    "run": 0.12,
+    "deburr": 0.25
+   },
+   {
+    "part": "Optics bridge (6061, 25 mm)",
+    "group": "Optics",
+    "total": 8.2,
+    "cam": 1.9,
+    "setup": 2.5,
+    "run": 3.53,
+    "deburr": 0.25
+   },
+   {
+    "part": "Base plate, gas module (MIC-6, 15 mm)",
+    "group": "Base, guard, aids",
+    "total": 7.5,
+    "cam": 1.8,
+    "setup": 2.5,
+    "run": 2.97,
+    "deburr": 0.25
+   },
+   {
+    "part": "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom c",
+    "group": "Build module",
+    "total": 7.2,
+    "cam": 4.1,
+    "setup": 1.5,
+    "run": 0.58,
+    "deburr": 1.0
+   },
+   {
+    "part": "Camera viewport adapter + boss (6061; \u00d830 bore on the line of sight, \u00d820 aperture, \u00d81 in. ",
+    "group": "Chamber fittings",
+    "total": 7.1,
+    "cam": 3.6,
+    "setup": 2.2,
+    "run": 0.28,
+    "deburr": 1.0
+   },
+   {
+    "part": "Build plate M50 (\u00d850.5 x 10, 6061-T6; bayonet spigot, gripper groove)",
+    "group": "Build module",
+    "total": 7.0,
+    "cam": 4.5,
+    "setup": 2.2,
+    "run": 0.03,
+    "deburr": 0.25
+   },
+   {
+    "part": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+    "group": "Chamber shell",
+    "total": 6.8,
+    "cam": 2.4,
+    "setup": 2.0,
+    "run": 1.38,
+    "deburr": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "group": "Chamber shell",
+    "h": 36.6,
+    "pct": 11.1
+   },
+   {
+    "group": "Chamber fittings",
+    "h": 65.0,
+    "pct": 19.6
+   },
+   {
+    "group": "Build module",
+    "h": 73.7,
+    "pct": 22.3
+   },
+   {
+    "group": "Recoater",
+    "h": 26.2,
+    "pct": 7.9
+   },
+   {
+    "group": "Powder dosing",
+    "h": 57.7,
+    "pct": 17.4
+   },
+   {
+    "group": "Optics",
+    "h": 26.4,
+    "pct": 8.0
+   },
+   {
+    "group": "Z stage, legs",
+    "h": 18.5,
+    "pct": 5.6
+   },
+   {
+    "group": "Base, guard, aids",
+    "h": 26.9,
+    "pct": 8.1
+   }
+  ]
+ },
+ "routes": {
+  "a1": {
+   "label": "All in house, one machinist (full-time)",
+   "labour_h": 335.0,
+   "labour_usd": 21775,
+   "outside_usd": 400,
+   "materials_usd": 9455,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    31630,
+    31630
+   ],
+   "total_usd_at_95": [
+    41680,
+    41680
+   ],
+   "total_usd_labour_free": 9855,
+   "calendar_days_to_leak_test": [
+    62,
+    84
+   ],
+   "weeks_to_leak_test": [
+    8.9,
+    12.0
+   ],
+   "critical": "machining"
+  },
+  "a2": {
+   "label": "All in house, two machinists (one programs, one runs)",
+   "labour_h": 335.0,
+   "labour_usd": 21775,
+   "outside_usd": 400,
+   "materials_usd": 9455,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    31630,
+    31630
+   ],
+   "total_usd_at_95": [
+    41680,
+    41680
+   ],
+   "total_usd_labour_free": 9855,
+   "calendar_days_to_leak_test": [
+    49,
+    84
+   ],
+   "weeks_to_leak_test": [
+    7.0,
+    12.0
+   ],
+   "critical": "honing loop"
+  },
+  "a3": {
+   "label": "All in house, shop shared: 20 h a week",
+   "labour_h": 335.0,
+   "labour_usd": 21775,
+   "outside_usd": 400,
+   "materials_usd": 9455,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    31630,
+    31630
+   ],
+   "total_usd_at_95": [
+    41680,
+    41680
+   ],
+   "total_usd_labour_free": 9855,
+   "calendar_days_to_leak_test": [
+    120,
+    123
+   ],
+   "weeks_to_leak_test": [
+    17.2,
+    17.6
+   ],
+   "critical": "machining"
+  },
+  "b_cn": {
+   "label": "All outsourced: JLCCNC (China) + a US specialist for the module",
+   "labour_h": 78.0,
+   "labour_usd": 5070,
+   "outside_usd": 7270,
+   "materials_usd": 0,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    12340,
+    12340
+   ],
+   "total_usd_at_95": [
+    14680,
+    14680
+   ],
+   "total_usd_labour_free": 7270,
+   "calendar_days_to_leak_test": [
+    52,
+    89
+   ],
+   "weeks_to_leak_test": [
+    7.5,
+    12.7
+   ],
+   "critical": "the module weldment (welded, bored and honed outside)"
+  },
+  "b_us": {
+   "label": "All outsourced: US instant quotes + job shops",
+   "labour_h": 78.0,
+   "labour_usd": 5070,
+   "outside_usd": 31027,
+   "materials_usd": 0,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    36097,
+    36097
+   ],
+   "total_usd_at_95": [
+    38437,
+    38437
+   ],
+   "total_usd_labour_free": 31027,
+   "calendar_days_to_leak_test": [
+    52,
+    89
+   ],
+   "weeks_to_leak_test": [
+    7.5,
+    12.7
+   ],
+   "critical": "the module weldment (welded, bored and honed outside)"
+  },
+  "c_cn": {
+   "label": "Hybrid: make the seal and module parts, buy 12 catalogue swaps, outsource the rest to JLCCNC",
+   "labour_h": 140.4,
+   "labour_usd": 9126,
+   "outside_usd": 5342,
+   "materials_usd": 6377,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    20845,
+    20845
+   ],
+   "total_usd_at_95": [
+    25057,
+    25057
+   ],
+   "total_usd_labour_free": 11719,
+   "calendar_days_to_leak_test": [
+    49,
+    84
+   ],
+   "weeks_to_leak_test": [
+    7.0,
+    12.0
+   ],
+   "critical": "honing loop"
+  },
+  "c_us": {
+   "label": "Hybrid with US instant quotes (SendCutSend etc.)",
+   "labour_h": 140.4,
+   "labour_usd": 9126,
+   "outside_usd": 14414,
+   "materials_usd": 6377,
+   "equipment_usd": null,
+   "total_usd_at_65": [
+    29917,
+    29917
+   ],
+   "total_usd_at_95": [
+    34129,
+    34129
+   ],
+   "total_usd_labour_free": 20791,
+   "calendar_days_to_leak_test": [
+    49,
+    84
+   ],
+   "weeks_to_leak_test": [
+    7.0,
+    12.0
+   ],
+   "critical": "honing loop"
+  },
+  "d": {
+   "label": "Robot shop: two UR12e on MiR250s tend the VF-4 and lathe (robot-shop.md)",
+   "labour_h": [
+    1430,
+    2850
+   ],
+   "labour_usd": [
+    92950.0,
+    185250.0
+   ],
+   "outside_usd": 400,
+   "materials_usd": 9455,
+   "equipment_usd": 329339,
+   "total_usd_at_65": [
+    432144,
+    524444
+   ],
+   "total_usd_at_95": [
+    475044,
+    609944
+   ],
+   "total_usd_labour_free": 339194,
+   "calendar_days_to_leak_test": [
+    154,
+    297
+   ],
+   "weeks_to_leak_test": [
+    22.0,
+    42.4
+   ],
+   "critical": "commissioning the cell (Edison r7 robot-build review, section 5: estimates)"
+  }
+ },
+ "chamber_share": {
+  "frame_floor_h": 25.2,
+  "frame_floor_pct": 7.6,
+  "shell_h": 36.6,
+  "shell_pct": 11.1
+ },
+ "chamber_options": [
+  {
+   "option": "1. Machined 6061 through-frame + bolted floor plate (the design now)",
+   "cost": "3,916 at BYU (stock $2,278 + 25.2 h x $65); outside: floor $83.68 (JLCCNC), frame manual quote (estimate $400-1,500), US job shop $4,000-10,",
+   "lead": "3-4 days on the VF-4 inside the shop queue; JLCCNC 6-7 days + 2-4 days UPS",
+   "verdict": "keep"
+  },
+  {
+   "option": "2a. Printed 316L by LPBF, frame + floor as one body, seal faces, bores and threads machined after",
+   "cost": "$4,826.37 (JLC3DP live quote, before review) + ~$270 UPS DDP (estimate from its $180-453 shipping lines) + 10-14 h of finishing at BYU; outs",
+   "lead": "3-day build + review + 2-4 business days UPS: about 1.5-2 weeks (JLC3DP; 'about ",
+   "verdict": "workable: $1,961 more than machining at $65/h ($5,876 against $3,916) for 11-15 h less shop time"
+  },
+  {
+   "option": "2b. Printed aluminium by LPBF (JLC3DP 'Aluminum 6061'; AlSi10Mg elsewhere), one body, machined after",
+   "cost": "$2,916.58 (JLC3DP live, before review) + shipping; US AlSi10Mg $8-25k (estimate)",
+   "lead": "about 1.5-2 weeks (as 2a)",
+   "verdict": "workable: about the same money as machining at $65/h ($3,767 against $3,916) for 13-17 h less shop time; a backup if the VF-4 queue is the bottleneck, after a design-for-AM pass and a first-article helium test"
+  },
+  {
+   "option": "3. DED (wire-arc or laser-wire) 316L walls on a 316L floor plate, machined all over",
+   "cost": "$4,000-12,000 including machining (helper's estimate); Edison $3,000-8,000 + significant machining",
+   "lead": "4-8 weeks (estimate); no instant quote anywhere",
+   "verdict": "no"
+  },
+  {
+   "option": "4. Welded box from cut plate (316L or 5083), seal faces machined after welding",
+   "cost": "$1,200-3,500 (Edison r7 estimate: plate, cutting, 8-15 h of TIG, post-weld machining); SendCutSend cuts 6061 to 0.75 in., 304/5052 to 0.5 in",
+   "lead": "2-4 weeks (estimate), plus a qualified welder's queue",
+   "verdict": "no: the same machining plus weld risk (chamber-construction.md option 4)"
+  },
+  {
+   "option": "5. Catalogue vacuum chamber, modified",
+   "cost": "Ideal Vacuum 6 x 12 x 12 in. short cube kit P109160 $4,150.04 (sale; 291 x 291 x 138 mm inside, ~336 x 336 x 184 outside); LACO 12 in. cube ",
+   "lead": "Ideal Vacuum 'arrives 2026-12-24'; welded cubes 6-8 weeks",
+   "verdict": "no (as in chamber-construction.md option 6)"
+  },
+  {
+   "option": "6. Purge-only enclosure (no vacuum): extrusion or sheet with gaskets",
+   "cost": "$500-1,500 for extrusion, panels and gaskets (estimate); the ports, window and recoater bores still need machined plates",
+   "lead": "1-2 weeks (catalogue extrusion and SendCutSend panels)",
+   "verdict": "no for an aluminium-screening machine; it saves ~10 h and the pump"
+  },
+  {
+   "option": "7. Bolted box of six flat plates, O-rings in every joint",
+   "cost": "6 waterjet plates (~$300-600, estimate) + machining",
+   "lead": "as option 1",
+   "verdict": "no (chamber-construction.md option 5)"
+  },
+  {
+   "option": "8. Casting (A356 sand cast from a printed mould, or investment-cast 316)",
+   "cost": "$4,500-12,000 one-off with a pattern (Edison r7); a printed sand mould ~EUR 450 at EUR 9/L (helper's estimate) + pouring + machining; impreg",
+   "lead": "6-12 weeks (Edison r7 estimate); every foundry is quote-only",
+   "verdict": "no"
+  }
+ ],
+ "standard_parts": {
+  "swaps": 15,
+  "hours_saved": 62.4
+ },
+ "quotes": {
+  "jlc3dp_frame_316l": 2833.47,
+  "jlc3dp_body_316l": 4826.37,
+  "jlc3dp_frame_al": 1716.66,
+  "jlc3dp_body_al": 2916.58,
+  "jlc3dp_build_days": 3,
+  "jlccnc_62_pieces_qty1": 2437.49,
+  "jlccnc_lead_days": "7 + 2-4 UPS",
+  "jlccnc_lid": 64.99,
+  "jlccnc_floor": 83.68,
+  "jlccnc_door": 33.74,
+  "jlccnc_frame": "manual quote"
+ },
+ "laser_weeks": {
+  "new_ipg": [
+   11.9,
+   15.0
+  ],
+  "used": [
+   0.4,
+   1.1
+  ]
+ },
+ "video": {
+  "headline": "331 h = CAM 159 + setups 115 + cutting 32 + deburr/inspect 25; the chamber's frame + floor are 25 h (8 %)",
+  "chamber_line": "Chamber shell 37 h (11 %); printing it saves 11-17 h",
+  "routes": [
+   {
+    "route": "All at BYU, 1 machinist",
+    "byu_hours": "335",
+    "cost_usd": "$31.6k",
+    "weeks_to_leak_test": "9-12",
+    "set_by": "machining"
+   },
+   {
+    "route": "All at BYU, 2 machinists",
+    "byu_hours": "335",
+    "cost_usd": "$31.6k",
+    "weeks_to_leak_test": "7-12",
+    "set_by": "honing loop"
+   },
+   {
+    "route": "All at BYU, shop shared 20 h/wk",
+    "byu_hours": "335",
+    "cost_usd": "$31.6k",
+    "weeks_to_leak_test": "17-18",
+    "set_by": "machining"
+   },
+   {
+    "route": "All outsourced (JLCCNC)",
+    "byu_hours": "78",
+    "cost_usd": "$12.3k",
+    "weeks_to_leak_test": "8-13",
+    "set_by": "the module weldment"
+   },
+   {
+    "route": "All outsourced (US shops)",
+    "byu_hours": "78",
+    "cost_usd": "$36.1k",
+    "weeks_to_leak_test": "8-13",
+    "set_by": "the module weldment"
+   },
+   {
+    "route": "Hybrid (recommended)",
+    "byu_hours": "140",
+    "cost_usd": "$20.8k",
+    "weeks_to_leak_test": "7-12",
+    "set_by": "honing loop"
+   },
+   {
+    "route": "Robot shop (first machine)",
+    "byu_hours": "1,430-2,850",
+    "cost_usd": "$103k-195k + $329k of equipment",
+    "weeks_to_leak_test": "22-42",
+    "set_by": "commissioning the cell"
+   }
+  ],
+  "chamber_options": [
+   {
+    "option": "Machined 6061 frame + floor (now)",
+    "verdict": "keep: 25 h, CAM already done"
+   },
+   {
+    "option": "LPBF 316L, one body, then machined",
+    "verdict": "+$2k, saves 11-15 h"
+   },
+   {
+    "option": "LPBF aluminium, one body, then machined",
+    "verdict": "same cost, saves 13-17 h: the fallback"
+   },
+   {
+    "option": "DED 316L, machined all over",
+    "verdict": "no: machined all over anyway"
+   },
+   {
+    "option": "Welded box, machined after",
+    "verdict": "no: same machining + weld risk"
+   },
+   {
+    "option": "Catalogue vacuum chamber, modified",
+    "verdict": "no: doesn't fit 312 x 222"
+   },
+   {
+    "option": "Purge-only enclosure (no vacuum)",
+    "verdict": "no: O2 and water floor for aluminium"
+   },
+   {
+    "option": "Bolted box of six plates",
+    "verdict": "no: 8 three-way O-ring junctions"
+   },
+   {
+    "option": "Casting",
+    "verdict": "no: porous, slow, one-off tooling"
+   }
+  ],
+  "note": "labour at BYU's $65/h; weeks from the PO to the first leak test, daytime only; estimates labelled in desktop-lpbf/robot-build/manufacturing-route.md"
+ },
+ "extras": {
+  "stock_usd": 5736,
+  "tooling_usd": 3718.7,
+  "drawings_all_h": 52.0,
+  "receive_all_h": 26.0,
+  "drawings_out_h": 28.0,
+  "receive_out_h": 14.0,
+  "buy_adapt_h": 8.0,
+  "buy_usd": 1235.0,
+  "n_make": 12,
+  "n_buy": 12,
+  "n_out": 44,
+  "n_seal_out": 4,
+  "cn_all_parts_usd": 6523,
+  "us_all_parts_usd": 31027,
+  "cn_out_usd": 3147,
+  "us_out_usd": 12779,
+  "make_list": [
+   "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8",
+   "Module M50 bottom flange: gland plate (316L, bolted to the w",
+   "Build plate M50 (\u00d850.5 x 10, 6061-T6; bayonet spigot, grippe",
+   "Heater block M50 (6061-T6, bayonet socket)",
+   "Piston head M50 (6061-T6, cool side of the break; Tier B: 31",
+   "Hollow piston rod M50 (5/8 in. x 0.065 in. seamless 316, pol",
+   "Rod end M50: 316L feedthrough block, rod welded into its top",
+   "Process chamber body (6061-T6 through-frame from 5.5 in. pla",
+   "Chamber floor plate (6061-T6, 20 mm, bolted under the frame;",
+   "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+   "Cover-slide drawer (6061, robot pull tab, half-dovetail seal",
+   "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal"
+  ],
+  "buy_list": [
+   "Macor standoff rings M50 (3 standoffs x 3 rings, \u00d88, cut fro",
+   "Striker disc M50 (416 stainless, on the pot magnet)",
+   "Recoater motor standoff",
+   "Recoater motor bracket",
+   "Window flange (6061, two FKM O-ring grooves)",
+   "Window retaining ring (spigot bottoms metal-to-metal: squeez",
+   "Field-stop aperture, M50 insert (\u00d841, passive beam limit; sw",
+   "Camera window retaining ring (bottoms metal-to-metal on the ",
+   "Door handle",
+   "f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bo",
+   "Enclosed beam tubes (6061, \u00d818 x 2: dichroic to galvo, fold ",
+   "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 st"
+  ],
+  "out_list": [
+   "Base plate, process module (MIC-6, 15 mm)",
+   "Base plate, gas module (MIC-6, 15 mm)",
+   "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at ",
+   "Z mounting flange (bolted under the floor)",
+   "Z bracket + fold-back belt housing (2:1)",
+   "Z lift arm (6061, 12 mm, pot-magnet coupling)",
+   "Module M50 handle (6061, screwed under the gland plate; rise",
+   "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange",
+   "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one",
+   "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a",
+   "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the",
+   "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and ",
+   "Overflow bin crank grip, right (acetal, \u00d88 x 14, turns on th",
+   "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm ",
+   "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm o",
+   "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the fl",
+   "Overflow bin shaft front support (6061, 6 mm plate on the fr",
+   "Overflow-bin sensor bracket (6061, 6 mm, on the front-right ",
+   "Zero-point module plates (2 x 6061, 10 mm, each on two posts",
+   "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor ins",
+   "Recoater carriage block (6061)",
+   "Recoater arm (6061, 40 x 14 web)",
+   "Blade holder (6061, 18 x 31, quick-swap)",
+   "Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rin",
+   "Recoater floating bearing housing (blind cap, FKM face O-rin",
+   "Metering base (6061, fluted roller over a 100 mm dose line, ",
+   "Reservoir M lid with robot handle (grip plane z = 258 for ev",
+   "Reservoir M pull tab (6061, 8 mm fin, the lid's handle carri",
+   "Camera viewport adapter + boss (6061; \u00d830 bore on the line o",
+   "Door balance cranks (2 x 6061, 6 mm, screwed to the door's e",
+   "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, ",
+   "Door balance housing, right (6061; the spring's fixed end in",
+   "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate",
+   "Optics bridge (6061, 25 mm)",
+   "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end",
+   "Galvo riser plate (6061, 5 mm, \u00d856 bore: clears the f-theta'",
+   "Door balance spring seat, left (6061, 2.8 mm plate screwed t",
+   "Door drive bracket (6061, 4 mm, flanged onto the chamber's l",
+   "Blade-cartridge grip fin (6061, 4 mm, on the holder's front ",
+   "AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-l",
+   "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's f",
+   "PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray)",
+   "Z sensor bracket (6061, clamped to the actuator body's -x si",
+   "Recoater sensor clamps (6061, split clamp on each post)"
+  ]
+ }
+}

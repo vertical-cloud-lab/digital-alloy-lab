@@ -1,0 +1,9 @@
+group,parts,cam,setup,run,deburr,total,share_pct
+"Chamber shell: frame, floor plate, lid, door",4,12.7,10.5,9.4,4.0,36.6,11.1
+"Chamber fittings: drawer, windows, ports, feedthroughs, door hardware",14,33.1,22.4,2.3,7.2,65.0,19.6
+Build module M50 and its clamps,14,41.6,23.2,4.6,4.2,73.7,22.3
+Recoater,7,13.0,10.5,0.9,1.8,26.2,7.9
+Powder dosing and overflow,14,30.8,21.7,0.8,4.2,57.7,17.4
+Optics bridge and beam path,5,9.8,9.5,5.7,1.2,26.4,8.0
+Z stage and legs,5,8.8,7.5,1.1,1.2,18.5,5.6
+"Base plates, stands, guard and robot aids",5,9.0,9.5,7.2,1.2,26.9,8.1

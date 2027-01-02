@@ -1,0 +1,101 @@
+{
+ "source": "/tmp/fea-run-1209",
+ "slot": {
+  "half": 50.0,
+  "z": [
+   110.0,
+   114.0
+  ],
+  "step_top": 115.175
+ },
+ "results": [
+  {
+   "case": "case 1: the lid's whole load on the top land (worst case for the ledge)",
+   "job": "c1_chamber",
+   "nodes_in_region": 1571,
+   "nodes_in_web": 466,
+   "region": {
+    "vm_max": 91.29450811082285,
+    "vm_max_at": [
+     -48.45,
+     109.89,
+     114.97
+    ],
+    "sxx_absmax": -86.2661,
+    "sxx_absmax_at": [
+     48.0,
+     99.0,
+     114.0
+    ],
+    "vm_p99": 79.84871281479768,
+    "sf_yield": 3.02318294617418
+   },
+   "web": {
+    "vm_max": 88.94283114240035,
+    "vm_max_at": [
+     48.0,
+     99.0,
+     114.0
+    ],
+    "sxx_absmax": -86.2661,
+    "sxx_absmax_at": [
+     48.0,
+     99.0,
+     114.0
+    ],
+    "vm_p99": 77.6569383365154,
+    "sf_yield": 3.103116872433654
+   },
+   "whole_body_vm_max": 98.8313630823589,
+   "whole_body_vm_max_at": [
+    48.86,
+    98.1,
+    113.8
+   ]
+  },
+  {
+   "case": "case 1b: the lid fused on (best case)",
+   "job": "c1b_chamber_lid_vacuum",
+   "nodes_in_region": 1696,
+   "nodes_in_web": 466,
+   "region": {
+    "vm_max": 21.42448591350859,
+    "vm_max_at": [
+     -50.42,
+     95.0,
+     118.24
+    ],
+    "sxx_absmax": -15.5138,
+    "sxx_absmax_at": [
+     -49.04,
+     99.0,
+     114.18
+    ],
+    "vm_p99": 17.947949191460133,
+    "sf_yield": 12.882456135200714
+   },
+   "web": {
+    "vm_max": 18.52721922805819,
+    "vm_max_at": [
+     -48.97,
+     98.0,
+     114.24
+    ],
+    "sxx_absmax": -15.5138,
+    "sxx_absmax_at": [
+     -49.04,
+     99.0,
+     114.18
+    ],
+    "vm_p99": 16.611189596377613,
+    "sf_yield": 14.897000818234888
+   },
+   "whole_body_vm_max": 33.600347145240725,
+   "whole_body_vm_max_at": [
+    -49.95,
+    95.53,
+    112.31
+   ]
+  }
+ ]
+}

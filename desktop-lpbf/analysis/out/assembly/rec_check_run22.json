@@ -1,0 +1,360 @@
+{
+ "traj": "/tmp/robotbuild/traj/run22",
+ "every": 3,
+ "limit_mm": 1.5,
+ "grip_limit_mm": 5.0,
+ "chapters": {
+  "module": {
+   "samples": 4244,
+   "pairs": 0,
+   "by_kind": {},
+   "arm_arm": 0,
+   "arm_part": 0,
+   "part_part": 0,
+   "tool_own": 0,
+   "grip": 0,
+   "put": 0,
+   "contained": 0,
+   "seat": [
+    {
+     "step": "M05",
+     "obj": 544,
+     "name": "o544 Radiation shields M50 #2",
+     "kind": "released off the pose it is put on next",
+     "mm": 8.8,
+     "deg": 0.0,
+     "samples_drawn_off": 0
+    },
+    {
+     "step": "M05",
+     "obj": 543,
+     "name": "o543 Radiation shields M50 #1",
+     "kind": "released off the pose it is put on next",
+     "mm": 5.8,
+     "deg": 0.0,
+     "samples_drawn_off": 0
+    },
+    {
+     "step": "M27",
+     "obj": 27,
+     "name": "o27 Build plate M50 (\u00d850.5 x 10, 6061-T6; bayonet spig",
+     "kind": "released off the pose it is put on next",
+     "mm": 0.0,
+     "deg": 60.0,
+     "samples_drawn_off": 0
+    },
+    {
+     "step": "M27",
+     "obj": 28,
+     "name": "o28 Plate rim wiper M50 (carbon-filled PTFE split ring",
+     "kind": "released off the pose it is put on next",
+     "mm": 0.0,
+     "deg": 60.0,
+     "samples_drawn_off": 0
+    }
+   ],
+   "n_seat": 4,
+   "by_step": {
+    "M05": {
+     "pairs": 0,
+     "worst": 0.0,
+     "kinds": {
+      "seat": 2
+     }
+    },
+    "M27": {
+     "pairs": 0,
+     "worst": 0.0,
+     "kinds": {
+      "seat": 2
+     }
+    }
+   },
+   "list": []
+  },
+  "chamber": {
+   "samples": 22925,
+   "pairs": 15,
+   "by_kind": {
+    "grip": 10,
+    "arm-part": 5
+   },
+   "arm_arm": 0,
+   "arm_part": 5,
+   "part_part": 0,
+   "tool_own": 0,
+   "grip": 10,
+   "put": 0,
+   "contained": 0,
+   "seat": [
+    {
+     "step": "F39",
+     "obj": 116,
+     "name": "o116 Cover-slide drawer (6061, robot pull tab, half-dov",
+     "kind": "released off the pose it is put on next",
+     "mm": 3.0,
+     "deg": 0.0,
+     "samples_drawn_off": 0
+    },
+    {
+     "step": "F39",
+     "obj": 117,
+     "name": "o117 Cover slide (\u00d8100 x 2 mm fused silica, NIR II coat",
+     "kind": "released off the pose it is put on next",
+     "mm": 3.0,
+     "deg": 0.0,
+     "samples_drawn_off": 0
+    },
+    {
+     "step": "F39",
+     "obj": 118,
+     "name": "o118 Drawer O-ring (FKM 75A 2-040 in a half-dovetail gr",
+     "kind": "released off the pose it is put on next",
+     "mm": 3.0,
+     "deg": 0.0,
+     "samples_drawn_off": 0
+    },
+    {
+     "step": "F39",
+     "obj": 119,
+     "name": "o119 Drawer latches: 2 x quarter-turn latch studs (enve",
+     "kind": "released off the pose it is put on next",
+     "mm": 3.0,
+     "deg": 0.0,
+     "samples_drawn_off": 0
+    }
+   ],
+   "n_seat": 4,
+   "by_step": {
+    "C13b": {
+     "pairs": 5,
+     "worst": 999.0,
+     "kinds": {
+      "grip": 4,
+      "arm-part": 1
+     }
+    },
+    "F06": {
+     "pairs": 4,
+     "worst": 50.0,
+     "kinds": {
+      "arm-part": 4
+     }
+    },
+    "F39": {
+     "pairs": 4,
+     "worst": 12.0,
+     "kinds": {
+      "grip": 4,
+      "seat": 4
+     }
+    },
+    "F18": {
+     "pairs": 2,
+     "worst": 6.0,
+     "kinds": {
+      "grip": 2
+     }
+    }
+   },
+   "list": [
+    {
+     "kind": "grip",
+     "a": "A/gr/base",
+     "b": "o13 Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 ",
+     "step": "C13b",
+     "worst": 999.0,
+     "samples": 51,
+     "steps": [
+      "C13b"
+     ],
+     "contained": false,
+     "where": "event 818 attach arm A"
+    },
+    {
+     "kind": "arm-part",
+     "a": "A/changer",
+     "b": "o13 Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 ",
+     "step": "C13b",
+     "worst": 50.0,
+     "samples": 50,
+     "steps": [
+      "C13b"
+     ],
+     "contained": false,
+     "where": "event 818 attach arm A"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/adapter",
+     "b": "o13 Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 ",
+     "step": "C13b",
+     "worst": 50.0,
+     "samples": 50,
+     "steps": [
+      "C13b"
+     ],
+     "contained": false,
+     "where": "event 818 attach arm A"
+    },
+    {
+     "kind": "arm-part",
+     "a": "A/wrist2",
+     "b": "kt/long table top",
+     "step": "F06",
+     "worst": 50.0,
+     "samples": 4,
+     "steps": [
+      "F06"
+     ],
+     "contained": false,
+     "where": "event 1104 move/plan arm A sample 42 of 91"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/left_inner_knuckle",
+     "b": "o13 Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 ",
+     "step": "C13b",
+     "worst": 25.0,
+     "samples": 51,
+     "steps": [
+      "C13b"
+     ],
+     "contained": false,
+     "where": "event 818 attach arm A"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/right_inner_knuckle",
+     "b": "o13 Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 ",
+     "step": "C13b",
+     "worst": 25.0,
+     "samples": 51,
+     "steps": [
+      "C13b"
+     ],
+     "contained": false,
+     "where": "event 818 attach arm A"
+    },
+    {
+     "kind": "arm-part",
+     "a": "A/wrist1",
+     "b": "kt/long table top",
+     "step": "F06",
+     "worst": 25.0,
+     "samples": 4,
+     "steps": [
+      "F06"
+     ],
+     "contained": false,
+     "where": "event 1104 move/plan arm A sample 42 of 91"
+    },
+    {
+     "kind": "arm-part",
+     "a": "A/forearm",
+     "b": "kt/long table top",
+     "step": "F06",
+     "worst": 12.0,
+     "samples": 4,
+     "steps": [
+      "F06"
+     ],
+     "contained": false,
+     "where": "event 1104 move/plan arm A sample 51 of 91"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/left_finger_tip",
+     "b": "o116 Cover-slide drawer (6061, robot pull tab, half-dov",
+     "step": "F39",
+     "worst": 12.0,
+     "samples": 25,
+     "steps": [
+      "F39"
+     ],
+     "contained": false,
+     "where": "event 2211 attach arm A"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/right_finger_tip",
+     "b": "o116 Cover-slide drawer (6061, robot pull tab, half-dov",
+     "step": "F39",
+     "worst": 12.0,
+     "samples": 25,
+     "steps": [
+      "F39"
+     ],
+     "contained": false,
+     "where": "event 2211 attach arm A"
+    },
+    {
+     "kind": "grip",
+     "a": "B/gr/left_finger_tip",
+     "b": "o93 Recoater carriage block (6061)",
+     "step": "F18",
+     "worst": 6.0,
+     "samples": 1,
+     "steps": [
+      "F18"
+     ],
+     "contained": false,
+     "where": "event 1485 move/cart arm B sample 3 of 4"
+    },
+    {
+     "kind": "grip",
+     "a": "B/gr/right_finger_tip",
+     "b": "o93 Recoater carriage block (6061)",
+     "step": "F18",
+     "worst": 6.0,
+     "samples": 1,
+     "steps": [
+      "F18"
+     ],
+     "contained": false,
+     "where": "event 1485 move/cart arm B sample 3 of 4"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/left_finger_tip",
+     "b": "o118 Drawer O-ring (FKM 75A 2-040 in a half-dovetail gr",
+     "step": "F39",
+     "worst": 6.0,
+     "samples": 24,
+     "steps": [
+      "F39"
+     ],
+     "contained": false,
+     "where": "event 2211 attach arm A"
+    },
+    {
+     "kind": "grip",
+     "a": "A/gr/right_finger_tip",
+     "b": "o118 Drawer O-ring (FKM 75A 2-040 in a half-dovetail gr",
+     "step": "F39",
+     "worst": 6.0,
+     "samples": 24,
+     "steps": [
+      "F39"
+     ],
+     "contained": false,
+     "where": "event 2211 attach arm A"
+    },
+    {
+     "kind": "arm-part",
+     "a": "A/wrist2",
+     "b": "kt/long table leg 2660 -390",
+     "step": "F06",
+     "worst": 3.0,
+     "samples": 1,
+     "steps": [
+      "F06"
+     ],
+     "contained": false,
+     "where": "event 1104 move/plan arm A sample 45 of 91"
+    }
+   ]
+  }
+ },
+ "note": "run 22 (D8, 2026-12-09): rec_check.py /tmp/robotbuild/traj/run22 module and chamber, --every=3, run as two processes and merged"
+}
