@@ -505,14 +505,19 @@ def load_machine(sc: Scene, cut=(), hide=(), ghost: dict | None = None, pipes=Tr
     """Add every model part to the scene. Parts whose group is in `cut` (or all cuttable parts when
     cut == "all") are shown halved at y = 0 with their cut faces tinted lighter. `ghost` maps part
     names to an opacity, for see-through shells. With defer=True the machine starts closed: the halves
-    and ghosts wait until set_cut() opens them (whole copies are added as "w:<part>")."""
+    and ghosts wait until set_cut() opens them (whole copies are added as "w:<part>"). `pipes`: True for every utility
+    line, a tuple of their names for some, False for none; the refined model has them as parts ("pipe_<name>", group
+    "pipes"), the old one draws them here from model.pipe_routes()."""
     import model
     ms = model.meshes()
     ghost = ghost or {}
     if defer:
         sc.cut_f["*"] = 0.0
+    solid_pipes = any(m["group"] == "pipes" for m in ms.values())
     for name, m in ms.items():
         if name in hide:
+            continue
+        if m["group"] == "pipes" and not (pipes is True or (pipes and name[len("pipe_"):] in pipes)):
             continue
         wants = cut == "all" or m["group"] in cut or name in cut
         if wants and m.get("gone"):            # entirely in the cut-away half
@@ -542,7 +547,7 @@ def load_machine(sc: Scene, cut=(), hide=(), ghost: dict | None = None, pipes=Tr
             sc.ghost_of[name] = op
         else:
             sc.add(name, m["whole"], m["color"], m["group"], opacity=op)
-    if pipes:
+    if pipes and not solid_pipes:
         for name, p in model.pipe_routes().items():
             if pipes is not True and name not in pipes:
                 continue
@@ -562,6 +567,7 @@ def load_machine(sc: Scene, cut=(), hide=(), ghost: dict | None = None, pipes=Tr
     sc.parent["nozzle"] = "holder"
     sc.parent["holder"] = "crucible"
     sc.parent["splash"] = "container"           # the splash disc sits in the container's top flange
+    sc.parent["loop"] = "latch"                 # the refined model's latch: its loop hangs on a pin on the lever
     return ms
 
 

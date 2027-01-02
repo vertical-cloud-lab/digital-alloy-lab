@@ -11,6 +11,15 @@ AMAZEMET's quoted 225 cm3). Everything else is proportioned from the training-vi
 ``../keyframes`` and the vendor numbers in #222's ``repowder-reference/README.md``: see the
 "measured vs. assumed" table in README.md.
 
+Two models, picked by VIZ3D_MODEL:
+
+* ``refined`` (the default): byu-vcl's refined model, with Audrey Christiansen's Dec 29 readings at the
+  machine, loaded from its export at one pinned commit by ``repowder.py``. The parts come from its STEP
+  files (the stack stays this file's, see repowder.py), and the numbers the scenes use (joints, chamber
+  underside, cup heights, cabinet front) are replaced at the end of this file (``repowder.overrides``).
+* ``videos``: this file's own parts, proportioned from the training videos. Every committed GIF, MP4
+  and still in out/, and Fig. 7 (b) of the ONR YIP proposal, was rendered with it.
+
     python model.py      # builds and caches the meshes, prints the part list
 """
 from __future__ import annotations
@@ -27,6 +36,9 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / ".cache"
+MODEL = os.environ.get("VIZ3D_MODEL", "").strip() or "refined"      # "refined" (repowder.py) or "videos"
+if MODEL not in ("refined", "videos"):
+    raise SystemExit(f"VIZ3D_MODEL={MODEL!r}: use 'refined' (byu-vcl's export, repowder.py) or 'videos'")
 
 # ------------------------------------------------------------------------------------------ colours
 STEEL = (0.78, 0.79, 0.81)
@@ -87,6 +99,8 @@ CRUCIBLE_BASE = Z_CR - FLOOR_CONE_H - CRUCIBLE_BOTTOM
 HOOD_Z0, HOOD_H1, HOOD_H2 = BODY_TOP, 75.0, 90.0
 HOOD_R0, HOOD_R1 = 152.0, 92.0   # the lid reaches over the deck round the lever post (T4 5:16)
 HINGE = np.array([-HOOD_R0 - 12.0, 0.0, BODY_TOP - 2.0])   # lid hinge axis (along y): the pin, outside the hood's corner
+LID_AXIS, LID_OPEN_DEG = (0.0, -1.0, 0.0), 110.0   # the lid opens up and over to the left, about HINGE along -y
+LATCH = None            # the refined model's draw latch on the lid (repowder.latch_setup()); this model has none
 ARM_ANGLE = 0.0                      # sealing-rod lever post: on the right of the deck (T4 1:50, 4:28)
 ARM_DIR = np.array([math.cos(math.radians(ARM_ANGLE)), math.sin(math.radians(ARM_ANGLE)), 0.0])
 POST_R = 112.0                       # the lever pivots on top of the post, about a horizontal axis, and swings up
@@ -114,6 +128,8 @@ CLAMP_Z = (288.0, 300.0)
 CVALVE_Z = (262.0, 288.0)
 CONT_Z = (60.0, 262.0)
 CONT_R = 65.0
+CHUTE_INNER = None      # the refined model's cone inside, (z, r) from the container up (repowder.overrides); None: this one's
+KEEP_OUT = []           # stay-out zones collide.py checks moving parts against (the refined model: Audrey's, right of the couplings)
 VIEWPORT = np.array([5.0, CH_Y[0] - 8.0, 1030.0])                     # front face, top left, under the furnace
 VIEWPORT_N = np.array([-0.15, -1.0, 0.40]) / np.linalg.norm([-0.15, -1.0, 0.40])   # looks in and down at the plate
 
@@ -253,6 +269,7 @@ DOOR_T = 16.0
 DOOR_OPEN_W = DOOR_W - 24.0                     # the opening it closes
 # vertical hinge axis outside the door's front edge: the door opens towards the operator, and the stack's outer end with it
 DOOR_HINGE = np.array([CH_X[0] - DOOR_T - 4.0, -(DOOR_W / 2 + 10.0)])
+DOOR_AXIS, DOOR_OPEN_DEG = (0.0, 0.0, 1.0), 100.0   # positive turns the door open about DOOR_AXIS through DOOR_HINGE
 # swing bolts with star knobs: two at the door's back edge, one under it; each swings clear before the door opens
 CLAMP_PTS = [np.array([CH_X[0] + 8.0, DOOR_W / 2 + 6.0, z]) for z in (1060.0, 945.0, 830.0)]   # pivots, behind
 CLAMP_AXES = [np.array([0.0, 0.0, 1.0])] * 3
@@ -809,7 +826,19 @@ def pipe_routes() -> dict[str, dict]:
 
 
 def parts() -> list[Part]:
-    return furnace_parts() + hood_parts() + chamber_parts() + stack_parts() + frame_parts() + utility_parts()
+    if MODEL == "videos":
+        return furnace_parts() + hood_parts() + chamber_parts() + stack_parts() + frame_parts() + utility_parts()
+    # the refined model: the export's parts, with this model's groups, cut flags and tolerances where the names match,
+    # this model's floor, and this model's stack for the current VIZ3D_STACK set-up (see repowder.py). This model's own
+    # parts are built with its own numbers, put back for the purpose (_VIDEOS), since the refined ones don't fit them
+    import repowder
+    saved = {k: globals()[k] for k in _VIDEOS}
+    globals().update(_VIDEOS)
+    try:
+        own = furnace_parts() + hood_parts() + chamber_parts() + frame_parts() + utility_parts()
+    finally:
+        globals().update(saved)
+    return repowder.parts(own, stack_parts())
 
 
 # ------------------------------------------------------------------------ variants built per frame
@@ -877,8 +906,12 @@ def halve(shape: cq.Shape) -> cq.Shape:
 
 
 def _source_hash() -> str:
-    """The model's source and the stack's set-up (VIZ3D_STACK), so each set-up has its own cached meshes."""
-    return hashlib.sha1(Path(__file__).read_bytes() + repr(SETUP).encode()).hexdigest()[:12]
+    """The model's source and the stack's set-up (VIZ3D_STACK), so each set-up has its own cached meshes; for the
+    refined model also repowder.py, whose COMMIT pins the export."""
+    src = Path(__file__).read_bytes() + repr(SETUP).encode() + MODEL.encode()
+    if MODEL == "refined":
+        src += (HERE / "repowder.py").read_bytes()
+    return hashlib.sha1(src).hexdigest()[:12]
 
 
 def meshes(force: bool = False) -> dict:
@@ -929,8 +962,20 @@ def variant_meshes(force: bool = False) -> dict:
     return out
 
 
+# ------------------------------------------------------------------ the refined model's numbers (VIZ3D_MODEL=refined)
+# Applied last, so the functions above (chamber_solid, chamber_floor, powder_solid, pipe_routes) and the scenes see the
+# refined chamber, cup, joints and cabinet. The parts themselves come from the export (parts() above).
+_VIDEOS: dict = {}      # this model's own values of the numbers the refined model replaces
+if MODEL == "refined":
+    import repowder as _repowder
+    _over = _repowder.overrides(globals())
+    _VIDEOS = {k: globals()[k] for k in _over if k in globals()}
+    globals().update(_over)
+
+
 if __name__ == "__main__":
     import time
+    print("model:", MODEL)
     t = time.time()
     m = meshes(force=True)
     print(f"{len(m)} parts in {time.time() - t:.0f} s")

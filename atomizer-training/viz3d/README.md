@@ -103,11 +103,29 @@ rendering again. The draft 6 tutorials and the slide clips on YouTube still show
 
 ![section](out/section.png)
 
+## Two models: the refined one (default) and the videos' (`VIZ3D_MODEL`)
+
+Since Jan 2027 [`repowder.py`](repowder.py) loads byu-vcl's refined rePowder export (`vertical-lab/repowder/export/`,
+pinned to one commit in `repowder.COMMIT`; moving to a newer export is that one line). It has the measured cabinet,
+chamber, cone, cup and lid, the lid's draw latch and the door's two swing bolts, and the utility lines as solids. With it
+`model.py` keeps its own floor and ultrasonic stack (so `VIZ3D_STACK` still works) and takes the export's parts, joints
+and the numbers that differ (the chamber's underside 5 mm higher, the cup 50 mm lower, the door hinged on its back edge, the lid
+opening 105 deg). It also sets Audrey's stay-out zone right of the cone's couplings (Dec 30), which `collide.py` checks,
+and fixes one known error: the hose loop's far leg is centred 175 mm from the cone's axis, not 166 (166 is the hose's
+near side). The steps work the latch before the lid opens (`steps.lid()`, `steps.latch()`).
+
+`VIZ3D_MODEL=refined` is the default. `VIZ3D_MODEL=videos` is the model as it was before, and everything committed in
+`out/` (the GIFs, stills and `out/collisions*.md`) and the proposal's Fig. enclosure (b) were made with it. With the
+refined model, `collide.py` writes to `out/refined/` and `proposal_strip.py` writes to `out/refined/proposal/` and
+`atomizer-sequence-refined.png`, so neither overwrites those. `steps.py` and `render.py` still write to `out/`, in place
+of the old model's renders.
+
 ## Files
 
 | File | What it is |
 | --- | --- |
 | [`model.py`](model.py) | The machine as named CadQuery parts with colours: cabinet, melting control panel, HMI, main switch; furnace body, faceted lid (window, HOT label, knob), coil, insulation (bottom, side, top/filling cone), graphite crucible with its cone floor and pour hole, nozzle (white side up) and holder, sealing rod, adapter, holder arm and lift post, wall thermocouple, the four charge rods; chamber, door with three clamps, view port, catch bowl, splash plate; ultrasonic stack (transducer, booster, Ti sonotrode with KF50 flange and wrench flats, M8 connector, plate hung by its hole near one end, tungsten-alloy upper sonotrode, protective cover; see above); chute cone, valve, flange clamp, powder container; argon cylinder and regulator, vacuum pump, heat exchanger, air filter-regulator, and the utility lines. `meshes()` tessellates everything (whole, and halved at y = 0 with the cut faces tinted) and caches it in `.cache/`. |
+| [`repowder.py`](repowder.py) | Loads byu-vcl's refined export (STEP, `repowder_dims.json`) at `COMMIT` into this folder's frame (Mark A, the floor under the cone's axis, is x = +288 here): its parts with their names and colours, its joints (`joint_matrix()`), the latch's over-centre (`latch_setup()`, `loop_aim()`), the hose fix, the stay-out zone (`keep_out()`) and the constants `model.py` takes from it (`overrides()`). Files are downloaded once into `.cache/repowder/<commit>/`. `python repowder.py` prints what differs from the old model, part by part. |
 | [`scene.py`](scene.py) | The `Scene` framework (after #239's `animate.py`): actors in groups that move together (groups can ride on other groups: the stack on the door, the rod on the arm), eased moves, opacity fades, colour and glow changes, camera moves, leader-line labels, gauge readouts, step label and wrapped caption. Each `step()` is one sub-step (one action, one caption) followed by a hold of at least 1 s; where particles, flow dots or the plate's vibration are running, the hold keeps them moving (`live=True`) instead of freezing the frame. Every frame is rendered once at 1280 × 720 and written to the MP4 (15 fps) and, every 1.5th frame, to the GIF (800 × 450, 10 fps, one palette, `gifsicle -O3 --lossy`). Text is drawn with PIL at each output's own size, so the GIF's text stays legible. |
 | [`steps.py`](steps.py) | One animation per SOP step, plus `00_machine` (a tour) and `summary` (one condensed take for slides, below). File names are draft 1's; titles and sub-step labels follow the nine numbered phases of the overview outline (1 utilities; 2a furnace, 2b chamber, 2c stack and door; 3 gas wash; 4 melt; 5 pour; 6–8 end, cool down, collect; 9 clean), which is also the order of a real run. |
 | [`collide.py`](collide.py) | The interference check above. `xvfb-run -a python collide.py` writes `out/collisions.md` and `.json`: per animation, every pair that overlaps by more than 1.5 mm while moving, with sub-step, frame range, depth and where. It meshes each CadQuery solid in one piece, so the mesh is closed: the per-face render meshes have slits along cut edges, which flip the sign of the distance. It also reports anything that goes below the floor. About 15 minutes for all ten on four cores. |

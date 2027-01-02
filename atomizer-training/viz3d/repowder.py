@@ -364,7 +364,15 @@ def latch_setup() -> dict:
         if best is None or dist > best[0]:
             best = (dist, p)
     hook = best[1] - ((best[1] - q0) @ a) * a          # on the loop's pivot plane
-    return dict(hook=hook, lever_open=float(j["latch"]["deg"]), loop_open=float(loop["deg"]))
+    # the over-centre: as the lever opens, the pivot-to-hook distance grows to a peak (dead centre), then falls back to
+    # its rest length, where the loop hangs slack and can be lifted off ("slack", 37 deg at e80a925)
+    vs = np.linspace(0.0, 1.0, 601)
+    dist = np.array([np.linalg.norm(hook - (joint_matrix("latch", v) @ np.r_[q0, 1.0])[:3]) for v in vs])
+    k = int(np.argmax(dist))
+    back = np.flatnonzero((vs > vs[k]) & (dist <= dist[0]))
+    slack = float(vs[back[0]]) if len(back) else min(1.0, float(vs[k]) + 0.1)
+    return dict(hook=hook, dead_centre=float(vs[k]), draw=float(dist[k] - dist[0]), slack=slack,
+                lever_open=float(j["latch"]["deg"]), loop_open=float(loop["deg"]))
 
 
 def loop_aim(latch_value: float) -> float:

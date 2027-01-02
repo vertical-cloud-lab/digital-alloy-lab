@@ -68,21 +68,56 @@ def tick(sc):
 
 
 def hood(sc, deg):
-    sc.gmat["hood"] = R((0, 1, 0), -deg, M.HINGE)
+    """The furnace lid open `deg` about its left hinge (the lid alone: lid() also works the refined model's latch)."""
+    sc.gmat["hood"] = R(M.LID_AXIS, deg, M.HINGE)
+
+
+def latch(sc, f):
+    """The refined model's draw latch on the furnace's right (repowder.py; the old model has none, and this does nothing):
+    f = 0 done up, 1 undone and clear of the lid. The pneumatic bolt runs back into the cabinet; the lever swings up
+    through dead centre until the loop hangs slack on the keeper's hook again (M.LATCH["slack"]); the loop is lifted off
+    and swung out and down on its pin, away from the lid, until it lies along the lever (-180 deg: the same as the
+    export's open loop, +180, which would swing its bar in over the lid); then the lever goes on up to its stop with the
+    loop on it. Backwards (f from 1 to 0) it is done up again."""
+    if M.LATCH is None:
+        return
+    import repowder
+    s = M.LATCH["slack"]
+    lev = s * window(f, 0.15, 0.45) + (1 - s) * window(f, 0.75, 1.0)
+    on = repowder.loop_aim(min(lev, s))                 # the loop's angle that keeps its bar on the hook
+    sc.gmat["bolt"] = repowder.joint_matrix("bolt", window(f, 0.0, 0.15))
+    sc.gmat["latch"] = repowder.joint_matrix("latch", lev)
+    sc.gmat["loop"] = repowder.joint_matrix("loop", on + (-1 - on) * window(f, 0.45, 0.75))
+
+
+def lid(sc, f):
+    """The furnace lid: f = 0 shut, 1 open M.LID_OPEN_DEG. The old model swings it over all of f, as before; the refined
+    model undoes its latch over the first 40 % of f and swings the lid over the rest (and the other way, closing)."""
+    if M.LATCH is None:
+        hood(sc, M.LID_OPEN_DEG * f)
+        return
+    latch(sc, window(f, 0.0, 0.4))
+    hood(sc, M.LID_OPEN_DEG * window(f, 0.4, 1.0))
 
 
 def door_mat(deg):
-    """The door turns about its front-edge hinge; positive opens it outwards, towards the operator."""
-    return R((0, 0, 1), deg, (M.DOOR_HINGE[0], M.DOOR_HINGE[1], 0))
+    """The door turns about its hinge (the old model's on its front edge, the refined one's on its back edge); positive
+    opens it outwards, towards the operator."""
+    return R(M.DOOR_AXIS, deg, (M.DOOR_HINGE[0], M.DOOR_HINGE[1], 0))
 
 
 def door(sc, deg):
     sc.gmat["door"] = door_mat(deg)
 
 
-def on_door(p, deg=100):
-    """World position of a point that rides on the door, with the door open `deg`."""
+def on_door(p, deg=None):
+    """World position of a point that rides on the door, with the door open `deg` (default: all the way)."""
+    deg = M.DOOR_OPEN_DEG if deg is None else deg
     return (door_mat(deg) @ np.append(np.asarray(p, float), 1.0))[:3]
+
+
+CLAMPS = range(len(M.CLAMP_PTS))                   # the door's swing bolts: three in the old model, two in the refined
+KNOBS = {2: "two", 3: "three"}.get(len(M.CLAMP_PTS), str(len(M.CLAMP_PTS)))
 
 
 def clamp(sc, k, f):
@@ -325,7 +360,11 @@ def floor_at(x):
 
 def chute_r(z):
     """How far from the outlet axis a falling particle may be at height z: the floor hole (r 52), then the cone, which
-    narrows to r 38 at its foot, the valves (r 38-40) and the container's neck."""
+    narrows to r 38 at its foot, the valves (r 38-40) and the container's neck. The refined model: its measured cone's
+    inside (M.CHUTE_INNER), 8 mm in, as here."""
+    if M.CHUTE_INNER is not None:
+        zr = [(M.CONT_Z[1] - 40, M.CHUTE_INNER[0][1]), *M.CHUTE_INNER, (M.CH_BOTTOM + 20, M.CHUTE_INNER[-1][1])]
+        return np.interp(z, [a for a, _ in zr], [b - 8.0 for _, b in zr])
     return np.interp(z, [M.CONT_Z[1] - 40, 340.0, 410.0, M.CH_BOTTOM + 20], [30.0, 30.0, 44.0, 44.0])
 
 
@@ -467,8 +506,15 @@ def gas_meshes(half):
     fur = pv.Cylinder(center=(0, 0, 1251), direction=(0, 0, 1), radius=128, height=186, resolution=72).merge(
         pv.Cylinder(center=(0, 0, 1412), direction=(0, 0, 1), radius=112, height=130, resolution=6))
     ch = M.tess(M.chamber_solid(M.CH_WALL + 1.0), 1.0).triangulate()
-    ch = ch.merge(pv.Cylinder(center=(M.CHUTE_X, 0, (M.CONT_Z[0] + M.CH_BOTTOM) / 2), direction=(0, 0, 1),
-                              radius=M.CONT_R - 6, height=M.CH_BOTTOM - M.CONT_Z[0] - 8, resolution=48).triangulate())
+    if M.CHUTE_INNER is None:
+        ch = ch.merge(pv.Cylinder(center=(M.CHUTE_X, 0, (M.CONT_Z[0] + M.CH_BOTTOM) / 2), direction=(0, 0, 1),
+                                  radius=M.CONT_R - 6, height=M.CH_BOTTOM - M.CONT_Z[0] - 8, resolution=48).triangulate())
+    else:                   # the refined model: the container, then the measured cone's inside, 1 mm in, to the chamber
+        z0 = M.CONT_Z[0] + 4
+        prof = [(0.0, z0), (M.CONT_R - 6, z0), (M.CONT_R - 6, M.CONT_Z[1])] + [(r - 1.0, z) for z, r in M.CHUTE_INNER]
+        prof += [(0.0, M.CH_BOTTOM)]
+        line = pv.lines_from_points(np.array([(r, 0.0, z) for r, z in prof], float))
+        ch = ch.merge(line.extrude_rotate(resolution=48, capping=False).triangulate().translate((M.CHUTE_X, 0, 0)))
     if half:
         fur = fur.clip(normal=(0, -1, 0), origin=(0, 0.5, 0))
         ch = ch.clip(normal=(0, -1, 0), origin=(0, 0.5, 0))
@@ -552,7 +598,7 @@ def anim_03_furnace_load():
     gauges(sc, t=24, status="furnace cold, power on")
 
     def open_lid(u):
-        hood(sc, 110 * window(u, 0.0, 0.55))
+        lid(sc, window(u, 0.0, 0.55))
         lever(sc, window(u, 0.5, 1.0))
     sc.step("2a.1", "Start cold. Open the furnace lid (it hinges up to the left) and swing the sealing-rod lever up, clear "
             "of the opening. For a rebuild everything comes out: thermocouple, sealing rod, insulation, crucible.", 4.5,
@@ -588,9 +634,9 @@ def anim_03_furnace_load():
                     lab("holder shank, through\nthe floor into the chamber", (8, 0, M.SHANK_Z0 + 6), 0.70, 0.80)])
 
     def nut_on(u):
-        for c in range(3):
+        for c in CLAMPS:
             clamp(sc, c, 1 - window(u, 0.02 * c, 0.02 * c + 0.08))
-        door(sc, 100 * window(u, 0.1, 0.28))
+        door(sc, M.DOOR_OPEN_DEG * window(u, 0.1, 0.28))
         set_cut(sc, window(u, 0.18, 0.3), ("chamber",))
         sc.show(sc.members("nut") + sc.members("seal"), 1.0 if u > 0.2 else 0.0)
         rise = window(u, 0.22, 0.36)
@@ -598,7 +644,7 @@ def anim_03_furnace_load():
         sc.gmat["seal"] = T((0, 0, -94 * (1 - window(u, 0.2, 0.32))))
         sc.gmat["nut"] = T((0, 0, -94 + 84 * rise + 10 * screw)) @ R((0, 0, 1), -360 * 5 * screw)
         gauges(sc, t=24, status="nut snug, not tight" if u > 0.95 else "threading the nut on (5 turns)")
-    sc.step("2a.4", "Swing the three bolts back and open the chamber's left door. Through it, the lower seal, then thread the thin graphite nut onto the "
+    sc.step("2a.4", f"Swing the {KNOBS} bolts back and open the chamber's left door. Through it, the lower seal, then thread the thin graphite nut onto the "
             "shank from below while the crucible is held still at the top, its thermocouple hole turned to the back "
             "right. A second person at the top helps; alone, keep a hand on the crucible. Snug, not tight: graphite "
             "cracks if forced, and a loose nut leaks.", 9.0, nut_on, hold=1.6, cam_to=CAM["nut"],
@@ -660,7 +706,7 @@ def anim_03_furnace_load():
 
     def close_lid(u):
         set_cut(sc, 1 - window(u, 0.6, 1.0))
-        hood(sc, 110 * (1 - window(u, 0.0, 0.6)))
+        lid(sc, 1 - window(u, 0.0, 0.6))
     sc.step("2a.10", "Close the lid and set the latch just tight enough to seal: if it hisses under pressure, loosen "
             "it, adjust the latch and retighten. The chamber door stays open for the next step.", 3.5, close_lid,
             hold=1.6, cam_to=CAM["machine_near"])
@@ -704,11 +750,11 @@ def anim_00_machine():
                     lab("main switch", M.SWITCH_C, 0.06, 0.55),
                     lab("HMI", M.HMI_C + np.array([0, -20, 60]), 0.74, 0.20)])
     sc.step("0.4", "Below the furnace, the 57 L atomization chamber: a view port at the front, a door on the left "
-            "held by three star-knob bolts, and an underside that slopes down to the outlet.", 2.4, None, hold=1.2,
+            f"held by {KNOBS} star-knob bolts, and an underside that slopes down to the outlet.", 2.4, None, hold=1.2,
             cam_to=orbit_cam(-118, 16, 2700, np.array([60, 0, 820])),
             labels=[lab("atomization chamber", (180, M.CH_Y[0], 850), 0.74, 0.40),
                     lab("view port", M.VIEWPORT + M.VIEWPORT_N * 40, 0.74, 0.22),
-                    lab("door, 3 star knobs", (M.CH_X[0] - 20, -60, 1000), 0.06, 0.30)])
+                    lab(f"door, {len(CLAMPS)} star knobs", (M.CH_X[0] - 20, -60, 1000), 0.06, 0.30)])
     sc.step("0.5", "The ultrasonic unit rides in the door: transducer under its cover outside, sonotrode and plate "
             "inside, under the furnace nozzle.", 2.4, None, hold=1.2,
             cam_to=orbit_cam(-150, 14, 2300, np.array([-150, 0, 850])),
@@ -878,9 +924,9 @@ def anim_02_stack():
     # the door is locked open for this, so the stack and plate are in plain view: no cutaway. The furnace is loaded and
     # the container, splash disc and catch bowl are in (2a and 2b): the stack goes in last, then the door shuts.
     load_machine(sc, hide=UTILITY_NAMES, pipes=False)
-    DOOR = 100.0
+    DOOR = M.DOOR_OPEN_DEG
     door(sc, DOOR)
-    for c in range(3):
+    for c in CLAMPS:
         clamp(sc, c, 0.0)
     dm = door_mat(DOOR)[:3, :3]
     w = lambda p: on_door(p, DOOR)                           # door-frame point -> world
@@ -997,12 +1043,12 @@ def anim_02_stack():
             "plate, never on the upper sonotrode.", 4.5, shut, hold=1.0, cam_to=CAM["door_out"])
 
     def clamps(u):
-        for c in range(3):
+        for c in CLAMPS:
             clamp(sc, c, window(u, 0.25 * c, 0.25 * c + 0.4))
         gauges(sc, status="door closed, 3 bolts tight" if u > 0.95 else "swinging the bolts over")
-    sc.step("2c.10", "Swing the three bolts over the door's back edge and tighten the star knobs. Opening one under "
+    sc.step("2c.10", f"Swing the {KNOBS} bolts over the door's back edge and tighten the star knobs. Opening one under "
             "pressure just leaks.", 3.0, clamps, hold=2.0, still=True,
-            labels=[lab("3 star-knob bolts", M.CLAMP_PTS[1] + np.array([-20, 0, 0]), 0.74, 0.40)])
+            labels=[lab(f"{len(CLAMPS)} star-knob bolts", M.CLAMP_PTS[1] + np.array([-20, 0, 0]), 0.74, 0.40)])
     return sc.save()
 
 
@@ -1013,8 +1059,8 @@ def anim_03b_chamber():
     load_machine(sc, ghost=ghost, hide=UTILITY_NAMES, pipes=False, defer=True)    # see-through only inside
     for g in STACK:                       # the stack goes in after this (2c)
         sc.show(sc.members(g), 0.0)
-    door(sc, 100)                         # still open from the furnace step
-    for c in range(3):
+    door(sc, M.DOOR_OPEN_DEG)             # still open from the furnace step
+    for c in CLAMPS:
         clamp(sc, c, 0.0)
     floor = np.array((0.0, -330.0, -M.CONT_Z[0]))     # container standing on the floor in front
     held = np.array((0.0, -330.0, -20.0))
@@ -1271,11 +1317,11 @@ def anim_07_end_cooldown():
             "atmospheric. Masks and lab coat on.", 3.0, vent, hold=1.0, cam_to=CAM["door_out"])
 
     def open_door(u):
-        for c in range(3):
+        for c in CLAMPS:
             clamp(sc, c, 1 - window(u, 0.12 * c, 0.12 * c + 0.3))
         slide(sc, -PULL * window(u, 0.3, 0.5))
-        door(sc, 100 * window(u, 0.52, 1.0))
-    sc.step("7.3", "Swing the three bolts back and open the door: the plate comes out with it. If the upper sonotrode would "
+        door(sc, M.DOOR_OPEN_DEG * window(u, 0.52, 1.0))
+    sc.step("7.3", f"Swing the {KNOBS} bolts back and open the door: the plate comes out with it. If the upper sonotrode would "
             "catch the opening's edge, pull the stack back in its housing first. The chamber and cone are water-cooled "
             "and wet; the furnace parts are still hot.", 4.5, open_door, hold=1.0)
     brush = Particles(sc, "brushed", (0.70, 0.71, 0.74), size=5.0, slowmo=0.5, seed=7)
@@ -1315,9 +1361,9 @@ def anim_08_clean():
         sc.show(sc.members(f"slug{k}"), 0.0)
     pool = Pool(sc, half=True, level=-13)
     pool.set(-13, (0.55, 0.56, 0.58))
-    door(sc, 100)
+    door(sc, M.DOOR_OPEN_DEG)
     slide(sc, -PULL)                      # pulled back to open the door (7.3)
-    for c in range(3):
+    for c in CLAMPS:
         clamp(sc, c, 0.0)
     for g in ("container", "splash", "flange_clamp", "flange_clamp_b"):     # off since 8.1
         sc.show(sc.members(g), 0.0)
@@ -1340,15 +1386,15 @@ def anim_08_clean():
         sc.alpha.update({n: 1 - window(u, 0.36, 0.46) for n in sc.members("upper")})
         sc.gmat["plate"] = T(M.STACK_DIR * 70 * window(u, 0.5, 0.92))
         sc.alpha.update({n: 1 - window(u, 0.86, 0.98) for n in sc.members("plate")})
-    pw = on_door(M.PLATE_C - M.STACK_DIR * PULL, 100)
+    pw = on_door(M.PLATE_C - M.STACK_DIR * PULL)
     sc.step("9.2", "Upper sonotrode off, then the plate off the connector. Never grind or clean a plate: one per alloy, "
             "logged (1–3 runs each). A stainless scraper for stuck particles, never plastic.", 4.0, plate_off, hold=1.0,
             cam_to=[tuple(pw + np.array([-650, -650, 350])), tuple(pw), (0, 0, 1)],
             labels=[lab("plate", pw, 0.06, 0.30),
-                    lab("upper sonotrode", on_door(M.UPPER_END - M.STACK_DIR * PULL, 100), 0.70, 0.25)])
+                    lab("upper sonotrode", on_door(M.UPPER_END - M.STACK_DIR * PULL), 0.70, 0.25)])
 
     def rod_out(u):
-        hood(sc, 110 * window(u, 0.0, 0.3))
+        lid(sc, window(u, 0.0, 0.3))
         rod_lift(sc, 12 * window(u, 0.3, 0.4))             # SEALING ROD up: lever and rod together
         lever(sc, window(u, 0.42, 0.62))                  # pin out: the lever swings up, the rod is held
         sc.gmat["rod"] = T((0, 0, 260 * window(u, 0.64, 0.95)))
@@ -1412,7 +1458,7 @@ def anim_08_clean():
         sc.gmat["rod"] = T((0, 0, 260 * (1 - window(u, 0.82, 0.88)) - 12 * (1 - v)))
         lever(sc, 1 - window(u, 0.88, 0.92))
         rod_lift(sc, 12 * (1 - v))
-        hood(sc, 110 * (1 - window(u, 0.96, 1.0)))
+        lid(sc, 1 - window(u, 0.96, 1.0))
     sc.step("9.6", "Reassemble in the same order as before a run: nozzle, holder, bottom insulation, crucible, nut, "
             "insulation, thermocouple, rod, lever. Wipe the O-rings; HEPA filter about every two months (sand tray).",
             9.0, rebuild, hold=2.0, still=True, cam_to=CAM["furnace_sec"])
@@ -1513,7 +1559,7 @@ def anim_summary():
 
     # ---- furnace (2a), each move as in 03_furnace_load, in the same order and with the same relative timing
     def open_lid(u):
-        hood(sc, 110 * window(u, 0.0, 0.55))
+        lid(sc, window(u, 0.0, 0.55))
         lever(sc, window(u, 0.5, 1.0))
     sc.step("F.1", "Lid open, lever up", 1.45, open_lid, hold=0.2, cam_to=CAM["bench"])
 
@@ -1534,9 +1580,9 @@ def anim_summary():
             cam_to=CAM["furnace_top"])
 
     def nut_on(u):                          # 5 turns in about a second: sped up
-        for c in range(3):
+        for c in CLAMPS:
             clamp(sc, c, 1 - window(u, 0.02 * c, 0.02 * c + 0.08))
-        door(sc, 100 * window(u, 0.1, 0.28))
+        door(sc, M.DOOR_OPEN_DEG * window(u, 0.1, 0.28))
         set_cut(sc, window(u, 0.18, 0.3), ("chamber",))
         sc.show(sc.members("nut") + sc.members("seal"), 1.0 if u > 0.2 else 0.0)
         rise = window(u, 0.22, 0.36)
@@ -1580,11 +1626,11 @@ def anim_summary():
 
     def close_lid(u):
         set_cut(sc, 1 - window(u, 0.6, 1.0))
-        hood(sc, 110 * (1 - window(u, 0.0, 0.6)))
+        lid(sc, 1 - window(u, 0.0, 0.6))
     sc.step("F.10", "Lid closed", 1.4, close_lid, hold=0.6, cam_to=CAM["machine_near"])     # a pause before the stack
 
     # ---- ultrasonic stack (2c), as in 02_stack: the door is still open from the nut
-    DOOR = 100.0
+    DOOR = M.DOOR_OPEN_DEG
     dm = door_mat(DOOR)[:3, :3]
     w = lambda p: on_door(p, DOOR)
     mid = w(M.on_axis(bench + 176 + PULL))
@@ -1623,10 +1669,10 @@ def anim_summary():
         slide(sc, -PULL * (1 - window(u, 0.84, 1.0)))
     sc.step("S.4", "Cover on, door shut, stack slid in", 2.2, cover_shut, hold=0.1, cam_to=CAM["door_out"])
 
-    def bolts(u):                           # the three star-knob bolts: sped up
-        for c in range(3):
+    def bolts(u):                           # the star-knob bolts: sped up
+        for c in CLAMPS:
             clamp(sc, c, window(u, 0.25 * c, 0.25 * c + 0.4))
-    sc.step("S.5", "Three bolts (sped up)", 0.9, bolts, hold=0.6)                 # a pause before the run
+    sc.step("S.5", f"{KNOBS.capitalize()} bolts (sped up)", 0.9, bolts, hold=0.6)                 # a pause before the run
 
     # ---- the run (4 melt, 5 pour), as in 05_melt and 06_pour; the gas washes are left out
     st = dict(level=-30.0)

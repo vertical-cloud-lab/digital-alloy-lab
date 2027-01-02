@@ -20,7 +20,12 @@ panel about an inch tall.
 
 Writes out/proposal/{1_cup,2_charge,3_melt,4_pour}.png (1600 x 900, no text) and
 ../../near-term-submissions/onr-yip/figures-cu-ded/atomizer-sequence.png: the four side by side, 6.5 in (the
-proposal's text width) by 1.05 in at 600 dpi, labelled (i)-(iv) in 8 pt Times New Roman.
+proposal's text width) by 1.05 in at 600 dpi, labelled (i)-(iv) in 8 pt Times New Roman. That is the old model's
+(VIZ3D_MODEL=videos), as the proposal shows it. With the refined model (model.py's default since repowder.py), the same
+stills go to out/refined/proposal/ and the strip to atomizer-sequence-refined.png beside it, so the proposal's figure is
+left alone until someone swaps it:
+
+    VIZ3D_MODEL=videos VIZ3D_CLEAN=1 xvfb-run -a -s "-screen 0 1920x1080x24" python proposal_strip.py   # the proposal's
 """
 from __future__ import annotations
 
@@ -47,8 +52,10 @@ sys.path.insert(0, str(REPO / "atomizer-charge" / "drawing"))
 import cup_plug as CP  # noqa: E402
 
 SIZE = (1600, 900)
-STILLS = OUT / "proposal"
-STRIP = REPO / "near-term-submissions" / "onr-yip" / "figures-cu-ded" / "atomizer-sequence.png"
+OLD = M.MODEL == "videos"                  # the proposal's figure; the refined model's goes beside it
+STILLS = OUT / "proposal" if OLD else OUT / M.MODEL / "proposal"
+STRIP = (REPO / "near-term-submissions" / "onr-yip" / "figures-cu-ded"
+         / ("atomizer-sequence.png" if OLD else f"atomizer-sequence-{M.MODEL}.png"))
 NAMES = ("1_cup", "2_charge", "3_melt", "4_pour")
 
 IN = CP.MM                       # the drawing is in inches; the model in mm
@@ -184,11 +191,11 @@ def still_charge():
     load_machine(sc, cut=ST.FURNACE_CUT + ("chamber",), hide=ST.UTILITY_NAMES, pipes=False, defer=True)
     for g in ST.STACK:                       # the stack goes in after the furnace (02_stack)
         sc.show(sc.members(g), 0.0)
-    ST.hood(sc, 110)
+    ST.lid(sc, 1.0)                          # open (the refined model's latch undone)
     ST.lever(sc, 0.0)
     ST.rod_lift(sc, 0.0)
-    ST.door(sc, 100)
-    for c in range(3):
+    ST.door(sc, M.DOOR_OPEN_DEG)
+    for c in ST.CLAMPS:
         ST.clamp(sc, c, 0.0)
     set_cut(sc, 1.0)
     cup_charge(sc)

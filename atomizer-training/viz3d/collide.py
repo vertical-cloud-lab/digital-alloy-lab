@@ -9,6 +9,12 @@ checked first, for parts that overlap where they stand.
     xvfb-run -a python collide.py                    # every animation; writes out/collisions.md and .json
     xvfb-run -a python collide.py 03_furnace_load    # one (or several)
 
+With the refined model (model.py's default since repowder.py) the reports go to out/refined/ instead; the ones in out/
+are the old model's (VIZ3D_MODEL=videos), which the committed renders show. The refined model also has stay-out zones
+(model.KEEP_OUT: Audrey's, right of the cone's couplings, from repowder.keep_out()): any part that has moved from where
+it stands in the assembled machine and reaches into one is reported too, with how far in it goes. Parts that stand in a
+zone in the assembled machine (the couplings and hoses the zone is drawn round, for one) are listed once, apart.
+
 Only solid parts are checked: particles, the melt, powder, gas and flow dots are not. Pairs that are meant to touch
 or nest (a part sliding in a bore with clearance, a nut on its thread) pass as long as they do not overlap by more than
 TOL. Hidden parts are ignored: a part is present while its alpha is above 0.02, as in the renderer.
@@ -16,6 +22,7 @@ TOL. Hidden parts are ignored: a part is present while its alpha is above 0.02, 
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -196,12 +203,38 @@ def check_rest():
     return out
 
 
+def zone_depth(pts, z):
+    """Deepest of `pts` inside keep-out box `z` (mm to its nearest face, positive = inside), and that point."""
+    lo, hi = np.asarray(z["lo"], float), np.asarray(z["hi"], float)
+    d = np.minimum(pts - lo, hi - pts).min(axis=1)
+    i = int(np.argmax(d))
+    return float(d[i]), pts[i]
+
+
+def boxes_meet(lo, hi, z):
+    return not (np.any(lo > np.asarray(z["hi"], float)) or np.any(np.asarray(z["lo"], float) > hi))
+
+
+def check_zones_home():
+    """Parts that stand in a stay-out zone in the assembled machine."""
+    out = []
+    for z in M.KEEP_OUT:
+        for n in MESHES:
+            if n in SKIP or not boxes_meet(body(n).lo, body(n).hi, z):
+                continue
+            d, p = zone_depth(body(n).samples, z)
+            if d > 0:
+                out.append(dict(part=n, zone=z["name"], depth=round(d, 1), at=[round(float(x)) for x in p]))
+    return out
+
+
 def check_anim(name):
     import steps
     t = time.time()
     steps.ANIMS[name]()
     rec = RECORDS[name]["rec"]
     events = {}               # (a, b) -> list of (frame, n, label, depth, point)
+    zone_ev = {}              # (part, zone) -> list of (frame, n, label, depth, point)
     below = {}
     prev = None
     for r in rec:
@@ -214,6 +247,13 @@ def check_anim(name):
         for n in names:
             if boxes[n][0][2] < -TOL:
                 below.setdefault(n, []).append((r["frame"], r["label"], round(float(boxes[n][0][2]), 1)))
+            if same(st[n], np.eye(4)):
+                continue       # where it stands in the assembled machine: check_zones_home()
+            for z in M.KEEP_OUT:
+                if boxes_meet(*boxes[n], z):
+                    d, p = zone_depth(xform(st[n], body(n).samples), z)
+                    if d > 0:
+                        zone_ev.setdefault((n, z["name"]), []).append((r["frame"], r["n"], r["label"], d, p))
         for i, a in enumerate(names):
             for b in names[i + 1:]:
                 ma, mb = st[a], st[b]
@@ -225,7 +265,18 @@ def check_anim(name):
                 d, p = pair_depth(a, ma, b, mb)
                 if d > TOL:
                     events.setdefault((a, b), []).append((r["frame"], r["n"], r["label"], d, p))
-    # group each pair's frames into runs per sub-step
+    out, zones = runs(events), runs(zone_ev)
+    floor = [dict(part=n, label=v[0][1], frame=v[0][0], z=min(x[2] for x in v)) for n, v in below.items()]
+    print(f"{name}: {len(rec)} frames recorded, {len(out)} interference runs, {len(floor)} below the floor"
+          + (f", {len(zones)} into a stay-out zone" if M.KEEP_OUT else "") + f" ({time.time() - t:.0f} s)", flush=True)
+    res = dict(events=out, below_floor=floor, substeps=RECORDS[name]["substeps"])
+    if M.KEEP_OUT:
+        res["zone"] = zones
+    return res
+
+
+def runs(events):
+    """Group each pair's frames into runs per sub-step."""
     out = []
     for (a, b), ev in events.items():
         run = None
@@ -243,17 +294,27 @@ def check_anim(name):
         r["depth"] = round(float(r["depth"]), 1)
         r["at"] = [round(float(x)) for x in r["at"]]
     out.sort(key=lambda r: (r["f0"], r["a"], r["b"]))
-    floor = [dict(part=n, label=v[0][1], frame=v[0][0], z=min(x[2] for x in v)) for n, v in below.items()]
-    print(f"{name}: {len(rec)} frames recorded, {len(out)} interference runs, {len(floor)} below the floor "
-          f"({time.time() - t:.0f} s)", flush=True)
-    return dict(events=out, below_floor=floor, substeps=RECORDS[name]["substeps"])
+    return out
 
 
-def report(rest, results):
+def report(rest, results, zones_home=None):
     lines = ["# Interference check", "",
              f"Generated by `collide.py`: every animation replayed frame by frame; pairs of shown parts that overlap by "
              f"more than {TOL} mm while moving relative to each other. Depth is the deepest overlap in the run, "
              f"`at` the world point (mm) where it occurs. Frames are MP4 frames at {SC.FPS} fps.", ""]
+    if M.MODEL != "videos":
+        import repowder
+        lines += [f"Model: the refined one (`VIZ3D_MODEL={M.MODEL}`), byu-vcl's export at `{repowder.COMMIT[:7]}` "
+                  f"loaded by `repowder.py`; stack set-up `{os.environ.get('VIZ3D_STACK', '').strip() or 'measured'}`.", ""]
+    for z in M.KEEP_OUT:
+        lo, hi = (np.round(np.asarray(z[k], float)).astype(int).tolist() for k in ("lo", "hi"))
+        lines += [f"## Stay-out zone: {z['name']}", "", f"{z['source']} Box {lo} to {hi} (mm, model frame). Parts that "
+                  f"have moved from where they stand and reach into it are listed under each animation, with how far "
+                  f"in they go (mm to the zone's nearest face). These stand in it in the assembled machine:", ""]
+        here = [r for r in (zones_home or []) if r["zone"] == z["name"]]
+        lines += ["| Part | In (mm) | At |", "| --- | ---: | --- |"] + \
+                 [f"| {r['part']} | {r['depth']} | {r['at']} |" for r in here] if here else ["None."]
+        lines += [""]
     lines += ["## Assembled machine", "",
               "Parts that overlap where they stand: these are mounted on or into each other (a flange set into its wall, "
               "a plug in the deck, a knob on the lid, a pin in its clevis), not motion. Pairs listed here are not "
@@ -267,6 +328,16 @@ def report(rest, results):
         lines += ["", f"## {name}", ""]
         if not res["events"] and not res["below_floor"]:
             lines += ["No interference."]
+        if res.get("zone"):
+            lines += ["" if res["events"] or res["below_floor"] else "",
+                      "Into the stay-out zone:", "",
+                      "| Sub-step | Frames | Moving part | Zone | In (mm) | At |", "| --- | --- | --- | --- | ---: | --- |"]
+            lines += [f"| {r['label']} | {r['f0']}–{r['f1']} | {r['a']} | {r['b']} | {r['depth']} | {r['at']} |"
+                      for r in res["zone"]]
+            lines += [""]
+        elif M.KEEP_OUT:
+            lines += ["", "Nothing moves into the stay-out zone."]
+        if not res["events"] and not res["below_floor"]:
             continue
         if res["events"]:
             lines += ["| Sub-step | Frames | Moving part | Other part | Overlap (mm) | At |",
@@ -281,11 +352,19 @@ def report(rest, results):
 if __name__ == "__main__":
     import steps
     names = sys.argv[1:] or steps.DEFAULT
-    out = HERE / "out"
+    out = HERE / "out" if M.MODEL == "videos" else HERE / "out" / M.MODEL
+    out.mkdir(parents=True, exist_ok=True)
     rest = check_rest()
     print(f"assembled machine: {len(rest)} overlaps", flush=True)
+    home = check_zones_home()
+    if M.KEEP_OUT:
+        print(f"stay-out zone(s): {len(home)} part(s) stand in one in the assembled machine", flush=True)
     results = {n: check_anim(n) for n in names}
     suffix = "" if not sys.argv[1:] else "_" + "_".join(names)
-    (out / f"collisions{suffix}.json").write_text(json.dumps(dict(rest=rest, anims=results), indent=1) + "\n")
-    (out / f"collisions{suffix}.md").write_text(report(rest, results))
+    blob = dict(rest=rest, anims=results)
+    if M.KEEP_OUT:
+        blob = dict(rest=rest, keep_out=M.KEEP_OUT, zones_home=home, anims=results)
+    (out / f"collisions{suffix}.json").write_text(json.dumps(blob, indent=1, default=lambda o: np.asarray(o).tolist())
+                                                  + "\n")
+    (out / f"collisions{suffix}.md").write_text(report(rest, results, home))
     print("wrote", out / f"collisions{suffix}.md")
