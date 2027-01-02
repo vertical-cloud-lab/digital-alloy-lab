@@ -1,0 +1,33 @@
+{
+ "note": "simulated (ngspice, models.py); armed and permitted; the +3V3 current is what the rail sources into the bridge (the AND3 model's own output stage draws nothing from it)",
+ "cases": [
+  {
+   "bridge": false,
+   "gate_req": "low",
+   "gate_final_V": 0.0,
+   "gate_out_V": 0.0,
+   "i_3v3_mA": -0.0
+  },
+  {
+   "bridge": false,
+   "gate_req": "high",
+   "gate_final_V": 3.07,
+   "gate_out_V": 11.3,
+   "i_3v3_mA": -0.0
+  },
+  {
+   "bridge": true,
+   "gate_req": "low",
+   "gate_final_V": 3.3,
+   "gate_out_V": 11.3,
+   "i_3v3_mA": 143.0
+  },
+  {
+   "bridge": true,
+   "gate_req": "high",
+   "gate_final_V": 3.3,
+   "gate_out_V": 11.3,
+   "i_3v3_mA": 11.1
+  }
+ ]
+}

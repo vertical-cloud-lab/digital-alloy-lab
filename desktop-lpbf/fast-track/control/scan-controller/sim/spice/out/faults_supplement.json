@@ -1,0 +1,40 @@
+{
+ "about": "Supplementary sequence (simulated): RESET at 2140-2155 us while SYNC is stopped (2040-2190 us, SYNC_OK low from about 2104 us), then SYNC restarts at 2190 us with GATE_REQ low; WD_HB stops at 2220 us. Time-scaled as in faults.json (T_max 200 us simulated stands for 100 ms).",
+ "cases": {
+  "nominal": {
+   "gate_on_with_greq_low_us": 0.0,
+   "longest_us": 0.0,
+   "first_us": null,
+   "last_us": null,
+   "must_be_on_2202_2219_us": 17.0
+  },
+  "short U13:1-U13:2 (GATE_REQ-ARM)": {
+   "gate_on_with_greq_low_us": 59.7,
+   "longest_us": 30.2,
+   "first_us": 2190.0999999999317,
+   "last_us": 2300.6999999997547,
+   "must_be_on_2202_2219_us": 17.0
+  },
+  "open U13:1, pull up": {
+   "gate_on_with_greq_low_us": 59.9,
+   "longest_us": 30.4,
+   "first_us": 2190.0999999999317,
+   "last_us": 2300.8999999997545,
+   "must_be_on_2202_2219_us": 17.0
+  },
+  "open U13:1, pull down": {
+   "gate_on_with_greq_low_us": 0.0,
+   "longest_us": 0.0,
+   "first_us": null,
+   "last_us": null,
+   "must_be_on_2202_2219_us": 0.0
+  },
+  "short A1:10-A1:11 (XY_STATUS-GATE_REQ)": {
+   "gate_on_with_greq_low_us": 59.7,
+   "longest_us": 30.2,
+   "first_us": 2190.0999999999317,
+   "last_us": 2300.6999999997547,
+   "must_be_on_2202_2219_us": 17.0
+  }
+ }
+}

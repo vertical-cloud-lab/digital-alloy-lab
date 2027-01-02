@@ -1,0 +1,734 @@
+{
+ "what": "JLCDFM results on the released scan controller Gerbers (zip sha256 5414f062...8828), issue 551, 2026-12-25",
+ "labels": "distances measured from the Gerbers and drill file; refs and nets from kicad/scan-controller.kicad_pcb (read only); solder numbers are an estimate (model)",
+ "items": [
+  {
+   "item": "Via placed within a pad",
+   "jlcdfm": "warning, 203 results on top copper",
+   "found": "294 of 343 vias in 290 SMD pads, all same net, open on top, tented bottom, unfilled; 287 under paste",
+   "counts": {
+    "via hole touches an SMD pad (Dec 23 definition)": {
+     "vias": 294,
+     "pads": 290
+    },
+    "via center inside the pad": {
+     "vias": 291,
+     "pads": 288
+    },
+    "via hole entirely inside the pad": {
+     "vias": 280,
+     "pads": 277
+    },
+    "via ring (0.6/0.8 mm) entirely inside the pad": {
+     "vias": 280,
+     "pads": 277
+    },
+    "via ring inside the pad with >= 0.01 mm to spare": {
+     "vias": 176,
+     "pads": 173
+    },
+    "via hole under a paste opening": {
+     "vias": 287,
+     "pads": 283
+    },
+    "via hole entirely under a paste opening": {
+     "vias": 273,
+     "pads": 270
+    },
+    "via ring touches a pad but the hole does not": {
+     "vias": 9,
+     "pads": 9
+    }
+   },
+   "reproduced": false,
+   "matters": "yes: assembly yield (starved, voided or bridged joints)",
+   "action": "accept for this order; inspect the bottom side and the gate-chain joints at 10x before power-up; next revision: vias off pads or filled and capped"
+  },
+  {
+   "item": "Via to pad",
+   "jlcdfm": "2 shown: 0 and 0.03 mm",
+   "found": "0.03 mm: GND via at (101.037, -39.549), hole edge 0.032 mm from D5 pad 1 (GND); 0 mm: 18 vias whose ring touches a same-net pad (9 at 0.000, 9 within 0.002 mm); 14 vias partly in a pad",
+   "closest_different_net_mm": 0.1525,
+   "closest_different_net": {
+    "via": 149,
+    "x": 82.694,
+    "y": -74.74,
+    "via_net": "NARM",
+    "ref": "TP40",
+    "pad": "1",
+    "pad_net": "+12V_L",
+    "same_net": false,
+    "ring_to_pad": 0.1525,
+    "hole_edge_to_pad": 0.302
+   },
+   "matters": "no (same net, not a short)",
+   "action": "none"
+  },
+  {
+   "item": "Mask opening to trace",
+   "jlcdfm": "1 shown: 0.03 mm",
+   "found": "13 same-net tracks within 0.05 mm of their own pad's opening (mask expansion 0), e.g. D5:1 GND 0.032, U34:3 0.027, U53:3 0.027, U12:8 0.003; none exposed",
+   "closest_different_net_mm": 0.1516,
+   "matters": "no",
+   "action": "none"
+  },
+  {
+   "item": "Through-hole to SMD spacing",
+   "jlcdfm": "19 shown, closest 1.43 mm",
+   "found": "reproduced: pad edge to pad edge < 2.0 mm, mounting holes excluded: 19 pairs, closest 1.425 mm (J4:1-4 to R41-R44 pad 1, same nets); 6 different-net pairs at 1.51-1.99 mm",
+   "pairs": [
+    {
+     "th": "J4",
+     "th_pad": "1",
+     "th_net": "FIN1",
+     "th_drill": 1.2,
+     "smd": "R41",
+     "smd_pad": "1",
+     "smd_net": "FIN1",
+     "same_net": true,
+     "pad_to_pad": 1.425,
+     "hole_to_pad": 2.625,
+     "th_xy": [
+      120.88,
+      -92.0
+     ],
+     "smd_xy": [
+      120.88,
+      -88.213
+     ]
+    },
+    {
+     "th": "J4",
+     "th_pad": "2",
+     "th_net": "FIN2",
+     "th_drill": 1.2,
+     "smd": "R42",
+     "smd_pad": "1",
+     "smd_net": "FIN2",
+     "same_net": true,
+     "pad_to_pad": 1.425,
+     "hole_to_pad": 2.625,
+     "th_xy": [
+      124.69,
+      -92.0
+     ],
+     "smd_xy": [
+      124.69,
+      -88.213
+     ]
+    },
+    {
+     "th": "J4",
+     "th_pad": "3",
+     "th_net": "FIN3",
+     "th_drill": 1.2,
+     "smd": "R43",
+     "smd_pad": "1",
+     "smd_net": "FIN3",
+     "same_net": true,
+     "pad_to_pad": 1.425,
+     "hole_to_pad": 2.625,
+     "th_xy": [
+      128.5,
+      -92.0
+     ],
+     "smd_xy": [
+      128.5,
+      -88.213
+     ]
+    },
+    {
+     "th": "J4",
+     "th_pad": "4",
+     "th_net": "FIN4",
+     "th_drill": 1.2,
+     "smd": "R44",
+     "smd_pad": "1",
+     "smd_net": "FIN4",
+     "same_net": true,
+     "pad_to_pad": 1.425,
+     "hole_to_pad": 2.625,
+     "th_xy": [
+      132.31,
+      -92.0
+     ],
+     "smd_xy": [
+      132.31,
+      -88.213
+     ]
+    },
+    {
+     "th": "J3",
+     "th_pad": "1",
+     "th_net": "GATE_OUT",
+     "th_drill": 1.2,
+     "smd": "D11",
+     "smd_pad": "1",
+     "smd_net": "GATE_OUT",
+     "same_net": true,
+     "pad_to_pad": 1.45,
+     "hole_to_pad": 2.65,
+     "th_xy": [
+      93.285,
+      -92.0
+     ],
+     "smd_xy": [
+      93.285,
+      -87.5
+     ]
+    },
+    {
+     "th": "J3",
+     "th_pad": "3",
+     "th_net": "AOUT",
+     "th_drill": 1.2,
+     "smd": "D10",
+     "smd_pad": "1",
+     "smd_net": "AOUT",
+     "same_net": true,
+     "pad_to_pad": 1.45,
+     "hole_to_pad": 2.65,
+     "th_xy": [
+      100.905,
+      -92.0
+     ],
+     "smd_xy": [
+      100.905,
+      -87.5
+     ]
+    },
+    {
+     "th": "J3",
+     "th_pad": "4",
+     "th_net": "GND_L",
+     "th_drill": 1.2,
+     "smd": "R30",
+     "smd_pad": "1",
+     "smd_net": "AOUT",
+     "same_net": false,
+     "pad_to_pad": 1.5121,
+     "hole_to_pad": 2.7021,
+     "th_xy": [
+      104.715,
+      -92.0
+     ],
+     "smd_xy": [
+      104.08,
+      -88.25
+     ]
+    },
+    {
+     "th": "J3",
+     "th_pad": "4",
+     "th_net": "GND_L",
+     "th_drill": 1.2,
+     "smd": "R30",
+     "smd_pad": "2",
+     "smd_net": "GND_L",
+     "same_net": true,
+     "pad_to_pad": 1.6013,
+     "hole_to_pad": 2.7697,
+     "th_xy": [
+      104.715,
+      -92.0
+     ],
+     "smd_xy": [
+      105.73,
+      -88.25
+     ]
+    },
+    {
+     "th": "J1",
+     "th_pad": "1",
+     "th_net": "+24V_IN",
+     "th_drill": 1.4,
+     "smd": "F1",
+     "smd_pad": "1",
+     "smd_net": "+24V_IN",
+     "same_net": true,
+     "pad_to_pad": 1.675,
+     "hole_to_pad": 2.775,
+     "th_xy": [
+      147.96,
+      -90.0
+     ],
+     "smd_xy": [
+      147.96,
+      -85.9
+     ]
+    },
+    {
+     "th": "J3",
+     "th_pad": "2",
+     "th_net": "GND_L",
+     "th_drill": 1.2,
+     "smd": "TP43",
+     "smd_pad": "1",
+     "smd_net": "AOUT",
+     "same_net": false,
+     "pad_to_pad": 1.7011,
+     "hole_to_pad": 2.9006,
+     "th_xy": [
+      97.095,
+      -92.0
+     ],
+     "smd_xy": [
+      97.155,
+      -87.75
+     ]
+    },
+    {
+     "th": "J6",
+     "th_pad": "1",
+     "th_net": "+3V3_AUX",
+     "th_drill": 1.0,
+     "smd": "C13",
+     "smd_pad": "1",
+     "smd_net": "+3V3_AUX",
+     "same_net": true,
+     "pad_to_pad": 1.85,
+     "hole_to_pad": 2.2,
+     "th_xy": [
+      14.0,
+      -15.0
+     ],
+     "smd_xy": [
+      10.725,
+      -15.0
+     ]
+    },
+    {
+     "th": "JP2",
+     "th_pad": "1",
+     "th_net": "DW_JP",
+     "th_drill": 1.0,
+     "smd": "C62",
+     "smd_pad": "2",
+     "smd_net": "DW_JP",
+     "same_net": true,
+     "pad_to_pad": 1.85,
+     "hole_to_pad": 2.2,
+     "th_xy": [
+      90.15,
+      -27.25
+     ],
+     "smd_xy": [
+      93.425,
+      -27.25
+     ]
+    },
+    {
+     "th": "JP1",
+     "th_pad": "1",
+     "th_net": "SERVICE",
+     "th_drill": 1.0,
+     "smd": "A1",
+     "smd_pad": "39",
+     "smd_net": "VSYS",
+     "same_net": false,
+     "pad_to_pad": 1.86,
+     "hole_to_pad": 2.21,
+     "th_xy": [
+      160.79,
+      -29.5
+     ],
+     "smd_xy": [
+      160.79,
+      -25.19
+     ]
+    },
+    {
+     "th": "J9",
+     "th_pad": "1",
+     "th_net": "BTN_RC",
+     "th_drill": 1.0,
+     "smd": "SW2",
+     "smd_pad": "1",
+     "smd_net": "BTN_RC",
+     "same_net": true,
+     "pad_to_pad": 1.9,
+     "hole_to_pad": 2.25,
+     "th_xy": [
+      53.75,
+      -33.125
+     ],
+     "smd_xy": [
+      57.0,
+      -33.125
+     ]
+    },
+    {
+     "th": "J7",
+     "th_pad": "1",
+     "th_net": "AUX1",
+     "th_drill": 1.0,
+     "smd": "R16",
+     "smd_pad": "2",
+     "smd_net": "AUX1",
+     "same_net": true,
+     "pad_to_pad": 1.925,
+     "hole_to_pad": 2.275,
+     "th_xy": [
+      83.362,
+      -18.95
+     ],
+     "smd_xy": [
+      83.362,
+      -15.775
+     ]
+    },
+    {
+     "th": "J7",
+     "th_pad": "2",
+     "th_net": "AUX2",
+     "th_drill": 1.0,
+     "smd": "R17",
+     "smd_pad": "2",
+     "smd_net": "AUX2",
+     "same_net": true,
+     "pad_to_pad": 1.925,
+     "hole_to_pad": 2.275,
+     "th_xy": [
+      83.362,
+      -21.49
+     ],
+     "smd_xy": [
+      80.188,
+      -21.49
+     ]
+    },
+    {
+     "th": "JP2",
+     "th_pad": "1",
+     "th_net": "DW_JP",
+     "th_drill": 1.0,
+     "smd": "U53",
+     "smd_pad": "1",
+     "smd_net": "DWELL_WIN",
+     "same_net": false,
+     "pad_to_pad": 1.975,
+     "hole_to_pad": 2.325,
+     "th_xy": [
+      90.15,
+      -27.25
+     ],
+     "smd_xy": [
+      90.6,
+      -30.25
+     ]
+    },
+    {
+     "th": "J7",
+     "th_pad": "1",
+     "th_net": "AUX1",
+     "th_drill": 1.0,
+     "smd": "U13",
+     "smd_pad": "3",
+     "smd_net": "GND",
+     "same_net": false,
+     "pad_to_pad": 1.9875,
+     "hole_to_pad": 2.3375,
+     "th_xy": [
+      83.362,
+      -18.95
+     ],
+     "smd_xy": [
+      86.862,
+      -18.95
+     ]
+    },
+    {
+     "th": "J7",
+     "th_pad": "1",
+     "th_net": "AUX1",
+     "th_drill": 1.0,
+     "smd": "U13",
+     "smd_pad": "2",
+     "smd_net": "ARM",
+     "same_net": false,
+     "pad_to_pad": 1.9875,
+     "hole_to_pad": 2.4428,
+     "th_xy": [
+      83.362,
+      -18.95
+     ],
+     "smd_xy": [
+      86.862,
+      -18.0
+     ]
+    }
+   ],
+   "matters": "no: THT pins soldered from the bottom; no bottom-side SMD parts",
+   "action": "none; look for solder balls near J3, J4, J7, JP1, JP2 at inspection"
+  },
+  {
+   "item": "Silkscreen to pads and holes",
+   "jlcdfm": "red, count not given",
+   "found": "legend already clipped by KiCad at every mask opening (6.818 of 495.43 mm2); 81 items touch an opening, 125 within 0.15 mm; clipped: {'text': 79, 'Line': 4} (79 labels and the board-level gate-permit frame, which crosses the J9 pin 1-2 and J7 pin 4 holes); 15 items over tented via holes",
+   "polarity_or_pin1_marks_clipped": 0,
+   "matters": "no",
+   "action": "none; check polarity against the Dec 23 placement CHECKLIST"
+  }
+ ],
+ "via_in_pad_model": {
+  "summary": {
+   "joints": 290,
+   "vias": 294,
+   "with_paste": 283,
+   "starve_high": 207,
+   "starve_medium": 28,
+   "starve_low": 48,
+   "bridge_high": 13,
+   "high_and_high": 13,
+   "gas_expansion_room_to_peak": 0.738,
+   "gas_expansion_liquidus_to_peak": 0.0571,
+   "cooling_contraction_peak_to_liquidus": 0.054
+  },
+  "assumptions": {
+   "stencil_mm": 0.12,
+   "stencil_note": "assumed. JLC picks from 0.10/0.12/0.15/0.18/0.20 mm by design and states no PCBA default (published: https://jlcpcb.com/capabilities/pcb-stencil-manufacturing); barrel/solder ratios scale as 0.12/t (x1.2 at 0.10 mm, x0.8 at 0.15 mm)",
+   "metal_volume_fraction": 0.5,
+   "metal_note": "SAC305 paste ~88.5 wt% metal ~ 50 vol% (estimate)",
+   "board_mm": 1.6,
+   "plating_mm": 0.025,
+   "gamma_N_per_m": 0.5,
+   "theta_deg": 35.0,
+   "gamma_note": "molten SAC305 under flux on HASL copper (estimate)",
+   "p_atm_kPa": 101.3,
+   "T_room_C": 25.0,
+   "T_liquidus_C": 217.0,
+   "T_peak_C": 245.0
+  },
+  "most_at_risk": [
+   {
+    "rank": 3,
+    "ref": "U12",
+    "pad": "4",
+    "net": "GND",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U12:3 (WD_CLR)",
+    "hole_frac_in_pad": 0.551,
+    "gate_chain": true
+   },
+   {
+    "rank": 4,
+    "ref": "U10",
+    "pad": "1",
+    "net": "GND",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U10:2 (XY_SYNC)",
+    "hole_frac_in_pad": 0.559,
+    "gate_chain": true
+   },
+   {
+    "rank": 5,
+    "ref": "U12",
+    "pad": "1",
+    "net": "GND",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U12:2 (WD_HB)",
+    "hole_frac_in_pad": 0.655,
+    "gate_chain": true
+   },
+   {
+    "rank": 6,
+    "ref": "U10",
+    "pad": "5",
+    "net": "SYNC_OK",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U10:6 (WDS_C)",
+    "hole_frac_in_pad": 0.684,
+    "gate_chain": true
+   },
+   {
+    "rank": 7,
+    "ref": "U12",
+    "pad": "5",
+    "net": "HB_OK",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U12:6 (WDH_C)",
+    "hole_frac_in_pad": 0.643,
+    "gate_chain": true
+   },
+   {
+    "rank": 8,
+    "ref": "U51",
+    "pad": "1",
+    "net": "IN4",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U51:2 (+3V3)",
+    "hole_frac_in_pad": 0.639,
+    "gate_chain": true
+   },
+   {
+    "rank": 9,
+    "ref": "U52",
+    "pad": "8",
+    "net": "+3V3",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U52:7 (DW_RC)",
+    "hole_frac_in_pad": 0.606,
+    "gate_chain": true
+   },
+   {
+    "rank": 10,
+    "ref": "U53",
+    "pad": "1",
+    "net": "DWELL_WIN",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U53:2 (NFAULT)",
+    "hole_frac_in_pad": 0.664,
+    "gate_chain": true
+   },
+   {
+    "rank": 11,
+    "ref": "U53",
+    "pad": "4",
+    "net": "GND",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U53:3 (BTN_RC)",
+    "hole_frac_in_pad": 0.568,
+    "gate_chain": true
+   },
+   {
+    "rank": 12,
+    "ref": "U53",
+    "pad": "5",
+    "net": "BTN",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U53:6 (FAULT_F)",
+    "hole_frac_in_pad": 0.643,
+    "gate_chain": true
+   },
+   {
+    "rank": 13,
+    "ref": "U53",
+    "pad": "8",
+    "net": "+3V3",
+    "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+    "solder_mm3": 0.0259,
+    "barrel_over_solder_nom": 3.04,
+    "barrel_over_solder_max": 4.37,
+    "lost_sealed_bottom_nom": 0.349,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U53:7 (NDWELL)",
+    "hole_frac_in_pad": 0.559,
+    "gate_chain": true
+   },
+   {
+    "rank": 80,
+    "ref": "U24",
+    "pad": "5",
+    "net": "L_CS",
+    "footprint": "VSSOP-8_3x3mm_P0.65mm",
+    "solder_mm3": 0.0479,
+    "barrel_over_solder_nom": 1.64,
+    "barrel_over_solder_max": 2.36,
+    "lost_sealed_bottom_nom": 0.188,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U24:6 (L_SCLK)",
+    "hole_frac_in_pad": 0.017,
+    "gate_chain": false
+   },
+   {
+    "rank": 81,
+    "ref": "U24",
+    "pad": "8",
+    "net": "GND_L",
+    "footprint": "VSSOP-8_3x3mm_P0.65mm",
+    "solder_mm3": 0.0479,
+    "barrel_over_solder_nom": 1.64,
+    "barrel_over_solder_max": 2.36,
+    "lost_sealed_bottom_nom": 0.188,
+    "gap_to_other_net_mm": 0.15,
+    "nearest_other_net": "U24:7 (L_MOSI)",
+    "hole_frac_in_pad": 0.029,
+    "gate_chain": false
+   }
+  ],
+  "u57_pins_4_5": [
+   {
+    "ref": "U57",
+    "pad": "5",
+    "net": "+3V3",
+    "solder_mm3": 0.0465,
+    "barrel_mm3_nom": 0.0785,
+    "barrel_mm3_max": 0.1131,
+    "barrel_over_solder_nom": 1.69,
+    "barrel_over_solder_max": 2.43,
+    "lost_sealed_bottom_nom": 0.194,
+    "gas_room_to_peak_mm3": 0.058,
+    "gas_after_melt_mm3": 0.00449,
+    "gas_after_melt_sphere_mm": 0.205,
+    "gap_to_other_net_mm": 0.35,
+    "nearest_other_net": "U57:4 (GATE_FINAL)"
+   },
+   {
+    "ref": "U57",
+    "pad": "4",
+    "net": "GATE_FINAL",
+    "solder_mm3": 0.0465,
+    "barrel_mm3_nom": 0.0785,
+    "barrel_mm3_max": 0.1131,
+    "barrel_over_solder_nom": 1.69,
+    "barrel_over_solder_max": 2.43,
+    "lost_sealed_bottom_nom": 0.194,
+    "gas_room_to_peak_mm3": 0.058,
+    "gas_after_melt_mm3": 0.00449,
+    "gas_after_melt_sphere_mm": 0.205,
+    "gap_to_other_net_mm": 0.35,
+    "nearest_other_net": "U57:5 (+3V3)"
+   }
+  ]
+ }
+}

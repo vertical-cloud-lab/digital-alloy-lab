@@ -21,6 +21,8 @@ Usage
   when JLC numbers their pins differently from KiCad.
 * --fetch: fetch LCSC numbers missing from the cache through the SOCKS proxy at
   127.0.0.1:1080 (never starts a tunnel).  Stops at the first HTTP 403 (CloudFront rate limit).
+  Add --direct to fetch straight from this machine (no proxy) and --interval S to set the pause
+  between requests (default 15 s).
 
 Writes OUTDIR/result.json, OUTDIR/SUMMARY.md and OUTDIR/bodies.png.
 
@@ -614,6 +616,8 @@ def read_cpl(path):
 
 
 def fetch_missing(lcscs, cache, proxy="127.0.0.1:1080", interval=15.0):
+    """Fetch <LCSC>.json into cache one at a time, `interval` s apart.  proxy=None fetches directly
+    (no SOCKS tunnel).  Stops at the first HTTP 403."""
     errors = {}
     for i, lc in enumerate(lcscs):
         if not re.fullmatch(r"C\d+", lc):
@@ -621,8 +625,8 @@ def fetch_missing(lcscs, cache, proxy="127.0.0.1:1080", interval=15.0):
             continue
         dest = os.path.join(cache, lc + ".json")
         tmp = dest + ".part"
-        cmd = ["curl", "-sS", "-m", "40", "--socks5-hostname", proxy, "-A", "Mozilla/5.0 (X11; Linux x86_64)",
-               "-o", tmp, "-w", "%{http_code}", URL.format(lc)]
+        cmd = (["curl", "-sS", "-m", "40"] + (["--socks5-hostname", proxy] if proxy else []) +
+               ["-A", "Mozilla/5.0 (X11; Linux x86_64)", "-o", tmp, "-w", "%{http_code}", URL.format(lc)])
         p = subprocess.run(cmd, capture_output=True, text=True)
         code = p.stdout.strip()
         ok = False
@@ -1026,6 +1030,9 @@ def main():
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     ap.add_argument("--sch-dir", default=None)
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--direct", action="store_true",
+                    help="with --fetch: fetch directly from this machine instead of through the SOCKS proxy")
+    ap.add_argument("--interval", type=float, default=15.0, help="seconds between fetches (default 15)")
     args = ap.parse_args()
 
     cpl_path = args.cpl
@@ -1048,7 +1055,8 @@ def main():
     missing = [lc for lc in lcscs if not os.path.exists(os.path.join(args.cache, lc + ".json"))]
     if missing and args.fetch:
         os.makedirs(args.cache, exist_ok=True)
-        fetch_errors = fetch_missing(missing, args.cache)
+        fetch_errors = fetch_missing(missing, args.cache, proxy=None if args.direct else "127.0.0.1:1080",
+                                     interval=args.interval)
     jlib, jerr = {}, {}
     for lc in lcscs:
         pth = os.path.join(args.cache, lc + ".json")

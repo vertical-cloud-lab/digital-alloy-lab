@@ -1,11 +1,12 @@
 {
- "errors": 0,
+ "errors": 199,
  "by_type": {
+  "error: hole_clearance": 199,
   "warning: silk_over_copper": 81,
   "warning: silk_edge_clearance": 12
  },
  "unconnected": 0,
  "schematic_parity": 0,
  "kicad": "9.0.8",
- "date": "2026-12-21T19:05:31+0000"
+ "date": "2026-12-25T05:23:53+0000"
 }
