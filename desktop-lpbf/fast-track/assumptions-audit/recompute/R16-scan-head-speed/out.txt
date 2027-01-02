@@ -1,0 +1,38 @@
+scale f/f0 = 1.590
+marking speed @ 254.4 mm = 1.272 m/s; positioning = 7.95 m/s
+angular marking speed = 5.00 rad/s optical
+low(0.25 rad total) 10% step = 6.4 mm; 1% step = 0.64 mm at f
+exp(0.70 rad total, +-0.35) 10% step = 17.8 mm; 1% step = 1.78 mm at f
+high(0.72) 10% step = 18.3 mm; 1% step = 1.83 mm at f
+lin accel at f (m/s^2): {'high': 6956, 'exp': 3478, 'low': 1391}
+steady-state lag v*tau (mm): {0.8: 0.4, 1.0: 0.5, 1.25: 0.625}
+overhead assumed (ms): {'low': 0.4, 'exp': 0.8, 'high': 1.5}
+-- v=1.25 m/s
+  accel high: ramp distance 0.112 mm, extra energy per end = 0.112 mm-equivalent of nominal dwell
+  accel exp: ramp distance 0.225 mm, extra energy per end = 0.225 mm-equivalent of nominal dwell
+  accel low: ramp distance 0.562 mm, extra energy per end = 0.562 mm-equivalent of nominal dwell
+  L=13.0 mm: t_mark=10.40 ms; overhead frac low/exp/high = [3.7, 7.1, 12.6] %
+  L=104.0 mm: t_mark=83.20 ms; overhead frac low/exp/high = [0.5, 1.0, 1.8] %
+-- v=1.0 m/s
+  accel high: ramp distance 0.072 mm, extra energy per end = 0.072 mm-equivalent of nominal dwell
+  accel exp: ramp distance 0.144 mm, extra energy per end = 0.144 mm-equivalent of nominal dwell
+  accel low: ramp distance 0.359 mm, extra energy per end = 0.359 mm-equivalent of nominal dwell
+  L=13.0 mm: t_mark=13.00 ms; overhead frac low/exp/high = [3.0, 5.8, 10.3] %
+  L=104.0 mm: t_mark=104.00 ms; overhead frac low/exp/high = [0.4, 0.8, 1.4] %
+-- v=0.8 m/s
+  accel high: ramp distance 0.046 mm, extra energy per end = 0.046 mm-equivalent of nominal dwell
+  accel exp: ramp distance 0.092 mm, extra energy per end = 0.092 mm-equivalent of nominal dwell
+  accel low: ramp distance 0.230 mm, extra energy per end = 0.230 mm-equivalent of nominal dwell
+  L=13.0 mm: t_mark=16.25 ms; overhead frac low/exp/high = [2.4, 4.7, 8.5] %
+  L=104.0 mm: t_mark=130.00 ms; overhead frac low/exp/high = [0.3, 0.6, 1.1] %
+layer v=1.25 L=13.0: n=3600 vectors; time low/exp/high (s) = [38.9, 40.3, 42.8]
+layer v=1.25 L=104.0: n=450 vectors; time low/exp/high (s) = [37.6, 37.8, 38.1]
+layer v=1.0 L=13.0: n=3600 vectors; time low/exp/high (s) = [48.2, 49.7, 52.2]
+layer v=1.0 L=104.0: n=450 vectors; time low/exp/high (s) = [47.0, 47.2, 47.5]
+layer v=0.8 L=13.0: n=3600 vectors; time low/exp/high (s) = [59.9, 61.4, 63.9]
+layer v=0.8 L=104.0: n=450 vectors; time low/exp/high (s) = [58.7, 58.9, 59.2]
+v=1.0: line energy at same P = 1.25x; power to hold P/v = 0.80x
+v=0.8: line energy at same P = 1.56x; power to hold P/v = 0.64x
+high ramp excess energy frac of 13 mm vector at 1.25 = 1.73 %
+exp ramp excess energy frac of 13 mm vector at 1.25 = 3.46 %
+low ramp excess energy frac of 13 mm vector at 1.25 = 8.64 %
