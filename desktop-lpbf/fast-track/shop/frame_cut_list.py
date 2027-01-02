@@ -18,15 +18,20 @@ Three settings, each waiting on a decision in audit-dec26/fixes/decisions.md:
                         3.2 mm longer, side diagonals 2.3 mm longer).
   GANTRY_POST_EXTRA_MM  audit 2 M-15, M-16: the four 45-4545 posts cut this much long. It costs nothing now and keeps
                         room for the focus, a head tilt and a lens spacer. Set 0 for the posts as drawn.
-  PORTAL_DIAGONALS_MM   decision 18: the lengths of the two portal diagonals if they are added. They are not drawn
-                        (audit 2 M-14: about 1.2 m in all), so this stays empty until the frame's owner gives them.
+  PORTAL_DIAGONALS_MM   decision 18 (Sterling, Dec 31): the portal diagonals' square-cut lengths, front then back, on
+                        80/20 14014 pivots at both ends and tapped M8 in 117 EB like the side diagonals. Drawn as
+                        cad/ft_model.py's gantry "four_post_braced_front_g5c" (Sterling, Jan 2); lengths from shop/braces/braces_cad.py.
+                        () for none.
+  BACK_KNEES_PIVOTED    the back knee braces still cut from 30-3030 (61.1 mm pieces on 14014s): 2 as drawn, 1 with
+                        shop/braces' layout g5c (its back right knee is an 80/20 30-2570, bought whole).
 """
 import csv
 import pathlib
 
 FEET = "a"
 GANTRY_POST_EXTRA_MM = 25.0
-PORTAL_DIAGONALS_MM = ()
+PORTAL_DIAGONALS_MM = (487.6,)
+BACK_KNEES_PIVOTED = 1
 
 FT = pathlib.Path(__file__).resolve().parents[1]
 OUT = FT / "shop" / "out"
@@ -42,7 +47,7 @@ PIECES = [
     ("30-3030", "Scan-head frame", "side diagonal, left", 1, 389.5, "M8 x 1.25, both ends", 2.3,
      "the bill of materials rounds it to 389.6"),
     ("30-3030", "Scan-head frame", "side diagonal, right", 1, 439.8, "M8 x 1.25, both ends", 2.3, ""),
-    ("30-3030", "Scan-head frame", "back knee brace", 2, 61.1, "M8 x 1.25, both ends (tap through)", 0.0,
+    ("30-3030", "Scan-head frame", "back knee brace", "back_knees", 61.1, "M8 x 1.25, both ends (tap through)", 0.0,
      "two 31.75 mm taps meet in a 61 mm piece"),
     ("30-3030", "Cabinet table", "front leg", 2, 369.9, "M8 x 1.25, bottom end", 0.0, ""),
     ("30-3030", "Cabinet table", "cross-bar", 1, 688.0, "", 0.0, "the cabinet's bottom bolts to it"),
@@ -61,11 +66,15 @@ PIECES = [
 LIST_LINES = {"30-3030": ("L079", "L080"), "45-4545": ("L082", "L083")}   # (profile length, cut charges)
 
 
-def pieces(feet=FEET, post_extra=GANTRY_POST_EXTRA_MM, diagonals=PORTAL_DIAGONALS_MM):
+def pieces(feet=FEET, post_extra=GANTRY_POST_EXTRA_MM, diagonals=PORTAL_DIAGONALS_MM, back_knees=BACK_KNEES_PIVOTED):
     if feet not in ("a", "b"):
         raise SystemExit("FEET must be 'a' or 'b'")
     out = []
     for prof, group, piece, qty, modeled, taps, d_b, note in PIECES:
+        if qty == "back_knees":
+            qty = back_knees
+            if not qty:
+                continue
         length = modeled + (d_b if feet == "b" else 0.0)
         notes = [note] if note else []
         if feet == "b" and d_b:
@@ -75,11 +84,20 @@ def pieces(feet=FEET, post_extra=GANTRY_POST_EXTRA_MM, diagonals=PORTAL_DIAGONAL
             notes.append(f"cut {post_extra:g} mm long (audit 2 M-15); trim at assembly if it is in the way")
         out.append(dict(profile=prof, group=group, piece=piece, qty=qty, cut_length_mm=round(length, 1),
                         modeled_mm=modeled, end_taps_in_117_EB=taps, note="; ".join(notes)))
-    for i, length in enumerate(diagonals, 1):
-        out.append(dict(profile="30-3030", group="Scan-head frame", piece=f"portal diagonal {i}", qty=1,
-                        cut_length_mm=round(float(length), 1), modeled_mm="", end_taps_in_117_EB="",
-                        note="decision 18; not in the model"))
+    at = max(i for i, r in enumerate(out) if r["group"] == "Scan-head frame" and r["profile"] == "30-3030") + 1
+    for side, length in reversed(list(zip(("front", "back"), diagonals))):   # after the frame's other 30-3030 pieces
+        out.insert(at, dict(profile="30-3030", group="Scan-head frame", piece=f"portal diagonal, {side}", qty=1,
+                        cut_length_mm=round(float(length), 1), modeled_mm=round(float(length), 1),
+                        end_taps_in_117_EB="M8 x 1.25, both ends",
+                        note="decision 18: cut square, on 80/20 14014 pivots at both ends"
+                        + (" (it runs up to the left post, clear of the lid switch)" if side == "front" else "")))
     return out
+
+
+def n_taps(rows, thread):
+    """End taps of one thread size: two for "both ends", one otherwise."""
+    return sum(r["qty"] * (2 if "both ends" in r["end_taps_in_117_EB"] else 1) for r in rows
+               if r["end_taps_in_117_EB"].startswith(thread))
 
 
 def totals(rows):
@@ -118,10 +136,14 @@ def main():
           f"**Settings:** box on the frame as option **{FEET}** of decision 8"
           + (" (the frame as drawn, no cut changes)" if FEET == "a" else " (the feet stay: eight cuts change)")
           + f"; gantry posts cut **{GANTRY_POST_EXTRA_MM:g} mm** long; portal diagonals "
-          + ("**not included** (decision 18: they are not drawn, about 1.2 m in all by audit 2)."
-             if not PORTAL_DIAGONALS_MM else f"included ({len(PORTAL_DIAGONALS_MM)} pieces)."), "",
+          + ("**not included**." if not PORTAL_DIAGONALS_MM else
+             f"**included** ({len(PORTAL_DIAGONALS_MM)}, decision 18: "
+             + " and ".join(f"{x:.1f}" for x in PORTAL_DIAGONALS_MM)
+             + " mm, on 14014 pivots; [`shop/braces/README.md`](../braces/README.md))")
+          + f"; back knee braces cut from 30-3030: **{BACK_KNEES_PIVOTED}**.", "",
           "80/20 no longer taps these on this order (the end-tap lines were dropped), so the ends marked below are "
-          "tapped in 117 EB: 13 x M8 x 1.25 and 2 x M12 x 1.75, about an hour.", ""]
+          f"tapped in 117 EB: {n_taps(rows, 'M8')} x M8 x 1.25 and {n_taps(rows, 'M12')} x M12 x 1.75, about "
+          f"{4 * (n_taps(rows, 'M8') + n_taps(rows, 'M12'))} minutes (15 taps were about an hour).", ""]
     for prof in ("30-3030", "45-4545"):
         n, mm = tot[prof]
         md += [f"## {prof}: {n} pieces, {mm:,.1f} mm", "",

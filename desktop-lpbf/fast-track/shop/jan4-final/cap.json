@@ -12,8 +12,7 @@
  },
  "only_if_in": {
   "L014": "the chiller: the plan takes the CW-5200, the cheaper of the two",
-  "L157": "the chiller's freight, at the CW-5200's estimate",
-  "L020": "the chamber window: one of the three must be bought; this is the coated one in stock"
+  "L157": "the chiller's freight, at the CW-5200's estimate"
  },
  "price_override": {
   "L157": 100
@@ -200,9 +199,9 @@
    "key": "sager",
    "title": "Door switches from Sager instead of Digi-Key",
    "ids": [],
-   "saving": 81,
+   "saving": 0,
    "recommend": true,
-   "costs": "One more vendor order (about $10 of shipping, already taken off the saving's worth); Sager showed 4 in stock on Dec 28, not re-read."
+   "costs": "Taken (Jan 1): Sager showed 4 in stock, so the three D4NS-4CF (L249 and S5-SHELL-SW) are on its cart at $69.78, $81 less than Digi-Key's $96.91. That saving is in the plan, so $0 here; Sager's shipping ($9 to $15) and a tariff allowance are counted with the carts."
   },
   {
    "key": "generic",
@@ -248,9 +247,9 @@
    "key": "window",
    "title": "Uncoated chamber window (#17-561) in place of the coated one",
    "ids": [],
-   "saving": 310,
+   "saving": 325,
    "recommend": false,
-   "costs": "About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Eleven in stock."
+   "costs": "About 3.4 % of the beam reflected at each face: 27 W of 400 W thrown back toward the head and less at the bed. Saves $325 against #29-608 (W-29608, $920, decision 21). Eleven in stock on Dec 29."
   }
  ],
  "adds": [
@@ -276,8 +275,8 @@
   },
   {
    "title": "Guard-locking switches for the two half-shells",
-   "usd": 206,
-   "note": "Net of the two plain switches they replace. Decision sheet: the half-shell covers."
+   "usd": 260,
+   "note": "Only if the laser safety officer does not accept the slow-release knob (decision 4, Dec 31). Net of the two plain switches they replace, now $69.78 each at Sager."
   },
   {
    "title": "Facilities' 208 V circuit",
