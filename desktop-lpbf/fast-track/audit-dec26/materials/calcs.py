@@ -173,8 +173,9 @@ J.append(joint("M3 316 x 25: deck + Macor standoff into MK-03", [(6.6, AL["a_hot
                90, 19.3, 5.03, 3.0, 1500, "deck 37 °C, Macor mean 118 °C, screw mean 90 °C (est.)"))
 # M2 18-8 x 16 through MK-27a (about 10 mm of 6061 under the head) and 2 mm of PEEK into the T3 block
 peek_grow_mean = 2.0 * (PEEK["a_lo"] * (min(141, PEEK["Tg"]) - 20) + PEEK["a_hi"] * max(0, 141 - PEEK["Tg"]))
-J.append(joint("M2 18-8 x 16: MK-27c on its PEEK plate into MK-24", [(10.0, AL["a_hot"], 60)], 100, 12.0, 2.07, 2.0,
-               400, "collector body 60 °C, PEEK mean 141 °C (added below), screw mean 100 °C (est.)", screw=SS))
+J.append(joint("M2 18-8 x 16: MK-27c on its PEEK plate into MK-24", [(10.0, AL["a_hot"], 79)], 110, 12.0, 2.07, 2.0,
+               400, "collector body 79 °C (thermal_t3.md), PEEK mean 141 °C (added below), screw mean 110 °C (est.)",
+               screw=SS))
 J[-1]["delta_um"] = round(J[-1]["delta_um"] + peek_grow_mean * 1000, 1)
 kb = SS["E"] * 2.07 / (12.0 + 1.6)
 J[-1]["dF_N"] = round(J[-1]["delta_um"] / 1000 * kb * 0.5)     # hot PEEK in the stack: k_j about k_b
@@ -208,9 +209,8 @@ say("- **The PEEK joints barely change on the way up, then relax a little once h
     "runs at 197-199 °C, above its 143 °C Tg. 400 N spread through 10 mm of aluminum is only 2-5 MPa on the PEEK. "
     "The hot millimeter compresses 5-15 µm plus creep, and the RTV film in the same stack (L378) is softer still. "
     "That is large next to the M2's 14 µm stretch at 400 N, so much of the clamp goes, but the slot's 4.00 moves "
-    "15 µm or less against its ± 50 µm. Retighten once after the first heat. A conical spring washer under each "
-    "head holds the clamp. GF30 PEEK helps only if the RTV film is kept thin. The bigger issue with these joints "
-    "is sideways (section 9).")
+    "15 µm or less against its ± 50 µm. The bigger issue with these joints is sideways (section 9), and the fit "
+    "recommended there (light torque, heads free to slide) doesn't rely on clamp, so GF30 PEEK isn't needed.")
 
 # ------------------------------------------------------------------------------------------------------------------
 say()
@@ -338,15 +338,16 @@ say("Section 4 is the clamp along each screw. This is the other direction. When 
     "Both are taken on the thread's minor diameter. σ_y is 360 MPa, A2/A4-70 at about 80 % of 450 MPa when warm "
     "(est.). μ under the head is 0.15 (est.). The block grows about the pattern's center. Temperatures are the FE's.")
 say()
-M2d3, M3d3 = 1.567, 2.387            # ISO 724 minor diameters of the external thread
+M2d3, M3d3 = 1.509, 2.387            # ISO 724 minor diameters of the external thread (d3)
 SIGY = 0.8 * 450.0
 cases = [
     # name, r from the pattern's center (mm), T block, T cool part, free length (mm), d3, clamp (N), where L comes from
     ("T3 nozzle MK-27a on its PEEK plate into MK-24 (M2 x 16 at x ±64)", 64.0, 198.0, 46.0, 11.6, M2d3, 400.0,
      "9.6 of MK-27a under the counterbore + 2.0 of PEEK; body mean 46 °C, PEEK's block face 197-199 °C "
      "(thermal_t3.md)"),
-    ("T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x ±64.5)", 64.5, 198.0, 63.0, 12.6, M2d3, 400.0,
-     "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector 63 °C"),
+    ("T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x ±64.5)", 64.5, 198.0, 79.0, 12.6, M2d3, 400.0,
+     "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector body mean 79 °C (thermal_t3.md; 63 °C is the "
+     "argon leaving it)"),
     ("Ø40 block MK-03 on its Macor standoffs (M3 x 25 at ±33, ±33)", math.hypot(33, 33), 200.0, 37.0, 19.3, M3d3,
      J[1]["hot_N"], "6.6 of deck under the counterbore + 12.7 of Macor; deck 37 °C; hot clamp from section 4"),
     ("T3 block MK-24 on its Macor standoffs (M3 x 25 at x ±48, 80 apart in y)", math.hypot(48, 40), 200.0, 37.0,
@@ -373,18 +374,45 @@ for name, r, Tb, Tc, L, d, clamp, src in cases:
 say()
 say("Free lengths: " + "; ".join(f"{c[0].split(' (')[0]}: {c[7]}" for c in cases) + ".")
 say()
+say("The model, checked by the second reviewer: fixed-guided is right while the head grips (the clamp resists the "
+    "head tipping with about 0.76 N·m, against the M2's plastic moment of 0.23 N·m). Allowing some give at both "
+    "ends (effective length L + 0.5-1 d) takes the nozzle's ratio to about 3.5-4. Slip at the PEEK face, in the RTV "
+    "or through the PEEK runs alongside the screws, not in line with them, so it spares them nothing: only the head "
+    "sliding, or the shank reaching its hole wall, relieves a screw.")
+say()
 say("- **The T3 nozzle and collector are the ones that matter.** Their two M2 screws sit 128-129 mm apart, and "
-    "the block under them runs about 150 K hotter than the bodies above the PEEK, which was put there to keep them "
-    "cool. So each screw is pushed 0.22-0.24 mm sideways: 3-4.5 times what it takes elastically. On the first heat "
-    "they bend past yield. On the way down they bend back. The clamp on the PEEK, which sets the slot's 4.00 ± 0.05 "
-    "height, goes in a few cycles, and then the heads slide in their counterbores. The Ø2.4 holes (0.2 mm a side) "
-    "don't help, because the head is held by friction, not by the hole. Fixes, in order of effort: (1) retighten "
-    "after each of the first few heats and replace the M2s when they come out bent; (2) slot the screw holes along "
-    "x in MK-27a to d (Ø2.4 to 2.4 x 3.2) and put a conical spring washer under each head, so the block slides under "
-    "a known clamp; (3) add one locating pin at x = 0 so the slot stays centered while both ends slide.")
-say("- **The Macor standoffs' screws bend too, less (about 2-2.6 times).** Nothing pushes the blocks sideways, so "
-    "losing some clamp there costs nothing but a re-torque. Check them after the first three heats. If they keep "
-    "loosening, put M3 conical spring washers (316) under the heads.")
+    "the block under them runs about 120-150 K hotter than the bodies above the PEEK, which is there to keep them "
+    "cool. So each screw is pushed about 0.19-0.24 mm sideways, about 3-4.3 times its elastic limit. The shank then sits "
+    "0.20-0.22 mm off its axis where it leaves the body, and a Ø2.4 hole leaves only 0.21-0.25 mm a side round an "
+    "M2 thread. A screw fitted centered, or toward the outside, touches the wall. Then it kinks over the 2 mm of PEEK "
+    "at the block face, with about 230 N carried by the hole wall.")
+say("- **The PEEK tears its own RTV seal first.** The PEEK (mean about 124 °C, CTE 47 ppm/K or more) grows about "
+    "0.31 mm at x = ±64, and the body 0.04 mm, so the RTV between them (L378) shears about 0.27 mm at the plate's "
+    "ends every heat: 150-300 % strain in a 0.1-0.2 mm film. The gas channels' seal is the likely first failure.")
+say("- **The nozzle's screw is longer than its thread.** An M2 x 16 seated in MK-27a's counterbore reaches 4.4 mm "
+    "into MK-24, whose tap E has 4.0 mm of full thread in a 6.0 mm drill. It runs onto the tap's incomplete threads "
+    "and can jam before it clamps. The collector's reaches 3.4 mm: fine. Fixed on the branch as thread 5 deep. "
+    "MK-24-S comes from Xometry with the old 4.0, so run an M2 bottoming tap to 5.0 at BYU when its holes A to C "
+    "are drilled.")
+say("- **What works, and what doesn't.**")
+say("  - Retightening after each heat works against itself. The screw yields only while the clamp stays above about "
+    "270 N. Creep in the PEEK and RTV should drop it below that within a few heats, after which the heads slide on "
+    "their own, and retightening forces another bend.")
+say("  - Fit the screws at the inner edge of their holes, which leaves about 0.4 mm of travel. Then either torque "
+    "them lightly (a clamp of about 100-150 N keeps the head's friction under the M2's roughly 20 N elastic limit, so the "
+    "heads slide) or fix one end and let the other float in a slot.")
+say("  - A DIN 6796 conical spring washer for M2 is Ø5 and won't fit the Ø4.4 counterbores. The collector's "
+    "counterbores sit 0.8 mm from the body's ends, so they can't be opened up.")
+say("  - If there is headroom, an M2 x 30 over a 13 mm sleeve yields at about 250 µm, which matches the misfit, and "
+    "doubles the screw's stretch margin against creep.")
+say("  - A pin at x = 0 can't go there (that is the slot channel and the collector's opening) and isn't needed: "
+    "0.24 mm on a 120 mm slot over a 112 mm plate.")
+say("- **The Macor standoffs' screws bend too, less (about 2-2.6 times), and they are what locate the block.** So "
+    "uneven slip can walk the bore tens of µm against a 100-130 µm gap. And on the T3, even without slip, the plate "
+    "grows about its rod, 8.5 mm off the plate's center (ft_model: plate center y 8.5, rod y 0), while the block "
+    "grows about its standoffs' center (y 8.5). At 200 °C that moves the plate 37 µm toward +y in its bore. Locate "
+    "the blocks on the rod axis with radial pins and slots when they are next drawn. Until then, check the gap all "
+    "round at 200 °C after the first few heats, and center the T3 plate hot, not cold.")
 say("- Parts that run at the block's own temperature (MK-05 on MK-04, MK-11a and b on MK-03) see only the "
     "build's 40-106 K at the substrate over a short span: a few µm, nothing.")
 
@@ -392,33 +420,41 @@ say("- Parts that run at the block's own temperature (MK-05 on MK-04, MK-11a and
 say()
 say("## 10. The cartridge heaters in their Ø6.10 bores, in argon")
 say()
-say("MK-03, MK-04, MK-24 and MK-25 take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores, with no paste. "
-    "Centered, a 6.00 cartridge has 0.05 mm of gas round it, and argon conducts only about 65 % as well as air "
-    "(0.0266 against 0.0407 W/mK at 500 K). Radiation across the gap is small next to conduction (about 4 W/m²K). "
-    "Heated length is 17 of 20 mm (est.).")
+say("MK-03, MK-04, MK-24 and MK-25 take Ø6 x 20 mm, 24 V 50 W cartridges in Ø6.10 plain bores (MK-03's is 'drill "
+    "6.1 x 21'; MK-25's tolerance is +0.05/0), with no paste. Centered, a 6.00 cartridge has 0.05 mm of gas round "
+    "it. Argon conducts only about 65-75 % as well as air (0.0266 against 0.0407 W/mK at 500 K, 0.0305 against "
+    "0.0469 at 600 K; Lemmon and Jacobsen for argon, Incropera A.4 for air). At full power the film averages about "
+    "600 K, so k is taken there. Radiation across the gap is small next to conduction (about 4 W/m²K). The heated "
+    "length is 17 of 20 mm (est.).")
 say()
 area = math.pi * 6.0e-3 * 17e-3
-kAr, kAir = 0.0266, 0.0407
+kAr600, kAr500 = 0.0305, 0.0266
 rows = []
-for label, P in (("full power (warm-up, or a step)", 50.0), ("the Ø40's hold, about 12 W each (thermal.md)", 12.4)):
+for label, P, k in (("full power (end of a warm-up, or a step up)", 50.0, kAr600),
+                    ("the Ø40's hold, about 12 W each (thermal.md)", 12.4, kAr500)):
     q = P / area
-    for gas, k in (("argon", kAr), ("air", kAir)):
-        for gap, glabel in ((0.05e-3, "centered, 0.05 mm"), (0.025e-3, "touching one side (about half, est.)")):
-            rows.append((label, gas, glabel, q / 1000, q * gap / k))
-say("| Power | Gas | Gap | Heat flux (kW/m²) | Sheath over the bore wall |")
-say("|---|---|---|---:|---:|")
-for label, gas, glabel, qk, dT in rows:
-    say(f"| {label} | {gas} | {glabel} | {qk:.0f} | {dT:.0f} K |")
-RES["cartridge"] = [dict(power=a, gas=b, gap=c, q_kW_m2=round(d), dT_K=round(e)) for a, b, c, d, e in rows]
+    for bore, glabel in ((6.10, "Ø6.10 bore, centered"), (6.15, "Ø6.15, the drawing's largest, centered")):
+        gap = (bore - 6.00) / 2 * 1e-3
+        rows.append((label, glabel, q / 1000, q * gap / k))
+say("| Power | Bore and cartridge | Heat flux (kW/m²) | Sheath over the bore wall |")
+say("|---|---|---:|---:|")
+for label, glabel, qk, dT in rows:
+    say(f"| {label} | {glabel} | {qk:.0f} | {dT:.0f} K |")
+RES["cartridge"] = [dict(power=a, case=b, q_kW_m2=round(c), dT_K=round(d)) for a, b, c, d in rows]
 say()
-say("- At 50 W the flux is about 100 W/in², the top of what a cartridge in a plain bore wants. In argon the "
-    "sheath runs about 350-500 °C at full power once the block nears 200 °C (the end of a warm-up, or a step up), "
-    "and about 240-280 °C on hold. A drilled 6.1 hole (MK-03 says 'drill 6.1 x 21') can come out a few hundredths "
-    "bigger, which adds to both. That is within "
-    "an Incoloy or stainless sheath's rating, and argon keeps the coil from oxidizing, but it shortens heater life. "
-    "The leads leave from the hot end: the sleeve over their first 41 mm has to be glass (it is).")
-say("- Nothing to change for FT-0. If a heater fails early, ream the bores to 6.05 (a close slip fit) or use a "
-    "boron nitride paste. Nickel anti-seize (L169) would help the heat but bakes its grease out into the argon.")
+say("- **A cartridge that lies against one side is not half as hot.** This was first estimated as \"about half\". "
+    "The reviewer's ring model, with conduction round the sheath and its MgO core, gives 45-80 K on the touching "
+    "side but 160-290 K on the far side, about 215 K as a middle estimate at full power. So the hottest line drops "
+    "about 15 %, not 50 %. The T3 block's horizontal bores put every cartridge in that case.")
+say("- So at full power the sheath's hottest line reaches about 415-565 °C once the block nears 200 °C, and about "
+    "270-305 °C on hold. That is within an Incoloy or stainless sheath's rating, and argon keeps the coil from "
+    "oxidizing, but it shortens heater life. The leads leave from the hot end: the sleeve over their first 41 mm "
+    "has to be glass (it is).")
+say("- MK-03 and MK-04 are already at Xometry with 6.10 bores: leave them. The pieces BYU still drills (MK-24's "
+    "heater holes A, then MK-25) can be reamed instead. Measure the cartridges first and ream to their "
+    "largest OD plus 0.03-0.05, which cuts the full-power rise to about 130 K. Boron nitride paste is the other "
+    "way (bake its binder out). Nickel anti-seize (L169) would help the heat but bakes its grease out into the "
+    "argon.")
 
 (HERE / "calcs.md").write_text("\n".join(OUT) + "\n", encoding="utf-8")
 (HERE / "calcs.json").write_text(json.dumps(RES, indent=1) + "\n", encoding="utf-8")

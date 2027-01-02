@@ -89,12 +89,12 @@
   },
   {
    "joint": "M2 18-8 x 16: MK-27c on its PEEK plate into MK-24",
-   "delta_um": 3.6,
-   "dF_N": 53,
+   "delta_um": 6.1,
+   "dF_N": 90,
    "preload_N": 400,
-   "hot_N": 453,
+   "hot_N": 490,
    "proof_hot_N": 745,
-   "note": "collector body 60 \u00b0C, PEEK mean 141 \u00b0C (added below), screw mean 100 \u00b0C (est.)"
+   "note": "collector body 79 \u00b0C (thermal_t3.md), PEEK mean 141 \u00b0C (added below), screw mean 110 \u00b0C (est.)"
   },
   {
    "joint": "M3 316 x 14: MK-11a on MK-03 (200 \u00b0C)",
@@ -216,24 +216,24 @@
   {
    "joint": "T3 nozzle MK-27a on its PEEK plate into MK-24 (M2 x 16 at x \u00b164)",
    "misfit_um": 240,
-   "yield_um": 53,
-   "ratio": 4.5,
-   "F_yield_N": 23,
-   "F_plastic_N": 40,
+   "yield_um": 55,
+   "ratio": 4.3,
+   "F_yield_N": 21,
+   "F_plastic_N": 36,
    "head_friction_N": 60,
    "gives": "the screw bends past yield each heat (the head holds)",
    "free_length_source": "9.6 of MK-27a under the counterbore + 2.0 of PEEK; body mean 46 \u00b0C, PEEK's block face 197-199 \u00b0C (thermal_t3.md)"
   },
   {
    "joint": "T3 collector MK-27c on its PEEK plate into MK-24 (M2 x 16 at x \u00b164.5)",
-   "misfit_um": 216,
-   "yield_um": 63,
-   "ratio": 3.4,
-   "F_yield_N": 22,
-   "F_plastic_N": 37,
+   "misfit_um": 191,
+   "yield_um": 65,
+   "ratio": 2.9,
+   "F_yield_N": 19,
+   "F_plastic_N": 33,
    "head_friction_N": 60,
    "gives": "the screw bends past yield each heat (the head holds)",
-   "free_length_source": "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector 63 \u00b0C"
+   "free_length_source": "10.6 of MK-27c under the counterbore + 2.0 of PEEK; collector body mean 79 \u00b0C (thermal_t3.md; 63 \u00b0C is the argon leaving it)"
   },
   {
    "joint": "\u00d840 block MK-03 on its Macor standoffs (M3 x 25 at \u00b133, \u00b133)",
@@ -260,60 +260,28 @@
  ],
  "cartridge": [
   {
-   "power": "full power (warm-up, or a step)",
-   "gas": "argon",
-   "gap": "centered, 0.05 mm",
+   "power": "full power (end of a warm-up, or a step up)",
+   "case": "\u00d86.10 bore, centered",
    "q_kW_m2": 156,
-   "dT_K": 293
+   "dT_K": 256
   },
   {
-   "power": "full power (warm-up, or a step)",
-   "gas": "argon",
-   "gap": "touching one side (about half, est.)",
+   "power": "full power (end of a warm-up, or a step up)",
+   "case": "\u00d86.15, the drawing's largest, centered",
    "q_kW_m2": 156,
-   "dT_K": 147
-  },
-  {
-   "power": "full power (warm-up, or a step)",
-   "gas": "air",
-   "gap": "centered, 0.05 mm",
-   "q_kW_m2": 156,
-   "dT_K": 192
-  },
-  {
-   "power": "full power (warm-up, or a step)",
-   "gas": "air",
-   "gap": "touching one side (about half, est.)",
-   "q_kW_m2": 156,
-   "dT_K": 96
+   "dT_K": 384
   },
   {
    "power": "the \u00d840's hold, about 12 W each (thermal.md)",
-   "gas": "argon",
-   "gap": "centered, 0.05 mm",
+   "case": "\u00d86.10 bore, centered",
    "q_kW_m2": 39,
    "dT_K": 73
   },
   {
    "power": "the \u00d840's hold, about 12 W each (thermal.md)",
-   "gas": "argon",
-   "gap": "touching one side (about half, est.)",
+   "case": "\u00d86.15, the drawing's largest, centered",
    "q_kW_m2": 39,
-   "dT_K": 36
-  },
-  {
-   "power": "the \u00d840's hold, about 12 W each (thermal.md)",
-   "gas": "air",
-   "gap": "centered, 0.05 mm",
-   "q_kW_m2": 39,
-   "dT_K": 48
-  },
-  {
-   "power": "the \u00d840's hold, about 12 W each (thermal.md)",
-   "gas": "air",
-   "gap": "touching one side (about half, est.)",
-   "q_kW_m2": 39,
-   "dT_K": 24
+   "dT_K": 109
   }
  ]
 }

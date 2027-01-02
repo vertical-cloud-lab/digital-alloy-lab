@@ -51,14 +51,18 @@ m("MK-03", "cassette: the Ø40 well block", "powder in the bore, the wiper rope 
   "right, note", "same alloy as the plate, so the 0.1 mm gap holds (worst −54 µm, thermal.md); T6 overages slowly at "
   "200 °C (hardness falls), which only matters for the bore's wear: see the rope")
 m("MK-03s", "between the well block and the deck", "304 M3 screws", "200 °C top to about 37 °C bottom",
-  "right", "Macor: 800 °C, k 1.46 W/mK, machinable with carbide; its CTE (9.3e-6/K) sits between the screws' and the "
-  "aluminum's, so preload drops only about a fifth on heating (calcs.md)")
+  "right, note", "Macor: 800 °C, k 1.46 W/mK, machinable with carbide; its CTE (9.3e-6/K) is below the screws', so "
+  "preload drops about 15 % on heating (calcs.md 4). The block grows 0.19 mm sideways against each screw, about "
+  "twice the M3's elastic limit, and these screws are what locate the bore on the rod axis (calcs.md 9): check the "
+  "gap all round at 200 °C after the first heats; radial pins and slots when the blocks are next drawn")
 m("MK-04", "cassette: the Ø40 heater plate on the rod", "rope in its groove, the bore (0.100-0.125 mm away), "
   "substrate disc, heater cartridges", CASSETTE, "right, note",
-  "6061: high k spreads the 2 cartridges' heat and matches the bore's CTE. Its M2 taps see 200 °C and a screw "
-  "change each build: see finding on the substrate screws")
+  "6061: high k spreads the 2 cartridges' heat and matches the bore's CTE. Two fit notes, not material ones: its "
+  "12.95 +0.05/0 rod socket and side set screw can hold it 0.06-0.21 mm off center, the whole gap (calcs.md 1); "
+  "and its M2 x 3.0 taps take only about 2.1 mm of an M2 x 8 (calcs.md 4-5)")
 m("MK-05", "the build surface", "powder, the melt pool, M2 316 screws", "200 °C; top to 240-306 °C in no-dwell builds",
-  "right", "6061 under AlSi10Mg is the usual pairing; the glass-bead blast (issue 451) also keys the first layer")
+  "right", "6061 under AlSi10Mg is the usual pairing; the glass-bead blast (issue 451) also keys the first layer. "
+  "Its drawing said M2 x 4 flat heads, which can't reach the plate through 6.00 mm: fixed to M2 x 8 (L061)")
 for p in ("MK-06a", "MK-06b", "MK-06c", "MK-06d"):
     m(p, "piston rod, through the gland", "FKM rod seals, silicone vacuum grease, heater leads inside",
       "200 °C at the socket, 27 °C at the rod-end block", "right",
@@ -103,18 +107,24 @@ for p in ("MK-22a", "MK-22b"):
       "right", "oil the black-oxide collar once; it rusts in a humid room")
 m("MK-24", "cassette: the T3 well block", "powder, the rope, argon", CASSETTE.replace("216", "about 216"), "right, note",
   "same alloy as MK-25: end clearance worst −61 µm of 100 (thermal_t3.md)")
-m("MK-24s", "between the T3 block and the deck", "304 M3 screws", "200 °C to about 37 °C", "right")
+m("MK-24s", "between the T3 block and the deck", "304 M3 screws", "200 °C to about 37 °C", "right, note",
+  "as MK-03s; the T3 block's screws are pushed 0.25 mm sideways, 2.6 times the M3's elastic limit, and the T3 plate "
+  "grows about its rod, 8.5 mm off its center, so it moves 37 µm toward +y in the bore at 200 °C (calcs.md 9)")
 m("MK-25", "cassette: the T3 heater plate", "rope, block, substrates, 4 cartridges", CASSETTE, "right, note",
   "as MK-04")
 m("MK-26", "the T3 build surface", "powder, the melt pool", "200 °C; hotter in no-dwell builds", "right")
 for p in ("MK-27a", "MK-27c"):
     m(p, "T3 nozzle and collector bodies", "argon, PEEK base plates, RTV", "body mean 46 °C; exhaust leaves at 63 °C",
-      "right")
+      "watch", "6061 is right. The joint isn't: the block under the PEEK grows 0.38-0.48 mm more than the body across "
+      "the two M2 x 16 at x ±64, which bends each screw about 3-4.3 times past its elastic limit every heat, and the "
+      "PEEK shears its RTV seal about 0.27 mm at the ends (calcs.md 9). Fit the screws at the inner edge of their "
+      "holes and torque them lightly so the heads slide, or fix one end and slot the other; leave the RTV out")
 for p in ("MK-27b", "MK-27d"):
     m(p, "under the T3 nozzle and collector, on the 200 °C block", "argon flow over them, RTV, M2 18-8 screws",
       "197-199 °C on the block face, 38-69 °C on the other; means 103 and 141 °C (thermal_t3.md)", "watch",
-      "unfilled PEEK above its 143 °C Tg on the hot face: the M2 screws lose clamp as it creeps; retighten after the "
-      "first heat, or GF30 PEEK (calcs.md)")
+      "unfilled PEEK above its 143 °C Tg on the hot face creeps a little under the M2s (2-5 MPa): the slot moves "
+      "15 µm or less, but much of the clamp goes. Retighten once after the first heat; a conical spring washer holds "
+      "it. GF30 PEEK helps only with a thin RTV film (calcs.md 4)")
 m("MK-27e", "T3 nozzle plenum", "argon", "plenum, under 100 °C", "right", "304 cloth")
 m("MK-27f", "T3 nozzle plenum, on the feed's axis", "argon", "under 100 °C", "watch",
   "416 hardened is the least corrosion-resistant stainless; a deflector needs no hardness: 316 or 18-8 when convenient")
@@ -139,13 +149,15 @@ def b(i, material, where, touches, temp, verdict, note=""):
 
 b("L287", "E-glass fiber rope (binder not stated)", "plate grooves: the wiper around MK-04, MK-25 and the dose head",
   "slides on the bare 6061 bore; powder above it", "plate to bore, 200-216 °C, higher in no-dwell builds", "change",
-  "glass fibers are harder than 6061 (Vickers about 600 vs 107) and brittle: they score the bore and shed into the "
-  "powder (Freemelt US 11214004, Boeing US 11897032). Buy a pure PTFE braid too and try both at FT-0")
+  "glass fibers shed into the powder (Freemelt US 11214004, Boeing US 11897032); the squeeze is light, so scoring "
+  "is a lesser risk. PTFE is no sure fix (grows about 2 mm round the ring hot, charges against Al, leaves AlF3 if "
+  "shed). Keep L287 and try a high-temperature felt and a PTFE braid beside it at FT-0")
 b("L289", "polyester lacing tape, wax finish (A-A-52081 finish B: 15-32 % microcrystalline wax)",
-  "the well block's heater and TC leads, under and beside the 200 °C block", "leads", "about 60-160 °C near the block "
-  "(fin estimate, calcs.md)", "change",
-  "the wax melts and evaporates in the heated argon box, whose coolest surfaces are the window and cover slide. "
-  "Drop it and tie the bundle with Kapton tape (L172, already bought) or uncoated stainless ties")
+  "the well block's heater and TC leads, under and beside the 200 °C block", "leads", "about 55-160 °C within 100 mm "
+  "of the block (fin estimate, calcs.md 3)", "change",
+  "the wax melts and can drip into the gap under the block (its vapor pressure is too low to fog the optics). Lace "
+  "only 150 mm or more from the block, or use a waxless tape (Techflex LT4-S2-FD-NT750, fiberglass, PTFE finish, "
+  "$121.87). Not Kapton 5413 (see L172)")
 b("L292", "PTFE insulation, silver-plated copper (M16878/4 type E, 200 °C)", "well-block extensions, splice to gland",
   "box air", "about 40-100 °C at the splices", "right", "")
 b("L294", "polyolefin heat-shrink (125 °C class)", "over the 8 splices of the well-block leads", "leads",
@@ -159,8 +171,8 @@ b("L312", "PET braided sleeving", "the bed harness and the well-block cable, out
   "right", "")
 b("L095", "silicone high-vacuum grease (Molykote; -40 to 204 °C)", "the rod gland's two O-rings", "304 rod, FKM, powder that "
   "falls through the gap", "42-77 °C", "right, note",
-  "keep it: a PFPE grease is the usual 'clean' swap, but PFPE can react with fresh aluminum; apply a film only, "
-  "keep it off the plate and discs, clean with IPA")
+  "keep it: the gland runs at 42-77 °C, far below any grease's limit; silicone suits FKM, and it's bought. A PFPE "
+  "grease gains nothing here. Apply a thin film, wipe the rod, keep it off the plate and discs, clean with IPA")
 b("L096", "FKM (Viton) O-rings AS568-112", "rod seals", "304 rod, grease", "42-77 °C", "right",
   "FKM: low permeation and outgassing, rated to 200 °C (Parker ORD 5700)")
 b("L097", "FKM O-ring AS568-031", "gland face seal (HOLD)", "6061", "42-77 °C", "right")
@@ -175,8 +187,9 @@ b("L169", "nickel anti-seize (Loctite LB 771)", "stainless threads that run hot 
   "anything in the build area (it carries graphite and nickel into the powder)")
 b("L171", "Loctite 243 threadlocker (to 180 °C)", "S1 frame", "steel and aluminum threads", "room", "right, note",
   "don't use it on the cassette's screws: they run at 200 °C")
-b("L172", "polyimide tape, silicone adhesive (3M 5413, to 260 °C)", "general", "", "", "right",
-  "also the tie for the well-block bundle in place of L289")
+b("L172", "polyimide tape, silicone adhesive (3M 5413, to 260 °C)", "general", "", "", "right, note",
+  "keep it off hot parts inside the box: its silicone adhesive outgasses TML 1.50 %, CVCM 0.50 % (3M's data sheet), "
+  "five times NASA's 0.10 % CVCM screen, and siloxane is what laser optics tolerate worst")
 b("L173", "isopropyl alcohol 99 %", "cleaning", "", "", "right")
 b("L226", "PVC hose, yarn-reinforced (25-150 °F)", "the chiller and dump lines; inside the box only while the dump is "
   "there (S2)", "water", "water 20-25 °C", "right, note",
@@ -199,10 +212,16 @@ b("L361", "416 stainless dowel, hardened", "MK-27f", "argon", "", "watch", "see 
 b("L377", "316 dowel pins", "T3 plate locating", "6061", "200 °C", "right")
 b("L378", "high-temperature red RTV silicone (cure chemistry not stated)", "MK-27b and MK-27d on their bodies",
   "argon flowing to the bed", "to about 199 °C", "watch",
-  "a neutral-cure (oxime or alkoxy) grade, post-cured at 200 °C before the first build, keeps acid and siloxanes "
-  "out of the gas that flows over the bed; an FKM sheet gasket (L094) is the other way")
+  "it lines the T3 nozzle's and collector's gas channels, so it is the largest silicone source in the gas that "
+  "crosses the bed, and the PEEK shears it about 0.27 mm at the ends every heat (150-300 % strain), so it is also "
+  "the joint's likely first failure (calcs.md 9). Leave it out and let the 0.03 flat faces seal by clamp (a leak "
+  "there is argon into argon); if it stays, bake it at 200 °C before the first build and change the cover slide")
 b("L405", "silicone cord 70A, red", "the recoater's compliant blade", "powder, the hot bed", BOX, "right, note",
-  "silicone blades are common; look for wear debris on the first sieve")
+  "silicone blades are common; look for wear debris on the first sieve. Park it outside the scan field")
+b("L13-BRUSH", "strip brush, nylon bristles (McMaster 74405T5, HOLD)", "closes MK-12's slot over the recoater stage",
+  "powder that drifts onto the stage shield", BOX, "right, note",
+  "nylon charges against aluminum powder and holds fines; when it comes off hold, a stainless-bristle strip brush "
+  "does the same job and stays conductive")
 b("L401", "2-core cable, mPPE jacket, -40 to 80 °C", "the vibration motor's moving cable, inside the box", "box air",
   BOX, "watch", "71 °C still-air box is within 9 K of its rating: keep the box fan (or the 45 °C box-air hold) on")
 b("L400", "PUR cordset", "the recoater's cordset inside the box", "box air", BOX, "right, note",
@@ -251,7 +270,8 @@ b("L202", "acrylic variable-area flowmeter", "loop", "water", "water", "right")
 b("L155", "distilled water", "chiller fill", "", "", "right, note", "see L015")
 b("L015", "OptiShield II inhibitor (ONLY IF the laser's manual asks)", "chiller loop", "water", "water", "watch",
   "the loop already mixes brass and bronze with stainless; if the laser's or the head's manual lists aluminum wetted "
-  "parts, distilled water alone lets copper ions pit the aluminum: buy it then, unless the manual forbids additives")
+  "parts, copper from the brass plates out on the aluminum and pits it even where they don't touch, so isolation "
+  "doesn't help: buy it then, unless the manual forbids additives")
 b("L209", "polyurethane tubing 6 x 4 mm (HOLD)", "the head's water and purge air", "water", "room", "right")
 b("L044", "304 tube, annealed, 1/2 x 0.035 in.", "MK-06 rods", "", "", "right")
 b("L043", "6061-T6 tube 4 x 0.250 in.", "MK-10a", "", "", "right")
@@ -262,13 +282,14 @@ b("L379", "18-8 blind rivets", "hopper walls", "powder", BOX, "right")
 b("L388", "304 cable ties, black (coated)", "vibration motor saddle", "", BOX, "right, note",
   "the black coating is a polymer: fine in box air, not as a tie on the hot leads (use uncoated)")
 b("L061", "316 flat head M2 x 8", "substrate discs to the plate", "6061 taps at 200 °C, powder", CASSETTE, "right, note",
-  "316 in 6061 doesn't gall; the M2 aluminum thread is what wears. Assemble dry; if a tap wears, a helical insert "
-  "(M2 stainless) restores it")
+  "316 in 6061 doesn't gall. Through the 6.00 disc it reaches only about 2.1 mm into MK-04's 3.0 mm tap, and hot and "
+  "overaged that thread holds about what the clamp puts on it (calcs.md 4-5). Torque about 0.15 N·m, retorque after "
+  "the first heats; M2 helical inserts (Recoil 35028 kit, $57.99) from the start or at the first loose thread")
 b("L062", "18-8 dog-point set screw M3", "plate onto the rod", "6061, 304", CASSETTE, "right")
 b("L362", "stainless dog-point set screw M3 (T3)", "T3 plate onto its rod", "6061, 304", CASSETTE, "right")
 b("L363", "18-8 SHCS M2 x 6", "MK-27b into MK-27a", "PEEK", "to 199 °C", "watch", "see MK-27b")
 b("L364", "18-8 SHCS M2 x 16", "MK-27a and MK-27c through PEEK into the block", "PEEK, 6061", "to 199 °C", "watch",
-  "see MK-27b")
+  "see MK-27a: bent sideways each heat")
 b("L280", "316 SHCS M3 x 25", "up through the deck into the Macor", "Macor", "37-200 °C", "right")
 b("L063", "316 SHCS M3 x 14", "MK-11a to the block", "6061", "200 °C", "right")
 b("L064", "18-8 SHCS M3 x 16", "MK-11b to the block", "6061", "200 °C", "right")

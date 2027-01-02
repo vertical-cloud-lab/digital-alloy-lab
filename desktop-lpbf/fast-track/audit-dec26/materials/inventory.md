@@ -4,10 +4,10 @@ Made by `inventory.py` from `fab/out/pieces.json` (79 made pieces) and `shop/out
 
 | Verdict | Rows |
 |---|---:|
-| right | 534 |
+| right | 528 |
+| right, note | 37 |
 | not stated | 35 |
-| right, note | 33 |
-| watch | 11 |
+| watch | 13 |
 | flag | 9 |
 | n/a | 4 |
 | change | 2 |
@@ -16,18 +16,20 @@ Made by `inventory.py` from `fab/out/pieces.json` (79 made pieces) and `shop/out
 
 | Id | Kind | Material | Verdict | Note |
 |---|---|---|---|---|
-| MK-27b | made | PEEK, unfilled, 2.0 mm extruded sheet | watch | unfilled PEEK above its 143 °C Tg on the hot face: the M2 screws lose clamp as it creeps; retighten after the first heat, or GF30 PEEK (calcs.md) |
-| MK-27d | made | PEEK, unfilled, 2.0 mm extruded sheet | watch | unfilled PEEK above its 143 °C Tg on the hot face: the M2 screws lose clamp as it creeps; retighten after the first heat, or GF30 PEEK (calcs.md) |
+| MK-27a | made | 6061-T6511 | watch | 6061 is right. The joint isn't: the block under the PEEK grows 0.38-0.48 mm more than the body across the two M2 x 16 at x ±64, which bends each screw about 3-4.3 times past its elastic limit every heat, and the PEEK shears its RTV seal about 0.27 mm at the ends (calcs.md 9). Fit the screws at the inner edge of their holes and torque them lightly so the heads slide, or fix one end and slot the other; leave the RTV out |
+| MK-27c | made | 6061-T6511 | watch | 6061 is right. The joint isn't: the block under the PEEK grows 0.38-0.48 mm more than the body across the two M2 x 16 at x ±64, which bends each screw about 3-4.3 times past its elastic limit every heat, and the PEEK shears its RTV seal about 0.27 mm at the ends (calcs.md 9). Fit the screws at the inner edge of their holes and torque them lightly so the heads slide, or fix one end and slot the other; leave the RTV out |
+| MK-27b | made | PEEK, unfilled, 2.0 mm extruded sheet | watch | unfilled PEEK above its 143 °C Tg on the hot face creeps a little under the M2s (2-5 MPa): the slot moves 15 µm or less, but much of the clamp goes. Retighten once after the first heat; a conical spring washer holds it. GF30 PEEK helps only with a thin RTV film (calcs.md 4) |
+| MK-27d | made | PEEK, unfilled, 2.0 mm extruded sheet | watch | unfilled PEEK above its 143 °C Tg on the hot face creeps a little under the M2s (2-5 MPa): the slot moves 15 µm or less, but much of the clamp goes. Retighten once after the first heat; a conical spring washer holds it. GF30 PEEK helps only with a thin RTV film (calcs.md 4) |
 | MK-27f | made | 416 stainless dowel pin, hardened | watch | 416 hardened is the least corrosion-resistant stainless; a deflector needs no hardness: 316 or 18-8 when convenient |
 | L338 | bought | PEEK, unfilled, 2 mm sheet | watch | see MK-27b |
 | L363 | bought | 18-8 SHCS M2 x 6 | watch | see MK-27b |
-| L364 | bought | 18-8 SHCS M2 x 16 | watch | see MK-27b |
-| L289 | bought | polyester lacing tape, wax finish (A-A-52081 finish B: 15-32 % microcrystalline wax) | change | the wax melts and evaporates in the heated argon box, whose coolest surfaces are the window and cover slide. Drop it and tie the bundle with Kapton tape (L172, already bought) or uncoated stainless ties |
+| L364 | bought | 18-8 SHCS M2 x 16 | watch | see MK-27a: bent sideways each heat |
+| L289 | bought | polyester lacing tape, wax finish (A-A-52081 finish B: 15-32 % microcrystalline wax) | change | the wax melts and can drip into the gap under the block (its vapor pressure is too low to fog the optics). Lace only 150 mm or more from the block, or use a waxless tape (Techflex LT4-S2-FD-NT750, fiberglass, PTFE finish, $121.87). Not Kapton 5413 (see L172) |
 | L401 | bought | 2-core cable, mPPE jacket, -40 to 80 °C | watch | 71 °C still-air box is within 9 K of its rating: keep the box fan (or the 45 °C box-air hold) on |
-| L378 | bought | high-temperature red RTV silicone (cure chemistry not stated) | watch | a neutral-cure (oxime or alkoxy) grade, post-cured at 200 °C before the first build, keeps acid and siloxanes out of the gas that flows over the bed; an FKM sheet gasket (L094) is the other way |
-| L287 | bought | E-glass fiber rope (binder not stated) | change | glass fibers are harder than 6061 (Vickers about 600 vs 107) and brittle: they score the bore and shed into the powder (Freemelt US 11214004, Boeing US 11897032). Buy a pure PTFE braid too and try both at FT-0 |
+| L378 | bought | high-temperature red RTV silicone (cure chemistry not stated) | watch | it lines the T3 nozzle's and collector's gas channels, so it is the largest silicone source in the gas that crosses the bed, and the PEEK shears it about 0.27 mm at the ends every heat (150-300 % strain), so it is also the joint's likely first failure (calcs.md 9). Leave it out and let the 0.03 flat faces seal by clamp (a leak there is argon into argon); if it stays, bake it at 200 °C before the first build and change the cover slide |
+| L287 | bought | E-glass fiber rope (binder not stated) | change | glass fibers shed into the powder (Freemelt US 11214004, Boeing US 11897032); the squeeze is light, so scoring is a lesser risk. PTFE is no sure fix (grows about 2 mm round the ring hot, charges against Al, leaves AlF3 if shed). Keep L287 and try a high-temperature felt and a PTFE braid beside it at FT-0 |
 | L361 | bought | 416 stainless dowel, hardened | watch | see MK-27f |
-| L015 | bought | OptiShield II inhibitor (ONLY IF the laser's manual asks) | watch | the loop already mixes brass and bronze with stainless; if the laser's or the head's manual lists aluminum wetted parts, distilled water alone lets copper ions pit the aluminum: buy it then, unless the manual forbids additives |
+| L015 | bought | OptiShield II inhibitor (ONLY IF the laser's manual asks) | watch | the loop already mixes brass and bronze with stainless; if the laser's or the head's manual lists aluminum wetted parts, copper from the brass plates out on the aluminum and pits it even where they don't touch, so isolation doesn't help: buy it then, unless the manual forbids additives |
 | L402 | bought | vibration motor (PICK) | watch | a small brushed motor's rating is often 60 °C: check its data against the 71 °C still-air box, or keep the fan on |
 
 ## Where the sources disagree, or the material isn't stated
