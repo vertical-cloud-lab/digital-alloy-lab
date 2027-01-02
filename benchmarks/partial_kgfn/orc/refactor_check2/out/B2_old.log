@@ -1,0 +1,7 @@
+  lpbf pkgfn seed 0 step 1: energy (kg/cost 5.47e-05), cost 16916, regret rec 0.0106 refined 0.0029, acq 3.7 s, fit 20.4 s
+  lpbf pkgfn seed 0 step 2: energy (kg/cost 2.22e-05), cost 17016, regret rec 0.0106 refined 0.0039, acq 3.2 s, fit 20.8 s
+  lpbf pkgfn seed 0 step 3: energy (kg/cost 5.32e-06), cost 17116, regret rec 0.0106 refined 0.0017, acq 3.1 s, fit 27.8 s
+  lpbf pkgfn seed 0 step 4: thermal (kg/cost 1e-07), cost 17166, regret rec 0.0106 refined 0.0017, acq 3.7 s, fit 10.0 s
+  lpbf pkgfn seed 0 step 5: calphad (kg/cost 6.91e-06), cost 17167, regret rec 0.0106 refined 0.0105, acq 3.4 s, fit 24.2 s
+  lpbf pkgfn seed 0 step 6: energy (kg/cost 7.12e-06), cost 17267, regret rec 0.0106 refined 0.0071, acq 4.5 s, fit 26.2 s
+wrote pkgfn/q1/pending_point_seed0.json in 209 s (peak RSS 604 MB)

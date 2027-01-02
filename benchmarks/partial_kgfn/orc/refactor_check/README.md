@@ -14,9 +14,11 @@ same sha256). Each job ran one command, with one version's snapshot on `PYTHONPA
   split out of the loop into `next_evaluation`);
 - for pKGFN and the saved states, `78eb65d2`.
 
-Later commits changed only docstrings, comments and import paths, and removed two unused names
-(`lpbf_problem.GROUPS` and `LPBFNetwork.group_costs`). [`same_code.py`](same_code.py) checks this: the
-four modules at HEAD have the same syntax trees as the commits that ran.
+Later commits, up to `8278b836`, changed only docstrings, comments and import paths, and removed two
+unused names (`lpbf_problem.GROUPS` and `LPBFNetwork.group_costs`). [`same_code.py`](same_code.py)
+checks this: the four modules at `8278b836` have the same syntax trees as the commits that ran. After
+it, PR 468 shortened `pkgfn_lpbf.py` without changing a number ([`../refactor_check2/`](../refactor_check2/)),
+then made three small fixes to EIFN and pKGFN, which do change them.
 
 **What was compared.** Every number both versions write, apart from timings:
 

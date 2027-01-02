@@ -1,5 +1,14 @@
 # Background to the LPBF benchmark code
 
+> **Note (2027-01-02, CALPHAD's role).** The LPBF benchmark treats CALPHAD as the network's first step,
+> a $1 noisy experiment with its own GPs, as `bofn_expanded_demo.py` does. That isn't how the lab
+> means to use it. CALPHAD is a calculation, so its outputs are meant to be contextual features:
+> known for any composition, and given to the later nodes along with the composition. "Screened with
+> CALPHAD" and "stopped at CALPHAD" describe this benchmark's setup, not the planned workflow. The
+> results stay as they are, and whether the setup affected their conclusions hasn't been tested yet.
+> The next benchmark uses CALPHAD as features
+> ([decision](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464#issuecomment-8305768121)).
+
 This is the longer explanation that used to sit in the docstrings of the code that
 [`READING_GUIDE.md`](READING_GUIDE.md) asks you to review (PR 468 moved it here). The code says what
 it does; this file says why it does it that way, and what it was checked against.
@@ -29,9 +38,13 @@ deviation `sample_around_best_sigma` in units of the box width, to the Sobol raw
 
 **The incumbent** of EI is the largest plug-in objective at the observed points (the mean over
 configurations, as the recommendation ranks points), not the largest noisy observation, which is
-biased upward. **Regret** is measured on the noiseless network. The recommendation is the
-maximizer of the plug-in objective over a fixed 1024-point Sobol set and the evaluated points;
-the refined recommendation starts L-BFGS-B from its best points.
+biased upward. In the `reuse` and `choice` arms below, each observed point is scored with its
+powder's measured D50 and apparent density, as their search scores a powder already made
+(`measured_incumbent`; the published runs used the full network's plug-in there too). **Regret**
+is measured on the noiseless network. The recommendation is the maximizer of the plug-in objective
+over a fixed 1024-point Sobol set and the evaluated points (for pKGFN, the complete lineages); the
+refined recommendation starts L-BFGS-B from its best points and, as pKGFN's does, from the last
+refined recommendation (EIFN's since 2027-01-02).
 
 ## EIFN with powder reuse (`eifn_lpbf.py`)
 
@@ -97,7 +110,8 @@ paid once per powder. Issue 464 added four pieces on top of the same knowledge g
 (a), mixture fantasies):
 
 1. **Evaluation groups**, the table in `pkgfn_lpbf.py`'s docstring. One evaluation of a group
-   fantasizes all its nodes jointly, and they are all refitted after it.
+   fantasizes all its nodes at once (each node from its own normals, with the same fantasy index
+   and configuration), and they are all refitted after it.
 2. **Lineages.** A powder is atomized from one composition (one CALPHAD record), single tracks are
    printed from one powder, a pad from one single track's laser settings, and so on. A record's
    true values are the noiseless network at its inputs (the powder depends on the alloy, not on
@@ -113,32 +127,45 @@ paid once per powder. Issue 464 added four pieces on top of the same knowledge g
    window's edge, where the optimum lies, the objective is concave in the width and depth means,
    so any fantasy that spreads them lowers it. In expectation over 16 fixed normal draws of width
    and depth (`expected_objective`), the tower property holds for the window's own nodes, and the
-   single tracks' knowledge gradient was positive (up to 1.0e-2).
+   single tracks' knowledge gradient was positive (up to 1.0e-2; the best single track at seed 0's
+   first step of the stored (a) run, 2.3e-3). A candidate can still come out slightly negative,
+   since there are only 8 fantasies and the configurations keep equal weights.
 
-**Starting points.** BoTorch's `sample_points_around_best` (σ = 0.025) supplies the local part of
-the inner maximum's set: perturbations of the best 5% of `X_baseline` by the plug-in objective.
-`X_baseline` is every record's *completion*: its inputs, followed by the recommendation's for the
-steps its lineage has not reached. Each group's candidates are, by the same rule, half global and
-half local.
+**The budget** is EIFN's, the cost of 24 full passes after the design, and it is strict: a run
+chooses each step as if the budget were not there, and stops when that step costs more than what is
+left. Switching to a cheaper group instead would fill the end of the budget with $1 CALPHAD steps.
+Before 2027-01-02 the last step could pass the budget by up to one group's cost.
 
-**Fantasy weights.** `reweight=True` weights each fantasy's configurations by its likelihood,
-which makes the mixture mean a martingale. With aligned draws, though, a fantasy at one node then
-reweights every node's draws, and on seed 0's initial fit that spread CALPHAD's knowledge gradient
-over ±8e-4 against 2e-5 with equal weights, so it is off in every run. The inner set's points are
-evaluated one at a time (no `G x G` covariance), and the nodes upstream of the evaluated group are
-not evaluated again; one step's acquisition took 17 s instead of 85 s on a GitHub runner.
+**The inner set and the candidates.** The inner maximum is taken over a discrete set of 257
+points: 128 Sobol points, the recommendation, and 128 from BoTorch's `sample_points_around_best`
+(σ = 0.025), which perturbs the best 5% of `X_baseline` by the plug-in objective. `X_baseline` is
+every record's *completion*: its inputs, followed by the recommendation's for the groups its
+lineage has not reached. Each group's candidates are also half global (Sobol inputs on random
+parents) and half local, but their local half is the recommendation's inputs for the group, as
+they are and perturbed (sd 0.025), on the best-scored parents.
+
+**Fantasy weights.** Every fantasy weights the configurations equally. Weighting each fantasy's
+configurations by its likelihood would make the mixture mean a martingale, but with aligned draws a
+fantasy at one node then reweights every node's draws, and on seed 0's initial fit that spread
+CALPHAD's knowledge gradient over ±8e-4 against 2e-5 with equal weights. No stored run used the
+likelihood weights (`--kg-reweight`), and the option was removed on 2027-01-02 (commit `8278b836`
+still has it). The inner set's points are evaluated one at a time (no `G x G` covariance), and the
+nodes upstream of the evaluated group are not evaluated again; one step's acquisition took 17 s
+instead of 85 s on a GitHub runner.
 
 **Resuming a run from its log** (`--replay-log`). Issue 464's long (a) array lost 23 tasks to
 ORC's home file quota after about 20 h, and a run writes its chosen inputs only at its end. Every
 step is a deterministic function of the run's seed and the steps before it: the candidates'
 generator is seeded per step, the fantasies, window draws and inner set by fixed seeds, each NUTS
 refit by its own seed, and the noise by the inputs. So a run can repeat a logged run's steps
-without searching every group: `pkgfn_step(..., only_group=g)` draws the candidates of every group
-up to the logged group `g` (so that the generator reaches `g` in the same state) and computes the
-knowledge gradient of group `g` only, about a quarter of a step's acquisition time. Each repeated
-step must give the logged group and cost, the logged knowledge gradient per unit cost to within
-1%, and both regrets to within 1.5e-4 of the four decimals logged, or the run stops. Repeated
-steps are flagged `replayed` in the history, with the logged run's times (`acq_seconds_log`,
-`fit_seconds_log`), which `wall` adds up in place of the replay's own; their `by_group` holds only
-the logged group (and any earlier group with no candidates). The result's `replay` gives the log's
-sha256, how many steps were repeated and how many matched every logged figure exactly.
+without searching every group. [`orc/pkgfn_replay.py`](orc/pkgfn_replay.py) does this by handing
+`run_pkgfn_lpbf` its own `choose_step`: each repeated step draws every group's candidates, as
+`pkgfn_step` does, and computes the knowledge gradient of the logged group only, about a quarter of
+a step's acquisition time. Each repeated step must give the logged group and cost, the logged
+knowledge gradient per unit cost to within 1%, and both regrets to within 1.5e-4 of the four
+decimals logged, or the run stops. Repeated steps are flagged `replayed` in the history, with the
+logged run's times (`acq_seconds_log`, `fit_seconds_log`), which `wall` adds up in place of the
+replay's own; their `by_group` holds only the logged group (and any earlier group with no
+candidates). The result's `replay` gives the log's sha256, how many steps were repeated and how
+many matched every logged figure exactly. Until 2027-01-02 this code was part of `pkgfn_lpbf.py`
+(`pkgfn_step(..., only_group=g)`); the move changed no result (`orc/refactor_check2/`).

@@ -15,8 +15,9 @@ because the observations are noisy:
   point with the largest noisy observation (what a practitioner without a model would pick).
 - **Fantasy models** are run with ``--fantasy-noise fitted``: every node is conditioned on
   the fantasies with its fitted noise, which is the right model when observations are noisy
-  (on noiseless Manu it was the flaw that ``condition_noiseless`` fixed). The fantasies
-  themselves are noise-free draws, as before, which understates their spread by the factor
+  (on noiseless Manu it was the flaw that ``condition_noiseless`` fixed). Batch EIFN's fantasies
+  themselves are noise-free draws, as before (pKGFN's include the noise), which understates their
+  spread by the factor
   ``k / (k + noise)`` (about 1-2% here, since the fitted noise is a few percent of the
   signal variance).
 - **The objective** is yield strength inside the file's process window
@@ -94,8 +95,10 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
     full = prob.full_cost
     cost, wall = args.n_init * full, fit0
     f_star = opt["f"]
+    x_ref = None  # the last refined recommendation
 
     def record(b, fit_s, acq_s, Xb=None, Yb=None, best_f=None):
+        nonlocal x_ref
         x_rec = mb.recommend(models, prob, torch.cat([X_rec_grid, X]))
         y_true = true_final(prob, X)
         e = {"batch": b, "cost": cost, "wall": wall, "fit_seconds": fit_s, "acq_seconds": acq_s,
@@ -105,9 +108,10 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
              "best_noisy_observation": float(prob.objective(Y, X).max()),
              "feasible_evaluated": int((prob.objective_true(X) == prob.evaluate_true(X)[:, 9]).sum())}
         if getattr(args, "refine_rec", False):
-            # the recommendation refined with L-BFGS-B, as pKGFN's runs record it (issue 464)
-            x_ref = refine_recommendation(models, prob, torch.cat([X_rec_grid, X]),
-                                          n_starts=getattr(args, "rec_starts", 3))
+            # the recommendation refined with L-BFGS-B, as pKGFN's runs record it (issue 464),
+            # also from the last one (since PR 468)
+            starts = torch.cat([X_rec_grid, X] if x_ref is None else [X_rec_grid, X, x_ref.unsqueeze(0)])
+            x_ref = refine_recommendation(models, prob, starts, n_starts=getattr(args, "rec_starts", 3))
             e["regret_refined"] = f_star - float(true_final(prob, x_ref.unsqueeze(0)))
             e["x_refined"] = x_ref.tolist()
         if Xb is not None:
@@ -158,6 +162,14 @@ def install_lpbf(window: bool = True) -> None:
         mb.FantasyNetworkLogEI = WindowFantasyLogEI
         mb.fantasize_network = fantasize_network
 
+    from benchmarks.partial_kgfn.orc.pkgfn_replay import run_replay
     from benchmarks.partial_kgfn.pkgfn_lpbf import run_pkgfn_lpbf  # issue 464
 
-    mb.run_pkgfn = lambda seed, method, args, opt: run_pkgfn_lpbf(seed, args, opt["f"], mb.OUT)
+    def run_pkgfn(seed, method, args, opt):
+        if args.nodes not in ("saas", "point"):  # the other node options patch code this path doesn't use
+            raise SystemExit(f"pKGFN on the LPBF network takes --nodes saas or point, not {args.nodes}")
+        if args.replay_log:  # repeat a logged run's steps first (the 23 resumed runs of issue 464)
+            return run_replay(seed, args, opt["f"], mb.OUT, args.replay_log)
+        return run_pkgfn_lpbf(seed, args, opt["f"], mb.OUT)
+
+    mb.run_pkgfn = run_pkgfn

@@ -148,7 +148,7 @@ def rebuild(run: dict, t: int, args) -> dict:
     h = run["history"][t]
     return {"prob": prob, "models": models, "lin": lin, "data": data, "seed": seed, "t": t,
             "x_rec": torch.tensor(h["x_refined"], dtype=torch.double), "costs": group_costs(
-                getattr(args, "atomization_cost", 200.0)), "fit_seconds": time.perf_counter() - t0,
+                args.atomization_cost), "fit_seconds": time.perf_counter() - t0,
             "cost": h["cost"]}
 
 
@@ -175,7 +175,7 @@ class StepState:
         C = num_draws(models[0])
         self.z = mb.fantasy_normals(F, 1, prob.n_nodes, seed=seed + 31)
         self.cf = torch.arange(F) % C
-        S = getattr(args, "window_draws", 16)
+        S = args.window_draws
         self.xi = draw_sobol_normal_samples(d=2, n=S, dtype=torch.double, seed=seed + 41) if S > 0 else None
         X_base = lin.completions(x_rec)
         with torch.no_grad():

@@ -170,17 +170,18 @@ def run_steps(seed: int) -> dict:
         sub = Lineages(prob)  # the records made by step t, in order (indices kept: parents precede)
         idx = {}
         for i in keep:
-            idx[i] = sub.add(lin.g[i], idx.get(lin.parent[i], -1), lin.prefix[i], lin.obs[i], lin.true[i], lin.batch[i])
+            idx[i] = sub.add(lin.group[i], idx.get(lin.parent[i], -1), lin.prefix[i], lin.obs[i], lin.true[i],
+                             lin.batch[i])
         t0 = time.perf_counter()
         fit_s = 0.0
         if t > 0:
             data = mb.NodeData(prob, X0, Y0)
             for i in range(n0, len(sub)):
-                g = sub.g[i]
+                g = sub.group[i]
                 own = sub.prefix[i][sub.prefix[sub.parent[i]].shape[-1]:] if sub.parent[i] >= 0 else sub.prefix[i]
                 for k in GROUP_NODES[g]:
                     data.add(k, sub.node_input(k, sub.parent[i], own), torch.tensor(sub.obs[i][k], dtype=torch.double))
-            last = {k: max([sub.batch[i] for i in range(n0, len(sub)) if k in GROUP_NODES[sub.g[i]]], default=0)
+            last = {k: max([sub.batch[i] for i in range(n0, len(sub)) if k in GROUP_NODES[sub.group[i]]], default=0)
                     for k in range(prob.n_nodes)}
             for k in range(prob.n_nodes):
                 if last[k] > fitted_at[k]:

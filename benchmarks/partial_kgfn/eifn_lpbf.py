@@ -17,7 +17,9 @@ evaluation, the nodes that got a training row are refitted with NUTS.
 A new powder is searched over all 13 inputs with BoTorch's ``optimize_acqf``. A powder
 already made is searched over the 8 process inputs, with its measured D50 and apparent
 density as inputs of the six downstream nodes (``powder_network``), so the search uses what
-was measured on the powder instead of drawing it again from the upstream GPs.
+was measured on the powder instead of drawing it again from the upstream GPs. In the ``reuse``
+and ``choice`` arms, the expected improvement's incumbent scores the observed points the same
+way (``measured_incumbent``); the ``new`` arm keeps the full network's plug-in (``incumbent``).
 
 Each evaluation appends a line to a steps file, with the NUTS draws and parameters of every
 refitted node. A run that stopped resumes from it and ends as a run that never stopped would.
@@ -30,6 +32,7 @@ import math
 import os
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import torch
 from botorch.acquisition.fixed_feature import FixedFeatureAcquisitionFunction
@@ -47,6 +50,7 @@ from benchmarks.partial_kgfn.saas_network import (
     initial_fit,
     node_data,
     node_from_draws,
+    plugin_means,
     recommend,
     refine_recommendation,
 )
@@ -85,6 +89,18 @@ def full_network(models, prob):
 def powder_network(models):
     return Network(models[4:], SUB_PARENTS, SUB_ACTIVE,
                    lambda s, X: window_objective(s[..., 5], s[..., 0], s[..., 1], X[..., SUB_HATCH].unsqueeze(-2)))
+
+
+def measured_incumbent(models, X, Y):
+    """EI's incumbent in the ``reuse`` and ``choice`` arms: the largest plug-in objective at the
+    observed points ``X``, each with its powder's measured D50 and apparent density
+    (``Y[:, 2:4]``) in place of the upstream nodes' means, as ``search_reuse`` scores a powder
+    already made."""
+    Z = torch.cat([Y[:, 2:4], X[:, N_POWDER_INPUTS:]], dim=-1)  # powder_network's inputs
+    wiring = SimpleNamespace(active_input_indices=SUB_ACTIVE, parent_nodes=SUB_PARENTS)
+    with torch.no_grad():
+        m = plugin_means(models[4:], wiring, Z)  # C x n x 6: nodes 4 to 9
+        return float(window_objective(m[..., 5], m[..., 0], m[..., 1], Z[:, SUB_HATCH]).mean(dim=-2).max())
 
 
 def affordable(arm, cost, budget):
@@ -178,11 +194,13 @@ def search_reuse(models, prob, best_f, powders, measured, X, seed, args):
 # ---------------------------------------------------------------------------
 
 
-def regrets(models, prob, X, Y, grid, f_star, rec_starts):
-    """The history entry's regrets, on the noiseless network, and the refined recommendation."""
+def regrets(models, prob, X, Y, grid, f_star, rec_starts, x_last=None):
+    """The history entry's regrets, on the noiseless network, and the refined recommendation.
+    As pKGFN's, the refinement also starts from the last refined recommendation ``x_last``."""
     X_rec = torch.cat([grid, X])
     x_rec = recommend(models, prob, X_rec)
-    x_ref = refine_recommendation(models, prob, X_rec, n_starts=rec_starts)
+    starts = X_rec if x_last is None else torch.cat([X_rec, x_last.unsqueeze(0)])
+    x_ref = refine_recommendation(models, prob, starts, n_starts=rec_starts)
     with torch.no_grad():
         y_true = prob.objective_true(X)
         y_obj = prob.objective(Y, X)
@@ -219,12 +237,12 @@ def append_line(path, line):
             os.fsync(f.fileno())
 
 
-def next_evaluation(arm, models, prob, X, powders, readings, cost, budget, seed, args):
+def next_evaluation(arm, models, prob, X, Y, powders, readings, cost, budget, seed, args):
     """The searches for the next evaluation and the choice between them. Returns its kind
     (``"new"`` or ``"reuse"``), the searches' figures for the history, the new-powder point, and
     the reuse search's result."""
     can_new, can_reuse = affordable(arm, cost, budget)
-    best_f = incumbent(models, prob, X)
+    best_f = incumbent(models, prob, X) if arm == "new" else measured_incumbent(models, X, Y)
     info, x_new, r = {"best_f": best_f}, None, None
     if can_new:
         x_new, info["log_ei_new"] = search_new(models, prob, best_f, X, seed, args)
@@ -269,7 +287,7 @@ def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
             kind, j = ln["kind"], ln["powder"]
             x, y = torch.tensor(ln["x"], dtype=torch.double), torch.tensor(ln["y"], dtype=torch.double)
         else:
-            kind, info, x_new, r = next_evaluation(arm, models, prob, X, powders, readings, cost, budget,
+            kind, info, x_new, r = next_evaluation(arm, models, prob, X, Y, powders, readings, cost, budget,
                                                    1000 * seed + b, args)
             acq_s = time.perf_counter() - t0
             if kind == "new":
@@ -313,8 +331,9 @@ def run(arm, seed, args, steps_path=None, init_dir=C_LPBF, max_evals=None):
                                  samples=args.samples, thinning=args.thinning)
         fit_s = time.perf_counter() - t0
         wall += acq_s + fit_s
+        x_last = torch.tensor(history[-1]["x_refined"], dtype=torch.double)
         e = {"batch": b, "cost": cost, "wall": wall, "fit_seconds": fit_s, "acq_seconds": acq_s,
-             **regrets(models, prob, X, Y, grid, f_star, args.rec_starts), **info,
+             **regrets(models, prob, X, Y, grid, f_star, args.rec_starts, x_last), **info,
              "X": [x.tolist()], "y_final": [float(y[9])],
              "y_final_true": [float(prob.objective_true(x.unsqueeze(0))[0])],
              "kind": kind, "powder": j, "log_ei": info["log_ei_new"] if kind == "new" else r["log_ei"]}

@@ -1,5 +1,25 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Note (2027-01-02, CALPHAD's role).** The LPBF benchmark treats CALPHAD as the network's first step,
+> a $1 noisy experiment with its own GPs, as `bofn_expanded_demo.py` does. That isn't how the lab
+> means to use it. CALPHAD is a calculation, so its outputs are meant to be contextual features:
+> known for any composition, and given to the later nodes along with the composition. "Screened with
+> CALPHAD" and "stopped at CALPHAD" describe this benchmark's setup, not the planned workflow. The
+> results stay as they are, and whether the setup affected their conclusions hasn't been tested yet.
+> The next benchmark uses CALPHAD as features
+> ([decision](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464#issuecomment-8305768121)).
+
+> **Update (2027-01-02, PR 468's fixes).** The runs here used the code before three small fixes:
+> EIFN's refined recommendation now also starts from the last one, as pKGFN's does; the `reuse`
+> and `choice` arms' incumbent uses each observed point's measured D50 and apparent density, as
+> their search does; and pKGFN stops when the step it chose costs more than what is left, where it
+> used to pass the budget by up to one group's cost. The stored results stay as they are, and
+> `7cdb8e8e` is the last commit that reproduces them all. [`fix_check/`](fix_check/) shows what
+> each fix changes on saved states. The regret tables below never counted the step past the budget,
+> so the third fix changes none of them. The spend table ("Where pKGFN spends its budget") does
+> count it: each run that passed the budget would lose its last step, at most 0.65 of an evaluation
+> per run in any group (single tracks, in (d)).
+
 > **Update (2026-12-27, PR 468's reuse arms).** Every EIFN evaluation here makes a new
 > composition and powder, which this problem doesn't reward, so PR 468 ran EIFN that prints on
 > powders it already has, on the 48 seeds and at equal spend. **About half of pKGFN's lead is
@@ -1352,7 +1372,8 @@ twice, in a folder under `/nobackup`, since home still refused writes:
   from 22:36 UTC.
 - **Resumed from the died logs**, 16494800 (tag `_long3`, at `f7dbcc5b`, 64 GB and the long
   array's 48 h cap), from 23:20 UTC. Each run repeats its died log's steps, then carries on
-  (`pkgfn_lpbf.py`'s `replay_log`, `step3 --replay-log`). Every step is a deterministic function
+  (`pkgfn_lpbf.py`'s `replay_log`, in [`pkgfn_replay.py`](pkgfn_replay.py) since 2027-01-02;
+  `step3 --replay-log`). Every step is a deterministic function
   of the seed and the steps before it, and the replay is the only change since `dca04b5` to the
   code the runs use. A repeated step computes the knowledge gradient of the logged group only
   (the groups before it still draw their candidates, which keeps the generator in step). It must
