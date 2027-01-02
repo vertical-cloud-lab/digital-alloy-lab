@@ -498,7 +498,7 @@
     "F0c": "after S2b, F0b"
    }
   },
-  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey (the plan)|low": {
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey, without Jacob|low": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-06",
@@ -522,7 +522,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey (the plan)|expected": {
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey, without Jacob|expected": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -546,7 +546,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey (the plan)|high": {
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey, without Jacob|high": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -570,7 +570,7 @@
     "F0c": "after S2b, F0b"
    }
   },
-  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + one more|low": {
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + Jacob (the plan)|low": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-06",
@@ -594,7 +594,79 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + one more|expected": {
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + Jacob (the plan)|expected": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-07",
+    "FT-0": "2027-01-07",
+    "FT-1": "2027-01-08"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-07",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-08",
+    "S2a": "2027-01-11",
+    "F0a": "2027-01-12",
+    "F0b": "2027-01-13"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + Jacob (the plan)|high": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-07",
+    "FT-0": "2027-01-08",
+    "FT-1": "2027-01-11"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-11",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-12",
+    "S2a": "2027-01-14",
+    "F0a": "2027-01-15"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0b": "not finished by Jan 15 (10 person-hours left)",
+    "F0c": "after S2b, F0b"
+   }
+  },
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + Jacob + one more|low": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-06",
+    "FT-0": "2027-01-07",
+    "FT-1": "2027-01-07"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-05",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-07",
+    "S2a": "2027-01-08",
+    "F0a": "2027-01-11",
+    "F0b": "2027-01-12"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + Jacob + one more|expected": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -618,7 +690,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + one more|high": {
+  "C: buy as out/cnc-compare.md says (the plan)|+ Audrey + Jacob + one more|high": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -642,7 +714,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: make every CNC piece from Jan 6|+ Audrey (the plan)|low": {
+  "C: make every CNC piece from Jan 6|+ Audrey + Jacob (the plan)|low": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-06",
@@ -666,7 +738,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: make every CNC piece from Jan 6|+ Audrey (the plan)|expected": {
+  "C: make every CNC piece from Jan 6|+ Audrey + Jacob (the plan)|expected": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -690,7 +762,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: make every CNC piece from Jan 6|+ Audrey (the plan)|high": {
+  "C: make every CNC piece from Jan 6|+ Audrey + Jacob (the plan)|high": {
    "finish": {
     "S1": "2027-01-07",
     "S2": "2027-01-08",
@@ -700,7 +772,7 @@
    "left_h": {},
    "assembly_done": {
     "S1a": "2027-01-05",
-    "S1r": "2026-12-28",
+    "S1r": "2026-12-22",
     "S1w": "2027-01-13",
     "F0g": "2027-01-04",
     "S1b": "2027-01-14"
@@ -714,7 +786,7 @@
     "F0c": "after S2b, F0b"
    }
   },
-  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day)|+ Audrey (the plan)|low": {
+  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Jacob there all day)|+ Audrey + Jacob (the plan)|low": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-06",
@@ -738,7 +810,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day)|+ Audrey (the plan)|expected": {
+  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Jacob there all day)|+ Audrey + Jacob (the plan)|expected": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -762,7 +834,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day)|+ Audrey (the plan)|high": {
+  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Jacob there all day)|+ Audrey + Jacob (the plan)|high": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -786,7 +858,79 @@
     "F0c": "after S2b, F0b"
    }
   },
-  "C: buy, if 350 EB takes in no packages Dec 19 - Jan 3|+ Audrey (the plan)|low": {
+  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day instead)|+ Audrey + Jacob (the plan)|low": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-06",
+    "FT-0": "2027-01-07",
+    "FT-1": "2027-01-07"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-05",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-07",
+    "S2a": "2027-01-08",
+    "F0a": "2027-01-11",
+    "F0b": "2027-01-12"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day instead)|+ Audrey + Jacob (the plan)|expected": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-07",
+    "FT-0": "2027-01-07",
+    "FT-1": "2027-01-07"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-07",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-08",
+    "S2a": "2027-01-11",
+    "F0a": "2027-01-12",
+    "F0b": "2027-01-13"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day instead)|+ Audrey + Jacob (the plan)|high": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-07",
+    "FT-0": "2027-01-08",
+    "FT-1": "2027-01-11"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-11",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-12",
+    "S2a": "2027-01-14",
+    "F0a": "2027-01-15"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0b": "not finished by Jan 15 (10 person-hours left)",
+    "F0c": "after S2b, F0b"
+   }
+  },
+  "C: buy, if 350 EB takes in no packages Dec 19 - Jan 3|+ Audrey + Jacob (the plan)|low": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-06",
@@ -810,7 +954,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy, if 350 EB takes in no packages Dec 19 - Jan 3|+ Audrey (the plan)|expected": {
+  "C: buy, if 350 EB takes in no packages Dec 19 - Jan 3|+ Audrey + Jacob (the plan)|expected": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -834,7 +978,7 @@
     "F0c": "after S2b"
    }
   },
-  "C: buy, if 350 EB takes in no packages Dec 19 - Jan 3|+ Audrey (the plan)|high": {
+  "C: buy, if 350 EB takes in no packages Dec 19 - Jan 3|+ Audrey + Jacob (the plan)|high": {
    "finish": {
     "S1": "2027-01-06",
     "S2": "2027-01-07",
@@ -858,7 +1002,79 @@
     "F0c": "after S2b, F0b"
    }
   },
-  "A: before the follow-up (117 EB open all break, all made here)|+ Audrey (the plan)|low": {
+  "C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed)|+ Audrey + Jacob (the plan)|low": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-06",
+    "FT-0": "2027-01-07",
+    "FT-1": "2027-01-07"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-05",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-07",
+    "S2a": "2027-01-08",
+    "F0a": "2027-01-11",
+    "F0b": "2027-01-12"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed)|+ Audrey + Jacob (the plan)|expected": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-07",
+    "FT-0": "2027-01-07",
+    "FT-1": "2027-01-07"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-07",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-08",
+    "S2a": "2027-01-11",
+    "F0a": "2027-01-12",
+    "F0b": "2027-01-13"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed)|+ Audrey + Jacob (the plan)|high": {
+   "finish": {
+    "S1": "2027-01-06",
+    "S2": "2027-01-07",
+    "FT-0": "2027-01-08",
+    "FT-1": "2027-01-08"
+   },
+   "left_h": {},
+   "assembly_done": {
+    "S1a": "2027-01-05",
+    "S1r": "2026-12-22",
+    "S1w": "2027-01-08",
+    "F0g": "2027-01-04",
+    "S1b": "2027-01-11",
+    "S2a": "2027-01-12",
+    "F0a": "2027-01-13",
+    "F0b": "2027-01-14"
+   },
+   "assembly_waits": {
+    "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
+    "S2b": "after S1c",
+    "F0c": "after S2b"
+   }
+  },
+  "A: before the follow-up (117 EB open all break, all made here)|+ Audrey + Jacob (the plan)|low": {
    "finish": {
     "S1": "2026-12-30",
     "S2": "2027-01-04",
@@ -868,7 +1084,7 @@
    "left_h": {},
    "assembly_done": {
     "S1a": "2027-01-05",
-    "S1r": "2026-12-28",
+    "S1r": "2026-12-22",
     "S1w": "2027-01-05",
     "F0g": "2027-01-04",
     "S1b": "2027-01-06",
@@ -882,17 +1098,17 @@
     "F0c": "after S2b"
    }
   },
-  "A: before the follow-up (117 EB open all break, all made here)|+ Audrey (the plan)|expected": {
+  "A: before the follow-up (117 EB open all break, all made here)|+ Audrey + Jacob (the plan)|expected": {
    "finish": {
     "S1": "2026-12-30",
     "S2": "2027-01-04",
     "FT-0": "2026-12-30",
-    "FT-1": "2027-01-06"
+    "FT-1": "2026-12-30"
    },
    "left_h": {},
    "assembly_done": {
     "S1a": "2027-01-05",
-    "S1r": "2027-01-04",
+    "S1r": "2026-12-29",
     "S1w": "2027-01-05",
     "F0g": "2027-01-04",
     "S1b": "2027-01-06",
@@ -906,35 +1122,36 @@
     "F0c": "after S2b"
    }
   },
-  "A: before the follow-up (117 EB open all break, all made here)|+ Audrey (the plan)|high": {
+  "A: before the follow-up (117 EB open all break, all made here)|+ Audrey + Jacob (the plan)|high": {
    "finish": {
     "S1": "2026-12-30",
     "S2": "2027-01-04",
-    "FT-0": "2027-01-06",
-    "FT-1": "2027-01-14"
+    "FT-0": "2027-01-05",
+    "FT-1": "2027-01-12"
    },
    "left_h": {},
    "assembly_done": {
-    "S1a": "2027-01-07",
-    "S1r": "2027-01-08",
-    "S1w": "2027-01-11",
-    "F0g": "2027-01-08",
-    "S1b": "2027-01-12",
-    "S2a": "2027-01-14",
-    "F0a": "2027-01-15"
+    "S1a": "2027-01-06",
+    "S1r": "2027-01-06",
+    "S1w": "2027-01-07",
+    "F0g": "2027-01-06",
+    "S1b": "2027-01-08",
+    "S2a": "2027-01-12",
+    "F0a": "2027-01-13",
+    "F0b": "2027-01-14"
    },
    "assembly_waits": {
     "S1c": "a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card), and the LSO's word on guide-laser work in CB 154",
     "S2b": "after S1c",
-    "F0b": "not finished by Jan 15 (10 person-hours left)",
-    "F0c": "after S2b, F0b"
+    "F0c": "after S2b"
    }
   }
  },
  "hours_by_person": {
-  "Chris": 45.0,
-  "Josh": 55.9,
-  "Audrey": 27.4,
+  "Chris": 45.8,
+  "Jacob": 6.8,
+  "Josh": 48.9,
+  "Audrey": 26.9,
   "Ronnie": 10.0
  },
  "hours_by_bucket": {
@@ -1078,5 +1295,5 @@
    7.1
   ]
  },
- "events": 96
+ "events": 106
 }
