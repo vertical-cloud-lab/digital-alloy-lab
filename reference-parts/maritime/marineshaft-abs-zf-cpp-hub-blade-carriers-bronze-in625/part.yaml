@@ -1,0 +1,201 @@
+slug: marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625
+part: 'Controllable-pitch propeller hub and blade carriers (ZF) of a chemical tanker: blade seal areas rebuilt with
+  bronze and carriers with Inconel 625 by laser cladding (ABS surveyor, 2022)'
+catalog_id: marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625
+generated_utc: '2026-12-18T15:31:40Z'
+fidelity:
+  grade: D
+  reason: S1 names the parts and the cladding but gives no size for the hub or the carriers; the only stated size,
+    the new coupling's 510 mm bore, sets the shaft diameter, and the hub is drawn with typical proportions (a plausible
+    shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'Powder laser cladding (DED): two layers of bronze on the hub''s blade seal areas and Inconel 625 on the
+  blade carriers; machined'
+material: NAB (C95800)
+sources:
+  S1:
+    title: MarineShaft Repaired Propeller Equipment for Chemical Tanker
+    org: Ship Technology (MarineShaft press release)
+    date: undated (images uploaded 2022-11)
+    url: https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/marineshaft-repaired-propeller-equipment/
+    license: copyrighted, cited only
+    used_for: 'a chemical tanker''s ZF controllable-pitch propeller: the shaft''s hydraulic coupling had rotated
+      and seized; a new coupling in 28Mn6, ''Ø750/510×650 mm''; the shaft cone''s damage MAG-welded under ABS rules,
+      heat treated and machined, NDT by FORCE Technology; ''We used laser cladding to rebuild the hub''s blade seal
+      areas to their original size. Two layers of bronze cladding was applied.''; ''The blade carriers were welded
+      up by laser cladding and machined to fit the new dimension of the hub. For this, we used Inconel 625 material.'';
+      blade feet and bolt areas machined clean; new sliding blocks from the maker; final measurements witnessed
+      by an ABS surveyor'
+  S2:
+    title: A chemical tanker incident required a new coupling and repair of the propeller equipment in a hurry
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2022-11-10'
+    url: https://cyprusshippingnews.com/2022/11/10/a-chemical-tanker-incident-required-a-new-coupling-and-repair-of-the-propeller-equipment-in-a-hurry/
+    license: copyrighted, cited only
+    used_for: 'the same case, dated: an unplanned docking at a Swedish shipyard; the new coupling made in 12 working
+      days; ''2 layers of bronze cladding was applied.''; ''For this, we used Inconel 625 material.''; ''LPI test
+      carried out accordingly'''
+dimensions:
+  shaft_d:
+    value: 510.0
+    unit: mm
+    source: 'S1 stated: the new shaft coupling is Ø750/510 x 650 mm, so the shaft is 510 mm where the coupling grips
+      it (used only to size the hub)'
+    uncertainty: +-0 (stated, coupling bore)
+  hub_d:
+    value: 1450.0
+    unit: mm
+    source: 'est.: about 2.8 times the shaft diameter, typical of controllable-pitch hubs'
+    uncertainty: +-25 %
+  hub_len:
+    value: 1500.0
+    unit: mm
+    source: 'est.: about equal to the hub diameter'
+    uncertainty: +-25 %
+  Z:
+    value: 4
+    unit: count
+    source: 'est.: four blades, the usual number on a controllable-pitch propeller (not stated)'
+    uncertainty: 3 to 5
+  port_d:
+    value: 700.0
+    unit: mm
+    source: 'est.: blade port, about 0.48 of the hub diameter'
+    uncertainty: +-20 %
+  seat_d:
+    value: 860.0
+    unit: mm
+    source: 'est.: machined seat around each port, the blade seal area that was clad'
+    uncertainty: +-20 %
+  seat_depth:
+    value: 35.0
+    unit: mm
+    source: 'est.: seat sunk below the hub''s crown'
+    uncertainty: +-50 %
+  wall:
+    value: 165.0
+    unit: mm
+    source: 'est.: hub wall around the central cavity (cavity radius 560 mm)'
+    uncertainty: +-30 %
+  fwd_d:
+    value: 1040.0
+    unit: mm
+    source: 'est.: forward face that bolts to the shaft flange, about 2 shaft diameters'
+    uncertainty: +-20 %
+  aft_d:
+    value: 900.0
+    unit: mm
+    source: 'est.: aft end where the hub cap fits'
+    uncertainty: +-25 %
+  carrier_d:
+    value: 690.0
+    unit: mm
+    source: 'est.: blade carrier, 5 mm radial clearance in the port'
+    uncertainty: +-20 %
+  carrier_t:
+    value: 130.0
+    unit: mm
+    source: 'est.: blade carrier from the seat down to the cavity'
+    uncertainty: +-30 %
+  n_bolts:
+    value: 8
+    unit: count
+    source: 'est.: blade bolts on each carrier'
+    uncertainty: 6 to 10
+  bolt_d:
+    value: 56.0
+    unit: mm
+    source: 'est.: blade bolt holes (about M52)'
+    uncertainty: +-20 %
+  bolt_circle:
+    value: 560.0
+    unit: mm
+    source: est.
+    uncertainty: +-15 %
+  pin_d:
+    value: 130.0
+    unit: mm
+    source: 'est.: crank pin that the crosshead''s sliding block drives'
+    uncertainty: +-30 %
+  pin_len:
+    value: 120.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  pin_offset:
+    value: 200.0
+    unit: mm
+    source: 'est.: crank pin''s offset from the blade axis'
+    uncertainty: +-30 %
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: 0.8 mm per layer, MarineShaft''s figure in other case notes (two bronze layers on the seal areas)'
+    uncertainty: +-0.3 mm
+plausible_features:
+- hub 1,450 mm across and 1,500 mm long, about 2.8 times the 510 mm shaft (not stated)
+- four blades (not stated), each port 700 mm with an 860 mm machined seat (the seal area)
+- a hollow hub with a 1,120 mm central cavity; the crosshead, sliding blocks, hub cap and blades are not drawn
+- blade carriers as 690 mm discs with eight bolt holes and a crank pin, set in the ports with 5 mm clearance
+- hub and carriers drawn in nickel-aluminum bronze (7.64 g/cm3); neither metal is stated
+pins_down:
+- a ZF controllable-pitch propeller on a chemical tanker (S1)
+- the hub's blade seal areas rebuilt with two layers of bronze, and the blade carriers with Inconel 625, by laser
+  cladding (S1)
+- the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); LPI test (S2); final measurements witnessed by an ABS
+  surveyor (S1)
+still_guessed:
+- every size of the hub and the carriers
+- the number of blades
+- the hub's and carriers' metals
+- where on the carriers the Inconel 625 went (S1 says they were machined to fit the hub's new size)
+model:
+  bbox_mm:
+  - 1500.0
+  - 1449.99
+  - 1449.98
+  volume_mm3: 1018773124.2
+  valid_solid: true
+  mass_g_in_original_material: 7783426.7
+  mass_g_in_AlSi10Mg: 2720124.2
+  stl_triangles: 12364
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0076
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1500.0
+      - 1449.99
+      height_mm: 1449.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0103
+      up_axis: z
+      footprint_dia_mm: 1801.3
+      height_mm: 1449.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0103
+      up_axis: z
+      footprint_dia_mm: 1801.3
+      height_mm: 1449.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0103
+  fine_features:
+  - 'smallest wall 0.36 mm at 0.0103 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.577 mm at 0.0103 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0103x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625.step
+  stl: marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625.stl
+  render: render.png
+notes: The same job made a new shaft coupling (28Mn6, machined), MAG-welded the propeller shaft's cone under ABS
+  rules, and fitted new sliding blocks from the maker (S1); none of those is additive, so they are not cataloged.
+section_suggestion: the hub is 1.45 m across; a full-size 11 mm slab through a seat's clad rim (bronze over the
+  hub metal, about 100 x 40 x 11 mm) fits T3

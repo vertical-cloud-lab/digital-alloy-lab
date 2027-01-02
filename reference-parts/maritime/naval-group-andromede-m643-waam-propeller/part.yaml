@@ -1,0 +1,188 @@
+slug: naval-group-andromede-m643-waam-propeller
+part: Five-blade propeller with WAAM-printed blades, French Navy minehunter Andromede (M643), Naval Group and Centrale
+  Nantes
+catalog_id: naval-group-andromede-m643-waam-propeller
+generated_utc: '2026-12-18T13:04:51Z'
+fidelity:
+  grade: C
+  reason: span, blade count and blade mass stated (S1); hub, palm, maximum chord and skew scaled from Naval Group
+    photos (S2); sections, pitch and thickness are a B-series blade of the stated mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED) blades on Yaskawa robot cells, machined; bolted to the hub
+material: NAB (C95800)
+sources:
+  S1:
+    title: Naval Group equips a French Navy ship with a 3D printed propeller
+    org: Naval Group
+    date: 2021-01
+    url: https://naval-group.com/en/presse/naval-group-equips-french-navy-ship-3d-printed-propeller
+    license: copyrighted, cited only
+    used_for: five blades of 200 kg, 2.5 m, WAAM, sea trials December 2020, in service January 2021
+  S2:
+    title: Naval Group Equips a French Navy Ship With a 3D Printed Propeller
+    org: Naval News
+    date: 2021-01
+    url: https://www.navalnews.com/naval-news/2021/01/naval-group-equips-a-french-navy-ship-with-a-3d-printed-propeller/
+    license: copyrighted, cited only
+    used_for: 'photo 1: the assembled propeller lifted at Andromede''s stern (span and hub scaled); photo 3: one
+      machined blade with its circular palm on a fixture (palm and outline scaled); photo 4: the propeller on its
+      shaft'
+  S3:
+    title: Naval Group prints first propeller for powering French warship
+    org: Defense News
+    date: '2021-01-13'
+    url: https://www.defensenews.com/global/europe/2021/01/13/naval-group-prints-first-propeller-for-powering-french-warship/
+    license: copyrighted, cited only
+    used_for: propeller about 1 t; Yaskawa robots
+  S4:
+    title: Largest metal 3D printed propeller certified by Bureau Veritas
+    org: The Maritime Executive
+    date: '2021'
+    url: https://www.maritime-executive.com/article/largest-metal-3d-printed-propeller-certified-by-bureau-veritas
+    license: copyrighted, cited only
+    used_for: Bureau Veritas qualification plan, witnessed manufacture and tests
+  S5:
+    title: The Wageningen Propeller Series (G. Kuiper)
+    org: MARIN
+    date: '1992'
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
+    license: copyrighted, cited only
+    used_for: chord distribution and section conventions (shape of its class)
+dimensions:
+  D:
+    value: 2500.0
+    unit: mm
+    source: 'S1, S2 (stated: 2.5 m span)'
+    uncertainty: +-25 mm
+  Z:
+    value: 5
+    unit: blades
+    source: 'S1 (stated: five blades)'
+    uncertainty: exact
+  blade_mass:
+    value: 200.0
+    unit: kg
+    source: S1 (stated; 220 kg in another report)
+    uncertainty: +-10 %
+  hub_d:
+    value: 600.0
+    unit: mm
+    source: S2 photo 1, scaled from the 2.5 m span (tip circle about 120 px, hub about 29 px)
+    uncertainty: +-120 mm
+  hub_len:
+    value: 750.0
+    unit: mm
+    source: 'est.: about 1.25 hub diameters, a bolted-blade (controllable-pitch) hub as in S2 photo 4'
+    uncertainty: +-200 mm
+  hub_wall:
+    value: 50.0
+    unit: mm
+    source: 'est.: hollow hub (not printed)'
+    uncertainty: +-20 mm
+  palm_d:
+    value: 320.0
+    unit: mm
+    source: S2 photo 3, scaled from the blade's radial length (950 mm over about 300 px; palm about 100 px)
+    uncertainty: +-60 mm
+  palm_t:
+    value: 50.0
+    unit: mm
+    source: 'est.: blade foot flange thickness'
+    uncertainty: +-15 mm
+  n_bolts:
+    value: 6
+    unit: bolts
+    source: 'est.: bolts through the palm (not visible in S2)'
+    uncertainty: +-2
+  bolt_d:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-8 mm
+  bar:
+    value: 0.74
+    unit: ''
+    source: 'S2 photo 3: maximum chord about 255 px = 810 mm, so BAR = 810 x 5 / (2.187 x 2500)'
+    uncertainty: +-0.1
+  pitch_ratio:
+    value: 1.0
+    unit: ''
+    source: 'est.: design pitch of a slow minehunter propeller (not published)'
+    uncertainty: +-0.3
+  skew:
+    value: 25.0
+    unit: deg
+    source: 'S2 photo 3: the blade outline leans toward one side (moderate skew, as on low-noise minehunter blades)'
+    uncertainty: +-10
+  t_root:
+    value: 85.0
+    unit: mm
+    source: 'est.: about 0.034 D at the root; with the palm this makes each blade about 200 kg in NAB (S1)'
+    uncertainty: +-20 mm
+  t_tip:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+plausible_features:
+- B-series chord distribution and circular-arc sections
+- constant pitch P/D 1.0
+- six palm bolts
+- hub length and taper (the real hub is the ship's existing controllable-pitch or built-up hub, not printed)
+- NAB as the alloy (the sources say only metal wire; Naval Group's 2018 demonstrator was aluminum bronze)
+pins_down:
+- 2.5 m, five printed blades of about 200 kg, about 1 t assembled, WAAM, Bureau Veritas certified, in service since
+  January 2021 (S1, S3, S4)
+- each blade is printed separately with a circular palm and bolted on (S2 photo 3)
+still_guessed:
+- pitch, rake and section thickness
+- palm bolt pattern
+- hub geometry
+model:
+  bbox_mm:
+  - 750.0
+  - 2563.239
+  - 2575.908
+  volume_mm3: 181191284.6
+  valid_solid: true
+  mass_g_in_original_material: 1384301.4
+  mass_g_in_AlSi10Mg: 483780.7
+  stl_triangles: 40942
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0147
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 2563.24
+      - 2575.91
+      height_mm: 750.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0131
+      up_axis: x
+      footprint_dia_mm: 2735.82
+      height_mm: 750.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0076
+      up_axis: x
+      footprint_dia_mm: 2735.82
+      height_mm: 750.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0147
+  fine_features:
+  - 'smallest wall 0.147 mm at 0.0147 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.441 mm at 0.0147 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0147x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: naval-group-andromede-m643-waam-propeller.step
+  stl: naval-group-andromede-m643-waam-propeller.stl
+  render: render.png
+section_suggestion: a 108 x 47 x 11 mm slab across the outer blade (trailing edge to leading edge at about 0.8 R)
+  fits T3 at full size

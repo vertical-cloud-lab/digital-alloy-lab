@@ -1,0 +1,17 @@
+1. (govindaraj2025characterisationofmarine pages 1-9): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+2. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+3. (horn2026committeeiv.2material pages 20-24): Agnes Marie Horn, Jean-David Caprace, Matthias Krause, Dora Tsiourva, Alessandro Caleo, Kunihiro Hamada, Mojtaba Mokhtari, Iraklis Lazakis, Stéphane Paboeuf, and Bernt Leira. Committee iv.2: material and fabrication technology. Lecture Notes in Mechanical Engineering, pages 851-964, Jan 2026. URL: https://doi.org/10.1007/978-981-95-2668-0\_8, doi:10.1007/978-981-95-2668-0\_8. This article has 0 citations and is from a peer-reviewed journal.
+
+4. (pal2018lowpressurecoldmetal pages 1-8): Madan Pal. Low-pressure cold metal spray coatings for repair and protection of marine components. Proceedings of the International Naval Engineering Conference and Exhibition (INEC), Oct 2018. URL: https://doi.org/10.24868/issn.2515-818x.2018.043, doi:10.24868/issn.2515-818x.2018.043. This article has 3 citations.
+
+5. (pal2018lowpressurecoldmetal pages 12-15): Madan Pal. Low-pressure cold metal spray coatings for repair and protection of marine components. Proceedings of the International Naval Engineering Conference and Exhibition (INEC), Oct 2018. URL: https://doi.org/10.24868/issn.2515-818x.2018.043, doi:10.24868/issn.2515-818x.2018.043. This article has 3 citations.
+
+6. (pal2018lowpressurecoldmetal pages 15-16): Madan Pal. Low-pressure cold metal spray coatings for repair and protection of marine components. Proceedings of the International Naval Engineering Conference and Exhibition (INEC), Oct 2018. URL: https://doi.org/10.24868/issn.2515-818x.2018.043, doi:10.24868/issn.2515-818x.2018.043. This article has 3 citations.
+
+7. (tang2026applicationofadditive pages 9-11): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+8. (tang2026applicationofadditive pages 11-12): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+9. (tang2026applicationofadditive pages 12-13): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.

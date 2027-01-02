@@ -1,0 +1,13 @@
+Context. A university lab is cataloging REAL metal additively manufactured (AM) parts in the maritime field (surface
+ships, the non-nuclear systems of submarines, offshore platforms and commercial shipping), to make CAD
+reconstructions from public information. Find SPECIFIC, NAMED metal AM parts (not coupons or generic capability
+claims) that were installed aboard, accepted for service, or put through qualification testing by these navies and
+coast guards: the Royal Navy and its Fleet Solid Support / Babcock / Project Vanguard work, the Royal Australian Navy
+(including SPEE3D cold spray parts and the HMAS ships), the Royal Canadian Navy, the Royal New Zealand Navy, the
+German Navy, the Italian Navy (Fincantieri), the Spanish Navy (Navantia), the Royal Netherlands Navy, the Norwegian
+and Danish navies, the Japan Maritime Self-Defense Force, the Republic of Korea Navy, the Indian Navy, the Republic of
+Singapore Navy and the US Coast Guard. For each part give: the ship or class, the system it serves, what it replaced,
+material grade, AM process and machine, every published dimension (diameter, length, pipe size, mass) and what a
+photo shows next to the part for scale, tests and approval, date, and the primary source URL or DOI. Give a table
+first, then a short paragraph per part. Skip anything marked CUI, distribution-limited, ITAR or export-controlled,
+skip naval nuclear propulsion, and skip polymer parts.

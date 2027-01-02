@@ -1,0 +1,30 @@
+{
+ "slug": "marotta-ddg102-mv286a-chilled-water-valve",
+ "piece": "flow-axis-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the flow axis at full size: both bores, the seat tube and partition, and the bowl and block walls of the IN625 body that replaced a sand-cast brass one; built flat, the bores print as open channels",
+ "extent_mm": [
+  108.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 20741.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -54,
+  "x1": 54,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -25,
+  "z1": 22
+ }
+}

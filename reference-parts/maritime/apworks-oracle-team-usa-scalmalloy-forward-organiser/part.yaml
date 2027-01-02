@@ -1,0 +1,127 @@
+slug: apworks-oracle-team-usa-scalmalloy-forward-organiser
+part: 'Forward organizer of the wing sail''s control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave
+  organizer, size est.)'
+catalog_id: apworks-oracle-team-usa-scalmalloy-forward-organiser
+generated_utc: '2026-12-18T16:22:42Z'
+fidelity:
+  grade: D
+  reason: S1 names the part, its system, its alloy and its 57 % weight saving, but gives no dimension; its photo
+    has nothing of known size. The form is a typical multi-sheave organizer.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (APWorks), Scalmalloy (S1)
+material: Scalmalloy
+sources:
+  S1:
+    title: Additively manufactured APWorks part goes on display at America's Cup exhibition
+    org: Metal AM
+    date: '2017-06-09'
+    url: https://www.metal-am.com/additively-manufactured-apworks-part-goes-display-americas-cup-exhibition/
+    license: copyrighted, cited only
+    used_for: a metal AM forward organizer made by APWorks for ORACLE TEAM USA, a highly complex part of the system
+      used to control a racing yacht's wing or sail; Scalmalloy; designed for AM, with much shorter production time
+      than machining; 57 % lighter than the conventional alternative; shown in the America's Cup exhibition at the
+      Mariners' Museum, Virginia; a photo with no scale
+dimensions:
+  n_sheaves:
+    value: 4
+    unit: count
+    source: 'est.: control lines led side by side'
+    uncertainty: +-2
+  sheave_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: sheave diameter'
+    uncertainty: +-12 mm
+  sheave_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: sheave slot width'
+    uncertainty: +-3 mm
+  cheek_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: cheeks between the sheaves'
+    uncertainty: +-1.5 mm
+  base_l:
+    value: 110.0
+    unit: mm
+    source: 'est.: base length along the deck'
+    uncertainty: +-30 mm
+  base_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  height:
+    value: 55.0
+    unit: mm
+    source: 'est.: cheek height to the axle''s top'
+    uncertainty: +-15 mm
+  axle_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: common sheave axle'
+    uncertainty: +-2 mm
+  bolt_d:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance for the base bolts'
+    uncertainty: +-1 mm
+plausible_features:
+- four 10 mm sheave slots between 4 mm cheeks on a 110 mm base
+- a common 8 mm axle and lightening holes
+pins_down:
+- a forward organizer in the system that controls ORACLE TEAM USA's wing sail, printed by APWorks in Scalmalloy,
+  57 % lighter than the conventional part (S1)
+still_guessed:
+- every dimension and the form
+- the number of sheaves
+model:
+  bbox_mm:
+  - 110.0
+  - 60.0
+  - 55.0
+  volume_mm3: 103151.6
+  valid_solid: true
+  mass_g_in_original_material: 275.4
+  mass_g_in_AlSi10Mg: 275.4
+  stl_triangles: 3860
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 110.0
+      - 60.0
+      height_mm: 55.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2727
+      up_axis: z
+      footprint_dia_mm: 121.12
+      height_mm: 55.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1886
+      up_axis: y
+      footprint_dia_mm: 110.29
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2727
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.273x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: apworks-oracle-team-usa-scalmalloy-forward-organiser.step
+  stl: apworks-oracle-team-usa-scalmalloy-forward-organiser.stl
+  render: render.png
+notes: Shown in the Mariners' Museum's America's Cup exhibition in 2017 (S1); S1 does not say whether it raced.
+  Scalmalloy is an Al-Mg-Sc alloy, so it is close to the lab's aluminum work.
+section_suggestion: 'none cut: a guessed shape (grade D); the base and cheeks'' lower part as an 11 mm slab (110
+  x 36 mm) would fit T3 at full size'

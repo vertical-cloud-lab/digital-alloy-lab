@@ -1,0 +1,35 @@
+1. (balz2020innozzleflowand pages 1-2): Reto Balz, Beat von Rotz, and David Sedarsky. In-nozzle flow and spray characteristics of large two-stroke marine diesel fuel injectors. Applied Thermal Engineering, 180:115809, Nov 2020. URL: https://doi.org/10.1016/j.applthermaleng.2020.115809, doi:10.1016/j.applthermaleng.2020.115809. This article has 27 citations and is from a highest quality peer-reviewed journal.
+
+2. (balz2021experimentalandnumerical pages 1-2): Reto Balz, Imre G. Nagy, German Weisser, and David Sedarsky. Experimental and numerical investigation of cavitation in marine diesel injectors. International Journal of Heat and Mass Transfer, 169:120933, Apr 2021. URL: https://doi.org/10.1016/j.ijheatmasstransfer.2021.120933, doi:10.1016/j.ijheatmasstransfer.2021.120933. This article has 44 citations and is from a domain leading peer-reviewed journal.
+
+3. (balz2021influenceofnozzle pages 2-3): R. Balz, G. Bernardasci, B. von Rotz, and D. Sedarsky. Influence of nozzle geometry on spray and combustion characteristics related to large two-stroke engine fuel injection systems. Fuel, 294:120455, Jun 2021. URL: https://doi.org/10.1016/j.fuel.2021.120455, doi:10.1016/j.fuel.2021.120455. This article has 36 citations and is from a domain leading peer-reviewed journal.
+
+4. (kim2021effectoffiller pages 8-10): Jae Won Kim, Jae-Deuk Kim, Joo-Yong Cheon, and Changwook Ji. Effect of filler metal type on microstructure and mechanical properties of fabricated nial bronze alloy using wire arc additive manufacturing system. Metals, 11:513, Mar 2021. URL: https://doi.org/10.3390/met11030513, doi:10.3390/met11030513. This article has 18 citations.
+
+5. (saeed2025investigationsoninnerb pages 26-30): M Saeed. Investigations on inner structures of the propeller blade referring additive manufacturing. Unknown journal, 2025.
+
+6. (saeed2025investigationsoninner pages 26-30): M Saeed. Investigations on inner structures of the propeller blade referring additive manufacturing. Unknown journal, 2025.
+
+7. (saeed2025investigationsoninnera pages 26-30): M Saeed. Investigations on inner structures of the propeller blade referring additive manufacturing. Unknown journal, 2025.
+
+8. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+9. (tang2026applicationofadditive pages 9-11): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+10. (remache2024towardssustainabilityin pages 10-11): Abel Remache, Modesto Pérez-Sánchez, Víctor Hugo Hidalgo, Helena M. Ramos, and Francisco-Javier Sánchez-Romero. Towards sustainability in hydraulic machinery manufacturing by 3d printing. Processes, 12:2664, Nov 2024. URL: https://doi.org/10.3390/pr12122664, doi:10.3390/pr12122664. This article has 15 citations.
+
+11. (ziołkowski2020possibleapplicationsof pages 13-16): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+12. (alnabulsi2021characterizationofsteel pages 40-44): Z Al-Nabulsi. Characterization of steel components printed using waam technology. Unknown journal, 2021.
+
+13. (τσακανικοσ2026προσθετικήκατασκευήμε pages 71-73): Π Τσακανίκος. Προσθετική κατασκευή με ηλεκτρικό τόξο (waam) σε εφαρμογές σύνθετης γεωμετρίας. Unknown journal, 2026.
+
+14. (τσακανικοσ2026προσθετικήκατασκευήμεa pages 71-73): Π Τσακανίκος. Προσθετική κατασκευή με ηλεκτρικό τόξο (waam) σε εφαρμογές σύνθετης γεωμετρίας. Unknown journal, 2026.
+
+15. (tang2026applicationofadditive pages 24-25): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+16. (tang2026applicationofadditive pages 12-13): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+17. (belova2017newtopower pages 4-7): O V Belova and M D Vulf. New to power equipment design approaches with additive manufacturing prospects. Journal of Physics: Conference Series, 891:012211, Oct 2017. URL: https://doi.org/10.1088/1742-6596/891/1/012211, doi:10.1088/1742-6596/891/1/012211. This article has 4 citations.
+
+18. (tang2026applicationofadditive pages 16-18): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.

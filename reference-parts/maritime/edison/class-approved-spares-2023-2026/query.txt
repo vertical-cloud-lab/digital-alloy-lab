@@ -1,0 +1,12 @@
+Context. A university lab is cataloging REAL metal additively manufactured (AM) parts for commercial ships and
+offshore units, to make CAD reconstructions from public information. Find SPECIFIC, NAMED metal AM parts (not coupons
+or capability claims) that a classification society certified, approved or witnessed in 2019-2026: DNV (DNV-ST-B203,
+AM Qualified Manufacturer), ABS, Lloyd's Register, Bureau Veritas, ClassNK, Korean Register, China Classification
+Society and RINA. Include spare parts for main and auxiliary engines (Wartsila, MAN Energy Solutions / Everllence,
+WinGD, Caterpillar MaK, mtu, HiMSEN), turbochargers, pumps (Alfa Laval Framo, Desmi), separators, valves, propellers
+and thrusters (Kongsberg, Schottel, Voith, Wartsila), deck machinery, and spare-part programs of shipowners and
+managers (Maersk, CMA CGM, Wilhelmsen, Thome, Anglo-Eastern, NYK, MOL, K Line, Hapag-Lloyd, Stolt, Seaspan) and
+offshore operators. For each part give the vessel or unit, system, what it replaced, material grade, AM process and
+machine, every published dimension and mass and what a photo shows for scale, tests and the society's role, date,
+and the primary source URL or DOI. Give a table first, then a paragraph per part. Skip anything marked CUI,
+distribution-limited, ITAR or export-controlled, and skip polymer parts.

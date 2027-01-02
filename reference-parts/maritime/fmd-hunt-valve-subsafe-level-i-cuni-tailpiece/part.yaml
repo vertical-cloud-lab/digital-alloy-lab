@@ -1,0 +1,171 @@
+slug: fmd-hunt-valve-subsafe-level-i-cuni-tailpiece
+part: 2-inch angled copper-nickel tailpiece with a square flange (Hunt Valve / Fairbanks Morse Defense, first AM
+  SUBSAFE Level I part)
+catalog_id: fmd-hunt-valve-subsafe-level-i-cuni-tailpiece
+generated_utc: '2026-12-18T09:22:05Z'
+fidelity:
+  grade: C
+  reason: Shape and proportions are read from one company graphic; the only scale is the stated 2-inch nominal size
+    taken as the spigot bore (about 83 px = 52.5 mm), so the sizes are good to about 25 %, not better. The inside
+    is not shown.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing of copper-nickel (process not stated), machined; SUBSAFE Level I (S1)
+material: CuNi 70/30 (C71500)
+sources:
+  S1:
+    title: Fairbanks Morse Defense ships first 3D-printed SUBSAFE Level I submarine part
+    org: 3DPrinting.com (relaying Fairbanks Morse Defense on LinkedIn, via MarineLink)
+    date: '2026-11-10'
+    url: https://3dprinting.com/news/fairbanks-morse-defense-ships-first-3d-printed-subsafe-level-i-submarine-part/
+    license: copyrighted, cited only
+    used_for: 2-inch angled tailpiece, copper-nickel, machined, square flange, replaces a casting; announcement
+      graphic (fairbanks-morse-defense-3d-printed-subsafe-level-i-part-1.webp, 800 x 800 px) for the shape
+dimensions:
+  bore:
+    value: 52.5
+    unit: mm
+    source: 'S1 photo: spigot bore about 83 px across, taken as the stated 2-inch nominal size (52.5 mm); the graphic
+      gives no other scale'
+    uncertainty: +-12 mm
+  spigot_od:
+    value: 105.0
+    unit: mm
+    source: 'S1 photo: spigot outer about 172 px, 2.07x the bore'
+    uncertainty: +-20 mm
+  spigot_h:
+    value: 25.0
+    unit: mm
+    source: 'S1 photo: spigot stands about 40 px above the raised ring'
+    uncertainty: +-8 mm
+  plate:
+    value: 175.0
+    unit: mm
+    source: 'S1 photo: square flange about 290 px along its top edge, reduced about 5 % for perspective'
+    uncertainty: +-35 mm
+  plate_t:
+    value: 24.0
+    unit: mm
+    source: 'S1 photo: flange edge about 35 px thick'
+    uncertainty: +-8 mm
+  corner_r:
+    value: 10.0
+    unit: mm
+    source: 'S1 photo: flange corners slightly rounded'
+    uncertainty: +-5 mm
+  ring_d:
+    value: 140.0
+    unit: mm
+    source: 'S1 photo: raised circular land on the flange face about 275 px across'
+    uncertainty: +-28 mm
+  ring_h:
+    value: 5.0
+    unit: mm
+    source: 'S1 photo: raised land is a few mm proud (shadow line)'
+    uncertainty: +-3 mm
+  hole_d:
+    value: 34.0
+    unit: mm
+    source: 'S1 photo: four corner holes about 55 px across'
+    uncertainty: +-8 mm
+  hole_pitch:
+    value: 130.0
+    unit: mm
+    source: 'S1 photo: holes sit about 1/8 of the side in from each edge'
+    uncertainty: +-25 mm
+  foot_d:
+    value: 165.0
+    unit: mm
+    source: 'S1 photo: round bottom flange about 310 px across, nearer the camera, reduced about 15 %'
+    uncertainty: +-35 mm
+  foot_t:
+    value: 25.0
+    unit: mm
+    source: 'S1 photo: round flange edge about 40 px thick'
+    uncertainty: +-8 mm
+  leg_d:
+    value: 46.0
+    unit: mm
+    source: 'S1 photo: each of the two parallel legs about 75 px wide'
+    uncertainty: +-12 mm
+  leg_gap:
+    value: 48.0
+    unit: mm
+    source: 'S1 photo: leg centers about 75 px apart'
+    uncertainty: +-15 mm
+  drop:
+    value: 95.0
+    unit: mm
+    source: 'S1 photo: legs span about 130 px between the flange underside and the foot top, foreshortened'
+    uncertainty: +-30 mm
+  offset:
+    value: 95.0
+    unit: mm
+    source: 'S1 photo: foot sits toward the camera under the flange, ''angled'' tailpiece; est. from the view'
+    uncertainty: +-40 mm
+  tap_d:
+    value: 8.0
+    unit: mm
+    source: 'S1 photo: small tapped holes on the flange face (two visible)'
+    uncertainty: +-3 mm
+plausible_features:
+- bore down the spigot and one slanted bore to the foot, enclosed by a neck that joins the two legs (the inside
+  and the space between the legs are not visible)
+- the leg and foot geometry past the view
+- CuNi 70/30 density as a stand-in (S1 says only copper-nickel)
+pins_down:
+- a square flange with four corner holes, a raised round land and a short spigot with a bore
+- an offset round flange below, joined by two parallel legs
+- machined copper-nickel, a replacement for a casting (S1)
+still_guessed:
+- every dimension (scale from the stated 2-inch size only)
+- the inside passage and the angle of the elbow
+- the exact alloy (70/30 or 90/10)
+model:
+  bbox_mm:
+  - 175.0
+  - 264.988
+  - 174.0
+  volume_mm3: 1615552.5
+  valid_solid: true
+  mass_g_in_original_material: 14443.0
+  mass_g_in_AlSi10Mg: 4313.5
+  stl_triangles: 2886
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0632
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 175.0
+      - 264.99
+      height_mm: 174.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0862
+      up_axis: z
+      footprint_dia_mm: 289.5
+      height_mm: 174.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0718
+      up_axis: z
+      footprint_dia_mm: 289.5
+      height_mm: 174.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0862
+  fine_features:
+  - 'smallest channel/hole 0.69 mm at 0.0862 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0862x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: fmd-hunt-valve-subsafe-level-i-cuni-tailpiece.step
+  stl: fmd-hunt-valve-subsafe-level-i-cuni-tailpiece.stl
+  render: render.png
+notes: 'Material: the source says only copper-nickel; 70/30 (C71500) is used as the density key and is an estimate.
+  The overall angle between the two flanges is a guess.'
+section_suggestion: a half section through the spigot and flange; for FT-1 the spigot with its raised land and one
+  corner hole, at full size, is a 105 mm round, so cut a 39 mm sector or print at 0.35x

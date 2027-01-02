@@ -1,0 +1,43 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, nickel and titanium alloys. To pick
+realistic test pieces, it is cataloging REAL maritime and naval parts (surface ships, the non-nuclear systems of
+submarines, offshore platforms and commercial shipping) that have been made by metal additive manufacturing: LPBF
+first but also DED (powder and wire, including WAAM, EBAM and laser-wire), cold spray, binder jetting and others. It
+will make CAD reconstructions of each from public geometry (papers, Navy and shipyard releases, DVIDS, class-society
+approvals, patents, company case studies, photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the navy / shipyard / OEM / shipowner / supplier, and the ship class, hull or platform it is on;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material (e.g. nickel-aluminum bronze, 70/30 or 90/10 copper-nickel, duplex or
+   super-duplex stainless, 316L, Inconel 625, Monel K-500, Ti-6Al-4V), and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. what it replaced (a casting, a forging, an obsolete spare) and the savings in lead time, cost or mass;
+6. performance requirements: seawater corrosion, pressure (e.g. submarine depth, piping class), temperature,
+   shock (e.g. MIL-S-901D), vibration, fatigue, cavitation and erosion;
+7. qualification and certification: NAVSEA technical warrant or approval (e.g. NAVSEA Technical Publication
+   T9074-AX-GIB-010/100), Level I / SUBSAFE status if public, class-society approval (ABS, DNV, Lloyd's Register,
+   Bureau Veritas, ClassNK, KR), standards used (e.g. ASTM F3184, F3187, AWS D20.1, ISO/ASTM 52900 series, DNV-ST-B203,
+   ABS Guide for Additive Manufacturing), test results (tensile, fatigue, corrosion, hydrostatic, shock), CT/NDE;
+8. status (development, tested, installed aboard for evaluation, approved, in service, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (NAVSEA, NAVSEA warfare centers, DVIDS and navy.mil releases, shipyard and OEM statements,
+class-society releases, journal and conference papers, patents). Say clearly when a number is not published. Skip
+anything marked CUI, distribution-limited, ITAR or export-controlled, and skip naval nuclear propulsion entirely
+(reactor plant and its propulsion steam plant). Be exhaustive: list as many distinct real parts as you can find, as
+a table first and then a short paragraph per part.
+
+Scope: navies and their shipyards. The US Navy (NAVSEA, NSWC Carderock, NSWC Philadelphia, NSWC Panama City,
+NUWC Keyport and Newport, the four public shipyards Norfolk, Portsmouth, Puget Sound and Pearl Harbor, regional
+maintenance centers, the submarine industrial base and its Additive Manufacturing Center of Excellence in Danville,
+Virginia, BlueForge Alliance, Huntington Ingalls Newport News and Ingalls, General Dynamics Electric Boat and Bath
+Iron Works, Austal USA, Fincantieri Marinette), metal printers installed aboard ships (e.g. USS Bataan, USS Essex,
+USS Kearsarge), US Coast Guard and Military Sealift Command; and other navies: Royal Navy (Babcock, BAE Systems),
+Royal Australian Navy (e.g. SPEE3D cold spray), Royal Netherlands Navy (RAMLAB), French Navy (Naval Group), German
+Navy (thyssenkrupp Marine Systems), Italian Navy (Fincantieri, Leonardo), Spanish Navy (Navantia), Royal Canadian
+Navy, Indian, Singapore, Korean and Japanese navies. Examples to check and go beyond: deck drains, drain strainer
+orifices, valve bodies and manifolds, pump impellers and casings, seawater strainers, heat-exchanger parts,
+handwheels, brackets, hatch and door parts, exhaust parts, sonar or antenna housings, obsolete castings replaced by
+printed parts, and the first printed parts installed on a destroyer, an amphibious ship, a littoral combat ship, a
+Virginia- or Columbia-class submarine's non-nuclear systems, a frigate, a minehunter or an auxiliary.

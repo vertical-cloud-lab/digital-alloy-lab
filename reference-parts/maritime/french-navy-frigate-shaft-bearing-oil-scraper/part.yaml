@@ -1,0 +1,170 @@
+slug: french-navy-frigate-shaft-bearing-oil-scraper
+part: Oil scraper for propeller shaft-line bearings of a French Navy frigate, LPBF aluminum (AddUp FormUp 350)
+catalog_id: french-navy-frigate-shaft-bearing-oil-scraper
+generated_utc: '2026-12-18T09:21:23Z'
+fidelity:
+  grade: C
+  reason: S2 states the part's size (127 x 110 mm) and mass (224 g); the profile is scaled from the original drawing
+    in S2 using the 127 mm flange as the scale (cross-checked by the drawing's own 10 mm callout and R 298.4); the
+    depth into the page is not drawn and is solved from the mass; end-wall and web details are read from a small
+    figure.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (AddUp FormUp 350), aluminum; reverse engineered from a scan and a 1990 manual drawing; printed at
+  AddUp Salon-de-Provence
+material: AlSi10Mg
+sources:
+  S1:
+    title: French Navy oil scraper case study
+    org: AddUp
+    date: '2023'
+    url: https://addupsolutions.com/applications/french-navy-scraper
+    license: copyrighted, cited only
+    used_for: aluminum LPBF scraper for propeller shaft-line bearings, replacing an out-of-stock cast-and-machined
+      part; +-0.4 mm; first test because it carries no critical stress (page refused this run's network; read through
+      S2)
+  S2:
+    title: Racleur - Marine, case study (PDF, French)
+    org: AddUp
+    date: 2022-06
+    url: https://addupsolutions.com/wp-content/uploads/2023/10/Oil-Scraper-Case-Study_French.pdf
+    license: copyrighted, cited only
+    used_for: 'states ''Dimensions : 127 x 110 mm'' and ''Poids : 224 g'' (aluminum); prints the original drawing
+      (side view with a 10 mm callout, R = 298.4, R 3 and ''surepaisseur de fonderie 5 mm'') and a photo of the
+      printed part with its build plate; FormUp 350; 1990 drawing; tolerance +-0.4 mm'
+dimensions:
+  flange_w:
+    value: 127.0
+    unit: mm
+    source: 'S2 stated ''Dimensions: 127 x 110 mm''; flange width in the drawing (840 px = scale reference)'
+    uncertainty: +-1 mm
+  body_w:
+    value: 110.0
+    unit: mm
+    source: 'S2 stated 110 mm; drawing: width between the outer walls (725 px at 6.6 px/mm)'
+    uncertainty: +-2 mm
+  flange_t:
+    value: 4.0
+    unit: mm
+    source: S2 drawing, scaled (26 px)
+    uncertainty: +-1 mm
+  height:
+    value: 62.0
+    unit: mm
+    source: 'S2 drawing, scaled: flange top to foot bottom (408 px); the 5 mm casting allowance below is not printed'
+    uncertainty: +-3 mm
+  wall:
+    value: 2.5
+    unit: mm
+    source: 'S2 drawing, scaled (15 px): thin end walls'
+    uncertainty: +-1 mm
+  web_t:
+    value: 3.0
+    unit: mm
+    source: 'S2 drawing, scaled: central web (two dashed lines 20 px apart)'
+    uncertainty: +-1 mm
+  web_bottom:
+    value: 46.0
+    unit: mm
+    source: 'S2 drawing, scaled (303 px): web runs from the flange down to the crown of the pad'
+    uncertainty: +-3 mm
+  arc_R:
+    value: 298.4
+    unit: mm
+    source: 'S2 drawing: ''R=298,4'' on the pad''s convex surface (the splash disc it follows)'
+    uncertainty: stated
+  arc_half:
+    value: 45.0
+    unit: mm
+    source: 'S2 drawing, scaled: half-width of the curved pad (about 585 px)'
+    uncertainty: +-3 mm
+  pad_bottom:
+    value: 60.0
+    unit: mm
+    source: S2 drawing, scaled (373 to 430 px below the pad crown plus the crown depth)
+    uncertainty: +-3 mm
+  foot_ext:
+    value: 5.0
+    unit: mm
+    source: 'S2 drawing, scaled: the pad''s feet reach beyond the arc'
+    uncertainty: +-2 mm
+  depth:
+    value: 38.4
+    unit: mm
+    source: solved from S2's stated 224 g in AlSi10Mg (the drawing is one side view; the depth into the page is
+      not shown)
+    uncertainty: +-40 %
+  fillet:
+    value: 3.0
+    unit: mm
+    source: 'S2 drawing: R 3 notes (not modeled as fillets)'
+    uncertainty: stated
+  tol:
+    value: 0.4
+    unit: mm
+    source: 'S2 text: tolerance +-0.4 mm'
+    uncertainty: stated
+plausible_features:
+- the depth (38 mm, from the mass)
+- which walls and ribs exist outside the one side view
+- AlSi10Mg as the alloy (S2 says aluminum)
+- the R 3 fillets are not modeled
+pins_down:
+- an oil scraper for the shaft-line bearings of a frigate, replacing a cast-and-machined original that was out of
+  stock (S1, S2)
+- LPBF on an AddUp FormUp 350 in aluminum, one piece, +-0.4 mm, 127 x 110 mm and 224 g (S2)
+- 'side-view profile of the original: a flat top flange 127 mm wide, a central web, thin end walls 110 mm apart
+  and a pad whose convex face has R = 298.4 mm (S2 drawing)'
+still_guessed:
+- the depth into the page (about 38 mm from the mass, +-40 %)
+- how the photo's V-shaped lower body relates to the drawing's pad
+- alloy grade
+- wall and web thickness to +-1 mm
+model:
+  bbox_mm:
+  - 127.0
+  - 38.4
+  - 62.0
+  volume_mm3: 83981.1
+  valid_solid: true
+  mass_g_in_original_material: 224.2
+  mass_g_in_AlSi10Mg: 224.2
+  stl_triangles: 124
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2865
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 127.0
+      - 62.0
+      height_mm: 38.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2652
+      up_axis: y
+      footprint_dia_mm: 134.99
+      height_mm: 38.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1568
+      up_axis: z
+      footprint_dia_mm: 132.68
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2865
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.286x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: french-navy-frigate-shaft-bearing-oil-scraper.step
+  stl: french-navy-frigate-shaft-bearing-oil-scraper.stl
+  render: render.png
+notes: Earlier versions of this folder drew a generic curved-blade scraper at grade D because the English page showed
+  no size. The French PDF states the size and mass.
+section_suggestion: a full-size 11 mm tall slice (127 mm cut to 108 mm) of the flange, web and pad fits T3; the
+  whole part fits T3 only at about 0.29x

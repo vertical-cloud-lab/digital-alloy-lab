@@ -1,0 +1,14 @@
+Context. A university lab is cataloging REAL metal additively manufactured (AM) parts used by the US Navy outside the
+naval nuclear propulsion program, to make CAD reconstructions from public information. Find SPECIFIC, NAMED metal AM
+parts (not coupons or capability claims) made or approved by: Naval Undersea Warfare Center Keyport and Newport, Naval
+Surface Warfare Center Carderock, Philadelphia, Port Hueneme, Panama City, Dahlgren, Crane and Indian Head; the four
+public shipyards (Norfolk, Portsmouth, Puget Sound, Pearl Harbor) and the regional maintenance centers (SWRMC,
+MARMC, FDRMC, SERMC); Military Sealift Command ships; the private yards Bath Iron Works, Ingalls, Austal USA,
+Fincantieri Marinette Marine; and suppliers such as Lincoln Electric, Hunt Valve, AML3D, ADDMAN, Sintavia (non-nuclear
+work only), Phillips Corporation, Xerox ElemX, SPEE3D, Meltio and Velo3D. Include parts printed aboard ships (e.g.
+USS Bataan, USS Essex, USS San Diego, USS Somerset, USS Kearsarge, carriers' AM labs) and expeditionary parts.
+For each part give the ship or system, what it replaced, material, process and machine, every published dimension and
+what a photo shows for scale, tests and approval route (NAVSEA risk tier, technical warrant holder), date, and the
+primary source URL (navy.mil, dvidshub.net, navsea.navy.mil preferred). Give a table first, then a paragraph per part.
+Skip anything marked CUI, distribution-limited, ITAR or export-controlled, skip naval nuclear propulsion, and skip
+polymer parts.

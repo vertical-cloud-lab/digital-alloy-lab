@@ -1,0 +1,148 @@
+slug: marineshaft-dnv-skandi-vega-anchor-handling-frame
+part: Anchor handling frame (about 55 t) of the anchor-handling vessel Skandi Vega, arms and bearing boss repaired
+  by laser cladding (DNV, 2025)
+catalog_id: marineshaft-dnv-skandi-vega-anchor-handling-frame
+generated_utc: '2026-12-18T17:32:56Z'
+fidelity:
+  grade: D
+  reason: S1 states the mass and which parts were clad but no size or shape, so a typical portal frame is drawn
+    with its plate thickness solved from the stated 55 t (a stated mass and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser cladding (DED) of damage on the starboard and port arms and the bearing boss; machined to original
+  dimensions
+material: HSLA steel
+sources:
+  S1:
+    title: 'Precision Engineering: MarineShaft''s expertise in heavy equipment repairs'
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2025-04-09'
+    url: https://cyprusshippingnews.com/2025/04/09/precision-engineering-marineshafts-expertise-in-heavy-equipment-repairs/
+    license: copyrighted, cited only
+    used_for: DOF vessel Skandi Vega, 'designed for deep-water anchor handling', docked at a Danish shipyard; 'In-house
+      repair of 55-tonne heavy Anchor Handling Frame'; delivered to the Hirtshals workshop in three truckloads;
+      laser cladding used 'for the repair and welding of damages to the STB and PS arms and for the repair of the
+      bearing boss'; machined back to original dimensions; 'the equipment was fully assembled, inspected, and class-approved
+      by DNV'. The same job machined three shark jaw cylinders (Ø1035 x about 2,580 mm) and six towing pin cylinders
+      (Ø530 x about 2,450 mm) on board (not additive)
+dimensions:
+  mass:
+    value: 55000.0
+    unit: kg
+    source: 'S1 stated: 55 t anchor handling frame'
+    uncertainty: +-5 %
+  W:
+    value: 9000.0
+    unit: mm
+    source: 'est.: distance between the arms'' centerlines, for a large anchor handler''s stern'
+    uncertainty: +-30 %
+  H:
+    value: 9000.0
+    unit: mm
+    source: 'est.: arm length from the hinge to the crossbeam''s top'
+    uncertainty: +-30 %
+  arm_w:
+    value: 900.0
+    unit: mm
+    source: 'est.: box arm, across the hinge axis'
+    uncertainty: +-30 %
+  arm_d:
+    value: 1000.0
+    unit: mm
+    source: 'est.: box arm, along the hinge axis'
+    uncertainty: +-30 %
+  beam_h:
+    value: 900.0
+    unit: mm
+    source: 'est.: box crossbeam height'
+    uncertainty: +-30 %
+  beam_d:
+    value: 800.0
+    unit: mm
+    source: 'est.: box crossbeam depth'
+    uncertainty: +-30 %
+  boss_d:
+    value: 1000.0
+    unit: mm
+    source: 'est.: hinge boss at each arm''s foot'
+    uncertainty: +-30 %
+  boss_len:
+    value: 1200.0
+    unit: mm
+    source: 'est.: boss length along the hinge axis'
+    uncertainty: +-30 %
+  bore:
+    value: 450.0
+    unit: mm
+    source: 'est.: hinge pin bore'
+    uncertainty: +-30 %
+  t:
+    value: 51.0
+    unit: mm
+    source: 'S1 mass: plate thickness of the box sections solved so the frame weighs 55 t; it stands for the plating
+      and internal stiffeners, which are not drawn'
+    uncertainty: +-40 %
+    note: filled in at build time
+plausible_features:
+- a portal of two 9 m box arms 9 m apart and a box crossbeam (not stated)
+- a 1,000 mm hinge boss with a 450 mm bore at each arm's foot
+- one plate thickness for every box wall, solved from the mass, standing for plating and stiffeners
+- the frame drawn in one piece; it came in three truckloads, so it is built in parts (S1)
+- steel drawn as HSLA steel (7.85 g/cm3); not stated
+pins_down:
+- a 55 t anchor handling frame of DOF's Skandi Vega (S1)
+- laser cladding of damage to the starboard and port arms and the bearing boss, machined to original dimensions
+  (S1)
+- assembled, inspected and class-approved by DNV (S1)
+still_guessed:
+- every size and the frame's layout
+- the cladding alloy and layers
+- where the damage was
+model:
+  bbox_mm:
+  - 10200.0
+  - 1000.0
+  - 9150.0
+  volume_mm3: 6976710138.0
+  valid_solid: true
+  mass_g_in_original_material: 54767174.6
+  mass_g_in_AlSi10Mg: 18627816.1
+  stl_triangles: 1072
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0051
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 10200.0
+      - 9150.0
+      height_mm: 1000.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0026
+      up_axis: y
+      footprint_dia_mm: 13592.96
+      height_mm: 1000.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0016
+      up_axis: z
+      footprint_dia_mm: 10248.77
+      height_mm: 9150.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0051
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0051x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-dnv-skandi-vega-anchor-handling-frame.step
+  stl: marineshaft-dnv-skandi-vega-anchor-handling-frame.stl
+  render: render.png
+notes: The arms (above their solid feet) and the crossbeam are hollow, so the model has three internal voids. The
+  same visit machined the vessel's shark jaw and towing pin cylinders on board, which is not additive.
+section_suggestion: a full-size 11 mm slab through the bearing boss's clad bore (cladding over the boss steel, about
+  100 x 49 x 11 mm) fits T3

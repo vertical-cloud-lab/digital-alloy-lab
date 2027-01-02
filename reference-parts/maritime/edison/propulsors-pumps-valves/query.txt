@@ -1,0 +1,41 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, nickel and titanium alloys. To pick
+realistic test pieces, it is cataloging REAL maritime and naval parts (surface ships, the non-nuclear systems of
+submarines, offshore platforms and commercial shipping) that have been made by metal additive manufacturing: LPBF
+first but also DED (powder and wire, including WAAM, EBAM and laser-wire), cold spray, binder jetting and others. It
+will make CAD reconstructions of each from public geometry (papers, Navy and shipyard releases, DVIDS, class-society
+approvals, patents, company case studies, photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the navy / shipyard / OEM / shipowner / supplier, and the ship class, hull or platform it is on;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material (e.g. nickel-aluminum bronze, 70/30 or 90/10 copper-nickel, duplex or
+   super-duplex stainless, 316L, Inconel 625, Monel K-500, Ti-6Al-4V), and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. what it replaced (a casting, a forging, an obsolete spare) and the savings in lead time, cost or mass;
+6. performance requirements: seawater corrosion, pressure (e.g. submarine depth, piping class), temperature,
+   shock (e.g. MIL-S-901D), vibration, fatigue, cavitation and erosion;
+7. qualification and certification: NAVSEA technical warrant or approval (e.g. NAVSEA Technical Publication
+   T9074-AX-GIB-010/100), Level I / SUBSAFE status if public, class-society approval (ABS, DNV, Lloyd's Register,
+   Bureau Veritas, ClassNK, KR), standards used (e.g. ASTM F3184, F3187, AWS D20.1, ISO/ASTM 52900 series, DNV-ST-B203,
+   ABS Guide for Additive Manufacturing), test results (tensile, fatigue, corrosion, hydrostatic, shock), CT/NDE;
+8. status (development, tested, installed aboard for evaluation, approved, in service, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (NAVSEA, NAVSEA warfare centers, DVIDS and navy.mil releases, shipyard and OEM statements,
+class-society releases, journal and conference papers, patents). Say clearly when a number is not published. Skip
+anything marked CUI, distribution-limited, ITAR or export-controlled, and skip naval nuclear propulsion entirely
+(reactor plant and its propulsion steam plant). Be exhaustive: list as many distinct real parts as you can find, as
+a table first and then a short paragraph per part.
+
+Scope: rotating and flow parts on ships, submarines (non-nuclear systems) and platforms: propellers and propeller
+blades (e.g. the Naval Group propeller for the French Navy minehunter Andromede, Damen/RAMLAB WAAMpeller, Nakashima,
+Kongsberg, Wartsila and Rolls-Royce Kamewa propeller and waterjet parts, Hydro-Quebec or other WAAM blade repairs),
+propeller hubs and boss caps, tunnel and azimuth thruster parts, waterjet impellers and stators, seawater, fire,
+ballast, bilge and cargo pump impellers, casings and wear rings, valve bodies, bonnets, discs, seats, trim and
+manifolds (gate, globe, ball, butterfly, check, relief and hydraulic manifolds), strainers and drains, heat
+exchangers and coolers (shell and tube, plate, printed-circuit), diesel and gas-turbine parts on ships (including
+marine versions of aero-derivative gas turbines such as the LM2500 and MT30 only where the printed part is
+marine-specific), steering gear and stabilizer parts, and deck machinery (winch, crane and mooring parts). Give the
+diameter, blade count, mass and pitch of propellers and impellers, and the size, pressure class and connection
+standard of valves and pump casings, where published.

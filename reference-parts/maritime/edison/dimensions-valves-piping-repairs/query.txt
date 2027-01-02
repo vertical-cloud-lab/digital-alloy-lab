@@ -1,0 +1,32 @@
+Context. A university lab is making CAD reconstructions of REAL metal additively manufactured (AM) maritime and naval
+parts from public information only. The parts below are reconstructed only from an envelope or a typical part of their
+class, because no dimension has been found yet (an earlier search covered other parts). For each part, find every
+published number that fixes its GEOMETRY, especially in papers, theses (including Naval Postgraduate School and
+university theses), conference proceedings (OTC, SNAME, ASNE, RINA, Cold Spray Action Team, OCEANS, Rapid.Tech,
+Formnext talks), project deliverables and patents (full text and figures, not only press releases): overall
+dimensions, diameter, height or length, wall or skin thickness, blade or vane count, hub diameter, pitch, chord, mass,
+bore and port sizes, pipe size (NPS/DN), pressure class, hole count and diameter, and any figure or photo with a scale
+bar, a ruler or a stated dimension that would let the shape be scaled. Give the source DOI or URL and the figure or
+table number for each number, quote the sentence, and say clearly when a number is not published. Also give the tests
+run and the approval route (class society, NAVSEA) where stated. Skip anything marked CUI, distribution-limited, ITAR or
+export-controlled, and skip naval nuclear propulsion.
+
+Parts:
+1. The US Navy's copper-nickel ship-service ball valve made by wire-arc AM: valve size (NPS), face-to-face length,
+   body wall thickness.
+2. MariLight 2 (Malin Marine Consultants and NMIS, Scotland): the topology-optimized DED-Arc tapping ring for a deck or
+   tank opening, hydrostatically tested with Lloyd's Register witnessing (2025-2026): ring outer and inner diameter,
+   thickness, lobe count, mass.
+3. Saipem and Vallourec's WAAM tee branch built up on the run pipe (OTC-35610-MS, 2025): run pipe and branch sizes,
+   wall thickness, pressure rating.
+4. Woodside's printed monoflange double block and bleed valve for the Goodwyn A platform: flange size and pressure
+   class, body dimensions, alloy.
+5. The reverse osmosis pump drive bushing made aboard USS Somerset (LPD 25) during RIMPAC 2024 on the Naval
+   Postgraduate School CAMRE hybrid metal printer: diameter, length, alloy.
+6. US Navy cold spray repairs: the hydraulic actuators of USS Wyoming (SSBN 742) and USS Seawolf (SSN 21) at Norfolk
+   Naval Shipyard, the dive plane operating rod of USS Virginia (SSN 774) at Portsmouth Naval Shipyard, the aluminum (6061) valve actuator bore repaired with Puget Sound Naval Shipyard (bore about 100 mm by
+   200 mm), and the rudder stock bearing journals of USS Essex (LHD 2): diameters, lengths, deposit thickness.
+7. The copper-nickel submarine parts printed for the US Navy's submarine industrial base: AML3D's tailpieces for
+   Virginia-class boats, the trim and drain valve tailpiece for USS Michigan (SSGN 727), the PL114 angle valve for USS
+   Pennsylvania (SSBN 735), and Portsmouth Naval Shipyard's welded copper-nickel flange for USS Washington (SSN 787):
+   pipe size (NPS), flange class, face-to-face length.

@@ -1,0 +1,151 @@
+slug: pnsy-ssn787-cuni-welded-flange
+part: 'Welded copper-nickel flange, USS Washington (SSN 787): typical NPS 4 Class 150 weld-neck flange (size est.)'
+catalog_id: pnsy-ssn787-cuni-welded-flange
+generated_utc: '2026-12-18T09:28:18Z'
+fidelity:
+  grade: D
+  reason: S1 names the part, the alloy family and the weld qualification but publishes no photo, size, pressure
+    class or system; the model is a standard B16.5 Class 150 NPS 4 weld-neck flange, a typical class size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated; the maritime base's center of excellence supplied it, S1)
+material: CuNi 90/10 (C70600)
+sources:
+  S1:
+    title: PNSY welds first-ever metal 3D-printed submarine component
+    org: Portsmouth Naval Shipyard via DVIDS
+    date: '2026-03-19'
+    url: https://www.dvidshub.net/news/560961/pnsy-welds-first-ever-metal-3d-printed-submarine-component
+    license: US-gov public domain
+    used_for: the part (additively manufactured copper-nickel flange), the weld qualification, installation date;
+      DVIDS image 9574668 shows only the submarine in dry dock
+  S2:
+    title: Navy removes bureaucratic barriers to accelerate 3D printing and sub production
+    org: US Navy (navy.mil)
+    date: '2026-08-21'
+    url: https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4580193/navy-removes-bureaucratic-barriers-to-accelerate-3d-printing-and-accelerate-sub/
+    license: US-gov public domain
+    used_for: printed metal parts in service aboard USS Washington; no geometry
+  S3:
+    title: ASME B16.5 Class 150 flange table and ASME B36.10 pipe OD (standard tables, as coded in _lib/marine_shapes.py)
+    org: ASME
+    date: n/a
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: flange OD, thickness, bolt circle, bolts and holes for NPS 4; pipe OD 114.3 mm
+dimensions:
+  nps:
+    value: 4.0
+    unit: in
+    source: 'est.: typical seawater branch size; S1 gives no size'
+    uncertainty: NPS 2-8
+  od:
+    value: 228.6
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 4 (a standard, not S1)
+    uncertainty: +-0 if the part follows B16.5
+  thick:
+    value: 23.9
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 4
+    uncertainty: +-0 if B16.5
+  bc:
+    value: 190.5
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 4
+    uncertainty: +-0 if B16.5
+  n_bolts:
+    value: 8
+    unit: '-'
+    source: S3 ASME B16.5 Cl 150, NPS 4
+    uncertainty: exact for the standard (the flange class is assumed)
+  hole:
+    value: 19.1
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 4
+    uncertainty: +-0 if B16.5
+  neck_od:
+    value: 114.3
+    unit: mm
+    source: S3 ASME B36.10 pipe OD, NPS 4
+    uncertainty: +-0
+  bore:
+    value: 101.6
+    unit: mm
+    source: 'est.: neck OD less two 6.35 mm walls (Sch 40-ish copper-nickel pipe)'
+    uncertainty: +-3 mm
+  hub_base:
+    value: 134.0
+    unit: mm
+    source: 'est.: B16.5 weld-neck hub diameter at the flange for NPS 4 is about 135 mm'
+    uncertainty: +-4 mm
+  hub_len:
+    value: 46.0
+    unit: mm
+    source: 'est.: B16.5 weld-neck length through hub for NPS 4 is about 70 mm overall (flange plus hub)'
+    uncertainty: +-6 mm
+  rf_d:
+    value: 157.2
+    unit: mm
+    source: S3 ASME B16.5 raised face OD for NPS 4
+    uncertainty: +-0
+plausible_features:
+- NPS 4 Class 150 (typical seawater branch; the real size is not given)
+- weld-neck form because the part was welded in (S1)
+- 90/10 copper-nickel (S1 says only 'copper-nickel'; 90/10 is the usual seawater piping grade)
+- hub and bore sizes
+pins_down:
+- a flange, welded into a piping run aboard USS Washington, installed 18 March 2026 (S1)
+- copper-nickel, made by metal AM, with a full weld qualification on the AM material (S1)
+still_guessed:
+- size, pressure class, bolt pattern and hub form
+- alloy grade
+- AM process and the system it serves
+model:
+  bbox_mm:
+  - 228.6
+  - 228.307
+  - 71.5
+  volume_mm3: 935317.6
+  valid_solid: true
+  mass_g_in_original_material: 8361.7
+  mass_g_in_AlSi10Mg: 2497.3
+  stl_triangles: 2314
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1538
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 228.6
+      - 228.31
+      height_mm: 71.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1566
+      up_axis: z
+      footprint_dia_mm: 228.6
+      height_mm: 71.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.091
+      up_axis: z
+      footprint_dia_mm: 228.6
+      height_mm: 71.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1566
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.157x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: pnsy-ssn787-cuni-welded-flange.step
+  stl: pnsy-ssn787-cuni-welded-flange.stl
+  render: render.png
+notes: A placeholder until a photo or drawing appears. Pressure class and size must come from the PNSY engineering
+  package, which is not public.
+section_suggestion: the whole flange (228.6 mm) is too wide for FT-1; a full-size 100 x 50 mm sector slice through
+  the flange, one bolt hole and the hub, 11 mm of its height, fits T3

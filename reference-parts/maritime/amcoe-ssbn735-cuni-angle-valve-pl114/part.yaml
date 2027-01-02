@@ -1,0 +1,161 @@
+slug: amcoe-ssbn735-cuni-angle-valve-pl114
+part: 'Copper-nickel angle valve body (PL114), USS Pennsylvania (SSBN 735): LPBF on an EOS M400 at the Navy''s AM
+  Center of Excellence'
+catalog_id: amcoe-ssbn735-cuni-angle-valve-pl114
+generated_utc: '2026-12-18T09:19:56Z'
+fidelity:
+  grade: D
+  reason: no photo, size or drawing is published (S1 is text only); a typical NPS 1-1/2 copper-nickel angle valve
+    body with B16.11 socket ends and a bolted bonnet is drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser powder bed fusion (EOS M400), machined (est.)
+material: CuNi 70/30 (C71500)
+sources:
+  S1:
+    title: AUSTAL USA Expands Advanced Technology Operations
+    org: Seapower Magazine (Navy League)
+    date: '2024-08-19'
+    url: https://seapowermagazine.org/austal-usa-expands-advanced-technology-operations/
+    license: copyrighted, cited only
+    used_for: copper-nickel angle valve (PL114), the AM CoE's 100th part, EOS M400 laser powder bed fusion, requested
+      by Puget Sound Naval Shipyard for USS Pennsylvania (SSBN 735); text only
+  S2:
+    title: ASME B16.11, Forged fittings, socket-welding and threaded (socket dimensions for NPS 1-1/2)
+    org: ASME
+    date: '2021'
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded
+    license: standard, cited only
+    used_for: socket bore and minimum socket depth for NPS 1-1/2
+dimensions:
+  nps_od:
+    value: 48.3
+    unit: mm
+    source: 'standard: NPS 1-1/2 pipe OD (assumed size; S1 gives none)'
+    uncertainty: size assumed
+  socket_d:
+    value: 49.0
+    unit: mm
+    source: 'S2: B16.11 socket bore for NPS 1-1/2 (48.3 mm pipe)'
+    uncertainty: +-0.3 mm
+  socket_depth:
+    value: 13.0
+    unit: mm
+    source: 'S2: B16.11 minimum socket depth for NPS 1-1/2'
+    uncertainty: min
+  port_od:
+    value: 70.0
+    unit: mm
+    source: 'est.: socket end OD with a 10 mm wall around the socket'
+    uncertainty: +-8 mm
+  bore:
+    value: 38.0
+    unit: mm
+    source: 'est.: NPS 1-1/2 Sch 80 bore'
+    uncertainty: +-4 mm
+  c_to_e:
+    value: 95.0
+    unit: mm
+    source: 'est.: center to end of a small angle valve, both ports'
+    uncertainty: +-15 mm
+  body_d:
+    value: 105.0
+    unit: mm
+    source: 'est.: round body around the seat and disc chamber'
+    uncertainty: +-15 mm
+  bonnet_flange_d:
+    value: 120.0
+    unit: mm
+    source: 'est.: bonnet flange for six 1/2 in studs'
+    uncertainty: +-15 mm
+  bonnet_flange_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: bonnet flange thickness'
+    uncertainty: +-4 mm
+  bonnet_bore:
+    value: 62.0
+    unit: mm
+    source: 'est.: bonnet bore for the disc and its guide'
+    uncertainty: +-8 mm
+  seat_d:
+    value: 38.0
+    unit: mm
+    source: 'est.: full-port seat for NPS 1-1/2'
+    uncertainty: +-5 mm
+  n_studs:
+    value: 6
+    unit: studs
+    source: 'est.: six studs on the bonnet flange'
+    uncertainty: +-2
+  stud_tap:
+    value: 10.7
+    unit: mm
+    source: 'est.: tap drill for 1/2 in studs'
+    uncertainty: +-1 mm
+  wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: LPBF CuNi body wall after machining'
+    uncertainty: +-3 mm
+plausible_features:
+- NPS 1-1/2 size and socket ends (B16.11)
+- round body, inlet from below and outlet to the side, seat partition and disc chamber
+- six tapped stud holes for a bolted bonnet
+- '70/30 CuNi (S1: copper-nickel)'
+pins_down:
+- an angle valve in copper-nickel, printed by laser powder bed fusion on an EOS M400 (S1)
+- for USS Pennsylvania (SSBN 735), requested by Puget Sound Naval Shipyard; the center's 100th part (S1)
+still_guessed:
+- every dimension
+- end connections
+- bonnet and trim
+- the system it serves
+model:
+  bbox_mm:
+  - 154.975
+  - 119.988
+  - 151.0
+  volume_mm3: 758280.2
+  valid_solid: true
+  mass_g_in_original_material: 6779.0
+  mass_g_in_AlSi10Mg: 2024.6
+  stl_triangles: 8746
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0917
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 154.98
+      - 151.0
+      height_mm: 119.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.125
+      up_axis: y
+      footprint_dia_mm: 192.36
+      height_mm: 119.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1081
+      up_axis: y
+      footprint_dia_mm: 192.36
+      height_mm: 119.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.125
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.125x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: amcoe-ssbn735-cuni-angle-valve-pl114.step
+  stl: amcoe-ssbn735-cuni-angle-valve-pl114.stl
+  render: render.png
+notes: Only the type (angle valve), alloy family, machine, boat and requester are published. The system is not named;
+  the part is kept because nothing in the source ties it to the reactor or propulsion plant (as for the CVN 80 manifold).
+section_suggestion: an 11 mm slab through both port axes (108 x 47 mm around the seat and the elbow of the flow
+  path) fits T3 at full size

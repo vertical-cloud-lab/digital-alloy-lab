@@ -1,0 +1,40 @@
+Context. A university lab is making CAD reconstructions of REAL metal additively manufactured (AM) maritime and naval
+parts from public information only. These parts are currently reconstructed only from an envelope or a typical part
+of their class, because no dimension has been found. For each part below, find every published number that fixes its
+GEOMETRY, especially in papers, theses, conference proceedings, project deliverables and patents (full text and
+figures, not only press releases): overall dimensions, diameter, height or length, wall or skin thickness, blade count,
+hub diameter, pitch, chord, mass, bore and port sizes, pipe size (NPS/DN), and any figure or photo with a scale bar or
+a stated dimension that would let the shape be scaled. Give the source DOI or URL and the figure or table number for
+each number, quote the sentence, and say clearly when a number is not published. Also give the tests run and the
+approval route (class society, NAVSEA) where stated. Skip anything marked CUI, distribution-limited, ITAR or
+export-controlled, and skip naval nuclear propulsion.
+
+Parts:
+1. RAMSSES (EU Horizon 2020) hollow WAAM propeller blades by Naval Group and Centrale Nantes: the 1 m high one-third
+   scale blade and the 1.5 m high half-scale blade of a 7.5 m container-ship propeller (wall thickness, chord, mass).
+2. Naval Group and Centrale Nantes 2018 full-scale WAAM propeller blade demonstrator in a copper-aluminum alloy (over
+   300 kg): blade height, chord, propeller diameter.
+3. Kongsberg Maritime's selective-laser-melted hollow thruster propeller blade with an internal titanium honeycomb.
+4. Kongsberg Maritime / Fleximan waterjet impeller in duplex 2205 by laser metal deposition; and Fleximan's
+   aluminum-bronze propeller blade by directed energy deposition.
+5. The UK D.E.E.P. project's WAAM nickel-aluminum-bronze propeller blade section.
+6. Velo3D's CuNi30 low-noise propeller with a honeycomb interior for an underwater vehicle.
+7. AML3D's WAAM inert-gas fan impeller for Wilhelmsen; Mencast Marine's WAAM bronze propeller certified by Lloyd's
+   Register and ABS (diameter, blade count).
+8. The Spanish Navy frigate Canarias (F86) journal bearing relined with Babbitt by directed energy deposition (bore,
+   length).
+9. The NAVSEA-approved metal bilge strainer for attack submarines (2023): bowl diameter, hole size and pattern, alloy.
+10. Samsung Heavy Industries and InssTek's bimetallic (316L body with IN625 lining) cryogenic valve, DNV-verified:
+    valve size (DN), face-to-face length.
+11. IMI's printed nickel-alloy DRAG multi-stage disk stack for anti-surge valves at TotalEnergies EP Denmark: disk
+    diameter, number of stages, valve size.
+12. RAMEN Valves' Ti-6Al-4V control valve made by electron beam melting for seawater service: valve size.
+13. The duplex 2205 bolt made by wire-laser DED for offshore use (paper on its tests): bolt diameter and length.
+14. Republic of Korea Navy repairs by DED: the clutch lock ring of a Gwanggaeto-class destroyer's diesel engine and
+    the main shaft of a reduction gear (diameters, lengths).
+15. The Kongsberg crank disk printed in Inconel 718 by LPBF (Aidro, EOS M290) and the crankpin in S700 by WAAM, case
+    studies of the DNV GL oil and gas AM joint industry project (2019-2020).
+16. The parts printed for ConocoPhillips' tanker Polar Endeavour and approved by ABS (2021): the boiler fuel pump gear
+    set and gear shaft, the fresh-water generator ejector nozzle and the MSD pump flexible coupling.
+17. Aker Solutions' printed tubing hanger protector for Aker BP (13 kg of powder against 227 kg forged).
+18. Zvezdochka shipyard's WAAM blanks for azimuth thruster parts (Russia, 2024).

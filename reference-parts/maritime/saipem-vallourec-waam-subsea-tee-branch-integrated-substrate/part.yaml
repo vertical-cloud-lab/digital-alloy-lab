@@ -1,0 +1,132 @@
+slug: saipem-vallourec-waam-subsea-tee-branch-integrated-substrate
+part: WAAM tee branch with integrated substrate for a subsea pipeline (Saipem, printed by Vallourec)
+catalog_id: saipem-vallourec-waam-subsea-tee-branch-integrated-substrate
+generated_utc: '2026-12-18T09:25:11Z'
+fidelity:
+  grade: D
+  reason: 'the abstract (S1) describes the component in words only: no size, alloy or image is published there,
+    so a typical subsea tee is drawn, with the square WAAM base it names.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire arc DED) onto a seamless base pipe, then machined
+material: HSLA steel
+sources:
+  S1:
+    title: Wire Arc Additive Manufacturing (WAAM) Component with Integrated Substrate for Subsea Tee Branch Application
+      (Caron et al., Saipem and Vallourec, OTC-35610-MS)
+    org: Offshore Technology Conference
+    date: '2025-04-28'
+    url: https://doi.org/10.4043/35610-MS
+    license: abstract read through OpenAlex (W4409856024); paper not read
+    used_for: 'text: WAAM branch on a seamless base pipe used as the substrate, a novel square base design, machining
+      for LPI and UT, destructive tests (chemistry, tensile, hardness, Charpy, macro and micro, porosity, bend),
+      qualified to the contractor''s requirements under DNV-ST-B203'
+  S2:
+    title: Wire Arc Additive Manufacturing for Subsea Components - The First of a Kind 3D Printed Subsea Flange
+      (OTC-32364-MS)
+    org: Offshore Technology Conference
+    date: '2023-04-24'
+    url: https://doi.org/10.4043/32364-MS
+    license: abstract read through OpenAlex (W4366777536)
+    used_for: the same program's first part, in an ASTM A694 F65-equivalent grade
+dimensions:
+  run_od:
+    value: 323.9
+    unit: mm
+    source: 'est.: 12 in run pipe (no size published, S1)'
+    uncertainty: +-40 %
+  run_wt:
+    value: 25.0
+    unit: mm
+    source: 'est.: run pipe wall'
+    uncertainty: +-40 %
+  run_l:
+    value: 700.0
+    unit: mm
+    source: 'est.: run length'
+    uncertainty: +-40 %
+  base_w:
+    value: 300.0
+    unit: mm
+    source: 'est.: side of the square WAAM base on the pipe (S1 names a square base design; size not published)'
+    uncertainty: +-40 %
+  base_h:
+    value: 60.0
+    unit: mm
+    source: 'est.: height of the square base above the pipe crown'
+    uncertainty: +-40 %
+  br_od:
+    value: 219.1
+    unit: mm
+    source: 'est.: 8 in branch outlet'
+    uncertainty: +-40 %
+  br_wt:
+    value: 25.0
+    unit: mm
+    source: 'est.: branch wall'
+    uncertainty: +-40 %
+  br_h:
+    value: 220.0
+    unit: mm
+    source: 'est.: branch height above the pipe crown'
+    uncertainty: +-40 %
+plausible_features:
+- a 12 in run pipe with an 8 in branch
+- the square base's size and height
+- pipeline steel as the alloy (S2's grade)
+pins_down:
+- a WAAM branch deposited on a seamless base pipe that serves as the substrate, with a square base so the interface
+  between the pipe and the deposit can be inspected (S1)
+- machined for LPI and UT, which found no defect, then destructively tested in the WAAM region and across the interface;
+  it globally met the contractor's specification and was qualified to it under DNV-ST-B203 (S1)
+still_guessed:
+- every dimension
+- the alloy
+- the branch's shape above the base
+model:
+  bbox_mm:
+  - 700.0
+  - 323.9
+  - 543.801
+  volume_mm3: 24602415.2
+  valid_solid: true
+  mass_g_in_original_material: 193129.0
+  mass_g_in_AlSi10Mg: 65688.4
+  stl_triangles: 1576
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.034
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 700.0
+      - 543.8
+      height_mm: 323.9
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.046
+      up_axis: y
+      footprint_dia_mm: 778.47
+      height_mm: 323.9
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.027
+      up_axis: z
+      footprint_dia_mm: 771.3
+      height_mm: 543.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.046
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.046x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: saipem-vallourec-waam-subsea-tee-branch-integrated-substrate.step
+  stl: saipem-vallourec-waam-subsea-tee-branch-integrated-substrate.stl
+  render: render.png
+notes: Second part of Saipem's WAAM program after the 11 in API 6A flange (cataloged separately).
+section_suggestion: far larger than FT-1; an 11 mm slab across the square base and branch wall at full size would
+  show the deposit-to-pipe interface the qualification inspected

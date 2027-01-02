@@ -1,0 +1,30 @@
+{
+ "slug": "rimpac2026-asterix-al-bronze-junction-box-cover",
+ "piece": "radial-slab-ear-64x24",
+ "scale": 1.0,
+ "tests": "an 11 mm radial slab at full size from just past the axis out through an ear: the domed top and the bowl under it, the gasket seat and the M8 bolt hole of the aluminum bronze lid installed on MV Asterix at RIMPAC 2026 (grade C), printed on its cut face",
+ "extent_mm": [
+  63.0,
+  11.0,
+  24.0
+ ],
+ "volume_mm3": 3680.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -2,
+  "x1": 62,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -1,
+  "z1": 25
+ }
+}

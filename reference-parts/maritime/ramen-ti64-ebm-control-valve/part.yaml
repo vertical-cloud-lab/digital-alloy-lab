@@ -1,0 +1,120 @@
+slug: ramen-ti64-ebm-control-valve
+part: Ramen Valves Ti-6Al-4V (Grade 5) control valve with a printed body, seawater service (EBM)
+catalog_id: ramen-ti64-ebm-control-valve
+generated_utc: '2026-12-18T09:28:23Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the alloy, the process and the service (seawater); no dimension or photo, so the valve is
+    a generic DN50 flanged globe control valve.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting) among the processes used
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Review of additive manufacturing in marine and offshore applications (Metals 16:596)
+    org: MDPI Metals
+    date: 2026-05
+    url: https://doi.org/10.3390/met16060596
+    license: CC BY 4.0
+    used_for: Ramen Valves Grade 5 titanium control valves by EBM, for seawater resistance
+  S2:
+    title: Edison Scientific search summary (this repo)
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: edison/propulsors-pumps-valves/answer.md
+    license: search summary (this repo)
+    used_for: table row 13
+dimensions:
+  nps:
+    value: 2.0
+    unit: NPS
+    source: 'est.: NPS 2 (DN50), a usual size for seawater control valves; no size published'
+    uncertainty: +-60 %
+  ftf:
+    value: 203.0
+    unit: mm
+    source: ASME B16.10 face-to-face, Class 150 flanged globe valve NPS 2
+    uncertainty: +-10 %
+  wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: titanium body wall, thinner than steel for the same pressure class'
+    uncertainty: +-30 %
+  yoke_h:
+    value: 150.0
+    unit: mm
+    source: 'est.: yoke height above the bonnet flange'
+    uncertainty: +-30 %
+  col_d:
+    value: 18.0
+    unit: mm
+    source: 'est.: yoke column diameter'
+    uncertainty: +-30 %
+  top_d:
+    value: 110.0
+    unit: mm
+    source: 'est.: actuator mounting plate diameter'
+    uncertainty: +-30 %
+  stem_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: valve stem (not part of the printed body, drawn for context)'
+    uncertainty: +-30 %
+plausible_features:
+- NPS 2 Class 150 flanged globe body
+- two-column yoke and actuator plate
+- wall thickness
+pins_down:
+- Grade 5 titanium control valves with printed bodies, EBM, for seawater resistance (S1)
+still_guessed:
+- size, type and flange class
+- which parts are printed (body or also bonnet and trim)
+- internal flow path
+model:
+  bbox_mm:
+  - 203.0
+  - 152.379
+  - 333.173
+  volume_mm3: 1361703.2
+  valid_solid: true
+  mass_g_in_original_material: 6032.3
+  mass_g_in_AlSi10Mg: 3635.7
+  stl_triangles: 15856
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0722
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 203.0
+      - 333.17
+      height_mm: 152.38
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0963
+      up_axis: y
+      footprint_dia_mm: 371.64
+      height_mm: 152.38
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0608
+      up_axis: x
+      footprint_dia_mm: 342.25
+      height_mm: 203.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0963
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0963x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ramen-ti64-ebm-control-valve.step
+  stl: ramen-ti64-ebm-control-valve.stl
+  render: render.png
+notes: FT-1's laser powder bed is not EBM; the part is for the form and the thin Ti wall only.
+section_suggestion: an 11 mm slice through the body wall and one flange (about 80 mm wide at 0.6x) on T3, or the
+  whole body at 0.09x on D40

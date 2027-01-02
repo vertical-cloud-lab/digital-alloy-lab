@@ -1,0 +1,30 @@
+{
+ "slug": "lhd5-dbac-sprayer-plate",
+ "piece": "horn-gallery-slice-108x47",
+ "scale": 1.0,
+ "tests": "one horn and half the bar at full size, 11 mm thick around the 5 mm oil gallery, the 4 mm horn passage and the 2 mm jets: tests whether LPBF can make the passages the crew had to drill in stainless aboard",
+ "extent_mm": [
+  108.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 39975.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -30.5,
+  "x1": 77.5,
+  "y0": 0,
+  "y1": 47,
+  "z0": 0.5,
+  "z1": 11.5
+ }
+}

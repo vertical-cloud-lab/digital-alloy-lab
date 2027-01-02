@@ -1,0 +1,33 @@
+1. (navrotsky2025gasturbinesperformance pages 4-5): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+2. (navrotsky2025gasturbinesperformance pages 7-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+3. (navrotsky2025gasturbinesperformance pages 9-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+4. (navrotsky2025gasturbinesperformance pages 5-7): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+5. (runyon2021additivemanufactureanda pages 6-8): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+6. (navrotsky2025gasturbinesperformance pages 1-2): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+7. (runyon2021additivemanufactureand pages 6-8): J Runyon, I Psomoglou, R Kahraman, and A Jones. Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility. Unknown journal, 2021.
+
+8. (godec2022applicationsofam pages 224-227): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+9. (godec2022applicationsofam pages 227-235): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+10. (vafadar2021advancesinmetal pages 12-14): Ana Vafadar, Ferdinando Guzzomi, Alexander Rassau, and Kevin Hayward. Advances in metal additive manufacturing: a review of common processes, industrial applications, and current challenges. Applied Sciences, 11:1213, Jan 2021. URL: https://doi.org/10.3390/app11031213, doi:10.3390/app11031213. This article has 1210 citations.
+
+11. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+12. (tang2026applicationofadditive pages 23-24): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+13. (omiyale2020additivemanufacturingin pages 3-7): BO Omiyale and PK Farayibi. Additive manufacturing in the oil and gas industries: a review. Unknown journal, 2020.
+
+14. (jin2025researchandapplications pages 1-2): Xiang Jin, Jubao Liu, Wei Fan, Mingyuan Sun, Zhongmin Xiao, Zongheng Fan, Ming Yang, and Liming Yao. Research and applications of additive manufacturing in oil and gas extraction and gathering engineering. Materials, Jul 2025. URL: https://doi.org/10.3390/ma18143353, doi:10.3390/ma18143353. This article has 17 citations.
+
+15. (ziołkowski2020possibleapplicationsof pages 16-19): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+16. (ziołkowski2020possibleapplicationsof pages 19-21): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+17. (horn2026committeeiv.2material pages 81-84): Agnes Marie Horn, Jean-David Caprace, Matthias Krause, Dora Tsiourva, Alessandro Caleo, Kunihiro Hamada, Mojtaba Mokhtari, Iraklis Lazakis, Stéphane Paboeuf, and Bernt Leira. Committee iv.2: material and fabrication technology. Lecture Notes in Mechanical Engineering, pages 851-964, Jan 2026. URL: https://doi.org/10.1007/978-981-95-2668-0\_8, doi:10.1007/978-981-95-2668-0\_8. This article has 0 citations and is from a peer-reviewed journal.

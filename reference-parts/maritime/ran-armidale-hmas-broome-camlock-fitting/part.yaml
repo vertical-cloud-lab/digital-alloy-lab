@@ -1,0 +1,213 @@
+slug: ran-armidale-hmas-broome-camlock-fitting
+part: 50 mm Type C camlock hose fitting (RAN Armidale-class patrol boat), cold spray 6061 aluminum (SPEE3D)
+catalog_id: ran-armidale-hmas-broome-camlock-fitting
+generated_utc: '2026-12-18T09:24:37Z'
+fidelity:
+  grade: C
+  reason: 'a photo of this printed fitting (S3, held in a hand) is scaled from the standard 2 in Type C hose-shank
+    OD (S2: 52.4 mm = 292 px) and cross-checked against the standard across-closed-arms width (S2: 100.0 mm; photo
+    100.5 mm); body, cone, neck, grooved shank, ears and arms follow the photo. Not B: the dimension table is for
+    the standard cast coupler, not a drawing of this part, and the printed body differs in form (rib gussets, separate
+    machined shank). Socket, bore and wall are estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray (SPEE3D supersonic deposition) of 6061 aluminum, machined to the thread-free cam-and-groove
+  form
+material: Al 6061
+sources:
+  S1:
+    title: Camlock fitting (RAN Armidale-class patrol boat)
+    org: SPEE3D
+    date: '2021'
+    url: https://www.spee3d.com/case_study/camlock-fitting/
+    license: copyrighted, cited only
+    used_for: 50 mm Type C camlock, 6061 aluminum, cold spray, 660 g, installed on a pump of the patrol boat; photos
+      of the part held, on hoses and installed
+  S2:
+    title: Cam & groove couplings and accessories, Dixon Type C couplers, 3576T6 aluminum dimensions (catalog page
+      10)
+    org: Dixon Valve
+    date: '2020'
+    url: https://global-uploads.webflow.com/5e0625ffed2a278ec0661d3c/5e8f71b85d76ac5adc7ea4c1_Cam%20&%20Groove%20Couplings%20and%20Accessories.pdf
+    license: copyrighted, cited only
+    used_for: '2 in Type C female coupler x hose shank, aluminum: overall length 5-19/32 in (142.1 mm), coupler
+      length 2-7/32 in (56.4 mm), across closed cam arms 3-15/16 in (100.0 mm), across open cam arms 8-1/32 in (204
+      mm), hose shank OD 2-1/16 in (52.4 mm)'
+  S3:
+    title: Photo 'holding-camlock.jpg' on the SPEE3D case-study page (1280 x 947 px)
+    org: SPEE3D
+    date: '2021'
+    url: https://www.spee3d.com/wp-content/uploads/2024/03/holding-camlock.jpg
+    license: copyrighted, cited only
+    used_for: 'the printed fitting held in a hand: gray cold-sprayed body with two pinned ears and rib gussets,
+      machined cone and grooved shank, brass-colored cam arms with a ring'
+dimensions:
+  nominal:
+    value: 50.0
+    unit: mm
+    source: 'S1: 50 mm Type C camlock (hose and bore size, 2 inch)'
+    uncertainty: stated
+  shank_od:
+    value: 52.4
+    unit: mm
+    source: 'S2: 2 in Type C hose shank OD 2-1/16 in = 52.4 mm; in S3 the lower shank spans 292 px (x 598 to 890)
+      so the scale is 5.57 px/mm'
+    uncertainty: +-1 mm
+  arms_across:
+    value: 100.0
+    unit: mm
+    source: 'S2: 3-15/16 in across the closed cam arms; cross-check in S3: arm outer edges 560 px (x 440 to 1000)
+      / 5.57 = 100.5 mm'
+    uncertainty: +-3 mm
+  body_od:
+    value: 76.0
+    unit: mm
+    source: 'S3, scaled: body 420 px wide at the cone junction / 5.57 px/mm'
+    uncertainty: +-4 mm
+  body_len:
+    value: 48.5
+    unit: mm
+    source: 'S3, scaled: gray body from the mouth (y 65) to the cone (y 335) = 270 px / 5.57'
+    uncertainty: +-3 mm
+  cone_len:
+    value: 19.0
+    unit: mm
+    source: 'S3, scaled: machined cone from y 335 to 440 = 105 px / 5.57'
+    uncertainty: +-2 mm
+  neck_od:
+    value: 48.5
+    unit: mm
+    source: 'S3, scaled: narrower upper shank 270 px (x 600 to 870) / 5.57'
+    uncertainty: +-2 mm
+  neck_len:
+    value: 20.0
+    unit: mm
+    source: 'S3, scaled: narrow upper shank from y 440 to 560 = 120 px / 5.57'
+    uncertainty: +-3 mm
+  shank_len:
+    value: 63.5
+    unit: mm
+    source: 'S3, scaled: wider lower shank from y 560 to 905 = 345 px / 5.57 (overall length then 151 mm against
+      S2''s 142.1 mm, 6 % more: the photo is slightly tilted)'
+    uncertainty: +-6 mm
+  shank_id:
+    value: 45.0
+    unit: mm
+    source: 'est.: through bore of the shank (a little under 50 mm; not visible)'
+    uncertainty: +-4 mm
+  mouth_id:
+    value: 63.0
+    unit: mm
+    source: 'est.: socket that takes the 2 inch male adapter''s nose (about 60 mm)'
+    uncertainty: +-5 mm
+  mouth_depth:
+    value: 32.0
+    unit: mm
+    source: 'est.: socket depth to the gasket seat'
+    uncertainty: +-5 mm
+  ear_span:
+    value: 94.0
+    unit: mm
+    source: 'S3, scaled: ear tips about 94 mm apart (outer corners x 460 and 985 / 5.57)'
+    uncertainty: +-5 mm
+  pin_span:
+    value: 74.5
+    unit: mm
+    source: 'S3, scaled: the two pins 415 px apart (x 510 and 925) / 5.57'
+    uncertainty: +-3 mm
+  pin_x:
+    value: 30.0
+    unit: mm
+    source: 'S3, scaled: pin axis (y 232) 167 px below the mouth rim / 5.57'
+    uncertainty: +-3 mm
+  ear_len:
+    value: 34.0
+    unit: mm
+    source: 'S3, scaled: ear height along the axis, 190 px / 5.57'
+    uncertainty: +-4 mm
+  ear_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: ear thickness'
+    uncertainty: +-4 mm
+  n_grooves:
+    value: 4
+    unit: count
+    source: 'S3: four circumferential grooves on the wide shank (about two more on the neck)'
+    uncertainty: +-1
+  arm_w:
+    value: 12.0
+    unit: mm
+    source: 'S3, scaled: brass cam arm 65 px wide / 5.57'
+    uncertainty: +-3 mm
+  arm_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: cam arm thickness'
+    uncertainty: +-2 mm
+  arm_len:
+    value: 58.0
+    unit: mm
+    source: 'S3, scaled: arm from pin to its eye, 320 px / 5.57'
+    uncertainty: +-6 mm
+plausible_features:
+- socket and bore diameters and depths (not visible)
+- arm shape beyond its outline (the brass-colored arms are standard parts, not printed)
+- rib gusset count and size
+pins_down:
+- 'a 50 mm Type C camlock: a female cam-and-groove coupler with a hose shank (S1)'
+- 6061 aluminum, cold spray, 660 g (S1)
+- installed on a pump of an Armidale-class patrol boat (S1)
+still_guessed:
+- socket, gasket groove and bore (interior)
+- rib and ear details
+- arm shape
+model:
+  bbox_mm:
+  - 151.0
+  - 75.978
+  - 95.0
+  volume_mm3: 181568.9
+  valid_solid: true
+  mass_g_in_original_material: 490.2
+  mass_g_in_AlSi10Mg: 484.8
+  stl_triangles: 4700
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1448
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 151.0
+      - 95.0
+      height_mm: 75.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1974
+      up_axis: y
+      footprint_dia_mm: 164.58
+      height_mm: 75.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1264
+      up_axis: y
+      footprint_dia_mm: 164.58
+      height_mm: 75.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1974
+  fine_features:
+  - 'smallest channel/hole 0.632 mm at 0.197 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ran-armidale-hmas-broome-camlock-fitting.step
+  stl: ran-armidale-hmas-broome-camlock-fitting.stl
+  render: render.png
+notes: 'Mass: see part.yaml against the stated 660 g (the model includes the arms, which are brass-colored in the
+  photo, as 6061); sizes are not tuned to the mass. Overall length 151 mm in the photo against 142 mm in the Dixon
+  table for the standard coupler.'
+section_suggestion: a full-size 11 mm slice through the axis (151 x 76 mm) exceeds T3's 112 x 51 mm; the body and
+  cone (68 x 76 mm) slice fits

@@ -1,0 +1,24 @@
+{
+ "slug": "lpd22-elemx-sound-powered-phone-cap",
+ "piece": "whole-part-0.93x",
+ "scale": 0.93,
+ "tests": "the whole cap at 0.93x: a real part printed aboard USS San Diego (11-lobe scalloped rim, recessed face, central boss), small enough to print whole",
+ "extent_mm": [
+  46.6,
+  47.0,
+  9.3
+ ],
+ "volume_mm3": 6968.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

@@ -1,0 +1,67 @@
+1. (francis2021duplexstainlesssteels—alloys pages 6-11): Roger Francis and Glenn Byrne. Duplex stainless steels—alloys for the 21st century. Metals, 11:836, May 2021. URL: https://doi.org/10.3390/met11050836, doi:10.3390/met11050836. This article has 282 citations.
+
+2. (francis2019duplexstainlesssteels pages 10-13): Roger Francis. Duplex stainless steels: the versatile alloys. Corrosion, 76:500-510, Nov 2019. URL: https://doi.org/10.5006/3403, doi:10.5006/3403. This article has 12 citations and is from a peer-reviewed journal.
+
+3. (powell2004corrosionandbiofouling pages 4-6): C Powell. Corrosion and biofouling resistance evaluation of 90-10 copper-nickel. Unknown journal, 2004.
+
+4. (powell2004corrosionandbiofouling pages 1-4): C Powell. Corrosion and biofouling resistance evaluation of 90-10 copper-nickel. Unknown journal, 2004.
+
+5. (mantzavinos2001durabilitystudiesrelevant pages 59-63): Dimitris Mantzavinos. Durability studies relevant to marine equipment. Text, Jan 2001. URL: https://doi.org/10.5525/gla.thesis.73974, doi:10.5525/gla.thesis.73974. This article has 1 citations and is from a peer-reviewed journal.
+
+6. (ferrara2026nonfunctionalsuperconductingsystem pages 6-9): P. Ferrara and T. Vaites. Non-functional superconducting system requirements in a marine environment. IOP Conference Series: Materials Science and Engineering, 1345:012027, Apr 2026. URL: https://doi.org/10.1088/1757-899x/1345/1/012027, doi:10.1088/1757-899x/1345/1/012027. This article has 0 citations.
+
+7. (wadia2023qualifying174ph pages 11-16): ZJ WADIA. Qualifying 17-4 ph steel powder in additively manufactured parts. Unknown journal, 2023.
+
+8. (makes2017standardizationroadmapfor pages 131-133): A Makes and AAMS Collaborative. Standardization roadmap for additive manufacturing. Unknown journal, 2017.
+
+9. (makes2017standardizationroadmapfor pages 128-131): A Makes and AAMS Collaborative. Standardization roadmap for additive manufacturing. Unknown journal, 2017.
+
+10. (junghans2020certificationofadditively pages 5-6): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+11. (tang2026applicationofadditive pages 13-15): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+12. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+13. (peron2023additiveorconventional pages 1-2): M. Peron, A. Cantini, and A. M. Coruzzolo. Additive or conventional manufacturing as spare parts manufacturing technology: the impact of qualification tests. IFAC-PapersOnLine, 56:6537-6542, Jan 2023. URL: https://doi.org/10.1016/j.ifacol.2023.10.303, doi:10.1016/j.ifacol.2023.10.303. This article has 6 citations and is from a peer-reviewed journal.
+
+14. (tuthill1987guidelinesforthe pages 5-6): AH Tuthill. Guidelines for the use of copper alloys in seawater. Unknown journal, 1987.
+
+15. (junghans2020certificationofadditively pages 2-3): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+16. (saeed2025investigationsoninner pages 26-30): M Saeed. Investigations on inner structures of the propeller blade referring additive manufacturing. Unknown journal, 2025.
+
+17. (saeed2025investigationsoninner pages 30-35): M Saeed. Investigations on inner structures of the propeller blade referring additive manufacturing. Unknown journal, 2025.
+
+18. (govindaraj2025characterisationofmarine pages 26-31): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+19. (junghans2020certificationofadditively pages 4-4): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+20. (ts500auspn2006usnavygenerala pages 187-189): N TS500-AU-SPN. Us navy general specification for the design, construction, and repair of diving and hyperbaric equipment revision 1 august 23 …. Unknown journal, 2006.
+
+21. (ts500auspn2006usnavygeneralb pages 187-189): N TS500-AU-SPN. Us navy general specification for the design, construction, and repair of diving and hyperbaric equipment revision 1 august 23 …. Unknown journal, 2006.
+
+22. (ts500auspn2006usnavygenerala pages 135-137): N TS500-AU-SPN. Us navy general specification for the design, construction, and repair of diving and hyperbaric equipment revision 1 august 23 …. Unknown journal, 2006.
+
+23. (ts500auspn2006usnavygeneral pages 135-137): N TS500-AU-SPN. Us navy general specification for the design, construction, and repair of diving and hyperbaric equipment revision 1 august 23 …. Unknown journal, 2006.
+
+24. (dandrea2023additivemanufacturingof pages 6-8): Danilo D'Andrea. Additive manufacturing of aisi 316l stainless steel: a review. Metals, Jul 2023. URL: https://doi.org/10.3390/met13081370, doi:10.3390/met13081370. This article has 236 citations.
+
+25. (dandrea2023additivemanufacturingof pages 13-15): Danilo D'Andrea. Additive manufacturing of aisi 316l stainless steel: a review. Metals, Jul 2023. URL: https://doi.org/10.3390/met13081370, doi:10.3390/met13081370. This article has 236 citations.
+
+26. (jung2019studyoncorrosion pages 1-2): G. Jung, Yong-ha Park, Dae-Jung Kim, and C. Lim. Study on corrosion properties of additive manufactured 316l stainless steel and alloy 625 in seawater. Corrosion science and technology, 18:258-266, Dec 2019. URL: https://doi.org/10.14773/cst.2019.18.6.258, doi:10.14773/cst.2019.18.6.258. This article has 17 citations.
+
+27. (cabrini2021stresscorrosioncracking pages 3-5): Marina Cabrini, Sergio Lorenzi, Cristian Testa, Francesco Carugo, Tommaso Pastore, Diego Manfredi, Sara Biamino, Giulio Marchese, Simone Parizia, and Fabio Scenini. Stress corrosion cracking of additively manufactured alloy 625. Materials, 14:6115, Oct 2021. URL: https://doi.org/10.3390/ma14206115, doi:10.3390/ma14206115. This article has 18 citations.
+
+28. (tuthill1987guidelinesforthe pages 4-5): AH Tuthill. Guidelines for the use of copper alloys in seawater. Unknown journal, 1987.
+
+29. (francis2003experienceswithsuperduplex pages 3-5): R. Francis and G. Byrne. Experiences with superduplex stainless steel in seawater. CORROSION 2003, pages 1-9, Mar 2003. URL: https://doi.org/10.5006/c2003-03255, doi:10.5006/c2003-03255. This article has 22 citations.
+
+30. (francis2011thecorrosionof pages 3-6): R. Francis, G. Byrne, and G. Warburton. The corrosion of superduplex stainless steel in different types of seawater. CORROSION 2011, pages 1-9, Mar 2011. URL: https://doi.org/10.5006/c2011-11351, doi:10.5006/c2011-11351. This article has 21 citations.
+
+31. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+32. (junghans2020certificationofadditively pages 3-3): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+33. (junghans2020certificationofadditively pages 3-4): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+34. (junghans2020certificationofadditively pages 1-2): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.

@@ -1,0 +1,136 @@
+slug: sy-metal-2m-waam-ship-propeller
+part: Two-meter wire-arc printed ship propeller with a DNV verification statement (SY Metal, South Korea)
+catalog_id: sy-metal-2m-waam-ship-propeller
+generated_utc: '2026-12-18T17:25:23Z'
+fidelity:
+  grade: D
+  reason: the 2 m diameter is stated (S1) and the photo gives the blade count, hub-to-bore ratio and blade outline,
+    but the tips are out of frame, so hub size, pitch and sections are typical values for the class.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), hub machined (blades as printed in S1's photo)
+material: 316L
+sources:
+  S1:
+    title: Additive Manufacturing enters the maritime mainstream
+    org: DNV
+    date: '2022-03-24'
+    url: https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/
+    license: copyrighted, cited only
+    used_for: 'DNV verification statement for ''a ship propeller with a two-metre diameter'' made by WAAM at SY
+      Metal; fatigue test not yet done; photo ''ship propeller produced by additive manufacturing'': four as-printed
+      blades on a machined hub with its bore'
+  S2:
+    title: The Wageningen Propeller Series (G. Kuiper)
+    org: MARIN
+    date: '1992'
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
+    license: copyrighted, cited only
+    used_for: chord distribution and section conventions (shape of its class)
+dimensions:
+  D:
+    value: 2000.0
+    unit: mm
+    source: 'S1 (stated: two-metre diameter)'
+    uncertainty: +-50 mm
+  Z:
+    value: 4
+    unit: blades
+    source: S1 photo (four blades)
+    uncertainty: exact
+  hub_d:
+    value: 380.0
+    unit: mm
+    source: 'est.: 0.19 D, a typical fixed-pitch hub (the photo''s tips are out of frame, so it cannot be scaled)'
+    uncertainty: +-60 mm
+  bore_d:
+    value: 185.0
+    unit: mm
+    source: 'S1 photo: bore about 0.49 of the hub diameter (125 px against 255 px)'
+    uncertainty: +-30 mm
+  hub_len:
+    value: 495.0
+    unit: mm
+    source: 'S1 photo: hub about 1.3 of its diameter long'
+    uncertainty: +-80 mm
+  bar:
+    value: 0.62
+    unit: ''
+    source: 'S1 photo: chord near 0.4 R about 1.57 hub diameters, which with a 0.19 D hub gives BAR about 0.6'
+    uncertainty: +-0.1
+  pitch_ratio:
+    value: 0.9
+    unit: ''
+    source: 'est.: typical P/D of a 2 m merchant or fishing-vessel propeller (not published)'
+    uncertainty: +-0.2
+  skew:
+    value: 22.0
+    unit: deg
+    source: 'S1 photo: strongly curved leading edges (moderate skew)'
+    uncertainty: +-10
+  t_root:
+    value: 90.0
+    unit: mm
+    source: 'est.: 0.045 D at the root'
+    uncertainty: +-20 mm
+  t_tip:
+    value: 10.0
+    unit: mm
+    source: 'est.: 0.005 D at the tip'
+    uncertainty: +-4 mm
+plausible_features:
+- 316L as the alloy (S1 names none; the as-printed surface is steel-gray rather than bronze)
+- B-series chords with flat-face, circular-arc sections, constant pitch P/D 0.9
+- hub at 0.19 D
+pins_down:
+- 2 m, WAAM, DNV verification statement, prototype awaiting fatigue tests (S1)
+- four wide skewed blades on a straight cylindrical hub with a bore about half its diameter (S1 photo)
+still_guessed:
+- hub size, pitch, rake and section thickness
+- alloy
+model:
+  bbox_mm:
+  - 495.0
+  - 1964.787
+  - 1964.787
+  volume_mm3: 103481931.9
+  valid_solid: true
+  mass_g_in_original_material: 822681.4
+  mass_g_in_AlSi10Mg: 276296.8
+  stl_triangles: 25732
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0222
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 1964.79
+      - 1964.79
+      height_mm: 495.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0167
+      up_axis: x
+      footprint_dia_mm: 2149.41
+      height_mm: 495.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0097
+      up_axis: x
+      footprint_dia_mm: 2149.41
+      height_mm: 495.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0222
+  fine_features:
+  - 'smallest wall 0.222 mm at 0.0222 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0222x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: sy-metal-2m-waam-ship-propeller.step
+  stl: sy-metal-2m-waam-ship-propeller.stl
+  render: render.png
+section_suggestion: a 108 x 47 x 11 mm slab across the outer blade (about 0.85 R, 12-25 mm thick) fits T3 at full
+  size

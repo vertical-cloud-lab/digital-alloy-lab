@@ -1,0 +1,145 @@
+slug: lpd22-elemx-low-pressure-air-test-fitting
+part: 'Low-pressure air test fitting, USS San Diego (LPD 22): aluminum quick-connect plug printed on an ElemX (size
+  from a photo)'
+catalog_id: lpd22-elemx-low-pressure-air-test-fitting
+generated_utc: '2026-12-18T09:27:13Z'
+fidelity:
+  grade: C
+  reason: the form is read from the DVIDS bench photo (S2) and the size scaled from the original plug's standard
+    1/4 in NPT thread beside it (about +-10 %); the bore is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1)
+material: AlSi10Mg
+sources:
+  S1:
+    title: 3D printing creates new possibilities onboard USS San Diego (LPD 22)
+    org: US Navy via DVIDS
+    date: '2024-04-04'
+    url: https://www.dvidshub.net/news/469181/3d-printing-creates-new-possibilities-onboard-uss-san-diego
+    license: US-gov public domain
+    used_for: 'aluminum parts printed aboard on an ElemX: phone cap, test fitting, toggle pins, nozzle covers'
+  S2:
+    title: Sailor shows the printed aluminum air test fitting (DVIDS images 8360263, 8360264, 8360267)
+    org: US Navy via DVIDS
+    date: '2024-01-18'
+    url: https://www.dvidshub.net/image/8360267/3d-printing-creates-new-possibilities-onboard-uss-san-diego-lpd-22
+    license: US-gov public domain
+    used_for: 'image 8360267: the printed fitting beside the original plug on a workbench; 8360263: held up in a
+      hand'
+dimensions:
+  length:
+    value: 47.8
+    unit: mm
+    source: 'S2 image 8360267: 195 px at 0.245 mm/px (original plug''s 1/4 in NPT thread, 56 px = 13.7 mm, as the
+      scale)'
+    uncertainty: +-3 mm
+  nose_d:
+    value: 12.2
+    unit: mm
+    source: 'S2 image 8360267: 50 px at 0.245 mm/px'
+    uncertainty: +-1 mm
+  nose_len:
+    value: 14.0
+    unit: mm
+    source: 'S2 image 8360267: 57 px at 0.245 mm/px'
+    uncertainty: +-1.5 mm
+  groove_d:
+    value: 10.2
+    unit: mm
+    source: 'S2 image 8360267: groove about 40 px'
+    uncertainty: +-1 mm
+  groove_len:
+    value: 2.5
+    unit: mm
+    source: S2 image 8360267
+    uncertainty: +-1 mm
+  collar_d:
+    value: 14.5
+    unit: mm
+    source: 'S2 image 8360267: collar about 60 px'
+    uncertainty: +-1 mm
+  collar_len:
+    value: 4.0
+    unit: mm
+    source: S2 image 8360267
+    uncertainty: +-1 mm
+  hex_af:
+    value: 15.9
+    unit: mm
+    source: 'S2 image 8360267: hex body about 65 px wide across corners'
+    uncertainty: +-1.5 mm
+  hex_len:
+    value: 11.0
+    unit: mm
+    source: 'S2 image 8360267: about 45 px'
+    uncertainty: +-1.5 mm
+  thread_d:
+    value: 13.7
+    unit: mm
+    source: 'S2 image 8360267: 1/4 in NPT OD, standard (the printed stub is plain, to be tapped or threaded)'
+    uncertainty: +-0.5 mm
+  bore:
+    value: 6.0
+    unit: mm
+    source: 'est.: air passage of a 1/4 in interchange plug'
+    uncertainty: +-1.5 mm
+plausible_features:
+- a 6 mm through bore
+- a plain stub in place of the original's thread
+- 'AlSi10Mg as the density key: S2 says only aluminum; the ElemX printers aboard other ships use 4008 (Al-Si-Mg)
+  wire, closest to AlSi10Mg in the key list'
+pins_down:
+- a plug-style air fitting, nose, groove, collar, hex and thread stub, about 48 mm long, printed in aluminum aboard
+  USS San Diego (S2)
+still_guessed:
+- the bore
+- whether the thread is printed
+- alloy
+model:
+  bbox_mm:
+  - 15.9
+  - 14.5
+  - 47.8
+  volume_mm3: 5358.6
+  valid_solid: true
+  mass_g_in_original_material: 14.3
+  mass_g_in_AlSi10Mg: 14.3
+  stl_triangles: 1716
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7586
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 15.9
+      - 47.8
+      height_mm: 14.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7228
+      up_axis: y
+      footprint_dia_mm: 49.53
+      height_mm: 14.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.42
+      up_axis: y
+      footprint_dia_mm: 49.53
+      height_mm: 14.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7586
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.759x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lpd22-elemx-low-pressure-air-test-fitting.step
+  stl: lpd22-elemx-low-pressure-air-test-fitting.stl
+  render: render.png
+notes: Toggle pins and flush deck nozzle covers printed aboard too (S1) are not shown, so they have no rows.
+section_suggestion: the whole fitting (48 x 16 x 14.5 mm) is 48 mm tall standing, over FT-1's 11-15 mm builds; print
+  its nose, groove and collar end (first 14 mm) at full size on D40

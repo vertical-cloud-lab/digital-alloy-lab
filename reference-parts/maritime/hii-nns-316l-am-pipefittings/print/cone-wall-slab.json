@@ -1,0 +1,30 @@
+{
+ "slug": "hii-nns-316l-am-pipefittings",
+ "piece": "cone-wall-slab",
+ "scale": 1.0,
+ "tests": "one wall of the NPS 4 x 3 reducer through its axis at full size: both straight bands and the S-shaped cone, the wall-thickness transition HII had to qualify for its 316L fittings",
+ "extent_mm": [
+  18.6,
+  11.0,
+  108.0
+ ],
+ "volume_mm3": 6865.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 10.2,
+  "x1": 57.2,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 25,
+  "z1": 133
+ }
+}

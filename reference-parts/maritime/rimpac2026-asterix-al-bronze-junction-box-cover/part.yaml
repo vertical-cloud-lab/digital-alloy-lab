@@ -1,0 +1,194 @@
+slug: rimpac2026-asterix-al-bronze-junction-box-cover
+part: 'Junction box cover (''cover box''), MV Asterix at RIMPAC 2026: aluminum bronze, cold spray printed and machined
+  ashore'
+catalog_id: rimpac2026-asterix-al-bronze-junction-box-cover
+generated_utc: '2026-12-18T16:23:43Z'
+fidelity:
+  grade: C
+  reason: the outline and features are read from two SPEE3D photos (S2, S3); the size is scaled from the bolt heads
+    (taken as M8) and the fingers holding the cover, which agree within 15 %; the height, dome and walls are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: cold spray (SPEE3D XSPEE3D in an Expeditionary Manufacturing Unit, reachback at the Knoxville Armory),
+  heat treated and machined (S1)
+material: CuAl8 (C61000)
+sources:
+  S1:
+    title: SPEE3D joint-force partners use cold spray to produce parts at sea
+    org: SPEE3D
+    date: '2026-08-25'
+    url: https://www.spee3d.com/spee3d-joint-force-partners-use-cold-spray-to-produce-parts-at-sea/
+    license: copyrighted, cited only
+    used_for: '32 parts at RIMPAC 2026 (24 by reachback at the Knoxville Armory, 8 at sea aboard MV Asterix), 29
+      heat treated and machined; caption: the aluminium bronze cover box printed and machined by UTK DARC and TNARNG
+      and installed on MV Asterix'
+  S2:
+    title: 'Photo: aluminium bronze cover box installed on MV Asterix (RIMPAC 2026)'
+    org: SPEE3D
+    date: 2026-08
+    url: https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-cover-box_RIMPAC-2026-TNARNG-UTK-DARC-1200x1600.jpg
+    license: copyrighted, cited only
+    used_for: 'the cover bolted on the box, seen head-on (1200 x 1600 px): round body, two diagonal ears with 8.8
+      hex bolts, a flat rim, a domed center and a flat top boss'
+  S3:
+    title: 'Photo: the cover in a hand beside the opened junction box'
+    org: SPEE3D
+    date: 2026-08
+    url: https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-cover-box_RIMPAC-2026-TNARNG-UTK-DARC-2.jpg
+    license: copyrighted, cited only
+    used_for: 'the underside (768 x 1024 px): a black gasket ring near the rim, a bowl-shaped inside, the bolts
+      through the ears; the bronze box with a terminal block and cable glands'
+  S4:
+    title: Aluminum Bronze (material page)
+    org: SPEE3D
+    date: accessed 2026-12-18
+    url: https://www.spee3d.com/material/cual8-2/
+    license: copyrighted, cited only
+    used_for: 'SPEE3D''s cold spray aluminum bronze: Al 7-8 %, Cu balance; heat treated YS 165 MPa, UTS 350 MPa
+      (XY) and 300 MPa (Z), elongation 16 % (XY) and 9 % (Z), 95 HB, corrosion rate 0.048 mm/yr'
+  S5:
+    title: Cold spray metal 3D printing goes to sea
+    org: Marine Link
+    date: '2026-08-19'
+    url: https://www.marinelink.com/news/cold-spray-metal-d-printing-goes-sea-542225
+    license: copyrighted, cited only
+    used_for: the same captions; the EMU is an XSPEE3D printer with a SPEE3Dcell post-processing and machining unit
+  S6:
+    title: SPEE3D's cold spray AM helps to produce 32 mission-critical parts at sea
+    org: 3D ADEPT Media
+    date: '2026-08-31'
+    url: https://3dadept.com/spee3ds-cold-spray-am-helps-to-produce-32-mission-critical-parts-at-sea/
+    license: copyrighted, cited only
+    used_for: the two photos, described as a bronze cover fitted to an electrical enclosure
+dimensions:
+  dia:
+    value: 95.0
+    unit: mm
+    source: 'S2 and S3 photos: scaled from the M8 bolt heads (S2, about 102 mm) and the fingers and bolt shanks
+      (S3, 89-92 mm)'
+    uncertainty: +-10 %
+  flange_t:
+    value: 6.0
+    unit: mm
+    source: 'S3 photo: rim and ear edge about 5 mm at the bolt-shank scale; est.'
+    uncertainty: +-2 mm
+  dome_d:
+    value: 68.0
+    unit: mm
+    source: 'S2 photo: the dome starts at about 0.67 of the body diameter (64 mm); drawn at 68 mm so the bowl inside
+      keeps a wall'
+    uncertainty: +-6 mm
+  boss_d:
+    value: 25.6
+    unit: mm
+    source: 'S2 photo: flat top boss about 0.27 of the body diameter'
+    uncertainty: +-3 mm
+  height:
+    value: 24.0
+    unit: mm
+    source: 'est.: the dome''s rise is not visible head-on; S3''s bowl looks about a fifth of the diameter deep'
+    uncertainty: +-6 mm
+  cup_d:
+    value: 60.0
+    unit: mm
+    source: 'S3 photo: bowl mouth inside the gasket seat (0.62-0.77 of the body diameter); drawn at 0.63'
+    uncertainty: +-8 mm
+  cup_depth:
+    value: 18.0
+    unit: mm
+    source: 'est.: S3''s bowl, leaving a 6 mm top'
+    uncertainty: +-5 mm
+  gasket_id:
+    value: 79.0
+    unit: mm
+    source: 'S3 photo: gasket inner edge about 0.83 of the body diameter'
+    uncertainty: +-5 mm
+  gasket_od:
+    value: 87.4
+    unit: mm
+    source: 'S3 photo: gasket outer edge about 0.92 of the body diameter'
+    uncertainty: +-5 mm
+  gasket_seat:
+    value: 1.5
+    unit: mm
+    source: 'est.: depth of the gasket seat (the gasket itself is not modeled)'
+    uncertainty: +-1 mm
+  bolt_r:
+    value: 51.5
+    unit: mm
+    source: 'S2 photo: bolt centers about 0.54 of the body diameter from the center'
+    uncertainty: +-4 mm
+  ear_r:
+    value: 9.5
+    unit: mm
+    source: 'S2 photo: ear end radius, about 1.4 bolt-head widths across'
+    uncertainty: +-2 mm
+  bolt_hole:
+    value: 9.0
+    unit: mm
+    source: M8 clearance (ISO 273 medium), for the 8.8 hex bolts in S2
+    uncertainty: +-0.5 mm
+plausible_features:
+- rim and ears 6 mm thick
+- dome 24 mm tall, bowl 18 mm deep with a 6 mm top
+- a 1.5 mm gasket seat
+- 'CuAl8 (C61000) as the density key: S1 says ''aluminium bronze'', and SPEE3D''s aluminum bronze is Al 7-8 %, Cu
+  balance (S4)'
+pins_down:
+- a round lid with two diagonal bolt ears, a flat rim, a domed center and a flat top boss (S2)
+- a gasket ring near the rim and a bowl-shaped inside (S3)
+- bolted to a bronze cable junction box with 8.8 hex bolts (S2, S3)
+- aluminum bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)
+still_guessed:
+- diameter (+-10 %)
+- height, dome profile and wall thickness
+- gasket seat
+- the alloy's exact grade
+model:
+  bbox_mm:
+  - 121.987
+  - 94.951
+  - 24.0
+  volume_mm3: 44009.0
+  valid_solid: true
+  mass_g_in_original_material: 342.4
+  mass_g_in_AlSi10Mg: 117.5
+  stl_triangles: 11542
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4583
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 121.99
+      - 94.95
+      height_mm: 24.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2935
+      up_axis: z
+      footprint_dia_mm: 121.99
+      height_mm: 24.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1705
+      up_axis: z
+      footprint_dia_mm: 121.99
+      height_mm: 24.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4583
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.458x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rimpac2026-asterix-al-bronze-junction-box-cover.step
+  stl: rimpac2026-asterix-al-bronze-junction-box-cover.stl
+  render: render.png
+notes: 'The second photo also shows the box: cast bronze, four cable entries, a terminal block inside. The hatch
+  knob made aboard the same ship is cataloged separately.'
+section_suggestion: 'an 11 mm-thick radial slice from the axis to an ear tip (61 x 24 mm: dome, bowl, gasket seat
+  and bolt hole) fits T3 at full size'

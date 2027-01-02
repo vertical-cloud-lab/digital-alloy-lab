@@ -1,0 +1,123 @@
+slug: marineshaft-keilir-tanker-propeller-shafts-in625
+part: Stainless steel propeller shaft (one of two) of the oil tanker MT Keilir, Ø120 x 3,190 mm, corroded journals
+  rebuilt with Inconel 625 by laser cladding (about 2021)
+catalog_id: marineshaft-keilir-tanker-propeller-shafts-in625
+generated_utc: '2026-12-18T15:25:47Z'
+fidelity:
+  grade: D
+  reason: S1 states each shaft's envelope (Ø120 x 3,190 mm) and the cladding; the cone, ends and journals are not
+    described, so a plain shaft with a typical propeller cone is drawn (the stated envelope and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Straightening, then powder laser cladding (DED) of Inconel 625 on the journals, machined to the original
+  size
+material: 316L
+sources:
+  S1:
+    title: Tanker Propeller Shaft Repair
+    org: Ship Technology (MarineShaft press release)
+    date: undated (feature image uploaded 2021-12)
+    url: https://www.ship-technology.com/contractors/data//pressreleases/tanker-propeller-shaft-repair
+    license: copyrighted, cited only
+    used_for: '''MT Keilir is the only oil tanker in Iceland''; ''The vessel has two stainless steel propeller shafts
+      with a diameter of Ø120 x 3190 mm long.''; both shafts corroded under the seals; the superintendent knew of
+      MarineShaft''s ''class-approved repair capabilities''; run-out test showed a minor deflection on both; ''The
+      shafts were put straight''; ''the journal areas were machined down and rebuilt by laser cladding using Inconel
+      625 powder''; ''In only eight days, MarineShaft completed this repair job.'''
+dimensions:
+  D:
+    value: 120.0
+    unit: mm
+    source: 'S1 stated: Ø120 mm'
+    uncertainty: +-0 (stated)
+  L:
+    value: 3190.0
+    unit: mm
+    source: 'S1 stated: 3,190 mm long'
+    uncertainty: +-0 (stated)
+  cone_len:
+    value: 240.0
+    unit: mm
+    source: 'est.: propeller cone about 2 shaft diameters'
+    uncertainty: +-25 %
+  taper:
+    value: 0.08333333333333333
+    unit: ratio
+    source: 'est.: 1:12 on diameter, a common propeller-cone taper'
+    uncertainty: 1:10 to 1:15
+  nut_d:
+    value: 72.0
+    unit: mm
+    source: 'est.: threaded end for the propeller nut, about 0.6 D'
+    uncertainty: +-20 %
+  nut_len:
+    value: 42.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: 0.8 mm per layer, MarineShaft''s figure in other case notes'
+    uncertainty: +-0.3 mm
+plausible_features:
+- a 1:12 propeller cone and a nut end; the forward end drawn plain
+- the journals' positions and lengths (not stated)
+- stainless steel drawn at 316L's density (7.95 g/cm3); the grade is not stated
+pins_down:
+- two stainless steel propeller shafts, Ø120 x 3,190 mm (S1)
+- corroded journals machined down and rebuilt to the original size by laser cladding with Inconel 625 powder, after
+  straightening (S1)
+- eight days (S1)
+still_guessed:
+- the cone, the ends and where the journals are
+- the number of layers
+- the class society (S1 names none)
+model:
+  bbox_mm:
+  - 3190.0
+  - 120.0
+  - 119.664
+  volume_mm3: 35342458.1
+  valid_solid: true
+  mass_g_in_original_material: 280972.5
+  mass_g_in_AlSi10Mg: 94364.4
+  stl_triangles: 680
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0361
+      up_axis: y
+      turn_deg: 158.0
+      footprint_mm:
+      - 2993.58
+      - 1283.76
+      height_mm: 120.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0112
+      up_axis: y
+      footprint_dia_mm: 3191.53
+      height_mm: 120.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0065
+      up_axis: y
+      footprint_dia_mm: 3191.53
+      height_mm: 120.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0361
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0361x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-keilir-tanker-propeller-shafts-in625.step
+  stl: marineshaft-keilir-tanker-propeller-shafts-in625.stl
+  render: render.png
+notes: S1 says the superintendent knew of MarineShaft's class-approved capabilities but names no class society for
+  this job.
+section_suggestion: the shaft is 120 mm across; a full-size 11 mm radial slab through a clad journal (Inconel 625
+  over stainless steel, about 60 x 20 x 11 mm) fits T3

@@ -1,0 +1,45 @@
+1. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+2. (sozen2024acriticalsystematic pages 13-14): Ayberk Sözen and Gökdeniz Neşer. A critical systematic scoping review on the applications of additive manufacturing (am) in the marine industry. Polymers, 17:4, Dec 2024. URL: https://doi.org/10.3390/polym17010004, doi:10.3390/polym17010004. This article has 18 citations.
+
+3. (tang2026applicationofadditive pages 23-24): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+4. (jin2025researchandapplications pages 1-2): Xiang Jin, Jubao Liu, Wei Fan, Mingyuan Sun, Zhongmin Xiao, Zongheng Fan, Ming Yang, and Liming Yao. Research and applications of additive manufacturing in oil and gas extraction and gathering engineering. Materials, Jul 2025. URL: https://doi.org/10.3390/ma18143353, doi:10.3390/ma18143353. This article has 17 citations.
+
+5. (hassel2026additivemanufacturingof pages 1-2): Trond Arne Hassel, Gisle Rørvik, Vegard Brøtan, and Knut Sørby. Additive manufacturing of a 2205 duplex part with coaxial wire and laser beam directed energy deposition. Journal of Materials Engineering and Performance, 35:20770-20790, Mar 2026. URL: https://doi.org/10.1007/s11665-025-11152-2, doi:10.1007/s11665-025-11152-2. This article has 2 citations and is from a peer-reviewed journal.
+
+6. (tang2026applicationofadditive pages 18-19): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+7. (kampanis2010propellershaftrepair pages 1-2): N Kampanis and I Hauer. Propeller shaft repair for a large ferry with the aid of laser cladding technique. ICSOT 2010 - Developments In Ship Design And Construction, pages 17-26, Nov 2010. URL: https://doi.org/10.3940/rina.icsoti.2010.15, doi:10.3940/rina.icsoti.2010.15. This article has 7 citations.
+
+8. (kampanis2010propellershaftrepair pages 2-3): N Kampanis and I Hauer. Propeller shaft repair for a large ferry with the aid of laser cladding technique. ICSOT 2010 - Developments In Ship Design And Construction, pages 17-26, Nov 2010. URL: https://doi.org/10.3940/rina.icsoti.2010.15, doi:10.3940/rina.icsoti.2010.15. This article has 7 citations.
+
+9. (kampanis2010propellershaftrepair pages 3-5): N Kampanis and I Hauer. Propeller shaft repair for a large ferry with the aid of laser cladding technique. ICSOT 2010 - Developments In Ship Design And Construction, pages 17-26, Nov 2010. URL: https://doi.org/10.3940/rina.icsoti.2010.15, doi:10.3940/rina.icsoti.2010.15. This article has 7 citations.
+
+10. (kampanis2010propellershaftrepair pages 7-8): N Kampanis and I Hauer. Propeller shaft repair for a large ferry with the aid of laser cladding technique. ICSOT 2010 - Developments In Ship Design And Construction, pages 17-26, Nov 2010. URL: https://doi.org/10.3940/rina.icsoti.2010.15, doi:10.3940/rina.icsoti.2010.15. This article has 7 citations.
+
+11. (hauer2012claddingofsubmerged pages 6-7): I Hauer and N Kampanis. Cladding of submerged propeller shafts: a comparison between conventional and high end techniques and materials. Unknown journal, 2012.
+
+12. (hauer2012claddingofsubmerged pages 7-8): I Hauer and N Kampanis. Cladding of submerged propeller shafts: a comparison between conventional and high end techniques and materials. Unknown journal, 2012.
+
+13. (baldasano2026repairandremetalization pages 4-7): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+14. (baldasano2026repairandremetalization pages 10-12): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+15. (baldasano2026repairandremetalization pages 7-10): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+16. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+17. (tang2026applicationofadditive pages 13-15): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+18. (tang2026applicationofadditive pages 19-20): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+19. (ziołkowski2020possibleapplicationsof pages 16-19): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+20. (tang2026applicationofadditive pages 9-11): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+21. (otaki2022introductionto“guidelinesa pages 68-74): K OTAKI. Introduction to “guidelines for additive manufacturing (3d printing)”. Unknown journal, 2022.
+
+22. (otaki2022introductionto“guidelines pages 68-74): K OTAKI. Introduction to “guidelines for additive manufacturing (3d printing)”. Unknown journal, 2022.
+
+23. (otaki2022introductionto“guidelines pages 66-68): K OTAKI. Introduction to “guidelines for additive manufacturing (3d printing)”. Unknown journal, 2022.

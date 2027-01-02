@@ -1,0 +1,37 @@
+1. (kampanis2010propellershaftrepair pages 1-2): N Kampanis and I Hauer. Propeller shaft repair for a large ferry with the aid of laser cladding technique. ICSOT 2010 - Developments In Ship Design And Construction, pages 17-26, Nov 2010. URL: https://doi.org/10.3940/rina.icsoti.2010.15, doi:10.3940/rina.icsoti.2010.15. This article has 7 citations.
+
+2. (kampanis2010propellershaftrepair pages 7-8): N Kampanis and I Hauer. Propeller shaft repair for a large ferry with the aid of laser cladding technique. ICSOT 2010 - Developments In Ship Design And Construction, pages 17-26, Nov 2010. URL: https://doi.org/10.3940/rina.icsoti.2010.15, doi:10.3940/rina.icsoti.2010.15. This article has 7 citations.
+
+3. (bazychowska2020theimpactof pages 2-4): Sylwia Bazychowska, Hanna Smoleńska, and Włodzimierz Kończewicz. The impact of material selection on durability of exhaust valve faces of a ship engine – a case study. Advances in Science and Technology Research Journal, 14:165-174, Sep 2020. URL: https://doi.org/10.12913/22998624/124074, doi:10.12913/22998624/124074. This article has 9 citations.
+
+4. (konczewicz2009behaviourofthe pages 3-8): W Kończewicz and H Smoleńska. Behaviour of the exhaust valve cladding face under the service conditions. Unknown journal, 2009.
+
+5. (konczewicz2009behaviourofthe pages 1-3): W Kończewicz and H Smoleńska. Behaviour of the exhaust valve cladding face under the service conditions. Unknown journal, 2009.
+
+6. (bazychowska2020theimpactof pages 1-2): Sylwia Bazychowska, Hanna Smoleńska, and Włodzimierz Kończewicz. The impact of material selection on durability of exhaust valve faces of a ship engine – a case study. Advances in Science and Technology Research Journal, 14:165-174, Sep 2020. URL: https://doi.org/10.12913/22998624/124074, doi:10.12913/22998624/124074. This article has 9 citations.
+
+7. (torims2013theapplicationof pages 10-15): T. Torims. The application of laser cladding to mechanical component repair, renovation and regeneration. ArXiv, pages 587-608, Oct 2013. URL: https://doi.org/10.2507/daaam.scibook.2013.32, doi:10.2507/daaam.scibook.2013.32. This article has 89 citations.
+
+8. (torims2015developmentoftechnological pages 10-10): Toms Torims, Guntis Pikurs, Andris Ratkus, Andris Logins, Janis Vilcans, and Stepans Sklariks. Development of technological equipment to laboratory test in-situ laser cladding for marine engine crankshaft renovation. Procedia Engineering, 100:559-568, Jan 2015. URL: https://doi.org/10.1016/j.proeng.2015.01.405, doi:10.1016/j.proeng.2015.01.405. This article has 57 citations and is from a peer-reviewed journal.
+
+9. (torims2015developmentoftechnological pages 1-4): Toms Torims, Guntis Pikurs, Andris Ratkus, Andris Logins, Janis Vilcans, and Stepans Sklariks. Development of technological equipment to laboratory test in-situ laser cladding for marine engine crankshaft renovation. Procedia Engineering, 100:559-568, Jan 2015. URL: https://doi.org/10.1016/j.proeng.2015.01.405, doi:10.1016/j.proeng.2015.01.405. This article has 57 citations and is from a peer-reviewed journal.
+
+10. (torims2015developmentoftechnological pages 4-5): Toms Torims, Guntis Pikurs, Andris Ratkus, Andris Logins, Janis Vilcans, and Stepans Sklariks. Development of technological equipment to laboratory test in-situ laser cladding for marine engine crankshaft renovation. Procedia Engineering, 100:559-568, Jan 2015. URL: https://doi.org/10.1016/j.proeng.2015.01.405, doi:10.1016/j.proeng.2015.01.405. This article has 57 citations and is from a peer-reviewed journal.
+
+11. (baldasano2026repairandremetalization pages 4-7): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+12. (baldasano2026repairandremetalization pages 10-12): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+13. (ross2021assessmentofcold pages 48-51): Kenneth Ross, John Lareau, Samuel Glass, and Ryan Meyer. Assessment of cold spray technology for nuclear power applications. ArXiv, Sep 2021. URL: https://doi.org/10.2172/1828579, doi:10.2172/1828579. This article has 13 citations.
+
+14. (sun2022currentimplementationstatus pages 9-10): Wenyi Sun, X. Chu, Haiming Lan, Renzhong Huang, Jibo Huang, Yingchun Xie, Jian Huang, and Guosheng Huang. Current implementation status of cold spray technology: a short review. Journal of Thermal Spray Technology, 31:848-865, Mar 2022. URL: https://doi.org/10.1007/s11666-022-01382-4, doi:10.1007/s11666-022-01382-4. This article has 191 citations and is from a peer-reviewed journal.
+
+15. (sun2022currentimplementationstatus pages 10-12): Wenyi Sun, X. Chu, Haiming Lan, Renzhong Huang, Jibo Huang, Yingchun Xie, Jian Huang, and Guosheng Huang. Current implementation status of cold spray technology: a short review. Journal of Thermal Spray Technology, 31:848-865, Mar 2022. URL: https://doi.org/10.1007/s11666-022-01382-4, doi:10.1007/s11666-022-01382-4. This article has 191 citations and is from a peer-reviewed journal.
+
+16. (kim2017highefficiencyrepairwelding pages 1-3): Young-Sik Kim and Sang-Cheol Kil. High-efficiency repair welding technology for marine engine components. Journal of the Korean Society of Marine Engineering, 41:21-30, Jan 2017. URL: https://doi.org/10.5916/jkosme.2017.41.1.21, doi:10.5916/jkosme.2017.41.1.21. This article has 2 citations.
+
+17. (kim2017highefficiencyrepairwelding pages 3-6): Young-Sik Kim and Sang-Cheol Kil. High-efficiency repair welding technology for marine engine components. Journal of the Korean Society of Marine Engineering, 41:21-30, Jan 2017. URL: https://doi.org/10.5916/jkosme.2017.41.1.21, doi:10.5916/jkosme.2017.41.1.21. This article has 2 citations.
+
+18. (kim2017highefficiencyrepairwelding pages 6-8): Young-Sik Kim and Sang-Cheol Kil. High-efficiency repair welding technology for marine engine components. Journal of the Korean Society of Marine Engineering, 41:21-30, Jan 2017. URL: https://doi.org/10.5916/jkosme.2017.41.1.21, doi:10.5916/jkosme.2017.41.1.21. This article has 2 citations.
+
+19. (smolenska2008oxidationandexhaust pages 1-2): H Smolenska. Oxidation and exhaust gas corrosion resistance of the cobalt base clad layers. Unknown journal, 2008.

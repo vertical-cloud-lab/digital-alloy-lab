@@ -1,0 +1,30 @@
+{
+ "slug": "saipem-vallourec-waam-11in-api6a-subsea-flange",
+ "piece": "bx158-groove-slab-108x46",
+ "scale": 1.0,
+ "tests": "an 11 mm radial slab at full size from the 11 in bore out past the ring groove, 46 mm deep from the face: the API 6A BX-158 groove (29.2 mm wide, 14.2 mm deep, 23 deg walls, from the standard's table) and the thick WAAM flange wall the qualification tested; the groove's walls and corners show whether FT-1 holds a sealing profile that would otherwise be machined",
+ "extent_mm": [
+  106.4,
+  11.0,
+  46.0
+ ],
+ "volume_mm3": 50186.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 138,
+  "x1": 246,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -1,
+  "z1": 46
+ }
+}

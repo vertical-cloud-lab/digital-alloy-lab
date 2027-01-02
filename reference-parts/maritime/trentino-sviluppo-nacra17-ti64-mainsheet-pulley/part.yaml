@@ -1,0 +1,117 @@
+slug: trentino-sviluppo-nacra17-ti64-mainsheet-pulley
+part: 'Mainsail pulley (mainsheet block), Italy''s Nacra 17 at Paris 2024: grade 23 titanium by PBF (typical dinghy
+  block, size est.)'
+catalog_id: trentino-sviluppo-nacra17-ti64-mainsheet-pulley
+generated_utc: '2026-12-18T09:24:19Z'
+fidelity:
+  grade: D
+  reason: S1 gives the alloy, process and savings (about 60 % less volume, almost 50 % less mass) but no dimension
+    or scaled photo; the form is a typical dinghy mainsheet block.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal powder bed fusion (Trentino Sviluppo), grade 23 titanium (Ti-6Al-4V ELI); supports generated automatically
+  (S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: AM automation software helps sailing team win gold at the Paris Olympics (case study)
+    org: Materialise
+    date: '2024'
+    url: https://www.materialise.com/en/inspiration/cases/am-automation-software-paris-olympics-sailing-gold-medal
+    license: copyrighted, cited only
+    used_for: a custom pulley system connected to the Nacra 17's mainsail, printed by Trentino Sviluppo in grade
+      23 titanium by metal powder bed fusion (Materialise Magics and e-Stage for Metal+ supports); about 60 % less
+      volume and almost 50 % less weight than the original, lowering the center of gravity; the crew competed at
+      Paris 2024 with the boat and its AM parts
+dimensions:
+  sheave_d:
+    value: 45.0
+    unit: mm
+    source: 'est.: sheave of a dinghy mainsheet block'
+    uncertainty: +-12 mm
+  sheave_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: sheave width'
+    uncertainty: +-3 mm
+  cheek_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: thin titanium cheeks'
+    uncertainty: +-1 mm
+  head_l:
+    value: 28.0
+    unit: mm
+    source: 'est.: head with the shackle hole'
+    uncertainty: +-8 mm
+  head_hole:
+    value: 6.5
+    unit: mm
+    source: 'est.: shackle pin hole'
+    uncertainty: +-1.5 mm
+  axle_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: sheave axle'
+    uncertainty: +-1.5 mm
+  becket_hole:
+    value: 5.0
+    unit: mm
+    source: 'est.: becket at the bottom for the line''s end'
+    uncertainty: +-1.5 mm
+plausible_features:
+- a 45 mm sheave between 2.5 mm cheeks with three 6 mm lightening holes each
+- a head with a shackle hole and a becket
+pins_down:
+- a pulley system on the Nacra 17's mainsail, printed in grade 23 titanium by PBF, about 60 % smaller and almost
+  50 % lighter than the original, raced at Paris 2024 (S1)
+still_guessed:
+- every dimension and the form
+- how many sheaves the system has
+model:
+  bbox_mm:
+  - 55.0
+  - 18.0
+  - 85.0
+  volume_mm3: 20377.3
+  valid_solid: true
+  mass_g_in_original_material: 90.3
+  mass_g_in_AlSi10Mg: 54.4
+  stl_triangles: 2888
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: y
+      turn_deg: 37.0
+      footprint_mm:
+      - 67.29
+      - 76.63
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4161
+      up_axis: y
+      footprint_dia_mm: 86.04
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2417
+      up_axis: y
+      footprint_dia_mm: 86.04
+      height_mm: 18.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6111
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.611x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: trentino-sviluppo-nacra17-ti64-mainsheet-pulley.step
+  stl: trentino-sviluppo-nacra17-ti64-mainsheet-pulley.stl
+  render: render.png
+notes: The Nacra 17 is a foiling catamaran raced in the Olympics' mixed multihull event. The crew won gold at Paris
+  2024 (S1).
+section_suggestion: 'none cut: a guessed shape (grade D); the whole block fits T3 at 0.61x'

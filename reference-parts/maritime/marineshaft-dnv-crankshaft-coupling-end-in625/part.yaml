@@ -1,0 +1,164 @@
+slug: marineshaft-dnv-crankshaft-coupling-end-in625
+part: 'Crankshaft of a marine engine (coupling end shown): damaged coupling seat rebuilt with 16 layers of Inconel
+  625 by laser cladding (DNV-approved, 2024)'
+catalog_id: marineshaft-dnv-crankshaft-coupling-end-in625
+generated_utc: '2026-12-18T15:06:53Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 give the build (16 layers of 0.8 mm of Inconel 625), the NDT and DNV's approval but no dimension
+    of the crankshaft or the engine, so a representative crankshaft end at typical medium-speed sizes is drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder laser cladding (DED) of Inconel 625, 16 layers of 0.8 mm, on the skimmed coupling end; machined;
+  third-party NDT
+material: AISI 4340
+sources:
+  S1:
+    title: MarineShaft expansion with the purchase of another and larger laser cladding system
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2024-03-15'
+    url: https://cyprusshippingnews.com/2024/03/15/marineshaft-expansion-with-the-purchase-of-another-and-larger-laser-cladding-system/
+    license: copyrighted, cited only
+    used_for: crankshaft with damage to the coupling end, earlier repaired temporarily by shrink fitting a ring
+      on it; surface skimmed, then 16 layers of Inconel 625 at 0.8 mm each by laser cladding; machined; final NDT
+      by an independent third party; 'In just three days, MS repaired the crankshaft with approval from DNV'; class
+      approvals for laser cladding on stainless steel, carbon steel, bronze and cast iron
+  S2:
+    title: Urgent repair of crankshaft coupling end and shaft seal liners (MarineShaft press release)
+    org: Ship Technology (GlobalData)
+    date: undated (page seen 2026-12-18)
+    url: https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/urgent-repair-of-crankshaft-coupling-end-and-shaft-seal-liners/
+    license: copyrighted, cited only
+    used_for: the same crankshaft case (16 layers of Inconel 625, third-party NDT, DNV approval, three days); read
+      with a fetch tool because the page refuses the runner
+dimensions:
+  n_layers:
+    value: 16
+    unit: count
+    source: 'S1, S2 stated: 16 layers of Inconel 625'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'S1, S2 stated: each layer adds 0.8 mm'
+    uncertainty: stated
+  seat_d:
+    value: 240.0
+    unit: mm
+    source: 'est.: coupling seat of a medium-speed engine''s crankshaft (the engine is not named)'
+    uncertainty: +-40 %
+  seat_len:
+    value: 300.0
+    unit: mm
+    source: 'est.: coupling seat length'
+    uncertainty: +-40 %
+  shoulder_d:
+    value: 280.0
+    unit: mm
+    source: 'est.: shoulder between the seat and the main journal'
+    uncertainty: +-40 %
+  shoulder_len:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 %
+  journal_d:
+    value: 300.0
+    unit: mm
+    source: 'est.: first main journal'
+    uncertainty: +-40 %
+  journal_len:
+    value: 180.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 %
+  web_t:
+    value: 110.0
+    unit: mm
+    source: 'est.: crank web thickness'
+    uncertainty: +-40 %
+  throw:
+    value: 200.0
+    unit: mm
+    source: 'est.: crank radius (half the stroke)'
+    uncertainty: +-40 %
+  web_r_main:
+    value: 210.0
+    unit: mm
+    source: 'est.: web outline radius around the main journal'
+    uncertainty: +-30 %
+  web_r_pin:
+    value: 170.0
+    unit: mm
+    source: 'est.: web outline radius around the crankpin'
+    uncertainty: +-30 %
+  pin_d:
+    value: 260.0
+    unit: mm
+    source: 'est.: crankpin'
+    uncertainty: +-40 %
+  pin_len:
+    value: 100.0
+    unit: mm
+    source: 'est.: half of the crankpin length (the model stops mid-pin)'
+    uncertainty: +-40 %
+plausible_features:
+- 'every size: coupling seat Ø240 x 300 mm, main journal Ø300, web 110 mm thick, 200 mm throw, crankpin Ø260'
+- a plain cylindrical coupling seat (a ring had been shrink fitted on it, so it is drawn without a flange)
+- only the coupling end is drawn, to mid-crankpin; the crankshaft's other throws are not
+- crankshaft steel drawn as AISI 4340 (7.85 g/cm3); the grade is not stated
+pins_down:
+- damage to the coupling end, earlier patched by a shrink-fitted ring (S1)
+- 16 layers of Inconel 625 at 0.8 mm each (12.8 mm in all), machined (S1, S2)
+- independent third-party NDT and DNV approval; three days (S1, S2)
+still_guessed:
+- the engine and every dimension
+- how much of the 12.8 mm deposit was machined off
+- the coupling's type
+model:
+  bbox_mm:
+  - 730.0
+  - 419.87
+  - 579.704
+  volume_mm3: 55273364.1
+  valid_solid: true
+  mass_g_in_original_material: 433895.9
+  mass_g_in_AlSi10Mg: 147579.9
+  stl_triangles: 1396
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0262
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 730.0
+      - 579.7
+      height_mm: 419.87
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0357
+      up_axis: y
+      footprint_dia_mm: 857.46
+      height_mm: 419.87
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0259
+      up_axis: z
+      footprint_dia_mm: 771.69
+      height_mm: 579.7
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0357
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-dnv-crankshaft-coupling-end-in625.step
+  stl: marineshaft-dnv-crankshaft-coupling-end-in625.stl
+  render: render.png
+notes: Every dimension is estimated; the crankshaft's engine, ship and owner are not named.
+section_suggestion: the crankshaft end is about 0.7 m long and 0.6 m across the web; a full-size 11 mm radial slab
+  through the clad seat (about 13 mm of Inconel 625 over steel, 100 x 25 x 11 mm) fits T3

@@ -1,0 +1,143 @@
+slug: pelagus-steering-gear-valve-block-integrated-heat-exchanger
+part: Steering gear hydraulic valve block with an integrated heat exchanger, printed as one part (Pelagus 3D)
+catalog_id: pelagus-steering-gear-valve-block-integrated-heat-exchanger
+generated_utc: '2026-12-18T17:17:13Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; the layout follows S1's photo, and the sizes come from an assumed 1-1/2 in
+    four-bolt flange, checked against the stated 6.3 kg (the model weighs about 7.2 kg).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser powder bed fusion)
+material: 316L
+sources:
+  S1:
+    title: 'ONS 2026: Aging offshore assets heighten concerns over spare-parts availability'
+    org: Offshore magazine
+    date: '2026-08-19'
+    url: https://www.offshore-mag.com/production/article/55399071/ons-2026-aging-offshore-assets-heighten-concerns-over-spare-parts-availability
+    license: copyrighted, cited only
+    used_for: 'the part: ''a steering gear hydraulic valve block with an integrated heat exchanger that was redesigned
+      using additive manufacturing''; the original assembly ''weighed about 45 kg and consisted of multiple components
+      connected by tubing and fittings''; laser powder bed fusion in 316L, ''a single component weighing 6.3 kg'';
+      ''a lead time of three weeks''. Photo ''Pelagus steering gear valve'' (courtesy Pelagus, 1606 x 1205 px):
+      the as-printed part with a flanged round chamber whose wall carries a band of fins, two four-bolt flange ports,
+      threaded port bosses and a mounting foot (layout only)'
+dimensions:
+  mass:
+    value: 6.3
+    unit: kg
+    source: 'S1 (stated: a single component weighing 6.3 kg); the model weighs about 7.2 kg in 316L'
+    uncertainty: stated
+  flange_bolts:
+    value: 69.9
+    unit: mm
+    source: 'est.: four-bolt flange of the SAE J518 Code 61 type for a 1-1/2 in port, 69.9 x 35.7 mm bolt spacing;
+      sets the scale of the model'
+    uncertainty: +-30 %
+  port_bore:
+    value: 38.0
+    unit: mm
+    source: 'est.: 1-1/2 in flange port bore'
+    uncertainty: +-30 %
+  chamber_d:
+    value: 150.0
+    unit: mm
+    source: 'S1 photo: chamber about 1.5 flange pads across, read in proportion'
+    uncertainty: +-30 %
+  chamber_h:
+    value: 100.0
+    unit: mm
+    source: 'S1 photo: in proportion to the chamber''s diameter'
+    uncertainty: +-30 %
+  flange_d:
+    value: 194.0
+    unit: mm
+    source: 'S1 photo: the chamber''s top flange, six bolt lugs'
+    uncertainty: +-30 %
+  body:
+    value: 130.0
+    unit: mm
+    source: 'S1 photo: manifold box between the flange ports and the chamber, 130 x 190 x 88 mm in proportion'
+    uncertainty: +-30 %
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: a typical LPBF wall for a part of this size; with the sizes above it brings the model near the
+      stated mass'
+    uncertainty: +-1 mm
+  fins:
+    value: 36
+    unit: fins
+    source: 'S1 photo: a band of thin fins around the chamber''s upper wall (the integrated heat exchanger, read
+      as external fins); count estimated'
+    uncertainty: +-10
+  boss_port:
+    value: 19.0
+    unit: mm
+    source: 'est.: threaded ports of about G 1/2 (tapping bore 19 mm) in three bosses'
+    uncertainty: +-30 %
+plausible_features:
+- every size (the scale rests on the assumed flange)
+- the fins as the heat exchanger (the photo shows a band of fins; the coolant path is not published)
+- 4 mm walls
+- an open manifold box behind the ports (the real galleries are not shown)
+- the port and bolt sizes
+pins_down:
+- a steering gear hydraulic valve block with an integrated heat exchanger, one LPBF part in 316L of 6.3 kg that
+  replaced an assembly of about 45 kg joined by tubing and fittings, made in three weeks (S1)
+- a flanged round chamber with a band of fins, two four-bolt flange ports, threaded port bosses and a mounting foot
+  (S1 photo)
+still_guessed:
+- all dimensions
+- the internal galleries and the heat exchanger's coolant path
+- the vessel, operator, steering gear maker and date
+model:
+  bbox_mm:
+  - 365.0
+  - 193.997
+  - 112.0
+  volume_mm3: 904430.2
+  valid_solid: true
+  mass_g_in_original_material: 7190.2
+  mass_g_in_AlSi10Mg: 2414.8
+  stl_triangles: 8464
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0982
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 365.0
+      - 194.0
+      height_mm: 112.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0914
+      up_axis: z
+      footprint_dia_mm: 391.67
+      height_mm: 112.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0554
+      up_axis: y
+      footprint_dia_mm: 375.69
+      height_mm: 194.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0982
+  fine_features:
+  - 'smallest wall 0.196 mm at 0.0982 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0982x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: pelagus-steering-gear-valve-block-integrated-heat-exchanger.step
+  stl: pelagus-steering-gear-valve-block-integrated-heat-exchanger.stl
+  render: render.png
+notes: Pelagus's COO described the part at ONS 2026 as an example of on-demand legacy parts; the article names no
+  vessel, operator, steering gear maker or date, and does not say the part was installed. It is the catalog's second
+  part with a heat-transfer function, after the Polar Endeavour ejector nozzle.
+section_suggestion: a 108 x 47 x 11 mm slab through one flange port and the manifold wall shows the 4 mm walls and
+  tapped holes at full size

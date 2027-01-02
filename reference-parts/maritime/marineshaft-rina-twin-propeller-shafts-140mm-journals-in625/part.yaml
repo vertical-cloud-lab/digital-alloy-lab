@@ -1,0 +1,127 @@
+slug: marineshaft-rina-twin-propeller-shafts-140mm-journals-in625
+part: Propeller shaft (one of two), bearing journals rebuilt with Inconel 625 by laser cladding and machined to
+  Ø140.0 mm (RINA-approved repair plan, 2025)
+catalog_id: marineshaft-rina-twin-propeller-shafts-140mm-journals-in625
+generated_utc: '2026-12-18T15:09:30Z'
+fidelity:
+  grade: D
+  reason: S1 states the journals' final diameter and the cladding but not the shafts' length, cone or coupling end,
+    so a plain shaft of a typical length is drawn at the journal diameter (a stated dimension and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold straightening (one shaft), then powder laser cladding (DED) of Inconel 625, two layers, on the bearing
+  journals; machined to Ø140.0 mm
+material: HSLA steel
+sources:
+  S1:
+    title: Fast and permanent propeller shaft repair - class-approved techniques
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2025-12-02'
+    url: https://cyprusshippingnews.com/2025/12/02/fast-and-permanent-propeller-shaft-repair-class-approved-techniques/
+    license: copyrighted, cited only
+    used_for: two damaged propeller shafts received with their propellers and couplings during docking at a German
+      shipyard; crack detection; repair plan approved by RINA; one shaft bent, cold straightened and inspected again;
+      bearing journals machined and rebuilt with two layers of Inconel 625 by laser cladding, then 'machined to
+      their final dimension of Ø140.0 mm'; coupling flange face re-machined; STB and PS propellers welded, ground
+      and polished; 9 working days
+dimensions:
+  D:
+    value: 140.0
+    unit: mm
+    source: 'S1 stated: journals machined to a final Ø140.0 mm (the shaft is drawn at the journal diameter)'
+    uncertainty: +-0 (stated)
+  n_layers:
+    value: 2
+    unit: count
+    source: 'S1 stated: two layers of Inconel 625'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: 0.8 mm per layer, MarineShaft''s figure in other case notes'
+    uncertainty: +-0.3 mm
+  L:
+    value: 4500.0
+    unit: mm
+    source: 'est.: a twin-screw propeller shaft of a small vessel (not stated)'
+    uncertainty: +-50 %
+  cone_len:
+    value: 280.0
+    unit: mm
+    source: 'est.: propeller cone about 2 shaft diameters'
+    uncertainty: +-25 %
+  taper:
+    value: 0.08333333333333333
+    unit: ratio
+    source: 'est.: 1:12 on diameter, a common propeller-cone taper'
+    uncertainty: 1:10 to 1:15
+  nut_d:
+    value: 85.0
+    unit: mm
+    source: 'est.: threaded end for the propeller nut, about 0.6 D'
+    uncertainty: +-20 %
+  nut_len:
+    value: 50.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+plausible_features:
+- 4.5 m long (not stated)
+- the whole shaft drawn at the 140 mm journal diameter (steps between journals not described)
+- a 1:12 propeller cone and a nut end; the coupling (a separate part with the re-machined flange face) is not drawn
+- shaft steel drawn as HSLA steel (7.85 g/cm3); the grade is not stated
+pins_down:
+- two propeller shafts, port and starboard, received with propellers and couplings (S1)
+- bearing journals rebuilt with two layers of Inconel 625 by laser cladding and machined to Ø140.0 mm (S1)
+- RINA approved the repair plan; the bent shaft was cold straightened and inspected again; 9 working days (S1)
+still_guessed:
+- the shafts' length, cone and coupling end
+- how many journals and where
+- the vessel and the shipyard (not named)
+model:
+  bbox_mm:
+  - 4500.0
+  - 140.0
+  - 139.609
+  volume_mm3: 68099568.8
+  valid_solid: true
+  mass_g_in_original_material: 534581.6
+  mass_g_in_AlSi10Mg: 181825.8
+  stl_triangles: 668
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0256
+      up_axis: y
+      turn_deg: 158.0
+      footprint_mm:
+      - 4214.35
+      - 1789.75
+      height_mm: 140.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.008
+      up_axis: y
+      footprint_dia_mm: 4501.48
+      height_mm: 140.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0046
+      up_axis: y
+      footprint_dia_mm: 4501.48
+      height_mm: 140.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0256
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0256x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-rina-twin-propeller-shafts-140mm-journals-in625.step
+  stl: marineshaft-rina-twin-propeller-shafts-140mm-journals-in625.stl
+  render: render.png
+notes: The same job welded, ground and polished both propellers (S1); that is a conventional repair and is not cataloged.
+section_suggestion: the shaft is 140 mm across; a full-size 11 mm radial slab through a clad journal (Inconel 625
+  over steel, about 100 x 20 x 11 mm) fits T3

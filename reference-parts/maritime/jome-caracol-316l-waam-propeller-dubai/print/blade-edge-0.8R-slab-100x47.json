@@ -1,0 +1,30 @@
+{
+ "slug": "jome-caracol-316l-waam-propeller-dubai",
+ "piece": "blade-edge-0.8R-slab-100x47",
+ "scale": 1.0,
+ "tests": "an 11 mm radial slab of a blade at full size: 100 mm of chord from the edge toward mid-chord, from the sharp edge to about 30 mm thick, of the 316L wire-arc propeller JOME printed from a 3D scan; tests the thin edge (the model's flat-face, circular-arc section is symmetric, so the leading and trailing edges are alike, and the slab is level, so it cuts the blade at about 0.8 R)",
+ "extent_mm": [
+  46.8,
+  100.0,
+  11.0
+ ],
+ "volume_mm3": 6727.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -44.6,
+  "x1": 2.6,
+  "y0": -69.2,
+  "y1": 31.3,
+  "z0": 268.5,
+  "z1": 279.5
+ }
+}

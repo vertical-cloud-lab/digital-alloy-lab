@@ -1,0 +1,181 @@
+slug: mx3d-km-yachtbuilders-waam-aluminum-keel
+part: WAAM aluminum bulb keel with internal stiffeners (KM Yachtbuilders, MX3D), 4 m, 180 kg
+catalog_id: mx3d-km-yachtbuilders-waam-aluminum-keel
+generated_utc: '2026-12-18T09:22:57Z'
+fidelity:
+  grade: C
+  reason: the bulb's side profile (nose, deepest section, flat seat, tail) and lug positions are scaled from MX3D's
+    press photo (S4) at 2.606 mm/px in the enlarged crop, from the stated 4 m length (S1, S5) against the bulb's
+    1,535 px nose-to-tail (+-10 %); the width (not visible), the wall layout inside and the rib count are estimates,
+    and the wall is the stated 8 mm (S5).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (robotic wire-arc DED); surface finished by hand (S5)
+material: Al 5356
+sources:
+  S1:
+    title: Review of additive manufacturing in marine and offshore applications (Metals 16:596)
+    org: MDPI Metals
+    date: 2026-05
+    url: https://doi.org/10.3390/met16060596
+    license: CC BY 4.0
+    used_for: MX3D WAAM aluminum keel, 4 m, 180 kg, integral ribs and beams in place of welded joints
+  S2:
+    title: Edison Scientific search summary (this repo)
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: edison/commercial-offshore-class/answer.md
+    license: search summary (this repo)
+    used_for: table row on the keel
+  S4:
+    title: MX3D Uses WAAM to Make a 3D Printed Aluminum Boat Keel
+    org: 3Dnatives
+    date: '2021-09-15'
+    url: https://www.3dnatives.com/en/a-3d-printed-aluminum-boat-keel-150920214/
+    license: 'copyrighted, cited only (photo: MX3D)'
+    used_for: 'lead photo (850 x 500 px, ''quille_cover.jpeg''): the finished bulb lying side-on on a six-caster
+      dolly in the yard of the yacht builder, a yacht hull on its stand behind; a rounded nose, a flat-topped body
+      with two lifting lugs, a long tapering tail; as-printed ripple surface'
+  S5:
+    title: Aluminium Bulb keel (MX3D case page)
+    org: MX3D
+    date: n.d. (read 2026-12)
+    url: https://mx3d.com/keel/
+    license: copyrighted, cited only
+    used_for: '''This 4m long, 8mm thick bulb keel incorporates internal stiffeners''; surface finished manually;
+      internal volume filled with lead; designed by KM Yachtbuilders, printed by robotic WAAM; (MX3D''s aluminum
+      page names 5356 wire)'
+dimensions:
+  L:
+    value: 4000.0
+    unit: mm
+    source: 'S1, S5 (stated: 4 m long); the photo''s bulb is 1,535 px nose to tail (enlarged crop) = 2.606 mm/px'
+    uncertainty: stated
+  mass:
+    value: 180.0
+    unit: kg
+    source: 'S1 text: 180 kg (printed shell with stiffeners; the lead fill of S5 is not included, est.)'
+    uncertainty: stated
+  h_max:
+    value: 540.0
+    unit: mm
+    source: 'S4 photo: deepest point 203 px of silhouette height at about 1.7 m from the nose, 2.606 mm/px'
+    uncertainty: +-80 mm
+  top_flat:
+    value: 1355.0
+    unit: mm
+    source: 'S4 photo: the top edge is level for about 520 px (x 440 to 960) at 2.606 mm/px, the seat for the fin'
+    uncertainty: +-200 mm
+  nose_x:
+    value: 990.0
+    unit: mm
+    source: 'S4 photo: the nose rises to the full-height top line 380 px from the tip at 2.606 mm/px'
+    uncertainty: +-150 mm
+  width_ratio:
+    value: 0.9
+    unit: ''
+    source: 'est.: width 0.9 of the height (the photo is side-on, so the width is not visible)'
+    uncertainty: +-0.25
+  skin:
+    value: 8.0
+    unit: mm
+    source: 'S5: 8 mm thick'
+    uncertainty: stated
+  n_rib:
+    value: 8.0
+    unit: count
+    source: 'est.: internal stiffeners (S5 says only that there are some): transverse ribs'
+    uncertainty: +-4
+  rib_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: one wall thickness'
+    uncertainty: +-3 mm
+  lug_x:
+    value: 1212.0
+    unit: mm
+    source: 'S4 photo: first lifting lug 465 px from the nose at 2.606 mm/px'
+    uncertainty: +-120 mm
+  lug_dx:
+    value: 572.0
+    unit: mm
+    source: 'S4 photo: the two lugs are 220 px apart'
+    uncertainty: +-80 mm
+  lug_w:
+    value: 117.0
+    unit: mm
+    source: 'S4 photo: each lug about 45 px wide and 45 px tall'
+    uncertainty: +-30 mm
+  lug_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: lug plate thickness'
+    uncertainty: +-5 mm
+  lug_hole:
+    value: 35.0
+    unit: mm
+    source: 'est.: shackle pin hole'
+    uncertainty: +-10 mm
+plausible_features:
+- an elliptical section 0.9 as wide as it is deep (the photo is side-on)
+- 8 transverse ribs inside, solid thin tail
+- a 16 mm pad on the flat top as the fin seat
+- Al 5356 (S5's aluminum page names 5356 wire for this keel)
+pins_down:
+- 4 m long, 8 mm walls, internal stiffeners, hand-finished, filled with lead, WAAM, KM Yachtbuilders and MX3D (S1,
+  S5)
+- a rounded nose, a flat-topped body with two lifting lugs and a long tapering tail, about 540 mm deep (S4 photo)
+still_guessed:
+- width
+- stiffener layout
+- how the fin joins the bulb
+- tail shape in plan view
+model:
+  bbox_mm:
+  - 4000.0
+  - 471.083
+  - 649.024
+  volume_mm3: 49513386.7
+  valid_solid: true
+  mass_g_in_original_material: 130715.3
+  mass_g_in_AlSi10Mg: 132200.7
+  stl_triangles: 13436
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0234
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 4000.0
+      - 649.02
+      height_mm: 471.08
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0089
+      up_axis: z
+      footprint_dia_mm: 4000.06
+      height_mm: 649.02
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0052
+      up_axis: z
+      footprint_dia_mm: 4000.06
+      height_mm: 649.02
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0234
+  fine_features:
+  - 'smallest wall 0.187 mm at 0.0234 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0234x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: mx3d-km-yachtbuilders-waam-aluminum-keel.step
+  stl: mx3d-km-yachtbuilders-waam-aluminum-keel.stl
+  render: render.png
+notes: Earlier versions took 4 m as the span of a NACA fin; S5 and S4 show a bulb. 3Dnatives' text says '4 meters
+  long and 8 meters thick' (a slip for 8 mm). The mass check below uses only the printed shell; the lead is not
+  counted.
+section_suggestion: a full-size slab of the 8 mm wall with one rib (about 108 x 47 x 11 mm) fits T3; the whole bulb
+  at 0.027x fits T3

@@ -1,0 +1,35 @@
+1. (tang2026applicationofadditive pages 13-15): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+2. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+3. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+4. (stavropoulos2026additivemanufacturingin pages 6-7): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+5. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+6. (ziołkowski2020possibleapplicationsof pages 13-16): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+7. (lampros2026maritimeapplicationsas pages 2-4): Eleftherios Lampros and Anna D. Zervaki. Maritime applications as motivation for analytical calculation of thermal history in low-carbon mild steel waam cylinders. Metals, 16:192, Feb 2026. URL: https://doi.org/10.3390/met16020192, doi:10.3390/met16020192. This article has 3 citations.
+
+8. (govindaraj2025characterisationofmarine pages 21-26): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+9. (govindaraj2025characterisationofmarine pages 26-31): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+10. (govindaraj2025characterisationofmarine pages 31-36): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+11. (tang2026applicationofadditive pages 9-11): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+12. (bs2023mattseidel pages 11-19): MEFST BS and PVS Engineer. Matt seidel. Unknown journal, 2023.
+
+13. (bs2023mattseidel pages 24-25): MEFST BS and PVS Engineer. Matt seidel. Unknown journal, 2023.
+
+14. (lampros2026maritimeapplicationsas media ea001b0a): Eleftherios Lampros and Anna D. Zervaki. Maritime applications as motivation for analytical calculation of thermal history in low-carbon mild steel waam cylinders. Metals, 16:192, Feb 2026. URL: https://doi.org/10.3390/met16020192, doi:10.3390/met16020192. This article has 3 citations.
+
+15. (ziołkowski2020possibleapplicationsof media cd9660a0): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+16. (lampros2026maritimeapplicationsas media 0ec28ce9): Eleftherios Lampros and Anna D. Zervaki. Maritime applications as motivation for analytical calculation of thermal history in low-carbon mild steel waam cylinders. Metals, 16:192, Feb 2026. URL: https://doi.org/10.3390/met16020192, doi:10.3390/met16020192. This article has 3 citations.
+
+17. (govindaraj2025characterisationofmarine media f98692cb): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+18. (govindaraj2025characterisationofmarine media 76cff3e1): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.

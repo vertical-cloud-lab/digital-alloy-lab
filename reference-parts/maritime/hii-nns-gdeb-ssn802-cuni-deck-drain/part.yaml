@@ -1,0 +1,173 @@
+slug: hii-nns-gdeb-ssn802-cuni-deck-drain
+part: Copper-nickel deck drain assembly, Virginia-class submarine Oklahoma (SSN 802), Newport News Shipbuilding
+catalog_id: hii-nns-gdeb-ssn802-cuni-deck-drain
+generated_utc: '2026-12-18T09:21:27Z'
+fidelity:
+  grade: C
+  reason: overall height and widths scaled from HII's photo of the finished part held at chest height (head-height
+    reference, +-20 %); the shape (funnel, angled outlet, tilted lip, cup with a cross strainer and post) is read
+    from the as-printed photo.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (3D Systems DMP Flex 350, from S1 photo 2), machined by AMMCON
+material: CuNi 70/30 (C71500)
+sources:
+  S1:
+    title: HII Partners to Advance Additive Manufacturing on a Virginia-Class Submarine
+    org: HII
+    date: '2023-09-25'
+    url: https://hii.com/news/hii-additive-manufacturing-virginia-class-submarine-newport-news-shipbuilding-2023/
+    license: copyrighted, cited only
+    used_for: 'photo 1 (DCS_23_263_38): the as-printed drain on its build plate with witness bars; photo 2 (DCS_23_280_25):
+      the finished drain held by two people in front of a 3D Systems DMP Flex 350 (used for the scale and the process)'
+  S2:
+    title: One Small Part for the Virginia-Class Submarine Program, One Giant Leap for Additive Manufacturing
+    org: Newport News Shipbuilding (NNS TO GO)
+    date: '2025-09-17'
+    url: https://www.nnstogo.com/articles/one-small-part-for-the-virginia-class-submarine-program-one-giant-leap-for-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: installation on a new-construction submarine; approval steps with NAVSEA
+  S3:
+    title: Navy Expands 3D Printing to Frontline Fleet Operations in 2025
+    org: NSWC Carderock / NAVSEA via DVIDS
+    date: '2026-01-21'
+    url: https://www.dvidshub.net/news/556479/navy-expands-3d-printing-frontline-fleet-operations-2025
+    license: US-gov public domain
+    used_for: Navy's 2025 review calls the installation a 'giant leap'
+dimensions:
+  height:
+    value: 177.0
+    unit: mm
+    source: S1 photo 2, scaled (100 px at 1.77 mm/px)
+    uncertainty: +-35 mm
+  cone_top_d:
+    value: 110.0
+    unit: mm
+    source: S1 photo 2, scaled (62 px)
+    uncertainty: +-22 mm
+  cone_h:
+    value: 85.0
+    unit: mm
+    source: 'S1 photos 1 and 2: the funnel is about half the height'
+    uncertainty: +-20 mm
+  outlet_od:
+    value: 48.3
+    unit: mm
+    source: 'est.: NPS 1-1/2 drain line (ASME B36.10 OD 48.3 mm); S1 photo 1 shows the outlet about 0.45 of the
+      funnel top'
+    uncertainty: +-10 mm
+  outlet_len:
+    value: 22.0
+    unit: mm
+    source: 'S1 photo 1: short outlet stub below the funnel'
+    uncertainty: +-10 mm
+  outlet_angle:
+    value: 25.0
+    unit: deg
+    source: 'S1 photo 1: the outlet leaves the funnel at an angle'
+    uncertainty: +-10
+  lip_od:
+    value: 122.0
+    unit: mm
+    source: 'S1 photo 1: the circular lip is a little wider than the funnel top'
+    uncertainty: +-25 mm
+  lip_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: seating lip for the deck fitting'
+    uncertainty: +-3 mm
+  lip_tilt:
+    value: 18.0
+    unit: deg
+    source: 'S1 photo 1: the lip and cup are tilted against the funnel axis'
+    uncertainty: +-8
+  cup_od:
+    value: 85.0
+    unit: mm
+    source: S1 photo 2, scaled (48 px)
+    uncertainty: +-17 mm
+  cup_h:
+    value: 52.0
+    unit: mm
+    source: S1 photo 2, scaled (about 30 px above the lip)
+    uncertainty: +-12 mm
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: cast CuNi drain wall replaced by the print (S1)'
+    uncertainty: +-1.5 mm
+  spoke_w:
+    value: 9.0
+    unit: mm
+    source: 'S1 photos: four-spoke cross strainer at the cup mouth'
+    uncertainty: +-3 mm
+  post_d:
+    value: 14.0
+    unit: mm
+    source: 'S1 photo 1: central post on the cross'
+    uncertainty: +-4 mm
+  post_h:
+    value: 28.0
+    unit: mm
+    source: 'S1 photo 1: post stands about a third of the cup height above the cross'
+    uncertainty: +-8 mm
+plausible_features:
+- 4 mm walls
+- NPS 1-1/2 outlet
+- the cup's inside depth and the joint between cup and funnel
+- CuNi 70/30 as the stand-in grade (the sources say copper-nickel only)
+pins_down:
+- copper-nickel deck drain assembly replacing a CuNi casting, for SSN 802, printed 2023, installed by 2025 (S1,
+  S2)
+- funnel with an angled outlet, a tilted lip, a cup with a four-spoke cross and a central post (S1 photos)
+- printed on a 3D Systems DMP Flex 350 laser powder bed machine (machine visible in S1 photo 2)
+still_guessed:
+- every dimension to +-20 %
+- wall thicknesses
+- how the drain mounts in the deck
+model:
+  bbox_mm:
+  - 118.477
+  - 121.987
+  - 193.203
+  volume_mm3: 190169.9
+  valid_solid: true
+  mass_g_in_original_material: 1700.1
+  mass_g_in_AlSi10Mg: 507.8
+  stl_triangles: 5060
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0928
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 121.99
+      - 193.2
+      height_mm: 118.48
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1266
+      up_axis: x
+      footprint_dia_mm: 193.2
+      height_mm: 118.48
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1077
+      up_axis: x
+      footprint_dia_mm: 193.2
+      height_mm: 118.48
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1266
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.127x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: hii-nns-gdeb-ssn802-cuni-deck-drain.step
+  stl: hii-nns-gdeb-ssn802-cuni-deck-drain.stl
+  render: render.png
+section_suggestion: the cup with its cross strainer and post, cut 11 mm below the mouth, fits the D40 plate only
+  at 0.4x; at full size, a 108 x 47 x 11 mm slab through the lip and the funnel wall fits T3

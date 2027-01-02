@@ -1,0 +1,30 @@
+{
+ "slug": "spanish-navy-f86-canarias-babbitt-journal-bearing-ded",
+ "piece": "shell-rib-slab-66x46",
+ "scale": 1.0,
+ "tests": "an 11 mm slab at full size across the bottom of the shell through one rib (from the drawn diameters): the 2 mm bore lining, the 24 mm shell and the 40 mm rib, 66 mm radially and 46 mm along the axis; one alloy on FT-1, so it tests the thick DED wall and rib rather than the lining's bond",
+ "extent_mm": [
+  46.0,
+  11.0,
+  66.1
+ ],
+ "volume_mm3": 26353.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -115.5,
+  "x1": -69.5,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -207.5,
+  "z1": -139.5
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "toray-in718-pump-casing-integrated-guide-vanes",
+ "piece": "volute-vane-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the axis at full size: the volute wall, the ring of integral guide vanes and the internal passage whose roughness Toray finished from Ra 3.2 to 1.1 um; an IN718 coupon for the nickel work. Laid flat it prints as several separate pieces (the cut crosses the hollow volute and the vanes)",
+ "extent_mm": [
+  108.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 19915.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -54,
+  "x1": 54,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 1.5,
+  "z1": 48.5
+ }
+}

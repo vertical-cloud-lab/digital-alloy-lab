@@ -1,0 +1,29 @@
+Context. A university lab is making CAD reconstructions of REAL metal additively manufactured (AM) maritime and naval
+parts from public information only. The parts below are reconstructed only from an envelope or a typical part of their
+class, because no dimension has been found yet (an earlier search covered other parts). For each part, find every
+published number that fixes its GEOMETRY, especially in papers, theses (including Naval Postgraduate School and
+university theses), conference proceedings (OTC, SNAME, ASNE, RINA, Cold Spray Action Team, OCEANS, Rapid.Tech,
+Formnext talks), project deliverables and patents (full text and figures, not only press releases): overall
+dimensions, diameter, height or length, wall or skin thickness, blade or vane count, hub diameter, pitch, chord, mass,
+bore and port sizes, pipe size (NPS/DN), pressure class, hole count and diameter, and any figure or photo with a scale
+bar, a ruler or a stated dimension that would let the shape be scaled. Give the source DOI or URL and the figure or
+table number for each number, quote the sentence, and say clearly when a number is not published. Also give the tests
+run and the approval route (class society, NAVSEA) where stated. Skip anything marked CUI, distribution-limited, ITAR or
+export-controlled, and skip naval nuclear propulsion.
+
+Parts:
+1. MAN Energy Solutions (now Everllence) and the Technical University of Denmark (DTU): the printed fuel injection
+   nozzle (fuel valve nozzle) for a two-stroke marine diesel engine in Mar-M-247, with five curved spray holes, engine
+   tested around 2021: nozzle length and diameter, spray hole diameter and curvature, wall thickness.
+2. SY Metal (South Korea) with Inha University: the 2 m diameter WAAM ship propeller with a DNV verification
+   statement: blade count, pitch, hub diameter, blade thickness, alloy, mass.
+3. Pelagus 3D and Kawasaki Heavy Industries: the WAAM nickel-aluminum bronze propeller blade for the LPG carrier
+   Epic Salina (2024): blade length, chord, mass, propeller diameter.
+4. SLM Solutions and Wartsila: the IN718 pump impeller with an internal lattice for a marine engine, run more than
+   500 hours in a laboratory engine (2023): impeller diameter, vane count, lattice size.
+5. Huisman's first WAAM crane hook (36 t safe working load, installed on the vessel OOS Serooskerke) and its 80 t WAAM
+   prototype hook (printed weight close to 1,000 kg): hook height, throat opening, section size.
+6. International Submarine Engineering's titanium variable ballast tank for the Arctic Explorer AUV, printed by Sciaky
+   by electron-beam wire DED: tank diameter and length, wall thickness, mass.
+7. Renishaw's LPBF titanium hydraulic manifold for the Land Rover BAR America's Cup yacht (2017): block size, mass,
+   channel diameters.

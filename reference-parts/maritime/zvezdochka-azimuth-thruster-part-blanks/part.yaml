@@ -1,0 +1,119 @@
+slug: zvezdochka-azimuth-thruster-part-blanks
+part: Laser-powder-deposited ring blank for an azimuth thruster part (Zvezdochka Center of Propulsion Systems, OSK)
+catalog_id: zvezdochka-azimuth-thruster-part-blanks
+generated_utc: '2026-12-18T09:25:26Z'
+fidelity:
+  grade: D
+  reason: S1 names no part, alloy or dimension except the cell's 1,100 x 500 mm envelope; the ring is the blank
+    in S1's photo, scaled from the fixture table's hole grid with an assumed pitch.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser powder deposition (powder DED) on a robot cell, then final machining
+material: 316L
+sources:
+  S1:
+    title: Zvezdochka engineers began printing metal parts for Russian vessels (in Russian)
+    org: www1.ru
+    date: '2024-03-26'
+    url: https://www1.ru/news/2024/03/26/inzenery-zvezdocki-nacali-pecatat-metallom-detali-dlia-rossiiskix-sudov.html
+    license: copyrighted, cited only
+    used_for: 'blanks for parts of ship azimuth thrusters by laser powder deposition; parts up to 1,100 mm across
+      and 500 mm high; photo 1 (OSK): a robot depositing a ring blank on a fixture table with a hole grid (ring
+      proportions and scale)'
+dimensions:
+  envelope_d:
+    value: 1100.0
+    unit: mm
+    source: 'S1 (stated: parts up to 1,100 mm across)'
+    uncertainty: exact
+    note: cell limit, not this ring
+  envelope_h:
+    value: 500.0
+    unit: mm
+    source: 'S1 (stated: up to 500 mm high)'
+    uncertainty: exact
+    note: cell limit, not this ring
+  OD:
+    value: 490.0
+    unit: mm
+    source: 'est.: S1 photo 1, ring about 324 px across where the table''s hole pitch is about 33 px; pitch taken
+      as 50 mm (holes about a third of the pitch, as on a 16 mm-hole fixture table); a 100 mm grid would make it
+      about 980 mm'
+    uncertainty: -10 % / +100 %
+  wall:
+    value: 40.0
+    unit: mm
+    source: 'S1 photo 1: top of the wall about 0.08 of the ring diameter'
+    uncertainty: +-15 mm
+  H:
+    value: 90.0
+    unit: mm
+    source: 'S1 photo 1: ring about 0.18 of its diameter tall'
+    uncertainty: +-25 mm
+  lip:
+    value: 10.0
+    unit: mm
+    source: 'S1 photo 1: a slightly wider band at the top of the ring'
+    uncertainty: +-5 mm
+  lip_h:
+    value: 15.0
+    unit: mm
+    source: S1 photo 1
+    uncertainty: +-5 mm
+plausible_features:
+- '316L as the alloy (S1: metal powders, alloy not stated)'
+- 50 mm hole pitch of the fixture table (the scale)
+- a plain ring with a top lip, as photographed during deposition
+pins_down:
+- blanks for ship azimuth thruster parts made by laser powder deposition since March 2024, up to 1,100 mm across
+  and 500 mm high, machined afterwards (S1)
+- a thick-walled ring blank on a robot cell (S1 photo 1)
+still_guessed:
+- which thruster part the ring becomes
+- its size (a factor of two, depending on the table's grid)
+- alloy
+model:
+  bbox_mm:
+  - 509.901
+  - 509.951
+  - 90.0
+  volume_mm3: 5324447.8
+  valid_solid: true
+  mass_g_in_original_material: 42329.4
+  mass_g_in_AlSi10Mg: 14216.3
+  stl_triangles: 1296
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0922
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 509.95
+      - 509.9
+      height_mm: 90.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0702
+      up_axis: z
+      footprint_dia_mm: 510.0
+      height_mm: 90.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0408
+      up_axis: z
+      footprint_dia_mm: 510.0
+      height_mm: 90.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0922
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0922x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: zvezdochka-azimuth-thruster-part-blanks.step
+  stl: zvezdochka-azimuth-thruster-part-blanks.stl
+  render: render.png
+section_suggestion: a full-size 108 x 40 x 11 mm slab of the ring wall (40 mm thick) fits T3

@@ -1,0 +1,176 @@
+slug: lpd25-ro-pump-drive-bushing
+part: 'Reverse osmosis pump sprocket bushing, USS Somerset (LPD 25): stainless steel, printed and machined aboard
+  on a hybrid wire DED machine'
+catalog_id: lpd25-ro-pump-drive-bushing
+generated_utc: '2026-12-18T13:28:57Z'
+fidelity:
+  grade: D
+  reason: the form (a split taper bushing with three screw holes and a keyed bore, in a toothed sprocket) is read
+    from public-domain photos (S2, S3), but the only scale is a hand in an 800 px photo (+-25 %); the taper, length,
+    bore and key are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser-wire DED on Snowbird Technologies' SAMM Tech (Meltio head with a CNC), cut from its baseplate and
+  machined aboard (S1-S4)
+material: 316L
+sources:
+  S1:
+    title: 3D printer solves engineering challenges onboard USS Somerset
+    org: US Navy via DVIDS
+    date: '2024-07-19'
+    url: https://www.dvidshub.net/news/476635/3d-printer-solves-engineering-challenges-onboard-uss-somerset
+    license: US-gov public domain
+    used_for: a critical component of the reverse osmosis pump shattered; metal hybrid machine; no dimensions
+  S2:
+    title: Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS image 8537212)
+    org: US Navy via DVIDS
+    date: '2024-07-16'
+    url: https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset
+    license: US-gov public domain
+    used_for: the printed part fitted into the center of a large toothed sprocket; also images 8537198 (cutting
+      the baseplate) and 8537207
+  S3:
+    title: 'Impact at RIMPAC: NPS students enhance fleet readiness with 3D printing technology'
+    org: Naval Postgraduate School
+    date: '2024-08-16'
+    url: https://nps.edu/-/impact-at-rimpac-nps-students-enhance-fleet-readiness-with-3d-printing-technology
+    license: US-gov public domain
+    used_for: 'caption of photo 240718-M-M0302-1003: a 3D-printed stainless steel reverse osmosis pump sprocket
+      bushing being installed; the Snowbird hybrid wire DED machine embarked on Somerset in a 10 ft container'
+  S4:
+    title: USS Somerset employs Meltio's metal 3D printing to overcome mission challenge
+    org: 3DPrint.com
+    date: '2024-12-12'
+    url: https://3dprint.com/315190/uss-somerset-employs-meltios-metal-3d-printing-to-overcome-mission-challenge/
+    license: copyrighted, cited only
+    used_for: SAMM Tech combines Meltio's wire-laser deposition with a CNC platform for post-processing; photo of
+      the new part installed
+  S5:
+    title: 'Edison literature search: dimensions of valves, piping and repairs (wave 9)'
+    org: Edison Scientific (this repo)
+    date: '2026-12-18'
+    url: ../edison/dimensions-valves-piping-repairs/answer.md
+    license: search output
+    used_for: no published dimension; a 2026 NPS symposium paper places the part on SAMM Tech (Meltio wire-DED head,
+      FANUC-controlled CNC)
+dimensions:
+  d_face:
+    value: 100.0
+    unit: mm
+    source: 'S3 photo: face about 63 px across beside fingers about 11 px wide (17 mm)'
+    uncertainty: +-25 %
+  taper:
+    value: 8.0
+    unit: deg
+    source: 'est.: included angle of a standard split taper bushing (Taper-Lock type)'
+    uncertainty: +-2
+  len:
+    value: 76.0
+    unit: mm
+    source: 'S2 (8537198): the printed cylinder stands about as tall as it is wide; est. after machining'
+    uncertainty: +-20 mm
+  bore:
+    value: 32.0
+    unit: mm
+    source: 'S3 photo: the central bore is about 0.3 of the face'
+    uncertainty: +-8 mm
+  key_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: ISO key for a 30-38 mm shaft'
+    uncertainty: +-2 mm
+  key_d:
+    value: 3.3
+    unit: mm
+    source: 'est.: hub keyway depth for a 10 mm key'
+    uncertainty: +-1 mm
+  split:
+    value: 1.5
+    unit: mm
+    source: 'S3 photo: a radial split line through the face (saw cut); width est.'
+    uncertainty: +-1 mm
+  holes:
+    value: 3
+    unit: '-'
+    source: 'S3 photo: three screw holes in the face'
+    uncertainty: +-1
+  hole_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: about a tenth of the face'
+    uncertainty: +-3 mm
+  hole_pcd:
+    value: 68.0
+    unit: mm
+    source: 'S3 photo: holes at about two thirds of the face diameter'
+    uncertainty: +-10 mm
+plausible_features:
+- 8 deg included taper (Taper-Lock type) and a 76 mm length
+- 32 mm bore with a 10 mm key
+- three 9 mm through holes on a 68 mm circle
+- '316L as the density key: S3 says stainless steel, and 316L is the usual stainless wire for wire-laser DED'
+pins_down:
+- a stainless steel sprocket bushing for the RO pump drive, printed and machined aboard during RIMPAC 2024 (S1,
+  S3)
+- a split face with three screw holes and a central bore, set in the hub of a large toothed sprocket (S3 photo)
+- made on a hybrid wire DED machine (Snowbird Technologies' SAMM Tech, a Meltio wire-laser head with a CNC) (S3,
+  S4)
+still_guessed:
+- face diameter (+-25 %)
+- taper, length, bore and key
+- hole size and positions
+- alloy grade
+model:
+  bbox_mm:
+  - 99.984
+  - 99.973
+  - 76.0
+  volume_mm3: 453604.5
+  valid_solid: true
+  mass_g_in_original_material: 3606.2
+  mass_g_in_AlSi10Mg: 1211.1
+  stl_triangles: 1776
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1447
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 99.98
+      - 99.97
+      height_mm: 76.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1974
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 76.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1974
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 76.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1974
+  fine_features:
+  - 'smallest channel/hole 0.296 mm at 0.197 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lpd25-ro-pump-drive-bushing.step
+  stl: lpd25-ro-pump-drive-bushing.stl
+  render: render.png
+notes: Earlier versions drew a flanged insert of estimated size in an unstated metal; the NPS article (S3) names
+  it a stainless steel sprocket bushing. Individuals named in the captions are omitted.
+section_suggestion: the bushing (100 x 100 x 76 mm) is too big for FT-1; an 11 mm slice of the face end, with the
+  split, the keyway and the holes, fits D40 at 0.4x or T3 as a half
+committed_images:
+- file: ref-installed.jpg
+  source: S3
+  license: US-gov public domain (US Marine Corps photo 240718-M-M0302-1003, cropped to the bushing)
+  shows: 'the installed bushing''s face in the sprocket hub: the split, the screw holes and the bore, with fingers
+    for scale'

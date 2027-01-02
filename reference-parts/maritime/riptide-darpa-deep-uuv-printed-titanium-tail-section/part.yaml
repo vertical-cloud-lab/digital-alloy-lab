@@ -1,0 +1,166 @@
+slug: riptide-darpa-deep-uuv-printed-titanium-tail-section
+part: Printed titanium tail section of Riptide's deep-rated 7.5 in micro-UUV (DARPA Phase II SBIR, 1,500 m design
+  depth)
+catalog_id: riptide-darpa-deep-uuv-printed-titanium-tail-section
+generated_utc: '2026-12-18T09:28:27Z'
+fidelity:
+  grade: C
+  reason: The 7.5 in diameter is stated (S1, S2); length, spigot, side port, hub and rib count are scaled from it
+    in Riptide's photo of the first-article tail (S2 fig. 4). Wall, end plate and rib depth are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal 3D printing, titanium; process not stated (S1, S2)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Sea-Air-Space 2018: Riptide to test compact UUV for DARPA'
+    org: Shephard Media
+    date: '2018-04-09'
+    url: https://www.shephardmedia.com/news/uv-online/sea-air-space-2018-riptide-test-compact-uuv-darpa/
+    license: copyrighted, cited only
+    used_for: DARPA Phase II SBIR; 7.5 in diameter; aluminum mid-body, nose and tail of 3-D printed titanium; one
+      UUV built, two more for sea testing
+  S2:
+    title: Taking UUVs faster, further and deeper (Riptide Autonomous Solutions)
+    org: Marine Technology News
+    date: '2018-06-14'
+    url: https://www.marinetechnologynews.com/news/taking-faster-further-deeper-561623
+    license: 'copyrighted, cited only (figure 4 photo: Riptide)'
+    used_for: 1,500 m design objective, 7.5 in diameter; figure 4 compares the standard printed nylon (300 m) tail
+      with the first-article printed titanium (1,500 m) tail section, whose volume was reduced for cost; seal and
+      pressure tests of the hull sections passed; first vehicle in first-article testing
+dimensions:
+  D:
+    value: 190.5
+    unit: mm
+    source: 'S1, S2: 7.5 in vehicle diameter (stated)'
+    uncertainty: +-1 mm
+  L:
+    value: 168.0
+    unit: mm
+    source: 'S2 fig. 4: length 0.88 x the diameter (scaled from the stated 7.5 in)'
+    uncertainty: +-12 mm
+  spigot_d:
+    value: 173.0
+    unit: mm
+    source: 'S2 fig. 4: machined seal spigot at the open end, 0.91 x the diameter (scaled)'
+    uncertainty: +-8 mm
+  spigot_l:
+    value: 35.0
+    unit: mm
+    source: 'S2 fig. 4: spigot band 0.18 x the diameter (scaled)'
+    uncertainty: +-8 mm
+  groove_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: O-ring groove width (two grooves show in S2 fig. 4)'
+    uncertainty: +-1.5 mm
+  groove_h:
+    value: 2.5
+    unit: mm
+    source: 'est.: O-ring groove depth'
+    uncertainty: +-1 mm
+  wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: titanium wall for the 1,500 m design depth (S2), about 15 MPa outside pressure, by thin-shell
+      hoop stress with a factor of 2'
+    uncertainty: +-3 mm
+  end_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: closed end plate'
+    uncertainty: +-4 mm
+  hub_d:
+    value: 55.0
+    unit: mm
+    source: 'S2 fig. 4 (lower right): central hub 0.29 x the diameter (scaled)'
+    uncertainty: +-10 mm
+  hub_bore:
+    value: 22.0
+    unit: mm
+    source: 'est.: shaft or wiring bore through the hub (a hole shows in S2 fig. 4)'
+    uncertainty: +-6 mm
+  n_ribs:
+    value: 8
+    unit: count
+    source: 'S2 fig. 4 (lower right): eight radial ribs (counted)'
+    uncertainty: exact
+  rib_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: rib thickness'
+    uncertainty: +-2 mm
+  rib_l:
+    value: 100.0
+    unit: mm
+    source: 'est.: ribs run from the closed end about 0.6 of the length'
+    uncertainty: +-40 mm
+  port_d:
+    value: 17.0
+    unit: mm
+    source: 'S2 fig. 4 (left): radial side port, 0.09 x the diameter (scaled)'
+    uncertainty: +-5 mm
+plausible_features:
+- 8 mm wall and 12 mm end plate (est.)
+- ribs 5 mm thick running 100 mm from the end plate (est.)
+- four end-plate bolt holes (est.)
+- Ti-6Al-4V as a stand-in (S1 and S2 say only titanium)
+pins_down:
+- 7.5 in diameter, 1,500 m design depth (S1, S2)
+- a short cup-shaped section with a sealed spigot, eight radial ribs to a central hub and a side port (S2 fig. 4)
+- volume reduced for cost against the 300 m nylon tail (S2)
+- seal and pressure tests of the hull sections passed (S2)
+still_guessed:
+- wall and end-plate thickness
+- rib depth
+- the titanium alloy and the printing process
+- hole sizes
+model:
+  bbox_mm:
+  - 190.5
+  - 190.437
+  - 168.0
+  volume_mm3: 1976196.1
+  valid_solid: true
+  mass_g_in_original_material: 8754.5
+  mass_g_in_AlSi10Mg: 5276.4
+  stl_triangles: 5176
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0655
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 190.5
+      - 190.44
+      height_mm: 168.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0893
+      up_axis: z
+      footprint_dia_mm: 190.5
+      height_mm: 168.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0893
+      up_axis: z
+      footprint_dia_mm: 190.5
+      height_mm: 168.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0893
+  fine_features:
+  - 'smallest channel/hole 0.589 mm at 0.0893 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0893x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: riptide-darpa-deep-uuv-printed-titanium-tail-section.step
+  stl: riptide-darpa-deep-uuv-printed-titanium-tail-section.stl
+  render: render.png
+notes: A DARPA-funded development vehicle, not a weapon. The nose was also printed titanium (S1); only the tail
+  is pictured with a scale. Riptide was later acquired by BAE Systems.
+section_suggestion: an 11 mm slab through the end plate, a rib and the wall fits T3 at full size (the wall-to-end-plate
+  corner is the pressure-critical region)

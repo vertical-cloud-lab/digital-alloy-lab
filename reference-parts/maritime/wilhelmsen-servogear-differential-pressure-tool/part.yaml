@@ -1,0 +1,157 @@
+slug: wilhelmsen-servogear-differential-pressure-tool
+part: Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
+catalog_id: wilhelmsen-servogear-differential-pressure-tool
+generated_utc: '2026-12-18T14:11:43Z'
+fidelity:
+  grade: C
+  reason: 'envelope stated on the slide (S1: 28 x 50 x 52 mm, AlSi, LPBF) and the slide shows a CAD render of this
+    part; the turned body, faceted square flange, banded cylinder, foot and side stub are scaled from the render
+    using the stated 50 mm as the vertical scale (11.9 px/mm at 28 deg elevation) and cross-checked against the
+    28 mm flange and 52 mm span.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
+    org: Wilhelmsen / SINTEF
+    date: '2023'
+    url: https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf
+    license: copyrighted, cited only
+    used_for: 'slide 8: Servogear tool for differential pressure on the propulsion system, LPBF, AlSi aluminum,
+      28 x 50 x 52 mm'
+dimensions:
+  H:
+    value: 50.0
+    unit: mm
+    source: 'S1 slide 8 (stated): 28 x 50 x 52 mm; 50 mm taken as the vertical axis (the render''s vertical extent
+      is the scale: 522 px between the flange-top and foot-bottom axis points on the 2x enlargement = 50 mm x cos(28
+      deg elevation) x 11.9 px/mm)'
+    uncertainty: +-3 mm
+  L:
+    value: 52.0
+    unit: mm
+    source: 'S1 slide 8 (stated): 52 mm taken along the side stub, from stub end to the far flange side; render
+      check: horizontal span 595 px / 11.9 px/mm = 50 mm projected'
+    uncertainty: +-3 mm
+  Wf:
+    value: 28.0
+    unit: mm
+    source: 'S1 slide 8 (stated): 28 mm taken as the square flange side; render check: flange diagonal 435 px /
+      11.9 = 36.6 mm vs 39.6 mm predicted for a 28 mm square (8 % low)'
+    uncertainty: +-3 mm
+  body_r:
+    value: 12.2
+    unit: mm
+    source: 'S1 render, scaled: body width 280 px / 11.9 px/mm = 23.5 to 24 mm diameter'
+    uncertainty: +-1.5 mm
+  bore_d:
+    value: 19.0
+    unit: mm
+    source: 'S1 render, scaled: top opening 220 px wide / 11.9 = 18.5 mm'
+    uncertainty: +-2 mm
+  z_cone_top:
+    value: 20.0
+    unit: mm
+    source: 'S1 render, scaled: lower cylinder bottom edge 20 mm above the foot'
+    uncertainty: +-3 mm
+  z_band_top:
+    value: 30.5
+    unit: mm
+    source: 'S1 render, scaled: top of the lower (banded) cylinder'
+    uncertainty: +-3 mm
+  z_pyr:
+    value: 39.0
+    unit: mm
+    source: 'S1 render, scaled: start of the square-to-round faceted transition under the flange'
+    uncertainty: +-3 mm
+  z_flange:
+    value: 46.0
+    unit: mm
+    source: 'S1 render, scaled: flat flange rim from 46 to 50 mm'
+    uncertainty: +-3 mm
+  neck_r:
+    value: 3.5
+    unit: mm
+    source: 'S1 render, scaled: neck 85 px wide / 11.9 = 7 mm diameter'
+    uncertainty: +-1 mm
+  foot_r:
+    value: 6.2
+    unit: mm
+    source: 'S1 render, scaled: foot 145 px wide / 11.9 = 12 mm diameter'
+    uncertainty: +-1 mm
+  stub_d:
+    value: 16.0
+    unit: mm
+    source: 'S1 render, scaled: side stub end cap about 190 px / 11.9 = 16 mm'
+    uncertainty: +-2 mm
+  stub_bore:
+    value: 10.0
+    unit: mm
+    source: 'est.: pressure-line passage in the stub (not visible)'
+    uncertainty: +-30 %
+  stub_z:
+    value: 41.5
+    unit: mm
+    source: 'S1 render, scaled: stub axis just below the flange top (its top flush with the 50 mm envelope)'
+    uncertainty: +-3 mm
+plausible_features:
+- the axis assignment of 28, 50 and 52 mm (50 vertical, 52 along the stub, 28 the flange side)
+- the stub passage and the bore depth (inside is not visible)
+- 'AlSi10Mg as the alloy (S1: an AlSi alloy)'
+pins_down:
+- 28 x 50 x 52 mm, LPBF, AlSi aluminum alloy, tool for differential pressure on a Servogear propulsion system (S1)
+- 'outer form from the slide render: round foot, neck, cone, banded cylinder, square flange with faceted transition,
+  side stub (S1)'
+still_guessed:
+- the interior (bore depth, passages)
+- the small rectangular windows on the cylinder, not modeled
+model:
+  bbox_mm:
+  - 52.0
+  - 28.0
+  - 50.0
+  volume_mm3: 13240.3
+  valid_solid: true
+  mass_g_in_original_material: 35.4
+  mass_g_in_AlSi10Mg: 35.4
+  stl_triangles: 8848
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3929
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 52.0
+      - 50.0
+      height_mm: 28.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5322
+      up_axis: y
+      footprint_dia_mm: 67.27
+      height_mm: 28.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3092
+      up_axis: y
+      footprint_dia_mm: 67.27
+      height_mm: 28.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5322
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.532x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wilhelmsen-servogear-differential-pressure-tool.step
+  stl: wilhelmsen-servogear-differential-pressure-tool.stl
+  render: render.png
+notes: The assignment of 28, 50 and 52 to axes is inferred from the render, which shows a tall turned body with
+  a side stub.
+section_suggestion: a full-size 11 mm slice through the ports (28 x 52 mm) fits T3; the whole tool at 0.30x fits
+  D40

@@ -1,0 +1,23 @@
+1. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+2. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+3. (ziołkowski2020possibleapplicationsof pages 19-21): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+4. (ziołkowski2020possibleapplicationsof pages 16-19): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+5. (coruzzolo2026additivemanufacturingin pages 9-11): Antonio Maria Coruzzolo, Alessandra Cantini, Riccardo Gorzanelli, Filippo De Carlo, Ioannis N. Lagoudis, and Francesco Lolli. Additive manufacturing in maritime spare-part management: applications, barriers, and environmental implications—a systematic review. Logistics, 10:268, Nov 2026. URL: https://doi.org/10.3390/logistics10110268, doi:10.3390/logistics10110268. This article has 0 citations.
+
+6. (ku2025theeffectof pages 1-2): JiYeon Ku, Juho Lee, Eunggyun Kim, Yeong Gyeom Kim, Eun Soo Park, and Changwoo Jeon. The effect of process conditions on mechanical properties of in718 material fabricated by l-pbf (laser powder bed fusion). Journal of the Japan Society of Powder and Powder Metallurgy, 72:S461-S466, Mar 2025. URL: https://doi.org/10.2497/jjspm.15b-t6-19, doi:10.2497/jjspm.15b-t6-19. This article has 2 citations.
+
+7. (ku2025theeffectof pages 2-5): JiYeon Ku, Juho Lee, Eunggyun Kim, Yeong Gyeom Kim, Eun Soo Park, and Changwoo Jeon. The effect of process conditions on mechanical properties of in718 material fabricated by l-pbf (laser powder bed fusion). Journal of the Japan Society of Powder and Powder Metallurgy, 72:S461-S466, Mar 2025. URL: https://doi.org/10.2497/jjspm.15b-t6-19, doi:10.2497/jjspm.15b-t6-19. This article has 2 citations.
+
+8. (otaki2022introductionto“guidelinesa pages 68-74): K OTAKI. Introduction to “guidelines for additive manufacturing (3d printing)”. Unknown journal, 2022.
+
+9. (otaki2022introductionto“guidelines pages 68-74): K OTAKI. Introduction to “guidelines for additive manufacturing (3d printing)”. Unknown journal, 2022.
+
+10. (otaki2022introductionto“guidelines pages 66-68): K OTAKI. Introduction to “guidelines for additive manufacturing (3d printing)”. Unknown journal, 2022.
+
+11. (tang2026applicationofadditive pages 23-24): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+12. (dyl2026theanalysisof pages 6-9): Tomasz Cyryl Dyl. The analysis of additive manufacturing parameters to evaluate the feasibility of using spare parts in the shipbuilding industry. Materials, 19:4631, Oct 2026. URL: https://doi.org/10.3390/ma19214631, doi:10.3390/ma19214631. This article has 0 citations.

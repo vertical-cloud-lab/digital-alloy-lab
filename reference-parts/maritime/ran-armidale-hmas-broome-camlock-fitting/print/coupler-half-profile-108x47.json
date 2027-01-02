@@ -1,0 +1,30 @@
+{
+ "slug": "ran-armidale-hmas-broome-camlock-fitting",
+ "piece": "coupler-half-profile-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab of one side of the fitting at full size: the cam-groove coupler wall, a cam ear and the start of the hose shank of the 50 mm Type C camlock sprayed in 6061 aboard an Armidale-class boat; printed in AlSi10Mg it compares FT-1's aluminum with the cold-sprayed part",
+ "extent_mm": [
+  108.0,
+  11.0,
+  25.7
+ ],
+ "volume_mm3": 13906.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 0,
+  "x1": 108,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 0.5,
+  "z1": 47.5
+ }
+}

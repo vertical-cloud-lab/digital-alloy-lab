@@ -1,0 +1,138 @@
+slug: ineos-team-uk-t5-mast-ball
+part: 'Mast ball (mast step), INEOS TEAM UK T5 test boat: printed by Renishaw, material not stated (typical hollow
+  mast step ball, size est.)'
+catalog_id: ineos-team-uk-t5-mast-ball
+generated_utc: '2026-12-18T09:22:37Z'
+fidelity:
+  grade: D
+  reason: S1 names the part and its job but gives no dimension, material or part photo; the form is a typical mast
+    step ball for a 28-foot test boat, made hollow because S1 says AM made it lighter.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM by Renishaw (LPBF, est.); material not stated (S1); modeled in Ti-6Al-4V, the alloy of the team's
+  2024 Renishaw parts (S2)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: INEOS TEAM UK innovates structural components with additive manufacturing (case study video page)
+    org: Renishaw
+    date: 2019-2020
+    url: https://www.renishaw.com/en/ineos-team-uk-innovates-structural-components-with-additive-manufacturing--45058
+    license: copyrighted, cited only
+    used_for: the T5 mast ball transmits power from the rig into the foiling hull and was built lighter and stronger
+      by Renishaw using its AM technology; Renishaw helped optimize parts such as the mast step, a structural component
+      for the team's test boat
+  S2:
+    title: Renishaw brings AM expertise to INEOS Britannia America's Cup team
+    org: Renishaw
+    date: '2024'
+    url: https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395
+    license: copyrighted, cited only
+    used_for: T5 is a 28-foot test boat; the team's 2024 Renishaw parts were Ti6Al4V ELI-406 on the RenAM 500Q
+  S3:
+    title: Applications of AM (Godec et al.), Springer Tracts in Additive Manufacturing
+    org: Springer
+    date: '2022'
+    url: https://doi.org/10.1007/978-3-031-05863-9_6
+    license: copyrighted, cited only
+    used_for: 'as summarized by Edison (edison/propulsors-pumps-valves/answer.md): Renishaw developed further AM
+      parts, including a mast ball, for INEOS TEAM UK in the 2021 America''s Cup'
+dimensions:
+  ball_d:
+    value: 90.0
+    unit: mm
+    source: 'est.: ball for the mast heel of a 28-foot foiling test boat (S2 gives the boat''s length)'
+    uncertainty: +-30 mm
+  shell_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: hollow ball, since S1 says it was made lighter'
+    uncertainty: +-3 mm
+  spigot_d:
+    value: 50.0
+    unit: mm
+    source: 'est.: spigot into the mast heel'
+    uncertainty: +-15 mm
+  spigot_l:
+    value: 55.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  flange_d:
+    value: 80.0
+    unit: mm
+    source: 'est.: collar the mast heel sits on'
+    uncertainty: +-20 mm
+  flange_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  rib_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: internal ribs carrying the load from the spigot into the ball'
+    uncertainty: +-2 mm
+  bolt_d:
+    value: 8.5
+    unit: mm
+    source: 'est.: cross-bolt through the spigot'
+    uncertainty: +-2 mm
+plausible_features:
+- a 90 mm hollow ball with 6 mm walls and internal cross ribs
+- a collar and a 50 mm spigot into the mast heel with a cross-bolt
+- Ti-6Al-4V as the material
+pins_down:
+- a mast ball that transmits the rig's load into the foiling hull of the T5 test boat, made lighter and stronger
+  by AM (S1)
+still_guessed:
+- every dimension and the form
+- the material
+model:
+  bbox_mm:
+  - 89.978
+  - 89.992
+  - 143.1
+  volume_mm3: 261613.2
+  valid_solid: true
+  mass_g_in_original_material: 1158.9
+  mass_g_in_AlSi10Mg: 698.5
+  stl_triangles: 15854
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1223
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 89.99
+      - 143.1
+      height_mm: 89.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1667
+      up_axis: x
+      footprint_dia_mm: 147.47
+      height_mm: 89.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1411
+      up_axis: y
+      footprint_dia_mm: 147.46
+      height_mm: 89.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1667
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.167x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ineos-team-uk-t5-mast-ball.step
+  stl: ineos-team-uk-t5-mast-ball.stl
+  render: render.png
+notes: T5 was the team's 28-foot test boat (S2). Renishaw has supported the team since its 2017 challenge; see also
+  the Land Rover BAR hydraulic manifold in this catalog.
+section_suggestion: 'none cut: a guessed shape (grade D); an 11 mm slab through the hollow ball''s center (shell
+  and ribs) would fit T3 at about 0.5x'

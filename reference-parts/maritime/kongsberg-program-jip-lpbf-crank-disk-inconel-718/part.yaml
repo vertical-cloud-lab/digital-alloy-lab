@@ -1,0 +1,145 @@
+slug: kongsberg-program-jip-lpbf-crank-disk-inconel-718
+part: Crank disk, LPBF Inconel 718 (ProGRAM JIP case study, Kongsberg, printed by Aidro)
+catalog_id: kongsberg-program-jip-lpbf-crank-disk-inconel-718
+generated_utc: '2026-12-18T09:22:46Z'
+fidelity:
+  grade: D
+  reason: S1's photo fixes the layout (crankpin stub, collared bore, five threaded and one plain hole, stepped rim)
+    and its proportions, but it gives no size and nothing in the photo has a known size, so the disk is drawn at
+    a size that fits an LPBF plate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Aidro), Inconel 718
+material: IN718
+sources:
+  S1:
+    title: Oil and gas industry consortium completes two projects to accelerate adoption of AM
+    org: 3D Printing Industry
+    date: '2020-03-13'
+    url: https://3dprintingindustry.com/news/oil-and-gas-industry-consortium-completes-two-projects-to-accelerate-adoption-of-am-169056/
+    license: copyrighted, cited only
+    used_for: 'ProGRAM JIP case study: Kongsberg crank disk, LPBF Inconel 718, printed by Aidro on an EOS M290;
+      photo of the machined disk on a carpet (layout read from it; no object of known size); no dimensions'
+dimensions:
+  od:
+    value: 180.0
+    unit: mm
+    source: 'est.: sized for an LPBF build plate of about 250 mm; nothing in the S1 photo has a known size'
+    uncertainty: +-35 %
+  t:
+    value: 30.0
+    unit: mm
+    source: 'est.: disk thickness, about 0.17 of the diameter in the S1 photo'
+    uncertainty: +-30 %
+  flange_h:
+    value: 4.0
+    unit: mm
+    source: 'S1 photo: a narrow step (flange) around the bottom of the rim; size est.'
+    uncertainty: +-2 mm
+  flange_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: radial width of the step'
+    uncertainty: +-2 mm
+  pin_d:
+    value: 40.0
+    unit: mm
+    source: 'S1 photo: crankpin stub about 0.22 of the disk diameter'
+    uncertainty: +-25 %
+  pin_h:
+    value: 27.0
+    unit: mm
+    source: 'S1 photo: stub height about 0.15 of the disk diameter (perspective makes this rough)'
+    uncertainty: +-50 %
+  pin_r:
+    value: 63.0
+    unit: mm
+    source: 'S1 photo: stub center about 0.35 of the diameter off the axis, close to the rim'
+    uncertainty: +-15 %
+  ctr_bore:
+    value: 27.0
+    unit: mm
+    source: 'S1 photo: central bore about 0.15 of the diameter'
+    uncertainty: +-25 %
+  collar_d:
+    value: 43.0
+    unit: mm
+    source: 'S1 photo: raised collar around the central bore, about 0.24 of the diameter'
+    uncertainty: +-25 %
+  collar_h:
+    value: 2.0
+    unit: mm
+    source: 'est.: collar height'
+    uncertainty: +-1.5 mm
+  tap_d:
+    value: 12.0
+    unit: mm
+    source: 'S1 photo: five threaded holes about 0.07 of the diameter (taken as M14, tap drill 12 mm)'
+    uncertainty: +-3 mm
+  plain_d:
+    value: 16.0
+    unit: mm
+    source: 'S1 photo: one plain hole about 0.09 of the diameter'
+    uncertainty: +-4 mm
+plausible_features:
+- the 180 mm diameter and every other absolute dimension
+- the hole positions, read from an oblique photo
+- the function (a crank disk of a CPP hub is our reading)
+pins_down:
+- a crank disk printed in Inconel 718 by LPBF (EOS M290) by Aidro for the Kongsberg case study of the ProGRAM JIP
+  (S1)
+- 'its layout and proportions: an off-axis crankpin stub near the rim, a collared central bore, five threaded holes
+  and one plain hole, a stepped rim (S1 photo)'
+still_guessed:
+- all absolute dimensions
+- the thread size
+- how it is used
+- whether it is a full-size or a reduced-size part
+model:
+  bbox_mm:
+  - 179.974
+  - 179.987
+  - 57.0
+  volume_mm3: 714248.9
+  valid_solid: true
+  mass_g_in_original_material: 5849.7
+  mass_g_in_AlSi10Mg: 1907.0
+  stl_triangles: 4978
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.193
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 179.97
+      - 179.99
+      height_mm: 57.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1989
+      up_axis: z
+      footprint_dia_mm: 180.0
+      height_mm: 57.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1156
+      up_axis: z
+      footprint_dia_mm: 180.0
+      height_mm: 57.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1989
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.199x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kongsberg-program-jip-lpbf-crank-disk-inconel-718.step
+  stl: kongsberg-program-jip-lpbf-crank-disk-inconel-718.stl
+  render: render.png
+notes: The row suspects this is the same crank-disk design as the WAAM carbon-steel disc (kongsberg-program-jip-waam-crank-disc-carbon-steel);
+  the sources do not say.
+section_suggestion: a full-size 11 mm-thick slice through the crankpin stub and the central bore (about 108 x 57
+  mm laid flat) fits T3 and tests an Inconel 718 section

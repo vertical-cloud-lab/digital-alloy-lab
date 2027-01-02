@@ -1,0 +1,134 @@
+slug: marineshaft-hdms-peter-willemoes-propeller-shafts
+part: Stainless steel propeller shaft (one of two, over 20 m) of the Danish frigate HDMS Peter Willemoes, worn aft
+  bearing journals repaired by laser cladding (2020)
+catalog_id: marineshaft-hdms-peter-willemoes-propeller-shafts
+generated_utc: '2026-12-18T15:30:20Z'
+fidelity:
+  grade: D
+  reason: S1 gives the material and a length of more than 20 m, nothing else, so a flanged hollow shaft of typical
+    proportions is drawn (part of an envelope and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold straightening (one shaft), then laser cladding (DED) of the worn aft bearing journals; machined
+material: 316L
+sources:
+  S1:
+    title: MarineShaft Carries Out Navy Repairs
+    org: The Maritime Executive (MarineShaft corporate news)
+    date: '2020-11-06'
+    url: https://maritime-executive.com/corporate/marineshaft-carries-out-navy-repairs
+    license: copyrighted, cited only
+    used_for: 'Danish Navy, ''HDMS Peter Willemoes F363'' (as written; see S2): ''Repair of two stainless steel
+      propeller shafts measuring each more than 20 meters.''; one shaft showed deflection after run-out measurement
+      and was cold straightened; ''Both propeller shafts had suffered from wear on the aft bearing journals.'';
+      ''These damages we repaired fast and efficiently using the laser cladding equipment.'' The same item describes
+      micro welding on HMS Protector''s propeller shaft coupling end (not additive)'
+  S2:
+    title: Iver Huitfeldt-class frigate
+    org: Wikipedia
+    date: accessed 2026-12-18
+    url: https://en.wikipedia.org/wiki/Iver_Huitfeldt-class_frigate
+    license: CC BY-SA 4.0 (text)
+    used_for: 'infobox: four MTU 8000 20V M70 diesels, 8.2 MW each, two shafts (CODAD); the ships are Iver Huitfeldt
+      (F361), Peter Willemoes (F362) and Niels Juel (F363), so S1''s ''F363'' does not match the name; the name
+      is taken as right'
+dimensions:
+  L:
+    value: 20500.0
+    unit: mm
+    source: 'S1 stated: each shaft ''more than 20 meters''; drawn at 20.5 m'
+    uncertainty: +0 to +20 %
+  D:
+    value: 450.0
+    unit: mm
+    source: 'est.: 16.4 MW per shaft (two of the four 8.2 MW diesels, S2) at about 200 rpm (not stated) needs roughly
+      450 mm in stainless steel'
+    uncertainty: +-25 %
+  bore:
+    value: 180.0
+    unit: mm
+    source: 'est.: a hollow shaft, as for a controllable-pitch propeller''s oil tube (the propeller type is not
+      stated)'
+    uncertainty: 0 to 250 mm
+  aft_fl_od:
+    value: 850.0
+    unit: mm
+    source: 'est.: aft flange for the propeller hub'
+    uncertainty: +-25 %
+  aft_fl_t:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  fwd_fl_od:
+    value: 800.0
+    unit: mm
+    source: 'est.: forward coupling flange'
+    uncertainty: +-25 %
+  fwd_fl_t:
+    value: 100.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+plausible_features:
+- 450 mm across with a 180 mm bore, flanged at both ends (not stated)
+- '20.5 m long (S1: more than 20 m)'
+- the journals not marked (their position and length are not stated)
+- stainless steel drawn at 316L's density (7.95 g/cm3); the grade is not stated
+pins_down:
+- two stainless steel propeller shafts of HDMS Peter Willemoes, each more than 20 m (S1)
+- worn aft bearing journals repaired with laser cladding; one shaft cold straightened (S1)
+- the class has two shafts driven by four 8.2 MW diesels (S2)
+still_guessed:
+- the diameter, bore, flanges and journals
+- the cladding alloy and the number of layers (S1 names neither)
+- the propeller type (fixed or controllable pitch)
+model:
+  bbox_mm:
+  - 20500.0
+  - 850.0
+  - 847.623
+  volume_mm3: 2817716641.6
+  valid_solid: true
+  mass_g_in_original_material: 22400847.3
+  mass_g_in_AlSi10Mg: 7523303.4
+  stl_triangles: 672
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0056
+      up_axis: y
+      turn_deg: 22.0
+      footprint_mm:
+      - 19315.46
+      - 8442.22
+      height_mm: 850.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0017
+      up_axis: y
+      footprint_dia_mm: 20516.52
+      height_mm: 850.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.001
+      up_axis: y
+      footprint_dia_mm: 20516.52
+      height_mm: 850.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0056
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0056x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-hdms-peter-willemoes-propeller-shafts.step
+  stl: marineshaft-hdms-peter-willemoes-propeller-shafts.stl
+  render: render.png
+notes: A naval surface combatant's propulsion part, but not a weapon and not nuclear. The same item reports micro
+  welding on HMS Protector's shaft coupling end and machining of its blades' sealing surfaces, which are not additive.
+  S1 gives the pennant number F363, which belongs to Niels Juel (S2); the ship is identified by name.
+section_suggestion: the shaft is about 450 mm across; a full-size 11 mm radial slab through the clad aft journal
+  (cladding over stainless steel, about 100 x 30 x 11 mm) fits T3
