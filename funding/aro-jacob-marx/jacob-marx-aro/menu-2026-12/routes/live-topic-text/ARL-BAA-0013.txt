@@ -1,0 +1,17 @@
+title: Synthesis and Processing of Materials
+
+office: Army Research Office (ARO)
+
+pocs: ['Jacob Charles Marx, PhD']
+
+text: The Synthesis and Processing of Materials program seeks to discover and illuminate the governing processing-microstructure-property relationships to enable optimal design and fabrication of nano or micro structural bulk structural materials. Structural materials refer to materials such as metals, ceramics, and composites that in bulk are used in applications that support or transmit mechanical stresses. 
+Elucidation of Phase Transformations supports research focused on understanding the mechanisms by which materials transition from one state of matter to another in order to enable the creation of new structural materials. Potential research directions include but are not limited to: discovering the kinetic mechanisms governing phase transformations and new means of manipulating them to encourage or impair phase transformations, defining the relationships between properties of the prior phase and the structural properties of the transformed phase, the creation of specific short-range orders in amorphous materials with unique mechanical characteristics, and new routes or methods for synthesizing structural material phases previously accessible only via extreme pressures or temperatures.
+Advanced Methods for Structural Materials Processing supports research focused on developing alternatives to conventional methods for the synthesis and processing of structural materials. Potential research should involve exploring new means and forces in order to establish the technical foundation for new processing methods for structural materials, or further exploring the underlying mechanisms of existing advanced manufacturing methods to enhance their capabilities. Examples of directions to potentially be explored include but are not limited to: ultrasonic arrangement, plasma manipulation and interactions, biological and novel molecular precursors, and electromagnetic field interactions.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Materials Science;Mechanics;Physics
+
+id: a3Ft0000002Y38zEAC

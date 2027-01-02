@@ -1,0 +1,2 @@
+field,file,nx,ny,px_um,hfw_um,stage_x_um,stage_y_um,stage_r,stage_t,scan_rotation,hv_kV,current_nA,detector,dwell_us,acquired,acq_order,annotation_px,bg_mode,bg_valley,sigma_bg,threshold_above_bg,foreground_fraction,edge_offset_px,edge_offset_n,gx0,gy0,stage_sign,priority,grid_um,own_area_um2
+lo7ty1_sem-1,lo7ty1_sem-1.tif,3072,2048,0.8984375,2760.0,0.0,0.0,0.0,0.0,0.0,5.0,3.2,ETD SE,,10/28/2026 10:27:03 AM,0,180643,74,83,3.249,16.25,0.4956,0.0,9,0.0,0.0,"(0, 0)",0,3.59375,5078400.0

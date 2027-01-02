@@ -1,0 +1,71 @@
+quantity,powder,status,note
+Size distribution (SEM),"NAB C63000, lot k7m2q9 (Oct 27)",measured,"5,937 particles, 9 fields (PR 226)"
+Size distribution (SEM),"Al 4047, lot c3k0n5 (Oct 22)",measured,"725 particles, 2 fields"
+Size distribution (SEM),"Al 6063, lot 4yghtr (Oct 6)",measured,"1,101 particles, 2 fields"
+Size distribution (SEM),"Al, alloy not recorded, 5 lots",measured,"3,426 particles; 3 lots have burned-in labels"
+Size distribution (SEM),"AlSi10Mg, commercial, (Utah coupons)",gap,not sized here
+Shape and satellites by size class,"NAB C63000, lot k7m2q9 (Oct 27)",measured,satellite odds ×5.0 per doubling (fig. A)
+Shape and satellites by size class,"Al 4047, lot c3k0n5 (Oct 22)",measured,"no trend, ×0.7 (fig. A)"
+Shape and satellites by size class,"Al 6063, lot 4yghtr (Oct 6)",measured,×2.7 per doubling (fig. A)
+Shape and satellites by size class,"Al, alloy not recorded, 5 lots",measured,×1.7 and ×3.1 in 2 clean lots
+Shape and satellites by size class,"AlSi10Mg, commercial, (Utah coupons)",gap,
+Surface morphology (SEM close-ups),"NAB C63000, lot k7m2q9 (Oct 27)",measured,patchy surface layer (fig. B4)
+Surface morphology (SEM close-ups),"Al 4047, lot c3k0n5 (Oct 22)",measured,radial growth from one site (B4)
+Surface morphology (SEM close-ups),"Al 6063, lot 4yghtr (Oct 6)",measured,"faceted grains, needles (B4)"
+Surface morphology (SEM close-ups),"Al, alloy not recorded, 5 lots",measured,"cell network, abc57t (B4)"
+Surface morphology (SEM close-ups),"AlSi10Mg, commercial, (Utah coupons)",gap,
+Bulk composition,"NAB C63000, lot k7m2q9 (Oct 27)",measured,EDS 10–20 kV: in C63000 spec (caliber PR 28)
+Bulk composition,"Al 4047, lot c3k0n5 (Oct 22)",gap,no EDS; nominal used
+Bulk composition,"Al 6063, lot 4yghtr (Oct 6)",measured,"EDS spectrum screenshot, not quantified"
+Bulk composition,"Al, alloy not recorded, 5 lots",measured,spectrum screenshots for 4 lots
+Bulk composition,"AlSi10Mg, commercial, (Utah coupons)",measured,coupon EDS: 1 valid run of 17; vendor certificate
+Composition by sieve class,"NAB C63000, lot k7m2q9 (Oct 27)",gap,ICP on sieve cuts planned
+Composition by sieve class,"Al 4047, lot c3k0n5 (Oct 22)",gap,
+Composition by sieve class,"Al 6063, lot 4yghtr (Oct 6)",gap,
+Composition by sieve class,"Al, alloy not recorded, 5 lots",gap,
+Composition by sieve class,"AlSi10Mg, commercial, (Utah coupons)",gap,
+"Phases (XRD, EBSD, cross-section)","NAB C63000, lot k7m2q9 (Oct 27)",literature only,β′ + α + κ expected (Guerra 2023)
+"Phases (XRD, EBSD, cross-section)","Al 4047, lot c3k0n5 (Oct 22)",literature only,eutectic vs cellular by size (Trivedi 2003)
+"Phases (XRD, EBSD, cross-section)","Al 6063, lot 4yghtr (Oct 6)",gap,no powder literature checked
+"Phases (XRD, EBSD, cross-section)","Al, alloy not recorded, 5 lots",gap,
+"Phases (XRD, EBSD, cross-section)","AlSi10Mg, commercial, (Utah coupons)",gap,
+"Solidification path (Scheil, equilibrium)","NAB C63000, lot k7m2q9 (Oct 27)",simulation,"mc_ni, qualitative (fig. B1)"
+"Solidification path (Scheil, equilibrium)","Al 4047, lot c3k0n5 (Oct 22)",simulation,mc_al (fig. B1)
+"Solidification path (Scheil, equilibrium)","Al 6063, lot 4yghtr (Oct 6)",simulation,mc_al (fig. B1)
+"Solidification path (Scheil, equilibrium)","Al, alloy not recorded, 5 lots",gap,alloy unknown
+"Solidification path (Scheil, equilibrium)","AlSi10Mg, commercial, (Utah coupons)",simulation,mc_al (fig. B1)
+Cooling rate against size,"NAB C63000, lot k7m2q9 (Oct 27)",simulation,4×10⁴–1×10⁵ K/s over D10–D90 (B2)
+Cooling rate against size,"Al 4047, lot c3k0n5 (Oct 22)",simulation,7×10³–3×10⁴ K/s (B2)
+Cooling rate against size,"Al 6063, lot 4yghtr (Oct 6)",simulation,1×10⁴–1×10⁵ K/s (B2)
+Cooling rate against size,"Al, alloy not recorded, 5 lots",gap,
+Cooling rate against size,"AlSi10Mg, commercial, (Utah coupons)",not applicable,
+Chamber O₂ during the pour,"NAB C63000, lot k7m2q9 (Oct 27)",measured,"24 ppm logged, 240 during the pour (video)"
+Chamber O₂ during the pour,"Al 4047, lot c3k0n5 (Oct 22)",measured,"18 ppm, before the pour only"
+Chamber O₂ during the pour,"Al 6063, lot 4yghtr (Oct 6)",measured,19 rising to 140 ppm
+Chamber O₂ during the pour,"Al, alloy not recorded, 5 lots",gap,lots not matched to runs
+Chamber O₂ during the pour,"AlSi10Mg, commercial, (Utah coupons)",not applicable,
+Powder oxygen (inert gas fusion),"NAB C63000, lot k7m2q9 (Oct 27)",gap,planned; UA CuAl9.5Fe 125 ppm (Müller 2023)
+Powder oxygen (inert gas fusion),"Al 4047, lot c3k0n5 (Oct 22)",gap,planned
+Powder oxygen (inert gas fusion),"Al 6063, lot 4yghtr (Oct 6)",gap,planned
+Powder oxygen (inert gas fusion),"Al, alloy not recorded, 5 lots",gap,
+Powder oxygen (inert gas fusion),"AlSi10Mg, commercial, (Utah coupons)",literature only,GA powder ~500 ppm (Raza 2021)
+Oxide thickness by size class,"NAB C63000, lot k7m2q9 (Oct 27)",simulation,film and in-flight bounds (fig. C1)
+Oxide thickness by size class,"Al 4047, lot c3k0n5 (Oct 22)",simulation,film and in-flight bounds (C1)
+Oxide thickness by size class,"Al 6063, lot 4yghtr (Oct 6)",simulation,film and in-flight bounds (C1)
+Oxide thickness by size class,"Al, alloy not recorded, 5 lots",gap,
+Oxide thickness by size class,"AlSi10Mg, commercial, (Utah coupons)",literature only,~4 nm on virgin GA powder (Raza 2021)
+"Yield, weighed","NAB C63000, lot k7m2q9 (Oct 27)",measured,"91 % <250 µm, ~17 % <63 µm (fig. D1)"
+"Yield, weighed","Al 4047, lot c3k0n5 (Oct 22)",gap,not weighed
+"Yield, weighed","Al 6063, lot 4yghtr (Oct 6)",gap,not weighed
+"Yield, weighed","Al, alloy not recorded, 5 lots",gap,not weighed
+"Yield, weighed","AlSi10Mg, commercial, (Utah coupons)",not applicable,bought
+"Flow and packing (Hall, tap density)","NAB C63000, lot k7m2q9 (Oct 27)",gap,
+"Flow and packing (Hall, tap density)","Al 4047, lot c3k0n5 (Oct 22)",gap,
+"Flow and packing (Hall, tap density)","Al 6063, lot 4yghtr (Oct 6)",gap,
+"Flow and packing (Hall, tap density)","Al, alloy not recorded, 5 lots",gap,
+"Flow and packing (Hall, tap density)","AlSi10Mg, commercial, (Utah coupons)",measured,26 tilt-flow trials (powder-doser repo)
+LPBF parts from the powder,"NAB C63000, lot k7m2q9 (Oct 27)",gap,
+LPBF parts from the powder,"Al 4047, lot c3k0n5 (Oct 22)",gap,
+LPBF parts from the powder,"Al 6063, lot 4yghtr (Oct 6)",gap,
+LPBF parts from the powder,"Al, alloy not recorded, 5 lots",gap,
+LPBF parts from the powder,"AlSi10Mg, commercial, (Utah coupons)",measured,tensile n = 4 valid of 5: UTS 376 ± 10 MPa (PR 288); no high-T

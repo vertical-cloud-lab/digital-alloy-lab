@@ -1,0 +1,17 @@
+title: Mechanical Behavior of Materials
+
+office: Army Research Office (ARO)
+
+pocs: ['Daniel P Cole, PhD']
+
+text: This program focuses on basic research investigations that enable unprecedented mechanical properties in advanced structural materials in order to ensure high performance under a variety of extreme and highly variable operational conditions. Experimental, theoretical, and numerical efforts are encouraged, particularly those that promote understanding of the underlying physical mechanisms leading to extraordinary behaviors. Studies may focus on a variety of materials, including: metals, ceramics, polymers, composites, and hybrid structures. Research efforts that leverage recent discoveries in other scientific fields, such as Physics, Chemistry, Mathematics, Network Science and Data Science, are also highly encouraged. These investigations are expected to enable transformative capabilities for the Soldier in the areas of protection, maneuver, and sustainability. Current focus areas for this portfolio include, but are not limited to, the following:
+Extreme Thermomechanical Behaviors. This thrust emphasizes foundational concepts that enable structural materials with extraordinary combinations of ultrahigh temperature stability and exceptional mechanical properties under non-equilibrium conditions, e.g. transient thermal loads, high g-loading, and/or variable oxidizing environments. Areas of interest include: Understanding, control, or confinement of deformation mechanisms; exploiting interface/interphase interactions in heterogeneous materials; and concepts enabling materials to undergo refinement under relevant conditions to enhance thermomechanical performance.
+Disruptive Mechanical Responsiveness. This thrust focuses on structural materials with unprecedented mechanical responsiveness when subject to complex loading environments, e.g. severe and/or high strain rate events. Areas of interest include materials that actively respond to dynamic loading environments and other external stimuli through rapid adaptation of shape, topology, mechanical properties, and/or through the ability to intrinsically process information. In addition, this thrust seeks concepts for manipulation of mechanical forces within materials at specific spatial locations, particularly for the consideration of inelastic behaviors.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Data Sciences and Informatics;Materials Science;Mathematics and Statistics;Mechanics;Network Science;Physics
+
+id: a3Ft0000002Y38nEAC

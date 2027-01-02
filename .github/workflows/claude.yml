@@ -30,9 +30,13 @@ env:
   # Seats "Pick a seat from the token pool" may use, each a secret named
   # CLAUDE_TOKEN_<NAME>; runs rotate across them by run number. A new seat
   # needs its name here AND a TOK_<NAME> line in both pick steps below.
-  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"
+  CLAUDE_TOKEN_POOL: "MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON BADGER KOALA LLAMA NARWHAL PENGUIN BEAVER CHEETAH JAGUAR RAVEN WOMBAT"
   # Seats tried before the rest of the pool, in this order. Empty: none.
   CLAUDE_TOKEN_PREFERRED: ""
+  # Seats on the Standard (Pro-level) tier, which have a fifth of a Premium seat's usage; the
+  # pick counts their use five times over. Change it with the CLAUDE_STANDARD_SEATS variable
+  # ("none" if every seat is Premium) when a seat is upgraded or downgraded.
+  CLAUDE_TOKEN_STANDARD: ${{ vars.CLAUDE_STANDARD_SEATS || 'BEAVER CHEETAH JAGUAR RAVEN WOMBAT' }}
 
 jobs:
   claude:
@@ -98,23 +102,46 @@ jobs:
       # account; never add one or order. See the Xometry section of CLAUDE.md.
       XOMETRY_EMAIL: ${{ secrets.XOMETRY_EMAIL }}
       XOMETRY_PASSWORD: ${{ secrets.XOMETRY_PASSWORD }}
+      # Official vendor APIs for live price, stock and lead time (read-only):
+      # Digi-Key Product Information v4 (OAuth client credentials) and Mouser
+      # Search. See "Vendor price APIs" in CLAUDE.md.
+      DIGIKEY_CLIENT_ID: ${{ secrets.DIGIKEY_CLIENT_ID }}
+      DIGIKEY_CLIENT_SECRET: ${{ secrets.DIGIKEY_CLIENT_SECRET }}
+      MOUSER_API_KEY: ${{ secrets.MOUSER_API_KEY }}
+      # Sterling's vendor-CAD logins (copied from autonomous-cnt-growth 2026-12-12): CAD for fit and
+      # fidelity checks only. See CLAUDE.md, "Vendor CAD logins". Never print them.
+      LESKER_USERNAME: ${{ secrets.LESKER_USERNAME }}
+      LESKER_PASSWORD: ${{ secrets.LESKER_PASSWORD }}
+      MKS_USERNAME: ${{ secrets.MKS_USERNAME }}
+      MKS_PASSWORD: ${{ secrets.MKS_PASSWORD }}
+      TRACEPARTS_USERNAME: ${{ secrets.TRACEPARTS_USERNAME }}
+      TRACEPARTS_PASSWORD: ${{ secrets.TRACEPARTS_PASSWORD }}
       # SSH deploy key with write access to vertical-cloud-lab/CubOS only (the lab's
       # fork of Ursa-Laboratories/CubOS): git push over SSH, no API. Same key as
       # byu-vcl's. See "Contributing to CubOS" in CLAUDE.md.
       CUBOS_FORK_DEPLOY_KEY: ${{ secrets.CUBOS_FORK_DEPLOY_KEY }}
+      # SSH deploy key with write access to vertical-cloud-lab/aerospace-am-reference-parts
+      # only (the aerospace AM parts catalog split out of PR 431): git push over SSH, no API.
+      # See "The aerospace reference-parts repo" in CLAUDE.md.
+      AERO_PARTS_DEPLOY_KEY: ${{ secrets.AERO_PARTS_DEPLOY_KEY }}
       # The lab Pis on the tailnet, named for what each one watches:
-      # PANEL_CAM_* (tag:rpi-5-3ray) and HMI_CAM_* (tag:rpi-5-6ktj) point at the
-      # atomizer's control panel and HMI; ROOM_CAM_* (tag:rpi-zero2w-ex3f) is the
-      # full-room livestream camera. Each password is that Pi's sudo password.
+      # PANEL_CAM_* (tag:rpi-5-3ray) has two cameras, on the atomizer's control
+      # panel and its HMI; FRONT_CAM_* (tag:rpi-5-6ktj) watches the atomizer
+      # stream (HQ + wide); MELT_CAM_* (tag:rpi-5-c3po) watches the melt chamber;
+      # ROOM_CAM_* (tag:rpi-zero2w-ex3f) is the full-room livestream camera.
+      # Each password is that Pi's sudo password.
       # Username and hostname are repo *variables*, not secrets: a short secret is
       # masked everywhere it appears as a substring, and a tailnet name grants
       # nothing on its own.
       PANEL_CAM_PASSWORD: ${{ secrets.PANEL_CAM_PASSWORD }}
       PANEL_CAM_USERNAME: ${{ vars.PANEL_CAM_USERNAME }}
       PANEL_CAM_HOSTNAME: ${{ vars.PANEL_CAM_HOSTNAME }}
-      HMI_CAM_PASSWORD: ${{ secrets.HMI_CAM_PASSWORD }}
-      HMI_CAM_USERNAME: ${{ vars.HMI_CAM_USERNAME }}
-      HMI_CAM_HOSTNAME: ${{ vars.HMI_CAM_HOSTNAME }}
+      FRONT_CAM_PASSWORD: ${{ secrets.FRONT_CAM_PASSWORD }}
+      FRONT_CAM_USERNAME: ${{ vars.FRONT_CAM_USERNAME }}
+      FRONT_CAM_HOSTNAME: ${{ vars.FRONT_CAM_HOSTNAME }}
+      MELT_CAM_PASSWORD: ${{ secrets.MELT_CAM_PASSWORD }}
+      MELT_CAM_USERNAME: ${{ vars.MELT_CAM_USERNAME }}
+      MELT_CAM_HOSTNAME: ${{ vars.MELT_CAM_HOSTNAME }}
       ROOM_CAM_PASSWORD: ${{ secrets.ROOM_CAM_PASSWORD }}
       ROOM_CAM_USERNAME: ${{ vars.ROOM_CAM_USERNAME }}
       ROOM_CAM_HOSTNAME: ${{ vars.ROOM_CAM_HOSTNAME }}
@@ -132,6 +159,10 @@ jobs:
       # or edit). Same token as byu-vcl's. Full control is in the youtube-admin
       # environment, reachable only through @claude-youtube (claude-youtube.yml).
       YOUTUBE_UPLOAD_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 }}
+      # The lab's LPBF bot in the Vertical Cloud Lab Slack (chat:write + channels:history),
+      # a member of #lpbf-build only. Runs post build updates there through
+      # scripts/lpbf_slack.py; see the lpbf-slack skill and CLAUDE.md.
+      SLACK_LPBF_BOT_TOKEN: ${{ secrets.SLACK_LPBF_BOT_TOKEN }}
       # MongoDB Atlas (org "Vertical Cloud Lab @ BYU", project byu-vcl, cluster
       # alloy), for the atomizer inventory (atomizer-inventory/README.md, #309).
       # Its own database user, with readWrite on the digital-alloy-lab database
@@ -157,20 +188,37 @@ jobs:
       # subjects matching
       # repo:vertical-cloud-lab@228975003/digital-alloy-lab@1421253647:* and mints
       # keys for exactly tag:rpi-5-3ray + tag:rpi-5-6ktj + tag:rpi-zero2w-ex3f +
-      # tag:rpi-5-des4 (the CubXL Pi, for the EZstat PC), so `tags:` must list
-      # all four; requesting a subset fails. It is separate from robot-arms' identity,
+      # tag:rpi-5-des4 (the CubXL Pi, for the EZstat PC) + tag:rpi-5-c3po, so `tags:`
+      # must list all five; requesting a subset fails. It is separate from robot-arms' identity,
       # so neither repo reaches the other's Pis. What a runner may do on the Pis
       # is bounded by the tailnet policy in vertical-cloud-lab/tailscale-policy
       # (SSH within each tag, tcp:22 only).
       # continue-on-error: most sessions here never touch the Pis, so a Tailscale
       # problem must not stop them.
+      # Lab vendor CAD cache: the private vertical-cloud-lab/vendor-cad, shared by lab repos through the org
+      # secret VENDOR_CAD_DEPLOY_KEY, cloned into the gitignored vendor-cache/. The key can push so sessions can add
+      # CAD (a ruleset blocks force pushes and deletions). Never copy these files into this repo or publish them.
+      - name: Fetch the vendor CAD cache
+        continue-on-error: true
+        env:
+          VENDOR_CAD_DEPLOY_KEY: ${{ secrets.VENDOR_CAD_DEPLOY_KEY }}
+        run: |
+          if [ -z "$VENDOR_CAD_DEPLOY_KEY" ]; then echo "no deploy key; skipping"; exit 0; fi
+          k="$RUNNER_TEMP/vendor_cad_key"; printf '%s\n' "$VENDOR_CAD_DEPLOY_KEY" > "$k"; chmod 600 "$k"
+          export GIT_SSH_COMMAND="ssh -i $k -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 -q git@github.com:vertical-cloud-lab/vendor-cad.git vendor-cache || true
+          git -C vendor-cache config core.sshCommand "$GIT_SSH_COMMAND" || true
+          git -C vendor-cache config user.name "github-actions[bot]" || true
+          git -C vendor-cache config user.email "41898213+github-actions[bot]@users.noreply.github.com" || true
+          echo "vendor CAD files: $(find vendor-cache -type f -not -path '*/.git/*' 2>/dev/null | wc -l)"
+
       - name: Connect to Tailscale
         continue-on-error: true
         uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
-          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4
+          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4,tag:rpi-5-c3po
 
       # Copilot-style model selector: @claude+<model>[:<effort>]
       # Examples: @claude, @claude+opus-5, @claude+opus-4.8:max, @claude:high
@@ -283,6 +331,16 @@ jobs:
           TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
           TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
           TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
+          TOK_BEAVER: ${{ secrets.CLAUDE_TOKEN_BEAVER }}
+          TOK_CHEETAH: ${{ secrets.CLAUDE_TOKEN_CHEETAH }}
+          TOK_JAGUAR: ${{ secrets.CLAUDE_TOKEN_JAGUAR }}
+          TOK_RAVEN: ${{ secrets.CLAUDE_TOKEN_RAVEN }}
+          TOK_WOMBAT: ${{ secrets.CLAUDE_TOKEN_WOMBAT }}
           MODEL: ${{ steps.select.outputs.model }}
           SKIP_SEATS: ""
         run: |
@@ -333,8 +391,11 @@ jobs:
                   except ValueError:
                       continue
                   if m.get("type") == "rate_limit_event":
-                      w = (m.get("rate_limit_info") or {}).get("unifiedWindows") or {}
+                      info = m.get("rate_limit_info") or {}
+                      w = info.get("unifiedWindows") or {}
                       use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                      # A model with a weekly limit of its own (Fable) reports it here.
+                      use["model"] = ((info.get("usageScopes") or {}).get("claimed") or {}).get("utilization")
                   elif m.get("type") == "result":
                       res = m
               if res and not res.get("is_error"):
@@ -343,18 +404,28 @@ jobs:
               msg = re.sub(r"\s+", " ", str(res.get("result") or res.get("errors") or "no result"))[:160]
               return name, None, f"skipped ({msg})"
 
+          # A Premium seat has five times a Standard seat's usage, so each seat's use is counted as a share
+          # of a Premium seat's allowance before it is tiered: a Standard seat at 0 % has as much left as a
+          # Premium seat at 80 %. CLAUDE_TOKEN_STANDARD names the Standard seats; the rest count as Premium.
+          # A seat that reports no usage counts as unused.
+          standard = set(os.environ.get("CLAUDE_TOKEN_STANDARD", "").split())
+          def scaled(name, use):
+              share = 0.2 if name in standard else 1.0
+              u = lambda k: 1.0 - (1.0 - float(use.get(k) or 0.0)) * share
+              return u("five_hour"), max(u("seven_day"), u("model"))
+
           # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
-          # A seat that reports no usage counts as tier 0, as the old picker treated every seat.
-          def tier(use):
-              f = float(use.get("five_hour") or 0.0)
-              s = float(use.get("seven_day") or 0.0)
+          # The model's own weekly limit, if it has one, counts like the 7-day one.
+          def tier(name, use):
+              f, s = scaled(name, use)
               return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
 
           with ThreadPoolExecutor(max_workers=8) as ex:
               results = {n: (use, why) for n, use, why in ex.map(probe, order)}
           for n in order:
               use, why = results[n]
-              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, tier {tier(use)})"
+              own = "" if use is None or use.get("model") is None else f"{model} {use['model']}, "
+              shown = "" if use is None else f" ({'Standard, ' if n in standard else ''}5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, {own}tier {tier(n, use)})"
               print(f"  {n}: {why}{shown}")
 
           # The first seat in the rotation order within the best tier, so runs that start together
@@ -362,8 +433,10 @@ jobs:
           ok = [n for n in order if results[n][1] == "ok"]
           chosen = ""
           if ok:
-              best = min(tier(results[n][0]) for n in ok)
-              chosen = next(n for n in ok if tier(results[n][0]) == best)
+              best = min(tier(n, results[n][0]) for n in ok)
+              top = [n for n in ok if tier(n, results[n][0]) == best]
+              # Near every seat's limits (tier 2), the seat with the most left, counted in Premium terms.
+              chosen = min(top, key=lambda n: max(scaled(n, results[n][0]))) if best == 2 else top[0]
           # The retry skips the chosen seat and the ones that failed, and re-probes the rest.
           tried = ([chosen] if chosen else []) + [n for n in order if results[n][1] != "ok"]
 
@@ -641,6 +714,16 @@ jobs:
           TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
           TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
           TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
+          TOK_BEAVER: ${{ secrets.CLAUDE_TOKEN_BEAVER }}
+          TOK_CHEETAH: ${{ secrets.CLAUDE_TOKEN_CHEETAH }}
+          TOK_JAGUAR: ${{ secrets.CLAUDE_TOKEN_JAGUAR }}
+          TOK_RAVEN: ${{ secrets.CLAUDE_TOKEN_RAVEN }}
+          TOK_WOMBAT: ${{ secrets.CLAUDE_TOKEN_WOMBAT }}
           MODEL: ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }}
           SKIP_SEATS: ${{ steps.pick.outputs.tried }}
         run: python3 "$RUNNER_TEMP/pick_seat.py"
@@ -990,7 +1073,8 @@ jobs:
   #      deployments). Set it to deploy from main only, as the other
   #      environments here are, so a workflow pushed on another branch can't
   #      read its secrets.
-  #   3. One session at a time (concurrency below); a second ping waits.
+  #   3. One session per thread (concurrency below); a second ping in the
+  #      same thread waits. Other threads' sessions run at the same time.
   # The "Connect to ORC" step asks in the thread for a verification code and
   # logs in with the environment's password. The session gets the open
   # connection (ssh orc ...), never the password. A login with no accepted code
@@ -1005,9 +1089,11 @@ jobs:
        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude-orc') || contains(github.event.issue.title, '@claude-orc'))))
     runs-on: ubuntu-latest
     environment: byu-rc
-    # One ORC session at a time; a second ping waits for the first to finish.
+    # One ORC session per thread; a second ping in the same thread waits for the
+    # first. Sessions from different threads run side by side, each in its own
+    # folder on ORC (named in the prompt below).
     concurrency:
-      group: claude-orc
+      group: claude-orc-${{ github.event.issue.number || github.event.pull_request.number }}
       cancel-in-progress: false
     timeout-minutes: 360
     permissions:
@@ -1051,6 +1137,144 @@ jobs:
           OPERATOR: ${{ github.event.sender.login }}
         run: python3 .github/scripts/orc_connect.py
 
+      # The same seat picker as the plain job: three ORC sessions on the one
+      # CLAUDE_CODE_OAUTH_TOKEN ran its 5-hour window out together (issues 501-503,
+      # 2026-12-17), so each session now takes the seat with the most headroom.
+      - name: Pick a seat from the token pool
+        id: pick
+        env:
+          # Only the pool's own tokens, named one by one (GitHub flags workflows
+          # that pass toJSON(secrets) to a step as possibly malicious).
+          TOK_STERLING: ${{ secrets.CLAUDE_TOKEN_STERLING }}
+          TOK_MONGOOSE: ${{ secrets.CLAUDE_TOKEN_MONGOOSE }}
+          TOK_ELEPHANT: ${{ secrets.CLAUDE_TOKEN_ELEPHANT }}
+          TOK_DOLPHIN: ${{ secrets.CLAUDE_TOKEN_DOLPHIN }}
+          TOK_GOSHAWK: ${{ secrets.CLAUDE_TOKEN_GOSHAWK }}
+          TOK_HEDGEHOG: ${{ secrets.CLAUDE_TOKEN_HEDGEHOG }}
+          TOK_MEERKAT: ${{ secrets.CLAUDE_TOKEN_MEERKAT }}
+          TOK_MOOSE: ${{ secrets.CLAUDE_TOKEN_MOOSE }}
+          TOK_NEWT: ${{ secrets.CLAUDE_TOKEN_NEWT }}
+          TOK_PANTHER: ${{ secrets.CLAUDE_TOKEN_PANTHER }}
+          TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
+          TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
+          TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
+          TOK_BEAVER: ${{ secrets.CLAUDE_TOKEN_BEAVER }}
+          TOK_CHEETAH: ${{ secrets.CLAUDE_TOKEN_CHEETAH }}
+          TOK_JAGUAR: ${{ secrets.CLAUDE_TOKEN_JAGUAR }}
+          TOK_RAVEN: ${{ secrets.CLAUDE_TOKEN_RAVEN }}
+          TOK_WOMBAT: ${{ secrets.CLAUDE_TOKEN_WOMBAT }}
+          MODEL: ${{ steps.select.outputs.model }}
+          SKIP_SEATS: ""
+        run: |
+          cat > "$RUNNER_TEMP/pick_seat.py" <<'PY'
+          import json, os, re, subprocess, tempfile
+          from concurrent.futures import ThreadPoolExecutor
+
+          secrets = {"CLAUDE_TOKEN_" + k[4:]: v for k, v in os.environ.items()
+                     if k.startswith("TOK_") and v}
+          seats = sorted(k[len("CLAUDE_TOKEN_"):] for k in secrets)
+          allow = os.environ.get("CLAUDE_TOKEN_POOL", "").split()
+          if allow:
+              missing = [x for x in allow if x not in seats]
+              if missing:
+                  print(f"In CLAUDE_TOKEN_POOL but not a secret here: {' '.join(missing)}")
+              seats = [x for x in allow if x in seats]
+          preferred =[x for x in os.environ.get("CLAUDE_TOKEN_PREFERRED", "").split() if x in seats]
+          rest = [x for x in seats if x not in preferred]
+          if rest:
+              k = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) % len(rest)
+              rest = rest[k:] + rest[:k]
+          skip = set(os.environ.get("SKIP_SEATS", "").split())
+          order = [x for x in preferred + rest if x not in skip]
+          model = os.environ.get("MODEL") or "opus"
+          base = {k: v for k, v in os.environ.items()
+                  if not k.startswith(("TOK_", "ANTHROPIC_", "CLAUDE_CODE_OAUTH"))}
+
+          print(f"{len(seats)} seats in the pool; probing on {model} in this order: {' '.join(order) or '(none)'}")
+
+          # Every seat is probed at once. The one-word probe's stream-json output carries Claude Code's
+          # rate_limit_event, with the seat's 5-hour and 7-day utilization, so the pick can prefer seats
+          # with headroom instead of taking the first that answers (a seat at 93 % of its 5-hour window
+          # once ran out partway through a long run).
+          def probe(name):
+              env = dict(base, CLAUDE_CODE_OAUTH_TOKEN=secrets["CLAUDE_TOKEN_" + name],
+                         CLAUDE_CONFIG_DIR=tempfile.mkdtemp())
+              try:
+                  p = subprocess.run(["claude", "-p", "Reply with the single word ok.", "--model", model,
+                                      "--output-format", "stream-json", "--verbose", "--max-turns", "1"],
+                                     env=env, capture_output=True, text=True, timeout=120,
+                                     stdin=subprocess.DEVNULL)
+              except Exception as exc:
+                  return name, None, f"probe failed ({type(exc).__name__})"
+              res, use = None, {}
+              for line in p.stdout.splitlines():
+                  try:
+                      m = json.loads(line)
+                  except ValueError:
+                      continue
+                  if m.get("type") == "rate_limit_event":
+                      info = m.get("rate_limit_info") or {}
+                      w = info.get("unifiedWindows") or {}
+                      use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                      # A model with a weekly limit of its own (Fable) reports it here.
+                      use["model"] = ((info.get("usageScopes") or {}).get("claimed") or {}).get("utilization")
+                  elif m.get("type") == "result":
+                      res = m
+              if res and not res.get("is_error"):
+                  return name, use, "ok"
+              res = res or {}
+              msg = re.sub(r"\s+", " ", str(res.get("result") or res.get("errors") or "no result"))[:160]
+              return name, None, f"skipped ({msg})"
+
+          # A Premium seat has five times a Standard seat's usage, so each seat's use is counted as a share
+          # of a Premium seat's allowance before it is tiered: a Standard seat at 0 % has as much left as a
+          # Premium seat at 80 %. CLAUDE_TOKEN_STANDARD names the Standard seats; the rest count as Premium.
+          # A seat that reports no usage counts as unused.
+          standard = set(os.environ.get("CLAUDE_TOKEN_STANDARD", "").split())
+          def scaled(name, use):
+              share = 0.2 if name in standard else 1.0
+              u = lambda k: 1.0 - (1.0 - float(use.get(k) or 0.0)) * share
+              return u("five_hour"), max(u("seven_day"), u("model"))
+
+          # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
+          # The model's own weekly limit, if it has one, counts like the 7-day one.
+          def tier(name, use):
+              f, s = scaled(name, use)
+              return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
+
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              results = {n: (use, why) for n, use, why in ex.map(probe, order)}
+          for n in order:
+              use, why = results[n]
+              own = "" if use is None or use.get("model") is None else f"{model} {use['model']}, "
+              shown = "" if use is None else f" ({'Standard, ' if n in standard else ''}5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, {own}tier {tier(n, use)})"
+              print(f"  {n}: {why}{shown}")
+
+          # The first seat in the rotation order within the best tier, so runs that start together
+          # still spread across seats.
+          ok = [n for n in order if results[n][1] == "ok"]
+          chosen = ""
+          if ok:
+              best = min(tier(n, results[n][0]) for n in ok)
+              top = [n for n in ok if tier(n, results[n][0]) == best]
+              # Near every seat's limits (tier 2), the seat with the most left, counted in Premium terms.
+              chosen = min(top, key=lambda n: max(scaled(n, results[n][0]))) if best == 2 else top[0]
+          # The retry skips the chosen seat and the ones that failed, and re-probes the rest.
+          tried = ([chosen] if chosen else []) + [n for n in order if results[n][1] != "ok"]
+
+          print(f"Seat for this attempt: {chosen or '(none answered; using CLAUDE_CODE_OAUTH_TOKEN)'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"seat={chosen}\n")
+              fh.write(f"tried={' '.join(tried)}\n")
+          PY
+          command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+          python3 "$RUNNER_TEMP/pick_seat.py"
+
       # The runner process still holds this job's secrets in memory. Without
       # root, and with ptrace limited to root, nothing in the session can read
       # that memory. Docker access amounts to root, so it goes as well.
@@ -1066,11 +1290,18 @@ jobs:
 
       # show_full_output and display_report stay off: the repo is public, and
       # the session's output includes ORC paths, job ids and queue listings.
-      # One token, as in this repo's other gated workflows, not the seat pool.
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
+        env:
+          # Upload-only request links for the Box and OneDrive copies of ORC bundles
+          # (CLAUDE.md, ORC provenance). Read on the runner only, never sent to ORC.
+          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
+          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
+          # Recipients for the age-encrypted ORC artifacts (CLAUDE.md, ORC provenance). Public keys.
+          ORC_DATA_AGE_RECIPIENT: ${{ vars.ORC_DATA_AGE_RECIPIENT }}
+          CLAUDE_TRANSCRIPT_AGE_RECIPIENT: ${{ vars.CLAUDE_TRANSCRIPT_AGE_RECIPIENT || 'age1kf0wgmqu2h03tmr3v5q48ql4dwafyhf7m7fdamhlns7kdlqv03kq2e69pf' }}
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # claude-code-action v1.0.273+ denies python, pip, node and other code-running
           # commands on PRs whose author lacks write access, and treats every bot as such.
           # Lift that only for PRs the Claude app opened (in-repo branches that only
@@ -1083,11 +1314,32 @@ jobs:
           additional_permissions: |
             actions: read
           prompt: |
-            An SSH connection to BYU's supercomputer (ORC) is open for this job. Run commands there with `ssh orc 'bash -lc "<command>"'`. See "BYU supercomputer (ORC)" in CLAUDE.md before using it.
+            An SSH connection to BYU's supercomputer (ORC) is open for this job. Run commands there with `ssh orc 'bash -lc "<command>"'`. See "BYU supercomputer (ORC)" in CLAUDE.md before using it. Other ORC sessions of this repo may be running at the same time: keep this session's ORC work in its own folder, `~/dal_hpc/runs/${{ github.event.issue.number || github.event.pull_request.number }}-${{ github.run_id }}`, as CLAUDE.md describes.
           claude_args: |
             ${{ steps.select.outputs.primary_args }}
             --permission-mode bypassPermissions
             --thinking-display summarized
+
+      # Whatever the session left in $RUNNER_TEMP/orc-artifacts/ goes out as one artifact, for
+      # orc-data.yml. The repo is public and anyone signed in can download its artifacts, so only
+      # .age files and MANIFEST.csv (names, sizes, sha256) may be there; anything else stops the upload.
+      - name: Refuse unencrypted ORC artifacts
+        if: always()
+        run: |
+          d="$RUNNER_TEMP/orc-artifacts"
+          [ -d "$d" ] || exit 0
+          bad="$(find "$d" -type f ! -name '*.age' ! -name 'MANIFEST.csv' | head -5)"
+          if [ -n "$bad" ]; then echo "unencrypted files in $d, not uploading: $bad"; rm -rf "$d"; exit 1; fi
+
+      - name: Upload the ORC data (encrypted)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-${{ github.run_id }}
+          path: ${{ runner.temp }}/orc-artifacts/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
 
       - name: Close the ORC connection
         if: always()

@@ -1,0 +1,16 @@
+title: Disruptive Energetic Materials and Concepts
+
+office: Army Research Directorate (ARD)
+
+pocs: ['Edward F. Byrd, PhD']
+
+text: Improved models, concepts, diagnostics and new energetic materials for propulsion and explosives are expected to provide enhanced lethality and range, speed of engagement, and maneuverability while maintaining weapons safety and surety. Additionally, game-changing energetic concepts with greater than state-of-the-art potential than previous energetics are being pursued and are expected to enable new approaches to lethality and range, particularly when partnered with emerging accuracy and precision advances.
+These efforts will focus on the exploration and maturation of novel energetic materials and concepts for explosive and propulsive applications which are expected to provide revolutionary performance capabilities that are unachievable today. Research in this area seeks to synthesize high energy density materials with desired physical properties, scale-up techniques, novel manufacturing and processing techniques, understand and control energy release on desired timescales, novel diagnostic techniques capturing relevant chemistry and physics, advanced modeling and simulation of multiscale behavior, novel concepts maximizing work performed and minimizing losses, and predictive tools guiding performance, synthesis, and processing directions.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Materials Science;Physics
+
+id: a3Ft0000002Y39qEAC

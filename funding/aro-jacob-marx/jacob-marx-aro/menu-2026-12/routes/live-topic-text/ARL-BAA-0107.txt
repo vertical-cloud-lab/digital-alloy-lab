@@ -1,0 +1,25 @@
+title: Academic Applied and Advanced Innovation
+
+office: Army Research Office (ARO)
+
+pocs: ['Norman W. Manning']
+
+text: This program focuses on emerging and novel research conducted through academic institutions such as universities and academic-affiliated research institutions or centers. It covers broad technical areas of applied (6.2) and advanced technology development (6.3) research investigations that result in deliverables such as hardware, software, or knowledge products that support technology readiness levels (TRL) 3, 4, 5, and 6 and enable significant improvements in capability or system performance.
+Preferred research focuses on increasing capabilities, efficiencies, logistics and support; discovering new applications; conducting experiments; informing future requirements; and accelerating delivery of technology for Army transformation. Desired research completes within 12-24 months and extends by exception.
+Thrust areas include but are not limited to the following:
+Weapon Systems and Lethality Technologies. This thrust focuses on applications including, but not limited to, long-range precision fires, hypersonics, directed energy, laser diagnostics, fire control, air and missile defense, energetics, materials for extreme environments, and optimizing and improving material manufacturability.
+Ground Vehicle Technologies. This thrust focuses on applications including, but not limited to, command and control in a one-to-many relationship, artificial intelligence (AI), robotics and autonomy, teaming to include air-ground, physical vehicle characteristics and performance, power management, movement and maneuver, long-duration autonomy, human-AI-enabled system collaboration, and human-in-the-loop machine learning (ML) for autonomous navigation.
+Networking and Communications Technologies. This thrust focuses on applications including, but not limited to, intelligent and resilient network technologies, AI/ML for network optimization, self-sensing/self-healing networks, network security, and potential dual-use technologies.
+Sensing Technologies. This thrust focuses on applications including, but not limited to, Positioning, Navigation and Timing (PNT) technology in disrupted, degraded or denied Global Positioning System (GPS) environments; and intelligence, surveillance, and reconnaissance (ISR) technologies.
+Air Platform and Aviation Technologies. This thrust focuses on applications including, but not limited to, future vertical lift, unmanned and optionally manned systems, AI, swarms, sensors, materials, platforms, and components.
+Soldier Performance Technologies. This thrust focuses on applications including, but not limited to, modeling; live, virtual, and constructive simulation; training; command and control; force protection and survivability; power and energy; body-worn devices; and physical performance.
+Military-focused applied and advanced technology development research often requires research and technical data to be categorized as Controlled Unclassified Information (CUI). Interested applicants are strongly encouraged to review current US Government CUI security requirements and consider their handling requirements.
+Applicants submitting a full proposal should be prepared to demonstrate compliance with Controlled Unclassified Information requirements per NIST 800-171.
+
+published: 2025-02-18
+
+closing: 2027-11-20
+
+disc: Biological Sciences;Chemistry;Computer Science;Data Sciences and Informatics;Earth and Environmental Sciences;Economics;Education;Electronics;Materials Science;Mathematics and Statistics;Mechanics;Network Science;Physics;Social Science
+
+id: a3FRw000000037ZMAQ

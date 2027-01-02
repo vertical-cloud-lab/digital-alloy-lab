@@ -62,7 +62,7 @@ Department of Materials Science & Engineering
 Brigham Young University
 350 EB, Provo, UT 84602
 Phone: (801) 422-XXXX
-Email: sterling.baird@byu.edu
+Email: [email redacted]
 
 ---
 

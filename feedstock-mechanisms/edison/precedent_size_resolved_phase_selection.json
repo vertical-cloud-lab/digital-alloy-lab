@@ -1,0 +1,10 @@
+{
+  "task_id": "6fab9967-28a8-4af9-a5ad-5620c77a19e2",
+  "status": "success",
+  "job_name": "job-futurehouse-paperqa3-precedent",
+  "created_at": "2026-12-15T18:25:24.737147Z",
+  "query": "Context. A university lab runs a small ultrasonic atomizer (an AMAZEMET rePOWDER: a melt stream poured\nonto a vibrating plate on a sonotrode, under argon, 0.2-1.1 kg charges). With the same machine and no\nper-alloy parameter search beyond the plate and booster, it has made powder of aluminum alloys (4047,\nabout Al-12Si; 6063) and of a nickel-aluminum bronze (UNS C63000, Cu-10Al-5Ni-4Fe). The lab wants to\nuse the atomizer as an instrument for a materials-science question rather than as a powder supply:\nwhat a freezing droplet captures (solute, second phases, oxide skin) and which phase it selects, as a\nfunction of droplet size and composition, and how that state carries into a laser powder bed fusion\n(LPBF) or directed energy deposition (DED) part.\n\nQuestion (precedent check). Has anyone mapped phase selection or second-phase capture as a function of\nparticle size (for example by sieve class) across two or more alloy families in ultrasonically\natomized metal powder? Examples of what counts: eutectic Si fraction, primary Si, Fe- or Mg-bearing\nintermetallics or Si supersaturation in Al-Si powders; retained beta, martensitic beta-prime and kappa\nphases in nickel-aluminum bronze powders; amorphous or metastable phases in any alloy. Answer yes or\nno first, with the closest papers. Then list the closest precedents in (a) ultrasonic atomization of a\nsingle alloy, (b) gas, centrifugal or plasma atomization, (c) drop-tube, impulse atomization or\nelectromagnetic levitation studies, that map microstructure or phase selection against droplet size,\nand say exactly how each differs from a size-resolved map across several alloy families made on one\nultrasonic atomizer (single alloy or several; atomization type; which quantities were measured and\nhow; whether CALPHAD or Scheil predictions were compared). Give DOIs.\n",
+  "has_successful_answer": true,
+  "total_cost": null,
+  "total_queries": null
+}

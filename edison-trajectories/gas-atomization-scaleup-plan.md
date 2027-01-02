@@ -203,17 +203,17 @@ From the existing $750K budget, the GA validation fits within the existing **mat
 
 | Contact | Role | Email | Phone | Notes |
 |---|---|---|---|---|
-| Powder Group lead | Head, Powder Group | (via PSD@ameslab.gov) | — | Primary contact for new GA collaborations (confirmed via April 2026 correspondence) |
+| Powder Group lead | Head, Powder Group | (via [email redacted]) | — | Primary contact for new GA collaborations (confirmed via April 2026 correspondence) |
 | MPC manager | Manager, Materials Preparation Center (MPC) | (via MPC contact page) | — | MPC provides purification, preparation, and characterization services; handles Work-for-Others (WFO) agreements; initial point of contact who routed the inquiry to the Powder Group |
 | Atomization specialist | Senior Technologist, Atomization Specialist | — | — | Hands-on atomization operations; key for technical discussions on batch parameters |
 | Emeritus senior metallurgist | Senior Metallurgist (Emeritus) | — | — | Pioneered the GARS process; possible adviser/consultant |
 | ~~Former PSDC group lead~~ | ~~Former PSDC Group Leader~~ | — | — | No longer at Ames National Laboratory (early 2026) |
 
 **General Inquiry Channels:**
-- PSDC Services: **PSD@ameslab.gov** or **Powdercapable@ameslab.gov**
+- PSDC Services: **[email redacted]** or **[email redacted]**
 - Online service request form: https://www.ameslab.gov/dmse/powder-synthesis-and-development-capability/request-psdc-services
 - MPC Contact: https://www.ameslab.gov/dmse/materials-preparation-center/contact-mpc
-- Ames Lab main: 515-294-2770, 2408 Pammel Dr, Ames, IA 50011
+- Ames Lab main: [phone redacted], 2408 Pammel Dr, Ames, IA 50011
 
 **Letter type**: **Letter of Support** (not collaboration) — expressing interest in Phase II GARS partnership for scale-up validation of FLAIME-discovered alloys at 10–25 kg scale. If Ames makes an exception on their internal deadline, upgrade to letter of collaboration.
 **Rationale**: Ames had an internal Genesis Mission intent-to-submit cut-off (prior to April 10) which likely precludes joining as an official Phase I partner. A letter of support still signals DOE lab engagement and establishes the Phase II pathway.
@@ -249,7 +249,7 @@ From the existing $750K budget, the GA validation fits within the existing **mat
 **Revised strategy:** Pursue a **letter of support** from Ames expressing interest in Phase II collaboration (GARS validation of FLAIME-discovered alloys at 10–25 kg scale). This still signals DOE lab engagement to reviewers without requiring Ames to go through their internal Genesis Mission approval process. If Ames makes an exception and can provide a letter of collaboration, upgrade accordingly.
 
 **Action items:**
-1. Follow up with an Ames Lab contact (via PSD@ameslab.gov) week of April 14 — request letter of support framed around Phase II GARS partnership
+1. Follow up with an Ames Lab contact (via [email redacted]) week of April 14 — request letter of support framed around Phase II GARS partnership
 2. If Ames can make an exception on their internal deadline, pursue letter of collaboration instead
 3. Ames letter of support language: "Ames National Laboratory's Powder Group has reviewed the FLAIME project and is interested in collaborating on gas atomization scale-up validation of FLAIME-discovered alloy compositions in a potential Phase II effort"
 

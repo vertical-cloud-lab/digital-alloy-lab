@@ -1,0 +1,385 @@
+section,item,case,quantity,value,unit,basis
+1 superheat,pure Cu (C10100),liquidus,liquidus,1084.6,C,"melting point 1,357.77 K (1,084.62 C), the ITS-90 copper fixed point (https://en.wikipedia.org/wiki/Copper)"
+1 superheat,pure Cu (C10100),solidus,solidus,1084.6,C,"melting point 1,357.77 K (1,084.62 C), the ITS-90 copper fixed point (https://en.wikipedia.org/wiki/Copper)"
+1 superheat,pure Cu (C10100),margin at 1300 C,1300 C minus liquidus,215.4,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,pure Cu (C10100),at 1300 C,verdict,yes: within the demonstrated 240-250 C range or close to it,,"model; margin fine; the trainer called pure Cu hard (evaporation fogs the viewport, poor plate wetting: 'copper doesn't want to wet'), 0.5 mm nozzle (run plan)"
+1 superheat,CuNi 90/10 (C70600),liquidus,liquidus,1150.0,C,"Aviva Metals C70600 sheet, 2100/2010 F (https://www.avivametals.com/products/c70600-copper-nickel-90-10)"
+1 superheat,CuNi 90/10 (C70600),solidus,solidus,1100.0,C,"Aviva Metals C70600 sheet, 2100/2010 F (https://www.avivametals.com/products/c70600-copper-nickel-90-10)"
+1 superheat,CuNi 90/10 (C70600),margin at 1300 C,1300 C minus liquidus,150.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,CuNi 90/10 (C70600),at 1300 C,verdict,"probably: 150-200 C, the lowest margin the lab's run plan would try",,"model; margin below the demonstrated 240-250 C; worth a trial at 1,300 C; Ni/Fe react with graphite, so BN-coated crucible (AMAZEMET advice in the run plan)"
+1 superheat,CuNi 70/30 (C71500),liquidus,liquidus,1240.0,C,"Aviva Metals C71500 sheet, 2260/2140 F (1238/1171 C) (https://avivametals.com/products/c71500-copper-nickel-70-30); Wieland 1170-1240 C (https://www.wieland-diversified.com/copper-nickel/copper-nickel-c71500/)"
+1 superheat,CuNi 70/30 (C71500),solidus,solidus,1170.0,C,"Aviva Metals C71500 sheet, 2260/2140 F (1238/1171 C) (https://avivametals.com/products/c71500-copper-nickel-70-30); Wieland 1170-1240 C (https://www.wieland-diversified.com/copper-nickel/copper-nickel-c71500/)"
+1 superheat,CuNi 70/30 (C71500),margin at 1300 C,1300 C minus liquidus,60.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,CuNi 70/30 (C71500),at 1300 C,verdict,"no at 1,300 C: under 100 C",,"model; 60 C is not enough to keep a film liquid on a cold plate; needs the 1,600 C option"
+1 superheat,NAB cast (C95800),liquidus,liquidus,1060.0,C,"Concast C95800 (CDA data), 1940/1910 F (https://www.concast.com/c95800.php)"
+1 superheat,NAB cast (C95800),solidus,solidus,1043.0,C,"Concast C95800 (CDA data), 1940/1910 F (https://www.concast.com/c95800.php)"
+1 superheat,NAB cast (C95800),margin at 1300 C,1300 C minus liquidus,240.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,NAB cast (C95800),at 1300 C,verdict,yes: within the demonstrated 240-250 C range or close to it,,model; demonstrated (Fraunhofer IPK; the lab's Oct 27 C63000 run)
+1 superheat,NAB wrought (C63000),liquidus,liquidus,1054.0,C,"Concast C63000 (https://www.concast.com/c63000.php), as used in the lab's run plan (atomizer-runs/2026-10-630-bronze-run-plan.md @25cc027)"
+1 superheat,NAB wrought (C63000),solidus,solidus,1035.0,C,"Concast C63000 (https://www.concast.com/c63000.php), as used in the lab's run plan (atomizer-runs/2026-10-630-bronze-run-plan.md @25cc027)"
+1 superheat,NAB wrought (C63000),margin at 1300 C,1300 C minus liquidus,246.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,NAB wrought (C63000),at 1300 C,verdict,yes: within the demonstrated 240-250 C range or close to it,,model; demonstrated in this machine (Oct 27); later runs failed for plate/nozzle reasons
+1 superheat,CuCrZr (C18150),liquidus,liquidus,1080.0,C,"CDA C18150, 1976/1958 F (https://alloys.copper.org/alloy/C18150)"
+1 superheat,CuCrZr (C18150),solidus,solidus,1070.0,C,"CDA C18150, 1976/1958 F (https://alloys.copper.org/alloy/C18150)"
+1 superheat,CuCrZr (C18150),margin at 1300 C,1300 C minus liquidus,220.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,CuCrZr (C18150),at 1300 C,verdict,yes: within the demonstrated 240-250 C range or close to it,,"model; margin fine; Zr and Cr react with graphite/BN and oxygen, so Zr loss and inclusions are the risk, not temperature (estimate)"
+1 superheat,"Cu-Ni-Sn (C72700, Cu-9Ni-6Sn)",liquidus,liquidus,1100.0,C,"CDA C72700, 2012/1697 F (https://alloys.copper.org/alloy/C72700)"
+1 superheat,"Cu-Ni-Sn (C72700, Cu-9Ni-6Sn)",solidus,solidus,925.0,C,"CDA C72700, 2012/1697 F (https://alloys.copper.org/alloy/C72700)"
+1 superheat,"Cu-Ni-Sn (C72700, Cu-9Ni-6Sn)",margin at 1300 C,1300 C minus liquidus,200.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,"Cu-Ni-Sn (C72700, Cu-9Ni-6Sn)",at 1300 C,verdict,yes: within the demonstrated 240-250 C range or close to it,,model; margin like C70600; wide freezing range (175 C) and Sn segregation (estimate)
+1 superheat,"Cu-Ni-Sn (C72900, Cu-15Ni-8Sn)",liquidus,liquidus,1115.0,C,"CDA C72900, 2039/1742 F (https://alloys.copper.org/alloy/C72900); primary liquidus 1114 C in https://ui.adsabs.harvard.edu/abs/2020MMTA...51.1229G/abstract"
+1 superheat,"Cu-Ni-Sn (C72900, Cu-15Ni-8Sn)",solidus,solidus,950.0,C,"CDA C72900, 2039/1742 F (https://alloys.copper.org/alloy/C72900); primary liquidus 1114 C in https://ui.adsabs.harvard.edu/abs/2020MMTA...51.1229G/abstract"
+1 superheat,"Cu-Ni-Sn (C72900, Cu-15Ni-8Sn)",margin at 1300 C,1300 C minus liquidus,185.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,"Cu-Ni-Sn (C72900, Cu-15Ni-8Sn)",at 1300 C,verdict,"probably: 150-200 C, the lowest margin the lab's run plan would try",,model; margin below demonstrated; wide freezing range (165 C) (estimate)
+1 superheat,GRCop-42 (Cu-Cr-Nb),liquidus,liquidus,1460.0,C,"Mater. Today Commun. 36 (2023) 106665, open copy https://par.nsf.gov/servlets/purl/10496372: 'lower liquidus temperature (1460 C vs 1580 C)' for GRCop-42 against GRCop-84; Cu matrix melts at about 1080 C"
+1 superheat,GRCop-42 (Cu-Cr-Nb),solidus,solidus,1080.0,C,"Mater. Today Commun. 36 (2023) 106665, open copy https://par.nsf.gov/servlets/purl/10496372: 'lower liquidus temperature (1460 C vs 1580 C)' for GRCop-42 against GRCop-84; Cu matrix melts at about 1080 C"
+1 superheat,GRCop-42 (Cu-Cr-Nb),margin at 1300 C,1300 C minus liquidus,-160.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,GRCop-42 (Cu-Cr-Nb),at 1300 C,verdict,no: liquidus above the ceiling,,"model; cannot dissolve Cr and Nb at 1,300 C; buy gas-atomized powder"
+1 superheat,GRCop-84 (Cu-Cr-Nb),liquidus,liquidus,1580.0,C,same paper (1580 C; Cr2Nb stable to 1580 C in its Thermo-Calc table); doi:10.1007/s11661-024-07315-w: Cr2Nb dissolves in the liquid above 1849 K (1576 C)
+1 superheat,GRCop-84 (Cu-Cr-Nb),solidus,solidus,1080.0,C,same paper (1580 C; Cr2Nb stable to 1580 C in its Thermo-Calc table); doi:10.1007/s11661-024-07315-w: Cr2Nb dissolves in the liquid above 1849 K (1576 C)
+1 superheat,GRCop-84 (Cu-Cr-Nb),margin at 1300 C,1300 C minus liquidus,-280.0,C,"model (lab run log: 1,300 C on the wall thermocouple is the controller's ceiling (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md, branch claude/issue-219-20261125-2156); run plan 25cc027: the manual gives 1,300 C as the maximum, the Type N thermocouple's rating; 1,600 and 1,850 C versions are manual options)"
+1 superheat,GRCop-84 (Cu-Cr-Nb),at 1300 C,verdict,no: liquidus above the ceiling,,"model; cannot dissolve Cr and Nb at 1,300 C; buy gas-atomized powder"
+1 superheat,demonstrated superheat,"C63000 at 1,300 C","1,300 C minus the 1,054 C liquidus",246.0,C,"model; the lab's Oct 27 run and the published NAB and CuSn8 runs all melted at about 1,300 C (doi:10.1088/1757-899X/1296/1/012036, doi:10.3390/ma17143396, doi:10.3390/ma19132803)"
+1 superheat,lowest margin the lab's run plan would try,"C63000 at 1,200-1,250 C",superheat,150.0,C,"atomizer-runs/2026-10-630-bronze-run-plan.md @25cc027: '1,200-1,250 C still leaves 150-200 C of superheat'"
+1 superheat,Cu-Ni liquidus model,calibration,scale on the ideal-solution rise above pure Cu,1.1806,x,model: least squares to the C70600 and C71500 sheet liquidus
+1 superheat,C70600 (Cu-10Ni-1.4Fe-0.5Mn),model check,estimated liquidus (scaled ideal Cu-Ni + slopes),1145.0174,C,model; sheet value 1150 C; fitted
+1 superheat,C71500 (Cu-30Ni-0.6Fe-0.5Mn),model check,estimated liquidus (scaled ideal Cu-Ni + slopes),1241.7778,C,model; sheet value 1240 C; fitted
+1 superheat,C95800 (Cu-4.5Ni-9.2Al-4Fe-1.2Mn),model check,estimated liquidus (scaled ideal Cu-Ni + slopes),1072.7883,C,model; sheet value 1060 C; independent check
+1 superheat,Cu-30Ni-4.5Fe (hottest corner),design-space corner,estimated liquidus,1263.7778,C,model (estimate)
+1 superheat,Cu-30Ni-4.5Fe (hottest corner),design-space corner,margin at 1300 C,36.2222,C,"model (estimate); no at 1,300 C: under 100 C"
+1 superheat,Cu-30Ni,design-space corner,estimated liquidus,1241.2778,C,model (estimate)
+1 superheat,Cu-30Ni,design-space corner,margin at 1300 C,58.7222,C,"model (estimate); no at 1,300 C: under 100 C"
+1 superheat,Cu-30Ni-9.5Al-4.5Fe-4Mn,design-space corner,estimated liquidus,1190.5778,C,model (estimate)
+1 superheat,Cu-30Ni-9.5Al-4.5Fe-4Mn,design-space corner,margin at 1300 C,109.4222,C,"model (estimate); marginal: 100-150 C, untested on this machine"
+1 superheat,Cu-15Ni-4.5Fe,design-space corner,estimated liquidus,1189.4578,C,model (estimate)
+1 superheat,Cu-15Ni-4.5Fe,design-space corner,margin at 1300 C,110.5422,C,"model (estimate); marginal: 100-150 C, untested on this machine"
+1 superheat,Cu-10Ni (C70600-like),design-space corner,estimated liquidus,1140.5174,C,model (estimate)
+1 superheat,Cu-10Ni (C70600-like),design-space corner,margin at 1300 C,159.4826,C,"model (estimate); probably: 150-200 C, the lowest margin the lab's run plan would try"
+1 superheat,Cu-5Ni-9.5Al-4.5Fe-1Mn (NAB corner),design-space corner,estimated liquidus,1077.4067,C,model (estimate)
+1 superheat,Cu-5Ni-9.5Al-4.5Fe-1Mn (NAB corner),design-space corner,margin at 1300 C,222.5933,C,model (estimate); yes: within the demonstrated 240-250 C range or close to it
+1 superheat,Cu-9.5Al-4Mn (coldest corner),design-space corner,estimated liquidus,1011.42,C,model (estimate)
+1 superheat,Cu-9.5Al-4Mn (coldest corner),design-space corner,margin at 1300 C,288.58,C,model (estimate); yes: within the demonstrated 240-250 C range or close to it
+1 superheat,"Cu-Ni-Al-Fe-Mn box (Ni 0-30, Al 0-9.5, Fe 0-4.5, Mn 0-4)",margin >= 200 C,fraction of a uniform composition grid,0.25,fraction,model (estimate)
+1 superheat,"Cu-Ni-Al-Fe-Mn box (Ni 0-30, Al 0-9.5, Fe 0-4.5, Mn 0-4)",margin >= 150 C,fraction of a uniform composition grid,0.554,fraction,model (estimate)
+1 superheat,"Cu-Ni-Al-Fe-Mn box (Ni 0-30, Al 0-9.5, Fe 0-4.5, Mn 0-4)",margin >= 100 C,fraction of a uniform composition grid,0.867,fraction,model (estimate)
+1 superheat,Cu-Ni binary,margin = 200 C,Ni content,2.6748,wt%,model (scaled ideal solution)
+1 superheat,Cu-Ni binary,margin = 150 C,Ni content,11.7731,wt%,model (scaled ideal solution)
+1 superheat,Cu-Ni binary,margin = 100 C,Ni content,21.4953,wt%,model (scaled ideal solution)
+2 size window,"lab C63000 lot k7m2q9, 40 kHz (SEM, volume)",DED 45-150,mass fraction of the sieved powder in the window,0.6925,fraction,"model (split lognormal through D10/D50/D90); atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md @80f3fa5 (5,937 particles, unsieved Oct 27 powder); the lab's own rePOWDER at 1,300 C"
+2 size window,"lab C63000 lot k7m2q9, 40 kHz (SEM, volume)",LPBF 15-63,mass fraction of the sieved powder in the window,0.2282,fraction,"model (split lognormal through D10/D50/D90); atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md @80f3fa5 (5,937 particles, unsieved Oct 27 powder); the lab's own rePOWDER at 1,300 C"
+2 size window,"lab C63000 lot k7m2q9, 40 kHz (SEM, volume)",DED 45-106,mass fraction of the sieved powder in the window,0.4445,fraction,"model (split lognormal through D10/D50/D90); atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md @80f3fa5 (5,937 particles, unsieved Oct 27 powder); the lab's own rePOWDER at 1,300 C"
+2 size window,"lab C63000 lot k7m2q9, 40 kHz (SEM, volume)",DED 53-150,mass fraction of the sieved powder in the window,0.6386,fraction,"model (split lognormal through D10/D50/D90); atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md @80f3fa5 (5,937 particles, unsieved Oct 27 powder); the lab's own rePOWDER at 1,300 C"
+2 size window,"lab C63000 lot k7m2q9, 40 kHz (SEM, volume)",DED/LPBF,ratio of DED 45-150 to LPBF 15-63 mass,3.0351,x,model
+2 size window,"Fraunhofer IPK UA NAB chips, 40 kHz (Uhlmann 2024, XA)",DED 45-150,mass fraction of the sieved powder in the window,0.7919,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: 1,300 C induction, 40 kHz carbon-fiber sonotrode, Ar 5.0; sieved at 200 um; area-equivalent XA quantiles, taken here as volume-weighted (estimate)"
+2 size window,"Fraunhofer IPK UA NAB chips, 40 kHz (Uhlmann 2024, XA)",LPBF 15-63,mass fraction of the sieved powder in the window,0.226,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: 1,300 C induction, 40 kHz carbon-fiber sonotrode, Ar 5.0; sieved at 200 um; area-equivalent XA quantiles, taken here as volume-weighted (estimate)"
+2 size window,"Fraunhofer IPK UA NAB chips, 40 kHz (Uhlmann 2024, XA)",DED 45-106,mass fraction of the sieved powder in the window,0.5172,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: 1,300 C induction, 40 kHz carbon-fiber sonotrode, Ar 5.0; sieved at 200 um; area-equivalent XA quantiles, taken here as volume-weighted (estimate)"
+2 size window,"Fraunhofer IPK UA NAB chips, 40 kHz (Uhlmann 2024, XA)",DED 53-150,mass fraction of the sieved powder in the window,0.735,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: 1,300 C induction, 40 kHz carbon-fiber sonotrode, Ar 5.0; sieved at 200 um; area-equivalent XA quantiles, taken here as volume-weighted (estimate)"
+2 size window,"Fraunhofer IPK UA NAB chips, 40 kHz (Uhlmann 2024, XA)",DED/LPBF,ratio of DED 45-150 to LPBF 15-63 mass,3.5041,x,model
+2 size window,"gas-atomized CuAl9.5Fe reference (Uhlmann 2024, XA)",DED 45-150,mass fraction of the sieved powder in the window,0.9445,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: Oerlikon Metco 51NS, a commercial spray/DED cut"
+2 size window,"gas-atomized CuAl9.5Fe reference (Uhlmann 2024, XA)",LPBF 15-63,mass fraction of the sieved powder in the window,0.0913,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: Oerlikon Metco 51NS, a commercial spray/DED cut"
+2 size window,"gas-atomized CuAl9.5Fe reference (Uhlmann 2024, XA)",DED 45-106,mass fraction of the sieved powder in the window,0.6476,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: Oerlikon Metco 51NS, a commercial spray/DED cut"
+2 size window,"gas-atomized CuAl9.5Fe reference (Uhlmann 2024, XA)",DED 53-150,mass fraction of the sieved powder in the window,0.923,fraction,"model (split lognormal through D10/D50/D90); doi:10.3390/ma17143396: Oerlikon Metco 51NS, a commercial spray/DED cut"
+2 size window,"gas-atomized CuAl9.5Fe reference (Uhlmann 2024, XA)",DED/LPBF,ratio of DED 45-150 to LPBF 15-63 mass,10.3418,x,model
+2 size window,"grams per kg charged, lab PSD","Oct 27 run (91.2 % under 250 um), DED 45-150",powder in window per kg charged,631.5601,g/kg,model; yields from atomizer-runs/runs.csv and provenance.md
+2 size window,"grams per kg charged, lab PSD","Oct 27 run (91.2 % under 250 um), LPBF 15-63",powder in window per kg charged,208.0886,g/kg,model; yields from atomizer-runs/runs.csv and provenance.md
+2 size window,"grams per kg charged, lab PSD","Nov 10 run (about 75 %), DED 45-150",powder in window per kg charged,519.3751,g/kg,model; yields from atomizer-runs/runs.csv and provenance.md
+2 size window,"grams per kg charged, lab PSD","Nov 10 run (about 75 %), LPBF 15-63",powder in window per kg charged,171.1255,g/kg,model; yields from atomizer-runs/runs.csv and provenance.md
+2 size window,AMAZEMET CuSn8 study,"about 500 g at about 1,300 C, 40 kHz",powder as a share of the charge,0.80-0.90,fraction,doi:10.3390/ma19132803
+2 size window,pooled Oct 27 + 28 sieving,measured,under 63 um as a share of the under-250 um powder,0.1852,fraction,"provenance.md: 187.973 g of 1,015.036 g (measured)"
+2 size window,pooled Oct 27 + 28 sieving,model,15-63 um share predicted from the SEM PSD,0.2282,fraction,model; agreement check of the PSD against the sieve
+2 size window,pooled Oct 27 + 28 sieving,measured,under 63 um as a share of everything charged,0.097,fraction,provenance.md (one good and one failed run)
+2 size window,lab C63000 lot k7m2q9,measured,number-weighted D50,46.9,um,atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md @80f3fa5; compare with Lang's d50 below
+2 size window,Lang d50,"Cu-Ni melt (sigma 1.30 N/m, rho 7900 kg/m3, estimates), 20 kHz",number-median droplet size,74.0703,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"Cu-Ni melt (sigma 1.30 N/m, rho 7900 kg/m3, estimates), 40 kHz",number-median droplet size,46.6614,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"Cu-Ni melt (sigma 1.30 N/m, rho 7900 kg/m3, estimates), 60 kHz",number-median droplet size,35.6093,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"NAB melt (sigma 1.20 N/m, rho 7500 kg/m3, estimates as in atomizer_powder.py), 20 kHz",number-median droplet size,73.3802,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"NAB melt (sigma 1.20 N/m, rho 7500 kg/m3, estimates as in atomizer_powder.py), 40 kHz",number-median droplet size,46.2266,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"NAB melt (sigma 1.20 N/m, rho 7500 kg/m3, estimates as in atomizer_powder.py), 60 kHz",number-median droplet size,35.2775,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"Al melt (sigma 0.87 N/m, rho 2375 kg/m3, atomizer_powder.py), 20 kHz",number-median droplet size,96.7143,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"Al melt (sigma 0.87 N/m, rho 2375 kg/m3, atomizer_powder.py), 40 kHz",number-median droplet size,60.9262,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+2 size window,Lang d50,"Al melt (sigma 0.87 N/m, rho 2375 kg/m3, atomizer_powder.py), 60 kHz",number-median droplet size,46.4954,um,"model (Lang 1962, doi:10.1121/1.1909020)"
+3 powder DED,test wall 60x10x30 mm,CuNi 70/30 or 90/10,deposited volume,18.0,cm3,estimate (shared geometry with library_throughput.py)
+3 powder DED,test wall 60x10x30 mm,CuNi 70/30 or 90/10,deposited mass,160.92,g,"model; density 8.94 g/cm3: C71500 and C70600, 0.323 lb/in3 = 8.94 g/cm3 (Aviva sheets above)"
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",powder fed through the nozzle,536.4,g,model: deposited / CE
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",overspray (not caught by the pool),375.48,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",powder that must be on hand,570.4,g,model: fed + purge + heel
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",overspray reusable after sieving (low-high),150-263,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",powder consumed (deposit + lost),278-390,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.9032,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 30%",powder on hand per composition,570.4,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",powder fed through the nozzle,321.84,g,model: deposited / CE
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",overspray (not caught by the pool),160.92,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",powder that must be on hand,355.84,g,model: fed + purge + heel
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",overspray reusable after sieving (low-high),64-113,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",powder consumed (deposit + lost),213-261,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.5634,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 50%",powder on hand per composition,355.84,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",powder fed through the nozzle,229.8857,g,model: deposited / CE
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",overspray (not caught by the pool),68.9657,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",powder that must be on hand,263.8857,g,model: fed + purge + heel
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",overspray reusable after sieving (low-high),28-48,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",powder consumed (deposit + lost),186-206,g,model
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.4178,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,test wall 60x10x30 mm,"CuNi 70/30 or 90/10, CE 70%",powder on hand per composition,263.8857,g,model
+3 powder DED,density cube 12 mm as deposited,CuNi 70/30 or 90/10,deposited volume,1.728,cm3,estimate (machined to 10 mm)
+3 powder DED,density cube 12 mm as deposited,CuNi 70/30 or 90/10,deposited mass,15.4483,g,"model; density 8.94 g/cm3: C71500 and C70600, 0.323 lb/in3 = 8.94 g/cm3 (Aviva sheets above)"
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",powder fed through the nozzle,51.4944,g,model: deposited / CE
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",overspray (not caught by the pool),36.0461,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",powder that must be on hand,85.4944,g,model: fed + purge + heel
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",overspray reusable after sieving (low-high),14-25,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",powder consumed (deposit + lost),30-41,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.1354,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 30%",powder on hand per composition,85.4944,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",powder fed through the nozzle,30.8966,g,model: deposited / CE
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",overspray (not caught by the pool),15.4483,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",powder that must be on hand,64.8966,g,model: fed + purge + heel
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",overspray reusable after sieving (low-high),6-11,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",powder consumed (deposit + lost),24-29,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.1028,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 50%",powder on hand per composition,64.8966,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",powder fed through the nozzle,22.069,g,model: deposited / CE
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",overspray (not caught by the pool),6.6207,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",powder that must be on hand,56.069,g,model: fed + purge + heel
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",overspray reusable after sieving (low-high),3-5,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",powder consumed (deposit + lost),21-23,g,model
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.0888,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,density cube 12 mm as deposited,"CuNi 70/30 or 90/10, CE 70%",powder on hand per composition,56.069,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps",CuNi 70/30 or 90/10,deposited volume,24.0,cm3,estimate (2.4 cm3 per 4 mm step)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps",CuNi 70/30 or 90/10,deposited mass,214.56,g,"model; density 8.94 g/cm3: C71500 and C70600, 0.323 lb/in3 = 8.94 g/cm3 (Aviva sheets above)"
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",powder fed through the nozzle,715.2,g,model: deposited / CE
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",overspray (not caught by the pool),500.64,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",feed-stabilization purges,40.0,g,estimate: 10 x 2 min x 2 g/min
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%","heel left in hoppers (same alloy, returned to the jar)",60.0,g,estimate: 2 hopper(s) x 30 g
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",powder that must be on hand,815.2,g,model: fed + purge + heel
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",powder consumed (deposit + lost),755-755,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",1.2908,kg,model: on hand / 632 g per kg charged; split over 2 master lot(s)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 30%",powder on hand per composition,81.52,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",powder fed through the nozzle,429.12,g,model: deposited / CE
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",overspray (not caught by the pool),214.56,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",feed-stabilization purges,40.0,g,estimate: 10 x 2 min x 2 g/min
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%","heel left in hoppers (same alloy, returned to the jar)",60.0,g,estimate: 2 hopper(s) x 30 g
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",powder that must be on hand,529.12,g,model: fed + purge + heel
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",powder consumed (deposit + lost),469-469,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.8378,kg,model: on hand / 632 g per kg charged; split over 2 master lot(s)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 50%",powder on hand per composition,52.912,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",powder fed through the nozzle,306.5143,g,model: deposited / CE
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",overspray (not caught by the pool),91.9543,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",feed-stabilization purges,40.0,g,estimate: 10 x 2 min x 2 g/min
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%","heel left in hoppers (same alloy, returned to the jar)",60.0,g,estimate: 2 hopper(s) x 30 g
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",powder that must be on hand,406.5143,g,model: fed + purge + heel
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",powder consumed (deposit + lost),347-347,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.6437,kg,model: on hand / 632 g per kg charged; split over 2 master lot(s)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","CuNi 70/30 or 90/10, CE 70%",powder on hand per composition,40.6514,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,CuNi 70/30 or 90/10,deposited volume,36.0,cm3,estimate (1.8 cm3 per pad)
+3 powder DED,20-pad library 15x15x8 mm pads,CuNi 70/30 or 90/10,deposited mass,321.84,g,"model; density 8.94 g/cm3: C71500 and C70600, 0.323 lb/in3 = 8.94 g/cm3 (Aviva sheets above)"
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",powder fed through the nozzle,1072.8,g,model: deposited / CE
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",overspray (not caught by the pool),750.96,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",feed-stabilization purges,80.0,g,estimate: 20 x 2 min x 2 g/min
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%","heel left in hoppers (same alloy, returned to the jar)",120.0,g,estimate: 4 hopper(s) x 30 g
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",powder that must be on hand,1272.8,g,model: fed + purge + heel
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",powder consumed (deposit + lost),1153-1153,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",2.0153,kg,model: on hand / 632 g per kg charged; split over 4 master lot(s)
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 30%",powder on hand per composition,63.64,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",powder fed through the nozzle,643.68,g,model: deposited / CE
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",overspray (not caught by the pool),321.84,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",feed-stabilization purges,80.0,g,estimate: 20 x 2 min x 2 g/min
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%","heel left in hoppers (same alloy, returned to the jar)",120.0,g,estimate: 4 hopper(s) x 30 g
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",powder that must be on hand,843.68,g,model: fed + purge + heel
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",powder consumed (deposit + lost),724-724,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",1.3359,kg,model: on hand / 632 g per kg charged; split over 4 master lot(s)
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 50%",powder on hand per composition,42.184,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",powder fed through the nozzle,459.7714,g,model: deposited / CE
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",overspray (not caught by the pool),137.9314,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",feed-stabilization purges,80.0,g,estimate: 20 x 2 min x 2 g/min
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%","heel left in hoppers (same alloy, returned to the jar)",120.0,g,estimate: 4 hopper(s) x 30 g
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",powder that must be on hand,659.7714,g,model: fed + purge + heel
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",powder consumed (deposit + lost),540-540,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",1.0447,kg,model: on hand / 632 g per kg charged; split over 4 master lot(s)
+3 powder DED,20-pad library 15x15x8 mm pads,"CuNi 70/30 or 90/10, CE 70%",powder on hand per composition,32.9886,g,model
+3 powder DED,test wall 60x10x30 mm,NAB C95800,deposited volume,18.0,cm3,estimate (shared geometry with library_throughput.py)
+3 powder DED,test wall 60x10x30 mm,NAB C95800,deposited mass,137.52,g,"model; density 7.64 g/cm3: C95800, 0.276 lb/in3 (https://www.concast.com/c95800.php)"
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",powder fed through the nozzle,458.4,g,model: deposited / CE
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",overspray (not caught by the pool),320.88,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",powder that must be on hand,492.4,g,model: fed + purge + heel
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",overspray reusable after sieving (low-high),128-225,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",powder consumed (deposit + lost),238-334,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.7797,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 30%",powder on hand per composition,492.4,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",powder fed through the nozzle,275.04,g,model: deposited / CE
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",overspray (not caught by the pool),137.52,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",powder that must be on hand,309.04,g,model: fed + purge + heel
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",overspray reusable after sieving (low-high),55-96,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",powder consumed (deposit + lost),183-224,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.4893,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 50%",powder on hand per composition,309.04,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",powder fed through the nozzle,196.4571,g,model: deposited / CE
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",overspray (not caught by the pool),58.9371,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",powder that must be on hand,230.4571,g,model: fed + purge + heel
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",overspray reusable after sieving (low-high),24-41,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",powder consumed (deposit + lost),159-177,g,model
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.3649,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,test wall 60x10x30 mm,"NAB C95800, CE 70%",powder on hand per composition,230.4571,g,model
+3 powder DED,density cube 12 mm as deposited,NAB C95800,deposited volume,1.728,cm3,estimate (machined to 10 mm)
+3 powder DED,density cube 12 mm as deposited,NAB C95800,deposited mass,13.2019,g,"model; density 7.64 g/cm3: C95800, 0.276 lb/in3 (https://www.concast.com/c95800.php)"
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",powder fed through the nozzle,44.0064,g,model: deposited / CE
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",overspray (not caught by the pool),30.8045,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",powder that must be on hand,78.0064,g,model: fed + purge + heel
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",overspray reusable after sieving (low-high),12-22,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",powder consumed (deposit + lost),26-36,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.1235,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 30%",powder on hand per composition,78.0064,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",powder fed through the nozzle,26.4038,g,model: deposited / CE
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",overspray (not caught by the pool),13.2019,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",powder that must be on hand,60.4038,g,model: fed + purge + heel
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",overspray reusable after sieving (low-high),5-9,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",powder consumed (deposit + lost),21-25,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.0956,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 50%",powder on hand per composition,60.4038,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",powder fed through the nozzle,18.8599,g,model: deposited / CE
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",overspray (not caught by the pool),5.658,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",feed-stabilization purges,4.0,g,estimate: 1 x 2 min x 2 g/min
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%","heel left in hoppers (same alloy, returned to the jar)",30.0,g,estimate: 1 hopper(s) x 30 g
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",powder that must be on hand,52.8599,g,model: fed + purge + heel
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",overspray reusable after sieving (low-high),2-4,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",powder consumed (deposit + lost),19-21,g,model
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.0837,kg,model: on hand / 632 g per kg charged; split over 1 master lot(s)
+3 powder DED,density cube 12 mm as deposited,"NAB C95800, CE 70%",powder on hand per composition,52.8599,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps",NAB C95800,deposited volume,24.0,cm3,estimate (2.4 cm3 per 4 mm step)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps",NAB C95800,deposited mass,183.36,g,"model; density 7.64 g/cm3: C95800, 0.276 lb/in3 (https://www.concast.com/c95800.php)"
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",powder fed through the nozzle,611.2,g,model: deposited / CE
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",overspray (not caught by the pool),427.84,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",feed-stabilization purges,40.0,g,estimate: 10 x 2 min x 2 g/min
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%","heel left in hoppers (same alloy, returned to the jar)",60.0,g,estimate: 2 hopper(s) x 30 g
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",powder that must be on hand,711.2,g,model: fed + purge + heel
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",powder consumed (deposit + lost),651-651,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",1.1261,kg,model: on hand / 632 g per kg charged; split over 2 master lot(s)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 30%",powder on hand per composition,71.12,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",powder fed through the nozzle,366.72,g,model: deposited / CE
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",overspray (not caught by the pool),183.36,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",feed-stabilization purges,40.0,g,estimate: 10 x 2 min x 2 g/min
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%","heel left in hoppers (same alloy, returned to the jar)",60.0,g,estimate: 2 hopper(s) x 30 g
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",powder that must be on hand,466.72,g,model: fed + purge + heel
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",powder consumed (deposit + lost),407-407,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.739,kg,model: on hand / 632 g per kg charged; split over 2 master lot(s)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 50%",powder on hand per composition,46.672,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",powder fed through the nozzle,261.9429,g,model: deposited / CE
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",overspray (not caught by the pool),78.5829,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",feed-stabilization purges,40.0,g,estimate: 10 x 2 min x 2 g/min
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%","heel left in hoppers (same alloy, returned to the jar)",60.0,g,estimate: 2 hopper(s) x 30 g
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",powder that must be on hand,361.9429,g,model: fed + purge + heel
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",powder consumed (deposit + lost),302-302,g,model
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.5731,kg,model: on hand / 632 g per kg charged; split over 2 master lot(s)
+3 powder DED,"graded wall 60x10x40 mm, 10 steps","NAB C95800, CE 70%",powder on hand per composition,36.1943,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,NAB C95800,deposited volume,36.0,cm3,estimate (1.8 cm3 per pad)
+3 powder DED,20-pad library 15x15x8 mm pads,NAB C95800,deposited mass,275.04,g,"model; density 7.64 g/cm3: C95800, 0.276 lb/in3 (https://www.concast.com/c95800.php)"
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",powder fed through the nozzle,916.8,g,model: deposited / CE
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",overspray (not caught by the pool),641.76,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",feed-stabilization purges,80.0,g,estimate: 20 x 2 min x 2 g/min
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%","heel left in hoppers (same alloy, returned to the jar)",120.0,g,estimate: 4 hopper(s) x 30 g
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",powder that must be on hand,1116.8,g,model: fed + purge + heel
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",powder consumed (deposit + lost),997-997,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",1.7683,kg,model: on hand / 632 g per kg charged; split over 4 master lot(s)
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 30%",powder on hand per composition,55.84,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",powder fed through the nozzle,550.08,g,model: deposited / CE
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",overspray (not caught by the pool),275.04,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",feed-stabilization purges,80.0,g,estimate: 20 x 2 min x 2 g/min
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%","heel left in hoppers (same alloy, returned to the jar)",120.0,g,estimate: 4 hopper(s) x 30 g
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",powder that must be on hand,750.08,g,model: fed + purge + heel
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",powder consumed (deposit + lost),630-630,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",1.1877,kg,model: on hand / 632 g per kg charged; split over 4 master lot(s)
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 50%",powder on hand per composition,37.504,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",powder fed through the nozzle,392.9143,g,model: deposited / CE
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",overspray (not caught by the pool),117.8743,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",feed-stabilization purges,80.0,g,estimate: 20 x 2 min x 2 g/min
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%","heel left in hoppers (same alloy, returned to the jar)",120.0,g,estimate: 4 hopper(s) x 30 g
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",powder that must be on hand,592.9143,g,model: fed + purge + heel
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",overspray reusable after sieving (low-high),0-0,g,estimate: 40-70 % of single-composition overspray; 0 for mixed compositions
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",powder consumed (deposit + lost),473-473,g,model
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%","atomizer charge for the powder on hand (Oct 27 yield, 45-150 um)",0.9388,kg,model: on hand / 632 g per kg charged; split over 4 master lot(s)
+3 powder DED,20-pad library 15x15x8 mm pads,"NAB C95800, CE 70%",powder on hand per composition,29.6457,g,model
+3 wire DED,test wall 60x10x30 mm,ERCuNi (70/30) for C71500,deposited mass,160.92,g,model; AWS A5.7 ERCuNi; density as C71500
+3 wire DED,test wall 60x10x30 mm,ERCuNi (70/30) for C71500,wire used (low-high),166-174,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,density cube 12 mm as deposited,ERCuNi (70/30) for C71500,deposited mass,15.4483,g,model; AWS A5.7 ERCuNi; density as C71500
+3 wire DED,density cube 12 mm as deposited,ERCuNi (70/30) for C71500,wire used (low-high),20-21,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,graded wall or library,ERCuNi (70/30) for C71500,possible?,no: one wire is one composition; two-wire blending gives only the line between two wires,,estimate
+3 wire DED,test wall 60x10x30 mm,ERCuNiAl for NAB,deposited mass,137.52,g,model; AWS A5.7 ERCuNiAl; density taken as C95800
+3 wire DED,test wall 60x10x30 mm,ERCuNiAl for NAB,wire used (low-high),143-150,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,density cube 12 mm as deposited,ERCuNiAl for NAB,deposited mass,13.2019,g,model; AWS A5.7 ERCuNiAl; density taken as C95800
+3 wire DED,density cube 12 mm as deposited,ERCuNiAl for NAB,wire used (low-high),18-19,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,graded wall or library,ERCuNiAl for NAB,possible?,no: one wire is one composition; two-wire blending gives only the line between two wires,,estimate
+3 wire DED,test wall 60x10x30 mm,ERCu (deoxidized Cu),deposited mass,160.92,g,model; AWS A5.7 ERCu; density as C10100
+3 wire DED,test wall 60x10x30 mm,ERCu (deoxidized Cu),wire used (low-high),166-174,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,density cube 12 mm as deposited,ERCu (deoxidized Cu),deposited mass,15.4483,g,model; AWS A5.7 ERCu; density as C10100
+3 wire DED,density cube 12 mm as deposited,ERCu (deoxidized Cu),wire used (low-high),20-21,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,graded wall or library,ERCu (deoxidized Cu),possible?,no: one wire is one composition; two-wire blending gives only the line between two wires,,estimate
+3 wire DED,test wall 60x10x30 mm,"ERCuSi-A (silicon bronze, practice wire)",deposited mass,153.54,g,"model; C65500-type silicon bronze, 8.53 g/cm3 (CDA, estimate)"
+3 wire DED,test wall 60x10x30 mm,"ERCuSi-A (silicon bronze, practice wire)",wire used (low-high),159-167,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,density cube 12 mm as deposited,"ERCuSi-A (silicon bronze, practice wire)",deposited mass,14.7398,g,"model; C65500-type silicon bronze, 8.53 g/cm3 (CDA, estimate)"
+3 wire DED,density cube 12 mm as deposited,"ERCuSi-A (silicon bronze, practice wire)",wire used (low-high),20-21,g,model: deposited / 0.95-1.00 + 5 g per start (estimates)
+3 wire DED,graded wall or library,"ERCuSi-A (silicon bronze, practice wire)",possible?,no: one wire is one composition; two-wire blending gives only the line between two wires,,estimate
+4 wire price,Washington Alloy Silicon Bronze MIG wire (ERCuSi-A),"0.035"" x 2 lb spool",price per kg,55.6777,USD/kg,list price $50.51 on https://store.cyberweld.com/products/washington-alloy-silicon-bronze-030-mig-welding-wire-2-tcu-sb-04 (read 2026-12-16)
+4 wire price,Washington Alloy Silicon Bronze MIG wire (ERCuSi-A),"0.035"" x 10 lb spool",price per kg,39.3062,USD/kg,list price $178.29 on https://store.cyberweld.com/products/washington-alloy-silicon-bronze-030-mig-welding-wire-10-tcu-sb-05 (read 2026-12-16)
+4 wire price,Harris Silicon Bronze MIG wire 00SIBF2 (ERCuSi-A),"0.035"" x 2 lb spool",price per kg,57.9265,USD/kg,list price $52.55 on https://store.cyberweld.com/products/harris-035-silicon-bronze-mig-welding-wire-2-spool-00sibf2 (read 2026-12-16)
+4 wire price,Harris Silicon Bronze MIG wire (ERCuSi-A),"0.035"" x 10 lb spool",price per kg,55.5234,USD/kg,list price $251.85 on https://store.cyberweld.com/products/harris-025-silicon-bronze-mig-welding-wire-10-spool-00sib15 (read 2026-12-16)
+4 wire price,Crown Alloys SIL-BRONZE CSSIB/1F (ERCuSi-A),"0.035"" x 2 lb spool",price per kg,81.9568,USD/kg,list price $74.35 on https://bakersgas.com/products/crownalloyssil-bronze-035x2-migweldingwire2lbspool-cssib-1f (read 2026-12-16)
+4 wire price,Crown Alloys SIL-BRONZE CSSIB/2F (ERCuSi-A),"0.035"" x 10 lb spool",price per kg,74.3884,USD/kg,list price $337.42 on https://bakersgas.com/products/crownalloyssil-bronze-035x8migweldingwire10lbspool-cssib-2f (read 2026-12-16)
+4 wire price,Crown Alloys DEO-COPPER CSDEO/1F (ERCu),"0.035"" x 2 lb spool",price per kg,86.7739,USD/kg,list price $78.72 on https://bakersgas.com/products/crownalloysdeo-copper-035x2-migweldingwire2lbspool-csdeo-1f (read 2026-12-16)
+4 wire price,Crown Alloys DEO-COPPER CSDEO/2F (ERCu),"0.035"" x 10 lb spool",price per kg,79.2033,USD/kg,list price $359.26 on https://bakersgas.com/products/crownalloysdeo-copper-035x8migweldingwire10lbspool-csdeo-2f (read 2026-12-16)
+4 wire price,ERCuNi (70/30) and ERCuNiAl,any spool,price per kg,80-200,USD/kg,"estimate: no public listing found at Cyberweld or Baker's Gas (neither stocks them); specialty wires, price by hand before buying"
+4 wire price,Washington Alloy Silicon Bronze MIG wire (ERCuSi-A),test wall 60x10x30 mm,wire cost per wall,6.4183,USD,model: wire used x price per kg
+4 wire price,Harris Silicon Bronze MIG wire (ERCuSi-A),test wall 60x10x30 mm,wire cost per wall,9.0663,USD,model: wire used x price per kg
+4 wire price,Crown Alloys SIL-BRONZE CSSIB/2F (ERCuSi-A),test wall 60x10x30 mm,wire cost per wall,12.1468,USD,model: wire used x price per kg
+4 wire price,Crown Alloys DEO-COPPER CSDEO/2F (ERCu),test wall 60x10x30 mm,wire cost per wall,13.5356,USD,model: wire used x price per kg
+3 LPBF,"desktop LPBF, 40 mm bed, 10 mm build",CuNi 70/30 or 90/10,bed powder per build,100.4494,g,model: 30 g x 8.94/2.67; desktop-lpbf/fast-track/README.md (PR 294): a 10 mm build on the 40 mm plate takes about 30 g of AlSi10Mg at a 1.8x dose
+3 LPBF,"desktop LPBF, 40 mm bed, 10 mm build",NAB C95800,bed powder per build,85.8427,g,model: 30 g x 7.64/2.67; desktop-lpbf/fast-track/README.md (PR 294): a 10 mm build on the 40 mm plate takes about 30 g of AlSi10Mg at a 1.8x dose
+3 LPBF,"desktop LPBF, 25 mm sleeve, one load",CuNi 70/30 or 90/10,bed powder per build,50.2247,g,model: 15 g x 8.94/2.67; desktop-lpbf/fast-track/README.md (PR 294): a 25 mm sleeve takes 15 g loads
+3 LPBF,"desktop LPBF, 25 mm sleeve, one load",NAB C95800,bed powder per build,42.9213,g,model: 15 g x 7.64/2.67; desktop-lpbf/fast-track/README.md (PR 294): a 25 mm sleeve takes 15 g loads
+3 LPBF,10 mm density cube (near net),CuNi 70/30 or 90/10,part mass,8.94,g,model
+3 LPBF,10 mm density cube (near net),CuNi 70/30 or 90/10,part mass / bed powder,0.089,fraction,model
+3 LPBF,10 mm density cube (near net),CuNi 70/30 or 90/10,unfused powder reusable after sieving (low-high),73-87,g,"estimate: 80-95 % of unfused powder, same alloy only"
+3 LPBF,20-composition library,CuNi 70/30 or 90/10,LPBF-window powder needed (20 bed fills),2008.9888,g,model
+3 LPBF,20-composition library,CuNi 70/30 or 90/10,atomizer charge needed at the Oct 27 yield,9.6545,kg,model: 20 fills / (g in 15-63 um per kg charged)
+3 LPBF,"20-composition library, 25 mm sleeve",CuNi 70/30 or 90/10,LPBF-window powder needed (20 sleeve loads),1004.4944,g,model
+3 LPBF,"20-composition library, 25 mm sleeve",CuNi 70/30 or 90/10,atomizer charge needed at the Oct 27 yield,4.8272,kg,model: 20 loads / (g in 15-63 um per kg charged)
+3 LPBF,10 mm density cube (near net),NAB C95800,part mass,7.64,g,model
+3 LPBF,10 mm density cube (near net),NAB C95800,part mass / bed powder,0.089,fraction,model
+3 LPBF,10 mm density cube (near net),NAB C95800,unfused powder reusable after sieving (low-high),63-74,g,"estimate: 80-95 % of unfused powder, same alloy only"
+3 LPBF,20-composition library,NAB C95800,LPBF-window powder needed (20 bed fills),1716.8539,g,model
+3 LPBF,20-composition library,NAB C95800,atomizer charge needed at the Oct 27 yield,8.2506,kg,model: 20 fills / (g in 15-63 um per kg charged)
+3 LPBF,"20-composition library, 25 mm sleeve",NAB C95800,LPBF-window powder needed (20 sleeve loads),858.427,g,model
+3 LPBF,"20-composition library, 25 mm sleeve",NAB C95800,atomizer charge needed at the Oct 27 yield,4.1253,kg,model: 20 loads / (g in 15-63 um per kg charged)
+3 LPBF,test wall 60x10x30 mm,desktop LPBF,possible?,no: the 30 mm build area is smaller than the wall,,desktop-lpbf/fast-track/README.md (PR 294): 30 mm build area on the 40 mm plate
+3 LPBF,outside LPBF (Utah Aconity MIDI),any alloy,bed fill,1000.0,g,"desktop-lpbf/fast-track/README.md (PR 294) table row H: about 1 kg fill, 0.25-1 kg per alloy with a reduced build volume"

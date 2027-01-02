@@ -1,0 +1,10 @@
+{
+  "task_id": "ae7c2836-1fac-43d6-a0c9-241b67b96e19",
+  "status": "success",
+  "job_name": "job-futurehouse-paperqa3-high",
+  "created_at": "2026-12-15T18:25:28.350050Z",
+  "query": "Context. A university lab runs a small ultrasonic atomizer (an AMAZEMET rePOWDER: a melt stream poured\nonto a vibrating plate on a sonotrode, under argon, 0.2-1.1 kg charges). With the same machine and no\nper-alloy parameter search beyond the plate and booster, it has made powder of aluminum alloys (4047,\nabout Al-12Si; 6063) and of a nickel-aluminum bronze (UNS C63000, Cu-10Al-5Ni-4Fe). The lab wants to\nuse the atomizer as an instrument for a materials-science question rather than as a powder supply:\nwhat a freezing droplet captures (solute, second phases, oxide skin) and which phase it selects, as a\nfunction of droplet size and composition, and how that state carries into a laser powder bed fusion\n(LPBF) or directed energy deposition (DED) part.\n\nQuestion (literature values). What are the published values of surface oxide thickness and oxygen\ncontent for (a) gas-atomized AlSi10Mg and Al-Si powders, (b) copper alloy powders, especially\nnickel-aluminum bronze and other Al-bearing bronzes, and (c) ultrasonically atomized powders? Give the\noxide thickness by XPS or Auger (nm), the skin's composition (Al2O3, MgO, MgAl2O4, SiO2, Cu2O), bulk O\nby inert gas fusion (ppm by mass), how both depend on particle size and storage humidity, and how\nmuch oxygen fresh powder picks up from atomization in argon with 10-250 ppm O2. Then give the\nmeasured effects of powder oxygen in LPBF and DED of these alloys: porosity, oxide films and\ninclusions, spatter, melt-pool wetting, ductility and fatigue, and any thresholds used in\nspecifications (for example a maximum O for AlSi10Mg or copper alloy AM powder). Give values with\nunits and DOIs, and separate measured values from estimates.\n",
+  "has_successful_answer": true,
+  "total_cost": null,
+  "total_queries": null
+}

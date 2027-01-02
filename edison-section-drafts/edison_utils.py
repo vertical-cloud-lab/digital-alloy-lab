@@ -24,6 +24,9 @@ BENCHMARKS_DIR = REPO_ROOT / "benchmarks"
 BIOS_DIR = REPO_ROOT / "bios"
 OUTPUT_DIR = pathlib.Path(__file__).resolve().parent / "results"
 
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+from edison_redact import redact_text  # noqa: E402  (e-mails and phone numbers, issue 458)
+
 
 def create_edison_client() -> EdisonClient:
     """Create an authenticated Edison client."""
@@ -90,10 +93,10 @@ def submit_and_poll(
 
 
 def save_result(filename: str, content: str) -> pathlib.Path:
-    """Save Edison result to the results/ directory."""
+    """Save Edison result to the results/ directory, with e-mails and phone numbers redacted."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUTPUT_DIR / filename
-    out_path.write_text(content, encoding="utf-8")
+    out_path.write_text(redact_text(content), encoding="utf-8")
     print(f"  Result saved: {out_path}")
     return out_path
 

@@ -1,0 +1,3 @@
+field,file,nx,ny,px_um,hfw_um,stage_x_um,stage_y_um,stage_r,stage_t,scan_rotation,hv_kV,current_nA,detector,dwell_us,acquired,acq_order,annotation_px,bg_mode,bg_valley,sigma_bg,threshold_above_bg,foreground_fraction,edge_offset_px,edge_offset_n,gx0,gy0,stage_sign,priority,grid_um,own_area_um2
+09pol5_sem-1,09pol5_sem-1.tif,3072,2048,0.8984375,2760.0,0.0,0.0,0.0,0.0,0.0,5.0,3.2,ETD SE,,10/28/2026 10:50:30 AM,0,723281,74,82,2.487,12.44,0.4684,0.35,25,0.0,0.0,"(0, 0)",0,3.59375,5078400.0
+09pol5_sem-2,09pol5_sem-2.tif,3072,2048,0.8984375,2760.0,0.0,0.0,0.0,0.0,0.0,5.0,3.2,ETD SE,,10/28/2026 10:54:36 AM,1,551918,75,83,3.143,15.71,0.4295,0.566,12,3760.0,0.0,"(0, 0)",1,3.59375,5078400.0

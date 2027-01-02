@@ -1,0 +1,754 @@
+{
+ "V_design_m3": 0.37238345048819343,
+ "purge": {
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 82.12824135544764,
+   "argon_std_m3": 4.106412067772382
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 41.06412067772382,
+   "argon_std_m3": 4.106412067772382
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 20.53206033886191,
+   "argon_std_m3": 4.106412067772382
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 58.66302953960546,
+   "argon_std_m3": 2.933151476980273
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 29.33151476980273,
+   "argon_std_m3": 2.933151476980273
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 14.665757384901365,
+   "argon_std_m3": 2.933151476980273
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 41.06412067772382,
+   "argon_std_m3": 2.053206033886191
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 20.53206033886191,
+   "argon_std_m3": 2.053206033886191
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 10.266030169430955,
+   "argon_std_m3": 2.053206033886191
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 27.376080451815884,
+   "argon_std_m3": 1.3688040225907943
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 13.688040225907942,
+   "argon_std_m3": 1.3688040225907943
+  },
+  "0.40 m3 (task)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 6.844020112953971,
+   "argon_std_m3": 1.3688040225907943
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 82.01920381298791,
+   "argon_std_m3": 4.1009601906493955
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 41.009601906493955,
+   "argon_std_m3": 4.1009601906493955
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 20.504800953246978,
+   "argon_std_m3": 4.1009601906493955
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 58.58514558070564,
+   "argon_std_m3": 2.9292572790352818
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 29.29257279035282,
+   "argon_std_m3": 2.9292572790352818
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 14.64628639517641,
+   "argon_std_m3": 2.9292572790352818
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 41.009601906493955,
+   "argon_std_m3": 2.0504800953246978
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 20.504800953246978,
+   "argon_std_m3": 2.0504800953246978
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 10.252400476623489,
+   "argon_std_m3": 2.0504800953246978
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 27.339734604329305,
+   "argon_std_m3": 1.3669867302164653
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 13.669867302164652,
+   "argon_std_m3": 1.3669867302164653
+  },
+  "0.40 m3 (task)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 6.834933651082326,
+   "argon_std_m3": 1.3669867302164653
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 104.54459347439334,
+   "argon_std_m3": 5.227229673719666
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 52.27229673719667,
+   "argon_std_m3": 5.227229673719666
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 26.136148368598334,
+   "argon_std_m3": 5.227229673719666
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 74.67470962456667,
+   "argon_std_m3": 3.733735481228334
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 37.33735481228334,
+   "argon_std_m3": 3.733735481228334
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 18.66867740614167,
+   "argon_std_m3": 3.733735481228334
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 52.27229673719667,
+   "argon_std_m3": 2.613614836859833
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 26.136148368598334,
+   "argon_std_m3": 2.613614836859833
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 13.068074184299167,
+   "argon_std_m3": 2.613614836859833
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 34.84819782479778,
+   "argon_std_m3": 1.742409891239889
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 17.42409891239889,
+   "argon_std_m3": 1.742409891239889
+  },
+  "0.40 m3 (task)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 8.712049456199445,
+   "argon_std_m3": 1.742409891239889
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 103.98477079022842,
+   "argon_std_m3": 5.199238539511422
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 51.99238539511421,
+   "argon_std_m3": 5.199238539511422
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 25.996192697557106,
+   "argon_std_m3": 5.199238539511422
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 74.27483627873458,
+   "argon_std_m3": 3.7137418139367293
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 37.13741813936729,
+   "argon_std_m3": 3.7137418139367293
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 18.568709069683646,
+   "argon_std_m3": 3.7137418139367293
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 51.99238539511421,
+   "argon_std_m3": 2.599619269755711
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 25.996192697557106,
+   "argon_std_m3": 2.599619269755711
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 12.998096348778553,
+   "argon_std_m3": 2.599619269755711
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 7.657163444999922,
+   "minutes": 34.661590263409465,
+   "argon_std_m3": 1.7330795131704733
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 7.657163444999922,
+   "minutes": 17.330795131704733,
+   "argon_std_m3": 1.7330795131704733
+  },
+  "0.40 m3 (task)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 7.657163444999922,
+   "minutes": 8.665397565852366,
+   "argon_std_m3": 1.7330795131704733
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 76.45799474617185,
+   "argon_std_m3": 3.8228997373085924
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 38.228997373085924,
+   "argon_std_m3": 3.8228997373085924
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 19.114498686542962,
+   "argon_std_m3": 3.8228997373085924
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 54.61285339012275,
+   "argon_std_m3": 2.7306426695061377
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 27.306426695061376,
+   "argon_std_m3": 2.7306426695061377
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 13.653213347530688,
+   "argon_std_m3": 2.7306426695061377
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 38.228997373085924,
+   "argon_std_m3": 1.9114498686542962
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 19.114498686542962,
+   "argon_std_m3": 1.9114498686542962
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 6.047706435567393,
+   "minutes": 9.557249343271481,
+   "argon_std_m3": 1.9114498686542962
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 25.485998248723945,
+   "argon_std_m3": 1.2742999124361973
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 12.742999124361972,
+   "argon_std_m3": 1.2742999124361973
+  },
+  "0.372 m3 (design gas volume)|500|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 6.0477064355673935,
+   "minutes": 6.371499562180986,
+   "argon_std_m3": 1.2742999124361973
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 76.35648530543706,
+   "argon_std_m3": 3.8178242652718533
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 38.17824265271853,
+   "argon_std_m3": 3.8178242652718533
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 19.089121326359265,
+   "argon_std_m3": 3.8178242652718533
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 54.540346646740765,
+   "argon_std_m3": 2.7270173323370384
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 27.270173323370383,
+   "argon_std_m3": 2.7270173323370384
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 13.635086661685191,
+   "argon_std_m3": 2.7270173323370384
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 38.17824265271853,
+   "argon_std_m3": 1.9089121326359266
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 19.089121326359265,
+   "argon_std_m3": 1.9089121326359266
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 9.544560663179633,
+   "argon_std_m3": 1.9089121326359266
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 25.452161768479023,
+   "argon_std_m3": 1.2726080884239512
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 12.726080884239511,
+   "argon_std_m3": 1.2726080884239512
+  },
+  "0.372 m3 (design gas volume)|500|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 6.039677199382994,
+   "minutes": 6.363040442119756,
+   "argon_std_m3": 1.2726080884239512
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 97.32669111970014,
+   "argon_std_m3": 4.866334555985007
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 48.66334555985007,
+   "argon_std_m3": 4.866334555985007
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 24.331672779925036,
+   "argon_std_m3": 4.866334555985007
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 69.51906508550012,
+   "argon_std_m3": 3.4759532542750056
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 34.75953254275006,
+   "argon_std_m3": 3.4759532542750056
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 17.37976627137503,
+   "argon_std_m3": 3.4759532542750056
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 48.66334555985007,
+   "argon_std_m3": 2.4331672779925033
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 24.331672779925036,
+   "argon_std_m3": 2.4331672779925033
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 12.165836389962518,
+   "argon_std_m3": 2.4331672779925033
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 32.442230373233386,
+   "argon_std_m3": 1.6221115186616695
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 16.221115186616693,
+   "argon_std_m3": 1.6221115186616695
+  },
+  "0.372 m3 (design gas volume)|100|welding grade 99.996 % (5 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 7.698387306535541,
+   "minutes": 8.110557593308346,
+   "argon_std_m3": 1.6221115186616695
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q50": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 96.8055193627229,
+   "argon_std_m3": 4.840275968136145
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q100": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 48.40275968136145,
+   "argon_std_m3": 4.840275968136145
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.5|Q200": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 24.201379840680726,
+   "argon_std_m3": 4.840275968136145
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q50": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 69.14679954480208,
+   "argon_std_m3": 3.457339977240104
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q100": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 34.57339977240104,
+   "argon_std_m3": 3.457339977240104
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps0.7|Q200": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 17.28669988620052,
+   "argon_std_m3": 3.457339977240104
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q50": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 48.40275968136145,
+   "argon_std_m3": 2.4201379840680723
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q100": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 24.201379840680726,
+   "argon_std_m3": 2.4201379840680723
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.0|Q200": {
+   "volume_changes": 7.657163444999923,
+   "minutes": 12.100689920340363,
+   "argon_std_m3": 2.4201379840680723
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q50": {
+   "volume_changes": 7.657163444999922,
+   "minutes": 32.26850645424097,
+   "argon_std_m3": 1.6134253227120485
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q100": {
+   "volume_changes": 7.657163444999922,
+   "minutes": 16.134253227120485,
+   "argon_std_m3": 1.6134253227120485
+  },
+  "0.372 m3 (design gas volume)|100|UHP 99.999 % (1 ppm O2, estimate)|eps1.5|Q200": {
+   "volume_changes": 7.657163444999922,
+   "minutes": 8.067126613560243,
+   "argon_std_m3": 1.6134253227120485
+  }
+ },
+ "two_zone": {
+  "0.40 m3 (task)|500|f0.1|b0.1|Q50": {
+   "minutes": 48.0,
+   "argon_std_m3": 2.4
+  },
+  "0.40 m3 (task)|500|f0.15|b0.05|Q50": {
+   "minutes": 77.9,
+   "argon_std_m3": 3.8950000000000005
+  },
+  "0.40 m3 (task)|500|f0.25|b0.02|Q50": {
+   "minutes": 193.70000000000002,
+   "argon_std_m3": 9.685
+  },
+  "0.40 m3 (task)|500|f0.1|b0.1|Q100": {
+   "minutes": 24.0,
+   "argon_std_m3": 2.4
+  },
+  "0.40 m3 (task)|500|f0.15|b0.05|Q100": {
+   "minutes": 39.0,
+   "argon_std_m3": 3.9
+  },
+  "0.40 m3 (task)|500|f0.25|b0.02|Q100": {
+   "minutes": 96.9,
+   "argon_std_m3": 9.69
+  },
+  "0.40 m3 (task)|500|f0.1|b0.1|Q200": {
+   "minutes": 12.0,
+   "argon_std_m3": 2.4
+  },
+  "0.40 m3 (task)|500|f0.15|b0.05|Q200": {
+   "minutes": 19.5,
+   "argon_std_m3": 3.9
+  },
+  "0.40 m3 (task)|500|f0.25|b0.02|Q200": {
+   "minutes": 48.5,
+   "argon_std_m3": 9.7
+  },
+  "0.40 m3 (task)|100|f0.1|b0.1|Q50": {
+   "minutes": 62.7,
+   "argon_std_m3": 3.135
+  },
+  "0.40 m3 (task)|100|f0.15|b0.05|Q50": {
+   "minutes": 113.80000000000001,
+   "argon_std_m3": 5.690000000000001
+  },
+  "0.40 m3 (task)|100|f0.25|b0.02|Q50": {
+   "minutes": 336.8,
+   "argon_std_m3": 16.84
+  },
+  "0.40 m3 (task)|100|f0.1|b0.1|Q100": {
+   "minutes": 31.400000000000002,
+   "argon_std_m3": 3.14
+  },
+  "0.40 m3 (task)|100|f0.15|b0.05|Q100": {
+   "minutes": 56.900000000000006,
+   "argon_std_m3": 5.690000000000001
+  },
+  "0.40 m3 (task)|100|f0.25|b0.02|Q100": {
+   "minutes": 168.4,
+   "argon_std_m3": 16.84
+  },
+  "0.40 m3 (task)|100|f0.1|b0.1|Q200": {
+   "minutes": 15.700000000000001,
+   "argon_std_m3": 3.14
+  },
+  "0.40 m3 (task)|100|f0.15|b0.05|Q200": {
+   "minutes": 28.5,
+   "argon_std_m3": 5.7
+  },
+  "0.40 m3 (task)|100|f0.25|b0.02|Q200": {
+   "minutes": 84.2,
+   "argon_std_m3": 16.84
+  },
+  "0.372 m3 (design gas volume)|500|f0.1|b0.1|Q50": {
+   "minutes": 44.7,
+   "argon_std_m3": 2.235
+  },
+  "0.372 m3 (design gas volume)|500|f0.15|b0.05|Q50": {
+   "minutes": 72.60000000000001,
+   "argon_std_m3": 3.6300000000000003
+  },
+  "0.372 m3 (design gas volume)|500|f0.25|b0.02|Q50": {
+   "minutes": 180.4,
+   "argon_std_m3": 9.02
+  },
+  "0.372 m3 (design gas volume)|500|f0.1|b0.1|Q100": {
+   "minutes": 22.400000000000002,
+   "argon_std_m3": 2.24
+  },
+  "0.372 m3 (design gas volume)|500|f0.15|b0.05|Q100": {
+   "minutes": 36.300000000000004,
+   "argon_std_m3": 3.6300000000000003
+  },
+  "0.372 m3 (design gas volume)|500|f0.25|b0.02|Q100": {
+   "minutes": 90.2,
+   "argon_std_m3": 9.02
+  },
+  "0.372 m3 (design gas volume)|500|f0.1|b0.1|Q200": {
+   "minutes": 11.200000000000001,
+   "argon_std_m3": 2.24
+  },
+  "0.372 m3 (design gas volume)|500|f0.15|b0.05|Q200": {
+   "minutes": 18.2,
+   "argon_std_m3": 3.64
+  },
+  "0.372 m3 (design gas volume)|500|f0.25|b0.02|Q200": {
+   "minutes": 45.1,
+   "argon_std_m3": 9.02
+  },
+  "0.372 m3 (design gas volume)|100|f0.1|b0.1|Q50": {
+   "minutes": 58.300000000000004,
+   "argon_std_m3": 2.915
+  },
+  "0.372 m3 (design gas volume)|100|f0.15|b0.05|Q50": {
+   "minutes": 106.0,
+   "argon_std_m3": 5.3
+  },
+  "0.372 m3 (design gas volume)|100|f0.25|b0.02|Q50": {
+   "minutes": 313.6,
+   "argon_std_m3": 15.680000000000001
+  },
+  "0.372 m3 (design gas volume)|100|f0.1|b0.1|Q100": {
+   "minutes": 29.200000000000003,
+   "argon_std_m3": 2.9200000000000004
+  },
+  "0.372 m3 (design gas volume)|100|f0.15|b0.05|Q100": {
+   "minutes": 53.0,
+   "argon_std_m3": 5.3
+  },
+  "0.372 m3 (design gas volume)|100|f0.25|b0.02|Q100": {
+   "minutes": 156.8,
+   "argon_std_m3": 15.680000000000001
+  },
+  "0.372 m3 (design gas volume)|100|f0.1|b0.1|Q200": {
+   "minutes": 14.600000000000001,
+   "argon_std_m3": 2.9200000000000004
+  },
+  "0.372 m3 (design gas volume)|100|f0.15|b0.05|Q200": {
+   "minutes": 26.5,
+   "argon_std_m3": 5.3
+  },
+  "0.372 m3 (design gas volume)|100|f0.25|b0.02|Q200": {
+   "minutes": 78.4,
+   "argon_std_m3": 15.680000000000001
+  }
+ },
+ "gap": {
+  "h0.05|dP-1": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 111.01628675177277
+  },
+  "h0.05|dP+0": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 88.784
+  },
+  "h0.05|dP+1": {
+   "leak_out_lpm": 0.005787037037037038,
+   "o2_ppm": 69.88531700979071
+  },
+  "h0.05|dP+3": {
+   "leak_out_lpm": 0.017361111111111112,
+   "o2_ppm": 41.69309511578096
+  },
+  "h0.05|dP+10": {
+   "leak_out_lpm": 0.057870370370370385,
+   "o2_ppm": 8.051070081801885
+  },
+  "h0.05|dP+30": {
+   "leak_out_lpm": 0.17361111111111116,
+   "o2_ppm": 5.000492102578319
+  },
+  "h0.10|dP-1": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 387.29543990102167
+  },
+  "h0.10|dP+0": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 172.568
+  },
+  "h0.10|dP+1": {
+   "leak_out_lpm": 0.0462962962962963,
+   "o2_ppm": 58.681928333577076
+  },
+  "h0.10|dP+3": {
+   "leak_out_lpm": 0.1388888888888889,
+   "o2_ppm": 7.729121239075825
+  },
+  "h0.10|dP+10": {
+   "leak_out_lpm": 0.4629629629629631,
+   "o2_ppm": 5.0000096575998745
+  },
+  "h0.10|dP+30": {
+   "leak_out_lpm": 1.3888888888888893,
+   "o2_ppm": 5.0
+  },
+  "h0.20|dP-1": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 2607.014929052124
+  },
+  "h0.20|dP+0": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 340.1360000000001
+  },
+  "h0.20|dP+1": {
+   "leak_out_lpm": 0.3703703703703704,
+   "o2_ppm": 6.017885640071731
+  },
+  "h0.20|dP+3": {
+   "leak_out_lpm": 1.1111111111111112,
+   "o2_ppm": 5.000000455571403
+  },
+  "h0.20|dP+10": {
+   "leak_out_lpm": 3.7037037037037046,
+   "o2_ppm": 5.0
+  },
+  "h0.20|dP+30": {
+   "leak_out_lpm": 11.111111111111114,
+   "o2_ppm": 5.0
+  },
+  "h0.50|dP-1": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 34399.31838143755
+  },
+  "h0.50|dP+0": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 842.8400000000001
+  },
+  "h0.50|dP+1": {
+   "leak_out_lpm": 5.787037037037037,
+   "o2_ppm": 5.0
+  },
+  "h0.50|dP+3": {
+   "leak_out_lpm": 17.361111111111114,
+   "o2_ppm": 5.0
+  },
+  "h0.50|dP+10": {
+   "leak_out_lpm": 57.87037037037037,
+   "o2_ppm": 5.0
+  },
+  "h0.50|dP+30": {
+   "leak_out_lpm": 173.61111111111111,
+   "o2_ppm": 5.0
+  },
+  "h1.00|dP-1": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 128015.9867072213
+  },
+  "h1.00|dP+0": {
+   "leak_out_lpm": 0.0,
+   "o2_ppm": 1680.68
+  },
+  "h1.00|dP+1": {
+   "leak_out_lpm": 46.2962962962963,
+   "o2_ppm": 5.0
+  },
+  "h1.00|dP+3": {
+   "leak_out_lpm": 138.8888888888889,
+   "o2_ppm": 5.0
+  },
+  "h1.00|dP+10": {
+   "leak_out_lpm": 462.96296296296293,
+   "o2_ppm": 5.0
+  },
+  "h1.00|dP+30": {
+   "leak_out_lpm": 1388.888888888889,
+   "o2_ppm": 5.0
+  }
+ },
+ "stack_dP_Pa": 2.2822438848572353
+}

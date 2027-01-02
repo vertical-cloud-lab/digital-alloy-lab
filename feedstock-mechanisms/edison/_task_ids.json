@@ -1,0 +1,17 @@
+{
+  "submitted_utc": "2026-12-15T18:25:28Z",
+  "jobs": {
+    "precedent_size_resolved_phase_selection": "job-futurehouse-paperqa3-precedent",
+    "precedent_size_resolved_oxide_skin": "job-futurehouse-paperqa3-precedent",
+    "literature_high_yield_sphericity": "job-futurehouse-paperqa3-high",
+    "literature_high_size_dependent_solidification": "job-futurehouse-paperqa3-high",
+    "literature_high_oxide_skin_lpbf": "job-futurehouse-paperqa3-high"
+  },
+  "tasks": {
+    "precedent_size_resolved_phase_selection": "6fab9967-28a8-4af9-a5ad-5620c77a19e2",
+    "precedent_size_resolved_oxide_skin": "ac890fd2-b338-4269-8759-24bc600657e4",
+    "literature_high_yield_sphericity": "f3415e2b-068f-4d29-a37b-4602991b8f9a",
+    "literature_high_size_dependent_solidification": "989a028d-84a6-4305-8445-dc46c15a5b1a",
+    "literature_high_oxide_skin_lpbf": "ae7c2836-1fac-43d6-a0c9-241b67b96e19"
+  }
+}

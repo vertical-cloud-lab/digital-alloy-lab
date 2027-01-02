@@ -1,0 +1,17 @@
+lot,label,metric,odds_ratio_per_doubling,ci_lo,ci_hi,n_32_250um
+k7m2q9,"NAB C63000, lot k7m2q9",satellite,4.99,4.01,6.384,5574
+k7m2q9,"NAB C63000, lot k7m2q9",elongated,1.579,1.137,2.029,5574
+4yghtr,"Al 6063, lot 4yghtr",satellite,2.75,1.787,4.861,927
+4yghtr,"Al 6063, lot 4yghtr",elongated,1.562,1.037,2.305,927
+c3k0n5,"Al 4047, lot c3k0n5",satellite,0.7324,0.2978,1.827,703
+c3k0n5,"Al 4047, lot c3k0n5",elongated,1.026,0.5791,1.811,703
+9fxeqt,Al lot 9fxeqt (alloy not recorded),satellite,1.677,1.141,2.475,357
+9fxeqt,Al lot 9fxeqt (alloy not recorded),elongated,1.03,0.732,1.627,357
+abc57t,Al lot abc57t (alloy not recorded),satellite,3.073,1.349,6.652,950
+abc57t,Al lot abc57t (alloy not recorded),elongated,2.489,1.293,5.4,950
+09pol5,Al lot 09pol5 (alloy not recorded),satellite,0.6722,0.4582,0.9963,547
+09pol5,Al lot 09pol5 (alloy not recorded),elongated,1.809,1.097,3.182,547
+by02uy,Al lot by02uy (alloy not recorded),satellite,1.231,0.7939,2.144,395
+by02uy,Al lot by02uy (alloy not recorded),elongated,1.253,0.76,2.298,395
+lo7ty1,Al lot lo7ty1 (alloy not recorded),satellite,0.441,0.2953,0.6637,218
+lo7ty1,Al lot lo7ty1 (alloy not recorded),elongated,1.866,0.9328,4.182,218

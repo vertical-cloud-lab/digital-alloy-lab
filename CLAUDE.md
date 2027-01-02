@@ -14,6 +14,8 @@ comment, is public, and comment edit histories are public too. Never commit or p
 - partner business specifics: quotes and rates, license prices, IP or license terms, subaward and
   cost-share amounts for a named partner;
 - credentials, tokens, TOTP codes, or private share links (Box, Tactiq, ChatGPT, Slack);
+- e-mail addresses and phone numbers quoted in Edison artifacts (answers, references, trajectories): they are
+  redacted with `scripts/edison_redact.py`, which the fetch scripts call before writing; author lists stay;
 - third-party publisher PDFs (link the DOI instead).
 
 A proposal that needs private files (the real budget, letters, disclosures) keeps them in its own
@@ -282,6 +284,29 @@ ends as a link that a person clicks, and the PR opens under their name.
   commit, no artifact). If it's unset or the push is denied, say so and stop. It doesn't expire;
   it's revoked by deleting it under the fork's Settings → Deploy keys.
 
+## The aerospace reference-parts repo (`AERO_PARTS_DEPLOY_KEY`)
+
+[`vertical-cloud-lab/aerospace-am-reference-parts`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts)
+is public. It holds the catalog of real aerospace AM parts and their CAD reconstructions (issue 430). It was split
+out of PR 431 because its meshes are about 600 MB. `AERO_PARTS_DEPLOY_KEY` (job env) is an SSH deploy key with
+write access to that repo and nothing else. Ping PR 431 or issue 430 for work on it.
+
+```
+(umask 077 && printf '%s
+' "$AERO_PARTS_DEPLOY_KEY" > /tmp/aero_key)
+export GIT_SSH_COMMAND="ssh -i /tmp/aero_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+git clone git@github.com:vertical-cloud-lab/aerospace-am-reference-parts.git /tmp/aero
+```
+
+- **Pushing:** push to `main` directly, and pull with rebase first. A ruleset blocks force-pushes and deleting
+  `main`.
+- **Commit messages:** say which DAL issue or PR the work came from.
+- **What the key can't do:** a deploy key only speaks git, so it can't open PRs or post comments. Report in this
+  repo's thread, with links to the new commits.
+- **This repo's rules apply there too:** use only public information, US spelling, and the image-license rule in
+  its README. Keep meshes under 50 MB each.
+- **Never echo the key.** Write it only to a `0600` file under `/tmp`. If the push is denied, say so and stop.
+
 ## YouTube uploads
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` (repo secret, job env in `claude.yml`) is a base64
@@ -323,19 +348,28 @@ account and pick **BYU Vertical Cloud Lab**:
 python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_token as g; g.REPO = 'vertical-cloud-lab/digital-alloy-lab'; sys.argv = ['g', '--profile', 'full', '--to-github']; g.main()"
 ```
 
-## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
+## Slack #lpbf-build (`SLACK_LPBF_BOT_TOKEN`)
 
-Three Raspberry Pis are on the lab tailnet, and their variables are named for what each one
-watches:
+Slack #lpbf-build is a notification feed for the people who will build the desktop LPBF printer, not a
+place for discussion. `SLACK_LPBF_BOT_TOKEN` (job env) is the lab's LPBF bot. When a run uploads an LPBF
+video, post one line there at the end of the run: a 4-6 word description plus links to the video, the
+request and your reply. Post only through `scripts/lpbf_slack.py notify` and follow the `lpbf-slack`
+skill (`.claude/skills/lpbf-slack/`). Post nothing else to Slack. YouTube comments on the LPBF videos
+are logged in issue 487 (`scripts/yt_feedback.py`, same skill). Never print the token.
+
+## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-5-c3po`, `rpi-zero2w-ex3f`) over Tailscale
+
+These Raspberry Pis' variables are named for what each one watches:
 
 | Role | Hostname / login / sudo password | Tag |
 |---|---|---|
-| Atomizer control panel | `PANEL_CAM_HOSTNAME` / `PANEL_CAM_USERNAME` / `PANEL_CAM_PASSWORD` | `tag:rpi-5-3ray` |
-| Atomizer HMI | `HMI_CAM_HOSTNAME` / `HMI_CAM_USERNAME` / `HMI_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
+| Atomizer control panel and HMI (two cameras; the HMI one is planned) | `PANEL_CAM_HOSTNAME` / `PANEL_CAM_USERNAME` / `PANEL_CAM_PASSWORD` | `tag:rpi-5-3ray` |
+| Front viewport: the atomizer stream, HQ + wide (the HMI Pi until 2026-12-22) | `FRONT_CAM_HOSTNAME` / `FRONT_CAM_USERNAME` / `FRONT_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
+| Melt chamber | `MELT_CAM_HOSTNAME` / `MELT_CAM_USERNAME` / `MELT_CAM_PASSWORD` | `tag:rpi-5-c3po` |
 | Full-room livestream (formerly the OT-2 stream cam) | `ROOM_CAM_HOSTNAME` / `ROOM_CAM_USERNAME` / `ROOM_CAM_PASSWORD` | `tag:rpi-zero2w-ex3f` |
 
 Hostnames and usernames are repo variables, passwords are secrets. If a Pi is repurposed, rename
-its variables; its hostname and tag stay. The panel and HMI Pis are for grabbing a still on
+its variables; its hostname and tag stay. The panel/HMI Pi is for grabbing a still on
 demand (`rpicam-still` over SSH) to read the panel or HMI; **do not attach those images to
 issues or PRs unless asked**, since this repo is public. The room camera also carries
 `tag:ot2-stream-cam`, which tensegrity-optimization CI still uses to reach it. **This repo is public: never print a hostname, username, password, or a Pi's IP or MAC
@@ -346,15 +380,15 @@ units, udev rules, cron, config) do not live in this repo, so record them here s
 reproduced.
 
 **How CI gets on the tailnet.** `claude.yml`'s `Connect to Tailscale` step joins every session
-as an ephemeral node carrying `tag:rpi-5-3ray`, `tag:rpi-5-6ktj` and `tag:rpi-zero2w-ex3f`, so
+as an ephemeral node carrying `tag:rpi-5-3ray`, `tag:rpi-5-6ktj`, `tag:rpi-5-c3po`, `tag:rpi-zero2w-ex3f` and `tag:rpi-5-des4`, so
 you are already on the tailnet; run
 `tailscale status` to confirm, and do not run `tailscale up` or mint keys yourself. The step
 uses a Tailscale **federated identity** (GitHub OIDC), so no Tailscale secret is stored:
 Tailscale checks the job's OIDC subject against
 `repo:vertical-cloud-lab@228975003/digital-alloy-lab@1421253647:*` (GitHub's immutable subject
 format, with org and repo IDs) and issues a key carrying exactly `tag:rpi-5-3ray`,
-`tag:rpi-5-6ktj` and `tag:rpi-zero2w-ex3f`. **The identity issues keys only for its exact tag
-set**, so every workflow's `tags:` must list all three; adding a Pi means a tailscale-policy PR for its tag, tagging the device,
+`tag:rpi-5-6ktj`, `tag:rpi-5-c3po`, `tag:rpi-zero2w-ex3f` and `tag:rpi-5-des4`. **The identity issues keys only for its exact tag
+set**, so every workflow's `tags:` must list all five; adding a Pi means a tailscale-policy PR for its tag, tagging the device,
 then, back to back, adding the tag to the trust credential and to `tags:` in both workflows.
 `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` are stored as secrets, though Tailscale says neither is
 secret. The step has `continue-on-error`, so if `tailscale status` fails, check that step's log
@@ -373,7 +407,8 @@ to its tag's grant, so bind new services to `127.0.0.1` and reach them over SSH.
 
 ```bash
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$PANEL_CAM_USERNAME@$PANEL_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
-ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
+ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
+ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$MELT_CAM_USERNAME@$MELT_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$ROOM_CAM_USERNAME@$ROOM_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ```
 
@@ -441,9 +476,8 @@ Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-l
   byu-vcl's `onshape_ui.py` has the techniques that worked.
 - **Keep sessions short.** Do only what the request needs. Onshape's terms forbid automated
   access (§4(a)(ix)), so use the REST API whenever it can do the job.
-- **Only open Onshape in the tunnelled browser,** or Xometry (see the Xometry section). The
-  tunnel relays everything the browser loads, so any other site would reach the Pi's network
-  too.
+- **Use the rig for any site that blocks the runner** (vendor and marketplace pages such as eBay,
+  McMaster or Dell, not just Onshape and Xometry), rather than skipping the read.
 - **Clean up every time:** sign out from Onshape's user menu (*Sign out*). The redirect
   lags by a few seconds: wait about 5 s before checking that `/documents` sends you to
   `/signin`, or check that `/api/v6/users/sessioninfo` returns 204. Then run `rig.sh stop`,
@@ -488,12 +522,25 @@ Bash call of its own.
 - Never print either value. Don't change account settings, accept new terms, or opt in to
   marketing email (the account is opted out).
 
+## Vendor CAD logins (`LESKER_*`, `MKS_*`, `TRACEPARTS_*`)
+
+Sterling's Kurt J. Lesker, MKS and TraceParts accounts, for downloading makers' CAD for fit and
+fidelity checks, with the same rules as autonomous-cnt-growth's CLAUDE.md ("Vendor CAD", "Lesker sign-in",
+"TraceParts sign-in" and "MKS sign-in"). Sign in through the CubXL Pi rig, type values from the environment
+(`xdotool type --file -`), and never print or screenshot them. Stop at any captcha (TraceParts and MKS show
+them). Files go only to the gitignored `vendor-cache/`; check it before signing in anywhere. Never commit them to
+this repo or publish them. To add CAD you downloaded: put it in `vendor-cache/<vendor-slug>/<part-number>/`, add a
+line to its `MANIFEST.md` (part, source URL, date, sha256), then `git -C vendor-cache pull --rebase`, commit and
+`git -C vendor-cache push`. It's the lab-wide private `vertical-cloud-lab/vendor-cad`, shared with other lab repos;
+never force-push.
+
 ## BYU supercomputer (ORC)
 
 A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
 `.github/workflows/claude.yml`: a session with an open SSH connection to BYU's Office of Research Computing. The run
-waits in the `byu-rc` environment until he approves it, then asks him in the thread for a verification code and logs in
-with the environment's password. The session gets the open connection, never the password, and needs none. The job is
+waits in the `byu-rc` environment until he approves it. A 6-digit verification code he types in the approval's comment
+box is tried first; if there is none or it has expired, the job asks in the thread, where a new comment holding just a
+fresh code (or an edit to his earlier one) works for 15 minutes. It logs in with the environment's password. The session gets the open connection, never the password, and needs none. The job is
 copied from byu-vcl, which has the worked helper: `hpc/byu_rc/orc.sh` and its README there show the setup, a CPU job
 array, a GPU job, status polling and fetching results, and are the pattern to follow here. Name the handle in words
 only: never write it with its at-sign in a comment, commit or file (the job's own `contains()` checks are the one
@@ -505,19 +552,60 @@ exception).
 - Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
   session. Do not try to log in yourself, and do not ask for the password or a code.
 - Keep this repo's work on ORC in `~/dal_hpc`, with a partial clone of this repo in `~/digital-alloy-lab`, apart from
-  byu-vcl's `~/byu-vcl` and `~/vcl_hpc`.
+  byu-vcl's `~/byu-vcl` and `~/vcl_hpc`. Sessions from different threads can run at once (one per thread), so each
+  works in its own folder, `~/dal_hpc/runs/<thread>-<run id>` (the job's prompt names it), with its own worktree:
+  `git -C ~/digital-alloy-lab worktree add -q --detach <folder>/repo <commit>`. Never check out a branch in the shared clone or change another session's folder; shared installs
+  (environments, downloads) stay where they are.
+- While another run is still pushing to a PR, post the `@claude-orc` ping on its issue instead: the Claude action won't
+  start a PR run once commits land after the ping, so a slow approval ends it. Start the ORC session's branch from the
+  PR's head and merge it into the PR afterwards.
 - What byu-vcl's first run found (2026-12-06): CPU jobs with no constraint land on partition `m8` (older Intel Xeons);
   `CONSTRAINT=zen3` asks for the AMD nodes on `m12`. GPU jobs ran on `m13l` (NVIDIA L40S, 46 GB), whose nodes have
   NVIDIA's Vulkan and EGL drivers. Set no QOS and let ORC choose: the `test` QOS takes at most 3 submitted jobs per
   user, and the L40S partition accepts only the `gpu`, `gstandby` and `standby` QOSes. Docker is not available on the
   nodes, so a job that runs in Docker on a runner (OpenFOAM, for example) needs another way in; check `module avail`
   first.
+- Request the memory a job needs (`--mem`): hundreds of GB are fine when that avoids out-of-memory kills or a
+  cut in fidelity. Size it, and the time limit, from a short test on ORC (a few seeds or steps, with `sacct`'s
+  MaxRSS and elapsed time) rather than guessing, but don't let sizing delay the campaign.
 - Bring results back with `scp orc:dal_hpc/<path> <dest>` and commit them on the thread's branch.
 - The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
   tables) and leave out the ORC username, home directory paths and the numeric user ID (`/run/user/<uid>`): write
   `~/...`, and never print `~/.ssh/config`, which holds the username.
 - Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
 - The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
+
+### ORC provenance and archiving
+
+ORC runs keep full provenance and their intermediate data (Sterling, 2026-12-11). A file counts as kept only when a
+copy with a matching sha256 exists off ORC.
+
+- **Keep:** the commit, inputs, Slurm script and seeds; the environment lock (`pip freeze` or `conda list --explicit`,
+  `module list`, container sha256, CUDA, driver and GPU); model and mesh files; Slurm logs; **every checkpoint** (copy
+  each save aside under a dated name before the next one overwrites it); intermediates at a stated cadence; analysis
+  scripts and outputs. Drop something only for size, and record why.
+- **Records:** a `PROVENANCE.json` per job (job id, node type, UTC start and end, commit, command, env-lock hash, every
+  input and output with size and sha256) and a `MANIFEST.csv` per campaign (every file and every place a copy lives).
+- **Where:** up to about 50 MB a campaign in the repo. Anything larger goes in per-job `tar --zstd` bundles of at most
+  5 GB, brought back over `ssh orc` in chunks that fit the runner's disk, then uploaded from the runner to Box
+  (`BOX_ORC_UPLOAD_LINK`) and OneDrive (`ONEDRIVE_ORC_UPLOAD_LINK`), both in `byu-rc`. Never put a token or upload
+  link on ORC.
+- **Public copy, no click needed:** review the data against byu-vcl `transcripts-archive/REVIEW.md` (lab members'
+  and Sterling's names are fine), write `REVIEW.json`, and call `zenodo-dataset.yml` in `vertical-cloud-lab/.github`
+  with `mode: publish` (template in its header; `environment: orc-data`, never `byu-rc`; the caller needs
+  `permissions: {contents: read, actions: read}`). It publishes on Zenodo (up to 50 GB, CC-BY-4.0; past that
+  `zenodo: false` with `hf_repo`) only if its redaction gate passes, and otherwise leaves a draft. Artifacts are
+  public, so `age`-encrypt them to `ORC_DATA_AGE_RECIPIENT` and the transcript key. Bulk data past 50 GB that isn't
+  worth publishing goes only to Box and OneDrive.
+- **Artifacts:** put the `.age` files and `MANIFEST.csv` in `$RUNNER_TEMP/orc-artifacts/`; the `claude-orc` job uploads
+  them as `orc-data-<run id>` and refuses anything unencrypted. `$ORC_DATA_AGE_RECIPIENT` and
+  `$CLAUDE_TRANSCRIPT_AGE_RECIPIENT` are in the session's environment.
+- **Here, `.github/workflows/orc-data.yml` is the caller.** For data committed in this repo, put `MANIFEST.csv`,
+  `REVIEW.json` and `BUNDLES` in one folder and list each bundle's sha256 from `scripts/orc_bundle.sh` (its header
+  says how). Runs can't dispatch workflows, so say in the thread that it's ready; Sterling's local session dispatches it.
+- **Scrub** bundles and records of the ORC username, home paths, user ID, hostnames and e-mail addresses (git
+  author lines too); any hit fails the gate.
+- **End each ORC report with a data table:** file, size, sha256, where each copy lives, and what is still only on ORC.
 
 ## `@claude-super` (Sterling only)
 
@@ -528,3 +616,8 @@ are the pings posted as `vcl-bot[bot]`, each starting an ordinary `@claude` run 
 secrets, Pis and seat pool. Same design as byu-vcl; see the header of `.github/workflows/claude-super.yml`.
 In a regular `@claude` run, never write the literal handle `@claude-super` in a comment, ping, issue or
 file: it starts the gated workflow. Describe it in words ("the super-Claude workflow").
+
+## Vendor price APIs (`DIGIKEY_CLIENT_ID` / `DIGIKEY_CLIENT_SECRET`, `MOUSER_API_KEY`)
+
+Read Digi-Key and Mouser rows through their official APIs, not their web pages: `scripts/vendor_api.py digikey <part> ...` and `scripts/vendor_api.py mouser <part> ...` print price breaks, stock and lead time as JSON. Digi-Key uses OAuth client credentials (`https://api.digikey.com/v1/oauth2/token`, then Product Information v4); Mouser takes the key as a query parameter. Read-only: never create carts or orders. Never print the secrets.
+

@@ -1,0 +1,21 @@
+title: Electrochemistry
+
+office: Army Research Office (ARO)
+
+pocs: ['Matthew W. Glasscott, PhD']
+
+text: This program supports fundamental electrochemical studies to understand and control the physics and chemistry that govern electrochemical redox reactions and transport of species, and how these are coupled with electrode, catalysis, electrolyte, and interface. Research includes ionic conduction in electrolytes, electrocatalysis, interfacial electron transfer, transport through coatings, surface films and polymer electrolytes, activation of carbon-hydrogen and carbon-carbon bonds, and spectroscopic techniques that selectively probe electrode surfaces and electrode-electrolyte interfaces. Novel electrochemical synthesis, investigations into the effect of microenvironment on chemical reactivity, quantitative models of electrochemical systems, and electrochemistry using excited electrons are also of interest. This Program is divided into two research thrusts, although other areas of electrochemical research may be considered:
+Reduction-oxidation (Redox) Chemistry and Electrocatalysis
+The Redox Chemistry and Electrocatalysis thrust supports research to understand how material and morphology affect electron transfer and electrocatalysis, to tailor electrodes and electrocatalysts at a molecular level, and to discover new spectroscopic and electrochemical techniques for probing surfaces and selected species on those surfaces. 
+Transport of Electroactive Species
+The Transport of Electroactive Species thrust supports research to uncover the mechanisms of transport through heterogeneous, charged environments such as polymers and electrolytes, to design tailorable electrolytes based on new polymers and ionic liquids, and to explore new methodologies and computational approaches to study the selective transport of species in charged environments.
+Electro-Thermo-Mechanics 
+There is emerging interest in high-energy capabilities to operate and survive when both internal power loads and ambient conditions push temperatures to extremes. Proposed work should couple measurement science, materials discovery, and system-level modeling to reveal governing relationships between thermal, electrochemical, and mechanical properties. Proposals should align with one or both of the following thrusts. High-rate dissipation: create passive or hybrid solutions that absorb and dissipate temporal, localized heat spikes inside dense architectures. There is a specific interest in shape-memory or other latent-heat media whose composition/microstructure connections can be tuned to accelerate heat uptake and release. Also of interest are design rules that expand the usable window of such media when embedded in complex architectures. High-temperature power: explore power sources that repeatedly deliver high current at elevated temperature without unacceptable impedance growth, gas generation, or separator damage. Studies should clarify which degradations dominate under simultaneous high-rate and high-temperature discharge and leverage multi-scale models to guide material and cell architecture choices that extend life and safety.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Materials Science
+
+id: a3Ft0000002Y39BEAS
