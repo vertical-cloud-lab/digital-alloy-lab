@@ -360,10 +360,14 @@ def main() -> None:
     r.add_argument("--q", type=int, required=True)
     r.add_argument("--seed", type=int, required=True)
     r.add_argument("--nodes", choices=["saas", "point", "map", "per_sample", "moment"], default="saas",
-                   help="saas: option (a); point: (d); map: MAP GP; per_sample: (b), moment: (c) (EIFN only)")
-    r.add_argument("--evals", type=int, default=24, help="EIFN: full evaluations after the initial design")
+                   help="saas: option (a); point: (d); map: MAP GP; per_sample: (b), moment: (c) (EIFN only); "
+                        "pKGFN on --problem lpbf takes saas or point")
+    r.add_argument("--evals", type=int, default=24,
+                   help="EIFN: full evaluations after the initial design; pKGFN on --problem lpbf: its budget, "
+                        "the cost of that many full evaluations")
     r.add_argument("--budget", type=float, default=8 * FULL_COST + 24 * FULL_COST,
-                   help="pKGFN: stop once the cumulative cost reaches this (default: EIFN's total)")
+                   help="batch pKGFN (not --problem lpbf): stop once the cumulative cost reaches this "
+                        "(default: EIFN's total)")
     r.add_argument("--max-batches", type=int, default=1000)
     r.add_argument("--max-seconds", type=float, default=3.5 * 3600,
                    help="pKGFN: finish the current batch and stop after this long")
@@ -388,7 +392,8 @@ def main() -> None:
                         "option at every step, instead of --local-starts (NetworkQLogEI's X_baseline)")
     r.add_argument("--sab-sigma", type=float, default=1e-3,
                    help="with --sample-around-best: sd of the perturbations in units of the box width "
-                        "(BoTorch's default 1e-3; local starts use 0.025)")
+                        "(BoTorch's default 1e-3; local starts use 0.025); pKGFN on --problem lpbf: sd of "
+                        "the inner set's local points and of the candidates' perturbations")
     r.add_argument("--fantasy-noise", default=str(mb.FANTASY_NOISE),
                    help="EIFN fantasy models: noise of the fantasies (standardized units), or 'fitted' "
                         "for the fitted noise (every fantasy run recorded before the fix)")

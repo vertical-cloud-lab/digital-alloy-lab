@@ -110,7 +110,8 @@ def initial_fit(prob, seed, init_dir, n_init=16):
 
 
 def median_node(model):
-    """Option (d): one GP with the element-wise median of the node's draws (``C = 1``)."""
+    """Option (d): one GP with the element-wise median of the node's draws (``C = 1``; of an even
+    number of draws, ``torch.median`` takes the lower of the two middle ones)."""
     draws = {k: v.median(dim=0, keepdim=True).values for k, v in draws_of(model).items()}
     new = copy.deepcopy(model)
     new.train()  # clears the loaded draws

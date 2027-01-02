@@ -15,8 +15,9 @@ because the observations are noisy:
   point with the largest noisy observation (what a practitioner without a model would pick).
 - **Fantasy models** are run with ``--fantasy-noise fitted``: every node is conditioned on
   the fantasies with its fitted noise, which is the right model when observations are noisy
-  (on noiseless Manu it was the flaw that ``condition_noiseless`` fixed). The fantasies
-  themselves are noise-free draws, as before, which understates their spread by the factor
+  (on noiseless Manu it was the flaw that ``condition_noiseless`` fixed). Batch EIFN's fantasies
+  themselves are noise-free draws, as before (pKGFN's include the noise), which understates their
+  spread by the factor
   ``k / (k + noise)`` (about 1-2% here, since the fitted noise is a few percent of the
   signal variance).
 - **The objective** is yield strength inside the file's process window
@@ -165,6 +166,8 @@ def install_lpbf(window: bool = True) -> None:
     from benchmarks.partial_kgfn.pkgfn_lpbf import run_pkgfn_lpbf  # issue 464
 
     def run_pkgfn(seed, method, args, opt):
+        if args.nodes not in ("saas", "point"):  # the other node options patch code this path doesn't use
+            raise SystemExit(f"pKGFN on the LPBF network takes --nodes saas or point, not {args.nodes}")
         if args.replay_log:  # repeat a logged run's steps first (the 23 resumed runs of issue 464)
             return run_replay(seed, args, opt["f"], mb.OUT, args.replay_log)
         return run_pkgfn_lpbf(seed, args, opt["f"], mb.OUT)

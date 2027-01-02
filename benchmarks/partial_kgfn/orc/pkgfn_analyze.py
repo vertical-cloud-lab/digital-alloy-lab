@@ -31,7 +31,8 @@ its file quota on 2026-12-17 (``results_pkgfn/died_16444610.json``): every write
 logs stop at the last step they completed, without /usr/bin/time's report. They are read from
 their logs up to that step. They were run again twice, into ``results_pkgfn/followup/``: from the
 start (16494002, tag ``_long2``) and resumed from their logs (tag ``_long3``: each run repeats its
-log's steps, checking every one against it, then carries on; ``pkgfn_lpbf.py``'s ``replay_log``).
+log's steps, checking every one against it, then carries on; ``pkgfn_lpbf.py``'s ``replay_log``, now
+``pkgfn_replay.py``).
 Both died at ``/nobackup``'s file quota on 2026-12-18, and a third try, resumed from the same logs
 in home (16576486, tag ``_long4``, ``results_pkgfn/resume/``), finished all 23 seeds on
 2026-12-20. A finished rerun's result replaces that seed's log (a resumed run first, as it ends

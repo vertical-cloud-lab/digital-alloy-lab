@@ -76,11 +76,11 @@ SETTINGS = {
     "window_draws": 16,  # normal draws of melt-pool width and depth for the expected window
     "grid": 128, "inner_local": 128, "sab_sigma": 0.025,  # the inner set: Sobol and local points
     "n_cand": 16,  # candidates per group and step
-    "chunk": 2,  # candidates scored at once: memory only (option (d) ran with 8)
+    "chunk": 2,  # candidates scored at once, to bound memory (option (d) ran with 8)
     "rec_starts": 3,  # L-BFGS-B starts of the refined recommendation
     "atomization_cost": demo.ATOMIZATION_COST,  # 200; the one-tenth variant used 20
     "window": True,  # the process window in the objective
-    "max_batches": math.inf, "max_seconds": math.inf,  # stop after this many steps or seconds
+    "max_batches": math.inf, "max_seconds": math.inf,  # no cap (the long runs had 48 h for (a), 9 h for (d))
 }
 
 
@@ -175,7 +175,7 @@ class Lineages:
         return obs, true
 
     def completions(self, x_rec, rs=None):
-        """Each record's inputs, followed by ``x_rec``'s for the steps it has not reached."""
+        """Each record's inputs, followed by ``x_rec``'s for the groups it has not reached."""
         rs = range(len(self)) if rs is None else rs
         if not len(rs):
             return x_rec.new_zeros(0, x_rec.shape[-1])
@@ -213,7 +213,8 @@ def group_candidates(lin, g, x_rec, score, n_cand, sd, gen, sobol_seed, n_top=4)
     ``score[r]`` ranks records by the plug-in objective of their completion. Half the
     candidates are global (Sobol inputs, random parents) and half local (the recommendation's
     inputs for the group, as they are and perturbed, for the ``n_top`` best parent records;
-    for CALPHAD, perturbations of the best completions' compositions). The density and
+    for CALPHAD, the recommendation's composition, and perturbations of it and of the best
+    completions' compositions). The density and
     tensile groups add no inputs: their candidates are the best records of the previous group
     with no child there yet. Exact repeats of a record are dropped."""
     prob = lin.prob
@@ -331,11 +332,13 @@ def propagate_mean_var(models, prob, X, batch_ndim, known=None):
 def expected_objective(prob, m, var, X, xi):
     """The objective with the window in expectation: yield strength's plug-in mean minus the
     mean violation over the normal draws ``xi`` (``S x 2``) of width and depth around their
-    plug-in means, with their posterior variance. ``xi=None`` is the plug-in objective.
+    plug-in means, with each node's own posterior variance at its plug-in inputs (the
+    uncertainty of the nodes upstream is not carried). ``xi=None`` is the plug-in objective.
 
     Near the window's edge, where the optimum lies, the plug-in objective is concave in the
-    width and depth means, so any fantasy that spreads them lowers it and the knowledge
-    gradient of a single track comes out negative; in expectation it does not."""
+    width and depth means, so any fantasy that spreads them lowers it, and with the plug-in
+    window the knowledge gradient of every single track came out negative (``BACKGROUND.md``).
+    In expectation over width and depth, that bias is gone."""
     if not prob.window:
         return m[..., 9]
     if xi is None:
@@ -349,14 +352,16 @@ def expected_objective(prob, m, var, X, xi):
 
 
 def mixture_fantasy_condition(model, P, z, config_of_fantasy):
-    """``model`` (batch ``C``) with every configuration conditioned on the same ``F`` fantasy
-    observations at the points ``P`` (``b x n x d``: ``n`` points for each of ``b``
-    candidates; pKGFN has ``n = 1``). The result has batch ``b x F x C``.
+    """``model`` (batch ``C``) conditioned on ``F`` fantasy observations at the points ``P``
+    (``b x n x d``: ``n`` points for each of ``b`` candidates; pKGFN has ``n = 1``), each
+    fantasy given to every configuration: GP ``(i, f, c)`` is configuration ``c`` conditioned
+    on candidate ``i``'s fantasy ``f``. The result's training data, and so its posterior, have
+    batch ``b x F x C`` (its ``batch_shape`` attribute still says ``C``).
 
     Fantasy f is an observation drawn from configuration ``config_of_fantasy[f]``, with
     observation noise, from the standard normals ``z[f]`` (``n`` of them). Giving it to every
     configuration makes the fantasy posterior mean the mixture over configurations of one
-    coherent update: the knowledge-gradient fantasy for a fully Bayesian model.
+    coherent update, with the configurations' weights left equal (``BACKGROUND.md``).
 
     For the width node of ``b = 2`` candidates (``n = 1``, ``d = 5``, ``F = C = 8``): the
     posterior at ``P`` has means ``2 x 8 x 1`` and Cholesky factors ``2 x 8 x 1 x 1``, one per
@@ -381,9 +386,9 @@ def lpbf_group_kg(models, prob, nodes, inputs, X_inner, z, cf, chunk, xi):
     (``inputs[k]``: ``b x d_k`` GP inputs of node ``k``).
 
     Each chunk of candidates conditions the group's nodes on ``F`` fantasies (``z[k]``:
-    ``F x 1`` normals; ``cf``: each fantasy's configuration), and only the nodes downstream of
-    the group are evaluated again. The value is the fantasy-averaged inner maximum minus the
-    current one."""
+    ``F x 1`` normals; ``cf``: each fantasy's configuration), and only the group's nodes and
+    those downstream of them are evaluated again. The value is the fantasy-averaged inner
+    maximum minus the current one."""
     with torch.no_grad():
         m0, v0 = propagate_mean_var(models, prob, X_inner, batch_ndim=1)
         baseline = expected_objective(prob, m0, v0, X_inner, xi).mean(dim=-2).max(dim=-1).values
@@ -463,9 +468,9 @@ def fit_group(models, tX, tY, nodes, args, seed, batch):
 def run_pkgfn_lpbf(seed, args, f_star, init_dir, choose_step=None):
     """pKGFN from the shared initial design and NUTS fit. ``args`` has the fields of
     ``SETTINGS``. The budget is that of the EIFN runs (``n_init + evals`` full passes), and it
-    is strict: each step is chosen as if it were not there, and the run stops when the chosen
+    is strict: each step is chosen as if there were no budget, and the run stops when the chosen
     step costs more than what is left, rather than switch to a cheaper group. It also stops after
-    ``max_batches`` steps or ``max_seconds``.
+    ``max_batches`` steps or ``max_seconds`` (``truncated``).
 
     ``choose_step`` can stand in for ``pkgfn_step``: ``orc/pkgfn_replay.py`` uses it to repeat
     the steps of a logged run."""

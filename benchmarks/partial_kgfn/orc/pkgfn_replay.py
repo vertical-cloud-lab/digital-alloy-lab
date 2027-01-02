@@ -18,7 +18,8 @@ only after the refit). Repeated steps are flagged ``replayed`` in the history, w
 run's times (``acq_seconds_log``, ``fit_seconds_log``), which ``wall`` adds up in place of the
 replay's own. Their ``by_group`` holds only the logged group, and any earlier group with no
 candidates. The result's ``replay`` gives the log's sha256, how many steps were repeated, and how
-many matched every logged figure exactly.
+many matched every logged figure exactly. A log whose last step passed the budget (a finished
+run before 2027-01-02) is repeated up to that step, where the strict budget now stops the run.
 
 The 23 resumed runs used this through ``pkgfn_lpbf.py`` until PR 468 moved it here
 (2027-01-02); the two give the same results (``refactor_check2/``).
